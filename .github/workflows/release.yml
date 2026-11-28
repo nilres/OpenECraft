@@ -60,7 +60,8 @@ jobs:
           (cd artifacts/openecraft-parts-manager-web && zip -qr "$GITHUB_WORKSPACE/release-files/OpenECraft-Parts-Manager-$version-web.zip" .)
           # The entry of the MCP Registry, published by mcp-registry.yml with the release.
           python3 installer/mcp/build.py server-json release-files/*.mcpb --output release-files/mcp-server.json
-          (cd release-files && sha256sum -- * > SHA256SUMS)
+          # SHA256SUMS.txt is the same list under the name other launchers ask for.
+          (cd release-files && sha256sum -- * > SHA256SUMS && cp SHA256SUMS SHA256SUMS.txt)
           # The section of this version in the changelog, without its heading.
           awk -v v="$version" '/^## \[/ { on = index($0, "## [" v "]") == 1; next } on' CHANGELOG.md > notes.md
           {

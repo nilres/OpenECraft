@@ -13,6 +13,22 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   editor draw them turned, the cross reference stays a link to its page, and projects
   without angles load as before
   ([#315](https://github.com/nilres/OpenECraft/issues/315)).
+- **Cross-select between the schematic and the panel layout:** *View › Cross-select
+  mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
+  view in step, both ways and across the windows of panes, for devices, terminals,
+  wires and cables. *Show in schematic* (`Ctrl+Shift+E`, in *Layout space › View* and
+  the right-click menu of the layout) goes from the layout or the 3D view to the main
+  function of a device, the wires of a connection or the cores of a cable; *Show in 3D
+  view* (`Ctrl+Shift+D`) and *Show in panel layout* take cables and wires too. Ctrl +
+  click on a cross reference of a coil or a contact selects the contact or the coil it
+  names, and a double-click on a cross reference follows it. *Settings › Keys and
+  gestures › Mouse* chooses what a double-click on a device does: open its properties
+  or show it in the other view. What one view deletes is no longer selected in the
+  others; *Delete completely* (`Ctrl+Delete`, also in the right-click menus of the
+  layout and the 3D view) deletes a device from the whole project: its functions on
+  all pages, its places in the layout and its device data (command `delete_device`)
+  ([#266](https://github.com/nilres/OpenECraft/issues/266),
+  [user interface](docs/user-interface.md)).
 - **Exchange with KiCad and FreeCAD:** a board designed in KiCad becomes a device of
   the project from its netlist (*File › Import › Import KiCad board as device…*,
   `import_kicad`): a device box with a connection point for every pin of its
@@ -41,6 +57,19 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   view and explains itself in a tooltip; the details of the current wire or item in
   the wiring and mounting assistants can be hidden
   ([#268](https://github.com/nilres/OpenECraft/issues/268)).
+- **The website is easier to find:** its pages tell search engines the way to them
+  (main page, section, page), the page of a symbol names its drawing as a picture that
+  is free to use, and the main page names the site, the project and its screenshots,
+  in the language of the page. A link to the page of a symbol, a symbol category or
+  an example project shows a picture of its own in chats and social media: the
+  symbol, or the first schematic page. The sitemap names the day a page last changed,
+  and with a key (`OPENECRAFT_INDEXNOW_KEY`) the Docker image tells Bing, Yandex and
+  other search engines of changed pages at once (IndexNow). `llms.txt` lists the pages for
+  language models, an address without a page gets one that leads on, in the language
+  of the browser, and the site and the web editor have a `favicon.ico`. The web editor
+  has a title and a preview of its own for search results and links, a `robots.txt`
+  and, with `OPENECRAFT_SITE_URL` of its Docker image, its canonical address
+  ([website](docs/website.md#search-engines-and-link-previews)).
 - **Cross references are followed in the editor:** Ctrl + click on a cross reference
   (the key that opens links) opens the page it names; the reference of an interruption
   point selects and centres its counterpart. While the key is held, the pointer is a
@@ -285,6 +314,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   drawn in line with another, continuing it, joins it the same way (wire tool,
   `add_wire`, `connect`, `route`). Pieces in a line the edit did not change stay
   apart; *Join collinear wires* joins those.
+- **Checksums as `SHA256SUMS.txt`:** a release carries the checksums of its files as
+  `SHA256SUMS.txt` too, the name launchers of other projects ask for; `SHA256SUMS`
+  stays ([releasing](docs/releasing.md)).
 
 ## [0.1.3] - 2026-11-23
 
