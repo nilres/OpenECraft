@@ -165,6 +165,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Skapar eller ändrar ett arbetsområde: endast sidorna och apparaterna i dess struktur visas
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
+Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Korsreferens: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
 Cross section, e.g. 0.75 mm²	Tvärsnitt, t.ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Tvärsnitt, t.ex. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Tvärsnitt, t.ex. 1.5 mm² (tomt = från potentialdefinitionen)
@@ -365,6 +366,7 @@ Inserts a 3D macro as an assembly: anchored items at their place, the others rel
 Installation site aspect (++) of the page; the devices on the page move along	Sidans uppställningsplatsaspekt (++); apparaterna på sidan följer med
 Installation site filter (++)	Filter för uppställningsplats (++)
 Integration profiles and status	Integrationsprofiler och status
+Interruption point {} is not vertical: its texts already run along the conductor	Avbrottspunkt {} är inte lodrät: dess texter löper redan längs ledaren
 Interruption points refer to: all (default), star or pairs	Avbrottspunkter hänvisar till: all (standard), star eller pairs
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
@@ -530,6 +532,7 @@ Name placed by hand: X offset from the insertion point in mm	Namn placerat manue
 Name placed by hand: Y offset from the insertion point in mm	Namn placerat manuellt: Y-förskjutning från insättningspunkten i mm
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
+Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
 New device tag	Ny apparatbeteckning
 New identifier	Ny beteckning
 New page name	Nytt sidnamn
@@ -1075,6 +1078,7 @@ X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
 Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från kapslingens bakvägg
+along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left eller right; kasserar manuellt placerade texter
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
@@ -1116,6 +1120,7 @@ text, multiline, integer, number, bool, choice, date or link (default text)	text
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt eller it
 too long	för lång
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
+true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: vrid båda texterna längs ledaren för en lodrät punkt (kräver sidan auto, tar bort handplacerade texter); false: vågrätt igen
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit eller other
 wired, problem or open	wired, problem eller open
 x of the foot of the rod in the floor plan of the building, mm	x för stavens fot i byggnadens planritning, mm

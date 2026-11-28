@@ -947,3 +947,38 @@ fn interruption_texts_can_be_turned() {
     assert_eq!((&r["points"][0]["label"]["angle"], &r["points"][0]["xref"]["angle"]), (&json!(0.0), &json!(0.0)));
     assert!(run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [a], "xref_angle": 400 })).is_err());
 }
+
+#[test]
+fn the_turn_of_interruption_texts_needs_an_automatic_side_and_a_vertical_point() {
+    let mut s = new_session();
+    let vertical = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 80, "rotation": 0, "label": "L1_OUT" })).unwrap()["id"].as_u64().unwrap();
+    let horizontal = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 96, "rotation": 270, "label": "L2_OUT" })).unwrap()["id"].as_u64().unwrap();
+
+    // Not with another side, and not on a horizontal point: nothing is stored then.
+    assert!(run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [vertical], "side": "left", "along": true })).is_err());
+    assert!(run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [horizontal], "along": true })).is_err());
+    assert!(run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [vertical, horizontal], "along": true })).is_err());
+    assert!(s.project().unwrap().pages[0].symbols.iter().all(|x| !x.text_along));
+
+    // A text placed by hand and a side other than automatic give way to the turn.
+    run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [vertical], "side": "right", "xref_x": 9, "xref_y": 3 })).unwrap();
+    let r = run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [vertical], "along": true })).unwrap();
+    assert_eq!((&r["points"][0]["side"], &r["points"][0]["along"], &r["points"][0]["label"]["angle"]), (&json!("auto"), &json!(true), &json!(90.0)));
+    assert!(s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == vertical).unwrap().xref_place.is_none());
+}
+
+#[test]
+fn an_angle_without_offsets_lays_the_texts_along_the_conductor() {
+    let mut s = new_session();
+    let a = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 80, "rotation": 0, "label": "L1_OUT" })).unwrap()["id"].as_u64().unwrap();
+    let r = run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [a], "label_angle": 90, "xref_angle": 90 })).unwrap();
+    let (label, xref) = (&r["points"][0]["label"], &r["points"][0]["xref"]);
+    assert_eq!((&label["angle"], &xref["angle"]), (&json!(90.0), &json!(90.0)));
+    assert_eq!(label["x"], xref["x"], "one line");
+    assert!((xref["y"].as_f64().unwrap() - label["y"].as_f64().unwrap()).abs() > 10.0, "the cross reference after the name, not on it");
+    // Top to bottom, another angle, or offsets given: the text turns about its anchor.
+    let r = run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [a], "label_angle": 270 })).unwrap();
+    assert_eq!(r["points"][0]["label"]["angle"], 270.0);
+    let r = run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [a], "xref_angle": 45, "xref_x": 5, "xref_y": 5 })).unwrap();
+    assert_eq!((r["points"][0]["xref"]["x"].as_f64(), r["points"][0]["xref"]["angle"].as_f64()), (Some(5.0), Some(45.0)));
+}

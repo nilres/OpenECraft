@@ -1215,6 +1215,21 @@ impl SymbolInst {
         self.text_side = side;
         self.label_place = None;
         self.xref_place = None;
+        // Turned texts belong to the automatic placement.
+        if !side.is_auto() {
+            self.text_along = false;
+        }
+    }
+
+    /// Turns the name and the cross reference of a vertical interruption point along its
+    /// conductor, or sets them horizontal again. Turning puts the side on automatic and
+    /// drops the texts placed by hand (the caller checks that the point is vertical:
+    /// [`crate::render::is_vertical_point`]); turning back leaves the placement as it is.
+    pub fn set_text_along(&mut self, along: bool) {
+        self.text_along = along;
+        if along {
+            self.set_text_side(TextSide::Auto);
+        }
     }
 
     /// Are the name or the cross reference not placed automatically?

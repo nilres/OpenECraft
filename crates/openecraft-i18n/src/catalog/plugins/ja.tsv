@@ -163,6 +163,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	作業領域を作成または変更します: その構造のページとデバイスのみが表示されます
 Cross reference placed by hand: X offset from the insertion point in mm	手動で配置した相互参照：挿入点からの X オフセット（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手動で配置した相互参照：挿入点からの Y オフセット（mm）
+Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	相互参照: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
 Cross section, e.g. 0.75 mm²	断面積 (例: 0.75 mm²)
 Cross section, e.g. 1.5 mm²	断面積 (例: 1.5 mm²)
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	断面積 (例: 1.5 mm²、空 = 電位定義から)
@@ -363,6 +364,7 @@ Inserts a 3D macro as an assembly: anchored items at their place, the others rel
 Installation site aspect (++) of the page; the devices on the page move along	ページの設置場所アスペクト (++)。ページ上のデバイスも一緒に移動します
 Installation site filter (++)	設置場所フィルター (++)
 Integration profiles and status	統合プロファイルとステータス
+Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star or pairs	中断ポイントの参照先: all (既定)、star または pairs
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid segment name: {}	無効なセグメント名: {}
@@ -524,6 +526,7 @@ Name placed by hand: X offset from the insertion point in mm	手動で配置し�
 Name placed by hand: Y offset from the insertion point in mm	手動で配置した名前：挿入点からの Y オフセット（mm）
 Name, e.g. the location +M1	名前 (例: 取付場所 +M1)
 Name, parameters, formulas and page conditions of a project template	プロジェクトテンプレートの名前、パラメーター、数式、ページ条件
+Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名前: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
 New device tag	新しいデバイスタグ
 New identifier	新しい識別子
 New page name	新しいページ名
@@ -1069,6 +1072,7 @@ X position in mm	X 位置 (mm)
 Y of the point in mm from the top of the enclosure	エンクロージャー上端からの点の Y (mm)
 Y position in mm (downwards)	Y 位置 (mm、下向き)
 Z of the point in mm from the rear wall of the enclosure	エンクロージャー背面壁からの点の Z (mm)
+along needs the side auto	along には側 auto が必要です
 any, wires, cables or tubes	any、wires、cables、または tubes
 auto, above, below, left or right; drops the texts placed by hand	auto、above、below、left または right。手動で配置したテキストを破棄します
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip、または adhesive
@@ -1110,6 +1114,7 @@ text, multiline, integer, number, bool, choice, date or link (default text)	text
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt、または it
 too long	長すぎます
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (既定)、ladder、trunking、conduit、drag_chain、buried または free
+true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 垂直な点の導体に沿って両方のテキストを回転 (側が auto である必要があり、手動配置のテキストは破棄)。false: 再び水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit、または other
 wired, problem or open	wired、problem、または open
 x of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の x、mm

@@ -116,6 +116,24 @@ posiciones se guardan con el proyecto y las usan las exportaciones PDF, SVG y DX
 referencia cruzada sigue siendo un enlace a su página.
 Comando: `place_interruption_texts`.
 
+Los textos pueden quedar de pie, como en los esquemas donde los puntos en los extremos de
+conductores verticales se rotulan a lo largo del conductor. *Girar a lo largo de un
+conductor vertical* en las propiedades lo hace para un punto vertical (la casilla está
+desactivada en los puntos horizontales, cuyos textos ya siguen el conductor): el nombre y
+la referencia cruzada en una línea a la izquierda del conductor, leídos de abajo arriba y
+partiendo del punto de conexión. Girar pone el lado en automático y descarta los textos
+colocados a mano; elegir después otro lado deshace el giro. Un texto colocado a mano
+tiene su propio ángulo en grados, en sentido antihorario en la página (90: de abajo
+arriba), que no cambia al girar o reflejar el símbolo y que el arrastre conserva. El
+comando admite `along` (true o false; exige el lado `auto`, otro lado dado con él se
+rechaza, igual que un punto horizontal) y `label_angle` y `xref_angle`: sin
+desplazamientos, 90 o 270 en un punto vertical coloca el texto a lo largo del conductor
+como `along` (de abajo arriba o de arriba abajo), cualquier otro ángulo gira el texto
+alrededor de su ancla actual, y entonces se indican también los desplazamientos
+(`label_x`, `label_y`, `xref_x`, `xref_y`). La respuesta muestra el ángulo de cada texto
+y si los puntos están girados. Los proyectos anteriores se cargan sin cambios: un texto
+sin ángulo es horizontal.
+
 En el editor, Ctrl + clic sigue una referencia cruzada (la tecla que abre los enlaces,
 *Archivo › Ajustes › Teclas y gestos*): se abre la página indicada y, en un punto de
 interrupción, su contraparte queda seleccionada y centrada. Mientras la tecla está

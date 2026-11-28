@@ -117,6 +117,24 @@ werden mit dem Projekt gespeichert und von den PDF-, SVG- und DXF-Exporten verwe
 der Querverweis bleibt ein Link auf seine Seite.
 Befehl: `place_interruption_texts`.
 
+Die Texte können aufrecht stehen, wie auf Zeichnungen, in denen die Punkte an den Enden
+senkrechter Leiter entlang des Leiters beschriftet sind. *An senkrechtem Leiter entlang
+drehen* in den Eigenschaften macht das bei einem senkrechten Punkt (bei waagerechten
+Punkten ist das Feld abgeschaltet, ihre Texte laufen schon entlang des Leiters): Name und
+Querverweis in einer Zeile links des Leiters, von unten nach oben gelesen und vom
+Anschlusspunkt aus zurücklaufend. Das Drehen stellt die Lage auf automatisch und verwirft
+von Hand platzierte Texte; wer danach eine andere Lage wählt, nimmt die Drehung zurück.
+Ein von Hand platzierter Text hat einen eigenen Winkel in Grad, gegen den Uhrzeigersinn
+auf der Seite (90: von unten nach oben), der sich beim Drehen oder Spiegeln des Symbols
+nicht ändert und den das Ziehen beibehält. Der Befehl kennt `along` (true oder false;
+es verlangt die Lage `auto`, eine andere mitgegebene Lage wird abgelehnt, ebenso ein
+waagerechter Punkt) sowie `label_angle` und `xref_angle`: ohne Versatz legen 90 oder 270
+an einem senkrechten Punkt den Text wie `along` entlang des Leiters (von unten nach oben
+oder von oben nach unten), jeder andere Winkel dreht den Text um seinen aktuellen
+Ankerpunkt, dann auch die Versätze (`label_x`, `label_y`, `xref_x`, `xref_y`) angeben.
+Die Antwort zeigt den Winkel jedes Textes und ob die Punkte gedreht sind. Ältere Projekte
+laden unverändert: ein Text ohne Winkel ist waagerecht.
+
 Im Editor folgt Strg + Klick einem Querverweis (die Taste, die Links öffnet,
 *Datei › Einstellungen › Tasten und Gesten*): die genannte Seite wird geöffnet, bei
 einem Unterbrechungspunkt wird seine Gegenstelle markiert und in die Mitte geholt. Solange die

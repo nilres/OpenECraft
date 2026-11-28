@@ -102,15 +102,20 @@ Command: `place_interruption_texts`.
 
 The texts can stand upright, as on drawings where the points at the ends of vertical
 conductors are lettered along the conductor. *Turn along a vertical conductor* in the
-properties does that in the automatic placement of a vertical point: the name and the
-cross reference in one line left of the conductor, reading from bottom to top and running
-back from the connection point; horizontal points are not changed. A text placed by hand has an angle
-of its own in degrees, counter-clockwise on the page (90: from bottom to top), which
-does not change when the symbol is turned or mirrored, and which a drag keeps. The
-command takes `along` (true or false) and `label_angle` and `xref_angle`; the answer
-shows the angle of every text. Older projects load unchanged: a text without an angle
-is horizontal. Texts placed by hand win over the automatic placement, so for points
-that have some, `place_interruption_texts` takes `side` `auto` together with `along`.
+properties does that for a vertical point (the box is off for horizontal points, whose
+texts already run along the conductor): the name and the cross reference in one line left
+of the conductor, reading from bottom to top and running back from the connection point.
+Turning puts the side on automatic and drops the texts placed by hand; choosing another
+side afterwards takes the turn back. A text placed by hand has an angle of its own in
+degrees, counter-clockwise on the page (90: from bottom to top), which does not change
+when the symbol is turned or mirrored, and which a drag keeps. The command takes `along`
+(true or false; it needs the side `auto`, so another side given with it is refused, as
+is a horizontal point) and `label_angle` and `xref_angle`: given without offsets, 90 or
+270 on a vertical point lays that text along the conductor as `along` does (reading from
+bottom to top or from top to bottom), any other angle turns the text about its current
+anchor, so give its offsets (`label_x`, `label_y`, `xref_x`, `xref_y`) too. The answer
+shows the angle of every text and whether the points are turned. Older projects load
+unchanged: a text without an angle is horizontal.
 
 In the editor a cross reference is followed with Ctrl + click (the key that opens links,
 *File › Settings › Keys and gestures*): the page it names is opened, and for an

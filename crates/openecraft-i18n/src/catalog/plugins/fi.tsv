@@ -165,6 +165,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Luo tai muuttaa työalueen: vain sen rakenteen sivut ja laitteet näytetään
 Cross reference placed by hand: X offset from the insertion point in mm	Käsin sijoitettu ristiviittaus: X-siirtymä lisäyspisteestä mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu ristiviittaus: Y-siirtymä lisäyspisteestä mm
+Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ristiviite: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
 Cross section, e.g. 0.75 mm²	Poikkipinta-ala, esim. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Poikkipinta-ala, esim. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Poikkipinta-ala, esim. 1.5 mm² (tyhjä = potentiaalin määrityksestä)
@@ -365,6 +366,7 @@ Inserts a 3D macro as an assembly: anchored items at their place, the others rel
 Installation site aspect (++) of the page; the devices on the page move along	Sivun asennuspaikka-aspekti (++); sivun laitteet siirtyvät mukana
 Installation site filter (++)	Asennuspaikkasuodatin (++)
 Integration profiles and status	Integraatioprofiilit ja -tila
+Interruption point {} is not vertical: its texts already run along the conductor	Katkaisupiste {} ei ole pystysuora: sen tekstit kulkevat jo johtimen suuntaisesti
 Interruption points refer to: all (default), star or pairs	Katkoskohdat viittaavat: all (oletus), star tai pairs
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
@@ -530,6 +532,7 @@ Name placed by hand: X offset from the insertion point in mm	Käsin sijoitettu n
 Name placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu nimi: Y-siirtymä lisäyspisteestä mm
 Name, e.g. the location +M1	Nimi, esim. sijainti +M1
 Name, parameters, formulas and page conditions of a project template	Projektimallin nimi, parametrit, kaavat ja sivuehdot
+Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nimi: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
 New device tag	Uusi laitetunnus
 New identifier	Uusi tunnus
 New page name	Uusi sivun nimi
@@ -1075,6 +1078,7 @@ X position in mm	X-sijainti millimetreinä
 Y of the point in mm from the top of the enclosure	Pisteen Y millimetreinä kotelon yläreunasta
 Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
 Z of the point in mm from the rear wall of the enclosure	Pisteen Z millimetreinä kotelon takaseinästä
+along needs the side auto	along vaatii sivun auto
 any, wires, cables or tubes	any, wires, cables tai tubes
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left tai right; hylkää käsin sijoitetut tekstit
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip tai adhesive
@@ -1116,6 +1120,7 @@ text, multiline, integer, number, bool, choice, date or link (default text)	text
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt tai it
 too long	liian pitkä
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (oletus), ladder, trunking, conduit, drag_chain, buried tai free
+true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: käännä molemmat tekstit pystysuoran pisteen johtimen suuntaan (vaatii sivun auto, poistaa käsin sijoitetut tekstit); false: taas vaakasuoraan
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit tai other
 wired, problem or open	wired, problem tai open
 x of the foot of the rod in the floor plan of the building, mm	Tangon jalan x rakennuksen pohjapiirroksessa, mm

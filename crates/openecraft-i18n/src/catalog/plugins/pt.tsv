@@ -165,6 +165,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Cria ou altera uma área de trabalho: apenas as páginas e os dispositivos de sua estrutura são exibidos
 Cross reference placed by hand: X offset from the insertion point in mm	Referência cruzada posicionada manualmente: deslocamento X do ponto de inserção em mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Referência cruzada posicionada manualmente: deslocamento Y do ponto de inserção em mm
+Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Referência cruzada: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
 Cross section, e.g. 0.75 mm²	Seção transversal, por exemplo, 0.75 mm²
 Cross section, e.g. 1.5 mm²	Seção transversal, por exemplo, 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Seção transversal, por exemplo, 1.5 mm² (vazio = da definição do potencial)
@@ -365,6 +366,7 @@ Inserts a 3D macro as an assembly: anchored items at their place, the others rel
 Installation site aspect (++) of the page; the devices on the page move along	Aspecto de local de instalação (++) da página; os dispositivos da página acompanham
 Installation site filter (++)	Filtro de local de instalação (++)
 Integration profiles and status	Perfis e status de integração
+Interruption point {} is not vertical: its texts already run along the conductor	O ponto de interrupção {} não é vertical: os seus textos já seguem o condutor
 Interruption points refer to: all (default), star or pairs	Os pontos de interrupção referem-se a: all (padrão), star ou pairs
 Invalid answer of the plugin: {}	Resposta inválida do plug-in: {}
 Invalid segment name: {}	Nome de segmento inválido: {}
@@ -530,6 +532,7 @@ Name placed by hand: X offset from the insertion point in mm	Nome posicionado ma
 Name placed by hand: Y offset from the insertion point in mm	Nome posicionado manualmente: deslocamento Y do ponto de inserção em mm
 Name, e.g. the location +M1	Nome, por exemplo, a localização +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parâmetros, fórmulas e condições de página de um modelo de projeto
+Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
 New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
 New page name	Novo nome de página
@@ -1075,6 +1078,7 @@ X position in mm	Posição X em mm
 Y of the point in mm from the top of the enclosure	Y do ponto em mm a partir do topo do gabinete
 Y position in mm (downwards)	Posição Y em mm (para baixo)
 Z of the point in mm from the rear wall of the enclosure	Z do ponto em mm a partir da parede traseira do gabinete
+along needs the side auto	along exige o lado auto
 any, wires, cables or tubes	any, wires, cables ou tubes
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left ou right; descarta os textos posicionados manualmente
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip ou adhesive
@@ -1116,6 +1120,7 @@ text, multiline, integer, number, bool, choice, date or link (default text)	text
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt ou it
 too long	longo demais
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (padrão), ladder, trunking, conduit, drag_chain, buried ou free
+true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rodar ambos os textos ao longo do condutor de um ponto vertical (exige o lado auto, descarta os textos colocados à mão); false: novamente horizontais
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit ou other
 wired, problem or open	wired, problem ou open
 x of the foot of the rod in the floor plan of the building, mm	x do pé da haste na planta do edifício, mm

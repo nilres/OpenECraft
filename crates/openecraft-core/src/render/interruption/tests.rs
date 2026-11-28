@@ -233,3 +233,46 @@ fn hit_areas_of_turned_texts_stand_upright() {
     assert!((a.max.x - a.min.x - (b.max.y - b.min.y)).abs() < 0.01 && (a.max.y - a.min.y - (b.max.x - b.min.x)).abs() < 0.01);
     assert!(b.min.y < q.y && (b.max.y - q.y).abs() < 0.01, "reading upwards from the anchor");
 }
+
+#[test]
+fn turning_the_texts_has_one_rule_for_the_editor_and_the_command() {
+    let hand = TextPlace { offset: p(4.0, -6.0), anchor: Anchor::Center, angle: 0.0 };
+    // Turning puts the side on automatic and drops the texts placed by hand.
+    let mut s = SymbolInst { text_side: TextSide::Right, label_place: Some(hand), xref_place: Some(hand), ..point(0, false) };
+    s.set_text_along(true);
+    assert!(s.text_along && s.text_side.is_auto() && s.label_place.is_none() && s.xref_place.is_none());
+    // A side chosen afterwards takes the turn back: nothing is left set that turns nothing.
+    s.set_text_side(TextSide::Above);
+    assert!(!s.text_along);
+    // Choosing automatic again keeps the turn; turning back leaves the placement alone.
+    s.set_text_along(true);
+    s.set_text_side(TextSide::Auto);
+    assert!(s.text_along);
+    s.label_place = Some(hand);
+    s.set_text_along(false);
+    assert!(!s.text_along && s.label_place == Some(hand));
+}
+
+#[test]
+fn only_vertical_points_can_be_turned() {
+    let prj = Project::default();
+    let def = prj.symbol("intr").unwrap();
+    for rot in 0..4u8 {
+        assert_eq!(is_vertical_point(&def, &point(rot, false)), rot % 2 == 0, "rot {rot}");
+        assert_eq!(turned_places(&def, &point(rot, false), 90.0).is_some(), rot % 2 == 0, "rot {rot}");
+    }
+    let s = point(0, false);
+    assert!(turned_places(&def, &s, 45.0).is_none(), "only quarter turns are laid along the conductor");
+    // The same places as the automatic placement of turned texts.
+    let along = SymbolInst { text_along: true, ..s.clone() };
+    assert_eq!(turned_places(&def, &s, 90.0), Some(interruption_places(&def, &along)));
+    // Reading from top to bottom the texts end where they began, still on the conductor side.
+    let (up, down) = (turned_places(&def, &s, 90.0).unwrap(), turned_places(&def, &s, 270.0).unwrap());
+    assert_eq!((down.0.angle, down.1.angle), (270.0, 270.0));
+    assert!(up.0.anchor != down.0.anchor && up.0.offset == down.0.offset && up.1.offset == down.1.offset);
+    let areas = |t: (TextPlace, TextPlace)| (place_area(s.pos + t.0.offset, &s.label, label_size(&def), t.0), place_area(s.pos + t.1.offset, "/12.3 /14.1", SMALL_SIZE, t.1));
+    for t in [up, down] {
+        let (a, b) = areas(t);
+        assert!(!overlap(&a, &b), "the two texts are one line, not on each other");
+    }
+}

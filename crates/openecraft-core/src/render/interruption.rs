@@ -46,6 +46,43 @@ pub fn interruption_places(def: &SymbolDef, s: &SymbolInst) -> (TextPlace, TextP
     (s.label_place.unwrap_or(label), s.xref_place.unwrap_or(xref))
 }
 
+/// The connection point of an interruption point and the direction of its arrow from it.
+fn arrow(def: &SymbolDef, s: &SymbolInst) -> (P, P) {
+    let b = def.world_bounds(s.pos, s.rot, s.mirror);
+    let c = b.center();
+    let pin = def.pins.first().map(|pin| s.pos + pin.pos.transform(s.rot, s.mirror)).unwrap_or(p(c.x, b.min.y));
+    (pin, c - pin)
+}
+
+/// Does the arrow of the point run up or down, so that its conductor is vertical?
+pub fn is_vertical_point(def: &SymbolDef, s: &SymbolInst) -> bool {
+    let (_, dir) = arrow(def, s);
+    def.func == Func::Interruption && dir.x.abs() <= dir.y.abs()
+}
+
+/// Both texts of a vertical point turned along its conductor by `angle` (90: reading from
+/// bottom to top, 270: from top to bottom): one line left of the conductor, running back
+/// from the connection point with the name next to it and the cross reference after it.
+/// None for another angle or a horizontal point.
+pub fn turned_places(def: &SymbolDef, s: &SymbolInst, angle: f32) -> Option<(TextPlace, TextPlace)> {
+    if !is_vertical_point(def, s) || (angle != 90.0 && angle != 270.0) {
+        return None;
+    }
+    let (pin, dir) = arrow(def, s);
+    let size = label_size(def);
+    Some(turned_pair(s, pin, dir, size, name_width(&s.label, size), angle))
+}
+
+fn turned_pair(s: &SymbolInst, pin: P, dir: P, size: f32, w: f32, angle: f32) -> (TextPlace, TextPlace) {
+    let x = pin.x - GAP - size * 0.7;
+    let gap = if w > 0.0 { w + TEXT_GAP } else { 0.0 };
+    // The conductor lies above the point when the arrow runs down: the texts go up from it.
+    let up = dir.y > 0.0;
+    let anchor = if up == (angle == 90.0) { Anchor::Left } else { Anchor::Right };
+    let place = |y: f32| TextPlace { offset: p(x, y) - s.pos, anchor, angle };
+    (place(pin.y), place(if up { pin.y - gap } else { pin.y + gap }))
+}
+
 /// The places of both texts on a side, in one line: left and right of the symbol the name
 /// next to it and the cross reference after it (above the conductor when it runs on
 /// that side), above and below the name before and the cross reference after the
@@ -68,17 +105,7 @@ pub fn side_places(def: &SymbolDef, s: &SymbolInst, side: TextSide) -> (TextPlac
                 let (above, below) = (pin.y - GAP - size * 0.7, pin.y + GAP + SMALL_SIZE * 0.7);
                 return (place(p(pin.x, above), anchor), place(p(pin.x, below), anchor));
             } else if s.text_along {
-                // Vertical arrows with the texts turned along the conductor: one line left
-                // of it, reading from bottom to top, running back from the connection
-                // point with the name next to it and the cross reference after it.
-                let x = pin.x - GAP - size * 0.7;
-                let gap = if w > 0.0 { w + TEXT_GAP } else { 0.0 };
-                let turned = |q: P, anchor: Anchor| TextPlace { angle: 90.0, ..place(q, anchor) };
-                return if dir.y > 0.0 {
-                    (turned(p(x, pin.y), Anchor::Left), turned(p(x, pin.y - gap), Anchor::Left))
-                } else {
-                    (turned(p(x, pin.y), Anchor::Right), turned(p(x, pin.y + gap), Anchor::Right))
-                };
+                return turned_pair(s, pin, dir, size, w, 90.0);
             } else {
                 // Vertical arrows: the name beside the arrow, the cross reference below it.
                 let next = c.y + (size + SMALL_SIZE) * 0.7 + GAP;

@@ -302,9 +302,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("label_y", Kind::Num, tr_const!("Name placed by hand: Y offset from the insertion point in mm")),
             optional("xref_x", Kind::Num, tr_const!("Cross reference placed by hand: X offset from the insertion point in mm")),
             optional("xref_y", Kind::Num, tr_const!("Cross reference placed by hand: Y offset from the insertion point in mm")),
-            optional("label_angle", Kind::Num, tr_const!("Name: rotation in degrees counter-clockwise on the page (90 reads from bottom to top); places it by hand")),
-            optional("xref_angle", Kind::Num, tr_const!("Cross reference: rotation in degrees counter-clockwise on the page (90 reads from bottom to top); places it by hand")),
-            optional("along", Kind::Bool, tr_const!("Turn both texts along a vertical conductor in the automatic placement (true or false)")),
+            optional("label_angle", Kind::Num, tr_const!("Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor")),
+            optional("xref_angle", Kind::Num, tr_const!("Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor")),
+            optional("along", Kind::Bool, tr_const!("true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again")),
         ],
         run: place_interruption_texts,
     },
@@ -1210,8 +1210,22 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
     let sel = selection(&prj.pages[i], a)?;
     let (label_angle, xref_angle) = (num_in(a, "label_angle", -360.0, 360.0)?, num_in(a, "xref_angle", -360.0, 360.0)?);
     let along = a.value("along").and_then(Value::as_bool);
-    let by_hand = |name: &str, angle: Option<f32>, now: TextPlace| {
+    if along == Some(true) && side.is_some_and(|s| !s.is_auto()) {
+        return Err(tr("along needs the side auto").to_string());
+    }
+    if along == Some(true) {
+        for s in prj.pages[i].symbols.iter().filter(|s| sel.contains(&s.id)) {
+            if symbols.get(&s.sym).is_some_and(|d| d.func == Func::Interruption && !render::is_vertical_point(&d, s)) {
+                return Err(tr_fmt!("Interruption point {} is not vertical: its texts already run along the conductor", s.id));
+            }
+        }
+    }
+    // `turned`: the place along the conductor for an angle given without offsets.
+    let by_hand = |name: &str, angle: Option<f32>, now: TextPlace, turned: Option<TextPlace>| {
         let (x, y) = (a.num(&format!("{name}_x")), a.num(&format!("{name}_y")));
+        if x.is_none() && y.is_none() && turned.is_some() {
+            return turned;
+        }
         (x.is_some() || y.is_some() || angle.is_some()).then(|| TextPlace {
             offset: p(x.unwrap_or(now.offset.x), y.unwrap_or(now.offset.y)),
             angle: angle.map_or(now.angle, |v| v.rem_euclid(360.0)),
@@ -1226,13 +1240,15 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
             s.set_text_side(side);
         }
         if let Some(along) = along {
-            s.text_along = along;
+            s.set_text_along(along);
         }
         let (label, xref) = render::interruption_places(&def, s);
-        if let Some(t) = by_hand("label", label_angle, label) {
+        let turned = |angle: Option<f32>| angle.and_then(|v| render::turned_places(&def, s, v.rem_euclid(360.0)));
+        let (label_turned, xref_turned) = (turned(label_angle).map(|t| t.0), turned(xref_angle).map(|t| t.1));
+        if let Some(t) = by_hand("label", label_angle, label, label_turned) {
             s.label_place = Some(t);
         }
-        if let Some(t) = by_hand("xref", xref_angle, xref) {
+        if let Some(t) = by_hand("xref", xref_angle, xref, xref_turned) {
             s.xref_place = Some(t);
         }
         let (label, xref) = render::interruption_places(&def, s);

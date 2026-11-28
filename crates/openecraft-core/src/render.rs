@@ -108,7 +108,7 @@ pub mod jumps;
 mod pin_labels;
 mod report_graphics;
 
-pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, side_places, IntrText};
+pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, PinLabelPlace};
 
 pub const SYMBOL_W: f32 = 0.25;

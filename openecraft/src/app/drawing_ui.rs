@@ -776,6 +776,11 @@ impl App {
     /// Side of the name and cross reference of interruption points (`syms`: their
     /// indices on the page), and a reset of the texts placed by hand.
     pub(super) fn interruption_texts(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
+        // Only the texts of a vertical point can be turned along its conductor.
+        let vertical = syms.iter().all(|&i| {
+            let s = &self.session.prj.pages[pi].symbols[i];
+            self.session.prj.symbol(&s.sym).is_some_and(|d| render::is_vertical_point(&d, s))
+        });
         let page = &mut self.session.prj.pages[pi];
         let first = page.symbols[syms[0]].text_side;
         let same = syms.iter().all(|&i| page.symbols[i].text_side == first);
@@ -800,7 +805,8 @@ impl App {
                 reset = true;
             }
         });
-        if ui.checkbox(&mut turned, tr("Turn along a vertical conductor")).changed() {
+        let can_turn = vertical || turned;
+        if ui.add_enabled(can_turn, egui::Checkbox::new(&mut turned, tr("Turn along a vertical conductor"))).changed() {
             turn = true;
         }
         if by_hand {
@@ -818,10 +824,7 @@ impl App {
         }
         if turn {
             for &i in syms {
-                let s = &mut page.symbols[i];
-                s.text_along = turned;
-                s.label_place = None;
-                s.xref_place = None;
+                page.symbols[i].set_text_along(turned);
             }
         }
     }

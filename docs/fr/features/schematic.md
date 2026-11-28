@@ -114,6 +114,24 @@ positions sont enregistrées avec le projet et utilisées par les exports PDF, S
 le renvoi reste un lien vers sa page.
 Commande : `place_interruption_texts`.
 
+Les textes peuvent être debout, comme sur les schémas où les points aux extrémités des
+conducteurs verticaux sont libellés le long du conducteur. *Tourner le long d'un
+conducteur vertical* dans les propriétés le fait pour un point vertical (la case est
+désactivée pour les points horizontaux, dont les textes suivent déjà le conducteur) : le
+nom et le renvoi sur une ligne à gauche du conducteur, lus de bas en haut et partant du
+point de connexion. Tourner met le côté sur automatique et supprime les textes placés
+manuellement ; choisir ensuite un autre côté annule la rotation. Un texte placé
+manuellement a son propre angle en degrés, dans le sens anti-horaire sur la page (90 : de
+bas en haut), qui ne change pas quand le symbole est tourné ou symétrisé et que le
+déplacement conserve. La commande accepte `along` (true ou false ; il exige le côté
+`auto`, un autre côté donné avec lui est refusé, de même qu'un point horizontal) ainsi
+que `label_angle` et `xref_angle` : sans décalages, 90 ou 270 sur un point vertical place
+le texte le long du conducteur comme `along` (de bas en haut ou de haut en bas), tout
+autre angle tourne le texte autour de son ancre actuelle, il faut alors donner aussi les
+décalages (`label_x`, `label_y`, `xref_x`, `xref_y`). La réponse indique l'angle de chaque
+texte et si les points sont tournés. Les anciens projets se chargent sans changement : un
+texte sans angle est horizontal.
+
 Dans l'éditeur, Ctrl + clic suit un renvoi (la touche qui ouvre les liens,
 *Fichier › Paramètres › Touches et gestes*) : la page nommée s'ouvre et, pour un point
 d'interruption, son correspondant est sélectionné et centré. Tant que la touche est
