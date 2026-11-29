@@ -394,6 +394,16 @@ pub fn title_block(prj: &Project, page_i: usize) -> Cow<'_, Form> {
     find(prj, &title_block_name(prj, page_i))
 }
 
+/// How far down the elements of a form reach (mm at scale 1): the lowest point of its
+/// lines, rectangles, pictures and QR codes and the position of its texts.
+pub fn height(form: &Form) -> f32 {
+    form.items.iter().map(|it| match it {
+        FormItem::Line { a, b, .. } | FormItem::Rect { a, b, .. } | FormItem::Image { a, b, .. } => a.y.max(b.y),
+        FormItem::Text { pos, .. } => pos.y,
+        FormItem::Qr { a, size, .. } => a.y + size,
+    }).fold(0.0, f32::max)
+}
+
 fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
     prj.structures.entry(aspect, id).map(|e| e.description.clone()).unwrap_or_default()
 }

@@ -49,6 +49,26 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     assert!(hidden.line_positions.is_empty() && hidden.texts.is_empty());
 }
 
+/// The frame editor's preview draws the title block in the edited frame, also when the
+/// page uses another one.
+#[test]
+fn the_title_block_follows_the_frame_drawn() {
+    let project = Project::default();
+    let standard = crate::frame::PlotFrame::default();
+    let low = crate::frame::PlotFrame { name: "Low".into(), title_height: 16.0, ..Default::default() };
+    let (mut a, mut b) = (Rec::default(), Rec::default());
+    draw_plot_frame(&mut a, &project, 0, &standard);
+    draw_plot_frame(&mut b, &project, 0, &low);
+    let below = |r: &Rec, y: f32| r.texts.iter().filter(|t| t.0.y > y).map(|t| (t.0, t.1.clone())).collect::<Vec<_>>();
+    let (high, lower) = (below(&a, standard.area().max.y), below(&b, low.area().max.y));
+    assert!(!high.is_empty());
+    assert_eq!(high.len(), lower.len());
+    for ((q, text), (q2, text2)) in high.iter().zip(&lower) {
+        assert_eq!(text, text2);
+        assert!((q2.y - q.y - 16.0).abs() < 1e-3 && (q2.x - q.x).abs() < 1e-3);
+    }
+}
+
 /// A coloured logo in the artwork of a plot frame keeps its colours; what has none is
 /// drawn in the frame colour.
 #[test]

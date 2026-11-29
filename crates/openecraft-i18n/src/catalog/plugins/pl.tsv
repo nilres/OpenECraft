@@ -969,6 +969,8 @@ Time per tool change, s	Czas na wymianę narzędzia, s
 Title block (list_title_blocks); empty = the project default	Tabliczka rysunkowa (list_title_blocks); pusta = domyślna projektu
 Title block of the pages with this frame that do not choose one; empty: the project default	Tabliczka stron z tą ramką, które żadnej nie wybierają; pusta: domyślna projektu
 Title block to start from when it is new (default: Standard)	Tabliczka, od której zacząć, gdy jest nowa (domyślnie: Standard)
+Title block {} is {} mm high, its plot frame {} keeps {} mm	Tabliczka {} ma {} mm wysokości, jej ramka {} zostawia {} mm
+Title blocks and plot frames	Tabliczki i ramki
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Narzędzia, np. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Górna krawędź w mm
 Top edge on the face in mm	Górna krawędź na ścianie w mm

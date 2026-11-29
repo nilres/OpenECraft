@@ -1389,6 +1389,8 @@ Time per tool change, s	Zeit pro Werkzeugwechsel, s	Temps par changement d'outil
 Title block (list_title_blocks); empty = the project default	Schriftfeld (list_title_blocks); leer = der Projektstandard	Cartouche (list_title_blocks) ; vide = celui par défaut du projet	Cajetín (list_title_blocks); vacío = el predeterminado del proyecto
 Title block of the pages with this frame that do not choose one; empty: the project default	Schriftfeld der Seiten mit diesem Rahmen, die keines wählen; leer: der Projektstandard	Cartouche des pages avec ce cadre qui n'en choisissent pas ; vide : celui par défaut du projet	Cajetín de las páginas con este marco que no eligen ninguno; vacío: el predeterminado del proyecto
 Title block to start from when it is new (default: Standard)	Schriftfeld, von dem ein neues ausgeht (Standard: Standard)	Cartouche de départ s'il est nouveau (par défaut : Standard)	Cajetín del que partir si es nuevo (predeterminado: Standard)
+Title block {} is {} mm high, its plot frame {} keeps {} mm	Schriftfeld {} ist {} mm hoch, sein Plotrahmen {} hält {} mm frei	Le cartouche {} mesure {} mm de haut, son cadre {} réserve {} mm	El cajetín {} mide {} mm de alto, su marco {} reserva {} mm
+Title blocks and plot frames	Schriftfelder und Plotrahmen	Cartouches et cadres	Cajetines y marcos
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Werkzeuge, z. B. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Outils, p. ex. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Herramientas, p. ej. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Oberer Rand in mm	Bord supérieur en mm	Borde superior en mm
 Top edge on the face in mm	Obere Kante auf der Fläche in mm	Bord supérieur sur la face en mm	Borde superior en la cara en mm

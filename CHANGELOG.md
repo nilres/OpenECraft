@@ -8,7 +8,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Lower title blocks:** a plot frame sets the height it keeps for its title block
   (*Title block height* in the frame dialog, `set_frame --title_height`; 0 keeps the
   standard 32 mm). A one-row title block of 16 mm sits on the bottom border and the
-  drawing area reaches down to it, instead of floating 16 mm higher.
+  drawing area reaches down to it, instead of floating 16 mm higher. The check *Title
+  blocks and plot frames* warns when a title block is taller than its frame keeps, and
+  `list_title_blocks` gives the height of every title block and the height every frame
+  keeps.
 - **A dialog after every import of parts:** importing a parts file (CSV, JSON, BMEcat,
   EPLAN XML, EDZ, the ZIP package of an enclosure configurator) ends in a dialog
   instead of a box that disappears. It lists the parts and, for each of them, what it

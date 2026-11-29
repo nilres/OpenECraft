@@ -4,6 +4,30 @@ use openecraft_core::sample::demo_project;
 use serde_json::Map;
 
 #[test]
+fn a_title_block_taller_than_its_frame_keeps_is_reported_once() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let warned = |p: &Plugins, prj: &openecraft_core::model::Project| p.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.message().contains("keeps")).count();
+    assert_eq!(warned(&p, &prj), 0);
+    let run = |prj: &mut openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
+    run(&mut prj, "set_frame", serde_json::json!({ "name": "Low", "title_height": 16.0 })).unwrap();
+    run(&mut prj, "set_default_frame", serde_json::json!({ "name": "Low" })).unwrap();
+    prj.pages.push(openecraft_core::model::Page { id: 99, name: "2".into(), ..Default::default() });
+    // The standard title block is 32 mm high: one message for both pages.
+    let issues: Vec<String> = p.check(&prj, &Analysis::build(&prj)).into_iter().map(|i| i.message()).filter(|m| m.contains("keeps")).collect();
+    assert_eq!(issues.len(), 1, "{issues:?}");
+    assert!(issues[0].contains("32 mm") && issues[0].contains("16 mm"));
+    let list = run(&mut prj, "list_title_blocks", serde_json::json!({})).unwrap();
+    assert_eq!(list["frame_title_heights"]["Low"].as_f64(), Some(16.0));
+    assert_eq!(list["title_blocks"].as_array().unwrap().iter().find(|t| t["name"] == "Standard").unwrap()["height"].as_f64(), Some(32.0));
+    // A one-row title block that fits the 16 mm is not reported.
+    let row = serde_json::json!({ "items": [{ "type": "Line", "a": { "x": 0.0, "y": 16.0 }, "b": { "x": 400.0, "y": 16.0 }, "width": 0.35 }] });
+    run(&mut prj, "set_title_block", serde_json::json!({ "name": "One row", "items": row })).unwrap();
+    run(&mut prj, "set_frame", serde_json::json!({ "name": "Low", "title_block": "One row" })).unwrap();
+    assert_eq!(warned(&p, &prj), 0);
+}
+
+#[test]
 fn title_blocks_are_listed_created_chosen_and_deleted() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
