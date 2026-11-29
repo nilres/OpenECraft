@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- The session of the assistant in the video "ai-symbol" as a picture of 1920 x 1080:
+     first slides on what the video shows, what an MCP server is and how to connect one,
+     then what the user asked, what the assistant read and the tool calls of
+     session/transcript.json with their answers. video-ai-symbol.mjs puts it over the editor and plays its steps
+     (replay.load, replay.run); opened by itself it plays them with ?demo. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assistant session</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #15171c; overflow: hidden; }
+    body { font: 27px/1.4 "Segoe UI", system-ui, sans-serif; color: #e8e9ec; }
+    #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; display: flex; flex-direction: column; }
+    header { height: 84px; flex: none; display: flex; align-items: center; gap: 28px; padding: 0 44px; background: #1c1f26; border-bottom: 2px solid #2b2f39; }
+    header .who { font-weight: 600; font-size: 31px; }
+    header .who small { font-weight: 400; color: #9aa0ad; font-size: 24px; margin-left: 10px; }
+    header .server { color: #c9ccd4; font-size: 24px; padding: 6px 18px; border: 2px solid #2f6f5e; border-radius: 22px; }
+    header .server i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #45c49a; margin-right: 10px; }
+    header .note { margin-left: auto; color: #9aa0ad; font-size: 23px; }
+    header .late { opacity: 0; transition: opacity .8s; }
+    header.live .late { opacity: 1; }
+    main { flex: 1; display: flex; min-height: 0; }
+    /* The slides before the session: what the video shows, what MCP is, how to connect. */
+    #slide { position: absolute; left: 0; right: 0; top: 86px; bottom: 0; background: #15171c; opacity: 0; transition: opacity .7s; pointer-events: none; z-index: 5; }
+    #slide.on { opacity: 1; }
+    .page { position: absolute; inset: 0; padding: 64px 96px 0; opacity: 0; transition: opacity .6s; }
+    .page.on { opacity: 1; }
+    .page h1 { margin: 0; font-size: 62px; font-weight: 600; letter-spacing: -.01em; }
+    .page .lead { margin: 10px 0 0; font-size: 33px; color: #9aa0ad; }
+    .rise { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+    .rise.on { opacity: 1; transform: none; }
+    .steps { margin-top: 84px; display: flex; flex-direction: column; gap: 30px; }
+    .steps .card { display: flex; align-items: center; gap: 34px; font-size: 42px; }
+    .steps .card b { flex: none; width: 92px; height: 92px; border-radius: 50%; background: #23324a; color: #8fb8ff; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 600; }
+    .flow { margin-top: 80px; display: flex; align-items: stretch; }
+    .flow .box { flex: 1; background: #1c1f26; border: 2px solid #2b2f39; border-radius: 18px; padding: 30px 32px; }
+    .flow .box.mid { border-color: #2f6f5e; background: #1a2422; }
+    .flow .box h3 { margin: 0 0 14px; font-size: 37px; font-weight: 600; }
+    .flow .box p { margin: 0 0 12px; font-size: 28px; }
+    .flow .box p.dim { color: #9aa0ad; font-size: 26px; }
+    .flow .link { flex: none; width: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #9aa0ad; font-size: 24px; text-align: center; }
+    .flow .link i { font-style: normal; font-size: 58px; line-height: 1; color: #6fd3b3; }
+    .mono, .page code { font-family: "Cascadia Mono", Consolas, monospace; font-style: normal; }
+    .page code { background: #232733; border-radius: 7px; padding: 2px 10px; color: #e2c08d; white-space: nowrap; }
+    .toolrow { margin-top: 56px; font-size: 28px; color: #9aa0ad; line-height: 2; }
+    .toolrow code { margin-right: 8px; color: #6fd3b3; font-size: 26px; }
+    .ways { margin-top: 52px; display: grid; grid-template-columns: 1.05fr 1.38fr 0.87fr; gap: 30px; align-items: stretch; }
+    .way { min-width: 0; background: #1c1f26; border: 2px solid #2b2f39; border-radius: 18px; padding: 28px 30px 20px; }
+    .way.first { border-color: #2f6f5e; }
+    header .early { font-weight: 600; font-size: 31px; }
+    header .early small { font-weight: 400; color: #9aa0ad; font-size: 24px; margin-left: 10px; }
+    header.live .early, header:not(.live) .who { display: none; }
+    .way h3 { margin: 0; font-size: 37px; font-weight: 600; }
+    .way .tag { color: #6fd3b3; font-size: 24px; margin: 4px 0 18px; }
+    .way ol { margin: 0; padding-left: 34px; font-size: 26px; line-height: 1.42; }
+    .way li { margin-bottom: 18px; padding-left: 6px; }
+    .way li::marker { color: #8fb8ff; font-weight: 600; }
+    .way code { font-size: 20px; padding: 2px 8px; }
+    .way em { font-style: normal; color: #fff; font-weight: 600; }
+    .foot { position: absolute; left: 96px; bottom: 44px; margin: 0; font-size: 27px; color: #9aa0ad; }
+    .foot b { color: #e8e9ec; font-weight: 400; }
+    #log { width: 1140px; flex: none; padding: 0 30px 34px 44px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    #side { flex: 1; margin: 34px 44px 34px 0; background: #1c1f26; border: 2px solid #2b2f39; border-radius: 16px; padding: 26px 30px; overflow: hidden; position: relative; }
+    .item { margin-top: 20px; opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .35s; flex: none; }
+    .item.on { opacity: 1; transform: none; }
+    .label { font-size: 21px; letter-spacing: .06em; text-transform: uppercase; color: #9aa0ad; margin-bottom: 4px; }
+    .user .bubble { background: #2a3142; border-radius: 16px; padding: 16px 22px; display: inline-block; max-width: 1040px; overflow-wrap: anywhere; }
+    .user .bubble b { color: #8fb8ff; font-weight: 400; }
+    .caret::after { content: ""; display: inline-block; width: 3px; height: 1.05em; background: #e8e9ec; vertical-align: -0.18em; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .say .label { color: #e2a45c; }
+    .say p { margin: 0; max-width: 1040px; }
+    .act, .tool { font-family: "Cascadia Mono", Consolas, monospace; font-size: 22px; line-height: 1.38; background: #1c1f26; border: 2px solid #2b2f39; border-radius: 12px; padding: 11px 18px; }
+    .item.small { margin-top: 9px; }
+    .act .verb, .tool .name { color: #6fd3b3; font-weight: 600; }
+    .act .verb { color: #8fb8ff; }
+    .tool .args, .act .what { color: #d5d8df; overflow-wrap: anywhere; }
+    .tool .answer, .act .answer { color: #9aa0ad; overflow-wrap: anywhere; }
+    .answer::before { content: "\2192\00a0"; color: #6b7280; }
+    .answer.good { color: #8fd694; }
+    .panel { position: absolute; inset: 26px 30px; opacity: 0; transition: opacity .5s; }
+    .panel.on { opacity: 1; }
+    .panel h2 { margin: 0 0 4px; font-size: 29px; font-weight: 600; }
+    .panel .sub { color: #9aa0ad; font-size: 22px; margin-bottom: 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: 25px; }
+    td { padding: 7px 0; border-bottom: 1px solid #2b2f39; vertical-align: middle; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; width: 76px; padding-right: 16px; color: #fff; }
+    td.bar { width: 210px; }
+    td.bar i { display: block; height: 15px; border-radius: 4px; background: #4c8dd9; }
+    tr.sum td { border-bottom: 0; border-top: 2px solid #586074; font-weight: 600; padding-top: 11px; }
+    tr.dim td { color: #9aa0ad; }
+    tr.dim td.bar i { background: #586074; }
+    td.key { color: #9aa0ad; width: 250px; }
+    table.facts td { padding: 13px 0; font-size: 27px; }
+    tr { opacity: 0; transition: opacity .4s; }
+    tr.on { opacity: 1; }
+    pre { margin: 0; font: 20.5px/1.42 "Cascadia Mono", Consolas, monospace; color: #c9ccd4; white-space: pre; }
+    pre .k { color: #8fb8ff; } pre .s { color: #e2c08d; } pre .m { background: #2f4a3e; color: #fff; border-radius: 4px; }
+    .code { position: absolute; inset: 84px 0 0 0; overflow: hidden; }
+    .code pre { transition: transform linear; }
+    .sheet { position: absolute; left: 0; right: 0; top: 78px; aspect-ratio: 420 / 297; background: #fff; border-radius: 8px; overflow: hidden; }
+    .sheet img { position: absolute; left: 0; top: 0; width: 100%; }
+    /* The upper left of the page three and a half times as large: the first block. */
+    .sheet.near { top: 566px; bottom: 0; aspect-ratio: auto; }
+    .sheet.near img { width: 350%; left: -12%; top: -30%; }
+</style>
+</head>
+<body>
+<div id="stage">
+    <header>
+        <div class="early">OpenECraft<small>AI assistants and MCP</small></div>
+        <div class="who">Claude<small>AI assistant</small></div>
+        <div class="server late"><i></i>OpenECraft MCP server<span id="tools"></span></div>
+        <div class="note late">The calls of the real session, replayed and shortened</div>
+    </header>
+    <main>
+        <section id="log"></section>
+        <aside id="side"></aside>
+    </main>
+    <div id="slide"></div>
+</div>
+<script>
+"use strict";
+const PROMPT = "Create a symbol for this part: https://www.boschrexroth.com/de/de/p/r917a13301/";
+// What the data sheet says of the 154 pins, as the agent counted them.
+const PINS = [
+    ["Supply: terminals 30, 31 and 15", 11], ["Inhibit inputs", 2], ["Sensor supplies 5 V and 10 V", 6], ["Signal ground", 6],
+    ["Inputs: voltage, current, resistance, frequency", 59], ["Power outputs, high side", 21], ["Power outputs, low side", 24],
+    ["Low-power outputs", 10], ["CAN bus and LIN", 9], ["Not used at this type", 6],
+];
+// What the link leads to: the heading of the product page, and what the video is about.
+const PART = [["Manufacturer", "Bosch Rexroth"], ["Part", "BODAS controller RC27-18/40"], ["Material number", "R917013301"], ["What it is", "A controller for mobile machines"], ["Symbol in OpenECraft", "None yet"]];
+const sleep = ms => new Promise(done => setTimeout(done, ms));
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = text => String(text).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const log = document.getElementById("log"), side = document.getElementById("side");
+let data = { calls: [] }, sheet = "";
+
+function add(cls, html) {
+    const item = el("div", "item " + cls, html);
+    log.append(item);
+    // Laid out before it is shown, so that the others move up first.
+    item.getBoundingClientRect();
+    item.classList.add("on");
+    return item;
+}
+function panel(title, sub, body) {
+    for (const old of side.querySelectorAll(".panel")) { old.classList.remove("on"); setTimeout(() => old.remove(), 600); }
+    const p = el("div", "panel", `<h2>${title}</h2><div class="sub">${sub}</div>`);
+    p.append(body);
+    side.append(p);
+    p.getBoundingClientRect();
+    p.classList.add("on");
+    return p;
+}
+async function rowsIn(table, each) {
+    for (const row of table.rows) { row.classList.add("on"); await sleep(each); }
+}
+function bars(rows, total, sumText) {
+    const most = Math.max(...rows.map(r => r[1]));
+    const table = el("table");
+    for (const [name, n, dim] of rows) table.append(el("tr", dim ? "dim" : "", `<td>${esc(name)}</td><td class="n">${n}</td><td class="bar"><i style="width:${Math.max(3, n / most * 100)}%"></i></td>`));
+    table.append(el("tr", "sum", `<td>${esc(sumText)}</td><td class="n">${total}</td><td></td>`));
+    return table;
+}
+const act = (verb, what, answer) => add("act small", `<span class="verb">${verb}</span> <span class="what">${esc(what)}</span><div class="answer">${esc(answer)}</div>`);
+const say = text => add("say", `<div class="label">Claude</div><p>${text}</p>`);
+const short = (text, n) => text.length > n ? text.slice(0, n - 1) + "…" : text;
+const json = value => JSON.stringify(value).replace(/"([a-z_]+)":/g, "$1: ").replace(/,/g, ", ");
+
+// A tool call as the log shows it: its arguments and the part of the answer that matters.
+function brief(call) {
+    const a = call.arguments, r = call.result;
+    switch (call.tool) {
+        case "new_project": return [json(a), `project "${r.name ?? a.name}", ${r.pages ?? 1} page`];
+        case "list_symbols": return [json(a), Array.isArray(r) && r.length ? r.length + " symbols: " + short(r.map(s => s.key.replace("user:rc27_18_40_", "") + " (" + s.pins.length + ")").join(", "), 150) : "no symbol"];
+        case "find_tools": return [json(a), short((r.tools ?? r).map(t => t.name ?? t).join(", "), 120)];
+        case "describe_tool": return [json(a), short(r.description ?? "", 110)];
+        case "call_tool": return [`${a.name} { definitions: { items: [ ${a.arguments.definitions.items.length} symbols, ${a.arguments.definitions.items.reduce((n, s) => n + s.pins.length, 0)} connection points ] } }`, `added: ${r.added}`];
+        case "set_page": return [json(a), "page 1"];
+        case "place_symbol": return [`${a.symbol.replace("user:", "")}  x: ${a.x}, y: ${a.y}, tag: "${a.tag}"`, `${r.tag}, ${r.pins.length} connection points`];
+        case "check": {
+            const open = r.issues.filter(i => i.severity === "warning" && i.key.startsWith("Open connection point")).length;
+            return ["", `errors: ${r.errors}, warnings: ${r.warnings}` + (open && open === r.warnings ? " (open connection points: nothing is wired yet)" : "")];
+        }
+        case "list_devices": return ["", r.map(d => `${d.tag}: main function ${d.main.join(" ")}, ${d.auxiliary.length} auxiliary functions`).join("; ")];
+        case "export": return [json(a), short(String(r.path ?? r.file ?? "page.svg").split(/[\\/]/).pop(), 80)];
+        case "save_project": return ["", short(String(r.path ?? r.file ?? "saved").split(/[\\/]/).pop(), 80)];
+    }
+    return [json(a), short(json(r), 120)];
+}
+function tool(call, small = true) {
+    const [args, answer] = brief(call);
+    const good = call.tool === "check" && call.result.errors === 0;
+    return add("tool" + (small ? " small" : ""), `<span class="name">${call.tool}</span> <span class="args">${esc(args)}</span><div class="answer${good ? " good" : ""}">${esc(answer)}</div>`);
+}
+const calls = step => data.calls.filter(c => c.step === step);
+
+// The definition of a symbol as text, with its connection points marked.
+function code(definition) {
+    const lines = ["{", `  "key": "${definition.key}",`, `  "name": "${definition.name}",`, `  "library": "${definition.library}", "letter": "${definition.letter}",`, `  "func": ${JSON.stringify(definition.func)},`, `  "pins": [`];
+    for (const pin of definition.pins) lines.push(`    { "pos": { "x": ${pin.pos.x}, "y": ${pin.pos.y} }, "label": "${pin.label}" },`);
+    lines.push("  ],", `  "prims": [`);
+    for (const prim of definition.prims) lines.push("    " + JSON.stringify(prim).replace(/,"/g, ', "').replace(/":/g, '": ') + ",");
+    lines.push("  ]", "}");
+    return lines.map(line => esc(line).replace(/"(label)": ("[^"]*")/, '"$1": <span class="m">$2</span>').replace(/"([a-z_A-Z]+)":/g, '<span class="k">"$1"</span>:').replace(/: ("[^"]*")/g, ': <span class="s">$1</span>')).join("\n");
+}
+
+// A slide of the introduction: its parts of the class "rise" come one after the other,
+// each at its share of the time of the step (when the text speaks of it).
+const slide = document.getElementById("slide");
+async function show(html, ms, times) {
+    for (const old of slide.querySelectorAll(".page")) { old.classList.remove("on"); setTimeout(() => old.remove(), 700); }
+    const page = el("div", "page", html);
+    slide.append(page);
+    slide.classList.add("on");
+    page.getBoundingClientRect();
+    page.classList.add("on");
+    const parts = [...page.querySelectorAll(".rise")];
+    const start = performance.now();
+    for (const [i, part] of parts.entries()) {
+        await sleep(Math.max(0, ms * times[i] - (performance.now() - start)));
+        part.classList.add("on");
+    }
+    await sleep(Math.max(0, ms - (performance.now() - start)));
+}
+
+const STEPS = {
+    // What the video shows.
+    async intro(ms) {
+        await show(`<h1>An AI assistant draws a symbol for you</h1>
+            <p class="lead">OpenECraft and an AI assistant, connected through MCP</p>
+            <div class="steps">
+                <div class="card rise"><b>1</b><span>Connect the assistant to OpenECraft</span></div>
+                <div class="card rise"><b>2</b><span>Ask it for the symbol of a real part</span></div>
+                <div class="card rise"><b>3</b><span>Open the result in the editor</span></div>
+            </div>
+            <p class="foot rise">Shown with Claude. It works with every assistant that can use MCP servers.</p>`, ms, [0.5, 0.61, 0.72, 0.84]);
+    },
+    // What an MCP server is.
+    async mcp(ms) {
+        await show(`<h1>How the two talk to each other</h1>
+            <p class="lead">MCP, the Model Context Protocol: an assistant uses the tools of a program</p>
+            <div class="flow">
+                <div class="box rise"><h3>AI assistant</h3><p>Claude, Cursor, VS Code Copilot and others</p><p class="dim">Reads what you ask for and decides which tools to call</p></div>
+                <div class="link rise"><span>tool calls</span><i>\u2192</i><i>\u2190</i><span>answers</span></div>
+                <div class="box mid rise"><h3>OpenECraft MCP server</h3><p class="mono">openecraft-cli mcp</p><p class="dim">A small program on your computer. It needs no account and no network.</p></div>
+                <div class="link rise"><span>reads and writes</span><i>\u2192</i></div>
+                <div class="box rise"><h3>Your project</h3><p class="mono">machine.oec</p><p class="dim">The same file the editor opens</p></div>
+            </div>
+            <div class="toolrow rise">Some of its tools (about 50 for schematics, more than 400 in all):<br><code>new_project</code><code>list_symbols</code><code>place_symbol</code><code>connect</code><code>check</code><code>export</code><code>save_project</code></div>`, ms, [0.14, 0.26, 0.38, 0.54, 0.6, 0.8]);
+    },
+    // How to connect an assistant (docs/launch/ai/README.md).
+    async connect(ms) {
+        await show(`<h1>Connect the assistant</h1>
+            <p class="lead">Once, and it takes about a minute. Pick the assistant you use.</p>
+            <div class="ways">
+                <div class="way first rise"><h3>Claude Desktop</h3><div class="tag">No terminal needed</div><ol>
+                    <li>Download the <em>MCP bundle</em> from the release page of OpenECraft:<br><code>OpenECraft-MCP-\u2026-windows-x86_64.mcpb</code><br>(also for macOS and Linux)</li>
+                    <li><em>Double-click</em> it: Claude Desktop installs it</li>
+                    <li>Choose the <em>folder</em> for your projects</li></ol></div>
+                <div class="way rise"><h3>Claude Code</h3><div class="tag">In a terminal</div><ol>
+                    <li>Install OpenECraft with <em>Command line and MCP server</em> and <em>Add to the PATH</em></li>
+                    <li>In your project folder:<br><code>claude mcp add openecraft -- openecraft-cli mcp</code></li>
+                    <li><code>claude mcp list</code> shows whether it connected</li></ol></div>
+                <div class="way rise"><h3>Other assistants</h3><div class="tag">Cursor, VS Code and more</div><ol>
+                    <li>Install OpenECraft as for Claude Code</li>
+                    <li>In their MCP settings, add a server with the command <code>openecraft-cli</code> and the argument <code>mcp</code></li></ol></div>
+            </div>
+            <p class="foot rise">Every step for each assistant: <b>github.com/nilres/OpenECraft</b>, docs/launch/ai</p>`, ms, [0.17, 0.57, 0.71, 0.9]);
+    },
+    async prompt(ms) {
+        // The session starts: the slides go, and the header says what is connected.
+        slide.classList.remove("on");
+        document.querySelector("header").classList.add("live");
+        const facts = el("table", "facts");
+        for (const [name, value] of PART) facts.append(el("tr", "", `<td class="key">${esc(name)}</td><td>${esc(value)}</td>`));
+        panel("The part", "What the link of the prompt leads to", facts);
+        await sleep(ms * 0.06);
+        await rowsIn(facts, ms * 0.3 / PART.length);
+        const item = add("user", `<div class="label">Prompt</div><div class="bubble caret"></div>`);
+        const bubble = item.querySelector(".bubble");
+        await sleep(ms * 0.14);
+        const at = PROMPT.indexOf("https");
+        const each = ms * 0.32 / PROMPT.length;
+        for (let i = 1; i <= PROMPT.length; i++) {
+            bubble.innerHTML = esc(PROMPT.slice(0, Math.min(i, at))) + (i > at ? "<b>" + esc(PROMPT.slice(at, i)) + "</b>" : "");
+            await sleep(each);
+        }
+        await sleep(ms * 0.1);
+        bubble.classList.remove("caret");
+    },
+    async datasheet(ms) {
+        const each = ms / 9;
+        act("open", "www.boschrexroth.com/de/de/p/r917a13301/", "STEUERGERAET RC27-18/40, material number R917013301");
+        await sleep(each * 1.5);
+        act("open", "the documents of the product", "data sheet RE 95208: BODAS controller RC18-12, RC27-18 series 40 (PDF, 32 pages)");
+        await sleep(each * 1.5);
+        act("read", "RE 95208, pages 13 and 14: connection diagram", "two connectors, pins A01 to A60 and K01 to K94");
+        await sleep(each);
+        act("read", "RE 95208, pages 15 to 23: overview of functions", "the function of every pin");
+        const table = bars(PINS.map((r, i) => [...r, i === PINS.length - 1]), PINS.reduce((n, r) => n + r[1], 0), "Pins of the two connectors");
+        panel("What the data sheet says", "RE 95208, counted by the assistant", table);
+        await sleep(each * 0.6);
+        await rowsIn(table, each * 3.2 / (PINS.length + 1));
+    },
+    async plan(ms) {
+        say("154 pins are too many for one symbol. I will draw the controller as <b>seven function blocks of one device</b>, each a box with its pins on the sides and their functions beside them.");
+        await sleep(ms * 0.25);
+        const blocks = (calls("define").find(c => c.tool === "call_tool")?.arguments.arguments.definitions.items ?? []).map(s => [s.name.replace("RC27-18/40 ", ""), s.pins.length]);
+        const total = blocks.reduce((n, b) => n + b[1], 0);
+        const table = bars(blocks, total, "Connection points; 6 pins are not used");
+        panel("The plan", "One device, seven symbols", table);
+        await sleep(300);
+        await rowsIn(table, ms * 0.5 / (blocks.length + 1));
+    },
+    async define(ms) {
+        const list = [...calls("project"), ...calls("define")];
+        const merge = list.find(c => c.tool === "call_tool");
+        const each = ms * 0.5 / list.length;
+        let shown = false;
+        for (const call of list) {
+            tool(call);
+            if (call === merge || (!shown && call.tool === "describe_tool")) {
+                shown = true;
+                const first = merge.arguments.arguments.definitions.items[0];
+                const pre = el("pre", "", code(first));
+                const box = el("div", "code");
+                box.append(pre);
+                panel("A symbol definition", "The first of seven, as the assistant sent it", box);
+                // The text moves up while the step lasts, as far as its connection points go.
+                const way = Math.min(pre.scrollHeight - box.clientHeight, 29 * (first.pins.length + 4));
+                const time = ms - (performance.now() - began);
+                pre.style.transitionDuration = Math.max(1, time - 1200) + "ms";
+                requestAnimationFrame(() => requestAnimationFrame(() => pre.style.transform = `translateY(${-Math.max(0, way)}px)`));
+            }
+            await sleep(each);
+        }
+    },
+    async place(ms) {
+        const list = [...calls("place"), ...calls("check"), ...calls("save")];
+        const each = ms * 0.62 / list.length;
+        for (const call of list) {
+            tool(call);
+            if (call.tool === "export" && sheet) {
+                const boxes = el("div");
+                for (const cls of ["sheet", "sheet near"]) {
+                    const box = el("div", cls);
+                    box.append(Object.assign(el("img"), { src: "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(sheet))) }));
+                    boxes.append(box);
+                }
+                panel("The page", "page.svg, exported by the assistant", boxes);
+            }
+            await sleep(each);
+        }
+    },
+};
+
+let began = 0;
+window.replay = {
+    load(transcript, svg) {
+        data = transcript;
+        sheet = svg || "";
+        document.getElementById("tools").textContent = transcript.tools ? ` · ${transcript.tools} tools` : "";
+    },
+    // Plays a step in about `seconds`.
+    async run(step, seconds) {
+        began = performance.now();
+        await STEPS[step](seconds * 1000);
+    },
+    steps: Object.keys(STEPS),
+};
+// The picture fits the window, whatever its size; opened by itself with ?demo the page
+// plays the steps with session/transcript.json (from a web server, not as a file).
+const fit = () => document.getElementById("stage").style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`;
+addEventListener("resize", fit);
+fit();
+if (location.search.includes("demo")) (async () => {
+    const [transcript, svg] = await Promise.all([fetch("session/transcript.json").then(r => r.json()), fetch("session/page.svg").then(r => r.text())]);
+    replay.load(transcript, svg);
+    const only = new URLSearchParams(location.search).get("demo");
+    for (const [step, seconds] of [["intro", 6], ["mcp", 8], ["connect", 10], ["prompt", 6], ["datasheet", 8], ["plan", 8], ["define", 10], ["place", 8]]) await replay.run(step, only && only !== "1" ? 0.4 : seconds);
+})();
+</script>
+</body>
+</html>

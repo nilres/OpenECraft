@@ -64,6 +64,10 @@ account. It comes with every package of the
 Check the installation with `openecraft-cli --version`. On macOS, the first start of an
 unsigned build needs *System Settings › Privacy & Security › Open Anyway*.
 
+For Claude Desktop you do not have to install anything: the release also has the server
+as an [MCP bundle](#with-the-mcp-bundle), a single file that Claude Desktop installs
+with a double click.
+
 ### Where the agent may read and write files
 
 The server confines every file a tool reads or writes to one folder. That folder is
@@ -111,8 +115,60 @@ To share the server with your team, put it in `.mcp.json` in the repository:
 
 ## Claude Desktop
 
-Open *Settings › Developer › Edit Config* and add the server to
-`claude_desktop_config.json`. The file is in one of these places:
+There are two ways: the MCP bundle, without a terminal and without a file to edit, or
+the configuration file with an installed `openecraft-cli`.
+
+### With the MCP bundle
+
+An MCP bundle (`.mcpb`) is one file with all a client needs to run an MCP server: here
+the program `openecraft-cli`, a manifest that tells the client how to start it and what
+to ask you, and the licenses. OpenECraft does not have to be installed for it. The
+editor is not in the bundle: to look at what the assistant made, use the installed
+editor or the [web editor](https://editor.openecraft.org) ([See the result](#see-the-result)).
+
+1. Download the bundle of your system from the
+   [latest release](https://github.com/nilres/OpenECraft/releases/latest), under
+   *Assets*:
+
+   | System | File |
+   | --- | --- |
+   | Windows | `OpenECraft-MCP-<version>-windows-x86_64.mcpb` |
+   | macOS (Apple silicon and Intel) | `OpenECraft-MCP-<version>-macos-universal.mcpb` |
+   | Linux | `OpenECraft-MCP-<version>-linux-x86_64.mcpb` |
+
+2. Double-click the file. Claude Desktop opens and shows the extension *OpenECraft*:
+   choose *Install*. If the double click opens another program, open *Settings ›
+   Extensions* in Claude Desktop and drag the file into the window.
+3. Claude Desktop asks for two settings:
+   - **Project folder** (required): the folder with your projects, for example
+     `Documents\OpenECraft`; create it first. The server reads and writes files only
+     in this folder ([Where the agent may read and write files](#where-the-agent-may-read-and-write-files)),
+     and a file name in your prompts, such as `pump.oec`, is a file in it.
+   - **Tools** (optional): leave it at `core`, the tools for schematics, with the
+     others in reach through `find_tools`
+     ([Which tools the agent sees](#which-tools-the-agent-sees)).
+4. Start a new chat. *OpenECraft* is in the tools menu of the chat box. To try it, ask:
+   "Which OpenECraft tools do you have?" or use one of the
+   [example prompts](#example-prompts).
+
+Good to know:
+
+- **A newer version** is installed the same way, with the bundle of the newer release;
+  the settings can be changed in *Settings › Extensions*, where the extension is also
+  removed.
+- **macOS:** if the system stops the program at its first start, allow it in *System
+  Settings › Privacy & Security › Open Anyway* and start Claude Desktop again.
+- **Other clients** that know the MCPB format install the same file. The bundles are
+  also what the official MCP Registry lists for OpenECraft, as
+  `io.github.nilres/openecraft`.
+- The bundle runs the same program as `openecraft-cli mcp` of the installer, so
+  everything else on this page holds for it too.
+
+### With the configuration file
+
+For an installed `openecraft-cli` ([Install the MCP server](#install-the-mcp-server)),
+or to set more than the bundle asks for: open *Settings › Developer › Edit Config* and
+add the server to `claude_desktop_config.json`. The file is in one of these places:
 
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`

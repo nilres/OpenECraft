@@ -10,3 +10,6 @@ audio/
 audio-*/
 edge-profile*/
 venv/
+__pycache__/
+# The project, its page and the transcript of ai-symbol/session.py.
+ai-symbol/session/

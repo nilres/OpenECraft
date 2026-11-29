@@ -10,8 +10,9 @@ with the narration as the sound track. Needs Edge, Node and Python; no ffmpeg.
 | File | What it is |
 | --- | --- |
 | `record.mjs` | Recorder of a tutorial (16:9): browser, mouse and keys, the narration, the encoding |
-| `video-<name>.mjs` | A tutorial: its steps (`play`), each said with one text. `first-circuit` draws the first example project, `self-holding-relay` the second |
-| `narration.json`, `self-holding-relay.json` | The texts of the tutorials, one per step (`narration.json`: "first circuit") |
+| `video-<name>.mjs` | A tutorial: its steps (`play`), each said with one text, and what it sets up before the camera starts (`prepare`). `first-circuit` draws the first example project, `self-holding-relay` the second; `ai-symbol` shows an AI agent making the symbol of a part |
+| `narration.json`, `self-holding-relay.json`, `ai-symbol.json` | The texts of the tutorials, one per step (`narration.json`: "first circuit") |
+| `ai-symbol/` | The session of the agent of `ai-symbol`: `symbols.py` (the symbol definitions, from the data sheet of the part), `session.py` (sends the tool calls to `openecraft-cli mcp` and writes the project, its page and `transcript.json` into `session/`), `replay.html` (shows the transcript in the video) |
 | `make_short.py` | Writes `short.mjs`: the head of `record.mjs` with the engine of the Shorts |
 | `short.mjs` | Recorder of a Short (1080 × 1920); generated, do not edit |
 | `scene-<name>.mjs` | A Short: what happens before the camera starts (`prepare`), its steps (`play`), the views of the window (`views`), what is cut out and where it goes (`PARTS`), captions (`CAPTIONS`), a marked row (`MARKS`) |
@@ -45,6 +46,27 @@ again by the steps below. All commands are run in `website/video/`.
    wrong although the script ran through. `node frames.mjs <video> <folder> <seconds> …`
    writes them; the seconds of the steps are in `cues.json` and in the log.
 7. Upload in YouTube Studio (channel OpenECraft, not the personal one of the account).
+
+## A video that shows more than the editor
+
+`ai-symbol` is made for people new to AI assistants: it starts with three slides (what
+the video shows, what an MCP server is, how an assistant is connected to the one of
+OpenECraft, after `docs/launch/ai/README.md`: change them with it), then shows the
+session of an AI agent and opens its result in the editor. All of it is one take of the
+recorder:
+
+- `prepare` of the video puts `ai-symbol/replay.html` over the editor as a frame, with
+  the transcript of the session; the steps of the replay (`replay.run`) last as long as
+  their texts. A video gets the page (`js`) and the protocol of the browser (`call`)
+  from the recorder for this.
+- The session is real: Claude made these calls over the MCP server when the video was
+  made, and `python ai-symbol/session.py` sends them to the server once more, so the
+  transcript and the project are those of the current version (needs
+  `cargo build -p openecraft-cli`). The page says that it is a replay.
+- *File › Open* of the web editor asks the browser for a file: the recorder answers for
+  it (`Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles` on `#rfd-input`).
+- What the agent read (the product page and the data sheet of the manufacturer) is not
+  in the repository and not shown: the replay names the documents and the pages.
 
 ## What the steps are written in
 

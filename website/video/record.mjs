@@ -195,6 +195,13 @@ await click(1032, 648, 200);
 await move(640, 420, 200);
 await sleep(600);
 
+// The steps of the video, and what it sets up before the camera starts (`prepare`).
+const video = await import(pathToFileURL(join(here, "video-" + NAME + ".mjs")).href);
+// For a video that shows more than the editor: scripts in its page (`js`) and the
+// protocol of the browser (`call`), e.g. to give a file to the dialog of File > Open.
+const browser = { js: page.js, call: page.call, here };
+if (video.prepare) await video.prepare({ ...browser, move, click, drag, key, type, zoomAt, sleep, shot, mode });
+
 // ---- the recording --------------------------------------------------------------------------
 const frames = [];
 listeners.push(message => {
@@ -230,12 +237,10 @@ async function say(name, actions = async () => {}) {
     if (left > 0) await sleep(left * 1000);
 }
 
-// The steps of the video.
-const video = await import(pathToFileURL(join(here, "video-" + NAME + ".mjs")).href);
 // The last frame the browser sent: what the recording shows at this moment.
 const frame = name => writeFileSync(join(outDir, name + ".jpg"), frames.at(-1).data);
 await sleep(700);
-await video.play({ say, move, click, drag, key, type, zoomAt, sleep, shot, frame, mode });
+await video.play({ ...browser, say, move, click, drag, key, type, zoomAt, sleep, shot, frame, mode, lengths });
 await sleep(800);
 await page.call("Page.stopScreencast");
 if (mode === "check") await shot("check-end");
@@ -287,9 +292,14 @@ await coder.js("tour.start()");
 log("audio", await coder.js("tour.state()"));
 const started = Date.now();
 // The cues and the frames count from the start of the recording.
-for (const frame of frames) {
+for (const [i, frame] of frames.entries()) {
     const due = frame.wall * 1000 - (Date.now() - started);
     if (due > 0) await sleep(due);
+    // A frame that is late is left out when a newer one is due too: the picture never
+    // falls behind the sound (a page that moves all the time sends more frames than
+    // the encoder draws).
+    const next = frames[i + 1];
+    if (due < -60 && next && next.wall * 1000 <= Date.now() - started) continue;
     await coder.js(`tour.draw(${JSON.stringify(frame.data.toString("base64"))})`);
 }
 const end = cues.at(-1).at + sounds[cues.at(-1).name].seconds + 1;
