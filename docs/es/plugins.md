@@ -729,6 +729,9 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
 - `forms.page_type_title_blocks` asigna tipos de página a nombres de cajetín y
   `forms.frames[].title_block` nombra el cajetín de un marco. Una página usa su propio
   cajetín; si no, el de su tipo, el de su marco, el predeterminado del proyecto, Standard.
+  `forms.frames[].title_height` es la altura que el marco reserva para su cajetín, en mm
+  para un marco de 400 mm de ancho (ausente o 0: 32 mm), p. ej. 16 para un cajetín de
+  una sola fila.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   es un texto dibujado sobre cada página según el estado del flujo de revisión; los
   marcadores de posición `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` y
@@ -738,7 +741,7 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`); `set_title_block` admite los nuevos campos de elemento. La biblioteca de
+(`title_block`, `title_height`); `set_title_block` admite los nuevos campos de elemento. La biblioteca de
 formularios (el archivo y la biblioteca `forms` del servidor de artículos, `GET` /
 `PUT /api/v1/libraries/forms`) lleva también `frames`; la línea de comandos la carga y la
 publica con `parts_company_forms` (con `publish`).

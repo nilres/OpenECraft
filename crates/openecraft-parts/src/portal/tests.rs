@@ -127,6 +127,40 @@ fn update_check_finds_newer_and_discontinued_parts() {
 }
 
 #[test]
+fn an_update_without_a_rating_keeps_the_rating_entered_locally() {
+    // A portal without technical data (the EPLAN Data Portal) publishes a new revision
+    // without voltage and current: the rating typed into the parts table stays.
+    let mut local = vec![Part { revision: 1, voltage: "400 V AC".into(), current: "16 A".into(), ..part("EPL.Q1", "Siemens", "", "") }];
+    let mut remote = vec![Part { revision: 2, description: "new".into(), ..part("EPL.Q1", "Siemens", "", "") }];
+    let updates = check_updates(&local, &remote);
+    assert_eq!(apply_updates(&mut local, &remote, &updates), 1);
+    assert_eq!((local[0].description.as_str(), local[0].voltage.as_str(), local[0].current.as_str()), ("new", "400 V AC", "16 A"));
+    // A rating the server does publish wins.
+    remote[0].revision = 3;
+    remote[0].current = "20 A".into();
+    let updates = check_updates(&local, &remote);
+    assert_eq!(apply_updates(&mut local, &remote, &updates), 1);
+    assert_eq!(local[0].current, "20 A");
+}
+
+#[test]
+fn a_part_with_a_rating_entered_locally_is_not_newer_when_only_the_rating_differs() {
+    // An EPLAN part without an update date has revision 0 on both sides: once the rating
+    // typed into the parts table is the only difference, the update check stays silent.
+    let local = vec![Part { voltage: "400 V AC".into(), current: "16 A".into(), ..part("EPL.Q1", "Siemens", "", "") }];
+    let mut remote = vec![part("EPL.Q1", "Siemens", "", "")];
+    assert!(check_updates(&local, &remote).is_empty());
+    // Another difference still reports it, and applying it keeps the rating.
+    remote[0].description = "new".into();
+    let mut local = local;
+    let updates = check_updates(&local, &remote);
+    assert_eq!(updates.len(), 1);
+    assert_eq!(apply_updates(&mut local, &remote, &updates), 1);
+    assert_eq!((local[0].description.as_str(), local[0].current.as_str()), ("new", "16 A"));
+    assert!(check_updates(&local, &remote).is_empty());
+}
+
+#[test]
 fn manufacturers_edit_their_own_parts_only() {
     let user = |role, m: &str| User { name: "u".into(), role, manufacturer: m.into(), ..Default::default() };
     assert!(user(Role::Manufacturer, "ABB").may_edit("abb "));

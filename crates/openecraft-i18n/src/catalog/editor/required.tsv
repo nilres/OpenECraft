@@ -1131,6 +1131,7 @@ Height of the rod above the covering	Höhe der Stange über der Dacheindeckung	H
 Height of the sill (bottom edge) above the floor	Höhe der Brüstung (Unterkante) über dem Boden	Hauteur de l'allège (bord inférieur) au-dessus du sol	Altura del alféizar (borde inferior) sobre el suelo
 Height of the test joints above the ground	Höhe der Trennstellen über dem Gelände	Hauteur des bornes de contrôle au-dessus du sol	Altura de los puntos de seccionamiento sobre el terreno
 Height of the underside of the roof over the walls above the ground level of the building; below the ceiling of a level it slopes the ceilings of the rooms there	Höhe der Dachunterseite über den Wänden über dem Bodenniveau des Gebäudes; unterhalb der Decke einer Ebene macht es die Decken der Räume dort schräg	Hauteur de la sous-face du toit au droit des murs au-dessus du niveau du sol du bâtiment ; sous le plafond d'un niveau, il rend rampants les plafonds des salles de ce niveau	Altura de la cara inferior de la cubierta sobre los muros por encima del nivel del suelo del edificio; por debajo del techo de un nivel inclina los techos de las salas de ese nivel
+Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm	Für das Schriftfeld reservierte Höhe bei einem 400 mm breiten Rahmen; 0: die Standardhöhe von 32 mm	Hauteur réservée au cartouche pour un cadre de 400 mm de large ; 0 : la hauteur standard de 32 mm	Altura reservada para el cajetín en un marco de 400 mm de ancho; 0: la altura estándar de 32 mm
 Heights above floor (IEC 60204-1)	Höhen über Boden (IEC 60204-1)	Hauteurs au-dessus du sol (CEI 60204-1)	Alturas sobre el suelo (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Beim Klicken, Verschieben oder Scrollen gedrückt gehalten. Strg ist Cmd unter macOS.	Maintenue en cliquant, déplaçant ou faisant défiler. Ctrl est Cmd sous macOS.	Se mantiene pulsada al hacer clic, mover o desplazar. Ctrl es Cmd en macOS.
 Help	Hilfe	Aide	Ayuda
@@ -2723,6 +2724,7 @@ Tilt	Neigung	Inclinaison	Inclinación
 Title	Titel	Titre	Título
 Title bar	Titelleiste	Barre de titre	Barra de título
 Title block by page type	Schriftfeld nach Seitentyp	Cartouche par type de page	Cajetín por tipo de página
+Title block height (mm)	Höhe des Schriftfelds (mm)	Hauteur du cartouche (mm)	Altura del cajetín (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Schriftfeld der Seiten mit diesem Rahmen, die keines wählen, z. B. ein schmaleres für A4 hoch	Cartouche des pages avec ce cadre qui n'en choisissent pas, p. ex. un plus étroit pour A4 portrait	Cajetín de las páginas con este marco que no eligen ninguno, p. ej. uno más estrecho para A4 vertical
 Title blocks	Schriftfelder	Cartouches	Cajetines
 Title blocks, plot frames and page templates	Schriftfelder, Plotrahmen und Seitenvorlagen	Cartouches, cadres et modèles de page	Cajetines, marcos y plantillas de página

@@ -1,5 +1,7 @@
 //! Command line arguments: `openecraft-cli [options] <command> [--<parameter> <value>]…`.
-//! The options may stand anywhere; everything else is a parameter of the command.
+//! The options may stand anywhere; everything else is a parameter of the command. After
+//! the command, a parameter of the command wins over an option of the same name
+//! (`parts_connect --token`, `vault_download --version`), see [`parse_for`].
 
 use openecraft_core::params::{cli_words, CliWord};
 use openecraft_i18n::tr_fmt;
@@ -32,8 +34,40 @@ pub struct Invocation {
 }
 
 pub fn parse(argv: &[String]) -> Result<Invocation, String> {
+    parse_for(argv, &[])
+}
+
+/// The options a command may have a parameter of the same name for: `parts_connect
+/// --token`, `vault_download --version`. No other option gives way to a command, so a
+/// plugin command cannot take `--project` or `--lang` away from the command line.
+const SHARED_NAMES: [&str; 2] = ["token", "version"];
+
+/// Like [`parse`], for a command whose parameters are `command_params`: after the
+/// command word, `--token` and `--version` are parameters of the command when it has
+/// one of that name (`parts_connect --token <t>` connects with `t`; before the command,
+/// `--token <t>` stays the token of the parts server). The flag `--version` takes the
+/// next word as its value there (`--version <id>`), unless that word is an option
+/// itself (`--version -h` asks for help).
+pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation, String> {
     let mut inv = Invocation::default();
-    for word in cli_words(argv, &["help", "version"], &["p"]) {
+    let mut words = cli_words(argv, &["help", "version"], &["p"]).into_iter().peekable();
+    while let Some(word) = words.next() {
+        if inv.command.is_some() {
+            if let CliWord::Pair(name, value) = &word {
+                let param = name.replace('-', "_");
+                if SHARED_NAMES.contains(&param.as_str()) && command_params.contains(&param.as_str()) {
+                    let value = match value {
+                        None if matches!(words.peek(), Some(CliWord::Plain(next)) if !next.starts_with('-')) => match words.next() {
+                            Some(CliWord::Plain(next)) => Some(next),
+                            _ => None,
+                        },
+                        v => v.clone(),
+                    };
+                    inv.params.push((param, value));
+                    continue;
+                }
+            }
+        }
         let (name, value) = match word {
             CliWord::Plain(arg) if arg == "-h" => ("help".to_string(), None),
             CliWord::Plain(arg) if arg == "-V" => ("version".to_string(), None),

@@ -533,8 +533,9 @@ pub(super) const ROWS: &[Row] = &[
     r("part.price_unit", tr_const!("Price unit"), Part, Commercial, Integer, "").ro(),
     r("part.pack_quantity", tr_const!("Packaging quantity"), Part, Commercial, Integer, "").ro(),
     r("part.quantity_unit", tr_const!("Quantity unit"), Part, Commercial, Text, "").ro(),
-    r("part.voltage", tr_const!("Voltage"), Part, Electrical, Text, "").ro(),
-    r("part.current", tr_const!("Current"), Part, Electrical, Text, "").ro(),
+    // Editable: a part from a portal without technical data gets its rating here.
+    r("part.voltage", tr_const!("Voltage"), Part, Electrical, Text, ""),
+    r("part.current", tr_const!("Current"), Part, Electrical, Text, ""),
     r("part.power", tr_const!("Power"), Part, Electrical, Text, "").ro(),
     r("part.tech_data", tr_const!("Technical data"), Part, Electrical, MultiLine, "").ro(),
     r("part.width", tr_const!("Width"), Part, Mechanical, Real, "mm").ro(),

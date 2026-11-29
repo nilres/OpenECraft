@@ -7,6 +7,7 @@ use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::forms::{self, Form};
 use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
+use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::Project;
 use openecraft_core::page_templates;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -20,8 +21,31 @@ impl Plugin for Sheets {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.check("title_blocks", tr_const!("Title blocks and plot frames"), |prj, _| Ok(title_block_issues(prj)));
         add_commands(reg, COMMANDS)
     }
+}
+
+/// Title blocks taller than the height their plot frame keeps for them: their lower
+/// part is drawn below the border. One message per title block and frame.
+pub fn title_block_issues(prj: &Project) -> Vec<Issue> {
+    let mut seen = std::collections::BTreeSet::new();
+    let mut v = Vec::new();
+    for pi in 0..prj.pages.len() {
+        let f = frame::of_page(prj, pi);
+        if !f.visible || !f.artwork.is_empty() {
+            continue;
+        }
+        let name = forms::title_block_name(prj, pi);
+        if !seen.insert((name.clone(), f.name.clone())) {
+            continue;
+        }
+        let height = forms::height(&forms::find(prj, &name));
+        if height > f.title_height() + 0.5 {
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Title block {} is {} mm high, its plot frame {} keeps {} mm", name, format!("{height:.0}"), f.name, format!("{:.0}", f.title_height())));
+        }
+    }
+    v
 }
 
 pub static COMMANDS: &[Spec] = &[
@@ -49,6 +73,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("strips", Kind::Bool, tr_const!("Column and row strips")),
             optional("artwork", Kind::Object, tr_const!("Frame drawing primitives in paper millimetres in an items array")),
             optional("title_block", Kind::Str, tr_const!("Title block of the pages with this frame that do not choose one; empty: the project default")),
+            optional("title_height", Kind::Num, tr_const!("Height of the title block in mm on a 400 mm wide border; 0: the standard 32 mm")),
         ],
         run: set_frame,
     },
@@ -158,6 +183,7 @@ fn frame_json(f: &PlotFrame) -> Value {
         "strips": f.strips,
         "artwork": f.artwork,
         "title_block": f.title_block,
+        "title_height": f.title_height(),
     })
 }
 
@@ -224,6 +250,9 @@ fn set_frame(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         f.title_block = t.into();
     }
+    if let Some(h) = num_in(a, "title_height", 0.0, 100.0)? {
+        f.title_height = h;
+    }
     if let Some(artwork) = a.value("artwork") {
         f.artwork = serde_json::from_value(artwork.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid frame artwork: {}", e))?;
     }
@@ -259,6 +288,7 @@ fn title_block_json(prj: &Project, f: &Form) -> Value {
         "name": f.name,
         "builtin": !prj.forms.title_blocks.iter().any(|x| x.name == f.name),
         "pages": used,
+        "height": forms::height(f),
         "items": f.items,
     })
 }
@@ -268,7 +298,9 @@ fn list_title_blocks(prj: &mut Project, _: &Args) -> Result<Value, String> {
     let default = if prj.forms.default_title_block.is_empty() { forms::STANDARD } else { prj.forms.default_title_block.as_str() };
     let placeholders: Vec<Value> = forms::PLACEHOLDERS.iter().map(|(ph, meaning)| json!({ "placeholder": ph, "meaning": tr(meaning) })).collect();
     let page_types = &prj.forms.page_type_title_blocks;
-    Ok(json!({ "default": default, "page_types": page_types, "area": [forms::AREA_W, forms::AREA_H], "title_blocks": blocks, "placeholders": placeholders }))
+    // The height the frames keep for their title block (the standard one: `area`).
+    let frame_heights: serde_json::Map<String, Value> = frame::names(prj).iter().map(|n| (n.clone(), json!(frame::find(prj, n).title_height()))).collect();
+    Ok(json!({ "default": default, "page_types": page_types, "area": [forms::AREA_W, forms::AREA_H], "frame_title_heights": frame_heights, "title_blocks": blocks, "placeholders": placeholders }))
 }
 
 fn set_title_block(prj: &mut Project, a: &Args) -> Result<Value, String> {

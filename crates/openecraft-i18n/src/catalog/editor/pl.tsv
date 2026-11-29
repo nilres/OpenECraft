@@ -928,6 +928,7 @@ Height of the lower edge of the modules above the ground	Wysokość dolnej kraw�
 Height of the plinth, 0 without plinth	Wysokość cokołu, 0 bez cokołu
 Height of the rod above the covering	Wysokość iglicy nad pokryciem
 Height of the test joints above the ground	Wysokość złączy kontrolnych nad terenem
+Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm	Wysokość zarezerwowana na tabliczkę przy ramce szerokiej na 400 mm; 0: standardowe 32 mm
 Heights above floor (IEC 60204-1)	Wysokości nad podłogą (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Przytrzymywany podczas klikania, przesuwania lub przewijania. Ctrl to Cmd w macOS.
 Help	Pomoc
@@ -2323,6 +2324,7 @@ Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciow
 Tilt	Nachylenie
 Title	Tytuł
 Title block by page type	Tabliczka według typu strony
+Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo
 Title blocks	Tabliczki rysunkowe
 Title blocks, plot frames and page templates	Tabliczki rysunkowe, ramki rysunku i szablony stron

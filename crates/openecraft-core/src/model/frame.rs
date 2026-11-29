@@ -30,6 +30,10 @@ pub struct PlotFrame {
     /// narrower one for A4 portrait); empty: the project default.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub title_block: String,
+    /// Height of the title block in mm on a 400 mm wide border (it shrinks with the
+    /// forms on narrower frames); 0: the standard height (`frame::TITLE_H`).
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub title_height: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

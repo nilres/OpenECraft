@@ -29,6 +29,22 @@ fn version_and_help_of_the_session_words() {
 }
 
 #[test]
+fn version_after_a_command_with_a_version_parameter_reaches_the_command() {
+    let v = format!("openecraft-cli {}\n", env!("CARGO_PKG_VERSION"));
+    // vault_download has a parameter `version`: the command runs (and fails, without a
+    // vault) instead of the command line answering with its own version
+    let out = cli(&["vault_download", "--version", "7", "--path", "out.oec"]);
+    assert_ne!(out.as_deref(), Ok(v.as_str()));
+    assert!(out.is_err());
+    assert_ne!(cli(&["vault_open", "--version", "7"]).as_deref(), Ok(v.as_str()));
+    // `--version -h` asks for the help of the command, not for -h as the version id
+    assert!(cli(&["vault_download", "--version", "-h"]).unwrap().contains("vault_download"));
+    // before the command, and after a command without such a parameter, it is the option
+    assert_eq!(cli(&["--version", "vault_download"]).unwrap(), v);
+    assert_eq!(cli(&["list_exports", "--version"]).unwrap(), v);
+}
+
+#[test]
 fn help_lists_the_commands_in_one_column() {
     let help = cli(&["help"]).unwrap();
     let starts: std::collections::BTreeSet<usize> = help

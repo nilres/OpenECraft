@@ -81,13 +81,15 @@ const PLC: [Column; 9] = [
     col(tr_const!("Symbolic address"), true),
 ];
 const PAGES: [Column; 4] = [col(tr_const!("Page"), true), col(tr_const!("Description"), true), col(tr_const!("Page type"), false), col(tr_const!("Released"), false)];
-const PARTS: [Column; 7] = [
+const PARTS: [Column; 9] = [
     col(tr_const!("Part number"), false),
     col(tr_const!("Description"), true),
     col(tr_const!("Manufacturer"), true),
     col(tr_const!("Supplier"), true),
     col(tr_const!("Order number"), true),
     col(tr_const!("Price"), true),
+    col(tr_const!("Voltage"), true),
+    col(tr_const!("Current"), true),
     col(tr_const!("Devices"), false),
 ];
 /// The editable columns are the fields of the results (`inspection::Field` by title).
@@ -366,6 +368,8 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         part.supplier.clone(),
                         part.order_number.clone(),
                         if part.price > 0.0 { format!("{}", part.price) } else { String::new() },
+                        part.voltage.clone(),
+                        part.current.clone(),
                         used.to_string(),
                     ],
                     target: None,
@@ -627,12 +631,22 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 2 => set_text(&mut part.manufacturer, value),
                 3 => set_text(&mut part.supplier, value),
                 4 => set_text(&mut part.order_number, value),
-                _ => {
+                5 => {
                     let v = number(value)?;
                     let changed = (part.price - v).abs() > f32::EPSILON;
                     part.price = v;
                     changed
                 }
+                // Rated voltage and current as the sizing reads them ("400 V AC", "16 A").
+                6 => {
+                    crate::sizing::check_rating("part.voltage", value)?;
+                    set_text(&mut part.voltage, value.trim())
+                }
+                7 => {
+                    crate::sizing::check_rating("part.current", value)?;
+                    set_text(&mut part.current, value.trim())
+                }
+                _ => return Err(tr_fmt!("Unknown column: {}", column)),
             });
         }
         TableKind::Inspection => {

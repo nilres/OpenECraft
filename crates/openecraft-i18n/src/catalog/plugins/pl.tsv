@@ -335,6 +335,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Wysokość w mm be
 Height in mm; the logo keeps its aspect ratio inside	Wysokość w mm; logo zachowuje w niej swoje proporcje
 Height of the rod above the covering, mm (default 1500)	Wysokość iglicy nad pokryciem, mm (domyślnie 1500)
 Height of the test joints above the ground, mm (default 1000)	Wysokość złączy kontrolnych nad terenem, mm (domyślnie 1000)
+Height of the title block in mm on a 400 mm wide border; 0: the standard 32 mm	Wysokość tabliczki w mm przy ramce szerokiej na 400 mm; 0: standardowe 32 mm
 Higher-level product aspect (-) of the page; the devices on the page move along	Aspekt produktu nadrzędnego (-) strony; urządzenia na stronie są przenoszone razem z nią
 Highest actuator on the door above the floor (0: not checked)	Najwyższy element sterowniczy na drzwiach nad podłogą (0: nie sprawdzane)
 Highest air temperature at devices without data (0: not checked)	Najwyższa temperatura powietrza przy urządzeniach bez danych (0: nie sprawdzane)
@@ -973,6 +974,8 @@ Time per tool change, s	Czas na wymianę narzędzia, s
 Title block (list_title_blocks); empty = the project default	Tabliczka rysunkowa (list_title_blocks); pusta = domyślna projektu
 Title block of the pages with this frame that do not choose one; empty: the project default	Tabliczka stron z tą ramką, które żadnej nie wybierają; pusta: domyślna projektu
 Title block to start from when it is new (default: Standard)	Tabliczka, od której zacząć, gdy jest nowa (domyślnie: Standard)
+Title block {} is {} mm high, its plot frame {} keeps {} mm	Tabliczka {} ma {} mm wysokości, jej ramka {} zostawia {} mm
+Title blocks and plot frames	Tabliczki i ramki
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Narzędzia, np. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Górna krawędź w mm
 Top edge on the face in mm	Górna krawędź na ścianie w mm

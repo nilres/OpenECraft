@@ -641,6 +641,9 @@ pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<()
     if d.read_only {
         return Err(tr_fmt!("{} cannot be changed", d.title()));
     }
+    if d.class == ObjectClass::Part {
+        return set_part(prj, obj, &d, value);
+    }
     let v = d.check(value)?;
     if let Object::Function(id)=obj {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {
@@ -663,6 +666,22 @@ pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<()
             prj.devices.remove(tag);
         }
     }
+    Ok(())
+}
+
+/// Sets a property of a part in the project's parts list: the rated voltage and current,
+/// which a part from a portal without technical data lacks (the parts table sets them
+/// too). The other part properties come from the catalog and stay read only.
+fn set_part(prj: &mut Project, obj: &Object, d: &PropDef, value: &str) -> Result<(), String> {
+    let Object::Part(number) = obj else { return Err(tr_fmt!("{} cannot be changed", d.title())) };
+    crate::sizing::check_rating(&d.key, value)?;
+    let part = prj.parts.iter_mut().find(|p| p.number == *number).ok_or_else(|| tr_fmt!("No part {}", number))?;
+    let field = match d.key.as_str() {
+        "part.voltage" => &mut part.voltage,
+        "part.current" => &mut part.current,
+        _ => return Err(tr_fmt!("{} cannot be changed", d.title())),
+    };
+    *field = value.trim().to_string();
     Ok(())
 }
 

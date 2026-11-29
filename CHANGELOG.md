@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - 2026-11-29
 
+- **Lower title blocks:** a plot frame sets the height it keeps for its title block
+  (*Title block height* in the frame dialog, `set_frame --title_height`; 0 keeps the
+  standard 32 mm). A one-row title block of 16 mm sits on the bottom border and the
+  drawing area reaches down to it, instead of floating 16 mm higher. The check *Title
+  blocks and plot frames* warns when a title block is taller than its frame keeps, and
+  `list_title_blocks` gives the height of every title block and the height every frame
+  keeps.
 - **Installation plan pages of existing buildings from the page view:** *Start › New
   page › New installation plan page* lists the levels of the buildings that have rooms
   and adds the page of one of them, or with *All levels of …* a page for every level
@@ -92,6 +99,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   schools with questions, answers and solutions. Every symbol of the library can be
   downloaded for KiCad, the whole library as one KiCad symbol library, and releases
   pack it for KiCad's Plugin and Content Manager ([releasing](docs/releasing.md#kicad-packages)).
+- **Parts without function templates protect:** a part from the EPLAN Data Portal
+  comes without function templates, so a circuit breaker or motor protection switch with
+  such a part had no rated current for the sizing of its wires, the protection and the
+  check. When no part of a device has a protective template, its main part (the first
+  that is no accessory) now takes the protective function of the symbol the device is
+  drawn with, if it has no function templates at all; accessories and a part whose
+  templates name other functions do not protect, and a fuse base without templates is
+  left to its links.
+- **Rated voltage and current in the parts table:** the parts table of a project has
+  the columns *Voltage* and *Current*, editable there, with `table_import` and as the
+  properties *Voltage* and *Current* of the part. A part from a portal without technical
+  data, such as the EPLAN Data Portal, gets the rating the sizing of wires and the
+  protection read from it (`16 A`, `400 V AC`); a value they cannot read (`16`) is
+  refused (`400/690 V` is read), and applying a portal update keeps a rating the new
+  revision does not carry.
 - **PLC overview:** every input and output has a row of its own again (the rows of
   several points ended up side by side in one row), an address used more than once is
   shown in red with the cause, and a new start byte or slot of a card readdresses it at
@@ -423,6 +445,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Checksums as `SHA256SUMS.txt`:** a release carries the checksums of its files as
   `SHA256SUMS.txt` too, the name launchers of other projects ask for; `SHA256SUMS`
   stays ([releasing](docs/releasing.md)).
+- **Command parameters named like an option:** on the command line, a parameter of the
+  command after its name is no longer taken as the option of the same name:
+  `parts_connect --kind Eplan --token <token>` connects with that token instead of
+  answering "access denied", and `vault_download --version <id>` passes the version
+  instead of showing the program's version. Before the command, `--token` and
+  `--version` stay the options they were.
 
 ## [0.1.3] - 2026-11-23
 

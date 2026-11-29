@@ -307,3 +307,16 @@ fn objects_are_parsed_and_copied() {
     prj.devices.get_mut("-M2").unwrap().values.insert("gone.key".into(), "1".into());
     assert_eq!(undefined_values(&prj, &Object::Device("-M2".into())), vec![("gone.key".to_string(), "1".to_string())]);
 }
+
+#[test]
+fn the_rating_of_a_part_is_a_property_that_can_be_set() {
+    let mut prj = project();
+    let part = Object::Part("GEN.MOTOR".into());
+    set(&mut prj, &part, "part.current", "16 A").unwrap();
+    set(&mut prj, &part, "part.voltage", "400 V AC").unwrap();
+    assert_eq!((get(&prj, &part, "part.current"), get(&prj, &part, "part.voltage")), ("16 A".to_string(), "400 V AC".to_string()));
+    assert!(set(&mut prj, &part, "part.current", "16").is_err(), "a value the sizing cannot read");
+    assert!(set(&mut prj, &part, "part.weight", "3").is_err(), "the catalog data stays read only");
+    set(&mut prj, &part, "part.current", "").unwrap();
+    assert_eq!(get(&prj, &part, "part.current"), "");
+}

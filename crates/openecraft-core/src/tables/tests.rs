@@ -235,3 +235,52 @@ fn inspection_data_is_entered_in_the_table() {
     assert_eq!(apply_csv(&mut prj, &nl, &open, TableKind::InspectionData, &csv).unwrap(), (1, vec![]));
     assert_eq!(prj.inspection.header.client, "ACME Ltd");
 }
+
+#[test]
+fn the_rating_of_a_part_is_changed_in_the_table() {
+    // A part from a portal without technical data (the EPLAN Data Portal) gets its rated
+    // voltage and current here, as the sizing reads them.
+    let mut prj = demo_project();
+    prj.parts.push(crate::parts::Part { number: "PORTAL.MCB".into(), ..Default::default() });
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 6, "400 V AC").unwrap());
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "16 A").unwrap());
+    assert!(!set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "16 A").unwrap(), "unchanged");
+    let part = prj.parts.iter().find(|p| p.number == "PORTAL.MCB").unwrap();
+    assert_eq!((part.voltage.as_str(), part.current.as_str()), ("400 V AC", "16 A"));
+    let row = table(&prj, TableKind::Parts).into_iter().find(|r| r.key == "PORTAL.MCB").unwrap();
+    assert_eq!((row.cells[6].as_str(), row.cells[7].as_str()), ("400 V AC", "16 A"));
+    assert!(!TableKind::Parts.columns()[8].editable, "the device count is read only");
+}
+
+#[test]
+fn a_rating_the_sizing_cannot_read_is_refused() {
+    let mut prj = demo_project();
+    prj.parts.push(crate::parts::Part { number: "PORTAL.MCB".into(), ..Default::default() });
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "16").is_err(), "no unit");
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "16 amps").is_err());
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 6, "400").is_err());
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "2.5 - 4 A").unwrap());
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "").unwrap(), "empty removes it");
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 5, "12.5").unwrap(), "price");
+    assert_eq!(prj.parts.iter().find(|p| p.number == "PORTAL.MCB").unwrap().price, 12.5);
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 9, "1").is_err(), "no such column");
+}
+
+#[test]
+fn the_rating_of_a_part_is_imported_from_a_csv() {
+    // table_get / table_import find the columns by name, not by index
+    let mut prj = demo_project();
+    prj.parts.push(crate::parts::Part { number: "PORTAL.MCB".into(), voltage: "415 V AC".into(), current: "17 A".into(), ..Default::default() });
+    let csv = to_csv(TableKind::Parts, &table(&prj, TableKind::Parts));
+    let changed = csv.replace("415 V AC", "230 V AC").replace("17 A", "13 A");
+    let (nl, open) = nets(&prj);
+    assert_eq!(apply_csv(&mut prj, &nl, &open, TableKind::Parts, &changed).unwrap(), (2, vec![]));
+    let part = prj.parts.iter().find(|p| p.number == "PORTAL.MCB").unwrap();
+    assert_eq!((part.voltage.as_str(), part.current.as_str()), ("230 V AC", "13 A"));
+    let bad = to_csv(TableKind::Parts, &table(&prj, TableKind::Parts)).replace("13 A", "13");
+    let (changed, problems) = apply_csv(&mut prj, &nl, &open, TableKind::Parts, &bad).unwrap();
+    assert_eq!(changed, 0);
+    assert!(problems.len() == 1 && problems[0].starts_with("PORTAL.MCB: "), "{problems:?}");
+}

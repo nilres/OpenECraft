@@ -11,16 +11,18 @@ const SESSION_ONLY: [&str; 2] = ["undo", "redo"];
 
 /// Runs the command line `argv` (without the program name); returns what it prints.
 pub fn run(argv: &[String]) -> Result<String, String> {
-    let inv = args::parse(argv)?;
-    let lang = inv.options.lang.as_deref();
+    let mut inv = args::parse(argv)?;
+    let lang = inv.options.lang.clone();
+    let lang = lang.as_deref();
     if let Some(code) = lang {
         let lang = Lang::from_code(code).ok_or_else(|| tr_fmt!("Unknown language: {}", code))?;
         openecraft_i18n::set_lang(lang);
     }
-    if inv.options.version {
+    if inv.options.version && inv.command.is_none() {
         return Ok(version());
     }
-    let command = inv.command.as_deref().unwrap_or("help");
+    let command = inv.command.clone().unwrap_or_else(|| "help".to_string());
+    let command = command.as_str();
     if lang.is_none() && command != "mcp" {
         openecraft_i18n::init(None);
     }
@@ -33,6 +35,22 @@ pub fn run(argv: &[String]) -> Result<String, String> {
     }
     for e in &session.plugins.errors {
         eprintln!("{e}");
+    }
+    // Read the words again knowing the command's parameters: `--token` or `--version`
+    // after the name of a command that has a parameter of that name belongs to the
+    // command (`parts_connect --token`, `vault_download --version 7`), so this comes
+    // before `--version` is answered.
+    let tool = match command {
+        "help" | "mcp" | "version" => None,
+        name => tools::lookup(&session, name),
+    };
+    if let Some(tool) = &tool {
+        let names: Vec<String> = tool.params().iter().map(|p| p.name.to_string()).collect();
+        inv = args::parse_for(argv, &names.iter().map(String::as_str).collect::<Vec<_>>())?;
+        session.server = parts_server::Server::from_options(&inv.options);
+    }
+    if inv.options.version {
+        return Ok(version());
     }
     match command {
         "help" => match inv.words.first().map(String::as_str) {
@@ -49,7 +67,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
         }
         "version" => Ok(version()),
         name => {
-            let tool = tools::lookup(&session, name).ok_or_else(|| unknown(name))?;
+            let tool = tool.ok_or_else(|| unknown(name))?;
             if let Some(word) = inv.words.first() {
                 return Err(tr_fmt!("Unexpected argument: {}", word));
             }

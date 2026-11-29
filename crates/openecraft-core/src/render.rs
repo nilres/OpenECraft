@@ -1384,12 +1384,14 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
             d.text(p((b.min.x + a.min.x) / 2.0, y + rh / 2.0), &f.row_labels.label(r), size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
         }
     }
-    draw_title_block(d, prj, page_i);
+    draw_title_block(d, prj, page_i, f);
 }
 
-fn draw_title_block(d: &mut dyn Draw, prj: &Project, page_i: usize) {
+/// The title block of a page in the title block area of the given frame (in the
+/// frame editor not necessarily the page's own).
+fn draw_title_block(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate::frame::PlotFrame) {
     let form = crate::forms::title_block(prj, page_i);
-    crate::forms::draw(d, &form, prj, page_i);
+    crate::forms::draw_at(d, &form, prj, page_i, f.title_origin(), f.title_scale());
 }
 
 /// Area of the logo on the cover page (relative to the drawing area): the project's

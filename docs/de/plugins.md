@@ -714,6 +714,9 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
   `forms.frames[].title_block` nennt das Schriftfeld eines Plotrahmens. Eine Seite
   verwendet ihr eigenes Schriftfeld, sonst das ihres Typs, ihres Rahmens, den
   Projektstandard, Standard.
+  `forms.frames[].title_height` ist die Höhe, die der Rahmen für sein Schriftfeld
+  freihält, in mm bei 400 mm Rahmenbreite (fehlt oder 0: 32 mm), z. B. 16 für ein
+  einzeiliges Schriftfeld.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   ist ein Text, der je nach Zustand des Revisionsablaufs quer über jede Seite gezeichnet
   wird; die Platzhalter `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` und
@@ -724,7 +727,7 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
   Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
 
 Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`); `set_title_block` nimmt die neuen Elementfelder an. Die
+(`title_block`, `title_height`); `set_title_block` nimmt die neuen Elementfelder an. Die
 Formularbibliothek (Datei und die Bibliothek `forms` des Artikelservers, `GET` /
 `PUT /api/v1/libraries/forms`) trägt auch `frames`; die Kommandozeile lädt und
 veröffentlicht sie mit `parts_company_forms` (mit `publish`).

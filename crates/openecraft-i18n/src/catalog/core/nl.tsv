@@ -1015,6 +1015,7 @@ Not a PDF file	Geen PDF-bestand
 Not a change request file: the column \"Number\" is missing	Geen bestand met wijzigingsverzoeken: de kolom \"Number\" ontbreekt
 Not a change request file: {}	Geen bestand met wijzigingsverzoeken: {}
 Not a check scheme: {}	Geen controleschema: {}
+Not a current in A: {}	Geen stroom in A: {}
 Not a number: {}	Geen getal: {}
 Not a packed project	Geen verpakt project
 Not a project database: {}	Geen projectdatabase: {}
@@ -1025,6 +1026,7 @@ Not a valid JSON file: {}	Geen geldig JSON-bestand: {}
 Not a valid KiCad file (line {})	Geen geldig KiCad-bestand (regel {})
 Not a valid project file: {}	Geen geldig projectbestand: {}
 Not a valid property library: {}	Geen geldige eigenschappenbibliotheek: {}
+Not a voltage in V: {}	Geen spanning in V: {}
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema

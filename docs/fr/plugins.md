@@ -715,6 +715,9 @@ Les hôtes qui annoncent `form_customization` acceptent ces champs supplémentai
 - `forms.page_type_title_blocks` associe des types de page à des noms de cartouche et
   `forms.frames[].title_block` nomme le cartouche d'un cadre. Une page utilise son propre
   cartouche, sinon celui de son type, de son cadre, celui par défaut du projet, Standard.
+  `forms.frames[].title_height` est la hauteur que le cadre réserve à son cartouche, en
+  mm pour un cadre de 400 mm de large (absente ou 0 : 32 mm), p. ex. 16 pour un
+  cartouche d'une seule ligne.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   est un texte dessiné en travers de chaque page selon l'état du flux de révision ; les
   espaces réservés `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` et
@@ -724,7 +727,7 @@ Les hôtes qui annoncent `form_customization` acceptent ces champs supplémentai
   rapport figées les gardent dans `totals`, `shade_rows` et `align` de leur tableau.
 
 Commandes : `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`) ; `set_title_block` prend les nouveaux champs d'élément. La bibliothèque de
+(`title_block`, `title_height`) ; `set_title_block` prend les nouveaux champs d'élément. La bibliothèque de
 formulaires (fichier et bibliothèque `forms` du serveur d'articles, `GET` /
 `PUT /api/v1/libraries/forms`) porte aussi `frames` ; la ligne de commande la charge et la
 publie avec `parts_company_forms` (avec `publish`).

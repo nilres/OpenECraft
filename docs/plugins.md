@@ -636,6 +636,8 @@ Hosts advertising `form_customization` accept these further fields of
 - `forms.page_type_title_blocks` maps page types to title block names and
   `forms.frames[].title_block` names the title block of a plot frame. A page uses its
   own title block, else the one of its type, of its frame, the project default, Standard.
+  `forms.frames[].title_height` is the height the frame keeps for its title block in mm
+  on a 400 mm wide border (left out or 0: 32 mm), e.g. 16 for a one-row title block.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   is a text drawn across every page by the state of the revision workflow; placeholders
   `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` and
@@ -645,7 +647,7 @@ Hosts advertising `form_customization` accept these further fields of
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`); `set_title_block` takes the new element fields. The form library
+(`title_block`, `title_height`); `set_title_block` takes the new element fields. The form library
 (file and the parts server library `forms`, `GET` / `PUT /api/v1/libraries/forms`)
 also carries `frames`; the command line loads and publishes it with
 `parts_company_forms` (with `publish`).

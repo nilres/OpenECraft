@@ -659,6 +659,21 @@ pub struct PartUpdate {
     pub successor: String,
 }
 
+/// The server version of a part with the rated voltage and current of the local part
+/// where the server has none (a portal without technical data, such as the EPLAN Data
+/// Portal, publishes a new revision without them). The update check and the update
+/// both compare and replace with this version.
+fn inherit_rating(remote: &Part, local: &Part) -> Part {
+    let mut part = remote.clone();
+    if part.voltage.trim().is_empty() {
+        part.voltage = local.voltage.clone();
+    }
+    if part.current.trim().is_empty() {
+        part.current = local.current.clone();
+    }
+    part
+}
+
 /// Compares local parts with the server's versions of them (`remote`: the server
 /// parts with these numbers). Local parts the server never had are skipped, as are
 /// local changes made after the server version.
@@ -672,7 +687,7 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
             None => {}
             Some(r) => {
                 let newer = l.revision == 0 || r.revision > l.revision;
-                if newer && content(l) != content(r) {
+                if newer && content(l) != content(&inherit_rating(r, l)) {
                     let kind = match r.lifecycle {
                         Lifecycle::Active => UpdateKind::Changed,
                         Lifecycle::PhaseOut => UpdateKind::PhaseOut,
@@ -688,12 +703,14 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
 }
 
 /// Replaces the local parts that have an update with the server version. Returns the
-/// number of replaced parts; removed parts are kept.
+/// number of replaced parts; removed parts are kept. A rated voltage or current entered
+/// locally is kept where the server version has none (a portal without technical data,
+/// such as the EPLAN Data Portal, publishes a new revision without them).
 pub fn apply_updates(local: &mut [Part], remote: &[Part], updates: &[PartUpdate]) -> usize {
     let mut n = 0;
     for u in updates.iter().filter(|u| u.kind != UpdateKind::Removed) {
         if let (Some(l), Some(r)) = (local.iter_mut().find(|p| p.number == u.number), remote.iter().find(|p| p.number == u.number)) {
-            *l = r.clone();
+            *l = inherit_rating(r, l);
             n += 1;
         }
     }

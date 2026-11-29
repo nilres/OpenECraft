@@ -85,6 +85,21 @@ pub fn parse_current(text: &str) -> Option<f32> {
     best
 }
 
+/// Checks a rated current (`part.current`) or voltage (`part.voltage`) typed for a part:
+/// empty, or a text the sizing reads ("16 A", "400 V AC"). `16` alone would be kept
+/// and shown, yet the protection and the loads would find no rating in it. A voltage
+/// written with a slash ("400/690 V", "230 V AC / 24 V DC") is accepted when a piece
+/// of it has the unit.
+pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
+    let value = value.trim();
+    match key {
+        _ if value.is_empty() => Ok(()),
+        "part.current" if parse_current(value).is_none() => Err(tr_fmt!("Not a current in A: {}", value)),
+        "part.voltage" if !value.split('/').any(|piece| parse_voltage(piece.trim()).is_some()) => Err(tr_fmt!("Not a voltage in V: {}", value)),
+        _ => Ok(()),
+    }
+}
+
 /// First voltage value of a text ("400 V AC" → 400, "230 V AC / 24 V DC" → 230).
 pub fn parse_voltage(text: &str) -> Option<f32> {
     let start = text.find(|c: char| c.is_ascii_digit())?;
@@ -142,19 +157,43 @@ pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<&'a Part> {
 }
 
 /// Rated current of a protective device: that of its fuse links, otherwise the largest
-/// rated current of its parts that have a protective function.
+/// rated current of its protective parts ([`protective_parts`]).
 pub fn protective_current(prj: &Project, tag: &str) -> Option<f32> {
+    rated_current(prj, tag, None)
+}
+
+/// [`protective_current`] for a caller that holds the symbol of the device already.
+fn rated_current(prj: &Project, tag: &str, symbol: Option<&str>) -> Option<f32> {
     if isolates_only(prj, tag) {
         return None;
     }
     if let Some(link) = fuse_link(prj, tag) {
         return parse_current(&link.current);
     }
-    device_parts(prj, tag)
-        .into_iter()
-        .filter(|p| p.functions.iter().any(|f| PROTECTIVE.contains(&f.kind)))
-        .filter_map(|p| parse_current(&p.current))
-        .reduce(f32::max)
+    protective_parts(prj, tag, symbol).into_iter().filter_map(|(p, _)| parse_current(&p.current)).reduce(f32::max)
+}
+
+/// The parts of the device `tag` that protect, with their protective function, chosen
+/// for the device as a whole: the parts whose function templates name a protective
+/// function. Only when none does, the main part of the device (its first part that is
+/// not an accessory) if it has no function templates at all, as parts of the EPLAN Data
+/// Portal come, with the function of the protective symbol the device is drawn with
+/// (`symbol`, else looked up by the tag). Accessories never protect this way, and fuse
+/// bases are left out of it: without templates their links cannot be told from the base.
+pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&str>) -> Vec<(&'a Part, FnKind)> {
+    let parts = device_parts(prj, tag);
+    let templated: Vec<(&Part, FnKind)> =
+        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (*p, f.kind))).collect();
+    if !templated.is_empty() || tag.is_empty() {
+        return templated;
+    }
+    let Some(main) = parts.into_iter().find(|p| !p.accessory).filter(|p| p.functions.is_empty()) else { return Vec::new() };
+    let protective = |key: &str| kind_of_symbol(key).filter(|k| PROTECTIVE.contains(k) && !matches!(k, FnKind::Fuse | FnKind::Fuse3));
+    let kind = match symbol {
+        Some(key) => protective(key),
+        None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).find_map(|s| protective(&s.sym)),
+    };
+    kind.map(|k| vec![(main, k)]).unwrap_or_default()
 }
 
 /// Smallest cross-section of the table that carries `current` under the installation
@@ -250,7 +289,7 @@ pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
             if !is_protective(&s.sym) || s.tag.is_empty() {
                 continue;
             }
-            let Some(rated) = protective_current(prj, &s.tag) else { continue };
+            let Some(rated) = rated_current(prj, &s.tag, Some(&s.sym)) else { continue };
             let mut checked: HashSet<usize> = HashSet::new();
             for n in protected_nets(prj, nl, pi, si) {
                 for (wp, wid) in &nl.nets[n].wires {
