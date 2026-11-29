@@ -137,7 +137,8 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   montage, les fils sont posés par le routage 3D (voir ci-dessous), de point de
   connexion à point de connexion.
 - **Jeux de barres** en cuivre (barres dessinées, mètres et supports dans la
-  nomenclature) et **découpes** rectangulaires ou rondes dans la plaque de montage. Un
+  nomenclature) et **découpes** rectangulaires ou rondes dans la plaque de montage (une découpe sélectionnée se redimensionne à ses poignées, une
+  ronde à ses coins et reste ronde). Un
   appareil placé sur un jeu de barres est monté sur ses barres ; les appareils d'un
   même jeu de barres sont reliés par les barres, non par des fils. Les jeux de barres
   d'armoires juxtaposées qui se rejoignent à leur côté commun (le même article à la
@@ -341,13 +342,13 @@ plan, sa hauteur et son emplacement dans l'installation. Le plan est un rectangl
 un contour de murs à angle droit (salles en L, en U ou en T) : *Plan* le montre de
 dessus, *Dessiner les murs* le dessine en cliquant les coins (sur une grille de 50 mm,
 fermé en cliquant le premier coin ou par Entrée), les murs se déplacent en les faisant
-glisser ou reçoivent une longueur dans les propriétés de la salle
+glisser (un coin déplace les deux murs qui s'y rejoignent) ou reçoivent une longueur dans les propriétés de la salle
 (commandes `set_room_outline`, `set_room_wall`).
 
 - **Les murs intérieurs** (*Espace de montage › Dessiner › Murs intérieurs*, commandes
   `add_inner_wall`, `set_inner_wall`) sont dessinés dans le plan en cliquant leurs
   extrémités (une chaîne, à angle droit ; une extrémité proche d'un mur s'y accroche),
-  se déplacent en les faisant glisser transversalement, reçoivent longueur et
+  se déplacent en les faisant glisser transversalement, sélectionnés à leurs extrémités pour changer leur longueur, reçoivent longueur et
   épaisseur dans les propriétés de la salle et se suppriment avec Suppr ; leurs deux côtés (`inner1a`, `inner1b`) sont des faces comme
   les murs.
 - **Les portes et fenêtres** (*Espace de montage › Dessiner › Porte / Fenêtre*,
@@ -1133,6 +1134,9 @@ puissance, commande, signal et fluide, réservations de routage, rayons de courb
 torons de câbles avec leurs dérivations, reprises de blindage (rail de colliers de
 blindage, queue de cochon) et leurs contrôles ; les parcours peuvent être figés pour
 la production et restent tels quels jusqu'à ce qu'ils deviennent invalides.
+Un chemin de routage ou une réservation sélectionné dans sa liste montre des poignées dans la
+vue de face de la plaque de montage : les coins d'un chemin, les coins et milieux des bords
+d'une réservation.
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme

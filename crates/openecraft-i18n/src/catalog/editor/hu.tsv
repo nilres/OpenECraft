@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Jelöljön ki egy vezetéket a list
 Select all	Az összes kijelölése
 Select an element in the list or the drawing.	Jelöljön ki egy elemet a listában vagy a rajzon.
 Select an item in the list or in the 3D view.	Válasszon ki egy elemet a listában vagy a 3D-nézetben.
-Select and drag elements; Del deletes	Elemek kijelölése és húzása; a Del töröl
-Select and drag nodes; drag the background to pan, scroll to zoom	Csomópontok kijelölése és húzása; a háttér húzásával mozgatás, görgetéssel nagyítás
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elemek kijelölése és húzása; a kijelölt elem fogantyúi a méretét változtatják, a kerek fogantyú elforgatja; a Del töröl
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Csomópontok és körvonalak kijelölése és húzása, a kijelölt körvonal sarkai és kerek fogantyúja; a háttér húzásával mozgatás, görgetéssel nagyítás
 Select assembly	Szerelvény kijelölése
 Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése

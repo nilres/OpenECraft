@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Wybierz przewód na liście lub w w
 Select all	Zaznacz wszystko
 Select an element in the list or the drawing.	Wybierz element na liście lub na rysunku.
 Select an item in the list or in the 3D view.	Wybierz element na liście lub w widoku 3D.
-Select and drag elements; Del deletes	Zaznaczaj i przeciągaj elementy; Del usuwa
-Select and drag nodes; drag the background to pan, scroll to zoom	Zaznaczaj i przeciągaj węzły; przeciągnij tło, aby przesunąć widok, przewiń, aby powiększyć
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Zaznaczaj i przeciągaj elementy; uchwyty zaznaczonego zmieniają jego rozmiar, okrągły uchwyt go obraca; Del usuwa
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Zaznaczaj i przeciągaj węzły i obrysy, narożniki zaznaczonego obrysu i jego okrągły uchwyt; przeciągnij tło, aby przesunąć widok, przewiń, aby powiększyć
 Select assembly	Zaznacz zespół
 Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego

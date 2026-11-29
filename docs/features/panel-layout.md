@@ -119,7 +119,8 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   plate the wires are laid by the 3D routing (see below), from connection point to
   connection point.
 - Copper **busbar systems** (bars drawn, metres and holders in the BOM) and rectangular
-  or round **cutouts** in the mounting plate. A device placed over a busbar system is
+  or round **cutouts** in the mounting plate (a selected one is resized at its grips, a round one
+  at its corners and stays round). A device placed over a busbar system is
   mounted onto its bars; devices on the same busbar system are connected by the bars,
   not by wires. The busbar systems of bayed enclosures that meet at their common side
   (the same part at the same height, their ends no more than 100 mm apart) are one
@@ -296,12 +297,12 @@ layout.
 height and place in the plant. The floor plan is a rectangle or an outline of walls at
 right angles (L, U or T shaped rooms): *Floor plan* shows it from above, *Draw walls*
 draws it by clicking the corners (on a 50 mm grid, closed by clicking the first corner
-or Enter), walls are dragged to move them or get a length in the room's properties
+or Enter), walls are dragged to move them (a corner moves the two walls meeting there) or get a length in the room's properties
 (commands `set_room_outline`, `set_room_wall`).
 
 - **Inner walls** (*Layout space › Draw › Inner walls*, commands `add_inner_wall`,
   `set_inner_wall`) are drawn in the floor plan by clicking their ends (a chain, at
-  right angles; an end near a wall snaps onto it), dragged across to move them, get
+  right angles; an end near a wall snaps onto it), dragged across to move them, selected at their ends to change their length, get
   length and thickness in the room's properties and are removed with Del; both sides (`inner1a`, `inner1b`) are faces like
   the walls.
 - **Doors and windows** (*Layout space › Draw › Door / Window*, commands
@@ -972,6 +973,8 @@ segregation of the classes power, control, signal and fluid, routing reservation
 radii, cable bundles with their branches, shield terminations (shield clamp rail,
 pigtail) and their checks; routes can be frozen for production and stay as they are
 until they become invalid.
+A routing path or reservation selected in its list shows grips in the front view of the
+mounting plate: the corners of a path, the corners and edge middles of a reservation.
 
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet

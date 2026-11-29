@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Vyberte vodič v seznamu nebo ve 3D
 Select all	Vybrat vše
 Select an element in the list or the drawing.	Vyberte prvek v seznamu nebo ve výkresu.
 Select an item in the list or in the 3D view.	Vyberte prvek v seznamu nebo ve 3D zobrazení.
-Select and drag elements; Del deletes	Vyberte a přetáhněte prvky; Del odstraní
-Select and drag nodes; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Vyberte a přetáhněte prvky; úchyty vybraného mění jeho velikost, kulatý úchyt jím otáčí; Del odstraní
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly a obrysy, rohy vybraného obrysu a jeho kulatý úchyt; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
 Select assembly	Vybrat sestavu
 Select device	Vybrat přístroj
 Select none	Nevybrat nic

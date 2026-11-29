@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Listede veya 3D görünümde bir te
 Select all	Tümünü seç
 Select an element in the list or the drawing.	Listede veya çizimde bir öğe seçin.
 Select an item in the list or in the 3D view.	Listede veya 3D görünümde bir öğe seçin.
-Select and drag elements; Del deletes	Öğeleri seçin ve sürükleyin; Del siler
-Select and drag nodes; drag the background to pan, scroll to zoom	Düğümleri seçin ve sürükleyin; kaydırmak için arka planı sürükleyin, yakınlaştırmak için fare tekerleğini kullanın
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Öğeleri seçin ve sürükleyin; seçilenin tutamaçları boyutunu değiştirir, yuvarlak tutamaç onu döndürür; Del siler
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Düğümleri ve dış hatları seçin ve sürükleyin, seçili dış hattın köşelerini ve yuvarlak tutamacını; kaydırmak için arka planı sürükleyin, yakınlaştırmak için fare tekerleğini kullanın
 Select assembly	Montaj grubunu seç
 Select device	Cihaz seç
 Select none	Hiçbirini seçme

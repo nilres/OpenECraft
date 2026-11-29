@@ -1995,8 +1995,8 @@ Select a wire in the list or in the 3D view.	Выберите провод в с
 Select all	Выделить все
 Select an element in the list or the drawing.	Выберите элемент в списке или на чертеже.
 Select an item in the list or in the 3D view.	Выберите элемент в списке или в 3D-виде.
-Select and drag elements; Del deletes	Выбирайте и перетаскивайте элементы; Del удаляет
-Select and drag nodes; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Выбирайте и перетаскивайте элементы; маркеры выбранного меняют его размер, круглый маркер поворачивает его; Del удаляет
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы и контуры, углы выбранного контура и его круглый маркер; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
 Select assembly	Выбрать сборку
 Select device	Выбрать устройство
 Select none	Снять выделение

@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Välj en ledning i listan eller i 3
 Select all	Markera alla
 Select an element in the list or the drawing.	Välj ett element i listan eller i ritningen.
 Select an item in the list or in the 3D view.	Välj ett objekt i listan eller i 3D-vyn.
-Select and drag elements; Del deletes	Markera och dra element; Del tar bort
-Select and drag nodes; drag the background to pan, scroll to zoom	Markera och dra noder; dra i bakgrunden för att panorera, rulla för att zooma
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markera och dra element; greppen på det markerade ändrar dess storlek, det runda greppet vrider det; Del tar bort
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Markera och dra noder och konturer, hörnen på en markerad kontur och dess runda grepp; dra i bakgrunden för att panorera, rulla för att zooma
 Select assembly	Välj byggrupp
 Select device	Välj apparat
 Select none	Markera ingen

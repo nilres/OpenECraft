@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Selecione um fio na lista ou na vis
 Select all	Selecionar tudo
 Select an element in the list or the drawing.	Selecione um elemento na lista ou no desenho.
 Select an item in the list or in the 3D view.	Selecione um item na lista ou na vista 3D.
-Select and drag elements; Del deletes	Selecionar e arrastar elementos; Del exclui
-Select and drag nodes; drag the background to pan, scroll to zoom	Selecione e arraste nós; arraste o fundo para deslocar, role para aplicar zoom
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selecionar e arrastar elementos; as alças do selecionado mudam seu tamanho, a alça redonda o gira; Del exclui
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selecione e arraste nós e contornos, os cantos de um contorno selecionado e sua alça redonda; arraste o fundo para deslocar, role para aplicar zoom
 Select assembly	Selecionar conjunto
 Select device	Selecionar dispositivo
 Select none	Não selecionar nada

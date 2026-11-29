@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Seleziona un conduttore nell'elenco
 Select all	Seleziona tutto
 Select an element in the list or the drawing.	Seleziona un elemento nell'elenco o nel disegno.
 Select an item in the list or in the 3D view.	Seleziona un elemento nell'elenco o nella vista 3D.
-Select and drag elements; Del deletes	Seleziona e trascina gli elementi; Del elimina
-Select and drag nodes; drag the background to pan, scroll to zoom	Seleziona e trascina i nodi; trascina lo sfondo per spostare la vista, usa la rotellina per lo zoom
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Seleziona e trascina gli elementi; le maniglie di quello selezionato ne cambiano la dimensione, la maniglia rotonda lo ruota; Del elimina
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Seleziona e trascina i nodi e i contorni, gli angoli di un contorno selezionato e la sua maniglia rotonda; trascina lo sfondo per spostare la vista, usa la rotellina per lo zoom
 Select assembly	Seleziona assieme
 Select device	Seleziona dispositivo
 Select none	Deseleziona tutto

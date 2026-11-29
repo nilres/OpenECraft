@@ -139,7 +139,8 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Montageplatte werden die Drähte von der 3D-Verlegung gelegt (siehe unten), von
   Anschlusspunkt zu Anschlusspunkt.
 - **Sammelschienensysteme** aus Kupfer (Schienen gezeichnet, Meter und Halter in der
-  Stückliste) und rechteckige oder runde **Ausschnitte** in der Montageplatte. Ein über
+  Stückliste) und rechteckige oder runde **Ausschnitte** in der Montageplatte (ein ausgewählter wird an seinen
+  Griffen in der Größe geändert, ein runder an seinen Ecken, er bleibt rund). Ein über
   einem Sammelschienensystem platziertes Betriebsmittel wird auf dessen Schienen
   montiert; Betriebsmittel auf demselben Sammelschienensystem sind durch die Schienen
   verbunden, nicht durch Drähte. Die Sammelschienensysteme angereihter Gehäuse, die
@@ -341,13 +342,13 @@ Grundriss, seiner Höhe und seinem Platz in der Anlage. Der Grundriss ist ein Re
 oder eine Kontur aus rechtwinkligen Wänden (L-, U- oder T-förmige Räume): *Grundriss*
 zeigt ihn von oben, *Wände zeichnen* zeichnet ihn durch Anklicken der Ecken (auf einem
 50-mm-Raster, geschlossen durch Klick auf die erste Ecke oder mit der Eingabetaste),
-Wände werden gezogen, um sie zu verschieben, oder erhalten eine Länge in den
+Wände werden gezogen, um sie zu verschieben (eine Ecke verschiebt die beiden Wände, die sich dort treffen), oder erhalten eine Länge in den
 Eigenschaften des Raums (Befehle `set_room_outline`, `set_room_wall`).
 
 - **Innenwände** (*Layoutbereich › Zeichnen › Innenwände*, Befehle `add_inner_wall`,
   `set_inner_wall`) werden im Grundriss durch Anklicken ihrer Enden gezeichnet (eine
   Kette, rechtwinklig; ein Ende nahe einer Wand rastet auf ihr ein), quer gezogen, um
-  sie zu verschieben, erhalten Länge und Dicke in den Eigenschaften des Raums und
+  sie zu verschieben, ausgewählt an ihren Enden, um ihre Länge zu ändern, erhalten Länge und Dicke in den Eigenschaften des Raums und
   werden mit Entf entfernt; beide Seiten (`inner1a`, `inner1b`) sind Flächen wie
   die Wände.
 - **Türen und Fenster** (*Layoutbereich › Zeichnen › Tür / Fenster*, Befehle
@@ -1098,6 +1099,9 @@ und Fluid, Verlegereservierungen, Biegeradien, Kabelbündel mit ihren Abzweigen,
 Schirmanschlüsse (Schirmklemmschiene, Pigtail) und ihre Prüfungen; Verlegungen können
 für die Fertigung eingefroren werden und bleiben, wie sie sind, bis sie ungültig
 werden.
+Ein in seiner Liste ausgewählter Verlegeweg oder eine Reservierung zeigt in der Frontansicht
+der Montageplatte Griffe: die Ecken eines Weges, die Ecken und Kantenmitten einer
+Reservierung.
 
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie

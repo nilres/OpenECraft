@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Valitse johto luettelosta tai 3D-n�
 Select all	Valitse kaikki
 Select an element in the list or the drawing.	Valitse elementti luettelosta tai piirustuksesta.
 Select an item in the list or in the 3D view.	Valitse kohde luettelosta tai 3D-näkymästä.
-Select and drag elements; Del deletes	Valitse ja vedä elementtejä; Del poistaa
-Select and drag nodes; drag the background to pan, scroll to zoom	Valitse ja vedä solmuja; vedä taustaa panoroidaksesi, vieritä zoomataksesi
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Valitse ja vedä elementtejä; valitun kahvat muuttavat sen kokoa, pyöreä kahva kääntää sitä; Del poistaa
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Valitse ja vedä solmuja ja ääriviivoja, valitun ääriviivan kulmia ja sen pyöreää kahvaa; vedä taustaa panoroidaksesi, vieritä zoomataksesi
 Select assembly	Valitse kokoonpano
 Select device	Valitse laite
 Select none	Poista valinnat

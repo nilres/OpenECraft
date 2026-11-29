@@ -53,6 +53,11 @@ zeigt das
 Projektlogo über dem Projektnamen oder an einem eigenen Platz (*Projekteigenschaften ›
 Logo auf dem Deckblatt*, `set_cover_logo`). Gezeichnete Berichtsformulare nehmen dieselben
 Elemente.
+In beiden Editoren zeigt ein ausgewähltes Element Griffe: Rechtecke und Bilder werden an
+ihren Ecken und Kantenmitten in der Größe geändert, QR-Codes an ihren Ecken (sie bleiben
+quadratisch), Linien an ihren Enden; ein runder Griff dreht Linien und Texte in Schritten
+von 15° (1° mit gehaltener Alt-Taste), und die Eigenschaften nehmen Breite und Höhe von
+Rechtecken und Bildern und die Länge von Linien.
 Jedes Element lässt sich auf Seiten bestimmter Typen beschränken (z. B. ein Feld nur auf
 Berichtsseiten) oder auf einen ausgefüllten Platzhalter (z. B. die zweite Zeile einer
 Revisionstabelle nur mit

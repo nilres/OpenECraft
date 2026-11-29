@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Selectați un conductor din listă 
 Select all	Selectare totală
 Select an element in the list or the drawing.	Selectați un element din listă sau din desen.
 Select an item in the list or in the 3D view.	Selectați un element din listă sau din vederea 3D.
-Select and drag elements; Del deletes	Selectați și glisați elemente; Del șterge
-Select and drag nodes; drag the background to pan, scroll to zoom	Selectați și trageți nodurile; trageți fundalul pentru deplasare, derulați pentru zoom
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selectați și glisați elemente; mânerele celui selectat îi schimbă dimensiunea, mânerul rotund îl rotește; Del șterge
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selectați și trageți nodurile și contururile, colțurile unui contur selectat și mânerul lui rotund; trageți fundalul pentru deplasare, derulați pentru zoom
 Select assembly	Selectare ansamblu
 Select device	Selectare dispozitiv
 Select none	Deselectare totală

@@ -1996,8 +1996,8 @@ Select a wire in the list or in the 3D view.	Vælg en ledning i listen eller i 3
 Select all	Markér alt
 Select an element in the list or the drawing.	Vælg et element i listen eller tegningen.
 Select an item in the list or in the 3D view.	Vælg et element på listen eller i 3D-visningen.
-Select and drag elements; Del deletes	Markér og træk elementer; Del sletter
-Select and drag nodes; drag the background to pan, scroll to zoom	Vælg og træk knuder; træk i baggrunden for at panorere, rul for at zoome
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markér og træk elementer; håndtagene på det markerede ændrer dets størrelse, det runde håndtag drejer det; Del sletter
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vælg og træk knuder og omrids, hjørnerne af et markeret omrids og dets runde håndtag; træk i baggrunden for at panorere, rul for at zoome
 Select assembly	Vælg samling
 Select device	Vælg enhed
 Select none	Vælg ingen

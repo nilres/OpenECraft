@@ -135,7 +135,8 @@ los muestran.
   de montaje, los hilos los tiende el tendido 3D (véase más abajo), de punto de conexión
   a punto de conexión.
 - **Sistemas de barras** de cobre (barras dibujadas, metros y soportes en la lista de
-  materiales) y **recortes** rectangulares o redondos en la placa de montaje. Un
+  materiales) y **recortes** rectangulares o redondos en la placa de montaje (uno seleccionado se redimensiona con sus
+  tiradores, uno redondo por sus esquinas y sigue siendo redondo). Un
   dispositivo colocado sobre un sistema de barras se monta sobre sus barras; los
   dispositivos del mismo sistema de barras se conectan mediante las barras, no mediante
   hilos. Los sistemas de barras de envolventes acopladas que se encuentran en su lado
@@ -337,14 +338,14 @@ y con el giro fijados a mano o tomados de la distribución de la planta.
 su altura y su posición en la planta. El plano es un rectángulo o un contorno de paredes
 en ángulo recto (salas en forma de L, U o T): *Plano* lo muestra desde arriba, *Dibujar
 paredes* lo dibuja haciendo clic en las esquinas (en una rejilla de 50 mm, cerrado al
-hacer clic en la primera esquina o con Intro), las paredes se arrastran para moverlas o
+hacer clic en la primera esquina o con Intro), las paredes se arrastran para moverlas (una esquina mueve las dos paredes que se unen en ella) o
 reciben una longitud en las propiedades de la sala (comandos `set_room_outline`,
 `set_room_wall`).
 
 - **Paredes interiores** (*Espacio de montaje › Dibujar › Paredes interiores*, comandos
   `add_inner_wall`, `set_inner_wall`): se dibujan en el plano haciendo clic en sus
   extremos (una cadena, en ángulo recto; un extremo cercano a una pared se ajusta a
-  ella), se arrastran transversalmente para moverlas, reciben longitud y grosor en las
+  ella), se arrastran transversalmente para moverlas, seleccionadas por sus extremos para cambiar su longitud, reciben longitud y grosor en las
   propiedades de la sala y se quitan con Supr; ambos lados (`inner1a`, `inner1b`) son caras como
   las paredes.
 - **Puertas y ventanas** (*Espacio de montaje › Dibujar › Puerta / Ventana*, comandos
@@ -1106,6 +1107,9 @@ señal y fluido, reservas de tendido, radios de curvatura, haces de cables con s
 derivaciones, terminaciones de pantalla (carril de abrazaderas de pantalla, rabillo) y
 sus comprobaciones; los recorridos se pueden congelar para la producción y se quedan como
 están hasta que dejan de ser válidos.
+Una ruta de tendido o una reserva seleccionadas en su lista muestran tiradores en la
+vista frontal de la placa de montaje: las esquinas de una ruta, las esquinas y los puntos
+medios de los bordes de una reserva.
 
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un

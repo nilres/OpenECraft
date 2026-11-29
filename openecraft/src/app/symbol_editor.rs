@@ -6,6 +6,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette, Tool};
 use openecraft_core::geom::{p, P, GRID};
+use openecraft_core::grips::symbol as symbol_grips;
 use crate::io::Purpose;
 use openecraft_core::model::SymbolInst;
 use openecraft_core::model::Project;
@@ -13,7 +14,9 @@ use openecraft_core::properties::{self, ObjectClass};
 use openecraft_core::render::{self, Draw, Ink, VAnchor};
 use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, Prim, PropertyBlock};
 use openecraft_core::symlib::{self, Hit, SymbolLibrary, UserPin, UserSymbol, DRAW_SNAP};
-use egui::{pos2, vec2, Key, PointerButton, RichText, Sense, Stroke};
+use crate::handles::{Handle, Handles, Turn};
+use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
+
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SymTool {
@@ -31,7 +34,7 @@ pub enum SymTool {
 
 impl SymTool {
     const ALL: [(SymTool, &'static str, &'static str); 9] = [
-        (SymTool::Select, tr_const!("⬉ Select"), tr_const!("Select and drag elements; Del deletes")),
+        (SymTool::Select, tr_const!("⬉ Select"), tr_const!("Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes")),
         (SymTool::Line, tr_const!("— Line"), tr_const!("Click start and end point")),
         (SymTool::Rect, tr_const!("☐ Rect"), tr_const!("Click two corners")),
         (SymTool::Circle, tr_const!("○ Circle"), tr_const!("Click centre, then a point on the circle")),
@@ -52,6 +55,11 @@ pub struct SymbolEditor {
     hit: Option<Hit>,
     /// Pointer position of the running drag (symbol coordinates, snapped).
     drag: Option<P>,
+    /// The grip of the selected element being dragged and the grid point it was last
+    /// dragged to.
+    grip: Option<(symbol_grips::Grab, Option<P>)>,
+    /// The selected element being turned.
+    turning: Option<(symbol_grips::Turning, Turn)>,
     text: String,
     /// Pixels per millimetre.
     zoom: f32,
@@ -61,14 +69,28 @@ pub struct SymbolEditor {
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, text: "Text".into(), zoom: 12.0, pan: egui::Vec2::ZERO }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), zoom: 12.0, pan: egui::Vec2::ZERO }
     }
 }
 
 impl SymbolEditor {
     /// True while a drag is running (the symbol is registered when it ends).
     pub fn busy(&self) -> bool {
-        self.drag.is_some()
+        self.drag.is_some() || self.grip.is_some() || self.turning.is_some()
+    }
+
+    fn stop_drag(&mut self) {
+        self.drag = None;
+        self.grip = None;
+        self.turning = None;
+    }
+
+    /// The selected graphic element.
+    fn selected(&self, u: &UserSymbol) -> Option<usize> {
+        match self.hit {
+            Some(Hit::Prim(i)) if i < u.prims.len() => Some(i),
+            _ => None,
+        }
     }
 
     fn set_tool(&mut self, t: SymTool) {
@@ -430,7 +452,9 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                 Prim::PropertyBlock(_) => tr("Attribute block"),
             };
             ui.label(RichText::new(kind).strong());
-            egui::Grid::new("primprops").num_columns(2).show(ui, |ui| match prim {
+            egui::Grid::new("primprops").num_columns(2).show(ui, |ui| {
+                size_rows(ui, prim);
+                match prim {
                 Prim::PropertyBlock(block) => block_properties(ui, prj, block),
                 Prim::Image { corners, .. } => {
                     for corner in corners {
@@ -488,6 +512,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     }
                     ui.end_row();
                 }
+                }
             });
             match prim {
                 Prim::Path { width, color, dashed, .. } => {
@@ -520,6 +545,32 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
     }
     if delete {
         delete_hit(se, u);
+    }
+}
+
+/// Width and height of a rectangle or an image and the length of a line, typed to
+/// change them.
+fn size_rows(ui: &mut egui::Ui, prim: &mut Prim) {
+    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1000.0).speed(0.1).suffix(" mm")).changed();
+    if let Prim::Line { a, b, .. } = prim {
+        let mut l = a.dist(*b);
+        ui.label(tr("Length"));
+        if size(ui, &mut l) {
+            symbol_grips::set_length(prim, l);
+        }
+        ui.end_row();
+        return;
+    }
+    let Some(f) = symbol_grips::frame(prim) else { return };
+    let (mut w, mut h) = (f.r.width(), f.r.height());
+    ui.label(tr("Width"));
+    let cw = size(ui, &mut w);
+    ui.end_row();
+    ui.label(tr("Height"));
+    let ch = size(ui, &mut h);
+    ui.end_row();
+    if cw || ch {
+        symbol_grips::set_frame_size(prim, w, h);
     }
 }
 
@@ -604,9 +655,20 @@ fn navigate(ui: &egui::Ui, se: &mut SymbolEditor, resp: &egui::Response) -> bool
     }
     let navigating = gesture.touch || (panning && resp.dragged_by(PointerButton::Primary));
     if navigating {
-        se.drag = None;
+        se.stop_drag();
     }
     navigating
+}
+
+/// The grips and the turning handle of the selected element (screen).
+fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2) -> Handles {
+    let Some(prim) = se.selected(u).filter(|_| se.tool == SymTool::Select).map(|i| &u.prims[i]) else { return Handles::default() };
+    let mut turn = symbol_grips::turn_handle(prim);
+    // While turning it turns about where it started.
+    if let (Some((t, _)), Some((_, base))) = (&se.turning, turn) {
+        turn = Some((t.pivot, base));
+    }
+    Handles::new(symbol_grips::grips(prim), turn, symbol_grips::frame(prim).map_or(0.0, |f| f.angle), to_screen)
 }
 
 fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
@@ -618,6 +680,7 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
     let origin = rect.center() + se.pan;
     let zoom = se.zoom;
     let to_mm = move |s: egui::Pos2| p((s.x - origin.x) / zoom, (s.y - origin.y) / zoom);
+    let to_screen = move |q: P| pos2(origin.x + q.x * zoom, origin.y + q.y * zoom);
     // Grid: millimetres and the 4 mm connection grid.
     let painter = painter.with_clip_rect(rect);
     let (lo, hi) = ((rect.min - origin) / se.zoom, (rect.max - origin) / se.zoom);
@@ -667,36 +730,7 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
     let clicked = resp.clicked_by(PointerButton::Primary);
     match (se.tool, snapped) {
         _ if navigating => {}
-        (SymTool::Select, _) => {
-            let tol = 6.0 / se.zoom;
-            if resp.drag_started_by(PointerButton::Primary) {
-                let press = ui.input(|i| i.pointer.press_origin()).map(to_mm);
-                if let Some(q) = press {
-                    se.hit = symlib::hit(u, q, tol);
-                    let step = if matches!(se.hit, Some(Hit::Pin(_))) { GRID } else { DRAW_SNAP };
-                    se.drag = se.hit.map(|_| symlib::snap(q, step));
-                }
-            }
-            if let (Some(last), Some(q)) = (se.drag, resp.interact_pointer_pos().map(to_mm)) {
-                let step = if matches!(se.hit, Some(Hit::Pin(_))) { GRID } else { DRAW_SNAP };
-                let q = symlib::snap(q, step);
-                let d = q - last;
-                if d.x != 0.0 || d.y != 0.0 {
-                    match se.hit {
-                        Some(Hit::Pin(i)) if i < u.pins.len() => u.pins[i].pos = u.pins[i].pos + d,
-                        Some(Hit::Prim(i)) if i < u.prims.len() => symlib::translate(&mut u.prims[i], d),
-                        _ => {}
-                    }
-                    se.drag = Some(q);
-                }
-            }
-            if resp.drag_stopped() {
-                se.drag = None;
-            }
-            if clicked {
-                se.hit = ptr.and_then(|q| symlib::hit(u, q, tol));
-            }
-        }
+        (SymTool::Select, _) => select(ui, se, u, &resp, (to_mm, to_screen), (ptr, clicked)),
         (SymTool::Pin, Some(q)) if clicked => {
             add_pin(se, u, q);
         }
@@ -736,6 +770,7 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
             render::draw_prims(&mut d, std::slice::from_ref(prim), &inst, Ink::Selected);
         }
     }
+    draw_handles(ui, se, u, &painter, &pal, to_screen, resp.hover_pos());
     for (i, pin) in u.pins.iter().enumerate() {
         let ink = if se.hit == Some(Hit::Pin(i)) { Ink::Selected } else { Ink::Pin };
         d.circle(pin.pos, 0.7, 0.2, ink, false);
@@ -757,6 +792,71 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
     }
     if let Some(q) = ptr {
         painter.text(rect.left_top() + vec2(6.0, 6.0), egui::Align2::LEFT_TOP, format!("x {:.1}  y {:.1} mm", q.x, q.y), egui::FontId::monospace(11.0), pal.frame);
+    }
+}
+
+/// The grips and the turning handle of the selected element, the one under the pointer
+/// `hover` or dragged filled and larger, and the pointer telling what they do.
+fn draw_handles(ui: &egui::Ui, se: &SymbolEditor, u: &UserSymbol, painter: &egui::Painter, pal: &Palette, to_screen: impl Fn(P) -> Pos2, hover: Option<Pos2>) {
+    let h = handles(se, u, to_screen);
+    let dragging = se.grip.as_ref().map(|(g, _)| Handle::Grip(g.grip)).or(se.turning.as_ref().map(|_| Handle::Turn));
+    let hover_handle = hover.filter(|_| se.drag.is_none() && dragging.is_none()).and_then(|s| h.hit(s));
+    h.cursor(ui.ctx(), hover_handle, dragging);
+    let turning = se.turning.as_ref().zip(hover).map(|((_, t), s)| (s, t.deg));
+    h.draw(painter, (pal.selected, pal.paper), dragging.or(hover_handle), turning);
+}
+
+/// The select tool: the turning handle and the grips of the selected element, else
+/// the element or connection point under the pointer, dragged to move it.
+fn select(ui: &egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, resp: &egui::Response, (to_mm, to_screen): (impl Fn(Pos2) -> P + Copy, impl Fn(P) -> Pos2 + Copy), (ptr, clicked): (Option<P>, bool)) {
+    let tol = 6.0 / se.zoom;
+    if resp.drag_started_by(PointerButton::Primary) {
+        if let Some(s) = ui.input(|i| i.pointer.press_origin()) {
+            let q = to_mm(s);
+            // The turning handle and the grips of the selected element first.
+            match (se.selected(u), handles(se, u, to_screen).hit(s)) {
+                (Some(i), Some(Handle::Turn)) => se.turning = symbol_grips::start_turn(&u.prims[i]).map(|t| (t.clone(), Turn::new(t.pivot, q))),
+                (Some(i), Some(Handle::Grip(g))) => se.grip = symbol_grips::grab(&u.prims[i], g).map(|g| (g, None)),
+                _ => {
+                    se.hit = symlib::hit(u, q, tol);
+                    let step = if matches!(se.hit, Some(Hit::Pin(_))) { GRID } else { DRAW_SNAP };
+                    se.drag = se.hit.map(|_| symlib::snap(q, step));
+                }
+            }
+        }
+    }
+    if let (Some(i), Some(q)) = (se.selected(u), resp.interact_pointer_pos().map(to_mm)) {
+        if let Some((g, last)) = &mut se.grip {
+            let at = symlib::snap(q, DRAW_SNAP);
+            if *last != Some(at) {
+                symbol_grips::drag(&mut u.prims[i], g, at);
+                *last = Some(at);
+            }
+        }
+        if let Some((t, turn)) = &mut se.turning {
+            if let Some(deg) = turn.to(ui.input(|i| i.modifiers.alt), t.pivot, q) {
+                symbol_grips::turn(&mut u.prims[i], t, deg);
+            }
+        }
+    }
+    if let (Some(last), Some(q)) = (se.drag, resp.interact_pointer_pos().map(to_mm)) {
+        let step = if matches!(se.hit, Some(Hit::Pin(_))) { GRID } else { DRAW_SNAP };
+        let q = symlib::snap(q, step);
+        let d = q - last;
+        if d.x != 0.0 || d.y != 0.0 {
+            match se.hit {
+                Some(Hit::Pin(i)) if i < u.pins.len() => u.pins[i].pos = u.pins[i].pos + d,
+                Some(Hit::Prim(i)) if i < u.prims.len() => symlib::translate(&mut u.prims[i], d),
+                _ => {}
+            }
+            se.drag = Some(q);
+        }
+    }
+    if resp.drag_stopped() {
+        se.stop_drag();
+    }
+    if clicked {
+        se.hit = ptr.and_then(|q| symlib::hit(u, q, tol));
     }
 }
 

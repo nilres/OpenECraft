@@ -60,6 +60,14 @@ dibujan en el editor de símbolos (líneas, rectángulos, círculos, textos, cam
 identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función como función
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
+Un elemento seleccionado muestra **tiradores** como las formas de una página: las
+esquinas y los puntos medios de los bordes de los rectángulos, las esquinas de las
+imágenes (se conserva la relación de aspecto), los extremos y vértices de líneas y
+polilíneas, cuatro puntos de un círculo para su radio. Su **tirador de giro** redondo lo
+gira en pasos de 15° (1° manteniendo Alt): los gráficos y las imágenes alrededor de su
+centro, los textos, campos y bloques de atributos alrededor de su posición. El ancho y el
+alto de rectángulos e imágenes y la longitud de las líneas se escriben en sus
+propiedades.
 Un símbolo colocado de la biblioteca (uno propio o un símbolo de EPLAN importado) se
 puede dibujar más grande o más pequeño: **Escala** en sus propiedades (o `update_symbol`
 con `scale`, de 0,1 a 10) escala sus gráficos y sus puntos de conexión, mientras que sus

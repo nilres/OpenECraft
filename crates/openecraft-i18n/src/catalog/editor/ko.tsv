@@ -1964,8 +1964,7 @@ Select a wire in the list or in the 3D view.	목록이나 3D 보기에서 전선
 Select all	모두 선택
 Select an element in the list or the drawing.	목록이나 도면에서 요소를 선택하세요.
 Select an item in the list or in the 3D view.	목록 또는 3D 보기에서 항목을 선택하세요.
-Select and drag elements; Del deletes	요소를 선택하고 끌기. Del로 삭제
-Select and drag nodes; drag the background to pan, scroll to zoom	노드를 선택하고 끌기, 배경을 끌어 이동, 스크롤하여 확대/축소
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	요소를 선택하고 끌기. 선택한 요소의 그립으로 크기를 바꾸고 원형 그립으로 회전. Del로 삭제
 Select assembly	어셈블리 선택
 Select device	장치 선택
 Select none	선택 안 함

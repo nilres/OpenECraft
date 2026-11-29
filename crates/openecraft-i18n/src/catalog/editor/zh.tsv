@@ -1967,8 +1967,7 @@ Select a wire in the list or in the 3D view.	在列表或 3D 视图中选择一�
 Select all	全选
 Select an element in the list or the drawing.	在列表或图形中选择一个元素。
 Select an item in the list or in the 3D view.	在列表或 3D 视图中选择元件。
-Select and drag elements; Del deletes	选择并拖动元素；Del 删除
-Select and drag nodes; drag the background to pan, scroll to zoom	选择并拖动节点；拖动背景可平移，滚动鼠标滚轮可缩放
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	选择并拖动元素；拖动所选元素的夹点可改变大小，拖动圆点可旋转；Del 删除
 Select assembly	选择组件
 Select device	选择设备
 Select none	全部不选
