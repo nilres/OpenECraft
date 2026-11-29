@@ -3,7 +3,7 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
-## [0.1.4] - unreleased
+## [0.1.4] - 2026-11-29
 
 - **Installation plan pages of existing buildings from the page view:** *Start › New
   page › New installation plan page* lists the levels of the buildings that have rooms

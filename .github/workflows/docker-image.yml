@@ -24,7 +24,7 @@ on:
         type: string
         required: true
       cache-from:
-        description: Build caches read, those of the job docker of ci.yml
+        description: Build caches read, those the workflows of the images write
         type: string
         required: true
       cache-to:

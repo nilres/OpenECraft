@@ -41,8 +41,8 @@ jobs:
       image: openecraft-project-server
       target: project-server
       check: check-server.sh project
-      # The cache of the servers is the one of ci.yml, which the image of the parts
-      # server writes: both are built by the same stage.
+      # The cache of the servers, which the image of the parts server writes: both are
+      # built by the same stage.
       cache-from: type=gha
       ref: ${{ inputs.ref }}
       tags: ${{ inputs.tags }}

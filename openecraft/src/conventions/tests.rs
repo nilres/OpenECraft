@@ -342,6 +342,45 @@ fn the_release_workflow_collects_files_in_a_new_directory() {
     }
 }
 
+/// CI compiles the programs once per platform and the pages once; the packages and the
+/// Docker images take those builds. The images replace the stages of the Dockerfile
+/// that compile with a folder the job `docker` lays out as these stages leave it.
+#[test]
+fn ci_compiles_once_and_the_images_take_its_builds() {
+    let read = |path: &str| std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n");
+    let ci = read(".github/workflows/ci.yml");
+    let dockerfile = read("installer/docker/Dockerfile");
+    assert!(!ci.contains("cargo build"), "ci.yml compiles through the build scripts");
+    for (script, programs) in [
+        ("installer\\windows\\build.ps1", "installer\\windows\\build.ps1 -Programs"),
+        ("installer/linux/build.sh", "installer/linux/build.sh programs"),
+        ("installer/macos/build.sh", "installer/macos/build.sh programs"),
+    ] {
+        assert_eq!(ci.matches(programs).count(), 1, "ci.yml builds the programs of {script} once");
+        assert!(ci.matches(script).count() > 1, "ci.yml packages with {script}");
+    }
+    let stages = ["build", "web-compressed", "website-build"];
+    for stage in stages {
+        assert!(dockerfile.contains(&format!(" AS {stage}\n")), "Dockerfile: stage {stage}");
+        assert!(ci.contains(&format!("build-contexts: {stage}=${{{{ runner.temp }}}}/docker\n")), "ci.yml replaces {stage}");
+    }
+    let mut copies = 0;
+    for line in dockerfile.lines() {
+        let Some((stage, rest)) = line.strip_prefix("COPY --from=").and_then(|rest| rest.split_once(' ')) else { continue };
+        if !stages.contains(&stage) {
+            continue;
+        }
+        let source = rest.split(' ').next().unwrap();
+        let folder = match source.strip_suffix('/') {
+            Some(folder) => folder,
+            None => &source[..source.rfind('/').unwrap()],
+        };
+        assert!(ci.contains(&format!("path: ${{{{ runner.temp }}}}/docker{folder}\n")), "ci.yml lays out {folder} for {line}");
+        copies += 1;
+    }
+    assert_eq!(copies, 6, "the images copy the servers, the licenses and three web folders");
+}
+
 /// `snap pack` refuses licenses missing in the list of snapd, which fails the release.
 #[test]
 fn the_snap_names_only_licenses_snapd_knows() {

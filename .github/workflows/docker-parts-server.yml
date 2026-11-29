@@ -41,7 +41,8 @@ jobs:
       image: openecraft-parts-server
       target: parts-server
       check: check-server.sh parts
-      # The cache of the servers is the one of ci.yml, written by this image there too.
+      # The cache of the servers, shared with the image of the project server (ci.yml
+      # builds its images from the programs of its job build-linux, without a cache).
       cache-from: type=gha
       cache-to: type=gha,mode=max
       ref: ${{ inputs.ref }}

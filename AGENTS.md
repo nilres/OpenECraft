@@ -56,6 +56,9 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   `installer/about.toml`); the installer scripts take the version from
   `[workspace.package]` of the root `Cargo.toml`, which every crate inherits
   (`version.workspace = true`)
+- CI (`.github/workflows/ci.yml`) compiles the programs once per platform and the web
+  pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
+  the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
 - Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
   `CHANGELOG.md` gets an entry for user-visible changes
 - The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.

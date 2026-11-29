@@ -11,6 +11,15 @@
 # ghcr.io/<owner>/openecraft-website on master and for release tags (docs/installation.md). The Rust version is the one pinned in
 # .github/workflows/ci.yml, cargo-about and trunk the ones of the installer scripts and
 # the job `web` (docs/releasing.md).
+#
+# The stages `build`, `web-compressed` and `website-build` compile the programs and the
+# pages. CI compiles them once in its jobs `build-linux` and `web` and replaces these
+# stages with a folder of their files (named build contexts), laid out as the stages
+# leave them: out/ (the servers and THIRD-PARTY-LICENSES.html), web/editor/,
+# web/website/ and web/website-editor/ (compressed):
+#
+#   docker buildx build --build-context build=<folder> --build-context web-compressed=<folder> \
+#       --build-context website-build=<folder> -f installer/docker/Dockerfile --target website .
 
 ARG RUST_VERSION=1.97.0
 ARG NGINX_VERSION=1.28
@@ -83,7 +92,9 @@ RUN cargo fetch --locked \
 # them (compress.sh), which nginx sends as they are (editor-web.conf) instead of
 # compressing 30 MB for every visitor.
 FROM web-build AS web-compressed
-RUN sh installer/docker/compress.sh /src/openecraft/dist
+RUN sh installer/docker/compress.sh /src/openecraft/dist \
+    && mkdir /web \
+    && mv /src/openecraft/dist /web/editor
 
 # Static files served by nginx as an unprivileged user on port 8080. The page reaches the
 # parts and project servers from the browser: give their addresses in the editor (the
@@ -108,7 +119,7 @@ ENV OPENECRAFT_SITE_URL= \
 COPY installer/docker/editor-web.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=0755 installer/docker/website-config.sh /docker-entrypoint.d/40-openecraft-website-config.sh
 COPY --chmod=0755 installer/docker/website-site.sh /docker-entrypoint.d/41-openecraft-website-site.sh
-COPY --from=web-compressed /src/openecraft/dist/ /usr/share/nginx/html/
+COPY --from=web-compressed /web/editor/ /usr/share/nginx/html/
 EXPOSE 8080
 
 # The website (website/, docs/website.md): the page with its live demos, and the web
@@ -131,7 +142,10 @@ RUN OPENECRAFT_TOUR_URL="$OPENECRAFT_TOUR_URL" sh installer/web/tour.sh \
     && cd ../openecraft \
     && trunk build --release --public-url ./ --dist /src/target/website-editor \
     && cd .. \
-    && sh installer/docker/compress.sh /src/website/dist /src/target/website-editor
+    && sh installer/docker/compress.sh /src/website/dist /src/target/website-editor \
+    && mkdir /web \
+    && mv /src/website/dist /web/website \
+    && mv /src/target/website-editor /web/website-editor
 
 # Static files served by nginx as an unprivileged user on port 8080: the website at /,
 # the web editor at /editor/. Where the links of the page lead and the legal notice
@@ -177,8 +191,8 @@ COPY --chmod=0755 installer/docker/website-site.sh /docker-entrypoint.d/41-opene
 COPY --chmod=0755 installer/docker/website-numbers.sh /docker-entrypoint.d/42-openecraft-website-numbers.sh
 COPY --chmod=0755 installer/docker/website-videos.sh /docker-entrypoint.d/43-openecraft-website-videos.sh
 COPY --chmod=0755 installer/docker/website-indexnow.sh /docker-entrypoint.d/44-openecraft-website-indexnow.sh
-COPY --from=website-build /src/website/dist/ /usr/share/nginx/html/
-COPY --from=website-build /src/target/website-editor/ /usr/share/nginx/html/editor/
+COPY --from=website-build /web/website/ /usr/share/nginx/html/
+COPY --from=website-build /web/website-editor/ /usr/share/nginx/html/editor/
 # Last, so that new numbers leave the layers above as they are.
 ARG OPENECRAFT_STARS=0
 ARG OPENECRAFT_CONTRIBUTORS=0

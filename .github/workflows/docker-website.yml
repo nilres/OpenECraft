@@ -41,7 +41,7 @@ jobs:
       image: openecraft-website
       target: website
       check: check-website.sh
-      # The caches of ci.yml: the website builds on the stage of the web editor.
+      # The website builds on the stage of the web editor, whose cache docker-web.yml writes.
       cache-from: |
         type=gha,scope=editor-web
         type=gha,scope=website

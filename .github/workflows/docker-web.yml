@@ -41,7 +41,7 @@ jobs:
       image: openecraft-web
       target: editor-web
       check: check-editor-web.sh
-      # The cache of the web build is the one of ci.yml (scope editor-web).
+      # The cache of the web build (scope editor-web), shared with the website's image.
       cache-from: type=gha,scope=editor-web
       cache-to: type=gha,scope=editor-web,mode=max
       ref: ${{ inputs.ref }}

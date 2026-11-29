@@ -137,10 +137,14 @@ fn the_sitemap_names_the_days_the_pages_changed() {
     let build = dockerfile.split("AS website-build").nth(1).and_then(|rest| rest.split("\nFROM ").next()).unwrap();
     assert!(build.contains("ARG OPENECRAFT_PAGES_URL=") && build.contains("OPENECRAFT_PAGES_URL=\"$OPENECRAFT_PAGES_URL\" sh installer/web/pages.sh"));
     assert!(build.find("installer/web/pages.sh").unwrap() < build.find("trunk build").unwrap());
-    for workflow in ["ci.yml", "docker-image.yml"] {
+    // CI fetches it in the job `web`, whose pages its image takes; the image rebuilt
+    // alone hands it to both builds of the website.
+    for (workflow, uses) in [("ci.yml", 1), ("docker-image.yml", 2)] {
         let text = read(&format!("../.github/workflows/{workflow}"));
-        assert_eq!(text.matches(&format!("OPENECRAFT_PAGES_URL=${{{{ vars.OPENECRAFT_SITE_URL || 'https://openecraft.org/' }}}}{FILE}")).count(), 2, "{workflow}");
+        assert_eq!(text.matches(&format!("OPENECRAFT_PAGES_URL=${{{{ vars.OPENECRAFT_SITE_URL || 'https://openecraft.org/' }}}}{FILE}")).count(), uses, "{workflow}");
     }
+    let ci = read("../.github/workflows/ci.yml");
+    assert!(ci.find("installer/web/pages.sh").unwrap() < ci.find("working-directory: website").unwrap());
     assert!(read("../.gitignore").replace("\r\n", "\n").contains(&format!("\n/website/{FILE}\n")));
     assert!(read("../crates/openecraft-site/examples/site.rs").contains("website.join(changes::FILE)"));
     // The sitemap takes the days from the file, which is no page for a search engine.

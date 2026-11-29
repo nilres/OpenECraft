@@ -2,7 +2,7 @@
 
 How a version of OpenECraft is released. A tag `v<version>` starts
 `.github/workflows/release.yml`: it checks the version, builds every package with the
-jobs of `ci.yml` and creates a draft GitHub release with them.
+jobs of `ci.yml` ([jobs](#jobs)) and creates a draft GitHub release with them.
 
 ## Steps
 
@@ -40,6 +40,32 @@ Publishing a release (not a pre-release) posts it in the `#announcements` channe
 the Discord server (`.github/workflows/discord.yml`, which also posts the new videos
 of the YouTube channel); its webhook is the secret `DISCORD_WEBHOOK_URL` of the
 repository, without it nothing is posted.
+
+## Jobs
+
+`ci.yml` compiles the release programs once per platform and the web pages once; the
+packages and the Docker images are made from those builds, and the tests run beside
+them. The release is drafted only when every job has passed.
+
+| Job | Needs | Does |
+| --- | --- | --- |
+| `test` | | `cargo test` and `cargo clippy` on Windows, Linux and macOS (debug profile) |
+| `build-windows` | | the programs with a static C runtime (`installer/windows/build.ps1 -Programs`), artifact `programs-windows` |
+| `build-linux` | | the programs in Debian 12 (`installer/linux/build.sh programs`) and `THIRD-PARTY-LICENSES.html`, artifact `programs-linux` |
+| `build-macos` | | the programs for Apple silicon and Intel (`installer/macos/build.sh programs`), artifact `programs-macos` |
+| `web` | | clippy for WebAssembly, the web editor (also with relative addresses for the website's image, artifact `website-editor`), the parts manager and the website |
+| `windows-installer` | `build-windows` | signs the programs, the setup and the MCP bundle of Windows |
+| `linux-packages` | `build-linux` | tar.gz, deb, rpm, AppImage and the MCP bundle of Linux, in Debian 12 |
+| `flatpak`, `snap` | `build-linux` | the Flatpak and the snap |
+| `macos-dmg` | `build-macos` | the universal apps, signed and notarized, the disk image and the MCP bundle of macOS |
+| `docker` | `build-linux`, `web` | the four images, checked, and pushed on master and for a release tag |
+
+The build scripts take the programs built before with `OPENECRAFT_BIN_DIR=<dir>` (on
+macOS `<dir>/<target>/release/`, as cargo writes them). The Docker images replace the
+stages of `installer/docker/Dockerfile` that compile (`build`, `web-compressed`,
+`website-build`) with a folder of these files (named build contexts, see the head of
+the Dockerfile); built alone (`docker build`, the workflows `docker-*.yml`) they still
+compile everything themselves.
 
 ## Pinned versions
 

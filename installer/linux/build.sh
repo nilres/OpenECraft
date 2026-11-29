@@ -21,7 +21,9 @@
 #
 # All formats need cargo-about for the third-party licenses
 # (cargo install cargo-about@0.9.3 --locked --features cli).
-# OPENECRAFT_BIN_DIR=<dir> packages binaries built before instead of running cargo.
+# OPENECRAFT_BIN_DIR=<dir> packages binaries built before instead of running cargo;
+# `build.sh programs` only builds them (target/release), as CI does once for all
+# packages and the Docker images of the servers.
 
 set -euo pipefail
 umask 022
@@ -44,6 +46,17 @@ die() { echo "error: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null || die "$1 not found, needed for $2"; }
 
 [ -n "$version" ] || die "no version in [workspace.package] of Cargo.toml"
+
+build_programs() {
+    cargo build --release --locked --manifest-path "$root/Cargo.toml" \
+        -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
+}
+
+if [ "${formats[*]}" = programs ]; then
+    build_programs
+    exit 0
+fi
+
 need cargo-about "the third-party licenses (cargo install cargo-about@0.9.3 --locked --features cli)"
 grep -q "<release version=\"$version\"" "$here/$id.metainfo.xml" \
     || die "add <release version=\"$version\" date=\"…\"/> to installer/linux/$id.metainfo.xml"
@@ -51,8 +64,7 @@ grep -q "<release version=\"$version\"" "$here/$id.metainfo.xml" \
 if [ -n "${OPENECRAFT_BIN_DIR:-}" ]; then
     bin_dir="$OPENECRAFT_BIN_DIR"
 else
-    cargo build --release --locked --manifest-path "$root/Cargo.toml" \
-        -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
+    build_programs
     bin_dir="$root/target/release"
 fi
 
@@ -296,7 +308,7 @@ for format in "${formats[@]}"; do
         appimage) build_appimage ;;
         flatpak) build_flatpak ;;
         snap) build_snap ;;
-        *) die "unknown format $format (tar.gz, deb, rpm, appimage, flatpak, snap)" ;;
+        *) die "unknown format $format (tar.gz, deb, rpm, appimage, flatpak, snap; programs alone)" ;;
     esac
 done
 ls -l "$out"

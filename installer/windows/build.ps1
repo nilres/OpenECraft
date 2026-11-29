@@ -9,6 +9,13 @@
 #
 # WINDOWS_SIGN_CERT=<.pfx file> and WINDOWS_SIGN_PASSWORD sign the programs and the setup
 # with signtool (Windows SDK); otherwise they stay unsigned.
+#
+# OPENECRAFT_BIN_DIR=<dir> packages the programs built before (and signs them there)
+# instead of running cargo; -Programs only builds them
+# (target\x86_64-pc-windows-msvc\release), as CI does once for the setup and the MCP
+# bundle.
+
+param([switch]$Programs)
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -20,14 +27,21 @@ if ($manifest -notmatch '(?ms)^\[workspace\.package\][^\[]*?^version\s*=\s*"([^"
     throw 'no version in [workspace.package] of Cargo.toml'
 }
 $version = $Matches[1]
+
+if ($env:OPENECRAFT_BIN_DIR -and -not $Programs) {
+    $bin = (Resolve-Path $env:OPENECRAFT_BIN_DIR).Path
+} else {
+    $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS = '-C target-feature=+crt-static'
+    cargo build --release --locked --target $target --manifest-path "$root\Cargo.toml" `
+        -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    if ($Programs) { exit 0 }
+    $bin = "$root\target\$target\release"
+}
+
 if (-not (Get-Command cargo-about -ErrorAction SilentlyContinue)) {
     throw 'cargo-about not found: cargo install cargo-about@0.9.3 --locked --features cli'
 }
-
-$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS = '-C target-feature=+crt-static'
-cargo build --release --locked --target $target --manifest-path "$root\Cargo.toml" `
-    -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $iscc = @(
     (Get-Command iscc.exe -ErrorAction SilentlyContinue).Source,
@@ -53,13 +67,13 @@ if ($env:WINDOWS_SIGN_CERT) {
     $signArgs = 'sign', '/fd', 'sha256', '/tr', 'http://timestamp.digicert.com', '/td', 'sha256',
         '/f', $env:WINDOWS_SIGN_CERT, '/p', $env:WINDOWS_SIGN_PASSWORD
     foreach ($exe in 'openecraft', 'openecraft-parts-manager', 'openecraft-cli', 'openecraft-parts-server', 'openecraft-project-server') {
-        & $signtool @signArgs "$root\target\$target\release\$exe.exe"
+        & $signtool @signArgs "$bin\$exe.exe"
         if ($LASTEXITCODE -ne 0) { throw "signing $exe.exe failed" }
     }
     # Inno Setup signs the setup and the uninstaller ($q is a quote, $f the file).
     $sign = '/DSignTool', ('/Ssigntool=$q' + $signtool + '$q ' + (($signArgs | ForEach-Object { if ($_ -match '\s') { '$q' + $_ + '$q' } else { $_ } }) -join ' ') + ' $f')
 }
 
-& $iscc "/DAppVersion=$version" "/DBinDir=$root\target\$target\release" "/DOutputDir=$root\target\installer" `
+& $iscc "/DAppVersion=$version" "/DBinDir=$bin" "/DOutputDir=$root\target\installer" `
     "/DNotices=$work\THIRD-PARTY-LICENSES.html" @sign "$PSScriptRoot\openecraft.iss"
 exit $LASTEXITCODE

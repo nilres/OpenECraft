@@ -11,6 +11,9 @@
 # third-party licenses (cargo install cargo-about@0.9.3 --locked --features cli).
 #
 # MACOS_TARGETS="aarch64-apple-darwin" builds for one architecture only.
+# OPENECRAFT_BIN_DIR=<dir> packages the programs built before, in <dir>/<target>/release/
+# as cargo writes them below target/, instead of running cargo; `build.sh programs` only
+# builds them, as CI does once for the disk image and the MCP bundle.
 # MACOS_SIGN_IDENTITY="Developer ID Application: …" signs with that certificate
 # (hardened runtime), otherwise the apps are signed ad hoc.
 # MACOS_NOTARY_PROFILE=<keychain profile of notarytool> notarizes and staples the image
@@ -26,16 +29,22 @@ work="$out/macos"
 id=io.github.nilres.OpenECraft
 version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)".*/\1/p' "$root/Cargo.toml" | head -n 1)"
 [ -n "$version" ] || { echo "error: no version in [workspace.package] of Cargo.toml" >&2; exit 1; }
-command -v cargo-about >/dev/null || { echo "error: cargo-about not found (cargo install cargo-about@0.9.3 --locked --features cli)" >&2; exit 1; }
 # shellcheck disable=SC2206
 targets=(${MACOS_TARGETS:-aarch64-apple-darwin x86_64-apple-darwin})
 identity="${MACOS_SIGN_IDENTITY:--}"
 
 export MACOSX_DEPLOYMENT_TARGET=11.0
-for target in "${targets[@]}"; do
-    cargo build --release --locked --target "$target" --manifest-path "$root/Cargo.toml" \
-        -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
-done
+if [ "${1:-}" = programs ] || [ -z "${OPENECRAFT_BIN_DIR:-}" ]; then
+    for target in "${targets[@]}"; do
+        cargo build --release --locked --target "$target" --manifest-path "$root/Cargo.toml" \
+            -p openecraft -p openecraft-parts-manager -p openecraft-cli -p openecraft-parts-server -p openecraft-project-server
+    done
+    [ "${1:-}" != programs ] || exit 0
+    bin_dir="$root/target"
+else
+    bin_dir="$OPENECRAFT_BIN_DIR"
+fi
+command -v cargo-about >/dev/null || { echo "error: cargo-about not found (cargo install cargo-about@0.9.3 --locked --features cli)" >&2; exit 1; }
 
 # Universal binary of one program (the slices of all targets).
 universal() {
@@ -43,9 +52,10 @@ universal() {
     local -a slices
     slices=()
     for target in "${targets[@]}"; do
-        slices+=("$root/target/$target/release/$1")
+        slices+=("$bin_dir/$target/release/$1")
     done
     lipo -create -output "$2" "${slices[@]}"
+    chmod 755 "$2"
 }
 
 # info_plist <name> <bundle id> <executable>
