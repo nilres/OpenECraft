@@ -678,6 +678,29 @@ impl App {
                         }
                     });
                 }
+                // The floor plan of a level of a building as a page: drawn from its rooms,
+                // and what is dragged on the page moves in the layout.
+                ui.menu_button(tr("New installation plan page"), |ui| {
+                    let levels = openecraft_core::installation::plan_levels(&self.session.prj);
+                    let mut buildings: Vec<String> = levels.iter().map(|l| l.building.clone()).collect();
+                    buildings.dedup();
+                    for building in &buildings {
+                        let of: Vec<_> = levels.iter().filter(|l| &l.building == building).collect();
+                        for l in &of {
+                            if ui.button(format!("{} {}", l.building, l.level)).clicked() {
+                                self.add_page(PageKind::InstallationPlan(l.id));
+                                ui.close();
+                            }
+                        }
+                        if of.len() > 1 && ui.button(tr_fmt!("All levels of {}", building)).on_hover_text(tr("A page for every level that has none yet")).clicked() {
+                            self.add_plan_pages(&ctx, building);
+                            ui.close();
+                        }
+                    }
+                    if levels.is_empty() {
+                        ui.weak(tr("Create a building with rooms in the layout first."));
+                    }
+                });
             }
             Cmd::Align => {
                 for a in Align::ALL {

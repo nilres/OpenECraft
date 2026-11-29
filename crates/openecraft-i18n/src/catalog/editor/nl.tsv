@@ -65,6 +65,7 @@ A new project	Een nieuw project
 A new release is downloaded in the background and installed when you close OpenECraft.	Een nieuwe versie wordt op de achtergrond gedownload en geïnstalleerd wanneer u OpenECraft sluit.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Een nieuwe versie wordt op de achtergrond gedownload en vervangt deze installatie; ze wordt vanaf de volgende start gebruikt.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Een genummerde sectie die pagina's bevat zoals een map; de paginanamen beginnen met het nummer ervan (2.3.1)
+A page for every level that has none yet	Een pagina voor elk niveau dat er nog geen heeft
 A picture kept in the form, e.g. the company logo	Een afbeelding die in het formulier wordt bewaard, bijv. het bedrijfslogo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Een profiel wijst de neutrale velden toe aan de kolomnamen van een bepaald systeem (bijv. MATNR voor het ERP-nummer in SAP). Zonder toewijzing worden gangbare Engelse en Duitse namen herkend.
 A project definition based on this one, with its own defaults and scheme	Een projectdefinitie op basis van deze, met eigen standaardwaarden en schema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Alle apparaten met montagegegevens zi
 All enclosures	Alle behuizingen
 All groups	Alle groepen
 All levels	Alle verdiepingen
+All levels of {}	Alle niveaus van {}
 All objects	Alle objecten
 All other points of the name	Alle andere punten met de naam
 All pages	Alle pagina's
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Voor
 Covers	Bedekt
 Covers what is behind the text	Bedekt wat achter de tekst ligt
 Create	Maken
+Create a building with rooms in the layout first.	Maak eerst een gebouw met ruimtes in de montageruimte.
 Create an enclosure in the panel layout first.	Maak eerst een behuizing in de kastlay-out.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Maak een behuizing of een ruimte (Montageruimte › Nieuwe behuizing, Nieuwe ruimte) om met de montage-indeling te beginnen.
 Create and open	Aanmaken en openen
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} geïmporteerd in de artikeldatabase en toegevoegd als behuizing {}
 {} imported into the parts database and placed as {}	{} in de artikeldatabase geïmporteerd en geplaatst als {}
 {} in {}	{} in {}
+{} installation plan pages added	{} installatieplanpagina's toegevoegd
 {} is in the schematic	{} staat in het schema
 {} is in the schematic: cable {} from {}	{} staat in het schema: kabel {} van {}
 {} is neither in the parts database nor on the parts server	{} staat niet in de artikeldatabase en niet op de artikelserver

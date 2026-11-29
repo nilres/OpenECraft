@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Tilføjer en jordelektrode til en bygning: en fundamentjord i bundpladen på det laveste niveau langs ydervæggene i masker, en ringjord i jorden rundt om væggene eller et jordspyd; materialet kommer i styklisten
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Tilføjer en kapsling: fra et system i en af dets størrelser (eller en brugerdefineret størrelse) eller fra en kapslingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Tilføjer en udligningsleder mellem to udligningspunkter (hovedjordskinne, kapslinger, ledende omrids, metalliske kabelbærere)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Tilføjer en installationsplanside for hver etage med rum, der endnu ikke har en; siderne tegnes ud fra rummene, og det, der trækkes på dem, flyttes i monteringsrummet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Tilføjer eller ændrer et mærkningsskema i projektet, fjerner det eller vælger det skema, der bruges til mærkningseksporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Tilføjer eller ændrer en maskine i projektet (en indbygget maskine med samme id erstattes) eller fjerner den
 Adds the devices of a template to a segment	Føjer enhederne fra en skabelon til et segment
@@ -82,6 +83,7 @@ Bonding point	Udligningspunkt
 Border around the text	Kant omkring teksten
 Both classes are needed	Begge klasser er påkrævet
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Bygning (placering, f.eks. +B1); uden bygning og tag: et jordmonteret felt på grunden
+Building (location, e.g. +B1); without it: all buildings	Bygning (sted, f.eks. +B1); uden: alle bygninger
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anlæggets bygninger med niveauer, skakte, trapper og tage med solcellefelter, jordelektroder og lynbeskyttelse, rum på niveauerne og forbindelser mellem bygninger
 Bus system name	Bussystemets navn
 Bus system name, e.g. PN/IE_1	Bussystemets navn, f.eks. PN/IE_1

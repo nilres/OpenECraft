@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Добавляет заземлитель к зданию: фундаментный заземлитель в фундаментной плите нижнего уровня вдоль наружных стен с ячейками, кольцевой заземлитель в грунте вокруг стен или вертикальный заземлитель; его материал попадает в спецификацию
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Добавляет корпус: системы в одном из её размеров (или в пользовательском размере) либо из изделия корпуса
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Добавляет проводник уравнивания потенциалов между двумя точками подключения (главная заземляющая шина, корпуса, проводящие контуры, металлические кабельные конструкции)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Добавляет лист плана инсталляции для каждого уровня с помещениями, у которого его ещё нет; листы рисуются по помещениям, а то, что на них перетаскивают, перемещается в монтажном пространстве
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Добавляет или изменяет схему маркировки проекта, удаляет её или выбирает схему для экспорта маркировки
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Добавляет или изменяет станок проекта (встроенный станок с тем же ID заменяется) или удаляет его
 Adds the devices of a template to a segment	Добавляет устройства шаблона в сегмент
@@ -82,6 +83,7 @@ Bonding point	Точка подключения уравнивания поте�
 Border around the text	Граница вокруг текста
 Both classes are needed	Требуются оба класса
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Здание (место, напр. +B1); без здания и крыши: наземное поле на участке
+Building (location, e.g. +B1); without it: all buildings	Здание (место, например +B1); без него: все здания
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Здания установки с уровнями, шахтами, лестницами и крышами с фотоэлектрическими полями, заземлителями и молниезащитой, помещениями на уровнях и связями между зданиями
 Bus system name	Имя шинной системы
 Bus system name, e.g. PN/IE_1	Имя шинной системы, например PN/IE_1

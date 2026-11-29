@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Adiciona um eletrodo de aterramento a um edifício: um eletrodo de fundação na laje do seu nível mais baixo ao longo das paredes externas em malhas, um anel de aterramento no solo em volta das paredes ou uma haste de aterramento; o seu material vai para a lista de materiais
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Adiciona um gabinete: de um sistema em um de seus tamanhos (ou um tamanho personalizado), ou a partir de uma peça de gabinete
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Adiciona um condutor de equipotencialização entre dois pontos de equipotencialização (barramento de aterramento principal, gabinetes, contornos condutores, suportes metálicos)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Adiciona uma página de plano de instalação para cada nível com salas que ainda não tem; as páginas são desenhadas a partir das salas, e o que é arrastado nelas move-se no espaço de montagem
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Adiciona ou altera um esquema de etiquetagem do projeto, remove-o ou seleciona o esquema usado para a exportação de marcação
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Adiciona ou altera uma máquina do projeto (uma máquina integrada com o mesmo ID é substituída) ou a remove
 Adds the devices of a template to a segment	Adiciona os dispositivos de um modelo a um segmento
@@ -82,6 +83,7 @@ Bonding point	Ponto de equipotencialização
 Border around the text	Borda em volta do texto
 Both classes are needed	As duas classes são necessárias
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Edifício (local, p. ex. +B1); sem edifício e telhado: um arranjo no solo no terreno
+Building (location, e.g. +B1); without it: all buildings	Edifício (local, p. ex. +B1); sem ele: todos os edifícios
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Edifícios da planta com níveis, shafts, escadas e telhados com arranjos FV, eletrodos de aterramento e proteção contra descargas atmosféricas, ambientes nos níveis e ligações entre edifícios
 Bus system name	Nome do sistema de barramento
 Bus system name, e.g. PN/IE_1	Nome do sistema de barramento, por exemplo, PN/IE_1

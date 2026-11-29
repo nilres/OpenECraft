@@ -65,6 +65,7 @@ A new project	Новий проєкт
 A new release is downloaded in the background and installed when you close OpenECraft.	Нова версія завантажується у фоновому режимі й встановлюється під час закриття OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Нова версія завантажується у фоновому режимі й замінює цю інсталяцію; вона використовується з наступного запуску.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Нумерований розділ, що містить сторінки як тека; імена сторінок починаються з його номера (2.3.1)
+A page for every level that has none yet	Сторінка для кожного рівня, який її ще не має
 A picture kept in the form, e.g. the company logo	Зображення, збережене у формі, наприклад логотип компанії
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профіль зіставляє нейтральні поля з назвами стовпців певної системи (напр. MATNR для номера ERP у SAP). Без зіставлення розпізнаються поширені англійські та німецькі назви.
 A project definition based on this one, with its own defaults and scheme	Визначення проєкту на основі цього, з власними стандартними значеннями та схемою
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Усі пристрої з даним
 All enclosures	Усі корпуси
 All groups	Усі групи
 All levels	Усі поверхи
+All levels of {}	Усі рівні будівлі {}
 All objects	Усі об’єкти
 All other points of the name	Усі інші точки з цією назвою
 All pages	Усі сторінки
@@ -469,6 +471,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Ти
 Covers	Накриває
 Covers what is behind the text	Закриває те, що позаду тексту
 Create	Створити
+Create a building with rooms in the layout first.	Спочатку створіть будівлю з приміщеннями в монтажному просторі.
 Create an enclosure in the panel layout first.	Спочатку створіть корпус у компонуванні шафи.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Створіть корпус або приміщення (Монтажний простір › Новий корпус, Нове приміщення), щоб почати компонування.
 Create and open	Створити й відкрити
@@ -2690,6 +2693,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} імпортовано до бази виробів і додано як корпус {}
 {} imported into the parts database and placed as {}	{} імпортовано до бази даних виробів і розміщено як {}
 {} in {}	{} у {}
+{} installation plan pages added	Додано сторінок плану інсталяції: {}
 {} is in the schematic	{} є на схемі
 {} is in the schematic: cable {} from {}	{} на схемі: кабель {} від {}
 {} is neither in the parts database nor on the parts server	{} немає ні в базі даних виробів, ні на сервері виробів

@@ -1806,7 +1806,7 @@ impl Editor {
     /// marked.
     #[allow(clippy::too_many_arguments)]
     fn plan_page(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, prj: &mut Project, an: &Analysis, page_i: usize, world: Option<P>, out: &mut CanvasOutput) {
-        use openecraft_core::installation::{plan_hit, plan_marks, plan_move};
+        use openecraft_core::installation::{plan_anchor, plan_hit, plan_marks, plan_move};
         self.plan_marks.clear();
         let shown = match prj.pages[page_i].kind {
             PageKind::InstallationPlan(level) if !prj.pages[page_i].locked && !self.read_only && self.tool == Tool::Select => render::installation_plan::page_map(prj, an, page_i).map(|map| (level, map)),
@@ -1826,11 +1826,8 @@ impl Editor {
             // It keeps its place under the pointer: a door grabbed at its leaf does not
             // jump with its middle to the pointer.
             self.plan_drag = pressed.and_then(|q| Some((at(prj, q)?, q))).map(|(hit, q)| {
-                let marks = plan_marks(prj, hit, symbol);
-                let n = marks.len().max(1) as f32;
-                let middle = marks.iter().fold([0.0, 0.0], |m, q| [m[0] + q[0] / n, m[1] + q[1] / n]);
                 let pointer = now.plant(q);
-                (hit, now, if marks.is_empty() { [0.0, 0.0] } else { [pointer[0] - middle[0], pointer[1] - middle[1]] })
+                (hit, now, plan_anchor(prj, hit, symbol).map_or([0.0, 0.0], |middle| [pointer[0] - middle[0], pointer[1] - middle[1]]))
             });
             if let Some((hit, ..)) = self.plan_drag {
                 self.plan_selected = Some(hit);
@@ -1867,7 +1864,8 @@ impl Editor {
     }
 
     /// Marks what is selected and what lies under the pointer on a plan page: a ring
-    /// around the symbol of a device, a bar along a door, window or wall.
+    /// around the symbol of a device, a bar along a window or wall, a door along all
+    /// that is drawn of it.
     fn paint_plan_marks(&self, painter: &Painter, rect: Rect, pal: &Palette) {
         for (marks, radius, strong) in &self.plan_marks {
             let ink = if *strong { pal.selected } else { pal.selected.gamma_multiply(0.55) };
@@ -1875,10 +1873,11 @@ impl Editor {
                 [middle] => {
                     painter.circle_stroke(self.w2s(rect, *middle), (radius * 1.5 * self.zoom).max(6.0), Stroke::new(if *strong { 2.0 } else { 1.5 }, ink));
                 }
-                [a, b] => {
-                    painter.line_segment([self.w2s(rect, *a), self.w2s(rect, *b)], Stroke::new(if *strong { 4.0 } else { 3.0 }, ink));
+                [] => {}
+                line => {
+                    let points: Vec<Pos2> = line.iter().map(|q| self.w2s(rect, *q)).collect();
+                    painter.add(EShape::line(points, Stroke::new(if *strong { 4.0 } else { 3.0 }, ink)));
                 }
-                _ => {}
             }
         }
     }

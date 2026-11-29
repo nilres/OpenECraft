@@ -65,6 +65,7 @@ A new project	Uusi projekti
 A new release is downloaded in the background and installed when you close OpenECraft.	Uusi versio ladataan taustalla ja asennetaan, kun suljet OpenECraftin.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uusi versio ladataan taustalla ja se korvaa tämän asennuksen; sitä käytetään seuraavasta käynnistyksestä alkaen.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numeroitu osio, joka sisältää sivuja kuin kansio; sivujen nimet alkavat sen numerolla (2.3.1)
+A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei vielä ole sivua
 A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva, esim. yrityksen logo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Kaikki laitteet, joilla on asennustie
 All enclosures	Kaikki kotelot
 All groups	Kaikki ryhmät
 All levels	Kaikki kerrokset
+All levels of {}	Kaikki kerrokset: {}
 All objects	Kaikki objektit
 All other points of the name	Kaikkiin muihin samannimisiin kohtiin
 All pages	Kaikki sivut
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Kans
 Covers	Kattaa
 Covers what is behind the text	Peittää tekstin takana olevan
 Create	Luo
+Create a building with rooms in the layout first.	Luo ensin asennustilaan rakennus, jossa on tiloja.
 Create an enclosure in the panel layout first.	Luo ensin kotelo kaappiasennuksessa.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Aloita asennuskuva luomalla kotelo tai tila (Asennustila › Uusi kotelo, Uusi tila).
 Create and open	Luo ja avaa
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} tuotu osatietokantaan ja lisätty koteloksi {}
 {} imported into the parts database and placed as {}	{} tuotiin osatietokantaan ja sijoitettiin nimellä {}
 {} in {}	{} ({})
+{} installation plan pages added	Lisättyjä asennussuunnitelmasivuja: {}
 {} is in the schematic	{} on kaaviossa
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella

@@ -65,6 +65,7 @@ A new project	Et nyt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version hentes i baggrunden og installeres, når du lukker OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version hentes i baggrunden og erstatter denne installation; den bruges fra næste start.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Et nummereret afsnit, der indeholder sider som en mappe; sidenavnene begynder med dets nummer (2.3.1)
+A page for every level that has none yet	En side for hver etage, der endnu ikke har en
 A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formularen, f.eks. firmalogoet
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil knytter de neutrale felter til kolonnenavnene i et bestemt system (f.eks. MATNR for ERP-nummeret i SAP). Uden en tilknytning genkendes almindelige engelske og tyske navne.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baseret på denne, med egne standardværdier og eget skema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Alle enheder med monteringsdata er pl
 All enclosures	Alle kapslinger
 All groups	Alle grupper
 All levels	Alle etager
+All levels of {}	Alle etager i {}
 All objects	Alle objekter
 All other points of the name	Alle andre punkter med navnet
 All pages	Alle sider
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Fors
 Covers	Dækker
 Covers what is behind the text	Dækker det, der ligger bag teksten
 Create	Opret
+Create a building with rooms in the layout first.	Opret først en bygning med rum i monteringsrummet.
 Create an enclosure in the panel layout first.	Opret først en kapsling i tavlelayoutet.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Opret en kapsling eller et rum (Monteringsrum › Ny kapsling, Nyt rum) for at begynde monteringslayoutet.
 Create and open	Opret og åbn
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importeret til artikeldatabasen og tilføjet som kapsling {}
 {} imported into the parts database and placed as {}	{} importeret til artikeldatabasen og placeret som {}
 {} in {}	{} i {}
+{} installation plan pages added	{} installationsplansider tilføjet
 {} is in the schematic	{} er i diagrammet
 {} is in the schematic: cable {} from {}	{} er i diagrammet: kabel {} fra {}
 {} is neither in the parts database nor on the parts server	{} findes hverken i artikeldatabasen eller på artikelserveren

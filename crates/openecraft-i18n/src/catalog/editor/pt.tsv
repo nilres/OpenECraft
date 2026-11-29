@@ -65,6 +65,7 @@ A new project	Um novo projeto
 A new release is downloaded in the background and installed when you close OpenECraft.	Uma nova versão é baixada em segundo plano e instalada quando você fecha o OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uma nova versão é baixada em segundo plano e substitui esta instalação; ela é usada a partir da próxima inicialização.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Uma seção numerada que contém páginas como um diretório; os nomes das páginas começam com o seu número (2.3.1)
+A page for every level that has none yet	Uma página para cada nível que ainda não tem
 A picture kept in the form, e.g. the company logo	Uma imagem guardada no formulário, p. ex. o logotipo da empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Todos os dispositivos com dados de mo
 All enclosures	Todos os gabinetes
 All groups	Todos os grupos
 All levels	Todos os pavimentos
+All levels of {}	Todos os níveis de {}
 All objects	Todos os objetos
 All other points of the name	Todos os outros pontos do nome
 All pages	Todas as páginas
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Capa
 Covers	Cobre
 Covers what is behind the text	Cobre o que está atrás do texto
 Create	Criar
+Create a building with rooms in the layout first.	Crie primeiro um edifício com salas no espaço de montagem.
 Create an enclosure in the panel layout first.	Crie primeiro um gabinete no layout do painel.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Crie um gabinete ou uma sala (Espaço de montagem › Novo gabinete, Nova sala) para começar o layout de montagem.
 Create and open	Criar e abrir
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importado para o banco de dados de peças e adicionado como gabinete {}
 {} imported into the parts database and placed as {}	{} importada para o banco de dados de peças e posicionada como {}
 {} in {}	{} em {}
+{} installation plan pages added	{} páginas de plano de instalação adicionadas
 {} is in the schematic	{} está no esquema
 {} is in the schematic: cable {} from {}	{} está no esquema: cabo {} de {}
 {} is neither in the parts database nor on the parts server	{} não está no banco de dados de peças nem no servidor de peças

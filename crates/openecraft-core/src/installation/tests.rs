@@ -887,7 +887,16 @@ fn what_lies_on_the_floor_plan_is_moved_there() {
     // Also on its leaf and swing in the room, and marked from end to end.
     let swing = { let w = panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap(); let q = on_wall(&prj, ri, wall, 400.0 + width / 2.0); let n = panel::site_poses(&prj)[ri].turn([w.normal[0], 0.0, w.normal[1]]); [q[0] + n[0] * width * 0.6, q[1] + n[2] * width * 0.6] };
     assert_eq!(plan_hit(&prj, level, swing, 50.0, 120.0), hit);
-    assert_eq!(plan_marks(&prj, hit.unwrap(), 120.0), [on_wall(&prj, ri, wall, 400.0), on_wall(&prj, ri, wall, 400.0 + width)]);
+    // It is marked on all a plan draws of it: along its gap, up its leaf and back
+    // along its swing; a move leads the middle of its gap to the point.
+    let marks = plan_marks(&prj, hit.unwrap(), 120.0);
+    let near = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).abs() < 1.0 && (a[1] - b[1]).abs() < 1.0;
+    let ends = [on_wall(&prj, ri, wall, 400.0), on_wall(&prj, ri, wall, 400.0 + width)];
+    assert!(marks.len() == 13 && near(marks[0], *marks.last().unwrap()) && ends.iter().all(|e| marks.iter().any(|m| near(*m, *e))), "{marks:?}");
+    let far = marks.iter().map(|m| ((m[0] - marks[1][0]).powi(2) + (m[1] - marks[1][1]).powi(2)).sqrt()).fold(0.0, f32::max);
+    assert!((far - width).abs() < 1.0, "{far}");
+    assert!(near(plan_anchor(&prj, hit.unwrap(), 120.0).unwrap(), on_wall(&prj, ri, wall, 400.0 + width / 2.0)));
+    assert!(near(plan_anchor(&prj, PlanHit::Item { room: ri, item: socket }, 120.0).unwrap(), plan_marks(&prj, PlanHit::Item { room: ri, item: socket }, 120.0)[0]));
     // A device in the swing of the door is grabbed inside the swing, the door on its
     // leaf and on the line of its swing: there the door comes first.
     let into = |prj: &Project, along: f32, off: f32| { let w = panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap(); let q = on_wall(prj, ri, wall, along); let n = panel::site_poses(prj)[ri].turn([w.normal[0], 0.0, w.normal[1]]); [q[0] + n[0] * off, q[1] + n[2] * off] };
@@ -922,6 +931,37 @@ fn what_lies_on_the_floor_plan_is_moved_there() {
     // Nothing far from everything, and no item that is not there.
     assert_eq!(plan_hit(&prj, level, inside(&prj, ri, 5.0, 5.0), 50.0, 120.0), None);
     assert!(plan_move(&mut prj, PlanHit::Item { room: ri, item: 0 }, to).is_err());
+}
+
+#[test]
+fn levels_with_rooms_get_their_installation_plan_pages() {
+    use panel::buildings::{add_building, add_level, add_room};
+    let mut prj = Project::default();
+    let bi = add_building(&mut prj, "+B1").unwrap();
+    let ground = prj.layout.buildings[bi].levels[0].id;
+    let upper = add_level(&mut prj, bi, Some("L1"), None, None).unwrap();
+    add_level(&mut prj, bi, Some("L2"), None, None).unwrap();
+    add_room(&mut prj, "+R1", Some(ground)).unwrap();
+    add_room(&mut prj, "+R2", Some(upper)).unwrap();
+    let other = add_building(&mut prj, "+B2").unwrap();
+    let hall = prj.layout.buildings[other].levels[0].id;
+    add_room(&mut prj, "+R3", Some(hall)).unwrap();
+    // The level without rooms has no plan to show.
+    let levels = plan_levels(&prj);
+    assert_eq!(levels.iter().map(|l| (l.building.as_str(), l.id, l.page)).collect::<Vec<_>>(), [("+B1", ground, None), ("+B1", upper, None), ("+B2", hall, None)]);
+
+    // The pages of one building, after the first page, in the order of its levels.
+    let pages = prj.pages.len();
+    let added = add_plan_pages(&mut prj, Some("+B1"), Some(1)).unwrap();
+    assert_eq!((added.as_slice(), prj.pages.len()), ([1, 2].as_slice(), pages + 2));
+    assert_eq!((prj.pages[1].kind, prj.pages[2].kind), (PageKind::InstallationPlan(ground), PageKind::InstallationPlan(upper)));
+    assert!(prj.pages[1].description.contains("+B1"));
+    // Then those that are missing, at the end; nothing twice, and no unknown building.
+    let added = add_plan_pages(&mut prj, None, None).unwrap();
+    assert_eq!((added.len(), prj.pages.last().unwrap().kind), (1, PageKind::InstallationPlan(hall)));
+    assert!(add_plan_pages(&mut prj, None, None).unwrap().is_empty());
+    assert!(add_plan_pages(&mut prj, Some("+B9"), None).is_err());
+    assert_eq!(plan_levels(&prj)[1].page, Some(2));
 }
 
 #[test]

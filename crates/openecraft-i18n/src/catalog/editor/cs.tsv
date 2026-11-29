@@ -65,6 +65,7 @@ A new project	Nový projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nová verze se stáhne na pozadí a nainstaluje se po zavření OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nová verze se stáhne na pozadí a nahradí tuto instalaci; použije se od příštího spuštění.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Číslovaný oddíl, který obsahuje stránky jako složka; názvy stránek začínají jeho číslem (2.3.1)
+A page for every level that has none yet	Stránka pro každé podlaží, které ji ještě nemá
 A picture kept in the form, e.g. the company logo	Obrázek uložený ve formuláři, např. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutrální pole na názvy sloupců konkrétního systému (např. MATNR pro číslo ERP v SAP). Bez mapování se rozpoznají běžné anglické a německé názvy.
 A project definition based on this one, with its own defaults and scheme	Definice projektu založená na této, s vlastními výchozími hodnotami a schématem
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Všechny přístroje s montážními 
 All enclosures	Všechny skříně
 All groups	Všechny skupiny
 All levels	Všechna podlaží
+All levels of {}	Všechna podlaží budovy {}
 All objects	Všechny objekty
 All other points of the name	Všechny ostatní body názvu
 All pages	Všechny stránky
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Titu
 Covers	Zakrývá
 Covers what is behind the text	Zakryje to, co je za textem
 Create	Vytvořit
+Create a building with rooms in the layout first.	Nejprve vytvořte v montážním prostoru budovu s místnostmi.
 Create an enclosure in the panel layout first.	Nejprve vytvořte skříň v rozvržení rozváděče.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Vytvořte skříň nebo místnost (Montážní prostor › Nová skříň, Nová místnost) a začněte s montážním uspořádáním.
 Create and open	Vytvořit a otevřít
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importováno do databáze dílů a přidáno jako skříň {}
 {} imported into the parts database and placed as {}	{} importován do databáze artiklů a umístěn jako {}
 {} in {}	{} v {}
+{} installation plan pages added	Přidané stránky instalačního plánu: {}
 {} is in the schematic	{} je ve schématu
 {} is in the schematic: cable {} from {}	{} je ve schématu: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} není v databázi artiklů ani na serveru artiklů

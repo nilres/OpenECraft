@@ -815,7 +815,10 @@ lengths of their cables are those of the 3D routing.
   menu *Insert › Outlets, switches, heating* has a tab *Lights* too.
 - **Installation plan pages** (*New installation plan page* in the tab *Electrical
   installation* of the *Buildings* pane, a page type in the *Page properties*; command
-  `add_page kind=installation_plan building=… level=…`) print the installation of one
+  `add_page kind=installation_plan building=… level=…`; in the page view *Start › New
+  page › New installation plan page* with the levels of the buildings that have rooms,
+  and *All levels of …* for a page of every level that has none yet, command
+  `add_installation_plan_pages`) print the installation of one
   level: the walls of its rooms with gaps for the doors and windows, the leaves and
   swings of the doors, the room names, the cabinets and distribution boards standing in
   the rooms (their footprint as the distribution board symbol, with their names), the
@@ -842,6 +845,8 @@ lengths of their cables are those of the 3D routing.
   With the select tool the page is also where the rooms are changed: a device is
   dragged along the walls of its room (onto the nearest one) or across its ceiling, a
   door or window along its wall and a wall of a room across itself, in steps of 10 mm.
+  What lies under the pointer is marked, what was clicked stays marked, a door on all
+  that is drawn of it.
   A door is grabbed at its gap, its leaf or the line of its swing, also where a device
   lies in the swing. Rooms that share a wall each have a wall of their own there: the
   walls on one line that touch are one wall of the building and move together.

@@ -65,6 +65,7 @@ A new project	Nowy projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nowa wersja jest pobierana w tle i instalowana po zamknięciu OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nowa wersja jest pobierana w tle i zastępuje tę instalację; jest używana od następnego uruchomienia.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numerowana sekcja zawierająca strony jak katalog; nazwy stron zaczynają się od jej numeru (2.3.1)
+A page for every level that has none yet	Strona dla każdego poziomu, który jeszcze jej nie ma
 A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, np. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A project definition based on this one, with its own defaults and scheme	Definicja projektu oparta na tej, z własnymi wartościami domyślnymi i schematem
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Wszystkie urządzenia z danymi monta�
 All enclosures	Wszystkie obudowy
 All groups	Wszystkie grupy
 All levels	Wszystkie kondygnacje
+All levels of {}	Wszystkie poziomy budynku {}
 All objects	Wszystkie obiekty
 All other points of the name	Wszystkich innych punktów o tej nazwie
 All pages	Wszystkie strony
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Stro
 Covers	Pokrywa
 Covers what is behind the text	Zakrywa to, co znajduje się za tekstem
 Create	Utwórz
+Create a building with rooms in the layout first.	Najpierw utwórz budynek z pomieszczeniami w przestrzeni montażowej.
 Create an enclosure in the panel layout first.	Najpierw utwórz obudowę w zabudowie szafy.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Utwórz obudowę lub pomieszczenie (Przestrzeń montażowa › Nowa obudowa, Nowe pomieszczenie), aby rozpocząć układ montażowy.
 Create and open	Utwórz i otwórz
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} zaimportowano do bazy części i dodano jako obudowę {}
 {} imported into the parts database and placed as {}	{} zaimportowano do bazy danych artykułów i umieszczono jako {}
 {} in {}	{} w {}
+{} installation plan pages added	Dodane strony planu instalacji: {}
 {} is in the schematic	{} jest na schemacie
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów

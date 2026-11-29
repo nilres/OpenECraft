@@ -65,6 +65,7 @@ A new project	Új projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Az új verzió a háttérben töltődik le, és az OpenECraft bezárásakor települ.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Az új verzió a háttérben töltődik le, és lecseréli ezt a telepítést; a következő indítástól használatos.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Számozott szakasz, amely mappaként tartalmazza az oldalakat; az oldalnevek a számával kezdődnek (2.3.1)
+A page for every level that has none yet	Egy oldal minden olyan szinthez, amelynek még nincs
 A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl. a cég logója
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
 A project definition based on this one, with its own defaults and scheme	Erre épülő projektdefiníció saját alapértékekkel és sémával
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Minden szerelési adattal rendelkező
 All enclosures	Összes szekrény
 All groups	Összes csoport
 All levels	Minden szint
+All levels of {}	{} minden szintje
 All objects	Összes objektum
 All other points of the name	A név összes többi pontja
 All pages	Összes oldal
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Fed�
 Covers	Lefed
 Covers what is behind the text	Eltakarja, ami a szöveg mögött van
 Create	Létrehozás
+Create a building with rooms in the layout first.	Először hozzon létre egy épületet helyiségekkel a szerelési térben.
 Create an enclosure in the panel layout first.	Először hozzon létre egy szekrényt a szekrényelrendezésben.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	A szerelési elrendezés megkezdéséhez hozzon létre egy szekrényt vagy helyiséget (Szerelési tér › Új szekrény, Új helyiség).
 Create and open	Létrehozás és megnyitás
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importálva az alkatrész-adatbázisba és hozzáadva {} szekrényként
 {} imported into the parts database and placed as {}	{} bekerült az alkatrész-adatbázisba, elhelyezve: {}
 {} in {}	{} itt: {}
+{} installation plan pages added	Hozzáadott telepítési terv oldalak: {}
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található

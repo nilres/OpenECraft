@@ -318,3 +318,21 @@ fn a_wrong_plan_option_leaves_the_page_as_it_was() {
     let first = s.project().unwrap().pages[0].name.clone();
     assert!(run(&mut s, "set_page", json!({ "page": first, "legend": false })).is_err());
 }
+
+#[test]
+fn the_levels_of_the_buildings_get_their_plan_pages() {
+    // The office building of the examples: levels with rooms and no plan pages yet.
+    let mut s = with_project(openecraft_core::sample::example("office_building").unwrap());
+    let levels = openecraft_core::installation::plan_levels(s.project().unwrap());
+    assert!(levels.len() > 1 && levels.iter().all(|l| l.page.is_none()));
+    let building = levels[0].building.clone();
+    let before = s.project().unwrap().pages.len();
+    let got = run(&mut s, "add_installation_plan_pages", json!({ "building": building })).unwrap();
+    let pages = got["pages"].as_array().unwrap();
+    assert_eq!(pages.len(), levels.iter().filter(|l| l.building == building).count());
+    assert!(pages[0]["description"].as_str().unwrap().contains(&building));
+    assert_eq!(s.project().unwrap().pages.len(), before + pages.len());
+    // Again nothing is missing; a building that is not there is refused.
+    assert!(run(&mut s, "add_installation_plan_pages", json!({})).unwrap()["pages"].as_array().unwrap().len() + pages.len() == levels.len());
+    assert!(run(&mut s, "add_installation_plan_pages", json!({ "building": "+NONE" })).is_err());
+}

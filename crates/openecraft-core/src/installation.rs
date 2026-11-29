@@ -2153,6 +2153,44 @@ fn push_wire(prj: &mut Project, page: usize, a: P, b: P, cable: &str, core: &str
     prj.pages[page].wires.push(Wire { id, a, b, cable: cable.to_string(), core: core.to_string(), hide_labels: quiet, ..Default::default() });
 }
 
+/// A level of a building that has rooms: what an installation plan page can show.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlanLevel {
+    pub building: String,
+    pub level: String,
+    pub id: u64,
+    /// Its installation plan page, if it has one (the first).
+    pub page: Option<usize>,
+}
+
+/// The levels with rooms of all buildings, building by building from the lowest up.
+pub fn plan_levels(prj: &Project) -> Vec<PlanLevel> {
+    let page = |id: u64| prj.pages.iter().position(|pg| pg.kind == PageKind::InstallationPlan(id));
+    let with_rooms = |id: u64| prj.layout.enclosures.iter().any(|e| e.is_room() && e.level == id);
+    prj.layout
+        .buildings
+        .iter()
+        .flat_map(|b| b.levels.iter().filter(|l| with_rooms(l.id)).map(|l| PlanLevel { building: b.name.clone(), level: l.name.clone(), id: l.id, page: page(l.id) }))
+        .collect()
+}
+
+/// Adds an installation plan page for every level with rooms that has none yet, of
+/// the building named or of all buildings, one after the other from page `at` on (at
+/// the end without it). The pages are drawn from the rooms, and what is dragged on
+/// them moves in the layout. Returns the new pages.
+pub fn add_plan_pages(prj: &mut Project, building: Option<&str>, at: Option<usize>) -> Result<Vec<usize>, String> {
+    if let Some(name) = building.filter(|name| !prj.layout.buildings.iter().any(|b| b.name == *name)) {
+        return Err(tr_fmt!("No building named {}", name));
+    }
+    let levels: Vec<u64> = plan_levels(prj).into_iter().filter(|l| l.page.is_none() && building.is_none_or(|b| l.building == b)).map(|l| l.id).collect();
+    let mut out = Vec::new();
+    for (k, id) in levels.into_iter().enumerate() {
+        let at = at.map_or(prj.pages.len(), |at| (at + k).min(prj.pages.len()));
+        out.push(crate::ops::add_page(prj, PageKind::InstallationPlan(id), at));
+    }
+    Ok(out)
+}
+
 /// What of a level can be moved on its floor plan.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PlanHit {
@@ -2294,8 +2332,32 @@ pub fn plan_hit(prj: &Project, level: u64, at: [f32; 2], reach: f32, symbol: f32
     drawn.or_else(|| item().map(|i| PlanHit::Item { room: i.room, item: i.item })).or(swing).or(wall.map(|w| w.1))
 }
 
+/// The point of what was hit that a move leads to the point it is given (x, z of the
+/// plant): the middle of the symbol of a device, of a door or window in its wall, of
+/// a wall. What is dragged keeps its place under the pointer by it.
+pub fn plan_anchor(prj: &Project, hit: PlanHit, symbol: f32) -> Option<[f32; 2]> {
+    let poses = panel::site_poses(prj);
+    let on_wall = |ri: usize, w: &panel::Wall, u: f32| {
+        let (s, r) = (w.start(), w.right());
+        poses.get(ri).map(|pose| pose.apply([s[0] + r[0] * u, 0.0, s[1] + r[1] * u])).map(|v| [v[0], v[2]])
+    };
+    match hit {
+        PlanHit::Item { item, .. } => items(prj, &poses).iter().find(|i| i.item == item).map(|i| symbol_middle(i, symbol)),
+        PlanHit::Opening { room, item } => {
+            let e = prj.layout.enclosures.get(room)?;
+            let it = e.item(item)?;
+            on_wall(room, &panel::side(e, it.face)?, it.x + it.w / 2.0)
+        }
+        PlanHit::Wall { room, wall } => {
+            let w = *panel::walls(prj.layout.enclosures.get(room)?).get(wall)?;
+            on_wall(room, &w, w.length() / 2.0)
+        }
+    }
+}
+
 /// Where what was hit lies on the floor plan, to mark it (x, z of the plant): the
-/// middle of the symbol of a device, the two ends of a door, window or wall.
+/// middle of the symbol of a device; the line of a wall or window from end to end; of
+/// a door all a plan draws of it, its gap, its leaf and its swing, as one line.
 pub fn plan_marks(prj: &Project, hit: PlanHit, symbol: f32) -> Vec<[f32; 2]> {
     let poses = panel::site_poses(prj);
     let plant = |ri: usize, q: [f32; 2]| poses.get(ri).map(|pose| pose.apply([q[0], 0.0, q[1]])).map(|v| [v[0], v[2]]);
@@ -2307,8 +2369,18 @@ pub fn plan_marks(prj: &Project, hit: PlanHit, symbol: f32) -> Vec<[f32; 2]> {
         PlanHit::Item { item, .. } => items(prj, &poses).iter().filter(|i| i.item == item).map(|i| symbol_middle(i, symbol)).collect(),
         PlanHit::Opening { room, item } => {
             let Some(e) = prj.layout.enclosures.get(room) else { return Vec::new() };
-            let found = e.item(item).and_then(|it| Some((it, panel::side(e, it.face)?)));
-            found.map_or(Vec::new(), |(it, w)| span(room, &w, it.x, it.x + it.w))
+            let Some((it, w)) = e.item(item).and_then(|it| Some((it, panel::side(e, it.face)?))) else { return Vec::new() };
+            if it.opening != panel::Opening::Door || it.swing.slide() != 0.0 {
+                return span(room, &w, it.x, it.x + it.w);
+            }
+            // From the free end of the gap to the hinge, up the leaf and back along
+            // the swing.
+            let (hinge, free) = if it.swing.right() { (it.x + it.w, it.x) } else { (it.x, it.x + it.w) };
+            let side = if it.swing.outward() { -1.0 } else { 1.0 };
+            let (s, r, n) = (w.start(), w.right(), w.normal);
+            let at = |u: f32, v: f32| plant(room, [s[0] + r[0] * u + n[0] * v, s[1] + r[1] * u + n[1] * v]);
+            let swing = (0..=10).map(|k| std::f32::consts::FRAC_PI_2 * k as f32 / 10.0).map(|a| (hinge + (free - hinge) * a.sin(), side * it.w * a.cos()));
+            [(free, 0.0), (hinge, 0.0)].into_iter().chain(swing).filter_map(|(u, v)| at(u, v)).collect()
         }
         PlanHit::Wall { room, wall } => {
             // All of the wall of the building: the ends farthest apart.

@@ -927,7 +927,10 @@ longitudes de sus cables son las del tendido 3D.
 - **Las páginas de plano de instalación** (*Nueva página de plano de instalación* en la
   pestaña *Instalación eléctrica* del panel *Edificios*, un tipo de página en las
   *Propiedades de la página*; comando `add_page kind=installation_plan building=…
-  level=…`) imprimen la instalación de un nivel: los muros de sus salas con huecos para
+  level=…`; en la vista de páginas *Inicio › Nueva página › Nueva página de plano de
+  instalación* con los niveles de los edificios que tienen salas, y *Todos los niveles
+  de …* para una página por nivel que aún no tiene, comando
+  `add_installation_plan_pages`) imprimen la instalación de un nivel: los muros de sus salas con huecos para
   las puertas y ventanas, las hojas y el barrido de las puertas, los nombres de las
   salas, los armarios y cuadros situados en las salas (su planta como símbolo de cuadro
   de distribución, con su nombre), los dispositivos con sus símbolos girados hacia su
@@ -956,7 +959,9 @@ longitudes de sus cables son las del tendido 3D.
   Con la herramienta de selección la página sirve también para cambiar las salas: un
   dispositivo se arrastra a lo largo de las paredes de su sala (a la más cercana) o por
   su techo, una puerta o ventana a lo largo de su pared y una pared de una sala
-  perpendicularmente a sí misma, en pasos de 10 mm. Una puerta se agarra por su hueco,
+  perpendicularmente a sí misma, en pasos de 10 mm. Lo que está bajo el puntero se
+  marca, lo que se ha pulsado queda marcado, una puerta en todo lo que se dibuja de
+  ella. Una puerta se agarra por su hueco,
   su hoja o la línea de su giro, también donde hay un dispositivo dentro del giro. Las
   salas que comparten una pared tienen allí cada una su propia pared: las paredes de
   una misma línea que se tocan son una pared del edificio y se mueven juntas.

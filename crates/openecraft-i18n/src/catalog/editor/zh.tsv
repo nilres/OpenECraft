@@ -64,6 +64,7 @@ A new project	新项目
 A new release is downloaded in the background and installed when you close OpenECraft.	新版本会在后台下载，并在关闭 OpenECraft 时安装。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新版本会在后台下载并替换此安装；从下次启动起生效。
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	像目录一样包含页的编号分节；页名称以其编号开头 (2.3.1)
+A page for every level that has none yet	为每个还没有页的楼层添加一页
 A picture kept in the form, e.g. the company logo	保存在表单中的图像，例如公司标志
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A project definition based on this one, with its own defaults and scheme	基于此定义的项目定义，具有自己的默认值和方案
@@ -134,6 +135,7 @@ All devices between these heights (11.2.1); 0 … 0 switches the check off	所�
 All devices with mounting data are placed.	所有具有安装数据的设备均已放置。
 All enclosures	所有机柜
 All groups	所有组
+All levels of {}	{} 的所有楼层
 All objects	所有对象
 All other points of the name	同名的所有其他点
 All pages	所有页
@@ -466,6 +468,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	封�
 Covers	覆盖
 Covers what is behind the text	遮盖文本后面的内容
 Create	创建
+Create a building with rooms in the layout first.	请先在布局空间中创建带房间的建筑。
 Create an enclosure in the panel layout first.	请先在安装板布局中创建一个机柜。
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	创建机柜或房间（布局空间 › 新建机柜、新建房间）以开始布局。
 Create and open	创建并打开
@@ -2653,6 +2656,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
 {} imported into the parts database and placed as {}	{} 已导入部件数据库并放置为 {}
 {} in {}	{1} 中的 {0}
+{} installation plan pages added	已添加 {} 个安装平面图页
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜

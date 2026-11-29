@@ -65,6 +65,7 @@ A new project	Yeni bir proje
 A new release is downloaded in the background and installed when you close OpenECraft.	Yeni bir sürüm arka planda indirilir ve OpenECraft'ı kapattığınızda yüklenir.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Yeni bir sürüm arka planda indirilir ve bu kurulumun yerini alır; bir sonraki başlatmadan itibaren kullanılır.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Sayfaları bir klasör gibi içeren numaralı bir bölüm; sayfa adları onun numarasıyla başlar (2.3.1)
+A page for every level that has none yet	Henüz sayfası olmayan her kat için bir sayfa
 A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü, ör. şirket logosu
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil, nötr alanları belirli bir sistemin sütun adlarıyla eşler (ör. SAP'de ERP numarası için MATNR). Eşleme yoksa İngilizce ve Almanca yaygın adlar tanınır.
 A project definition based on this one, with its own defaults and scheme	Kendi varsayılanları ve şemasıyla bu tanıma dayanan bir proje tanımı
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Montaj verisi olan tüm cihazlar yerl
 All enclosures	Tüm panolar
 All groups	Tüm gruplar
 All levels	Tüm katlar
+All levels of {}	{} binasının tüm katları
 All objects	Tüm nesneler
 All other points of the name	Adın diğer tüm noktaları
 All pages	Tüm sayfalar
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Kapa
 Covers	Kapsar
 Covers what is behind the text	Metnin arkasında kalanı örter
 Create	Oluştur
+Create a building with rooms in the layout first.	Önce montaj alanında odaları olan bir bina oluşturun.
 Create an enclosure in the panel layout first.	Önce pano yerleşiminde bir pano oluşturun.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Montaj yerleşimine başlamak için bir pano veya oda oluşturun (Montaj alanı › Yeni pano, Yeni oda).
 Create and open	Oluştur ve aç
@@ -2691,6 +2694,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} parça veritabanına aktarıldı ve {} panosu olarak eklendi
 {} imported into the parts database and placed as {}	{} parça veritabanına aktarıldı ve {} olarak yerleştirildi
 {} in {}	{} ({})
+{} installation plan pages added	{} tesisat planı sayfası eklendi
 {} is in the schematic	{} şemada
 {} is in the schematic: cable {} from {}	{} şemada: {} kablosu, {} kaynağından
 {} is neither in the parts database nor on the parts server	{} ne parça veritabanında ne de parça sunucusunda var

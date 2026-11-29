@@ -951,7 +951,10 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
 - **Les pages de plan d'installation** (*Nouvelle page de plan d'installation* dans
   l'onglet *Installation électrique* du volet *Bâtiments*, un type de page dans les
   *Propriétés de la page* ; commande `add_page kind=installation_plan building=…
-  level=…`) impriment l'installation d'un niveau : les murs de ses salles avec des
+  level=…` ; dans la vue des pages *Départ › Nouvelle page › Nouvelle page de plan
+  d'installation* avec les niveaux des bâtiments qui ont des salles, et *Tous les
+  niveaux de …* pour une page par niveau qui n'en a pas encore, commande
+  `add_installation_plan_pages`) impriment l'installation d'un niveau : les murs de ses salles avec des
   ouvertures pour les portes et les fenêtres, les vantaux et le débattement des portes,
   les noms des salles, les armoires et tableaux placés dans les salles (leur emprise
   comme symbole de tableau de distribution, avec leur nom), les appareils avec leurs
@@ -979,7 +982,9 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
   Avec l'outil de sélection, la page sert aussi à modifier les salles : un appareil se
   fait glisser le long des murs de sa salle (sur le plus proche) ou sur son plafond,
   une porte ou une fenêtre le long de son mur et un mur d'une salle perpendiculairement
-  à lui-même, par pas de 10 mm. Une porte se saisit par son ouverture, son vantail ou
+  à lui-même, par pas de 10 mm. Ce qui se trouve sous le pointeur est marqué, ce qui a
+  été cliqué reste marqué, une porte sur tout ce qui en est dessiné.
+  Une porte se saisit par son ouverture, son vantail ou
   la ligne de son débattement, même là où un appareil se trouve dans le débattement.
   Les salles qui partagent un mur y ont chacune leur propre mur : les murs d'une même
   ligne qui se touchent forment un mur du bâtiment et se déplacent ensemble.

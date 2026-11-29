@@ -1025,6 +1025,23 @@ impl App {
         self.show_pane(Pane::Page);
     }
 
+    /// The installation plan pages of the levels of a building that have none yet,
+    /// after the page shown; the first of them is shown.
+    fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
+        let at = (self.session.page + 1).min(self.session.prj.pages.len());
+        match openecraft_core::installation::add_plan_pages(&mut self.session.prj, Some(building), Some(at)) {
+            Ok(pages) => {
+                if let Some(first) = pages.first() {
+                    self.session.page = *first;
+                    self.editor.selection.clear();
+                    self.show_pane(Pane::Page);
+                }
+                self.notify_ok(ctx, tr_fmt!("{} installation plan pages added", pages.len()));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     // ------------------------------------------------------------------ panes and workspaces
 
     /// Shows a pane: the active tab where it is docked, otherwise a window (tools) or a

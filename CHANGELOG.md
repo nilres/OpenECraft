@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - unreleased
 
+- **Installation plan pages of existing buildings from the page view:** *Start › New
+  page › New installation plan page* lists the levels of the buildings that have rooms
+  and adds the page of one of them, or with *All levels of …* a page for every level
+  that has none yet (command `add_installation_plan_pages`)
+  ([panel layout](docs/features/panel-layout.md#installation-outlets-switches-lights-and-their-circuits)).
 - **Installation plan pages are edited by dragging:** with the select tool a device is
   dragged along the walls of its room or across its ceiling, a door or window along its
   wall and a wall of a room across itself, on the page itself. A door is grabbed at its
