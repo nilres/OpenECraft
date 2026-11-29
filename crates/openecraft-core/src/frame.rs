@@ -95,6 +95,7 @@ impl Default for PlotFrame {
             row_labels: Labels::Letters,
             strips: true,
             title_block: String::new(),
+            title_height: 0.0,
         }
     }
 }
@@ -137,10 +138,16 @@ impl PlotFrame {
         (self.border().width() / TITLE_W).min(1.0)
     }
 
+    /// Height of the title block on a 400 mm wide border: the frame's own or the
+    /// standard one.
+    pub fn title_height(&self) -> f32 {
+        if self.title_height > 0.0 { self.title_height } else { TITLE_H }
+    }
+
     /// Top left corner of the title block.
     pub fn title_origin(&self) -> P {
         let b = self.border();
-        p(b.min.x, b.max.y - TITLE_H * self.title_scale())
+        p(b.min.x, b.max.y - self.title_height() * self.title_scale())
     }
 
     /// Drawing area: inside the strips, above the title block.

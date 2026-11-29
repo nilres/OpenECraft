@@ -177,6 +177,10 @@ impl App {
                         .response
                         .on_hover_text(tr("Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait"));
                         ui.end_row();
+                        ui.label(tr("Title block height (mm)"));
+                        ui.add(egui::DragValue::new(&mut f.title_height).range(0.0..=100.0).speed(0.5))
+                            .on_hover_text(tr("Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm"));
+                        ui.end_row();
                     });
                 });
                 if custom.is_none() {

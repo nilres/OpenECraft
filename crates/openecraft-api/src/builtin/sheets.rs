@@ -49,6 +49,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("strips", Kind::Bool, tr_const!("Column and row strips")),
             optional("artwork", Kind::Object, tr_const!("Frame drawing primitives in paper millimetres in an items array")),
             optional("title_block", Kind::Str, tr_const!("Title block of the pages with this frame that do not choose one; empty: the project default")),
+            optional("title_height", Kind::Num, tr_const!("Height of the title block in mm on a 400 mm wide border; 0: the standard 32 mm")),
         ],
         run: set_frame,
     },
@@ -158,6 +159,7 @@ fn frame_json(f: &PlotFrame) -> Value {
         "strips": f.strips,
         "artwork": f.artwork,
         "title_block": f.title_block,
+        "title_height": f.title_height(),
     })
 }
 
@@ -223,6 +225,9 @@ fn set_frame(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("No title block named {}", t));
         }
         f.title_block = t.into();
+    }
+    if let Some(h) = num_in(a, "title_height", 0.0, 100.0)? {
+        f.title_height = h;
     }
     if let Some(artwork) = a.value("artwork") {
         f.artwork = serde_json::from_value(artwork.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid frame artwork: {}", e))?;

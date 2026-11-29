@@ -72,8 +72,11 @@ fn stamp_and_title_blocks_by_page_type_and_frame() {
     assert!(run("set_default_title_block", serde_json::json!({ "name": "Compact", "page_type": "plan" })).unwrap_err().contains("Unknown page type"));
     assert_eq!(run("list_title_blocks", serde_json::json!({})).unwrap()["page_types"]["report"], "Compact");
     let f = run("set_frame", serde_json::json!({ "name": "Portrait", "based_on": "A4 portrait", "title_block": "None" })).unwrap();
-    assert_eq!(f["title_block"], "None");
+    assert_eq!((f["title_block"].as_str(), f["title_height"].as_f64()), (Some("None"), Some(32.0)));
     assert!(run("set_frame", serde_json::json!({ "name": "Portrait", "title_block": "Nothing" })).unwrap_err().contains("No title block"));
+    let low = run("set_frame", serde_json::json!({ "name": "Low", "title_height": 16.0 })).unwrap();
+    assert_eq!(low["title_height"].as_f64(), Some(16.0));
+    assert!(run("set_frame", serde_json::json!({ "name": "Low", "title_height": 120.0 })).is_err());
     run("set_page", serde_json::json!({ "page": "2", "frame": "Portrait" })).unwrap();
     let removed = run("set_default_title_block", serde_json::json!({ "name": "", "page_type": "report" })).unwrap();
     assert_eq!(removed["removed"], true);

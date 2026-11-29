@@ -36,6 +36,24 @@ fn formats_orientation_and_labels() {
 }
 
 #[test]
+fn a_frame_can_have_a_lower_title_block() {
+    let f = PlotFrame { title_height: 16.0, ..Default::default() };
+    assert_eq!(f.title_height(), 16.0);
+    assert_eq!(f.title_origin(), p(10.0, 271.0));
+    // The drawing area reaches down to the lower title block.
+    assert_eq!(f.area().max, p(410.0, 271.0));
+    assert_eq!(PlotFrame::default().title_height(), TITLE_H);
+    // On a narrower border the title block shrinks with its own height.
+    let a4 = PlotFrame { paper: Paper::A4, landscape: false, title_height: 16.0, ..Default::default() };
+    assert!((a4.title_origin().y - (287.0 - 16.0 * a4.title_scale())).abs() < 1e-4);
+    // The standard height is not written to the project file.
+    let json = serde_json::to_string(&PlotFrame::default()).unwrap();
+    assert!(!json.contains("title_height"));
+    let back: PlotFrame = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+    assert_eq!(back.title_height, 16.0);
+}
+
+#[test]
 fn pages_use_their_frame_or_the_project_default() {
     let mut prj = Project::default();
     assert_eq!(of_page(&prj, 0).size(), (420.0, 297.0));
