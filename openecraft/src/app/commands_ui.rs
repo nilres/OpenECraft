@@ -214,7 +214,7 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open)
+        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
             || (cmd == Cmd::OpenExample && self.pending_example.is_some());
         if replaces {
             self.request_replace(ctx, Replace::Cmd(cmd));
@@ -258,6 +258,7 @@ impl App {
                 }
             },
             Cmd::Open => self.io.open(ctx, Purpose::Project),
+            Cmd::ImportProject => self.io.open(ctx, Purpose::ImportProject),
             Cmd::Save => self.save(ctx, false),
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
@@ -677,6 +678,29 @@ impl App {
                         }
                     });
                 }
+                // The floor plan of a level of a building as a page: drawn from its rooms,
+                // and what is dragged on the page moves in the layout.
+                ui.menu_button(tr("New installation plan page"), |ui| {
+                    let levels = openecraft_core::installation::plan_levels(&self.session.prj);
+                    let mut buildings: Vec<String> = levels.iter().map(|l| l.building.clone()).collect();
+                    buildings.dedup();
+                    for building in &buildings {
+                        let of: Vec<_> = levels.iter().filter(|l| &l.building == building).collect();
+                        for l in &of {
+                            if ui.button(format!("{} {}", l.building, l.level)).clicked() {
+                                self.add_page(PageKind::InstallationPlan(l.id));
+                                ui.close();
+                            }
+                        }
+                        if of.len() > 1 && ui.button(tr_fmt!("All levels of {}", building)).on_hover_text(tr("A page for every level that has none yet")).clicked() {
+                            self.add_plan_pages(&ctx, building);
+                            ui.close();
+                        }
+                    }
+                    if levels.is_empty() {
+                        ui.weak(tr("Create a building with rooms in the layout first."));
+                    }
+                });
             }
             Cmd::Align => {
                 for a in Align::ALL {

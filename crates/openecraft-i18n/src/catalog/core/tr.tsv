@@ -132,6 +132,7 @@ Bridge rectifier block	Köprü doğrultucu (blok)
 Bridge rectifier, form B	Köprü doğrultucu, form B
 Bridge rectifier, form C	Köprü doğrultucu, form C
 Bridge rectifier, form D	Köprü doğrultucu, form D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Sayfaların kat planlarını montaj alanında katları ve odaları olan bir bina olarak, kapıları ve cihazlarıyla kur; böyle bir sayfa kendi katının tesisat planı sayfası olur
 Buildings, levels and shafts	Binalar, katlar ve şaftlar
 Bundle	Demet
 Bundle list	Demet listesi
@@ -470,6 +471,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromanyetik uyumluluk: ekranlı sürücü ve analog kabloları, aşırı gerilim koruması
 Electromagnetic contactor coil MC (JIS)	Elektromanyetik kontaktör bobini MC (JIS)
 Electronic (LSI)	Elektronik (LSI)
+Elektroplanung project (.epr)	Elektroplanung projesi (.epr)
 Element	Öğe
 Embedded document: attached to this page in the PDF export	Gömülü belge: PDF dışa aktarımında bu sayfaya eklenir
 Emergency stop NC	Acil durdurma NK
@@ -713,6 +715,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Darbe dayanımı (IK)
+Imported A3 landscape, {} columns	İçe aktarılan A3 yatay, {} sütun
+Imported A3 portrait, {} columns	İçe aktarılan A3 dikey, {} sütun
+Imported A4 landscape, {} columns	İçe aktarılan A4 yatay, {} sütun
+Imported A4 portrait, {} columns	İçe aktarılan A4 dikey, {} sütun
 In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
@@ -1012,6 +1018,7 @@ Not a check scheme: {}	Kontrol şeması değil: {}
 Not a number: {}	Sayı değil: {}
 Not a packed project	Paketlenmiş proje değil
 Not a project database: {}	Proje veritabanı değil: {}
+Not a project of Elektroplanung (.epr)	Elektroplanung projesi değil (.epr)
 Not a settings scheme: {}	Ayar şeması değil: {}
 Not a structure template: {}	Yapı şablonu değil: {}
 Not a valid JSON file: {}	Geçerli bir JSON dosyası değil: {}
@@ -1359,6 +1366,7 @@ Rectangular punch	Dikdörtgen zımba
 Rectifier / inverter AC/DC, bidirectional	Doğrultucu / invertör AC/DC, çift yönlü
 Redline	Redline
 Redundancy	Yedeklilik
+Reference to another page	Başka bir sayfaya referans
 Relay / contactor coil	Röle / kontaktör bobini
 Relay coil (NFPA)	Röle bobini (NFPA)
 Relay coil K (GOST)	Röle bobini K (GOST)
@@ -1439,6 +1447,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Tuzluluk ölçer
 Save reviews	İncelemeleri kaydet
 Scale 1:{}	Ölçek 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Kat planlarının ölçeği, 1 : n (varsayılan: sayfadaki bir metnin belirttiği, örn. M 1:50, yoksa 50)
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Çizimi sayfanın çizim alanından büyük olan sayfaları sığacak şekilde küçült
 Scaling maximum	Ölçekleme maksimumu
 Scaling minimum	Ölçekleme minimumu
 Schematic (multi-line)	Şema (çok hatlı)
@@ -1493,6 +1503,7 @@ Sheath material	Kılıf malzemesi
 Shed roof	Tek eğimli çatı
 Sheet number	Pafta numarası
 Sheet steel	Sac
+Sheets of a kind that is not known: {}	Bilinmeyen türde sayfalar: {}
 Shield clamp	Ekran kelepçesi
 Shield of bus cable {} is not connected at both ends	{} bus kablosunun ekranı her iki uçta bağlı değil
 Shield of motor cable {} must be connected at both ends	{} motor kablosunun ekranı her iki uçta bağlanmalıdır
@@ -1623,7 +1634,6 @@ Tap	Kılavuz
 Tapped hole	Dişli delik
 Tapping	Kılavuz çekme
 Target	Hedef
-Technical characteristics	Teknik özellikler
 Temperature	Sıcaklık
 Temperature controller	Sıcaklık kontrol cihazı
 Temperature range	Sıcaklık aralığı
@@ -1647,6 +1657,7 @@ Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
 Text file	Metin dosyası
+Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
 The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabilecek bir şey içermiyor
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
@@ -1667,7 +1678,9 @@ The coordinates of the reference point must be numbers	Referans noktasının koo
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} sayfanın çizimi sayfanın çizim alanından büyük: sığdırma seçeneği onu küçültür
 The embedded document {} is damaged	Gömülü belge {} hasarlı
+The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Dosya daha yeni bir sürümle yazılmış (format {}): bu sürümün tanımadığı veriler kaydederken kaybolur
 The first column must be Key	İlk sütun Key olmalıdır
@@ -1677,7 +1690,9 @@ The formula ends too early	Formül çok erken bitiyor
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Kat planlarında {} olarak çizilen cihazların türü: odalarında cihaz bağlantı kutusu olarak dururlar
 The last page cannot be deleted	Son sayfa silinemez
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
@@ -1702,6 +1717,7 @@ The revision is not in review	Revizyon incelemede değil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
 The row lies on a released page	Satır yayımlanmış bir sayfada
 The scheme needs a name	Şema için bir ad gerekli
+The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
 The subproject needs a name	Alt proje için bir ad gerekli
 The symbol has no connection points.	Sembolün bağlantı noktası yok.
 The symbol has no name.	Sembolün adı yok.
@@ -1870,6 +1886,9 @@ Wavemeter	Dalga ölçer
 Wearing part	Aşınan parça
 Weld stud	Kaynak saplaması
 Wetted material	Akışkanla temas eden malzeme
+What the floor plan sheets draw beside their rooms, such as legends and notes	Kat planı sayfalarının odalarının yanına çizdikleri, örneğin lejantlar ve notlar
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Bir referansta biten {} telin nerede devam ettiği: diğer sayfanın hiçbir referansı geri göstermiyor
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Diğer sayfada bir teli hangi referansın sürdürdüğü: {} referans çifti sıralarına göre birleştirildi
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Son revizyonu kim onayladı (inceleme); {rev.2.approved_by}: bir öncekini
 Width (mm)	Genişlik (mm)
 Winding connection	Sargı bağlantısı
@@ -2040,14 +2059,19 @@ yellow	sarı
 {} lies outside page {}	{} sayfa {} dışında
 {} min {} s	{} dk {} sn
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait
+{} objects of a kind that is not known	Bilinmeyen türde {} nesne
 {} of {} passed	{} / {} geçti
+{} of {} sheets do not fit the drawing area of their page	Çizim alanına sığmayan sayfalar: {} / {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Çizim alanına sığmayan sayfalar: {} / {}; alanı en fazla %{} aşıyorlar
 {} option assignments of deleted objects removed	Silinmiş nesnelere ait {} seçenek ataması kaldırıldı
 {} placed properties converted to property keys	{} yerleştirilmiş özellik, özellik anahtarlarına dönüştürüldü
 {} planned devices are not in the schematic yet	{} planlanmış cihaz henüz şemada değil
 {} poles	{} kutup
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
+{} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} sayfa kat planı: {} oda, {} kapı ve {} cihaz içeriyor
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
@@ -2222,6 +2246,7 @@ yellow	sarı
 {}: {} reaches about {} °C at its place, allowed {} °C	{0}: {1} bulunduğu yerde yaklaşık {2} °C'ye ulaşıyor, izin verilen {3} °C
 {}: {} reaches over the joint between the door leaves	{}: {} kapı kanatları arasındaki ek yerinin üzerine taşıyor
 {}: {} reaches {} of the {} bars of its busbar system	{}: {}, bara sisteminin baralarından {} tanesine ulaşıyor (toplam {})
+{}: {} rooms, {} doors, {} devices	{}: {} oda, {} kapı, {} cihaz
 {}: {} solenoid coils linked, the valve has {}	{}: {} solenoid bobini ilişkilendirilmiş, valfte {} var
 {}: {} stands in an inner wall	{}: {} bir iç duvarın içinde duruyor
 {}: {} stands in the swing of the door in wall {}	{}: {}, {} numaralı duvardaki kapının açılma alanında

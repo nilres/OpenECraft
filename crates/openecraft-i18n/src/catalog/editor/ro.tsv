@@ -65,6 +65,7 @@ A new project	Un proiect nou
 A new release is downloaded in the background and installed when you close OpenECraft.	O versiune nouă se descarcă în fundal și se instalează când închideți OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	O versiune nouă se descarcă în fundal și înlocuiește această instalare; este folosită de la următoarea pornire.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	O secțiune numerotată care conține pagini ca un director; numele paginilor încep cu numărul ei (2.3.1)
+A page for every level that has none yet	O pagină pentru fiecare nivel care nu are încă una
 A picture kept in the form, e.g. the company logo	O imagine păstrată în formular, de ex. sigla firmei
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profil mapează câmpurile neutre la numele de coloane ale unui anumit sistem (de ex. MATNR pentru numărul ERP în SAP). Fără mapare, sunt recunoscute numele uzuale în engleză și germană.
 A project definition based on this one, with its own defaults and scheme	O definiție de proiect bazată pe aceasta, cu propriile valori implicite și schemă
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Toate dispozitivele cu date de montaj
 All enclosures	Toate carcasele
 All groups	Toate grupele
 All levels	Toate nivelurile
+All levels of {}	Toate nivelurile din {}
 All objects	Toate obiectele
 All other points of the name	Toate celelalte puncte cu același nume
 All pages	Toate paginile
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Cope
 Covers	Acoperă
 Covers what is behind the text	Acoperă ce se află în spatele textului
 Create	Creare
+Create a building with rooms in the layout first.	Creați mai întâi o clădire cu încăperi în spațiul de montaj.
 Create an enclosure in the panel layout first.	Creați mai întâi o carcasă în amplasarea în tablou.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Creați o carcasă sau o încăpere (Spațiu de montaj › Carcasă nouă, Încăpere nouă) pentru a începe dispunerea.
 Create and open	Creare și deschidere
@@ -984,10 +987,12 @@ Import macros…	Import macro-uri…
 Import page templates…	Import șabloane de pagină…
 Import parts (CSV / JSON)…	Import articole (CSV / JSON)…
 Import parts…	Import articole…
+Import project of another program…	Import proiect al altui program…
 Import settings…	Import setări…
 Import symbol library…	Import bibliotecă de simboluri…
 Import symbol table…	Import tabel de simboluri…
 Imported	Importat
+Imported {}	{} importat
 Imported {} entries of the property library	{} intrări din biblioteca de proprietăți au fost importate
 Imported {} into the parts database	{} a fost importat în baza de date de articole
 Imported {} macros	S-au importat {} macro-uri
@@ -996,6 +1001,7 @@ Imported {} parts into the database	S-au importat {} articole în baza de date
 Imported {} rule sets	S-au importat {} seturi de reguli
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	S-au importat {} stații, {} module, {} sisteme de magistrală, {} conexiuni; {} adrese și {} texte modificate
 Imported {} title blocks and {} report schemes	S-au importat {} cartușe și {} scheme de raport
+Imported {}. Not imported: {}	{} importat. Neimportat: {}
 Importing {} from the parts server…	Se importă {} de pe serverul de articole…
 Import…	Import…
 In development: not released yet	În dezvoltare: încă nelansată
@@ -1028,6 +1034,7 @@ Inside temperature	Temperatură interioară
 Inside without cooling	Interior fără răcire
 Installation conditions of the conductors	Condiții de pozare ale conductoarelor
 Installation page {}	Pagina de instalație {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Plan de instalare – trageți aparate, uși și pereți pentru a le muta în spațiul de montaj; ce arată pagina se stabilește în proprietățile paginii
 Installation zones	Zone de instalare
 Installed plugins	Pluginuri instalate
 Instead of user name and password	În locul numelui de utilizator și al parolei
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Nu mai este niciun loc liber pent
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Încă niciun câmp PV la sol: rânduri de mese înclinate pe stâlpi bătuți pe teren.
 No gesture	Niciun gest
 No harnesses defined.	Nu sunt definite cablaje.
+No importer reads {}	Niciun importator nu citește {}
 No inverter	Fără invertor
 No jump: plain crossing, connections have dots	Fără salt: încrucișare simplă, joncțiunile au puncte
 No local recovery copy of these changes has been written yet	Nu a fost scrisă încă nicio copie locală de recuperare a acestor modificări
@@ -1485,6 +1493,7 @@ Opens	Deschidere
 Opens its properties (in the 3D view: turns the view to it)	Deschide proprietățile sale (în vederea 3D: rotește vederea spre el)
 Opens the page of the release	Deschide pagina versiunii
 Opens the pages for printing in the browser with its print dialog	Deschide paginile pentru tipărire în browser, cu dialogul de tipărire al acestuia
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Deschide fișierul de proiect al altui program, cum ar fi Elektroplanung (.epr), ca proiect nou
 Open…	Deschidere…
 Operations / year	Manevre / an
 Option	Opțiune
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Valoare impli
 Project file	Fișier de proiect
 Project file…	Fișier de proiect…
 Project information	Informații despre proiect
+Project of another program	Proiect al altui program
 Project on the project server	Proiect pe serverul de proiecte
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Articolele proiectului sunt copiile stocate în acest proiect; ele se folosesc pentru lista de materiale și verificarea proiectului.
 Project properties changed in {} projects	Proprietăți de proiect modificate în {} proiecte
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Selectați un conductor din listă 
 Select all	Selectare totală
 Select an element in the list or the drawing.	Selectați un element din listă sau din desen.
 Select an item in the list or in the 3D view.	Selectați un element din listă sau din vederea 3D.
-Select and drag elements; Del deletes	Selectați și glisați elemente; Del șterge
-Select and drag nodes; drag the background to pan, scroll to zoom	Selectați și trageți nodurile; trageți fundalul pentru deplasare, derulați pentru zoom
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selectați și glisați elemente; mânerele celui selectat îi schimbă dimensiunea, mânerul rotund îl rotește; Del șterge
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selectați și trageți nodurile și contururile, colțurile unui contur selectat și mânerul lui rotund; trageți fundalul pentru deplasare, derulați pentru zoom
 Select assembly	Selectare ansamblu
 Select device	Selectare dispozitiv
 Select none	Deselectare totală
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} colțuri
 {} corners, {} m², {} m round	{} colțuri, {} m², perimetru {} m
 {} could not be imported as parts.	{} nu a putut fi importat ca articole.
+{} could not be imported.	{} nu a putut fi importat.
 {} details	{} detalii
 {} device descriptions imported	{} descrieri de dispozitiv importate
 {} devices	{} aparate
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} a fost importat în baza de date a pieselor și adăugat ca și carcasa {}
 {} imported into the parts database and placed as {}	{} importat în baza de date de articole și plasat ca {}
 {} in {}	{} în {}
+{} installation plan pages added	Pagini de plan de instalare adăugate: {}
 {} is in the schematic	{} este în schemă
 {} is in the schematic: cable {} from {}	{} este în schemă: cablul {} de la {}
 {} is neither in the parts database nor on the parts server	{} nu se află nici în baza de date de articole, nici pe serverul de articole

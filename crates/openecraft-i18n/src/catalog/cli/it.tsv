@@ -73,6 +73,7 @@ File content instead of a file	Contenuto del file invece di un file
 File id (see the attachments of parts_get)	ID file (vedi gli attachments di parts_get)
 File name in the vault	Nome del file nel vault
 File of the common ancestor (%O of git)	File dell'antenato comune (%O di git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	File dell'altro programma, ad es. un progetto di Elektroplanung (.epr)
 File of the other side (%B of git)	File dell'altro lato (%B di git)
 File of this side, replaced by the result (%A of git)	File di questo lato, sostituito dal risultato (%A di git)
 File to embed	File da incorporare
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importa un file articoli nel server articoli; le immagini e le macro di un file EDZ vengono salvate con i relativi articoli
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importa nel progetto descrizioni dispositivo da un file GSDML (PROFINET) o ESI (EtherCAT)
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Non importa nulla: dice che cosa sapere prima dell'importazione (ad es. quanti fogli non entrano nella loro pagina) e quali parametri ha l'importatore
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importa segmenti di preprogettazione e dispositivi pianificati da CSV o Excel (colonne Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importa nel livello di riesame i commenti che un revisore ha inserito in un'esportazione PDF del progetto (note, caselle di testo, evidenziazioni, forme, risposte); i commenti già importati vengono ignorati
 Inserts an edited subproject: its pages replace the pages taken out	Inserisce un sottoprogetto modificato: le sue pagine sostituiscono le pagine estratte
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Numero massimo di risultati (predefinito 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Unisce due versioni di un file di un progetto suddiviso record per record (il driver di merge di git): il risultato sostituisce il file di questo lato; dove i due lati differiscono, i suoi valori restano e il comando fallisce
 Name of a built-in template (list_structure_templates)	Nome di un modello integrato (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nome di un modello (list_project_templates) o un file di modello
+Name of the importer (default: chosen by the extension)	Nome dell'importatore (predefinito: scelto in base all'estensione)
 Name of the knowledge vault (default Vault)	Nome del vault (predefinito Vault)
 Name of the template (default: its template name, otherwise the project name)	Nome del modello (predefinito: il suo nome di modello, altrimenti il nome del progetto)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	I nuovi account attendono l'approvazione di un amministratore (true) o accedono subito (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Nuove pagine per og
 New part number	Nuovo codice articolo
 New report block {} needs a kind	Il nuovo blocco di report {} richiede un tipo (kind)
 No grant of {} found	Nessuna assegnazione di {} trovata
+No importer named {} (importers: {})	Nessun importatore di nome {} (importatori: {})
+No importer reads {} (importers: {})	Nessun importatore legge {} (importatori: {})
 No profile named {}	Nessun profilo denominato {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No role {} defined	Nessun ruolo {} definito
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Apri (true) o chiudi (false) la re
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
 Opens a project file or archive (files of older versions are converted)	Apre un file di progetto o un archivio (i file di versioni precedenti vengono convertiti)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Apre un file di progetto o un archivio dal vault; vault_upload senza destinazione ne esegue il check-in di una nuova versione
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Apre il file di progetto di un altro programma, ad es. di Elektroplanung (.epr), come nuovo progetto; non ha un file finché save_project non riceve un percorso
 Option {} needs the form name=value	L'opzione {} richiede la forma nome=valore
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price o Modified
 Output file	File di output
@@ -180,6 +186,7 @@ Page of the export	Pagina dell'esportazione
 Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
 Page {} has no embedded document	La pagina {} non ha un documento incorporato
 Pages whose structure starts with this, e.g. =A1+CAB1	Pagine la cui struttura inizia con questo, ad es. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametri dell'importatore come nome=valore, separati da virgole, ad es. fit=true
 Part number to add	Codice articolo da aggiungere
 Part number to remove	Codice articolo da rimuovere
 Part {} has no version {}	L'articolo {} non ha la versione {}

@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Lisää rakennukseen maadoituselektrodin: perustusmaadoituksen alimman kerroksen pohjalaattaan ulkoseinien viereen silmukoina, rengasmaadoituksen maahan seinien ympärille tai maadoitussauvan; sen materiaali menee materiaaliluetteloon
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Lisää kotelon: järjestelmästä jossakin sen koossa (tai mukautetussa koossa) tai kotelo-osasta
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Lisää potentiaalintasausjohtimen kahden liitäntäpisteen välille (päämaadoituskisko, kotelot, johtavat ääriviivat, metalliset kannattimet)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lisää asennussuunnitelmasivun jokaiselle kerrokselle, jossa on tiloja ja jolla ei vielä ole sivua; sivut piirretään tiloista, ja niillä vedetyt kohteet siirtyvät asennustilassa
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lisää tai muuttaa projektin merkintäskeeman, poistaa sen tai valitsee merkintöjen viennissä käytettävän skeeman
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lisää tai muuttaa projektin koneen (samalla ID:llä oleva sisäinen kone korvataan) tai poistaa sen
 Adds the devices of a template to a segment	Lisää mallin laitteet segmenttiin
@@ -82,6 +83,7 @@ Bonding point	Potentiaalintasauksen liitäntäpiste
 Border around the text	Reunus tekstin ympärillä
 Both classes are needed	Molemmat luokat tarvitaan
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Rakennus (sijainti, esim. +B1); ilman rakennusta ja kattoa: maa-asennettu kenttä tontilla
+Building (location, e.g. +B1); without it: all buildings	Rakennus (sijainti, esim. +B1); ilman: kaikki rakennukset
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Laitoksen rakennukset kerroksineen, kuiluineen, portaineen ja aurinkopaneelikenttäisine katoineen, maadoituselektrodeineen ja ukkossuojauksineen, kerrosten huoneineen ja rakennusten välisine yhteyksineen
 Bus system name	Väyläjärjestelmän nimi
 Bus system name, e.g. PN/IE_1	Väyläjärjestelmän nimi, esim. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Sivun toimin
 Function definition key	Toimintomäärittelyn avain
 Function filter (= A1, A*; empty = any)	Toimintosuodatin (= A1, A*; tyhjä = mikä tahansa)
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
+Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Luo yksinapaisen kaavion niistä piirikaavion tehopiirin laitteista, joilla sitä ei vielä ole, uudelle yleiskuvasivulle annetun sivun jälkeen
@@ -727,10 +730,12 @@ Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset
 Project exports	Projektin viennit
+Project imports	Projektien tuonnit
 Project languages, dictionary and translations	Projektin kielet, sanasto ja käännökset
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
+Projects of other programs opened as a project: Elektroplanung (.epr)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property key	Ominaisuusavain
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ominaisuusavaimet ja arvot, esim. {\"device.rated_power\": \"5.5\"}

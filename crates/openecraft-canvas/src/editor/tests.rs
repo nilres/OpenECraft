@@ -1505,3 +1505,93 @@ fn the_cross_references_of_a_coil_and_its_contacts_lead_to_each_other() {
     let contact = links(&prj, 1, 9);
     assert_eq!(ed.link_at(&prj, &idx, 1, contact[0].0.center()), Some((0, 7)));
 }
+
+/// A building with one room of 4 × 3 m, a socket outlet on a wall of it and the
+/// installation plan page of its level; the room, the socket and the page.
+fn planned_room() -> (Project, usize, u64, usize) {
+    use openecraft_core::panel::{self, buildings};
+    let mut prj = demo_project();
+    let bi = buildings::add_building(&mut prj, "+B9").unwrap();
+    let level = prj.layout.buildings[bi].levels[0].id;
+    let ri = buildings::add_room(&mut prj, "+R9", Some(level)).unwrap();
+    let w = panel::walls(&prj.layout.enclosures[ri])[0];
+    let before = panel::site_poses(&prj)[ri].apply([(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 200.0, 0.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 200.0]);
+    let socket = openecraft_core::installation::place(&mut prj, ri, "GEN.SOCKET-F-UP", [before[0], before[2]]).unwrap();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "IP1", "Plan", PageKind::InstallationPlan(level)));
+    let page = prj.pages.len() - 1;
+    (prj, ri, socket, page)
+}
+
+#[test]
+fn devices_and_walls_are_dragged_on_an_installation_plan_page() {
+    use openecraft_core::installation::items;
+    use openecraft_core::panel::{self, Face};
+    let (mut prj, ri, socket, page) = planned_room();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    frame(&mut ed, &ctx, &mut prj, page, vec![]);
+    frame(&mut ed, &ctx, &mut prj, page, vec![]);
+    let map = |prj: &Project| render::installation_plan::page_map(prj, &Analysis::build(prj), page).unwrap();
+    let on_page = |prj: &Project, q: [f32; 2]| map(prj).at(q);
+    let plant = |prj: &Project, q: [f32; 2]| { let v = panel::site_poses(prj)[ri].apply([q[0], 0.0, q[1]]); [v[0], v[2]] };
+    let socket_at = |prj: &Project| items(prj, &panel::site_poses(prj)).into_iter().find(|i| i.item == socket).unwrap().at;
+
+    // The socket goes from its wall to the wall it is dragged to.
+    assert_eq!(prj.layout.enclosures[ri].item(socket).unwrap().face, Face::Wall(0));
+    let w = panel::walls(&prj.layout.enclosures[ri])[1];
+    let target = plant(&prj, [(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 100.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 100.0]);
+    // It is grabbed on its symbol, which stands on the wall into the room, not at the
+    // wall: a few millimetres of the page beside the point it hangs at.
+    let w0 = panel::walls(&prj.layout.enclosures[ri])[0];
+    let into = { let (o, n) = (plant(&prj, [0.0, 0.0]), plant(&prj, w0.normal)); p(n[0] - o[0], n[1] - o[1]) };
+    let symbol = render::installation_plan::symbol_radius(&prj.pages[page]);
+    let (a, b) = (on_page(&prj, socket_at(&prj)) + into * (symbol * 1.5), on_page(&prj, target));
+    // Under the pointer it is marked; a click keeps it marked.
+    let over = ed.w2s(SCREEN, a);
+    frame(&mut ed, &ctx, &mut prj, page, vec![Event::PointerMoved(over)]);
+    assert_eq!(ed.plan_marks.len(), 1);
+    frame(&mut ed, &ctx, &mut prj, page, vec![button(over, true)]);
+    frame(&mut ed, &ctx, &mut prj, page, vec![button(over, false)]);
+    assert!(matches!(ed.plan_selected, Some(openecraft_core::installation::PlanHit::Item { item, .. }) if item == socket));
+    frame(&mut ed, &ctx, &mut prj, page, vec![Event::PointerMoved(over + vec2(300.0, 300.0))]);
+    frame(&mut ed, &ctx, &mut prj, page, vec![]);
+    drag(&mut ed, &ctx, &mut prj, page, a, b);
+    assert_eq!(prj.layout.enclosures[ri].item(socket).unwrap().face, Face::Wall(1));
+    assert!(prj.pages[page].symbols.is_empty() && ed.selection.is_empty());
+
+    // A wall follows the pointer across itself: the room gets smaller.
+    let w = panel::walls(&prj.layout.enclosures[ri])[2];
+    let third = [w.a[0] + (w.b[0] - w.a[0]) / 3.0, w.a[1] + (w.b[1] - w.a[1]) / 3.0];
+    let (a, b) = (on_page(&prj, plant(&prj, third)), on_page(&prj, plant(&prj, [third[0] + w.normal[0] * 500.0, third[1] + w.normal[1] * 500.0])));
+    let size = |prj: &Project| prj.layout.enclosures[ri].width + prj.layout.enclosures[ri].depth;
+    let before = size(&prj);
+    drag(&mut ed, &ctx, &mut prj, page, a, b);
+    assert!((before - size(&prj) - 500.0).abs() <= 20.0, "{} {}", before, size(&prj));
+
+    // A door is grabbed on the line of its swing, also with a device lying in the
+    // swing, and follows the pointer by as much as the pointer moves.
+    let door = panel::add_opening(&mut prj, ri, panel::Opening::Door, Face::Wall(3), Some(600.0), None, None).unwrap();
+    let w = panel::walls(&prj.layout.enclosures[ri])[3];
+    let width = prj.layout.enclosures[ri].item(door).unwrap().w;
+    let hinged_left = !prj.layout.enclosures[ri].item(door).unwrap().swing.right();
+    let (hinge, turn) = if hinged_left { (600.0, 1.0) } else { (600.0 + width, -1.0) };
+    let at_wall = |along: f32, into: f32| { let (s, r, n) = (w.start(), w.right(), w.normal); [s[0] + r[0] * along + n[0] * into, s[1] + r[1] * along + n[1] * into] };
+    let in_swing = plant(&prj, at_wall(600.0 + width * 0.4, width * 0.4));
+    let alarm = openecraft_core::installation::place(&mut prj, ri, "GEN.SMOKE-ALARM", in_swing).unwrap();
+    let alarm_at = |prj: &Project| items(prj, &panel::site_poses(prj)).into_iter().find(|i| i.item == alarm).unwrap().at;
+    let before = alarm_at(&prj);
+    let on_arc = at_wall(hinge + turn * width * 0.6, width * 0.8);
+    let (a, b) = (on_page(&prj, plant(&prj, on_arc)), on_page(&prj, plant(&prj, [on_arc[0] + w.right()[0] * 500.0, on_arc[1] + w.right()[1] * 500.0])));
+    drag(&mut ed, &ctx, &mut prj, page, a, b);
+    assert!((prj.layout.enclosures[ri].item(door).unwrap().x - 1100.0).abs() <= 20.0, "{}", prj.layout.enclosures[ri].item(door).unwrap().x);
+    assert_eq!(alarm_at(&prj), before);
+    assert!(matches!(ed.plan_selected, Some(openecraft_core::installation::PlanHit::Opening { item, .. }) if item == door));
+
+    // A locked page stays as it is.
+    prj.pages[page].locked = true;
+    let at = socket_at(&prj);
+    let (a, b) = (on_page(&prj, at), on_page(&prj, plant(&prj, [2000.0, 1500.0])));
+    drag(&mut ed, &ctx, &mut prj, page, a, b);
+    assert_eq!(socket_at(&prj), at);
+}

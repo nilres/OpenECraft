@@ -24,6 +24,7 @@ use view3d::default_cam;
 mod accessory_drop;
 mod cross;
 mod gpu3d;
+mod grips_ui;
 mod nav3d;
 mod new_enclosure;
 mod plan;
@@ -641,6 +642,8 @@ pub struct PanelUi {
     /// Corners of the walls being drawn in the floor plan (x, z).
     wall_points: Vec<P>,
     plan_drag: Option<plan::PlanDrag>,
+    /// A grip of the selected cutout, reservation or routing path being dragged.
+    grip_drag: Option<grips_ui::GripDrag>,
     /// Line-up selected in the floor plan (its first cabinet).
     plan_cabinet: Option<usize>,
     /// Size of the 2D view in the last frame: a resized view keeps its centre.
@@ -857,6 +860,7 @@ impl Default for PanelUi {
             keys_active: true,
             wall_points: Vec::new(),
             plan_drag: None,
+            grip_drag: None,
             plan_cabinet: None,
             view_size: egui::Vec2::ZERO,
             confirm_remove: None,
@@ -999,7 +1003,7 @@ impl PanelUi {
 
     /// True while a gesture is in progress (no undo step yet).
     pub fn busy(&self) -> bool {
-        self.start.is_some() || self.drag.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some()
+        self.start.is_some() || self.drag.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some()
     }
 
     fn select_item(&mut self, id: u64) {
@@ -4283,6 +4287,7 @@ impl PanelUi {
         }
         match self.tool.clone() {
             _ if navigating => {}
+            Tool::Select if self.grips_2d(ui, &resp, prj, ei, rect) => {}
             Tool::Select if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
             Tool::Select => self.select_and_move(ui, &resp, prj, ei, rect, an),
             Tool::Rail | Tool::Duct | Tool::Busbar => {
@@ -4487,6 +4492,7 @@ impl PanelUi {
         if self.routes_on_face(prj, ei) {
             self.draw_routes_2d(&painter, prj, an, ei, &to_screen);
         }
+        self.draw_grips_2d(&resp, &painter, &pal, prj, ei);
         // Wires on the face shown: the routes on the plate, or on the door from the door
         // devices to the hinge.
         let face = self.face;

@@ -35,6 +35,12 @@ const Z: &str = tr_const!("z in the plant (towards the front) in mm");
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
+        name: "add_installation_plan_pages",
+        help: tr_const!("Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout"),
+        params: &[optional("building", Kind::Str, tr_const!("Building (location, e.g. +B1); without it: all buildings"))],
+        run: add_plan_pages,
+    },
+    Spec {
         name: "plan_symbols",
         help: tr_const!("Lists the symbols of installation plans (IEC 60617-11) a part can be shown with: key and name"),
         params: &[],
@@ -198,6 +204,11 @@ fn place_installation(prj: &mut Project, a: &Args) -> Result<Value, String> {
     out["cable"] = json!(cable.map(|c| c.tag.clone()));
     out["from"] = json!(cable.and_then(|c| c.values.get("cable.source").cloned()));
     Ok(out)
+}
+
+fn add_plan_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let pages = inst::add_plan_pages(prj, a.str("building"), None)?;
+    Ok(json!({ "pages": pages.iter().map(|i| json!({ "page": prj.pages[*i].name, "description": prj.pages[*i].description })).collect::<Vec<_>>() }))
 }
 
 fn list_breakers(prj: &mut Project, a: &Args) -> Result<Value, String> {

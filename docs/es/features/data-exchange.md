@@ -1,6 +1,6 @@
 # Salida e intercambio de datos
 
-Exportaciones PDF, DXF / DWG, SVG y 3D, importación DXF / DWG, la capa de integración empresarial (ERP, PDM, PLM, ECAD, MCAD, compras, máquinas de cableado), el intercambio con KiCad y FreeCAD y Autodesk Vault.
+Exportaciones PDF, DXF / DWG, SVG y 3D, importación DXF / DWG, la capa de integración empresarial (ERP, PDM, PLM, ECAD, MCAD, compras, máquinas de cableado), el intercambio con KiCad y FreeCAD, los proyectos de Elektroplanung y Autodesk Vault.
 
 ## Salida / intercambio de datos
 
@@ -142,6 +142,62 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Proyectos de Elektroplanung
+
+Los proyectos del programa gratuito *Elektroplanung* (`.epr`) se abren como un proyecto
+propio: *Archivo › Importación › Importar proyecto de otro programa…*, *Archivo › Abrir* o
+`import_project` en la línea de comandos. No hace falta nada del programa antiguo: el
+archivo contiene sus símbolos, y cada uno de los que se usan se convierte en un símbolo
+del proyecto con su dibujo y sus puntos de conexión (biblioteca *Elektroplanung*), en la
+variante y con las opciones del símbolo colocado.
+
+| En el archivo | En el proyecto |
+| --- | --- |
+| Instalación | función (`=`) de sus páginas; una sola instalación sin designación no la necesita |
+| Hoja de esquema | página de esquema (A4, tantas columnas como caminos de corriente tiene la instalación) con su lugar (`+`) |
+| Portada, índice, referencias cruzadas, plano de bornes, resumen de fusibles, lista de artículos | portada y páginas de informe, rellenadas por OpenECraft: las referencias cruzadas como lista de dispositivos, el resumen de fusibles como informe *Resumen de fusibles* |
+| Cajetín | cajetín de las páginas con las mismas líneas, textos y marcadores; creado, modificado, autor, número de plano, propietario y cliente son propiedades del proyecto y de sus páginas |
+| Símbolo colocado | símbolo del proyecto con identificador, texto de función, valor (*Características técnicas*) y artículo |
+| Contacto con el identificador de una bobina o de otro dispositivo | función auxiliar de ese dispositivo, listada en su espejo de contactos |
+| Cable, barra | cables; una barra nombra su potencial |
+| Borne | borne de su regleta; los bornes con el mismo número pasan a ser los niveles de un borne |
+| Referencia a otra hoja | punto de interrupción donde un cable o una barra termina en ella, con el mismo nombre que la referencia de la otra hoja que apunta de vuelta; si no una nota |
+| Línea, rectángulo, círculo, curva, texto, tabla, imagen | gráficos, textos e imágenes de la página |
+
+Los cables se unen donde el archivo nombra una conexión, no donde se tocan por casualidad:
+las páginas quedan en *Exigir uniones explícitas*. El archivo no dice qué referencia de
+la otra hoja continúa un cable: dos referencias se unen cuando sus textos nombran el
+camino de corriente de la otra (`2.1` y `1.8`), si no en su orden desde arriba. Una hoja
+cuyo dibujo es mayor que el área de dibujo de su página se reduce si la importación lo
+pide (*Reducir las hojas … para que quepan* en el diálogo de la importación, `fit=true`
+en la línea de comandos). El diálogo dice cuántas hojas no caben y nombra cada una con
+lo que su dibujo sobrepasa el área de dibujo, en porcentaje del área;
+`import_project --inspect` dice lo mismo en la línea de comandos sin importar. Los
+textos del cajetín quedan en el centro de sus campos, tan grandes como el campo lo
+permite. Tras la importación, un mensaje indica lo que el archivo
+contiene y el proyecto no, por ejemplo las referencias unidas por su orden o que no
+encontraron otro extremo. El formato de archivo se describe en `docs/epr-format.md` del
+repositorio.
+
+**Planos como salas** (*Construir los planos … en el espacio de montaje* en el diálogo
+de la importación, `rooms=true` en la línea de comandos): una hoja sin cables cuyo dibujo
+encierra salas con nombre y aparatos dentro pasa a ser un nivel de un edificio en el
+espacio de montaje, un edificio por instalación con las hojas como niveles de abajo
+arriba. Las líneas y los rectángulos son las paredes, un texto dentro da nombre a la
+sala, una curva junto a una pared es el giro de una puerta, y dos extremos de pared
+enfrentados son una abertura. Los símbolos de la hoja quedan en sus salas como artículos
+de la instalación de salas, con sus identificadores: tomas, interruptores y termostatos
+en la pared más cercana, luminarias de techo y detectores de humo en el techo; un símbolo
+sin artículo de su tipo figura allí como caja de conexión de aparato. La página de la
+hoja pasa a ser la página de plano de instalación de su nivel. Se dibuja a partir de las
+salas, de modo que una pared, puerta o aparato movido en el espacio de montaje también se
+mueve en la página, y lo que se arrastra en la página se mueve en el espacio de montaje. La escala es la que dice un texto de la
+hoja (`M 1:50`), si no 1 : 50, o `plan_scale`. Las paredes oblicuas reciben esquinas en
+ángulo recto, y lo que la hoja dibuja junto a sus salas (leyendas, notas) no se importa.
+Una puerta o pared dibujada hasta a un milímetro de su pared se coloca sobre ella. El
+diálogo de la importación dice cuántas hojas son planos y cuántas salas, puertas y
+aparatos contiene cada una.
 
 ## Autodesk Vault
 

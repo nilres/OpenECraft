@@ -139,7 +139,8 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Montageplatte werden die Drähte von der 3D-Verlegung gelegt (siehe unten), von
   Anschlusspunkt zu Anschlusspunkt.
 - **Sammelschienensysteme** aus Kupfer (Schienen gezeichnet, Meter und Halter in der
-  Stückliste) und rechteckige oder runde **Ausschnitte** in der Montageplatte. Ein über
+  Stückliste) und rechteckige oder runde **Ausschnitte** in der Montageplatte (ein ausgewählter wird an seinen
+  Griffen in der Größe geändert, ein runder an seinen Ecken, er bleibt rund). Ein über
   einem Sammelschienensystem platziertes Betriebsmittel wird auf dessen Schienen
   montiert; Betriebsmittel auf demselben Sammelschienensystem sind durch die Schienen
   verbunden, nicht durch Drähte. Die Sammelschienensysteme angereihter Gehäuse, die
@@ -341,13 +342,13 @@ Grundriss, seiner Höhe und seinem Platz in der Anlage. Der Grundriss ist ein Re
 oder eine Kontur aus rechtwinkligen Wänden (L-, U- oder T-förmige Räume): *Grundriss*
 zeigt ihn von oben, *Wände zeichnen* zeichnet ihn durch Anklicken der Ecken (auf einem
 50-mm-Raster, geschlossen durch Klick auf die erste Ecke oder mit der Eingabetaste),
-Wände werden gezogen, um sie zu verschieben, oder erhalten eine Länge in den
+Wände werden gezogen, um sie zu verschieben (eine Ecke verschiebt die beiden Wände, die sich dort treffen), oder erhalten eine Länge in den
 Eigenschaften des Raums (Befehle `set_room_outline`, `set_room_wall`).
 
 - **Innenwände** (*Layoutbereich › Zeichnen › Innenwände*, Befehle `add_inner_wall`,
   `set_inner_wall`) werden im Grundriss durch Anklicken ihrer Enden gezeichnet (eine
   Kette, rechtwinklig; ein Ende nahe einer Wand rastet auf ihr ein), quer gezogen, um
-  sie zu verschieben, erhalten Länge und Dicke in den Eigenschaften des Raums und
+  sie zu verschieben, ausgewählt an ihren Enden, um ihre Länge zu ändern, erhalten Länge und Dicke in den Eigenschaften des Raums und
   werden mit Entf entfernt; beide Seiten (`inner1a`, `inner1b`) sind Flächen wie
   die Wände.
 - **Türen und Fenster** (*Layoutbereich › Zeichnen › Tür / Fenster*, Befehle
@@ -923,7 +924,10 @@ von dort gelesen, und die Längen ihrer Kabel sind die der 3D-Verlegung.
   eine Registerkarte *Leuchten*.
 - **Installationsplan-Seiten** (*Neue Installationsplan-Seite* in der Registerkarte
   *Elektroinstallation* des Bereichs *Gebäude*, ein Seitentyp in den
-  *Seiteneigenschaften*; Befehl `add_page kind=installation_plan building=… level=…`)
+  *Seiteneigenschaften*; Befehl `add_page kind=installation_plan building=… level=…`;
+  in der Seitenansicht *Start › Neue Seite › Neue Installationsplan-Seite* mit den
+  Ebenen der Gebäude, die Räume haben, und *Alle Ebenen von …* für eine Seite je Ebene,
+  die noch keine hat, Befehl `add_installation_plan_pages`)
   drucken die Installation einer Ebene: die Wände ihrer Räume mit Lücken für Türen und
   Fenster, die Flügel und Schwenkbereiche der Türen, die Raumnamen, die in den Räumen
   stehenden Schaltschränke und Verteiler (ihre Grundfläche als Verteilersymbol, mit
@@ -950,6 +954,18 @@ von dort gelesen, und die Längen ihrer Kabel sind die der 3D-Verlegung.
   und Legende (in pt, `tag_size`, `room_size`, `legend_size`) sowie die Größen der
   Geräte- und Schranksymbole (in %, `symbol_scale`, `cabinet_scale`) werden je Seite
   eingestellt.
+  Mit dem Auswahlwerkzeug werden auf der Seite auch die Räume geändert: Ein Gerät wird
+  an den Wänden seines Raums entlang (auf die nächste) oder über seine Decke gezogen,
+  eine Tür oder ein Fenster an seiner Wand entlang und eine Wand eines Raums quer zu
+  sich, in Schritten von 10 mm. Was unter dem Zeiger liegt, wird markiert, was
+  angeklickt wurde, bleibt markiert, eine Tür an allem, was von ihr gezeichnet ist.
+  Eine Tür wird an ihrer Öffnung, ihrem Flügel oder der
+  Linie ihres Aufschlags gegriffen, auch wo ein Gerät im Aufschlag liegt. Räume mit
+  gemeinsamer Wand haben dort jeder eine eigene Wand: Die Wände auf einer Linie, die
+  sich berühren, sind eine Wand des Gebäudes und werden zusammen verschoben.
+  Die Änderung wird im Layout gemacht, sodass Grundriss
+  und 3D-Ansicht folgen, und sie wird wie jede andere rückgängig gemacht; eine
+  freigegebene oder gesperrte Seite wird nicht geändert.
 
 ![Installationsplan-Seite einer Wohnung: Räume mit Türen und Fenstern, Betriebsmittel mit ihren zur Wand gedrehten Plansymbolen, Kennzeichen auf den Produktaspekt gekürzt](../../images/installation-plan.png)
 
@@ -1098,6 +1114,9 @@ und Fluid, Verlegereservierungen, Biegeradien, Kabelbündel mit ihren Abzweigen,
 Schirmanschlüsse (Schirmklemmschiene, Pigtail) und ihre Prüfungen; Verlegungen können
 für die Fertigung eingefroren werden und bleiben, wie sie sind, bis sie ungültig
 werden.
+Ein in seiner Liste ausgewählter Verlegeweg oder eine Reservierung zeigt in der Frontansicht
+der Montageplatte Griffe: die Ecken eines Weges, die Ecken und Kantenmitten einer
+Reservierung.
 
 Die Drähte eines Schranks mit Kabelkanälen auf seiner Montageplatte laufen durch die
 Kanäle (die Layout-Einstellung *Drähte in 3D verlegen* verlegt sie stattdessen wie

@@ -65,6 +65,7 @@ A new project	Uusi projekti
 A new release is downloaded in the background and installed when you close OpenECraft.	Uusi versio ladataan taustalla ja asennetaan, kun suljet OpenECraftin.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uusi versio ladataan taustalla ja se korvaa tämän asennuksen; sitä käytetään seuraavasta käynnistyksestä alkaen.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numeroitu osio, joka sisältää sivuja kuin kansio; sivujen nimet alkavat sen numerolla (2.3.1)
+A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei vielä ole sivua
 A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva, esim. yrityksen logo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Kaikki laitteet, joilla on asennustie
 All enclosures	Kaikki kotelot
 All groups	Kaikki ryhmät
 All levels	Kaikki kerrokset
+All levels of {}	Kaikki kerrokset: {}
 All objects	Kaikki objektit
 All other points of the name	Kaikkiin muihin samannimisiin kohtiin
 All pages	Kaikki sivut
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Kans
 Covers	Kattaa
 Covers what is behind the text	Peittää tekstin takana olevan
 Create	Luo
+Create a building with rooms in the layout first.	Luo ensin asennustilaan rakennus, jossa on tiloja.
 Create an enclosure in the panel layout first.	Luo ensin kotelo kaappiasennuksessa.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Aloita asennuskuva luomalla kotelo tai tila (Asennustila › Uusi kotelo, Uusi tila).
 Create and open	Luo ja avaa
@@ -984,10 +987,12 @@ Import macros…	Tuo makroja…
 Import page templates…	Tuo sivumalleja…
 Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
+Import project of another program…	Tuo toisen ohjelman projekti…
 Import settings…	Tuo asetukset…
 Import symbol library…	Tuo symbolikirjasto…
 Import symbol table…	Tuo symbolitaulukko…
 Imported	Tuotu
+Imported {}	{} tuotu
 Imported {} entries of the property library	Ominaisuuskirjastosta tuotiin {} merkintää
 Imported {} into the parts database	{} tuotu osatietokantaan
 Imported {} macros	Tuotu {} makroa
@@ -996,6 +1001,7 @@ Imported {} parts into the database	Tuotu {} osaa tietokantaan
 Imported {} rule sets	Tuotu {} sääntökokoelmaa
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Tuotu {} asemaa, {} moduulia, {} väyläjärjestelmää, {} yhteyttä; {} osoitetta ja {} tekstiä muutettu
 Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raporttimallia
+Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…
 In development: not released yet	Kehitteillä: ei vielä julkaistu
@@ -1028,6 +1034,7 @@ Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
 Installation conditions of the conductors	Johtimien asennusolosuhteet
 Installation page {}	Asennussivu {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Asennussuunnitelma – vedä laitteita, ovia ja seiniä siirtääksesi niitä asennustilassa; sivun sisältö asetetaan sivun ominaisuuksissa
 Installation zones	Asennusvyöhykkeet
 Installed plugins	Asennetut laajennukset
 Instead of user name and password	Käyttäjänimen ja salasanan sijaan
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Tässä kotelossa ei ole enää v
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ei vielä maa-asennettua aurinkopaneelikenttää: kallistettujen pöytien rivejä lyöntipaaluilla tontilla.
 No gesture	Ei elettä
 No harnesses defined.	Johtosarjoja ei ole määritetty.
+No importer reads {}	Mikään tuoja ei lue kohdetta {}
 No inverter	Ei vaihtosuuntaajaa
 No jump: plain crossing, connections have dots	Ei hyppyä: tavallinen risteys, liitoksissa on pisteet
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
@@ -1485,6 +1493,7 @@ Opens	Avautuu
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
 Opens the page of the release	Avaa julkaisun sivun
 Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
 Open…	Avaa…
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Projektin ole
 Project file	Projektitiedosto
 Project file…	Projektitiedosto…
 Project information	Projektin tiedot
+Project of another program	Toisen ohjelman projekti
 Project on the project server	Projekti projektipalvelimella
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektin osat ovat tähän projektiin tallennettuja kopioita; niitä käytetään osaluetteloon ja projektin tarkistukseen.
 Project properties changed in {} projects	Projektin ominaisuuksia muutettiin {} projektissa
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Valitse johto luettelosta tai 3D-n�
 Select all	Valitse kaikki
 Select an element in the list or the drawing.	Valitse elementti luettelosta tai piirustuksesta.
 Select an item in the list or in the 3D view.	Valitse kohde luettelosta tai 3D-näkymästä.
-Select and drag elements; Del deletes	Valitse ja vedä elementtejä; Del poistaa
-Select and drag nodes; drag the background to pan, scroll to zoom	Valitse ja vedä solmuja; vedä taustaa panoroidaksesi, vieritä zoomataksesi
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Valitse ja vedä elementtejä; valitun kahvat muuttavat sen kokoa, pyöreä kahva kääntää sitä; Del poistaa
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Valitse ja vedä solmuja ja ääriviivoja, valitun ääriviivan kulmia ja sen pyöreää kahvaa; vedä taustaa panoroidaksesi, vieritä zoomataksesi
 Select assembly	Valitse kokoonpano
 Select device	Valitse laite
 Select none	Poista valinnat
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} kulmaa
 {} corners, {} m², {} m round	{} kulmaa, {} m², piiri {} m
 {} could not be imported as parts.	Tiedostoa {} ei voitu tuoda osina.
+{} could not be imported.	Kohdetta {} ei voitu tuoda.
 {} details	{} tiedot
 {} device descriptions imported	{} laitekuvausta tuotu
 {} devices	{} laitetta
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} tuotu osatietokantaan ja lisätty koteloksi {}
 {} imported into the parts database and placed as {}	{} tuotiin osatietokantaan ja sijoitettiin nimellä {}
 {} in {}	{} ({})
+{} installation plan pages added	Lisättyjä asennussuunnitelmasivuja: {}
 {} is in the schematic	{} on kaaviossa
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella

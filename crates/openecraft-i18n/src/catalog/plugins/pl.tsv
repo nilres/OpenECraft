@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Dodaje uziom do budynku: uziom fundamentowy w płycie najniższego poziomu wzdłuż ścian zewnętrznych w oczkach, uziom otokowy w gruncie wokół ścian lub uziom pionowy; jego materiał trafia do zestawienia materiałów
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Dodaje obudowę: z systemu w jednym z jego rozmiarów (lub w rozmiarze niestandardowym) albo z artykułu obudowy
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Dodaje przewód wyrównawczy między dwoma punktami połączenia wyrównawczego (główna szyna uziemiająca, obudowy, obrysy przewodzące, metalowe nośniki kabli)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Dodaje stronę planu instalacji dla każdego poziomu z pomieszczeniami, który jeszcze jej nie ma; strony są rysowane z pomieszczeń, a to, co się na nich przeciąga, przesuwa się w przestrzeni montażowej
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Dodaje lub zmienia schemat oznaczania projektu, usuwa go lub wybiera schemat używany do eksportu oznaczeń
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Dodaje lub zmienia maszynę projektu (wbudowana maszyna o tym samym identyfikatorze zostaje zastąpiona) albo ją usuwa
 Adds the devices of a template to a segment	Dodaje urządzenia z szablonu do segmentu
@@ -82,6 +83,7 @@ Bonding point	Punkt połączenia wyrównawczego
 Border around the text	Obramowanie wokół tekstu
 Both classes are needed	Wymagane są obie klasy
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budynek (miejsce, np. +B1); bez budynku i dachu: naziemne pole na działce
+Building (location, e.g. +B1); without it: all buildings	Budynek (lokalizacja, np. +B1); bez niego: wszystkie budynki
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budynki instalacji z poziomami, szachtami, schodami i dachami z polami PV, uziomami i ochroną odgromową, pomieszczeniami na poziomach i połączeniami między budynkami
 Bus system name	Nazwa systemu magistrali
 Bus system name, e.g. PN/IE_1	Nazwa systemu magistrali, np. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Aspekt funkc
 Function definition key	Klucz definicji funkcji
 Function filter (= A1, A*; empty = any)	Filtr funkcji (= A1, A*; puste = dowolne)
 Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia urządzeń pętli, oddzielone przecinkami lub spacjami
+Fuse overview	Zestawienie zabezpieczeń
 Gap between devices side by side	Odstęp między urządzeniami obok siebie
 Gap between the devices on the rail in mm	Odstęp między urządzeniami na szynie w mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generuje schemat jednokreskowy urządzeń mocy schematu elektrycznego, które jeszcze go nie mają, na nowej stronie przeglądowej za wskazaną stroną
@@ -728,10 +731,12 @@ Programs	Programy
 Progress (%)	Postęp (%)
 Project checks	Kontrole projektu
 Project exports	Eksporty projektu
+Project imports	Importy projektów
 Project languages, dictionary and translations	Języki projektu, słownik i tłumaczenia
 Project reports	Raporty projektu
 Project statistics	Statystyka projektu
 Project templates	Szablony projektów
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekty innych programów otwierane jako projekt: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Definicje właściwości i funkcji, wartości właściwości i schematy rozmieszczenia
 Property key	Klucz właściwości
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Klucze i wartości właściwości, np. {\"device.rated_power\": \"5.5\"}

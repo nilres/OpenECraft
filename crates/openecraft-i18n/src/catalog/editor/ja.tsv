@@ -64,6 +64,7 @@ A new project	新しいプロジェクト
 A new release is downloaded in the background and installed when you close OpenECraft.	新しいリリースはバックグラウンドでダウンロードされ、OpenECraft を閉じるとインストールされます。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新しいリリースはバックグラウンドでダウンロードされ、このインストールを置き換えます。次回の起動から使われます。
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	フォルダーのようにページを含む番号付きセクション。ページ名はその番号で始まります (2.3.1)
+A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
 A project definition based on this one, with its own defaults and scheme	これを基にした、独自の既定値とスキームを持つプロジェクト定義
@@ -134,6 +135,7 @@ All devices between these heights (11.2.1); 0 … 0 switches the check off	す�
 All devices with mounting data are placed.	取付データを持つすべてのデバイスが配置されました。
 All enclosures	すべてのエンクロージャー
 All groups	すべてのグループ
+All levels of {}	{} のすべてのレベル
 All objects	すべてのオブジェクト
 All other points of the name	同じ名前の他のすべてのポイント
 All pages	すべてのページ
@@ -466,6 +468,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	表�
 Covers	範囲
 Covers what is behind the text	テキストの背後にあるものを隠します
 Create	作成
+Create a building with rooms in the layout first.	先にレイアウト空間に部屋のある建物を作成してください。
 Create an enclosure in the panel layout first.	最初に盤レイアウトでエンクロージャーを作成してください。
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	エンクロージャーまたは部屋を作成して (レイアウト空間 › 新しいエンクロージャー、新しい部屋) レイアウトを開始します。
 Create and open	作成して開く
@@ -972,10 +975,12 @@ Import macros…	マクロをインポート…
 Import page templates…	ページテンプレートをインポート…
 Import parts (CSV / JSON)…	部品をインポート (CSV / JSON)…
 Import parts…	部品をインポート…
+Import project of another program…	他のプログラムのプロジェクトをインポート…
 Import settings…	設定のインポート…
 Import symbol library…	シンボルライブラリをインポート…
 Import symbol table…	シンボルテーブルをインポート…
 Imported	インポート済み
+Imported {}	{} をインポートしました
 Imported {} entries of the property library	プロパティライブラリのエントリを {} 件インポートしました
 Imported {} into the parts database	{} を部品データベースにインポートしました
 Imported {} macros	{} 個のマクロをインポートしました
@@ -984,6 +989,7 @@ Imported {} parts into the database	{} 個の部品をデータベースにイ�
 Imported {} rule sets	{} 個のルールセットをインポートしました
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	ステーション {} 個、モジュール {} 個、バスシステム {} 個、接続 {} 件をインポートしました。アドレス {} 個とテキスト {} 個を変更しました
 Imported {} title blocks and {} report schemes	{} 個の表題欄と {} 個のレポートスキームをインポートしました
+Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
 Import…	インポート…
 In development: not released yet	開発中：未リリース
@@ -1015,6 +1021,7 @@ Inserted {}	{} に挿入済み
 Inside temperature	内部温度
 Inside without cooling	冷却なしの内部温度
 Installation conditions of the conductors	導体の布設条件
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	設置図 – 機器、ドア、壁をドラッグするとレイアウト空間で移動します。ページに表示する内容はページプロパティで設定します
 Installation zones	設置ゾーン
 Installed plugins	インストール済みプラグイン
 Instead of user name and password	ユーザー名とパスワードの代わり
@@ -1326,6 +1333,7 @@ No free place is left for {} in this enclosure	このエンクロージャーに
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	野立てPVアレイはまだありません。敷地上の打込み杭に傾斜した架台を列に並べます。
 No gesture	ジェスチャーなし
 No harnesses defined.	ハーネスが定義されていません。
+No importer reads {}	{} を読み取れるインポーターがありません
 No inverter	インバーターなし
 No jump: plain crossing, connections have dots	ジャンプなし: 単純な交差、接続には点
 No local recovery copy of these changes has been written yet	これらの変更のローカル復元コピーはまだ書き込まれていません
@@ -1463,6 +1471,7 @@ Opens	開き方
 Opens its properties (in the 3D view: turns the view to it)	プロパティを開く（3Dビューでは：ビューをそこへ向ける）
 Opens the page of the release	リリースのページを開きます
 Opens the pages for printing in the browser with its print dialog	ブラウザーの印刷ダイアログでページを印刷用に開きます
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます
 Open…	開く…
 Operations / year	動作回数 / 年
 Option	オプション
@@ -1660,6 +1669,7 @@ Project default; pages can choose their own in the page properties	プロジェ�
 Project file	プロジェクトファイル
 Project file…	プロジェクトファイル…
 Project information	プロジェクト情報
+Project of another program	他のプログラムのプロジェクト
 Project on the project server	プロジェクトサーバー上のプロジェクト
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	プロジェクト部品は、このプロジェクトに保存されたコピーです。部品表とプロジェクトチェックに使用されます。
 Project properties changed in {} projects	{} 個のプロジェクトでプロジェクトプロパティを変更しました
@@ -1967,8 +1977,7 @@ Select a wire in the list or in the 3D view.	リストまたは 3D ビューで�
 Select all	すべて選択
 Select an element in the list or the drawing.	リストまたは図面で要素を選択してください。
 Select an item in the list or in the 3D view.	リストまたは 3D ビューでアイテムを選択してください。
-Select and drag elements; Del deletes	要素を選択してドラッグ。Del で削除
-Select and drag nodes; drag the background to pan, scroll to zoom	ノードを選択してドラッグします。背景をドラッグするとパン、スクロールするとズームします
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	要素を選択してドラッグ。選択した要素のグリップでサイズを変更し、丸いハンドルで回転。Del で削除
 Select assembly	アセンブリを選択
 Select device	デバイスを選択
 Select none	選択を解除
@@ -2621,6 +2630,7 @@ x y	x y
 {} corners	頂点 {} 個
 {} corners, {} m², {} m round	頂点 {} 個、{} m²、周長 {} m
 {} could not be imported as parts.	{} を部品としてインポートできませんでした。
+{} could not be imported.	{} をインポートできませんでした。
 {} details	{} の詳細
 {} device descriptions imported	{} 件のデバイス記述をインポートしました
 {} devices	デバイス {}
@@ -2649,6 +2659,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{0} を部品データベースにインポートし、エンクロージャー {1} として追加しました
 {} imported into the parts database and placed as {}	{} を部品データベースにインポートし、{} として配置しました
 {} in {}	{1} 内の {0}
+{} installation plan pages added	設置図ページを {} 件追加しました
 {} is in the schematic: cable {} from {}	{} は回路図にあります：ケーブル {}、接続元 {}
 {} is neither in the parts database nor on the parts server	{} は部品データベースにも部品サーバーにもありません
 {} is not an enclosure: only enclosures can be dropped here	{} はエンクロージャーではありません。ここにはエンクロージャーのみドロップできます

@@ -73,6 +73,7 @@ File content instead of a file	Tiedoston sisältö tiedoston sijaan
 File id (see the attachments of parts_get)	Tiedoston ID (katso parts_get-komennon attachments)
 File name in the vault	Tiedostonimi Vaultissa
 File of the common ancestor (%O of git)	Yhteisen edeltäjän tiedosto (gitin %O)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Toisen ohjelman tiedosto, esim. Elektroplanung-projekti (.epr)
 File of the other side (%B of git)	Toisen puolen tiedosto (gitin %B)
 File of this side, replaced by the result (%A of git)	Tämän puolen tiedosto, korvataan tuloksella (gitin %A)
 File to embed	Upotettava tiedosto
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Tuo osatiedoston osapalvelimeen; EDZ-tiedoston kuvat ja makrot tallennetaan osiensa yhteyteen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Tuo laitekuvauksia GSDML- (PROFINET) tai ESI-tiedostosta (EtherCAT) projektiin
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Tuo esisuunnittelun segmentit ja suunnitellut laitteet CSV- tai Excel-tiedostosta (sarakkeet Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
 Inserts an edited subproject: its pages replace the pages taken out	Liittää muokatun aliprojektin takaisin: sen sivut korvaavat irrotetut sivut
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Osumien enimmäismäärä (oletus 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Yhdistää jaetun projektin tiedoston kaksi versiota tietue kerrallaan (gitin yhdistämisajuri): tulos korvaa tämän puolen tiedoston; missä puolet eroavat, sen arvot säilyvät ja komento epäonnistuu
 Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
+Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the template (default: its template name, otherwise the project name)	Mallin nimi (oletus: sen mallinimi, muuten projektin nimi)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Uudet tilit odottavat järjestelmänvalvojan hyväksyntää (true) tai kirjautuvat heti (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Uudet sivut jokaise
 New part number	Uusi osanumero
 New report block {} needs a kind	Uusi raporttilohko {} tarvitsee raportin (kind)
 No grant of {} found	Kohteelle {} ei löytynyt myöntöä
+No importer named {} (importers: {})	Ei tuojaa nimeltä {} (tuojat: {})
+No importer reads {} (importers: {})	Mikään tuoja ei lue kohdetta {} (tuojat: {})
 No profile named {}	Profiilia nimeltä {} ei ole
 No project is open: use open_project or new_project first	Projektia ei ole avattu: käytä ensin komentoa open_project tai new_project
 No role {} defined	Roolia {} ei ole määritetty
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Avaa (true) tai sulje (false) reki
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Avaa itse malli muuttaaksesi sitä: paikkamerkit, parametrit ja sivuehdot säilyvät (save_project_template tallentaa sen)
 Opens a project file or archive (files of older versions are converted)	Avaa projektitiedoston tai arkiston (vanhempien versioiden tiedostot muunnetaan)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Avaa projektitiedoston tai arkiston Vaultista; vault_upload ilman kohdetta kirjaa siitä sisään uuden version
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Avaa toisen ohjelman, esim. Elektroplanungin (.epr), projektitiedoston uutena projektina; sillä ei ole tiedostoa ennen kuin save_project saa polun
 Option {} needs the form name=value	Valitsin {} vaatii muodon nimi=arvo
 Order: Number, Manufacturer, Description, Price or Modified	Järjestys: Number, Manufacturer, Description, Price tai Modified
 Output file	Tulostiedosto
@@ -180,6 +186,7 @@ Page of the export	Viennin sivu
 Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
 Page {} has no embedded document	Sivulla {} ei ole upotettua dokumenttia
 Pages whose structure starts with this, e.g. =A1+CAB1	Sivut, joiden rakenne alkaa tällä, esim. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Tuojan parametrit muodossa nimi=arvo pilkuilla erotettuina, esim. fit=true
 Part number to add	Lisättävä osanumero
 Part number to remove	Poistettava osanumero
 Part {} has no version {}	Osalla {} ei ole versiota {}

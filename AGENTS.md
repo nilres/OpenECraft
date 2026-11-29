@@ -74,7 +74,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-edz` | `crates/openecraft-edz` | EDZ import (EPLAN Data Portal archives): unpacks the 7-Zip archive and reads its parts XML with `openecraft-parts`; kept out of `openecraft-parts` because of the 7-Zip dependency |
 | `openecraft-jt` | `crates/openecraft-jt` | JT writer (panel layout export) and reader (part models) for triangle meshes |
 | `openecraft-xt` | `crates/openecraft-xt` | Parasolid XT writer (panel layout export): meshes as faceted B-rep bodies; no dependencies |
-| `openecraft-api` | `crates/openecraft-api` | Extension API: `Plugin` trait, registry of commands, checks, reports and exporters, external (process) plugins, built-in plugins, shared command parameters |
+| `openecraft-api` | `crates/openecraft-api` | Extension API: `Plugin` trait, registry of commands, checks, reports, exporters and importers, external (process) plugins, built-in plugins, shared command parameters |
 | `openecraft-auth` | `crates/openecraft-auth` | Access control of the servers: password hashes (Argon2), session tokens, throttled sign-in, JSON error answers, Active Directory / LDAP sign-in, access settings file (roles and grants: `openecraft_parts::access`), configuration files of the servers (`server_config`, TOML) |
 | `openecraft-client` | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (`vault`) and decoding of their answers (ehttp), shared by the UI client and the command line; `eplan` wraps the EPLAN Data Portal API as a read-only parts server |
 | `openecraft-ui` | `crates/openecraft-ui` | Shared egui library: part tree / editor / previews, parts server client, file dialogs, language menu |
@@ -117,15 +117,16 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 ## Extensibility – mandatory for every feature
 
 OpenECraft is extended through `openecraft-api` (see `docs/plugins.md`). Plugins add
-commands, checks, reports and exporters to a `Registry`; the editor, the command line
+commands, checks, reports, exporters and importers to a `Registry`; the editor, the command line
 and the MCP server take them from `Plugins`, so an extension is available everywhere
 at once. New features must use and grow this system instead of bypassing it:
 
 - A new check, report, export or function on the project is registered as an extension
   of a built-in plugin (`crates/openecraft-api/src/builtin.rs`, one plugin per area),
   not hard-wired into one front end. The built-in checks, report tables and exports of
-  core are registry entries too (`openecraft_core::{checks, reports, exporters}::builtin`,
-  published by the plugins `project_checks`, `project_reports`, `project_exports`):
+  core are registry entries too (`openecraft_core::{checks, reports, exporters, importers}::builtin`,
+  published by the plugins `project_checks`, `project_reports`, `project_exports`,
+  `project_imports`):
   a new built-in one is a new entry there. Front ends never special-case a built-in
   plugin; they only show what `Plugins` offers.
 - When a feature needs something a plugin cannot do yet (a new kind of extension such

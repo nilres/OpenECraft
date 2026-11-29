@@ -56,6 +56,13 @@ JIS C 0617 übernehmen
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
+Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
+Enden und Eckpunkte von Linien und Polylinien, vier Punkte eines Kreises für seinen
+Radius. Sein runder **Drehgriff** dreht es in Schritten von 15° (1° mit gehaltener
+Alt-Taste): Grafiken und Bilder um ihre Mitte, Texte, Felder und Attributblöcke um ihre
+Position. Breite und Höhe von Rechtecken und Bildern und die Länge von Linien lassen sich
+in seinen Eigenschaften eintippen.
 Ein platziertes Symbol der Bibliothek (ein eigenes oder ein importiertes EPLAN-Symbol)
 lässt sich größer oder kleiner zeichnen: **Maßstab** in seinen Eigenschaften (oder
 `update_symbol` mit `scale`, 0,1 bis 10)

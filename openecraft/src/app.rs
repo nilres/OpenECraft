@@ -275,6 +275,16 @@ struct Message {
     level: crate::style::Level,
 }
 
+/// The file of another program that is imported: what was chosen for the parameters
+/// of its importer so far and what the importer says about the file.
+struct ImportForm {
+    importer: openecraft_api::Importer,
+    name: String,
+    bytes: Vec<u8>,
+    texts: Vec<String>,
+    notes: Vec<String>,
+}
+
 pub struct App {
     /// The open project with its history, analysis and saved state.
     session: Session,
@@ -373,6 +383,8 @@ pub struct App {
     frame_stats: crate::frame_stats::FrameStats,
     /// Export whose parameters are being entered: exporter, language, text per parameter.
     export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// The file of another program whose import is being set up.
+    import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
     recording: Option<&'static str>,
     show_cables: bool,
@@ -669,6 +681,7 @@ impl App {
             jobs: Vec::new(),
             frame_stats: crate::frame_stats::FrameStats::default(),
             export_form: None,
+            import_form: None,
             recording: None,
             show_cables: false,
             show_numbering: false,
@@ -1014,6 +1027,23 @@ impl App {
         self.session.page = ops::add_page(&mut self.session.prj, kind, at);
         self.editor.selection.clear();
         self.show_pane(Pane::Page);
+    }
+
+    /// The installation plan pages of the levels of a building that have none yet,
+    /// after the page shown; the first of them is shown.
+    fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
+        let at = (self.session.page + 1).min(self.session.prj.pages.len());
+        match openecraft_core::installation::add_plan_pages(&mut self.session.prj, Some(building), Some(at)) {
+            Ok(pages) => {
+                if let Some(first) = pages.first() {
+                    self.session.page = *first;
+                    self.editor.selection.clear();
+                    self.show_pane(Pane::Page);
+                }
+                self.notify_ok(ctx, tr_fmt!("{} installation plan pages added", pages.len()));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     // ------------------------------------------------------------------ panes and workspaces

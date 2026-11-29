@@ -73,6 +73,7 @@ File content instead of a file	Conținutul fișierului în locul unui fișier
 File id (see the attachments of parts_get)	ID fișier (vezi attachments din parts_get)
 File name in the vault	Numele fișierului în vault
 File of the common ancestor (%O of git)	Fișierul strămoșului comun (%O din git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Fișierul celuilalt program, de ex. un proiect Elektroplanung (.epr)
 File of the other side (%B of git)	Fișierul celeilalte părți (%B din git)
 File of this side, replaced by the result (%A of git)	Fișierul acestei părți, înlocuit de rezultat (%A din git)
 File to embed	Fișier de încorporat
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importă un fișier de articole în serverul de articole; imaginile și macro-urile unui fișier EDZ se stochează împreună cu articolele lor
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importă descrieri de dispozitiv dintr-un fișier GSDML (PROFINET) sau ESI (EtherCAT) în proiect
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Nu importă nimic: spune ce trebuie știut înainte de import (de ex. câte foi nu încap pe pagina lor) și ce parametri are importatorul
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importă segmente de preplanificare și dispozitive planificate din CSV sau Excel (coloanele Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importă comentariile făcute de un examinator într-un export PDF al proiectului (note, casete de text, evidențieri, forme, răspunsuri) în stratul de examinare; comentariile importate anterior sunt omise
 Inserts an edited subproject: its pages replace the pages taken out	Inserează un subproiect editat: paginile sale înlocuiesc paginile extrase
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Număr maxim de rezultate (implicit 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Îmbină două versiuni ale unui fișier dintr-un proiect divizat înregistrare cu înregistrare (driverul de îmbinare git): rezultatul înlocuiește fișierul acestei părți; acolo unde părțile diferă, valorile ei rămân și comanda eșuează
 Name of a built-in template (list_structure_templates)	Numele unui șablon integrat (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Numele unui șablon (list_project_templates) sau un fișier de șablon
+Name of the importer (default: chosen by the extension)	Numele importatorului (implicit: ales după extensie)
 Name of the knowledge vault (default Vault)	Numele seifului de cunoștințe (implicit Vault)
 Name of the template (default: its template name, otherwise the project name)	Numele șablonului (implicit: numele său de șablon, altfel numele proiectului)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Conturile noi așteaptă aprobarea unui administrator (true) sau se conectează imediat (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Pagini noi pentru f
 New part number	Număr de articol nou
 New report block {} needs a kind	Blocul de raport nou {} necesită un tip (kind)
 No grant of {} found	Nu s-a găsit nicio atribuire pentru {}
+No importer named {} (importers: {})	Niciun importator numit {} (importatoare: {})
+No importer reads {} (importers: {})	Niciun importator nu citește {} (importatoare: {})
 No profile named {}	Niciun profil cu numele {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
 No role {} defined	Nu este definit niciun rol {}
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Deschideți (true) sau închideți
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
 Opens a project file or archive (files of older versions are converted)	Deschide un fișier de proiect sau o arhivă (fișierele versiunilor mai vechi sunt convertite)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Deschide fișierul de proiect al altui program, de ex. Elektroplanung (.epr), ca proiect nou; nu are fișier până când save_project primește o cale
 Option {} needs the form name=value	Opțiunea {} necesită forma nume=valoare
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price sau Modified
 Output file	Fișier de ieșire
@@ -180,6 +186,7 @@ Page of the export	Pagina exportului
 Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
 Page {} has no embedded document	Pagina {} nu are document încorporat
 Pages whose structure starts with this, e.g. =A1+CAB1	Paginile a căror structură începe cu aceasta, de ex. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametrii importatorului ca nume=valoare, separați prin virgule, de ex. fit=true
 Part number to add	Numărul articolului de adăugat
 Part number to remove	Numărul articolului de eliminat
 Part {} has no version {}	Articolul {} nu are versiunea {}

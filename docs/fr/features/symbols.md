@@ -61,6 +61,13 @@ champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fon
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+Un élément sélectionné montre des **poignées** comme les formes d'une page : les coins et
+milieux des bords des rectangles, les coins des images (le rapport d'aspect est
+conservé), les extrémités et sommets des lignes et polylignes, quatre points d'un cercle
+pour son rayon. Sa **poignée de rotation** ronde le fait pivoter par pas de 15° (1° avec
+Alt enfoncé) : les graphiques et images autour de leur milieu, les textes, champs et
+blocs d'attributs autour de leur position. La largeur et la hauteur des rectangles et
+des images et la longueur des lignes se saisissent dans ses propriétés.
 Un symbole placé de la bibliothèque (un symbole personnel ou un symbole EPLAN importé)
 peut être dessiné plus grand ou plus petit : **Échelle** dans ses propriétés (ou
 `update_symbol` avec `scale`, 0,1 à 10) met à l'échelle ses graphiques et ses points de

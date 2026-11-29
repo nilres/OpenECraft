@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Voegt een aardelektrode aan een gebouw toe: een funderingsaarde in de vloerplaat van het laagste niveau langs de buitenmuren in mazen, een ringaarde in de grond rond de muren of een aardpen; het materiaal gaat naar de stuklijst
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Voegt een behuizing toe: van een systeem in een van de formaten (of een aangepast formaat), of uit een behuizingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Voegt een vereffeningsleider toe tussen twee aansluitpunten (hoofdaardrail, behuizingen, geleidende contouren, metalen kabeldragers)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Voegt een installatieplanpagina toe voor elk niveau met ruimtes dat er nog geen heeft; de pagina's worden uit de ruimtes getekend, en wat erop wordt gesleept, verplaatst in de montageruimte
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Voegt een markeringsschema aan het project toe of wijzigt het, verwijdert het, of selecteert het schema dat voor de markeringsexport wordt gebruikt
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Voegt een machine van het project toe of wijzigt deze (een ingebouwde machine met dezelfde ID wordt vervangen), of verwijdert deze
 Adds the devices of a template to a segment	Voegt de apparaten van een sjabloon toe aan een segment
@@ -82,6 +83,7 @@ Bonding point	Aansluitpunt van de potentiaalvereffening
 Border around the text	Rand rond de tekst
 Both classes are needed	Beide klassen zijn vereist
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Gebouw (locatie, bijv. +B1); zonder gebouw en dak: een vrijstaand veld op het perceel
+Building (location, e.g. +B1); without it: all buildings	Gebouw (locatie, bijv. +B1); zonder: alle gebouwen
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Gebouwen van de installatie met niveaus, schachten, trappen en daken met PV-velden, aardelektroden en bliksembeveiliging, ruimten op de niveaus en verbindingen tussen gebouwen
 Bus system name	Naam van het bussysteem
 Bus system name, e.g. PN/IE_1	Naam van het bussysteem, bijv. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Functieaspec
 Function definition key	Sleutel van de functiedefinitie
 Function filter (= A1, A*; empty = any)	Functiefilter (= A1, A*; leeg = alles)
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
+Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
 Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
@@ -727,10 +730,12 @@ Programs	Programma's
 Progress (%)	Voortgang (%)
 Project checks	Projectcontroles
 Project exports	Projectexports
+Project imports	Projectimports
 Project languages, dictionary and translations	Projecttalen, woordenboek en vertalingen
 Project reports	Projectrapporten
 Project statistics	Projectstatistieken
 Project templates	Projectsjablonen
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projecten van andere programma's geopend als project: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Eigenschapssleutels en waarden, bijv. {\"device.rated_power\": \"5.5\"}

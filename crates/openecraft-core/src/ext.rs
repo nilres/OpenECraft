@@ -1,7 +1,7 @@
 //! Extension points: what a plugin or a built-in area adds to a [`Registry`]. The
-//! front ends (editor, command line, MCP server) take commands, checks, reports and
-//! exporters from the registries of `openecraft_api::Plugins`, so an extension is
-//! available everywhere at once.
+//! front ends (editor, command line, MCP server) take commands, checks, reports,
+//! exporters and importers from the registries of `openecraft_api::Plugins`, so an
+//! extension is available everywhere at once.
 
 use crate::model::Project;
 use crate::params::{Args, Param, Text};
@@ -16,6 +16,17 @@ pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send
 pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync;
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
+pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
+pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
+
+/// What an importer read: a project of its own.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Imported {
+    pub project: Project,
+    /// What the file holds and the project does not: one sentence each, shown to the
+    /// user after the import.
+    pub left_out: Vec<String>,
+}
 
 /// What an exporter produced: a text file or a binary one.
 #[derive(Clone, Debug, PartialEq)]
@@ -131,6 +142,38 @@ pub struct Exporter {
     pub run: Arc<ExportFn>,
 }
 
+/// Reads the project file of another program as a new project (editor: File › Open,
+/// command line: `import_project`).
+#[derive(Clone)]
+pub struct Importer {
+    pub name: String,
+    pub title: Text,
+    /// File extensions without the dot, in lower case.
+    pub extensions: Vec<String>,
+    /// What the user may choose for an import (the editor asks, the command line
+    /// takes them as options).
+    pub params: Vec<Param>,
+    pub run: Arc<ImportFn>,
+    /// What to know about a file before it is imported, in sentences: what helps to
+    /// choose the parameters (the editor shows them above the parameters, the command
+    /// line with `inspect`).
+    pub notes: Option<Arc<NotesFn>>,
+}
+
+impl Importer {
+    /// Whether the importer reads files with this name.
+    pub fn reads(&self, file: &str) -> bool {
+        let extension = file.rsplit_once('.').map_or("", |(_, e)| e).to_lowercase();
+        self.extensions.contains(&extension)
+    }
+
+    /// What to know about this file before it is imported; nothing for an importer
+    /// that does not say.
+    pub fn notes_of(&self, bytes: &[u8]) -> Result<Vec<String>, String> {
+        self.notes.as_ref().map_or(Ok(Vec::new()), |notes| notes(bytes))
+    }
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -139,6 +182,7 @@ pub struct Registry {
     pub checks: Vec<Check>,
     pub reports: Vec<Report>,
     pub exporters: Vec<Exporter>,
+    pub importers: Vec<Importer>,
 }
 
 impl Registry {
@@ -192,13 +236,42 @@ impl Registry {
         self
     }
 
+    /// An importer of the files with these extensions (without the dot).
+    pub fn importer(&mut self, name: impl Into<String>, title: impl Into<Text>, extensions: &[&str], run: impl Fn(&[u8]) -> Result<Imported, String> + Send + Sync + 'static) -> &mut Self {
+        self.importer_with(name, title, extensions, Vec::new(), move |bytes, _| run(bytes))
+    }
+
+    /// An importer with parameters the user may choose.
+    pub fn importer_with(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        run: impl Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.importers.push(Importer { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run), notes: None });
+        self
+    }
+
+    /// Lets the importer added last say what to know about a file before it is
+    /// imported ([`Importer::notes`]).
+    pub fn notes(&mut self, notes: impl Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(i) = self.importers.last_mut() {
+            i.notes = Some(Arc::new(notes));
+        }
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
         let k = self.checks.iter().map(|x| ("check", x.name.as_str()));
         let r = self.reports.iter().map(|x| ("report", x.name.as_str()));
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
-        c.chain(k).chain(r).chain(e)
+        let i = self.importers.iter().map(|x| ("importer", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i)
     }
 }
 

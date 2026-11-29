@@ -4,11 +4,13 @@
 //! routed wiring). A view takes the project and its analysis and draws into an
 //! `egui::Ui`; the application around it (the editor, the website) owns both. Keys,
 //! mouse gestures and colours come from `openecraft-shell`. [`jobs`] runs work that
-//! would hold up the window on another thread.
+//! would hold up the window on another thread. [`handles`] draws and picks the grips and
+//! the turning handle of a selected item in the flat views.
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 pub mod editor;
+pub mod handles;
 pub mod jobs;
 pub mod panel_ui;
 

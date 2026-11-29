@@ -132,6 +132,7 @@ Bridge rectifier block	Můstkový usměrňovač (blok)
 Bridge rectifier, form B	Můstkový usměrňovač, tvar B
 Bridge rectifier, form C	Můstkový usměrňovač, tvar C
 Bridge rectifier, form D	Můstkový usměrňovač, tvar D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Sestavit půdorysy listů jako budovu s podlažími a místnostmi v montážním prostoru, s jejich dveřmi a přístroji; takový list se stane stránkou instalačního plánu svého podlaží
 Buildings, levels and shafts	Budovy, podlaží a šachty
 Bundle	Svazek
 Bundle list	Seznam svazků
@@ -470,6 +471,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetická kompatibilita: stíněné kabely pohonů a analogových signálů, přepěťová ochrana
 Electromagnetic contactor coil MC (JIS)	Cívka elektromagnetického stykače MC (JIS)
 Electronic (LSI)	Elektronická (LSI)
+Elektroplanung project (.epr)	Projekt Elektroplanung (.epr)
 Element	Prvek
 Embedded document: attached to this page in the PDF export	Vložený dokument: při exportu do PDF se připojí k této stránce
 Emergency stop NC	Nouzové zastavení rozpínací
@@ -713,6 +715,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Odolnost proti nárazu (IK)
+Imported A3 landscape, {} columns	Importováno A3 na šířku, sloupců: {}
+Imported A3 portrait, {} columns	Importováno A3 na výšku, sloupců: {}
+Imported A4 landscape, {} columns	Importováno A4 na šířku, sloupců: {}
+Imported A4 portrait, {} columns	Importováno A4 na výšku, sloupců: {}
 In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
@@ -1012,6 +1018,7 @@ Not a check scheme: {}	Není schéma kontroly: {}
 Not a number: {}	Není číslo: {}
 Not a packed project	Není zabalený projekt
 Not a project database: {}	Není databáze projektů: {}
+Not a project of Elektroplanung (.epr)	Nejde o projekt programu Elektroplanung (.epr)
 Not a settings scheme: {}	Není schéma nastavení: {}
 Not a structure template: {}	Nejde o šablonu struktury: {}
 Not a valid JSON file: {}	Není platný soubor JSON: {}
@@ -1359,6 +1366,7 @@ Rectangular punch	Obdélníkový razník
 Rectifier / inverter AC/DC, bidirectional	Usměrňovač / střídač AC/DC, obousměrný
 Redline	Redline
 Redundancy	Redundance
+Reference to another page	Odkaz na jinou stránku
 Relay / contactor coil	Cívka relé / stykače
 Relay coil (NFPA)	Cívka relé (NFPA)
 Relay coil K (GOST)	Cívka relé K (GOST)
@@ -1439,6 +1447,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Měřič salinity
 Save reviews	Ukládat komentáře
 Scale 1:{}	Měřítko 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Měřítko půdorysů, 1 : n (výchozí: co uvádí text listu, např. M 1:50, jinak 50)
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Zmenšit listy, jejichž výkres je větší než kreslicí plocha stránky, aby se vešly
 Scaling maximum	Maximum škálování
 Scaling minimum	Minimum škálování
 Schematic (multi-line)	Schéma (vícepólové)
@@ -1493,6 +1503,7 @@ Sheath material	Materiál pláště
 Shed roof	Pultová střecha
 Sheet number	Číslo listu
 Sheet steel	Ocelový plech
+Sheets of a kind that is not known: {}	Listy neznámého druhu: {}
 Shield clamp	Stínicí svorka
 Shield of bus cable {} is not connected at both ends	Stínění sběrnicového kabelu {} není připojeno na obou koncích
 Shield of motor cable {} must be connected at both ends	Stínění motorového kabelu {} musí být připojeno na obou koncích
@@ -1623,7 +1634,6 @@ Tap	Závitník
 Tapped hole	Závitový otvor
 Tapping	Řezání závitů
 Target	Cíl
-Technical characteristics	Technické charakteristiky
 Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah
@@ -1647,6 +1657,7 @@ Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Text file	Textový soubor
+Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co by bylo možné importovat
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
@@ -1667,7 +1678,9 @@ The coordinates of the reference point must be numbers	Souřadnice referenčníh
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
 The embedded document {} is damaged	Vložený dokument {} je poškozen
+The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se při uložení ztratí
 The first column must be Key	První sloupec musí být Key
@@ -1677,7 +1690,9 @@ The formula ends too early	Vzorec končí příliš brzy
 The function definition needs a key and a name	Definice funkce potřebuje klíč a název
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
 The item is no frame in an opening of a side wall	Prvek není rámeček v otvoru boční stěny
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Druh přístrojů nakreslených v půdorysech jako {}: stojí ve svých místnostech jako přípojné krabice přístrojů
 The last page cannot be deleted	Poslední stránku nelze odstranit
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Patra vícepatrových svorek: svorky se stejným číslem byly umístěny do pater v jejich pořadí
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
@@ -1702,6 +1717,7 @@ The revision is not in review	Revize není v kontrole
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The row lies on a released page	Řádek leží na uvolněné stránce
 The scheme needs a name	Schéma potřebuje název
+The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
 The symbol has no name.	Symbol nemá název.
@@ -1870,6 +1886,9 @@ Wavemeter	Vlnoměr
 Wearing part	Rychle opotřebitelný díl
 Weld stud	Přivařovací svorník
 Wetted material	Materiál ve styku s médiem
+What the floor plan sheets draw beside their rooms, such as legends and notes	Co listy půdorysů kreslí vedle svých místností, například legendy a poznámky
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Který odkaz pokračuje ve vodiči na druhém listu: počet dvojic odkazů spojených podle pořadí: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kdo schválil poslední revizi (kontrola); {rev.2.approved_by}: předchozí
 Width (mm)	Šířka (mm)
 Winding connection	Zapojení vinutí
@@ -2040,14 +2059,19 @@ yellow	žlutá
 {} lies outside page {}	{} leží mimo stránku {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují
+{} objects of a kind that is not known	Objekty neznámého druhu: {}
 {} of {} passed	{} z {} vyhovuje
+{} of {} sheets do not fit the drawing area of their page	Listy, které se nevejdou do kreslicí plochy své stránky: {} z {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Listy, které se nevejdou do kreslicí plochy své stránky: {} z {}; přesahují ji nejvýše o {} %
 {} option assignments of deleted objects removed	Odebráno {} přiřazení voleb odstraněných objektů
 {} placed properties converted to property keys	{} umístěných vlastností převedeno na klíče vlastností
 {} planned devices are not in the schematic yet	{} plánovaných přístrojů ještě není ve schématu
 {} poles	Póly: {}
 {} protective devices of the mains have no breaking capacity data	Ochranné přístroje sítě bez údaje o vypínací schopnosti: {}
 {} report references converted to report names	{} odkazů na výkazy převedeno na názvy výkazů
+{} rooms, doors and devices of floor plans that found no place in the layout	Místnosti, dveře a přístroje z půdorysů, které nenašly místo v montážním prostoru: {}
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Listy s půdorysy: {}; místnosti: {}, dveře: {}, přístroje: {}
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
@@ -2222,6 +2246,7 @@ yellow	žlutá
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} dosahuje na svém místě asi {} °C, povoleno {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} přesahuje spáru mezi křídly dveří
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} dosahuje na {} z {} přípojnic svého přípojnicového systému
+{}: {} rooms, {} doors, {} devices	{}: místnosti: {}, dveře: {}, přístroje: {}
 {}: {} solenoid coils linked, the valve has {}	{}: propojené cívky: {}, ventil jich má {}
 {}: {} stands in an inner wall	{}: {} stojí ve vnitřní stěně
 {}: {} stands in the swing of the door in wall {}	{}: {} stojí v prostoru otevírání dveří ve stěně {}

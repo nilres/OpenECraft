@@ -78,3 +78,57 @@ fn templates_by_name_in_any_case_and_properties_of_any_scalar() {
     assert!(run(&mut s, "set_project_info", json!({ "properties": { "List": [1] } })).is_err());
     assert_eq!(s.project().unwrap().info.properties.len(), 1, "nothing is changed by a refused call");
 }
+
+/// The smallest project of Elektroplanung: a project chunk with a name and its end.
+fn epr(name: &str) -> Vec<u8> {
+    let mut payload = vec![0u8; 152];
+    payload[..name.len()].copy_from_slice(name.as_bytes());
+    let mut file = b"EP16\x99PRJ".to_vec();
+    file.extend(152u16.to_le_bytes());
+    file.extend((!152u16).to_le_bytes());
+    file.extend(&payload);
+    file.extend(payload.iter().map(|b| *b as i32).sum::<i32>().to_le_bytes());
+    file.extend(b"\x99END");
+    file
+}
+
+#[test]
+fn projects_of_other_programs_are_imported() {
+    let dir = temp_dir("project-import");
+    let file = dir.join("Garage.EPR");
+    std::fs::write(&file, epr("Garage")).unwrap();
+    let mut s = session();
+    let info = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert_eq!((&info["name"], &info["importer"], &info["pages"]), (&json!("Garage"), &json!("epr"), &json!(1)));
+    assert!(info["not_imported"].as_array().unwrap().is_empty());
+    // The import has no file of its own: saving needs a path, and it counts as unsaved.
+    assert_eq!(info["unsaved"], true);
+    assert!(run(&mut s, "save_project", json!({})).is_err());
+    let err = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap() })).unwrap_err();
+    assert!(err.contains("unsaved changes"), "{err}");
+    let saved = dir.join("garage.oec");
+    run(&mut s, "save_project", json!({ "path": saved.to_str().unwrap() })).unwrap();
+    assert_eq!(run(&mut s, "open_project", json!({ "path": saved.to_str().unwrap() })).unwrap()["name"], "Garage");
+
+    // Another file, an unknown importer, a file that is no project of the program.
+    let other = dir.join("notes.txt");
+    std::fs::write(&other, "EP16").unwrap();
+    let err = run(&mut s, "import_project", json!({ "path": other.to_str().unwrap() })).unwrap_err();
+    assert!(err.contains("epr (.epr)"), "{err}");
+    let err = run(&mut s, "import_project", json!({ "path": other.to_str().unwrap(), "importer": "nope" })).unwrap_err();
+    assert!(err.contains("nope") && err.contains("epr (.epr)"), "{err}");
+    assert!(run(&mut s, "import_project", json!({ "path": other.to_str().unwrap(), "importer": "epr" })).is_err());
+    assert_eq!(s.project().unwrap().info.name, "Garage");
+
+    // The parameters of the importer are options.
+    let fit = json!({ "path": file.to_str().unwrap(), "options": "fit=true", "discard": true });
+    assert_eq!(run(&mut s, "import_project", fit).unwrap()["name"], "Garage");
+    let err = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "options": "shrink=true", "discard": true })).unwrap_err();
+    assert!(err.contains("shrink"), "{err}");
+
+    // What to know before the import: nothing is imported, the open project stays.
+    run(&mut s, "set_project_info", json!({ "name": "Changed" })).unwrap();
+    let seen = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "inspect": true })).unwrap();
+    assert_eq!((&seen["importer"], &seen["notes"], &seen["parameters"][0]["name"]), (&json!("epr"), &json!([]), &json!("fit")));
+    assert_eq!(s.project().unwrap().info.name, "Changed");
+}

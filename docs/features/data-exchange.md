@@ -1,6 +1,6 @@
 # Output and data exchange
 
-PDF, DXF / DWG, SVG and 3D exports, DXF / DWG import, the enterprise integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machines), the exchange with KiCad and FreeCAD, and Autodesk Vault.
+PDF, DXF / DWG, SVG and 3D exports, DXF / DWG import, the enterprise integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machines), the exchange with KiCad and FreeCAD, projects of Elektroplanung, and Autodesk Vault.
 
 ## Output / data exchange
 
@@ -129,6 +129,59 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Projects of Elektroplanung
+
+Projects of the freeware program *Elektroplanung* (`.epr`) are opened as a project of
+their own: *File › Import › Import project of another program…*, *File › Open*, or
+`import_project` on the command line. Nothing of the old program is needed: the file
+holds its symbols, and each one in use becomes a project symbol with its drawing and
+connection points (library *Elektroplanung*), in the variant and with the options of
+the placed symbol.
+
+| In the file | In the project |
+| --- | --- |
+| Plant | function (`=`) of its pages; a single plant without a designation needs none |
+| Schematic sheet | schematic page (A4, as many columns as the plant has current paths) with its location (`+`) |
+| Cover sheet, table of contents, cross references, terminal diagram, fuse overview, parts list | cover page and report pages, filled in by OpenECraft: the cross references as the device list, the fuse overview as the report *Fuse overview* |
+| Title block | title block of the pages with the same lines, texts and placeholders; created, changed, creator, drawing number, owner and customer are properties of the project and its pages |
+| Placed symbol | project symbol with tag, function text, value (*Technical characteristics*) and part |
+| Contact with the tag of a coil or of another device | auxiliary function of that device, listed in its contact mirror |
+| Wire, busbar | wires; a busbar names its potential |
+| Terminal | terminal of its strip; terminals with the same number become the levels of one terminal |
+| Reference to another sheet | interruption point where a wire or busbar ends on it, with the same name as the reference of the other sheet that points back; else a note |
+| Line, rectangle, circle, curve, text, table, picture | graphics, texts and images of the page |
+
+Wires are joined where the file names a connection, not where they happen to touch:
+the pages are set to *Require explicit wire junctions*. The file does not say which
+reference of the other sheet continues a wire: two references are joined when their
+texts name each other's current path (`2.1` and `1.8`), else in their order from the top.
+A sheet whose drawing is larger than the drawing area of its page is scaled down when
+the import is told to (*Scale sheets … down to fit* in the dialog of the import, `fit=true`
+on the command line). The dialog says how many sheets do not fit and names each of them
+with how far its drawing reaches over the drawing area, in percent of the area;
+`import_project --inspect` says the same on the command line without importing. The
+texts of the title block lie in the middle of their fields, as large as the field
+allows. After the import a message lists what the file holds and the
+project does not, such as references that were joined by their order or found no other
+end. The file format is described in `docs/epr-format.md` of the repository.
+
+**Floor plans as rooms** (*Build the floor plans … in the layout* in the dialog of the
+import, `rooms=true` on the command line): a sheet without wires whose drawing closes
+named rooms in with devices in them becomes a level of a building in the layout, one
+building per plant with the sheets as its levels from the lowest up. Lines and
+rectangles are the walls, a text inside names the room, a curve at a wall is the swing of
+a door, and two ends of walls that face each other are an opening. The symbols of the
+sheet hang in their rooms as parts of the room installation with their tags – socket
+outlets, switches and thermostats on the nearest wall, ceiling lights and smoke alarms
+on the ceiling; a symbol without a part of its kind stands there as a device connection
+box. The page of the sheet becomes the installation plan page of its level. It is drawn
+from the rooms, so a wall, door or device moved in the layout moves on the page too, and
+one dragged on the page moves in the layout. The scale is what a text of the sheet names (`M 1:50`), else
+1 : 50, or `plan_scale`. Slanted walls get corners at right angles, and what the sheet
+draws beside its rooms (legends, notes) is not imported. A door or a wall drawn up to a
+millimetre beside the wall it belongs to is put onto it. The dialog of the import says
+how many sheets are floor plans and how many rooms, doors and devices each holds.
 
 ## Autodesk Vault
 

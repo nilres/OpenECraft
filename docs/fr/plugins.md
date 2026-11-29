@@ -8,6 +8,18 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 | Contrôle | ajoute des messages au contrôle du projet | volet *Messages* | `check` |
 | Rapport | tableau généré à partir du projet | volet *Rapports*, pages de rapport et blocs de rapports | `report --kind <name>` |
 | Exportateur | fichier généré à partir du projet | *Fichier › Export* | `export --format <name>` |
+| Importateur | fichier de projet d'un autre programme, lu comme nouveau projet | *Fichier › Import › Importer le projet d'un autre programme…* et *Fichier › Ouvrir* | `import_project` |
+
+Un importateur lit les octets d'un fichier et répond par un projet à part entière et, en
+phrases, par ce que le fichier contient et que le projet ne contient pas
+(`Registry::importer`, avec les extensions de fichier qu'il lit) ; les interfaces le
+choisissent d'après l'extension du fichier. Les paramètres d'un importateur
+(`Registry::importer_with`) sont ce que l'utilisateur peut choisir : l'éditeur les demande
+avant l'import, la ligne de commande les prend comme `--options`. Un importateur peut
+aussi dire ce qu'il faut savoir d'un fichier avant de l'importer (`Registry::notes`) :
+l'éditeur affiche ces phrases au-dessus des paramètres, la ligne de commande avec
+`import_project --inspect`. Le plugin intégré `project_imports` lit les projets
+d'Elektroplanung (`.epr`) et nomme les feuilles qui ne tiennent pas sur leur page.
 
 Les noms sont en snake_case et uniques parmi tous les plugins ; les commandes ne doivent pas
 prendre le nom d'un outil intégré. Les modifications qu'une commande apporte au projet
@@ -130,11 +142,13 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes`) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (texte ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier) |
+| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
+| `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.

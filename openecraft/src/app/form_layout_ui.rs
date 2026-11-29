@@ -1,7 +1,7 @@
 //! Editor of a drawn report form (Forms › Report forms › Own drawn form): the page
 //! graphics and the row drawing on a preview of the report page with its first rows.
 
-use super::forms_ui::{add_buttons, image_outlines, item_list, item_properties, load_pictures, mark_selected, pick, FormsUi};
+use super::forms_ui::{add_buttons, draw_handles, image_outlines, item_list, item_properties, load_pictures, mark_selected, pick, FormsUi};
 use crate::editor::{EguiDraw, Palette};
 use egui::{vec2, RichText, Sense, Stroke};
 use openecraft_core::forms::{self, FormItem, FormLayout};
@@ -60,6 +60,7 @@ pub(super) fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, 
         let ctx = forms::Context { logo: prj.info.logo.as_ref(), page_type: None, value: &|text| text.to_string() };
         mark_selected(&painter, &pal, item, items_origin, zoom, &|s| forms::draw_items(s, std::slice::from_ref(item), p(0.0, 0.0), 1.0, &ctx));
     }
+    draw_handles(ui, fu, items, (&painter, &pal), (items_origin, zoom), resp.hover_pos());
     if fu.layout_row {
         // Where the row drawing of the first row starts.
         painter.circle_stroke(items_origin, 4.0, Stroke::new(1.0, pal.selected));

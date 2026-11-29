@@ -34,6 +34,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	건물에 접지극을 추가합니다: 최하층 기초 슬래브에 외벽을 따라 메시로 설치하는 기초 접지극, 벽 주위 토양의 환상 접지극 또는 접지봉이며, 그 자재는 자재 명세서에 들어갑니다
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	외함을 추가합니다: 시스템의 크기(또는 사용자 지정 크기) 중 하나 또는 외함 부품에서
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	두 본딩 지점(주 접지 단자, 외함, 도전성 외곽선, 금속 케이블 지지대) 사이에 등전위 본딩 도체를 추가합니다
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	방이 있고 아직 페이지가 없는 층마다 설치 평면도 페이지를 추가합니다. 페이지는 방에서 그려지며 페이지에서 끌면 레이아웃 공간에서 이동합니다
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	프로젝트의 라벨링 스키마를 추가, 변경 또는 제거하거나 마킹 내보내기에 사용할 스키마를 선택합니다
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	프로젝트의 기계를 추가 또는 변경하거나(ID가 같은 기본 제공 기계는 대체됨) 제거합니다
 Adds the devices of a template to a segment	템플릿의 장치를 세그먼트에 추가합니다
@@ -80,6 +81,7 @@ Bonding point	본딩 지점
 Border around the text	텍스트 주위 테두리
 Both classes are needed	두 클래스가 모두 필요합니다
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	건물 (위치, 예: +B1); 건물과 지붕이 없으면: 부지의 지상형 어레이
+Building (location, e.g. +B1); without it: all buildings	건물(위치, 예: +B1). 지정하지 않으면 모든 건물
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	설비의 건물: 층, 샤프트, 계단, 태양광 어레이가 있는 지붕, 접지극과 피뢰, 층의 방, 건물 간 연결
 Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
@@ -310,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	페이지의
 Function definition key	기능 정의 키
 Function filter (= A1, A*; empty = any)	기능 필터(= A1, A*, 비우면 모두)
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
+Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
 Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
@@ -721,10 +724,12 @@ Programs	프로그램
 Progress (%)	진행률(%)
 Project checks	프로젝트 검사
 Project exports	프로젝트 내보내기
+Project imports	프로젝트 가져오기
 Project languages, dictionary and translations	프로젝트 언어, 사전 및 번역
 Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
+Projects of other programs opened as a project: Elektroplanung (.epr)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5\"})

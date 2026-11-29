@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Додає заземлювач до будівлі: фундаментний заземлювач у фундаментній плиті нижнього рівня вздовж зовнішніх стін з комірками, кільцевий заземлювач у ґрунті навколо стін або вертикальний заземлювач; його матеріал потрапляє до специфікації
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Додає корпус: системи в одному з її розмірів (або довільного розміру) чи з виробу корпусу
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Додає провідник вирівнювання потенціалів між двома точками підключення (головна заземлювальна шина, шафи, струмопровідні контури, металеві кабельні конструкції)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Додає сторінку плану інсталяції для кожного рівня з приміщеннями, який її ще не має; сторінки малюються за приміщеннями, а те, що на них перетягують, переміщується в монтажному просторі
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Додає або змінює схему маркування проєкту, вилучає її або вибирає схему для експорту маркування
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
 Adds the devices of a template to a segment	Додає пристрої шаблону до сегмента
@@ -82,6 +83,7 @@ Bonding point	Точка підключення вирівнювання пот�
 Border around the text	Обрамлення навколо тексту
 Both classes are needed	Потрібні обидва класи
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Будівля (місце, напр. +B1); без будівлі й даху: наземне поле на ділянці
+Building (location, e.g. +B1); without it: all buildings	Будівля (місце, наприклад +B1); без неї: усі будівлі
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Будівлі установки з рівнями, шахтами, сходами й дахами з фотоелектричними полями, заземлювачами та блискавкозахистом, приміщеннями на рівнях і зв'язками між будівлями
 Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Аспект
 Function definition key	Ключ визначення функції
 Function filter (= A1, A*; empty = any)	Фільтр функції (= A1, A*; порожньо = будь-яка)
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
+Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
 Gap between the devices on the rail in mm	Проміжок між пристроями на рейці в мм
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Генерує однолінійну схему для силових пристроїв схеми, які її ще не мають, на новій оглядовій сторінці після вказаної сторінки
@@ -727,10 +730,12 @@ Programs	Програми
 Progress (%)	Хід виконання (%)
 Project checks	Перевірки проєкту
 Project exports	Експорти проєкту
+Project imports	Імпорт проєктів
 Project languages, dictionary and translations	Мови проєкту, словник і переклади
 Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
+Projects of other programs opened as a project: Elektroplanung (.epr)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ключі та значення властивостей, напр. {\"device.rated_power\": \"5.5\"}

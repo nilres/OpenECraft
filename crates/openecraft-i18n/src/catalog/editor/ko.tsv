@@ -64,6 +64,7 @@ A new project	새 프로젝트
 A new release is downloaded in the background and installed when you close OpenECraft.	새 릴리스는 백그라운드에서 다운로드되며 OpenECraft를 닫으면 설치됩니다.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	새 릴리스는 백그라운드에서 다운로드되어 이 설치를 대체하며, 다음 실행부터 사용됩니다.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	폴더처럼 페이지를 담는 번호 매긴 구역입니다. 페이지 이름은 그 번호로 시작합니다 (2.3.1)
+A page for every level that has none yet	아직 페이지가 없는 층마다 한 페이지
 A picture kept in the form, e.g. the company logo	양식에 저장되는 이미지(예: 회사 로고)
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	프로필은 중립 필드를 특정 시스템의 열 이름에 매핑합니다(예: SAP에서 ERP 번호의 MATNR). 매핑이 없으면 일반적인 영어 및 독일어 이름이 인식됩니다.
 A project definition based on this one, with its own defaults and scheme	이 정의를 기반으로 고유 기본값과 스키마를 가진 프로젝트 정의
@@ -134,6 +135,7 @@ All devices between these heights (11.2.1); 0 … 0 switches the check off	모�
 All devices with mounting data are placed.	장착 데이터가 있는 모든 장치가 배치되었습니다.
 All enclosures	모든 외함
 All groups	모든 그룹
+All levels of {}	{}의 모든 층
 All objects	모든 개체
 All other points of the name	이름이 같은 다른 모든 지점
 All pages	모든 페이지
@@ -464,6 +466,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	표�
 Covers	범위
 Covers what is behind the text	텍스트 뒤에 있는 내용을 가립니다
 Create	만들기
+Create a building with rooms in the layout first.	먼저 레이아웃 공간에 방이 있는 건물을 만드십시오.
 Create an enclosure in the panel layout first.	먼저 패널 레이아웃에서 외함을 만드세요.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	외함 또는 방을 만들어(레이아웃 공간 › 새 외함, 새 방) 레이아웃을 시작하십시오.
 Create and open	만들고 열기
@@ -970,10 +973,12 @@ Import macros…	매크로 가져오기…
 Import page templates…	페이지 템플릿 가져오기…
 Import parts (CSV / JSON)…	부품 가져오기(CSV / JSON)…
 Import parts…	부품 가져오기…
+Import project of another program…	다른 프로그램의 프로젝트 가져오기…
 Import settings…	설정 가져오기…
 Import symbol library…	심볼 라이브러리 가져오기…
 Import symbol table…	심볼 테이블 가져오기…
 Imported	가져옴
+Imported {}	{} 가져옴
 Imported {} entries of the property library	속성 라이브러리 항목 {}개를 가져왔습니다
 Imported {} into the parts database	{}을(를) 부품 데이터베이스로 가져옴
 Imported {} macros	매크로 {}개 가져옴
@@ -982,6 +987,7 @@ Imported {} parts into the database	부품 {}개를 데이터베이스로 가져
 Imported {} rule sets	규칙 세트 {}개 가져옴
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	스테이션 {}개, 모듈 {}개, 버스 시스템 {}개, 연결 {}개 가져옴. 주소 {}개 및 텍스트 {}개 변경됨
 Imported {} title blocks and {} report schemes	표제란 {}개 및 보고서 스키마 {}개 가져옴
+Imported {}. Not imported: {}	{} 가져옴. 가져오지 않음: {}
 Importing {} from the parts server…	부품 서버에서 {} 가져오는 중…
 Import…	가져오기…
 In development: not released yet	개발 중: 아직 출시되지 않음
@@ -1013,6 +1019,7 @@ Inserted {}	{}에 삽입됨
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
 Installation conditions of the conductors	도체의 설치 조건
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	설치 평면도 – 장치, 문, 벽을 끌어 레이아웃 공간에서 이동합니다. 페이지에 표시할 내용은 페이지 속성에서 설정합니다
 Installation zones	설치 구역
 Installed plugins	설치된 플러그인
 Instead of user name and password	사용자 이름 및 암호 대신
@@ -1324,6 +1331,7 @@ No free place is left for {} in this enclosure	이 외함에는 {}을(를) 놓�
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	아직 지상형 태양광 어레이가 없습니다: 부지의 항타 말뚝 위에 기울어진 가대 열.
 No gesture	제스처 없음
 No harnesses defined.	정의된 하네스가 없습니다.
+No importer reads {}	{}을(를) 읽는 가져오기 도구가 없습니다
 No inverter	인버터 없음
 No jump: plain crossing, connections have dots	점프 없음: 단순 교차, 연결에 점 표시
 No local recovery copy of these changes has been written yet	이 변경 내용의 로컬 복구 사본이 아직 기록되지 않았습니다
@@ -1461,6 +1469,7 @@ Opens	열림 방식
 Opens its properties (in the 3D view: turns the view to it)	속성을 엽니다 (3D 뷰에서: 뷰를 그쪽으로 돌림)
 Opens the page of the release	릴리스 페이지를 엽니다
 Opens the pages for printing in the browser with its print dialog	브라우저의 인쇄 대화 상자로 인쇄할 페이지를 엽니다
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr)과 같은 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다
 Open…	열기…
 Operations / year	동작 횟수 / 년
 Option	옵션
@@ -1657,6 +1666,7 @@ Project default; pages can choose their own in the page properties	프로젝트 
 Project file	프로젝트 파일
 Project file…	프로젝트 파일…
 Project information	프로젝트 정보
+Project of another program	다른 프로그램의 프로젝트
 Project on the project server	프로젝트 서버의 프로젝트
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	프로젝트 부품은 이 프로젝트에 저장된 복사본으로, 자재 명세서와 프로젝트 검사에 사용됩니다.
 Project properties changed in {} projects	프로젝트 {}개의 프로젝트 속성을 변경했습니다
@@ -1964,8 +1974,7 @@ Select a wire in the list or in the 3D view.	목록이나 3D 보기에서 전선
 Select all	모두 선택
 Select an element in the list or the drawing.	목록이나 도면에서 요소를 선택하세요.
 Select an item in the list or in the 3D view.	목록 또는 3D 보기에서 항목을 선택하세요.
-Select and drag elements; Del deletes	요소를 선택하고 끌기. Del로 삭제
-Select and drag nodes; drag the background to pan, scroll to zoom	노드를 선택하고 끌기, 배경을 끌어 이동, 스크롤하여 확대/축소
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	요소를 선택하고 끌기. 선택한 요소의 그립으로 크기를 바꾸고 원형 그립으로 회전. Del로 삭제
 Select assembly	어셈블리 선택
 Select device	장치 선택
 Select none	선택 안 함
@@ -2617,6 +2626,7 @@ x y	x y
 {} corners	꼭짓점 {}개
 {} corners, {} m², {} m round	꼭짓점 {}개, {} m², 둘레 {} m
 {} could not be imported as parts.	{}을(를) 부품으로 가져올 수 없습니다.
+{} could not be imported.	{}을(를) 가져올 수 없습니다.
 {} details	세부 정보 {}개
 {} device descriptions imported	장치 설명 {}개 가져옴
 {} devices	장치 {}개
@@ -2645,6 +2655,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{0}을(를) 부품 데이터베이스로 가져와 외함 {1}(으)로 추가함
 {} imported into the parts database and placed as {}	{}을(를) 부품 데이터베이스로 가져와 {}(으)로 배치했습니다
 {} in {}	{1}의 {0}
+{} installation plan pages added	설치 평면도 페이지 {}개를 추가했습니다
 {} is in the schematic: cable {} from {}	{}은(는) 회로도에 있습니다: 케이블 {}, 시작점 {}
 {} is neither in the parts database nor on the parts server	{}은(는) 부품 데이터베이스와 부품 서버 어디에도 없습니다
 {} is not an enclosure: only enclosures can be dropped here	{}은(는) 외함이 아닙니다. 여기에는 외함만 놓을 수 있습니다

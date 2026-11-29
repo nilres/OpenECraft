@@ -65,6 +65,7 @@ A new project	Et nyt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version hentes i baggrunden og installeres, når du lukker OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version hentes i baggrunden og erstatter denne installation; den bruges fra næste start.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Et nummereret afsnit, der indeholder sider som en mappe; sidenavnene begynder med dets nummer (2.3.1)
+A page for every level that has none yet	En side for hver etage, der endnu ikke har en
 A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formularen, f.eks. firmalogoet
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil knytter de neutrale felter til kolonnenavnene i et bestemt system (f.eks. MATNR for ERP-nummeret i SAP). Uden en tilknytning genkendes almindelige engelske og tyske navne.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baseret på denne, med egne standardværdier og eget skema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Alle enheder med monteringsdata er pl
 All enclosures	Alle kapslinger
 All groups	Alle grupper
 All levels	Alle etager
+All levels of {}	Alle etager i {}
 All objects	Alle objekter
 All other points of the name	Alle andre punkter med navnet
 All pages	Alle sider
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Fors
 Covers	Dækker
 Covers what is behind the text	Dækker det, der ligger bag teksten
 Create	Opret
+Create a building with rooms in the layout first.	Opret først en bygning med rum i monteringsrummet.
 Create an enclosure in the panel layout first.	Opret først en kapsling i tavlelayoutet.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Opret en kapsling eller et rum (Monteringsrum › Ny kapsling, Nyt rum) for at begynde monteringslayoutet.
 Create and open	Opret og åbn
@@ -984,10 +987,12 @@ Import macros…	Importér makroer…
 Import page templates…	Importér sideskabeloner…
 Import parts (CSV / JSON)…	Importér artikler (CSV / JSON)…
 Import parts…	Importér artikler…
+Import project of another program…	Importér projekt fra et andet program…
 Import settings…	Importér indstillinger…
 Import symbol library…	Importér symbolbibliotek…
 Import symbol table…	Importér symboltabel…
 Imported	Importeret
+Imported {}	{} importeret
 Imported {} entries of the property library	{} poster i egenskabsbiblioteket er importeret
 Imported {} into the parts database	{} importeret til artikeldatabasen
 Imported {} macros	{} makroer importeret
@@ -996,6 +1001,7 @@ Imported {} parts into the database	{} artikler importeret til databasen
 Imported {} rule sets	{} regelsæt importeret
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystemer, {} forbindelser importeret; {} adresser og {} tekster ændret
 Imported {} title blocks and {} report schemes	{} tegningshoveder og {} rapportskemaer importeret
+Imported {}. Not imported: {}	{} importeret. Ikke importeret: {}
 Importing {} from the parts server…	Importerer {} fra artikelserveren…
 Import…	Importér…
 In development: not released yet	Under udvikling: endnu ikke udgivet
@@ -1028,6 +1034,7 @@ Inside temperature	Indvendig temperatur
 Inside without cooling	Indvendig uden køling
 Installation conditions of the conductors	Installationsforhold for lederne
 Installation page {}	Installationsside {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – træk apparater, døre og vægge for at flytte dem i monteringsrummet; hvad siden viser, indstilles i sideegenskaberne
 Installation zones	Installationszoner
 Installed plugins	Installerede plugins
 Instead of user name and password	I stedet for brugernavn og adgangskode
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Der er ingen ledig plads tilbage 
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Endnu intet jordmonteret solcellefelt: rækker af skrå borde på rammede stolper på grunden.
 No gesture	Ingen bevægelse
 No harnesses defined.	Ingen ledningsnet defineret.
+No importer reads {}	Ingen importør læser {}
 No inverter	Ingen inverter
 No jump: plain crossing, connections have dots	Intet spring: almindelig krydsning, forbindelser har prikker
 No local recovery copy of these changes has been written yet	Der er endnu ikke skrevet nogen lokal gendannelseskopi af disse ændringer
@@ -1485,6 +1493,7 @@ Opens	Åbner
 Opens its properties (in the 3D view: turns the view to it)	Åbner dens egenskaber (i 3D-visningen: drejer visningen mod den)
 Opens the page of the release	Åbner versionens side
 Opens the pages for printing in the browser with its print dialog	Åbner siderne til udskrivning i browseren med dens udskriftsdialog
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Åbner projektfilen fra et andet program, f.eks. Elektroplanung (.epr), som et nyt projekt
 Open…	Åbn…
 Operations / year	Koblinger / år
 Option	Indstilling
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektfil
 Project file…	Projektfil…
 Project information	Projektinformation
+Project of another program	Projekt fra et andet program
 Project on the project server	Projekt på projektserveren
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektartikler er de kopier, der er gemt i dette projekt; de bruges til styklisten og projektkontrollen.
 Project properties changed in {} projects	Projektegenskaber ændret i {} projekter
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Vælg en ledning i listen eller i 3
 Select all	Markér alt
 Select an element in the list or the drawing.	Vælg et element i listen eller tegningen.
 Select an item in the list or in the 3D view.	Vælg et element på listen eller i 3D-visningen.
-Select and drag elements; Del deletes	Markér og træk elementer; Del sletter
-Select and drag nodes; drag the background to pan, scroll to zoom	Vælg og træk knuder; træk i baggrunden for at panorere, rul for at zoome
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markér og træk elementer; håndtagene på det markerede ændrer dets størrelse, det runde håndtag drejer det; Del sletter
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vælg og træk knuder og omrids, hjørnerne af et markeret omrids og dets runde håndtag; træk i baggrunden for at panorere, rul for at zoome
 Select assembly	Vælg samling
 Select device	Vælg enhed
 Select none	Vælg ingen
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} hjørner
 {} corners, {} m², {} m round	{} hjørner, {} m², omkreds {} m
 {} could not be imported as parts.	{} kunne ikke importeres som artikler.
+{} could not be imported.	{} kunne ikke importeres.
 {} details	{} detaljer
 {} device descriptions imported	{} enhedsbeskrivelser importeret
 {} devices	{} enheder
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importeret til artikeldatabasen og tilføjet som kapsling {}
 {} imported into the parts database and placed as {}	{} importeret til artikeldatabasen og placeret som {}
 {} in {}	{} i {}
+{} installation plan pages added	{} installationsplansider tilføjet
 {} is in the schematic	{} er i diagrammet
 {} is in the schematic: cable {} from {}	{} er i diagrammet: kabel {} fra {}
 {} is neither in the parts database nor on the parts server	{} findes hverken i artikeldatabasen eller på artikelserveren

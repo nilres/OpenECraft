@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Přidá budově zemnič: základový zemnič v základové desce nejnižšího podlaží podél obvodových zdí v okách, obvodový zemnič v zemi kolem zdí nebo tyčový zemnič; jeho materiál jde do kusovníku
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Přidá skříň: ze systému v jedné z jeho velikostí (nebo ve vlastní velikosti), nebo z artiklu skříně
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Přidá vodič ochranného pospojování mezi dvěma body pospojování (hlavní uzemňovací svorka, skříně, vodivé obrysy, kovové nosné konstrukce)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Přidá stránku instalačního plánu pro každé podlaží s místnostmi, které ji ještě nemá; stránky se kreslí z místností a to, co se na nich táhne, se přesouvá v montážním prostoru
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Přidá nebo změní schéma popisování projektu, odebere jej nebo vybere schéma použité pro export popisování
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Přidá nebo změní stroj projektu (vestavěný stroj se stejným ID se nahradí) nebo jej odebere
 Adds the devices of a template to a segment	Přidá přístroje šablony do segmentu
@@ -82,6 +83,7 @@ Bonding point	Bod pospojování
 Border around the text	Ohraničení kolem textu
 Both classes are needed	Jsou potřeba obě třídy
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budova (místo, např. +B1); bez budovy a střechy: pozemní pole na pozemku
+Building (location, e.g. +B1); without it: all buildings	Budova (umístění, např. +B1); bez ní: všechny budovy
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budovy zařízení s podlažími, šachtami, schodišti a střechami s FV poli, zemniči a ochranou před bleskem, místnostmi v podlažích a spojeními mezi budovami
 Bus system name	Název sběrnicového systému
 Bus system name, e.g. PN/IE_1	Název sběrnicového systému, např. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Funkční as
 Function definition key	Klíč definice funkce
 Function filter (= A1, A*; empty = any)	Filtr funkce (= A1, A*; prázdné = libovolné)
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
+Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
 Gap between the devices on the rail in mm	Mezera mezi přístroji na liště v mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
@@ -727,10 +730,12 @@ Programs	Programy
 Progress (%)	Průběh (%)
 Project checks	Kontroly projektu
 Project exports	Exporty projektu
+Project imports	Importy projektů
 Project languages, dictionary and translations	Jazyky projektu, slovník a překlady
 Project reports	Výkazy projektu
 Project statistics	Statistika projektu
 Project templates	Šablony projektů
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekty jiných programů otevřené jako projekt: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Definice vlastností a funkcí, hodnoty vlastností a schémata umístění
 Property key	Klíč vlastnosti
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Klíče a hodnoty vlastností, např. {\"device.rated_power\": \"5.5\"}

@@ -127,6 +127,7 @@ Bridge rectifier block	桥式整流器（块）
 Bridge rectifier, form B	桥式整流器，B 型
 Bridge rectifier, form C	桥式整流器，C 型
 Bridge rectifier, form D	桥式整流器，D 型
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Bundle	线缆束
 Bundle list	线缆束列表
 Bundle Ø {} mm	线束 Ø {} mm
@@ -459,6 +460,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	电磁兼容性：屏蔽的驱动电缆和模拟量电缆、浪涌保护
 Electromagnetic contactor coil MC (JIS)	电磁接触器线圈 MC (JIS)
 Electronic (LSI)	电子式 (LSI)
+Elektroplanung project (.epr)	Elektroplanung 项目 (.epr)
 Element	元素
 Embedded document: attached to this page in the PDF export	嵌入的文档：在 PDF 导出中附加到此页
 Emergency stop NC	急停 常闭触点
@@ -697,6 +699,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	抗冲击等级 (IK)
+Imported A3 landscape, {} columns	导入的 A3 横向，{} 列
+Imported A3 portrait, {} columns	导入的 A3 纵向，{} 列
+Imported A4 landscape, {} columns	导入的 A4 横向，{} 列
+Imported A4 portrait, {} columns	导入的 A4 纵向，{} 列
 In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
@@ -987,6 +993,7 @@ Not a check scheme: {}	不是检查方案：{}
 Not a number: {}	不是数字：{}
 Not a packed project	不是打包的项目
 Not a project database: {}	不是项目数据库：{}
+Not a project of Elektroplanung (.epr)	不是 Elektroplanung 项目 (.epr)
 Not a settings scheme: {}	不是设置方案：{}
 Not a structure template: {}	不是结构模板：{}
 Not a valid JSON file: {}	不是有效的 JSON 文件：{}
@@ -1329,6 +1336,7 @@ Rectangular punch	矩形冲头
 Rectifier / inverter AC/DC, bidirectional	整流器 / 逆变器 AC/DC，双向
 Redline	红线
 Redundancy	冗余
+Reference to another page	到其他页的引用
 Relay / contactor coil	继电器 / 接触器线圈
 Relay coil (NFPA)	继电器线圈 (NFPA)
 Relay coil K (GOST)	继电器线圈 K (GOST)
@@ -1408,6 +1416,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	盐度计
 Save reviews	保存审阅
 Scale 1:{}	比例 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	平面图的比例，1 : n（默认：页上文本所示，例如 M 1:50，否则为 50）
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	将图大于页的绘图区域的页缩小到适合
 Scaling maximum	缩放最大值
 Scaling minimum	缩放最小值
 Schematic (multi-line)	原理图（多线）
@@ -1462,6 +1472,7 @@ Sheath material	护套材料
 Shed roof	单坡屋顶
 Sheet number	图纸编号
 Sheet steel	钢板
+Sheets of a kind that is not known: {}	未知类型的页：{}
 Shield clamp	屏蔽夹
 Shield of bus cable {} is not connected at both ends	总线电缆 {} 的屏蔽层未在两端连接
 Shield of motor cable {} must be connected at both ends	电机电缆 {} 的屏蔽层必须两端连接
@@ -1592,7 +1603,6 @@ Tap	丝锥
 Tapped hole	螺纹孔
 Tapping	攻丝
 Target	目标
-Technical characteristics	技术特性
 Temperature	温度
 Temperature controller	温度控制器
 Temperature range	温度范围
@@ -1616,6 +1626,7 @@ Terminal strips and PLC addresses	端子排和 PLC 地址
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -1633,7 +1644,9 @@ The coordinates of the reference point must be numbers	参考点的坐标必须�
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
+The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
 The file was written by a newer version (format {}): data this version does not know is lost when saving	该文件由较新版本写入（格式 {}）：保存时将丢失此版本无法识别的数据
 The first column must be Key	第一列必须是 Key
@@ -1641,7 +1654,9 @@ The folder {} already holds the project {}: a split project needs a folder of it
 The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面图中绘制为 {} 的设备的类型：它们在房间中作为设备接线盒
 The last page cannot be deleted	无法删除最后一页
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	多层端子的层：编号相同的端子已按顺序放到各层
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
@@ -1661,6 +1676,7 @@ The revision is not in review	该修订不在审阅中
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The row lies on a released page	该行位于已发布页上
 The scheme needs a name	方案需要名称
+The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
@@ -1829,6 +1845,9 @@ Wavemeter	波长计
 Wearing part	易损件
 Weld stud	焊接螺柱
 Wetted material	接液材料
+What the floor plan sheets draw beside their rooms, such as legends and notes	平面图页在房间旁边绘制的内容，例如图例和说明
+Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
 Width (mm)	宽度 (mm)
 Winding connection	绕组接法
@@ -1997,14 +2016,19 @@ yellow	黄色
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
+{} objects of a kind that is not known	{} 个未知类型的对象
 {} of {} passed	{} / {} 通过
+{} of {} sheets do not fit the drawing area of their page	{} / {} 页的图超出页的绘图区域
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} / {} 页的图超出页的绘图区域：最多超出 {} %
 {} option assignments of deleted objects removed	已删除已删除对象的 {} 个选项分配
 {} placed properties converted to property keys	已将 {} 个放置的属性转换为属性键
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
+{} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 页是平面图，其中有 {} 个房间、{} 个门和 {} 个设备
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
@@ -2174,6 +2198,7 @@ yellow	黄色
 {}: {} pins used, the plug parts have {}	{}：已使用 {} 个插针，插头部件只有 {} 个
 {}: {} reaches about {} °C at its place, allowed {} °C	{}：{} 在其位置处约达 {} °C，允许 {} °C
 {}: {} reaches over the joint between the door leaves	{}：{} 跨过了门扇之间的连接处
+{}: {} rooms, {} doors, {} devices	{}：{} 个房间，{} 个门，{} 个设备
 {}: {} solenoid coils linked, the valve has {}	{}：已关联 {} 个电磁线圈，该阀有 {} 个
 {}: {} stands in an inner wall	{}：{} 位于内墙中
 {}: {} stands in the swing of the door in wall {}	{}：{} 位于墙 {} 门的开启范围内

@@ -35,6 +35,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Lägger till ett jordtag i en byggnad: ett grundjordtag i bottenplattan på den lägsta nivån längs ytterväggarna i maskor, ett ringjordtag i marken runt väggarna eller ett jordspett; materialet hamnar i materiallistan
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Lägger till en kapsling: från ett system i en av dess storlekar (eller en anpassad storlek), eller från en kapslingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Lägger till en potentialutjämningsledare mellan två anslutningspunkter (huvudjordningsskena, kapslingar, ledande konturer, metalliska kabelbärare)
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lägger till en installationsplansida för varje våning med rum som ännu inte har någon; sidorna ritas från rummen, och det som dras på dem flyttas i monteringsutrymmet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lägger till eller ändrar ett märkningsschema i projektet, tar bort det eller väljer det schema som används för märkningsexporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lägger till eller ändrar en maskin i projektet (en inbyggd maskin med samma ID ersätts) eller tar bort den
 Adds the devices of a template to a segment	Lägger till apparaterna från en mall i ett segment
@@ -82,6 +83,7 @@ Bonding point	Anslutningspunkt för potentialutjämning
 Border around the text	Kantlinje runt texten
 Both classes are needed	Båda klasserna behövs
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Byggnad (plats, t.ex. +B1); utan byggnad och tak: ett markmonterat fält på tomten
+Building (location, e.g. +B1); without it: all buildings	Byggnad (plats, t.ex. +B1); utan: alla byggnader
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anläggningens byggnader med nivåer, schakt, trappor och tak med solcellsfält, jordtag och åskskydd, rum på nivåerna och förbindelser mellan byggnader
 Bus system name	Bussystemets namn
 Bus system name, e.g. PN/IE_1	Bussystemets namn, t.ex. PN/IE_1
@@ -312,6 +314,7 @@ Function aspect (=) of the page; the devices on the page move along	Sidans funkt
 Function definition key	Nyckel för funktionsdefinition
 Function filter (= A1, A*; empty = any)	Funktionsfilter (= A1, A*; tomt = valfritt)
 Further device tags of the loop, separated by commas or blanks	Ytterligare apparatbeteckningar för slingan, åtskilda med kommatecken eller blanksteg
+Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
 Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
@@ -727,10 +730,12 @@ Programs	Program
 Progress (%)	Förlopp (%)
 Project checks	Projektkontroller
 Project exports	Projektexporter
+Project imports	Projektimporter
 Project languages, dictionary and translations	Projektspråk, ordlista och översättningar
 Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskapsnycklar och värden, t.ex. {\"device.rated_power\": \"5.5\"}

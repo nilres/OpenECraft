@@ -65,6 +65,7 @@ A new project	Új projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Az új verzió a háttérben töltődik le, és az OpenECraft bezárásakor települ.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Az új verzió a háttérben töltődik le, és lecseréli ezt a telepítést; a következő indítástól használatos.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Számozott szakasz, amely mappaként tartalmazza az oldalakat; az oldalnevek a számával kezdődnek (2.3.1)
+A page for every level that has none yet	Egy oldal minden olyan szinthez, amelynek még nincs
 A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl. a cég logója
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
 A project definition based on this one, with its own defaults and scheme	Erre épülő projektdefiníció saját alapértékekkel és sémával
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Minden szerelési adattal rendelkező
 All enclosures	Összes szekrény
 All groups	Összes csoport
 All levels	Minden szint
+All levels of {}	{} minden szintje
 All objects	Összes objektum
 All other points of the name	A név összes többi pontja
 All pages	Összes oldal
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Fed�
 Covers	Lefed
 Covers what is behind the text	Eltakarja, ami a szöveg mögött van
 Create	Létrehozás
+Create a building with rooms in the layout first.	Először hozzon létre egy épületet helyiségekkel a szerelési térben.
 Create an enclosure in the panel layout first.	Először hozzon létre egy szekrényt a szekrényelrendezésben.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	A szerelési elrendezés megkezdéséhez hozzon létre egy szekrényt vagy helyiséget (Szerelési tér › Új szekrény, Új helyiség).
 Create and open	Létrehozás és megnyitás
@@ -984,10 +987,12 @@ Import macros…	Makrók importálása…
 Import page templates…	Oldalsablonok importálása…
 Import parts (CSV / JSON)…	Alkatrészek importálása (CSV / JSON)…
 Import parts…	Alkatrészek importálása…
+Import project of another program…	Másik program projektjének importálása…
 Import settings…	Beállítások importálása…
 Import symbol library…	Szimbólumkönyvtár importálása…
 Import symbol table…	Szimbólumtábla importálása…
 Imported	Importált
+Imported {}	{} importálva
 Imported {} entries of the property library	A tulajdonságkönyvtár {} bejegyzése importálva
 Imported {} into the parts database	{} importálva az alkatrész-adatbázisba
 Imported {} macros	{} makró importálva
@@ -996,6 +1001,7 @@ Imported {} parts into the database	{} alkatrész importálva az adatbázisba
 Imported {} rule sets	{} szabálykészlet importálva
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importálva: {} állomás, {} modul, {} buszrendszer, {} kapcsolat; {} cím és {} szöveg módosítva
 Imported {} title blocks and {} report schemes	{} szövegmező és {} kimutatásséma importálva
+Imported {}. Not imported: {}	{} importálva. Nem importálva: {}
 Importing {} from the parts server…	{} importálása az alkatrészkiszolgálóról…
 Import…	Importálás…
 In development: not released yet	Fejlesztés alatt: még nem jelent meg
@@ -1028,6 +1034,7 @@ Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
 Installation conditions of the conductors	A vezetők fektetési feltételei
 Installation page {}	Szerelési oldal {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Telepítési terv – a készülékek, ajtók és falak húzásával mozgathatók a szerelési térben; hogy mit mutat az oldal, az oldaltulajdonságokban állítható be
 Installation zones	Szerelési zónák
 Installed plugins	Telepített bővítmények
 Instead of user name and password	Felhasználónév és jelszó helyett
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Ebben a szekrényben nem maradt s
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Még nincs szabadföldi PV-mező: döntött asztalok sorai vert oszlopokon a telken.
 No gesture	Nincs kézmozdulat
 No harnesses defined.	Nincsenek definiált kábelkötegek.
+No importer reads {}	Egyik importáló sem olvassa: {}
 No inverter	Nincs inverter
 No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű kereszteződés, a csatlakozásoknak pontjuk van
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
@@ -1485,6 +1493,7 @@ Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
 Opens the page of the release	Megnyitja a kiadás oldalát
 Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
 Operations / year	Kapcsolások / év
 Option	Opció
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Projekt alap�
 Project file	Projektfájl
 Project file…	Projektfájl…
 Project information	Projektinformációk
+Project of another program	Másik program projektje
 Project on the project server	Projekt a projektkiszolgálón
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	A projektalkatrészek az ebben a projektben tárolt másolatok; az anyagjegyzékhez és a projektellenőrzéshez használatosak.
 Project properties changed in {} projects	Projekttulajdonságok módosítva {} projektben
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Jelöljön ki egy vezetéket a list
 Select all	Az összes kijelölése
 Select an element in the list or the drawing.	Jelöljön ki egy elemet a listában vagy a rajzon.
 Select an item in the list or in the 3D view.	Válasszon ki egy elemet a listában vagy a 3D-nézetben.
-Select and drag elements; Del deletes	Elemek kijelölése és húzása; a Del töröl
-Select and drag nodes; drag the background to pan, scroll to zoom	Csomópontok kijelölése és húzása; a háttér húzásával mozgatás, görgetéssel nagyítás
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elemek kijelölése és húzása; a kijelölt elem fogantyúi a méretét változtatják, a kerek fogantyú elforgatja; a Del töröl
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Csomópontok és körvonalak kijelölése és húzása, a kijelölt körvonal sarkai és kerek fogantyúja; a háttér húzásával mozgatás, görgetéssel nagyítás
 Select assembly	Szerelvény kijelölése
 Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} sarok
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
 {} could not be imported as parts.	A(z) {} fájlt nem sikerült alkatrészként importálni.
+{} could not be imported.	{} importálása nem sikerült.
 {} details	{} részlet
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importálva az alkatrész-adatbázisba és hozzáadva {} szekrényként
 {} imported into the parts database and placed as {}	{} bekerült az alkatrész-adatbázisba, elhelyezve: {}
 {} in {}	{} itt: {}
+{} installation plan pages added	Hozzáadott telepítési terv oldalak: {}
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található

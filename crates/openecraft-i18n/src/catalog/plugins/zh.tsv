@@ -34,6 +34,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	为建筑物添加接地极：在最低楼层基础底板内沿外墙成网格敷设的基础接地极、在墙体周围土壤中的环形接地极或垂直接地极；其材料计入材料清单
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	添加机柜：某一系统的某个尺寸（或自定义尺寸），或来自机柜部件
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	在两个联结点之间添加等电位联结导体（总接地端子、机柜、导电轮廓、金属电缆桥架）
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	为每个有房间且还没有页的楼层添加安装平面图页；页由房间绘制，在页上拖动的内容会在布局空间中移动
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	添加、更改或删除项目的标记方案，或选择用于标记导出的方案
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	添加或更改项目的机器（替换相同 ID 的内置机器）或将其删除
 Adds the devices of a template to a segment	将模板中的设备添加到规划段
@@ -80,6 +81,7 @@ Bonding point	联结点
 Border around the text	文本周围的边框
 Both classes are needed	需要两个类别
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建筑物（位置，例如 +B1）；未给出建筑物和屋顶时：场地上的地面阵列
+Building (location, e.g. +B1); without it: all buildings	建筑（位置，例如 +B1）；不指定：所有建筑
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	设施的建筑物，包括楼层、竖井、楼梯和带光伏阵列的屋顶、接地极和防雷、楼层上的房间以及建筑物之间的连接
 Bus system name	总线系统名称
 Bus system name, e.g. PN/IE_1	总线系统名称，例如 PN/IE_1
@@ -310,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	页的功能
 Function definition key	功能定义键
 Function filter (= A1, A*; empty = any)	功能筛选（= A1、A*；空 = 任意）
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
+Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
 Gap between the devices on the rail in mm	导轨上设备之间的间隙 (mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
@@ -721,10 +724,12 @@ Programs	程序
 Progress (%)	进度 (%)
 Project checks	项目检查
 Project exports	项目导出
+Project imports	项目导入
 Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
 Project templates	项目模板
+Projects of other programs opened as a project: Elektroplanung (.epr)	作为项目打开的其他程序的项目：Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	属性键和值，例如 {\"device.rated_power\": \"5.5\"}

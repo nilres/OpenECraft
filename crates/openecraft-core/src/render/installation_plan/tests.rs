@@ -553,3 +553,26 @@ fn only_circuits_of_the_legend_are_coloured() {
         }
     }
 }
+
+#[test]
+fn a_point_of_the_page_is_a_point_of_the_plant() {
+    let (prj, level) = office();
+    let an = Analysis::with_builtin(&prj);
+    let i = prj.pages.len() - 1;
+    let map = page_map(&prj, &an, i).unwrap();
+    // A corner of a room lies on the page where its wall is drawn, and back.
+    let ri = panel::buildings::rooms_on(&prj.layout, level)[0];
+    let corner = plant(&panel::site_poses(&prj)[ri], panel::outline(&prj.layout.enclosures[ri])[0]);
+    let on_page = map.at(corner);
+    let area = crate::frame::of_page(&prj, i).area();
+    assert!(on_page.x > area.min.x && on_page.x < area.max.x && on_page.y > area.min.y && on_page.y < area.max.y, "{on_page:?}");
+    let back = map.plant(on_page);
+    assert!((back[0] - corner[0]).abs() < 0.5 && (back[1] - corner[1]).abs() < 0.5, "{back:?} {corner:?}");
+    // A millimetre on the page is as many of the plant as the scale says.
+    assert!(map.scale() >= 1.0 && ((map.plant(on_page + p(1.0, 0.0))[0] - back[0]) - map.scale()).abs() < 0.01);
+    // Other pages and plans without rooms have no such map.
+    assert!(page_map(&prj, &an, 0).is_none() || matches!(prj.pages[0].kind, PageKind::InstallationPlan(_)));
+    let mut empty = prj.clone();
+    empty.layout.enclosures.retain(|e| e.level != level);
+    assert!(page_map(&empty, &Analysis::with_builtin(&empty), i).is_none());
+}

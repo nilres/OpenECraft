@@ -28,6 +28,8 @@ pub enum Purpose {
     Symbols,
     /// Title blocks (JSON) to add to the project.
     Forms,
+    /// The project file of another program, opened by an importer.
+    ImportProject,
     /// A drawing (DXF, DWG) to import as a page.
     Drawing,
     /// The netlist of a board designed in KiCad, to add the board as a device.
@@ -108,6 +110,8 @@ impl FileKind for Purpose {
             Purpose::Document => (tr("Documents"), &["pdf", "docx", "doc", "xlsx", "xls", "pptx", "odt", "ods", "png", "jpg", "jpeg", "txt", "*"]),
             Purpose::Table(_) => (tr("CSV or Excel"), &["csv", "txt", "xlsx"]),
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
+            // The importers of plugins read further files.
+            Purpose::ImportProject => (tr("Project of another program"), &["epr", "*"]),
             Purpose::Drawing => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),

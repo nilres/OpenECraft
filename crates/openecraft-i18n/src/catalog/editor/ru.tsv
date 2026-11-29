@@ -65,6 +65,7 @@ A new project	Новый проект
 A new release is downloaded in the background and installed when you close OpenECraft.	Новая версия загружается в фоновом режиме и устанавливается при закрытии OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Новая версия загружается в фоновом режиме и заменяет эту установку; она используется со следующего запуска.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Нумерованный раздел, содержащий листы как папка; имена листов начинаются с его номера (2.3.1)
+A page for every level that has none yet	Лист для каждого уровня, у которого его ещё нет
 A picture kept in the form, e.g. the company logo	Изображение, хранящееся в форме, например логотип компании
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
 A project definition based on this one, with its own defaults and scheme	Определение проекта на основе этого, с собственными значениями по умолчанию и схемой
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Все устройства с мон
 All enclosures	Все корпуса
 All groups	Все группы
 All levels	Все уровни
+All levels of {}	Все уровни здания {}
 All objects	Все объекты
 All other points of the name	Все остальные точки с этим именем
 All pages	Все листы
@@ -469,6 +471,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Ти
 Covers	Покрывает
 Covers what is behind the text	Закрывает то, что находится за текстом
 Create	Создать
+Create a building with rooms in the layout first.	Сначала создайте здание с помещениями в монтажном пространстве.
 Create an enclosure in the panel layout first.	Сначала создайте корпус в компоновке шкафа.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Создайте корпус или помещение (Монтажное пространство › Новый корпус, Новое помещение), чтобы начать компоновку.
 Create and open	Создать и открыть
@@ -983,10 +986,12 @@ Import macros…	Импортировать макросы…
 Import page templates…	Импорт шаблонов листов…
 Import parts (CSV / JSON)…	Импортировать изделия (CSV / JSON)…
 Import parts…	Импорт изделий…
+Import project of another program…	Импортировать проект другой программы…
 Import settings…	Импортировать настройки…
 Import symbol library…	Импорт библиотеки символов…
 Import symbol table…	Импортировать таблицу символов…
 Imported	Импортировано
+Imported {}	Импортировано: {}
 Imported {} entries of the property library	Импортировано записей библиотеки свойств: {}
 Imported {} into the parts database	Импортировано в базу изделий: {}
 Imported {} macros	Импортировано макросов: {}
@@ -995,6 +1000,7 @@ Imported {} parts into the database	Импортировано изделий в
 Imported {} rule sets	Импортировано наборов правил: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Импортировано станций: {}, модулей: {}, шинных систем: {}, соединений: {}; изменено адресов: {} и текстов: {}
 Imported {} title blocks and {} report schemes	Импортировано основных надписей: {} и схем отчётов: {}
+Imported {}. Not imported: {}	Импортировано: {}. Не импортировано: {}
 Importing {} from the parts server…	Импорт {} с сервера изделий…
 Import…	Импортировать…
 In development: not released yet	В разработке: ещё не выпущена
@@ -1027,6 +1033,7 @@ Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
 Installation conditions of the conductors	Условия прокладки проводников
 Installation page {}	Страница электроустановки {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	План инсталляции – перетаскивайте устройства, двери и стены, чтобы переместить их в монтажном пространстве; что показывает лист, задаётся в свойствах листа
 Installation zones	Монтажные зоны
 Installed plugins	Установленные плагины
 Instead of user name and password	Вместо имени пользователя и пароля
@@ -1347,6 +1354,7 @@ No free place is left for {} in this enclosure	В этом корпусе бол
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Наземного фотоэлектрического поля ещё нет: ряды наклонных столов на забивных стойках на участке.
 No gesture	Без жеста
 No harnesses defined.	Жгуты не определены.
+No importer reads {}	Ни один импортёр не читает {}
 No inverter	Без инвертора
 No jump: plain crossing, connections have dots	Без перескока: простое пересечение, соединения обозначены точками
 No local recovery copy of these changes has been written yet	Локальная копия восстановления этих изменений ещё не записана
@@ -1484,6 +1492,7 @@ Opens	Открывание
 Opens its properties (in the 3D view: turns the view to it)	Открывает его свойства (в 3D-виде: поворачивает вид к нему)
 Opens the page of the release	Открывает страницу выпуска
 Opens the pages for printing in the browser with its print dialog	Открывает листы для печати в браузере с его диалогом печати
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект
 Open…	Открыть…
 Operations / year	Срабатываний / год
 Option	Параметр
@@ -1682,6 +1691,7 @@ Project default; pages can choose their own in the page properties	Значен�
 Project file	Файл проекта
 Project file…	Файл проекта…
 Project information	Сведения о проекте
+Project of another program	Проект другой программы
 Project on the project server	Проект на сервере проектов
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Изделия проекта – это копии, хранящиеся в данном проекте; они используются для спецификации и проверки проекта.
 Project properties changed in {} projects	Свойства изменены в проектах: {}
@@ -1995,8 +2005,8 @@ Select a wire in the list or in the 3D view.	Выберите провод в с
 Select all	Выделить все
 Select an element in the list or the drawing.	Выберите элемент в списке или на чертеже.
 Select an item in the list or in the 3D view.	Выберите элемент в списке или в 3D-виде.
-Select and drag elements; Del deletes	Выбирайте и перетаскивайте элементы; Del удаляет
-Select and drag nodes; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Выбирайте и перетаскивайте элементы; маркеры выбранного меняют его размер, круглый маркер поворачивает его; Del удаляет
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы и контуры, углы выбранного контура и его круглый маркер; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
 Select assembly	Выбрать сборку
 Select device	Выбрать устройство
 Select none	Снять выделение
@@ -2657,6 +2667,7 @@ x y	x y
 {} corners	Углов: {}
 {} corners, {} m², {} m round	{} углов, {} м², периметр {} м
 {} could not be imported as parts.	Не удалось импортировать {} как изделия.
+{} could not be imported.	Не удалось импортировать {}.
 {} details	{} – подробности
 {} device descriptions imported	Импортировано описаний устройств: {}
 {} devices	Устройства: {}
@@ -2685,6 +2696,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} импортировано в базу изделий и добавлено как корпус {}
 {} imported into the parts database and placed as {}	{} импортировано в базу данных изделий и размещено как {}
 {} in {}	{} в {}
+{} installation plan pages added	Добавлено листов плана инсталляции: {}
 {} is in the schematic	{} есть на схеме
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
 {} is neither in the parts database nor on the parts server	{} нет ни в базе данных изделий, ни на сервере изделий

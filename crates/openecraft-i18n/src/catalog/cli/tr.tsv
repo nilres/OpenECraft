@@ -73,6 +73,7 @@ File content instead of a file	Dosya yerine dosya içeriği
 File id (see the attachments of parts_get)	Dosya kimliği (parts_get attachments öğelerine bakın)
 File name in the vault	Kasadaki dosya adı
 File of the common ancestor (%O of git)	Ortak atanın dosyası (git %O)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Diğer programın dosyası, örn. bir Elektroplanung projesi (.epr)
 File of the other side (%B of git)	Diğer tarafın dosyası (git %B)
 File of this side, replaced by the result (%A of git)	Bu tarafın dosyası, sonuçla değiştirilir (git %A)
 File to embed	Gömülecek dosya
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Bir parça dosyasını parça sunucusuna aktarır; bir EDZ dosyasının resimleri ve makroları parçalarıyla birlikte saklanır
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Bir GSDML (PROFINET) veya ESI (EtherCAT) dosyasından cihaz tanımlarını projeye aktarır
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Hiçbir şeyi içe aktarmaz: içe aktarmadan önce bilinmesi gerekenleri (ör. kaç sayfanın çizim alanına sığmadığını) ve içe aktarıcının hangi parametreleri olduğunu söyler
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Ön planlama segmentlerini ve planlanmış cihazları CSV veya Excel'den içe aktarır (Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro sütunları)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Bir incelemecinin projenin PDF dışa aktarımına eklediği yorumları (notlar, metin kutuları, vurgular, şekiller, yanıtlar) inceleme katmanına içe aktarır; daha önce içe aktarılmış yorumlar atlanır
 Inserts an edited subproject: its pages replace the pages taken out	Düzenlenmiş bir alt projeyi ekler: sayfaları dışarı alınan sayfaların yerini alır
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	En fazla isabet sayısı (varsayılan 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Bölünmüş bir projenin bir dosyasının iki sürümünü kayıt kayıt birleştirir (git birleştirme sürücüsü): sonuç bu tarafın dosyasının yerini alır; iki tarafın farklı olduğu yerde bu tarafın değerleri kalır ve komut başarısız olur
 Name of a built-in template (list_structure_templates)	Yerleşik bir şablonun adı (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Bir şablonun adı (list_project_templates) veya bir şablon dosyası
+Name of the importer (default: chosen by the extension)	İçe aktarıcının adı (varsayılan: uzantıya göre seçilir)
 Name of the knowledge vault (default Vault)	Bilgi kasasının adı (varsayılan Vault)
 Name of the template (default: its template name, otherwise the project name)	Şablonun adı (varsayılan: şablon adı, yoksa proje adı)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Yeni hesaplar bir yöneticinin onayını bekler (true) veya hemen oturum açar (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Gruplama sütununun
 New part number	Yeni parça numarası
 New report block {} needs a kind	Yeni rapor bloğu {} bir rapor türü (kind) gerektirir
 No grant of {} found	{} için yetki ataması bulunamadı
+No importer named {} (importers: {})	{} adında içe aktarıcı yok (içe aktarıcılar: {})
+No importer reads {} (importers: {})	Hiçbir içe aktarıcı {} dosyasını okumuyor (içe aktarıcılar: {})
 No profile named {}	{} adlı profil yok
 No project is open: use open_project or new_project first	Açık proje yok: önce open_project veya new_project kullanın
 No role {} defined	{} rolü tanımlanmamış
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Kaydı aç (true) veya kapat (fals
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Değiştirmek için şablonun kendisini açın: yer tutucular, parametreler ve sayfa koşulları korunur (save_project_template onu kaydeder)
 Opens a project file or archive (files of older versions are converted)	Bir proje dosyasını veya arşivini açar (eski sürümlerin dosyaları dönüştürülür)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Kasadan bir proje dosyası veya arşiv açar; hedefsiz vault_upload, bunun yeni bir sürümünü iade eder
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Başka bir programın, örn. Elektroplanung'un (.epr) proje dosyasını yeni proje olarak açar; save_project bir yol alana kadar dosyası yoktur
 Option {} needs the form name=value	{} seçeneği ad=değer biçiminde olmalı
 Order: Number, Manufacturer, Description, Price or Modified	Sıralama: Number, Manufacturer, Description, Price veya Modified
 Output file	Çıktı dosyası
@@ -180,6 +186,7 @@ Page of the export	Dışa aktarımın sayfası
 Page template (list_page_templates) instead of kind	kind yerine sayfa şablonu (list_page_templates)
 Page {} has no embedded document	Sayfa {} içinde gömülü belge yok
 Pages whose structure starts with this, e.g. =A1+CAB1	Yapısı bununla başlayan sayfalar, ör. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	İçe aktarıcının parametreleri ad=değer olarak, virgülle ayrılmış, örn. fit=true
 Part number to add	Eklenecek parça numarası
 Part number to remove	Kaldırılacak parça numarası
 Part {} has no version {}	{} parçasının {} sürümü yok

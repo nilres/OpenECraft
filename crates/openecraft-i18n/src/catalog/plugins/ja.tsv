@@ -34,6 +34,7 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	建物に接地極を追加します。最下階の基礎スラブ内に外壁に沿って網目状に敷設する基礎接地極、壁の周囲の土中の環状接地極、または接地棒です。その材料は部品表に入ります
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	エンクロージャーを追加します: システムのいずれかのサイズ (またはカスタムサイズ)、またはエンクロージャー部品から
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	2 つのボンディング点 (主接地端子、エンクロージャー、導電性の輪郭、金属製支持材) の間に等電位ボンディング導体を追加します
+Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	部屋があり、まだページがないレベルごとに設置図ページを追加します。ページは部屋から作図され、ページ上でドラッグしたものはレイアウト空間で移動します
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	プロジェクトのラベリングスキームを追加、変更、または削除するか、マーキングのエクスポートに使用するスキームを選択します
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	プロジェクトの機械を追加または変更 (同じ ID の組み込み機械は置き換えられます)、または削除します
 Adds the devices of a template to a segment	テンプレートのデバイスをセグメントに追加します
@@ -80,6 +81,7 @@ Bonding point	ボンディング点
 Border around the text	テキストの外枠
 Both classes are needed	両方のクラスが必要です
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建物 (場所、例 +B1)。建物と屋根がなければ敷地上の野立てアレイ
+Building (location, e.g. +B1); without it: all buildings	建物 (場所、例: +B1)。指定なし: すべての建物
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	施設の建物: 階、シャフト、階段、PVアレイ付きの屋根、接地極と雷保護、階の部屋、建物間の接続
 Bus system name	バスシステム名
 Bus system name, e.g. PN/IE_1	バスシステム名 (例: PN/IE_1)
@@ -310,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	ページの
 Function definition key	機能定義のキー
 Function filter (= A1, A*; empty = any)	機能フィルター (= A1、A*。空 = すべて)
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
+Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
 Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
@@ -721,10 +724,12 @@ Programs	プログラム
 Progress (%)	進捗 (%)
 Project checks	プロジェクトチェック
 Project exports	プロジェクトのエクスポート
+Project imports	プロジェクトのインポート
 Project languages, dictionary and translations	プロジェクト言語、辞書、翻訳
 Project reports	プロジェクトレポート
 Project statistics	プロジェクトの統計
 Project templates	プロジェクトテンプレート
+Projects of other programs opened as a project: Elektroplanung (.epr)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5\"})

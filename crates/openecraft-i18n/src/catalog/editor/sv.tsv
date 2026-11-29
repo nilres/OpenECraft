@@ -65,6 +65,7 @@ A new project	Ett nytt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version laddas ned i bakgrunden och installeras när du stänger OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version laddas ned i bakgrunden och ersätter den här installationen; den används från nästa start.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Ett numrerat avsnitt som innehåller sidor som en mapp; sidnamnen börjar med dess nummer (2.3.1)
+A page for every level that has none yet	En sida för varje våning som ännu inte har någon
 A picture kept in the form, e.g. the company logo	En bild som sparas i formuläret, t.ex. företagets logotyp
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil mappar de neutrala fälten till kolumnnamnen i ett visst system (t.ex. MATNR för ERP-numret i SAP). Utan mappning identifieras vanliga engelska och tyska namn.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baserad på den här, med egna standardvärden och schema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Alla apparater med monteringsdata är
 All enclosures	Alla kapslingar
 All groups	Alla grupper
 All levels	Alla våningar
+All levels of {}	Alla våningar i {}
 All objects	Alla objekt
 All other points of the name	Alla andra punkter med samma namn
 All pages	Alla sidor
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	För
 Covers	Täcker
 Covers what is behind the text	Täcker det som ligger bakom texten
 Create	Skapa
+Create a building with rooms in the layout first.	Skapa först en byggnad med rum i monteringsutrymmet.
 Create an enclosure in the panel layout first.	Skapa först en kapsling i skåplayouten.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Skapa en kapsling eller ett rum (Monteringsutrymme › Ny kapsling, Nytt rum) för att börja montagelayouten.
 Create and open	Skapa och öppna
@@ -984,10 +987,12 @@ Import macros…	Importera makron…
 Import page templates…	Importera sidmallar…
 Import parts (CSV / JSON)…	Importera artiklar (CSV / JSON)…
 Import parts…	Importera artiklar…
+Import project of another program…	Importera projekt från ett annat program…
 Import settings…	Importera inställningar…
 Import symbol library…	Importera symbolbibliotek…
 Import symbol table…	Importera symboltabell…
 Imported	Importerat
+Imported {}	{} importerad
 Imported {} entries of the property library	{} poster i egenskapsbiblioteket importerade
 Imported {} into the parts database	{} importerad till artikeldatabasen
 Imported {} macros	{} makron importerade
@@ -996,6 +1001,7 @@ Imported {} parts into the database	{} artiklar importerade till databasen
 Imported {} rule sets	{} regelverk importerade
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystem, {} anslutningar importerade; {} adresser och {} texter ändrade
 Imported {} title blocks and {} report schemes	{} namnrutor och {} rapportscheman importerade
+Imported {}. Not imported: {}	{} importerad. Inte importerat: {}
 Importing {} from the parts server…	Importerar {} från artikelservern…
 Import…	Importera…
 In development: not released yet	Under utveckling: inte släppt ännu
@@ -1028,6 +1034,7 @@ Inside temperature	Innertemperatur
 Inside without cooling	Inne utan kylning
 Installation conditions of the conductors	Förläggningsförhållanden för ledarna
 Installation page {}	Installationssida {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – dra apparater, dörrar och väggar för att flytta dem i monteringsutrymmet; vad sidan visar ställs in i sidegenskaperna
 Installation zones	Installationszoner
 Installed plugins	Installerade plugins
 Instead of user name and password	I stället för användarnamn och lösenord
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Det finns ingen ledig plats kvar 
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Inget markmonterat solcellsfält ännu: rader av lutade bord på nedslagna stolpar på tomten.
 No gesture	Ingen gest
 No harnesses defined.	Inga kabelstammar definierade.
+No importer reads {}	Ingen importör läser {}
 No inverter	Ingen växelriktare
 No jump: plain crossing, connections have dots	Inget hopp: enkel korsning, förbindelser har punkter
 No local recovery copy of these changes has been written yet	Ingen lokal återställningskopia av dessa ändringar har skrivits ännu
@@ -1485,6 +1493,7 @@ Opens	Öppnas
 Opens its properties (in the 3D view: turns the view to it)	Öppnar dess egenskaper (i 3D-vyn: vrider vyn mot den)
 Opens the page of the release	Öppnar versionens sida
 Opens the pages for printing in the browser with its print dialog	Öppnar sidorna för utskrift i webbläsaren med dess utskriftsdialog
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öppnar projektfilen från ett annat program, till exempel Elektroplanung (.epr), som ett nytt projekt
 Open…	Öppna…
 Operations / year	Manövrer / år
 Option	Alternativ
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektfil
 Project file…	Projektfil…
 Project information	Projektinformation
+Project of another program	Projekt från ett annat program
 Project on the project server	Projekt på projektservern
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektartiklar är de kopior som lagras i det här projektet; de används för stycklistan och projektkontrollen.
 Project properties changed in {} projects	Projektegenskaper ändrade i {} projekt
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Välj en ledning i listan eller i 3
 Select all	Markera alla
 Select an element in the list or the drawing.	Välj ett element i listan eller i ritningen.
 Select an item in the list or in the 3D view.	Välj ett objekt i listan eller i 3D-vyn.
-Select and drag elements; Del deletes	Markera och dra element; Del tar bort
-Select and drag nodes; drag the background to pan, scroll to zoom	Markera och dra noder; dra i bakgrunden för att panorera, rulla för att zooma
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markera och dra element; greppen på det markerade ändrar dess storlek, det runda greppet vrider det; Del tar bort
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Markera och dra noder och konturer, hörnen på en markerad kontur och dess runda grepp; dra i bakgrunden för att panorera, rulla för att zooma
 Select assembly	Välj byggrupp
 Select device	Välj apparat
 Select none	Markera ingen
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} hörn
 {} corners, {} m², {} m round	{} hörn, {} m², omkrets {} m
 {} could not be imported as parts.	{} kunde inte importeras som artiklar.
+{} could not be imported.	{} kunde inte importeras.
 {} details	{} detaljer
 {} device descriptions imported	{} enhetsbeskrivningar importerade
 {} devices	{} enheter
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importerad till artikeldatabasen och tillagd som kapsling {}
 {} imported into the parts database and placed as {}	{} importerad till artikeldatabasen och placerad som {}
 {} in {}	{} i {}
+{} installation plan pages added	{} installationsplansidor tillagda
 {} is in the schematic	{} finns i schemat
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern

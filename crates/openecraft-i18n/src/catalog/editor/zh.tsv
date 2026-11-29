@@ -64,6 +64,7 @@ A new project	新项目
 A new release is downloaded in the background and installed when you close OpenECraft.	新版本会在后台下载，并在关闭 OpenECraft 时安装。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新版本会在后台下载并替换此安装；从下次启动起生效。
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	像目录一样包含页的编号分节；页名称以其编号开头 (2.3.1)
+A page for every level that has none yet	为每个还没有页的楼层添加一页
 A picture kept in the form, e.g. the company logo	保存在表单中的图像，例如公司标志
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A project definition based on this one, with its own defaults and scheme	基于此定义的项目定义，具有自己的默认值和方案
@@ -134,6 +135,7 @@ All devices between these heights (11.2.1); 0 … 0 switches the check off	所�
 All devices with mounting data are placed.	所有具有安装数据的设备均已放置。
 All enclosures	所有机柜
 All groups	所有组
+All levels of {}	{} 的所有楼层
 All objects	所有对象
 All other points of the name	同名的所有其他点
 All pages	所有页
@@ -466,6 +468,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	封�
 Covers	覆盖
 Covers what is behind the text	遮盖文本后面的内容
 Create	创建
+Create a building with rooms in the layout first.	请先在布局空间中创建带房间的建筑。
 Create an enclosure in the panel layout first.	请先在安装板布局中创建一个机柜。
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	创建机柜或房间（布局空间 › 新建机柜、新建房间）以开始布局。
 Create and open	创建并打开
@@ -973,10 +976,12 @@ Import macros…	导入宏…
 Import page templates…	导入页模板…
 Import parts (CSV / JSON)…	导入部件 (CSV / JSON)…
 Import parts…	导入部件…
+Import project of another program…	导入其他程序的项目…
 Import settings…	导入设置…
 Import symbol library…	导入符号库…
 Import symbol table…	导入符号表…
 Imported	已导入
+Imported {}	已导入 {}
 Imported {} entries of the property library	已导入属性库的 {} 个条目
 Imported {} into the parts database	已将 {} 导入部件数据库
 Imported {} macros	已导入 {} 个宏
@@ -985,6 +990,7 @@ Imported {} parts into the database	已将 {} 个部件导入数据库
 Imported {} rule sets	已导入 {} 个规则集
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	已导入 {} 个站、{} 个模块、{} 个总线系统、{} 个连接；已更改 {} 个地址和 {} 个文本
 Imported {} title blocks and {} report schemes	已导入 {} 个标题栏和 {} 个报表方案
+Imported {}. Not imported: {}	已导入 {}。未导入：{}
 Importing {} from the parts server…	正在从部件服务器导入 {}…
 Import…	导入…
 In development: not released yet	开发中：尚未发布
@@ -1016,6 +1022,7 @@ Inserted {}	已插入 {}
 Inside temperature	内部温度
 Inside without cooling	无冷却时的内部温度
 Installation conditions of the conductors	导体的敷设条件
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	安装平面图 – 拖动设备、门和墙可在布局空间中移动它们；页显示的内容在页属性中设置
 Installation zones	安装区
 Installed plugins	已安装的插件
 Instead of user name and password	代替用户名和密码
@@ -1327,6 +1334,7 @@ No free place is left for {} in this enclosure	此机柜中已没有可放置 {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	尚无地面光伏阵列：场地上打入式立柱上的倾斜支架排。
 No gesture	无动作
 No harnesses defined.	未定义线束。
+No importer reads {}	没有可读取 {} 的导入器
 No inverter	无逆变器
 No jump: plain crossing, connections have dots	无跳线：普通交叉，连接处有圆点
 No local recovery copy of these changes has been written yet	尚未写入这些更改的本地恢复副本
@@ -1464,6 +1472,7 @@ Opens	开启方式
 Opens its properties (in the 3D view: turns the view to it)	打开其属性（在三维视图中：将视图转向它）
 Opens the page of the release	打开该版本的页面
 Opens the pages for printing in the browser with its print dialog	在浏览器中打开页并使用其打印对话框打印
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	将其他程序（如 Elektroplanung (.epr)）的项目文件作为新项目打开
 Open…	打开…
 Operations / year	操作次数 / 年
 Option	选项
@@ -1661,6 +1670,7 @@ Project default; pages can choose their own in the page properties	项目默认�
 Project file	项目文件
 Project file…	项目文件…
 Project information	项目信息
+Project of another program	其他程序的项目
 Project on the project server	项目服务器上的项目
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	项目部件是存储在此项目中的副本；它们用于物料清单和项目检查。
 Project properties changed in {} projects	已在 {} 个项目中更改项目属性
@@ -1967,8 +1977,7 @@ Select a wire in the list or in the 3D view.	在列表或 3D 视图中选择一�
 Select all	全选
 Select an element in the list or the drawing.	在列表或图形中选择一个元素。
 Select an item in the list or in the 3D view.	在列表或 3D 视图中选择元件。
-Select and drag elements; Del deletes	选择并拖动元素；Del 删除
-Select and drag nodes; drag the background to pan, scroll to zoom	选择并拖动节点；拖动背景可平移，滚动鼠标滚轮可缩放
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	选择并拖动元素；拖动所选元素的夹点可改变大小，拖动圆点可旋转；Del 删除
 Select assembly	选择组件
 Select device	选择设备
 Select none	全部不选
@@ -2620,6 +2629,7 @@ x y	x y
 {} corners	{} 个角点
 {} corners, {} m², {} m round	{} 个角点，{} m²，周长 {} m
 {} could not be imported as parts.	无法将 {} 作为部件导入。
+{} could not be imported.	无法导入 {}。
 {} details	{} 详细信息
 {} device descriptions imported	已导入 {} 个设备描述
 {} devices	{} 个设备
@@ -2648,6 +2658,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
 {} imported into the parts database and placed as {}	{} 已导入部件数据库并放置为 {}
 {} in {}	{1} 中的 {0}
+{} installation plan pages added	已添加 {} 个安装平面图页
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜

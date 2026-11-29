@@ -132,6 +132,7 @@ Bridge rectifier block	Мостовий випрямляч (блок)
 Bridge rectifier, form B	Мостовий випрямляч, форма B
 Bridge rectifier, form C	Мостовий випрямляч, форма C
 Bridge rectifier, form D	Мостовий випрямляч, форма D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Побудувати плани приміщень з аркушів як будівлю з рівнями та приміщеннями в монтажному просторі, з їхніми дверима та пристроями; такий аркуш стає сторінкою плану інсталяції свого рівня
 Buildings, levels and shafts	Будівлі, поверхи та шахти
 Bundle	Пучок
 Bundle list	Перелік пучків
@@ -470,6 +471,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Електромагнітна сумісність: екрановані кабелі приводів і аналогових сигналів, захист від перенапруг
 Electromagnetic contactor coil MC (JIS)	Котушка електромагнітного контактора MC (JIS)
 Electronic (LSI)	Електронний (LSI)
+Elektroplanung project (.epr)	Проєкт Elektroplanung (.epr)
 Element	Елемент
 Embedded document: attached to this page in the PDF export	Вбудований документ: під час експорту PDF долучається до цієї сторінки
 Emergency stop NC	Аварійна зупинка, розмикальний контакт
@@ -713,6 +715,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Ударостійкість (IK)
+Imported A3 landscape, {} columns	Імпортовано A3 альбомна, стовпців: {}
+Imported A3 portrait, {} columns	Імпортовано A3 книжкова, стовпців: {}
+Imported A4 landscape, {} columns	Імпортовано A4 альбомна, стовпців: {}
+Imported A4 portrait, {} columns	Імпортовано A4 книжкова, стовпців: {}
 In engineering	У проєктуванні
 In production	У виробництві
 In the ceiling, along the walls	У стелі, вздовж стін
@@ -1012,6 +1018,7 @@ Not a check scheme: {}	Не є схемою перевірки: {}
 Not a number: {}	Не число: {}
 Not a packed project	Не є запакованим проєктом
 Not a project database: {}	Не є базою даних проєктів: {}
+Not a project of Elektroplanung (.epr)	Не проєкт Elektroplanung (.epr)
 Not a settings scheme: {}	Не є схемою параметрів: {}
 Not a structure template: {}	Не шаблон структури: {}
 Not a valid JSON file: {}	Недійсний файл JSON: {}
@@ -1359,6 +1366,7 @@ Rectangular punch	Прямокутний пуансон
 Rectifier / inverter AC/DC, bidirectional	Випрямляч / інвертор AC/DC, двонаправлений
 Redline	Червона розмітка
 Redundancy	Резервування
+Reference to another page	Посилання на іншу сторінку
 Relay / contactor coil	Котушка реле / контактора
 Relay coil (NFPA)	Котушка реле (NFPA)
 Relay coil K (GOST)	Котушка реле K (ГОСТ)
@@ -1439,6 +1447,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Солемір
 Save reviews	Зберігати рецензії
 Scale 1:{}	Масштаб 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Масштаб планів приміщень, 1 : n (типово: те, що вказано в тексті аркуша, наприклад M 1:50, інакше 50)
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Зменшувати аркуші, креслення яких більше за область креслення сторінки, щоб вони вмістилися
 Scaling maximum	Максимум масштабування
 Scaling minimum	Мінімум масштабування
 Schematic (multi-line)	Схема (багатолінійна)
@@ -1493,6 +1503,7 @@ Sheath material	Матеріал оболонки
 Shed roof	Односхилий дах
 Sheet number	Номер аркуша
 Sheet steel	Листова сталь
+Sheets of a kind that is not known: {}	Аркуші невідомого виду: {}
 Shield clamp	Затискач екрана
 Shield of bus cable {} is not connected at both ends	Екран шинного кабелю {} не підключено з обох кінців
 Shield of motor cable {} must be connected at both ends	Екран кабелю двигуна {} має бути підключено з обох кінців
@@ -1623,7 +1634,6 @@ Tap	Мітчик
 Tapped hole	Різьбовий отвір
 Tapping	Нарізання різьби
 Target	Ціль
-Technical characteristics	Технічні характеристики
 Temperature	Температура
 Temperature controller	Регулятор температури
 Temperature range	Діапазон температур
@@ -1647,6 +1657,7 @@ Terminal strips and PLC addresses	Клемні колодки та адреси 
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Text file	Текстовий файл
+Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
@@ -1667,7 +1678,9 @@ The coordinates of the reference point must be numbers	Координати оп
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
+The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записано новішою версією (формат {}): дані, невідомі цій версії, буде втрачено під час збереження
 The first column must be Key	Перший стовпець має бути Key
@@ -1677,7 +1690,9 @@ The formula ends too early	Формула закінчується занадт�
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид пристроїв, намальованих на планах приміщень як {}: вони стоять у своїх приміщеннях як коробки підключення пристроїв
 The last page cannot be deleted	Останню сторінку не можна видалити
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
 The macro box has no items left	У рамці макросу не залишилося елементів
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
@@ -1702,6 +1717,7 @@ The revision is not in review	Ревізія не на рецензуванні
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The row lies on a released page	Рядок лежить на затвердженій сторінці
 The scheme needs a name	Схемі потрібна назва
+The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
 The symbol has no name.	Символ не має назви.
@@ -1870,6 +1886,9 @@ Wavemeter	Хвилемір
 Wearing part	Швидкозношувана деталь
 Weld stud	Приварна шпилька
 Wetted material	Матеріал, що контактує із середовищем
+What the floor plan sheets draw beside their rooms, such as legends and notes	Те, що аркуші планів приміщень малюють поруч зі своїми приміщеннями, наприклад легенди та примітки
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
 Width (mm)	Ширина (мм)
 Winding connection	Схема з’єднання обмоток
@@ -2040,14 +2059,19 @@ yellow	жовтий
 {} lies outside page {}	{} знаходиться поза сторінкою {}
 {} min {} s	{} хв {} с
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
+{} objects of a kind that is not known	Об'єкти невідомого виду: {}
 {} of {} passed	Пройдено {} з {}
+{} of {} sheets do not fit the drawing area of their page	Аркушів, що не вміщуються в область креслення своєї сторінки: {} з {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Аркушів, що не вміщуються в область креслення своєї сторінки: {} з {}; вони виходять за неї щонайбільше на {} %
 {} option assignments of deleted objects removed	Вилучено призначень опцій для видалених об’єктів: {}
 {} placed properties converted to property keys	Розміщених властивостей, перетворених на ключі властивостей: {}
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
+{} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Аркушів з планами приміщень: {}; приміщень: {}, дверей: {}, пристроїв: {}
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
@@ -2222,6 +2246,7 @@ yellow	жовтий
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} нагрівається у своєму місці приблизно до {} °C, допустимо {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} виходить за стик між стулками дверей
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} досягає {} з {} шин своєї системи збірних шин
+{}: {} rooms, {} doors, {} devices	{}: приміщень: {}, дверей: {}, пристроїв: {}
 {}: {} solenoid coils linked, the valve has {}	{}: пов’язано котушок – {}, клапан має {}
 {}: {} stands in an inner wall	{}: {} стоїть у внутрішній стіні
 {}: {} stands in the swing of the door in wall {}	{}: {} стоїть у зоні відчинення дверей у стіні {}

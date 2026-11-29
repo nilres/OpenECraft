@@ -159,7 +159,7 @@ fn list_exports(s: &mut Session, _: &Args) -> Result<Value, String> {
 
 /// `name=value` pairs separated by commas; a part without `=` continues the value
 /// before it, so page lists keep their commas (`pages=1-3, 5`).
-fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
+pub(super) fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     let mut out: Vec<(String, String)> = Vec::new();
     for part in text.split(',').filter(|p| !p.trim().is_empty()) {
         let pair = part.split_once('=').filter(|(k, _)| !k.trim().is_empty() && !k.trim().contains(char::is_whitespace));

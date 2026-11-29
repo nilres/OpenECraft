@@ -71,6 +71,7 @@ Field or property whose value is searched ('*' for all)	要搜索其值的字段
 File content instead of a file	文件内容（代替文件）
 File id (see the attachments of parts_get)	文件 ID（参见 parts_get 的 attachments）
 File name in the vault	Vault 中的文件名
+File of the other program, e.g. a project of Elektroplanung (.epr)	其他程序的文件，例如 Elektroplanung 项目 (.epr)
 File to embed	要嵌入的文件
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	保存项目的文件（.oec；.oecp：在该文件所在文件夹中的拆分项目）
 File to upload	要上传的文件
@@ -103,6 +104,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	将部件文件导入部件服务器；EDZ 文件中的图片和宏随其部件一起存储
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	从 GSDML (PROFINET) 或 ESI (EtherCAT) 文件将设备描述导入项目
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	不导入：说明导入前需要了解的信息（例如有多少页的图超出绘图区域）以及导入器有哪些参数
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	从 CSV 或 Excel 导入预规划段和已规划设备（列 Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro）
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	将审阅者在项目 PDF 导出中添加的批注（注释、文本框、突出显示、形状、回复）导入审阅层；跳过之前已导入的批注
 Inserts an edited subproject: its pages replace the pages taken out	插入已编辑的子项目：其页替换已移出的页
@@ -135,6 +137,7 @@ Manufacturer whose parts a manufacturer user maintains	制造商用户所维护�
 Maximum number of hits (default 50)	最大命中数（默认 50）
 Name of a built-in template (list_structure_templates)	内置模板的名称 (list_structure_templates)
 Name of a template (list_project_templates) or a template file	模板名称 (list_project_templates) 或模板文件
+Name of the importer (default: chosen by the extension)	导入器的名称（默认：按扩展名选择）
 Name of the knowledge vault (default Vault)	知识库名称（默认 Vault）
 Name of the template (default: its template name, otherwise the project name)	模板名称（默认：其模板名称，否则为项目名称）
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新帐户等待管理员批准 (true) 或立即登录 (false)
@@ -143,6 +146,8 @@ New pages for every value of the group column (default true)	为分组列的每�
 New part number	新部件编号
 New report block {} needs a kind	新报表块 {} 需要指定报表 (kind)
 No grant of {} found	未找到 {} 的授权
+No importer named {} (importers: {})	没有名为 {} 的导入器（导入器：{}）
+No importer reads {} (importers: {})	没有可读取 {} 的导入器（导入器：{}）
 No profile named {}	没有名为 {} 的配置文件
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
 No role {} defined	未定义角色 {}
@@ -160,6 +165,7 @@ Open (true) or close (false) the registration	开放 (true) 或关闭 (false) �
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
 Opens a project file or archive (files of older versions are converted)	打开项目文件或归档（旧版本的文件将被转换）
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	从 Vault 打开项目文件或归档；不带目标的 vault_upload 会签入其新版本
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	将其他程序（例如 Elektroplanung (.epr)）的项目文件作为新项目打开；在 save_project 得到路径之前它没有文件
 Option {} needs the form name=value	选项 {} 需要 name=value 形式
 Order: Number, Manufacturer, Description, Price or Modified	排序：Number, Manufacturer, Description, Price 或 Modified
 Output file	输出文件
@@ -175,6 +181,7 @@ Page of the export	导出的页
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
 Page {} has no embedded document	页 {} 没有嵌入的文档
 Pages whose structure starts with this, e.g. =A1+CAB1	结构以此开头的页，例如 =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	导入器的参数，格式为 名称=值，用逗号分隔，例如 fit=true
 Part number to add	要添加的部件编号
 Part number to remove	要删除的部件编号
 Part {} has no version {}	部件 {} 没有版本 {}

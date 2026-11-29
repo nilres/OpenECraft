@@ -65,6 +65,7 @@ A new project	Een nieuw project
 A new release is downloaded in the background and installed when you close OpenECraft.	Een nieuwe versie wordt op de achtergrond gedownload en geïnstalleerd wanneer u OpenECraft sluit.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Een nieuwe versie wordt op de achtergrond gedownload en vervangt deze installatie; ze wordt vanaf de volgende start gebruikt.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Een genummerde sectie die pagina's bevat zoals een map; de paginanamen beginnen met het nummer ervan (2.3.1)
+A page for every level that has none yet	Een pagina voor elk niveau dat er nog geen heeft
 A picture kept in the form, e.g. the company logo	Een afbeelding die in het formulier wordt bewaard, bijv. het bedrijfslogo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Een profiel wijst de neutrale velden toe aan de kolomnamen van een bepaald systeem (bijv. MATNR voor het ERP-nummer in SAP). Zonder toewijzing worden gangbare Engelse en Duitse namen herkend.
 A project definition based on this one, with its own defaults and scheme	Een projectdefinitie op basis van deze, met eigen standaardwaarden en schema
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Alle apparaten met montagegegevens zi
 All enclosures	Alle behuizingen
 All groups	Alle groepen
 All levels	Alle verdiepingen
+All levels of {}	Alle niveaus van {}
 All objects	Alle objecten
 All other points of the name	Alle andere punten met de naam
 All pages	Alle pagina's
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Voor
 Covers	Bedekt
 Covers what is behind the text	Bedekt wat achter de tekst ligt
 Create	Maken
+Create a building with rooms in the layout first.	Maak eerst een gebouw met ruimtes in de montageruimte.
 Create an enclosure in the panel layout first.	Maak eerst een behuizing in de kastlay-out.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Maak een behuizing of een ruimte (Montageruimte › Nieuwe behuizing, Nieuwe ruimte) om met de montage-indeling te beginnen.
 Create and open	Aanmaken en openen
@@ -984,10 +987,12 @@ Import macros…	Macro's importeren…
 Import page templates…	Paginasjablonen importeren…
 Import parts (CSV / JSON)…	Artikelen importeren (CSV / JSON)…
 Import parts…	Artikelen importeren…
+Import project of another program…	Project van een ander programma importeren…
 Import settings…	Instellingen importeren…
 Import symbol library…	Symboolbibliotheek importeren…
 Import symbol table…	Symbooltabel importeren…
 Imported	Geïmporteerd
+Imported {}	{} geïmporteerd
 Imported {} entries of the property library	{} items van de eigenschappenbibliotheek geïmporteerd
 Imported {} into the parts database	{} in de artikeldatabase geïmporteerd
 Imported {} macros	{} macro's geïmporteerd
@@ -996,6 +1001,7 @@ Imported {} parts into the database	{} artikelen in de database geïmporteerd
 Imported {} rule sets	{} regelsets geïmporteerd
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stations, {} modules, {} bussystemen, {} verbindingen geïmporteerd; {} adressen en {} teksten gewijzigd
 Imported {} title blocks and {} report schemes	{} titelblokken en {} rapportschema's geïmporteerd
+Imported {}. Not imported: {}	{} geïmporteerd. Niet geïmporteerd: {}
 Importing {} from the parts server…	{} wordt van de artikelserver geïmporteerd…
 Import…	Importeren…
 In development: not released yet	In ontwikkeling: nog niet uitgebracht
@@ -1028,6 +1034,7 @@ Inside temperature	Binnentemperatuur
 Inside without cooling	Binnen zonder koeling
 Installation conditions of the conductors	Installatieomstandigheden van de geleiders
 Installation page {}	Installatiepagina {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installatieplan – sleep apparaten, deuren en wanden om ze in de montageruimte te verplaatsen; wat de pagina toont, staat in de pagina-eigenschappen
 Installation zones	Installatiezones
 Installed plugins	Geïnstalleerde plugins
 Instead of user name and password	In plaats van gebruikersnaam en wachtwoord
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	Er is geen vrije plaats meer voor
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Nog geen vrijstaand PV-veld: rijen schuine tafels op geheide palen op het perceel.
 No gesture	Geen gebaar
 No harnesses defined.	Geen kabelbomen gedefinieerd.
+No importer reads {}	Geen importeerder leest {}
 No inverter	Geen omvormer
 No jump: plain crossing, connections have dots	Geen sprong: gewone kruising, verbindingen hebben punten
 No local recovery copy of these changes has been written yet	Er is nog geen lokale herstelkopie van deze wijzigingen geschreven
@@ -1485,6 +1493,7 @@ Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
 Opens the page of the release	Opent de pagina van de versie
 Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
 Open…	Openen…
 Operations / year	Schakelcycli / jaar
 Option	Optie
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Projectstanda
 Project file	Projectbestand
 Project file…	Projectbestand…
 Project information	Projectinformatie
+Project of another program	Project van een ander programma
 Project on the project server	Project op de projectserver
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projectartikelen zijn de kopieën die in dit project zijn opgeslagen; ze worden gebruikt voor de stuklijst en de projectcontrole.
 Project properties changed in {} projects	Projecteigenschappen gewijzigd in {} projecten
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Selecteer een draad in de lijst of 
 Select all	Alles selecteren
 Select an element in the list or the drawing.	Selecteer een element in de lijst of de tekening.
 Select an item in the list or in the 3D view.	Selecteer een element in de lijst of in de 3D-weergave.
-Select and drag elements; Del deletes	Elementen selecteren en slepen; Del verwijdert
-Select and drag nodes; drag the background to pan, scroll to zoom	Knooppunten selecteren en slepen; sleep de achtergrond om te pannen, scroll om te zoomen
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elementen selecteren en slepen; de grepen van het geselecteerde wijzigen de grootte, de ronde greep draait het; Del verwijdert
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Knooppunten en omtrekken selecteren en slepen, de hoeken van een geselecteerde omtrek en de ronde greep; sleep de achtergrond om te pannen, scroll om te zoomen
 Select assembly	Samenstel selecteren
 Select device	Apparaat selecteren
 Select none	Niets selecteren
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} hoeken
 {} corners, {} m², {} m round	{} hoeken, {} m², {} m omtrek
 {} could not be imported as parts.	{} kon niet als artikelen worden geïmporteerd.
+{} could not be imported.	{} kon niet worden geïmporteerd.
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} geïmporteerd in de artikeldatabase en toegevoegd als behuizing {}
 {} imported into the parts database and placed as {}	{} in de artikeldatabase geïmporteerd en geplaatst als {}
 {} in {}	{} in {}
+{} installation plan pages added	{} installatieplanpagina's toegevoegd
 {} is in the schematic	{} staat in het schema
 {} is in the schematic: cable {} from {}	{} staat in het schema: kabel {} van {}
 {} is neither in the parts database nor on the parts server	{} staat niet in de artikeldatabase en niet op de artikelserver

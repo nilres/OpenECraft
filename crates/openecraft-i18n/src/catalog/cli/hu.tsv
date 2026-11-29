@@ -73,6 +73,7 @@ File content instead of a file	Fájltartalom fájl helyett
 File id (see the attachments of parts_get)	Fájlazonosító (lásd a parts_get attachments mezőjét)
 File name in the vault	Fájlnév a vaultban
 File of the common ancestor (%O of git)	A közös ős fájlja (git %O)
+File of the other program, e.g. a project of Elektroplanung (.epr)	A másik program fájlja, pl. egy Elektroplanung-projekt (.epr)
 File of the other side (%B of git)	A másik oldal fájlja (git %B)
 File of this side, replaced by the result (%A of git)	Ennek az oldalnak a fájlja, az eredmény váltja fel (git %A)
 File to embed	Beágyazandó fájl
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Alkatrészfájlt importál az alkatrészszerverre; az EDZ-fájl képei és makrói az alkatrészeikkel együtt tárolódnak
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Eszközleírásokat importál GSDML- (PROFINET) vagy ESI- (EtherCAT) fájlból a projektbe
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Semmit sem importál: megmondja, mit kell tudni az importálás előtt (pl. hány lap nem fér el az oldalán), és milyen paraméterei vannak az importálónak
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Előtervezési szegmenseket és tervezett készülékeket importál CSV-ből vagy Excelből (Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro oszlopok)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	A véleményezési rétegbe importálja azokat a megjegyzéseket, amelyeket egy véleményező a projekt PDF-exportjában készített (jegyzetek, szövegdobozok, kiemelések, alakzatok, válaszok); a korábban importált megjegyzéseket kihagyja
 Inserts an edited subproject: its pages replace the pages taken out	Beilleszt egy szerkesztett alprojektet: oldalai felváltják a kiemelt oldalakat
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Találatok maximális száma (alapértelmez�
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Egy felosztott projekt fájljának két verzióját egyesíti rekordonként (a git egyesítő illesztője): az eredmény felváltja ennek az oldalnak a fájlját; ahol a két oldal eltér, annak értékei megmaradnak, és a parancs meghiúsul
 Name of a built-in template (list_structure_templates)	Egy beépített sablon neve (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Egy sablon neve (list_project_templates) vagy egy sablonfájl
+Name of the importer (default: chosen by the extension)	Az importáló neve (alapértelmezés: a kiterjesztés alapján)
 Name of the knowledge vault (default Vault)	A vault neve (alapértelmezés: Vault)
 Name of the template (default: its template name, otherwise the project name)	A sablon neve (alapértelmezett: a sablonneve, különben a projekt neve)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Új oldalak a csopo
 New part number	Új cikkszám
 New report block {} needs a kind	Az új {} kimutatásblokkhoz kimutatás (kind) szükséges
 No grant of {} found	Nem található hozzárendelés ehhez: {}
+No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
+No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})
 No profile named {}	Nincs ilyen nevű profil: {}
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No role {} defined	Nincs definiálva {} szerepkör
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	A regisztráció megnyitása (true
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
 Opens a project file or archive (files of older versions are converted)	Megnyit egy projektfájlt vagy archívumot (a régebbi verziók fájljai átalakításra kerülnek)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Megnyit egy projektfájlt vagy archívumot a vaultból; a cél nélküli vault_upload ennek új verzióját adja be
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Egy másik program, pl. az Elektroplanung (.epr) projektfájlját új projektként nyitja meg; nincs fájlja, amíg a save_project nem kap útvonalat
 Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
 Order: Number, Manufacturer, Description, Price or Modified	Sorrend: Number, Manufacturer, Description, Price vagy Modified
 Output file	Kimeneti fájl
@@ -180,6 +186,7 @@ Page of the export	Az export oldala
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page {} has no embedded document	A(z) {} oldalnak nincs beágyazott dokumentuma
 Pages whose structure starts with this, e.g. =A1+CAB1	Oldalak, amelyek struktúrája ezzel kezdődik, pl. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Az importáló paraméterei név=érték formában, vesszővel elválasztva, pl. fit=true
 Part number to add	Hozzáadandó cikkszám
 Part number to remove	Eltávolítandó cikkszám
 Part {} has no version {}	A(z) {} alkatrésznek nincs {} verziója

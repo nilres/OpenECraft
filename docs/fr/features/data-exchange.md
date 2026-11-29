@@ -1,6 +1,6 @@
 # Sorties et échange de données
 
-Exports PDF, DXF / DWG, SVG et 3D, import DXF / DWG, la couche d'intégration d'entreprise (ERP, PDM, PLM, ECAD, MCAD, achats, machines de câblage), l'échange avec KiCad et FreeCAD et Autodesk Vault.
+Exports PDF, DXF / DWG, SVG et 3D, import DXF / DWG, la couche d'intégration d'entreprise (ERP, PDM, PLM, ECAD, MCAD, achats, machines de câblage), l'échange avec KiCad et FreeCAD, les projets d'Elektroplanung et Autodesk Vault.
 
 ## Sorties / échange de données
 
@@ -145,6 +145,64 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Projets d'Elektroplanung
+
+Les projets du logiciel gratuit *Elektroplanung* (`.epr`) s'ouvrent comme un projet à
+part entière : *Fichier › Import › Importer le projet d'un autre programme…*,
+*Fichier › Ouvrir* ou `import_project` en ligne de commande. Rien de l'ancien programme
+n'est nécessaire : le fichier contient ses symboles, et chacun de ceux qui sont utilisés
+devient un symbole du projet avec son dessin et ses points de connexion (bibliothèque
+*Elektroplanung*), dans la variante et avec les options du symbole placé.
+
+| Dans le fichier | Dans le projet |
+| --- | --- |
+| Installation | fonction (`=`) de ses pages ; une seule installation sans repère n'en a pas besoin |
+| Feuille de schéma | page de schéma (A4, autant de colonnes que l'installation a de chemins de courant) avec son lieu (`+`) |
+| Page de garde, sommaire, renvois, plan de bornes, vue d'ensemble des fusibles, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft : les renvois comme liste des appareils, la vue d'ensemble des fusibles comme rapport *Vue d'ensemble des fusibles* |
+| Cartouche | cartouche des pages avec les mêmes lignes, textes et espaces réservés ; création, modification, auteur, numéro de dessin, propriétaire et client sont des propriétés du projet et de ses pages |
+| Symbole placé | symbole du projet avec repère, texte de fonction, valeur (*Caractéristiques techniques*) et article |
+| Contact portant le repère d'une bobine ou d'un autre appareil | fonction auxiliaire de cet appareil, listée dans son miroir de contacts |
+| Fil, barre | fils ; une barre nomme son potentiel |
+| Borne | borne de son bornier ; les bornes de même numéro deviennent les étages d'une borne |
+| Renvoi vers une autre feuille | point d'interruption là où un fil ou une barre s'y termine, avec le même nom que le renvoi de l'autre feuille qui pointe en retour ; sinon une note |
+| Ligne, rectangle, cercle, courbe, texte, tableau, image | graphiques, textes et images de la page |
+
+Les fils sont reliés là où le fichier nomme une connexion, pas là où ils se touchent par
+hasard : les pages sont réglées sur *Exiger des jonctions explicites*. Le fichier ne dit
+pas quel renvoi de l'autre feuille continue un fil : deux renvois sont reliés lorsque
+leurs textes nomment le chemin de courant de l'autre (`2.1` et `1.8`), sinon dans leur
+ordre à partir du haut. Une feuille dont le dessin est plus grand que la zone de dessin
+de sa page est réduite si l'import le demande (*Réduire les feuilles … pour qu'elles y
+tiennent* dans la boîte de dialogue de l'import, `fit=true` en ligne de commande). La boîte de
+dialogue dit combien de feuilles ne tiennent pas et nomme chacune d'elles avec le
+dépassement de son dessin sur la zone de dessin, en pour cent de la zone ;
+`import_project --inspect` dit la même chose en ligne de commande sans importer. Les
+textes du cartouche sont placés au milieu de leurs champs, aussi grands que le champ le
+permet. Après
+l'import, un message indique ce que le fichier contient et que le projet ne contient pas,
+par exemple les renvois reliés d'après leur ordre ou restés sans autre extrémité. Le
+format de fichier est décrit dans `docs/epr-format.md` du dépôt.
+
+**Plans comme salles** (*Construire les plans … dans l'espace de montage* dans la boîte
+de dialogue de l'import, `rooms=true` en ligne de commande) : une feuille sans fils dont
+le dessin entoure des salles nommées contenant des appareils devient un niveau d'un
+bâtiment dans l'espace de montage, un bâtiment par installation avec les feuilles comme
+niveaux de bas en haut. Les lignes et les rectangles sont les murs, un texte à
+l'intérieur nomme la salle, une courbe contre un mur est le débattement d'une porte, et
+deux extrémités de murs qui se font face sont une ouverture. Les symboles de la feuille
+sont posés dans leurs salles comme articles de l'installation des salles, avec leurs
+repères – prises, interrupteurs et thermostats sur le mur le plus proche, plafonniers et
+détecteurs de fumée au plafond ; un symbole sans article de son type y figure comme boîte
+de raccordement d'appareil. La page de la feuille devient la page de plan d'installation
+de son niveau. Elle est dessinée à partir des salles : un mur, une porte ou un appareil
+déplacé dans l'espace de montage se déplace donc aussi sur la page, et ce que l'on fait
+glisser sur la page se déplace dans l'espace de montage. L'échelle est celle qu'indique un texte de la feuille (`M 1:50`),
+sinon 1 : 50, ou `plan_scale`. Les murs en biais reçoivent des angles droits, et ce que
+la feuille dessine à côté de ses salles (légendes, remarques) n'est pas importé. Une
+porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé sur celui-ci. La
+boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
+salles, de portes et d'appareils chacune contient.
 
 ## Autodesk Vault
 

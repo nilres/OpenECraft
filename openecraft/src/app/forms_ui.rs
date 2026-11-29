@@ -12,7 +12,9 @@ use openecraft_core::model::{ReportId, ReportKind};
 use openecraft_core::render::Ink;
 use openecraft_core::params::Text;
 use openecraft_core::symbols::Anchor;
-use egui::{vec2, PointerButton, RichText, Sense, Stroke};
+use crate::handles::{Handle, Handles, Turn};
+use egui::{vec2, PointerButton, Pos2, RichText, Sense, Stroke};
+use openecraft_core::grips::form as form_grips;
 
 #[derive(Clone, Copy, PartialEq, Eq, Default)]
 enum Tab {
@@ -31,6 +33,11 @@ pub struct FormsUi {
     form: String,
     item: Option<usize>,
     drag: Option<P>,
+    /// The grip of the selected element being dragged and the point it was last
+    /// dragged to.
+    grip: Option<(form_grips::Grab, Option<P>)>,
+    /// The selected element being turned.
+    turning: Option<(form_grips::Turning, Turn)>,
     report: Option<ReportId>,
     /// Edited report scheme; empty: the report's form.
     scheme: String,
@@ -54,7 +61,7 @@ impl FormsUi {
     }
 
     pub fn busy(&self) -> bool {
-        self.drag.is_some()
+        self.drag.is_some() || self.grip.is_some() || self.turning.is_some()
     }
 
     /// A file was chosen for the selected image element.
@@ -597,6 +604,9 @@ fn preview(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &openecraft_core::model::Pr
         let ctx = forms::Context { logo: prj.info.logo.as_ref(), page_type: None, value: &|t| forms::fill(t, prj, page) };
         mark_selected(&painter, &pal, item, origin, zoom, &|s| forms::draw_items(s, std::slice::from_ref(item), p(0.0, 0.0), 1.0, &ctx));
     }
+    if edit {
+        draw_handles(ui, fu, &form.items, (&painter, &pal), (origin, zoom), resp.hover_pos());
+    }
 }
 
 /// The stamp drawn across all pages by the state of the revision workflow.
@@ -735,7 +745,9 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
         ui.end_row();
     };
     ui.label(RichText::new(items[i].kind_name()).strong());
-    egui::Grid::new("tbitem").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| match &mut items[i] {
+    egui::Grid::new("tbitem").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
+        size_rows(ui, &mut items[i]);
+        match &mut items[i] {
         FormItem::Line { a, b, width, color, dashed, .. } => {
             pt(ui, tr("Start"), a);
             pt(ui, tr("End"), b);
@@ -833,6 +845,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             ui.weak(tr("Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)"));
             ui.end_row();
         }
+        }
     });
     show_editor(ui, items[i].show_mut());
     ui.horizontal(|ui| {
@@ -892,8 +905,58 @@ fn show_editor(ui: &mut egui::Ui, show: &mut forms::Show) {
     });
 }
 
+/// The grips and the turning handle of the selected element (screen; `origin`: screen
+/// position of the items' origin).
+fn handles(fu: &FormsUi, items: &[FormItem], (origin, zoom): (Pos2, f32)) -> Handles {
+    let Some(item) = fu.item.and_then(|i| items.get(i)) else { return Handles::default() };
+    let mut turn = form_grips::turn_handle(item);
+    // While turning it turns about where it started.
+    if let (Some((t, _)), Some((_, base))) = (&fu.turning, turn) {
+        turn = Some((t.pivot, base));
+    }
+    Handles::new(form_grips::grips(item), turn, 0.0, |q| origin + vec2(q.x, q.y) * zoom)
+}
+
+/// Draws the grips and the turning handle of the selected element, the one under the
+/// pointer `hover` or dragged filled and larger, and sets the pointer.
+pub(super) fn draw_handles(ui: &egui::Ui, fu: &FormsUi, items: &[FormItem], (painter, pal): (&egui::Painter, &Palette), at: (Pos2, f32), hover: Option<Pos2>) {
+    let h = handles(fu, items, at);
+    let dragging = fu.grip.as_ref().map(|(g, _)| Handle::Grip(g.grip)).or(fu.turning.as_ref().map(|_| Handle::Turn));
+    let hover_handle = hover.filter(|_| fu.drag.is_none() && dragging.is_none()).and_then(|s| h.hit(s));
+    h.cursor(ui.ctx(), hover_handle, dragging);
+    let turning = fu.turning.as_ref().zip(hover).map(|((_, t), s)| (s, t.deg));
+    h.draw(painter, (pal.selected, pal.paper), dragging.or(hover_handle), turning);
+}
+
+/// Width and height of a rectangle or image and the length of a line, typed to change
+/// them.
+fn size_rows(ui: &mut egui::Ui, item: &mut FormItem) {
+    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=2000.0).speed(0.5).suffix(" mm")).changed();
+    if let FormItem::Line { a, b, .. } = item {
+        let mut l = a.dist(*b);
+        ui.label(tr("Length"));
+        if size(ui, &mut l) {
+            form_grips::set_length(item, l);
+        }
+        ui.end_row();
+        return;
+    }
+    let Some(r) = form_grips::rect(item).filter(|_| !matches!(item, FormItem::Qr { .. })) else { return };
+    let (mut w, mut h) = (r.width(), r.height());
+    ui.label(tr("Width"));
+    let cw = size(ui, &mut w);
+    ui.end_row();
+    ui.label(tr("Height"));
+    let ch = size(ui, &mut h);
+    ui.end_row();
+    if cw || ch {
+        form_grips::set_size(item, w, h);
+    }
+}
+
 /// Picking and dragging in the editable preview (`origin`: screen position of the
-/// items' origin).
+/// items' origin): the turning handle and the grips of the selected element, else the
+/// element under the pointer, dragged to move it.
 pub(super) fn pick(fu: &mut FormsUi, resp: &egui::Response, ui: &egui::Ui, items: &mut [FormItem], origin: egui::Pos2, zoom: f32) {
     let to_mm = |s: egui::Pos2| p((s.x - origin.x) / zoom, (s.y - origin.y) / zoom);
     let tol = 6.0 / zoom;
@@ -907,9 +970,30 @@ pub(super) fn pick(fu: &mut FormsUi, resp: &egui::Response, ui: &egui::Ui, items
             .map(|(i, _)| i)
     };
     if resp.drag_started_by(PointerButton::Primary) {
-        if let Some(q) = ui.input(|i| i.pointer.press_origin()).map(to_mm) {
-            fu.item = nearest(items, q);
-            fu.drag = fu.item.map(|_| openecraft_core::symlib::snap(q, 0.5));
+        if let Some(s) = ui.input(|i| i.pointer.press_origin()) {
+            let q = to_mm(s);
+            match (fu.item.filter(|i| *i < items.len()), handles(fu, items, (origin, zoom)).hit(s)) {
+                (Some(i), Some(Handle::Turn)) => fu.turning = form_grips::start_turn(&items[i]).map(|t| (t.clone(), Turn::new(t.pivot, q))),
+                (Some(i), Some(Handle::Grip(g))) => fu.grip = form_grips::grab(&items[i], g).map(|g| (g, None)),
+                _ => {
+                    fu.item = nearest(items, q);
+                    fu.drag = fu.item.map(|_| openecraft_core::symlib::snap(q, 0.5));
+                }
+            }
+        }
+    }
+    if let (Some(i), Some(q)) = (fu.item.filter(|i| *i < items.len()), resp.interact_pointer_pos().map(to_mm)) {
+        if let Some((g, last)) = &mut fu.grip {
+            let at = openecraft_core::symlib::snap(q, 0.5);
+            if *last != Some(at) {
+                form_grips::drag(&mut items[i], g, at);
+                *last = Some(at);
+            }
+        }
+        if let Some((t, turn)) = &mut fu.turning {
+            if let Some(deg) = turn.to(ui.input(|i| i.modifiers.alt), t.pivot, q) {
+                form_grips::turn(&mut items[i], t, deg);
+            }
         }
     }
     if let (Some(last), Some(i), Some(q)) = (fu.drag, fu.item, resp.interact_pointer_pos().map(to_mm)) {
@@ -922,6 +1006,8 @@ pub(super) fn pick(fu: &mut FormsUi, resp: &egui::Response, ui: &egui::Ui, items
     }
     if resp.drag_stopped() {
         fu.drag = None;
+        fu.grip = None;
+        fu.turning = None;
     }
     if resp.clicked_by(PointerButton::Primary) {
         if let Some(q) = resp.interact_pointer_pos().map(to_mm) {

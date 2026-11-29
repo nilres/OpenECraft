@@ -132,6 +132,7 @@ Bridge rectifier block	Broensretter (blok)
 Bridge rectifier, form B	Broensretter, form B
 Bridge rectifier, form C	Broensretter, form C
 Bridge rectifier, form D	Broensretter, form D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Opbyg arkenes plantegninger som en bygning med etager og rum i monteringsrummet, med deres døre og apparater; et sådant ark bliver installationsplansiden for sin etage
 Buildings, levels and shafts	Bygninger, etager og skakte
 Bundle	Bundt
 Bundle list	Bundtliste
@@ -470,6 +471,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetisk kompatibilitet: skærmede drev- og analogkabler, overspændingsbeskyttelse
 Electromagnetic contactor coil MC (JIS)	Elektromagnetisk kontaktorspole MC (JIS)
 Electronic (LSI)	Elektronisk (LSI)
+Elektroplanung project (.epr)	Elektroplanung-projekt (.epr)
 Element	Element
 Embedded document: attached to this page in the PDF export	Integreret dokument: vedhæftet denne side i PDF-eksporten
 Emergency stop NC	Nødstop brydekontakt
@@ -713,6 +715,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Slagfasthed (IK)
+Imported A3 landscape, {} columns	Importeret A3 liggende, {} kolonner
+Imported A3 portrait, {} columns	Importeret A3 stående, {} kolonner
+Imported A4 landscape, {} columns	Importeret A4 liggende, {} kolonner
+Imported A4 portrait, {} columns	Importeret A4 stående, {} kolonner
 In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
@@ -1012,6 +1018,7 @@ Not a check scheme: {}	Ikke et kontrolskema: {}
 Not a number: {}	Ikke et tal: {}
 Not a packed project	Ikke et pakket projekt
 Not a project database: {}	Ikke en projektdatabase: {}
+Not a project of Elektroplanung (.epr)	Ikke et projekt fra Elektroplanung (.epr)
 Not a settings scheme: {}	Ikke et indstillingsskema: {}
 Not a structure template: {}	Ikke en strukturskabelon: {}
 Not a valid JSON file: {}	Ikke en gyldig JSON-fil: {}
@@ -1359,6 +1366,7 @@ Rectangular punch	Rektangulært stempel
 Rectifier / inverter AC/DC, bidirectional	Ensretter / vekselretter AC/DC, tovejs
 Redline	Redline
 Redundancy	Redundans
+Reference to another page	Henvisning til en anden side
 Relay / contactor coil	Relæ- / kontaktorspole
 Relay coil (NFPA)	Relæspole (NFPA)
 Relay coil K (GOST)	Relæspole K (GOST)
@@ -1439,6 +1447,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Saltholdighedsmåler
 Save reviews	Gem gennemsyn
 Scale 1:{}	Målestok 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Plantegningernes målestok, 1 : n (standard: hvad en tekst på arket angiver, f.eks. M 1:50, ellers 50)
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Formindsk ark, hvis tegning er større end sidens tegneområde, så de passer
 Scaling maximum	Skalering maksimum
 Scaling minimum	Skalering minimum
 Schematic (multi-line)	Diagram (flerstreget)
@@ -1493,6 +1503,7 @@ Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
 Sheet number	Arknummer
 Sheet steel	Stålplade
+Sheets of a kind that is not known: {}	Ark af en ukendt slags: {}
 Shield clamp	Skærmklemme
 Shield of bus cable {} is not connected at both ends	Skærmen på buskablet {} er ikke tilsluttet i begge ender
 Shield of motor cable {} must be connected at both ends	Skærmen på motorkablet {} skal være tilsluttet i begge ender
@@ -1623,7 +1634,6 @@ Tap	Gevindtap
 Tapped hole	Gevindhul
 Tapping	Gevindskæring
 Target	Mål
-Technical characteristics	Tekniske karakteristika
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
@@ -1647,6 +1657,7 @@ Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Text file	Tekstfil
+Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -1667,7 +1678,9 @@ The coordinates of the reference point must be numbers	Referencepunktets koordin
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
+The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
 The file is empty	Filen er tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, går tabt ved lagring
 The first column must be Key	Den første kolonne skal være Key
@@ -1677,7 +1690,9 @@ The formula ends too early	Formlen slutter for tidligt
 The function definition needs a key and a name	Funktionsdefinitionen skal have en nøgle og et navn
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
 The item is no frame in an opening of a side wall	Elementet er ingen ramme i en åbning i en sidevæg
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen af de apparater, der er tegnet som {} i plantegninger: de står i deres rum som apparattilslutningsdåser
 The last page cannot be deleted	Den sidste side kan ikke slettes
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
@@ -1702,6 +1717,7 @@ The revision is not in review	Revisionen er ikke under gennemsyn
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
 The row lies on a released page	Rækken ligger på en frigivet side
 The scheme needs a name	Skemaet skal have et navn
+The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
 The symbol has no name.	Symbolet har intet navn.
@@ -1870,6 +1886,9 @@ Wavemeter	Bølgelængdemåler
 Wearing part	Sliddel
 Weld stud	Svejsebolt
 Wetted material	Medieberørt materiale
+What the floor plan sheets draw beside their rooms, such as legends and notes	Det, som plantegningsarkene tegner ved siden af deres rum, f.eks. signaturforklaringer og bemærkninger
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
@@ -2040,14 +2059,19 @@ yellow	gul
 {} lies outside page {}	{} ligger uden for side {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringer tilhører elementer, der ikke længere findes
+{} objects of a kind that is not known	{} objekter af en ukendt slags
 {} of {} passed	{} af {} godkendt
+{} of {} sheets do not fit the drawing area of their page	{} af {} ark passer ikke i deres sides tegneområde
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} af {} ark passer ikke i deres sides tegneområde: de rager op til {} % ud over det
 {} option assignments of deleted objects removed	{} optionstildelinger for slettede objekter fjernet
 {} placed properties converted to property keys	{} placerede egenskaber konverteret til egenskabsnøgler
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet
 {} poles	{} poler
 {} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
+{} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} ark er plantegninger med {} rum, {} døre og {} apparater
 {} single part assignments converted to part lists	{} enkelte artikeltildelinger konverteret til artikellister
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
@@ -2222,6 +2246,7 @@ yellow	gul
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} når ca. {} °C på sin plads, tilladt {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} går hen over fugen mellem dørfløjene
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} når {} af de {} skinner i sit skinnesystem
+{}: {} rooms, {} doors, {} devices	{}: {} rum, {} døre, {} apparater
 {}: {} solenoid coils linked, the valve has {}	{}: {} magnetspoler tilknyttet, ventilen har {}
 {}: {} stands in an inner wall	{}: {} står i en indervæg
 {}: {} stands in the swing of the door in wall {}	{}: {} står i dørens svingområde i væg {}

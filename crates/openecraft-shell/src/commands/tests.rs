@@ -131,7 +131,7 @@ fn close_project_has_a_shortcut_of_its_own() {
 
 #[test]
 fn without_a_project_only_files_settings_and_help_run() {
-    for c in [Cmd::NewProject, Cmd::Open, Cmd::OpenDemo, Cmd::OpenExample, Cmd::Settings, Cmd::Help, Cmd::Language, Cmd::ProjectServer] {
+    for c in [Cmd::NewProject, Cmd::Open, Cmd::ImportProject, Cmd::OpenDemo, Cmd::OpenExample, Cmd::Settings, Cmd::Help, Cmd::Language, Cmd::ProjectServer] {
         assert!(!needs_project(c), "{c:?}");
     }
     for c in [Cmd::Save, Cmd::CloseProject, Cmd::NewSchematicPage, Cmd::WireTool, Cmd::Undo, Cmd::WorkspacePanel, Cmd::NewEnclosure, Cmd::PrintAll] {

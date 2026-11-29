@@ -119,7 +119,8 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   plate the wires are laid by the 3D routing (see below), from connection point to
   connection point.
 - Copper **busbar systems** (bars drawn, metres and holders in the BOM) and rectangular
-  or round **cutouts** in the mounting plate. A device placed over a busbar system is
+  or round **cutouts** in the mounting plate (a selected one is resized at its grips, a round one
+  at its corners and stays round). A device placed over a busbar system is
   mounted onto its bars; devices on the same busbar system are connected by the bars,
   not by wires. The busbar systems of bayed enclosures that meet at their common side
   (the same part at the same height, their ends no more than 100 mm apart) are one
@@ -296,12 +297,12 @@ layout.
 height and place in the plant. The floor plan is a rectangle or an outline of walls at
 right angles (L, U or T shaped rooms): *Floor plan* shows it from above, *Draw walls*
 draws it by clicking the corners (on a 50 mm grid, closed by clicking the first corner
-or Enter), walls are dragged to move them or get a length in the room's properties
+or Enter), walls are dragged to move them (a corner moves the two walls meeting there) or get a length in the room's properties
 (commands `set_room_outline`, `set_room_wall`).
 
 - **Inner walls** (*Layout space › Draw › Inner walls*, commands `add_inner_wall`,
   `set_inner_wall`) are drawn in the floor plan by clicking their ends (a chain, at
-  right angles; an end near a wall snaps onto it), dragged across to move them, get
+  right angles; an end near a wall snaps onto it), dragged across to move them, selected at their ends to change their length, get
   length and thickness in the room's properties and are removed with Del; both sides (`inner1a`, `inner1b`) are faces like
   the walls.
 - **Doors and windows** (*Layout space › Draw › Door / Window*, commands
@@ -815,7 +816,10 @@ lengths of their cables are those of the 3D routing.
   menu *Insert › Outlets, switches, heating* has a tab *Lights* too.
 - **Installation plan pages** (*New installation plan page* in the tab *Electrical
   installation* of the *Buildings* pane, a page type in the *Page properties*; command
-  `add_page kind=installation_plan building=… level=…`) print the installation of one
+  `add_page kind=installation_plan building=… level=…`; in the page view *Start › New
+  page › New installation plan page* with the levels of the buildings that have rooms,
+  and *All levels of …* for a page of every level that has none yet, command
+  `add_installation_plan_pages`) print the installation of one
   level: the walls of its rooms with gaps for the doors and windows, the leaves and
   swings of the doors, the room names, the cabinets and distribution boards standing in
   the rooms (their footprint as the distribution board symbol, with their names), the
@@ -839,6 +843,16 @@ lengths of their cables are those of the 3D routing.
   (`room_names`, `room_descriptions`), and the font sizes of tags, rooms and legend
   (in pt, `tag_size`, `room_size`, `legend_size`) and the sizes of the device and
   cabinet symbols (in %, `symbol_scale`, `cabinet_scale`) are set per page.
+  With the select tool the page is also where the rooms are changed: a device is
+  dragged along the walls of its room (onto the nearest one) or across its ceiling, a
+  door or window along its wall and a wall of a room across itself, in steps of 10 mm.
+  What lies under the pointer is marked, what was clicked stays marked, a door on all
+  that is drawn of it.
+  A door is grabbed at its gap, its leaf or the line of its swing, also where a device
+  lies in the swing. Rooms that share a wall each have a wall of their own there: the
+  walls on one line that touch are one wall of the building and move together.
+  The change is made in the layout, so the floor plan and the 3D view follow, and it
+  is undone like any other; a released or locked page is not changed.
 
 ![Installation plan page of a flat: rooms with doors and windows, devices with their plan symbols turned towards their walls, tags shortened to the product aspect](../images/installation-plan.png)
 
@@ -972,6 +986,8 @@ segregation of the classes power, control, signal and fluid, routing reservation
 radii, cable bundles with their branches, shield terminations (shield clamp rail,
 pigtail) and their checks; routes can be frozen for production and stay as they are
 until they become invalid.
+A routing path or reservation selected in its list shows grips in the front view of the
+mounting plate: the corners of a path, the corners and edge middles of a reservation.
 
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet

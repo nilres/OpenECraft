@@ -31,16 +31,58 @@ pub fn circuit_color(k: usize) -> [u8; 3] {
 }
 
 /// Maps the plant (x, z, mm) onto the page: `lo` of the plant at `origin`, 1 : `n`.
-struct Map {
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Map {
     lo: [f32; 2],
     origin: P,
     n: f32,
 }
 
 impl Map {
-    fn at(&self, q: [f32; 2]) -> P {
+    /// Where a point of the plant lies on the page.
+    pub fn at(&self, q: [f32; 2]) -> P {
         p(self.origin.x + (q[0] - self.lo[0]) / self.n, self.origin.y + (q[1] - self.lo[1]) / self.n)
     }
+
+    /// The point of the plant a point of the page shows.
+    pub fn plant(&self, q: P) -> [f32; 2] {
+        [self.lo[0] + (q.x - self.origin.x) * self.n, self.lo[1] + (q.y - self.origin.y) * self.n]
+    }
+
+    /// The scale of the page: 1 : n.
+    pub fn scale(&self) -> f32 {
+        self.n
+    }
+}
+
+/// Radius of the symbols of the devices on a plan page, mm on the page.
+pub fn symbol_radius(page: &Page) -> f32 {
+    SYMBOL * page.plan.symbol_scale.clamp(10.0, 1000.0) / 100.0
+}
+
+/// A drawing nobody looks at: a page is laid out by drawing it.
+struct Unseen;
+
+impl Draw for Unseen {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn image(&mut self, _: &ImageItem) {}
+}
+
+/// How an installation plan page lays the floor plan of its level out: to find the
+/// point of the plant under a point of the page. Nothing for another page and for a
+/// page without rooms.
+pub fn page_map(prj: &Project, an: &Analysis, page_i: usize) -> Option<Map> {
+    let page = prj.pages.get(page_i)?;
+    let PageKind::InstallationPlan(level) = page.kind else { return None };
+    let frame = crate::frame::of_page(prj, page_i);
+    draw(&mut Unseen, prj, an, page, level, &frame)
+}
+
+pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) {
+    draw(d, prj, an, page, level, frame);
 }
 
 /// A point of a room (x, z of the room) in the plant.
@@ -49,18 +91,19 @@ fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
     [v[0], v[2]]
 }
 
-pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) {
+/// Draws the page and says how it laid the floor plan out.
+fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) -> Option<Map> {
     let a = frame.area();
     let layout = &prj.layout;
     let Some((building, lv)) = layout.buildings.iter().find_map(|b| b.levels.iter().find(|l| l.id == level).map(|l| (b, l))) else {
         let msg = tr("Level not found - choose another one in the page properties");
         d.text(a.min + p(15.0, 25.0), msg, 4.0, Anchor::Left, VAnchor::Middle, Ink::Error);
-        return;
+        return None;
     };
     let rooms = panel::buildings::rooms_on(layout, level);
     if rooms.is_empty() {
         d.text(a.min + p(15.0, 25.0), tr("No rooms on this level"), 4.0, Anchor::Left, VAnchor::Middle, Ink::Text);
-        return;
+        return None;
     }
     let poses = panel::site_poses(prj);
     let view = &page.plan;
@@ -174,7 +217,7 @@ pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &P
             }
         }
     }
-    let sym = SYMBOL * view.symbol_scale.clamp(10.0, 1000.0) / 100.0;
+    let sym = symbol_radius(page);
     for i in &items {
         let k = circuit_of(i.item);
         let c = map.at(i.at);
@@ -201,6 +244,7 @@ pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &P
     let scale = if fixed { tr_fmt!("Scale {}", n_text) } else { tr_fmt!("Scale {} (fitted)", n_text) };
     let caption = format!("{} {}  -  {}", building.name, lv.name, scale);
     d.text(p(a.min.x + 8.0, a.max.y - 7.0), &caption, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
+    Some(map)
 }
 
 /// The text of the legend line of circuit `c`: its protective device and function text.

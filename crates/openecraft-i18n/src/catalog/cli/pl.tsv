@@ -73,6 +73,7 @@ File content instead of a file	Zawartość pliku zamiast pliku
 File id (see the attachments of parts_get)	Identyfikator pliku (zobacz attachments w parts_get)
 File name in the vault	Nazwa pliku w magazynie Vault
 File of the common ancestor (%O of git)	Plik wspólnego przodka (%O w git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Plik innego programu, np. projekt Elektroplanung (.epr)
 File of the other side (%B of git)	Plik drugiej strony (%B w git)
 File of this side, replaced by the result (%A of git)	Plik tej strony, zastępowany wynikiem (%A w git)
 File to embed	Plik do osadzenia
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importuje plik artykułów do serwera artykułów; obrazy i makra pliku EDZ są zapisywane razem z ich artykułami
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importuje do projektu opisy urządzeń z pliku GSDML (PROFINET) lub ESI (EtherCAT)
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Niczego nie importuje: podaje, co trzeba wiedzieć przed importem (np. ile arkuszy nie mieści się na swojej stronie) i jakie parametry ma importer
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importuje segmenty planowania wstępnego i zaplanowane urządzenia z CSV lub Excela (kolumny Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentarze recenzenta z eksportu PDF projektu (notatki, pola tekstowe, wyróżnienia, kształty, odpowiedzi) do warstwy przeglądu; komentarze zaimportowane wcześniej są pomijane
 Inserts an edited subproject: its pages replace the pages taken out	Wstawia edytowany podprojekt: jego strony zastępują wydzielone strony
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Maksymalna liczba wyników (domyślnie 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Scala dwie wersje pliku projektu podzielonego rekord po rekordzie (sterownik scalania git): wynik zastępuje plik tej strony; tam, gdzie obie strony się różnią, pozostają jej wartości, a polecenie kończy się błędem
 Name of a built-in template (list_structure_templates)	Nazwa wbudowanego szablonu (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nazwa szablonu (list_project_templates) lub plik szablonu
+Name of the importer (default: chosen by the extension)	Nazwa importera (domyślnie: wybierany według rozszerzenia)
 Name of the knowledge vault (default Vault)	Nazwa magazynu Vault (domyślnie Vault)
 Name of the template (default: its template name, otherwise the project name)	Nazwa szablonu (domyślnie: jego nazwa szablonu, w przeciwnym razie nazwa projektu)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nowe konta czekają na zatwierdzenie przez administratora (true) lub logują się od razu (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Nowe strony dla ka�
 New part number	Nowy numer artykułu
 New report block {} needs a kind	Nowy blok raportu {} wymaga rodzaju (kind)
 No grant of {} found	Nie znaleziono przydziału dla {}
+No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
+No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
 No profile named {}	Brak profilu o nazwie {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No role {} defined	Nie zdefiniowano roli {}
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Otwórz (true) lub zamknij (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otwórz sam szablon, aby go zmienić: symbole zastępcze, parametry i warunki stron pozostają (save_project_template go zapisuje)
 Opens a project file or archive (files of older versions are converted)	Otwiera plik projektu lub archiwum (pliki starszych wersji są konwertowane)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otwiera plik projektu lub archiwum z magazynu Vault; vault_upload bez celu zaewidencjonowuje jego nową wersję
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt; nie ma on pliku, dopóki save_project nie otrzyma ścieżki
 Option {} needs the form name=value	Opcja {} wymaga postaci nazwa=wartość
 Order: Number, Manufacturer, Description, Price or Modified	Kolejność: Number, Manufacturer, Description, Price lub Modified
 Output file	Plik wyjściowy
@@ -180,6 +186,7 @@ Page of the export	Strona eksportu
 Page template (list_page_templates) instead of kind	Szablon strony (list_page_templates) zamiast kind
 Page {} has no embedded document	Strona {} nie ma osadzonego dokumentu
 Pages whose structure starts with this, e.g. =A1+CAB1	Strony, których struktura zaczyna się od tego, np. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametry importera jako nazwa=wartość, oddzielone przecinkami, np. fit=true
 Part number to add	Numer artykułu do dodania
 Part number to remove	Numer artykułu do usunięcia
 Part {} has no version {}	Artykuł {} nie ma wersji {}

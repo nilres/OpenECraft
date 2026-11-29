@@ -74,6 +74,10 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     "checks": [{ "name": "titled", "title": "Title set" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
+                    "importers": [
+                        { "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }], "notes": true },
+                        { "name": "plain_file", "extensions": ["pln"] },
+                    ],
                 }),
                 ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
                 ("command", _) => {
@@ -89,6 +93,17 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
+                ("import_notes", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    json!({ "notes": [format!("{} letters", name.len())] })
+                }
+                ("import", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    let mut prj = serde_json::to_value(Project::default()).unwrap();
+                    let name = String::from_utf8(name).unwrap();
+                    prj["info"]["name"] = json!(if req["params"]["upper"] == true { name.to_uppercase() } else { name });
+                    json!({ "project": prj, "left_out": ["the rest"] })
+                }
                 _ => json!({}),
             })
         }),
@@ -170,4 +185,35 @@ fn plugin_programs_that_hang_are_stopped() {
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
     assert!(start.elapsed() < Duration::from_secs(20));
+}
+
+#[test]
+fn external_plugins_import_project_files() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    // The importer is found by its name and by the extension of a file.
+    assert!(p.importer_for("old.oec").is_none() && p.importer("title_file").is_some());
+    let importer = p.importer_for("C:/old/Plant.ttl").unwrap();
+    assert_eq!((importer.name.as_str(), importer.extensions.as_slice()), ("title_file", ["ttl".to_string()].as_slice()));
+    let got = (importer.run)(b"Plant 9", &Args(&Map::new())).unwrap();
+    assert_eq!((got.project.info.name.as_str(), got.left_out.as_slice()), ("Plant 9", ["the rest".to_string()].as_slice()));
+    // The parameters the plugin describes go with the request.
+    assert_eq!(importer.params[0].name, "upper");
+    let options = json!({ "upper": true }).as_object().unwrap().clone();
+    assert_eq!((importer.run)(b"Plant 9", &Args(&options)).unwrap().project.info.name, "PLANT 9");
+    // What the plugin says about a file before it reads it; an importer that does
+    // not say is not asked.
+    assert_eq!(importer.notes_of(b"Plant 9").unwrap(), ["7 letters".to_string()]);
+    let asked = log.lock().unwrap().len();
+    assert!(p.importer("plain_file").unwrap().notes_of(b"Plant 9").unwrap().is_empty());
+    assert_eq!(log.lock().unwrap().len(), asked);
+    let request = log.lock().unwrap().last().unwrap().clone();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import_notes"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
+    (importer.run)(b"Plant 9", &Args(&Map::new())).unwrap();
+    // The file goes to the plugin as base64, without a project.
+    let log = log.lock().unwrap();
+    let request = log.last().unwrap();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
+    assert!(request.get("project").is_none());
 }

@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, Command, Exporter, Registry, Report};
+use crate::{Check, Command, Exporter, Importer, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -162,6 +162,19 @@ impl Plugins {
 
     pub fn exporter(&self, name: &str) -> Option<&Exporter> {
         self.exporters().find(|e| e.name == name)
+    }
+
+    pub fn importers(&self) -> impl Iterator<Item = &Importer> {
+        self.enabled().flat_map(|r| &r.importers)
+    }
+
+    pub fn importer(&self, name: &str) -> Option<&Importer> {
+        self.importers().find(|i| i.name == name)
+    }
+
+    /// The importer that reads files with this name.
+    pub fn importer_for(&self, file: &str) -> Option<&Importer> {
+        self.importers().find(|i| i.reads(file))
     }
 
     /// Checks the arguments (renamed parameters are also taken by their old names) and

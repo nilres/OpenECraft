@@ -65,6 +65,7 @@ A new project	Nový projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nová verze se stáhne na pozadí a nainstaluje se po zavření OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nová verze se stáhne na pozadí a nahradí tuto instalaci; použije se od příštího spuštění.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Číslovaný oddíl, který obsahuje stránky jako složka; názvy stránek začínají jeho číslem (2.3.1)
+A page for every level that has none yet	Stránka pro každé podlaží, které ji ještě nemá
 A picture kept in the form, e.g. the company logo	Obrázek uložený ve formuláři, např. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutrální pole na názvy sloupců konkrétního systému (např. MATNR pro číslo ERP v SAP). Bez mapování se rozpoznají běžné anglické a německé názvy.
 A project definition based on this one, with its own defaults and scheme	Definice projektu založená na této, s vlastními výchozími hodnotami a schématem
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Všechny přístroje s montážními 
 All enclosures	Všechny skříně
 All groups	Všechny skupiny
 All levels	Všechna podlaží
+All levels of {}	Všechna podlaží budovy {}
 All objects	Všechny objekty
 All other points of the name	Všechny ostatní body názvu
 All pages	Všechny stránky
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Titu
 Covers	Zakrývá
 Covers what is behind the text	Zakryje to, co je za textem
 Create	Vytvořit
+Create a building with rooms in the layout first.	Nejprve vytvořte v montážním prostoru budovu s místnostmi.
 Create an enclosure in the panel layout first.	Nejprve vytvořte skříň v rozvržení rozváděče.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Vytvořte skříň nebo místnost (Montážní prostor › Nová skříň, Nová místnost) a začněte s montážním uspořádáním.
 Create and open	Vytvořit a otevřít
@@ -984,10 +987,12 @@ Import macros…	Importovat makra…
 Import page templates…	Importovat šablony stránek…
 Import parts (CSV / JSON)…	Importovat artikly (CSV / JSON)…
 Import parts…	Importovat artikly…
+Import project of another program…	Importovat projekt jiného programu…
 Import settings…	Importovat nastavení…
 Import symbol library…	Importovat knihovnu symbolů…
 Import symbol table…	Importovat tabulku symbolů…
 Imported	Importováno
+Imported {}	Importováno: {}
 Imported {} entries of the property library	Importováno {} položek knihovny vlastností
 Imported {} into the parts database	Do databáze artiklů importováno: {}
 Imported {} macros	Importováno maker: {}
@@ -996,6 +1001,7 @@ Imported {} parts into the database	Do databáze importováno artiklů: {}
 Imported {} rule sets	Importováno sad pravidel: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importováno stanic: {}, modulů: {}, sběrnicových systémů: {}, spojení: {}; změněno adres: {} a textů: {}
 Imported {} title blocks and {} report schemes	Importováno rohových razítek: {} a schémat výkazů: {}
+Imported {}. Not imported: {}	Importováno: {}. Neimportováno: {}
 Importing {} from the parts server…	Import {} ze serveru artiklů…
 Import…	Importovat…
 In development: not released yet	Ve vývoji: dosud nevydáno
@@ -1028,6 +1034,7 @@ Inside temperature	Vnitřní teplota
 Inside without cooling	Uvnitř bez chlazení
 Installation conditions of the conductors	Podmínky uložení vodičů
 Installation page {}	Instalační strana {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Instalační plán – tažením přístrojů, dveří a stěn je přesunete v montážním prostoru; co stránka zobrazuje, se nastavuje ve vlastnostech stránky
 Installation zones	Instalační zóny
 Installed plugins	Nainstalované pluginy
 Instead of user name and password	Místo uživatelského jména a hesla
@@ -1348,6 +1355,7 @@ No free place is left for {} in this enclosure	V této skříni už není volné
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Zatím žádné pozemní FV pole: řady skloněných stolů na beraněných sloupcích na pozemku.
 No gesture	Žádné gesto
 No harnesses defined.	Nejsou definovány žádné kabelové svazky.
+No importer reads {}	Žádný importér nečte {}
 No inverter	Žádný střídač
 No jump: plain crossing, connections have dots	Bez přeskoku: prosté křížení, spojení mají tečky
 No local recovery copy of these changes has been written yet	Místní obnovovací kopie těchto změn ještě nebyla zapsána
@@ -1485,6 +1493,7 @@ Opens	Otevírání
 Opens its properties (in the 3D view: turns the view to it)	Otevře jeho vlastnosti (ve 3D zobrazení: natočí pohled k němu)
 Opens the page of the release	Otevře stránku vydání
 Opens the pages for printing in the browser with its print dialog	Otevře stránky k tisku v prohlížeči s jeho dialogem tisku
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otevře soubor projektu jiného programu, například Elektroplanung (.epr), jako nový projekt
 Open…	Otevřít…
 Operations / year	Operace / rok
 Option	Volba
@@ -1683,6 +1692,7 @@ Project default; pages can choose their own in the page properties	Výchozí nas
 Project file	Projektový soubor
 Project file…	Soubor projektu…
 Project information	Informace o projektu
+Project of another program	Projekt jiného programu
 Project on the project server	Projekt na serveru projektů
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Artikly projektu jsou kopie uložené v tomto projektu; používají se pro kusovník a kontrolu projektu.
 Project properties changed in {} projects	Vlastnosti projektu změněny v {} projektech
@@ -1996,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Vyberte vodič v seznamu nebo ve 3D
 Select all	Vybrat vše
 Select an element in the list or the drawing.	Vyberte prvek v seznamu nebo ve výkresu.
 Select an item in the list or in the 3D view.	Vyberte prvek v seznamu nebo ve 3D zobrazení.
-Select and drag elements; Del deletes	Vyberte a přetáhněte prvky; Del odstraní
-Select and drag nodes; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Vyberte a přetáhněte prvky; úchyty vybraného mění jeho velikost, kulatý úchyt jím otáčí; Del odstraní
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly a obrysy, rohy vybraného obrysu a jeho kulatý úchyt; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
 Select assembly	Vybrat sestavu
 Select device	Vybrat přístroj
 Select none	Nevybrat nic
@@ -2658,6 +2668,7 @@ x y	x y
 {} corners	{} rohů
 {} corners, {} m², {} m round	{} rohů, {} m², obvod {} m
 {} could not be imported as parts.	{} se nepodařilo importovat jako artikly.
+{} could not be imported.	{} se nepodařilo importovat.
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
@@ -2686,6 +2697,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} importováno do databáze dílů a přidáno jako skříň {}
 {} imported into the parts database and placed as {}	{} importován do databáze artiklů a umístěn jako {}
 {} in {}	{} v {}
+{} installation plan pages added	Přidané stránky instalačního plánu: {}
 {} is in the schematic	{} je ve schématu
 {} is in the schematic: cable {} from {}	{} je ve schématu: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} není v databázi artiklů ani na serveru artiklů

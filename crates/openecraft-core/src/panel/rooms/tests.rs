@@ -127,6 +127,35 @@ fn walls_move_and_change_length() {
 }
 
 #[test]
+fn a_corner_moves_its_two_walls() {
+    let mut room = Enclosure { kind: EnclosureKind::Room, height: 2800.0, ..Default::default() };
+    set_outline(&mut room, &L_SHAPE).unwrap();
+    // The outer corner of the L at the right rear moved out: the rear and the right wall
+    // follow, the corners beside it with them.
+    let o = &room.outline;
+    let i = o.iter().position(|q| *q == [6000.0, 0.0]).unwrap();
+    let moved = moved_corner(o, i, [6500.0, -500.0]).unwrap();
+    let n = o.len();
+    assert_eq!(moved[i], [6500.0, -500.0]);
+    assert_eq!(moved[(i + n - 1) % n], [o[(i + n - 1) % n][0], -500.0]);
+    assert_eq!(moved[(i + 1) % n], [6500.0, o[(i + 1) % n][1]]);
+    // Not onto the corner before it: the wall between them would vanish.
+    assert!(moved_corner(o, i, o[(i + n - 1) % n]).is_err());
+}
+
+#[test]
+fn an_inner_wall_end_moves_along_it() {
+    let (mut prj, r, _) = project();
+    let id = add_inner_wall(&mut prj, r, [2000.0, 0.0], [2000.0, 2000.0], 100.0).unwrap();
+    let room = &prj.layout.enclosures[r];
+    // Pulled sideways it stays on its line.
+    let w = moved_inner_end(room, id, 1, [2600.0, 2500.0]).unwrap();
+    assert_eq!((w.a, w.b), ([2000.0, 0.0], [2000.0, 2500.0]));
+    // Its end does not go over its start.
+    assert!(moved_inner_end(room, id, 1, [2000.0, -100.0]).is_err());
+}
+
+#[test]
 fn cabinets_stand_in_the_room() {
     let (mut prj, r, c) = project();
     prj.layout.enclosures[r].site = Some(SitePlace { x: 10000.0, z: 5000.0, angle: 0.0 });

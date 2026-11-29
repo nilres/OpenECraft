@@ -73,6 +73,7 @@ File content instead of a file	Содержимое файла вместо фа
 File id (see the attachments of parts_get)	ID файла (см. attachments в parts_get)
 File name in the vault	Имя файла в хранилище
 File of the common ancestor (%O of git)	Файл общего предка (%O в git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Файл другой программы, например проект Elektroplanung (.epr)
 File of the other side (%B of git)	Файл другой стороны (%B в git)
 File of this side, replaced by the result (%A of git)	Файл этой стороны, заменяется результатом (%A в git)
 File to embed	Файл для встраивания
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Импортирует файл изделий на сервер изделий; изображения и макросы файла EDZ сохраняются вместе с их изделиями
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Импортирует описания устройств из файла GSDML (PROFINET) или ESI (EtherCAT) в проект
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ничего не импортирует: сообщает, что нужно знать перед импортом (например, сколько листов не помещается в свою область чертежа) и какие параметры есть у импортёра
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Импортирует сегменты предварительного планирования и запланированные устройства из CSV или Excel (столбцы Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Импортирует комментарии рецензента в PDF-экспорте проекта (заметки, текстовые поля, выделения, фигуры, ответы) в слой рецензирования; ранее импортированные комментарии пропускаются
 Inserts an edited subproject: its pages replace the pages taken out	Вставляет отредактированный подпроект: его листы заменяют вынесенные
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Максимальное число резу
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Объединяет две версии файла разделённого проекта запись за записью (драйвер слияния git): результат заменяет файл этой стороны; там, где стороны различаются, остаются её значения, а команда завершается с ошибкой
 Name of a built-in template (list_structure_templates)	Имя встроенного шаблона (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Имя шаблона (list_project_templates) или файл шаблона
+Name of the importer (default: chosen by the extension)	Имя импортёра (по умолчанию: выбирается по расширению)
 Name of the knowledge vault (default Vault)	Имя хранилища (по умолчанию Vault)
 Name of the template (default: its template name, otherwise the project name)	Имя шаблона (по умолчанию: его имя шаблона, иначе имя проекта)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Новые учётные записи ждут одобрения администратора (true) или входят сразу (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Новые лист
 New part number	Новый номер изделия
 New report block {} needs a kind	Новому блоку отчёта {} нужен вид отчёта (kind)
 No grant of {} found	Назначение для {} не найдено
+No importer named {} (importers: {})	Нет импортёра с именем {} (импортёры: {})
+No importer reads {} (importers: {})	Ни один импортёр не читает {} (импортёры: {})
 No profile named {}	Нет профиля с именем {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No role {} defined	Роль {} не определена
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Открыть (true) или за�
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Открыть сам шаблон, чтобы изменить его: заполнители, параметры и условия листов сохраняются (save_project_template сохраняет его)
 Opens a project file or archive (files of older versions are converted)	Открывает файл проекта или архив (файлы старых версий преобразуются)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Открывает файл проекта или архив из хранилища; vault_upload без цели возвращает его новую версию
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект; у него нет файла, пока save_project не получит путь
 Option {} needs the form name=value	Параметр {} должен иметь вид имя=значение
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price или Modified
 Output file	Выходной файл
@@ -180,6 +186,7 @@ Page of the export	Лист экспорта
 Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
 Page {} has no embedded document	У листа {} нет встроенного документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Листы, структура которых начинается с этого, например =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Параметры импортёра в виде имя=значение через запятую, например fit=true
 Part number to add	Добавляемый номер изделия
 Part number to remove	Удаляемый номер изделия
 Part {} has no version {}	У изделия {} нет версии {}

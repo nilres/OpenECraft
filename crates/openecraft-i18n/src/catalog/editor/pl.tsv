@@ -65,6 +65,7 @@ A new project	Nowy projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nowa wersja jest pobierana w tle i instalowana po zamknięciu OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nowa wersja jest pobierana w tle i zastępuje tę instalację; jest używana od następnego uruchomienia.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numerowana sekcja zawierająca strony jak katalog; nazwy stron zaczynają się od jej numeru (2.3.1)
+A page for every level that has none yet	Strona dla każdego poziomu, który jeszcze jej nie ma
 A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, np. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A project definition based on this one, with its own defaults and scheme	Definicja projektu oparta na tej, z własnymi wartościami domyślnymi i schematem
@@ -136,6 +137,7 @@ All devices with mounting data are placed.	Wszystkie urządzenia z danymi monta�
 All enclosures	Wszystkie obudowy
 All groups	Wszystkie grupy
 All levels	Wszystkie kondygnacje
+All levels of {}	Wszystkie poziomy budynku {}
 All objects	Wszystkie obiekty
 All other points of the name	Wszystkich innych punktów o tej nazwie
 All pages	Wszystkie strony
@@ -470,6 +472,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Stro
 Covers	Pokrywa
 Covers what is behind the text	Zakrywa to, co znajduje się za tekstem
 Create	Utwórz
+Create a building with rooms in the layout first.	Najpierw utwórz budynek z pomieszczeniami w przestrzeni montażowej.
 Create an enclosure in the panel layout first.	Najpierw utwórz obudowę w zabudowie szafy.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Utwórz obudowę lub pomieszczenie (Przestrzeń montażowa › Nowa obudowa, Nowe pomieszczenie), aby rozpocząć układ montażowy.
 Create and open	Utwórz i otwórz
@@ -985,10 +988,12 @@ Import macros…	Importuj makra…
 Import page templates…	Importuj szablony stron…
 Import parts (CSV / JSON)…	Importuj artykuły (CSV / JSON)…
 Import parts…	Importuj artykuły…
+Import project of another program…	Importuj projekt innego programu…
 Import settings…	Importuj ustawienia…
 Import symbol library…	Importuj bibliotekę symboli…
 Import symbol table…	Importuj tablicę symboli…
 Imported	Zaimportowane
+Imported {}	Zaimportowano {}
 Imported {} entries of the property library	Zaimportowano {} wpisów biblioteki właściwości
 Imported {} into the parts database	Zaimportowano do bazy artykułów: {}
 Imported {} macros	Zaimportowano makra: {}
@@ -997,6 +1002,7 @@ Imported {} parts into the database	Zaimportowano artykuły do bazy danych: {}
 Imported {} rule sets	Zaimportowano zestawy reguł: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Zaimportowano stacje: {}, moduły: {}, systemy magistral: {}, połączenia: {}; zmienione adresy: {}, teksty: {}
 Imported {} title blocks and {} report schemes	Zaimportowano tabliczki rysunkowe: {} i wzorce raportów: {}
+Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
 Import…	Importuj…
 In development: not released yet	W przygotowaniu: jeszcze nie wydana
@@ -1029,6 +1035,7 @@ Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
 Installation conditions of the conductors	Warunki ułożenia przewodów
 Installation page {}	Strona instalacji {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Plan instalacji – przeciągnij urządzenia, drzwi i ściany, aby przesunąć je w przestrzeni montażowej; to, co pokazuje strona, ustawia się we właściwościach strony
 Installation zones	Strefy instalacyjne
 Installed plugins	Zainstalowane wtyczki
 Instead of user name and password	Zamiast nazwy użytkownika i hasła
@@ -1349,6 +1356,7 @@ No free place is left for {} in this enclosure	W tej obudowie nie ma już wolneg
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Jeszcze brak naziemnego pola PV: rzędy pochylonych stołów na wbijanych słupach na działce.
 No gesture	Brak gestu
 No harnesses defined.	Nie zdefiniowano wiązek.
+No importer reads {}	Żaden importer nie czyta {}
 No inverter	Brak falownika
 No jump: plain crossing, connections have dots	Bez przeskoku: zwykłe skrzyżowanie, połączenia mają kropki
 No local recovery copy of these changes has been written yet	Nie zapisano jeszcze lokalnej kopii odzyskiwania tych zmian
@@ -1486,6 +1494,7 @@ Opens	Otwieranie
 Opens its properties (in the 3D view: turns the view to it)	Otwiera jego właściwości (w widoku 3D: obraca widok w jego stronę)
 Opens the page of the release	Otwiera stronę wydania
 Opens the pages for printing in the browser with its print dialog	Otwiera strony do druku w przeglądarce z jej oknem dialogowym drukowania
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt
 Open…	Otwórz…
 Operations / year	Cykle łączeniowe / rok
 Option	Opcja
@@ -1684,6 +1693,7 @@ Project default; pages can choose their own in the page properties	Wartość dom
 Project file	Plik projektu
 Project file…	Plik projektu…
 Project information	Informacje o projekcie
+Project of another program	Projekt innego programu
 Project on the project server	Projekt na serwerze projektów
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Artykuły projektu to kopie zapisane w tym projekcie; są używane w zestawieniu materiałów i kontroli projektu.
 Project properties changed in {} projects	Zmieniono właściwości projektu w projektach: {}
@@ -1997,8 +2007,8 @@ Select a wire in the list or in the 3D view.	Wybierz przewód na liście lub w w
 Select all	Zaznacz wszystko
 Select an element in the list or the drawing.	Wybierz element na liście lub na rysunku.
 Select an item in the list or in the 3D view.	Wybierz element na liście lub w widoku 3D.
-Select and drag elements; Del deletes	Zaznaczaj i przeciągaj elementy; Del usuwa
-Select and drag nodes; drag the background to pan, scroll to zoom	Zaznaczaj i przeciągaj węzły; przeciągnij tło, aby przesunąć widok, przewiń, aby powiększyć
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Zaznaczaj i przeciągaj elementy; uchwyty zaznaczonego zmieniają jego rozmiar, okrągły uchwyt go obraca; Del usuwa
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Zaznaczaj i przeciągaj węzły i obrysy, narożniki zaznaczonego obrysu i jego okrągły uchwyt; przeciągnij tło, aby przesunąć widok, przewiń, aby powiększyć
 Select assembly	Zaznacz zespół
 Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
@@ -2660,6 +2670,7 @@ x y	x y
 {} corners	Narożniki: {}
 {} corners, {} m², {} m round	{} narożników, {} m², obwód {} m
 {} could not be imported as parts.	{} nie udało się zaimportować jako artykułów.
+{} could not be imported.	Nie udało się zaimportować {}.
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}
@@ -2688,6 +2699,7 @@ x y	x y
 {} imported into the parts database and added as enclosure {}	{} zaimportowano do bazy części i dodano jako obudowę {}
 {} imported into the parts database and placed as {}	{} zaimportowano do bazy danych artykułów i umieszczono jako {}
 {} in {}	{} w {}
+{} installation plan pages added	Dodane strony planu instalacji: {}
 {} is in the schematic	{} jest na schemacie
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów

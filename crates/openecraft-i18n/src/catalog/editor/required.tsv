@@ -97,6 +97,7 @@ A new project	Ein neues Projekt	Un nouveau projet	Un proyecto nuevo
 A new release is downloaded in the background and installed when you close OpenECraft.	Eine neue Version wird im Hintergrund heruntergeladen und beim Schließen von OpenECraft installiert.	Une nouvelle version est téléchargée en arrière-plan et installée à la fermeture d'OpenECraft.	Una nueva versión se descarga en segundo plano y se instala al cerrar OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Eine neue Version wird im Hintergrund heruntergeladen und ersetzt diese Installation; sie gilt ab dem nächsten Start.	Une nouvelle version est téléchargée en arrière-plan et remplace cette installation ; elle est utilisée dès le prochain démarrage.	Una nueva versión se descarga en segundo plano y sustituye esta instalación; se usa a partir del próximo inicio.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Ein nummerierter Abschnitt, der Seiten wie ein Verzeichnis enthält; die Seitennamen beginnen mit seiner Nummer (2.3.1)	Une section numérotée qui contient des pages comme un dossier ; les noms des pages commencent par son numéro (2.3.1)	Una sección numerada que contiene páginas como un directorio; los nombres de las páginas empiezan por su número (2.3.1)
+A page for every level that has none yet	Eine Seite für jede Ebene, die noch keine hat	Une page pour chaque niveau qui n'en a pas encore	Una página para cada nivel que aún no tiene
 A page with the installation plan of this level for printing and the PDF export	Eine Seite mit dem Installationsplan dieser Ebene für den Druck und den PDF-Export	Une page avec le plan d'installation de ce niveau pour l'impression et l'export PDF	Una página con el plano de instalación de este nivel para imprimir y exportar a PDF
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
@@ -185,6 +186,7 @@ All enclosures	Alle Gehäuse	Toutes les armoires	Todos los armarios
 All groups	Alle Gruppen	Tous les groupes	Todos los grupos
 All harness wires in processing order for cutting, stripping and crimping machines	Alle Kabelbaumleitungen in Fertigungsreihenfolge für Schneide-, Abisolier- und Crimpautomaten	Tous les fils des faisceaux dans l'ordre de fabrication pour les machines de coupe, de dénudage et de sertissage	Todos los cables de los mazos en orden de procesado para máquinas de corte, pelado y crimpado
 All levels	Alle Ebenen	Tous les niveaux	Todos los niveles
+All levels of {}	Alle Ebenen von {}	Tous les niveaux de {}	Todos los niveles de {}
 All objects	Alle Objekte	Tous les objets	Todos los objetos
 All of the picture	Das ganze Bild	Toute l'image	Toda la imagen
 All other points of the name	Alle anderen Punkte des Namens	Tous les autres points du nom	Todos los demás puntos del nombre
@@ -596,6 +598,7 @@ Cover sheet, overview, graphics, report, mounting layout or a page template	Deck
 Covers	Überdeckt	Couvre	Cubre
 Covers what is behind the text	Deckt ab, was hinter dem Text liegt	Couvre ce qui se trouve derrière le texte	Cubre lo que hay detrás del texto
 Create	Anlegen	Créer	Crear
+Create a building with rooms in the layout first.	Zuerst im Layout ein Gebäude mit Räumen anlegen.	Créez d'abord un bâtiment avec des salles dans l'espace de montage.	Cree primero un edificio con salas en el espacio de montaje.
 Create an enclosure in the panel layout first.	Legen Sie zuerst im Schaltschrank-Layout ein Gehäuse an.	Créez d'abord une enveloppe dans l'implantation de l'armoire.	Crea primero una envolvente en la distribución del armario.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Ein Gehäuse oder einen Raum anlegen (Layoutbereich › Neues Gehäuse, Neuer Raum), um mit dem Aufbau zu beginnen.	Créez une enveloppe ou une salle (Espace de montage › Nouvelle enveloppe, Nouvelle salle) pour commencer l'implantation.	Cree una envolvente o una sala (Espacio de montaje › Nueva envolvente, Nueva sala) para empezar el montaje.
 Create and open	Anlegen und öffnen	Créer et ouvrir	Crear y abrir
@@ -809,7 +812,7 @@ Drag	Ziehen	Glisser	Arrastrar
 Drag a building to move it · R: turn the building under the pointer by 90° · Esc: stop	Gebäude ziehen, um es zu verschieben · R: Gebäude unter dem Zeiger um 90° drehen · Esc: beenden	Faire glisser un bâtiment pour le déplacer · R : tourner le bâtiment sous le pointeur de 90° · Échap : arrêter	Arrastre un edificio para moverlo · R: girar 90° el edificio bajo el puntero · Esc: terminar
 Drag a connection point designation of the selected symbol to place it.	Anschlussbezeichnung des markierten Symbols ziehen, um sie zu platzieren.	Glisser une désignation de connexion du symbole sélectionné pour la placer.	Arrastre una designación de conexión del símbolo seleccionado para colocarla.
 Drag a core designation or cable tag directly to move only the text; no prior wire selection is needed.	Aderbezeichnung oder Kabelkennzeichen direkt ziehen, um nur den Text zu verschieben; eine vorherige Auswahl der Leitung ist nicht nötig.	Faites glisser directement un texte de conducteur ou un repère de câble pour déplacer uniquement le texte, sans sélectionner le fil au préalable.	Arrastre directamente el texto de conductor o la etiqueta de cable para mover solo el texto, sin seleccionar antes el hilo.
-Drag a wall to move it, drag a cabinet to its place (R turns it); double-click a wall to equip it, a cabinet to open it. Del removes the selected inner wall.	Wand ziehen, um sie zu verschieben, Schaltschrank an seinen Platz ziehen (R dreht ihn); Doppelklick auf eine Wand, um sie zu bestücken, auf einen Schaltschrank, um ihn zu öffnen. Entf entfernt die gewählte Innenwand.	Faites glisser un mur pour le déplacer, une armoire vers son emplacement (R la tourne) ; double-cliquez sur un mur pour l'équiper, sur une armoire pour l'ouvrir. Suppr supprime le mur intérieur sélectionné.	Arrastre una pared para moverla, un armario a su lugar (R lo gira); doble clic en una pared para equiparla, en un armario para abrirlo. Supr elimina la pared interior seleccionada.
+Drag a wall or a corner of the room to move it, drag a cabinet to its place (R turns it); double-click a wall to equip it, a cabinet to open it. Drag the ends of the selected inner wall to change its length, Del removes it.	Wand oder Raumecke ziehen, um sie zu verschieben, Schaltschrank an seinen Platz ziehen (R dreht ihn); Doppelklick auf eine Wand, um sie zu bestücken, auf einen Schaltschrank, um ihn zu öffnen. Die Enden der gewählten Innenwand ziehen, um ihre Länge zu ändern, Entf entfernt sie.	Faites glisser un mur ou un coin de la pièce pour le déplacer, une armoire vers son emplacement (R la tourne) ; double-cliquez sur un mur pour l'équiper, sur une armoire pour l'ouvrir. Faites glisser les extrémités du mur intérieur sélectionné pour changer sa longueur, Suppr le supprime.	Arrastre una pared o una esquina de la sala para moverla, un armario a su lugar (R lo gira); doble clic en una pared para equiparla, en un armario para abrirlo. Arrastre los extremos de la pared interior seleccionada para cambiar su longitud, Supr la elimina.
 Drag a wire to bend it on the sheet	Eine Leitung durch Ziehen auf dem Blatt biegen	Faire glisser un conducteur pour le courber sur la feuille	Arrastrar un conductor para curvarlo en la hoja
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Das Ende einer ausgewählten Verbindung ziehen, um nur dieses Ende zu verschieben. Ziehen mit gedrückter Alt-Taste kehrt Verbindungen halten um.	Faites glisser une extrémité d'un fil sélectionné pour ne déplacer que celle-ci. Glisser avec Alt inverse Conserver les connexions.	Arrastre un extremo de un cable seleccionado para mover solo ese extremo. Arrastrar con Alt invierte Mantener conexiones.
 Drag an entry into the page, or click it and then click into the page.	Einen Eintrag in die Seite ziehen, oder anklicken und dann in die Seite klicken.	Faites glisser une entrée dans la page, ou cliquez dessus puis dans la page.	Arrastre una entrada a la página, o haga clic en ella y luego en la página.
@@ -1194,10 +1197,12 @@ Import macros…	Makros importieren…	Importer des macros…	Importar macros…
 Import page templates…	Seitenvorlagen importieren…	Importer des modèles de page…	Importar plantillas de página…
 Import parts (CSV / JSON)…	Artikel importieren (CSV / JSON)…	Importer des articles (CSV / JSON)…	Importar artículos (CSV / JSON)…
 Import parts…	Artikel importieren…	Importer des articles…	Importar artículos…
+Import project of another program…	Projekt eines anderen Programms importieren…	Importer le projet d'un autre programme…	Importar proyecto de otro programa…
 Import settings…	Einstellungen importieren…	Importer des paramètres…	Importar ajustes…
 Import symbol library…	Symbolbibliothek importieren…	Importer une bibliothèque de symboles…	Importar biblioteca de símbolos…
 Import symbol table…	Symboltabelle importieren…	Importer la table de symboles…	Importar tabla de símbolos…
 Imported	Importiert	Importé	Importado
+Imported {}	{} importiert	{} importé	{} importado
 Imported {} entries of the property library	{} Einträge der Eigenschaftsbibliothek importiert	{} entrées de la bibliothèque de propriétés importées	Se importaron {} entradas de la biblioteca de propiedades
 Imported {} into the parts database	{} in die Artikeldatenbank importiert	{} importé dans la base d'articles	{} importado en la base de datos de artículos
 Imported {} macros	{} Makros importiert	{} macros importées	{} macros importadas
@@ -1206,6 +1211,7 @@ Imported {} parts into the database	{} Artikel in die Datenbank importiert	{} ar
 Imported {} rule sets	{} Regelwerke importiert	{} jeux de règles importés	{} conjuntos de reglas importados
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} Stationen, {} Baugruppen, {} Bussysteme, {} Verbindungen importiert; {} Adressen und {} Texte geändert	{} stations, {} modules, {} systèmes de bus, {} liaisons importés ; {} adresses et {} textes modifiés	Importadas {} estaciones, {} módulos, {} sistemas de bus, {} conexiones; {} direcciones y {} textos cambiados
 Imported {} title blocks and {} report schemes	{} Schriftfelder und {} Auswertungsschemata importiert	{} cartouches et {} schémas de rapport importés	{} cajetines y {} esquemas de informe importados
+Imported {}. Not imported: {}	{} importiert. Nicht importiert: {}	{} importé. Non importé : {}	{} importado. No importado: {}
 Importing {} from the parts server…	{} wird vom Artikelserver übernommen…	Importation de {} depuis le serveur d'articles…	Importando {} desde el servidor de artículos…
 Import…	Importieren…	Importer…	Importar…
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
@@ -1238,6 +1244,7 @@ Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
 Installation conditions of the conductors	Verlegebedingungen der Leiter	Conditions de pose des conducteurs	Condiciones de instalación de los conductores
 Installation page {}	Installationsseite {}	Page d'installation {}	Página de instalación {}
+Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – Geräte, Türen und Wände ziehen, um sie im Layout zu verschieben; was die Seite zeigt, steht in den Seiteneigenschaften	Plan d'installation – faites glisser appareils, portes et murs pour les déplacer dans l'espace de montage ; ce que la page affiche se règle dans les propriétés de la page	Plano de instalación – arrastre aparatos, puertas y paredes para moverlos en el espacio de montaje; lo que muestra la página se ajusta en las propiedades de la página
 Installation zones	Installationszonen	Zones d'installation	Zonas de instalación
 Installed plugins	Installierte Plugins	Plugins installés	Plugins instalados
 Instead of user name and password	Statt Benutzername und Passwort	Au lieu du nom d'utilisateur et du mot de passe	En lugar de nombre de usuario y contraseña
@@ -1593,6 +1600,7 @@ No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.
 No gesture	Keine Geste	Aucun geste	Sin gesto
 No harnesses defined.	Keine Kabelbäume definiert.	Aucun faisceau défini.	No hay mazos definidos.
 No harnesses yet – Connections › Harnesses	Noch keine Kabelbäume – Verbindungen › Kabelbäume	Pas encore de faisceaux – Liaisons › Faisceaux	Aún no hay mazos – Conexiones › Mazos
+No importer reads {}	Kein Import liest {}	Aucun import ne lit {}	Ninguna importación lee {}
 No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
@@ -1752,6 +1760,7 @@ Opens	Öffnet	Ouverture	Apertura
 Opens its properties (in the 3D view: turns the view to it)	Öffnet seine Eigenschaften (in der 3D-Ansicht: dreht die Ansicht dorthin)	Ouvre ses propriétés (dans la vue 3D : tourne la vue vers lui)	Abre sus propiedades (en la vista 3D: gira la vista hacia él)
 Opens the page of the release	Öffnet die Seite der Version	Ouvre la page de la version	Abre la página de la versión
 Opens the pages for printing in the browser with its print dialog	Öffnet die Seiten zum Drucken im Browser mit dessen Druckdialog	Ouvre les pages pour l'impression dans le navigateur avec sa boîte de dialogue d'impression	Abre las páginas para imprimir en el navegador con su diálogo de impresión
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öffnet die Projektdatei eines anderen Programms, etwa von Elektroplanung (.epr), als neues Projekt	Ouvre le fichier de projet d'un autre programme, par exemple Elektroplanung (.epr), comme nouveau projet	Abre el archivo de proyecto de otro programa, como Elektroplanung (.epr), como proyecto nuevo
 Open…	Öffnen…	Ouvrir…	Abrir…
 Operations / year	Schaltspiele / Jahr	Manœuvres / an	Maniobras / año
 Option	Option	Option	Opción
@@ -1972,6 +1981,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektdatei	Fichier de projet	Archivo de proyecto
 Project file…	Projektdatei…	Fichier de projet…	Archivo de proyecto…
 Project information	Projektinformationen	Informations sur le projet	Información del proyecto
+Project of another program	Projekt eines anderen Programms	Projet d'un autre programme	Proyecto de otro programa
 Project on the project server	Projekt auf dem Projektserver	Projet sur le serveur de projets	Proyecto en el servidor de proyectos
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektartikel sind die in diesem Projekt gespeicherten Kopien; sie werden für die Stückliste und die Projektprüfung verwendet.	Les articles du projet sont les copies enregistrées dans ce projet ; ils servent à la nomenclature et au contrôle du projet.	Los artículos del proyecto son las copias guardadas en este proyecto; se usan para la lista de materiales y la comprobación del proyecto.
 Project properties changed in {} projects	Projekteigenschaften in {} Projekten geändert	Propriétés de projet modifiées dans {} projets	Propiedades de proyecto cambiadas en {} proyectos
@@ -2328,8 +2338,8 @@ Select a wire in the list or in the 3D view.	Wählen Sie einen Draht in der List
 Select all	Alles auswählen	Tout sélectionner	Seleccionar todo
 Select an element in the list or the drawing.	Wählen Sie ein Element in der Liste oder der Zeichnung.	Sélectionnez un élément dans la liste ou le dessin.	Selecciona un elemento de la lista o del dibujo.
 Select an item in the list or in the 3D view.	Teil in der Liste oder in der 3D-Ansicht wählen.	Sélectionnez un élément dans la liste ou dans la vue 3D.	Seleccione un elemento en la lista o en la vista 3D.
-Select and drag elements; Del deletes	Elemente wählen und ziehen; Entf löscht	Sélectionner et glisser des éléments ; Suppr supprime	Selecciona y arrastra elementos; Supr elimina
-Select and drag nodes; drag the background to pan, scroll to zoom	Knoten auswählen und ziehen; Hintergrund ziehen zum Verschieben, Mausrad zum Zoomen	Sélectionner et déplacer des nœuds ; faire glisser le fond pour défiler, molette pour zoomer	Seleccionar y arrastrar nodos; arrastrar el fondo para desplazar, rueda para hacer zoom
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elemente wählen und ziehen; die Griffe des gewählten ändern seine Größe, sein runder Griff dreht es; Entf löscht	Sélectionner et glisser des éléments ; les poignées de l'élément sélectionné changent sa taille, sa poignée ronde le fait pivoter ; Suppr supprime	Selecciona y arrastra elementos; los tiradores del seleccionado cambian su tamaño, su tirador redondo lo gira; Supr elimina
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Knoten und Umrisse auswählen und ziehen, die Ecken eines gewählten Umrisses und seinen runden Griff; Hintergrund ziehen zum Verschieben, Mausrad zum Zoomen	Sélectionner et déplacer des nœuds et des contours, les coins d'un contour sélectionné et sa poignée ronde ; faire glisser le fond pour défiler, molette pour zoomer	Selecciona y arrastra nodos y contornos, las esquinas de un contorno seleccionado y su tirador redondo; arrastra el fondo para desplazar, la rueda para hacer zoom
 Select assembly	Baugruppe auswählen	Sélectionner l'ensemble	Seleccionar conjunto
 Select device	Betriebsmittel wählen	Sélectionner l'appareil	Seleccionar dispositivo
 Select it in the floor plan	Im Grundriss auswählen	La sélectionner dans le plan	Seleccionarla en el plano
@@ -3100,6 +3110,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} corners	{} Ecken	{} sommets	{} vértices
 {} corners, {} m², {} m round	{} Ecken, {} m², {} m Umfang	{} sommets, {} m², {} m de périmètre	{} esquinas, {} m², {} m de perímetro
 {} could not be imported as parts.	{} konnte nicht als Artikel importiert werden.	{} n'a pas pu être importé comme articles.	{} no se pudo importar como artículos.
+{} could not be imported.	{} konnte nicht importiert werden.	{} n'a pas pu être importé.	{} no se pudo importar.
 {} could not be opened as an OpenECraft project.	{} konnte nicht als OpenECraft-Projekt geöffnet werden.	{} n'a pas pu être ouvert comme projet OpenECraft.	{} no se ha podido abrir como proyecto de OpenECraft.
 {} details	{} Details	{} détails	{} detalles
 {} device descriptions imported	{} Gerätebeschreibungen importiert	{} descriptions d'appareils importées	{} descripciones de dispositivos importadas
@@ -3131,6 +3142,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} imported into the parts database and added as enclosure {}	{} in die Artikeldatenbank importiert und als Gehäuse {} angelegt	{} importé dans la base de données des articles et ajouté comme enveloppe {}	{} importado en la base de datos de artículos y añadido como envolvente {}
 {} imported into the parts database and placed as {}	{} in die Artikeldatenbank übernommen und als {} platziert	{} importé dans la base d'articles et placé comme {}	{} importado a la base de datos de artículos y colocado como {}
 {} in {}	{} in {}	{} dans {}	{} en {}
+{} installation plan pages added	{} Installationsplanseiten hinzugefügt	{} pages de plan d'installation ajoutées	{} páginas de plano de instalación añadidas
 {} is in the schematic	{} ist im Schaltplan	{} est dans le schéma	{} está en el esquema
 {} is in the schematic: cable {} from {}	{} ist im Schaltplan: Kabel {} von {}	{} est dans le schéma : câble {} depuis {}	{} está en el esquema: cable {} desde {}
 {} is neither in the parts database nor on the parts server	{} ist weder in der Artikeldatenbank noch auf dem Artikelserver	{} n'est ni dans la base d'articles ni sur le serveur d'articles	{} no está ni en la base de datos de artículos ni en el servidor de artículos

@@ -23,6 +23,7 @@ use openecraft_core::device_boxes;
 use openecraft_core::netlist::junctions;
 use openecraft_core::structure::StructureBox;
 use openecraft_core::grips::{self, Grip};
+use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -96,24 +97,6 @@ const TURN_HANDLE_HIT: f32 = 8.0;
 /// Direction of `q` seen from `c` in degrees, counter-clockwise on the page (y down).
 fn direction(c: P, q: P) -> f32 {
     (-(q.y - c.y)).atan2(q.x - c.x).to_degrees()
-}
-
-/// The pointer over a grip (`dragging`: while it is dragged) of an item turned by
-/// `angle`: the arrows of the direction it moves in, a hand for points.
-fn grip_cursor(g: Grip, angle: f32, dragging: bool) -> egui::CursorIcon {
-    let along = match g {
-        Grip::Frame(x, y) => p(x as f32, y as f32).turned(angle),
-        Grip::Radius(i) => if i % 2 == 0 { p(1.0, 0.0) } else { p(0.0, 1.0) },
-        Grip::Point(_) | Grip::ArcEnd if dragging => return egui::CursorIcon::Grabbing,
-        Grip::Point(_) | Grip::ArcEnd => return egui::CursorIcon::Grab,
-    };
-    // The nearest of the four double arrows (0°, 45°, 90°, 135° on screen).
-    match ((-along.y).atan2(along.x).to_degrees().rem_euclid(180.0) / 45.0).round() as i32 % 4 {
-        0 => egui::CursorIcon::ResizeHorizontal,
-        1 => egui::CursorIcon::ResizeNeSw,
-        2 => egui::CursorIcon::ResizeVertical,
-        _ => egui::CursorIcon::ResizeNwSe,
-    }
 }
 
 /// Where the designation of pin `i` of a placed symbol is drawn.
@@ -662,6 +645,15 @@ pub struct Editor {
     /// Points clicked so far by a graphic tool.
     pts: Vec<P>,
     drag: Drag,
+    /// What is dragged on an installation plan page, how the page showed the floor
+    /// plan when the drag began (the page is laid out anew with every change) and
+    /// where it was grabbed: from its middle to the pointer, in the plant.
+    plan_drag: Option<(openecraft_core::installation::PlanHit, render::installation_plan::Map, [f32; 2])>,
+    /// What was clicked on an installation plan page: it stays marked.
+    plan_selected: Option<openecraft_core::installation::PlanHit>,
+    /// What is marked on the plan page this frame: its points on the page, the
+    /// radius of a symbol on the page, and whether it is selected.
+    plan_marks: Vec<(Vec<P>, f32, bool)>,
     canvas_size: Vec2,
     /// Plot frame of the page shown.
     frame: PlotFrame,
@@ -728,6 +720,9 @@ impl Default for Editor {
             wire_hfirst: true,
             pts: Vec::new(),
             drag: Drag::None,
+            plan_drag: None,
+            plan_selected: None,
+            plan_marks: Vec::new(),
             canvas_size: vec2(800.0, 600.0),
             frame: PlotFrame::default(),
             textures: HashMap::new(),
@@ -1325,6 +1320,9 @@ impl Editor {
         let covered = |p: Pos2| ui.ctx().layer_id_at(p).is_some_and(|l| l != ui.layer_id()) && !resp.is_pointer_button_down_on();
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|p| rect.contains(*p) && !covered(*p));
         let world = ptr.map(|s| self.s2w(rect, s));
+        if pointer_tools {
+            self.plan_page(ui, &resp, rect, prj, an, page_i, world, &mut out);
+        }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
         self.core_labels = render::core_labels_with_index(prj, idx, page_i);
@@ -1455,6 +1453,7 @@ impl Editor {
         render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
         self.page_links = std::mem::take(&mut d.links);
         self.page_links_of = Some(prj.pages[page_i].id);
+        self.paint_plan_marks(&painter, rect, &pal);
 
         // Previews
         if let (Tool::Markup(kind, _), Some(&a), Some(b)) = (&self.tool, self.pts.first(), world) {
@@ -1603,6 +1602,8 @@ impl Editor {
                 tr("Released page – unlock it in Project data › Revisions to change it")
             } else if self.read_only && !self.read_only_reason.is_empty() {
                 self.read_only_reason.as_str()
+            } else if matches!(prj.pages[page_i].kind, PageKind::InstallationPlan(_)) && !self.read_only {
+                tr("Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties")
             } else {
                 tr("Generated page – edit via page properties")
             };
@@ -1780,6 +1781,88 @@ impl Editor {
             }
         }
         painter.add(EShape::mesh(mesh));
+    }
+
+    /// An installation plan is drawn from the rooms of its level: a device, a door or
+    /// window, or a wall dragged on it with the select tool moves in the layout, and
+    /// the page follows. What lies under the pointer is marked, what was clicked stays
+    /// marked.
+    #[allow(clippy::too_many_arguments)]
+    fn plan_page(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, prj: &mut Project, an: &Analysis, page_i: usize, world: Option<P>, out: &mut CanvasOutput) {
+        use openecraft_core::installation::{plan_anchor, plan_hit, plan_marks, plan_move};
+        self.plan_marks.clear();
+        let shown = match prj.pages[page_i].kind {
+            PageKind::InstallationPlan(level) if !prj.pages[page_i].locked && !self.read_only && self.tool == Tool::Select => render::installation_plan::page_map(prj, an, page_i).map(|map| (level, map)),
+            _ => None,
+        };
+        let Some((level, now)) = shown else {
+            (self.plan_drag, self.plan_selected) = (None, None);
+            return;
+        };
+        // The symbols of the devices and a few pixels around the pointer, in the plant.
+        let radius = render::installation_plan::symbol_radius(&prj.pages[page_i]);
+        let (symbol, reach) = (radius * now.scale(), (5.0 / self.zoom).max(0.3) * now.scale());
+        let at = |prj: &Project, q: P| plan_hit(prj, level, now.plant(q), reach, symbol);
+        let hover = world.filter(|_| self.plan_drag.is_none()).and_then(|q| at(prj, q));
+        if resp.drag_started_by(PointerButton::Primary) {
+            let pressed = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s)).or(world);
+            // It keeps its place under the pointer: a door grabbed at its leaf does not
+            // jump with its middle to the pointer.
+            self.plan_drag = pressed.and_then(|q| Some((at(prj, q)?, q))).map(|(hit, q)| {
+                let pointer = now.plant(q);
+                (hit, now, plan_anchor(prj, hit, symbol).map_or([0.0, 0.0], |middle| [pointer[0] - middle[0], pointer[1] - middle[1]]))
+            });
+            if let Some((hit, ..)) = self.plan_drag {
+                self.plan_selected = Some(hit);
+            }
+        }
+        if resp.clicked_by(PointerButton::Primary) {
+            self.plan_selected = hover;
+        }
+        if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
+            self.plan_drag = None;
+        }
+        match (self.plan_drag, world) {
+            // The page is laid out anew with every change: the pointer is read as the
+            // page showed the plan when the drag began.
+            (Some((hit, map, grabbed)), Some(q)) => {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+                if resp.dragged_by(PointerButton::Primary) {
+                    let to = map.plant(q);
+                    if let Err(why) = plan_move(prj, hit, [to[0] - grabbed[0], to[1] - grabbed[1]]) {
+                        out.message = Some(why);
+                    }
+                }
+            }
+            _ if hover.is_some() => ui.ctx().set_cursor_icon(egui::CursorIcon::Grab),
+            _ => {}
+        }
+        for (hit, strong) in [(self.plan_selected, true), (hover.filter(|h| Some(*h) != self.plan_selected), false)] {
+            let Some(hit) = hit else { continue };
+            let marks: Vec<P> = plan_marks(prj, hit, symbol).into_iter().map(|q| now.at(q)).collect();
+            if !marks.is_empty() {
+                self.plan_marks.push((marks, radius, strong));
+            }
+        }
+    }
+
+    /// Marks what is selected and what lies under the pointer on a plan page: a ring
+    /// around the symbol of a device, a bar along a window or wall, a door along all
+    /// that is drawn of it.
+    fn paint_plan_marks(&self, painter: &Painter, rect: Rect, pal: &Palette) {
+        for (marks, radius, strong) in &self.plan_marks {
+            let ink = if *strong { pal.selected } else { pal.selected.gamma_multiply(0.55) };
+            match marks.as_slice() {
+                [middle] => {
+                    painter.circle_stroke(self.w2s(rect, *middle), (radius * 1.5 * self.zoom).max(6.0), Stroke::new(if *strong { 2.0 } else { 1.5 }, ink));
+                }
+                [] => {}
+                line => {
+                    let points: Vec<Pos2> = line.iter().map(|q| self.w2s(rect, *q)).collect();
+                    painter.add(EShape::line(points, Stroke::new(if *strong { 4.0 } else { 3.0 }, ink)));
+                }
+            }
+        }
     }
 
     fn keyboard(&mut self, ui: &egui::Ui, prj: &mut Project, page_i: usize, out: &mut CanvasOutput) {
@@ -2384,7 +2467,7 @@ impl Editor {
                 let points = snap_lines::points_of(prj, page, &items);
                 let lines = snap_lines::SnapLines::without(prj, page, self.grid, &points);
                 self.drag = Drag::Move { start: ow, applied: p(0.0, 0.0), moving, items, points, lines };
-            } else {
+            } else if self.plan_drag.is_none() {
                 self.drag = Drag::Box { start: origin };
             }
         }

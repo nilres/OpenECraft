@@ -71,6 +71,7 @@ Field or property whose value is searched ('*' for all)	値を検索するフィ
 File content instead of a file	ファイルの代わりのファイル内容
 File id (see the attachments of parts_get)	ファイル ID (parts_get の attachments を参照)
 File name in the vault	Vault 内のファイル名
+File of the other program, e.g. a project of Elektroplanung (.epr)	他のプログラムのファイル。例: Elektroplanung のプロジェクト (.epr)
 File to embed	埋め込むファイル
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	プロジェクトを保存するファイル（.oec、.oecp: ファイルのフォルダー内の分割プロジェクト）
 File to upload	アップロードするファイル
@@ -103,6 +104,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	部品ファイルを部品サーバーにインポートします。EDZ ファイルの画像とマクロは各部品と共に保存されます
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	GSDML (PROFINET) または ESI (EtherCAT) ファイルからデバイス記述をプロジェクトにインポートします
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	インポートは行いません: インポート前に知っておくべきこと (例: ページに収まらないシートの数) とインポーターのパラメーターを表示します
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	事前計画のセグメントと計画済みデバイスを CSV または Excel からインポートします (列 Segment、Tag、Kind、Description、Power (kW)、Voltage、Part、Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	レビュー担当者がプロジェクトの PDF エクスポートに付けたコメント (注釈、テキストボックス、ハイライト、図形、返信) をレビューレイヤーにインポートします。インポート済みのコメントはスキップされます
 Inserts an edited subproject: its pages replace the pages taken out	編集済みのサブプロジェクトを挿入します。そのページで切り出されたページが置き換えられます
@@ -135,6 +137,7 @@ Manufacturer whose parts a manufacturer user maintains	メーカーユーザー�
 Maximum number of hits (default 50)	最大ヒット数 (既定値 50)
 Name of a built-in template (list_structure_templates)	組み込みテンプレートの名前 (list_structure_templates)
 Name of a template (list_project_templates) or a template file	テンプレートの名前 (list_project_templates) またはテンプレートファイル
+Name of the importer (default: chosen by the extension)	インポーターの名前 (既定: 拡張子で選択)
 Name of the knowledge vault (default Vault)	ナレッジ Vault の名前 (既定 Vault)
 Name of the template (default: its template name, otherwise the project name)	テンプレートの名前 (既定: テンプレート名、なければプロジェクト名)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新しいアカウントは管理者の承認を待つ (true) か、そのままサインインする (false)
@@ -143,6 +146,8 @@ New pages for every value of the group column (default true)	グループ列の�
 New part number	新しい部品番号
 New report block {} needs a kind	新しいレポートブロック {} には kind が必要です
 No grant of {} found	{} の付与が見つかりません
+No importer named {} (importers: {})	{} という名前のインポーターはありません (インポーター: {})
+No importer reads {} (importers: {})	{} を読み取れるインポーターがありません (インポーター: {})
 No profile named {}	{} という名前のプロファイルはありません
 No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
 No role {} defined	ロール {} は定義されていません
@@ -160,6 +165,7 @@ Open (true) or close (false) the registration	登録の受け付けを開始 (tr
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
 Opens a project file or archive (files of older versions are converted)	プロジェクトファイルまたはアーカイブを開きます (旧バージョンのファイルは変換されます)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault からプロジェクトファイルまたはアーカイブを開きます。ターゲットを指定しない vault_upload では、その新しいバージョンがチェックインされます
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます。save_project がパスを受け取るまでファイルはありません
 Option {} needs the form name=value	オプション {} は 名前=値 の形式で指定する必要があります
 Order: Number, Manufacturer, Description, Price or Modified	並び順: Number、Manufacturer、Description、Price または Modified
 Output file	出力ファイル
@@ -175,6 +181,7 @@ Page of the export	エクスポートのページ
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page {} has no embedded document	ページ {} に埋め込みドキュメントがありません
 Pages whose structure starts with this, e.g. =A1+CAB1	構造がこれで始まるページ (例: =A1+CAB1)
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	インポーターのパラメーター。名前=値 の形式でコンマ区切り。例: fit=true
 Part number to add	追加する部品番号
 Part number to remove	削除する部品番号
 Part {} has no version {}	部品 {} にバージョン {} はありません

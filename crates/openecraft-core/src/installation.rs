@@ -2153,5 +2153,326 @@ fn push_wire(prj: &mut Project, page: usize, a: P, b: P, cable: &str, core: &str
     prj.pages[page].wires.push(Wire { id, a, b, cable: cable.to_string(), core: core.to_string(), hide_labels: quiet, ..Default::default() });
 }
 
+/// A level of a building that has rooms: what an installation plan page can show.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlanLevel {
+    pub building: String,
+    pub level: String,
+    pub id: u64,
+    /// Its installation plan page, if it has one (the first).
+    pub page: Option<usize>,
+}
+
+/// The levels with rooms of all buildings, building by building from the lowest up.
+pub fn plan_levels(prj: &Project) -> Vec<PlanLevel> {
+    let page = |id: u64| prj.pages.iter().position(|pg| pg.kind == PageKind::InstallationPlan(id));
+    let with_rooms = |id: u64| prj.layout.enclosures.iter().any(|e| e.is_room() && e.level == id);
+    prj.layout
+        .buildings
+        .iter()
+        .flat_map(|b| b.levels.iter().filter(|l| with_rooms(l.id)).map(|l| PlanLevel { building: b.name.clone(), level: l.name.clone(), id: l.id, page: page(l.id) }))
+        .collect()
+}
+
+/// Adds an installation plan page for every level with rooms that has none yet, of
+/// the building named or of all buildings, one after the other from page `at` on (at
+/// the end without it). The pages are drawn from the rooms, and what is dragged on
+/// them moves in the layout. Returns the new pages.
+pub fn add_plan_pages(prj: &mut Project, building: Option<&str>, at: Option<usize>) -> Result<Vec<usize>, String> {
+    if let Some(name) = building.filter(|name| !prj.layout.buildings.iter().any(|b| b.name == *name)) {
+        return Err(tr_fmt!("No building named {}", name));
+    }
+    let levels: Vec<u64> = plan_levels(prj).into_iter().filter(|l| l.page.is_none() && building.is_none_or(|b| l.building == b)).map(|l| l.id).collect();
+    let mut out = Vec::new();
+    for (k, id) in levels.into_iter().enumerate() {
+        let at = at.map_or(prj.pages.len(), |at| (at + k).min(prj.pages.len()));
+        out.push(crate::ops::add_page(prj, PageKind::InstallationPlan(id), at));
+    }
+    Ok(out)
+}
+
+/// What of a level can be moved on its floor plan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlanHit {
+    /// A device or accessory of the installation: its room and item.
+    Item { room: usize, item: u64 },
+    /// A door or window: its room and item.
+    Opening { room: usize, item: u64 },
+    /// A wall of the outline of a room.
+    Wall { room: usize, wall: usize },
+}
+
+/// What a move on the floor plan snaps to, mm.
+pub const PLAN_STEP: f32 = 10.0;
+
+/// A point of the plant (x, z) in a room, and along a wall: the distance from its
+/// left end seen from inside and from the wall into the room.
+fn in_room(poses: &[SitePose], ri: usize, at: [f32; 2]) -> Option<[f32; 2]> {
+    let l = poses.get(ri)?.local([at[0], 0.0, at[1]]);
+    Some([l[0], l[2]])
+}
+
+fn along_wall(w: &panel::Wall, q: [f32; 2]) -> (f32, f32) {
+    let (s, r) = (w.start(), w.right());
+    ((q[0] - s[0]) * r[0] + (q[1] - s[1]) * r[1], (q[0] - s[0]) * w.normal[0] + (q[1] - s[1]) * w.normal[1])
+}
+
+/// The middle of the symbol a plan draws for an item: a symbol of radius `symbol`
+/// stands on its wall, into the room; on the ceiling it lies about the item.
+fn symbol_middle(i: &Placed, symbol: f32) -> [f32; 2] {
+    i.facing.map_or(i.at, |f| [i.at[0] + f[0] * symbol, i.at[1] + f[1] * symbol])
+}
+
+/// The walls that are one wall of the building with a wall of a room: the walls of
+/// the rooms of its level on the same line that touch it or one another, each with
+/// whether it faces the same way (1) or the other (-1). Rooms that share a wall each
+/// have a wall of their own there; they move together.
+fn wall_line(prj: &Project, poses: &[SitePose], room: usize, wall: usize) -> Vec<(usize, usize, f32)> {
+    let ends = |ri: usize, w: &panel::Wall| {
+        let at = |q: [f32; 2]| poses.get(ri).map(|pose| pose.apply([q[0], 0.0, q[1]])).map(|v| [v[0], v[2]]);
+        let n = poses.get(ri).map(|pose| pose.turn([w.normal[0], 0.0, w.normal[1]])).map(|v| [v[0], v[2]]);
+        Some((at(w.a)?, at(w.b)?, n?))
+    };
+    let Some(e) = prj.layout.enclosures.get(room) else { return Vec::new() };
+    let Some((a, b, n)) = panel::walls(e).get(wall).and_then(|w| ends(room, w)) else { return Vec::new() };
+    let l = ((b[0] - a[0]).powi(2) + (b[1] - a[1]).powi(2)).sqrt().max(1e-3);
+    let d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+    let along = |q: [f32; 2]| (q[0] - a[0]) * d[0] + (q[1] - a[1]) * d[1];
+    let across = |q: [f32; 2]| ((q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1]).abs();
+    // Every wall of the level on the line, with its span along it.
+    let mut on_line: Vec<(usize, usize, f32, f32, f32)> = Vec::new();
+    for ri in panel::rooms(&prj.layout).into_iter().filter(|ri| prj.layout.enclosures[*ri].level == e.level) {
+        for (k, w) in panel::walls(&prj.layout.enclosures[ri]).iter().enumerate() {
+            let Some((p, q, m)) = ends(ri, w) else { continue };
+            let same = m[0] * n[0] + m[1] * n[1];
+            if same.abs() > 0.99 && across(p) <= SAME_WALL && across(q) <= SAME_WALL {
+                on_line.push((ri, k, same.signum(), along(p).min(along(q)), along(p).max(along(q))));
+            }
+        }
+    }
+    // From the wall itself outwards, as far as the walls touch.
+    let (mut from, mut to) = (0.0f32.min(l), l);
+    let mut out: Vec<(usize, usize, f32)> = Vec::new();
+    loop {
+        let before = out.len();
+        for (ri, k, sign, lo, hi) in &on_line {
+            if !out.iter().any(|o| o.0 == *ri && o.1 == *k) && *lo <= to + SAME_WALL && *hi >= from - SAME_WALL {
+                out.push((*ri, *k, *sign));
+                (from, to) = (from.min(*lo), to.max(*hi));
+            }
+        }
+        if out.len() == before {
+            break;
+        }
+    }
+    out
+}
+
+/// How far apart the walls of two rooms may lie to be one wall, mm.
+const SAME_WALL: f32 = 60.0;
+
+/// How a point lies to a door or window of a wall, `along` the wall and `off` it into
+/// the room: on what a plan draws of it (the gap in the wall, the leaf and the swing
+/// of a door) within `reach`, or in the swing of a door, or neither.
+fn at_opening(it: &PanelItem, along: f32, off: f32, reach: f32) -> Option<bool> {
+    let in_gap = along >= it.x - reach && along <= it.x + it.w + reach;
+    if in_gap && off.abs() <= reach {
+        return Some(true);
+    }
+    if it.opening != panel::Opening::Door || it.swing.slide() != 0.0 {
+        return None;
+    }
+    // Seen from the hinge: towards the free end of the gap and to the side it opens to.
+    let (hinge, free) = if it.swing.right() { (it.x + it.w, it.x) } else { (it.x, it.x + it.w) };
+    let u = (along - hinge) * (free - hinge).signum();
+    let v = if it.swing.outward() { -off } else { off };
+    let far = (u * u + v * v).sqrt();
+    let leaf = u.abs() <= reach && v >= -reach && v <= it.w + reach;
+    let arc = (far - it.w).abs() <= reach && u >= -reach && v >= -reach;
+    if leaf || arc {
+        return Some(true);
+    }
+    (u >= 0.0 && v >= 0.0 && far <= it.w).then_some(false)
+}
+
+/// What lies at a point of the floor plan of a level (x, z of the plant), not farther
+/// from it than `reach`: a door or window on what a plan draws of it, before a device
+/// on the symbol a plan draws for it (`symbol`: its radius in mm of the plant), before
+/// a door in its swing, before a wall.
+pub fn plan_hit(prj: &Project, level: u64, at: [f32; 2], reach: f32, symbol: f32) -> Option<PlanHit> {
+    let poses = panel::site_poses(prj);
+    let (mut drawn, mut swing, mut wall): (Option<PlanHit>, Option<PlanHit>, Option<(f32, PlanHit)>) = (None, None, None);
+    // Also the rooms that stand on no level (level 0).
+    for ri in panel::rooms(&prj.layout) {
+        let e = &prj.layout.enclosures[ri];
+        if e.level != level {
+            continue;
+        }
+        let Some(q) = in_room(&poses, ri, at) else { continue };
+        for (n, w) in panel::walls(e).iter().enumerate() {
+            let (along, off) = along_wall(w, q);
+            for it in e.items.iter().filter(|it| it.face == Face::Wall(n as u16) && matches!(it.opening, panel::Opening::Door | panel::Opening::Window)) {
+                let hit = Some(PlanHit::Opening { room: ri, item: it.id });
+                match at_opening(it, along, off, reach) {
+                    Some(true) => drawn = drawn.or(hit),
+                    Some(false) => swing = swing.or(hit),
+                    None => {}
+                }
+            }
+            if off.abs() <= reach && along >= -reach && along <= w.length() + reach && wall.is_none_or(|b| off.abs() < b.0) {
+                wall = Some((off.abs(), PlanHit::Wall { room: ri, wall: n }));
+            }
+        }
+    }
+    let dist = |i: &Placed| {
+        let q = symbol_middle(i, symbol);
+        ((q[0] - at[0]).powi(2) + (q[1] - at[1]).powi(2)).sqrt()
+    };
+    let item = || items(prj, &poses).into_iter().filter(|i| i.level == level && dist(i) <= symbol + reach).min_by(|a, b| dist(a).total_cmp(&dist(b)));
+    drawn.or_else(|| item().map(|i| PlanHit::Item { room: i.room, item: i.item })).or(swing).or(wall.map(|w| w.1))
+}
+
+/// The point of what was hit that a move leads to the point it is given (x, z of the
+/// plant): the middle of the symbol of a device, of a door or window in its wall, of
+/// a wall. What is dragged keeps its place under the pointer by it.
+pub fn plan_anchor(prj: &Project, hit: PlanHit, symbol: f32) -> Option<[f32; 2]> {
+    let poses = panel::site_poses(prj);
+    let on_wall = |ri: usize, w: &panel::Wall, u: f32| {
+        let (s, r) = (w.start(), w.right());
+        poses.get(ri).map(|pose| pose.apply([s[0] + r[0] * u, 0.0, s[1] + r[1] * u])).map(|v| [v[0], v[2]])
+    };
+    match hit {
+        PlanHit::Item { item, .. } => items(prj, &poses).iter().find(|i| i.item == item).map(|i| symbol_middle(i, symbol)),
+        PlanHit::Opening { room, item } => {
+            let e = prj.layout.enclosures.get(room)?;
+            let it = e.item(item)?;
+            on_wall(room, &panel::side(e, it.face)?, it.x + it.w / 2.0)
+        }
+        PlanHit::Wall { room, wall } => {
+            let w = *panel::walls(prj.layout.enclosures.get(room)?).get(wall)?;
+            on_wall(room, &w, w.length() / 2.0)
+        }
+    }
+}
+
+/// Where what was hit lies on the floor plan, to mark it (x, z of the plant): the
+/// middle of the symbol of a device; the line of a wall or window from end to end; of
+/// a door all a plan draws of it, its gap, its leaf and its swing, as one line.
+pub fn plan_marks(prj: &Project, hit: PlanHit, symbol: f32) -> Vec<[f32; 2]> {
+    let poses = panel::site_poses(prj);
+    let plant = |ri: usize, q: [f32; 2]| poses.get(ri).map(|pose| pose.apply([q[0], 0.0, q[1]])).map(|v| [v[0], v[2]]);
+    let span = |ri: usize, w: &panel::Wall, from: f32, to: f32| {
+        let (s, r) = (w.start(), w.right());
+        [from, to].into_iter().filter_map(|u| plant(ri, [s[0] + r[0] * u, s[1] + r[1] * u])).collect::<Vec<_>>()
+    };
+    match hit {
+        PlanHit::Item { item, .. } => items(prj, &poses).iter().filter(|i| i.item == item).map(|i| symbol_middle(i, symbol)).collect(),
+        PlanHit::Opening { room, item } => {
+            let Some(e) = prj.layout.enclosures.get(room) else { return Vec::new() };
+            let Some((it, w)) = e.item(item).and_then(|it| Some((it, panel::side(e, it.face)?))) else { return Vec::new() };
+            if it.opening != panel::Opening::Door || it.swing.slide() != 0.0 {
+                return span(room, &w, it.x, it.x + it.w);
+            }
+            // From the free end of the gap to the hinge, up the leaf and back along
+            // the swing.
+            let (hinge, free) = if it.swing.right() { (it.x + it.w, it.x) } else { (it.x, it.x + it.w) };
+            let side = if it.swing.outward() { -1.0 } else { 1.0 };
+            let (s, r, n) = (w.start(), w.right(), w.normal);
+            let at = |u: f32, v: f32| plant(room, [s[0] + r[0] * u + n[0] * v, s[1] + r[1] * u + n[1] * v]);
+            let swing = (0..=10).map(|k| std::f32::consts::FRAC_PI_2 * k as f32 / 10.0).map(|a| (hinge + (free - hinge) * a.sin(), side * it.w * a.cos()));
+            [(free, 0.0), (hinge, 0.0)].into_iter().chain(swing).filter_map(|(u, v)| at(u, v)).collect()
+        }
+        PlanHit::Wall { room, wall } => {
+            // All of the wall of the building: the ends farthest apart.
+            let ends: Vec<[f32; 2]> = wall_line(prj, &poses, room, wall)
+                .into_iter()
+                .filter_map(|(ri, k, _)| panel::walls(&prj.layout.enclosures[ri]).get(k).copied().map(|w| span(ri, &w, 0.0, w.length())))
+                .flatten()
+                .collect();
+            let far = |a: &[f32; 2], b: &[f32; 2]| (a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2);
+            let pairs = ends.iter().flat_map(|a| ends.iter().map(move |b| (*a, *b)));
+            let mut span = pairs.max_by(|x, y| far(&x.0, &x.1).total_cmp(&far(&y.0, &y.1))).map_or(Vec::new(), |(a, b)| vec![a, b]);
+            span.sort_by(|a, b| a[0].total_cmp(&b[0]).then(a[1].total_cmp(&b[1])));
+            span
+        }
+    }
+}
+
+/// Moves what was hit to a point of the floor plan (x, z of the plant): a device
+/// along the walls of its room, onto the nearest one, or across its ceiling or floor;
+/// a door or window along its wall; a wall across itself.
+pub fn plan_move(prj: &mut Project, hit: PlanHit, to: [f32; 2]) -> Result<(), String> {
+    let poses = panel::site_poses(prj);
+    let step = |v: f32| (v / PLAN_STEP).round() * PLAN_STEP;
+    let (room, item) = match hit {
+        PlanHit::Item { room, item } | PlanHit::Opening { room, item } => (room, item),
+        PlanHit::Wall { room, .. } => (room, 0),
+    };
+    let e = prj.layout.enclosures.get(room).filter(|e| e.is_room()).ok_or_else(|| tr_fmt!("No enclosure {}", room))?;
+    let q = in_room(&poses, room, to).ok_or_else(|| tr_fmt!("No enclosure {}", room))?;
+    match hit {
+        PlanHit::Item { .. } => {
+            let it = e.item(item).ok_or_else(|| tr_fmt!("No socket outlet, switch or light {}", item))?;
+            let (face, x, y) = if matches!(it.face, Face::Roof | Face::Bottom) {
+                let (lo, hi) = panel::bounds(&panel::outline(e));
+                let within = |v: f32, size: f32, k: usize| step(v - lo[k] - size / 2.0).clamp(0.0, (hi[k] - lo[k] - size).max(0.0));
+                (it.face, within(q[0], it.w, 0), within(q[1], it.h, 1))
+            } else {
+                // The nearest wall on its side of the walls, and the place along it.
+                let outside = panel::is_outside(it.face);
+                let faces = panel::room_faces(e).into_iter().filter(|f| if outside { matches!(f, Face::Outside(_)) } else { matches!(f, Face::Wall(_) | Face::Inner(..)) });
+                let near = faces
+                    .filter_map(|f| {
+                        let wall = panel::side(e, f)?;
+                        let (along, off) = along_wall(&wall, q);
+                        Some((f, along.clamp(0.0, wall.length()), (along - along.clamp(0.0, wall.length())).abs() + off.abs(), wall.length()))
+                    })
+                    .min_by(|a, b| a.2.total_cmp(&b.2));
+                let (face, along, _, len) = near.ok_or_else(|| tr("No wall near the point").to_string())?;
+                (face, step(along - it.w / 2.0).clamp(0.0, (len - it.w).max(0.0)), it.y)
+            };
+            if let Some(it) = prj.layout.enclosures[room].items.iter_mut().find(|i| i.id == item) {
+                (it.face, it.x, it.y) = (face, x, y);
+            }
+            Ok(())
+        }
+        PlanHit::Opening { .. } => {
+            let it = e.item(item).ok_or_else(|| tr_fmt!("{} has no door or window {}", e.name, item))?;
+            let wall = panel::side(e, it.face).ok_or_else(|| tr("No wall near the point").to_string())?;
+            let x = step(along_wall(&wall, q).0 - it.w / 2.0).clamp(0.0, (wall.length() - it.w).max(0.0));
+            panel::set_opening(prj, room, item, None, Some(x), None, None)
+        }
+        PlanHit::Wall { wall, .. } => {
+            let w = *panel::walls(e).get(wall).ok_or_else(|| tr_fmt!("No wall {}", wall + 1))?;
+            // The wall is moved from where it is to the point, across itself, and with
+            // it the walls of the other rooms that are the same wall of the building:
+            // all of them or none.
+            let into = (q[0] - w.a[0]) * w.normal[0] + (q[1] - w.a[1]) * w.normal[1];
+            let offset = -step(into);
+            let mut moved: Vec<(usize, Vec<[f32; 2]>)> = Vec::new();
+            for (ri, k, sign) in wall_line(prj, &poses, room, wall) {
+                let pts = match moved.iter().find(|m| m.0 == ri) {
+                    Some(m) => m.1.clone(),
+                    None => panel::outline(&prj.layout.enclosures[ri]),
+                };
+                let next = panel::moved_wall(&pts, k, offset * sign)?;
+                // Not through the wall opposite: the walls beside it would end.
+                let faces = |pts: &[[f32; 2]]| panel::walls(&panel::Enclosure { outline: pts.to_vec(), kind: panel::EnclosureKind::Room, ..Default::default() }).get(k).map(|w| w.normal);
+                if let (Some(a), Some(b)) = (faces(&pts), faces(&next)) {
+                    if a[0] * b[0] + a[1] * b[1] < 0.0 {
+                        return Err(tr_fmt!("Wall {} is shorter than {} mm", (k + 1) % pts.len() + 1, panel::MIN_WALL));
+                    }
+                }
+                moved.retain(|m| m.0 != ri);
+                moved.push((ri, next));
+            }
+            for (ri, pts) in &moved {
+                panel::set_outline(&mut prj.layout.enclosures[*ri], pts)?;
+            }
+            Ok(())
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests;

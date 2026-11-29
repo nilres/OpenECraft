@@ -837,3 +837,174 @@ fn the_closing_two_way_switch_takes_only_the_lights() {
     assert_eq!(source_of(&prj, &l), b);
     assert_eq!(source_of(&prj, &s), a);
 }
+
+/// A point of the plant on wall `n` of the room, `along` mm from its left end.
+fn on_wall(prj: &Project, ri: usize, n: u16, along: f32) -> [f32; 2] {
+    let w = panel::side(&prj.layout.enclosures[ri], Face::Wall(n)).unwrap();
+    let (s, r) = (w.start(), w.right());
+    let q = panel::site_poses(prj)[ri].apply([s[0] + r[0] * along, 0.0, s[1] + r[1] * along]);
+    [q[0], q[2]]
+}
+
+#[test]
+fn what_lies_on_the_floor_plan_is_moved_there() {
+    let (mut prj, ri) = room();
+    let level = prj.layout.enclosures[ri].level;
+    let socket = { let q = before_wall(&prj, ri, 0, 300.0); place(&mut prj, ri, "GEN.SOCKET-F-UP", q) }.unwrap();
+    let light = { let q = inside(&prj, ri, 0.3, 0.3); place(&mut prj, ri, "GEN.LAMP-CEILING-LED", q) }.unwrap();
+    let at = |prj: &Project, id: u64| items(prj, &panel::site_poses(prj)).into_iter().find(|i| i.item == id).unwrap().at;
+
+    // A device is found where the plan draws it and goes to the nearest wall of the point.
+    let hit = plan_hit(&prj, level, at(&prj, socket), 50.0, 0.0);
+    assert_eq!(hit, Some(PlanHit::Item { room: ri, item: socket }));
+    // A plan draws the symbol of a device on its wall, into the room: it is found on
+    // the whole symbol, not at the wall alone, and marked in its middle.
+    let body = before_wall(&prj, ri, 0, 200.0);
+    assert_eq!(plan_hit(&prj, level, body, 20.0, 0.0), None);
+    assert_eq!(plan_hit(&prj, level, body, 20.0, 120.0), hit);
+    let mark = plan_marks(&prj, hit.unwrap(), 120.0);
+    let wall_point = at(&prj, socket);
+    assert!(mark.len() == 1 && ((mark[0][0] - wall_point[0]).powi(2) + (mark[0][1] - wall_point[1]).powi(2)).sqrt() > 119.0, "{mark:?}");
+    let height = prj.layout.enclosures[ri].item(socket).unwrap().y;
+    let to = before_wall(&prj, ri, 1, 200.0);
+    plan_move(&mut prj, hit.unwrap(), to).unwrap();
+    let s = prj.layout.enclosures[ri].item(socket).unwrap();
+    assert_eq!((s.face, s.y), (Face::Wall(1), height));
+    let moved = at(&prj, socket);
+    assert!((moved[0] - to[0]).abs() < 250.0 && (moved[1] - to[1]).abs() < 250.0, "{moved:?} {to:?}");
+    // A light stays on the ceiling.
+    let to = inside(&prj, ri, 0.6, 0.6);
+    plan_move(&mut prj, PlanHit::Item { room: ri, item: light }, to).unwrap();
+    let l = at(&prj, light);
+    assert!(prj.layout.enclosures[ri].item(light).unwrap().face == Face::Roof && (l[0] - to[0]).abs() <= PLAN_STEP && (l[1] - to[1]).abs() <= PLAN_STEP, "{l:?} {to:?}");
+
+    // A door is found in its wall and slides along it, in steps.
+    let wall = (0..4u16).find(|n| !prj.layout.enclosures[ri].items.iter().any(|i| i.face == Face::Wall(*n) && i.opening != panel::Opening::Cutout)).unwrap();
+    let door = panel::add_opening(&mut prj, ri, panel::Opening::Door, Face::Wall(wall), Some(400.0), None, None).unwrap();
+    let width = prj.layout.enclosures[ri].item(door).unwrap().w;
+    let hit = plan_hit(&prj, level, on_wall(&prj, ri, wall, 400.0 + width / 2.0), 50.0, 120.0);
+    assert_eq!(hit, Some(PlanHit::Opening { room: ri, item: door }));
+    // Also on its leaf and swing in the room, and marked from end to end.
+    let swing = { let w = panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap(); let q = on_wall(&prj, ri, wall, 400.0 + width / 2.0); let n = panel::site_poses(&prj)[ri].turn([w.normal[0], 0.0, w.normal[1]]); [q[0] + n[0] * width * 0.6, q[1] + n[2] * width * 0.6] };
+    assert_eq!(plan_hit(&prj, level, swing, 50.0, 120.0), hit);
+    // It is marked on all a plan draws of it: along its gap, up its leaf and back
+    // along its swing; a move leads the middle of its gap to the point.
+    let marks = plan_marks(&prj, hit.unwrap(), 120.0);
+    let near = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).abs() < 1.0 && (a[1] - b[1]).abs() < 1.0;
+    let ends = [on_wall(&prj, ri, wall, 400.0), on_wall(&prj, ri, wall, 400.0 + width)];
+    assert!(marks.len() == 13 && near(marks[0], *marks.last().unwrap()) && ends.iter().all(|e| marks.iter().any(|m| near(*m, *e))), "{marks:?}");
+    let far = marks.iter().map(|m| ((m[0] - marks[1][0]).powi(2) + (m[1] - marks[1][1]).powi(2)).sqrt()).fold(0.0, f32::max);
+    assert!((far - width).abs() < 1.0, "{far}");
+    assert!(near(plan_anchor(&prj, hit.unwrap(), 120.0).unwrap(), on_wall(&prj, ri, wall, 400.0 + width / 2.0)));
+    assert!(near(plan_anchor(&prj, PlanHit::Item { room: ri, item: socket }, 120.0).unwrap(), plan_marks(&prj, PlanHit::Item { room: ri, item: socket }, 120.0)[0]));
+    // A device in the swing of the door is grabbed inside the swing, the door on its
+    // leaf and on the line of its swing: there the door comes first.
+    let into = |prj: &Project, along: f32, off: f32| { let w = panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap(); let q = on_wall(prj, ri, wall, along); let n = panel::site_poses(prj)[ri].turn([w.normal[0], 0.0, w.normal[1]]); [q[0] + n[0] * off, q[1] + n[2] * off] };
+    let alarm = { let q = into(&prj, 400.0 + width * 0.4, width * 0.4); place(&mut prj, ri, "GEN.SMOKE-ALARM", q) }.unwrap();
+    let on_alarm = at(&prj, alarm);
+    assert_eq!(plan_hit(&prj, level, on_alarm, 30.0, 120.0), Some(PlanHit::Item { room: ri, item: alarm }));
+    let hinged_left = !prj.layout.enclosures[ri].item(door).unwrap().swing.right();
+    let hinge = if hinged_left { 400.0 } else { 400.0 + width };
+    let turn = if hinged_left { 1.0 } else { -1.0 };
+    let on_leaf = into(&prj, hinge, width * 0.5);
+    let on_arc = into(&prj, hinge + turn * width * 0.6, width * 0.8);
+    assert_eq!((plan_hit(&prj, level, on_leaf, 30.0, 120.0), plan_hit(&prj, level, on_arc, 30.0, 120.0)), (hit, hit));
+    // Beyond the swing there is no door.
+    assert_eq!(plan_hit(&prj, level, into(&prj, hinge + turn * width * 0.9, width * 0.9), 30.0, 120.0), None);
+    prj.layout.enclosures[ri].items.retain(|i| i.id != alarm);
+    let to = on_wall(&prj, ri, wall, 1503.0 + width / 2.0);
+    plan_move(&mut prj, hit.unwrap(), to).unwrap();
+    assert_eq!(prj.layout.enclosures[ri].item(door).unwrap().x, 1500.0);
+
+    // Beside the door the wall itself is found; it follows the point across itself.
+    let length = panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap().length();
+    let hit = plan_hit(&prj, level, on_wall(&prj, ri, wall, 200.0), 50.0, 120.0);
+    assert_eq!(hit, Some(PlanHit::Wall { room: ri, wall: wall as usize }));
+    assert_eq!(plan_marks(&prj, hit.unwrap(), 120.0).len(), 2);
+    let extent = |prj: &Project| { let (lo, hi) = panel::bounds(&panel::outline(&prj.layout.enclosures[ri])); hi[0] - lo[0] + hi[1] - lo[1] };
+    let before = extent(&prj);
+    let to = before_wall(&prj, ri, wall, -200.0);
+    plan_move(&mut prj, hit.unwrap(), to).unwrap();
+    assert_eq!(extent(&prj) - before, 200.0);
+    assert_eq!(panel::side(&prj.layout.enclosures[ri], Face::Wall(wall)).unwrap().length(), length);
+
+    // Nothing far from everything, and no item that is not there.
+    assert_eq!(plan_hit(&prj, level, inside(&prj, ri, 5.0, 5.0), 50.0, 120.0), None);
+    assert!(plan_move(&mut prj, PlanHit::Item { room: ri, item: 0 }, to).is_err());
+}
+
+#[test]
+fn levels_with_rooms_get_their_installation_plan_pages() {
+    use panel::buildings::{add_building, add_level, add_room};
+    let mut prj = Project::default();
+    let bi = add_building(&mut prj, "+B1").unwrap();
+    let ground = prj.layout.buildings[bi].levels[0].id;
+    let upper = add_level(&mut prj, bi, Some("L1"), None, None).unwrap();
+    add_level(&mut prj, bi, Some("L2"), None, None).unwrap();
+    add_room(&mut prj, "+R1", Some(ground)).unwrap();
+    add_room(&mut prj, "+R2", Some(upper)).unwrap();
+    let other = add_building(&mut prj, "+B2").unwrap();
+    let hall = prj.layout.buildings[other].levels[0].id;
+    add_room(&mut prj, "+R3", Some(hall)).unwrap();
+    // The level without rooms has no plan to show.
+    let levels = plan_levels(&prj);
+    assert_eq!(levels.iter().map(|l| (l.building.as_str(), l.id, l.page)).collect::<Vec<_>>(), [("+B1", ground, None), ("+B1", upper, None), ("+B2", hall, None)]);
+
+    // The pages of one building, after the first page, in the order of its levels.
+    let pages = prj.pages.len();
+    let added = add_plan_pages(&mut prj, Some("+B1"), Some(1)).unwrap();
+    assert_eq!((added.as_slice(), prj.pages.len()), ([1, 2].as_slice(), pages + 2));
+    assert_eq!((prj.pages[1].kind, prj.pages[2].kind), (PageKind::InstallationPlan(ground), PageKind::InstallationPlan(upper)));
+    assert!(prj.pages[1].description.contains("+B1"));
+    // Then those that are missing, at the end; nothing twice, and no unknown building.
+    let added = add_plan_pages(&mut prj, None, None).unwrap();
+    assert_eq!((added.len(), prj.pages.last().unwrap().kind), (1, PageKind::InstallationPlan(hall)));
+    assert!(add_plan_pages(&mut prj, None, None).unwrap().is_empty());
+    assert!(add_plan_pages(&mut prj, Some("+B9"), None).is_err());
+    assert_eq!(plan_levels(&prj)[1].page, Some(2));
+}
+
+#[test]
+fn the_walls_of_rooms_that_share_a_wall_move_together() {
+    use panel::buildings::{add_building, add_room, set_room_level};
+    // Three rooms of 4 x 3 m on a level: two side by side, the third below both.
+    let mut prj = Project::default();
+    let bi = add_building(&mut prj, "+B1").unwrap();
+    let level = prj.layout.buildings[bi].levels[0].id;
+    let mut rooms = Vec::new();
+    for (name, x, z, width) in [("+A", 0.0, 0.0, 4000.0), ("+B", 4000.0, 0.0, 4000.0), ("+C", 0.0, 3000.0, 8000.0)] {
+        let ri = add_room(&mut prj, name, Some(level)).unwrap();
+        panel::set_outline(&mut prj.layout.enclosures[ri], &[[0.0, 0.0], [width, 0.0], [width, 3000.0], [0.0, 3000.0]]).unwrap();
+        set_room_level(&mut prj, ri, Some(level), Some(panel::SitePlace { x, z, angle: 0.0 })).unwrap();
+        rooms.push(ri);
+    }
+    let site = prj.layout.buildings[bi].site;
+    let plant = |x: f32, z: f32| [site.x + x, site.z + z];
+    let span = |prj: &Project, ri: usize| { let (lo, hi) = panel::bounds(&panel::outline(&prj.layout.enclosures[ri])); (lo, hi) };
+
+    // The wall between the two rooms beside each other is one wall of each: both move.
+    let hit = plan_hit(&prj, level, plant(4000.0, 1500.0), 50.0, 120.0).unwrap();
+    assert!(matches!(hit, PlanHit::Wall { .. }));
+    assert_eq!(plan_marks(&prj, hit, 120.0), [plant(4000.0, 0.0), plant(4000.0, 3000.0)]);
+    plan_move(&mut prj, hit, plant(3500.0, 1500.0)).unwrap();
+    assert_eq!((span(&prj, rooms[0]).1[0], span(&prj, rooms[1]).0[0], prj.layout.enclosures[rooms[1]].width), (3500.0, -500.0, 4500.0));
+    assert_eq!(prj.layout.enclosures[rooms[2]].width, 8000.0);
+
+    // The wall below both of them is their lower wall and the upper one of the third
+    // room: marked from end to end, and all three follow.
+    let hit = plan_hit(&prj, level, plant(1000.0, 3000.0), 50.0, 120.0).unwrap();
+    assert_eq!(plan_marks(&prj, hit, 120.0), [plant(0.0, 3000.0), plant(8000.0, 3000.0)]);
+    plan_move(&mut prj, hit, plant(1000.0, 3400.0)).unwrap();
+    let depth = |ri: usize| prj.layout.enclosures[ri].depth;
+    assert_eq!((depth(rooms[0]), depth(rooms[1]), depth(rooms[2])), (3400.0, 3400.0, 2600.0));
+    // The outer wall on the left runs along the two rooms that stand at it; the one
+    // at the top along the two rooms there, not along the third.
+    let hit = plan_hit(&prj, level, plant(0.0, 1000.0), 50.0, 120.0).unwrap();
+    assert_eq!(plan_marks(&prj, hit, 120.0), [plant(0.0, 0.0), plant(0.0, 6000.0)]);
+    let hit = plan_hit(&prj, level, plant(1000.0, 0.0), 50.0, 120.0).unwrap();
+    assert_eq!(plan_marks(&prj, hit, 120.0), [plant(0.0, 0.0), plant(8000.0, 0.0)]);
+    // A move one of the rooms cannot make is made by none.
+    let hit = plan_hit(&prj, level, plant(1000.0, 3400.0), 50.0, 120.0).unwrap();
+    assert!(plan_move(&mut prj, hit, plant(1000.0, 9000.0)).is_err());
+    assert_eq!(prj.layout.enclosures[rooms[0]].depth, 3400.0);
+}

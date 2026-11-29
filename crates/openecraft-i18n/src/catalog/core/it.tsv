@@ -132,6 +132,7 @@ Bridge rectifier block	Raddrizzatore a ponte (blocco)
 Bridge rectifier, form B	Raddrizzatore a ponte, forma B
 Bridge rectifier, form C	Raddrizzatore a ponte, forma C
 Bridge rectifier, form D	Raddrizzatore a ponte, forma D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Costruire le piante dei fogli come edificio con livelli e locali nello spazio di montaggio, con le loro porte e i loro apparecchi; un tale foglio diventa la pagina del piano di installazione del suo livello
 Buildings, levels and shafts	Edifici, piani e cavedi
 Bundle	Fascio
 Bundle list	Lista fasci
@@ -470,6 +471,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Compatibilità elettromagnetica: cavi schermati per azionamenti e segnali analogici, protezione contro le sovratensioni
 Electromagnetic contactor coil MC (JIS)	Bobina contattore elettromagnetico MC (JIS)
 Electronic (LSI)	Elettronico (LSI)
+Elektroplanung project (.epr)	Progetto Elektroplanung (.epr)
 Element	Elemento
 Embedded document: attached to this page in the PDF export	Documento incorporato: allegato a questa pagina nell'esportazione PDF
 Emergency stop NC	Arresto di emergenza NC
@@ -713,6 +715,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Resistenza agli urti (IK)
+Imported A3 landscape, {} columns	Importato A3 orizzontale, {} colonne
+Imported A3 portrait, {} columns	Importato A3 verticale, {} colonne
+Imported A4 landscape, {} columns	Importato A4 orizzontale, {} colonne
+Imported A4 portrait, {} columns	Importato A4 verticale, {} colonne
 In engineering	In progettazione
 In production	In produzione
 In the ceiling, along the walls	Nel soffitto, lungo le pareti
@@ -1012,6 +1018,7 @@ Not a check scheme: {}	Non è uno schema di verifica: {}
 Not a number: {}	Non è un numero: {}
 Not a packed project	Non è un progetto compresso
 Not a project database: {}	Non è un database di progetti: {}
+Not a project of Elektroplanung (.epr)	Non è un progetto di Elektroplanung (.epr)
 Not a settings scheme: {}	Non è uno schema delle impostazioni: {}
 Not a structure template: {}	Non è un modello di struttura: {}
 Not a valid JSON file: {}	Non è un file JSON valido: {}
@@ -1359,6 +1366,7 @@ Rectangular punch	Punzone rettangolare
 Rectifier / inverter AC/DC, bidirectional	Raddrizzatore / inverter AC/DC, bidirezionale
 Redline	Redline
 Redundancy	Ridondanza
+Reference to another page	Rimando a un'altra pagina
 Relay / contactor coil	Bobina relè / contattore
 Relay coil (NFPA)	Bobina relè (NFPA)
 Relay coil K (GOST)	Bobina relè K (GOST)
@@ -1439,6 +1447,8 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Salinometro
 Save reviews	Salva riesami
 Scale 1:{}	Scala 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Scala delle piante, 1 : n (predefinito: ciò che indica un testo del foglio, ad esempio M 1:50, altrimenti 50)
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Ridurre i fogli il cui disegno è più grande dell'area di disegno della pagina in modo che vi entrino
 Scaling maximum	Scalatura massimo
 Scaling minimum	Scalatura minimo
 Schematic (multi-line)	Schema (multifilare)
@@ -1493,6 +1503,7 @@ Sheath material	Materiale della guaina
 Shed roof	Tetto a una falda
 Sheet number	Numero foglio
 Sheet steel	Lamiera d'acciaio
+Sheets of a kind that is not known: {}	Fogli di un tipo sconosciuto: {}
 Shield clamp	Morsetto di schermatura
 Shield of bus cable {} is not connected at both ends	Lo schermo del cavo bus {} non è collegato su entrambe le estremità
 Shield of motor cable {} must be connected at both ends	Lo schermo del cavo motore {} deve essere collegato su entrambe le estremità
@@ -1623,7 +1634,6 @@ Tap	Maschio
 Tapped hole	Foro filettato
 Tapping	Filettatura
 Target	Destinazione
-Technical characteristics	Caratteristiche tecniche
 Temperature	Temperatura
 Temperature controller	Termoregolatore
 Temperature range	Campo di temperatura
@@ -1647,6 +1657,7 @@ Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
 Text file	File di testo
+Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
 The DXF file contains nothing that can be imported	Il file DXF non contiene nulla che possa essere importato
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
@@ -1667,7 +1678,9 @@ The coordinates of the reference point must be numbers	Le coordinate del punto d
 The coordinates of the reference point {} are not valid	Le coordinate del punto di riferimento {} non sono valide
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Il disegno di {} fogli è più grande dell'area di disegno della pagina: l'opzione di adattamento lo riduce
 The embedded document {} is damaged	Il documento incorporato {} è danneggiato
+The file is damaged or not a project of Elektroplanung	Il file è danneggiato o non è un progetto di Elektroplanung
 The file is empty	Il file è vuoto
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Il file è stato scritto da una versione più recente (formato {}): i dati che questa versione non conosce vanno persi al salvataggio
 The first column must be Key	La prima colonna deve essere Key
@@ -1677,7 +1690,9 @@ The formula ends too early	La formula termina troppo presto
 The function definition needs a key and a name	La definizione di funzione richiede una chiave e un nome
 The index of the project names no file layout: it was not written by OpenECraft	L'indice del progetto non indica alcuna struttura dei file: non è stato scritto da OpenECraft
 The item is no frame in an opening of a side wall	L'elemento non è un telaio in un'apertura di una parete laterale
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Il tipo degli apparecchi disegnati come {} nelle piante: stanno nei loro locali come scatole di collegamento per apparecchi
 The last page cannot be deleted	L'ultima pagina non può essere eliminata
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	I livelli dei morsetti a più livelli: i morsetti con lo stesso numero sono stati messi su livelli nel loro ordine
 The macro box has no items left	Il riquadro macro non ha più elementi
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
@@ -1702,6 +1717,7 @@ The revision is not in review	La revisione non è in riesame
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The row lies on a released page	La riga si trova su una pagina rilasciata
 The scheme needs a name	Lo schema richiede un nome
+The slanted walls of {} rooms: they got corners at right angles	Le pareti oblique di {} locali: hanno ricevuto angoli retti
 The subproject needs a name	Il sottoprogetto richiede un nome
 The symbol has no connection points.	Il simbolo non ha punti di connessione.
 The symbol has no name.	Il simbolo non ha un nome.
@@ -1870,6 +1886,9 @@ Wavemeter	Ondametro
 Wearing part	Parte soggetta a usura
 Weld stud	Perno a saldare
 Wetted material	Materiale a contatto con il fluido
+What the floor plan sheets draw beside their rooms, such as legends and notes	Ciò che i fogli delle piante disegnano accanto ai loro locali, come legende e note
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Dove continuano {} conduttori che terminano su un rimando: nessun rimando dell'altro foglio punta indietro
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Quale rimando continua un conduttore sull'altro foglio: {} coppie di rimandi sono state unite nel loro ordine
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi ha approvato l'ultima revisione (revisione); {rev.2.approved_by}: quella precedente
 Width (mm)	Larghezza (mm)
 Winding connection	Collegamento degli avvolgimenti
@@ -2040,14 +2059,19 @@ yellow	giallo
 {} lies outside page {}	{} si trova fuori dalla pagina {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} contrassegni di montaggio appartengono a elementi che non esistono più
+{} objects of a kind that is not known	{} oggetti di un tipo sconosciuto
 {} of {} passed	{} di {} superati
+{} of {} sheets do not fit the drawing area of their page	{} fogli su {} non entrano nell'area di disegno della loro pagina
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} fogli su {} non entrano nell'area di disegno della loro pagina: la superano fino al {} %
 {} option assignments of deleted objects removed	{} assegnazioni di opzioni di oggetti eliminati rimosse
 {} placed properties converted to property keys	{} proprietà posizionate convertite in chiavi di proprietà
 {} planned devices are not in the schematic yet	{} dispositivi pianificati non sono ancora nello schema
 {} poles	{} poli
 {} protective devices of the mains have no breaking capacity data	{} dispositivi di protezione della rete non hanno dati sul potere di interruzione
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
+{} rooms, doors and devices of floor plans that found no place in the layout	{} locali, porte e apparecchi di piante che non hanno trovato posto nello spazio di montaggio
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} fogli sono piante con {} locali, {} porte e {} apparecchi
 {} single part assignments converted to part lists	{} assegnazioni di singoli articoli convertite in elenchi di articoli
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
@@ -2222,6 +2246,7 @@ yellow	giallo
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} raggiunge circa {} °C nella sua posizione, consentiti {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} supera la fessura tra le ante della porta
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} raggiunge {} delle {} barre del suo sistema di sbarre
+{}: {} rooms, {} doors, {} devices	{}: {} locali, {} porte, {} apparecchi
 {}: {} solenoid coils linked, the valve has {}	{}: {} bobine collegate, la valvola ne ha {}
 {}: {} stands in an inner wall	{}: {} si trova in una parete interna
 {}: {} stands in the swing of the door in wall {}	{}: {} si trova nell'apertura della porta nella parete {}

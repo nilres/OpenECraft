@@ -137,7 +137,8 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   montage, les fils sont posés par le routage 3D (voir ci-dessous), de point de
   connexion à point de connexion.
 - **Jeux de barres** en cuivre (barres dessinées, mètres et supports dans la
-  nomenclature) et **découpes** rectangulaires ou rondes dans la plaque de montage. Un
+  nomenclature) et **découpes** rectangulaires ou rondes dans la plaque de montage (une découpe sélectionnée se redimensionne à ses poignées, une
+  ronde à ses coins et reste ronde). Un
   appareil placé sur un jeu de barres est monté sur ses barres ; les appareils d'un
   même jeu de barres sont reliés par les barres, non par des fils. Les jeux de barres
   d'armoires juxtaposées qui se rejoignent à leur côté commun (le même article à la
@@ -341,13 +342,13 @@ plan, sa hauteur et son emplacement dans l'installation. Le plan est un rectangl
 un contour de murs à angle droit (salles en L, en U ou en T) : *Plan* le montre de
 dessus, *Dessiner les murs* le dessine en cliquant les coins (sur une grille de 50 mm,
 fermé en cliquant le premier coin ou par Entrée), les murs se déplacent en les faisant
-glisser ou reçoivent une longueur dans les propriétés de la salle
+glisser (un coin déplace les deux murs qui s'y rejoignent) ou reçoivent une longueur dans les propriétés de la salle
 (commandes `set_room_outline`, `set_room_wall`).
 
 - **Les murs intérieurs** (*Espace de montage › Dessiner › Murs intérieurs*, commandes
   `add_inner_wall`, `set_inner_wall`) sont dessinés dans le plan en cliquant leurs
   extrémités (une chaîne, à angle droit ; une extrémité proche d'un mur s'y accroche),
-  se déplacent en les faisant glisser transversalement, reçoivent longueur et
+  se déplacent en les faisant glisser transversalement, sélectionnés à leurs extrémités pour changer leur longueur, reçoivent longueur et
   épaisseur dans les propriétés de la salle et se suppriment avec Suppr ; leurs deux côtés (`inner1a`, `inner1b`) sont des faces comme
   les murs.
 - **Les portes et fenêtres** (*Espace de montage › Dessiner › Porte / Fenêtre*,
@@ -951,7 +952,10 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
 - **Les pages de plan d'installation** (*Nouvelle page de plan d'installation* dans
   l'onglet *Installation électrique* du volet *Bâtiments*, un type de page dans les
   *Propriétés de la page* ; commande `add_page kind=installation_plan building=…
-  level=…`) impriment l'installation d'un niveau : les murs de ses salles avec des
+  level=…` ; dans la vue des pages *Départ › Nouvelle page › Nouvelle page de plan
+  d'installation* avec les niveaux des bâtiments qui ont des salles, et *Tous les
+  niveaux de …* pour une page par niveau qui n'en a pas encore, commande
+  `add_installation_plan_pages`) impriment l'installation d'un niveau : les murs de ses salles avec des
   ouvertures pour les portes et les fenêtres, les vantaux et le débattement des portes,
   les noms des salles, les armoires et tableaux placés dans les salles (leur emprise
   comme symbole de tableau de distribution, avec leur nom), les appareils avec leurs
@@ -976,6 +980,18 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
   repères, des pièces et de la légende (en pt, `tag_size`, `room_size`,
   `legend_size`) ainsi que les tailles des symboles d'appareils et d'armoires (en %,
   `symbol_scale`, `cabinet_scale`) se règlent par page.
+  Avec l'outil de sélection, la page sert aussi à modifier les salles : un appareil se
+  fait glisser le long des murs de sa salle (sur le plus proche) ou sur son plafond,
+  une porte ou une fenêtre le long de son mur et un mur d'une salle perpendiculairement
+  à lui-même, par pas de 10 mm. Ce qui se trouve sous le pointeur est marqué, ce qui a
+  été cliqué reste marqué, une porte sur tout ce qui en est dessiné.
+  Une porte se saisit par son ouverture, son vantail ou
+  la ligne de son débattement, même là où un appareil se trouve dans le débattement.
+  Les salles qui partagent un mur y ont chacune leur propre mur : les murs d'une même
+  ligne qui se touchent forment un mur du bâtiment et se déplacent ensemble.
+  La modification est faite dans l'espace de montage, si
+  bien que le plan et la vue 3D suivent, et elle s'annule comme toute autre ; une page
+  validée ou verrouillée n'est pas modifiée.
 
 ![Page de plan d'installation d'un appartement : salles avec portes et fenêtres, appareils avec leurs symboles de plan tournés vers leur mur, repères réduits à l'aspect produit](../../images/installation-plan.png)
 
@@ -1133,6 +1149,9 @@ puissance, commande, signal et fluide, réservations de routage, rayons de courb
 torons de câbles avec leurs dérivations, reprises de blindage (rail de colliers de
 blindage, queue de cochon) et leurs contrôles ; les parcours peuvent être figés pour
 la production et restent tels quels jusqu'à ce qu'ils deviennent invalides.
+Un chemin de routage ou une réservation sélectionné dans sa liste montre des poignées dans la
+vue de face de la plaque de montage : les coins d'un chemin, les coins et milieux des bords
+d'une réservation.
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme

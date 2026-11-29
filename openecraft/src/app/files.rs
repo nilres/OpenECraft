@@ -408,6 +408,7 @@ impl App {
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
             },
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
+            Purpose::ImportProject => self.import_project(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
             Purpose::FloorPlan(level) => {
@@ -505,8 +506,96 @@ impl App {
         }
     }
 
-    /// A project file or archive replaces the open project.
+    /// The project file of another program replaces the open project: it is read by
+    /// the importer for its file name and is not saved yet. An importer with
+    /// parameters asks for them first.
+    pub(super) fn import_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let name = io::short_name(&loaded.name);
+        let Some(importer) = self.plugins.importer_for(name).cloned() else {
+            return self.notify_error(ctx, tr_fmt!("No importer reads {}", name));
+        };
+        if importer.params.is_empty() {
+            self.run_importer(ctx, &importer, name, &loaded.bytes, Map::new());
+        } else {
+            let texts = importer.params.iter().map(|_| String::new()).collect();
+            // A file the importer cannot read says so when it is imported.
+            let notes = importer.notes_of(&loaded.bytes).unwrap_or_default();
+            self.import_form = Some(ImportForm { importer, name: name.to_string(), bytes: loaded.bytes.clone(), texts, notes });
+        }
+    }
+
+    /// The window with the parameters of an import.
+    pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
+        let Some(ImportForm { importer, name, bytes, mut texts, notes }) = self.import_form.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, text(&importer.title).to_string(), "import_parameters", None);
+        let mut open = !esc;
+        let mut run = false;
+        let mut cancel = false;
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.label(name.as_str());
+            // What the importer says about the file: sentences, each with its details.
+            for (i, note) in notes.iter().enumerate() {
+                let mut lines = note.lines();
+                ui.label(lines.next().unwrap_or_default());
+                let details: Vec<&str> = lines.collect();
+                if !details.is_empty() {
+                    egui::ScrollArea::vertical().id_salt(("import_notes", i)).max_height(90.0).show(ui, |ui| {
+                        for line in details {
+                            ui.weak(line);
+                        }
+                    });
+                }
+            }
+            if !notes.is_empty() {
+                ui.separator();
+            }
+            for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
+                if p.kind == openecraft_api::params::Kind::Bool {
+                    let mut on = t.trim() == "true";
+                    if ui.checkbox(&mut on, text(&p.help)).changed() {
+                        *t = on.to_string();
+                    }
+                } else {
+                    ui.horizontal(|ui| {
+                        ui.label(super::ribbon_ui::humanize(&p.name)).on_hover_text(text(&p.help));
+                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
+                    });
+                }
+            }
+            ui.horizontal(|ui| {
+                run = icons::text_button(ui, Icon::Download, tr("Import")).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if run {
+            match super::plugins_ui::form_args(&importer.params, &texts) {
+                Ok(args) => return self.run_importer(ctx, &importer, &name, &bytes, args),
+                Err(err) => self.notify_error(ctx, err),
+            }
+        }
+        if open && !cancel {
+            self.import_form = Some(ImportForm { importer, name, bytes, texts, notes });
+        }
+    }
+
+    fn run_importer(&mut self, ctx: &egui::Context, importer: &openecraft_api::Importer, name: &str, bytes: &[u8], args: Map<String, serde_json::Value>) {
+        match (importer.run)(bytes, &Args(&args)) {
+            Ok(got) => {
+                self.opened = None;
+                self.replace_project(got.project, None);
+                let note = if got.left_out.is_empty() { tr_fmt!("Imported {}", name) } else { tr_fmt!("Imported {}. Not imported: {}", name, got.left_out.join("; ")) };
+                self.notify_ok(ctx, note);
+            }
+            Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be imported.", name), e),
+        }
+    }
+
+    /// A project file or archive replaces the open project; the file of another
+    /// program an importer reads is imported.
     pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
+            return self.import_project(ctx, loaded);
+        }
         match io::open_project(&loaded.name, &loaded.bytes) {
             Ok((prj, conv, is_archive, tracked)) => {
                 self.opened = tracked;

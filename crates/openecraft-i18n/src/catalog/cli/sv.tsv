@@ -73,6 +73,7 @@ File content instead of a file	Filinnehåll i stället för en fil
 File id (see the attachments of parts_get)	Fil-ID (se attachments i parts_get)
 File name in the vault	Filnamn i valvet
 File of the common ancestor (%O of git)	Den gemensamma förfaderns fil (%O i git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Fil från det andra programmet, t.ex. ett projekt från Elektroplanung (.epr)
 File of the other side (%B of git)	Den andra sidans fil (%B i git)
 File of this side, replaced by the result (%A of git)	Den här sidans fil, ersätts av resultatet (%A i git)
 File to embed	Fil att bädda in
@@ -107,6 +108,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Importerar en artikelfil till artikelservern; bilderna och makrona i en EDZ-fil lagras med sina artiklar
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Importerar enhetsbeskrivningar från en GSDML-fil (PROFINET) eller ESI-fil (EtherCAT) till projektet
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Importerar ingenting: säger vad man bör veta före importen (t.ex. hur många blad som inte får plats på sin sida) och vilka parametrar importören har
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importerar förplaneringssegment och planerade apparater från CSV eller Excel (kolumnerna Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importerar de kommentarer som en granskare gjort i en PDF-export av projektet (anteckningar, textrutor, markeringar, former, svar) till granskningslagret; kommentarer som importerats tidigare hoppas över
 Inserts an edited subproject: its pages replace the pages taken out	Infogar ett redigerat delprojekt: dess sidor ersätter de utlyfta sidorna
@@ -140,6 +142,7 @@ Maximum number of hits (default 50)	Maximalt antal träffar (standard 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Slår ihop två versioner av en fil i ett delat projekt post för post (gits sammanslagningsdrivrutin): resultatet ersätter den här sidans fil; där sidorna skiljer sig behålls dess värden och kommandot misslyckas
 Name of a built-in template (list_structure_templates)	Namn på en inbyggd mall (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Namn på en mall (list_project_templates) eller en mallfil
+Name of the importer (default: chosen by the extension)	Importörens namn (standard: väljs efter filändelsen)
 Name of the knowledge vault (default Vault)	Namn på kunskapsvalvet (standard Vault)
 Name of the template (default: its template name, otherwise the project name)	Mallens namn (standard: dess mallnamn, annars projektnamnet)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nya konton väntar på godkännande av en administratör (true) eller loggar in direkt (false)
@@ -148,6 +151,8 @@ New pages for every value of the group column (default true)	Nya sidor för varj
 New part number	Nytt artikelnummer
 New report block {} needs a kind	Nytt rapportblock {} kräver en kind
 No grant of {} found	Ingen tilldelning för {} hittades
+No importer named {} (importers: {})	Ingen importör med namnet {} (importörer: {})
+No importer reads {} (importers: {})	Ingen importör läser {} (importörer: {})
 No profile named {}	Ingen profil med namnet {}
 No project is open: use open_project or new_project first	Inget projekt är öppet: använd först open_project eller new_project
 No role {} defined	Ingen roll {} har definierats
@@ -165,6 +170,7 @@ Open (true) or close (false) the registration	Öppna (true) eller stäng (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
 Opens a project file or archive (files of older versions are converted)	Öppnar en projektfil eller ett arkiv (filer från äldre versioner konverteras)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Öppnar en projektfil eller ett arkiv från valvet; vault_upload utan mål checkar in en ny version av den
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Öppnar projektfilen från ett annat program, t.ex. Elektroplanung (.epr), som ett nytt projekt; det har ingen fil förrän save_project får en sökväg
 Option {} needs the form name=value	Alternativet {} kräver formen namn=värde
 Order: Number, Manufacturer, Description, Price or Modified	Ordning: Number, Manufacturer, Description, Price eller Modified
 Output file	Utdatafil
@@ -180,6 +186,7 @@ Page of the export	Sida för exporten
 Page template (list_page_templates) instead of kind	Sidmall (list_page_templates) i stället för kind
 Page {} has no embedded document	Sida {} har inget inbäddat dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Sidor vars struktur börjar med det här, t.ex. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Importörens parametrar som namn=värde, avgränsade med kommatecken, t.ex. fit=true
 Part number to add	Artikelnummer som ska läggas till
 Part number to remove	Artikelnummer som ska tas bort
 Part {} has no version {}	Artikel {} har ingen version {}
