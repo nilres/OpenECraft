@@ -1,0 +1,7 @@
+{
+  "hook": "Which wire is the neutral? Which one is earth?",
+  "click": "One click on Wire colours.",
+  "show": "Now every wire has its colour: the neutral blue, the protective earth green and yellow.",
+  "print": "And they print that way, in PDF and SVG.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

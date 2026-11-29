@@ -7,7 +7,9 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::field::{self, Accessory, AccessoryKind, Bond, BondKind, Node, Outline, Place, Segment, SegmentKind};
-use openecraft_core::geom::p;
+use openecraft_core::geom::{p, P};
+use openecraft_core::grips::polygon;
+use crate::handles::{Handle, Handles, Turn};
 use openecraft_core::model::ReportKind;
 use openecraft_core::routing3d::Class;
 use egui::{pos2, vec2, Color32, Pos2, RichText};
@@ -35,6 +37,36 @@ enum CanvasTool {
 /// Drawing units of the plant drawing per metre ([`field::draw::draw`]).
 const UNITS: f32 = 10.0;
 
+/// A gesture on the selected outline: its corners at the start and where the pointer
+/// started (metres).
+struct OutlineDrag {
+    id: u64,
+    from: Vec<P>,
+    start: P,
+    kind: OutlineGesture,
+}
+
+enum OutlineGesture {
+    Move,
+    Corner(usize),
+    /// Turned about the middle.
+    Turn(P, Turn),
+}
+
+fn outline_points(o: &Outline) -> Vec<P> {
+    o.points.iter().map(|q| p(q[0], q[1])).collect()
+}
+
+/// The outline whose edge is within `tol` of `q` (metres): the nearest.
+fn outline_at(outlines: &[Outline], q: P, tol: f32) -> Option<u64> {
+    let edge = |o: &Outline| {
+        let mut pts = outline_points(o);
+        pts.extend(pts.first().copied());
+        polygon::distance(&pts, false, q)
+    };
+    outlines.iter().map(|o| (o.id, edge(o))).filter(|(_, d)| *d <= tol).min_by(|a, b| a.1.total_cmp(&b.1)).map(|x| x.0)
+}
+
 pub struct FieldUi {
     pub open: bool,
     tab: Tab,
@@ -46,6 +78,9 @@ pub struct FieldUi {
     outline: Vec<[f32; 2]>,
     node: Option<u64>,
     dragging: Option<u64>,
+    /// Selected outline (its id).
+    outline_sel: Option<u64>,
+    outline_drag: Option<OutlineDrag>,
     cable: Option<String>,
     /// Screen pixels per drawing unit and offset of the plant origin.
     zoom: f32,
@@ -65,6 +100,8 @@ impl Default for FieldUi {
             outline: Vec::new(),
             node: None,
             dragging: None,
+            outline_sel: None,
+            outline_drag: None,
             cable: None,
             zoom: 2.0,
             pan: vec2(40.0, 40.0),
@@ -131,7 +168,7 @@ impl App {
             let fu = &mut self.field_ui;
             ui.horizontal_wrapped(|ui| {
                 for (t, name, hint) in [
-                    (CanvasTool::Select, tr("Select"), tr("Select and drag nodes; drag the background to pan, scroll to zoom")),
+                    (CanvasTool::Select, tr("Select"), tr("Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom")),
                     (CanvasTool::Node, tr("Node"), tr("Click to add a node of the route network")),
                     (CanvasTool::Segment, tr("Segment"), tr("Click two nodes to connect them")),
                     (CanvasTool::Outline, tr("Outline"), tr("Click the corners of a machine or building, double-click to finish")),
@@ -234,6 +271,23 @@ impl App {
             let pts: Vec<Pos2> = fu.outline.iter().map(|q| to_screen(q[0], q[1])).collect();
             painter.add(egui::Shape::line(pts, (1.5, hl)));
         }
+        // The selected outline with its corners and turning handle.
+        let selected = fu.outline_sel.and_then(|id| self.session.prj.field.outlines.iter().find(|o| o.id == id)).map(outline_points);
+        let handles = match &selected {
+            Some(pts) if fu.tool == CanvasTool::Select => {
+                let mut turn = polygon::turn_handle(pts);
+                if let (Some(OutlineDrag { kind: OutlineGesture::Turn(pivot, _), .. }), Some((_, base))) = (&fu.outline_drag, turn) {
+                    turn = Some((*pivot, base));
+                }
+                Handles::new(polygon::grips(pts), turn, 0.0, |q| to_screen(q.x, q.y))
+            }
+            _ => Handles::default(),
+        };
+        if let Some(pts) = &selected {
+            let mut ring: Vec<Pos2> = pts.iter().map(|q| to_screen(q.x, q.y)).collect();
+            ring.extend(ring.first().copied());
+            painter.add(egui::Shape::line(ring, (2.5, hl)));
+        }
 
         // Interaction
         let nodes: Vec<(u64, Pos2)> = self.session.prj.field.nodes.iter().map(|n| (n.id, to_screen(n.x, n.y))).collect();
@@ -254,18 +308,73 @@ impl App {
             painter.text(rect.left_bottom() + vec2(6.0, -6.0), egui::Align2::LEFT_BOTTOM, format!("x {x:.1} m  y {y:.1} m"), egui::FontId::monospace(11.0), pal.line);
         }
         let pointer = resp.interact_pointer_pos();
+        let world = |s: Pos2| {
+            let (x, y) = to_world(s);
+            p(x, y)
+        };
+        // Pick distance of outlines: 9 px in metres.
+        let tol = 9.0 / (zoom * UNITS);
+        let dragging = match &fu.outline_drag {
+            Some(OutlineDrag { kind: OutlineGesture::Corner(i), .. }) => Some(Handle::Grip(openecraft_core::grips::Grip::Point(*i))),
+            Some(OutlineDrag { kind: OutlineGesture::Turn(..), .. }) => Some(Handle::Turn),
+            _ => None,
+        };
+        let hover_handle = resp.hover_pos().filter(|_| dragging.is_none() && fu.dragging.is_none()).and_then(|s| handles.hit(s));
         if resp.drag_started() && fu.tool == CanvasTool::Select && !gesture.touch {
-            fu.dragging = pointer.and_then(hit);
-            if fu.dragging.is_some() {
-                fu.node = fu.dragging;
+            let press = ui.input(|i| i.pointer.press_origin()).or(pointer);
+            let outlines = &self.session.prj.field.outlines;
+            let on = |id: u64| outlines.iter().find(|o| o.id == id).map(outline_points);
+            match (press.and_then(|s| handles.hit(s)), fu.outline_sel.and_then(on), press) {
+                (Some(h), Some(from), Some(s)) => {
+                    let start = world(s);
+                    let kind = match h {
+                        Handle::Grip(openecraft_core::grips::Grip::Point(i)) => OutlineGesture::Corner(i),
+                        _ => {
+                            let pivot = polygon::turn_handle(&from).map_or(start, |t| t.0);
+                            OutlineGesture::Turn(pivot, Turn::new(pivot, start))
+                        }
+                    };
+                    fu.outline_drag = fu.outline_sel.map(|id| OutlineDrag { id, from, start, kind });
+                }
+                _ => {
+                    fu.dragging = press.and_then(hit);
+                    if fu.dragging.is_some() {
+                        fu.node = fu.dragging;
+                        fu.outline_sel = None;
+                    } else if let Some(id) = press.and_then(|s| outline_at(outlines, world(s), tol)) {
+                        fu.outline_sel = Some(id);
+                        fu.node = None;
+                        fu.outline_drag = press.zip(on(id)).map(|(s, from)| OutlineDrag { id, from, start: world(s), kind: OutlineGesture::Move });
+                    }
+                }
             }
         }
         if resp.dragged() && !gesture.touch {
-            match (fu.dragging, pointer) {
-                (Some(id), Some(q)) => {
+            match (fu.dragging, &mut fu.outline_drag, pointer) {
+                (Some(id), _, Some(q)) => {
                     let (x, y) = to_world(q);
                     if let Some(n) = self.session.prj.field.nodes.iter_mut().find(|n| n.id == id) {
                         (n.x, n.y) = (snap(x), snap(y));
+                    }
+                }
+                (None, Some(drag), Some(s)) => {
+                    let q = world(s);
+                    let pts = match &mut drag.kind {
+                        OutlineGesture::Move => {
+                            let d = p(snap(q.x - drag.start.x), snap(q.y - drag.start.y));
+                            Some(drag.from.iter().map(|c| *c + d).collect())
+                        }
+                        OutlineGesture::Corner(i) => {
+                            let mut v = drag.from.clone();
+                            if let Some(c) = v.get_mut(*i) {
+                                *c = p(snap(q.x), snap(q.y));
+                            }
+                            Some(v)
+                        }
+                        OutlineGesture::Turn(pivot, turn) => turn.to(ui.input(|i| i.modifiers.alt), *pivot, q).map(|deg| polygon::turned(&drag.from, *pivot, deg)),
+                    };
+                    if let (Some(pts), Some(o)) = (pts, self.session.prj.field.outlines.iter_mut().find(|o| o.id == drag.id)) {
+                        o.points = pts.iter().map(|c| [c.x, c.y]).collect();
                     }
                 }
                 _ => fu.pan += resp.drag_delta(),
@@ -273,7 +382,14 @@ impl App {
         }
         if resp.drag_stopped() {
             fu.dragging = None;
+            fu.outline_drag = None;
         }
+        handles.cursor(ui.ctx(), hover_handle, dragging);
+        let turning = match (&fu.outline_drag, resp.hover_pos()) {
+            (Some(OutlineDrag { kind: OutlineGesture::Turn(_, t), .. }), Some(s)) => Some((s, t.deg)),
+            _ => None,
+        };
+        handles.draw(&painter, (hl, pal.paper), dragging.or(hover_handle), turning);
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
         if gestures.double_clicked(crate::gestures::MouseAction::FinishByDoubleClick, &resp, mods) && fu.tool == CanvasTool::Outline && fu.outline.len() >= 3 {
@@ -284,7 +400,10 @@ impl App {
             if let Some(q) = pointer {
                 let (x, y) = to_world(q);
                 match fu.tool {
-                    CanvasTool::Select => fu.node = hit(q),
+                    CanvasTool::Select => {
+                        fu.node = hit(q);
+                        fu.outline_sel = if fu.node.is_some() { None } else { outline_at(&self.session.prj.field.outlines, p(x, y), tol) };
+                    }
                     CanvasTool::Node => {
                         let id = self.session.prj.new_id();
                         self.session.prj.field.nodes.push(Node { id, name: String::new(), x: snap(x), y: snap(y), z: 0.0 });
@@ -395,6 +514,10 @@ impl App {
             let mut remove = None;
             for (i, o) in f.outlines.iter_mut().enumerate() {
                 ui.horizontal(|ui| {
+                    let selected = self.field_ui.outline_sel == Some(o.id);
+                    if ui.selectable_label(selected, "⬉").on_hover_text(tr("Select")).clicked() {
+                        self.field_ui.outline_sel = if selected { None } else { Some(o.id) };
+                    }
                     ui.add(egui::TextEdit::singleline(&mut o.name).desired_width(110.0));
                     ui.checkbox(&mut o.conductive, tr("Conductive frame")).on_hover_text(tr("Must be connected to the equipotential bonding"));
                     ui.weak(tr_fmt!("{} corners", o.points.len()));

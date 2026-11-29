@@ -472,6 +472,26 @@ pub fn wall_length_set(pts: &[[f32; 2]], i: usize, length: f32) -> Result<Vec<[f
     Ok(v)
 }
 
+/// Corners of an outline with corner `i` (the start of wall `i`) moved to `to`: the
+/// walls on both sides of it follow at their right angles, the corners before and after
+/// it move with them.
+pub fn moved_corner(pts: &[[f32; 2]], i: usize, to: [f32; 2]) -> Result<Vec<[f32; 2]>, String> {
+    let n = pts.len();
+    let c = *pts.get(i).ok_or_else(|| tr_fmt!("No wall {}", i + 1))?;
+    let mut v = pts.to_vec();
+    for k in [(i + n - 1) % n, (i + 1) % n] {
+        // A wall along x keeps its z with the corner, a wall along z its x.
+        if (pts[k][1] - c[1]).abs() < 0.01 {
+            v[k][1] = to[1];
+        } else {
+            v[k][0] = to[0];
+        }
+    }
+    v[i] = to;
+    check_outline(&v)?;
+    Ok(v)
+}
+
 /// A new room: a rectangle of `width` × `depth` and `height` mm (inside).
 pub fn new_room(prj: &mut Project, name: &str, width: f32, depth: f32, height: f32) -> Enclosure {
     let id = prj.new_id().max(1);
@@ -975,6 +995,21 @@ pub fn moved_inner_wall(e: &Enclosure, id: u64, offset: f32, length: Option<f32>
     }
     if let Some(t) = thickness {
         w.thickness = t;
+    }
+    check_inner(e, &w)?;
+    Ok(w)
+}
+
+/// An inner wall with its end `end` (0: `a`, 1: `b`) moved along it to where `to` lies
+/// across from it; it keeps its direction and is checked like a new one.
+pub fn moved_inner_end(e: &Enclosure, id: u64, end: usize, to: [f32; 2]) -> Result<InnerWall, String> {
+    let w0 = e.inner_walls.iter().find(|w| w.id == id).cloned().ok_or_else(|| tr("No such inner wall").to_string())?;
+    let mut w = w0.clone();
+    let along_x = (w.a[1] - w.b[1]).abs() < 0.01;
+    let k = usize::from(!along_x);
+    if end == 0 { w.a[k] = to[k] } else { w.b[k] = to[k] }
+    if (w.b[k] - w.a[k]) * (w0.b[k] - w0.a[k]) <= 0.0 {
+        return Err(tr_fmt!("Inner walls are at least {} mm long and 10 mm thick", MIN_WALL));
     }
     check_inner(e, &w)?;
     Ok(w)

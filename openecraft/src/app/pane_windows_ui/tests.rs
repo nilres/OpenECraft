@@ -1,5 +1,6 @@
 use super::*;
 use super::super::dock_ui::PaneRequest;
+use eframe::Storage as _;
 
 fn app() -> (App, egui::Context) {
     let ctx = egui::Context::default();
@@ -91,11 +92,112 @@ fn gather_windows_forgets_maximized_and_full_screen() {
     app.run(&ctx, Cmd::View3dInWindow);
     let id = app.shell.windows.find(Pane::LayoutView).unwrap();
     let w = app.shell.windows.get_mut(id).unwrap();
-    w.rect = Some([5000.0, 0.0, 800.0, 600.0]);
+    w.geometry = Some(Geometry::of([5000.0, 0.0], [800.0, 600.0], 1.0));
     w.maximized = true;
     assert!(app.cmd_enabled(Cmd::GatherWindows));
     app.run(&ctx, Cmd::GatherWindows);
     let w = app.shell.windows.get(id).unwrap();
     assert!(!w.maximized && !w.fullscreen);
-    assert!(w.rect.unwrap()[0] < 1000.0, "on the main window's monitor");
+    assert!(w.geometry.unwrap().pixels[0] < 1000.0, "on the main window's monitor");
+}
+
+#[test]
+fn a_window_opens_again_where_it_was_on_a_monitor_of_another_scale() {
+    let mut main = dock::default_tree_for(Workspace::Panel);
+    let mut windows = crate::pane_windows::PaneWindows::default();
+    let id = windows.open(&mut main, Pane::LayoutView).unwrap();
+    assert_eq!(id, 2);
+    let mut w = windows.get(id).unwrap().clone();
+    // Maximized on the upright monitor at 100 % right of a 4K monitor at 150 %.
+    w.geometry = Some(Geometry::of([3840.0, 229.0], [1200.0, 1880.0], 1.0));
+    w.maximized = true;
+    let mut placed = Placed { at: [3840.0, 229.0, 1200.0, 1880.0], settle: SETTLE_FRAMES, hold: 0, frame: 0 };
+    // The system opened it with the scale of the 4K monitor: it moves on to its pixels.
+    let wrong = Shown { outer: Some(egui::Rect::from_min_size(egui::pos2(3840.0, 229.0), egui::vec2(1200.0, 1910.0))), inner: Some(egui::Rect::from_min_size(egui::pos2(3840.0, 259.0), egui::vec2(1200.0, 1880.0))), maximized: Some(false), fullscreen: Some(false), minimized: Some(false), pixels_per_point: 1.5 };
+    let sent = follow_window(&mut w, &mut placed, wrong);
+    assert!(sent.contains(&egui::ViewportCommand::OuterPosition(egui::pos2(2560.0, 229.0 / 1.5))), "{sent:?}");
+    assert!(!sent.contains(&egui::ViewportCommand::Maximized(true)), "not before it is there");
+    assert_eq!(w.geometry, Some(Geometry::of([3840.0, 229.0], [1200.0, 1880.0], 1.0)), "kept while it moves");
+    assert!(w.maximized);
+    // There: maximized as it was.
+    let there = Shown { pixels_per_point: 1.0, ..wrong };
+    let sent = follow_window(&mut w, &mut placed, there);
+    assert!(sent.contains(&egui::ViewportCommand::Maximized(true)), "{sent:?}");
+    assert!(!sent.iter().any(|c| matches!(c, egui::ViewportCommand::OuterPosition(_))));
+    // The system takes a moment to maximize it: its state is read after that.
+    for _ in 0..HOLD_FRAMES {
+        follow_window(&mut w, &mut placed, there);
+        assert!(w.maximized);
+    }
+    // Then where the user puts it is noted.
+    let moved = Shown { outer: Some(egui::Rect::from_min_size(egui::pos2(100.0, 80.0), egui::vec2(900.0, 630.0))), inner: Some(egui::Rect::from_min_size(egui::pos2(100.0, 100.0), egui::vec2(900.0, 600.0))), maximized: Some(false), fullscreen: Some(false), minimized: Some(false), pixels_per_point: 1.5 };
+    assert!(follow_window(&mut w, &mut placed, moved).is_empty());
+    assert!(!w.maximized);
+    assert_eq!(w.geometry, Some(Geometry { pixels: [150.0, 120.0], pixels_per_point: 1.5, size: [900.0, 600.0] }));
+    let full = Shown { fullscreen: Some(true), ..moved };
+    follow_window(&mut w, &mut placed, Shown { outer: Some(egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(2560.0, 1440.0))), ..full });
+    assert!(w.fullscreen);
+    assert_eq!(w.geometry.unwrap().pixels, [150.0, 120.0], "the place to come back to");
+}
+
+#[test]
+fn a_minimized_window_keeps_its_place() {
+    let mut main = dock::default_tree_for(Workspace::Panel);
+    let mut windows = crate::pane_windows::PaneWindows::default();
+    let id = windows.open(&mut main, Pane::LayoutView).unwrap();
+    let mut w = windows.get(id).unwrap().clone();
+    w.geometry = Some(Geometry::of([3840.0, 229.0], [1200.0, 1880.0], 1.0));
+    w.maximized = true;
+    let mut placed = Placed { at: [0.0; 4], settle: 0, hold: 0, frame: 0 };
+    let minimized = Shown { outer: None, inner: None, maximized: Some(false), fullscreen: Some(false), minimized: Some(true), pixels_per_point: 1.0 };
+    assert!(follow_window(&mut w, &mut placed, minimized).is_empty());
+    assert!(w.maximized, "maximized again when it is restored");
+    assert!(w.geometry.is_some());
+}
+
+/// The storage of eframe in memory.
+#[derive(Default)]
+struct Memory(HashMap<String, String>);
+
+impl eframe::Storage for Memory {
+    fn get_string(&self, key: &str) -> Option<String> {
+        self.0.get(key).cloned()
+    }
+
+    fn set_string(&mut self, key: &str, value: String) {
+        self.0.insert(key.to_string(), value);
+    }
+
+    fn remove_string(&mut self, key: &str) {
+        self.0.remove(key);
+    }
+
+    fn flush(&mut self) {}
+}
+
+#[test]
+fn the_main_window_opens_where_it_was_before_it_was_minimized() {
+    let mut storage = Memory::default();
+    storage.set_string("window", "on the second monitor".into());
+    let mut main = MainWindow::new(Some(&storage));
+    let ctx = egui::Context::default();
+    let minimized = |on: bool| {
+        let mut input = egui::RawInput::default();
+        input.viewports.entry(egui::ViewportId::ROOT).or_default().minimized = Some(on);
+        input
+    };
+    // Minimized, eframe notes the place Windows gives it then.
+    ctx.run_ui(minimized(true), |ui| main.watch(ui.ctx())).drop_without_applying_deltas();
+    storage.set_string("window", "at -32000 without a size".into());
+    main.keep(&mut storage);
+    assert_eq!(storage.get_string("window").as_deref(), Some("on the second monitor"));
+    // Restored and moved, the new place counts.
+    ctx.run_ui(minimized(false), |ui| main.watch(ui.ctx())).drop_without_applying_deltas();
+    storage.set_string("window", "on the first monitor".into());
+    main.keep(&mut storage);
+    assert_eq!(storage.get_string("window").as_deref(), Some("on the first monitor"));
+    ctx.run_ui(minimized(true), |ui| main.watch(ui.ctx())).drop_without_applying_deltas();
+    storage.set_string("window", "at -32000 without a size".into());
+    main.keep(&mut storage);
+    assert_eq!(storage.get_string("window").as_deref(), Some("on the first monitor"));
 }

@@ -1198,6 +1198,7 @@ Markup text	Markeringstekst
 Master data	Stamdata
 Max. pressure	Maks. tryk
 Max. width	Maks. bredde
+Maximize	Maksimer
 Maximum fill of a carrier	Maksimal fyldning af en kabelbærer
 Mean: typical operation	Middel: typisk drift
 Measure	Mål
@@ -1215,6 +1216,7 @@ Middle button	Midterste knap
 Middle of the PV array in the floor plan of the building	Midten af solcelleanlægget i bygningens plantegning
 Middle of the PV array in the plant	Midten af solcellefeltet i anlægget
 Min. bend radius	Min. bøjningsradius
+Minimize	Minimer
 Minimize the ribbon	Minimér båndet
 Mirror	Spejl
 Mirror (selection or symbol being placed)	Spejlvend (markering eller symbol, der placeres)
@@ -1835,6 +1837,7 @@ Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering
 Reset to standard	Nulstil til standard
 Restart and update	Genstart og opdater
+Restore down	Gendan
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
 Results of the project check	Resultater af projektkontrollen
 Retry connection	Prøv forbindelsen igen
@@ -2003,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Vælg en ledning i listen eller i 3
 Select all	Markér alt
 Select an element in the list or the drawing.	Vælg et element i listen eller tegningen.
 Select an item in the list or in the 3D view.	Vælg et element på listen eller i 3D-visningen.
-Select and drag elements; Del deletes	Markér og træk elementer; Del sletter
-Select and drag nodes; drag the background to pan, scroll to zoom	Vælg og træk knuder; træk i baggrunden for at panorere, rul for at zoome
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markér og træk elementer; håndtagene på det markerede ændrer dets størrelse, det runde håndtag drejer det; Del sletter
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vælg og træk knuder og omrids, hjørnerne af et markeret omrids og dets runde håndtag; træk i baggrunden for at panorere, rul for at zoome
 Select assembly	Vælg samling
 Select device	Vælg enhed
 Select none	Vælg ingen

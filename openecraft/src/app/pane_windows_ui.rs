@@ -5,17 +5,72 @@
 
 use super::*;
 use crate::dock::{self, Pane};
+use crate::pane_windows::{Geometry, PaneWindow};
+
+/// Frames a window that opens again has to get to its place (`Placed::settle`).
+const SETTLE_FRAMES: u8 = 30;
+/// Frames after it was maximized or made full screen again before its state is read.
+const HOLD_FRAMES: u8 = 10;
 
 /// Where a window of panes was put when it opened. Its viewport is given the same
 /// place every frame, so that egui does not move it back while the user moves it.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Placed {
-    rect: [f32; 4],
-    maximized: bool,
-    fullscreen: bool,
+    /// Outer position and inner size in points given to its viewport.
+    at: [f32; 4],
+    /// Frames left to move the window to its geometry: the system opens a window with
+    /// the scale of the monitor it opens on, the geometry may be on a monitor with
+    /// another one. Then it is maximized or full screen as it was.
+    settle: u8,
+    /// Frames left before the state of the window is read again (the system takes a
+    /// moment to maximize it).
+    hold: u8,
     /// The frame it was last shown in: a window not shown for a frame was closed by
     /// egui and opens again where it was last.
     frame: u64,
+}
+
+/// What a window of the system reports of itself.
+#[derive(Clone, Copy, Debug)]
+struct Shown {
+    outer: Option<egui::Rect>,
+    inner: Option<egui::Rect>,
+    maximized: Option<bool>,
+    fullscreen: Option<bool>,
+    minimized: Option<bool>,
+    pixels_per_point: f32,
+}
+
+/// eframe notes where the main window is before `App::save`, also while it is
+/// minimized: Windows has it at -32000 then, without a size, and it would open there
+/// (or tiny). What eframe noted before it was minimized is kept instead.
+#[derive(Debug, Default)]
+pub(super) struct MainWindow {
+    minimized: bool,
+    noted: Option<String>,
+}
+
+impl MainWindow {
+    /// The key of eframe for the main window.
+    const KEY: &str = "window";
+
+    pub(super) fn new(storage: Option<&dyn eframe::Storage>) -> MainWindow {
+        MainWindow { minimized: false, noted: storage.and_then(|s| s.get_string(Self::KEY)) }
+    }
+
+    /// Every frame of the main window.
+    pub(super) fn watch(&mut self, ctx: &egui::Context) {
+        self.minimized = ctx.input(|i| i.viewport().minimized == Some(true));
+    }
+
+    /// In `App::save`, after eframe noted the main window.
+    pub(super) fn keep(&mut self, storage: &mut dyn eframe::Storage) {
+        match (&self.noted, self.minimized) {
+            (Some(noted), true) => storage.set_string(Self::KEY, noted.clone()),
+            (_, false) => self.noted = storage.get_string(Self::KEY),
+            (None, true) => {}
+        }
+    }
 }
 
 fn viewport_id(id: u32) -> egui::ViewportId {
@@ -59,31 +114,36 @@ impl App {
         for (n, id) in self.shell.windows.ids().into_iter().enumerate() {
             let title = self.pane_window_title(id);
             let Some(w) = self.shell.windows.get_mut(id) else { continue };
-            // A new window opens over the main window, a little offset per window.
-            let default = || {
-                let at = main.map_or(egui::pos2(80.0, 80.0), |r| r.min) + egui::vec2(60.0, 60.0) * (n + 1) as f32;
-                let size = main.map_or(egui::vec2(1100.0, 760.0), |r| r.size() * 0.75);
-                [at.x, at.y, size.x, size.y]
+            let fresh = || match w.geometry {
+                // Where it was last, maximized or full screen once it is there.
+                Some(g) => {
+                    let [x, y] = g.position(g.pixels_per_point);
+                    Placed { at: [x, y, g.size[0], g.size[1]], settle: SETTLE_FRAMES, hold: 0, frame }
+                }
+                // A new window opens over the main window, a little offset per window.
+                None => {
+                    let at = main.map_or(egui::pos2(80.0, 80.0), |r| r.min) + egui::vec2(60.0, 60.0) * (n + 1) as f32;
+                    let size = main.map_or(egui::vec2(1100.0, 760.0), |r| r.size() * 0.75);
+                    Placed { at: [at.x, at.y, size.x, size.y], settle: 0, hold: 0, frame }
+                }
             };
-            let fresh = Placed { rect: w.rect.unwrap_or_else(default), maximized: w.maximized, fullscreen: w.fullscreen, frame };
-            let placed = self.window_placed.entry(id).or_insert(fresh);
+            let placed = self.window_placed.entry(id).or_insert_with(fresh);
             if placed.frame + 1 < frame {
-                *placed = fresh;
+                *placed = fresh();
             }
             placed.frame = frame;
-            let placed = *placed;
-            let [x, y, width, height] = placed.rect;
+            let [x, y, width, height] = placed.at;
             let builder = egui::ViewportBuilder::default()
                 .with_title(title)
                 .with_position([x, y])
                 .with_inner_size([width, height])
                 .with_min_inner_size([320.0, 240.0])
-                .with_maximized(placed.maximized)
-                .with_fullscreen(placed.fullscreen);
+                // Only the main window has the title bar of the app.
+                .with_decorations(true);
             let mut tree = std::mem::replace(&mut w.tree, egui_tiles::Tree::empty(egui::Id::unique("pane_window_swap")));
             let mut request = None;
             let mut closed = false;
-            let mut info = None;
+            let mut shown = None;
             // The window's tree is out of `windows`: what its panes and keys ask for
             // waits until it is back (`deferred`).
             self.in_dock = true;
@@ -95,9 +155,9 @@ impl App {
                 }
                 let vctx = ui.ctx().clone();
                 closed = vctx.input(|i| i.viewport().close_requested());
-                info = Some(vctx.input(|i| {
+                shown = Some(vctx.input(|i| {
                     let v = i.viewport();
-                    (v.outer_rect, v.inner_rect, v.maximized, v.fullscreen)
+                    Shown { outer: v.outer_rect, inner: v.inner_rect, maximized: v.maximized, fullscreen: v.fullscreen, minimized: v.minimized, pixels_per_point: i.pixels_per_point }
                 }));
                 // The keys of the commands work in the window too.
                 self.window_keys(&vctx);
@@ -106,12 +166,12 @@ impl App {
             self.in_dock = false;
             let Some(w) = self.shell.windows.get_mut(id) else { continue };
             w.tree = tree;
-            if let Some((outer, inner, maximized, fullscreen)) = info {
-                w.maximized = maximized.unwrap_or(w.maximized);
-                w.fullscreen = fullscreen.unwrap_or(w.fullscreen);
-                // The place to come back to: the one before it was maximized.
-                if let (Some(o), Some(i), false, false) = (outer, inner, w.maximized, w.fullscreen) {
-                    w.rect = Some([o.min.x, o.min.y, i.width(), i.height()]);
+            if let (Some(s), Some(placed)) = (shown, self.window_placed.get_mut(&id)) {
+                for c in follow_window(w, placed, s) {
+                    ctx.send_viewport_cmd_to(viewport_id(id), c);
+                }
+                if placed.settle > 0 || placed.hold > 0 {
+                    ctx.request_repaint();
                 }
             }
             // The close button of a tab closed its last pane.
@@ -135,7 +195,7 @@ impl App {
     /// Gather windows: the windows of panes come onto the monitor of the main window,
     /// neither maximized nor full screen (a window may be on a monitor that is gone).
     pub(super) fn gather_windows(&mut self, ctx: &egui::Context) {
-        let main = ctx.input(|i| i.viewport().outer_rect);
+        let (main, pixels_per_point) = ctx.input(|i| (i.viewport().outer_rect, i.pixels_per_point));
         let at = main.map_or(egui::pos2(40.0, 40.0), |r| r.min);
         let size = main.map_or(egui::vec2(1100.0, 760.0), |r| r.size() * 0.75);
         for (n, w) in self.shell.windows.list.iter_mut().enumerate() {
@@ -143,13 +203,18 @@ impl App {
             let pos = at + egui::vec2(48.0, 48.0) * (n + 1) as f32;
             ctx.send_viewport_cmd_to(vid, egui::ViewportCommand::Fullscreen(false));
             ctx.send_viewport_cmd_to(vid, egui::ViewportCommand::Maximized(false));
-            ctx.send_viewport_cmd_to(vid, egui::ViewportCommand::OuterPosition(pos));
-            ctx.send_viewport_cmd_to(vid, egui::ViewportCommand::InnerSize(size));
             ctx.send_viewport_cmd_to(vid, egui::ViewportCommand::Focus);
-            w.rect = Some([pos.x, pos.y, size.x, size.y]);
+            // The pixels of the main window's monitor: the window moves there in the
+            // next frames, whatever the scale of the monitor it is on now.
+            w.geometry = Some(Geometry::of([pos.x, pos.y], [size.x, size.y], pixels_per_point));
             w.maximized = false;
             w.fullscreen = false;
+            if let Some(placed) = self.window_placed.get_mut(&w.id) {
+                placed.settle = SETTLE_FRAMES;
+                placed.hold = 0;
+            }
         }
+        ctx.request_repaint();
     }
 
     /// Full screen for the window in use (the main window or a window of panes), or
@@ -159,6 +224,55 @@ impl App {
         let (id, full) = focused.unwrap_or_else(|| (egui::ViewportId::ROOT, ctx.input(|i| i.viewport().fullscreen.unwrap_or(false))));
         ctx.send_viewport_cmd_to(id, egui::ViewportCommand::Fullscreen(!full));
     }
+}
+
+/// After a frame of a window of the system: moves a window that opened again to its
+/// place, then maximizes it or makes it full screen as it was; afterwards notes where
+/// the user put it, so that it opens there when the app starts again. The commands for
+/// the window.
+fn follow_window(w: &mut PaneWindow, placed: &mut Placed, s: Shown) -> Vec<egui::ViewportCommand> {
+    let mut sent = Vec::new();
+    // A minimized window has no place and does not tell whether it was maximized.
+    if s.minimized == Some(true) {
+        return sent;
+    }
+    if placed.settle > 0 {
+        placed.settle -= 1;
+        let there = match (w.geometry, s.outer, s.inner) {
+            (Some(g), Some(o), Some(i)) => {
+                let there = g.holds([o.min.x, o.min.y], [i.width(), i.height()], s.pixels_per_point);
+                if !there {
+                    let [x, y] = g.position(s.pixels_per_point);
+                    sent.push(egui::ViewportCommand::OuterPosition(egui::pos2(x, y)));
+                    sent.push(egui::ViewportCommand::InnerSize(egui::vec2(g.size[0], g.size[1])));
+                }
+                there
+            }
+            // The system does not tell where its windows are (Wayland).
+            _ => true,
+        };
+        if there || placed.settle == 0 {
+            placed.settle = 0;
+            if w.fullscreen {
+                sent.push(egui::ViewportCommand::Fullscreen(true));
+            } else if w.maximized {
+                sent.push(egui::ViewportCommand::Maximized(true));
+            }
+            placed.hold = if w.fullscreen || w.maximized { HOLD_FRAMES } else { 0 };
+        }
+        return sent;
+    }
+    if placed.hold > 0 {
+        placed.hold -= 1;
+        return sent;
+    }
+    w.maximized = s.maximized.unwrap_or(w.maximized);
+    w.fullscreen = s.fullscreen.unwrap_or(w.fullscreen);
+    // The place to come back to: the one before it was maximized.
+    if let (Some(o), Some(i), false, false) = (s.outer, s.inner, w.maximized, w.fullscreen) {
+        w.geometry = Some(Geometry::of([o.min.x, o.min.y], [i.width(), i.height()], s.pixels_per_point));
+    }
+    sent
 }
 
 #[cfg(test)]

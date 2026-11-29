@@ -1198,6 +1198,7 @@ Markup text	Text značky
 Master data	Kmenová data
 Max. pressure	Max. tlak
 Max. width	Max. šířka
+Maximize	Maximalizovat
 Maximum fill of a carrier	Maximální zaplnění nosné konstrukce
 Mean: typical operation	Střední: typický provoz
 Measure	Měřit
@@ -1215,6 +1216,7 @@ Middle button	Prostřední tlačítko
 Middle of the PV array in the floor plan of the building	Střed FV pole v půdorysu budovy
 Middle of the PV array in the plant	Střed FV pole v zařízení
 Min. bend radius	Min. poloměr ohybu
+Minimize	Minimalizovat
 Minimize the ribbon	Minimalizovat pás karet
 Mirror	Zrcadlit
 Mirror (selection or symbol being placed)	Zrcadlit (výběr nebo umísťovaný symbol)
@@ -1835,6 +1837,7 @@ Reset the ribbon	Obnovit pás karet
 Reset to automatic placement	Obnovit automatické umístění
 Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
+Restore down	Obnovit
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
 Results of the project check	Výsledky kontroly projektu
 Retry connection	Zkusit připojení znovu
@@ -2003,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Vyberte vodič v seznamu nebo ve 3D
 Select all	Vybrat vše
 Select an element in the list or the drawing.	Vyberte prvek v seznamu nebo ve výkresu.
 Select an item in the list or in the 3D view.	Vyberte prvek v seznamu nebo ve 3D zobrazení.
-Select and drag elements; Del deletes	Vyberte a přetáhněte prvky; Del odstraní
-Select and drag nodes; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Vyberte a přetáhněte prvky; úchyty vybraného mění jeho velikost, kulatý úchyt jím otáčí; Del odstraní
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly a obrysy, rohy vybraného obrysu a jeho kulatý úchyt; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
 Select assembly	Vybrat sestavu
 Select device	Vybrat přístroj
 Select none	Nevybrat nic

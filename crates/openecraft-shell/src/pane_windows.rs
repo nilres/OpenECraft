@@ -9,16 +9,57 @@ use crate::dock::{self, Pane};
 use egui_tiles::{Tile, Tree};
 use serde::{Deserialize, Serialize};
 
+/// Where a window is on the monitors when it is neither maximized nor full screen. The
+/// position is kept in pixels of the system, which mean the same on every monitor, and
+/// the size in points: a point is 1.5 pixels on a 4K monitor at 150 % and one on a
+/// monitor at 100 % beside it (turned upright, say), so a position in points would
+/// come back on another monitor.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Geometry {
+    /// Outer position (title bar) in pixels of the system.
+    pub pixels: [f32; 2],
+    /// Pixels per point of the window then, with the zoom of the UI.
+    pub pixels_per_point: f32,
+    /// Inner size in points.
+    pub size: [f32; 2],
+}
+
+impl Geometry {
+    /// Pixels a window may be off and still be in its place (rounding of the system).
+    const TOLERANCE: f32 = 2.0;
+
+    /// The geometry of a window from what egui reports: outer position and inner size
+    /// in points and its pixels per point.
+    pub fn of(outer: [f32; 2], size: [f32; 2], pixels_per_point: f32) -> Geometry {
+        Geometry { pixels: [outer[0] * pixels_per_point, outer[1] * pixels_per_point], pixels_per_point, size }
+    }
+
+    /// The outer position in points of a window with `pixels_per_point` (the monitor it
+    /// is on now) that puts it on the same pixels.
+    pub fn position(&self, pixels_per_point: f32) -> [f32; 2] {
+        [self.pixels[0] / pixels_per_point, self.pixels[1] / pixels_per_point]
+    }
+
+    /// Whether a window with this outer position and inner size in points is in this
+    /// place.
+    pub fn holds(&self, outer: [f32; 2], size: [f32; 2], pixels_per_point: f32) -> bool {
+        let at = Geometry::of(outer, size, pixels_per_point);
+        let near = |a: [f32; 2], b: [f32; 2], tolerance: f32| (a[0] - b[0]).abs() <= tolerance && (a[1] - b[1]).abs() <= tolerance;
+        let points = (Self::TOLERANCE / pixels_per_point.max(0.1)).max(1.0);
+        near(at.pixels, self.pixels, Self::TOLERANCE) && near(size, self.size, points)
+    }
+}
+
 /// A window with panes.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PaneWindow {
     /// Number of the window, for its viewport and its title ("window 2").
     pub id: u32,
     pub tree: Tree<Pane>,
-    /// Where the window was last: outer position and inner size in points
-    /// (`[x, y, width, height]`), `None` until it was shown.
+    /// Where the window was last when it was neither maximized nor full screen (where it
+    /// goes back to from there), `None` until it was shown.
     #[serde(default)]
-    pub rect: Option<[f32; 4]>,
+    pub geometry: Option<Geometry>,
     #[serde(default)]
     pub maximized: bool,
     #[serde(default)]
@@ -27,7 +68,7 @@ pub struct PaneWindow {
 
 impl PaneWindow {
     fn new(id: u32, pane: Pane) -> PaneWindow {
-        PaneWindow { id, tree: Tree::new_tabs(egui::Id::unique(("pane_window", id)), vec![pane]), rect: None, maximized: false, fullscreen: false }
+        PaneWindow { id, tree: Tree::new_tabs(egui::Id::unique(("pane_window", id)), vec![pane]), geometry: None, maximized: false, fullscreen: false }
     }
 
     pub fn panes(&self) -> Vec<Pane> {

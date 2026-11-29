@@ -47,6 +47,11 @@ cliente, distinto en cada proyecto), ajustado a su rectángulo con su relación 
 aspecto; la portada muestra el logotipo del proyecto sobre el nombre del proyecto o en
 un lugar propio (*Propiedades del proyecto › Logotipo en la portada*,
 `set_cover_logo`). Los formularios de informe dibujados admiten los mismos elementos.
+En ambos editores un elemento seleccionado muestra tiradores: los rectángulos y las
+imágenes se redimensionan por sus esquinas y los puntos medios de sus bordes, los códigos
+QR por sus esquinas (siguen siendo cuadrados), las líneas por sus extremos; un tirador
+redondo gira líneas y textos en pasos de 15° (1° manteniendo Alt), y las propiedades
+admiten el ancho y el alto de rectángulos e imágenes y la longitud de las líneas.
 Cada elemento se puede limitar a páginas de algunos tipos (p. ej. un campo solo en las
 páginas de informe) o a un marcador de posición relleno (p. ej. la segunda fila de una
 tabla de revisiones solo con `{rev.2.name}`); las líneas, los rectángulos y los textos

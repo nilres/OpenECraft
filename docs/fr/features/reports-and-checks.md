@@ -49,6 +49,11 @@ exemple celui du client, différent dans chaque projet), ajusté dans son rectan
 son rapport d'aspect ; la page de garde montre le logo du projet au-dessus du nom du
 projet ou à une place propre (*Propriétés du projet › Logo sur la page de garde*,
 `set_cover_logo`). Les formulaires de rapport dessinés prennent les mêmes éléments.
+Dans les deux éditeurs, un élément sélectionné montre des poignées : les rectangles et les
+images se redimensionnent à leurs coins et aux milieux de leurs bords, les codes QR à leurs
+coins (ils restent carrés), les lignes à leurs extrémités ; une poignée ronde fait pivoter
+lignes et textes par pas de 15° (1° avec Alt enfoncé), et les propriétés prennent la
+largeur et la hauteur des rectangles et des images et la longueur des lignes.
 Chaque élément peut être limité aux pages de certains types (par exemple un champ
 seulement sur les pages de rapport) ou à un espace réservé rempli (par exemple la
 deuxième ligne d'un tableau de révisions seulement avec `{rev.2.name}`) ; les lignes, les

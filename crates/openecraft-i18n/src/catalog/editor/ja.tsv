@@ -1178,6 +1178,7 @@ Markup text	マークアップテキスト
 Master data	マスターデータ
 Max. pressure	最大圧力
 Max. width	最大幅
+Maximize	最大化
 Maximum fill of a carrier	支持材の最大占有率
 Mean: typical operation	平均：通常運転
 Measure	測定
@@ -1195,6 +1196,7 @@ Middle button	中ボタン
 Middle of the PV array in the floor plan of the building	建物の平面図におけるPVアレイの中心
 Middle of the PV array in the plant	施設内のPVアレイの中心
 Min. bend radius	最小曲げ半径
+Minimize	最小化
 Minimize the ribbon	リボンを最小化
 Mirror	反転
 Mirror (selection or symbol being placed)	反転 (選択内容または配置中のシンボル)
@@ -1808,6 +1810,7 @@ Reset the ribbon	リボンをリセット
 Reset to automatic placement	自動配置に戻す
 Reset to standard	標準にリセット
 Restart and update	再起動して更新
+Restore down	元のサイズに戻す
 Resulting: {} · {} · {} · {} m	結果: {} · {} · {} · {} m
 Results of the project check	プロジェクトのチェック結果
 Retry connection	接続を再試行
@@ -1974,8 +1977,7 @@ Select a wire in the list or in the 3D view.	リストまたは 3D ビューで�
 Select all	すべて選択
 Select an element in the list or the drawing.	リストまたは図面で要素を選択してください。
 Select an item in the list or in the 3D view.	リストまたは 3D ビューでアイテムを選択してください。
-Select and drag elements; Del deletes	要素を選択してドラッグ。Del で削除
-Select and drag nodes; drag the background to pan, scroll to zoom	ノードを選択してドラッグします。背景をドラッグするとパン、スクロールするとズームします
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	要素を選択してドラッグ。選択した要素のグリップでサイズを変更し、丸いハンドルで回転。Del で削除
 Select assembly	アセンブリを選択
 Select device	デバイスを選択
 Select none	選択を解除

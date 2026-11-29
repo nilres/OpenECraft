@@ -1,0 +1,8 @@
+{
+  "hook": "Wire the cabinet with a checklist.",
+  "route": "Every wire shows its route, its colour and its length.",
+  "tick": "Done? Tick it off, and pick the next one.",
+  "again": "Its route lights up in the cabinet.",
+  "count": "Open E Craft counts the wires, and the metres.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

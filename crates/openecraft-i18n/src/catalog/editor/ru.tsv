@@ -1197,6 +1197,7 @@ Markup text	Текст пометки
 Master data	Основные данные
 Max. pressure	Макс. давление
 Max. width	Макс. ширина
+Maximize	Развернуть
 Maximum fill of a carrier	Максимальное заполнение кабельной конструкции
 Mean: typical operation	Средняя: типичная работа
 Measure	Измерить
@@ -1214,6 +1215,7 @@ Middle button	Средняя кнопка
 Middle of the PV array in the floor plan of the building	Середина фотоэлектрического поля на плане здания
 Middle of the PV array in the plant	Середина фотоэлектрического поля в установке
 Min. bend radius	Мин. радиус изгиба
+Minimize	Свернуть
 Minimize the ribbon	Свернуть ленту
 Mirror	Отразить
 Mirror (selection or symbol being placed)	Отразить (выделенное или размещаемый символ)
@@ -1834,6 +1836,7 @@ Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
+Restore down	Восстановить
 Resulting: {} · {} · {} · {} m	Итог: {} · {} · {} · {} м
 Results of the project check	Результаты проверки проекта
 Retry connection	Повторить подключение
@@ -2002,8 +2005,8 @@ Select a wire in the list or in the 3D view.	Выберите провод в с
 Select all	Выделить все
 Select an element in the list or the drawing.	Выберите элемент в списке или на чертеже.
 Select an item in the list or in the 3D view.	Выберите элемент в списке или в 3D-виде.
-Select and drag elements; Del deletes	Выбирайте и перетаскивайте элементы; Del удаляет
-Select and drag nodes; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Выбирайте и перетаскивайте элементы; маркеры выбранного меняют его размер, круглый маркер поворачивает его; Del удаляет
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы и контуры, углы выбранного контура и его круглый маркер; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
 Select assembly	Выбрать сборку
 Select device	Выбрать устройство
 Select none	Снять выделение

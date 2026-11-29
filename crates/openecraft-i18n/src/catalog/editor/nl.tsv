@@ -1198,6 +1198,7 @@ Markup text	Markeringstekst
 Master data	Stamgegevens
 Max. pressure	Max. druk
 Max. width	Max. breedte
+Maximize	Maximaliseren
 Maximum fill of a carrier	Maximale vulling van een kabeldrager
 Mean: typical operation	Gemiddeld: typisch bedrijf
 Measure	Meten
@@ -1215,6 +1216,7 @@ Middle button	Middelste knop
 Middle of the PV array in the floor plan of the building	Midden van het PV-veld in de plattegrond van het gebouw
 Middle of the PV array in the plant	Midden van het PV-veld in de installatie
 Min. bend radius	Min. buigradius
+Minimize	Minimaliseren
 Minimize the ribbon	Het lint minimaliseren
 Mirror	Spiegelen
 Mirror (selection or symbol being placed)	Spiegelen (selectie of symbool dat wordt geplaatst)
@@ -1835,6 +1837,7 @@ Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
+Restore down	Vorig formaat
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
 Results of the project check	Resultaten van de projectcontrole
 Retry connection	Verbinding opnieuw proberen
@@ -2003,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Selecteer een draad in de lijst of 
 Select all	Alles selecteren
 Select an element in the list or the drawing.	Selecteer een element in de lijst of de tekening.
 Select an item in the list or in the 3D view.	Selecteer een element in de lijst of in de 3D-weergave.
-Select and drag elements; Del deletes	Elementen selecteren en slepen; Del verwijdert
-Select and drag nodes; drag the background to pan, scroll to zoom	Knooppunten selecteren en slepen; sleep de achtergrond om te pannen, scroll om te zoomen
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elementen selecteren en slepen; de grepen van het geselecteerde wijzigen de grootte, de ronde greep draait het; Del verwijdert
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Knooppunten en omtrekken selecteren en slepen, de hoeken van een geselecteerde omtrek en de ronde greep; sleep de achtergrond om te pannen, scroll om te zoomen
 Select assembly	Samenstel selecteren
 Select device	Apparaat selecteren
 Select none	Niets selecteren

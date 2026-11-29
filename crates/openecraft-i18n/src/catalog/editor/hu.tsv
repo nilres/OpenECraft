@@ -1198,6 +1198,7 @@ Markup text	Korrektúraszöveg
 Master data	Törzsadatok
 Max. pressure	Max. nyomás
 Max. width	Max. szélesség
+Maximize	Teljes méret
 Maximum fill of a carrier	Kábeltartó maximális telítettsége
 Mean: typical operation	Átlagos: jellemző üzem
 Measure	Mérés
@@ -1215,6 +1216,7 @@ Middle button	Középső gomb
 Middle of the PV array in the floor plan of the building	A PV-mező közepe az épület alaprajzán
 Middle of the PV array in the plant	A PV-mező közepe a létesítményben
 Min. bend radius	Min. hajlítási sugár
+Minimize	Kis méret
 Minimize the ribbon	A menüszalag kis méretre állítása
 Mirror	Tükrözés
 Mirror (selection or symbol being placed)	Tükrözés (kijelölés vagy az elhelyezés alatt álló szimbólum)
@@ -1835,6 +1837,7 @@ Reset the ribbon	A menüszalag visszaállítása
 Reset to automatic placement	Automatikus elhelyezés visszaállítása
 Reset to standard	Visszaállítás alapértékre
 Restart and update	Újraindítás és frissítés
+Restore down	Előző méret
 Resulting: {} · {} · {} · {} m	Eredmény: {} · {} · {} · {} m
 Results of the project check	A projekt ellenőrzésének eredményei
 Retry connection	Kapcsolódás újra
@@ -2003,8 +2006,8 @@ Select a wire in the list or in the 3D view.	Jelöljön ki egy vezetéket a list
 Select all	Az összes kijelölése
 Select an element in the list or the drawing.	Jelöljön ki egy elemet a listában vagy a rajzon.
 Select an item in the list or in the 3D view.	Válasszon ki egy elemet a listában vagy a 3D-nézetben.
-Select and drag elements; Del deletes	Elemek kijelölése és húzása; a Del töröl
-Select and drag nodes; drag the background to pan, scroll to zoom	Csomópontok kijelölése és húzása; a háttér húzásával mozgatás, görgetéssel nagyítás
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elemek kijelölése és húzása; a kijelölt elem fogantyúi a méretét változtatják, a kerek fogantyú elforgatja; a Del töröl
+Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Csomópontok és körvonalak kijelölése és húzása, a kijelölt körvonal sarkai és kerek fogantyúja; a háttér húzásával mozgatás, görgetéssel nagyítás
 Select assembly	Szerelvény kijelölése
 Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése

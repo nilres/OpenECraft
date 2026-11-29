@@ -1179,6 +1179,7 @@ Markup text	标记文本
 Master data	主数据
 Max. pressure	最大压力
 Max. width	最大宽度
+Maximize	最大化
 Maximum fill of a carrier	电缆桥架的最大填充率
 Mean: typical operation	平均：典型运行
 Measure	测量
@@ -1196,6 +1197,7 @@ Middle button	中键
 Middle of the PV array in the floor plan of the building	光伏阵列在建筑平面图中的中心
 Middle of the PV array in the plant	光伏阵列在设施中的中心
 Min. bend radius	最小弯曲半径
+Minimize	最小化
 Minimize the ribbon	最小化功能区
 Mirror	镜像
 Mirror (selection or symbol being placed)	镜像（所选内容或正在放置的符号）
@@ -1809,6 +1811,7 @@ Reset the ribbon	重置功能区
 Reset to automatic placement	恢复自动放置
 Reset to standard	重置为标准
 Restart and update	重新启动并更新
+Restore down	向下还原
 Resulting: {} · {} · {} · {} m	结果：{} · {} · {} · {} m
 Results of the project check	项目检查的结果
 Retry connection	重试连接
@@ -1974,8 +1977,7 @@ Select a wire in the list or in the 3D view.	在列表或 3D 视图中选择一�
 Select all	全选
 Select an element in the list or the drawing.	在列表或图形中选择一个元素。
 Select an item in the list or in the 3D view.	在列表或 3D 视图中选择元件。
-Select and drag elements; Del deletes	选择并拖动元素；Del 删除
-Select and drag nodes; drag the background to pan, scroll to zoom	选择并拖动节点；拖动背景可平移，滚动鼠标滚轮可缩放
+Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	选择并拖动元素；拖动所选元素的夹点可改变大小，拖动圆点可旋转；Del 删除
 Select assembly	选择组件
 Select device	选择设备
 Select none	全部不选

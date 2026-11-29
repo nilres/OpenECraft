@@ -42,6 +42,10 @@ project logo of *Project properties › Logo* (e.g. the customer's, different in
 project), fitted into its rectangle with its aspect ratio; the cover page shows the
 project logo above the project name or at a place of its own (*Project properties ›
 Logo on the cover page*, `set_cover_logo`). Drawn report forms take the same elements.
+In both editors a selected element shows grips: rectangles and images are resized at
+their corners and edge middles, QR codes at their corners (they stay square), lines at
+their ends; a round handle turns lines and texts in steps of 15° (1° with Alt held), and
+the properties take the width and height of rectangles and images and the length of lines.
 Every element can be limited to pages of some types (e.g. a field only on report
 pages) or to a filled placeholder (e.g. the second row of a revision table only with
 `{rev.2.name}`); lines, rectangles and texts get their own colour, lines and rectangles

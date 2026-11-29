@@ -89,6 +89,7 @@ mod properties_ui;
 mod structure_ui;
 mod preplanning_ui;
 mod workspaces_ui;
+mod window_frame_ui;
 mod process_ui;
 mod singleline_ui;
 mod remote_ui;
@@ -306,6 +307,8 @@ pub struct App {
     cross: cross_select_ui::CrossState,
     /// Where the windows of panes opened (`pane_windows_ui`).
     window_placed: HashMap<u32, pane_windows_ui::Placed>,
+    /// Where the main window opens next time (`pane_windows_ui::MainWindow`).
+    main_window: pane_windows_ui::MainWindow,
     /// Panes can have windows of their own (not in the browser).
     own_windows: bool,
     /// The document pane the user worked in last (keys go to it).
@@ -630,6 +633,7 @@ impl App {
             raise_window: None,
             cross: cross_select_ui::CrossState::default(),
             window_placed: HashMap::new(),
+            main_window: pane_windows_ui::MainWindow::new(cc.storage),
             own_windows: false,
             active_doc: Pane::Page,
             active_pane: None,
@@ -1312,6 +1316,11 @@ impl eframe::App for App {
         }
     }
 
+    /// Runs also while the main window is minimized, `ui` does not.
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.main_window.watch(ctx);
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
@@ -1397,6 +1406,7 @@ impl eframe::App for App {
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }
+        self.resize_edges(&ctx);
         for d in std::mem::take(&mut self.deferred) {
             match d {
                 Deferred::Cmd(cmd) => self.run(&ctx, cmd),
@@ -1451,6 +1461,7 @@ impl eframe::App for App {
     }
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        self.main_window.keep(storage);
         // Large values go to the app's store, with eframe storage as a fallback.
         // During closing the worker prepares them and this callback only copies them.
         if let Some(shutdown) = &self.shutdown {

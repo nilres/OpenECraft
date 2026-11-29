@@ -79,6 +79,8 @@ impl App {
 
     fn quick_access(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
+            // The row is the title bar of the main window (`window_frame_ui`).
+            self.title_bar_drag(ui);
             // The logo and the name, as on the website and the servers' web pages.
             let logo = logos::show_openecraft(ui, ui.spacing().interact_size.y);
             let name = ui.add(egui::Label::new(RichText::new(tr("OpenECraft")).strong()).sense(egui::Sense::click()));
@@ -129,6 +131,7 @@ impl App {
             .response
             .on_hover_text(tr("Workspaces")));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                self.caption_buttons(ui);
                 // On a narrow window the project name goes first, then the search text
                 // (the icon stays): nothing is drawn over the commands on the left.
                 let room = ui.available_width();

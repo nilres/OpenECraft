@@ -60,3 +60,27 @@ fn strokes_stay_inside_the_icon() {
         }
     }
 }
+
+#[test]
+fn the_close_button_reaches_the_corner_of_the_window() {
+    let ctx = egui::Context::default();
+    let screen = Rect::from_min_size(Pos2::ZERO, vec2(800.0, 600.0));
+    let input = || egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+    let mut rects = Vec::new();
+    for _ in 0..2 {
+        rects.clear();
+        let mut out = ctx.run_ui(input(), |ui| {
+            egui::Panel::top("title").show(ui, |ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    rects.push(caption_button(ui, Icon::Close, "Close", true).interact_rect);
+                    rects.push(caption_button(ui, Icon::WindowMinimize, "Minimize", false).interact_rect);
+                });
+            });
+        });
+        out.textures_delta.clear();
+    }
+    let (close, minimize) = (rects[0], rects[1]);
+    assert_eq!((close.top(), close.right()), (0.0, 800.0), "a pointer in the corner closes");
+    assert_eq!(minimize.top(), 0.0);
+    assert!(minimize.right() <= close.left() + 0.5, "{minimize:?} {close:?}");
+}

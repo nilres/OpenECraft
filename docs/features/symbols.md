@@ -50,6 +50,12 @@ the CIS (GOST) and Japan (JIS) carry the device letters of GB/T 7159 (`KM`, `KA`
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+A selected element shows **grips** like the shapes of a page: the corners and edge
+middles of rectangles, the corners of images (the aspect ratio is kept), the ends and
+corner points of lines and polylines, four points on a circle for its radius. Its round
+**turning handle** turns it in steps of 15° (1° with Alt held): graphics and images
+about their middle, texts, fields and attribute blocks about their position. Width and
+height of rectangles and images and the length of lines can be typed in its properties.
 A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn larger
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that

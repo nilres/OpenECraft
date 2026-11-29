@@ -242,6 +242,12 @@ fn open_in_tab(html: &str) -> Result<(), wasm_bindgen::JsValue> {
     Ok(())
 }
 
+/// The main window has the title bar of the app (the quick access row with minimize,
+/// maximize and close) instead of the one of the system: on Windows and Linux. macOS
+/// keeps its own, since it resizes a window without a frame only by its frame; the
+/// browser has none.
+pub const OWN_TITLE_BAR: bool = cfg!(any(target_os = "windows", target_os = "linux"));
+
 /// Sets the title of the window (the browser tab on the web, where eframe does not).
 pub fn set_title(ctx: &egui::Context, title: &str) {
     #[cfg(target_arch = "wasm32")]

@@ -27,7 +27,7 @@ mod server_save;
 mod updater;
 mod wiring_ui;
 
-use openecraft_canvas::{editor, jobs, panel_ui};
+use openecraft_canvas::{editor, handles, jobs, panel_ui};
 use openecraft_session::session;
 use openecraft_shell::{commands, dock, gestures, pane_windows, ribbon, shortcuts, style, workspaces};
 
@@ -39,6 +39,8 @@ fn main() -> eframe::Result {
             .with_title("OpenECraft")
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([800.0, 500.0])
+            // The quick access row is the title bar (`app/window_frame_ui.rs`).
+            .with_decorations(!openecraft_ui::io::OWN_TITLE_BAR)
             .with_icon(icon()),
         ..Default::default()
     };

@@ -180,9 +180,9 @@ async function shot(name) {
 if (SCALE !== 1) {
     await click(211, 37, 200);
     await sleep(500);
-    await click(1600, 87, 200);
+    await click(1625, 87, 200);
     await sleep(500);
-    await click(1580, 115 + 24 * SCALES.indexOf(SCALE), 200);
+    await click(1612, 115 + 24 * SCALES.indexOf(SCALE), 200);
     await sleep(1200);
     zoom = SCALE;
     mouse = { x: mouse.x / zoom, y: mouse.y / zoom };

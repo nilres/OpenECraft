@@ -9,6 +9,11 @@ use crate::geom::{p, P, R, GRID};
 use crate::graphics::{self, turn_about};
 use crate::model::*;
 
+pub mod form;
+pub mod panel;
+pub mod polygon;
+pub mod symbol;
+
 /// A point of an item that can be dragged.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Grip {

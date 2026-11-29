@@ -9,10 +9,12 @@
 // http://127.0.0.1:9345/quit ends it.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { createServer } from "node:http";
 
-const [site = "http://localhost:8083/", dir = "."] = process.argv.slice(2);
+const site = process.argv[2] || "http://localhost:8083/";
+// The browser takes its profile folder only by its whole path.
+const dir = resolve(process.argv[3] || ".");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 9344;
 const [W, H] = (process.argv[4] || "1280x720").split("x").map(Number);

@@ -96,7 +96,7 @@ fn saved_windows_are_read_and_tidied() {
     let mut main = default_tree_for(Workspace::Panel);
     let mut w = PaneWindows::default();
     let a = w.open(&mut main, Pane::LayoutView).unwrap();
-    w.get_mut(a).unwrap().rect = Some([1920.0, 0.0, 1600.0, 900.0]);
+    w.get_mut(a).unwrap().geometry = Some(Geometry { pixels: [3840.0, 229.0], pixels_per_point: 1.0, size: [1200.0, 1880.0] });
     w.get_mut(a).unwrap().maximized = true;
     let read = PaneWindows::from_json(&w.to_json(), &main);
     assert_eq!(read, w);
@@ -112,4 +112,21 @@ fn saved_windows_are_read_and_tidied() {
     let other = default_tree_for(Workspace::Panel);
     assert!(PaneWindows::from_json(&w.to_json(), &other).is_empty(), "the view is docked in that tree");
     assert!(PaneWindows::from_json("not json", &main).is_empty());
+}
+
+#[test]
+fn a_window_keeps_its_pixels_on_monitors_of_another_scale() {
+    // On the upright monitor at 100 % beside a 4K one at 150 %.
+    let g = Geometry::of([3840.0, 229.0], [1200.0, 1880.0], 1.0);
+    assert_eq!(g.pixels, [3840.0, 229.0]);
+    // A window that opened on the 4K monitor goes to the same pixels.
+    assert_eq!(g.position(1.5), [2560.0, 229.0 / 1.5]);
+    assert!(g.holds([3840.0, 229.0], [1200.0, 1880.0], 1.0));
+    assert!(!g.holds([3840.0, 229.0], [1200.0, 1880.0], 1.5), "on other pixels");
+    assert!(!g.holds([3840.0, 229.0], [1880.0, 1200.0], 1.0), "turned sideways");
+    assert!(g.holds([3841.0, 228.0], [1200.5, 1879.5], 1.0), "rounded by the system");
+    // A window on the 4K monitor, with the zoom of the UI.
+    let g = Geometry::of([100.0, 50.0], [800.0, 600.0], 1.5 * 1.25);
+    assert_eq!(g.pixels, [187.5, 93.75]);
+    assert!(g.holds(g.position(1.875), [800.0, 600.0], 1.875));
 }

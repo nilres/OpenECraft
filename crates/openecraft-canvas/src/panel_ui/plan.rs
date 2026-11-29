@@ -7,6 +7,8 @@ use super::{PanelUi, Tool, View};
 use crate::commands::Cmd;
 use crate::editor::Palette;
 use crate::gestures::MouseAction;
+use crate::handles::{Handle, Handles};
+use openecraft_core::grips::Grip;
 use crate::shortcuts::Action;
 use egui::{vec2, CursorIcon, Key, PointerButton, Pos2, Rect, Sense, Shape, Stroke};
 use openecraft_core::geom::{p, P};
@@ -31,6 +33,10 @@ pub(super) enum PlanDrag {
     Inner { wall: InnerWall, start: P },
     /// A part standing on the floor moved: its place before and where the drag started.
     Floor { id: u64, at: P, start: P },
+    /// A corner of the room moved: the outline before.
+    Corner { corner: usize, outline: Vec<[f32; 2]> },
+    /// An end of an inner wall moved along it: how it was.
+    InnerEnd { wall: InnerWall, end: usize },
 }
 
 /// A device or accessory standing on the floor of a room.
@@ -340,6 +346,15 @@ impl PanelUi {
         let hit_cabinet = plan.filter(|_| hit_floor.is_none()).and_then(cabinet_at);
         let hit_wall = plan.filter(|_| hit_cabinet.is_none() && hit_floor.is_none()).and_then(wall_at);
         let hit_inner = plan.filter(|_| hit_cabinet.is_none() && hit_floor.is_none()).and_then(inner_at).map(|(id, _)| id);
+        // Grips: the corners of the room, the ends of the selected inner wall.
+        let (off, zoom) = (self.offset, self.zoom);
+        let screen = |q: P| rect.min + off + vec2(q.x, q.y) * zoom;
+        let selecting = self.tool == Tool::Select;
+        let corners = if selecting { Handles::new(outline.iter().enumerate().map(|(i, c)| (Grip::Point(i), p(c[0], c[1]))).collect(), None, 0.0, screen) } else { Handles::default() };
+        let ends = match inner_walls.iter().find(|w| selecting && Some(w.id) == self.plan_inner) {
+            Some(w) => Handles::new(vec![(Grip::Point(0), p(w.a[0], w.a[1])), (Grip::Point(1), p(w.b[0], w.b[1]))], None, 0.0, screen),
+            None => Handles::default(),
+        };
         // Another room, outside this one.
         let others = neighbours(prj, ei);
         let hit_room = plan.filter(|q| hit_wall.is_none() && !panel::inside_outline(&outline, [q.x, q.y])).and_then(|q| others.iter().find(|n| panel::inside_outline(&n.outline, [q.x, q.y]))).map(|n| n.room);
@@ -403,7 +418,16 @@ impl PanelUi {
                 }
             }
             Tool::Select => {
-                if resp.drag_started_by(PointerButton::Primary) {
+                // The ends of the selected inner wall and the corners of the room first.
+                let press = ui.input(|i| i.pointer.press_origin());
+                let grip = press.and_then(|s| match (ends.hit(s), corners.hit(s)) {
+                    (Some(Handle::Grip(Grip::Point(end))), _) => inner_walls.iter().find(|w| Some(w.id) == self.plan_inner).map(|w| PlanDrag::InnerEnd { wall: w.clone(), end }),
+                    (_, Some(Handle::Grip(Grip::Point(corner)))) => Some(PlanDrag::Corner { corner, outline: outline.clone() }),
+                    _ => None,
+                });
+                if resp.drag_started_by(PointerButton::Primary) && grip.is_some() {
+                    self.plan_drag = grip;
+                } else if resp.drag_started_by(PointerButton::Primary) {
                     if let Some(q) = pressed {
                         let standing = floor_at(q).and_then(|id| prj.layout.enclosures[ei].item(id).map(|it| (id, p(it.x, it.y))));
                         if let Some((id, at)) = standing {
@@ -436,6 +460,28 @@ impl PanelUi {
                                     self.status = tr_fmt!("Wall {}: moved by {} mm", wall + 1, format!("{offset:.0}"));
                                 }
                                 Err(e) => self.status = e,
+                            }
+                        }
+                        PlanDrag::Corner { corner, outline } => match panel::moved_corner(outline, *corner, [snap(q.x), snap(q.y)]) {
+                            Ok(o) => {
+                                let e = &mut prj.layout.enclosures[ei];
+                                let _ = panel::set_outline(e, &o);
+                                self.status = format!("{:.2} × {:.2} m", e.width / 1000.0, e.depth / 1000.0);
+                            }
+                            Err(e) => self.status = e,
+                        },
+                        PlanDrag::InnerEnd { wall, end } => {
+                            let e = &mut prj.layout.enclosures[ei];
+                            if let Some(w) = e.inner_walls.iter_mut().find(|w| w.id == wall.id) {
+                                *w = wall.clone();
+                            }
+                            match panel::moved_inner_end(e, wall.id, *end, [snap(q.x), snap(q.y)]) {
+                                Ok(moved) => {
+                                    if let Some(w) = e.inner_walls.iter_mut().find(|w| w.id == wall.id) {
+                                        *w = moved;
+                                    }
+                                }
+                                Err(msg) => self.status = msg,
                             }
                         }
                         PlanDrag::Floor { id, at, start } => {
@@ -842,8 +888,21 @@ impl PanelUi {
             Tool::Opening(Opening::Penetration) => tr("Click on an outer wall where the wall penetration goes; cables, tubes and pipes pass through it into the room behind the wall. Size and height in the properties."),
             Tool::Opening(Opening::Entry) => tr("Click on an outer wall where the building entry goes; cables and pipes from outside the building come in through it. Size and height in the properties."),
             Tool::Opening(_) => tr("Click on a wall where the window goes. Size, position and sill height in the properties."),
-            _ => tr("Drag a wall to move it, drag a cabinet to its place (R turns it); double-click a wall to equip it, a cabinet to open it. Del removes the selected inner wall."),
+            _ => tr("Drag a wall or a corner of the room to move it, drag a cabinet to its place (R turns it); double-click a wall to equip it, a cabinet to open it. Drag the ends of the selected inner wall to change its length, Del removes it."),
         };
+        let dragging = match &self.plan_drag {
+            Some(PlanDrag::Corner { corner, .. }) => Some((true, Handle::Grip(Grip::Point(*corner)))),
+            Some(PlanDrag::InnerEnd { end, .. }) => Some((false, Handle::Grip(Grip::Point(*end)))),
+            _ => None,
+        };
+        let free = self.plan_drag.is_none();
+        let hover_end = ptr.filter(|_| free).and_then(|s| ends.hit(s));
+        let hover_corner = ptr.filter(|_| free && hover_end.is_none()).and_then(|s| corners.hit(s));
+        let drag_of = |corner: bool| dragging.filter(|d| d.0 == corner).map(|d| d.1);
+        corners.cursor(ui.ctx(), hover_corner, drag_of(true));
+        ends.cursor(ui.ctx(), hover_end, drag_of(false));
+        corners.draw(&painter, (pal.selected, pal.canvas), drag_of(true).or(hover_corner), None);
+        ends.draw(&painter, (pal.selected, pal.canvas), drag_of(false).or(hover_end), None);
         // Wrapped to the view, on a backing so that it stays readable over the plan.
         let galley = painter.layout(hint.to_string(), egui::FontId::proportional(12.0), pal.text, (rect.width() - 16.0).max(80.0));
         let at = rect.left_top() + vec2(8.0, 8.0);

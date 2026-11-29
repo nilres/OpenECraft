@@ -23,6 +23,7 @@ use openecraft_core::device_boxes;
 use openecraft_core::netlist::junctions;
 use openecraft_core::structure::StructureBox;
 use openecraft_core::grips::{self, Grip};
+use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -96,24 +97,6 @@ const TURN_HANDLE_HIT: f32 = 8.0;
 /// Direction of `q` seen from `c` in degrees, counter-clockwise on the page (y down).
 fn direction(c: P, q: P) -> f32 {
     (-(q.y - c.y)).atan2(q.x - c.x).to_degrees()
-}
-
-/// The pointer over a grip (`dragging`: while it is dragged) of an item turned by
-/// `angle`: the arrows of the direction it moves in, a hand for points.
-fn grip_cursor(g: Grip, angle: f32, dragging: bool) -> egui::CursorIcon {
-    let along = match g {
-        Grip::Frame(x, y) => p(x as f32, y as f32).turned(angle),
-        Grip::Radius(i) => if i % 2 == 0 { p(1.0, 0.0) } else { p(0.0, 1.0) },
-        Grip::Point(_) | Grip::ArcEnd if dragging => return egui::CursorIcon::Grabbing,
-        Grip::Point(_) | Grip::ArcEnd => return egui::CursorIcon::Grab,
-    };
-    // The nearest of the four double arrows (0°, 45°, 90°, 135° on screen).
-    match ((-along.y).atan2(along.x).to_degrees().rem_euclid(180.0) / 45.0).round() as i32 % 4 {
-        0 => egui::CursorIcon::ResizeHorizontal,
-        1 => egui::CursorIcon::ResizeNeSw,
-        2 => egui::CursorIcon::ResizeVertical,
-        _ => egui::CursorIcon::ResizeNwSe,
-    }
 }
 
 /// Where the designation of pin `i` of a placed symbol is drawn.

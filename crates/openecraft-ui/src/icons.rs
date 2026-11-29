@@ -9,7 +9,7 @@
 //!
 //! Shapes are separated by `;`.
 
-use egui::{pos2, vec2, Color32, Mesh, Painter, Pos2, Rect, Response, Sense, Shape, Stroke, Ui, Vec2, WidgetInfo, Role};
+use egui::{pos2, vec2, Color32, Id, Mesh, Painter, Pos2, Rect, Response, Sense, Shape, Stroke, Ui, Vec2, WidgetInfo, Role};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Icon {
@@ -175,11 +175,14 @@ pub enum Icon {
     FullScreen,
     Windows,
     Discord,
+    WindowMinimize,
+    WindowMaximize,
+    WindowRestore,
 }
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 162] = [
+    pub const ALL: [Icon; 165] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -210,6 +213,9 @@ impl Icon {
         Icon::FullScreen,
         Icon::Windows,
         Icon::Discord,
+        Icon::WindowMinimize,
+        Icon::WindowMaximize,
+        Icon::WindowRestore,
     ];
 
     /// The path of the icon (see the module documentation).
@@ -233,6 +239,9 @@ impl Icon {
             Icon::Bug => "E 8 10 3.5 4.5 ; A 8 5.5 2.5 180 360 ; M 8 5.5 8 14.5 ; M 4.5 8 1.5 6.5 ; M 4.5 10.5 1.5 10.5 ; M 5 13 2 14.5 ; M 11.5 8 14.5 6.5 ; M 11.5 10.5 14.5 10.5 ; M 11 13 14 14.5 ; M 6.5 3.5 5 1.5 ; M 9.5 3.5 11 1.5",
             // The head of the Discord logo; its eyes are drawn by `discord_button`.
             Icon::Discord => "F 3.8 3 6.3 2.5 9.7 2.5 12.2 3 14 6 14.6 11.3 12.2 13.2 11.2 12 4.8 12 3.8 13.2 1.4 11.3 2 6",
+            Icon::WindowMinimize => "M 3 8.5 13 8.5",
+            Icon::WindowMaximize => "R 3 3 10 10",
+            Icon::WindowRestore => "R 3 5.5 7.5 7.5 ; M 5.5 5.5 5.5 3 13 3 13 10.5 10.5 10.5",
             Icon::Help => "C 8 8 6.5 ; M 6 6.2 6 5.2 7 4.2 9 4.2 10 5.2 10 6.5 8 8 8 9.5 ; D 8 11.8 0.9",
             Icon::Quit => "M 9 2 3 2 3 14 9 14 ; M 7 8 14.5 8 ; M 12 5.5 14.5 8 12 10.5",
             Icon::Home => "M 1.5 8 8 2 14.5 8 ; M 3.5 6.5 3.5 14 12.5 14 12.5 6.5 ; R 6.5 9.5 3 4.5",
@@ -563,6 +572,35 @@ pub fn discord_button(ui: &mut Ui, label: &str, close: &str) -> (Response, Respo
     let cross_color = if cross.hovered() { Color32::WHITE } else { Color32::from_white_alpha(200) };
     paint(painter, Rect::from_center_size(close_rect.center() - vec2(h * 0.06, 0.0), Vec2::splat(h * 0.42)), Icon::Close, cross_color);
     (logo.on_hover_text(label), cross.on_hover_text(close))
+}
+
+/// The red of a close button of a title bar under the pointer.
+pub const CLOSE_HOVER: Color32 = Color32::from_rgb(0xC4, 0x2B, 0x1C);
+
+/// A button of a title bar drawn by the app (minimize, maximize, close): wider than an
+/// icon button and as high as the row; the close button turns red under the pointer,
+/// as in the title bars of the systems.
+pub fn caption_button(ui: &mut Ui, icon: Icon, label: &str, close: bool) -> Response {
+    let h = ui.spacing().interact_size.y;
+    let (row, _) = ui.allocate_exact_size(vec2(h * 2.2, h), Sense::hover());
+    // It reaches the top of the window, close also its right edge: a pointer thrown
+    // into the corner of a maximized window hits it.
+    let bounds = ui.clip_rect();
+    let rect = row.with_min_y(bounds.top());
+    let rect = if close { rect.with_max_x(bounds.right()) } else { rect };
+    let resp = ui.interact(rect, Id::unique(("caption_button", icon)), Sense::click());
+    let enabled = ui.is_enabled();
+    resp.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, label));
+    let mut color = ui.visuals().text_color();
+    if resp.hovered() || resp.has_focus() {
+        let fill = if close { CLOSE_HOVER } else { ui.visuals().widgets.hovered.weak_bg_fill };
+        ui.painter().rect_filled(rect, 0.0, fill);
+        if close {
+            color = Color32::WHITE;
+        }
+    }
+    paint(ui.painter(), Rect::from_center_size(row.center(), Vec2::splat(h * 0.85)), icon, color);
+    resp.on_hover_text(label)
 }
 
 #[cfg(test)]

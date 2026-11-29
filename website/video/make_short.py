@@ -138,7 +138,7 @@ async function say(name, actions = async () => {}) {
     const left = at + sounds[name].seconds + 0.35 - (Date.now() - began) / 1000;
     if (left > 0) await sleep(left * 1000);
 }
-const api = { click, tap, glide, pull, move, drag, key, press, type, wheel, sleep, shot, show, say, log, mode };
+const api = { click, tap, glide, pull, move, drag, key, press, type, wheel, zoomAt, sleep, shot, show, say, log, mode };
 
 await scene.prepare(api);
 await shot("short-" + NAME + "-before");

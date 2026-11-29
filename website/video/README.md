@@ -80,7 +80,9 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
   A scene that shows it gets it back with *View › Reset pane layout* (`scene-checks.mjs`).
 - **The ribbon changes.** The recorders click at fixed places, so a command added to a
   tab moves the ones after it: *UI scale*, which every take needs, moved when the View
-  tab got its windows. Run `check` first and look at its screenshots.
+  tab got its windows, and again with its workspaces. Run `check` first and look at its
+  screenshots: a window twice as large with texts of the usual size is a take whose
+  click on *UI scale* missed (`record.mjs`, "the UI scale of the editor").
 - **A turned symbol stays turned.** R turns the symbol being placed, and devices picked
   after it keep the rotation (a symbol picked from the Insert center starts unturned):
   the tutorial of the relay turns the circuit breaker back with one more R.
@@ -92,7 +94,15 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
   shorter with every contact placed, so the next one is at the same place.
 - **The wheel moves the page**, Ctrl and the wheel zoom at the pointer, strongly: a
   close look is many small steps (`zoomAt`), and the same number back gives the view
-  before, so `P` holds again.
+  before, so `P` holds again. The 3D view does the same: the wheel alone moves the
+  cabinet, `zoomAt` brings it nearer.
+- **A wire under the pointer lights up** from end to end: where the pointer rests
+  between two clicks, there is no wire (`REST` of `scene-find.mjs`).
+- **Upright things side by side.** A current path and a mounting plate are both taller
+  than wide: cut out as two strips one above the other they stay small. `scene-find.mjs`
+  shows them beside each other, as *Page beside the 3D view* has them in the window.
+- **A check run of a Short shows only its first and last picture.** A scene can write
+  one after each step (`look` of `scene-find.mjs`), to see whether every click arrived.
 - **The view of the recorder is not the one of `explore.mjs`.** The right drag that
   moves the page ends a few pixels elsewhere in the recorder, at 1.5 other than at 2,
   and a click more than half a grid step off lands on the next grid point. Take `P`
@@ -102,6 +112,17 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
   or a key takes about one and a half times its pause. Compare the seconds of the
   steps in the log with the lengths of their texts (`lengths.json`) and shorten the
   pauses, or say more, where a step runs on in silence.
+- **A part keeps its last picture** while another view is in front. A menu or a search
+  that closes with the click stays in the Short that way: it is a view of its own, and
+  the click is the way to the next view (`scene-search.mjs`, `scene-theme.mjs`). A part
+  whose view was never in front is not drawn, so it comes into the picture with its
+  view (the page of `scene-mounting.mjs`).
+- **The recorder moves the pointer** 3 to the right and 30 down once a view is in
+  front, for a first picture of it: a view that ends on a menu entry aims that much
+  beside it, or the entry below lights up (`scene-theme.mjs`).
+- **Fit page depends on the pane.** In the wide page pane of the window as it opens
+  the page is fitted at 42 %, beside the 3D view at 30 %: the same number of *Zoom in*
+  gives another size, and the pan after it another place.
 - **Seeking** in the recorded file needs a player that reads it whole; YouTube
   encodes it again.
 
@@ -115,4 +136,8 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
   source code, and the line that the narration is a synthetic voice. No mention of
   other products in titles and descriptions.
 - Custom thumbnails and clickable links need the one-time verification of the channel.
+- A description must not hold angled brackets: "View > Wire colours" is refused, and
+  the upload does not get past its first step.
+- Several Shorts are scheduled, one a day: *Schedule* in the last step of the upload
+  takes the date and the time as text ("Dec 1, 2026", "5:00 PM").
 - The website lists the videos by itself (`installer/docker/website-videos.sh`).
