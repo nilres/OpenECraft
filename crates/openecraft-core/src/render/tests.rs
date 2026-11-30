@@ -714,7 +714,7 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     let entries: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.contains("  -ADI")).collect();
     let columns: BTreeSet<i64> = entries.iter().map(|t| t.0.x.round() as i64).collect();
     assert_eq!(columns.len(), 8, "{columns:?}");
-    assert!(entries.len() < 600 && entries.len() % 8 == 0, "{}", entries.len());
+    assert!(entries.len() < 600 && entries.len().is_multiple_of(8), "{}", entries.len());
     // The numbers on the devices (beyond those of the frame's grid and the dimensions).
     let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok_and(|n| (21..=600).contains(&n)));
     let right = numbers.map(|t| t.0.x).fold(f32::MIN, f32::max);

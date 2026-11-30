@@ -2291,7 +2291,7 @@ const TAG_ROW: f32 = 50.0;
 /// The devices in reading order: rows from the top, each from left to right. A row
 /// takes the devices whose middle lies at most [`TAG_ROW`] below the middle of its
 /// first device, so that devices of different heights on one rail share a row.
-fn reading_order<'a>(mut items: Vec<&'a PanelItem>) -> Vec<&'a PanelItem> {
+fn reading_order(mut items: Vec<&PanelItem>) -> Vec<&PanelItem> {
     fn middle(i: &PanelItem) -> f32 {
         i.y + i.h / 2.0
     }
