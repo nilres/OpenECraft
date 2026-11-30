@@ -156,10 +156,19 @@ struct ShellState {
     gpu_3d: bool,
     /// The data portal shows the logos of the parts server's catalogs.
     catalog_logos: bool,
-    /// Look for a new release when the editor starts (and install it).
+    /// Look for a new release when the editor starts: what was stored before
+    /// `updates`, kept in step with it for older versions (`migrate_update_check`).
     update_check: bool,
+    /// What the editor does about new releases (Settings › Updates).
+    updates: crate::updater::Policy,
+    /// The release the user skipped: a check at start passes it over.
+    skipped_version: String,
     /// The title bar shows the button of the Discord server.
     discord_button: bool,
+    /// The main window keeps the title bar of the system instead of the app's
+    /// (`window_frame_ui`): some graphics drivers draw a window without it shifted
+    /// against the mouse pointer.
+    system_title_bar: bool,
     /// What the wheel, trackpads and touch screens do in the views.
     nav: openecraft_ui::nav::Settings,
     /// Whether the unknown wheel-source default has been migrated.
@@ -197,7 +206,10 @@ impl Default for ShellState {
             gpu_3d: true,
             catalog_logos: true,
             update_check: true,
+            updates: crate::updater::Policy::default(),
+            skipped_version: String::new(),
             discord_button: true,
+            system_title_bar: false,
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
@@ -208,6 +220,13 @@ impl Default for ShellState {
 }
 
 impl ShellState {
+    /// The check at start switched off before the policies of updates: off it stays.
+    fn migrate_update_check(&mut self) {
+        if !self.update_check {
+            self.updates = crate::updater::Policy::Off;
+        }
+    }
+
     fn migrate_wheel_source_policy(&mut self) {
         if !self.wheel_source_policy_migrated {
             self.nav.wheel_source_policy =
@@ -311,6 +330,10 @@ pub struct App {
     main_window: pane_windows_ui::MainWindow,
     /// Panes can have windows of their own (not in the browser).
     own_windows: bool,
+    /// The main window has the title bar of the system (`window_frame_ui`), as last told.
+    decorated: bool,
+    /// Graphics card, driver and OpenGL version, for bug reports (read once).
+    graphics: Option<String>,
     /// The document pane the user worked in last (keys go to it).
     active_doc: Pane,
     /// The pane last clicked (F6 cycles from it).
@@ -587,6 +610,7 @@ impl App {
             }
         }
         shell.migrate_wheel_source_policy();
+        shell.migrate_update_check();
         openecraft_i18n::init(language.as_deref());
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
         let parts_db = parts_db.unwrap_or_default();
@@ -635,6 +659,8 @@ impl App {
             window_placed: HashMap::new(),
             main_window: pane_windows_ui::MainWindow::new(cc.storage),
             own_windows: false,
+            decorated: !openecraft_ui::io::OWN_TITLE_BAR,
+            graphics: None,
             active_doc: Pane::Page,
             active_pane: None,
             page_tabs: Vec::new(),
@@ -782,8 +808,9 @@ impl App {
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
         // In the background: without a connection nothing waits for it.
-        if app.shell.update_check && crate::updater::allowed_at_start() {
-            app.updater.start(&cc.egui_ctx, false);
+        if app.shell.updates.looks_at_start() && crate::updater::allowed_at_start() {
+            let wish = app.shell.updates.wish(false, &app.shell.skipped_version);
+            app.updater.start(&cc.egui_ctx, false, wish);
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
@@ -792,11 +819,15 @@ impl App {
 
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
     /// double-clicked in the file manager (desktop); without a file what Settings › On
-    /// startup says.
-    pub fn start(mut self, wiring: bool, file: Option<String>) -> Self {
+    /// startup says. `system_title_bar`: the main window was opened with the frame of the
+    /// system (`--system-title-bar`).
+    pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
         if wiring {
             self.set_workspace(Workspace::Wiring);
             self.shell.tablet_once = true;
+        }
+        if system_title_bar {
+            self.keep_system_title_bar();
         }
         match file {
             Some(path) => self.open_at_start(crate::startup::Target::File(path)),
@@ -1326,6 +1357,10 @@ impl eframe::App for App {
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
+        self.follow_title_bar(&ctx);
+        if self.graphics.is_none() {
+            self.graphics = Some(frame.gl().map(|gl| window_frame_ui::graphics(gl)).unwrap_or_else(|| "none".into()));
+        }
         crate::style::set_dark(self.dark);
         self.apply_scale(&ctx);
         self.panel_ui.wall_opacity = self.shell.wall_opacity;
@@ -1502,6 +1537,7 @@ impl eframe::App for App {
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, RECENT_KEY, &self.recent);
         let mut shell = self.shell.clone();
+        shell.update_check = shell.updates.looks_at_start();
         shell.dirty = self.session.dirty();
         shell.closed = self.closed;
         shell.view_3d = self.panel_ui.prefs_3d;

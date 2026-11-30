@@ -90,6 +90,44 @@ fn t_junction_connects() {
     assert_eq!(junctions(&prj, &prj.pages[0]).len(), 1);
 }
 
+/// Issue #317: terminals staggered by one grid step, the wire from the side of -X1:8
+/// runs across the lower connection point of -X1:9. A wire drawn from that point
+/// belongs to -X1:9 only; it does not branch off the wire passing over it.
+#[test]
+fn a_wire_from_a_connection_point_does_not_branch_off_a_wire_running_across_it() {
+    let mut prj = Project::default();
+    let page = &mut prj.pages[0];
+    page.symbols.push(sym(1, "term", p(100.0, 100.0), "-X1", "8"));
+    page.symbols.push(sym(2, "term", p(108.0, 92.0), "-X1", "9"));
+    page.symbols.push(sym(3, "intr", p(160.0, 96.0), "", "2L1"));
+    page.symbols.push(sym(4, "intr", p(160.0, 120.0), "", "1L3"));
+    let lower = p(108.0, 96.0);
+    // From the upper point of -X1:8 past the lower one of -X1:9 to 2L1.
+    page.wires.push(Wire { id: 10, a: p(100.0, 96.0), b: p(160.0, 96.0), ..Default::default() });
+    // Drawn from -X1:9 down to 1L3.
+    page.wires.push(Wire { id: 11, a: lower, b: p(108.0, 120.0), ..Default::default() });
+    page.wires.push(Wire { id: 12, a: p(108.0, 120.0), b: p(160.0, 120.0), ..Default::default() });
+    let nl = Netlist::build(&prj, false);
+    assert_eq!(nl.wire_net[&11], nl.pin_net[&(2, 1)], "the wire belongs to -X1:9");
+    assert_ne!(nl.wire_net[&10], nl.wire_net[&11], "2L1 and 1L3 stay apart");
+    assert_eq!(nl.wire_net[&10], nl.pin_net[&(1, 0)]);
+    assert!(!junctions(&prj, &prj.pages[0]).iter().any(|q| q.same(lower)), "no connection dot");
+
+    // A wire ending there from the other side joins them all, as does a connection symbol.
+    let mut prj2 = prj.clone();
+    prj2.pages[0].wires.push(Wire { id: 13, a: p(108.0, 80.0), b: lower, ..Default::default() });
+    let nl = Netlist::build(&prj2, false);
+    assert_eq!(nl.wire_net[&13], nl.wire_net[&11]);
+    prj.pages[0].junctions.push(crate::model::Junction::new(crate::model::JunctionKind::Crossing, lower));
+    let nl = Netlist::build(&prj, false);
+    assert_eq!(nl.wire_net[&10], nl.wire_net[&11], "joined by a connection symbol");
+    // On a point that is no connection point a wire end still makes a T-junction.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 96.0), b: p(160.0, 96.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 2, a: lower, b: p(108.0, 120.0), ..Default::default() });
+    assert_eq!(Netlist::build(&prj, false).wire_net[&1], Netlist::build(&prj, false).wire_net[&2]);
+}
+
 #[test]
 fn devices_in_the_cabinet_are_chained_before_field_devices() {
     let prj = crate::sample::demo_project();

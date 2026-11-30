@@ -11,7 +11,9 @@ d'accès rapide** au-dessus (enregistrer, liste d'annulation, changement de page
 travail, recherche de commandes), qui est la barre de titre de la fenêtre principale
 sous Windows et Linux : la faire glisser déplace la fenêtre, un double-clic l'agrandit,
 Réduire, Agrandir et Fermer sont à son extrémité droite et les bords de la fenêtre la
-redimensionnent ; des **panneaux** ancrables pour la page, les
+redimensionnent (*Paramètres › Apparence › Utiliser la barre de titre du système* rend
+à la fenêtre la barre de titre du système ; l'option de ligne de commande
+`--system-title-bar` démarre l'éditeur avec elle et active le paramètre) ; des **panneaux** ancrables pour la page, les
 navigateurs, le Centre d'insertion, les propriétés, les messages et chaque outil ; une
 **barre d'état** avec position, grille, calque, zoom, langue, résultats du contrôle et les
 messages de la session.

@@ -140,9 +140,16 @@ continue sans message. Une version plus récente est téléchargée, vérifiée 
 
 La barre d'état montre le téléchargement et *Redémarrer et mettre à jour* ; *Fichier ›
 Aide › Rechercher des mises à jour* cherche de nouveau et signale chaque résultat.
-*Paramètres › Mises à jour* désactive la recherche au démarrage, la variable
-d'environnement `OPENECRAFT_NO_UPDATE_CHECK` (valeur quelconque) le fait pour tous les
-utilisateurs d'un ordinateur. La version web n'a pas de mise à jour propre.
+*Paramètres › Mises à jour* décide de ce qui arrive à une nouvelle version : *Installer
+les mises à jour automatiquement* (comme ci-dessus, par défaut), *Me signaler les
+nouvelles versions, les installer quand je le décide* (la barre d'état propose *Installer
+la mise à jour*) ou *Ne pas rechercher de mises à jour* (seul *Rechercher des mises à
+jour* cherche, et il ne fait que proposer). *Ignorer cette version* passe une version
+jusqu'à ce qu'une plus récente paraisse ; *Pas cette fois* empêche un setup Windows
+téléchargé de s'exécuter à la fermeture de l'éditeur, il est proposé de nouveau au
+prochain démarrage. La variable d'environnement `OPENECRAFT_NO_UPDATE_CHECK` (valeur
+quelconque) désactive la recherche au démarrage pour tous les utilisateurs d'un
+ordinateur. La version web n'a pas de mise à jour propre.
 
 Au premier démarrage d'une nouvelle version, la fenêtre *Nouveautés d'OpenECraft*
 montre les modifications des versions parues depuis celle utilisée en dernier, telles

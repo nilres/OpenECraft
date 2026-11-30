@@ -11,7 +11,9 @@ contextuales *Espacio de montaje* (diseño del armario) y *Cableado* (asistentes
 de trabajo, búsqueda de comandos), que es la barra de título de la ventana principal en
 Windows y Linux: arrastrarla mueve la ventana, un doble clic la maximiza, Minimizar,
 Maximizar y Cerrar están en su extremo derecho y los bordes de la ventana cambian su
-tamaño; **paneles** acoplables para la página, los
+tamaño (*Ajustes › Apariencia › Usar la barra de título del sistema* devuelve a la
+ventana la barra de título del sistema; la opción de línea de comandos
+`--system-title-bar` inicia el editor con ella y activa el ajuste); **paneles** acoplables para la página, los
 navegadores, el Centro de inserción, las propiedades, los mensajes y cada herramienta;
 una **barra de estado** con posición, rejilla, capa, zoom, idioma, resultados de la
 comprobación y los mensajes de la sesión.

@@ -11,7 +11,9 @@ die Kontextregisterkarten *Layoutbereich* (Schaltschrankaufbau) und *Verdrahtung
 Seitenwechsel, Arbeitsbereich, Befehlssuche), unter Windows und Linux die Titelleiste
 des Hauptfensters: Ziehen verschiebt das Fenster, ein Doppelklick maximiert es,
 Minimieren, Maximieren und Schließen stehen an ihrem rechten Ende und die Ränder des
-Fensters ändern seine Größe; andockbare **Fenster** für die Seite, die
+Fensters ändern seine Größe (*Einstellungen › Erscheinungsbild › Titelleiste des Systems
+verwenden* gibt dem Fenster die Titelleiste des Systems zurück; die Befehlszeilenoption
+`--system-title-bar` startet den Editor mit ihr und schaltet die Einstellung ein); andockbare **Fenster** für die Seite, die
 Navigatoren, das Einfügezentrum, die Eigenschaften, die Meldungen und jedes Werkzeug;
 eine **Statusleiste** mit Position, Raster, Ebene, Zoom, Sprache, Prüfergebnissen und den
 Meldungen der Sitzung.

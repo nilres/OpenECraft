@@ -253,6 +253,11 @@ la même façon à la zone de dessin et à l'export PDF, SVG et DXF. Ligne de co
 `wire_settings` (`jump` : none, arc, bridge, gap ; `jump_wire` : vertical, horizontal ;
 `tee` : dot, large_dot, none ; `reroute`).
 
+Un fil qui se termine sur le point de raccordement d'un appareil appartient à ce point :
+un fil qui passe sur ce point n'y est pas connecté (pas de connexion en T, pas de point),
+sauf si un symbole de liaison les relie. Un fil tiré d'une borne dont le point de
+raccordement se trouve sur un fil qui passe reste donc séparé de ce fil.
+
 ## Routage
 
 La connexion auto trace des fils entre des points de connexion libres qui se font face

@@ -64,6 +64,7 @@ A new enclosure standing in this room	En ny kapsling i dette rum
 A new project	Et nyt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version hentes i baggrunden og installeres, når du lukker OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version hentes i baggrunden og erstatter denne installation; den bruges fra næste start.
+A new release is shown in the status bar; Install update downloads and installs it.	En ny version vises på statuslinjen; Installer opdatering henter og installerer den.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Et nummereret afsnit, der indeholder sider som en mappe; sidenavnene begynder med dets nummer (2.3.1)
 A page for every level that has none yet	En side for hver etage, der endnu ikke har en
 A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formularen, f.eks. firmalogoet
@@ -630,9 +631,12 @@ Distribute vertically	Fordel lodret
 Distributed neutral	Fremført nulleder
 Diversity factor	Samtidighedsfaktor
 Divider	Skillevæg
+Do not look for updates	Søg ikke efter opdateringer
 Do the gesture…	Udfør bevægelsen…
 Dock	Fastgør
 Document {} embedded ({})	Dokumentet {} er integreret ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installerer ikke den hentede opdatering, når du lukker OpenECraft denne gang; den tilbydes igen ved næste start
+Does not offer this release of OpenECraft again; a newer one is offered as before	Tilbyder ikke denne version af OpenECraft igen; en nyere tilbydes som før
 Done ones too	Også udførte
 Done.	Færdig.
 Door (front)	Dør (forside)
@@ -655,6 +659,7 @@ Download project	Download projekt
 Downloaded {} (version {})	{} er downloadet (version {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} artikler downloadet (revision {}): {} nye, {} opdaterede
 Downloading OpenECraft {}	Henter OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Henter den nye version af OpenECraft, kontrollerer den og installerer den
 Downstream part	Efterkoblet artikel
 Draft	Udkast
 Draft of revision {} created	Kladde til revision {} er oprettet
@@ -1033,6 +1038,9 @@ Insert with	Indsæt med
 Inserted {}	Indsat {}
 Inside temperature	Indvendig temperatur
 Inside without cooling	Indvendig uden køling
+Install OpenECraft {}	Installer OpenECraft {}
+Install update	Installer opdatering
+Install updates automatically	Installer opdateringer automatisk
 Installation conditions of the conductors	Installationsforhold for lederne
 Installation page {}	Installationsside {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – træk apparater, døre og vægge for at flytte dem i monteringsrummet; hvad siden viser, indstilles i sideegenskaberne
@@ -1162,9 +1170,8 @@ Locking…	Låser…
 Logic	Logik
 Logo on the cover page	Logo på forsiden
 Longer values are drawn smaller (0 = no limit)	Længere værdier tegnes mindre (0 = ingen grænse)
-Look for updates when OpenECraft starts	Søg efter opdateringer, når OpenECraft starter
 Looking for updates…	Søger efter opdateringer…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Søger efter en ny version af OpenECraft på GitHub og installerer den i baggrunden
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Søger efter en ny version af OpenECraft på GitHub; Indstillinger › Opdateringer afgør, om den installeres i baggrunden
 Loop	Sløjfe
 Lower edge	Underkant
 Lowest fault current	Laveste fejlstrøm
@@ -1408,6 +1415,7 @@ Not saved yet	Ikke gemt endnu
 Not saved, locked or changed by another user	Ikke gemt, låst eller ændret af en anden bruger
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Ikke taget: venstre knap alene markerer, tegner og flytter; hold en modifikatortast nede eller brug en anden knap.
 Not the shared project: changes are saved locally until it is opened on the project server again	Ikke det delte projekt: ændringer gemmes lokalt, indtil det åbnes på projektserveren igen
+Not this time	Ikke denne gang
 Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing left in this list.	Der er intet tilbage i denne liste.
 Nothing to show	Intet at vise
@@ -1424,6 +1432,7 @@ Object	Objekt
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af den ydre diameter; rør bøjes med bøjninger på halvanden diameter
 Off	Fra
+Offer it again	Tilbyd igen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Forskydning fra én række til den næste: nedad for lister, sidelæns for rækker side om side
 Older version: {}	Ældre version: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På berøringsskærm og pegefelt. Kun panorering: knib zoomer ikke; kun zoom: rulning med to fingre på pegefeltet zoomer også, hvor systemet skelner pegefelter. En finger virker som venstre museknap.
@@ -1460,6 +1469,7 @@ Open to {}: wires cross beside the mounting plates	Åben mod {}: Ledninger kryds
 Open walls and floors	Åbn vægge og gulve
 Open, save, import, export, print and the settings	Åbn, gem, importér, eksportér, udskriv og indstillingerne
 Open-circuit voltage	Tomgangsspænding
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft søger ikke selv efter nye versioner; Søg efter opdateringer søger, når du beder om det.
 OpenECraft page templates	OpenECraft-sideskabeloner
 OpenECraft page templates (JSON)	OpenECraft-sideskabeloner (JSON)
 OpenECraft project	OpenECraft-projekt
@@ -1482,6 +1492,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} er tilgængelig
 OpenECraft {} is installed and starts next time	OpenECraft {} er installeret og starter næste gang
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} installeres, når du lukker OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} installeres ikke, når du lukker OpenECraft denne gang
+OpenECraft {} is skipped	OpenECraft {} springes over
 OpenECraft {} is up to date	OpenECraft {} er opdateret
 Opened {}	{} er åbnet
 Opened {} from Vault (version {})	{} er åbnet fra Vault (version {})
@@ -2099,6 +2111,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situationsplan, bygning {}
 Size {} × {} mm	Størrelse {} × {} mm
 Sizes at the scale of the page, {}	Størrelser i sidens skala, {}
+Skip this version	Spring denne version over
 Slot	Slot
 Slot depth	Rilledybde
 Slots	Slots
@@ -2214,6 +2227,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Fratager rollens rettigheder, uanset hvad andre tildelinger giver
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Vælger vejen med den laveste vægt: dens længde i gittertrin, 1,2 pr. knæk og 1,5 pr. krydset ledning. Fra: ledningerne strækkes og beholder deres hjørner.
 Target languages	Målsprog
+Tell me of new releases, install them when I say so	Fortæl mig om nye versioner, installer dem, når jeg siger til
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturstigning ved taget i forhold til midten (IEC/TR 60890)
 Template	Skabelon
 Template parameters	Skabelonparametre
@@ -2342,6 +2356,7 @@ Translate the project texts; documentation per language	Oversæt projekttekstern
 Try again	Prøv igen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Drejning om lodret akse, mod uret set ovenfra (90 °: fronterne vender mod højre)
 Turn along a vertical conductor	Drej langs en lodret leder
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Slå til, når vinduet har en sort kant, og klik lander ved siden af musemarkøren: nogle grafikdrivere tegner et vindue uden systemets titellinje forskudt
 Turn the 3D view to the point	Vend 3D-visningen mod punktet
 Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
 Two fingers	To fingre
@@ -2372,6 +2387,7 @@ Upload to {}	Upload til {}
 Upstream part	Forankoblet artikel
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
+Use the title bar of the system	Brug systemets titellinje
 Used	Brugt
 Used by {} pages	Bruges af {} sider
 Used on {} of {} pages	Brugt på {} af {} sider

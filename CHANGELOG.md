@@ -10,6 +10,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   only, because the outer poles of the wide symbol were taken to face sideways. The
   connection points on the top and bottom edge of a symbol now face up and down
   however wide it is, so every pole is connected.
+- **A wire from a connection point is not joined to a wire running across it** (#317):
+  where terminals are staggered by one grid step, the wire from the side of one terminal
+  runs across a connection point of the next. A wire drawn from that point used to
+  branch off the passing wire, so both potentials became one and a connection dot
+  appeared. A wire ending on the connection point of a device now belongs to that point
+  only; a wire that runs across it is connected there only by a connection symbol. A
+  wire end on a wire elsewhere still makes a T-connection.
 - **A wire number for every wire:** for pre-cut wires the wire numbering can give
   every wire between two device connection points its own number instead of one
   number per connection (*One number per wire* in the wire numbering,
@@ -23,6 +30,22 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   names, instead of taking the first of the pages; a full name several pages have (merged
   projects) is refused too. The full name of a page names it as before, and commands such
   as `set_page` now take full names too.
+- **Title bar of the system:** *Settings › Appearance › Use the title bar of the system*
+  gives the main window on Windows and Linux the title bar of the system back. Some
+  graphics drivers draw a window without it shifted, with a black edge at the top and
+  left and clicks that land below the mouse pointer
+  ([#339](https://github.com/nilres/OpenECraft/issues/339)). Started with
+  `--system-title-bar`, the editor opens with the title bar of the system and turns the
+  setting on, for a window whose clicks miss.
+- **Updates when you want them:** *Settings › Updates* chooses between *Install updates
+  automatically* (as before), *Tell me of new releases, install them when I say so* (the
+  status bar offers *Install update*) and *Do not look for updates* (only *File › Help ›
+  Check for updates* looks). *Skip this version* passes a release over until a newer one
+  is out, *Not this time* keeps a downloaded Windows setup from running when the editor
+  is closed ([docs](docs/installation.md#updates)).
+- **Bug reports name the system and the graphics:** the technical details give the
+  version of the operating system (the build of Windows), the graphics card with the
+  version of its driver and OpenGL, and which title bar the main window has.
 
 ## [0.1.4] - 2026-11-29
 

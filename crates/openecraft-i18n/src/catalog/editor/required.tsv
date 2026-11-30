@@ -96,6 +96,7 @@ A new enclosure standing in this room	Ein neues Gehäuse, das in diesem Raum ste
 A new project	Ein neues Projekt	Un nouveau projet	Un proyecto nuevo
 A new release is downloaded in the background and installed when you close OpenECraft.	Eine neue Version wird im Hintergrund heruntergeladen und beim Schließen von OpenECraft installiert.	Une nouvelle version est téléchargée en arrière-plan et installée à la fermeture d'OpenECraft.	Una nueva versión se descarga en segundo plano y se instala al cerrar OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Eine neue Version wird im Hintergrund heruntergeladen und ersetzt diese Installation; sie gilt ab dem nächsten Start.	Une nouvelle version est téléchargée en arrière-plan et remplace cette installation ; elle est utilisée dès le prochain démarrage.	Una nueva versión se descarga en segundo plano y sustituye esta instalación; se usa a partir del próximo inicio.
+A new release is shown in the status bar; Install update downloads and installs it.	Eine neue Version erscheint in der Statusleiste; Update installieren lädt sie herunter und installiert sie.	Une nouvelle version s'affiche dans la barre d'état ; Installer la mise à jour la télécharge et l'installe.	Una nueva versión aparece en la barra de estado; Instalar la actualización la descarga y la instala.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Ein nummerierter Abschnitt, der Seiten wie ein Verzeichnis enthält; die Seitennamen beginnen mit seiner Nummer (2.3.1)	Une section numérotée qui contient des pages comme un dossier ; les noms des pages commencent par son numéro (2.3.1)	Una sección numerada que contiene páginas como un directorio; los nombres de las páginas empiezan por su número (2.3.1)
 A page for every level that has none yet	Eine Seite für jede Ebene, die noch keine hat	Une page pour chaque niveau qui n'en a pas encore	Una página para cada nivel que aún no tiene
 A page with the installation plan of this level for printing and the PDF export	Eine Seite mit dem Installationsplan dieser Ebene für den Druck und den PDF-Export	Une page avec le plan d'installation de ce niveau pour l'impression et l'export PDF	Una página con el plano de instalación de este nivel para imprimir y exportar a PDF
@@ -777,9 +778,12 @@ Distribute vertically	Vertikal verteilen	Répartir verticalement	Distribuir vert
 Distributed neutral	Neutralleiter mitgeführt	Neutre distribué	Neutro distribuido
 Diversity factor	Gleichzeitigkeitsfaktor	Facteur de simultanéité	Factor de simultaneidad
 Divider	Trennsteg	Séparateur	Separador
+Do not look for updates	Nicht nach Updates suchen	Ne pas rechercher de mises à jour	No buscar actualizaciones
 Do the gesture…	Geste ausführen…	Faites le geste…	Haga el gesto…
 Dock	Andocken	Ancrer	Acoplar
 Document {} embedded ({})	Dokument {} eingebettet ({})	Document {} intégré ({})	Documento {} incrustado ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installiert das heruntergeladene Update nicht, wenn Sie OpenECraft diesmal schließen; es wird beim nächsten Start wieder angeboten	N'installe pas la mise à jour téléchargée quand vous fermez OpenECraft cette fois ; elle est proposée de nouveau au prochain démarrage	No instala la actualización descargada al cerrar OpenECraft esta vez; se ofrece de nuevo en el próximo inicio
+Does not offer this release of OpenECraft again; a newer one is offered as before	Bietet diese Version von OpenECraft nicht mehr an; eine neuere wird wie bisher angeboten	Ne propose plus cette version d'OpenECraft ; une version plus récente est proposée comme avant	No vuelve a ofrecer esta versión de OpenECraft; una más reciente se ofrece como antes
 Done ones too	Auch erledigte	Aussi les terminés	También los terminados
 Done.	Fertig.	Terminé.	Hecho.
 Door (front)	Tür (Vorderseite)	Porte (face avant)	Puerta (frente)
@@ -804,6 +808,7 @@ Download project	Projekt herunterladen	Télécharger le projet	Descargar proyect
 Downloaded {} (version {})	{} heruntergeladen (Version {})	{} téléchargé (version {})	{} descargado (versión {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} Artikel heruntergeladen (Revision {}): {} neu, {} aktualisiert	{} articles téléchargés (révision {}) : {} nouveaux, {} mis à jour	{} artículos descargados (revisión {}): {} nuevos, {} actualizados
 Downloading OpenECraft {}	OpenECraft {} wird heruntergeladen	Téléchargement d'OpenECraft {}	Descargando OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Lädt die neue Version von OpenECraft herunter, prüft sie und installiert sie	Télécharge la nouvelle version d'OpenECraft, la vérifie et l'installe	Descarga la nueva versión de OpenECraft, la comprueba y la instala
 Downstream part	Nachgeschalteter Artikel	Article aval	Artículo aguas abajo
 Draft	Entwurf	Brouillon	Borrador
 Draft of revision {} created	Entwurf der Revision {} angelegt	Brouillon de la révision {} créé	Borrador de la revisión {} creado
@@ -1243,6 +1248,9 @@ Insert with	Einfügen mit	Insérer avec	Insertar con
 Inserted {}	Eingefügt {}	Inséré le {}	Insertado el {}
 Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
+Install OpenECraft {}	OpenECraft {} installieren	Installer OpenECraft {}	Instalar OpenECraft {}
+Install update	Update installieren	Installer la mise à jour	Instalar la actualización
+Install updates automatically	Updates automatisch installieren	Installer les mises à jour automatiquement	Instalar las actualizaciones automáticamente
 Installation conditions of the conductors	Verlegebedingungen der Leiter	Conditions de pose des conducteurs	Condiciones de instalación de los conductores
 Installation page {}	Installationsseite {}	Page d'installation {}	Página de instalación {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – Geräte, Türen und Wände ziehen, um sie im Layout zu verschieben; was die Seite zeigt, steht in den Seiteneigenschaften	Plan d'installation – faites glisser appareils, portes et murs pour les déplacer dans l'espace de montage ; ce que la page affiche se règle dans les propriétés de la page	Plano de instalación – arrastre aparatos, puertas y paredes para moverlos en el espacio de montaje; lo que muestra la página se ajusta en las propiedades de la página
@@ -1386,9 +1394,8 @@ Locking…	Sperren…	Verrouillage…	Bloqueando…
 Logic	Logik	Logique	Lógica
 Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo en la portada
 Longer values are drawn smaller (0 = no limit)	Längere Werte werden kleiner gezeichnet (0 = keine Begrenzung)	Les valeurs plus longues sont dessinées plus petites (0 = sans limite)	Los valores más largos se dibujan más pequeños (0 = sin límite)
-Look for updates when OpenECraft starts	Beim Start von OpenECraft nach Updates suchen	Rechercher des mises à jour au démarrage d'OpenECraft	Buscar actualizaciones al iniciar OpenECraft
 Looking for updates…	Suche nach Updates…	Recherche de mises à jour…	Buscando actualizaciones…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft und installiert sie im Hintergrund	Recherche une nouvelle version d'OpenECraft sur GitHub et l'installe en arrière-plan	Busca una nueva versión de OpenECraft en GitHub y la instala en segundo plano
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft; Einstellungen › Updates legt fest, ob sie im Hintergrund installiert wird	Recherche une nouvelle version d'OpenECraft sur GitHub ; Paramètres › Mises à jour décide si elle est installée en arrière-plan	Busca una nueva versión de OpenECraft en GitHub; Ajustes › Actualizaciones decide si se instala en segundo plano
 Loop	Stelle	Boucle	Lazo
 Lower edge	Unterkante	Bord inférieur	Borde inferior
 Lowest fault current	Kleinster Fehlerstrom	Courant de défaut minimal	Corriente de defecto mínima
@@ -1669,6 +1676,7 @@ Not saved: the project server no longer opens this project. Keep working on a lo
 Not saved: the project session has ended. The project is being opened again with your changes; save again afterwards.	Nicht gespeichert: Die Projektsitzung ist beendet. Das Projekt wird mit Ihren Änderungen erneut geöffnet; speichern Sie danach erneut.	Non enregistré : la session du projet a pris fin. Le projet est rouvert avec vos modifications ; enregistrez à nouveau ensuite.	No guardado: la sesión del proyecto ha terminado. El proyecto se vuelve a abrir con sus cambios; guarde de nuevo después.
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nicht übernommen: die linke Taste allein wählt aus, zeichnet und verschiebt; eine Zusatztaste halten oder eine andere Taste nehmen.	Non retenu : le bouton gauche seul sélectionne, dessine et déplace ; maintenez une touche de modification ou utilisez un autre bouton.	No aceptado: el botón izquierdo solo selecciona, dibuja y mueve; mantenga una tecla modificadora o use otro botón.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nicht das gemeinsame Projekt: Änderungen werden lokal gespeichert, bis es wieder auf dem Projektserver geöffnet wird	Ce n'est pas le projet partagé : les modifications sont enregistrées en local jusqu'à sa réouverture sur le serveur de projets	No es el proyecto compartido: los cambios se guardan localmente hasta que se vuelva a abrir en el servidor de proyectos
+Not this time	Diesmal nicht	Pas cette fois	Esta vez no
 Nothing exchanged yet.	Noch nichts ausgetauscht.	Rien n'a encore été échangé.	Todavía no se ha intercambiado nada.
 Nothing left in this list.	Nichts mehr in dieser Liste.	Plus rien dans cette liste.	No queda nada en esta lista.
 Nothing to show	Nichts anzuzeigen	Rien à afficher	Nada que mostrar
@@ -1686,6 +1694,7 @@ Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum 
 Of the outer diameter, as laid fixed	Vom Außendurchmesser, fest verlegt	Du diamètre extérieur, en pose fixe	Del diámetro exterior, en instalación fija
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vom Außendurchmesser; Rohre werden mit Bögen von anderthalb Durchmessern gebogen	Du diamètre extérieur ; les tuyaux sont coudés avec des coudes d'un diamètre et demi	Del diámetro exterior; las tuberías se curvan con codos de un diámetro y medio
 Off	Aus	Désactivé	Desactivado
+Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Versatz von einer Zeile zur nächsten: nach unten für Listen, seitlich für nebeneinanderliegende Zeilen	Décalage d'une ligne à la suivante : vers le bas pour les listes, sur le côté pour des lignes côte à côte	Desplazamiento de una fila a la siguiente: hacia abajo para listas, hacia el lado para filas una junto a otra
 Older version: {}	Ältere Version: {}	Version plus ancienne : {}	Versión anterior: {}
@@ -1725,6 +1734,7 @@ Open to {}: wires cross beside the mounting plates	Offen zu {}: Drähte laufen n
 Open walls and floors	Wände und Böden öffnen	Ouvrir murs et sols	Abrir paredes y suelos
 Open, save, import, export, print and the settings	Öffnen, Speichern, Importieren, Exportieren, Drucken und die Einstellungen	Ouvrir, enregistrer, importer, exporter, imprimer et les paramètres	Abrir, guardar, importar, exportar, imprimir y los ajustes
 Open-circuit voltage	Leerlaufspannung	Tension à vide	Tensión en circuito abierto
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft sucht nicht von sich aus nach neuen Versionen; Nach Updates suchen sucht, wenn Sie es wünschen.	OpenECraft ne recherche pas de nouvelles versions de lui-même ; Rechercher des mises à jour le fait quand vous le demandez.	OpenECraft no busca nuevas versiones por sí mismo; Buscar actualizaciones las busca cuando lo pides.
 OpenECraft page templates	OpenECraft-Seitenvorlagen	Modèles de page OpenECraft	Plantillas de página de OpenECraft
 OpenECraft page templates (JSON)	OpenECraft-Seitenvorlagen (JSON)	Modèles de page OpenECraft (JSON)	Plantillas de página de OpenECraft (JSON)
 OpenECraft project	OpenECraft-Projekt	Projet OpenECraft	Proyecto de OpenECraft
@@ -1747,6 +1757,8 @@ OpenECraft {}	OpenECraft {}	OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} ist verfügbar	OpenECraft {} est disponible	OpenECraft {} está disponible
 OpenECraft {} is installed and starts next time	OpenECraft {} ist installiert und startet beim nächsten Mal	OpenECraft {} est installé et démarrera la prochaine fois	OpenECraft {} está instalado y se iniciará la próxima vez
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} wird installiert, wenn Sie OpenECraft schließen	OpenECraft {} sera installé à la fermeture d'OpenECraft	OpenECraft {} se instalará al cerrar OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} wird nicht installiert, wenn Sie OpenECraft diesmal schließen	OpenECraft {} n'est pas installé quand vous fermez OpenECraft cette fois	OpenECraft {} no se instala al cerrar OpenECraft esta vez
+OpenECraft {} is skipped	OpenECraft {} wird übersprungen	OpenECraft {} est ignoré	OpenECraft {} se omite
 OpenECraft {} is up to date	OpenECraft {} ist aktuell	OpenECraft {} est à jour	OpenECraft {} está actualizado
 Opened the project again on the project server: a new session	Projekt auf dem Projektserver erneut geöffnet: eine neue Sitzung	Projet rouvert sur le serveur de projets : une nouvelle session	Proyecto abierto de nuevo en el servidor de proyectos: una nueva sesión
 Opened {}	{} geöffnet	{} ouvert	{} abierto
@@ -2451,6 +2463,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Lageplan, Gebäude {}	Plan de masse, bâtiment {}	Plano de situación, edificio {}
 Size {} × {} mm	Größe {} × {} mm	Taille {} × {} mm	Tamaño {} × {} mm
 Sizes at the scale of the page, {}	Größen im Maßstab der Seite, {}	Tailles à l'échelle de la page, {}	Tamaños a la escala de la página, {}
+Skip this version	Diese Version überspringen	Ignorer cette version	Omitir esta versión
 Slot	Schlitz	Fente	Ranura
 Slot depth	Einschlitztiefe	Profondeur de saignée	Profundidad de roza
 Slots	Steckplätze	Emplacements	Slots
@@ -2575,6 +2588,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Entzieht die Rechte der Rolle, unabhängig davon, was andere Freigaben geben	Retire les droits du rôle, quoi que donnent les autres attributions	Retira los derechos del rol, den lo que den otras asignaciones
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Nimmt den Weg mit dem geringsten Gewicht: seine Länge in Rasterschritten, 1,2 je Knick und 1,5 je gekreuzter Leitung. Aus: Die Leitungen werden gedehnt und behalten ihre Ecken.	Prend le chemin du plus faible poids : sa longueur en pas de grille, 1,2 par coude et 1,5 par fil croisé. Désactivé : les fils s'étirent et gardent leurs angles.	Toma el camino de menor peso: su longitud en pasos de cuadrícula, 1,2 por codo y 1,5 por cable cruzado. Desactivado: los cables se estiran y conservan sus esquinas.
 Target languages	Zielsprachen	Langues cibles	Idiomas de destino
+Tell me of new releases, install them when I say so	Neue Versionen melden, erst auf meinen Wunsch installieren	Me signaler les nouvelles versions, les installer quand je le décide	Avisarme de las nuevas versiones e instalarlas cuando yo lo diga
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturerhöhung am Dach gegenüber der Mitte (IEC/TR 60890)	Échauffement au toit par rapport au milieu (CEI/TR 60890)	Aumento de temperatura en el techo respecto al centro (IEC/TR 60890)
 Template	Vorlage	Modèle	Plantilla
 Template parameters	Vorlagenparameter	Paramètres du modèle	Parámetros de plantilla
@@ -2749,6 +2763,7 @@ Turn	Drehung	Rotation	Giro
 Turn a quarter counter-clockwise	Eine Vierteldrehung gegen den Uhrzeigersinn	Un quart de tour dans le sens antihoraire	Un cuarto de giro en sentido antihorario
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Drehung um die Senkrechte, von oben gesehen gegen den Uhrzeigersinn (90 °: die Fronten zeigen nach rechts)	Rotation autour de la verticale, dans le sens antihoraire vu d'en haut (90 ° : les façades sont tournées vers la droite)	Giro alrededor de la vertical, en sentido antihorario visto desde arriba (90 °: los frentes miran a la derecha)
 Turn along a vertical conductor	An senkrechtem Leiter entlang drehen	Tourner le long d'un conducteur vertical	Girar a lo largo de un conductor vertical
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Einschalten, wenn das Fenster einen schwarzen Rand hat und Klicks neben dem Mauszeiger landen: manche Grafiktreiber zeichnen ein Fenster ohne die Titelleiste des Systems verschoben	À activer si la fenêtre a un bord noir et que les clics tombent à côté du pointeur de la souris : certains pilotes graphiques dessinent décalée une fenêtre sans la barre de titre du système	Actívalo cuando la ventana tenga un borde negro y los clics caigan junto al puntero del ratón: algunos controladores gráficos dibujan desplazada una ventana sin la barra de título del sistema
 Turn the 3D view to the point	3D-Ansicht auf den Punkt ausrichten	Tourner la vue 3D vers le point	Girar la vista 3D hacia el punto
 Tutorial: {}	Tutorial: {}	Tutoriel : {}	Tutorial: {}
 Twin ferrules where two wires share a connection point	Zwillingsaderendhülsen, wo zwei Leitungen einen Anschlusspunkt teilen	Embouts doubles là où deux fils partagent un point de connexion	Punteras dobles donde dos cables comparten un punto de conexión
@@ -2786,6 +2801,7 @@ Use as project default	Als Projektstandard verwenden	Utiliser par défaut dans l
 Use for all pages	Für alle Seiten verwenden	Utiliser pour toutes les pages	Usar para todas las páginas
 Use plugin default	Plugin-Standard verwenden	Utiliser la valeur par défaut du plugin	Usar el valor predeterminado del plugin
 Use saved sign-in	Gespeicherte Anmeldung verwenden	Utiliser la connexion enregistrée	Usar la sesión guardada
+Use the title bar of the system	Titelleiste des Systems verwenden	Utiliser la barre de titre du système	Usar la barra de título del sistema
 Used	Verwendet	Utilisé	Usado
 Used by {} pages	Von {} Seiten verwendet	Utilisé par {} pages	Usado por {} páginas
 Used on {} of {} pages	Auf {} von {} Seiten verwendet	Utilisé sur {} pages sur {}	Usado en {} de {} páginas

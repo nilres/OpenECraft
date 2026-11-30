@@ -34,13 +34,16 @@ use openecraft_shell::{commands, dock, gestures, pane_windows, ribbon, shortcuts
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
     env_logger::init();
+    // `--system-title-bar` keeps the title bar of the system from the start and turns its
+    // setting on: for graphics drivers that draw the window shifted without it (#339).
+    let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("OpenECraft")
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([800.0, 500.0])
             // The quick access row is the title bar (`app/window_frame_ui.rs`).
-            .with_decorations(!openecraft_ui::io::OWN_TITLE_BAR)
+            .with_decorations(!openecraft_ui::io::OWN_TITLE_BAR || system_title_bar)
             .with_icon(icon()),
         ..Default::default()
     };
@@ -51,7 +54,7 @@ fn main() -> eframe::Result {
     let argument = std::env::args().skip(1).find(|a| !a.starts_with("--"));
     let shared = argument.as_deref().and_then(openecraft_core::share::code_of).map(String::from);
     let file = argument.filter(|_| shared.is_none());
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
+    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
@@ -91,7 +94,7 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {
