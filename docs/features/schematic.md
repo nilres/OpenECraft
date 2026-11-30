@@ -239,6 +239,11 @@ and applies to the canvas and the PDF, SVG and DXF export alike. Command line / 
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
 `tee`: dot, large_dot, none; `reroute`).
 
+A wire that ends on the connection point of a device belongs to that point: a wire
+running across the point is not connected there (no T-connection, no dot) unless a
+connection symbol joins them. A wire drawn from a terminal whose connection point lies
+on a passing wire thus stays apart from that wire.
+
 ## Routing
 
 Auto-connect draws wires between facing free connection points when

@@ -292,14 +292,66 @@ fn unix_now() -> u64 {
     secs
 }
 
-/// The system the app runs on, for bug reports: operating system and processor on the
-/// desktop, the browser's user agent in the browser.
+/// The system the app runs on, for bug reports: operating system with its version and
+/// processor on the desktop, the browser's user agent in the browser.
 pub fn platform() -> String {
     #[cfg(not(target_arch = "wasm32"))]
-    let text = format!("{} {} (desktop)", std::env::consts::OS, std::env::consts::ARCH);
+    let text = match os_version() {
+        Some(version) => format!("{} {version} {} (desktop)", std::env::consts::OS, std::env::consts::ARCH),
+        None => format!("{} {} (desktop)", std::env::consts::OS, std::env::consts::ARCH),
+    };
     #[cfg(target_arch = "wasm32")]
     let text = format!("web: {}", web_sys::window().and_then(|w| w.navigator().user_agent().ok()).unwrap_or_default());
     text
+}
+
+/// The version of Windows with its build (`10.0.18363`; Windows 11 is 10.0.22000 and
+/// later), asked of the kernel: `GetVersionEx` answers 6.2 to an app without a manifest.
+#[cfg(target_os = "windows")]
+fn os_version() -> Option<String> {
+    use windows_sys::Wdk::System::SystemServices::RtlGetVersion;
+    use windows_sys::Win32::System::SystemInformation::OSVERSIONINFOW;
+    // SAFETY: a zeroed OSVERSIONINFOW with its size set is what RtlGetVersion fills.
+    let mut info: OSVERSIONINFOW = unsafe { std::mem::zeroed() };
+    info.dwOSVersionInfoSize = std::mem::size_of::<OSVERSIONINFOW>() as u32;
+    let status = unsafe { RtlGetVersion(&mut info) };
+    (status == 0).then(|| format!("{}.{}.{}", info.dwMajorVersion, info.dwMinorVersion, info.dwBuildNumber))
+}
+
+/// The name of the distribution (`PRETTY_NAME` of `/etc/os-release`).
+#[cfg(target_os = "linux")]
+fn os_version() -> Option<String> {
+    let text = std::fs::read_to_string("/etc/os-release").or_else(|_| std::fs::read_to_string("/usr/lib/os-release")).ok()?;
+    os_release_name(&text)
+}
+
+/// The version of macOS (`ProductVersion` of `SystemVersion.plist`).
+#[cfg(target_os = "macos")]
+fn os_version() -> Option<String> {
+    plist_product_version(&std::fs::read_to_string("/System/Library/CoreServices/SystemVersion.plist").ok()?)
+}
+
+#[cfg(not(any(target_arch = "wasm32", target_os = "windows", target_os = "linux", target_os = "macos")))]
+fn os_version() -> Option<String> {
+    None
+}
+
+/// `PRETTY_NAME` of an os-release file, without its quotes.
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn os_release_name(text: &str) -> Option<String> {
+    let value = text.lines().find_map(|l| l.trim().strip_prefix("PRETTY_NAME="))?;
+    let value = value.trim().trim_matches(|c| c == '"' || c == '\'').trim();
+    (!value.is_empty()).then(|| value.to_string())
+}
+
+/// `ProductVersion` of a property list of macOS.
+#[cfg_attr(not(any(test, target_os = "macos")), allow(dead_code))]
+fn plist_product_version(text: &str) -> Option<String> {
+    let after = &text[text.find("<key>ProductVersion</key>")? + "<key>ProductVersion</key>".len()..];
+    let start = after.find("<string>")? + "<string>".len();
+    let end = after[start..].find("</string>")? + start;
+    let value = after[start..end].trim();
+    (!value.is_empty()).then(|| value.to_string())
 }
 
 /// The legal notice of who runs this web editor (`legal` of `window.OPENECRAFT_SITE`,

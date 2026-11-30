@@ -367,6 +367,7 @@ No such PV array	Nincs ilyen PV-mező
 No such page	Nincs ilyen oldal
 No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
+No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 Nominal size	Névleges méret
 Not OK	Nem OK
@@ -629,6 +630,7 @@ Technical characteristics	Műszaki jellemzők
 Technical data	Műszaki adatok
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv
+Terminal level	Sorkapocs szintje
 Terminal number	Sorkapocsszám
 Terminal strip	Sorkapocsléc
 Terminal strips	Sorkapocslécek

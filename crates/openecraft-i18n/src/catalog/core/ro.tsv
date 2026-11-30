@@ -1029,6 +1029,7 @@ Not a project database: {}	Nu este o bază de date de proiecte: {}
 Not a project of Elektroplanung (.epr)	Nu este un proiect Elektroplanung (.epr)
 Not a settings scheme: {}	Nu este o schemă de setări: {}
 Not a structure template: {}	Nu este un șablon de structură: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Nu este o cheie de bornă: {} (nivelul după @ este de la 2 la 9)
 Not a valid JSON file: {}	Nu este un fișier JSON valid: {}
 Not a valid KiCad file (line {})	Nu este un fișier KiCad valid (linia {})
 Not a valid project file: {}	Nu este un fișier de proiect valid: {}
@@ -1054,6 +1055,8 @@ Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Ohmmeter	Ohmmetru
 Oil resistant	Rezistent la ulei
+One number per connection (shared by its wires)	Un număr pe conexiune (comun conductoarelor sale)
+One number per wire (between two connection points)	Un număr pe conductor (între două puncte de conexiune)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	O pagină de schemă cu potențialele +24V / 0V, butoane, un comutator selector, lămpi și o siguranță; piese și lista de materiale.
 One schematic page, the potentials of IEC 60204-1	O pagină de schemă, potențialele conform IEC 60204-1
 One-way flow control valve	Supapă de reglare a debitului unidirecțională
@@ -2115,12 +2118,14 @@ yellow	galben
 {}: PV arrays {} and {} lie over each other	{}: câmpurile fotovoltaice {} și {} se suprapun
 {}: \"{}\" is not one of {}	{}: \"{}\" nu este una dintre {}
 {}: a TT system needs a residual current device	{}: un sistem TT necesită un dispozitiv diferențial rezidual
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: un număr de bornă cu nivel se setează cu set_terminal, tabelul bornelor sau proprietățile editorului
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: un conductor de {} mm² este mai gros decât primește punctul de conexiune (cel mult {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: un conductor de {} mm² este mai subțire decât primește punctul de conexiune (cel puțin {} mm²)
 {}: accessory {} fits none of the device's parts	{}: accesoriul {} nu se potrivește cu niciun articol al aparatului
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: elementul de acționare {} este la {} mm deasupra podelei, recomandat {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: tija de captare {} stă în afara acoperișurilor
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
+{}: block {} has two terminals on level {}	{}: blocul {} are două borne pe nivelul {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacitatea de rupere {} kA este sub curentul de scurtcircuit {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalul de cablu la {} mm este umplut {} % (limită {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canalul de cablu la {} mm este prea mic: cele {} fire ale sale nu pot fi pozate unul lângă altul
@@ -2174,6 +2179,7 @@ yellow	galben
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
+{}: only terminals on schematic pages have levels ({})	{}: doar bornele de pe paginile de schemă au niveluri ({})
 {}: operations per year needed for the B10d of {}	{}: sunt necesare manevrele pe an pentru B10d al lui {}
 {}: part {} is not in the project parts	{}: articolul {} nu se află în articolele proiectului
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: articolul {} nu se află în articolele proiectului (Gestionare articole › sincronizare)
@@ -2200,6 +2206,11 @@ yellow	galben
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: șirul {} al câmpului fotovoltaic {} atinge {} V la {} °C, mai mult decât cei {} V pe care îi suportă {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: șirul {} al câmpului fotovoltaic {}: {} are doar {} urmăritoare MPP
 {}: string {} of PV array {}: {} is no device with PV input data	{}: șirul {} al câmpului fotovoltaic {}: {} nu este un dispozitiv cu date de intrare fotovoltaică
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: borna {} are nivelul de la șir; schimbați-l acolo (set_terminal fără id) sau setați-l întâi la 1
+{}: terminal {} has its levels on its symbols; change them there	{}: borna {} are nivelurile pe simbolurile ei; schimbați-le acolo
+{}: terminal {} has levels both from the strip and on its symbols	{}: borna {} are niveluri atât de la șir, cât și pe simbolurile ei
 {}: terminal {} is on level {}, but no terminal block is before it	{}: borna {} se află pe nivelul {}, dar înaintea ei nu există niciun bloc de borne
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm

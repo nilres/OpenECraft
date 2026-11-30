@@ -205,3 +205,14 @@ fn model_options_hide_and_show_content() {
     run(&mut s, "remove_model_option", json!({ "name": "PLC" })).unwrap();
     assert_eq!(run(&mut s, "list_model_options", json!({})).unwrap(), json!([]));
 }
+
+#[test]
+fn parked_pages_of_a_model_option_are_found_by_their_full_name() {
+    let mut s = demo_session();
+    run(&mut s, "set_page", json!({ "page": "4", "function": "A2" })).unwrap();
+    run(&mut s, "define_model_option", json!({ "name": "PLC" })).unwrap();
+    run(&mut s, "assign_model_option", json!({ "name": "PLC", "pages": "=A2/4" })).unwrap();
+    run(&mut s, "set_model_option", json!({ "name": "PLC", "active": false })).unwrap();
+    let out = run(&mut s, "unassign_model_option", json!({ "pages": "=A2/4" })).unwrap();
+    assert_eq!(out["unassigned"], 1);
+}

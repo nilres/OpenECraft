@@ -104,7 +104,8 @@ pasos siguientes se pueden probar en él.
   cruzadas…* (estrella o cadena).
 - *Conexiones › Numeración de hilos…* numera las conexiones (por potencial, por página,
   formatos como `{page}.{n}`); un número escrito en las propiedades de un hilo se
-  conserva.
+  conserva. *Un número por hilo* da en su lugar a cada hilo entre dos puntos de
+  conexión su propio número, p. ej. para hilos precortados.
 
 ## 5. Artículos
 

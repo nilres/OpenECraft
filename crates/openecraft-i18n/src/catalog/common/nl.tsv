@@ -367,6 +367,7 @@ No such PV array	Geen dergelijk PV-veld
 No such page	Deze pagina bestaat niet
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
+No terminal {} on strip {}	Geen klem {} op strook {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
 Nominal size	Nominale diameter
 Not OK	Niet OK
@@ -629,6 +630,7 @@ Technical characteristics	Technische kenmerken
 Technical data	Technische gegevens
 Terminal	Klem
 Terminal diagram	Klemmenplan
+Terminal level	Klemetage
 Terminal number	Klemnummer
 Terminal strip	Klemmenstrook
 Terminal strips	Klemmenstroken

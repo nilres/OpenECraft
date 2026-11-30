@@ -1056,6 +1056,11 @@ pub struct SymbolInst {
     /// are turned along it (read from bottom to top), as they are on a horizontal one.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub text_along: bool,
+    /// Terminals: level of this terminal of a multi-level block (1 = bottom), set on the
+    /// symbol itself, so that terminals with the same designation on several levels
+    /// differ. Missing: the level of the designation in the strip (`StripData::levels`).
+    #[serde(default, skip_serializing_if = "level_not_saved", deserialize_with = "terminal_level")]
+    pub level: Option<u8>,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1172,6 +1177,55 @@ impl SymbolInst {
     }
 }
 
+/// The level of a terminal symbol in a project file: 2 to 9 is a level of its own, 0 and
+/// 1 none. Anything else loads all the same and counts as no level
+/// ([`SymbolInst::own_level`]); the check reports it. A whole number up to 255 is kept and
+/// saved as it was; one that does not fit (negative, larger, not a whole number) is held
+/// as 255 and left out when the project is saved.
+fn terminal_level<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<u8>, D::Error> {
+    #[derive(serde::Deserialize)]
+    #[serde(untagged)]
+    enum Raw {
+        Whole(i64),
+        Number(f64),
+        Other(serde::de::IgnoredAny),
+    }
+    let raw: Option<Raw> = serde::Deserialize::deserialize(d)?;
+    let whole = |v: i64| match v {
+        0 | 1 => None,
+        2..=255 => Some(v as u8),
+        _ => Some(u8::MAX),
+    };
+    Ok(match raw {
+        None => None,
+        Some(Raw::Whole(v)) => whole(v),
+        Some(Raw::Number(v)) if v.fract() == 0.0 && v.abs() < 1e15 => whole(v as i64),
+        Some(Raw::Number(_) | Raw::Other(_)) => Some(u8::MAX),
+    })
+}
+
+/// Whether the level of a terminal symbol is left out of the project file: none, or one
+/// that did not fit when it was read (see [`terminal_level`]).
+fn level_not_saved(level: &Option<u8>) -> bool {
+    level.is_none_or(|l| l == u8::MAX)
+}
+
+/// Levels of multi-level terminals: 1 (bottom) to 9.
+pub const MAX_TERMINAL_LEVEL: u8 = 9;
+
+/// Designation and level of a terminal key typed by hand (`3`, `3@2`): `@` and one digit
+/// of 1 to 9 right after a designation is a level (`3@1` is level 1, no level of its own);
+/// anything else, also `1@0`, `3@` or `3@12`, is a designation as it is.
+pub fn parse_terminal_key(text: &str) -> (&str, Option<u8>) {
+    match text.rsplit_once('@') {
+        Some((base, n)) if !base.is_empty() && n.len() == 1 => match n.as_bytes()[0] {
+            d @ b'1'..=b'9' => (base, Some(d - b'0')),
+            _ => (text, None),
+        },
+        _ => (text, None),
+    }
+}
+
 impl Default for SymbolInst {
     fn default() -> Self {
         SymbolInst {
@@ -1190,6 +1244,7 @@ impl Default for SymbolInst {
             label_place: None,
             xref_place: None,
             text_along: false,
+            level: None,
             props: Vec::new(),
             scheme: String::new(),
             function_def: String::new(),
@@ -1217,6 +1272,20 @@ impl SymbolInst {
         while self.pin_placements.last().is_some_and(|l| l.is_auto()) {
             self.pin_placements.pop();
         }
+    }
+
+    /// Key of a terminal in the strip's jumpers and in references: its designation, and
+    /// for a terminal on an upper level set on the symbol `designation@level` (`3@2`).
+    pub fn terminal_key(&self) -> String {
+        match self.own_level() {
+            Some(l) => format!("{}@{}", self.label, l),
+            None => self.label.clone(),
+        }
+    }
+
+    /// The level of a terminal set on the symbol, if it is one (2 to 9).
+    pub fn own_level(&self) -> Option<u8> {
+        self.level.filter(|l| (2..=MAX_TERMINAL_LEVEL).contains(l))
     }
 
     /// Shows the name and the cross reference of an interruption point on `side`,
@@ -1618,6 +1687,29 @@ impl NumberScheme {
     }
 }
 
+/// What gets a wire number of its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum NumberPer {
+    /// One number for all wires of a connection (its potential up to the next
+    /// terminal), shared by the wires from device to device.
+    #[default]
+    Connection,
+    /// Every wire between two device connection points its own number (pre-cut
+    /// wires): a connection looped from A over B to C gets two.
+    Wire,
+}
+
+impl NumberPer {
+    pub const ALL: [NumberPer; 2] = [NumberPer::Connection, NumberPer::Wire];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            NumberPer::Connection => tr("One number per connection (shared by its wires)"),
+            NumberPer::Wire => tr("One number per wire (between two connection points)"),
+        }
+    }
+}
+
 /// Terminal strip data beyond the placed terminals.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -1811,6 +1903,9 @@ keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 #[serde(default)]
 pub struct WireNumbering {
     pub scheme: NumberScheme,
+    /// Number every connection or every wire of it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub per: NumberPer,
     /// Put in front of counted numbers, e.g. "W".
     pub prefix: String,
     pub start: u32,
@@ -1841,7 +1936,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
     }
 }
 

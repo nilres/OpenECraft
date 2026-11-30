@@ -367,6 +367,7 @@ No such PV array	Takové FV pole neexistuje
 No such page	Taková stránka neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
+No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
 Nominal size	Jmenovitá světlost
 Not OK	Nevyhovuje
@@ -629,6 +630,7 @@ Technical characteristics	Technické charakteristiky
 Technical data	Technické údaje
 Terminal	Svorka
 Terminal diagram	Schéma svorkovnice
+Terminal level	Patro svorky
 Terminal number	Číslo svorky
 Terminal strip	Svorkovnice
 Terminal strips	Svorkovnice

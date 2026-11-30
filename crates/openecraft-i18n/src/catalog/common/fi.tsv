@@ -367,6 +367,7 @@ No such PV array	Ei tällaista aurinkopaneelikenttää
 No such page	Sivua ei ole
 No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
+No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 Nominal size	Nimelliskoko
 Not OK	Ei OK
@@ -629,6 +630,7 @@ Technical characteristics	Tekniset ominaisuudet
 Technical data	Tekniset tiedot
 Terminal	Riviliitin
 Terminal diagram	Riviliitinkaavio
+Terminal level	Riviliittimen kerros
 Terminal number	Riviliittimen numero
 Terminal strip	Riviliitinrima
 Terminal strips	Riviliitinrimat

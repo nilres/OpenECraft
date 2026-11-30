@@ -218,6 +218,16 @@ números fijados a mano se conservan. Se muestran en el esquema, en la lista de
 conexiones y en la lista de hilos del armario; comprobaciones de números en conflicto y
 duplicados.
 
+Para hilos precortados, el proyecto puede numerar en su lugar cada hilo (*Un número
+por hilo* en la numeración de hilos, `set_wire_numbering --per wire`): una conexión se
+divide en sus hilos tal como están dibujados entre los puntos de conexión de los
+aparatos, de modo que una conexión puenteada de A por B a C recibe dos números, uno
+para A–B y otro para B–C. Las esquinas y las piezas en T no dividen un hilo, ni
+tampoco los puntos de interrupción (el hilo sigue en otra página). La lista de hilos
+toma el número del hilo entre sus dos puntos de conexión, y un número escrito en las
+propiedades de un hilo o fijado por un punto de definición de conexión vale solo para
+ese hilo.
+
 ## Numeración
 
 **Numeración** (en el espíritu de la numeración offline de EPLAN): *Dispositivos ›

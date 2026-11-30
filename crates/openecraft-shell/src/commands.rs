@@ -224,6 +224,9 @@ pub enum Cmd {
     ReportBug,
     CheckForUpdates,
     InstallUpdate,
+    DownloadUpdate,
+    SkipUpdate,
+    PostponeUpdate,
     LayoutSpaces,
     LayoutView,
     LayoutProperties,
@@ -326,6 +329,9 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::ReportBug,
     Cmd::CheckForUpdates,
     Cmd::InstallUpdate,
+    Cmd::DownloadUpdate,
+    Cmd::SkipUpdate,
+    Cmd::PostponeUpdate,
 ];
 
 /// The command acts on the open project (disabled while none is open).
@@ -765,9 +771,15 @@ pub static ALL: &[Def] = &[
     d(C::ReportBug, "report_bug", tr_const!("Report a bug…"), I::Bug)
         .tip(tr_const!("Describe a problem with a screenshot and the technical details and open it as a new issue on GitHub")),
     d(C::CheckForUpdates, "check_for_updates", tr_const!("Check for updates"), I::Download)
-        .tip(tr_const!("Looks for a new release of OpenECraft on GitHub and installs it in the background")),
+        .tip(tr_const!("Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background")),
     d(C::InstallUpdate, "install_update", tr_const!("Restart and update"), I::Download)
         .tip(tr_const!("Closes OpenECraft, installs the downloaded update and starts it again")),
+    d(C::DownloadUpdate, "download_update", tr_const!("Install update"), I::Download)
+        .tip(tr_const!("Downloads the new release of OpenECraft, checks it and installs it")),
+    d(C::SkipUpdate, "skip_update", tr_const!("Skip this version"), I::Close)
+        .tip(tr_const!("Does not offer this release of OpenECraft again; a newer one is offered as before")),
+    d(C::PostponeUpdate, "postpone_update", tr_const!("Not this time"), I::Clock)
+        .tip(tr_const!("Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start")),
     d(C::LayoutSpaces, "layout_spaces", tr_const!("Layout spaces"), I::Enclosure).pane(Pane::LayoutSpaces).tip(tr_const!("Enclosures, devices to place and placed devices")),
     d(C::LayoutView, "layout_view", tr_const!("Panel layout"), I::Front).pane(Pane::LayoutView),
     d(C::LayoutProperties, "layout_properties", tr_const!("Layout properties"), I::Properties).pane(Pane::LayoutProperties),

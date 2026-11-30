@@ -64,6 +64,7 @@ A new enclosure standing in this room	Bu odada duran yeni bir pano
 A new project	Yeni bir proje
 A new release is downloaded in the background and installed when you close OpenECraft.	Yeni bir sürüm arka planda indirilir ve OpenECraft'ı kapattığınızda yüklenir.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Yeni bir sürüm arka planda indirilir ve bu kurulumun yerini alır; bir sonraki başlatmadan itibaren kullanılır.
+A new release is shown in the status bar; Install update downloads and installs it.	Yeni bir sürüm durum çubuğunda gösterilir; Güncellemeyi yükle onu indirir ve yükler.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Sayfaları bir klasör gibi içeren numaralı bir bölüm; sayfa adları onun numarasıyla başlar (2.3.1)
 A page for every level that has none yet	Henüz sayfası olmayan her kat için bir sayfa
 A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü, ör. şirket logosu
@@ -633,9 +634,12 @@ Distribute vertically	Dikey dağıt
 Distributed neutral	Dağıtılmış nötr
 Diversity factor	Eş zamanlılık faktörü
 Divider	Ayırıcı
+Do not look for updates	Güncelleme arama
 Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
 Document {} embedded ({})	{} belgesi gömüldü ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
+Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
 Done ones too	Tamamlananlar da
 Done.	Bitti.
 Door (front)	Kapı (ön)
@@ -658,6 +662,7 @@ Download project	Projeyi indir
 Downloaded {} (version {})	{} indirildi (sürüm {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} parça indirildi (revizyon {}): {} yeni, {} güncellendi
 Downloading OpenECraft {}	OpenECraft {} indiriliyor
+Downloads the new release of OpenECraft, checks it and installs it	OpenECraft'ın yeni sürümünü indirir, denetler ve yükler
 Downstream part	Alt taraftaki parça
 Draft	Taslak
 Draft of revision {} created	Revizyon {} taslağı oluşturuldu
@@ -756,6 +761,7 @@ Every command of the editor and of the plugins by name	Düzenleyicinin ve eklent
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Example projects	Örnek projeler
 Example: {}	Örnek: {}
 Exchange log	Değişim günlüğü
@@ -1036,6 +1042,9 @@ Insert with	Şununla ekle
 Inserted {}	Eklendi {}
 Inside temperature	İç sıcaklık
 Inside without cooling	Soğutmasız iç sıcaklık
+Install OpenECraft {}	OpenECraft {} sürümünü yükle
+Install update	Güncellemeyi yükle
+Install updates automatically	Güncellemeleri otomatik yükle
 Installation conditions of the conductors	İletkenlerin kurulum koşulları
 Installation page {}	Tesisat sayfası {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Tesisat planı – cihazları, kapıları ve duvarları sürükleyerek montaj alanında taşıyın; sayfanın ne gösterdiği sayfa özelliklerinde ayarlanır
@@ -1121,7 +1130,7 @@ Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {} mm	Uzunluk {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Harfler, rakamlar, boşluk, - _ . (en fazla 64 karakter)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur, ya da bir klemensinin katı sembolde verilmişse kendi tanımının bloğu üzerinde
 Level of this kind of message	Bu mesaj türünün seviyesi
 Level on top	Üste kat
 Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı eklendi; yeni odalar bu kata gelir
@@ -1166,9 +1175,8 @@ Locking…	Kilitleniyor…
 Logic	Mantık
 Logo on the cover page	Kapak sayfasındaki logo
 Longer values are drawn smaller (0 = no limit)	Daha uzun değerler daha küçük çizilir (0 = sınır yok)
-Look for updates when OpenECraft starts	OpenECraft başlarken güncellemeleri ara
 Looking for updates…	Güncellemeler aranıyor…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	GitHub'da OpenECraft'ın yeni sürümünü arar ve arka planda yükler
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub'da OpenECraft'ın yeni bir sürümünü arar; Ayarlar › Güncellemeler arka planda yüklenip yüklenmeyeceğini belirler
 Loop	Döngü
 Lower edge	Alt kenar
 Lowest fault current	En düşük arıza akımı
@@ -1412,6 +1420,7 @@ Not saved yet	Henüz kaydedilmedi
 Not saved, locked or changed by another user	Kaydedilmedi, başka bir kullanıcı tarafından kilitlendi veya değiştirildi
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Alınmadı: tek başına sol düğme seçer, çizer ve taşır; bir değiştirici tuşu basılı tutun veya başka bir düğme kullanın.
 Not the shared project: changes are saved locally until it is opened on the project server again	Paylaşılan proje değil: proje sunucusunda yeniden açılana kadar değişiklikler yerel olarak kaydedilir
+Not this time	Bu sefer değil
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing left in this list.	Bu listede bir şey kalmadı.
 Nothing to show	Gösterilecek bir şey yok
@@ -1428,6 +1437,7 @@ Object	Nesne
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
 Off	Kapalı
+Offer it again	Yeniden öner
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Bir satırdan sonrakine kaydırma: listeler için aşağı doğru, yan yana satırlar için yana doğru
 Older version: {}	Daha eski sürüm: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Dokunmatik ekranda ve dokunmatik yüzeyde. Yalnızca kaydır: kıstırma yakınlaştırmaz; yalnızca yakınlaştır: sistemin dokunmatik yüzeyleri ayırt ettiği yerde iki parmakla kaydırma da yakınlaştırır. Tek parmak sol fare düğmesi gibi çalışır.
@@ -1466,6 +1476,7 @@ Open to {}: wires cross beside the mounting plates	{} tarafına açık: teller m
 Open walls and floors	Duvarları ve zeminleri aç
 Open, save, import, export, print and the settings	Açma, kaydetme, içe ve dışa aktarma, yazdırma ve ayarlar
 Open-circuit voltage	Açık devre gerilimi
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft kendiliğinden yeni sürüm aramaz; Güncellemeleri denetle siz istediğinizde arar.
 OpenECraft page templates	OpenECraft sayfa şablonları
 OpenECraft page templates (JSON)	OpenECraft sayfa şablonları (JSON)
 OpenECraft project	OpenECraft projesi
@@ -1488,6 +1499,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} kullanılabilir
 OpenECraft {} is installed and starts next time	OpenECraft {} yüklendi ve bir sonraki başlatmada açılacak
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}, OpenECraft'ı kapattığınızda yüklenecek
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}, OpenECraft'ı bu sefer kapattığınızda yüklenmez
+OpenECraft {} is skipped	OpenECraft {} atlandı
 OpenECraft {} is up to date	OpenECraft {} güncel
 Opened {}	{} açıldı
 Opened {} from Vault (version {})	{} Vault'tan açıldı (sürüm {})
@@ -2110,6 +2123,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Vaziyet planı, bina {}
 Size {} × {} mm	Boyut {} × {} mm
 Sizes at the scale of the page, {}	Sayfanın ölçeğinde boyutlar, {}
+Skip this version	Bu sürümü atla
 Slot	Yuva
 Slot depth	Kanal derinliği
 Slots	Slotlar
@@ -2227,6 +2241,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Diğer atamalar ne verirse versin rolün haklarını geri alır
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	En düşük ağırlıklı yolu seçer: ızgara adımı cinsinden uzunluğu, büküm başına 1,2 ve kesişilen tel başına 1,5. Kapalı: teller uzar ve köşelerini korur.
 Target languages	Hedef diller
+Tell me of new releases, install them when I say so	Yeni sürümleri bildir, ben söyleyince yükle
 Temperature rise at the roof against the middle (IEC/TR 60890)	Tavandaki sıcaklık artışı, ortaya göre (IEC/TR 60890)
 Template	Şablon
 Template parameters	Şablon parametreleri
@@ -2357,6 +2372,7 @@ Translate the project texts; documentation per language	Proje metinlerini çevir
 Try again	Yeniden dene
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Dikey eksen etrafında dönüş, yukarıdan bakıldığında saat yönünün tersine (90 °: ön yüzler sağa bakar)
 Turn along a vertical conductor	Dikey iletken boyunca döndür
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Pencerede siyah bir kenar varsa ve tıklamalar fare işaretçisinin yanına düşüyorsa açın: bazı grafik sürücüleri sistemin başlık çubuğu olmayan bir pencereyi kaydırılmış çizer
 Turn the 3D view to the point	3B görünümü noktaya çevir
 Twin ferrules where two wires share a connection point	İki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksükler
 Two fingers	İki parmak
@@ -2387,6 +2403,7 @@ Upload to {}	{} konumuna yükle
 Upstream part	Üst taraftaki parça
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
+Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used	Kullanılan
 Used by {} pages	{} sayfa tarafından kullanılıyor
 Used on {} of {} pages	{} / {} sayfada kullanılıyor
@@ -2758,6 +2775,7 @@ x y	x y
 {} of {} rows	{} / {} satır
 {} of {} wires	{} / {} tel
 {} of {} wires assigned to cores of {}	{} / {} tel, {} kablosunun damarlarına atandı
+{} of {} wires numbered	{} / {} tel numaralandırıldı
 {} on released pages were left as they are	Yayımlanmış sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on {}	{} ({})
 {} options switched	{} seçenek değiştirildi
@@ -2809,6 +2827,7 @@ x y	x y
 {} wire pieces joined	{} tel parçası birleştirildi
 {} wires are cores of the cable	{} tel kablonun damarıdır
 {} wires changed	{} tel değiştirildi
+{} wires numbered	{} tel numaralandırıldı
 {} wires, {} cables and {} tubes routed	{} tel, {} kablo ve {} tüp yönlendirildi
 {} wires, {} – {} mm	{} tel, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} ara noktalarından geçiyor: {} mm

@@ -64,6 +64,7 @@ A new enclosure standing in this room	O carcasă nouă în această încăpere
 A new project	Un proiect nou
 A new release is downloaded in the background and installed when you close OpenECraft.	O versiune nouă se descarcă în fundal și se instalează când închideți OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	O versiune nouă se descarcă în fundal și înlocuiește această instalare; este folosită de la următoarea pornire.
+A new release is shown in the status bar; Install update downloads and installs it.	O versiune nouă apare în bara de stare; Instalează actualizarea o descarcă și o instalează.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	O secțiune numerotată care conține pagini ca un director; numele paginilor încep cu numărul ei (2.3.1)
 A page for every level that has none yet	O pagină pentru fiecare nivel care nu are încă una
 A picture kept in the form, e.g. the company logo	O imagine păstrată în formular, de ex. sigla firmei
@@ -633,9 +634,12 @@ Distribute vertically	Distribuire pe verticală
 Distributed neutral	Neutru distribuit
 Diversity factor	Factor de simultaneitate
 Divider	Separator
+Do not look for updates	Nu căuta actualizări
 Do the gesture…	Faceți gestul…
 Dock	Andocare
 Document {} embedded ({})	Documentul {} a fost încorporat ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nu instalează actualizarea descărcată când închideți OpenECraft de data aceasta; este oferită din nou la următoarea pornire
+Does not offer this release of OpenECraft again; a newer one is offered as before	Nu mai oferă această versiune OpenECraft; una mai nouă este oferită ca înainte
 Done ones too	Și cele rezolvate
 Done.	Terminat.
 Door (front)	Ușă (față)
@@ -658,6 +662,7 @@ Download project	Descărcare proiect
 Downloaded {} (version {})	{} descărcat (versiunea {})
 Downloaded {} parts (revision {}): {} new, {} updated	S-au descărcat {} articole (revizia {}): {} noi, {} actualizate
 Downloading OpenECraft {}	Se descarcă OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Descarcă noua versiune OpenECraft, o verifică și o instalează
 Downstream part	Articol din aval
 Draft	Ciornă
 Draft of revision {} created	Ciorna reviziei {} a fost creată
@@ -756,6 +761,7 @@ Every command of the editor and of the plugins by name	Orice comandă a editorul
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Example projects	Proiecte exemplu
 Example: {}	Exemplu: {}
 Exchange log	Jurnal de schimb
@@ -1036,6 +1042,9 @@ Insert with	Inserare cu
 Inserted {}	Inserat {}
 Inside temperature	Temperatură interioară
 Inside without cooling	Interior fără răcire
+Install OpenECraft {}	Instalează OpenECraft {}
+Install update	Instalează actualizarea
+Install updates automatically	Instalează automat actualizările
 Installation conditions of the conductors	Condiții de pozare ale conductoarelor
 Installation page {}	Pagina de instalație {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Plan de instalare – trageți aparate, uși și pereți pentru a le muta în spațiul de montaj; ce arată pagina se stabilește în proprietățile paginii
@@ -1121,7 +1130,7 @@ Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {} mm	Lungime {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol
 Level of this kind of message	Nivelul acestui tip de mesaj
 Level on top	Nivel deasupra
 Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clădirea {}; încăperile noi merg pe el
@@ -1166,9 +1175,8 @@ Locking…	Se blochează…
 Logic	Logică
 Logo on the cover page	Sigla pe copertă
 Longer values are drawn smaller (0 = no limit)	Valorile mai lungi se desenează mai mic (0 = fără limită)
-Look for updates when OpenECraft starts	Caută actualizări la pornirea OpenECraft
 Looking for updates…	Se caută actualizări…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Caută o versiune nouă a OpenECraft pe GitHub și o instalează în fundal
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Caută o versiune nouă OpenECraft pe GitHub; Setări › Actualizări decide dacă se instalează în fundal
 Loop	Buclă
 Lower edge	Margine inferioară
 Lowest fault current	Cel mai mic curent de defect
@@ -1412,6 +1420,7 @@ Not saved yet	Încă nesalvat
 Not saved, locked or changed by another user	Nesalvat, blocat sau modificat de alt utilizator
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nepreluat: butonul stâng singur selectează, desenează și mută; țineți apăsată o tastă modificatoare sau folosiți alt buton.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nu este proiectul partajat: modificările sunt salvate local până când este redeschis pe serverul de proiecte
+Not this time	Nu de data aceasta
 Nothing exchanged yet.	Încă nu s-a schimbat nimic.
 Nothing left in this list.	Nu a mai rămas nimic în această listă.
 Nothing to show	Nimic de afișat
@@ -1428,6 +1437,7 @@ Object	Obiect
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Din diametrul exterior; țevile se curbează cu coturi de un diametru și jumătate
 Off	Dezactivat
+Offer it again	Oferă din nou
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Decalajul de la un rând la următorul: în jos pentru liste, lateral pentru rânduri alăturate
 Older version: {}	Versiune mai veche: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Pe ecranul tactil și pe touchpad. Doar deplasare: ciupirea nu mărește; doar mărire: derularea cu două degete pe touchpad mărește și ea, acolo unde sistemul deosebește touchpadurile. Un deget funcționează ca butonul stâng al mouse-ului.
@@ -1466,6 +1476,7 @@ Open to {}: wires cross beside the mounting plates	Deschis spre {}: conductoarel
 Open walls and floors	Deschideți pereții și pardoselile
 Open, save, import, export, print and the settings	Deschidere, salvare, import, export, tipărire și setări
 Open-circuit voltage	Tensiune în gol
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft nu caută singur versiuni noi; Caută actualizări caută atunci când cereți.
 OpenECraft page templates	Șabloane de pagină OpenECraft
 OpenECraft page templates (JSON)	Șabloane de pagină OpenECraft (JSON)
 OpenECraft project	Proiect OpenECraft
@@ -1488,6 +1499,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} este disponibil
 OpenECraft {} is installed and starts next time	OpenECraft {} este instalat și pornește data viitoare
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} se instalează când închideți OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nu se instalează când închideți OpenECraft de data aceasta
+OpenECraft {} is skipped	OpenECraft {} este omis
 OpenECraft {} is up to date	OpenECraft {} este actualizat
 Opened {}	S-a deschis {}
 Opened {} from Vault (version {})	{} a fost deschis din Vault (versiunea {})
@@ -2110,6 +2123,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Plan de situație, clădirea {}
 Size {} × {} mm	Dimensiune {} × {} mm
 Sizes at the scale of the page, {}	Dimensiuni la scara paginii, {}
+Skip this version	Omite această versiune
 Slot	Fantă
 Slot depth	Adâncimea șlițului
 Slots	Sloturi
@@ -2227,6 +2241,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Retrage drepturile rolului, indiferent de ce acordă alte atribuiri
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Alege drumul cu cea mai mică pondere: lungimea în pași de grilă, 1,2 pe cot și 1,5 pe fir încrucișat. Dezactivat: firele se întind și își păstrează colțurile.
 Target languages	Limbi țintă
+Tell me of new releases, install them when I say so	Anunță-mă de versiunile noi, instalează-le când decid eu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Creșterea temperaturii la plafon față de mijloc (IEC/TR 60890)
 Template	Șablon
 Template parameters	Parametri de șablon
@@ -2357,6 +2372,7 @@ Translate the project texts; documentation per language	Traducerea textelor proi
 Try again	Reîncercare
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotire în jurul verticalei, în sens antiorar văzut de sus (90 °: fețele frontale sunt orientate spre dreapta)
 Turn along a vertical conductor	Rotește de-a lungul unui conductor vertical
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Activați când fereastra are o margine neagră și clicurile ajung lângă cursorul mouse-ului: unele drivere grafice desenează deplasat o fereastră fără bara de titlu a sistemului
 Turn the 3D view to the point	Întoarcerea vederii 3D spre punct
 Twin ferrules where two wires share a connection point	Manșoane duble unde două conductoare împart un punct de conexiune
 Two fingers	Două degete
@@ -2387,6 +2403,7 @@ Upload to {}	Încărcare în {}
 Upstream part	Articol din amonte
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
+Use the title bar of the system	Folosește bara de titlu a sistemului
 Used	Utilizat
 Used by {} pages	Utilizat de {} pagini
 Used on {} of {} pages	Utilizat pe {} din {} pagini
@@ -2758,6 +2775,7 @@ x y	x y
 {} of {} rows	{} din {} rânduri
 {} of {} wires	{} din {} conductoare
 {} of {} wires assigned to cores of {}	{} din {} conductoare atribuite firelor lui {}
+{} of {} wires numbered	{} din {} conductoare numerotate
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} options switched	{} opțiuni comutate
@@ -2809,6 +2827,7 @@ x y	x y
 {} wire pieces joined	{} segmente de conductor unite
 {} wires are cores of the cable	{} conductoare sunt fire ale cablului
 {} wires changed	{} conductoare modificate
+{} wires numbered	S-au numerotat {} conductoare
 {} wires, {} cables and {} tubes routed	{} conductoare, {} cabluri și {} tuburi pozate
 {} wires, {} – {} mm	{} conductoare, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} trece prin punctele sale de trecere: {} mm

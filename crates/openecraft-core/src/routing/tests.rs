@@ -169,6 +169,25 @@ fn autoconnect_joins_facing_pins() {
     assert!(autoconnect(&prj.symbol_table(), &prj.pages[0], &BTreeSet::from([top]), 400.0).is_empty());
 }
 
+/// Issue #338: the outer poles of a multi-pole contact face up and down like the
+/// middle one, so every pole is connected to the contact below.
+#[test]
+fn autoconnect_joins_every_pole_of_multi_pole_symbols() {
+    for (key, poles) in [("main3", 3), ("main4", 4), ("nfpa_main3", 3)] {
+        let mut prj = Project::default();
+        let top = sym(&mut prj, key, p(40.0, 40.0));
+        let below = sym(&mut prj, key, p(40.0, 80.0));
+        let symbols = prj.symbol_table();
+        let (upper, lower) = (symbol_pins(&prj, &symbols, top), symbol_pins(&prj, &symbols, below));
+        let mut segs = autoconnect(&symbols, &prj.pages[0], &BTreeSet::from([below]), 400.0);
+        segs.sort_by(|a, b| a.0.x.total_cmp(&b.0.x));
+        let mut want: Vec<(P, P)> = lower.iter().filter(|q| q.y < 80.0).map(|q| (*q, *upper.iter().find(|u| u.x == q.x && u.y > 40.0).unwrap())).collect();
+        want.sort_by(|a, b| a.0.x.total_cmp(&b.0.x));
+        assert_eq!(want.len(), poles, "{key}");
+        assert_eq!(segs, want, "{key}");
+    }
+}
+
 #[test]
 fn autoconnect_finds_the_wires_of_a_symbol_not_placed_yet() {
     let mut prj = Project::default();

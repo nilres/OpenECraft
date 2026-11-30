@@ -355,6 +355,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	ホース、流�
 Hyperlink (URL)	ハイパーリンク (URL)
 IP address or bus address	IP アドレスまたはバスアドレス
 IT system with distributed neutral	中性線を配線した IT 系統
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	端子記号1つのID（get_strip を参照）: 段はその記号だけに設定されるので、同じ名前で段の違う端子を区別できます。ジャンパーは端子のキー（名前@段）に属します
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
@@ -393,7 +394,6 @@ Kind: machining, punching or busbar	種類: machining、punching または busba
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）
 Label shown when the value is asked for	値の入力時に表示されるラベル
 Label shown with the value	値とともに表示されるラベル
-Label: terminal number, PLC address or potential name	ラベル: 端子番号、PLC アドレス、または電位名
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
 Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
@@ -411,7 +411,6 @@ Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	多段端子の段 (1 = 最下段)。上の段は前の端子のブロックに載ります
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Line in the source language	ソース言語の行
@@ -573,7 +572,6 @@ No safety function {}	安全機能 {} はありません
 No source {}	電源 {} がありません
 No standard size of {} holds the layout of {}	{} の標準サイズには {} のレイアウトが収まりません
 No terminal strip {}	端子台 {} がありません
-No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No text with id {}	ID {} のテキストがありません
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に3本の接続線が交わっていません：軸の方向を指定してください
 No title block named {}	{} という名前の表題欄はありません
@@ -917,7 +915,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	ターゲット言語コード
 Target languages separated by commas or blanks, e.g. de, fr	ターゲット言語 (カンマまたはスペース区切り、例: de, fr)
 Temperature rise at the roof against the middle (1 … 2)	中央部に対する天井部の温度上昇 (1 … 2)
-Terminal designation	端子の名称
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子の名称、または記号に段がある端子のキー (3@2)
 Terminal designations in strip order, separated by commas	端子台の順序の端子の名称 (カンマ区切り)
 Terminal order, levels, jumpers, spare terminals and accessories	端子の順序、段、ジャンパー、予備端子、付属品
 Text height in mm	テキストの高さ (mm)
@@ -1041,6 +1039,7 @@ Unknown state: {}	不明な状態: {}
 Unknown station kind: {}	不明なステーションの種類: {}
 Unknown table: {}	不明な表: {}
 Unknown termination: {}	不明な端末処理：{}
+Unknown value for per: {} (connection or wire)	per の値が不明です: {}（connection または wire）
 Unknown vertical anchor: {}	不明な垂直アンカー: {}
 Unknown way of opening: {}	不明な開き方：{}
 Unknown wire colour {} (IEC 60757: {})	不明な電線色 {} (IEC 60757: {})
@@ -1088,6 +1087,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto、above�
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip、または adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle、または auto（レイアウトのフェルール設定に従う）
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air、vacuum、hydraulic_oil、water、coolant、lubricant、gas、steam、または product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（接続のすべての電線に 1 つの番号）または wire（2 つの接続ポイント間の各電線に固有の番号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi、または other
 copper or aluminium	copper または aluminium
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number

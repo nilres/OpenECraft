@@ -64,6 +64,7 @@ A new enclosure standing in this room	Un nuovo armadio in questo locale
 A new project	Un nuovo progetto
 A new release is downloaded in the background and installed when you close OpenECraft.	Una nuova versione viene scaricata in background e installata alla chiusura di OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Una nuova versione viene scaricata in background e sostituisce questa installazione; viene usata dal prossimo avvio.
+A new release is shown in the status bar; Install update downloads and installs it.	Una nuova versione appare nella barra di stato; Installa aggiornamento la scarica e la installa.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Una sezione numerata che contiene pagine come una cartella; i nomi delle pagine iniziano con il suo numero (2.3.1)
 A page for every level that has none yet	Una pagina per ogni livello che non ne ha ancora
 A picture kept in the form, e.g. the company logo	Un'immagine salvata nel modulo, ad es. il logo dell'azienda
@@ -633,9 +634,12 @@ Distribute vertically	Distribuisci verticalmente
 Distributed neutral	Neutro distribuito
 Diversity factor	Fattore di contemporaneità
 Divider	Setto separatore
+Do not look for updates	Non cercare aggiornamenti
 Do the gesture…	Eseguire il gesto…
 Dock	Aggancia
 Document {} embedded ({})	Documento {} incorporato ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Non installa l'aggiornamento scaricato quando chiudi OpenECraft questa volta; viene riproposto al prossimo avvio
+Does not offer this release of OpenECraft again; a newer one is offered as before	Non propone più questa versione di OpenECraft; una più recente viene proposta come prima
 Done ones too	Anche quelli completati
 Done.	Fatto.
 Door (front)	Porta (fronte)
@@ -658,6 +662,7 @@ Download project	Scarica progetto
 Downloaded {} (version {})	{} scaricato (versione {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} articoli scaricati (revisione {}): {} nuovi, {} aggiornati
 Downloading OpenECraft {}	Download di OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Scarica la nuova versione di OpenECraft, la verifica e la installa
 Downstream part	Articolo a valle
 Draft	Bozza
 Draft of revision {} created	Bozza della revisione {} creata
@@ -756,6 +761,7 @@ Every command of the editor and of the plugins by name	Tutti i comandi dell'edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exchange log	Registro di scambio
@@ -1036,6 +1042,9 @@ Insert with	Inserisci con
 Inserted {}	Inserito {}
 Inside temperature	Temperatura interna
 Inside without cooling	Interna senza raffreddamento
+Install OpenECraft {}	Installa OpenECraft {}
+Install update	Installa aggiornamento
+Install updates automatically	Installa gli aggiornamenti automaticamente
 Installation conditions of the conductors	Condizioni di posa dei conduttori
 Installation page {}	Pagina di installazione {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Piano di installazione – trascinare apparecchi, porte e pareti per spostarli nello spazio di montaggio; ciò che la pagina mostra si imposta nelle proprietà della pagina
@@ -1121,7 +1130,7 @@ Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {} mm	Lunghezza {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Lettere, cifre, spazio, - _ . (fino a 64 caratteri)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Livello di un morsetto multilivello: i livelli superiori si trovano sul blocco del morsetto precedente
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Livello di un morsetto multilivello: i livelli superiori si trovano sul blocco del morsetto precedente, oppure sul blocco della loro sigla se un suo morsetto ha il livello sul simbolo
 Level of this kind of message	Livello di questo tipo di messaggio
 Level on top	Piano sopra
 Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edificio {}; i nuovi locali vanno su di esso
@@ -1166,9 +1175,8 @@ Locking…	Blocco in corso…
 Logic	Logica
 Logo on the cover page	Logo nel frontespizio
 Longer values are drawn smaller (0 = no limit)	I valori più lunghi vengono disegnati più piccoli (0 = nessun limite)
-Look for updates when OpenECraft starts	Cerca aggiornamenti all'avvio di OpenECraft
 Looking for updates…	Ricerca di aggiornamenti…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Cerca una nuova versione di OpenECraft su GitHub e la installa in background
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Cerca una nuova versione di OpenECraft su GitHub; Impostazioni › Aggiornamenti decide se viene installata in background
 Loop	Loop
 Lower edge	Bordo inferiore
 Lowest fault current	Corrente di guasto minima
@@ -1412,6 +1420,7 @@ Not saved yet	Non ancora salvato
 Not saved, locked or changed by another user	Non salvato, bloccato o modificato da un altro utente
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Non accettato: il tasto sinistro da solo seleziona, disegna e sposta; tenere premuto un modificatore o usare un altro tasto.
 Not the shared project: changes are saved locally until it is opened on the project server again	Non è il progetto condiviso: le modifiche vengono salvate in locale finché non viene riaperto sul server dei progetti
+Not this time	Non questa volta
 Nothing exchanged yet.	Ancora nessuno scambio.
 Nothing left in this list.	Non è rimasto nulla in questo elenco.
 Nothing to show	Niente da visualizzare
@@ -1428,6 +1437,7 @@ Object	Oggetto
 Of the outer diameter, as laid fixed	Del diametro esterno, in posa fissa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Del diametro esterno; le tubazioni sono curvate con curve di un diametro e mezzo
 Off	Disattivato
+Offer it again	Proponi di nuovo
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Spostamento da una riga alla successiva: verso il basso per gli elenchi, lateralmente per righe affiancate
 Older version: {}	Versione precedente: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Su touch screen e trackpad. Solo spostare: il pizzico non esegue lo zoom; solo zoom: lo scorrimento con due dita sul trackpad esegue anche lo zoom, dove il sistema distingue i trackpad. Un dito funziona come il tasto sinistro del mouse.
@@ -1466,6 +1476,7 @@ Open to {}: wires cross beside the mounting plates	Aperto verso {}: i conduttori
 Open walls and floors	Apri pareti e pavimenti
 Open, save, import, export, print and the settings	Apri, salva, importa, esporta, stampa e le impostazioni
 Open-circuit voltage	Tensione a circuito aperto
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft non cerca nuove versioni da solo; Cerca aggiornamenti le cerca quando lo chiedi.
 OpenECraft page templates	Modelli di pagina OpenECraft
 OpenECraft page templates (JSON)	Modelli di pagina OpenECraft (JSON)
 OpenECraft project	Progetto OpenECraft
@@ -1488,6 +1499,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} è disponibile
 OpenECraft {} is installed and starts next time	OpenECraft {} è installato e partirà al prossimo avvio
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} verrà installato alla chiusura di OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} non viene installato quando chiudi OpenECraft questa volta
+OpenECraft {} is skipped	OpenECraft {} viene saltato
 OpenECraft {} is up to date	OpenECraft {} è aggiornato
 Opened {}	{} aperto
 Opened {} from Vault (version {})	{} aperto da Vault (versione {})
@@ -2110,6 +2123,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Planimetria, edificio {}
 Size {} × {} mm	Dimensioni {} × {} mm
 Sizes at the scale of the page, {}	Dimensioni nella scala della pagina, {}
+Skip this version	Salta questa versione
 Slot	Asola
 Slot depth	Profondità della traccia
 Slots	Slot
@@ -2227,6 +2241,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Revoca i diritti del ruolo, indipendentemente da quanto concesso da altre assegnazioni
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Prende il percorso di peso minimo: la sua lunghezza in passi di griglia, 1,2 per curva e 1,5 per filo incrociato. Disattivato: i fili si allungano e mantengono i loro angoli.
 Target languages	Lingue di destinazione
+Tell me of new releases, install them when I say so	Segnalami le nuove versioni, installale quando lo decido io
 Temperature rise at the roof against the middle (IEC/TR 60890)	Aumento di temperatura sul tetto rispetto al centro (IEC/TR 60890)
 Template	Modello
 Template parameters	Parametri del modello
@@ -2357,6 +2372,7 @@ Translate the project texts; documentation per language	Traduci i testi del prog
 Try again	Riprova
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotazione attorno all'asse verticale, in senso antiorario visto dall'alto (90 °: i fronti sono rivolti a destra)
 Turn along a vertical conductor	Ruota lungo un conduttore verticale
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Attivalo se la finestra ha un bordo nero e i clic finiscono accanto al puntatore del mouse: alcuni driver grafici disegnano spostata una finestra senza la barra del titolo del sistema
 Turn the 3D view to the point	Orientare la vista 3D verso il punto
 Twin ferrules where two wires share a connection point	Puntalini doppi dove due conduttori condividono un punto di connessione
 Two fingers	Due dita
@@ -2387,6 +2403,7 @@ Upload to {}	Carica in {}
 Upstream part	Articolo a monte
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
+Use the title bar of the system	Usa la barra del titolo del sistema
 Used	Utilizzato
 Used by {} pages	Utilizzata da {} pagine
 Used on {} of {} pages	Utilizzato in {} di {} pagine
@@ -2758,6 +2775,7 @@ x y	x y
 {} of {} rows	{} di {} righe
 {} of {} wires	{} di {} conduttori
 {} of {} wires assigned to cores of {}	{} di {} conduttori assegnati alle anime di {}
+{} of {} wires numbered	{} di {} conduttori numerati
 {} on released pages were left as they are	{} su pagine rilasciate sono stati lasciati invariati
 {} on {}	{} su {}
 {} options switched	{} opzioni commutate
@@ -2809,6 +2827,7 @@ x y	x y
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires are cores of the cable	{} conduttori sono anime del cavo
 {} wires changed	{} conduttori modificati
+{} wires numbered	{} conduttori numerati
 {} wires, {} cables and {} tubes routed	{} conduttori, {} cavi e {} tubi instradati
 {} wires, {} – {} mm	{} conduttori, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} passa per i suoi punti di passaggio: {} mm

@@ -83,7 +83,7 @@ pub(super) fn terminal_connections(prj: &Project, conns: &[Connection]) -> Table
         for term in crate::strips::terminals(prj, &strip) {
             let pin = |pin| PinRef { page: term.page, sym: term.sym, pin };
             let sides = [(pin(0), tr("External")), (pin(1), tr("Internal"))];
-            push_point(&mut t, prj, conns, vec![strip.clone(), term.label.clone()], &sides);
+            push_point(&mut t, prj, conns, vec![strip.clone(), term.key.clone()], &sides);
         }
     }
     t
@@ -199,7 +199,7 @@ pub(super) fn terminal_lineup(prj: &Project) -> Table {
                 ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
                 ElementKind::EndPlate => (tr("End plate"), String::new(), None),
             };
-            let jumper = data.jumpers.get(&label).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
+            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let row = vec![
                 strip.clone(),
                 (i + 1).to_string(),

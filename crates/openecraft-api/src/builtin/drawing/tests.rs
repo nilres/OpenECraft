@@ -982,3 +982,63 @@ fn an_angle_without_offsets_lays_the_texts_along_the_conductor() {
     let r = run(&mut s, "place_interruption_texts", json!({ "page": "1", "ids": [a], "xref_angle": 45, "xref_x": 5, "xref_y": 5 })).unwrap();
     assert_eq!((r["points"][0]["xref"]["x"].as_f64(), r["points"][0]["xref"]["angle"].as_f64()), (Some(5.0), Some(45.0)));
 }
+
+#[test]
+fn the_label_of_a_terminal_with_a_level_is_its_key() {
+    let mut s = demo_session();
+    let prj = s.project().unwrap();
+    let list = openecraft_core::strips::terminals(prj, "-X1");
+    let (two, three) = (list.iter().find(|t| t.label == "2").unwrap().clone(), list.iter().find(|t| t.label == "3").unwrap().clone());
+    let page = prj.pages[three.page].name.clone();
+    // 3@2: designation 3 on level 2, shown in the answer.
+    let out = run(&mut s, "update_symbol", json!({ "page": page, "id": three.id, "label": "3@2" })).unwrap();
+    assert_eq!((out["label"].clone(), out["level"].clone()), (json!("3"), json!(2)));
+    // A key with a level that another terminal has is refused and changes nothing.
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "update_symbol", json!({ "page": page, "id": two.id, "label": "3@2", "x": 30.0 })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    // A bare label is the label, as it always was, also one another terminal has.
+    let out = run(&mut s, "update_symbol", json!({ "page": page, "id": two.id, "label": "1" })).unwrap();
+    assert_eq!((out["label"].clone(), out["level"].clone()), (json!("1"), json!(null)));
+    // A new terminal placed with a key.
+    let out = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "term", "tag": "-X1", "label": "7@3", "x": 300.0, "y": 100.0 })).unwrap();
+    assert_eq!((out["label"].clone(), out["level"].clone()), (json!("7"), json!(3)));
+}
+
+#[test]
+fn terminals_on_an_overview_page_take_a_label_as_before() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut pg = prj.pages[0].clone();
+    pg.id = prj.new_id();
+    pg.kind = PageKind::Overview;
+    pg.name = "99".into();
+    pg.symbols.clear();
+    pg.wires.clear();
+    prj.pages.push(pg);
+    let mut s = with_project(prj);
+    let out = run(&mut s, "place_symbol", json!({ "page": "99", "symbol": "term", "tag": "-X1", "label": "3", "x": 100.0, "y": 100.0 })).unwrap();
+    assert_eq!(out["label"], "3");
+    assert!(run(&mut s, "place_symbol", json!({ "page": "99", "symbol": "term", "tag": "-X1", "x": 120.0, "y": 100.0 })).is_ok());
+    // A level is only for terminals of the schematic.
+    let err = run(&mut s, "place_symbol", json!({ "page": "99", "symbol": "term", "tag": "-X1", "label": "4@2", "x": 140.0, "y": 100.0 })).unwrap_err();
+    assert!(err.contains("only terminals on schematic pages have levels"), "{err}");
+}
+
+#[test]
+fn a_bare_label_keeps_the_level_of_a_terminal_and_is_checked() {
+    let mut s = demo_session();
+    let prj = s.project().unwrap();
+    let list = openecraft_core::strips::terminals(prj, "-X1");
+    let (two, three) = (list.iter().find(|t| t.label == "2").unwrap().clone(), list.iter().find(|t| t.label == "3").unwrap().clone());
+    let page = prj.pages[three.page].name.clone();
+    run(&mut s, "update_symbol", json!({ "page": page, "id": three.id, "label": "3@2" })).unwrap();
+    // A bare label is its designation: 5@2.
+    let out = run(&mut s, "update_symbol", json!({ "page": page, "id": three.id, "label": "5" })).unwrap();
+    assert_eq!((out["label"].clone(), out["level"].clone()), (json!("5"), json!(2)));
+    // Onto a designation with a level of the strip: refused, nothing changes.
+    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 2 })).unwrap();
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "update_symbol", json!({ "page": page, "id": three.id, "label": "2" })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    let _ = two;
+}

@@ -7,7 +7,7 @@ use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::potentials::PotentialKind;
-use openecraft_core::model::{NumberScheme, Project};
+use openecraft_core::model::{NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
 use openecraft_core::wiring::{self, Mark, Order, Status};
 use openecraft_core::marking;
@@ -39,6 +39,7 @@ pub static COMMANDS: &[Spec] = &[
         help: tr_const!("Sets the numbering scheme of the wires (only the given settings) and shows it"),
         params: &[
             optional("scheme", Kind::Str, tr_const!("sequential, page_column, potential or format")),
+            optional("per", Kind::Str, tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)")),
             optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
@@ -161,6 +162,13 @@ fn scheme_code(s: NumberScheme) -> &'static str {
     }
 }
 
+fn per_code(p: NumberPer) -> &'static str {
+    match p {
+        NumberPer::Connection => "connection",
+        NumberPer::Wire => "wire",
+    }
+}
+
 fn kind_code(k: PotentialKind) -> &'static str {
     match k {
         PotentialKind::L => "l",
@@ -178,6 +186,10 @@ fn set_wire_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.str("scheme") {
         let v = v.trim().to_ascii_lowercase();
         s.scheme = NumberScheme::ALL.into_iter().find(|x| scheme_code(*x) == v).ok_or_else(|| tr_fmt!("Unknown numbering scheme: {}", v))?;
+    }
+    if let Some(v) = a.str("per") {
+        let v = v.trim().to_ascii_lowercase();
+        s.per = NumberPer::ALL.into_iter().find(|x| per_code(*x) == v).ok_or_else(|| tr_fmt!("Unknown value for per: {} (connection or wire)", v))?;
     }
     if let Some(v) = a.str("format") {
         check_placeholders(v, &["n", "page", "column", "row", "potential", "kind", "color", "cross_section"])?;
@@ -203,7 +215,7 @@ fn set_wire_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
         s.skip_kinds = kinds;
     }
     Ok(json!({
-        "scheme": scheme_code(s.scheme), "format": s.format, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
+        "scheme": scheme_code(s.scheme), "per": per_code(s.per), "format": s.format, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
         "skip_kinds": s.skip_kinds.iter().map(|k| kind_code(*k)).collect::<Vec<_>>()
     }))
 }

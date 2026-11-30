@@ -357,6 +357,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	Slanger, fluidne
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adresse eller busadresse
 IT system with distributed neutral	IT-system med fremført nulleder
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id for ét klemmesymbol (se get_strip): dets etage sættes kun på dette symbol, så klemmer med samme betegnelse på flere etager kan være forskellige; en lus hører til klemmens nøgle (betegnelse@etage)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
@@ -398,7 +399,6 @@ Kind: machining, punching or busbar	Type: machining, punching eller busbar
 Known length of the cable in m (taken instead of the 3D route)	Kendt længde af kablet i m (bruges i stedet for 3D-føringen)
 Label shown when the value is asked for	Etiket, der vises, når værdien efterspørges
 Label shown with the value	Etiket, der vises med værdien
-Label: terminal number, PLC address or potential name	Etiket: klemnummer, PLC-adresse eller potentialenavn
 Landscape (true) or portrait (false)	Liggende (true) eller stående (false)
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
 Larger round holes are milled, mm	Større runde huller fræses, mm
@@ -416,7 +416,6 @@ Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	Etage for en etageklemme (1 = nederst); øvre etager sidder på blokken for klemmen foran
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
@@ -579,7 +578,6 @@ No safety function {}	Ingen sikkerhedsfunktion {}
 No source {}	Ingen kilde {}
 No standard size of {} holds the layout of {}	Ingen standardstørrelse af {} kan rumme layoutet af {}
 No terminal strip {}	Ingen klemrække {}
-No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No text with id {}	Ingen tekst med id {}
 No three wires meet at {} / {} mm: give the direction of the stem	Ingen tre ledere mødes ved {} / {} mm: angiv stammens retning
 No title block named {}	Intet tegningshoved med navnet {}
@@ -923,7 +921,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Målsprogskode
 Target languages separated by commas or blanks, e.g. de, fr	Målsprog adskilt af kommaer eller mellemrum, f.eks. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Temperaturstigning ved taget i forhold til midten (1 … 2)
-Terminal designation	Klemmebetegnelse
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemmebetegnelse, eller nøglen for en klemme på en etage sat på symbolet (3@2)
 Terminal designations in strip order, separated by commas	Klemmebetegnelser i rækkefølge, adskilt af kommaer
 Terminal order, levels, jumpers, spare terminals and accessories	Klemmerækkefølge, etager, broer, reserveklemmer og tilbehør
 Text height in mm	Teksthøjde i mm
@@ -1047,6 +1045,7 @@ Unknown state: {}	Ukendt tilstand: {}
 Unknown station kind: {}	Ukendt stationstype: {}
 Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
+Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connection eller wire)
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}
 Unknown wire colour {} (IEC 60757: {})	Ukendt ledningsfarve {} (IEC 60757: {})
@@ -1094,6 +1093,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle eller auto (efter layoutets indstilling for terminalrør)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam eller product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (ét nummer for alle ledninger i en forbindelse) eller wire (hver ledning mellem to tilslutningspunkter sit eget nummer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi eller other
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number

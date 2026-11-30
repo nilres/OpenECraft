@@ -872,6 +872,28 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
     library_keys
 }
 
+/// New designations of pasted terminals, by strip and designation: (number, levels).
+type NewBlocks = Vec<(String, Vec<u8>)>;
+
+/// The numbers pasted terminals take: the levels of one block one number, two terminals
+/// of one designation on the same level each a number of their own.
+#[derive(Default)]
+struct PastedTerminals(HashMap<(String, String), NewBlocks>);
+
+impl PastedTerminals {
+    fn number(&mut self, prj: &Project, s: &SymbolInst) -> String {
+        let level = s.own_level().unwrap_or(1);
+        let blocks = self.0.entry((s.tag.clone(), s.label.clone())).or_default();
+        if let Some((new, levels)) = blocks.iter_mut().find(|(_, levels)| !levels.contains(&level)) {
+            levels.push(level);
+            return new.clone();
+        }
+        let new = next_terminal(prj, &s.tag);
+        blocks.push((new.clone(), vec![level]));
+        new
+    }
+}
+
 /// Pastes the clip so that its top-left corner lands on `at`. Tags move into the
 /// structure of the target page, or of the structure box their main function lands
 /// in; device tags of main functions that already exist get new numbers
@@ -915,6 +937,7 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
         prj.pages[page_i].structure_boxes.push(x);
     }
     let mut symbols_out = Vec::new();
+    let mut terminal_numbers = PastedTerminals::default();
     for s in &clip.symbols {
         let mut s = s.clone();
         let (base, factor) = crate::symlib::scale_of(&s.sym);
@@ -946,7 +969,7 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
                     }
                 }
                 Func::Terminal if s.label.chars().all(|c| c.is_ascii_digit()) => {
-                    s.label = next_terminal(prj, &s.tag);
+                    s.label = terminal_numbers.number(prj, &s);
                 }
                 Func::Plug(kind) if s.label.chars().all(|c| c.is_ascii_digit()) => {
                     s.label = next_plug_pin(prj, &s.tag, kind);

@@ -230,7 +230,9 @@ fn piece_points(out: &mut Vec<PlacedPoint>, part: &Part, [pw, ph, pd]: [f32; 3],
 /// functions by designation (as in `netlist::pin_designation`). A designation with a
 /// leading number that no point has (`2S1`) is the point without it (`S1`) of the part
 /// of that number: of the second of the current transformers behind the poles of a
-/// fuse switch disconnector strip.
+/// fuse switch disconnector strip. A terminal on an upper level of a multi-level block
+/// (`3@2`) lands on the point of its block, named by the designation: parts have no
+/// connection points per level.
 pub fn point_of<'a>(prj: &Project, points: &'a [PlacedPoint], s: &SymbolInst, pin: usize) -> Option<&'a PlacedPoint> {
     let def = prj.symbol(&s.sym)?;
     if def.func == Func::Terminal {

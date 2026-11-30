@@ -64,6 +64,7 @@ A new enclosure standing in this room	Nová skříň v této místnosti
 A new project	Nový projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nová verze se stáhne na pozadí a nainstaluje se po zavření OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nová verze se stáhne na pozadí a nahradí tuto instalaci; použije se od příštího spuštění.
+A new release is shown in the status bar; Install update downloads and installs it.	Nová verze se zobrazí ve stavovém řádku; Nainstalovat aktualizaci ji stáhne a nainstaluje.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Číslovaný oddíl, který obsahuje stránky jako složka; názvy stránek začínají jeho číslem (2.3.1)
 A page for every level that has none yet	Stránka pro každé podlaží, které ji ještě nemá
 A picture kept in the form, e.g. the company logo	Obrázek uložený ve formuláři, např. logo firmy
@@ -633,9 +634,12 @@ Distribute vertically	Rozmístit svisle
 Distributed neutral	Rozvedený střední vodič
 Diversity factor	Součinitel soudobosti
 Divider	Přepážka
+Do not look for updates	Nehledat aktualizace
 Do the gesture…	Proveďte gesto…
 Dock	Ukotvit
 Document {} embedded ({})	Dokument {} vložen ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Při tomto zavření OpenECraft nenainstaluje staženou aktualizaci; při příštím spuštění bude nabídnuta znovu
+Does not offer this release of OpenECraft again; a newer one is offered as before	Tuto verzi OpenECraft už nenabízí; novější se nabízí jako dosud
 Done ones too	I vyřízené
 Done.	Hotovo.
 Door (front)	Dveře (přední strana)
@@ -658,6 +662,7 @@ Download project	Stáhnout projekt
 Downloaded {} (version {})	Staženo {} (verze {})
 Downloaded {} parts (revision {}): {} new, {} updated	Staženo {} artiklů (revize {}): {} nových, {} aktualizovaných
 Downloading OpenECraft {}	Stahování OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Stáhne novou verzi OpenECraft, zkontroluje ji a nainstaluje
 Downstream part	Následný artikl
 Draft	Návrh
 Draft of revision {} created	Koncept revize {} vytvořen
@@ -756,6 +761,7 @@ Every command of the editor and of the plugins by name	Každý příkaz editoru 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Example projects	Ukázkové projekty
 Example: {}	Příklad: {}
 Exchange log	Protokol výměny
@@ -1036,6 +1042,9 @@ Insert with	Vložit s
 Inserted {}	Vloženo {}
 Inside temperature	Vnitřní teplota
 Inside without cooling	Uvnitř bez chlazení
+Install OpenECraft {}	Nainstalovat OpenECraft {}
+Install update	Nainstalovat aktualizaci
+Install updates automatically	Instalovat aktualizace automaticky
 Installation conditions of the conductors	Podmínky uložení vodičů
 Installation page {}	Instalační strana {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Instalační plán – tažením přístrojů, dveří a stěn je přesunete v montážním prostoru; co stránka zobrazuje, se nastavuje ve vlastnostech stránky
@@ -1121,7 +1130,7 @@ Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
 Length {} mm	Délka {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Písmena, číslice, mezera, - _ . (až 64 znaků)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Patro vícepatrové svorky: horní patra sedí na bloku předchozí svorky
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Patro vícepatrové svorky: horní patra sedí na bloku předchozí svorky, nebo na bloku svého označení, pokud některá jeho svorka má patro na symbolu
 Level of this kind of message	Úroveň tohoto druhu hlášení
 Level on top	Podlaží nahoře
 Level {} added to building {}; new rooms go onto it	Podlaží {} přidáno do budovy {}; nové místnosti půjdou na něj
@@ -1166,9 +1175,8 @@ Locking…	Zamykání…
 Logic	Logika
 Logo on the cover page	Logo na titulním listu
 Longer values are drawn smaller (0 = no limit)	Delší hodnoty se kreslí menší (0 = bez omezení)
-Look for updates when OpenECraft starts	Hledat aktualizace při spuštění OpenECraft
 Looking for updates…	Hledání aktualizací…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Vyhledá na GitHubu novou verzi OpenECraft a nainstaluje ji na pozadí
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Hledá novou verzi OpenECraft na GitHubu; Nastavení › Aktualizace určuje, zda se nainstaluje na pozadí
 Loop	Smyčka
 Lower edge	Spodní hrana
 Lowest fault current	Nejnižší poruchový proud
@@ -1412,6 +1420,7 @@ Not saved yet	Ještě neuloženo
 Not saved, locked or changed by another user	Neuloženo, uzamčeno nebo změněno jiným uživatelem
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nepřevzato: samotné levé tlačítko vybírá, kreslí a přesouvá; podržte modifikační klávesu nebo použijte jiné tlačítko.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nejde o sdílený projekt: změny se ukládají místně, dokud nebude znovu otevřen na serveru projektů
+Not this time	Tentokrát ne
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing left in this list.	V tomto seznamu nic nezbývá.
 Nothing to show	Nic k zobrazení
@@ -1428,6 +1437,7 @@ Object	Objekt
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
 Off	Vypnuto
+Offer it again	Nabídnout znovu
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Posun z jednoho řádku na další: dolů pro seznamy, do strany pro řádky vedle sebe
 Older version: {}	Starší verze: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na dotykové obrazovce a touchpadu. Jen posouvat: roztažení prstů nepřibližuje; jen přibližovat: posouvání dvěma prsty na touchpadu také přibližuje, kde systém touchpady rozlišuje. Jeden prst funguje jako levé tlačítko myši.
@@ -1466,6 +1476,7 @@ Open to {}: wires cross beside the mounting plates	Otevřeno do {}: vodiče pře
 Open walls and floors	Otevřít stěny a podlahy
 Open, save, import, export, print and the settings	Otevřít, uložit, importovat, exportovat, tisknout a nastavení
 Open-circuit voltage	Napětí naprázdno
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft sám nové verze nehledá; Zkontrolovat aktualizace je hledá, když o to požádáte.
 OpenECraft page templates	Šablony stránek OpenECraft
 OpenECraft page templates (JSON)	Šablony stránek OpenECraft (JSON)
 OpenECraft project	Projekt OpenECraft
@@ -1488,6 +1499,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Je k dispozici OpenECraft {}
 OpenECraft {} is installed and starts next time	OpenECraft {} je nainstalován a spustí se příště
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} se nainstaluje po zavření OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} se při tomto zavření OpenECraft nenainstaluje
+OpenECraft {} is skipped	OpenECraft {} je přeskočen
 OpenECraft {} is up to date	OpenECraft {} je aktuální
 Opened {}	Otevřeno: {}
 Opened {} from Vault (version {})	{} otevřeno z Vault (verze {})
@@ -2110,6 +2123,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situační plán, budova {}
 Size {} × {} mm	Velikost {} × {} mm
 Sizes at the scale of the page, {}	Velikosti v měřítku stránky, {}
+Skip this version	Přeskočit tuto verzi
 Slot	Drážka
 Slot depth	Hloubka drážky
 Slots	Sloty
@@ -2227,6 +2241,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Odebere práva role bez ohledu na to, co dávají jiná přidělení
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Zvolí cestu s nejmenší váhou: její délka v krocích mřížky, 1,2 za ohyb a 1,5 za křížený vodič. Vypnuto: vodiče se natáhnou a ponechají si rohy.
 Target languages	Cílové jazyky
+Tell me of new releases, install them when I say so	Oznamovat nové verze, instalovat je, až řeknu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Nárůst teploty u stropu oproti středu (IEC/TR 60890)
 Template	Šablona
 Template parameters	Parametry šablony
@@ -2357,6 +2372,7 @@ Translate the project texts; documentation per language	Překlad textů projektu
 Try again	Zkusit znovu
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Otočení kolem svislé osy, proti směru hodinových ručiček při pohledu shora (90 °: čela směřují doprava)
 Turn along a vertical conductor	Otočit podél svislého vodiče
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Zapněte, když má okno černý okraj a kliknutí dopadají vedle ukazatele myši: některé grafické ovladače vykreslují okno bez záhlaví systému posunuté
 Turn the 3D view to the point	Natočit 3D pohled na bod
 Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde dva vodiče sdílejí přípojný bod
 Two fingers	Dva prsty
@@ -2387,6 +2403,7 @@ Upload to {}	Nahrát do {}
 Upstream part	Předřazený artikl
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
+Use the title bar of the system	Použít záhlaví systému
 Used	Použito
 Used by {} pages	Používá stránek: {}
 Used on {} of {} pages	Použito na {} z {} stránek
@@ -2758,6 +2775,7 @@ x y	x y
 {} of {} rows	{} z {} řádků
 {} of {} wires	{} z {} vodičů
 {} of {} wires assigned to cores of {}	{} z {} vodičů přiřazeno k žílám {}
+{} of {} wires numbered	Očíslováno {} z {} vodičů
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} options switched	Přepnuto {} voleb
@@ -2809,6 +2827,7 @@ x y	x y
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires are cores of the cable	Vodiče, které jsou žílami kabelu: {}
 {} wires changed	Změněno vodičů: {}
+{} wires numbered	Očíslováno vodičů: {}
 {} wires, {} cables and {} tubes routed	Vedeno vodičů: {}, kabelů: {} a trubek: {}
 {} wires, {} – {} mm	Vodiče: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} vede přes své průchozí body: {} mm

@@ -63,6 +63,7 @@ A new enclosure standing in this room	放在此房间中的新机柜
 A new project	新项目
 A new release is downloaded in the background and installed when you close OpenECraft.	新版本会在后台下载，并在关闭 OpenECraft 时安装。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新版本会在后台下载并替换此安装；从下次启动起生效。
+A new release is shown in the status bar; Install update downloads and installs it.	新版本会显示在状态栏中；安装更新会下载并安装它。
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	像目录一样包含页的编号分节；页名称以其编号开头 (2.3.1)
 A page for every level that has none yet	为每个还没有页的楼层添加一页
 A picture kept in the form, e.g. the company logo	保存在表单中的图像，例如公司标志
@@ -626,9 +627,12 @@ Distribute vertically	垂直分布
 Distributed neutral	带中性线
 Diversity factor	同时系数
 Divider	隔板
+Do not look for updates	不检查更新
 Do the gesture…	请做出动作…
 Dock	停靠
 Document {} embedded ({})	已嵌入文档 {}（{}）
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	这次关闭 OpenECraft 时不安装已下载的更新；下次启动时会再次提供
+Does not offer this release of OpenECraft again; a newer one is offered as before	不再提供此 OpenECraft 版本；更新的版本仍会照常提供
 Done ones too	包括已完成的
 Done.	完成。
 Door (front)	柜门（正面）
@@ -651,6 +655,7 @@ Download project	下载项目
 Downloaded {} (version {})	已下载 {}（版本 {}）
 Downloaded {} parts (revision {}): {} new, {} updated	已下载 {} 个部件（修订 {}）：{} 个新增，{} 个已更新
 Downloading OpenECraft {}	正在下载 OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	下载 OpenECraft 的新版本，校验后安装
 Downstream part	下级部件
 Draft	草稿
 Draft of revision {} created	已创建修订 {} 的草稿
@@ -749,6 +754,7 @@ Every command of the editor and of the plugins by name	按名称查找编辑器�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Example projects	示例项目
 Example: {}	示例：{}
 Exchange log	交换日志
@@ -1025,6 +1031,9 @@ Insert with	插入方式
 Inserted {}	已插入 {}
 Inside temperature	内部温度
 Inside without cooling	无冷却时的内部温度
+Install OpenECraft {}	安装 OpenECraft {}
+Install update	安装更新
+Install updates automatically	自动安装更新
 Installation conditions of the conductors	导体的敷设条件
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	安装平面图 – 拖动设备、门和墙可在布局空间中移动它们；页显示的内容在页属性中设置
 Installation zones	安装区
@@ -1105,7 +1114,7 @@ Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
 Length {} mm	长度 {} mm
 Letters, digits, space, - _ . (up to 64 characters)	字母、数字、空格、- _ .（最多 64 个字符）
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	多层端子的层：上层位于前一个端子的端子块上
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	多层端子的层：上层位于前一个端子的端子块上；若某端子的层设在符号上，则位于其名称的端子块上
 Level of this kind of message	此类消息的级别
 Level {} added to building {}; new rooms go onto it	已向建筑物 {1} 添加楼层 {0}；新房间将放在该层
 Level {} of building {}	建筑 {1} 的楼层 {0}
@@ -1147,9 +1156,8 @@ Locking…	正在锁定…
 Logic	逻辑
 Logo on the cover page	封面上的标志
 Longer values are drawn smaller (0 = no limit)	较长的值将以较小字号绘制（0 = 无限制）
-Look for updates when OpenECraft starts	OpenECraft 启动时检查更新
 Looking for updates…	正在检查更新…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	在 GitHub 上查找 OpenECraft 的新版本并在后台安装
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	在 GitHub 上查找 OpenECraft 的新版本；设置 › 更新 决定是否在后台安装
 Loop	回路
 Lower edge	下边缘
 Lowest fault current	最小故障电流
@@ -1391,6 +1399,7 @@ Not saved yet	尚未保存
 Not saved, locked or changed by another user	未保存，已被其他用户锁定或更改
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	未采用：仅左键用于选择、绘制和移动；请按住组合键或使用其他按键。
 Not the shared project: changes are saved locally until it is opened on the project server again	不是共享项目：在项目服务器上重新打开之前，更改将保存在本地
+Not this time	这次不安装
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing left in this list.	此列表中没有剩余项。
 Nothing to show	无可显示内容
@@ -1407,6 +1416,7 @@ Object	对象
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
 Off	关
+Offer it again	重新提供
 Offset from one row to the next: downwards for lists, sideways for rows side by side	从一行到下一行的偏移：列表向下，并排的行向侧面
 Older version: {}	较旧版本：{}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	适用于触摸屏和触控板。仅平移：捏合不缩放；仅缩放：在系统能区分触控板时，双指在触控板上滚动也会缩放。单指的作用与鼠标左键相同。
@@ -1445,6 +1455,7 @@ Open to {}: wires cross beside the mounting plates	向 {} 开放：导线在安�
 Open walls and floors	打开墙壁和地面
 Open, save, import, export, print and the settings	打开、保存、导入、导出、打印和设置
 Open-circuit voltage	开路电压
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft 不会自行查找新版本；检查更新会在您需要时查找。
 OpenECraft page templates	OpenECraft 页模板
 OpenECraft page templates (JSON)	OpenECraft 页模板 (JSON)
 OpenECraft project	OpenECraft 项目
@@ -1467,6 +1478,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} 现已推出
 OpenECraft {} is installed and starts next time	OpenECraft {} 已安装，将在下次启动时使用
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} 将在关闭 OpenECraft 时安装
+OpenECraft {} is not installed when you close OpenECraft this time	这次关闭 OpenECraft 时不会安装 OpenECraft {}
+OpenECraft {} is skipped	已跳过 OpenECraft {}
 OpenECraft {} is up to date	OpenECraft {} 已是最新版本
 Opened {}	已打开 {}
 Opened {} from Vault (version {})	已从 Vault 打开 {}（版本 {}）
@@ -2079,6 +2092,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	总平面图，建筑物 {}
 Size {} × {} mm	尺寸 {} × {} mm
 Sizes at the scale of the page, {}	按页面比例的尺寸，{}
+Skip this version	跳过此版本
 Slot	槽
 Slot depth	开槽深度
 Slots	插槽
@@ -2195,6 +2209,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	收回该角色的权限，不论其他授权如何
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	采用权重最小的路径：以栅格步数计的长度，每个弯折 1.2，每跨过一根导线 1.5。关闭：导线拉伸并保留其拐角。
 Target languages	目标语言
+Tell me of new releases, install them when I say so	提示新版本，由我决定何时安装
 Temperature rise at the roof against the middle (IEC/TR 60890)	柜顶相对于中部的温升 (IEC/TR 60890)
 Template	模板
 Template parameters	模板参数
@@ -2325,6 +2340,7 @@ Translate the project texts; documentation per language	翻译项目文本；按
 Try again	重试
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	绕垂直轴旋转，从上方看为逆时针（90 °：正面朝右）
 Turn along a vertical conductor	沿垂直导线旋转
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	当窗口有黑边且点击位置偏离鼠标指针时开启：某些显卡驱动会将没有系统标题栏的窗口绘制在错误的位置
 Turn the 3D view to the point	将 3D 视图转向该点
 Twin ferrules where two wires share a connection point	两根导线共用一个连接点时使用双线管型端子
 Two fingers	双指
@@ -2354,6 +2370,7 @@ Upload to {}	上传到 {}
 Upstream part	上级部件
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
+Use the title bar of the system	使用系统标题栏
 Used	已使用
 Used by {} pages	由 {} 个页使用
 Used on {} of {} pages	在 {} / {} 页上使用
@@ -2718,6 +2735,7 @@ x y	x y
 {} of {} rows	{} / {} 行
 {} of {} wires	{} / {} 条导线
 {} of {} wires assigned to cores of {}	已将 {} / {} 条导线分配给 {} 的芯线
+{} of {} wires numbered	已为 {} / {} 根导线编号
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项
@@ -2767,6 +2785,7 @@ x y	x y
 {} wire pieces joined	已合并 {} 段导线
 {} wires are cores of the cable	{} 条导线是电缆的芯线
 {} wires changed	已更改 {} 条导线
+{} wires numbered	已为 {} 根导线编号
 {} wires, {} cables and {} tubes routed	已布线 {} 条导线、{} 根电缆和 {} 根管子
 {} wires, {} – {} mm	{} 条导线，{} – {} mm
 {} {} is led through its control points: {} mm	{} {} 经过其控制点：{} mm

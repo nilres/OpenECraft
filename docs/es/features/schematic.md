@@ -271,6 +271,11 @@ la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
 `tee`: dot, large_dot, none; `reroute`).
 
+Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
+hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún
+punto), salvo que un símbolo de conexión los una. Un hilo trazado desde un borne cuyo
+punto de conexión está sobre un hilo que pasa queda, por tanto, separado de ese hilo.
+
 ## Trazado
 
 La autoconexión dibuja hilos entre puntos de conexión libres enfrentados cuando se

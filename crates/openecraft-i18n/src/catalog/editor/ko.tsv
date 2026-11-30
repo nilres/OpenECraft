@@ -63,6 +63,7 @@ A new enclosure standing in this room	이 방에 놓을 새 외함
 A new project	새 프로젝트
 A new release is downloaded in the background and installed when you close OpenECraft.	새 릴리스는 백그라운드에서 다운로드되며 OpenECraft를 닫으면 설치됩니다.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	새 릴리스는 백그라운드에서 다운로드되어 이 설치를 대체하며, 다음 실행부터 사용됩니다.
+A new release is shown in the status bar; Install update downloads and installs it.	새 릴리스는 상태 표시줄에 표시됩니다. 업데이트 설치를 누르면 다운로드하여 설치합니다.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	폴더처럼 페이지를 담는 번호 매긴 구역입니다. 페이지 이름은 그 번호로 시작합니다 (2.3.1)
 A page for every level that has none yet	아직 페이지가 없는 층마다 한 페이지
 A picture kept in the form, e.g. the company logo	양식에 저장되는 이미지(예: 회사 로고)
@@ -624,9 +625,12 @@ Distribute vertically	세로로 균등 배치
 Distributed neutral	중성선 배선됨
 Diversity factor	부등률
 Divider	구분판
+Do not look for updates	업데이트 확인 안 함
 Do the gesture…	제스처를 하세요…
 Dock	도킹
 Document {} embedded ({})	문서 {} 포함됨({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
+Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
 Done ones too	완료된 항목 포함
 Done.	완료.
 Door (front)	도어(앞면)
@@ -649,6 +653,7 @@ Download project	프로젝트 다운로드
 Downloaded {} (version {})	{}을(를) 다운로드했습니다(버전 {})
 Downloaded {} parts (revision {}): {} new, {} updated	부품 {}개 다운로드됨(개정 {}): 신규 {}개, 업데이트 {}개
 Downloading OpenECraft {}	OpenECraft {} 다운로드 중
+Downloads the new release of OpenECraft, checks it and installs it	OpenECraft의 새 릴리스를 다운로드하고 확인한 뒤 설치합니다
 Downstream part	하위 부품
 Draft	초안
 Draft of revision {} created	개정 {}의 초안 만들어짐
@@ -746,6 +751,7 @@ Every command of the editor and of the plugins by name	편집기와 플러그인
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
 Example projects	예제 프로젝트
 Example: {}	예: {}
 Exchange log	교환 로그
@@ -1022,6 +1028,9 @@ Insert with	삽입 방식
 Inserted {}	{}에 삽입됨
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
+Install OpenECraft {}	OpenECraft {} 설치
+Install update	업데이트 설치
+Install updates automatically	업데이트 자동 설치
 Installation conditions of the conductors	도체의 설치 조건
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	설치 평면도 – 장치, 문, 벽을 끌어 레이아웃 공간에서 이동합니다. 페이지에 표시할 내용은 페이지 속성에서 설정합니다
 Installation zones	설치 구역
@@ -1102,7 +1111,7 @@ Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {} mm	길이 {} mm
 Letters, digits, space, - _ . (up to 64 characters)	문자, 숫자, 공백, - _ .(최대 64자)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	다단 단자의 단: 위쪽 단은 앞 단자의 블록 위에 놓입니다
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	다단 단자의 단: 위쪽 단은 앞 단자의 블록 위에 놓입니다. 기호에 단이 있는 단자의 이름은 그 이름의 블록 위에 놓입니다
 Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
@@ -1144,9 +1153,8 @@ Locking…	잠그는 중…
 Logic	로직
 Logo on the cover page	표지의 로고
 Longer values are drawn smaller (0 = no limit)	더 긴 값은 더 작게 그려집니다(0 = 제한 없음)
-Look for updates when OpenECraft starts	OpenECraft 시작 시 업데이트 확인
 Looking for updates…	업데이트 확인 중…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	GitHub에서 OpenECraft의 새 릴리스를 찾아 백그라운드에서 설치합니다
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub에서 OpenECraft의 새 릴리스를 찾습니다. 백그라운드에서 설치할지는 설정 › 업데이트에서 정합니다
 Loop	루프
 Lower edge	아래쪽 가장자리
 Lowest fault current	최소 고장 전류
@@ -1388,6 +1396,7 @@ Not saved yet	아직 저장되지 않음
 Not saved, locked or changed by another user	다른 사용자가 잠그거나 변경하여 저장되지 않음
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	적용 안 됨: 왼쪽 단추만으로는 선택, 그리기, 이동을 합니다. 보조키를 누르거나 다른 단추를 사용하세요.
 Not the shared project: changes are saved locally until it is opened on the project server again	공유 프로젝트가 아닙니다: 프로젝트 서버에서 다시 열 때까지 변경 사항은 로컬에 저장됩니다
+Not this time	이번에는 안 함
 Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing left in this list.	이 목록에 남은 항목이 없습니다.
 Nothing to show	표시할 항목 없음
@@ -1404,6 +1413,7 @@ Object	개체
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
 Off	끄기
+Offer it again	다시 제안
 Offset from one row to the next: downwards for lists, sideways for rows side by side	한 행에서 다음 행까지의 오프셋: 목록은 아래쪽, 나란히 놓인 행은 옆쪽
 Older version: {}	이전 버전: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	터치스크린과 트랙패드에 적용됩니다. 이동만: 핀치로 확대/축소하지 않습니다. 확대/축소만: 시스템이 트랙패드를 구별하는 경우 트랙패드에서 두 손가락 스크롤도 확대/축소합니다. 한 손가락은 마우스 왼쪽 단추처럼 작동합니다.
@@ -1442,6 +1452,7 @@ Open to {}: wires cross beside the mounting plates	{}(으)로 개방됨: 전선�
 Open walls and floors	벽과 바닥 열기
 Open, save, import, export, print and the settings	열기, 저장, 가져오기, 내보내기, 인쇄 및 설정
 Open-circuit voltage	개방 전압
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft는 스스로 새 릴리스를 찾지 않습니다. 업데이트 확인을 누르면 찾습니다.
 OpenECraft page templates	OpenECraft 페이지 템플릿
 OpenECraft page templates (JSON)	OpenECraft 페이지 템플릿(JSON)
 OpenECraft project	OpenECraft 프로젝트
@@ -1464,6 +1475,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {}을(를) 사용할 수 있습니다
 OpenECraft {} is installed and starts next time	OpenECraft {}이(가) 설치되었으며 다음 실행 시 시작됩니다
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}은(는) OpenECraft를 닫으면 설치됩니다
+OpenECraft {} is not installed when you close OpenECraft this time	이번에 OpenECraft를 닫을 때 OpenECraft {}이(가) 설치되지 않습니다
+OpenECraft {} is skipped	OpenECraft {}을(를) 생략합니다
 OpenECraft {} is up to date	OpenECraft {}은(는) 최신 버전입니다
 Opened {}	{} 열림
 Opened {} from Vault (version {})	Vault에서 {}을(를) 열었습니다(버전 {})
@@ -2076,6 +2089,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	배치도, 건물 {}
 Size {} × {} mm	크기 {} × {} mm
 Sizes at the scale of the page, {}	페이지 배율 기준 크기, {}
+Skip this version	이 버전 생략
 Slot	슬롯
 Slot depth	홈 깊이
 Slots	슬롯
@@ -2192,6 +2206,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	다른 권한 부여와 관계없이 역할의 권한을 박탈합니다
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	가중치가 가장 작은 경로를 택합니다: 그리드 단위 길이, 꺾임마다 1.2, 교차하는 전선마다 1.5. 사용 안 함: 전선이 늘어나며 모서리를 유지합니다.
 Target languages	대상 언어
+Tell me of new releases, install them when I say so	새 릴리스를 알리고 내가 원할 때 설치
 Temperature rise at the roof against the middle (IEC/TR 60890)	중앙 대비 천장부 온도 상승(IEC/TR 60890)
 Template	템플릿
 Template parameters	템플릿 매개 변수
@@ -2321,6 +2336,7 @@ Translate the project texts; documentation per language	프로젝트 텍스트 �
 Try again	다시 시도
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	수직축 기준 회전, 위에서 볼 때 시계 반대 방향(90 °: 전면이 오른쪽을 향함)
 Turn along a vertical conductor	수직 도체를 따라 회전
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	창에 검은 테두리가 있고 클릭이 마우스 포인터 옆에 맞으면 켜십시오: 일부 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 잘못된 위치에 그립니다
 Turn the 3D view to the point	3D 보기를 해당 점으로 돌리기
 Twin ferrules where two wires share a connection point	두 전선이 연결 지점을 공유하는 곳에 이중 페룰
 Two fingers	두 손가락
@@ -2350,6 +2366,7 @@ Upload to {}	{}에 업로드
 Upstream part	상위 부품
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
+Use the title bar of the system	시스템 제목 표시줄 사용
 Used	사용됨
 Used by {} pages	페이지 {}개에서 사용
 Used on {} of {} pages	{1}개 페이지 중 {0}개에서 사용됨
@@ -2714,6 +2731,7 @@ x y	x y
 {} of {} rows	행 {1}개 중 {0}개
 {} of {} wires	전선 {1}개 중 {0}개
 {} of {} wires assigned to cores of {}	전선 {1}개 중 {0}개가 {2}의 심선에 지정됨
+{} of {} wires numbered	전선 {1}개 중 {0}개 번호 지정됨
 {} on released pages were left as they are	릴리스된 페이지의 {}개는 그대로 두었습니다
 {} on {}	{}({})
 {} options switched	옵션 {}개를 전환했습니다
@@ -2763,6 +2781,7 @@ x y	x y
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires are cores of the cable	전선 {}개가 케이블의 심선입니다
 {} wires changed	전선 {}개 변경됨
+{} wires numbered	전선 {}개 번호 지정됨
 {} wires, {} cables and {} tubes routed	전선 {}개, 케이블 {}개, 튜브 {}개 배선 경로 지정됨
 {} wires, {} – {} mm	전선 {}개, {} – {} mm
 {} {} is led through its control points: {} mm	{} {}이(가) 경유점을 지남: {} mm

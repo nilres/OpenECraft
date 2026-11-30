@@ -205,7 +205,7 @@ fn the_document_kind_is_part_of_the_page_designation_only() {
     assert_eq!(complete(pg, "-K1"), "=F1+MC-K1");
     assert_eq!(relative(pg, "=F1+MC-K1"), "-K1");
     // Pages are found by their full name, then by their number.
-    assert_eq!((find_page(&prj, "&EMA/3"), find_page(&prj, "=F1+MC&EFS/2"), find_page(&prj, "2"), find_page(&prj, "&EFS/2")), (Some(2), Some(1), Some(1), None));
+    assert_eq!((find_page(&prj, "&EMA/3"), find_page(&prj, "=F1+MC&EFS/2"), find_page(&prj, "2"), find_page(&prj, "&EFS/2")), (Ok(Some(2)), Ok(Some(1)), Ok(Some(1)), Ok(None)));
 }
 
 #[test]
@@ -317,4 +317,26 @@ fn page_numbers_count_per_designation_when_chosen() {
     set_page_aspect(&mut prj, 1, document(), "");
     assert_eq!(page_full_name(&prj.pages[1]), "=F1+MC/2");
     assert!(prj.pages[1].designation.is_empty());
+}
+
+#[test]
+fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
+    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    for (id, function, name) in [(1, "A1", "1"), (2, "A2", "1"), (3, "A2", "2")] {
+        let mut pg = Page::new(id, name, "", PageKind::Schematic);
+        pg.function = function.into();
+        prj.pages.push(pg);
+    }
+    let err = find_page(&prj, "1").unwrap_err();
+    assert!(err.contains("=A1/1") && err.contains("=A2/1"), "{err}");
+    assert_eq!(find_page(&prj, "=A2/1").unwrap(), Some(1));
+    assert_eq!(find_page(&prj, " 2 ").unwrap(), Some(2), "a name only one page has");
+    assert_eq!(find_page(&prj, "9").unwrap(), None);
+    // A page without structure is named by its full name.
+    prj.pages[0].function.clear();
+    assert_eq!(find_page(&prj, "1").unwrap(), Some(0));
+    // A full name several pages have (two projects without structure merged) is refused.
+    prj.pages[1].function.clear();
+    let err = find_page(&prj, "1").unwrap_err();
+    assert!(err.contains("rename"), "{err}");
 }

@@ -1,5 +1,6 @@
 //! Connection definition points: placed on a wire, they define the number, colour
-//! and cross-section of the whole connection and the cable core of that wire. The
+//! and cross-section of the whole connection (the number of the wire alone when the
+//! project numbers every wire) and the cable core of that wire. The
 //! wires take the values when a point is placed, changed or applied again.
 
 use crate::geom::P;
@@ -26,20 +27,21 @@ pub fn adopt(prj: &Project, open: &Netlist, page: usize, pos: P) -> ConnDef {
         cd.cable = w.cable.clone();
         cd.core = w.core.clone();
         cd.number = w.number.clone();
-        if let Some(net) = open.net_of_wire(w.id) {
-            cd.number = crate::wirenum::number_of(prj, net);
+        if let Some(unit) = crate::wirenum::unit_of_wire(prj, open, w.id) {
+            cd.number = crate::wirenum::number_of(prj, &unit);
         }
     }
     cd
 }
 
 /// Values of the point that differ from its connection (empty values define nothing).
-fn differs(prj: &Project, page: usize, cd: &ConnDef, net: &Net) -> bool {
+fn differs(prj: &Project, open: &Netlist, page: usize, cd: &ConnDef, net: &Net) -> bool {
     let pg = &prj.pages[page];
-    let wires = net.wires.iter().filter_map(|(pi, id)| prj.pages[*pi].wires.iter().find(|w| w.id == *id));
+    let numbered = wire_at(pg, cd.pos).and_then(|w| crate::wirenum::unit_of_wire(prj, open, w.id)).map(|u| u.wires).unwrap_or_default();
+    let wires = net.wires.iter().filter_map(|(pi, id)| prj.pages[*pi].wires.iter().find(|w| w.id == *id).map(|w| (numbered.contains(&(*pi, *id)), w)));
     let mut differs = false;
-    for w in wires {
-        differs |= !cd.number.is_empty() && (w.number != cd.number || !w.number_fixed);
+    for (numbered, w) in wires {
+        differs |= numbered && !cd.number.is_empty() && (w.number != cd.number || !w.number_fixed);
         differs |= !cd.color.is_empty() && w.color != cd.color;
         differs |= !cd.cross_section.is_empty() && w.cross_section != cd.cross_section;
     }
@@ -54,8 +56,9 @@ pub fn apply(prj: &mut Project, open: &Netlist, page: usize, id: u64) -> usize {
     let Some(cd) = prj.pages[page].conn_defs.iter().find(|c| c.id == id).cloned() else { return 0 };
     let Some(net) = net_of(&prj.pages[page], open, &cd).cloned() else { return 0 };
     let before = prj.clone();
-    if !cd.number.is_empty() {
-        crate::wirenum::set(prj, &net, &cd.number, true);
+    let numbered = wire_at(&prj.pages[page], cd.pos).and_then(|w| crate::wirenum::unit_of_wire(prj, open, w.id));
+    if let Some(unit) = numbered.filter(|_| !cd.number.is_empty()) {
+        crate::wirenum::set(prj, &unit, &cd.number, true);
     }
     for (pi, wid) in &net.wires {
         if let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) {
@@ -110,7 +113,9 @@ pub fn label(cd: &ConnDef) -> String {
 /// other, and points whose values the wires do not have.
 pub fn problems(prj: &Project, open: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
-    let mut seen: Vec<(usize, usize, u64)> = Vec::new();
+    // (connection, page, point, wires with its number)
+    type Seen = (usize, usize, u64, Vec<(usize, u64)>);
+    let mut seen: Vec<Seen> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for cd in &pg.conn_defs {
             let target = Some((pi, cd.id));
@@ -119,16 +124,19 @@ pub fn problems(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 continue;
             };
             let Some(&n) = open.wire_net.get(&w.id) else { continue };
-            if let Some(&(_, opi, oid)) = seen.iter().find(|s| s.0 == n) {
-                let other = prj.pages[opi].conn_defs.iter().find(|c| c.id == oid);
-                let same = other.is_some_and(|o| o.number == cd.number && o.color == cd.color && o.cross_section == cd.cross_section);
+            let numbered = crate::wirenum::unit_of_wire(prj, open, w.id).map(|u| u.wires).unwrap_or_default();
+            if let Some((_, opi, oid, other_wires)) = seen.iter().find(|s| s.0 == n) {
+                // Numbered per wire, points on different wires may give different numbers.
+                let one_number = other_wires == &numbered;
+                let other = prj.pages[*opi].conn_defs.iter().find(|c| c.id == *oid);
+                let same = other.is_some_and(|o| (o.number == cd.number || !one_number) && o.color == cd.color && o.cross_section == cd.cross_section);
                 if !same {
                     v.push(crate::issue!(Severity::Warning, target, "Connection {} has contradicting connection definition points", crate::wirenum::number_of(prj, &open.nets[n])));
                 }
             } else {
-                seen.push((n, pi, cd.id));
+                seen.push((n, pi, cd.id, numbered));
             }
-            if differs(prj, pi, cd, &open.nets[n]) {
+            if differs(prj, open, pi, cd, &open.nets[n]) {
                 v.push(crate::issue!(Severity::Info, target, "Connection definition point on page {} is not applied to its connection", pg.name));
             }
         }

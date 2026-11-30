@@ -40,3 +40,15 @@ fn names_with_hyphens_are_found_as_a_whole() {
     let n0 = prj.pages[0].name.clone();
     assert_eq!(parse(&prj, &format!("{n0}-2-A")).unwrap(), vec![0, 1]);
 }
+
+#[test]
+fn a_page_name_several_pages_share_is_refused_in_names_and_ranges() {
+    let mut prj = demo_project();
+    let (a, b) = (prj.pages[0].name.clone(), prj.pages[2].name.clone());
+    prj.pages[1].name = a.clone();
+    prj.pages[0].function = "F1".into();
+    prj.pages[1].function = "F9".into();
+    assert!(parse(&prj, &a).unwrap_err().contains("=F9/"));
+    assert!(parse(&prj, &format!("{a}-{b}")).unwrap_err().contains("=F9/"));
+    assert_eq!(parse(&prj, &format!("=F9/{a}-{b}")).unwrap(), vec![1, 2]);
+}

@@ -225,7 +225,12 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 let s = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
                 let func = s.and_then(|s| prj.symbol(&s.sym)).map(|d| d.func);
                 if let Some(s) = s.filter(|_| !matches!(func, Some(Func::Plug(_)))) {
-                    let designation = if func == Some(Func::Connection) { s.pins.first().cloned().unwrap_or_default() } else { s.label.clone() };
+                    // Terminals by their key: the levels of one block are terminals of their own.
+                    let designation = match func {
+                        Some(Func::Connection) => s.pins.first().cloned().unwrap_or_default(),
+                        Some(Func::Terminal) => s.terminal_key(),
+                        _ => s.label.clone(),
+                    };
                     if crate::device_boxes::is_view_point(prj, &prj.pages[l.page], s) {
                         if !pins.get_or_insert_with(|| crate::device_boxes::device_pins(prj, tag)).contains(&designation) {
                             v.push(crate::issue!(Severity::Warning, t(l), "{}: device box shows connection point '{}' that the device does not have", tag, designation));
@@ -415,7 +420,7 @@ fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
 }
 
 /// Cable assignments, wire numbers and device tags.
-fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
+pub(crate) fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut tags: HashMap<&str, usize> = HashMap::new();
     let catalog = crate::parts::catalog();
@@ -462,10 +467,10 @@ fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             v.push(crate::issue!(Severity::Error, at, "{}: core {} used for {} connections", cable, core, nets.len()));
         }
     }
-    // Wire numbers: one per connection, not shared by different potentials.
+    // Wire numbers: one per connection (or wire), not shared by different potentials.
     let mut by_number: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
-    for net in &open.nets {
-        let numbers = crate::wirenum::numbers_of(prj, net);
+    for net in crate::wirenum::units(prj, open) {
+        let numbers = crate::wirenum::numbers_of(prj, &net);
         let at = net.wires.first().copied();
         if numbers.len() > 1 {
             v.push(crate::issue!(Severity::Warning, at, "Different wire numbers in one connection: {}", numbers.join(", ")));
@@ -546,7 +551,9 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     for (strip, data) in &prj.strips {
-        let labels: Vec<String> = crate::strips::terminals(prj, strip).into_iter().map(|t| t.label).collect();
+        // Jumpers know a terminal by its key, as the netlist does: its designation or, on
+        // an upper level set on its symbol, `designation@level`.
+        let labels: Vec<String> = crate::strips::terminals(prj, strip).into_iter().map(|t| t.key).collect();
         for (label, j) in data.jumpers.iter().filter(|(_, j)| **j > 0) {
             if !labels.contains(label) {
                 v.push(crate::issue!(Severity::Warning, None, "{}: jumper {} on terminal {}, which is not placed", strip, j, label));
@@ -704,7 +711,7 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
         Func::Terminal => {
             let side = (end.pin + 1).to_string();
             let part = crate::strips::terminal_part(prj, &s.tag, s.sym == crate::strips::PE_SYMBOL)?;
-            let at = format!("{}:{} ({side})", s.tag, s.label);
+            let at = format!("{}:{} ({side})", s.tag, s.terminal_key());
             (vec![part], side, at)
         }
         _ => {

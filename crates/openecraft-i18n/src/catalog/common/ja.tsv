@@ -364,6 +364,7 @@ No such PV array	そのPVアレイはありません
 No such page	該当するページはありません
 No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
+No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
 Nominal size	呼び径
 Not OK	NG
@@ -625,6 +626,7 @@ Technical characteristics	技術特性
 Technical data	技術データ
 Terminal	端子
 Terminal diagram	端子図
+Terminal level	端子の段
 Terminal number	端子番号
 Terminal strip	端子台
 Terminal strips	端子台

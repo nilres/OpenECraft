@@ -367,6 +367,7 @@ No such PV array	Sistema fotovoltaico inexistente
 No such page	Página inexistente
 No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
+No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 Nominal size	Diâmetro nominal
 Not OK	Não OK
@@ -629,6 +630,7 @@ Technical characteristics	Características técnicas
 Technical data	Dados técnicos
 Terminal	Borne
 Terminal diagram	Diagrama de bornes
+Terminal level	Nível do borne
 Terminal number	Número do borne
 Terminal strip	Régua de bornes
 Terminal strips	Réguas de bornes

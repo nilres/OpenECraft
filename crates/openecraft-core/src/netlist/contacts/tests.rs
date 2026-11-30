@@ -19,16 +19,20 @@ fn project()->Project {
 #[test]
 fn pasting_explicit_wires_preserves_existing_implicit_circuit_contacts() {
     let mut prj=project();prj.next_id=100;prj.pages[0].values.clear();prj.symbols[0].pin_directions.clear();
+    let same=|nl:&Netlist|[(1,3),(1,4),(2,3)].map(|(a,b)|nl.pin_net[&(a,0)]==nl.pin_net[&(b,0)]);
+    let native=same(&Netlist::build(&prj,true));
+    assert_eq!(native,[false,true,true]);
     let clip=crate::ops::Clip {wires:prj.pages[0].wires.iter().map(|w|Wire {explicit_junctions:Some(true),..w.clone()}).collect(),..crate::ops::Clip::new()};
     let ids=crate::ops::paste(&mut prj,0,&clip,p(200.,0.));
     assert!(prj.pages[0].values.is_empty());
     let nl=Netlist::build(&prj,true);
-    assert_eq!(nl.pin_net[&(1,0)],nl.pin_net[&(3,0)]);assert_eq!(nl.pin_net[&(1,0)],nl.pin_net[&(4,0)]);
+    assert_eq!(same(&nl),native);
     let wires:Vec<_>=prj.pages[0].wires.iter().filter(|w|ids.contains(&w.id)).collect();
     assert_eq!(wires.len(),3);
     assert_ne!(nl.wire_net[&wires[0].id],nl.wire_net[&wires[1].id]);
     assert_ne!(nl.wire_net[&wires[0].id],nl.wire_net[&wires[2].id]);
-    assert!(junctions(&prj,&prj.pages[0]).iter().any(|q|q.same(p(20.,10.))));
+    assert!(junctions(&prj,&prj.pages[0]).iter().any(|q|q.same(p(100.,10.))));
+    assert!(!junctions(&prj,&prj.pages[0]).iter().any(|q|q.same(p(20.,10.))));
     assert!(!junctions(&prj,&prj.pages[0]).iter().any(|q|q.same(p(220.,10.))));
 }
 
@@ -36,12 +40,12 @@ fn pasting_explicit_wires_preserves_existing_implicit_circuit_contacts() {
 fn wire_policy_edits_invalidate_cached_scans_and_inherit_can_restore_legacy_contacts() {
     let mut prj=project();prj.pages[0].values.clear();prj.symbols[0].pin_directions.clear();
     let mut scans=Scans::default();let nl=Netlist::build_with(&prj,true,&mut scans);
-    assert_eq!(nl.wire_net[&10],nl.wire_net[&11]);
+    assert_eq!(nl.wire_net[&10],nl.wire_net[&12]);
     let _=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,0);
     prj.pages[0].wires[0].explicit_junctions=Some(true);
-    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,1);assert_ne!(nl.wire_net[&10],nl.wire_net[&11]);
+    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,1);assert_ne!(nl.wire_net[&10],nl.wire_net[&12]);
     prj.pages[0].wires[0].explicit_junctions=None;
-    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(nl.wire_net[&10],nl.wire_net[&11]);
+    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(nl.wire_net[&10],nl.wire_net[&12]);
 }
 
 #[test]
@@ -100,11 +104,13 @@ fn a_new_t_junction_connects_the_branch_to_an_unsplit_imported_wire() {
 }
 
 #[test]
-fn native_pages_keep_implicit_junctions_and_directionless_pin_contacts() {
+fn native_pages_keep_implicit_junctions_but_not_across_connection_points() {
     let mut prj=project();prj.pages[0].values.clear();prj.symbols[0].pin_directions.clear();
     let nl=Netlist::build(&prj,true);
-    assert_eq!(nl.pin_net[&(1,0)],nl.pin_net[&(3,0)]);
     assert_eq!(nl.pin_net[&(1,0)],nl.pin_net[&(4,0)]);
+    // Wire 10 only runs across the point of -A3, where wire 11 ends (issue #317).
+    assert_eq!(nl.pin_net[&(2,0)],nl.pin_net[&(3,0)]);
+    assert_ne!(nl.pin_net[&(1,0)],nl.pin_net[&(3,0)]);
 }
 
 #[test]
@@ -140,4 +146,16 @@ fn bend_invalidates_cached_sheet_contacts() {
     assert_eq!(scans.scanned, 1);
     assert_ne!(after.wire_net[&1], after.wire_net[&2]);
     assert_eq!(after.wire_net, Netlist::build(&prj,true).wire_net);
+}
+
+/// Issue #317 with directional connection points: the wire drawn up from -A3 belongs
+/// to it and does not branch off the wire running across its point sideways.
+#[test]
+fn a_wire_from_a_directional_point_does_not_branch_off_a_wire_running_across_it() {
+    let mut prj=project();prj.pages[0].values.clear();
+    let nl=Netlist::build(&prj,true);
+    assert_eq!(nl.wire_net[&11],nl.pin_net[&(3,0)]);
+    assert_ne!(nl.wire_net[&10],nl.wire_net[&11]);
+    assert_eq!(nl.wire_net[&10],nl.pin_net[&(1,0)]);
+    assert!(!junctions(&prj,&prj.pages[0]).iter().any(|q|q.same(p(20.,10.))));
 }

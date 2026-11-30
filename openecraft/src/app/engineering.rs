@@ -411,6 +411,12 @@ impl App {
             self.eng.strip = tags.first().cloned().unwrap_or_default();
         }
         let strip = self.eng.strip.clone();
+        // A number left typed in a strip shown before goes to its terminal first.
+        if let Some((id, text)) = pending_number(ui, egui::Id::unique("strip_number"), |id| strips::terminals(&self.session.prj, &strip).iter().any(|t| t.id == id)) {
+            if let Err(e) = commit_number(&mut self.session.prj, id, &text) {
+                self.notify_error(ctx, e);
+            }
+        }
         let rows = strips::rows(&self.session.prj, &strip, &self.session.analysis.netlist, &self.session.analysis.open);
         let layout = strips::strip_layout(&self.session.prj, &strip);
         let jumpers = strips::strip_jumpers(&self.session.prj, &strip);
@@ -419,7 +425,9 @@ impl App {
         let before = data.clone();
         let (mut renumber, mut sort) = (false, false);
         let mut moved = None;
-        let mut relabel: Vec<(usize, usize, String, String)> = Vec::new();
+        let mut relabel: Vec<(usize, usize, u64, String)> = Vec::new();
+        let mut levels: Vec<(strips::Terminal, u8)> = Vec::new();
+        let mut jumpers_set: Vec<(String, u32)> = Vec::new();
         let mut jump = None;
         ui.scope(|ui| {
             if tags.is_empty() {
@@ -524,26 +532,18 @@ impl App {
                                 moved = Some((i, false));
                             }
                         });
-                        let mut label = r.label.clone();
-                        ui.add_sized([50.0, 20.0], egui::TextEdit::singleline(&mut label));
-                        if label != r.label {
-                            relabel.push((t.page, t.sym, r.label.clone(), label));
+                        if let Some(label) = number_field(ui, egui::Id::unique("strip_number"), t.id, &r.label, 50.0) {
+                            relabel.push((t.page, t.sym, t.id, label));
                         }
-                        let mut level = r.level;
-                        if ui.add(egui::DragValue::new(&mut level).range(1..=4)).on_hover_text(tr("Level of a multi-level terminal: upper levels sit on the block of the terminal before")).changed() {
-                            if level <= 1 {
-                                data.levels.remove(&r.label);
-                            } else {
-                                data.levels.insert(r.label.clone(), level);
-                            }
+                        let (field, level) = level_field(ui, ui.make_persistent_id(("strip_level", t.id)), r.level);
+                        field.on_hover_text(tr("Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol"));
+                        if let Some(level) = level {
+                            levels.push((t.clone(), level));
                         }
-                        let mut j = data.jumpers.get(&r.label).copied().unwrap_or(0);
+                        // Jumpers know the terminal by its key (`designation@level` on a level of its symbol).
+                        let mut j = r.jumper;
                         if ui.add(egui::DragValue::new(&mut j).range(0..=99)).on_hover_text(tr("0 = no jumper")).changed() {
-                            if j == 0 {
-                                data.jumpers.remove(&r.label);
-                            } else {
-                                data.jumpers.insert(r.label.clone(), j);
-                            }
+                            jumpers_set.push((t.key.clone(), j));
                         }
                         ui.label(&r.external);
                         ui.label(&r.internal);
@@ -557,34 +557,57 @@ impl App {
                 });
             });
         });
+        // Spare terminals change the length of the blocks: a placed strip takes it; accessories
+        // and jumpers leave it as long as it is.
         if data != before {
-            self.session.prj.strips.insert(strip.clone(), data);
-        }
-        for (page, sym, old, new) in relabel {
-            self.session.prj.pages[page].symbols[sym].label = new.clone();
-            if let Some(d) = self.session.prj.strips.get_mut(&strip) {
-                if let Some(j) = d.jumpers.remove(&old) {
-                    d.jumpers.insert(new.clone(), j);
-                }
-                if let Some(l) = d.levels.remove(&old) {
-                    d.levels.insert(new.clone(), l);
-                }
-                for o in d.order.iter_mut().filter(|o| **o == old) {
-                    *o = new.clone();
-                }
+            let spares = data.spares != before.spares;
+            let prj = &mut self.session.prj;
+            if spares {
+                openecraft_core::panel::refitting(prj, &strip, |prj| prj.strips.insert(strip.clone(), data));
+            } else {
+                prj.strips.insert(strip.clone(), data);
             }
         }
-        if let Some((i, up)) = moved {
-            strips::move_terminal(&mut self.session.prj, &strip, i, up);
+        for (key, j) in jumpers_set {
+            strips::set_jumper(&mut self.session.prj, &strip, &key, j);
         }
-        if sort {
-            if let Some(d) = self.session.prj.strips.get_mut(&strip) {
-                d.order.clear();
+        // A new designation as the window always gave it; a typed key with a level (`3@2`)
+        // through the checked step.
+        let (keyed, renamed): (Vec<_>, Vec<_>) = relabel.into_iter().partition(|r| strips::parse_key(&r.3).1.is_some());
+        for (page, sym, _, new) in renamed {
+            if let Err(e) = openecraft_core::panel::relabel_terminal(&mut self.session.prj, &strip, page, sym, &new) {
+                self.notify_error(ctx, e);
             }
         }
-        if renumber {
-            let n = strips::renumber(&mut self.session.prj, &strip);
-            self.notify(ctx, tr_fmt!("{}: {} terminals renumbered", strip, n));
+        let changed = !keyed.is_empty() || !levels.is_empty() || moved.is_some() || sort || renumber;
+        if changed {
+            // Placed in the panel layout, the strip takes the length of its blocks after
+            // changes of levels and of the order, as `set_terminal`, `set_strip` and
+            // `renumber_strip` do.
+            let renumbered = openecraft_core::panel::refitting(&mut self.session.prj, &strip, |prj| {
+                let mut refused = None;
+                for (t, level) in levels {
+                    refused = strips::set_level(prj, &strip, &t, level).err().or(refused);
+                }
+                for (_, _, id, key) in keyed {
+                    refused = strips::set_key(prj, &strip, id, &key).err().or(refused);
+                }
+                if let Some((i, up)) = moved {
+                    strips::move_terminal(prj, &strip, i, up);
+                }
+                if sort {
+                    if let Some(d) = prj.strips.get_mut(&strip) {
+                        d.order.clear();
+                    }
+                }
+                (renumber.then(|| strips::renumber(prj, &strip)), refused)
+            });
+            if let Some(n) = renumbered.0 {
+                self.notify(ctx, tr_fmt!("{}: {} terminals renumbered", strip, n));
+            }
+            if let Some(e) = renumbered.1 {
+                self.notify_error(ctx, e);
+            }
         }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
@@ -904,3 +927,80 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings) {
     }
 }
 
+/// A field for the level of a terminal (1 to 9) that hands the new level over only when
+/// dragging stops or the field is left, not at every step; a stored level out of range is
+/// shown as it is, not clamped.
+pub(super) fn level_field(ui: &mut egui::Ui, id: egui::Id, current: u8) -> (egui::Response, Option<u8>) {
+    let mut level = ui.data(|d| d.get_temp::<u8>(id)).unwrap_or(current);
+    let field = ui.add(egui::DragValue::new(&mut level).range(1..=strips::MAX_LEVEL).clamp_existing_to_range(false));
+    if field.changed() {
+        ui.data_mut(|d| d.insert_temp(id, level));
+    }
+    let mut done = None;
+    if !field.dragged() && !field.has_focus() {
+        if let Some(l) = ui.data(|d| d.get_temp::<u8>(id)) {
+            ui.data_mut(|d| d.remove::<u8>(id));
+            done = (l != current).then_some(l);
+        }
+    }
+    (field, done)
+}
+
+/// The number field of a terminal: a new number without `@` is handed over at every key,
+/// as before; one with `@` (a key such as `3@2` being typed, or the key of a terminal
+/// with a level of its own) only with Enter or when the field is left, and Escape gives
+/// it up. The text being typed is kept under `slot` for terminal `id`; `slot` is an id
+/// without the scope of a parent (`egui::Id::unique`), the same wherever the field is drawn,
+/// so that [`pending_number`] finds a text whose field went away.
+pub(super) fn number_field(ui: &mut egui::Ui, slot: egui::Id, id: u64, current: &str, width: f32) -> Option<String> {
+    let typed: Option<(u64, String)> = ui.data(|d| d.get_temp(slot));
+    let mut text = typed.filter(|(t, _)| *t == id).map_or_else(|| current.to_string(), |(_, text)| text);
+    let field = ui.add_sized([width, 20.0], egui::TextEdit::singleline(&mut text));
+    let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
+    // Only the field of `id` clears what is kept for `id`.
+    let mine = ui.data(|d| d.get_temp::<(u64, String)>(slot)).is_some_and(|(t, _)| t == id);
+    if !text.contains('@') && !current.contains('@') {
+        if mine {
+            ui.data_mut(|d| d.remove::<(u64, String)>(slot));
+        }
+        return (text != current).then_some(text);
+    }
+    if field.lost_focus() || !field.has_focus() {
+        if mine {
+            ui.data_mut(|d| d.remove::<(u64, String)>(slot));
+        }
+        return (field.lost_focus() && !escape && text != current).then_some(text);
+    }
+    if field.changed() {
+        ui.data_mut(|d| d.insert_temp(slot, (id, text)));
+    }
+    None
+}
+
+/// A number typed into the field under `slot` of a terminal whose field is no longer
+/// shown (the selection or the strip changed before Enter): handed over once, so that it
+/// is not lost.
+pub(super) fn pending_number(ui: &mut egui::Ui, slot: egui::Id, shown: impl Fn(u64) -> bool) -> Option<(u64, String)> {
+    let typed: (u64, String) = ui.data(|d| d.get_temp(slot))?;
+    if shown(typed.0) {
+        return None;
+    }
+    ui.data_mut(|d| d.remove::<(u64, String)>(slot));
+    Some(typed)
+}
+
+/// Hands a number typed for terminal symbol `id` over as the terminal strip window does:
+/// a key with a level through the checked step, any other as a new designation.
+pub(super) fn commit_number(prj: &mut Project, id: u64, text: &str) -> Result<(), String> {
+    let Some((page, sym, tag)) = prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().position(|s| s.id == id).map(|si| (pi, si, pg.symbols[si].tag.clone()))) else {
+        return Ok(());
+    };
+    if strips::parse_key(text).1.is_some() {
+        openecraft_core::panel::set_terminal_key(prj, &tag, id, text).map(|_| ())
+    } else {
+        openecraft_core::panel::relabel_terminal(prj, &tag, page, sym, text)
+    }
+}
+
+#[cfg(test)]
+mod tests;

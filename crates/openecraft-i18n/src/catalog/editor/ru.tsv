@@ -64,6 +64,7 @@ A new enclosure standing in this room	Новый корпус в этом пом
 A new project	Новый проект
 A new release is downloaded in the background and installed when you close OpenECraft.	Новая версия загружается в фоновом режиме и устанавливается при закрытии OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Новая версия загружается в фоновом режиме и заменяет эту установку; она используется со следующего запуска.
+A new release is shown in the status bar; Install update downloads and installs it.	Новая версия показывается в строке состояния; Установить обновление загружает и устанавливает её.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Нумерованный раздел, содержащий листы как папка; имена листов начинаются с его номера (2.3.1)
 A page for every level that has none yet	Лист для каждого уровня, у которого его ещё нет
 A picture kept in the form, e.g. the company logo	Изображение, хранящееся в форме, например логотип компании
@@ -632,9 +633,12 @@ Distribute vertically	Распределить по вертикали
 Distributed neutral	Распределённая нейтраль
 Diversity factor	Коэффициент одновременности
 Divider	Перегородка
+Do not look for updates	Не искать обновления
 Do the gesture…	Выполните жест…
 Dock	Закрепить
 Document {} embedded ({})	Документ {} встроен ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не устанавливает загруженное обновление при этом закрытии OpenECraft; оно будет снова предложено при следующем запуске
+Does not offer this release of OpenECraft again; a newer one is offered as before	Больше не предлагает эту версию OpenECraft; более новая предлагается как прежде
 Done ones too	Также выполненные
 Done.	Готово.
 Door (front)	Дверь (снаружи)
@@ -657,6 +661,7 @@ Download project	Скачать проект
 Downloaded {} (version {})	{} скачан (версия {})
 Downloaded {} parts (revision {}): {} new, {} updated	Скачано изделий: {} (ревизия {}): новых – {}, обновлено – {}
 Downloading OpenECraft {}	Загрузка OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Загружает новую версию OpenECraft, проверяет её и устанавливает
 Downstream part	Нижестоящее изделие
 Draft	Черновик
 Draft of revision {} created	Черновик ревизии {} создан
@@ -755,6 +760,7 @@ Every command of the editor and of the plugins by name	Любая команда
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Example projects	Примеры проектов
 Example: {}	Пример: {}
 Exchange log	Журнал обмена
@@ -1035,6 +1041,9 @@ Insert with	Вставить с
 Inserted {}	Вставлен {}
 Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
+Install OpenECraft {}	Установить OpenECraft {}
+Install update	Установить обновление
+Install updates automatically	Устанавливать обновления автоматически
 Installation conditions of the conductors	Условия прокладки проводников
 Installation page {}	Страница электроустановки {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	План инсталляции – перетаскивайте устройства, двери и стены, чтобы переместить их в монтажном пространстве; что показывает лист, задаётся в свойствах листа
@@ -1120,7 +1129,7 @@ Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
 Length {} mm	Длина {} мм
 Letters, digits, space, - _ . (up to 64 characters)	Буквы, цифры, пробел, - _ . (до 64 символов)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Ярус многоярусной клеммы: верхние ярусы находятся на блоке предыдущей клеммы
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Ярус многоярусной клеммы: верхние ярусы находятся на блоке предыдущей клеммы, или на блоке своего обозначения, если у одной из его клемм ярус задан на символе
 Level of this kind of message	Уровень этого вида сообщений
 Level on top	Уровень сверху
 Level {} added to building {}; new rooms go onto it	Этаж {} добавлен в здание {}; новые помещения размещаются на нём
@@ -1165,9 +1174,8 @@ Locking…	Блокировка…
 Logic	Логика
 Logo on the cover page	Логотип на титульном листе
 Longer values are drawn smaller (0 = no limit)	Более длинные значения рисуются мельче (0 = без ограничения)
-Look for updates when OpenECraft starts	Искать обновления при запуске OpenECraft
 Looking for updates…	Поиск обновлений…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Ищет новую версию OpenECraft на GitHub и устанавливает её в фоновом режиме
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Ищет новую версию OpenECraft на GitHub; Настройки › Обновления определяют, устанавливается ли она в фоне
 Loop	Контур
 Lower edge	Нижний край
 Lowest fault current	Наименьший ток замыкания
@@ -1411,6 +1419,7 @@ Not saved yet	Ещё не сохранено
 Not saved, locked or changed by another user	Не сохранено, заблокировано или изменено другим пользователем
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Не принято: одна левая кнопка выбирает, рисует и перемещает; удерживайте модификатор или используйте другую кнопку.
 Not the shared project: changes are saved locally until it is opened on the project server again	Это не общий проект: изменения сохраняются локально, пока он снова не будет открыт на сервере проектов
+Not this time	Не сейчас
 Nothing exchanged yet.	Обмена ещё не было.
 Nothing left in this list.	В этом списке больше ничего нет.
 Nothing to show	Нет данных для отображения
@@ -1427,6 +1436,7 @@ Object	Объект
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
 Off	Откл.
+Offer it again	Предлагать снова
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Смещение от одной строки к следующей: вниз для списков, вбок для строк, расположенных рядом
 Older version: {}	Более старая версия: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	На сенсорном экране и тачпаде. Только сдвиг: щипок не масштабирует; только масштабирование: прокрутка двумя пальцами на тачпаде тоже масштабирует, если система различает тачпады. Один палец работает как левая кнопка мыши.
@@ -1465,6 +1475,7 @@ Open to {}: wires cross beside the mounting plates	Открыто к {}: про�
 Open walls and floors	Открыть стены и полы
 Open, save, import, export, print and the settings	Открытие, сохранение, импорт, экспорт, печать и настройки
 Open-circuit voltage	Напряжение холостого хода
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft сам не ищет новые версии; Проверить обновления ищет их по вашему запросу.
 OpenECraft page templates	Шаблоны листов OpenECraft
 OpenECraft page templates (JSON)	Шаблоны листов OpenECraft (JSON)
 OpenECraft project	Проект OpenECraft
@@ -1487,6 +1498,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версия OpenECraft {}
 OpenECraft {} is installed and starts next time	OpenECraft {} установлен и запустится в следующий раз
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} будет установлен после закрытия OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не будет установлен при этом закрытии OpenECraft
+OpenECraft {} is skipped	OpenECraft {} пропущен
 OpenECraft {} is up to date	Установлена актуальная версия OpenECraft {}
 Opened {}	Открыто: {}
 Opened {} from Vault (version {})	{} открыт из Vault (версия {})
@@ -2109,6 +2122,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Ситуационный план, здание {}
 Size {} × {} mm	Размер {} × {} мм
 Sizes at the scale of the page, {}	Размеры в масштабе листа, {}
+Skip this version	Пропустить эту версию
 Slot	Паз
 Slot depth	Глубина штробы
 Slots	Слоты
@@ -2226,6 +2240,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Отнимает права роли независимо от того, что дают другие назначения
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Выбирает путь с наименьшим весом: его длина в шагах сетки, 1,2 за изгиб и 1,5 за пересечённый провод. Выкл.: провода растягиваются и сохраняют свои углы.
 Target languages	Целевые языки
+Tell me of new releases, install them when I say so	Сообщать о новых версиях, устанавливать по моему решению
 Temperature rise at the roof against the middle (IEC/TR 60890)	Повышение температуры у крыши относительно середины (IEC/TR 60890)
 Template	Шаблон
 Template parameters	Параметры шаблона
@@ -2356,6 +2371,7 @@ Translate the project texts; documentation per language	Перевод текс�
 Try again	Повторить
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот вокруг вертикальной оси, против часовой стрелки при виде сверху (90 °: лицевые стороны обращены вправо)
 Turn along a vertical conductor	Повернуть вдоль вертикального проводника
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Включите, если у окна чёрная рамка, а щелчки попадают мимо указателя мыши: некоторые графические драйверы рисуют окно без системного заголовка со смещением
 Turn the 3D view to the point	Повернуть 3D-вид к точке
 Twin ferrules where two wires share a connection point	Двойные наконечники там, где два провода подключены к одной точке
 Two fingers	Два пальца
@@ -2386,6 +2402,7 @@ Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
+Use the title bar of the system	Использовать заголовок окна системы
 Used	Используется
 Used by {} pages	Используется листами: {}
 Used on {} of {} pages	Используется на {} из {} листов
@@ -2757,6 +2774,7 @@ x y	x y
 {} of {} rows	{} из {} строк
 {} of {} wires	{} из {} проводов
 {} of {} wires assigned to cores of {}	{} из {} проводов назначены жилам {}
+{} of {} wires numbered	Пронумеровано проводов: {} из {}
 {} on released pages were left as they are	На выпущенных листах оставлено без изменений: {}
 {} on {}	{} на {}
 {} options switched	Переключено опций: {}
@@ -2808,6 +2826,7 @@ x y	x y
 {} wire pieces joined	Объединено отрезков проводов: {}
 {} wires are cores of the cable	Проводов, являющихся жилами кабеля: {}
 {} wires changed	Изменено проводов: {}
+{} wires numbered	Пронумеровано проводов: {}
 {} wires, {} cables and {} tubes routed	Проложено проводов: {}, кабелей: {}, трубок: {}
 {} wires, {} – {} mm	Проводов: {}, {} – {} мм
 {} {} is led through its control points: {} mm	{} {} проходит через свои опорные точки: {} мм

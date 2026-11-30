@@ -1029,6 +1029,7 @@ Not a project database: {}	Não é um banco de dados de projetos: {}
 Not a project of Elektroplanung (.epr)	Não é um projeto do Elektroplanung (.epr)
 Not a settings scheme: {}	Não é um esquema de configurações: {}
 Not a structure template: {}	Não é um modelo de estrutura: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Não é uma chave de borne: {} (o nível após @ vai de 2 a 9)
 Not a valid JSON file: {}	Não é um arquivo JSON válido: {}
 Not a valid KiCad file (line {})	Não é um arquivo válido do KiCad (linha {})
 Not a valid project file: {}	Não é um arquivo de projeto válido: {}
@@ -1054,6 +1055,8 @@ Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
+One number per connection (shared by its wires)	Um número por conexão (comum aos seus fios)
+One number per wire (between two connection points)	Um número por fio (entre dois pontos de conexão)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Uma página de esquema com os potenciais +24V / 0V, botões, uma chave seletora, sinaleiros e um fusível; peças e lista de materiais.
 One schematic page, the potentials of IEC 60204-1	Uma página de esquema elétrico, os potenciais da IEC 60204-1
 One-way flow control valve	Válvula reguladora de fluxo unidirecional
@@ -2115,12 +2118,14 @@ yellow	amarelo
 {}: PV arrays {} and {} lie over each other	{}: os sistemas fotovoltaicos {} e {} sobrepõem-se
 {}: \"{}\" is not one of {}	{}: \"{}\" não é um de {}
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: um número de borne com nível é definido por set_terminal, pela tabela de bornes ou pelas propriedades do editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: um fio de {} mm² é mais grosso do que o ponto de conexão aceita (no máximo {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: um fio de {} mm² é mais fino do que o ponto de conexão aceita (no mínimo {} mm²)
 {}: accessory {} fits none of the device's parts	{}: o acessório {} não serve para nenhuma peça do dispositivo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: o atuador {} está a {} mm acima do piso, recomendado {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: o captor tipo haste {} está fora dos telhados
 {}: auxiliary function(s) without main function	{}: função(ões) auxiliar(es) sem função principal
+{}: block {} has two terminals on level {}	{}: o bloco {} tem dois bornes no nível {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacidade de interrupção {} kA abaixo da corrente de curto-circuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canaleta em {} mm ocupada {} % (limite {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canaleta em {} mm pequena demais: seus {} fios não podem ser passados lado a lado
@@ -2174,6 +2179,7 @@ yellow	amarelo
 {}: none for this cross-section	{}: nenhum para esta seção
 {}: not in the single-line diagram	{}: fora do diagrama unifilar
 {}: not placed in the panel layout	{}: não posicionado no layout do painel
+{}: only terminals on schematic pages have levels ({})	{}: só os bornes em páginas de esquema têm níveis ({})
 {}: operations per year needed for the B10d of {}	{}: manobras por ano necessárias para o B10d de {}
 {}: part {} is not in the project parts	{}: a peça {} não está nas peças do projeto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a peça {} não está nas peças do projeto (Gerenciamento de peças › sincronizar)
@@ -2200,6 +2206,11 @@ yellow	amarelo
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: a string {} do sistema fotovoltaico {} atinge {} V a {} °C, mais do que os {} V que {} suporta
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: string {} do sistema fotovoltaico {}: {} tem apenas {} rastreadores MPP
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} do sistema fotovoltaico {}: {} não é um dispositivo com dados de entrada FV
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: o borne {} tem o nível da régua; altere-o lá (set_terminal sem id) ou ponha-o antes em 1
+{}: terminal {} has its levels on its symbols; change them there	{}: o borne {} tem os níveis nos seus símbolos; altere-os lá
+{}: terminal {} has levels both from the strip and on its symbols	{}: o borne {} tem níveis tanto da régua como nos seus símbolos
 {}: terminal {} is on level {}, but no terminal block is before it	{}: o borne {} está no nível {}, mas não há bloco de bornes antes dele
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm

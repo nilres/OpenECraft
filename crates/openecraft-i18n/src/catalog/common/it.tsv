@@ -367,6 +367,7 @@ No such PV array	Campo fotovoltaico inesistente
 No such page	Pagina inesistente
 No such section	Sezione inesistente
 No symbol with id {}	Nessun simbolo con ID {}
+No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
 Nominal size	Diametro nominale
 Not OK	Non OK
@@ -629,6 +630,7 @@ Technical characteristics	Caratteristiche tecniche
 Technical data	Dati tecnici
 Terminal	Morsetto
 Terminal diagram	Schema morsetti
+Terminal level	Livello del morsetto
 Terminal number	Numero morsetto
 Terminal strip	Morsettiera
 Terminal strips	Morsettiere

@@ -2,13 +2,9 @@
 //! e.g. `1-3, 5, =A1/7`, and designations (`&EFS`, `=A1+CAB1`) for all their pages.
 
 use crate::model::Project;
-use crate::structure::{find_page, page_matches, parse_designation};
+pub use crate::structure::find_page;
+use crate::structure::{page_matches, parse_designation};
 use openecraft_i18n::tr_fmt;
-
-/// A page by its full name (`=A1&EFS/3`) or its number.
-pub fn find(prj: &Project, name: &str) -> Option<usize> {
-    find_page(prj, name)
-}
 
 /// The indices of the pages a selection names, in project order without duplicates;
 /// an empty selection is all pages. A range `a-b` runs from page `a` to page `b` in
@@ -19,7 +15,7 @@ pub fn parse(prj: &Project, spec: &str) -> Result<Vec<usize>, String> {
     }
     let mut on = vec![false; prj.pages.len()];
     for item in spec.split([',', ';']).map(str::trim).filter(|s| !s.is_empty()) {
-        if let Some(i) = find(prj, item) {
+        if let Some(i) = find_page(prj, item)? {
             on[i] = true;
             continue;
         }
@@ -30,10 +26,18 @@ pub fn parse(prj: &Project, spec: &str) -> Result<Vec<usize>, String> {
                 continue;
             }
         }
-        let range = item.match_indices('-').find_map(|(k, _)| Some((find(prj, &item[..k])?, find(prj, &item[k + 1..])?)));
+        let mut ambiguous = None;
+        let range = item.match_indices('-').find_map(|(k, _)| match (find_page(prj, &item[..k]), find_page(prj, &item[k + 1..])) {
+            (Ok(Some(a)), Ok(Some(b))) => Some((a, b)),
+            (Err(e), _) | (_, Err(e)) => {
+                ambiguous.get_or_insert(e);
+                None
+            }
+            _ => None,
+        });
         match range {
             Some((a, b)) => on[a.min(b)..=a.max(b)].iter_mut().for_each(|x| *x = true),
-            None => return Err(tr_fmt!("No page named {}", item)),
+            None => return Err(ambiguous.unwrap_or_else(|| tr_fmt!("No page named {}", item))),
         }
     }
     Ok((0..on.len()).filter(|i| on[*i]).collect())

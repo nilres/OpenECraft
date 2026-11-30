@@ -6,7 +6,10 @@
 //! silently when the editor ends ([`Updater::finish`]). Other installations (packages
 //! of a distribution, the Linux archive, a build of the sources) are only told of the
 //! new version. Nothing waits for the network: without a connection the check ends
-//! quietly. No UI code; `App` shows the [`State`].
+//! quietly. The [`Policy`] of the user decides whether a check at start installs, only
+//! offers or does not happen; a release can be skipped ([`Wish::skip`]) and a ready
+//! Windows setup held back for one session ([`Updater::hold`]). No UI code; `App` shows
+//! the [`State`].
 
 use openecraft_client::ehttp;
 use openecraft_client::update::{self, Package, Version};
@@ -21,6 +24,50 @@ pub const DISABLE_VAR: &str = "OPENECRAFT_NO_UPDATE_CHECK";
 /// The setup runs without questions but with its progress; Inno Setup closes what still
 /// uses the files and keeps the folder, components and tasks of the installation.
 const SETUP_ARGS: [&str; 5] = ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/CLOSEAPPLICATIONS"];
+
+/// What the editor does about new releases (Settings › Updates).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum Policy {
+    /// Looks when it starts, downloads a new release and installs it.
+    #[default]
+    Automatic,
+    /// Looks when it starts and offers a new release; installs it when the user says so.
+    Ask,
+    /// Never looks on its own: only File › Help › Check for updates does.
+    Off,
+}
+
+impl Policy {
+    pub const ALL: [Policy; 3] = [Policy::Automatic, Policy::Ask, Policy::Off];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Policy::Automatic => tr("Install updates automatically"),
+            Policy::Ask => tr("Tell me of new releases, install them when I say so"),
+            Policy::Off => tr("Do not look for updates"),
+        }
+    }
+
+    /// The editor looks for a new release when it starts.
+    pub fn looks_at_start(self) -> bool {
+        self != Policy::Off
+    }
+
+    /// What a check (at start or asked for) may do: install only with automatic
+    /// updates; a skipped version is passed over only at start.
+    pub fn wish(self, manual: bool, skipped: &str) -> Wish {
+        Wish { offer_only: self != Policy::Automatic, skip: if manual { String::new() } else { skipped.to_string() } }
+    }
+}
+
+/// What a check may do with a new release.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Wish {
+    /// Only offer it ([`State::Offered`]), do not download it.
+    pub offer_only: bool,
+    /// A version the user skipped: found, it is passed over ([`State::Skipped`]).
+    pub skip: String,
+}
 
 /// How the running editor was installed.
 #[derive(Clone, Debug, PartialEq)]
@@ -108,6 +155,10 @@ pub enum State {
     UpToDate,
     /// A newer release this installation does not install itself; `page` is its page.
     Available { version: String, page: String },
+    /// A newer release this installation can install, waiting for the user to say so.
+    Offered { version: String, page: String },
+    /// The newer release is the version the user skipped.
+    Skipped { version: String, page: String },
     Downloading { version: String },
     /// Installed (AppImage, app bundle) or installed when the editor ends (Windows).
     Ready { version: String, page: String },
@@ -132,11 +183,13 @@ pub struct Updater {
     pub manual: bool,
     /// The editor starts again after the update (when it ends).
     pub restart: bool,
+    /// The downloaded Windows setup does not run when the editor ends this time.
+    pub hold: bool,
 }
 
 impl Default for Updater {
     fn default() -> Self {
-        Updater { install: Install::detect(), shared: Arc::default(), seen: State::Idle, manual: false, restart: false }
+        Updater { install: Install::detect(), shared: Arc::default(), seen: State::Idle, manual: false, restart: false, hold: false }
     }
 }
 
@@ -164,9 +217,39 @@ impl Updater {
         matches!(self.state(), State::Checking | State::Downloading { .. })
     }
 
+    /// The version of a new release the user can skip: one offered or only told of, or
+    /// a Windows setup that waits for the end of the editor (AppImages and app bundles
+    /// are replaced at once).
+    pub fn skippable(&self) -> Option<String> {
+        match self.state() {
+            State::Offered { version, .. } | State::Available { version, .. } => Some(version),
+            State::Ready { version, .. } if matches!(self.install, Install::WindowsSetup(_)) => Some(version),
+            _ => None,
+        }
+    }
+
+    /// A downloaded Windows setup that will run when the editor ends.
+    pub fn postponable(&self) -> bool {
+        !self.hold && matches!(self.install, Install::WindowsSetup(_)) && matches!(self.state(), State::Ready { .. })
+    }
+
+    /// Passes over the release of `version`: a Windows setup waiting for the end of the
+    /// editor does not run.
+    pub fn skip(&mut self, version: &str) {
+        self.hold = true;
+        if let Ok(mut s) = self.shared.lock() {
+            let page = match &s.state {
+                State::Offered { page, .. } | State::Available { page, .. } | State::Ready { page, .. } => page.clone(),
+                _ => String::new(),
+            };
+            s.state = State::Skipped { version: version.to_string(), page };
+            s.setup = None;
+        }
+    }
+
     /// Looks for an update in the background; false if one is being looked for or is
     /// ready already (or updates are not supported here).
-    pub fn start(&mut self, ctx: &egui::Context, manual: bool) -> bool {
+    pub fn start(&mut self, ctx: &egui::Context, manual: bool, wish: Wish) -> bool {
         if !supported() || self.busy() || matches!(self.state(), State::Ready { .. }) {
             return false;
         }
@@ -183,7 +266,7 @@ impl Updater {
                 }
                 ctx.request_repaint();
             };
-            let (state, setup) = run(&install, &current, &fetch, &staging_dir(), &report);
+            let (state, setup) = run(&install, &current, &wish, &fetch, &staging_dir(), &report);
             if let State::Failed { error, .. } = &state {
                 log::info!("update: {error}");
             }
@@ -207,6 +290,9 @@ impl Updater {
     /// The end of the editor: runs the downloaded Windows setup and starts the updated
     /// editor again if asked to.
     pub fn finish(&mut self) {
+        if self.hold {
+            return;
+        }
         let Ok(shared) = self.shared.lock() else { return };
         if !matches!(shared.state, State::Ready { .. }) {
             return;
@@ -247,9 +333,10 @@ fn fetch(request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
 
 type Fetch<'a> = &'a dyn Fn(&ehttp::Request) -> ehttp::Result<ehttp::Response>;
 
-/// Looks for a release newer than `current` and installs it. `report` gets the
-/// states on the way; returns the final state and the Windows setup to run.
-fn run(install: &Install, current: &Version, fetch: Fetch, staging: &Path, report: &dyn Fn(State)) -> (State, Option<PathBuf>) {
+/// Looks for a release newer than `current` and installs it (or only offers it, as
+/// `wish` says). `report` gets the states on the way; returns the final state and the
+/// Windows setup to run.
+fn run(install: &Install, current: &Version, wish: &Wish, fetch: Fetch, staging: &Path, report: &dyn Fn(State)) -> (State, Option<PathBuf>) {
     let release = match update::latest(update::REPOSITORY).run(fetch) {
         Ok(Some(release)) => release,
         Ok(None) => return (State::UpToDate, None),
@@ -261,6 +348,10 @@ fn run(install: &Install, current: &Version, fetch: Fetch, staging: &Path, repor
         let _ = std::fs::remove_dir_all(staging);
         return (State::UpToDate, None);
     };
+    if !wish.skip.is_empty() && version.to_string() == wish.skip {
+        let _ = std::fs::remove_dir_all(staging);
+        return (State::Skipped { version: version.to_string(), page }, None);
+    }
     let available = State::Available { version: version.to_string(), page: page.clone() };
     let Some(package) = install.package() else { return (available, None) };
     let file = package.file_name(&version, std::env::consts::ARCH);
@@ -268,6 +359,9 @@ fn run(install: &Install, current: &Version, fetch: Fetch, staging: &Path, repor
         // The release lacks the file of this installation: only tell.
         return (available, None);
     };
+    if wish.offer_only {
+        return (State::Offered { version: version.to_string(), page }, None);
+    }
     report(State::Downloading { version: version.to_string() });
     let installed = (|| {
         let sums = update::download(sums).run(fetch)?;

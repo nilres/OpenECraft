@@ -24,7 +24,44 @@ commutateur pour les accessoires automatiques.
 **Bornes à étages** : une borne à l'étage 2 ou supérieur se trouve sur le bloc de la
 borne qui la précède (un article par bloc, données techniques `Levels: 2`) ; le plan de
 bornes liste chaque étage, la disposition sur le rail et la nomenclature comptent les
-blocs, et la vérification signale plus d'étages que l'article n'en a. **Types de pont** :
+blocs, et la vérification signale plus d'étages que l'article n'en a. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
+`id`, l'id du symbole donné par `get_strip` ; un numéro de borne comme `3@2` dans la
+table des bornes, les propriétés, la fenêtre des borniers, `set_properties` ou le libellé
+de `place_symbol` / `update_symbol` ; le champ *Étage de borne* des propriétés ; ou le
+champ `level` du symbole dans le fichier du projet), de sorte que des bornes de même
+désignation sur plusieurs étages, comme sur les schémas où chaque étage d'un bloc
+s'appelle `3`, restent des bornes à part : chacune est une borne distincte dans la
+netlist sous sa clé (`3@2` pour l'étage 2), le bornier la place sur le bloc de sa
+désignation (une désignation, un bloc ; un bloc dessiné seulement à ses étages supérieurs
+ne liste que ceux-ci), et les références (liste des connexions, plan de raccordement des
+bornes, plan de bornes, netlist KiCad, recherche, table des bornes) nomment les étages
+supérieurs `-X1:3@2`. Seuls `@1` à `@9` juste après une désignation sont un étage, `@1` ramenant un étage
+propre du symbole à 1 ; un libellé comme `1@0` reste tel quel, et un numéro seul est le libellé, comme toujours. La table des bornes, `set_properties`
+et les propriétés montrent la clé, et ce qu'on y écrit est la clé : un numéro seul ramène
+une borne qui a un étage propre à l'étage 1. La désignation d'une borne (son libellé,
+*Désignation*, le libellé de `update_symbol`, la colonne des bornes de la fenêtre des
+borniers) garde un étage propre, vérifiée comme une clé. Dans la fenêtre des borniers et les propriétés, un numéro de
+borne avec `@` est pris en compte avec Entrée ou en quittant le champ (Échap
+l'abandonne), et le champ d'étage transmet son étage en relâchant ou en quittant le
+champ. Une
+désignation tient ses étages soit du bornier, soit de ses symboles ; une modification qui
+les mélangerait, ou un changement d'étage qui donnerait une même clé à deux symboles, est
+refusé avec la raison, et seules les bornes des pages de schéma ont des étages. La
+vérification signale une désignation avec des étages des deux endroits, un bloc avec deux
+bornes au même étage et un étage du fichier de projet qui n'est pas de 1 à 9 (il compte comme aucun étage, comme
+0 ; un étage qui n'est pas un nombre entier jusqu'à 255 disparaît à l'enregistrement). Un pont appartient à la clé d'une borne et relie exactement les
+bornes de ses clés, aussi sur un même étage d'un bloc à l'autre ; il suit sa borne vers
+un autre étage, sauf si un autre symbole garde l'ancienne clé. Dans la fenêtre des
+borniers et le champ *Étage de borne*, une désignation avec des étages sur ses symboles
+reçoit le nouvel étage sur le symbole, toute autre par le bornier, comme avant. La
+renumérotation et la copie d'un bloc gardent ses étages sous un même numéro, et la liste
+des révisions nomme un étage modifié. Un bornier placé en entier dans l'implantation
+prend la longueur de ses blocs après un changement d'étage (`set_terminal`, `set_properties`, `place_symbol`,
+`update_symbol`, la fenêtre des borniers, les propriétés, la table des bornes) et après `set_strip` avec
+`order` ou `spares`, `renumber_strip`, une nouvelle désignation, le nombre de bornes de réserve et le déplacement, le tri et la renumérotation dans la fenêtre
+des borniers (les accessoires la laissent telle quelle). Dans l'implantation, les étages supérieurs arrivent sur les points de
+raccordement de leur bloc (les articles n'ont pas de points par étage), et un fil entre
+deux étages d'une désignation est traité comme un fil entre deux bornes du bornier. **Types de pont** :
 ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jumper`) et
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
 doivent rester sur un seul étage. Commandes :

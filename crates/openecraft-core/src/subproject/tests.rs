@@ -123,3 +123,14 @@ fn a_subproject_is_inserted_once_and_only_from_its_latest_extraction() {
     let at = prj.pages.iter().position(|p| p.name == "2").unwrap();
     assert_eq!(prj.pages[at].description, "Edited after the insert");
 }
+
+#[test]
+fn a_page_name_several_pages_share_is_refused() {
+    let mut prj = demo_project();
+    let a = prj.pages[0].name.clone();
+    prj.pages[1].name = a.clone();
+    prj.pages[0].function = "A1".into();
+    prj.pages[1].function = "A2".into();
+    assert!(select_pages(&prj, std::slice::from_ref(&a), "").unwrap_err().contains("=A2/"));
+    assert_eq!(select_pages(&prj, &[format!("=A2/{a}")], "").unwrap(), vec![prj.pages[1].id]);
+}

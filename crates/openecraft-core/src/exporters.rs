@@ -29,7 +29,7 @@ fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, Str
 
 fn page_index(prj: &Project, a: &Args) -> Result<Option<usize>, String> {
     let Some(name) = a.str("page") else { return Ok(None) };
-    crate::page_select::find(prj, name).map(Some).ok_or_else(|| tr_fmt!("No page named {}", name))
+    crate::page_select::find_page(prj, name)?.map(Some).ok_or_else(|| tr_fmt!("No page named {}", name))
 }
 
 /// The page given, otherwise all pages.

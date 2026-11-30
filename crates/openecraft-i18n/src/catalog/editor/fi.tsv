@@ -64,6 +64,7 @@ A new enclosure standing in this room	Uusi kotelo tähän tilaan
 A new project	Uusi projekti
 A new release is downloaded in the background and installed when you close OpenECraft.	Uusi versio ladataan taustalla ja asennetaan, kun suljet OpenECraftin.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uusi versio ladataan taustalla ja se korvaa tämän asennuksen; sitä käytetään seuraavasta käynnistyksestä alkaen.
+A new release is shown in the status bar; Install update downloads and installs it.	Uusi versio näkyy tilarivillä; Asenna päivitys lataa ja asentaa sen.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numeroitu osio, joka sisältää sivuja kuin kansio; sivujen nimet alkavat sen numerolla (2.3.1)
 A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei vielä ole sivua
 A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva, esim. yrityksen logo
@@ -633,9 +634,12 @@ Distribute vertically	Jaa tasaisesti pystysuunnassa
 Distributed neutral	Jaettu nollajohdin
 Diversity factor	Samanaikaisuuskerroin
 Divider	Erotin
+Do not look for updates	Älä etsi päivityksiä
 Do the gesture…	Tee ele…
 Dock	Telakoi
 Document {} embedded ({})	Dokumentti {} upotettu ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Ei asenna ladattua päivitystä, kun suljet OpenECraftin tällä kertaa; se tarjotaan uudelleen seuraavalla käynnistyskerralla
+Does not offer this release of OpenECraft again; a newer one is offered as before	Ei tarjoa tätä OpenECraftin versiota uudelleen; uudempi tarjotaan kuten ennenkin
 Done ones too	Myös valmiit
 Done.	Valmis.
 Door (front)	Ovi (edestä)
@@ -658,6 +662,7 @@ Download project	Lataa projekti
 Downloaded {} (version {})	{} ladattiin (versio {})
 Downloaded {} parts (revision {}): {} new, {} updated	Ladattu {} osaa (revisio {}): {} uutta, {} päivitetty
 Downloading OpenECraft {}	Ladataan OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Lataa OpenECraftin uuden version, tarkistaa sen ja asentaa sen
 Downstream part	Jälkimmäinen osa
 Draft	Luonnos
 Draft of revision {} created	Revision {} luonnos luotu
@@ -756,6 +761,7 @@ Every command of the editor and of the plugins by name	Editorin ja laajennusten 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Example projects	Esimerkkiprojektit
 Example: {}	Esimerkki: {}
 Exchange log	Siirtoloki
@@ -1036,6 +1042,9 @@ Insert with	Lisää käyttäen
 Inserted {}	Liitetty {}
 Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
+Install OpenECraft {}	Asenna OpenECraft {}
+Install update	Asenna päivitys
+Install updates automatically	Asenna päivitykset automaattisesti
 Installation conditions of the conductors	Johtimien asennusolosuhteet
 Installation page {}	Asennussivu {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Asennussuunnitelma – vedä laitteita, ovia ja seiniä siirtääksesi niitä asennustilassa; sivun sisältö asetetaan sivun ominaisuuksissa
@@ -1121,7 +1130,7 @@ Length of the rod	Sauvan pituus
 Length of wires that are not routed in the panel layout	Niiden johtojen pituus, joita ei ole reititetty kaappiasennuksessa
 Length {} mm	Pituus {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Kirjaimet, numerot, välilyönti, - _ . (enintään 64 merkkiä)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Kerrosriviliittimen kerros: ylemmät kerrokset ovat edellisen riviliittimen lohkon päällä
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Kerrosriviliittimen kerros: ylemmät kerrokset ovat edellisen riviliittimen lohkon päällä, tai tunnuksensa lohkon päällä, jos jollakin sen riviliittimellä on kerros symbolissa
 Level of this kind of message	Tämän ilmoituslajin taso
 Level on top	Kerros päälle
 Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennukseen {1}; uudet huoneet tulevat sille
@@ -1166,9 +1175,8 @@ Locking…	Lukitaan…
 Logic	Logiikka
 Logo on the cover page	Logo kansilehdellä
 Longer values are drawn smaller (0 = no limit)	Pidemmät arvot piirretään pienempinä (0 = ei rajaa)
-Look for updates when OpenECraft starts	Etsi päivityksiä, kun OpenECraft käynnistyy
 Looking for updates…	Etsitään päivityksiä…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Etsii OpenECraftin uutta versiota GitHubista ja asentaa sen taustalla
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Etsii OpenECraftin uutta versiota GitHubista; Asetukset › Päivitykset määrää, asennetaanko se taustalla
 Loop	Piiri
 Lower edge	Alareuna
 Lowest fault current	Pienin vikavirta
@@ -1412,6 +1420,7 @@ Not saved yet	Ei vielä tallennettu
 Not saved, locked or changed by another user	Ei tallennettu, toinen käyttäjä on lukinnut tai muuttanut
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Ei otettu: pelkkä vasen painike valitsee, piirtää ja siirtää; pidä muokkausnäppäin painettuna tai käytä toista painiketta.
 Not the shared project: changes are saved locally until it is opened on the project server again	Ei jaettu projekti: muutokset tallennetaan paikallisesti, kunnes se avataan uudelleen projektipalvelimella
+Not this time	Ei tällä kertaa
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
 Nothing left in this list.	Tässä luettelossa ei ole enää mitään.
 Nothing to show	Ei näytettävää
@@ -1428,6 +1437,7 @@ Object	Objekti
 Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ulkohalkaisijasta; putket taivutetaan puolentoista halkaisijan käyrillä
 Off	Pois
+Offer it again	Tarjoa uudelleen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Siirtymä rivistä seuraavaan: alaspäin luetteloille, sivuttain vierekkäisille riveille
 Older version: {}	Vanhempi versio: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Kosketusnäytöllä ja kosketuslevyllä. Vain panorointi: nipistys ei zoomaa; vain zoomaus: vieritys kahdella sormella kosketuslevyllä zoomaa myös, jos järjestelmä tunnistaa kosketuslevyt. Yksi sormi toimii kuin hiiren vasen painike.
@@ -1466,6 +1476,7 @@ Open to {}: wires cross beside the mounting plates	Avoin kohteeseen {}: johdot k
 Open walls and floors	Avaa seinät ja lattiat
 Open, save, import, export, print and the settings	Avaa, tallenna, tuo, vie, tulosta ja asetukset
 Open-circuit voltage	Tyhjäkäyntijännite
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft ei etsi uusia versioita itsestään; Tarkista päivitykset etsii, kun pyydät.
 OpenECraft page templates	OpenECraft-sivumallit
 OpenECraft page templates (JSON)	OpenECraft-sivumallit (JSON)
 OpenECraft project	OpenECraft-projekti
@@ -1488,6 +1499,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} on saatavilla
 OpenECraft {} is installed and starts next time	OpenECraft {} on asennettu ja käynnistyy seuraavalla kerralla
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} asennetaan, kun suljet OpenECraftin
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} ei asennu, kun suljet OpenECraftin tällä kertaa
+OpenECraft {} is skipped	OpenECraft {} ohitetaan
 OpenECraft {} is up to date	OpenECraft {} on ajan tasalla
 Opened {}	Avattu {}
 Opened {} from Vault (version {})	{} avattiin Vaultista (versio {})
@@ -2110,6 +2123,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Asemapiirros, rakennus {}
 Size {} × {} mm	Koko {} × {} mm
 Sizes at the scale of the page, {}	Koot sivun mittakaavassa, {}
+Skip this version	Ohita tämä versio
 Slot	Ura
 Slot depth	Uran syvyys
 Slots	Korttipaikat
@@ -2227,6 +2241,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Poistaa roolin oikeudet riippumatta siitä, mitä muut myönnöt antavat
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Valitsee reitin, jonka paino on pienin: sen pituus ruudukon askelina, 1,2 mutkaa kohden ja 1,5 risteävää johdinta kohden. Pois: johtimet venyvät ja säilyttävät kulmansa.
 Target languages	Kohdekielet
+Tell me of new releases, install them when I say so	Kerro uusista versioista, asenna ne, kun sanon
 Temperature rise at the roof against the middle (IEC/TR 60890)	Lämpötilan nousu katossa keskikohtaan verrattuna (IEC/TR 60890)
 Template	Malli
 Template parameters	Mallin parametrit
@@ -2357,6 +2372,7 @@ Translate the project texts; documentation per language	Käännä projektin teks
 Try again	Yritä uudelleen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Kierto pystyakselin ympäri, ylhäältä katsottuna vastapäivään (90 °: etupuolet osoittavat oikealle)
 Turn along a vertical conductor	Käännä pystysuoran johtimen suuntaisesti
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Ota käyttöön, kun ikkunassa on musta reuna ja napsautukset osuvat hiiren osoittimen viereen: jotkin näytönohjainten ajurit piirtävät ikkunan ilman järjestelmän otsikkopalkkia siirrettynä
 Turn the 3D view to the point	Käännä 3D-näkymä pisteeseen
 Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun kaksi johdinta jakaa liitäntäpisteen
 Two fingers	Kaksi sormea
@@ -2387,6 +2403,7 @@ Upload to {}	Lataa kohteeseen {}
 Upstream part	Edeltävä osa
 Use as project default	Käytä projektin oletuksena
 Use for all pages	Käytä kaikille sivuille
+Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used	Käytetty
 Used by {} pages	Käytössä {} sivulla
 Used on {} of {} pages	Käytössä {} sivulla {} sivusta
@@ -2758,6 +2775,7 @@ x y	x y
 {} of {} rows	{}/{} riviä
 {} of {} wires	{}/{} johtoa
 {} of {} wires assigned to cores of {}	{}/{} johtoa määritetty kaapelin {} johtimille
+{} of {} wires numbered	{}/{} johtoa numeroitu
 {} on released pages were left as they are	{} vapautetuilla sivuilla jätettiin ennalleen
 {} on {}	{} palvelimella {}
 {} options switched	{} vaihtoehtoa kytketty
@@ -2809,6 +2827,7 @@ x y	x y
 {} wire pieces joined	{} johdonpalaa yhdistetty
 {} wires are cores of the cable	{} johtoa on kaapelin johtimia
 {} wires changed	{} johtoa muutettu
+{} wires numbered	{} johtoa numeroitu
 {} wires, {} cables and {} tubes routed	{} johtoa, {} kaapelia ja {} putkea reititetty
 {} wires, {} – {} mm	{} johtoa, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} kulkee ohjauspisteidensä kautta: {} mm

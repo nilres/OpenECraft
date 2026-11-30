@@ -192,6 +192,15 @@ terminal are separate connections). Automatic numbering: sequential, page/column
 set numbers are kept. Shown on the schematic, in the connection list and the panel
 wire list; checks for conflicting and duplicate numbers.
 
+For pre-cut wires the project can number every wire instead (*One number per wire*
+in the wire numbering, `set_wire_numbering --per wire`): a connection is split into
+its wires as drawn between device connection points, so a connection looped from A
+over B to C gets two numbers, one for A–B and one for B–C. Corners and T-junctions
+do not split a wire, nor do interruption points (the wire goes on on another page).
+The wire list takes the number of the wire between its two connection points, and a
+number typed into a wire's properties or set by a connection definition point holds
+for that wire alone.
+
 ## Numbering
 
 **Numbering** (in the spirit of EPLAN's offline numbering): *Devices › Device
