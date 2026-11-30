@@ -668,10 +668,13 @@ fn neighbours_with_the_same_tag_still_take_turns() {
 #[test]
 fn the_editor_labels_front_views_and_busbar_terminals_as_before() {
     // The tag on a label is 0.8 of the size of the device, also on busbar terminals
-    // whose part has no front view in the project.
+    // whose part has no front view.
     let mut prj = crate::sample::example("industrial_main_distribution").unwrap();
     let (ei, it) = crate::panel::locate(&prj, "=GRID+HV1-X01").map(|(e, it)| (e, it.clone())).unwrap();
-    prj.parts.retain(|x| x.number != it.part);
+    for x in prj.parts.iter_mut().filter(|x| x.number == it.part) {
+        (x.model_2d, x.eplan_variants) = (None, Vec::new());
+    }
+    assert!(prj.parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x)).is_none());
     assert!(crate::panel::busbars::terminals_on_bars(&prj, &it).is_some());
     let e = prj.layout.enclosures[ei].clone();
     let mut d = Rec::default();
@@ -712,7 +715,8 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     let columns: BTreeSet<i64> = entries.iter().map(|t| t.0.x.round() as i64).collect();
     assert_eq!(columns.len(), 8, "{columns:?}");
     assert!(entries.len() < 600 && entries.len() % 8 == 0, "{}", entries.len());
-    let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok());
+    // The numbers on the devices (beyond those of the frame's grid and the dimensions).
+    let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok_and(|n| (21..=600).contains(&n)));
     let right = numbers.map(|t| t.0.x).fold(f32::MIN, f32::max);
     assert!(right < *columns.first().unwrap() as f32 - 3.0, "the views stay left of the legend: {right}");
     // Only as many entries as there are places for.

@@ -2255,7 +2255,7 @@ impl PageTags<'_> {
     /// The tag of a device as printed.
     fn text(&self, e: &Enclosure, it: &PanelItem) -> String {
         if self.short {
-            crate::marking::marked_tag(&it.tag, &e.name)
+            crate::structure::marked_tag(&it.tag, &e.name)
         } else {
             it.tag.clone()
         }
