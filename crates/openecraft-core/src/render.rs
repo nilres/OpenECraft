@@ -2236,11 +2236,19 @@ const TAG_LEGEND_ROW: f32 = 3.4;
 struct PageTags<'a> {
     short: bool,
     min_size: f32,
-    numbers: Option<&'a BTreeMap<u64, usize>>,
+    numbers: Option<&'a BTreeMap<u64, TagNumber>>,
+}
+
+/// The number of a tag that does not fit its device, and the place of the device among
+/// the numbered devices in reading order (from 0).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct TagNumber {
+    number: usize,
+    rank: usize,
 }
 
 impl PageTags<'_> {
-    fn page(numbers: Option<&BTreeMap<u64, usize>>) -> PageTags<'_> {
+    fn page(numbers: Option<&BTreeMap<u64, TagNumber>>) -> PageTags<'_> {
         PageTags { short: true, min_size: PAGE_TAG_MIN, numbers }
     }
 
@@ -2260,14 +2268,47 @@ impl PageTags<'_> {
 }
 
 /// The text height of the tag of a device in a layout: it follows the device, and a
-/// front view is labelled a little smaller.
-fn tag_size(prj: &Project, it: &PanelItem, k: f32) -> f32 {
+/// tag on a label (`labelled`) is a little smaller.
+fn tag_size(it: &PanelItem, k: f32, labelled: bool) -> f32 {
     let size = (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k;
-    if prj.parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x)).is_some() {
+    if labelled {
         size * 0.8
     } else {
         size
     }
+}
+
+/// Whether the tag of a device is drawn on a label: over its front view, or over busbar
+/// terminals across the bars.
+fn tag_labelled(prj: &Project, it: &PanelItem) -> bool {
+    prj.parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x)).is_some()
+        || panel::busbars::terminals_on_bars(prj, it).is_some()
+}
+
+/// Rows 50 mm apart at most from their first device.
+const TAG_ROW: f32 = 50.0;
+
+/// The devices in reading order: rows from the top, each from left to right. A row
+/// takes the devices whose middle lies at most [`TAG_ROW`] below the middle of its
+/// first device, so that devices of different heights on one rail share a row.
+fn reading_order<'a>(mut items: Vec<&'a PanelItem>) -> Vec<&'a PanelItem> {
+    fn middle(i: &PanelItem) -> f32 {
+        i.y + i.h / 2.0
+    }
+    items.sort_by(|a, b| middle(a).total_cmp(&middle(b)).then(a.x.total_cmp(&b.x)));
+    let mut rows: Vec<Vec<&PanelItem>> = Vec::new();
+    for it in items {
+        match rows.last_mut() {
+            Some(row) if middle(it) - middle(row[0]) <= TAG_ROW => row.push(it),
+            _ => rows.push(vec![it]),
+        }
+    }
+    rows.into_iter()
+        .flat_map(|mut row| {
+            row.sort_by(|a, b| a.x.total_cmp(&b.x));
+            row
+        })
+        .collect()
 }
 
 /// Whether a tag of height `size` fits the width of its device.
@@ -2276,25 +2317,24 @@ fn tag_fits(it: &PanelItem, text: &str, size: f32, k: f32) -> bool {
 }
 
 /// The devices of `faces` whose tag does not fit them at the smallest text height of a
-/// page: each tag gets a number, in reading order face by face (rows 50 mm apart, left
-/// to right); a device without a place of its own on its strip is left out. The map
-/// gives the number of each device, the list the tag of each number.
-fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, usize>, Vec<String>) {
+/// page: each tag gets a number, in reading order face by face ([`reading_order`]); a
+/// device without a place of its own on its strip is left out. The map gives the number
+/// of each device, the list the tag of each number.
+fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, TagNumber>, Vec<String>) {
     let tags = PageTags::page(None);
     let (mut numbers, mut list) = (BTreeMap::new(), Vec::<String>::new());
     for face in faces {
-        let mut items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
-        items.sort_by(|a, b| (a.y / 50.0).floor().total_cmp(&(b.y / 50.0).floor()).then(a.x.total_cmp(&b.x)));
-        for it in items {
+        let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
+        for it in reading_order(items) {
             let text = tags.text(e, it);
-            if tag_fits(it, &text, tags.size(tag_size(prj, it, k)), k) {
+            if tag_fits(it, &text, tags.size(tag_size(it, k, tag_labelled(prj, it))), k) {
                 continue;
             }
             let n = list.iter().position(|t| *t == text).unwrap_or_else(|| {
                 list.push(text);
                 list.len() - 1
             });
-            numbers.insert(it.id, n + 1);
+            numbers.insert(it.id, TagNumber { number: n + 1, rank: numbers.len() });
         }
     }
     (numbers, list)
@@ -2308,9 +2348,10 @@ fn draw_tag_label(d: &mut dyn Draw, c: P, text: &str, size: f32, ink: Ink) {
 }
 
 /// How far a number is lifted off the middle of its device: neighbouring numbers that
-/// are wider than their devices take turns on three heights.
-fn number_lift(it: &PanelItem, number: usize, text: &str, size: f32, k: f32) -> f32 {
-    let lift = ((number - 1) % 3) as f32 * size * 1.4 - size * 1.4;
+/// are wider than their devices take turns on three heights, by the place of the device
+/// in reading order (`rank`), as devices with the same tag share a number.
+fn number_lift(it: &PanelItem, rank: usize, text: &str, size: f32, k: f32) -> f32 {
+    let lift = (rank % 3) as f32 * size * 1.4 - size * 1.4;
     if tag_fits(it, text, size, k) || lift.abs() + size * 0.7 > it.h * k / 2.0 {
         0.0
     } else {
@@ -2318,11 +2359,12 @@ fn number_lift(it: &PanelItem, number: usize, text: &str, size: f32, k: f32) -> 
     }
 }
 
-/// The legend of the numbered tags from `at`, `rows` rows to a column.
-fn draw_tag_legend(d: &mut dyn Draw, list: &[String], at: P, rows: usize) {
+/// The legend of the numbered tags from `at`, `rows` rows to a column in at most
+/// `columns` columns; the tags beyond them are left out.
+fn draw_tag_legend(d: &mut dyn Draw, list: &[String], at: P, rows: usize, columns: usize) {
     d.text(at, tr("Tag"), 2.5, Anchor::Left, VAnchor::Middle, Ink::Text);
     d.line(at + p(0.0, 2.0), at + p(TAG_LEGEND_COLUMN - 4.0, 2.0), 0.15, Ink::Frame, false);
-    for (i, text) in list.iter().enumerate() {
+    for (i, text) in list.iter().enumerate().take(rows * columns) {
         let (col, row) = (i / rows, i % rows);
         let c = at + p(col as f32 * TAG_LEGEND_COLUMN, 2.0 + (row as f32 + 1.0) * TAG_LEGEND_ROW);
         d.text(c, &format!("{}  {}", i + 1, text), 2.2, Anchor::Left, VAnchor::Middle, Ink::Text);
@@ -2675,15 +2717,15 @@ fn draw_enclosure_tagged(
                 let model = parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x));
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
                 let c = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
-                // The tag, or its number where the tag does not fit the device.
-                let size = tags.size(tag_size(prj, it, k));
-                let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
-                let label = number.map_or_else(|| tags.text(e, it), |n| n.to_string());
-                let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n, &label, size, k)));
                 // Terminal strips: every element of the strip in its place.
                 let cells = panel::strip_cells(prj, it);
                 let mounted = panel::mounted(prj, it);
                 let on_bars = panel::busbars::terminals_on_bars(prj, it);
+                // The tag, or its number where the tag does not fit the device.
+                let size = tags.size(tag_size(it, k, model.is_some() || on_bars.is_some()));
+                let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
+                let label = number.map_or_else(|| tags.text(e, it), |n| n.number.to_string());
+                let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n.rank, &label, size, k)));
                 match model.as_deref() {
                     // Busbar terminals across the bars: each upright on its bar.
                     _ if on_bars.is_some() => {
@@ -2924,14 +2966,16 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, frame: &crate::f
     let total_h = sizes.iter().map(|s| s.1).fold(0.0, f32::max);
     // The tags that do not fit their devices are numbered and listed in a legend at the
     // right; the legend takes room from the views, which can make more tags too wide.
+    // At most 8 columns, and the views keep 50 mm.
     let legend_rows = (((y1 - y0 - 8.0) / TAG_LEGEND_ROW) as usize).max(1);
+    let most_columns = (((x1 - x0 - 50.0) / TAG_LEGEND_COLUMN).max(0.0) as usize).min(8);
     let mut columns = 0;
     let (n, numbers, legend) = loop {
-        let width = ((x1 - x0) - columns as f32 * TAG_LEGEND_COLUMN).max(50.0);
+        let width = (x1 - x0) - columns as f32 * TAG_LEGEND_COLUMN;
         let n = drawing_scale((total_w, total_h), (width, y1 - y0));
         let (numbers, legend) = numbered_tags(prj, e, &faces, 1.0 / n);
-        let needed = legend.len().div_ceil(legend_rows);
-        if needed <= columns || columns >= 8 {
+        let needed = legend.len().div_ceil(legend_rows).min(most_columns);
+        if needed <= columns {
             break (n, numbers, legend);
         }
         columns = needed;
@@ -2941,8 +2985,8 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, frame: &crate::f
     let (w, h) = (e.width * k, e.height * k);
     let origin = p(x0 + ((views_x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
     let tags = PageTags::page(Some(&numbers));
-    if !legend.is_empty() {
-        draw_tag_legend(d, &legend, p(views_x1 + 4.0, y0), legend_rows);
+    if !legend.is_empty() && columns > 0 {
+        draw_tag_legend(d, &legend, p(views_x1 + 4.0, y0), legend_rows, columns);
     }
     let mut x = origin.x;
     for (f, (fw, _)) in faces.iter().zip(&sizes) {

@@ -600,7 +600,7 @@ fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
     assert_eq!(list, (1..=9).map(|i| format!("-ADI{i}")).collect::<Vec<_>>());
     assert_eq!(numbers.len(), 9);
     for i in 0..9u64 {
-        assert_eq!(numbers[&(10 + i)], i as usize + 1);
+        assert_eq!(numbers[&(10 + i)], TagNumber { number: i as usize + 1, rank: i as usize });
     }
     // At 1:1 every tag fits its device.
     assert!(numbered_tags(&prj, &e, &[Face::Plate], 1.0).1.is_empty());
@@ -609,7 +609,7 @@ fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
     e.items[2].terminal = "3".into();
     let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
     assert_eq!((list.len(), numbers.len()), (7, 8));
-    assert_eq!(numbers[&e.items[0].id], numbers[&e.items[1].id]);
+    assert_eq!(numbers[&e.items[0].id].number, numbers[&e.items[1].id].number);
 }
 
 #[test]
@@ -629,6 +629,96 @@ fn numbers_of_narrow_devices_take_turns_on_three_heights_and_stay_readable() {
         assert!(pair[1].0.x > pair[0].0.x, "left to right");
         assert!((pair[1].0.y - pair[0].0.y).abs() > 2.0, "neighbours on different heights: {pair:?}");
     }
+}
+
+#[test]
+fn devices_of_different_heights_on_one_rail_share_a_row() {
+    // A 90 mm module between two 45 mm relays, all centred on a rail at y = 75: their
+    // tops lie in different 50 mm bands. A second rail at y = 300 is the next row.
+    let device = |id: u64, x: f32, y: f32, h: f32| PanelItem { id, kind: ItemKind::Device, face: Face::Plate, tag: format!("-K{id}"), x, y, w: 15.0, h, ..Default::default() };
+    let items = vec![device(1, 130.0, 52.5, 45.0), device(2, 100.0, 30.0, 90.0), device(3, 115.0, 52.5, 45.0), device(4, 10.0, 255.0, 90.0), device(5, 85.0, 52.5, 45.0)];
+    let order: Vec<u64> = reading_order(items.iter().collect()).iter().map(|i| i.id).collect();
+    assert_eq!(order, [5, 2, 3, 1, 4]);
+    let e = Enclosure { name: "+1E62".into(), width: 600.0, height: 400.0, items, ..Default::default() };
+    let (numbers, list) = numbered_tags(&Project::default(), &e, &[Face::Plate], 0.1);
+    assert_eq!(list, ["-K5", "-K2", "-K3", "-K1", "-K4"]);
+    assert_eq!(numbers[&4], TagNumber { number: 5, rank: 4 });
+}
+
+#[test]
+fn neighbours_with_the_same_tag_still_take_turns() {
+    let prj = Project::default();
+    let mut e = rail_of_modules(5);
+    for (it, tag) in e.items.iter_mut().zip(["-K1", "-K2", "-K3", "-K1", "-K4"]) {
+        it.tag = tag.into();
+    }
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    assert_eq!(list.len(), 4);
+    assert_eq!(numbers.values().map(|n| n.number).collect::<Vec<_>>(), [1, 2, 3, 1, 4]);
+    let mut d = Rec::default();
+    draw_enclosure_tagged(&mut d, &e, Face::Plate, false, p(0.0, 0.0), 0.1, &BTreeSet::new(), &BTreeSet::new(), &prj, &PageTags::page(Some(&numbers)));
+    let mut texts: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok()).collect();
+    texts.sort_by(|a, b| a.0.x.total_cmp(&b.0.x));
+    assert_eq!(texts.iter().map(|t| t.1.as_str()).collect::<Vec<_>>(), ["1", "2", "3", "1", "4"]);
+    for pair in texts.windows(2) {
+        assert!((pair[1].0.y - pair[0].0.y).abs() > 2.0, "neighbours on different heights: {pair:?}");
+    }
+}
+
+#[test]
+fn the_editor_labels_front_views_and_busbar_terminals_as_before() {
+    // The tag on a label is 0.8 of the size of the device, also on busbar terminals
+    // whose part has no front view in the project.
+    let mut prj = crate::sample::example("industrial_main_distribution").unwrap();
+    let (ei, it) = crate::panel::locate(&prj, "=GRID+HV1-X01").map(|(e, it)| (e, it.clone())).unwrap();
+    prj.parts.retain(|x| x.number != it.part);
+    assert!(crate::panel::busbars::terminals_on_bars(&prj, &it).is_some());
+    let e = prj.layout.enclosures[ei].clone();
+    let mut d = Rec::default();
+    draw_enclosure(&mut d, &e, it.face, false, p(0.0, 0.0), 1.0, &BTreeSet::new(), &BTreeSet::new(), &prj);
+    let label = d.texts.iter().find(|t| t.1 == it.tag).unwrap();
+    assert!((label.2 - (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * 0.8).abs() < 1e-4, "{label:?}");
+    // A device with a front view: on a label too.
+    let mut prj = Project::default();
+    let e = rail_of_modules(1);
+    let model = Model2d { width: 15.0, height: 100.0, prims: Vec::new() };
+    prj.parts.push(crate::model::Part { number: "ADI".into(), model_2d: Some(model.into()), ..Default::default() });
+    let mut e2 = e.clone();
+    e2.items[0].part = "ADI".into();
+    let mut d = Rec::default();
+    draw_enclosure(&mut d, &e2, Face::Plate, false, p(0.0, 0.0), 1.0, &BTreeSet::new(), &BTreeSet::new(), &prj);
+    let label = d.texts.iter().find(|t| t.1 == "+1E62-ADI1").unwrap();
+    assert!((label.2 - 3.3 * 0.8).abs() < 1e-4, "{label:?}");
+    assert!(tag_labelled(&prj, &e2.items[0]) && !tag_labelled(&prj, &e.items[0]));
+}
+
+#[test]
+fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
+    // 600 modules with tags of their own: more than 8 columns of legend on A3.
+    let mut prj = Project::default();
+    let items = (0..600)
+        .map(|i| PanelItem { id: 10 + i as u64, kind: ItemKind::Device, face: Face::Plate, tag: format!("+1E62-ADI{}", i + 1), x: 20.0 + 15.0 * (i % 100) as f32, y: 50.0 + 190.0 * (i / 100) as f32, w: 15.0, h: 100.0, ..Default::default() })
+        .collect();
+    let e = Enclosure { name: "+1E62".into(), width: 1600.0, height: 1200.0, items, ..Default::default() };
+    let mut page = Page::new(77, "9", "", PageKind::Mounting(e.id));
+    page.generated = true;
+    prj.layout.enclosures.push(e);
+    prj.pages.push(page);
+    let pi = prj.pages.len() - 1;
+    let an = Analysis::with_builtin(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, pi, &Opts::default());
+    let entries: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.contains("  -ADI")).collect();
+    let columns: BTreeSet<i64> = entries.iter().map(|t| t.0.x.round() as i64).collect();
+    assert_eq!(columns.len(), 8, "{columns:?}");
+    assert!(entries.len() < 600 && entries.len() % 8 == 0, "{}", entries.len());
+    let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok());
+    let right = numbers.map(|t| t.0.x).fold(f32::MIN, f32::max);
+    assert!(right < *columns.first().unwrap() as f32 - 3.0, "the views stay left of the legend: {right}");
+    // Only as many entries as there are places for.
+    let mut d = Rec::default();
+    draw_tag_legend(&mut d, &(1..=20).map(|i| format!("-K{i}")).collect::<Vec<_>>(), p(0.0, 0.0), 4, 2);
+    assert_eq!(d.texts.len(), 1 + 8);
 }
 
 #[test]
