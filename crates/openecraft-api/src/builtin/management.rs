@@ -194,7 +194,7 @@ fn unassign_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // Pages of inactive options are not in the page list: look them up in the parked content.
     for n in page_list(a) {
         let parked = prj.model_options.options.iter().flat_map(|o| &o.parked).find_map(|p| match &p.item {
-            options::Item::Page(pg) if pg.name == n => Some(pg.id),
+            options::Item::Page(pg) if pg.name == n || openecraft_core::structure::page_full_name(pg) == n => Some(pg.id),
             _ => None,
         });
         ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(parked).ok_or_else(|| tr_fmt!("No page {}", n))?);

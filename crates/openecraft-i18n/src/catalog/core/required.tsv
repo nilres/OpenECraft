@@ -1669,6 +1669,7 @@ Setpoint	Sollwert	Consigne	Consigna
 Setting range	Einstellbereich	Plage de réglage	Rango de ajuste
 Setting range of the motor protection switch	Einstellbereich des Motorschutzschalters	Plage de réglage du disjoncteur moteur	Rango de ajuste del guardamotor
 Several pages are named {}, give the full name: {}	Mehrere Seiten heißen {}, geben Sie den vollständigen Namen an: {}	Plusieurs pages s'appellent {}, indiquez le nom complet : {}	Varias páginas se llaman {}, indique el nombre completo: {}
+Several pages are named {}, rename one of them	Mehrere Seiten heißen {}, benennen Sie eine davon um	Plusieurs pages s'appellent {}, renommez l'une d'elles	Varias páginas se llaman {}, cambie el nombre de una de ellas
 Share of the calculated loop impedance the measured one may reach	Anteil der berechneten Schleifenimpedanz, den die gemessene erreichen darf	Part de l'impédance de boucle calculée que la mesurée peut atteindre	Parte de la impedancia de bucle calculada que puede alcanzar la medida
 Sheath colour	Mantelfarbe	Couleur de la gaine	Color de la cubierta
 Sheath material	Mantelmaterial	Matériau de la gaine	Material de la cubierta

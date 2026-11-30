@@ -191,4 +191,8 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
     // A page without structure is named by its full name.
     prj.pages[0].function.clear();
     assert_eq!(find_page(&prj, "1").unwrap(), Some(0));
+    // A full name several pages have (two projects without structure merged) is refused.
+    prj.pages[1].function.clear();
+    let err = find_page(&prj, "1").unwrap_err();
+    assert!(err.contains("rename"), "{err}");
 }

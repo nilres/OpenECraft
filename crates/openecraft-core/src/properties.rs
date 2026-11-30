@@ -486,7 +486,7 @@ impl Object {
         let (kind, arg) = text.split_once(':').map(|(k, a)| (k.trim(), a.trim())).unwrap_or((text.trim(), ""));
         let obj = match kind {
             "project" => Object::Project,
-            "page" => Object::Page(prj.pages.iter().find(|p| p.name == arg).map(|p| p.id).ok_or_else(|| tr_fmt!("No page {}", arg))?),
+            "page" => Object::Page(crate::structure::find_page(prj, arg)?.map(|i| prj.pages[i].id).ok_or_else(|| tr_fmt!("No page {}", arg))?),
             "device" => Object::Device(arg.into()),
             "function" | "symbol" => Object::Function(arg.parse().map_err(|_| tr_fmt!("Not a symbol id: {}", arg))?),
             "cable" => Object::Cable(arg.into()),

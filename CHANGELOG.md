@@ -6,10 +6,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 ## [0.1.5] - unreleased
 
 - **Page names several pages share:** pages of different structures may have the same
-  name (`=A1/1`, `=A2/1`). A command, an export (`--page`, `--pages`) or a subproject
-  that is given such a name refuses it and lists the full names, instead of taking the
-  first of the pages; the full name of a page names it as before, and commands such as
-  `set_page` now take full names too.
+  name (`=A1/1`, `=A2/1`). A command, an export (`--page`, `--pages`), a property object
+  (`page:1`) or a subproject that is given such a name refuses it and lists the full
+  names, instead of taking the first of the pages; a full name several pages have (merged
+  projects) is refused too. The full name of a page names it as before, and commands such
+  as `set_page` now take full names too.
 
 ## [0.1.4] - 2026-11-29
 
