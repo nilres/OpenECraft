@@ -1117,7 +1117,7 @@ Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {} mm	Lunghezza {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Lettere, cifre, spazio, - _ . (fino a 64 caratteri)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Livello di un morsetto multilivello: i livelli superiori si trovano sul blocco del morsetto precedente
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Livello di un morsetto multilivello: i livelli superiori si trovano sul blocco del morsetto precedente, oppure sul blocco della loro sigla se un suo morsetto ha il livello sul simbolo
 Level of this kind of message	Livello di questo tipo di messaggio
 Level on top	Piano sopra
 Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edificio {}; i nuovi locali vanno su di esso

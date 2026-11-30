@@ -1117,7 +1117,7 @@ Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {} mm	Uzunluk {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Harfler, rakamlar, boşluk, - _ . (en fazla 64 karakter)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur, ya da bir klemensinin katı sembolde verilmişse kendi tanımının bloğu üzerinde
 Level of this kind of message	Bu mesaj türünün seviyesi
 Level on top	Üste kat
 Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı eklendi; yeni odalar bu kata gelir

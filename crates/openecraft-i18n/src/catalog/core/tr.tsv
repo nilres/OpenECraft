@@ -1021,6 +1021,7 @@ Not a project database: {}	Proje veritabanı değil: {}
 Not a project of Elektroplanung (.epr)	Elektroplanung projesi değil (.epr)
 Not a settings scheme: {}	Ayar şeması değil: {}
 Not a structure template: {}	Yapı şablonu değil: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Klemens anahtarı değil: {} (@ işaretinden sonraki kat 2 ile 9 arası)
 Not a valid JSON file: {}	Geçerli bir JSON dosyası değil: {}
 Not a valid KiCad file (line {})	Geçerli bir KiCad dosyası değil (satır {})
 Not a valid project file: {}	Geçerli bir proje dosyası değil: {}
@@ -2105,12 +2106,14 @@ yellow	sarı
 {}: PV arrays {} and {} lie over each other	{}: PV dizileri {} ve {} üst üste biniyor
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: katlı bir klemens numarası set_terminal, klemens tablosu ya da düzenleyici özellikleriyle ayarlanır
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm² tel, bağlantı noktasının aldığından kalın (en fazla {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm² tel, bağlantı noktasının aldığından ince (en az {} mm²)
 {}: accessory {} fits none of the device's parts	{}: {} aksesuarı cihazın hiçbir parçasına uymuyor
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{0}: {1} kumanda elemanı zeminden {2} mm yukarıda, önerilen {3} … {4} mm
 {}: air-termination rod {} stands off the roofs	{}: paratoner çubuğu {} çatıların dışında duruyor
 {}: auxiliary function(s) without main function	{}: ana fonksiyonu olmayan yardımcı fonksiyon(lar)
+{}: block {} has two terminals on level {}	{}: {} bloğunun {}. katında iki klemens var
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: kesme kapasitesi {} kA, kısa devre akımı {} kA değerinin altında
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm'deki kablo kanalı %{} dolu (sınır %{})
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm'deki kablo kanalı çok küçük: {} tel yan yana döşenemez
@@ -2164,6 +2167,7 @@ yellow	sarı
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
+{}: only terminals on schematic pages have levels ({})	{}: yalnızca şema sayfalarındaki klemenslerin katı olur ({})
 {}: operations per year needed for the B10d of {}	{}: {} cihazının B10d değeri için yıllık çalışma sayısı gerekli
 {}: part {} is not in the project parts	{}: {} parçası proje parçalarında yok
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: {} parçası proje parçalarında yok (Parça yönetimi › eşitle)
@@ -2190,6 +2194,11 @@ yellow	sarı
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: PV dizisi {2} içindeki {1} dizisi {4} °C'de {3} V'a ulaşıyor, {6} cihazının kaldırabildiği {5} V'tan fazla
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}: PV dizisi {2} içindeki {1} dizisi: {3} yalnızca {4} MPP izleyiciye sahip
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: PV dizisi {2} içindeki {1} dizisi: {3} PV giriş verisi olan bir cihaz değil
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: {} klemensinin katı klemens dizisinden gelir; orada değiştirin (id olmadan set_terminal) ya da önce 1 yapın
+{}: terminal {} has its levels on its symbols; change them there	{}: {} klemensinin katları sembollerinde; orada değiştirin
+{}: terminal {} has levels both from the strip and on its symbols	{}: {} klemensinin hem diziden hem de sembollerinden gelen katları var
 {}: terminal {} is on level {}, but no terminal block is before it	{}: {} klemensi {} katında, ancak önünde klemens bloğu yok
 {}: terminal {} uses {} levels, its part {} has {}	{}: {} klemensi {} kat kullanıyor, {} parçasında {} var
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli

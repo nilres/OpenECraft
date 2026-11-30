@@ -50,7 +50,7 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool)->PageScan {
             for &(a,b) in &def.bridges {bridges.push((nodes[a],nodes[b]));}
         }
         if let Some(&n)=nodes.first() {
-            if def.func==Func::Terminal {scan.terminals.push(((s.tag.clone(),s.label.clone()),n));}
+            if def.func==Func::Terminal {scan.terminals.push(((s.tag.clone(),s.terminal_key()),n));}
             if matches!(def.func,Func::Plug(_)) && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),s.label.clone()),n));}
             match def.func {
                 Func::Potential if !s.label.is_empty()=>scan.named.push((format!("pot:{}",s.label),n)),

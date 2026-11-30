@@ -1100,7 +1100,7 @@ Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
 Length {} mm	長さ {} mm
 Letters, digits, space, - _ . (up to 64 characters)	英字、数字、スペース、- _ . (最大 64 文字)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	多段端子の段: 上の段は前の端子のブロックに載ります
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	多段端子の段: 上の段は前の端子のブロックに載ります。記号に段がある端子の名前では、その名前のブロックに載ります
 Level of this kind of message	この種類のメッセージのレベル
 Level {} added to building {}; new rooms go onto it	建物 {1} に階 {0} を追加しました。新しい部屋はこの階に置かれます
 Level {} of building {}	建物 {1} の階 {0}

@@ -365,6 +365,7 @@ No such PV array	Brak takiej instalacji PV
 No such page	Taka strona nie istnieje
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
+No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 Nominal size	Średnica nominalna
 Not OK	Nie OK
@@ -626,6 +627,7 @@ Technical characteristics	Charakterystyki techniczne
 Technical data	Dane techniczne
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków
+Terminal level	Piętro zacisku
 Terminal number	Numer zacisku
 Terminal strip	Listwa zaciskowa
 Terminal strips	Listwy zaciskowe

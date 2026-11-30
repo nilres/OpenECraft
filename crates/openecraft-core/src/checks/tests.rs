@@ -185,3 +185,52 @@ fn wire_ends_without_a_fitting_ferrule_are_reported() {
     prj.layout.ferrules = false;
     assert!(check_ferrule_sizes(&prj, &an.ends, &wiring).is_empty());
 }
+
+/// -X1:1 drawn on levels 1, 2 and 3 of one block (levels on the symbols).
+fn stacked_terminals() -> Project {
+    let mut prj = demo_project();
+    let first = crate::strips::terminals(&prj, "-X1")[0].clone();
+    for (dx, level) in [(200.0, 2), (240.0, 3)] {
+        let mut sym = prj.pages[first.page].symbols[first.sym].clone();
+        sym.id = prj.new_id();
+        sym.pos.x += dx;
+        sym.level = Some(level);
+        prj.pages[first.page].symbols.push(sym);
+    }
+    prj
+}
+
+#[test]
+fn the_levels_of_one_block_are_no_designation_used_twice() {
+    let prj = stacked_terminals();
+    let an = Analysis::checked(&prj);
+    // Only the copies' own connection points are open (they have no wires).
+    let messages: Vec<String> = an.issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).filter(|m| !m.starts_with("Open connection point -X1:1@")).collect();
+    let plain: Vec<String> = Analysis::checked(&demo_project()).issues.iter().filter(|i| i.severity != Severity::Info).map(|i| i.message()).collect();
+    assert_eq!(messages, plain, "a stacked block adds no warning");
+    // The same key twice is reported.
+    let mut twice = stacked_terminals();
+    let top = crate::strips::terminals(&twice, "-X1").into_iter().find(|t| t.key == "1@3").unwrap();
+    let mut copy = twice.pages[top.page].symbols[top.sym].clone();
+    copy.id = twice.new_id();
+    copy.pos.x += 40.0;
+    twice.pages[top.page].symbols.push(copy);
+    let an = Analysis::checked(&twice);
+    assert!(an.issues.iter().any(|i| i.message().contains("designation '1@3' used more than once")));
+}
+
+#[test]
+fn the_clamps_of_two_levels_are_apart() {
+    let mut prj = stacked_terminals();
+    let mut part = crate::strips::terminal_part(&prj, "-X1", false).unwrap().clone();
+    part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: "1".into(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(part);
+    let an = Analysis::checked(&prj);
+    let ends: Vec<PinRef> = crate::strips::terminals(&prj, "-X1").into_iter().filter(|t| t.label == "1").take(2).map(|t| PinRef { page: t.page, sym: t.sym, pin: 0 }).collect();
+    let far = an.connections.iter().flat_map(|c| [c.a, c.b]).find(|e| clamp_at(&prj, *e).is_none()).unwrap();
+    let wire = |a| crate::netlist::Connection { a, b: far, cross_section: "1.5".into(), ..an.connections[0].clone() };
+    // One wire at level 1 and one at level 2: each clamp takes one.
+    assert!(check_clamp_wires(&prj, &[wire(ends[0]), wire(ends[1])]).is_empty());
+    assert_eq!(clamp_at(&prj, ends[1]).unwrap().0, "-X1:1@2 (1)");
+}

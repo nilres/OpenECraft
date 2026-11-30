@@ -1117,7 +1117,7 @@ Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {} mm	Hossz: {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Betűk, számjegyek, szóköz, - _ . (legfeljebb 64 karakter)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Emeletes sorkapocs szintje: a felső szintek az előző sorkapocs blokkján ülnek
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Emeletes sorkapocs szintje: a felső szintek az előző sorkapocs blokkján ülnek, vagy a jelölésük blokkján, ha annak egy sorkapcsa a szimbólumon kapta a szintjét
 Level of this kind of message	Ennek az üzenettípusnak a szintje
 Level on top	Szint felül
 Level {} added to building {}; new rooms go onto it	A(z) {0} szint hozzáadva a(z) {1} épülethez; az új helyiségek erre kerülnek

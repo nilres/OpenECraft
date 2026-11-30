@@ -998,6 +998,7 @@ Not a project database: {}	プロジェクトデータベースではありま�
 Not a project of Elektroplanung (.epr)	Elektroplanung のプロジェクトではありません (.epr)
 Not a settings scheme: {}	設定スキームではありません: {}
 Not a structure template: {}	構造テンプレートではありません: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	端子のキーではありません: {}（@ の後の段は 2 から 9）
 Not a valid JSON file: {}	有効な JSON ファイルではありません: {}
 Not a valid project file: {}	有効なプロジェクトファイルではありません: {}
 Not a valid property library: {}	有効なプロパティライブラリではありません: {}
@@ -2063,12 +2064,14 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}：{} mm² の電線は細すぎます（接続ポイントは最小 {} mm²）
 {}: accessory {} fits none of the device's parts	{}: アクセサリ {} は機器のどの部品にも適合しません
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 操作部 {} は床面から {} mm です (推奨 {} … {} mm)
 {}: air-termination rod {} stands off the roofs	{}：突針 {} は屋根の外にあります
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
+{}: block {} has two terminals on level {}	{}: ブロック {} の段 {} に端子が2つあります
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: 遮断容量 {} kA が短絡電流 {} kA を下回っています
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm の位置の配線ダクトの充填率 {} % (上限 {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm の位置の配線ダクトが小さすぎます: {} 本の電線を並べて配線できません
@@ -2122,6 +2125,7 @@ yellow	黄
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
+{}: only terminals on schematic pages have levels ({})	{}: 段があるのは回路図ページの端子だけです（{}）
 {}: operations per year needed for the B10d of {}	{}: {} の B10d に必要な年間動作回数
 {}: part {} is not in the project parts	{}: 部品 {} はプロジェクトの部品にありません
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: 部品 {} がプロジェクト部品にありません (部品管理 › 同期)
@@ -2148,6 +2152,11 @@ yellow	黄
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}：PVアレイ {2} のストリング {1} は {4} °C で {3} V に達し、{6} の許容値 {5} V を超えます
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}：PVアレイ {2} のストリング {1}：{3} のMPPトラッカーは {4} 個だけです
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：PVアレイ {2} のストリング {1}：{3} はPV入力データのある機器ではありません
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
+{}: terminal {} has its levels on its symbols; change them there	{}: 端子 {} の段は記号にあります。そこで変更してください
+{}: terminal {} has levels both from the strip and on its symbols	{}: 端子 {} には端子台からの段と記号の段の両方があります
 {}: terminal {} is on level {}, but no terminal block is before it	{}: 端子 {} は {} 段目にありますが、その前に端子ブロックがありません
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です

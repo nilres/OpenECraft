@@ -144,7 +144,8 @@ fn node(prj: &Project, pin: crate::netlist::PinRef) -> Option<(String, String)> 
     }
     let own = || s.pins.get(pin.pin).filter(|d| !d.trim().is_empty()).cloned().unwrap_or_else(|| (pin.pin + 1).to_string());
     let designation = match def.func {
-        Func::Terminal | Func::Plug(_) => s.label.clone(),
+        Func::Terminal => s.terminal_key(),
+        Func::Plug(_) => s.label.clone(),
         Func::Plc if def.plc_channel.is_none() && def.plc_channels.is_empty() => s.label.clone(),
         _ => own(),
     };

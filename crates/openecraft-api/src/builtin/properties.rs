@@ -253,7 +253,7 @@ fn set_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
             Value::Null => String::new(),
             other => other.to_string(),
         };
-        properties::set(prj, &obj, k, &text)?;
+        openecraft_core::tables::set_property(prj, &obj, k, &text)?;
         set.insert(k.clone(), Value::String(properties::get(prj, &obj, k)));
     }
     Ok(json!({ "object": obj.title(prj), "values": set }))

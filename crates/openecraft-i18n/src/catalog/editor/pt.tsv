@@ -1117,7 +1117,7 @@ Length of the rod	Comprimento da haste
 Length of wires that are not routed in the panel layout	Comprimento dos fios que não estão roteados no layout do painel
 Length {} mm	Comprimento {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Letras, dígitos, espaço, - _ . (até 64 caracteres)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Nível de um borne de vários níveis: os níveis superiores ficam no bloco do borne anterior
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nível de um borne de vários níveis: os níveis superiores ficam no bloco do borne anterior, ou no bloco da sua designação se um de seus bornes tiver o nível no símbolo
 Level of this kind of message	Nível deste tipo de mensagem
 Level on top	Pavimento acima
 Level {} added to building {}; new rooms go onto it	Piso {} adicionado ao edifício {}; os novos ambientes vão para ele

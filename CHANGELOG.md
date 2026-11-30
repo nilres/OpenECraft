@@ -12,6 +12,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   numbers. The schematic, the connection list, the wire list, the checks, connection
   definition points and the number in a wire's properties follow the setting
   ([connections](docs/features/connections.md#wire-numbers)).
+- **Page names several pages share:** pages of different structures may have the same
+  name (`=A1/1`, `=A2/1`). A command, an export (`--page`, `--pages`), a property object
+  (`page:1`) or a subproject that is given such a name refuses it and lists the full
+  names, instead of taking the first of the pages; a full name several pages have (merged
+  projects) is refused too. The full name of a page names it as before, and commands such
+  as `set_page` now take full names too.
 
 ## [0.1.4] - 2026-11-29
 
@@ -142,6 +148,37 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   editor draw them turned, the cross reference stays a link to its page, and projects
   without angles load as before
   ([#315](https://github.com/nilres/OpenECraft/issues/315)).
+- **Terminals with one designation on several levels:** the level of a multi-level
+  terminal can be set on the terminal symbol (`set_terminal` with `id` and `level`, a
+  terminal number typed as `3@2`, the new field *Terminal level* of the properties,
+  `level` in the project file), so that terminals with the same designation on several
+  levels of a block stay separate: each is a terminal of its own in the netlist under
+  its key `3@2`, the strip lists it on the block of its designation, and the references,
+  the terminal connection diagram, the KiCad netlist, the search and the terminals table
+  call it `-X1:3@2`. Jumpers belong to the key of a terminal, where the last symbol with
+  the designation used to win, and follow it to another level. A designation takes its
+  levels from the strip or from its symbols, not both; the check reports mixed levels, a
+  block with two terminals on one level and levels in the file that are not 1 to 9 (they
+  count as no level, as 0 does; one that is no whole number up to 255 is left out when the project
+  is saved). The terminals table, `set_properties` and the properties show the key of a
+  terminal and take what is written there as its key, so a bare number takes a level of
+  its own back to 1; the designation of a terminal keeps a level of its own. A
+  placed terminal strip takes the length of its blocks after a change of level (also
+  from the terminals table), after
+  `set_strip` with `order` or `spares` and `renumber_strip`, and after a new designation, a
+  number of spare terminals, moving, sorting and
+  renumbering in the terminal strip window, instead of spreading them over the old
+  length; accessories leave it as it is, and `set_strip` with an
+  order it refuses changes nothing. `symbol_json` (the answers
+  of `place_symbol`, `update_symbol` and the like) always has `level`.
+  For projects without levels on their symbols, reading and renaming stay as they were;
+  what changes: typed input such as a terminal number ending in `@1` to `@9` right after
+  a designation is a number with a level (`@1` takes a level of its own back to 1), and
+  in the terminal strip window and the properties it is taken with Enter or when the
+  field is left; the level field of the terminal strip window offers levels up to 9 (it stopped at 4) and
+  hands its level over when dragging stops or the field is left; and the check warns
+  about a block with two terminals on one level, also when the levels come from the
+  strip.
 - **Cross-select between the schematic and the panel layout:** *View › Cross-select
   mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
   view in step, both ways and across the windows of panes, for devices, terminals,

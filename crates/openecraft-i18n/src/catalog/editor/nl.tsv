@@ -1117,7 +1117,7 @@ Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {} mm	Lengte {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Letters, cijfers, spatie, - _ . (maximaal 64 tekens)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Etage van een etageklem: hogere etages zitten op het blok van de voorgaande klem
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage van een etageklem: hogere etages zitten op het blok van de voorgaande klem, of op het blok van hun aanduiding als een klem daarvan zijn etage op het symbool heeft
 Level of this kind of message	Niveau van deze soort melding
 Level on top	Verdieping erbovenop
 Level {} added to building {}; new rooms go onto it	Verdieping {} toegevoegd aan gebouw {}; nieuwe ruimten komen erop

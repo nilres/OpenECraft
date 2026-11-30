@@ -862,3 +862,28 @@ fn an_installation_plan_of_a_missing_level_is_described_without_a_trailing_blank
     let i = add_page(&mut prj, PageKind::InstallationPlan(999), 0);
     assert_eq!(prj.pages[i].description, tr("Installation plan"));
 }
+
+#[test]
+fn the_levels_of_a_copied_block_keep_one_number() {
+    let mut prj = Project::default();
+    let mut clip = Clip::new();
+    for (id, level) in [(1, None), (2, Some(2)), (3, Some(3))] {
+        clip.symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: "1".into(), level, ..Default::default() });
+    }
+    paste(&mut prj, 0, &clip, p(20., 20.));
+    paste(&mut prj, 0, &clip, p(80., 20.));
+    let keys: Vec<String> = prj.pages[0].symbols.iter().map(|s| s.terminal_key()).collect();
+    assert_eq!(keys, ["1", "1@2", "1@3", "2", "2@2", "2@3"]);
+}
+
+#[test]
+fn two_copied_terminals_on_one_level_keep_their_own_numbers() {
+    let mut prj = Project::default();
+    let mut clip = Clip::new();
+    for id in [1, 2] {
+        clip.symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() });
+    }
+    paste(&mut prj, 0, &clip, p(20., 20.));
+    let keys: Vec<String> = prj.pages[0].symbols.iter().map(|s| s.terminal_key()).collect();
+    assert_eq!(keys, ["1", "2"]);
+}
