@@ -354,6 +354,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	Furtunuri, rețe
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	Adresă IP sau adresă de magistrală
 IT system with distributed neutral	Sistem IT cu neutru distribuit
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id-ul unui simbol de bornă (vezi get_strip): nivelul se setează doar pe acel simbol, astfel încât bornele cu aceeași denumire pe mai multe niveluri pot diferi; o punte aparține cheii bornei (denumire@nivel)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării
@@ -395,7 +396,6 @@ Kind: machining, punching or busbar	Tip: machining, punching sau busbar
 Known length of the cable in m (taken instead of the 3D route)	Lungimea cunoscută a cablului în m (folosită în locul traseului 3D)
 Label shown when the value is asked for	Eticheta afișată la cererea valorii
 Label shown with the value	Eticheta afișată împreună cu valoarea
-Label: terminal number, PLC address or potential name	Etichetă: număr de bornă, adresă PLC sau nume de potențial
 Landscape (true) or portrait (false)	Vedere (true) sau portret (false)
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
@@ -413,7 +413,6 @@ Length in metres	Lungime în metri
 Length in metres (default from the node positions)	Lungime în metri (implicit din pozițiile nodurilor)
 Length inside an enclosure per end in metres	Lungime în interiorul unei carcase pe capăt în metri
 Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	Nivelul unei borne multinivel (1 = jos); nivelurile superioare se află pe blocul bornei anterioare
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
@@ -576,7 +575,6 @@ No safety function {}	Nicio funcție de securitate {}
 No source {}	Nicio sursă {}
 No standard size of {} holds the layout of {}	Nicio mărime standard a {} nu cuprinde amplasarea din {}
 No terminal strip {}	Nu există șirul de borne {}
-No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No text with id {}	Niciun text cu ID-ul {}
 No three wires meet at {} / {} mm: give the direction of the stem	La {} / {} mm nu se întâlnesc trei fire: indicați direcția tijei
 No title block named {}	Niciun cartuș numit {}
@@ -918,7 +916,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Cod limbă țintă
 Target languages separated by commas or blanks, e.g. de, fr	Limbi țintă separate prin virgule sau spații, de ex. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Creșterea temperaturii la plafon față de mijloc (1 … 2)
-Terminal designation	Denumire bornă
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Denumire bornă sau cheia unei borne pe un nivel setat pe simbol (3@2)
 Terminal designations in strip order, separated by commas	Denumirile bornelor în ordinea din șir, separate prin virgule
 Terminal order, levels, jumpers, spare terminals and accessories	Ordinea bornelor, niveluri, punți, borne de rezervă și accesorii
 Text height in mm	Înălțimea textului în mm

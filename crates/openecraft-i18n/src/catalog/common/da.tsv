@@ -365,6 +365,7 @@ No such PV array	Intet sådant solcelleanlæg
 No such page	Siden findes ikke
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
+No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
 Nominal size	Nominel størrelse
 Not OK	Ikke OK
@@ -626,6 +627,7 @@ Technical characteristics	Tekniske karakteristika
 Technical data	Tekniske data
 Terminal	Klemme
 Terminal diagram	Klemdiagram
+Terminal level	Klemmeetage
 Terminal number	Klemnummer
 Terminal strip	Klemrække
 Terminal strips	Klemrækker

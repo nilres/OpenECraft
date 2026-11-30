@@ -294,7 +294,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                     let s = &prj.pages[t.page].symbols[t.sym];
                     out.push(Row {
                         key: t.id.to_string(),
-                        cells: vec![strip.clone(), t.label.clone(), s.function_text.clone(), prj.pages[t.page].name.clone()],
+                        cells: vec![strip.clone(), t.key.clone(), s.function_text.clone(), prj.pages[t.page].name.clone()],
                         target: Some((t.page, t.id)),
                         locked: prj.pages[t.page].locked,
                     });
@@ -562,12 +562,17 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
         TableKind::Terminals => {
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No terminal {}", key))?;
             let symbols = prj.symbol_table();
-            let Some(s) = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id) else {
+            let at = prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().position(|s| s.id == id).map(|si| (pi, si)));
+            let Some((pi, si)) = at.filter(|&(pi, si)| symbols.get(&prj.pages[pi].symbols[si].sym).map(|d| d.func) == Some(Func::Terminal)) else {
                 return Err(tr_fmt!("No terminal {}", key));
             };
-            if symbols.get(&s.sym).map(|d| d.func) != Some(Func::Terminal) {
-                return Err(tr_fmt!("No terminal {}", key));
+            if column == 1 {
+                return set_terminal_key(prj, pi, si, value);
             }
+            if column == 0 {
+                crate::strips::check_strip_change(prj, pi, si, value)?;
+            }
+            let s = &mut prj.pages[pi].symbols[si];
             let field = match column {
                 0 => &mut s.tag,
                 1 => &mut s.label,
@@ -665,6 +670,44 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
         }
     }
     Ok(true)
+}
+
+/// The terminal column holds the key of a terminal (`3`, or `3@2` on a level set on its
+/// symbol), changed by [`crate::panel::set_terminal_key`]: designation, level, jumper and order
+/// in one step, refused as a whole, and a placed strip refitted to its blocks.
+fn set_terminal_key(prj: &mut Project, pi: usize, si: usize, value: &str) -> Result<bool, String> {
+    let s = &prj.pages[pi].symbols[si];
+    let (tag, id) = (s.tag.clone(), s.id);
+    crate::panel::set_terminal_key(prj, &tag, id, value)
+}
+
+/// Sets property `key` of `obj` as [`crate::properties::set`] does, the way every front end
+/// does it (`set_properties`, the property table of the editor), next to the terminals
+/// table, which takes the same step. Of a terminal symbol the number is its key (`3`,
+/// `3@2`; a bare number of a terminal with a level of its own takes it back to 1) and the
+/// label its designation (a level of its own stays); a change that touches its level goes
+/// through [`crate::panel::set_terminal_key`], checked and refitted, and any other number
+/// or designation of a terminal leaves a placed strip fitted to its blocks too.
+pub fn set_property(prj: &mut Project, obj: &crate::properties::Object, key: &str, value: &str) -> Result<(), String> {
+    if let (crate::properties::Object::Function(id), "terminal.number" | "function.label") = (obj, key) {
+        let symbols = prj.symbol_table();
+        let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).filter(|s| symbols.get(&s.sym).is_some_and(|d| d.func == Func::Terminal));
+        if let Some(s) = terminal {
+            let (tag, own, value) = (s.tag.clone(), s.own_level(), value.trim());
+            let keyed = crate::strips::parse_key(value).1.is_some();
+            let key_of = match key {
+                "terminal.number" if keyed || own.is_some() => Some(value.to_string()),
+                "function.label" if keyed => Some(value.to_string()),
+                "function.label" if own.is_some() => Some(crate::strips::key_of(value, own)),
+                _ => None,
+            };
+            return match key_of {
+                Some(k) => crate::panel::set_terminal_key(prj, &tag, *id, &k).map(|_| ()),
+                None => crate::panel::refitting(prj, &tag, |prj| crate::properties::set(prj, obj, key, value)),
+            };
+        }
+    }
+    crate::properties::set(prj, obj, key, value)
 }
 
 /// The locked check of terminals needs the page; done here so `set` stays one match.

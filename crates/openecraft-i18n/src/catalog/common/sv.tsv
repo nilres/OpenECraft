@@ -365,6 +365,7 @@ No such PV array	Inget sådant solcellsfält
 No such page	Sidan finns inte
 No such section	Avsnittet finns inte
 No symbol with id {}	Ingen symbol med ID {}
+No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
 Nominal size	Nominell storlek
 Not OK	Inte OK
@@ -626,6 +627,7 @@ Technical characteristics	Tekniska egenskaper
 Technical data	Tekniska data
 Terminal	Plint
 Terminal diagram	Plintschema
+Terminal level	Plintvåning
 Terminal number	Plintnummer
 Terminal strip	Plintrad
 Terminal strips	Plintrader

@@ -46,7 +46,7 @@ pub fn kind_name(kind: PageKind) -> String {
 }
 
 pub fn page_index(prj: &Project, name: &str) -> Result<usize, String> {
-    prj.pages.iter().position(|pg| pg.name == name).ok_or_else(|| tr_fmt!("No page named {}", name))
+    openecraft_core::structure::find_page(prj, name)?.ok_or_else(|| tr_fmt!("No page named {}", name))
 }
 
 /// Section by its full number (`2.3`); empty = the top level (0).
@@ -161,6 +161,7 @@ pub fn symbol_json(symbols: &Symbols, s: &SymbolInst) -> Value {
         "symbol": s.sym,
         "tag": s.tag,
         "label": s.label,
+        "level": symbols.get(&s.sym).filter(|d| d.func == openecraft_core::symbols::Func::Terminal).and(s.own_level()),
         "function_text": s.function_text,
         "x": s.pos.x,
         "y": s.pos.y,

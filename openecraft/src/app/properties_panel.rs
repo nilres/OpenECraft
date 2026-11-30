@@ -670,6 +670,20 @@ impl App {
         let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr);
         let mut edited = s.clone();
         let mut scale = None;
+        // Terminals: the level of the symbol (that of the strip where it has none).
+        // Not for a terminal outside the schematic: it has no level.
+        let level_now = (def.func == Func::Terminal)
+            .then(|| openecraft_core::strips::terminals(&self.session.prj, &s.tag).into_iter().find(|t| t.id == s.id).map(|t| t.level))
+            .flatten();
+        let mut level_set: Option<u8> = None;
+        let mut typed: Option<String> = None;
+        // A number left typed for another symbol goes to it first, not lost.
+        if let Some((id, text)) = super::engineering::pending_number(ui, egui::Id::unique("terminal_number"), |id| id == s.id) {
+            let tag = self.session.prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).map(|x| x.tag.clone());
+            if let Some(Err(e)) = tag.map(|tag| openecraft_core::panel::set_terminal_key(&mut self.session.prj, &tag, id, &text)) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
         // The structure in effect where the symbol is: the page's or a structure box's.
         let page = &self.session.prj.pages[pi];
         let here = openecraft_core::structure::scope(page, s.pos);
@@ -772,7 +786,17 @@ impl App {
             };
             if let Some(name) = label_name {
                 ui.label(name);
-                ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0));
+                if def.func == Func::Terminal {
+                    // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
+                    typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &s.terminal_key(), 120.0);
+                } else {
+                    ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0));
+                }
+                ui.end_row();
+            }
+            if let Some(now) = level_now {
+                ui.label(tr("Terminal level"));
+                level_set = super::engineering::level_field(ui, ui.make_persistent_id(("terminal_level", s.id)), now).1;
                 ui.end_row();
             }
             if def.func.has_tag() {
@@ -829,6 +853,18 @@ impl App {
         }
         // A device box takes its connection points to another device.
         let box_points = if device_boxes::is_box(&s) { device_boxes::points_of(&self.session.prj, &self.session.prj.pages[pi], s.id) } else { Vec::new() };
+        let mut refused = None;
+        // The key of a terminal as typed, with or without a level, goes through the checked
+        // step: every change of it can change the blocks of the strip.
+        let typed_key = typed.clone();
+        // A terminal with a level of its own moves to another strip only where its level is
+        // free there.
+        if def.func == Func::Terminal && edited.tag != s.tag {
+            if let Err(e) = openecraft_core::strips::check_strip_change(&self.session.prj, pi, si, &edited.tag) {
+                edited.tag.clone_from(&s.tag);
+                refused = Some(e);
+            }
+        }
         if edited != s {
             // Turned and mirrored with its wires.
             self.session.prj.pages[pi].symbols[si] = SymbolInst { rot: s.rot, mirror: s.mirror, ..edited.clone() };
@@ -838,6 +874,21 @@ impl App {
                 }
             }
             routing::orient(&mut self.session.prj, pi, s.id, edited.rot, edited.mirror);
+        }
+        // On the strip of its tag, also one changed just now; a placed strip takes the length
+        // of its blocks after it.
+        if let Some(key) = typed_key {
+            refused = openecraft_core::panel::set_terminal_key(&mut self.session.prj, &edited.tag, s.id, &key).err().or(refused);
+        }
+        if let Some(level) = level_set {
+            let t = openecraft_core::strips::terminals(&self.session.prj, &s.tag).into_iter().find(|t| t.id == s.id);
+            if let Some(t) = t {
+                let done = openecraft_core::panel::refitting(&mut self.session.prj, &s.tag, |prj| openecraft_core::strips::set_level(prj, &s.tag, &t, level));
+                refused = done.err().or(refused);
+            }
+        }
+        if let Some(e) = refused {
+            self.notify_error(&ui.ctx().clone(), e);
         }
         if let Some(factor) = scale {
             if let Err(e) = ops::set_symbol_scale(&mut self.session.prj, pi, s.id, factor) {

@@ -1097,7 +1097,7 @@ Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {} mm	길이 {} mm
 Letters, digits, space, - _ . (up to 64 characters)	문자, 숫자, 공백, - _ .(최대 64자)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	다단 단자의 단: 위쪽 단은 앞 단자의 블록 위에 놓입니다
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	다단 단자의 단: 위쪽 단은 앞 단자의 블록 위에 놓입니다. 기호에 단이 있는 단자의 이름은 그 이름의 블록 위에 놓입니다
 Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층

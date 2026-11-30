@@ -352,6 +352,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	호스, 유체 �
 Hyperlink (URL)	하이퍼링크(URL)
 IP address or bus address	IP 주소 또는 버스 주소
 IT system with distributed neutral	중성선이 배선된 IT 계통
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	단자 기호 하나의 ID(get_strip 참조): 단은 그 기호에만 설정되므로 같은 이름의 여러 단 단자가 서로 다를 수 있습니다. 점퍼는 단자의 키(이름@단)에 속합니다
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
@@ -390,7 +391,6 @@ Kind: machining, punching or busbar	종류: machining, punching 또는 busbar
 Known length of the cable in m (taken instead of the 3D route)	케이블의 알려진 길이 m(3D 경로 대신 사용)
 Label shown when the value is asked for	값을 입력받을 때 표시되는 레이블
 Label shown with the value	값과 함께 표시되는 레이블
-Label: terminal number, PLC address or potential name	레이블: 단자 번호, PLC 주소 또는 전위 이름
 Landscape (true) or portrait (false)	가로(true) 또는 세로(false)
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
@@ -408,7 +408,6 @@ Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	다단 단자의 단(1 = 아래). 위쪽 단은 앞 단자의 블록 위에 놓입니다
 Library id or customer rule set name to no longer verify against	더 이상 검증 기준으로 사용하지 않을 라이브러리 ID 또는 고객 규칙 세트 이름
 Library id or customer rule set name to verify against	검증 기준으로 사용할 라이브러리 ID 또는 고객 규칙 세트 이름
 Line in the source language	원본 언어의 줄
@@ -570,7 +569,6 @@ No safety function {}	안전 기능 {} 없음
 No source {}	전원 {} 없음
 No standard size of {} holds the layout of {}	{}의 표준 크기 중 {}의 레이아웃을 수용하는 크기가 없습니다
 No terminal strip {}	단자대 {}이(가) 없습니다
-No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No text with id {}	ID가 {}인 텍스트가 없습니다
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm 지점에서 세 연결선이 만나지 않습니다: 줄기의 방향을 지정하십시오
 No title block named {}	이름이 {}인 표제란이 없습니다
@@ -912,7 +910,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	대상 언어 코드
 Target languages separated by commas or blanks, e.g. de, fr	쉼표나 공백으로 구분된 대상 언어(예: de, fr)
 Temperature rise at the roof against the middle (1 … 2)	중앙 대비 천장부 온도 상승(1 … 2)
-Terminal designation	단자 명칭
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	단자 명칭 또는 기호에 단이 있는 단자의 키 (3@2)
 Terminal designations in strip order, separated by commas	단자대 순서에 따른 단자 명칭(쉼표로 구분)
 Terminal order, levels, jumpers, spare terminals and accessories	단자 순서, 단, 점퍼, 예비 단자 및 부속품
 Text height in mm	텍스트 높이(mm)

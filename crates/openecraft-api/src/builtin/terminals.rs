@@ -8,6 +8,7 @@ use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{JumperKind, Project};
+use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -44,8 +45,9 @@ pub static COMMANDS: &[Spec] = &[
         help: tr_const!("Sets the level (multi-level terminals) or jumper number of a terminal"),
         params: &[
             STRIP,
-            param("terminal", Kind::Str, tr_const!("Terminal designation")),
-            optional("level", Kind::Int, tr_const!("Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before")),
+            param("terminal", Kind::Str, tr_const!("Terminal designation, or the key of a terminal on a level set on its symbol (3@2)")),
+            optional("id", Kind::Int, tr_const!("Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)")),
+            optional("level", Kind::Int, tr_const!("Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before; with id, or for a designation with levels on its symbols, it is the level of the symbol, on the block of its own designation")),
             optional("jumper", Kind::Int, tr_const!("Jumper number (terminals with the same number are bridged); 0 removes it")),
         ],
         run: set_terminal,
@@ -111,7 +113,7 @@ fn get_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "external": r.external,
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "external": r.external,
                 "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text
             })
         })
@@ -125,7 +127,8 @@ fn get_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 ElementKind::EndBracket => "end_bracket",
                 ElementKind::EndPlate => "end_plate",
             };
-            json!({ "kind": kind, "terminals": e.designations(), "part": e.part, "width_mm": e.width })
+            let block = matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)).then(|| e.kind.title());
+            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "width_mm": e.width })
         })
         .collect();
     let jumpers: Vec<Value> = strips::strip_jumpers(prj, strip)
@@ -144,25 +147,41 @@ fn get_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn set_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let strip = a.req("strip").trim().to_string();
     let terminal = a.req("terminal").trim().to_string();
-    if !strips::terminals(prj, &strip).iter().any(|t| t.label == terminal) {
+    let id = a.int("id").map(|v| v as u64);
+    let list = strips::terminals(prj, &strip);
+    // Given the symbol, by its designation or key; else by the key of a terminal.
+    let found = list.iter().find(|t| match id {
+        Some(id) => t.id == id && (t.label == terminal || t.key == terminal),
+        None => t.key == terminal,
+    });
+    let Some(found) = found.cloned() else {
         return Err(tr_fmt!("No terminal {} on strip {}", terminal, strip));
-    }
+    };
     let (level, jumper) = (int_in(a, "level", 1, 9)?, int_in(a, "jumper", 0, u32::MAX.into())?);
-    let data = prj.strips.entry(strip.clone()).or_default();
-    if let Some(l) = level {
-        if l <= 1 {
-            data.levels.remove(&terminal);
-        } else {
-            data.levels.insert(terminal.clone(), l as u8);
+    // The level of the symbol given by its id, or of all symbols of a key
+    // `designation@level`, is their own; otherwise that of the designation. Jumpers
+    // belong to the key of the terminal.
+    let by_key = id.is_none() && found.key == terminal && found.key != found.label;
+    // As the terminal strip window does: a designation with levels on its symbols gets
+    // them on the symbols of the key.
+    let by_symbols = by_key || (id.is_none() && !strips::has_strip_level(prj, &strip, &found.label) && strips::has_symbol_levels(prj, &strip, &found.label));
+    panel::refitting(prj, &strip, |prj| {
+        if let Some(l) = level {
+            if id.is_some() {
+                strips::set_symbol_level(prj, &strip, found.page, found.sym, l as u8)?;
+            } else if by_symbols {
+                strips::set_key_level(prj, &strip, &terminal, l as u8)?;
+            } else {
+                strips::set_designation_level(prj, &strip, &terminal, l as u8)?;
+            }
         }
-    }
-    if let Some(j) = jumper {
-        if j <= 0 {
-            data.jumpers.remove(&terminal);
-        } else {
-            data.jumpers.insert(terminal.clone(), j as u32);
+        // The jumper goes to the key after the change of level.
+        let key = if id.is_some() || by_symbols { prj.pages[found.page].symbols[found.sym].terminal_key() } else { terminal.clone() };
+        if let Some(j) = jumper {
+            strips::set_jumper(prj, &strip, &key, j as u32);
         }
-    }
+        Ok::<(), String>(())
+    })?;
     get_strip(prj, a)
 }
 
@@ -189,19 +208,22 @@ fn set_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let strip = a.req("strip").trim().to_string();
     existing(prj, &strip)?;
     let labels: Vec<String> = strips::terminals(prj, &strip).into_iter().map(|t| t.label).collect();
-    let data = prj.strips.entry(strip).or_default();
-    if let Some(n) = int_in(a, "spares", 0, 1000)? {
-        data.spares = n as u32;
+    let spares = int_in(a, "spares", 0, 1000)?;
+    let order: Option<Vec<String>> = a.str("order").map(|o| o.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect());
+    if let Some(unknown) = order.iter().flatten().find(|o| !labels.contains(o)) {
+        return Err(tr_fmt!("No terminal {} on strip {}", unknown, a.req("strip")));
     }
+    // Spare terminals and a new order change the blocks of the strip, which a placed strip
+    // follows; accessories leave it as long as it is.
+    if let Some(n) = spares {
+        panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().spares = n as u32);
+    }
+    let data = prj.strips.entry(strip.clone()).or_default();
     if let Some(auto) = a.value("automatic_accessories").and_then(Value::as_bool) {
         data.manual_accessories = !auto;
     }
-    if let Some(order) = a.str("order") {
-        let order: Vec<String> = order.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
-        if let Some(unknown) = order.iter().find(|o| !labels.contains(o)) {
-            return Err(tr_fmt!("No terminal {} on strip {}", unknown, a.req("strip")));
-        }
-        data.order = order;
+    if let Some(order) = order {
+        panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);
     }
     get_strip(prj, a)
 }
@@ -209,7 +231,7 @@ fn set_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn renumber_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let strip = a.req("strip").trim().to_string();
     existing(prj, &strip)?;
-    let n = strips::renumber(prj, &strip);
+    let n = panel::refitting(prj, &strip, |prj| strips::renumber(prj, &strip));
     let mut out = get_strip(prj, a)?;
     out["renumbered"] = json!(n);
     Ok(out)

@@ -365,6 +365,7 @@ No such PV array	Nu există un astfel de câmp fotovoltaic
 No such page	Pagina nu există
 No such section	Secțiunea nu există
 No symbol with id {}	Niciun simbol cu ID-ul {}
+No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
 Nominal size	Diametru nominal
 Not OK	Nu este OK
@@ -626,6 +627,7 @@ Technical characteristics	Caracteristici tehnice
 Technical data	Date tehnice
 Terminal	Bornă
 Terminal diagram	Schemă de borne
+Terminal level	Nivelul bornei
 Terminal number	Număr bornă
 Terminal strip	Șir de borne
 Terminal strips	Șiruri de borne

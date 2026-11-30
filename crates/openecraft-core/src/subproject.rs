@@ -28,8 +28,8 @@ impl Subprojects {
 pub fn select_pages(prj: &Project, names: &[String], structure: &str) -> Result<Vec<u64>, String> {
     let mut ids = Vec::new();
     for n in names.iter().map(|n| n.trim()).filter(|n| !n.is_empty()) {
-        let pg = prj.pages.iter().find(|p| p.name == n).ok_or_else(|| tr_fmt!("No page {}", n))?;
-        ids.push(pg.id);
+        let i = crate::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))?;
+        ids.push(prj.pages[i].id);
     }
     let structure = structure.trim();
     if !structure.is_empty() {

@@ -1116,7 +1116,7 @@ Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
 Length {} mm	Længde {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Bogstaver, cifre, mellemrum, - _ . (op til 64 tegn)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Etage for en etageklemme: øvre etager sidder på blokken for klemmen foran
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage for en etageklemme: øvre etager sidder på blokken for klemmen foran, eller på blokken for deres betegnelse, hvis en klemme af den har sin etage på symbolet
 Level of this kind of message	Niveau for denne type meddelelse
 Level on top	Etage øverst
 Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygning {}; nye rum kommer på den

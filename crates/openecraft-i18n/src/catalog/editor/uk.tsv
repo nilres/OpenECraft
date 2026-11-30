@@ -1115,7 +1115,7 @@ Length of the rod	Довжина заземлювача
 Length of wires that are not routed in the panel layout	Довжина проводів, не прокладених у компонуванні шафи
 Length {} mm	Довжина {} мм
 Letters, digits, space, - _ . (up to 64 characters)	Літери, цифри, пробіл, - _ . (до 64 символів)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Ярус багатоярусної клеми: верхні яруси розташовуються на блоці попередньої клеми
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Ярус багатоярусної клеми: верхні яруси розташовуються на блоці попередньої клеми, або на блоці свого позначення, якщо в одної з його клем ярус задано на символі
 Level of this kind of message	Рівень цього типу повідомлень
 Level on top	Поверх зверху
 Level {} added to building {}; new rooms go onto it	Поверх {} додано до будівлі {}; нові приміщення розміщуються на ньому

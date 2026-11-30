@@ -354,6 +354,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	Slangen, fluïdu
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adres of busadres
 IT system with distributed neutral	IT-stelsel met meegevoerde neutrale geleider
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id van één klemsymbool (zie get_strip): de etage wordt alleen op dat symbool gezet, zodat klemmen met dezelfde aanduiding op meerdere etages kunnen verschillen; een brug hoort bij de sleutel van de klem (aanduiding@etage)
 Id of the door or window (as listed by list_rooms)	Id van de deur of het raam (zoals vermeld door list_rooms)
 Id of the panel item (from mounting_list)	ID van het element (uit mounting_list)
 Id of the path or reservation	Id van het pad of de reservering
@@ -395,7 +396,6 @@ Kind: machining, punching or busbar	Type: machining, punching of busbar
 Known length of the cable in m (taken instead of the 3D route)	Bekende lengte van de kabel in m (gebruikt in plaats van de 3D-route)
 Label shown when the value is asked for	Label dat wordt getoond wanneer om de waarde wordt gevraagd
 Label shown with the value	Label dat bij de waarde wordt getoond
-Label: terminal number, PLC address or potential name	Label: klemnummer, PLC-adres of potentiaalnaam
 Landscape (true) or portrait (false)	Liggend (true) of staand (false)
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
@@ -413,7 +413,6 @@ Length in metres	Lengte in meter
 Length in metres (default from the node positions)	Lengte in meter (standaard uit de knooppuntposities)
 Length inside an enclosure per end in metres	Lengte in de behuizing per einde in meter
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	Etage van een etageklem (1 = onder); hogere etages zitten op het blok van de voorgaande klem
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
@@ -576,7 +575,6 @@ No safety function {}	Geen veiligheidsfunctie {}
 No source {}	Geen bron {}
 No standard size of {} holds the layout of {}	Geen standaardmaat van {} biedt plaats aan de lay-out van {}
 No terminal strip {}	Geen klemmenstrook {}
-No terminal {} on strip {}	Geen klem {} op strook {}
 No text with id {}	Geen tekst met ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	Op {} / {} mm komen geen drie draden samen: geef de richting van de steel op
 No title block named {}	Geen titelblok met de naam {}
@@ -918,7 +916,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Code van de doeltaal
 Target languages separated by commas or blanks, e.g. de, fr	Doeltalen gescheiden door komma's of spaties, bijv. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Temperatuurstijging bij het dak ten opzichte van het midden (1 … 2)
-Terminal designation	Klemaanduiding
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemaanduiding, of de sleutel van een klem op een etage op het symbool (3@2)
 Terminal designations in strip order, separated by commas	Klemaanduidingen in strookvolgorde, gescheiden door komma's
 Terminal order, levels, jumpers, spare terminals and accessories	Klemvolgorde, etages, bruggen, reserveklemmen en toebehoren
 Text height in mm	Teksthoogte in mm

@@ -1021,6 +1021,7 @@ Not a project database: {}	Не база данных проектов: {}
 Not a project of Elektroplanung (.epr)	Не проект Elektroplanung (.epr)
 Not a settings scheme: {}	Не схема настроек: {}
 Not a structure template: {}	Не шаблон структуры: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Не ключ клеммы: {} (ярус после @ от 2 до 9)
 Not a valid JSON file: {}	Недопустимый файл JSON: {}
 Not a valid KiCad file (line {})	Недопустимый файл KiCad (строка {})
 Not a valid project file: {}	Недопустимый файл проекта: {}
@@ -2103,12 +2104,14 @@ yellow	жёлтый
 {}: PV arrays {} and {} lie over each other	{}: фотоэлектрические поля {} и {} перекрываются
 {}: \"{}\" is not one of {}	{}: «{}» не входит в {}
 {}: a TT system needs a residual current device	{}: для системы TT требуется устройство защитного отключения
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеммы с ярусом задаётся через set_terminal, таблицу клемм или свойства редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провод {} мм² толще, чем принимает точка подключения (не более {} мм²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провод {} мм² тоньше, чем принимает точка подключения (не менее {} мм²)
 {}: accessory {} fits none of the device's parts	{}: принадлежность {} не подходит ни к одному изделию устройства
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган управления {} находится на высоте {} мм над полом, рекомендуется {} … {} мм
 {}: air-termination rod {} stands off the roofs	{}: молниеприёмный стержень {} стоит вне крыш
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
+{}: block {} has two terminals on level {}	{}: в блоке {} две клеммы на ярусе {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: отключающая способность {} kA ниже тока короткого замыкания {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельный канал на {} мм заполнен на {} % (предел {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: кабельный канал на {} мм слишком мал: его {} проводов нельзя проложить рядом друг с другом
@@ -2162,6 +2165,7 @@ yellow	жёлтый
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
+{}: only terminals on schematic pages have levels ({})	{}: ярусы есть только у клемм на страницах схемы ({})
 {}: operations per year needed for the B10d of {}	{}: для B10d {} нужно число срабатываний в год
 {}: part {} is not in the project parts	{}: изделия {} нет среди изделий проекта
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: изделия {} нет в изделиях проекта (Управление изделиями › синхронизировать)
@@ -2188,6 +2192,11 @@ yellow	жёлтый
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: цепочка {} фотоэлектрического поля {} достигает {} В при {} °C, больше {} В, допустимых для {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: цепочка {} фотоэлектрического поля {}: у {} только {} MPP-трекера
 {}: string {} of PV array {}: {} is no device with PV input data	{}: цепочка {} фотоэлектрического поля {}: {} не является устройством с данными входа ФЭ
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеммы {} задан колодкой; измените его там (set_terminal без id) или сначала поставьте 1
+{}: terminal {} has its levels on its symbols; change them there	{}: ярусы клеммы {} заданы на её символах; измените их там
+{}: terminal {} has levels both from the strip and on its symbols	{}: у клеммы {} ярусы заданы и колодкой, и на её символах
 {}: terminal {} is on level {}, but no terminal block is before it	{}: клемма {} находится на ярусе {}, но перед ней нет клеммного блока
 {}: terminal {} uses {} levels, its part {} has {}	{}: клемма {} занимает ярусов: {}, а у её изделия {}: {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм

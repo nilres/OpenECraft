@@ -240,7 +240,7 @@ impl PageScan {
                 }
             }
             if def.func == Func::Terminal && !nodes.is_empty() {
-                scan.terminals.push(((s.tag.clone(), s.label.clone()), nodes[0]));
+                scan.terminals.push(((s.tag.clone(), s.terminal_key()), nodes[0]));
             }
             if matches!(def.func, Func::Plug(_)) && !nodes.is_empty() && !s.tag.is_empty() {
                 scan.plug_pins.push(((s.tag.clone(), s.label.clone()), nodes[0]));
@@ -847,7 +847,8 @@ pub fn pin_designation(prj: &Project, pin: PinRef) -> String {
     match def.func {
         Func::Potential => format!("={}", s.label),
         Func::Interruption => format!("»{}", s.label),
-        Func::Terminal | Func::Plug(_) => format!("{}:{}", s.tag, s.label),
+        Func::Terminal => format!("{}:{}", s.tag, s.terminal_key()),
+        Func::Plug(_) => format!("{}:{}", s.tag, s.label),
         Func::Plc if def.plc_channel.is_none() && def.plc_channels.is_empty() => format!("{}:{}", s.tag, s.label),
         _ => {
             let pl = s.pins.get(pin.pin).map(String::as_str).unwrap_or("");

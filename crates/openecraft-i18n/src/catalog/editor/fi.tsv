@@ -1116,7 +1116,7 @@ Length of the rod	Sauvan pituus
 Length of wires that are not routed in the panel layout	Niiden johtojen pituus, joita ei ole reititetty kaappiasennuksessa
 Length {} mm	Pituus {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Kirjaimet, numerot, välilyönti, - _ . (enintään 64 merkkiä)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Kerrosriviliittimen kerros: ylemmät kerrokset ovat edellisen riviliittimen lohkon päällä
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Kerrosriviliittimen kerros: ylemmät kerrokset ovat edellisen riviliittimen lohkon päällä, tai tunnuksensa lohkon päällä, jos jollakin sen riviliittimellä on kerros symbolissa
 Level of this kind of message	Tämän ilmoituslajin taso
 Level on top	Kerros päälle
 Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennukseen {1}; uudet huoneet tulevat sille

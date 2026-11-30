@@ -187,3 +187,20 @@ fn changes_after_the_approval_need_a_new_submission() {
     decide(&mut prj, 1, "Anna", "", true, "").unwrap();
     release(&mut prj, 1, true).unwrap();
 }
+
+#[test]
+fn a_new_level_of_a_terminal_is_a_change() {
+    let o = SymbolInst { sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() };
+    let n = SymbolInst { level: Some(2), ..o.clone() };
+    let d = symbol_details(&o, &n);
+    assert_eq!(d.iter().map(|d| (d.field, d.old.as_str(), d.new.as_str())).collect::<Vec<_>>(), [("Terminal level", "", "2")]);
+}
+
+#[test]
+fn a_level_that_did_not_fit_is_no_change_of_level() {
+    // 255 is what a level that did not fit is held as; it counts as no level.
+    let o = SymbolInst { sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() };
+    let n = SymbolInst { level: Some(255), ..o.clone() };
+    let d = symbol_details(&o, &n);
+    assert!(!d.iter().any(|d| d.field == "Terminal level" || d.new.contains("255")), "{:?}", d.iter().map(|d| (d.field, d.new.clone())).collect::<Vec<_>>());
+}

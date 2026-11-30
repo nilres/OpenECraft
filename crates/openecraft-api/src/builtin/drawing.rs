@@ -10,6 +10,7 @@ use openecraft_core::fluid::Medium;
 use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, PlaceCtx};
+use openecraft_core::panel;
 use openecraft_core::parts;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
@@ -485,7 +486,7 @@ const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbo
 
 const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1"));
 
-const LABEL: Param = optional("label", Kind::Str, tr_const!("Label: terminal number, PLC address or potential name"));
+const LABEL: Param = optional("label", Kind::Str, tr_const!("Label: terminal number, PLC address or potential name; for a terminal 3@2 is number 3 on level 2, set on the symbol"));
 
 const FUNCTION_TEXT: Param = optional("function_text", Kind::Str, tr_const!("Function text"));
 
@@ -567,15 +568,18 @@ fn pin_list(text: &str) -> Vec<String> {
     text.split(',').map(|s| s.trim().to_string()).collect()
 }
 
-/// Applies the optional symbol parameters shared by `place_symbol` and `update_symbol`.
-fn apply_symbol_params(s: &mut SymbolInst, a: &Args) -> Result<(), String> {
+/// Applies the optional symbol parameters shared by `place_symbol` and `update_symbol`;
+/// a label that touches the level of a terminal is given by [`terminal_label`] instead.
+fn apply_symbol_params(s: &mut SymbolInst, a: &Args, terminal: bool) -> Result<(), String> {
+    let own = s.own_level().is_some();
+    let by_key = |l: &str| terminal && (openecraft_core::strips::parse_key(l).1.is_some() || own);
     if let Some(rot) = rotation(a)? {
         s.rot = rot;
     }
     if let Some(m) = a.value("mirror").and_then(Value::as_bool) {
         s.mirror = m;
     }
-    if let Some(l) = a.str("label") {
+    if let Some(l) = a.str("label").filter(|l| !by_key(l)) {
         s.label = l.into();
     }
     if let Some(t) = a.str("function_text") {
@@ -585,6 +589,21 @@ fn apply_symbol_params(s: &mut SymbolInst, a: &Args) -> Result<(), String> {
         s.pins = pin_list(pins);
     }
     Ok(())
+}
+
+/// The label given for a terminal symbol where it touches its level goes through
+/// `panel::set_terminal_key`: one with a level (`3@2`) as its key, a bare one of a terminal
+/// with a level of its own as its designation (the level stays). Any other is set as it is.
+fn terminal_label(prj: &mut Project, page: usize, id: u64, a: &Args) -> Result<(), String> {
+    let Some(label) = a.str("label") else { return Ok(()) };
+    let Some(s) = prj.pages[page].symbols.iter().find(|s| s.id == id) else { return Ok(()) };
+    let key = match (openecraft_core::strips::parse_key(label).1, s.own_level()) {
+        (Some(_), _) => label.to_string(),
+        (None, Some(own)) => openecraft_core::strips::key_of(label, Some(own)),
+        (None, None) => return Ok(()),
+    };
+    let tag = s.tag.clone();
+    panel::set_terminal_key(prj, &tag, id, &key).map(|_| ())
 }
 
 fn wire_policy(value:&str)->Result<Option<bool>,String> {
@@ -751,10 +770,19 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         sym.tag = tag.into();
     }
-    apply_symbol_params(&mut sym, a)?;
-    let out = symbol_json(&symbols, &sym);
+    let terminal = def.func == Func::Terminal;
+    apply_symbol_params(&mut sym, a, terminal)?;
     let plc_tag = def.plc_channel.as_ref().map(|_| sym.tag.clone());
+    let (id, tag) = (sym.id, sym.tag.clone());
     prj.pages[i].symbols.push(sym);
+    // A new terminal with a level (7@2) takes nothing over from the number it was placed with.
+    if let Some(key) = a.str("label").filter(|l| terminal && openecraft_core::strips::parse_key(l).1.is_some()) {
+        if let Err(e) = panel::refitting(prj, &tag, |prj| openecraft_core::strips::set_key_of_new(prj, &tag, id, key)) {
+            prj.pages[i].symbols.pop();
+            return Err(e);
+        }
+    }
+    let out = symbol_json(&symbols, prj.pages[i].symbols.last().expect("placed"));
     if let Some(tag) = plc_tag {
         parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
     }
@@ -862,6 +890,16 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         ops::check_tag(tag)?;
     }
     let rot = rotation(a)?;
+    // A terminal whose key is refused is left as it was; one with a level of its own moves
+    // to another strip only where its level is free there.
+    let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    let terminal = symbols.get(&prj.pages[i].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
+    if let (true, Some(tag)) = (terminal, a.str("tag")) {
+        openecraft_core::strips::check_strip_change(prj, i, at, tag)?;
+    }
+    let own = prj.pages[i].symbols[at].own_level();
+    let keyed = a.str("label").is_some_and(|l| openecraft_core::strips::parse_key(l).1.is_some() || own.is_some());
+    let backup = (terminal && keyed).then(|| prj.clone());
     // Scaled before it moves: a symbol that cannot be scaled is left as it is.
     if let Some(factor) = num_in(a, "scale", openecraft_core::symlib::SCALE_RANGE.0, openecraft_core::symlib::SCALE_RANGE.1)? {
         ops::set_symbol_scale(prj, i, id, factor)?;
@@ -878,7 +916,16 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(tag) = a.str("tag") {
         sym.tag = tag.into();
     }
-    apply_symbol_params(sym, a)?;
+    apply_symbol_params(sym, a, terminal)?;
+    if terminal {
+        if let Err(e) = terminal_label(prj, i, id, a) {
+            if let Some(b) = backup {
+                *prj = b;
+            }
+            return Err(e);
+        }
+    }
+    let sym = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
     Ok(symbol_json(&symbols, sym))
 }
 

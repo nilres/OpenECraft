@@ -21,7 +21,44 @@ switch for the automatic accessories.
 **Multi-level terminals**: a terminal on level 2 or higher sits on the block of the
 terminal before it (one part per block, tech data `Levels: 2`); the terminal
 diagram lists every level, the rail layout and the bill of materials count blocks,
-and the check reports more levels than the part has. **Jumper kinds**: plug-in
+and the check reports more levels than the part has. The level can also be set on the terminal symbol itself (`set_terminal` with `id`, the
+symbol id from `get_strip`; a terminal number such as `3@2` in the terminals table, the
+properties, the terminal strip window, `set_properties` or the label of `place_symbol` /
+`update_symbol`; the field *Terminal level* of the properties; or the `level` field of
+the symbol in the project file), so that terminals with the same designation on several
+levels, as on drawings where every level of a block is called `3`, stay terminals of
+their own: each is its own terminal in the netlist under its key (`3@2` for level 2), the
+strip lists it on the block of its designation (one designation, one block; a block
+drawn only on its upper levels lists only those), and the references (connection list,
+terminal connection diagram, terminal diagram, KiCad netlist, search, terminals table)
+call the upper ones `-X1:3@2`. Only `@1` to `@9` right after a designation is a level, `@1` taking a level of the
+symbol's own back to 1; a label such as `1@0` stays as it is, and a bare number is the label, as it always
+was. The terminals table, `set_properties` and the properties show the key, and what is
+written there is the key: a bare number for a terminal with a level of its own takes it
+back to level 1. The designation of a terminal (its label, *Designation*, the label of
+`update_symbol`, the terminal column of the terminal strip window) keeps a level of its
+own, checked as a key is. In the terminal strip window and the properties a terminal
+number with `@` is taken with Enter or when the field is left (Escape gives it up), and
+the level field hands its level over when dragging stops or the field is left. A
+designation takes its levels either from the strip or from its symbols; a change that
+would mix them, or a change of level that would give two symbols one key, is refused
+with the reason, and only terminals on schematic pages have levels. The check reports a
+designation with levels from both places, a block with two terminals on one level and a
+level in the project file that is not 1 to 9 (it counts as no level, as 0 does; one that is
+no whole number up to 255 is left out when the project is saved). A jumper belongs to
+the key of a terminal and bridges exactly the terminals of its keys, also on one level
+across blocks; it follows its terminal to another level unless another symbol keeps the
+old key. In the terminal strip window and the field *Terminal level* a designation with
+levels on its symbols gets the new level on the symbol, any other by the strip, as
+before. Renumbering and copying a block keep its levels under one number, and the
+revision list names a changed level. A strip placed whole in the panel layout takes the
+length of its blocks after a change of level (`set_terminal`, `set_properties`, `place_symbol`,
+`update_symbol`, the terminal strip window, the properties, the terminals table) and after `set_strip` with `order` or `spares`,
+`renumber_strip`, a new designation, the number of spare terminals and the moving, sorting and renumbering of the terminal strip window
+(accessories leave it as it is). In
+the panel layout the upper levels land on the connection points of their block (parts
+have no points per level), and a wire between two levels of one designation is treated
+like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
 level, no part); plug-in and saddle jumpers must stay on one level. Commands:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,

@@ -362,6 +362,7 @@ No such PV array	해당 태양광 어레이 없음
 No such page	해당 페이지가 없습니다
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
+No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
 Nominal size	호칭경
 Not OK	OK 아님
@@ -622,6 +623,7 @@ Technical characteristics	기술 특성
 Technical data	기술 데이터
 Terminal	단자
 Terminal diagram	단자 다이어그램
+Terminal level	단자의 단
 Terminal number	단자 번호
 Terminal strip	단자대
 Terminal strips	단자대
