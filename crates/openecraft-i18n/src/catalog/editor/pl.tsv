@@ -64,6 +64,7 @@ A new enclosure standing in this room	Nowa obudowa w tym pomieszczeniu
 A new project	Nowy projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nowa wersja jest pobierana w tle i instalowana po zamknięciu OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nowa wersja jest pobierana w tle i zastępuje tę instalację; jest używana od następnego uruchomienia.
+A new release is shown in the status bar; Install update downloads and installs it.	Nowa wersja pojawia się na pasku stanu; Zainstaluj aktualizację pobiera ją i instaluje.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numerowana sekcja zawierająca strony jak katalog; nazwy stron zaczynają się od jej numeru (2.3.1)
 A page for every level that has none yet	Strona dla każdego poziomu, który jeszcze jej nie ma
 A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, np. logo firmy
@@ -630,9 +631,12 @@ Distribute vertically	Rozmieść pionowo
 Distributed neutral	Rozprowadzony przewód neutralny
 Diversity factor	Współczynnik jednoczesności
 Divider	Przegroda
+Do not look for updates	Nie szukaj aktualizacji
 Do the gesture…	Wykonaj gest…
 Dock	Zadokuj
 Document {} embedded ({})	Osadzono dokument {} ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nie instaluje pobranej aktualizacji przy tym zamknięciu OpenECraft; zostanie ponownie zaproponowana przy następnym uruchomieniu
+Does not offer this release of OpenECraft again; a newer one is offered as before	Nie proponuje już tej wersji OpenECraft; nowsza jest proponowana jak dotąd
 Done ones too	Także zakończone
 Done.	Gotowe.
 Door (front)	Drzwi (przód)
@@ -655,6 +659,7 @@ Download project	Pobierz projekt
 Downloaded {} (version {})	Pobrano {} (wersja {})
 Downloaded {} parts (revision {}): {} new, {} updated	Pobrano artykuły: {} (rewizja {}): nowe: {}, zaktualizowane: {}
 Downloading OpenECraft {}	Pobieranie OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Pobiera nową wersję OpenECraft, sprawdza ją i instaluje
 Downstream part	Artykuł podrzędny
 Draft	Projekt
 Draft of revision {} created	Utworzono wersję roboczą rewizji {}
@@ -1033,6 +1038,9 @@ Insert with	Wstaw z
 Inserted {}	Wstawiono {}
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
+Install OpenECraft {}	Zainstaluj OpenECraft {}
+Install update	Zainstaluj aktualizację
+Install updates automatically	Instaluj aktualizacje automatycznie
 Installation conditions of the conductors	Warunki ułożenia przewodów
 Installation page {}	Strona instalacji {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Plan instalacji – przeciągnij urządzenia, drzwi i ściany, aby przesunąć je w przestrzeni montażowej; to, co pokazuje strona, ustawia się we właściwościach strony
@@ -1162,9 +1170,8 @@ Locking…	Blokowanie…
 Logic	Logika
 Logo on the cover page	Logo na stronie tytułowej
 Longer values are drawn smaller (0 = no limit)	Dłuższe wartości są rysowane mniejsze (0 = bez ograniczenia)
-Look for updates when OpenECraft starts	Szukaj aktualizacji przy uruchamianiu OpenECraft
 Looking for updates…	Szukanie aktualizacji…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Szuka nowej wersji OpenECraft w serwisie GitHub i instaluje ją w tle
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Szuka nowej wersji OpenECraft w serwisie GitHub; Ustawienia › Aktualizacje decydują, czy jest instalowana w tle
 Loop	Pętla
 Lower edge	Dolna krawędź
 Lowest fault current	Najmniejszy prąd zwarcia
@@ -1408,6 +1415,7 @@ Not saved yet	Jeszcze nie zapisano
 Not saved, locked or changed by another user	Nie zapisano, zablokowane lub zmienione przez innego użytkownika
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nie przyjęto: sam lewy przycisk zaznacza, rysuje i przesuwa; przytrzymaj klawisz modyfikujący lub użyj innego przycisku.
 Not the shared project: changes are saved locally until it is opened on the project server again	To nie jest wspólny projekt: zmiany są zapisywane lokalnie, dopóki nie zostanie ponownie otwarty na serwerze projektów
+Not this time	Nie tym razem
 Nothing exchanged yet.	Jeszcze niczego nie wymieniono.
 Nothing left in this list.	Na tej liście nic nie pozostało.
 Nothing to show	Brak danych do wyświetlenia
@@ -1424,6 +1432,7 @@ Object	Obiekt
 Of the outer diameter, as laid fixed	Średnicy zewnętrznej, ułożone na stałe
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Średnicy zewnętrznej; rury są gięte kolanami o promieniu półtorej średnicy
 Off	Wył.
+Offer it again	Proponuj ponownie
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Przesunięcie od jednego wiersza do następnego: w dół dla list, w bok dla wierszy obok siebie
 Older version: {}	Starsza wersja: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na ekranie dotykowym i gładziku. Tylko przesuwanie: szczypanie nie powiększa; tylko powiększanie: przewijanie dwoma palcami na gładziku też powiększa, jeśli system rozróżnia gładziki. Jeden palec działa jak lewy przycisk myszy.
@@ -1460,6 +1469,7 @@ Open to {}: wires cross beside the mounting plates	Otwarte do {}: przewody przec
 Open walls and floors	Otwórz ściany i podłogi
 Open, save, import, export, print and the settings	Otwieranie, zapisywanie, import, eksport, drukowanie i ustawienia
 Open-circuit voltage	Napięcie obwodu otwartego
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft nie szuka nowych wersji samodzielnie; Sprawdź aktualizacje szuka, gdy o to poprosisz.
 OpenECraft page templates	Szablony stron OpenECraft
 OpenECraft page templates (JSON)	Szablony stron OpenECraft (JSON)
 OpenECraft project	Projekt OpenECraft
@@ -1482,6 +1492,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Dostępny jest OpenECraft {}
 OpenECraft {} is installed and starts next time	OpenECraft {} jest zainstalowany i uruchomi się następnym razem
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} zostanie zainstalowany po zamknięciu programu OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} nie zostanie zainstalowany przy tym zamknięciu OpenECraft
+OpenECraft {} is skipped	OpenECraft {} jest pomijany
 OpenECraft {} is up to date	OpenECraft {} jest aktualny
 Opened {}	Otwarto {}
 Opened {} from Vault (version {})	Otwarto {} z Vault (wersja {})
@@ -2099,6 +2111,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Plan sytuacyjny, budynek {}
 Size {} × {} mm	Rozmiar {} × {} mm
 Sizes at the scale of the page, {}	Rozmiary w skali strony, {}
+Skip this version	Pomiń tę wersję
 Slot	Szczelina
 Slot depth	Głębokość bruzdy
 Slots	Gniazda
@@ -2214,6 +2227,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Odbiera uprawnienia roli niezależnie od tego, co dają inne przydziały
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Wybiera drogę o najmniejszej wadze: jej długość w krokach siatki, 1,2 za załamanie i 1,5 za skrzyżowany przewód. Wyłączone: przewody się rozciągają i zachowują narożniki.
 Target languages	Języki docelowe
+Tell me of new releases, install them when I say so	Informuj o nowych wersjach, instaluj je, gdy zdecyduję
 Temperature rise at the roof against the middle (IEC/TR 60890)	Przyrost temperatury pod dachem względem środka (IEC/TR 60890)
 Template	Szablon
 Template parameters	Parametry szablonu

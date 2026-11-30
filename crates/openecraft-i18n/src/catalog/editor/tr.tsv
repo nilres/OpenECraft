@@ -64,6 +64,7 @@ A new enclosure standing in this room	Bu odada duran yeni bir pano
 A new project	Yeni bir proje
 A new release is downloaded in the background and installed when you close OpenECraft.	Yeni bir sürüm arka planda indirilir ve OpenECraft'ı kapattığınızda yüklenir.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Yeni bir sürüm arka planda indirilir ve bu kurulumun yerini alır; bir sonraki başlatmadan itibaren kullanılır.
+A new release is shown in the status bar; Install update downloads and installs it.	Yeni bir sürüm durum çubuğunda gösterilir; Güncellemeyi yükle onu indirir ve yükler.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Sayfaları bir klasör gibi içeren numaralı bir bölüm; sayfa adları onun numarasıyla başlar (2.3.1)
 A page for every level that has none yet	Henüz sayfası olmayan her kat için bir sayfa
 A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü, ör. şirket logosu
@@ -630,9 +631,12 @@ Distribute vertically	Dikey dağıt
 Distributed neutral	Dağıtılmış nötr
 Diversity factor	Eş zamanlılık faktörü
 Divider	Ayırıcı
+Do not look for updates	Güncelleme arama
 Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
 Document {} embedded ({})	{} belgesi gömüldü ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
+Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
 Done ones too	Tamamlananlar da
 Done.	Bitti.
 Door (front)	Kapı (ön)
@@ -655,6 +659,7 @@ Download project	Projeyi indir
 Downloaded {} (version {})	{} indirildi (sürüm {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} parça indirildi (revizyon {}): {} yeni, {} güncellendi
 Downloading OpenECraft {}	OpenECraft {} indiriliyor
+Downloads the new release of OpenECraft, checks it and installs it	OpenECraft'ın yeni sürümünü indirir, denetler ve yükler
 Downstream part	Alt taraftaki parça
 Draft	Taslak
 Draft of revision {} created	Revizyon {} taslağı oluşturuldu
@@ -1032,6 +1037,9 @@ Insert with	Şununla ekle
 Inserted {}	Eklendi {}
 Inside temperature	İç sıcaklık
 Inside without cooling	Soğutmasız iç sıcaklık
+Install OpenECraft {}	OpenECraft {} sürümünü yükle
+Install update	Güncellemeyi yükle
+Install updates automatically	Güncellemeleri otomatik yükle
 Installation conditions of the conductors	İletkenlerin kurulum koşulları
 Installation page {}	Tesisat sayfası {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Tesisat planı – cihazları, kapıları ve duvarları sürükleyerek montaj alanında taşıyın; sayfanın ne gösterdiği sayfa özelliklerinde ayarlanır
@@ -1161,9 +1169,8 @@ Locking…	Kilitleniyor…
 Logic	Mantık
 Logo on the cover page	Kapak sayfasındaki logo
 Longer values are drawn smaller (0 = no limit)	Daha uzun değerler daha küçük çizilir (0 = sınır yok)
-Look for updates when OpenECraft starts	OpenECraft başlarken güncellemeleri ara
 Looking for updates…	Güncellemeler aranıyor…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	GitHub'da OpenECraft'ın yeni sürümünü arar ve arka planda yükler
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub'da OpenECraft'ın yeni bir sürümünü arar; Ayarlar › Güncellemeler arka planda yüklenip yüklenmeyeceğini belirler
 Loop	Döngü
 Lower edge	Alt kenar
 Lowest fault current	En düşük arıza akımı
@@ -1407,6 +1414,7 @@ Not saved yet	Henüz kaydedilmedi
 Not saved, locked or changed by another user	Kaydedilmedi, başka bir kullanıcı tarafından kilitlendi veya değiştirildi
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Alınmadı: tek başına sol düğme seçer, çizer ve taşır; bir değiştirici tuşu basılı tutun veya başka bir düğme kullanın.
 Not the shared project: changes are saved locally until it is opened on the project server again	Paylaşılan proje değil: proje sunucusunda yeniden açılana kadar değişiklikler yerel olarak kaydedilir
+Not this time	Bu sefer değil
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing left in this list.	Bu listede bir şey kalmadı.
 Nothing to show	Gösterilecek bir şey yok
@@ -1423,6 +1431,7 @@ Object	Nesne
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
 Off	Kapalı
+Offer it again	Yeniden öner
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Bir satırdan sonrakine kaydırma: listeler için aşağı doğru, yan yana satırlar için yana doğru
 Older version: {}	Daha eski sürüm: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Dokunmatik ekranda ve dokunmatik yüzeyde. Yalnızca kaydır: kıstırma yakınlaştırmaz; yalnızca yakınlaştır: sistemin dokunmatik yüzeyleri ayırt ettiği yerde iki parmakla kaydırma da yakınlaştırır. Tek parmak sol fare düğmesi gibi çalışır.
@@ -1459,6 +1468,7 @@ Open to {}: wires cross beside the mounting plates	{} tarafına açık: teller m
 Open walls and floors	Duvarları ve zeminleri aç
 Open, save, import, export, print and the settings	Açma, kaydetme, içe ve dışa aktarma, yazdırma ve ayarlar
 Open-circuit voltage	Açık devre gerilimi
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft kendiliğinden yeni sürüm aramaz; Güncellemeleri denetle siz istediğinizde arar.
 OpenECraft page templates	OpenECraft sayfa şablonları
 OpenECraft page templates (JSON)	OpenECraft sayfa şablonları (JSON)
 OpenECraft project	OpenECraft projesi
@@ -1481,6 +1491,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} kullanılabilir
 OpenECraft {} is installed and starts next time	OpenECraft {} yüklendi ve bir sonraki başlatmada açılacak
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}, OpenECraft'ı kapattığınızda yüklenecek
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}, OpenECraft'ı bu sefer kapattığınızda yüklenmez
+OpenECraft {} is skipped	OpenECraft {} atlandı
 OpenECraft {} is up to date	OpenECraft {} güncel
 Opened {}	{} açıldı
 Opened {} from Vault (version {})	{} Vault'tan açıldı (sürüm {})
@@ -2098,6 +2110,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Vaziyet planı, bina {}
 Size {} × {} mm	Boyut {} × {} mm
 Sizes at the scale of the page, {}	Sayfanın ölçeğinde boyutlar, {}
+Skip this version	Bu sürümü atla
 Slot	Yuva
 Slot depth	Kanal derinliği
 Slots	Slotlar
@@ -2213,6 +2226,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Diğer atamalar ne verirse versin rolün haklarını geri alır
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	En düşük ağırlıklı yolu seçer: ızgara adımı cinsinden uzunluğu, büküm başına 1,2 ve kesişilen tel başına 1,5. Kapalı: teller uzar ve köşelerini korur.
 Target languages	Hedef diller
+Tell me of new releases, install them when I say so	Yeni sürümleri bildir, ben söyleyince yükle
 Temperature rise at the roof against the middle (IEC/TR 60890)	Tavandaki sıcaklık artışı, ortaya göre (IEC/TR 60890)
 Template	Şablon
 Template parameters	Şablon parametreleri

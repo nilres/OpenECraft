@@ -64,6 +64,7 @@ A new enclosure standing in this room	En ny kapsling i det här rummet
 A new project	Ett nytt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version laddas ned i bakgrunden och installeras när du stänger OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version laddas ned i bakgrunden och ersätter den här installationen; den används från nästa start.
+A new release is shown in the status bar; Install update downloads and installs it.	En ny version visas i statusfältet; Installera uppdatering laddar ned och installerar den.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Ett numrerat avsnitt som innehåller sidor som en mapp; sidnamnen börjar med dess nummer (2.3.1)
 A page for every level that has none yet	En sida för varje våning som ännu inte har någon
 A picture kept in the form, e.g. the company logo	En bild som sparas i formuläret, t.ex. företagets logotyp
@@ -630,9 +631,12 @@ Distribute vertically	Fördela vertikalt
 Distributed neutral	Distribuerad neutralledare
 Diversity factor	Sammanlagringsfaktor
 Divider	Skiljevägg
+Do not look for updates	Sök inte efter uppdateringar
 Do the gesture…	Gör gesten…
 Dock	Docka
 Document {} embedded ({})	Dokument {} inbäddat ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installerar inte den nedladdade uppdateringen när du stänger OpenECraft den här gången; den erbjuds igen vid nästa start
+Does not offer this release of OpenECraft again; a newer one is offered as before	Erbjuder inte den här versionen av OpenECraft igen; en nyare erbjuds som tidigare
 Done ones too	Även klara
 Done.	Klart.
 Door (front)	Dörr (framsida)
@@ -655,6 +659,7 @@ Download project	Ladda ned projekt
 Downloaded {} (version {})	{} nedladdad (version {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} artiklar nedladdade (revision {}): {} nya, {} uppdaterade
 Downloading OpenECraft {}	Laddar ned OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Laddar ned den nya versionen av OpenECraft, kontrollerar den och installerar den
 Downstream part	Underordnad artikel
 Draft	Utkast
 Draft of revision {} created	Utkast till revision {} skapat
@@ -1032,6 +1037,9 @@ Insert with	Infoga med
 Inserted {}	Infogat {}
 Inside temperature	Innertemperatur
 Inside without cooling	Inne utan kylning
+Install OpenECraft {}	Installera OpenECraft {}
+Install update	Installera uppdatering
+Install updates automatically	Installera uppdateringar automatiskt
 Installation conditions of the conductors	Förläggningsförhållanden för ledarna
 Installation page {}	Installationssida {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installationsplan – dra apparater, dörrar och väggar för att flytta dem i monteringsutrymmet; vad sidan visar ställs in i sidegenskaperna
@@ -1161,9 +1169,8 @@ Locking…	Låser…
 Logic	Logik
 Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
-Look for updates when OpenECraft starts	Sök efter uppdateringar när OpenECraft startar
 Looking for updates…	Söker efter uppdateringar…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Söker efter en ny version av OpenECraft på GitHub och installerar den i bakgrunden
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
 Loop	Slinga
 Lower edge	Nederkant
 Lowest fault current	Lägsta felström
@@ -1407,6 +1414,7 @@ Not saved yet	Inte sparat ännu
 Not saved, locked or changed by another user	Inte sparat, låst eller ändrat av en annan användare
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Inte tagen: vänster knapp ensam markerar, ritar och flyttar; håll ned en modifieringstangent eller använd en annan knapp.
 Not the shared project: changes are saved locally until it is opened on the project server again	Inte det delade projektet: ändringar sparas lokalt tills det öppnas på projektservern igen
+Not this time	Inte den här gången
 Nothing exchanged yet.	Inget har utbytts ännu.
 Nothing left in this list.	Inget kvar i den här listan.
 Nothing to show	Inget att visa
@@ -1423,6 +1431,7 @@ Object	Objekt
 Of the outer diameter, as laid fixed	Av ytterdiametern, fast förlagd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av ytterdiametern; rör böjs med böjar på en och en halv diameter
 Off	Av
+Offer it again	Erbjud igen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Förskjutning från en rad till nästa: nedåt för listor, åt sidan för rader bredvid varandra
 Older version: {}	Äldre version: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På pekskärm och styrplatta. Endast panorera: nypning zoomar inte; endast zooma: rullning med två fingrar på styrplattan zoomar också, där systemet skiljer ut styrplattor. Ett finger fungerar som vänster musknapp.
@@ -1459,6 +1468,7 @@ Open to {}: wires cross beside the mounting plates	Öppen mot {}: ledningar går
 Open walls and floors	Öppna väggar och golv
 Open, save, import, export, print and the settings	Öppna, spara, importera, exportera, skriva ut och inställningarna
 Open-circuit voltage	Tomgångsspänning
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft söker inte efter nya versioner på egen hand; Sök efter uppdateringar söker när du ber om det.
 OpenECraft page templates	OpenECraft-sidmallar
 OpenECraft page templates (JSON)	OpenECraft-sidmallar (JSON)
 OpenECraft project	OpenECraft-projekt
@@ -1481,6 +1491,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} finns tillgänglig
 OpenECraft {} is installed and starts next time	OpenECraft {} är installerat och startar nästa gång
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} installeras när du stänger OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} installeras inte när du stänger OpenECraft den här gången
+OpenECraft {} is skipped	OpenECraft {} hoppas över
 OpenECraft {} is up to date	OpenECraft {} är aktuell
 Opened {}	{} öppnad
 Opened {} from Vault (version {})	{} öppnad från Vault (version {})
@@ -2098,6 +2110,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situationsplan, byggnad {}
 Size {} × {} mm	Storlek {} × {} mm
 Sizes at the scale of the page, {}	Storlekar i sidans skala, {}
+Skip this version	Hoppa över den här versionen
 Slot	Kortplats
 Slot depth	Spårdjup
 Slots	Kortplatser
@@ -2213,6 +2226,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Tar bort rollens behörigheter, oavsett vad andra tilldelningar ger
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Tar vägen med lägst vikt: dess längd i rastersteg, 1,2 per böj och 1,5 per korsad ledning. Av: ledningarna sträcks och behåller sina hörn.
 Target languages	Målspråk
+Tell me of new releases, install them when I say so	Berätta om nya versioner, installera dem när jag säger till
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturhöjning vid taket jämfört med mitten (IEC/TR 60890)
 Template	Mall
 Template parameters	Mallparametrar

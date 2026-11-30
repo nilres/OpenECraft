@@ -133,3 +133,17 @@ fn counts_of_one_use_their_own_sentence() {
         assert_eq!(counted(4, "1 note", "4 notes".into()), "4 notes");
     });
 }
+
+#[test]
+fn updates_switched_off_before_stay_off() {
+    let mut old: ShellState = serde_json::from_str(r#"{"update_check":false}"#).unwrap();
+    old.migrate_update_check();
+    assert_eq!(old.updates, crate::updater::Policy::Off);
+    let mut new: ShellState = serde_json::from_str("{}").unwrap();
+    new.migrate_update_check();
+    assert_eq!(new.updates, crate::updater::Policy::Automatic, "stores written before install as before");
+    let shell = ShellState { updates: crate::updater::Policy::Ask, skipped_version: "0.2.0".into(), ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.updates, crate::updater::Policy::Ask);
+    assert_eq!(stored.skipped_version, "0.2.0");
+}

@@ -156,8 +156,13 @@ struct ShellState {
     gpu_3d: bool,
     /// The data portal shows the logos of the parts server's catalogs.
     catalog_logos: bool,
-    /// Look for a new release when the editor starts (and install it).
+    /// Look for a new release when the editor starts: what was stored before
+    /// `updates`, kept in step with it for older versions (`migrate_update_check`).
     update_check: bool,
+    /// What the editor does about new releases (Settings › Updates).
+    updates: crate::updater::Policy,
+    /// The release the user skipped: a check at start passes it over.
+    skipped_version: String,
     /// The title bar shows the button of the Discord server.
     discord_button: bool,
     /// The main window keeps the title bar of the system instead of the app's
@@ -201,6 +206,8 @@ impl Default for ShellState {
             gpu_3d: true,
             catalog_logos: true,
             update_check: true,
+            updates: crate::updater::Policy::default(),
+            skipped_version: String::new(),
             discord_button: true,
             system_title_bar: false,
             nav: openecraft_ui::nav::Settings::default(),
@@ -213,6 +220,13 @@ impl Default for ShellState {
 }
 
 impl ShellState {
+    /// The check at start switched off before the policies of updates: off it stays.
+    fn migrate_update_check(&mut self) {
+        if !self.update_check {
+            self.updates = crate::updater::Policy::Off;
+        }
+    }
+
     fn migrate_wheel_source_policy(&mut self) {
         if !self.wheel_source_policy_migrated {
             self.nav.wheel_source_policy =
@@ -596,6 +610,7 @@ impl App {
             }
         }
         shell.migrate_wheel_source_policy();
+        shell.migrate_update_check();
         openecraft_i18n::init(language.as_deref());
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
         let parts_db = parts_db.unwrap_or_default();
@@ -793,8 +808,9 @@ impl App {
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
         // In the background: without a connection nothing waits for it.
-        if app.shell.update_check && crate::updater::allowed_at_start() {
-            app.updater.start(&cc.egui_ctx, false);
+        if app.shell.updates.looks_at_start() && crate::updater::allowed_at_start() {
+            let wish = app.shell.updates.wish(false, &app.shell.skipped_version);
+            app.updater.start(&cc.egui_ctx, false, wish);
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
@@ -1521,6 +1537,7 @@ impl eframe::App for App {
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, RECENT_KEY, &self.recent);
         let mut shell = self.shell.clone();
+        shell.update_check = shell.updates.looks_at_start();
         shell.dirty = self.session.dirty();
         shell.closed = self.closed;
         shell.view_3d = self.panel_ui.prefs_3d;

@@ -64,6 +64,7 @@ A new enclosure standing in this room	Új szekrény ebben a helyiségben
 A new project	Új projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Az új verzió a háttérben töltődik le, és az OpenECraft bezárásakor települ.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Az új verzió a háttérben töltődik le, és lecseréli ezt a telepítést; a következő indítástól használatos.
+A new release is shown in the status bar; Install update downloads and installs it.	Az új verzió megjelenik az állapotsorban; a Frissítés telepítése letölti és telepíti.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Számozott szakasz, amely mappaként tartalmazza az oldalakat; az oldalnevek a számával kezdődnek (2.3.1)
 A page for every level that has none yet	Egy oldal minden olyan szinthez, amelynek még nincs
 A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl. a cég logója
@@ -630,9 +631,12 @@ Distribute vertically	Elosztás függőlegesen
 Distributed neutral	Kivezetett nullavezető
 Diversity factor	Egyidejűségi tényező
 Divider	Elválasztó
+Do not look for updates	Ne keressen frissítéseket
 Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
+Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
 Done ones too	A befejezettek is
 Done.	Kész.
 Door (front)	Ajtó (elölről)
@@ -655,6 +659,7 @@ Download project	Projekt letöltése
 Downloaded {} (version {})	{} letöltve ({} verzió)
 Downloaded {} parts (revision {}): {} new, {} updated	{} alkatrész letöltve ({}. revízió): {} új, {} frissítve
 Downloading OpenECraft {}	Az OpenECraft {} letöltése
+Downloads the new release of OpenECraft, checks it and installs it	Letölti az OpenECraft új verzióját, ellenőrzi és telepíti
 Downstream part	Utána kapcsolt alkatrész
 Draft	Tervezet
 Draft of revision {} created	A(z) {} revízió piszkozata létrehozva
@@ -1032,6 +1037,9 @@ Insert with	Beszúrás ezzel
 Inserted {}	Beillesztve: {}
 Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
+Install OpenECraft {}	OpenECraft {} telepítése
+Install update	Frissítés telepítése
+Install updates automatically	Frissítések automatikus telepítése
 Installation conditions of the conductors	A vezetők fektetési feltételei
 Installation page {}	Szerelési oldal {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Telepítési terv – a készülékek, ajtók és falak húzásával mozgathatók a szerelési térben; hogy mit mutat az oldal, az oldaltulajdonságokban állítható be
@@ -1161,9 +1169,8 @@ Locking…	Zárolás…
 Logic	Logika
 Logo on the cover page	Logó a fedlapon
 Longer values are drawn smaller (0 = no limit)	A hosszabb értékek kisebben jelennek meg (0 = nincs korlát)
-Look for updates when OpenECraft starts	Frissítések keresése az OpenECraft indításakor
 Looking for updates…	Frissítések keresése…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Új OpenECraft-verziót keres a GitHubon, és a háttérben telepíti
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Az OpenECraft új verzióját keresi a GitHubon; a Beállítások › Frissítések határozza meg, hogy a háttérben települ-e
 Loop	Kör
 Lower edge	Alsó él
 Lowest fault current	Legkisebb hibaáram
@@ -1407,6 +1414,7 @@ Not saved yet	Még nincs mentve
 Not saved, locked or changed by another user	Nincs mentve, egy másik felhasználó zárolta vagy módosította
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nincs átvéve: a bal gomb önmagában kijelöl, rajzol és mozgat; tartson nyomva egy módosítóbillentyűt, vagy használjon másik gombot.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nem a megosztott projekt: a módosítások helyben mentődnek, amíg újra meg nem nyitják a projektkiszolgálón
+Not this time	Most nem
 Nothing exchanged yet.	Még nem történt adatcsere.
 Nothing left in this list.	Ebben a listában nem maradt semmi.
 Nothing to show	Nincs megjeleníthető elem
@@ -1423,6 +1431,7 @@ Object	Objektum
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják
 Off	Ki
+Offer it again	Újbóli felajánlás
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Érintőképernyőn és érintőpadon. Csak mozgatás: a csippentés nem nagyít; csak nagyítás: a kétujjas görgetés az érintőpadon is nagyít, ahol a rendszer megkülönbözteti az érintőpadokat. Egy ujj a bal egérgombként működik.
@@ -1459,6 +1468,7 @@ Open to {}: wires cross beside the mounting plates	Nyitott ehhez: {}: a vezeték
 Open walls and floors	Falak és padlók megnyitása
 Open, save, import, export, print and the settings	Megnyitás, mentés, importálás, exportálás, nyomtatás és a beállítások
 Open-circuit voltage	Üresjárási feszültség
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	Az OpenECraft magától nem keres új verziókat; a Frissítések keresése akkor keres, amikor kéri.
 OpenECraft page templates	OpenECraft-oldalsablonok
 OpenECraft page templates (JSON)	OpenECraft-oldalsablonok (JSON)
 OpenECraft project	OpenECraft-projekt
@@ -1481,6 +1491,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Elérhető az OpenECraft {}
 OpenECraft {} is installed and starts next time	Az OpenECraft {} telepítve, a következő indításkor elindul
 OpenECraft {} is installed when you close OpenECraft	Az OpenECraft {} az OpenECraft bezárásakor települ
+OpenECraft {} is not installed when you close OpenECraft this time	Az OpenECraft {} nem települ, amikor most bezárja az OpenECraftot
+OpenECraft {} is skipped	Az OpenECraft {} kihagyva
 OpenECraft {} is up to date	Az OpenECraft {} naprakész
 Opened {}	{} megnyitva
 Opened {} from Vault (version {})	{} megnyitva a Vaultból ({} verzió)
@@ -2098,6 +2110,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Helyszínrajz, {} épület
 Size {} × {} mm	Méret: {} × {} mm
 Sizes at the scale of the page, {}	Méretek az oldal léptékében, {}
+Skip this version	Verzió kihagyása
 Slot	Hasíték
 Slot depth	Horonymélység
 Slots	Slotok
@@ -2213,6 +2226,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Visszavonja a szerepkör jogosultságait, függetlenül attól, hogy más hozzárendelések mit adnak
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	A legkisebb súlyú utat választja: hossza rácslépésekben, töréspontonként 1,2 és keresztezett vezetékenként 1,5. Ki: a vezetékek megnyúlnak, és megtartják a sarkaikat.
 Target languages	Célnyelvek
+Tell me of new releases, install them when I say so	Új verziók jelzése, telepítés csak kérésre
 Temperature rise at the roof against the middle (IEC/TR 60890)	Hőmérséklet-emelkedés a tetőnél a középhez képest (IEC/TR 60890)
 Template	Sablon
 Template parameters	Sablonparaméterek

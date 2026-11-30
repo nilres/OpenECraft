@@ -424,7 +424,7 @@ impl Page {
             Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault],
             Page::Print => &[C::PrintAll, C::PrintPage],
             Page::Info => &[C::ProjectProperties, C::ProjectManagement, C::MessagesPane, C::Revisions],
-            Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate],
+            Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate, C::DownloadUpdate, C::SkipUpdate, C::PostponeUpdate],
         }
     }
 }

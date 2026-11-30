@@ -139,8 +139,14 @@ adelante sin ningún mensaje. Una versión más reciente se descarga, se comprue
 
 La barra de estado muestra la descarga y *Reiniciar y actualizar*; *Archivo › Ayuda ›
 Buscar actualizaciones* vuelve a mirar e informa de cada resultado. *Ajustes ›
-Actualizaciones* desactiva la comprobación al inicio; la variable de entorno
-`OPENECRAFT_NO_UPDATE_CHECK` (cualquier valor) lo hace para todos los usuarios de un
+Actualizaciones* decide qué pasa con una versión nueva: *Instalar las actualizaciones
+automáticamente* (como arriba, la opción por defecto), *Avisarme de las nuevas versiones
+e instalarlas cuando yo lo diga* (la barra de estado ofrece *Instalar la actualización*)
+o *No buscar actualizaciones* (solo *Buscar actualizaciones* mira, y solo ofrece).
+*Omitir esta versión* pasa por alto una versión hasta que sale una más reciente; *Esta
+vez no* impide que un instalador de Windows descargado se ejecute al cerrar el editor, se
+ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPDATE_CHECK`
+(cualquier valor) desactiva la comprobación al inicio para todos los usuarios de un
 equipo. La versión web no tiene actualización propia.
 
 Al primer inicio de una versión nueva, la ventana *Novedades de OpenECraft* muestra los

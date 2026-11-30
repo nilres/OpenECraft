@@ -127,9 +127,15 @@ it carries on without a message. A newer release is downloaded, checked against 
 | deb, rpm, Flatpak, Snap, tar.gz, own build | the status bar only tells of the new version and links its release page |
 
 The status bar shows the download and *Restart and update*; *File › Help › Check for
-updates* looks again and reports every outcome. *Settings › Updates* switches the check
-at start off, the environment variable `OPENECRAFT_NO_UPDATE_CHECK` (any value) does so
-for all users of a computer. The web version has no update of its own.
+updates* looks again and reports every outcome. *Settings › Updates* decides what
+happens to a new release: *Install updates automatically* (as above, the default), *Tell
+me of new releases, install them when I say so* (the status bar offers *Install update*)
+or *Do not look for updates* (only *Check for updates* looks, and it only offers).
+*Skip this version* passes a release over until a newer one comes out; *Not this time*
+keeps a downloaded Windows setup from running when the editor is closed, it is offered
+again at the next start. The environment variable `OPENECRAFT_NO_UPDATE_CHECK` (any
+value) switches the check at start off for all users of a computer. The web version has
+no update of its own.
 
 At the first start of a new version the window *What's new in OpenECraft* shows the
 changes of the versions since the one used last, as `CHANGELOG.md` lists them (in

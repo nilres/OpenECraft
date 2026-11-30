@@ -64,6 +64,7 @@ A new enclosure standing in this room	Новий корпус у цьому пр
 A new project	Новий проєкт
 A new release is downloaded in the background and installed when you close OpenECraft.	Нова версія завантажується у фоновому режимі й встановлюється під час закриття OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Нова версія завантажується у фоновому режимі й замінює цю інсталяцію; вона використовується з наступного запуску.
+A new release is shown in the status bar; Install update downloads and installs it.	Нова версія показується в рядку стану; Встановити оновлення завантажує та встановлює її.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Нумерований розділ, що містить сторінки як тека; імена сторінок починаються з його номера (2.3.1)
 A page for every level that has none yet	Сторінка для кожного рівня, який її ще не має
 A picture kept in the form, e.g. the company logo	Зображення, збережене у формі, наприклад логотип компанії
@@ -629,9 +630,12 @@ Distribute vertically	Розподілити вертикально
 Distributed neutral	Розподілений нейтральний провідник
 Diversity factor	Коефіцієнт одночасності
 Divider	Розділювальна перегородка
+Do not look for updates	Не шукати оновлення
 Do the gesture…	Виконайте жест…
 Dock	Закріпити
 Document {} embedded ({})	Документ {} вбудовано ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не встановлює завантажене оновлення під час цього закриття OpenECraft; його буде знову запропоновано під час наступного запуску
+Does not offer this release of OpenECraft again; a newer one is offered as before	Більше не пропонує цю версію OpenECraft; новіша пропонується як раніше
 Done ones too	Також виконані
 Done.	Готово.
 Door (front)	Двері (спереду)
@@ -654,6 +658,7 @@ Download project	Завантажити проєкт
 Downloaded {} (version {})	{} завантажено (версія {})
 Downloaded {} parts (revision {}): {} new, {} updated	Завантажено виробів: {} (ревізія {}): нових – {}, оновлених – {}
 Downloading OpenECraft {}	Завантаження OpenECraft {}
+Downloads the new release of OpenECraft, checks it and installs it	Завантажує нову версію OpenECraft, перевіряє її та встановлює
 Downstream part	Наступний виріб
 Draft	Чернетка
 Draft of revision {} created	Чернетку ревізії {} створено
@@ -1031,6 +1036,9 @@ Insert with	Вставити з
 Inserted {}	Вставлено {}
 Inside temperature	Внутрішня температура
 Inside without cooling	Усередині без охолодження
+Install OpenECraft {}	Встановити OpenECraft {}
+Install update	Встановити оновлення
+Install updates automatically	Встановлювати оновлення автоматично
 Installation conditions of the conductors	Умови прокладання провідників
 Installation page {}	Сторінка електроустановки {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	План інсталяції – перетягуйте пристрої, двері та стіни, щоб перемістити їх у монтажному просторі; що показує сторінка, задається у властивостях сторінки
@@ -1160,9 +1168,8 @@ Locking…	Блокування…
 Logic	Логіка
 Logo on the cover page	Логотип на титульній сторінці
 Longer values are drawn smaller (0 = no limit)	Довші значення відображаються меншими (0 = без обмеження)
-Look for updates when OpenECraft starts	Шукати оновлення під час запуску OpenECraft
 Looking for updates…	Пошук оновлень…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Шукає нову версію OpenECraft на GitHub і встановлює її у фоновому режимі
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Шукає нову версію OpenECraft на GitHub; Параметри › Оновлення визначають, чи встановлюється вона у фоні
 Loop	Контур
 Lower edge	Нижній край
 Lowest fault current	Найменший струм замикання
@@ -1406,6 +1413,7 @@ Not saved yet	Ще не збережено
 Not saved, locked or changed by another user	Не збережено, заблоковано або змінено іншим користувачем
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Не прийнято: сама ліва кнопка вибирає, малює та переміщує; утримуйте модифікатор або використайте іншу кнопку.
 Not the shared project: changes are saved locally until it is opened on the project server again	Це не спільний проєкт: зміни зберігаються локально, доки його знову не відкрито на сервері проєктів
+Not this time	Не зараз
 Nothing exchanged yet.	Обміну ще не було.
 Nothing left in this list.	У цьому списку нічого не залишилося.
 Nothing to show	Нічого показати
@@ -1422,6 +1430,7 @@ Object	Об’єкт
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Від зовнішнього діаметра; труби згинаються відводами у півтора діаметра
 Off	Вимк.
+Offer it again	Пропонувати знову
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Зміщення від одного рядка до наступного: донизу для списків, убік для рядків, розташованих поруч
 Older version: {}	Старіша версія: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	На сенсорному екрані й тачпаді. Лише зсув: щипок не масштабує; лише масштабування: прокручування двома пальцями на тачпаді теж масштабує, якщо система розрізняє тачпади. Один палець працює як ліва кнопка миші.
@@ -1458,6 +1467,7 @@ Open to {}: wires cross beside the mounting plates	Відкрито до {}: п�
 Open walls and floors	Відкрити стіни й підлоги
 Open, save, import, export, print and the settings	Відкриття, збереження, імпорт, експорт, друк і параметри
 Open-circuit voltage	Напруга холостого ходу
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft сам не шукає нові версії; Перевірити оновлення шукає їх на ваш запит.
 OpenECraft page templates	Шаблони сторінок OpenECraft
 OpenECraft page templates (JSON)	Шаблони сторінок OpenECraft (JSON)
 OpenECraft project	Проєкт OpenECraft
@@ -1480,6 +1490,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версія OpenECraft {}
 OpenECraft {} is installed and starts next time	OpenECraft {} встановлено, він запуститься наступного разу
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} буде встановлено після закриття OpenECraft
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не буде встановлено під час цього закриття OpenECraft
+OpenECraft {} is skipped	OpenECraft {} пропущено
 OpenECraft {} is up to date	Встановлено актуальну версію OpenECraft {}
 Opened {}	Відкрито {}
 Opened {} from Vault (version {})	{} відкрито з Vault (версія {})
@@ -2097,6 +2109,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Ситуаційний план, будівля {}
 Size {} × {} mm	Розмір {} × {} мм
 Sizes at the scale of the page, {}	Розміри в масштабі сторінки, {}
+Skip this version	Пропустити цю версію
 Slot	Паз
 Slot depth	Глибина штроби
 Slots	Слоти
@@ -2212,6 +2225,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Позбавляє прав ролі незалежно від того, що надають інші призначення
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Обирає шлях із найменшою вагою: його довжина в кроках сітки, 1,2 за згин і 1,5 за перетнутий провід. Вимк.: проводи розтягуються та зберігають свої кути.
 Target languages	Цільові мови
+Tell me of new releases, install them when I say so	Повідомляти про нові версії, встановлювати за моїм рішенням
 Temperature rise at the roof against the middle (IEC/TR 60890)	Підвищення температури під дахом відносно середини (IEC/TR 60890)
 Template	Шаблон
 Template parameters	Параметри шаблону

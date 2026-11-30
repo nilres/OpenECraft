@@ -63,6 +63,7 @@ A new enclosure standing in this room	この部屋に置く新しいエンクロ
 A new project	新しいプロジェクト
 A new release is downloaded in the background and installed when you close OpenECraft.	新しいリリースはバックグラウンドでダウンロードされ、OpenECraft を閉じるとインストールされます。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新しいリリースはバックグラウンドでダウンロードされ、このインストールを置き換えます。次回の起動から使われます。
+A new release is shown in the status bar; Install update downloads and installs it.	新しいリリースはステータス バーに表示されます。更新をインストール でダウンロードしてインストールします。
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	フォルダーのようにページを含む番号付きセクション。ページ名はその番号で始まります (2.3.1)
 A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
@@ -622,9 +623,12 @@ Distribute vertically	垂直方向に均等配置
 Distributed neutral	中性線を配線
 Diversity factor	分散率
 Divider	セパレーター
+Do not look for updates	更新を確認しない
 Do the gesture…	ジェスチャーを行ってください…
 Dock	ドッキング
 Document {} embedded ({})	ドキュメント {} を埋め込みました ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	今回 OpenECraft を閉じるときにはダウンロードした更新をインストールしません。次回の起動時に再び提示されます
+Does not offer this release of OpenECraft again; a newer one is offered as before	この OpenECraft のリリースを再び提示しません。より新しいリリースは今までどおり提示されます
 Done ones too	完了したものも表示
 Done.	完了しました。
 Door (front)	扉 (前面)
@@ -647,6 +651,7 @@ Download project	プロジェクトをダウンロード
 Downloaded {} (version {})	{} をダウンロードしました (バージョン {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} 個の部品をダウンロードしました (リビジョン {}): 新規 {}、更新 {}
 Downloading OpenECraft {}	OpenECraft {} をダウンロード中
+Downloads the new release of OpenECraft, checks it and installs it	OpenECraft の新しいリリースをダウンロードし、確認してインストールします
 Downstream part	下位部品
 Draft	ドラフト
 Draft of revision {} created	リビジョン {} のドラフトを作成しました
@@ -1020,6 +1025,9 @@ Insert with	挿入方法
 Inserted {}	{} に挿入済み
 Inside temperature	内部温度
 Inside without cooling	冷却なしの内部温度
+Install OpenECraft {}	OpenECraft {} をインストール
+Install update	更新をインストール
+Install updates automatically	更新を自動的にインストールする
 Installation conditions of the conductors	導体の布設条件
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	設置図 – 機器、ドア、壁をドラッグするとレイアウト空間で移動します。ページに表示する内容はページプロパティで設定します
 Installation zones	設置ゾーン
@@ -1141,9 +1149,8 @@ Locking…	ロックしています…
 Logic	ロジック
 Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
-Look for updates when OpenECraft starts	OpenECraft の起動時に更新を確認する
 Looking for updates…	更新を確認しています…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	GitHub で OpenECraft の新しいリリースを探し、バックグラウンドでインストールします
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
 Loop	ループ
 Lower edge	下端
 Lowest fault current	最小故障電流
@@ -1385,6 +1392,7 @@ Not saved yet	未保存
 Not saved, locked or changed by another user	他のユーザーがロックまたは変更しているため保存されていません
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	使えません：左ボタンのみは選択、描画、移動に使われます。モディファイアキーを押すか別のボタンを使ってください。
 Not the shared project: changes are saved locally until it is opened on the project server again	共有プロジェクトではありません：プロジェクトサーバーで再度開くまで変更はローカルに保存されます
+Not this time	今回はしない
 Nothing exchanged yet.	まだ何も交換されていません。
 Nothing left in this list.	このリストには何も残っていません。
 Nothing to show	表示する項目がありません
@@ -1401,6 +1409,7 @@ Object	オブジェクト
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
 Off	オフ
+Offer it again	再び提示する
 Offset from one row to the next: downwards for lists, sideways for rows side by side	行から次の行へのオフセット: リストの場合は下方向、横に並ぶ行の場合は横方向
 Older version: {}	古いバージョン：{}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	タッチスクリーンとトラックパッドで有効です。パンのみ：ピンチでズームしません。ズームのみ：システムがトラックパッドを区別できる場合、トラックパッドでの 2 本指スクロールもズームします。1 本指はマウスの左ボタンと同じです。
@@ -1437,6 +1446,7 @@ Open to {}: wires cross beside the mounting plates	{} へ開放: 電線は取付
 Open walls and floors	壁と床を開く
 Open, save, import, export, print and the settings	開く、保存、インポート、エクスポート、印刷と設定
 Open-circuit voltage	開放電圧
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft は自動では新しいリリースを探しません。必要なときに 更新を確認 で探します。
 OpenECraft page templates	OpenECraft ページテンプレート
 OpenECraft page templates (JSON)	OpenECraft ページテンプレート (JSON)
 OpenECraft project	OpenECraft プロジェクト
@@ -1459,6 +1469,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} が利用可能です
 OpenECraft {} is installed and starts next time	OpenECraft {} がインストールされ、次回から起動します
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} は OpenECraft を閉じるとインストールされます
+OpenECraft {} is not installed when you close OpenECraft this time	今回 OpenECraft を閉じるときには OpenECraft {} はインストールされません
+OpenECraft {} is skipped	OpenECraft {} はスキップされます
 OpenECraft {} is up to date	OpenECraft {} は最新です
 Opened {}	{} を開きました
 Opened {} from Vault (version {})	Vault から {} を開きました (バージョン {})
@@ -2067,6 +2079,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	配置図、建物 {}
 Size {} × {} mm	サイズ {} × {} mm
 Sizes at the scale of the page, {}	ページの尺度でのサイズ、{}
+Skip this version	このバージョンをスキップ
 Slot	長穴
 Slot depth	溝の深さ
 Slots	スロット
@@ -2181,6 +2194,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	他の付与内容にかかわらず、ロールの権限を取り消します
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	重みが最小の経路を選びます: グリッド単位の長さ、曲がりごとに 1.2、交差する配線ごとに 1.5。オフ: 配線は伸びて角を保ちます。
 Target languages	ターゲット言語
+Tell me of new releases, install them when I say so	新しいリリースを知らせ、指示したときにインストールする
 Temperature rise at the roof against the middle (IEC/TR 60890)	中央部に対する天井部の温度上昇 (IEC/TR 60890)
 Template	テンプレート
 Template parameters	テンプレートパラメーター

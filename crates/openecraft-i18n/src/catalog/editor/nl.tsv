@@ -64,6 +64,7 @@ A new enclosure standing in this room	Een nieuwe behuizing in deze ruimte
 A new project	Een nieuw project
 A new release is downloaded in the background and installed when you close OpenECraft.	Een nieuwe versie wordt op de achtergrond gedownload en geïnstalleerd wanneer u OpenECraft sluit.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Een nieuwe versie wordt op de achtergrond gedownload en vervangt deze installatie; ze wordt vanaf de volgende start gebruikt.
+A new release is shown in the status bar; Install update downloads and installs it.	Een nieuwe versie verschijnt in de statusbalk; Update installeren downloadt en installeert die.
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Een genummerde sectie die pagina's bevat zoals een map; de paginanamen beginnen met het nummer ervan (2.3.1)
 A page for every level that has none yet	Een pagina voor elk niveau dat er nog geen heeft
 A picture kept in the form, e.g. the company logo	Een afbeelding die in het formulier wordt bewaard, bijv. het bedrijfslogo
@@ -630,9 +631,12 @@ Distribute vertically	Verticaal verdelen
 Distributed neutral	Meegevoerde neutrale geleider
 Diversity factor	Gelijktijdigheidsfactor
 Divider	Scheidingsschot
+Do not look for updates	Niet naar updates zoeken
 Do the gesture…	Maak het gebaar…
 Dock	Vastzetten
 Document {} embedded ({})	Document {} ingesloten ({})
+Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installeert de gedownloade update niet wanneer u OpenECraft deze keer sluit; die wordt bij de volgende start opnieuw aangeboden
+Does not offer this release of OpenECraft again; a newer one is offered as before	Biedt deze versie van OpenECraft niet meer aan; een nieuwere wordt zoals voorheen aangeboden
 Done ones too	Ook afgehandelde
 Done.	Gereed.
 Door (front)	Deur (voorkant)
@@ -655,6 +659,7 @@ Download project	Project downloaden
 Downloaded {} (version {})	{} gedownload (versie {})
 Downloaded {} parts (revision {}): {} new, {} updated	{} artikelen gedownload (revisie {}): {} nieuw, {} bijgewerkt
 Downloading OpenECraft {}	OpenECraft {} wordt gedownload
+Downloads the new release of OpenECraft, checks it and installs it	Downloadt de nieuwe versie van OpenECraft, controleert die en installeert die
 Downstream part	Nageschakeld artikel
 Draft	Concept
 Draft of revision {} created	Concept van revisie {} gemaakt
@@ -1032,6 +1037,9 @@ Insert with	Invoegen met
 Inserted {}	Ingevoegd {}
 Inside temperature	Binnentemperatuur
 Inside without cooling	Binnen zonder koeling
+Install OpenECraft {}	OpenECraft {} installeren
+Install update	Update installeren
+Install updates automatically	Updates automatisch installeren
 Installation conditions of the conductors	Installatieomstandigheden van de geleiders
 Installation page {}	Installatiepagina {}
 Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties	Installatieplan – sleep apparaten, deuren en wanden om ze in de montageruimte te verplaatsen; wat de pagina toont, staat in de pagina-eigenschappen
@@ -1161,9 +1169,8 @@ Locking…	Vergrendelen…
 Logic	Logica
 Logo on the cover page	Logo op het voorblad
 Longer values are drawn smaller (0 = no limit)	Langere waarden worden kleiner getekend (0 = geen limiet)
-Look for updates when OpenECraft starts	Bij het starten van OpenECraft op updates controleren
 Looking for updates…	Zoeken naar updates…
-Looks for a new release of OpenECraft on GitHub and installs it in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft en installeert die op de achtergrond
+Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft; Instellingen › Updates bepaalt of die op de achtergrond wordt geïnstalleerd
 Loop	Lus
 Lower edge	Onderrand
 Lowest fault current	Laagste foutstroom
@@ -1407,6 +1414,7 @@ Not saved yet	Nog niet opgeslagen
 Not saved, locked or changed by another user	Niet opgeslagen, vergrendeld of gewijzigd door een andere gebruiker
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Niet overgenomen: de linkerknop alleen selecteert, tekent en verplaatst; houd een combinatietoets ingedrukt of gebruik een andere knop.
 Not the shared project: changes are saved locally until it is opened on the project server again	Niet het gedeelde project: wijzigingen worden lokaal opgeslagen tot het opnieuw op de projectserver wordt geopend
+Not this time	Deze keer niet
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing left in this list.	Niets meer in deze lijst.
 Nothing to show	Niets weer te geven
@@ -1423,6 +1431,7 @@ Object	Object
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
 Off	Uit
+Offer it again	Opnieuw aanbieden
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Verschuiving van de ene rij naar de volgende: omlaag voor lijsten, zijwaarts voor rijen naast elkaar
 Older version: {}	Oudere versie: {}
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Op een touchscreen en een trackpad. Alleen verschuiven: knijpen zoomt niet; alleen zoomen: scrollen met twee vingers op een trackpad zoomt ook, waar het systeem trackpads herkent. Eén vinger werkt als de linkermuisknop.
@@ -1459,6 +1468,7 @@ Open to {}: wires cross beside the mounting plates	Open naar {}: draden lopen na
 Open walls and floors	Wanden en vloeren openen
 Open, save, import, export, print and the settings	Openen, opslaan, importeren, exporteren, afdrukken en de instellingen
 Open-circuit voltage	Nullastspanning
+OpenECraft does not look for new releases on its own; Check for updates looks when you ask.	OpenECraft zoekt niet uit zichzelf naar nieuwe versies; Controleren op updates zoekt wanneer u daarom vraagt.
 OpenECraft page templates	OpenECraft-paginasjablonen
 OpenECraft page templates (JSON)	OpenECraft-paginasjablonen (JSON)
 OpenECraft project	OpenECraft-project
@@ -1481,6 +1491,8 @@ OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} is beschikbaar
 OpenECraft {} is installed and starts next time	OpenECraft {} is geïnstalleerd en start de volgende keer
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} wordt geïnstalleerd wanneer u OpenECraft sluit
+OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} wordt niet geïnstalleerd wanneer u OpenECraft deze keer sluit
+OpenECraft {} is skipped	OpenECraft {} wordt overgeslagen
 OpenECraft {} is up to date	OpenECraft {} is up-to-date
 Opened {}	{} geopend
 Opened {} from Vault (version {})	{} geopend vanuit Vault (versie {})
@@ -2098,6 +2110,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situatietekening, gebouw {}
 Size {} × {} mm	Afmeting {} × {} mm
 Sizes at the scale of the page, {}	Afmetingen op de schaal van de pagina, {}
+Skip this version	Deze versie overslaan
 Slot	Sleuf
 Slot depth	Sleufdiepte
 Slots	Slots
@@ -2213,6 +2226,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Ontneemt de rechten van de rol, ongeacht wat andere toekenningen geven
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Neemt de weg met het laagste gewicht: de lengte in rasterstappen, 1,2 per bocht en 1,5 per gekruiste draad. Uit: de draden rekken op en houden hun hoeken.
 Target languages	Doeltalen
+Tell me of new releases, install them when I say so	Nieuwe versies melden, installeren wanneer ik dat zeg
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperatuurstijging bij het dak ten opzichte van het midden (IEC/TR 60890)
 Template	Sjabloon
 Template parameters	Sjabloonparameters
