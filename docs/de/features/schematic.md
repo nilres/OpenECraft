@@ -254,6 +254,12 @@ Zeichenfläche und den PDF-, SVG- und DXF-Export gleichermaßen. Befehlszeile / 
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
 `tee`: dot, large_dot, none; `reroute`).
 
+Eine Leitung, die am Anschluss eines Betriebsmittels endet, gehört zu diesem Anschluss:
+Eine Leitung, die über den Anschluss hinwegläuft, ist dort nicht verbunden (keine
+T-Verbindung, kein Punkt), es sei denn, ein Verbindungssymbol verbindet sie. Eine
+Leitung, die von einer Klemme ausgeht, deren Anschluss auf einer durchlaufenden Leitung
+liegt, bleibt also von dieser Leitung getrennt.
+
 ## Verlegung
 
 Autoverbinden zeichnet Leitungen zwischen einander zugewandten freien

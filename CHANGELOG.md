@@ -3,6 +3,16 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.5] - unreleased
+
+- **A wire from a connection point is not joined to a wire running across it** (#317):
+  where terminals are staggered by one grid step, the wire from the side of one terminal
+  runs across a connection point of the next. A wire drawn from that point used to
+  branch off the passing wire, so both potentials became one and a connection dot
+  appeared. A wire ending on the connection point of a device now belongs to that point
+  only; a wire that runs across it is connected there only by a connection symbol. A
+  wire end on a wire elsewhere still makes a T-connection.
+
 ## [0.1.4] - 2026-11-29
 
 - **Lower title blocks:** a plot frame sets the height it keeps for its title block

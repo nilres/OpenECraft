@@ -196,6 +196,7 @@ impl PageScan {
                 ends.entry(q.key()).or_insert((q, 0));
             }
         }
+        let pins_only = device_points(prj, page);
         for w in &page.wires {
             let na = point(&mut uf, w.a);
             let nb = point(&mut uf, w.b);
@@ -203,7 +204,7 @@ impl PageScan {
             *degree.entry(na).or_default() += 1;
             *degree.entry(nb).or_default() += 1;
             for (q, _) in ends.values() {
-                if w.contact_inside(*q) {
+                if w.contact_inside(*q) && !pins_only.contains(&q.key()) {
                     let nq = point(&mut uf, *q);
                     uf.union(na, nq);
                     *degree.entry(nq).or_default() += 2;
@@ -353,6 +354,31 @@ pub fn open_wire_ends(prj: &Project, page: &Page) -> Vec<(u64, P)> {
     open
 }
 
+/// Connection points of devices where a wire running across does not branch off: a
+/// wire ending there belongs to the connection point, so a wire drawn from a terminal
+/// is not joined to a wire that only passes over the terminal's point. A connection
+/// symbol or an internal attachment point there still joins them.
+fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
+    let mut joining: HashSet<(i64, i64)> = page.junctions.iter().filter(|j| j.connects()).map(|j| j.pos.key()).collect();
+    let mut points = HashSet::new();
+    for s in &page.symbols {
+        let Some(def) = prj.symbol(&s.sym) else { continue };
+        if matches!(def.func, Func::Overview) || !def.func.has_tag() {
+            continue;
+        }
+        for (i, pin) in def.pins.iter().enumerate() {
+            let q = def.pin_world(i, s.pos, s.rot, s.mirror).key();
+            if pin.internal {
+                joining.insert(q);
+            } else {
+                points.insert(q);
+            }
+        }
+    }
+    points.retain(|q| !joining.contains(q));
+    points
+}
+
 /// Wire ends with the number of connections there: wires ending or passing, pins.
 fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
     if contacts::enabled(prj,page) {return contacts::counts(prj,page);}
@@ -371,7 +397,8 @@ fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
         by_y.entry(k.1).or_default().push(*k);
     }
     let all: Vec<(i64, i64)> = ends.keys().copied().collect();
-    let near = |by: &HashMap<i64, Vec<(i64, i64)>>, c: i64| (c - 1..=c + 1).flat_map(|c| by.get(&c).into_iter().flatten().copied()).collect::<Vec<_>>();
+    let pins_only = device_points(prj, page);
+    let near =|by: &HashMap<i64, Vec<(i64, i64)>>, c: i64| (c - 1..=c + 1).flat_map(|c| by.get(&c).into_iter().flatten().copied()).collect::<Vec<_>>();
     for w in &page.wires {
         let (a, b) = (w.a.key(), w.b.key());
         let candidates = if a.0 == b.0 {
@@ -382,7 +409,7 @@ fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
             all.clone()
         };
         for k in candidates {
-            if w.contact_inside(ends[&k].0) {
+            if w.contact_inside(ends[&k].0) && !pins_only.contains(&k) {
                 count.get_mut(&k).unwrap().1 += 2;
             }
         }
