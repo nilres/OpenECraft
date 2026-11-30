@@ -24,7 +24,8 @@ fn pins(symbols: &Symbols, page: &Page) -> Vec<(u64, P, P)> {
         if def.func == Func::Graphic {
             continue;
         }
-        let c = s.bounds(&def).center();
+        let r = s.bounds(&def);
+        let c = r.center();
         for i in 0..def.pins.len() {
             if def.pins[i].internal {continue;}
             let q = def.pin_world(i, s.pos, s.rot, s.mirror);
@@ -36,10 +37,14 @@ fn pins(symbols: &Symbols, page: &Page) -> Vec<(u64, P, P)> {
                 }
                 continue;
             }
+            // Towards the nearest edge of the symbol (a corner up or down): the outer
+            // poles of a wide contact face up and down like the middle one.
             let d = q - c;
+            let to_edge = |v: f32, lo: f32, hi: f32| (v - lo).min(hi - v);
+            let vertical = d.y.abs() >= 1e-3 && to_edge(q.y, r.min.y, r.max.y) <= to_edge(q.x, r.min.x, r.max.x) + 1e-3;
             let dir = if d.x.abs() < 1e-3 && d.y.abs() < 1e-3 {
                 p(0.0, 0.0)
-            } else if d.y.abs() >= d.x.abs() {
+            } else if vertical {
                 p(0.0, d.y.signum())
             } else {
                 p(d.x.signum(), 0.0)

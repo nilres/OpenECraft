@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Auto-connect wires every pole** (#338): placing or moving a multi-pole symbol
+  such as a 3- or 4-pole main contact under another one drew a wire for the middle pole
+  only, because the outer poles of the wide symbol were taken to face sideways. The
+  connection points on the top and bottom edge of a symbol now face up and down
+  however wide it is, so every pole is connected.
 - **A wire number for every wire:** for pre-cut wires the wire numbering can give
   every wire between two device connection points its own number instead of one
   number per connection (*One number per wire* in the wire numbering,
