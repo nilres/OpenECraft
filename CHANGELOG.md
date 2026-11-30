@@ -12,6 +12,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   appeared. A wire ending on the connection point of a device now belongs to that point
   only; a wire that runs across it is connected there only by a connection symbol. A
   wire end on a wire elsewhere still makes a T-connection.
+- **A wire number for every wire:** for pre-cut wires the wire numbering can give
+  every wire between two device connection points its own number instead of one
+  number per connection (*One number per wire* in the wire numbering,
+  `set_wire_numbering --per wire`): a connection looped from A over B to C gets two
+  numbers. The schematic, the connection list, the wire list, the checks, connection
+  definition points and the number in a wire's properties follow the setting
+  ([connections](docs/features/connections.md#wire-numbers)).
 - **Page names several pages share:** pages of different structures may have the same
   name (`=A1/1`, `=A2/1`). A command, an export (`--page`, `--pages`), a property object
   (`page:1`) or a subproject that is given such a name refuses it and lists the full

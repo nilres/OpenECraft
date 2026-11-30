@@ -1047,6 +1047,8 @@ Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
+One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
+One number per wire (between two connection points)	Vezetékenként egy szám (két csatlakozási pont között)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Egy kapcsolási rajz oldal +24V / 0V potenciálokkal, nyomógombokkal, választókapcsolóval, jelzőlámpákkal és biztosítóval; alkatrészek és anyagjegyzék.
 One schematic page, the potentials of IEC 60204-1	Egy kapcsolásirajz-oldal, az IEC 60204-1 szerinti potenciálok
 One-way flow control valve	Egyirányú fojtószelep

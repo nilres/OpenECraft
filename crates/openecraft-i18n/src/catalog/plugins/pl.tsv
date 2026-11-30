@@ -1043,6 +1043,7 @@ Unknown state: {}	Nieznany stan: {}
 Unknown station kind: {}	Nieznany rodzaj stacji: {}
 Unknown table: {}	Nieznana tabela: {}
 Unknown termination: {}	Nieznane zakończenie: {}
+Unknown value for per: {} (connection or wire)	Nieznana wartość dla per: {} (connection lub wire)
 Unknown vertical anchor: {}	Nieznane zakotwiczenie pionowe: {}
 Unknown way of opening: {}	Nieznany sposób otwierania: {}
 Unknown wire colour {} (IEC 60757: {})	Nieznany kolor przewodu {} (IEC 60757: {})
@@ -1090,6 +1091,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip lub adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle lub auto (według ustawienia tulejek w układzie)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam lub product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (jeden numer dla wszystkich przewodów połączenia) lub wire (każdy przewód między dwoma punktami połączenia własny numer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi lub other
 copper or aluminium	copper lub aluminium
 device (default), position, cross_section or number	device (domyślnie), position, cross_section lub number

@@ -1040,6 +1040,7 @@ Unknown state: {}	Okänd status: {}
 Unknown station kind: {}	Okänd stationstyp: {}
 Unknown table: {}	Okänd tabell: {}
 Unknown termination: {}	Okänd avslutning: {}
+Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (connection eller wire)
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}
 Unknown wire colour {} (IEC 60757: {})	Okänd ledarfärg {} (IEC 60757: {})
@@ -1087,6 +1088,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle eller auto (enligt layoutens inställning för ändhylsor)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam eller product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (ett nummer för alla ledningar i en förbindelse) eller wire (varje ledning mellan två anslutningspunkter ett eget nummer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi eller other
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number

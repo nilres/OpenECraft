@@ -90,6 +90,8 @@ panel layout. Most steps below can be tried on it.
   cross references are set in *Connections › Cross references…* (star or chain).
 - *Connections › Wire numbering…* numbers the connections (per potential, per page,
   formats such as `{page}.{n}`); a number typed into a wire's properties is kept.
+  *One number per wire* gives every wire between two connection points its own
+  number instead, e.g. for pre-cut wires.
 
 ## 5. Parts
 

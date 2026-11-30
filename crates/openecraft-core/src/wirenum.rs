@@ -1,10 +1,108 @@
 //! Wire numbers. A number belongs to a connection: a net with the terminal sides
 //! kept apart (`Netlist::build(prj, false)`), so the wires on both sides of a
 //! terminal get their own numbers. All wire segments of a connection carry it.
+//! With `NumberPer::Wire` (project setting) every wire of a connection between two
+//! device connection points ([`split`]) gets its own number instead.
 
 use crate::model::*;
-use crate::netlist::{Net, Netlist};
+use crate::netlist::{Net, Netlist, PinRef};
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
+
+/// What carries one number: the connections of `open`, or with `NumberPer::Wire`
+/// their wires ([`split`]).
+pub fn units<'a>(prj: &Project, open: &'a Netlist) -> Vec<Cow<'a, Net>> {
+    open.nets.iter().flat_map(|n| units_of(prj, n)).collect()
+}
+
+/// The parts of a connection that carry one number each (see [`units`]); hoses and
+/// pipes stay whole.
+pub fn units_of<'a>(prj: &Project, net: &'a Net) -> Vec<Cow<'a, Net>> {
+    if prj.wire_numbering.per == NumberPer::Wire && !net.fluid {
+        split(prj, net).into_iter().map(Cow::Owned).collect()
+    } else {
+        vec![Cow::Borrowed(net)]
+    }
+}
+
+/// The part of its connection that carries the number of wire `id` (see [`units`]).
+pub fn unit_of_wire(prj: &Project, open: &Netlist, id: u64) -> Option<Net> {
+    let net = open.net_of_wire(id)?;
+    units_of(prj, net).into_iter().find(|u| u.wires.iter().any(|w| w.1 == id)).map(Cow::into_owned)
+}
+
+/// The wires of a connection as drawn: its wire segments split at the connection
+/// points of devices, so a connection looped from A over B to C gives the wires A–B
+/// and B–C. Segments meeting at a corner or a junction stay one wire, and so do those
+/// at potentials and interruption points (the wire goes on on another page). Each
+/// part keeps the connection points it touches, a looped device is in both.
+pub fn split(prj: &Project, net: &Net) -> Vec<Net> {
+    let wires: Vec<(usize, u64, &Wire)> =
+        net.wires.iter().filter_map(|&(pi, id)| prj.pages[pi].wires.iter().find(|w| w.id == id).map(|w| (pi, id, w))).collect();
+    // (pin, of a device, position)
+    let pins: Vec<(PinRef, bool, _)> = net
+        .pins
+        .iter()
+        .filter_map(|p| {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            prj.symbol(&s.sym).map(|d| (*p, d.func.has_tag(), d.pin_world(p.pin, s.pos, s.rot, s.mirror)))
+        })
+        .collect();
+    let touches = |w: &Wire, q| w.a.same(q) || w.b.same(q) || w.contact_inside(q);
+    let mut parent: Vec<usize> = (0..wires.len()).collect();
+    fn root(parent: &mut [usize], mut i: usize) -> usize {
+        while parent[i] != i {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        i
+    }
+    let join = |parent: &mut Vec<usize>, of: &[usize]| {
+        for w in of.windows(2) {
+            let (a, b) = (root(parent, w[0]), root(parent, w[1]));
+            parent[a] = b;
+        }
+    };
+    let device = |page: usize, q| pins.iter().any(|(p, dev, at)| *dev && p.page == page && at.same(q));
+    // Wire ends and connecting junctions join the wires there, except at a device.
+    let mut points: Vec<(usize, _)> = wires.iter().flat_map(|(pi, _, w)| [(*pi, w.a), (*pi, w.b)]).collect();
+    for pi in wires.iter().map(|w| w.0).collect::<HashSet<_>>() {
+        points.extend(prj.pages[pi].junctions.iter().filter(|j| j.connects()).map(|j| (pi, j.pos)));
+    }
+    let mut seen = HashSet::new();
+    for (pi, q) in points {
+        if !seen.insert((pi, q.key())) || device(pi, q) {
+            continue;
+        }
+        let at: Vec<usize> = (0..wires.len()).filter(|&i| wires[i].0 == pi && touches(wires[i].2, q)).collect();
+        join(&mut parent, &at);
+    }
+    let elsewhere: Vec<usize> = (0..wires.len()).filter(|&i| pins.iter().any(|(p, dev, q)| !dev && p.page == wires[i].0 && touches(wires[i].2, *q))).collect();
+    join(&mut parent, &elsewhere);
+    let mut groups: Vec<(usize, Net)> = Vec::new();
+    for (i, &(pi, id, _)) in wires.iter().enumerate() {
+        let r = root(&mut parent, i);
+        let g = match groups.iter().position(|g| g.0 == r) {
+            Some(g) => g,
+            None => {
+                groups.push((r, Net { name: net.name.clone(), named: net.named, fluid: net.fluid, mixed: net.mixed, ..Default::default() }));
+                groups.len() - 1
+            }
+        };
+        groups[g].1.wires.push((pi, id));
+    }
+    for (_, g) in &mut groups {
+        g.pins = pins
+            .iter()
+            .filter(|(p, _, q)| wires.iter().any(|(pi, id, w)| *pi == p.page && g.wires.contains(&(*pi, *id)) && touches(w, *q)))
+            .map(|x| x.0)
+            .collect();
+    }
+    if groups.is_empty() {
+        return vec![net.clone()];
+    }
+    groups.into_iter().map(|g| g.1).collect()
+}
 
 /// The wire segments of a net.
 pub fn wires_of<'a>(prj: &'a Project, net: &Net) -> Vec<&'a Wire> {
@@ -40,9 +138,9 @@ struct Start {
 
 /// Connections that get a number (they have wires and connect something), in
 /// schematic order (page, column, top to bottom), with the place where they start.
-fn connections_in_order(prj: &Project, open: &Netlist) -> Vec<Start> {
+fn connections_in_order(prj: &Project, nets: &[Cow<Net>]) -> Vec<Start> {
     let mut v: Vec<(Order, usize, String)> = Vec::new();
-    for (ni, net) in open.nets.iter().enumerate() {
+    for (ni, net) in nets.iter().enumerate() {
         if net.wires.is_empty() || net.pins.is_empty() {
             continue;
         }
@@ -84,7 +182,8 @@ fn kind_code(k: crate::model::potentials::PotentialKind) -> &'static str {
     }
 }
 
-/// Numbers all connections according to the project's settings; hoses and pipes
+/// Numbers all connections (or their wires, see [`units`]) according to the
+/// project's settings; hoses and pipes
 /// (fluid nets) are counted apart with the fluid prefix (`H1`, `H2` …). Manually set
 /// numbers stay unless `overwrite_fixed`. Connections of skipped potential kinds lose
 /// their automatic number. Returns the number of numbered connections.
@@ -94,14 +193,15 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let step = settings.step.max(1);
     let digits = settings.digits as usize;
     let count_text = |n: u32| format!("{n:0digits$}");
-    let order = connections_in_order(prj, open);
+    let units = units(prj, open);
+    let order = connections_in_order(prj, &units);
     let fixed = |prj: &Project, net: &Net| wires_of(prj, net).iter().any(|w| w.number_fixed && !w.number.is_empty());
     let def_of = |name: &str| prj.potentials.iter().find(|d| d.name == name);
     let mut used: HashSet<String> = HashSet::new();
     let mut todo = Vec::new();
     let mut skipped = Vec::new();
     for st in order {
-        let net = &open.nets[st.net];
+        let net = &units[st.net];
         let kind = potential_of(prj, net, bridged).filter(|p| p.named).and_then(|p| def_of(&p.name)).map(|d| d.kind);
         if !overwrite_fixed && fixed(prj, net) {
             used.insert(number_of(prj, net));
@@ -124,7 +224,7 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let mut numbers = Vec::new();
     let mut hoses = 0;
     for st in todo {
-        let net = &open.nets[st.net];
+        let net = &units[st.net];
         let number = match settings.scheme {
             _ if net.fluid => loop {
                 hoses += 1;
@@ -183,10 +283,10 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     }
     let count = numbers.len();
     for (ni, number) in numbers {
-        set(prj, &open.nets[ni], &number, false);
+        set(prj, &units[ni], &number, false);
     }
     for ni in skipped {
-        set(prj, &open.nets[ni], "", false);
+        set(prj, &units[ni], "", false);
     }
     count
 }

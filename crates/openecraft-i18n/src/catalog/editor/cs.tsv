@@ -752,6 +752,7 @@ Every command of the editor and of the plugins by name	Každý příkaz editoru 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Example projects	Ukázkové projekty
 Example: {}	Příklad: {}
 Exchange log	Protokol výměny
@@ -2738,6 +2739,7 @@ x y	x y
 {} of {} rows	{} z {} řádků
 {} of {} wires	{} z {} vodičů
 {} of {} wires assigned to cores of {}	{} z {} vodičů přiřazeno k žílám {}
+{} of {} wires numbered	Očíslováno {} z {} vodičů
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} options switched	Přepnuto {} voleb
@@ -2789,6 +2791,7 @@ x y	x y
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires are cores of the cable	Vodiče, které jsou žílami kabelu: {}
 {} wires changed	Změněno vodičů: {}
+{} wires numbered	Očíslováno vodičů: {}
 {} wires, {} cables and {} tubes routed	Vedeno vodičů: {}, kabelů: {} a trubek: {}
 {} wires, {} – {} mm	Vodiče: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} vede přes své průchozí body: {} mm

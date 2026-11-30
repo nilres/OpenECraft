@@ -752,6 +752,7 @@ Every command of the editor and of the plugins by name	A szerkesztő és a bőv�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exchange log	Csereprotokoll
@@ -2738,6 +2739,7 @@ x y	x y
 {} of {} rows	{} / {} sor
 {} of {} wires	{} / {} vezeték
 {} of {} wires assigned to cores of {}	{0} / {1} vezeték hozzárendelve a(z) {2} ereihez
+{} of {} wires numbered	{} / {} vezeték számozva
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} options switched	{} opció átkapcsolva
@@ -2789,6 +2791,7 @@ x y	x y
 {} wire pieces joined	{} vezetékdarab egyesítve
 {} wires are cores of the cable	{} vezeték a kábel ere
 {} wires changed	{} vezeték módosítva
+{} wires numbered	{} vezeték számozva
 {} wires, {} cables and {} tubes routed	{} vezeték, {} kábel és {} cső fektetve
 {} wires, {} – {} mm	{} vezeték, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} áthalad a támpontjain: {} mm

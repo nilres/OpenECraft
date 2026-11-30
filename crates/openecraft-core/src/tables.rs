@@ -220,9 +220,10 @@ fn symbol(prj: &Project, at: (usize, u64)) -> Option<&SymbolInst> {
     prj.pages.get(at.0)?.symbols.iter().find(|s| s.id == at.1)
 }
 
-/// Connections that are in a table: nets of `open` with wires.
-fn connection_nets(open: &Netlist) -> impl Iterator<Item = &Net> {
-    open.nets.iter().filter(|n| !n.wires.is_empty())
+/// Connections that are in a table: nets of `open` with wires, or their wires when
+/// the project numbers every wire ([`crate::wirenum::units`]).
+fn connection_nets<'a>(prj: &Project, open: &'a Netlist) -> Vec<std::borrow::Cow<'a, Net>> {
+    crate::wirenum::units(prj, open).into_iter().filter(|n| !n.wires.is_empty()).collect()
 }
 
 fn net_key(net: &Net) -> String {
@@ -255,7 +256,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
             }
         }
         TableKind::Connections => {
-            for net in connection_nets(open) {
+            for net in connection_nets(prj, open).iter().map(|u| &**u) {
                 let wires = crate::wirenum::wires_of(prj, net);
                 let mut ends: Vec<String> = net
                     .pins
@@ -524,8 +525,8 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
         }
         TableKind::Connections => {
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No connection {}", key))?;
-            let Some(&ni) = open.wire_net.get(&id) else { return Err(tr_fmt!("No connection {}", key)) };
-            let net = &open.nets[ni];
+            let Some(net) = crate::wirenum::unit_of_wire(prj, open, id) else { return Err(tr_fmt!("No connection {}", key)) };
+            let net = &net;
             if net.wires.iter().any(|w| prj.pages[w.0].locked) {
                 return Err(locked_error());
             }

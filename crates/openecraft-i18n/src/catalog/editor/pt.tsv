@@ -752,6 +752,7 @@ Every command of the editor and of the plugins by name	Todos os comandos do edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
 Example projects	Projetos de exemplo
 Example: {}	Exemplo: {}
 Exchange log	Log de intercâmbio
@@ -2738,6 +2739,7 @@ x y	x y
 {} of {} rows	{} de {} linhas
 {} of {} wires	{} de {} fios
 {} of {} wires assigned to cores of {}	{} de {} fios atribuídos às veias de {}
+{} of {} wires numbered	{} de {} fios numerados
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} options switched	{} opções comutadas
@@ -2789,6 +2791,7 @@ x y	x y
 {} wire pieces joined	{} trechos de fio unidos
 {} wires are cores of the cable	{} fios são veias do cabo
 {} wires changed	{} fios alterados
+{} wires numbered	{} fios numerados
 {} wires, {} cables and {} tubes routed	{} fios, {} cabos e {} tubos roteados
 {} wires, {} – {} mm	{} fios, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} passa pelos seus pontos de passagem: {} mm

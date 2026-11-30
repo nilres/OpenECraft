@@ -1040,6 +1040,7 @@ Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
 Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
+Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}
 Unknown wire colour {} (IEC 60757: {})	Ismeretlen érszín: {} (IEC 60757: {})
@@ -1087,6 +1088,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip vagy adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle vagy auto (az elrendezés érvéghüvely-beállítása szerint)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam vagy product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (egy szám egy összeköttetés összes vezetékének) vagy wire (két csatlakozási pont között minden vezeték saját számot kap)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi vagy other
 copper or aluminium	copper vagy aluminium
 device (default), position, cross_section or number	device (alapértelmezés), position, cross_section vagy number

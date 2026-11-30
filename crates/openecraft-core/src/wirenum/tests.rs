@@ -115,3 +115,94 @@ fn format_digits_step_and_skipped_kinds() {
     assert!(pe > 0, "the demo project has PE connections");
     assert_eq!(kind_code(PotentialKind::Pe), "PE");
 }
+
+/// -K1:A1 looped over -K2:A1 to -K3:A1, with -K4:A1 on a T-junction of the first
+/// wire.
+fn looped() -> Project {
+    use crate::geom::p;
+    let mut prj = Project::default();
+    let page = &mut prj.pages[0];
+    for (id, x, tag) in [(1, 100.0, "-K1"), (2, 200.0, "-K2"), (3, 300.0, "-K3"), (4, 150.0, "-K4")] {
+        let def = crate::symbols::builtin("coil").unwrap();
+        let pins = def.pins.iter().map(|x| x.label.to_string()).collect();
+        page.symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(x, 100.0), tag: tag.into(), pins, ..Default::default() });
+    }
+    for (id, a, b) in [(20, (100.0, 96.0), (100.0, 80.0)), (21, (100.0, 80.0), (200.0, 80.0)), (22, (200.0, 80.0), (200.0, 96.0)), (23, (200.0, 96.0), (300.0, 96.0)), (24, (150.0, 80.0), (150.0, 96.0))] {
+        page.wires.push(Wire { id, a: p(a.0, a.1), b: p(b.0, b.1), ..Default::default() });
+    }
+    prj
+}
+
+fn wire_number(prj: &Project, id: u64) -> &str {
+    &prj.pages[0].wires.iter().find(|w| w.id == id).unwrap().number
+}
+
+#[test]
+fn numbered_per_wire_a_looped_connection_gets_a_number_per_wire() {
+    let mut prj = looped();
+    let (open, bridged) = nets(&prj);
+    assert_eq!(numbered(&open).len(), 1);
+    assert_eq!(renumber(&mut prj, &open, &bridged, false), 1);
+    assert!((20..=24).all(|id| wire_number(&prj, id) == "1"));
+
+    prj.wire_numbering.per = NumberPer::Wire;
+    let parts = split(&prj, &open.nets[0]);
+    assert_eq!(parts.len(), 2, "split at -K2, not at the corners or the T-junction");
+    let tags = |n: &Net| {
+        let mut v: Vec<String> = n.pins.iter().map(|p| prj.pages[0].symbols[p.sym].tag.clone()).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(tags(&parts[0]), ["-K1", "-K2", "-K4"]);
+    assert_eq!(tags(&parts[1]), ["-K2", "-K3"]);
+    assert_eq!(units(&prj, &open).iter().filter(|u| !u.wires.is_empty()).count(), 2);
+    assert_eq!(unit_of_wire(&prj, &open, 23).unwrap().wires, vec![(0, 23)]);
+
+    assert_eq!(renumber(&mut prj, &open, &bridged, false), 2);
+    assert!([20, 21, 22, 24].iter().all(|&id| wire_number(&prj, id) == "1"));
+    assert_eq!(wire_number(&prj, 23), "2");
+    // The wire list takes the number of the wire between its connection points.
+    for c in crate::netlist::connections(&prj, &bridged, &open) {
+        let ends = (prj.pages[0].symbols[c.a.sym].tag.as_str(), prj.pages[0].symbols[c.b.sym].tag.as_str());
+        assert_eq!(c.number, if ends == ("-K2", "-K3") { "2" } else { "1" }, "{ends:?}");
+    }
+    // Different numbers on the wires of one connection are what was asked for.
+    let issues = crate::checks::check_wires(&prj, &bridged, &open);
+    assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")), "{:?}", issues.iter().map(|i| i.message()).collect::<Vec<_>>());
+    prj.wire_numbering.per = NumberPer::Connection;
+    let issues = crate::checks::check_wires(&prj, &bridged, &open);
+    assert!(issues.iter().any(|i| i.message().contains("Different wire numbers")));
+}
+
+#[test]
+fn numbered_per_wire_a_wire_over_an_interruption_point_keeps_one_number() {
+    use crate::geom::p;
+    let mut prj = looped();
+    prj.wire_numbering.per = NumberPer::Wire;
+    let mut second = prj.pages[0].clone();
+    second.id = 2;
+    second.name = "2".into();
+    prj.pages.push(second);
+    // -K3 is reached over interruption points: the end of the wire from -K2 on page 1
+    // and the start of the wire to -K3 on page 2.
+    for (page, sym, x) in [(0, 30, 250.0), (1, 31, 250.0)] {
+        let def = crate::symbols::builtin("intr").unwrap();
+        let pins = def.pins.iter().map(|x| x.label.to_string()).collect();
+        let at = p(x, 96.0) - def.pins[0].pos;
+        prj.pages[page].symbols.push(SymbolInst { id: sym, sym: "intr".into(), pos: at, label: "X".into(), pins, ..Default::default() });
+    }
+    prj.pages[0].wires.iter_mut().find(|w| w.id == 23).unwrap().b = p(250.0, 96.0);
+    prj.pages[0].symbols.retain(|s| s.tag != "-K3");
+    let page2 = &mut prj.pages[1];
+    page2.symbols.retain(|s| s.tag == "-K3" || s.id == 31);
+    page2.symbols.iter_mut().find(|s| s.tag == "-K3").unwrap().id = 33;
+    page2.wires = vec![Wire { id: 40, a: p(250.0, 96.0), b: p(300.0, 96.0), ..Default::default() }];
+    let (open, bridged) = nets(&prj);
+    let net = open.net_of_wire(40).unwrap();
+    assert_eq!(open.net_of_wire(23).map(|n| n.wires.len()), Some(net.wires.len()));
+    let parts = units_of(&prj, net);
+    assert_eq!(parts.len(), 2, "{parts:?}");
+    renumber(&mut prj, &open, &bridged, false);
+    assert_eq!(wire_number(&prj, 23), prj.pages[1].wires[0].number);
+    assert_ne!(wire_number(&prj, 23), wire_number(&prj, 20));
+}

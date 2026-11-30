@@ -104,7 +104,8 @@ ci-dessous peuvent y être essayées.
   chaîne).
 - *Liaisons › Numérotation des fils…* numérote les liaisons (par potentiel, par page,
   formats tels que `{page}.{n}`) ; un numéro saisi dans les propriétés d'un fil est
-  conservé.
+  conservé. *Un numéro par fil* donne plutôt à chaque fil entre deux points de
+  raccordement son propre numéro, p. ex. pour des fils précoupés.
 
 ## 5. Articles
 

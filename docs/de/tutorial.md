@@ -108,7 +108,9 @@ sich daran ausprobieren.
   oder Kette).
 - *Verbindungen › Leitungsnummerierung…* nummeriert die Verbindungen (je Potenzial, je
   Seite, Formate wie `{page}.{n}`); eine Nummer, die in die Eigenschaften einer Leitung
-  eingetragen wurde, bleibt erhalten.
+  eingetragen wurde, bleibt erhalten. *Eine Nummer je Leitung* gibt stattdessen jeder
+  Leitung zwischen zwei Anschlüssen eine eigene Nummer, z. B. für vorkonfektionierte
+  Leitungen.
 
 ## 5. Artikel
 

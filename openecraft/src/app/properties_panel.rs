@@ -369,7 +369,8 @@ impl App {
             }
             ui.separator();
             let open_net = self.session.analysis.open.wire_net.get(&id).map(|&n| self.session.analysis.open.nets[n].clone());
-            let number_now = open_net.as_ref().map(|n| wirenum::number_of(&self.session.prj, n)).unwrap_or_default();
+            let numbered = wirenum::unit_of_wire(&self.session.prj, &self.session.analysis.open, id);
+            let number_now = numbered.as_ref().map(|n| wirenum::number_of(&self.session.prj, n)).unwrap_or_default();
             let mut number = number_now.clone();
             let here = Dt::of_page(&self.session.prj.pages[pi]);
             let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
@@ -474,7 +475,7 @@ impl App {
             }
             wire_labels_ui(ui, &mut w.labels);
             if number != number_now {
-                if let Some(net) = &open_net {
+                if let Some(net) = &numbered {
                     wirenum::set(&mut self.session.prj, net, number.trim(), true);
                 }
             }

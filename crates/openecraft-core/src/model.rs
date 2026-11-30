@@ -1677,6 +1677,29 @@ impl NumberScheme {
     }
 }
 
+/// What gets a wire number of its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum NumberPer {
+    /// One number for all wires of a connection (its potential up to the next
+    /// terminal), shared by the wires from device to device.
+    #[default]
+    Connection,
+    /// Every wire between two device connection points its own number (pre-cut
+    /// wires): a connection looped from A over B to C gets two.
+    Wire,
+}
+
+impl NumberPer {
+    pub const ALL: [NumberPer; 2] = [NumberPer::Connection, NumberPer::Wire];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            NumberPer::Connection => tr("One number per connection (shared by its wires)"),
+            NumberPer::Wire => tr("One number per wire (between two connection points)"),
+        }
+    }
+}
+
 /// Terminal strip data beyond the placed terminals.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -1870,6 +1893,9 @@ keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 #[serde(default)]
 pub struct WireNumbering {
     pub scheme: NumberScheme,
+    /// Number every connection or every wire of it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub per: NumberPer,
     /// Put in front of counted numbers, e.g. "W".
     pub prefix: String,
     pub start: u32,
@@ -1900,7 +1926,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
     }
 }
 

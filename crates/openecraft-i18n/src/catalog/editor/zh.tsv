@@ -745,6 +745,7 @@ Every command of the editor and of the plugins by name	按名称查找编辑器�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Example projects	示例项目
 Example: {}	示例：{}
 Exchange log	交换日志
@@ -2698,6 +2699,7 @@ x y	x y
 {} of {} rows	{} / {} 行
 {} of {} wires	{} / {} 条导线
 {} of {} wires assigned to cores of {}	已将 {} / {} 条导线分配给 {} 的芯线
+{} of {} wires numbered	已为 {} / {} 根导线编号
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项
@@ -2747,6 +2749,7 @@ x y	x y
 {} wire pieces joined	已合并 {} 段导线
 {} wires are cores of the cable	{} 条导线是电缆的芯线
 {} wires changed	已更改 {} 条导线
+{} wires numbered	已为 {} 根导线编号
 {} wires, {} cables and {} tubes routed	已布线 {} 条导线、{} 根电缆和 {} 根管子
 {} wires, {} – {} mm	{} 条导线，{} – {} mm
 {} {} is led through its control points: {} mm	{} {} 经过其控制点：{} mm

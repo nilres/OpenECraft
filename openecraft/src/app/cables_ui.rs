@@ -135,13 +135,20 @@ impl App {
     pub(super) fn wire_numbering_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let (mut number, mut remove) = (false, false);
-        let nets: Vec<&openecraft_core::netlist::Net> = self.session.analysis.open.nets.iter().filter(|n| !n.wires.is_empty() && !n.pins.is_empty()).collect();
+        let units = wirenum::units(&self.session.prj, &self.session.analysis.open);
+        let nets: Vec<&openecraft_core::netlist::Net> = units.iter().map(|n| &**n).filter(|n| !n.wires.is_empty() && !n.pins.is_empty()).collect();
         let numbered = nets.iter().filter(|n| !wirenum::number_of(&self.session.prj, n).is_empty()).count();
         let total = nets.len();
         ui.scope(|ui| {
             let s = &mut self.session.prj.wire_numbering;
-            ui.label(tr("Every connection gets one number for all its wires; the two sides of a terminal are separate connections."));
-            ui.add_space(4.0);
+            for per in NumberPer::ALL {
+                ui.radio_value(&mut s.per, per, per.title());
+            }
+            ui.label(RichText::new(match s.per {
+                NumberPer::Connection => tr("Every connection gets one number for all its wires; the two sides of a terminal are separate connections."),
+                NumberPer::Wire => tr("Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two."),
+            }).weak());
+            ui.separator();
             for scheme in NumberScheme::ALL {
                 ui.radio_value(&mut s.scheme, scheme, scheme.title());
             }
@@ -180,7 +187,10 @@ impl App {
                 }
             });
             ui.checkbox(&mut self.numbering_overwrite, tr("Include manually set numbers"));
-            ui.label(tr_fmt!("{} of {} connections numbered", numbered, total));
+            ui.label(match s.per {
+                NumberPer::Connection => tr_fmt!("{} of {} connections numbered", numbered, total),
+                NumberPer::Wire => tr_fmt!("{} of {} wires numbered", numbered, total),
+            });
             ui.horizontal(|ui| {
                 number = ui.button(tr("Number wires")).clicked();
                 remove = ui.button(tr("Remove numbers")).clicked();
@@ -188,7 +198,11 @@ impl App {
         });
         if number {
             let n = wirenum::renumber(&mut self.session.prj, &self.session.analysis.open, &self.session.analysis.netlist, self.numbering_overwrite);
-            self.notify(ctx, tr_fmt!("{} connections numbered", n));
+            let text = match self.session.prj.wire_numbering.per {
+                NumberPer::Connection => tr_fmt!("{} connections numbered", n),
+                NumberPer::Wire => tr_fmt!("{} wires numbered", n),
+            };
+            self.notify(ctx, text);
         }
         if remove {
             let n = wirenum::clear(&mut self.session.prj, self.numbering_overwrite);
