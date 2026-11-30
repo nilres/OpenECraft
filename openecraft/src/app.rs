@@ -803,11 +803,15 @@ impl App {
 
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
     /// double-clicked in the file manager (desktop); without a file what Settings › On
-    /// startup says.
-    pub fn start(mut self, wiring: bool, file: Option<String>) -> Self {
+    /// startup says. `system_title_bar`: the main window was opened with the frame of the
+    /// system (`--system-title-bar`).
+    pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
         if wiring {
             self.set_workspace(Workspace::Wiring);
             self.shell.tablet_once = true;
+        }
+        if system_title_bar {
+            self.keep_system_title_bar();
         }
         match file {
             Some(path) => self.open_at_start(crate::startup::Target::File(path)),

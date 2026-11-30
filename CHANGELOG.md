@@ -15,7 +15,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   gives the main window on Windows and Linux the title bar of the system back. Some
   graphics drivers draw a window without it shifted, with a black edge at the top and
   left and clicks that land below the mouse pointer
-  ([#339](https://github.com/nilres/OpenECraft/issues/339)).
+  ([#339](https://github.com/nilres/OpenECraft/issues/339)). Started with
+  `--system-title-bar`, the editor opens with the title bar of the system and turns the
+  setting on, for a window whose clicks miss.
 - **Bug reports name the system and the graphics:** the technical details give the
   version of the operating system (the build of Windows), the graphics card with the
   version of its driver and OpenGL, and which title bar the main window has.

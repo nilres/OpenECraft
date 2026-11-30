@@ -81,3 +81,18 @@ fn the_graphics_of_a_bug_report_name_card_and_driver() {
     assert_eq!(graphics_text("A\nB", "", "").chars().count(), 2, "one line");
     assert!(graphics_text(&"x".repeat(500), "", "").chars().count() <= 200);
 }
+
+#[test]
+fn the_command_line_option_keeps_the_title_bar_of_the_system() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.keep_system_title_bar();
+    app.own_windows = true;
+    assert!(app.shell.system_title_bar, "the setting is turned on and stored");
+    assert!(!app.own_title_bar());
+    // `main.rs` opened the window with the frame of the system: nothing to change.
+    assert_eq!(app.decorations_to_send(), None);
+    app.shell.system_title_bar = false;
+    let expected = openecraft_ui::io::OWN_TITLE_BAR.then_some(false);
+    assert_eq!(app.decorations_to_send(), expected, "turned off in the settings, the app's title bar comes back");
+}

@@ -33,6 +33,13 @@ fn edges(rect: Rect, edge: f32) -> [(ResizeDirection, Rect, CursorIcon); 8] {
 }
 
 impl App {
+    /// `--system-title-bar`: the main window was opened with the frame of the system; it
+    /// keeps it, and the setting is turned on (and stored) so that later starts do too.
+    pub(super) fn keep_system_title_bar(&mut self) {
+        self.shell.system_title_bar = true;
+        self.decorated = true;
+    }
+
     /// Whether the main window has the title bar of the app.
     pub(super) fn own_title_bar(&self) -> bool {
         self.title_bar_choice() && !self.shell.system_title_bar
