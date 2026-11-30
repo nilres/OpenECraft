@@ -572,6 +572,93 @@ fn mounting_pages_show_every_face_with_items() {
     assert!(texts.contains(&"Mounting plate") && texts.contains(&"Roof"), "{texts:?}");
 }
 
+/// A rail of `n` remote I/O modules, 15 mm wide, in the enclosure +1E62.
+fn rail_of_modules(n: usize) -> Enclosure {
+    let items = (0..n)
+        .map(|i| PanelItem { id: 10 + i as u64, kind: ItemKind::Device, face: Face::Plate, tag: format!("+1E62-ADI{}", i + 1), x: 100.0 + 15.0 * i as f32, y: 200.0, w: 15.0, h: 100.0, ..Default::default() })
+        .collect();
+    Enclosure { name: "+1E62".into(), width: 1600.0, height: 1200.0, items, ..Default::default() }
+}
+
+#[test]
+fn a_mounting_page_prints_the_tag_without_the_location_of_its_enclosure() {
+    let mut e = rail_of_modules(2);
+    e.items[1].tag = "+2E1-K1".into();
+    let (page, editor) = (PageTags::page(None), PageTags::default());
+    assert_eq!(page.text(&e, &e.items[0]), "-ADI1");
+    assert_eq!(page.text(&e, &e.items[1]), "+2E1-K1", "another location stays");
+    assert_eq!(editor.text(&e, &e.items[0]), "+1E62-ADI1");
+    assert_eq!((page.size(0.35), editor.size(0.35)), (PAGE_TAG_MIN, 0.35));
+}
+
+#[test]
+fn tags_that_do_not_fit_their_devices_are_numbered_from_left_to_right() {
+    let prj = Project::default();
+    let mut e = rail_of_modules(9);
+    e.items.reverse();
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    assert_eq!(list, (1..=9).map(|i| format!("-ADI{i}")).collect::<Vec<_>>());
+    assert_eq!(numbers.len(), 9);
+    for i in 0..9u64 {
+        assert_eq!(numbers[&(10 + i)], i as usize + 1);
+    }
+    // At 1:1 every tag fits its device.
+    assert!(numbered_tags(&prj, &e, &[Face::Plate], 1.0).1.is_empty());
+    // Modules with the same tag share a number; a terminal of a strip is not numbered.
+    e.items[0].tag = e.items[1].tag.clone();
+    e.items[2].terminal = "3".into();
+    let (numbers, list) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    assert_eq!((list.len(), numbers.len()), (7, 8));
+    assert_eq!(numbers[&e.items[0].id], numbers[&e.items[1].id]);
+}
+
+#[test]
+fn numbers_of_narrow_devices_take_turns_on_three_heights_and_stay_readable() {
+    let prj = Project::default();
+    let e = rail_of_modules(9);
+    let (numbers, _) = numbered_tags(&prj, &e, &[Face::Plate], 0.1);
+    let mut d = Rec::default();
+    let tags = PageTags::page(Some(&numbers));
+    draw_enclosure_tagged(&mut d, &e, Face::Plate, false, p(0.0, 0.0), 0.1, &BTreeSet::new(), &BTreeSet::new(), &prj, &tags);
+    let mut texts: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok()).collect();
+    texts.sort_by(|a, b| a.1.cmp(&b.1));
+    assert_eq!(texts.len(), 9);
+    assert!(d.texts.iter().all(|t| !t.1.contains("1E62")), "{:?}", d.texts);
+    assert!(texts.iter().all(|t| t.2 >= PAGE_TAG_MIN), "at least 2 mm on paper");
+    for pair in texts.windows(2) {
+        assert!(pair[1].0.x > pair[0].0.x, "left to right");
+        assert!((pair[1].0.y - pair[0].0.y).abs() > 2.0, "neighbours on different heights: {pair:?}");
+    }
+}
+
+#[test]
+fn the_editor_prints_the_full_tag_as_before() {
+    let prj = Project::default();
+    let e = rail_of_modules(2);
+    let mut d = Rec::default();
+    draw_enclosure(&mut d, &e, Face::Plate, false, p(0.0, 0.0), 1.0, &BTreeSet::new(), &BTreeSet::new(), &prj);
+    let tags: Vec<&(P, String, f32, Anchor)> = d.texts.iter().filter(|t| t.1.contains("ADI")).collect();
+    assert_eq!(tags.iter().map(|t| t.1.as_str()).collect::<Vec<_>>(), ["+1E62-ADI1", "+1E62-ADI2"]);
+    assert!(tags.iter().all(|t| (t.2 - 3.3).abs() < 1e-4), "{tags:?}");
+}
+
+#[test]
+fn a_mounting_page_lists_the_numbered_tags_in_a_legend() {
+    let mut prj = Project::default();
+    let e = rail_of_modules(9);
+    let mut page = Page::new(77, "9", "", PageKind::Mounting(e.id));
+    page.generated = true;
+    prj.layout.enclosures.push(e);
+    prj.pages.push(page);
+    let pi = prj.pages.len() - 1;
+    let an = Analysis::with_builtin(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, pi, &Opts::default());
+    let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
+    assert!(texts.contains(&"Tag") && texts.contains(&"1  -ADI1") && texts.contains(&"9  -ADI9"), "{texts:?}");
+    assert!(!texts.iter().any(|t| t.contains("+1E62-ADI")), "{texts:?}");
+}
+
 #[test]
 fn a_row_of_terminals_shows_the_strip_tag_once() {
     let mut prj = Project::default();
