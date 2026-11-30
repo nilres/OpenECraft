@@ -1042,6 +1042,7 @@ Unknown state: {}	Невідомий стан: {}
 Unknown station kind: {}	Невідомий вид станції: {}
 Unknown table: {}	Невідома таблиця: {}
 Unknown termination: {}	Невідоме оконцювання: {}
+Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}
 Unknown wire colour {} (IEC 60757: {})	Невідомий колір проводу {} (IEC 60757: {})
@@ -1089,6 +1090,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip або adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle або auto (за налаштуванням наконечників компонування)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam або product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (один номер для всіх проводів з’єднання) або wire (кожен провід між двома точками підключення має власний номер)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi або other
 copper or aluminium	copper або aluminium
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number

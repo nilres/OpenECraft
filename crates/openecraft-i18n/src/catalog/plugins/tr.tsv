@@ -1042,6 +1042,7 @@ Unknown state: {}	Bilinmeyen durum: {}
 Unknown station kind: {}	Bilinmeyen istasyon türü: {}
 Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
+Unknown value for per: {} (connection or wire)	per için bilinmeyen değer: {} (connection veya wire)
 Unknown vertical anchor: {}	Bilinmeyen dikey bağlama noktası: {}
 Unknown way of opening: {}	Bilinmeyen açılış şekli: {}
 Unknown wire colour {} (IEC 60757: {})	Bilinmeyen tel rengi {} (IEC 60757: {})
@@ -1089,6 +1090,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip veya adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle veya auto (yerleşimin yüksük ayarına göre)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam veya product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (bir bağlantının tüm telleri için tek numara) veya wire (iki bağlantı noktası arasındaki her tel kendi numarası)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi veya other
 copper or aluminium	copper veya aluminium
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number

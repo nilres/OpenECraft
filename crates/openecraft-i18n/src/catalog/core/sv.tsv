@@ -1046,6 +1046,8 @@ Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
+One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
+One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	En schemasida med potentialerna +24V / 0V, tryckknappar, en väljare, lampor och en säkring; artiklar och stycklista.
 One schematic page, the potentials of IEC 60204-1	En schemasida, potentialerna enligt IEC 60204-1
 One-way flow control valve	Strypbackventil

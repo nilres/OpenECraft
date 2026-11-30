@@ -222,6 +222,15 @@ départ ; les numéros fixés à la main sont conservés. Montrés sur le schém
 des liaisons et la liste de fils de l'armoire ; vérifications des numéros contradictoires
 et en double.
 
+Pour des fils précoupés, le projet peut plutôt numéroter chaque fil (*Un numéro par
+fil* dans la numérotation des fils, `set_wire_numbering --per wire`) : une liaison est
+divisée en ses fils tels qu'ils sont dessinés entre les points de raccordement des
+appareils, de sorte qu'une liaison bouclée de A par B vers C reçoit deux numéros, un
+pour A–B et un pour B–C. Les coins et les pièces en T ne divisent pas un fil, pas plus
+que les points d'interruption (le fil continue sur une autre page). La liste de fils prend le numéro
+du fil entre ses deux points de raccordement, et un numéro saisi dans les propriétés
+d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil.
+
 ## Numérotation
 
 **Numérotation** (dans l'esprit de la numérotation hors ligne d'EPLAN) : *Appareils ›

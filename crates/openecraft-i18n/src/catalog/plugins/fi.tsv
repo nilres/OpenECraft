@@ -1042,6 +1042,7 @@ Unknown state: {}	Tuntematon tila: {}
 Unknown station kind: {}	Tuntematon asematyyppi: {}
 Unknown table: {}	Tuntematon taulukko: {}
 Unknown termination: {}	Tuntematon pääte: {}
+Unknown value for per: {} (connection or wire)	Tuntematon per-arvo: {} (connection tai wire)
 Unknown vertical anchor: {}	Tuntematon pystyankkuri: {}
 Unknown way of opening: {}	Tuntematon avautumistapa: {}
 Unknown wire colour {} (IEC 60757: {})	Tuntematon johtoväri {} (IEC 60757: {})
@@ -1089,6 +1090,7 @@ auto, above, below, left or right; drops the texts placed by hand	auto, above, b
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip tai adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle tai auto (asettelun pääteholkkiasetuksen mukaan)
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam tai product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (yksi numero yhteyden kaikille johdoille) tai wire (jokaiselle kahden liitäntäpisteen väliselle johdolle oma numero)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi tai other
 copper or aluminium	copper tai aluminium
 device (default), position, cross_section or number	device (oletus), position, cross_section tai number

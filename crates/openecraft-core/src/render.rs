@@ -896,8 +896,9 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
         .collect()
 }
 
-/// Wire numbers (once per connection and page, on its longest wire) and cable cores
-/// (a stroke across the wire, the core and once per page the cable tag).
+/// Wire numbers (once per connection, or per wire when numbered per wire, and page,
+/// on its longest wire) and cable cores (a stroke across the wire, the core and once
+/// per page the cable tag).
 fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usize, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
     for w in &page.wires {
@@ -909,9 +910,10 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usiz
             }
         }
     }
-    for net in &an.open.nets {
-        let Some(w) = wirenum::label_wire(page, page_i, net) else { continue };
-        let number = wirenum::number_of(prj, net);
+    let on_page = an.open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page_i));
+    for net in on_page.flat_map(|n| wirenum::units_of(prj, n)) {
+        let Some(w) = wirenum::label_wire(page, page_i, &net) else { continue };
+        let number = wirenum::number_of(prj, &net);
         if !number.is_empty() {
             // The number goes into the middle of the longer part of the wire beside
             // the cable stroke, clear of the ends with the connection point

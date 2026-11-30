@@ -752,6 +752,7 @@ Every command of the editor and of the plugins by name	Tutti i comandi dell'edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
+Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exchange log	Registro di scambio
@@ -2738,6 +2739,7 @@ x y	x y
 {} of {} rows	{} di {} righe
 {} of {} wires	{} di {} conduttori
 {} of {} wires assigned to cores of {}	{} di {} conduttori assegnati alle anime di {}
+{} of {} wires numbered	{} di {} conduttori numerati
 {} on released pages were left as they are	{} su pagine rilasciate sono stati lasciati invariati
 {} on {}	{} su {}
 {} options switched	{} opzioni commutate
@@ -2789,6 +2791,7 @@ x y	x y
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires are cores of the cable	{} conduttori sono anime del cavo
 {} wires changed	{} conduttori modificati
+{} wires numbered	{} conduttori numerati
 {} wires, {} cables and {} tubes routed	{} conduttori, {} cavi e {} tubi instradati
 {} wires, {} – {} mm	{} conduttori, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} passa per i suoi punti di passaggio: {} mm

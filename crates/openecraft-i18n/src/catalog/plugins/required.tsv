@@ -1488,6 +1488,7 @@ Unknown termination: {}	Unbekannter Abschluss: {}	Terminaison inconnue : {}	Term
 Unknown turn: {}	Unbekannte Drehrichtung: {}	Sens de rotation inconnu : {}	Sentido de giro desconocido: {}
 Unknown usage: {}	Unbekannte Verwendung: {}	Usage inconnu : {}	Uso desconocido: {}
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
+Unknown value for per: {} (connection or wire)	Unbekannter Wert für per: {} (connection oder wire)	Valeur inconnue pour per : {} (connection ou wire)	Valor desconocido para per: {} (connection o wire)
 Unknown vertical anchor: {}	Unbekannter vertikaler Anker: {}	Ancrage vertical inconnu : {}	Anclaje vertical desconocido: {}
 Unknown way of opening: {}	Unbekannte Öffnungsart: {}	Mode d'ouverture inconnu : {}	Modo de apertura desconocido: {}
 Unknown wire colour {} (IEC 60757: {})	Unbekannte Aderfarbe {} (IEC 60757: {})	Couleur de fil inconnue {} (IEC 60757 : {})	Color de hilo desconocido {} (IEC 60757: {})
@@ -1566,6 +1567,7 @@ clip, cable_tie, grommet or bracket	clip, cable_tie, grommet oder bracket	clip, 
 compact, baying, terminal_box, plastic, house_connection or rack19	compact, baying, terminal_box, plastic, house_connection oder rack19	compact, baying, terminal_box, plastic, house_connection ou rack19	compact, baying, terminal_box, plastic, house_connection o rack19
 compact, baying, terminal_box, plastic, house_connection or rack19; empty for none	compact, baying, terminal_box, plastic, house_connection oder rack19; leer für keines	compact, baying, terminal_box, plastic, house_connection ou rack19 ; vide pour aucun	compact, baying, terminal_box, plastic, house_connection o rack19; vacío para ninguno
 compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam oder product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam ou product	compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam o product
+connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (eine Nummer für alle Leitungen einer Verbindung) oder wire (jede Leitung zwischen zwei Anschlüssen eine eigene Nummer)	connection (un numéro pour tous les fils d'une liaison) ou wire (chaque fil entre deux points de raccordement son propre numéro)	connection (un número para todos los hilos de una conexión) o wire (cada hilo entre dos puntos de conexión su propio número)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi oder other	controller, io_device, drive, hmi ou other	controller, io_device, drive, hmi u other
 copper or aluminium	copper oder aluminium	copper ou aluminium	copper o aluminium
 device (default), position, cross_section or number	device (Standard), position, cross_section oder number	device (par défaut), position, cross_section ou number	device (predeterminado), position, cross_section o number

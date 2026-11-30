@@ -242,6 +242,16 @@ gesetzte Nummern bleiben erhalten. Gezeigt im Schaltplan, in der Verbindungslist
 der Leitungsliste des Schaltschranks; Prüfungen auf widersprüchliche und doppelte
 Nummern.
 
+Für vorkonfektionierte Leitungen kann das Projekt stattdessen jede Leitung nummerieren
+(*Eine Nummer je Leitung* in der Leitungsnummerierung, `set_wire_numbering --per wire`):
+Eine Verbindung wird in ihre Leitungen geteilt, wie sie zwischen den Anschlüssen der
+Geräte gezeichnet sind, sodass eine Verbindung von A über B nach C zwei Nummern erhält,
+eine für A–B und eine für B–C. Ecken und T-Stücke teilen eine Leitung nicht, ebenso
+wenig Unterbrechungspunkte (die Leitung geht auf einer anderen Seite weiter). Die
+Leitungsliste nimmt die Nummer der Leitung zwischen ihren beiden Anschlüssen, und eine
+Nummer, die in die Eigenschaften einer Leitung eingetragen oder von einem
+Verbindungsdefinitionspunkt gesetzt wird, gilt nur für diese Leitung.
+
 ## Nummerierung
 
 **Nummerierung** (im Sinne der Offline-Nummerierung von EPLAN): *Betriebsmittel ›

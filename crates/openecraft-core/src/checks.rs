@@ -415,7 +415,7 @@ fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
 }
 
 /// Cable assignments, wire numbers and device tags.
-fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
+pub(crate) fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut tags: HashMap<&str, usize> = HashMap::new();
     let catalog = crate::parts::catalog();
@@ -462,10 +462,10 @@ fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             v.push(crate::issue!(Severity::Error, at, "{}: core {} used for {} connections", cable, core, nets.len()));
         }
     }
-    // Wire numbers: one per connection, not shared by different potentials.
+    // Wire numbers: one per connection (or wire), not shared by different potentials.
     let mut by_number: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
-    for net in &open.nets {
-        let numbers = crate::wirenum::numbers_of(prj, net);
+    for net in crate::wirenum::units(prj, open) {
+        let numbers = crate::wirenum::numbers_of(prj, &net);
         let at = net.wires.first().copied();
         if numbers.len() > 1 {
             v.push(crate::issue!(Severity::Warning, at, "Different wire numbers in one connection: {}", numbers.join(", ")));

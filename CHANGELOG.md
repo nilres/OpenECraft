@@ -3,6 +3,16 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.5] - unreleased
+
+- **A wire number for every wire:** for pre-cut wires the wire numbering can give
+  every wire between two device connection points its own number instead of one
+  number per connection (*One number per wire* in the wire numbering,
+  `set_wire_numbering --per wire`): a connection looped from A over B to C gets two
+  numbers. The schematic, the connection list, the wire list, the checks, connection
+  definition points and the number in a wire's properties follow the setting
+  ([connections](docs/features/connections.md#wire-numbers)).
+
 ## [0.1.4] - 2026-11-29
 
 - **Lower title blocks:** a plot frame sets the height it keeps for its title block
