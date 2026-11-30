@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Traducerea textelor proi
 Try again	Reîncercare
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotire în jurul verticalei, în sens antiorar văzut de sus (90 °: fețele frontale sunt orientate spre dreapta)
 Turn along a vertical conductor	Rotește de-a lungul unui conductor vertical
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Activați când fereastra are o margine neagră și clicurile ajung lângă cursorul mouse-ului: unele drivere grafice desenează deplasat o fereastră fără bara de titlu a sistemului
 Turn the 3D view to the point	Întoarcerea vederii 3D spre punct
 Twin ferrules where two wires share a connection point	Manșoane duble unde două conductoare împart un punct de conexiune
 Two fingers	Două degete
@@ -2371,6 +2372,7 @@ Upload to {}	Încărcare în {}
 Upstream part	Articol din amonte
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
+Use the title bar of the system	Folosește bara de titlu a sistemului
 Used	Utilizat
 Used by {} pages	Utilizat de {} pagini
 Used on {} of {} pages	Utilizat pe {} din {} pagini

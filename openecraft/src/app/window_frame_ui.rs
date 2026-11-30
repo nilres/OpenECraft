@@ -2,9 +2,12 @@
 //! the main window has no frame of the system, the windows of panes keep theirs. The
 //! quick access row is the title bar: dragging it moves the window, a double click
 //! maximizes it, its right end has minimize, maximize and close; the edges of the
-//! window resize it.
+//! window resize it. Settings › Appearance gives the window the title bar of the system
+//! back, for graphics drivers that draw a window without it shifted against the mouse
+//! pointer (issue #339).
 
 use super::*;
+use eframe::glow::{self, HasContext};
 use egui::{CursorIcon, Rect, ResizeDirection};
 
 /// Width of the edges that resize the window, in points; corners are twice as long.
@@ -32,7 +35,33 @@ fn edges(rect: Rect, edge: f32) -> [(ResizeDirection, Rect, CursorIcon); 8] {
 impl App {
     /// Whether the main window has the title bar of the app.
     pub(super) fn own_title_bar(&self) -> bool {
+        self.title_bar_choice() && !self.shell.system_title_bar
+    }
+
+    /// Whether the user can choose the title bar of the main window (Settings ›
+    /// Appearance): where the app draws its own.
+    pub(super) fn title_bar_choice(&self) -> bool {
         openecraft_ui::io::OWN_TITLE_BAR && self.own_windows
+    }
+
+    /// The frame of the system the main window is to get or lose: the setting changed or
+    /// the window was opened without the frame the setting wants.
+    pub(super) fn decorations_to_send(&mut self) -> Option<bool> {
+        if !self.title_bar_choice() {
+            return None;
+        }
+        let decorated = !self.own_title_bar();
+        (decorated != self.decorated).then(|| {
+            self.decorated = decorated;
+            decorated
+        })
+    }
+
+    /// Gives the main window the title bar the setting asks for.
+    pub(super) fn follow_title_bar(&mut self, ctx: &egui::Context) {
+        if let Some(decorated) = self.decorations_to_send() {
+            ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Decorations(decorated));
+        }
     }
 
     /// The quick access row as title bar, called before its widgets (they take their
@@ -111,6 +140,35 @@ impl App {
             });
         }
     }
+}
+
+/// Vendor, graphics card and OpenGL version with the driver's version (as the driver
+/// names them), for bug reports: a window drawn in the wrong place depends on them.
+pub(super) fn graphics(gl: &glow::Context) -> String {
+    // SAFETY: plain queries of strings on the context eframe made current for the frame.
+    let [vendor, renderer, version] = [glow::VENDOR, glow::RENDERER, glow::VERSION].map(|name| unsafe { gl.get_parameter_string(name) });
+    graphics_text(&vendor, &renderer, &version)
+}
+
+fn graphics_text(vendor: &str, renderer: &str, version: &str) -> String {
+    let parts: Vec<&str> = [vendor, renderer].into_iter().map(str::trim).filter(|p| !p.is_empty()).collect();
+    let mut text = parts.join(", ");
+    let version = version.trim();
+    if !version.is_empty() {
+        if !text.is_empty() {
+            text.push_str(", ");
+        }
+        // Desktop drivers give the bare number, WebGL and OpenGL ES name themselves.
+        if !version.contains("GL") {
+            text.push_str("OpenGL ");
+        }
+        text.push_str(version);
+    }
+    let mut text: String = text.chars().filter(|c| !c.is_control()).take(200).collect();
+    if text.is_empty() {
+        text = "unknown".into();
+    }
+    text
 }
 
 #[cfg(test)]

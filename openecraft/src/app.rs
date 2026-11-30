@@ -160,6 +160,10 @@ struct ShellState {
     update_check: bool,
     /// The title bar shows the button of the Discord server.
     discord_button: bool,
+    /// The main window keeps the title bar of the system instead of the app's
+    /// (`window_frame_ui`): some graphics drivers draw a window without it shifted
+    /// against the mouse pointer.
+    system_title_bar: bool,
     /// What the wheel, trackpads and touch screens do in the views.
     nav: openecraft_ui::nav::Settings,
     /// Whether the unknown wheel-source default has been migrated.
@@ -198,6 +202,7 @@ impl Default for ShellState {
             catalog_logos: true,
             update_check: true,
             discord_button: true,
+            system_title_bar: false,
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
@@ -311,6 +316,10 @@ pub struct App {
     main_window: pane_windows_ui::MainWindow,
     /// Panes can have windows of their own (not in the browser).
     own_windows: bool,
+    /// The main window has the title bar of the system (`window_frame_ui`), as last told.
+    decorated: bool,
+    /// Graphics card, driver and OpenGL version, for bug reports (read once).
+    graphics: Option<String>,
     /// The document pane the user worked in last (keys go to it).
     active_doc: Pane,
     /// The pane last clicked (F6 cycles from it).
@@ -635,6 +644,8 @@ impl App {
             window_placed: HashMap::new(),
             main_window: pane_windows_ui::MainWindow::new(cc.storage),
             own_windows: false,
+            decorated: !openecraft_ui::io::OWN_TITLE_BAR,
+            graphics: None,
             active_doc: Pane::Page,
             active_pane: None,
             page_tabs: Vec::new(),
@@ -1326,6 +1337,10 @@ impl eframe::App for App {
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
+        self.follow_title_bar(&ctx);
+        if self.graphics.is_none() {
+            self.graphics = Some(frame.gl().map(|gl| window_frame_ui::graphics(gl)).unwrap_or_else(|| "none".into()));
+        }
         crate::style::set_dark(self.dark);
         self.apply_scale(&ctx);
         self.panel_ui.wall_opacity = self.shell.wall_opacity;

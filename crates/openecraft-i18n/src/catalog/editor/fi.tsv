@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Käännä projektin teks
 Try again	Yritä uudelleen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Kierto pystyakselin ympäri, ylhäältä katsottuna vastapäivään (90 °: etupuolet osoittavat oikealle)
 Turn along a vertical conductor	Käännä pystysuoran johtimen suuntaisesti
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Ota käyttöön, kun ikkunassa on musta reuna ja napsautukset osuvat hiiren osoittimen viereen: jotkin näytönohjainten ajurit piirtävät ikkunan ilman järjestelmän otsikkopalkkia siirrettynä
 Turn the 3D view to the point	Käännä 3D-näkymä pisteeseen
 Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun kaksi johdinta jakaa liitäntäpisteen
 Two fingers	Kaksi sormea
@@ -2371,6 +2372,7 @@ Upload to {}	Lataa kohteeseen {}
 Upstream part	Edeltävä osa
 Use as project default	Käytä projektin oletuksena
 Use for all pages	Käytä kaikille sivuille
+Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used	Käytetty
 Used by {} pages	Käytössä {} sivulla
 Used on {} of {} pages	Käytössä {} sivulla {} sivusta

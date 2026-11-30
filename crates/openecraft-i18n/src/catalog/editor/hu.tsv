@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	A projektszövegek ford�
 Try again	Újra
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Elforgatás a függőleges tengely körül, felülről nézve az óramutató járásával ellentétesen (90 °: az előlapok jobbra néznek)
 Turn along a vertical conductor	Elforgatás a függőleges vezető mentén
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Kapcsolja be, ha az ablaknak fekete széle van, és a kattintások az egérmutató mellé esnek: egyes grafikus illesztőprogramok eltolva rajzolják a rendszer címsora nélküli ablakot
 Turn the 3D view to the point	A 3D nézet ráfordítása a pontra
 Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ahol két vezeték osztozik egy csatlakozási ponton
 Two fingers	Két ujj
@@ -2371,6 +2372,7 @@ Upload to {}	Feltöltés ide: {}
 Upstream part	Előtét alkatrész
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
+Use the title bar of the system	A rendszer címsorának használata
 Used	Használatban
 Used by {} pages	{} oldal használja
 Used on {} of {} pages	{} / {} oldalon használatban

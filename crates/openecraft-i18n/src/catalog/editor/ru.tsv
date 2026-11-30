@@ -2340,6 +2340,7 @@ Translate the project texts; documentation per language	Перевод текс�
 Try again	Повторить
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот вокруг вертикальной оси, против часовой стрелки при виде сверху (90 °: лицевые стороны обращены вправо)
 Turn along a vertical conductor	Повернуть вдоль вертикального проводника
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Включите, если у окна чёрная рамка, а щелчки попадают мимо указателя мыши: некоторые графические драйверы рисуют окно без системного заголовка со смещением
 Turn the 3D view to the point	Повернуть 3D-вид к точке
 Twin ferrules where two wires share a connection point	Двойные наконечники там, где два провода подключены к одной точке
 Two fingers	Два пальца
@@ -2370,6 +2371,7 @@ Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
+Use the title bar of the system	Использовать заголовок окна системы
 Used	Используется
 Used by {} pages	Используется листами: {}
 Used on {} of {} pages	Используется на {} из {} листов

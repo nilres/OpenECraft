@@ -2309,6 +2309,7 @@ Translate the project texts; documentation per language	プロジェクトテキ
 Try again	再試行
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	鉛直軸まわりの回転 (上から見て反時計回り、90 °: 正面が右向き)
 Turn along a vertical conductor	垂直な導体に沿って回転
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	ウィンドウに黒い縁があり、クリックがマウス ポインターからずれる場合にオンにします：一部のグラフィック ドライバーは、システムのタイトル バーのないウィンドウをずらして描画します
 Turn the 3D view to the point	3D ビューをその点に向ける
 Twin ferrules where two wires share a connection point	2本の電線が接続ポイントを共有する場合はツインフェルール
 Two fingers	2 本指
@@ -2338,6 +2339,7 @@ Upload to {}	{} にアップロード
 Upstream part	上位部品
 Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
+Use the title bar of the system	システムのタイトル バーを使う
 Used	使用済み
 Used by {} pages	{} ページで使用
 Used on {} of {} pages	{} / {} ページで使用

@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Proje metinlerini çevir
 Try again	Yeniden dene
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Dikey eksen etrafında dönüş, yukarıdan bakıldığında saat yönünün tersine (90 °: ön yüzler sağa bakar)
 Turn along a vertical conductor	Dikey iletken boyunca döndür
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Pencerede siyah bir kenar varsa ve tıklamalar fare işaretçisinin yanına düşüyorsa açın: bazı grafik sürücüleri sistemin başlık çubuğu olmayan bir pencereyi kaydırılmış çizer
 Turn the 3D view to the point	3B görünümü noktaya çevir
 Twin ferrules where two wires share a connection point	İki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksükler
 Two fingers	İki parmak
@@ -2371,6 +2372,7 @@ Upload to {}	{} konumuna yükle
 Upstream part	Üst taraftaki parça
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
+Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used	Kullanılan
 Used by {} pages	{} sayfa tarafından kullanılıyor
 Used on {} of {} pages	{} / {} sayfada kullanılıyor

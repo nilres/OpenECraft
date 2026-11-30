@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Překlad textů projektu
 Try again	Zkusit znovu
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Otočení kolem svislé osy, proti směru hodinových ručiček při pohledu shora (90 °: čela směřují doprava)
 Turn along a vertical conductor	Otočit podél svislého vodiče
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Zapněte, když má okno černý okraj a kliknutí dopadají vedle ukazatele myši: některé grafické ovladače vykreslují okno bez záhlaví systému posunuté
 Turn the 3D view to the point	Natočit 3D pohled na bod
 Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde dva vodiče sdílejí přípojný bod
 Two fingers	Dva prsty
@@ -2371,6 +2372,7 @@ Upload to {}	Nahrát do {}
 Upstream part	Předřazený artikl
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
+Use the title bar of the system	Použít záhlaví systému
 Used	Použito
 Used by {} pages	Používá stránek: {}
 Used on {} of {} pages	Použito na {} z {} stránek

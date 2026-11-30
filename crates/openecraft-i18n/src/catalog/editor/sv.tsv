@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Översätt projekttexter
 Try again	Försök igen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Vridning kring lodlinjen, moturs sett ovanifrån (90 °: fronterna pekar åt höger)
 Turn along a vertical conductor	Vrid längs en lodrät ledare
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Slå på när fönstret har en svart kant och klick hamnar bredvid muspekaren: vissa grafikdrivrutiner ritar ett fönster utan systemets namnlist förskjutet
 Turn the 3D view to the point	Vänd 3D-vyn mot punkten
 Twin ferrules where two wires share a connection point	Dubbla ändhylsor där två ledare delar en anslutningspunkt
 Two fingers	Två fingrar
@@ -2371,6 +2372,7 @@ Upload to {}	Ladda upp till {}
 Upstream part	Överordnad artikel
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
+Use the title bar of the system	Använd systemets namnlist
 Used	Används
 Used by {} pages	Används av {} sidor
 Used on {} of {} pages	Används på {} av {} sidor

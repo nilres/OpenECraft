@@ -2305,6 +2305,7 @@ Translate the project texts; documentation per language	프로젝트 텍스트 �
 Try again	다시 시도
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	수직축 기준 회전, 위에서 볼 때 시계 반대 방향(90 °: 전면이 오른쪽을 향함)
 Turn along a vertical conductor	수직 도체를 따라 회전
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	창에 검은 테두리가 있고 클릭이 마우스 포인터 옆에 맞으면 켜십시오: 일부 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 잘못된 위치에 그립니다
 Turn the 3D view to the point	3D 보기를 해당 점으로 돌리기
 Twin ferrules where two wires share a connection point	두 전선이 연결 지점을 공유하는 곳에 이중 페룰
 Two fingers	두 손가락
@@ -2334,6 +2335,7 @@ Upload to {}	{}에 업로드
 Upstream part	상위 부품
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
+Use the title bar of the system	시스템 제목 표시줄 사용
 Used	사용됨
 Used by {} pages	페이지 {}개에서 사용
 Used on {} of {} pages	{1}개 페이지 중 {0}개에서 사용됨

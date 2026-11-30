@@ -9,7 +9,8 @@ open, save, import, export, print, settings) and the tabs *Home*, *Insert*, *Edi
 a **quick access row** above it (save, undo list, page switch, workspace, command
 search), which is the title bar of the main window on Windows and Linux: dragged it moves
 the window, a double click maximizes it, minimize, maximize and close are at its right
-end and the edges of the window resize it; dockable **panes** for the page, the navigators, the Insert center, the
+end and the edges of the window resize it (*Settings › Appearance › Use the title bar of
+the system* gives the window the title bar of the system back); dockable **panes** for the page, the navigators, the Insert center, the
 properties, the messages and every tool; a **status bar** with position, grid, layer,
 zoom, language, check results and the messages of the session.
 

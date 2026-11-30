@@ -3,6 +3,17 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.5] - unreleased
+
+- **Title bar of the system:** *Settings › Appearance › Use the title bar of the system*
+  gives the main window on Windows and Linux the title bar of the system back. Some
+  graphics drivers draw a window without it shifted, with a black edge at the top and
+  left and clicks that land below the mouse pointer
+  ([#339](https://github.com/nilres/OpenECraft/issues/339)).
+- **Bug reports name the system and the graphics:** the technical details give the
+  version of the operating system (the build of Windows), the graphics card with the
+  version of its driver and OpenGL, and which title bar the main window has.
+
 ## [0.1.4] - 2026-11-29
 
 - **Lower title blocks:** a plot frame sets the height it keeps for its title block

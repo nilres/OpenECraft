@@ -2343,6 +2343,7 @@ Translate the project texts; documentation per language	Tłumacz teksty projektu
 Try again	Spróbuj ponownie
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Obrót wokół osi pionowej, przeciwnie do ruchu wskazówek zegara patrząc z góry (90 °: fronty skierowane w prawo)
 Turn along a vertical conductor	Obróć wzdłuż pionowego przewodu
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Włącz, gdy okno ma czarną krawędź, a kliknięcia trafiają obok wskaźnika myszy: niektóre sterowniki graficzne rysują okno bez paska tytułu systemu z przesunięciem
 Turn the 3D view to the point	Obrócenie widoku 3D w stronę punktu
 Twin ferrules where two wires share a connection point	Tulejki podwójne tam, gdzie dwa przewody dzielą punkt połączenia
 Two fingers	Dwa palce
@@ -2373,6 +2374,7 @@ Upload to {}	Przekaż do {}
 Upstream part	Artykuł nadrzędny
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
+Use the title bar of the system	Używaj paska tytułu systemu
 Used	Użyte
 Used by {} pages	Używana przez strony: {}
 Used on {} of {} pages	Użyte na {} z {} stron

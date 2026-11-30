@@ -2309,6 +2309,7 @@ Translate the project texts; documentation per language	翻译项目文本；按
 Try again	重试
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	绕垂直轴旋转，从上方看为逆时针（90 °：正面朝右）
 Turn along a vertical conductor	沿垂直导线旋转
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	当窗口有黑边且点击位置偏离鼠标指针时开启：某些显卡驱动会将没有系统标题栏的窗口绘制在错误的位置
 Turn the 3D view to the point	将 3D 视图转向该点
 Twin ferrules where two wires share a connection point	两根导线共用一个连接点时使用双线管型端子
 Two fingers	双指
@@ -2338,6 +2339,7 @@ Upload to {}	上传到 {}
 Upstream part	上级部件
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
+Use the title bar of the system	使用系统标题栏
 Used	已使用
 Used by {} pages	由 {} 个页使用
 Used on {} of {} pages	在 {} / {} 页上使用

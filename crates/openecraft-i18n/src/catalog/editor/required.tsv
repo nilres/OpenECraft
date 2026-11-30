@@ -2748,6 +2748,7 @@ Turn	Drehung	Rotation	Giro
 Turn a quarter counter-clockwise	Eine Vierteldrehung gegen den Uhrzeigersinn	Un quart de tour dans le sens antihoraire	Un cuarto de giro en sentido antihorario
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Drehung um die Senkrechte, von oben gesehen gegen den Uhrzeigersinn (90 °: die Fronten zeigen nach rechts)	Rotation autour de la verticale, dans le sens antihoraire vu d'en haut (90 ° : les façades sont tournées vers la droite)	Giro alrededor de la vertical, en sentido antihorario visto desde arriba (90 °: los frentes miran a la derecha)
 Turn along a vertical conductor	An senkrechtem Leiter entlang drehen	Tourner le long d'un conducteur vertical	Girar a lo largo de un conductor vertical
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Einschalten, wenn das Fenster einen schwarzen Rand hat und Klicks neben dem Mauszeiger landen: manche Grafiktreiber zeichnen ein Fenster ohne die Titelleiste des Systems verschoben	À activer si la fenêtre a un bord noir et que les clics tombent à côté du pointeur de la souris : certains pilotes graphiques dessinent décalée une fenêtre sans la barre de titre du système	Actívalo cuando la ventana tenga un borde negro y los clics caigan junto al puntero del ratón: algunos controladores gráficos dibujan desplazada una ventana sin la barra de título del sistema
 Turn the 3D view to the point	3D-Ansicht auf den Punkt ausrichten	Tourner la vue 3D vers le point	Girar la vista 3D hacia el punto
 Tutorial: {}	Tutorial: {}	Tutoriel : {}	Tutorial: {}
 Twin ferrules where two wires share a connection point	Zwillingsaderendhülsen, wo zwei Leitungen einen Anschlusspunkt teilen	Embouts doubles là où deux fils partagent un point de connexion	Punteras dobles donde dos cables comparten un punto de conexión
@@ -2785,6 +2786,7 @@ Use as project default	Als Projektstandard verwenden	Utiliser par défaut dans l
 Use for all pages	Für alle Seiten verwenden	Utiliser pour toutes les pages	Usar para todas las páginas
 Use plugin default	Plugin-Standard verwenden	Utiliser la valeur par défaut du plugin	Usar el valor predeterminado del plugin
 Use saved sign-in	Gespeicherte Anmeldung verwenden	Utiliser la connexion enregistrée	Usar la sesión guardada
+Use the title bar of the system	Titelleiste des Systems verwenden	Utiliser la barre de titre du système	Usar la barra de título del sistema
 Used	Verwendet	Utilisé	Usado
 Used by {} pages	Von {} Seiten verwendet	Utilisé par {} pages	Usado por {} páginas
 Used on {} of {} pages	Auf {} von {} Seiten verwendet	Utilisé sur {} pages sur {}	Usado en {} de {} páginas

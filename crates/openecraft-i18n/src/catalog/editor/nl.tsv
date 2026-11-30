@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	De projectteksten vertal
 Try again	Opnieuw proberen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Draaiing om de verticale as, van boven gezien linksom (90 °: de fronten wijzen naar rechts)
 Turn along a vertical conductor	Draaien langs een verticale geleider
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Inschakelen als het venster een zwarte rand heeft en klikken naast de muisaanwijzer terechtkomen: sommige grafische stuurprogramma's tekenen een venster zonder de titelbalk van het systeem verschoven
 Turn the 3D view to the point	De 3D-weergave naar het punt draaien
 Twin ferrules where two wires share a connection point	Dubbele adereindhulzen waar twee draden een aansluitpunt delen
 Two fingers	Twee vingers
@@ -2371,6 +2372,7 @@ Upload to {}	Uploaden naar {}
 Upstream part	Voorgeschakeld artikel
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
+Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used	Gebruikt
 Used by {} pages	Gebruikt door {} pagina's
 Used on {} of {} pages	Gebruikt op {} van {} pagina's

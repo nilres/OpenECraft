@@ -2341,6 +2341,7 @@ Translate the project texts; documentation per language	Oversæt projekttekstern
 Try again	Prøv igen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Drejning om lodret akse, mod uret set ovenfra (90 °: fronterne vender mod højre)
 Turn along a vertical conductor	Drej langs en lodret leder
+Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Slå til, når vinduet har en sort kant, og klik lander ved siden af musemarkøren: nogle grafikdrivere tegner et vindue uden systemets titellinje forskudt
 Turn the 3D view to the point	Vend 3D-visningen mod punktet
 Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
 Two fingers	To fingre
@@ -2371,6 +2372,7 @@ Upload to {}	Upload til {}
 Upstream part	Forankoblet artikel
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
+Use the title bar of the system	Brug systemets titellinje
 Used	Brugt
 Used by {} pages	Bruges af {} sider
 Used on {} of {} pages	Brugt på {} af {} sider

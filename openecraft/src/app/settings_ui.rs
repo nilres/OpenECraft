@@ -337,6 +337,10 @@ impl App {
             ui.vertical(|ui| {
                 ui.checkbox(&mut self.shell.frame_stats, tr("Show the frame time and the frames per second"));
                 ui.checkbox(&mut self.shell.discord_button, tr("Show the button of the Discord server"));
+                if self.title_bar_choice() {
+                    ui.checkbox(&mut self.shell.system_title_bar, tr("Use the title bar of the system"))
+                        .on_hover_text(tr("Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted"));
+                }
             });
             ui.end_row();
             ui.label(tr("Schematic crosshair"));

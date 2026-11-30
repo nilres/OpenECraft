@@ -81,3 +81,21 @@ fn the_print_script_goes_before_the_end_of_the_body() {
     assert!(html.find("window.print()").unwrap() < html.find("</body>").unwrap());
     assert!(with_print_script("<p>x</p>").ends_with("</script>"));
 }
+
+#[test]
+fn the_platform_names_the_version_of_the_system() {
+    let os_release = "NAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nPRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nID=ubuntu\n";
+    assert_eq!(os_release_name(os_release).as_deref(), Some("Ubuntu 24.04.1 LTS"));
+    assert_eq!(os_release_name("PRETTY_NAME=Arch Linux\n").as_deref(), Some("Arch Linux"));
+    assert_eq!(os_release_name("PRETTY_NAME=\"\"\nNAME=x\n"), None);
+    let plist = "<dict>\n\t<key>ProductName</key>\n\t<string>macOS</string>\n\t<key>ProductVersion</key>\n\t<string>15.1.1</string>\n</dict>";
+    assert_eq!(plist_product_version(plist).as_deref(), Some("15.1.1"));
+    assert_eq!(plist_product_version("<dict></dict>"), None);
+    #[cfg(target_os = "windows")]
+    {
+        let version = os_version().expect("the kernel knows its version");
+        let build: u32 = version.rsplit('.').next().and_then(|b| b.parse().ok()).expect("a build number");
+        assert!(version.starts_with("10.0.") && build >= 10240, "{version}");
+        assert!(platform().contains(&version), "{}", platform());
+    }
+}
