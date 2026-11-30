@@ -231,6 +231,31 @@ pub fn page_full_name(page: &Page) -> String {
     }
 }
 
+/// The page a name or full name (`=A1+CAB1/3`) names: `Ok(None)` if no page has it.
+/// Pages of different structures may share a name (`=A1/1`, `=A2/1`): a name several
+/// pages have is refused with their full names instead of taking the first of them,
+/// unless it is the full name of one (a page without structure). A full name several
+/// pages have (merged or imported projects) is refused too.
+pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, String> {
+    let name = name.trim();
+    let named: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| pg.name == name).map(|(i, _)| i).collect();
+    if let [i] = named[..] {
+        return Ok(Some(i));
+    }
+    let mut full = prj.pages.iter().enumerate().filter(|(_, pg)| page_full_name(pg) == name).map(|(i, _)| i);
+    if let Some(i) = full.next() {
+        if full.next().is_some() {
+            return Err(tr_fmt!("Several pages are named {}, rename one of them", name));
+        }
+        return Ok(Some(i));
+    }
+    if named.is_empty() {
+        return Ok(None);
+    }
+    let full: Vec<String> = named.iter().map(|&i| page_full_name(&prj.pages[i])).collect();
+    Err(tr_fmt!("Several pages are named {}, give the full name: {}", name, full.join(", ")))
+}
+
 /// Complete tag of a tag entered on a page: missing aspects come from the page.
 pub fn complete(page: &Page, entered: &str) -> String {
     Dt::of_page(page).complete(entered)

@@ -1168,3 +1168,36 @@ fn rail_length_keeps_its_orientation() {
     upright.set_length(250.0);
     assert_eq!((upright.w, upright.h), (40.0, 250.0));
 }
+
+#[test]
+fn wires_between_levels_of_one_designation_are_not_internal() {
+    // -X1:1 and a second symbol of it on level 2, the strip not placed.
+    let mut prj = demo_project();
+    let first = crate::strips::terminals(&prj, "-X1")[0].clone();
+    let mut upper = prj.pages[first.page].symbols[first.sym].clone();
+    upper.id = prj.new_id();
+    upper.pos.x += 200.0;
+    upper.level = Some(2);
+    prj.pages[first.page].symbols.push(upper);
+    let twin = prj.pages[first.page].symbols[first.sym].clone();
+    let id = prj.new_id();
+    prj.pages[first.page].symbols.push(crate::model::SymbolInst { id, ..twin });
+    let n = prj.pages[first.page].symbols.len();
+    let pin = |sym, pin| crate::netlist::PinRef { page: first.page, sym, pin };
+    let wire = |b| Connection {
+        net: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), wires: Vec::new(), route_traced: false,
+    };
+    let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
+    // Placed whole, both ends are on the strip: like any wire between two of its
+    // terminals, it is not routed through the ducts, and not open either.
+    let (routed, open) = virtual_wiring(&prj, &wires);
+    assert!(!routed.iter().any(|w| w.to == "-X1:1@2") && !open.iter().any(|w| w.to == "-X1:1@2"));
+    for e in &mut prj.layout.enclosures {
+        e.items.retain(|it| it.tag != "-X1");
+    }
+    let (_, open) = virtual_wiring(&prj, &wires);
+    let ends: Vec<(&str, &str)> = open.iter().map(|w| (w.from.as_str(), w.to.as_str())).collect();
+    // The second level is another terminal; the same terminal drawn twice is not.
+    assert_eq!(ends, [("-X1:1", "-X1:1@2")]);
+}

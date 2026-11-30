@@ -56,3 +56,15 @@ fn matches_ignoring_case_keep_their_place_when_lower_case_changes_lengths() {
     let word = Query { whole_word: true, ..Query::new("ab") };
     assert!(word.matches("\u{1E9E} AB \u{130}") && !word.matches("\u{1E9E}AB"));
 }
+
+#[test]
+fn terminals_on_a_level_of_their_symbol_are_found_by_their_key() {
+    let mut prj = demo_project();
+    let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+    let mut upper = prj.pages[t.page].symbols[t.sym].clone();
+    upper.id = prj.new_id();
+    upper.level = Some(2);
+    prj.pages[t.page].symbols.push(upper);
+    let hits = find(&prj, &Query { kinds: vec![Kind::Terminal], ..Query::new("-X1:1@2") });
+    assert_eq!(hits.iter().map(|h| h.text.as_str()).collect::<Vec<_>>(), ["-X1:1@2"]);
+}

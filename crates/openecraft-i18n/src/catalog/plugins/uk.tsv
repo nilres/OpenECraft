@@ -354,6 +354,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	Шланги, г
 Hyperlink (URL)	Гіперпосилання (URL)
 IP address or bus address	IP-адреса або адреса на шині
 IT system with distributed neutral	IT-система з розподіленим нейтральним провідником
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id одного символу клеми (див. get_strip): ярус задається лише на цьому символі, тож клеми з одним позначенням на кількох ярусах можуть різнитися; перемичка належить ключу клеми (позначення@ярус)
 Id of the door or window (as listed by list_rooms)	Id дверей чи вікна (як у list_rooms)
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
@@ -395,7 +396,6 @@ Kind: machining, punching or busbar	Тип: machining, punching або busbar
 Known length of the cable in m (taken instead of the 3D route)	Відома довжина кабелю в m (береться замість 3D-траси)
 Label shown when the value is asked for	Мітка, що показується під час запиту значення
 Label shown with the value	Мітка, що показується разом зі значенням
-Label: terminal number, PLC address or potential name	Мітка: номер клеми, адреса ПЛК або назва потенціалу
 Landscape (true) or portrait (false)	Альбомна (true) або книжкова (false)
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
 Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
@@ -413,7 +413,6 @@ Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
 Length of a shield pigtail in mm	Довжина косички екрана в мм
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	Ярус багатоярусної клеми (1 = нижній); верхні яруси розташовуються на блоці попередньої клеми
 Library id or customer rule set name to no longer verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким більше не виконується перевірка
 Library id or customer rule set name to verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким виконується перевірка
 Library the symbols are listed under (default: KiCad)	Бібліотека, у якій перелічуються символи (за замовчуванням: KiCad)
@@ -576,7 +575,6 @@ No safety function {}	Немає функції безпеки {}
 No source {}	Немає джерела {}
 No standard size of {} holds the layout of {}	Жоден стандартний розмір {} не вміщує компонування {}
 No terminal strip {}	Немає клемної колодки {}
-No terminal {} on strip {}	Немає клеми {} на колодці {}
 No text with id {}	Немає тексту з ідентифікатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	У точці {} / {} мм не сходяться три проводи: вкажіть напрямок ніжки
 No title block named {}	Немає основного напису з назвою {}
@@ -918,7 +916,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Код цільової мови
 Target languages separated by commas or blanks, e.g. de, fr	Цільові мови, розділені комами або пробілами, напр. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Підвищення температури під дахом відносно середини (1 … 2)
-Terminal designation	Позначення клеми
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Позначення клеми або ключ клеми на ярусі, заданому на символі (3@2)
 Terminal designations in strip order, separated by commas	Позначення клем у порядку колодки через кому
 Terminal order, levels, jumpers, spare terminals and accessories	Порядок клем, яруси, перемички, резервні клеми та аксесуари
 Text height in mm	Висота тексту в мм

@@ -1021,6 +1021,7 @@ Not a project database: {}	Ikke en projektdatabase: {}
 Not a project of Elektroplanung (.epr)	Ikke et projekt fra Elektroplanung (.epr)
 Not a settings scheme: {}	Ikke et indstillingsskema: {}
 Not a structure template: {}	Ikke en strukturskabelon: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Ikke en klemmenøgle: {} (etagen efter @ er 2 til 9)
 Not a valid JSON file: {}	Ikke en gyldig JSON-fil: {}
 Not a valid KiCad file (line {})	Ikke en gyldig KiCad-fil (linje {})
 Not a valid project file: {}	Ikke en gyldig projektfil: {}
@@ -2103,12 +2104,14 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: et klemnummer med etage sættes med set_terminal, klemtabellen eller editorens egenskaber
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² er tykkere, end tilslutningspunktet tager (højst {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² er tyndere, end tilslutningspunktet tager (mindst {} mm²)
 {}: accessory {} fits none of the device's parts	{}: tilbehøret {} passer ikke til nogen af enhedens artikler
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: betjeningselement {} er {} mm over gulvet, anbefalet {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: fangstang {} står uden for tagene
 {}: auxiliary function(s) without main function	{}: hjælpefunktion(er) uden hovedfunktion
+{}: block {} has two terminals on level {}	{}: blok {} har to klemmer på etage {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: Brydeevnen {} kA er under kortslutningsstrømmen {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: Kabelkanal ved {} mm fyldt {} % (grænse {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelkanal ved {} mm for lille: dens {} ledere kan ikke trækkes side om side
@@ -2162,6 +2165,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet
 {}: not placed in the panel layout	{}: ikke placeret i tavlelayoutet
+{}: only terminals on schematic pages have levels ({})	{}: kun klemmer på diagramsider har etager ({})
 {}: operations per year needed for the B10d of {}	{}: Antal koblinger pr. år kræves til B10d for {}
 {}: part {} is not in the project parts	{}: artikel {} er ikke blandt projektets artikler
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artiklen {} er ikke i projektets artikler (Artikelstyring › synkroniser)
@@ -2188,6 +2192,11 @@ yellow	gul
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: streng {} i solcelleanlæg {} når {} V ved {} °C, mere end de {} V, som {} tåler
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: streng {} i solcelleanlæg {}: {} har kun {} MPP-trackere
 {}: string {} of PV array {}: {} is no device with PV input data	{}: streng {} i solcelleanlæg {}: {} er ingen enhed med PV-indgangsdata
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klemme {} har sin etage fra rækken; ændr den der (set_terminal uden id) eller sæt den først til 1
+{}: terminal {} has its levels on its symbols; change them there	{}: klemme {} har sine etager på sine symboler; ændr dem der
+{}: terminal {} has levels both from the strip and on its symbols	{}: klemme {} har etager både fra rækken og på sine symboler
 {}: terminal {} is on level {}, but no terminal block is before it	{}: klemme {} er på etage {}, men der er ingen klemmeblok foran den
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet

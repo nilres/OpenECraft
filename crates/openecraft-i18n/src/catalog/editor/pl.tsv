@@ -1117,7 +1117,7 @@ Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
 Length {} mm	Długość {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Litery, cyfry, spacja, - _ . (do 64 znaków)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Piętro zacisku wielopiętrowego: wyższe piętra znajdują się na bloku poprzedniego zacisku
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Piętro zacisku wielopiętrowego: wyższe piętra znajdują się na bloku poprzedniego zacisku, albo na bloku swojego oznaczenia, jeśli jeden z jego zacisków ma piętro na symbolu
 Level of this kind of message	Poziom tego rodzaju komunikatu
 Level on top	Kondygnacja na górze
 Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do budynku {}; nowe pomieszczenia trafią na nią

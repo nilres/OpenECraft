@@ -23,7 +23,43 @@ tiene un interruptor para los accesorios automáticos.
 **Bornes de varios niveles**: un borne en el nivel 2 o superior se asienta en el bloque
 del borne anterior (un artículo por bloque, dato técnico `Levels: 2`); el diagrama de
 bornes lista cada nivel, la disposición del carril y la lista de materiales cuentan
-bloques, y la comprobación notifica más niveles de los que tiene el artículo. **Tipos
+bloques, y la comprobación notifica más niveles de los que tiene el artículo. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
+el id del símbolo que da `get_strip`; un número de borne como `3@2` en la tabla de
+bornes, las propiedades, la ventana de regletas de bornes, `set_properties` o la
+etiqueta de `place_symbol` / `update_symbol`; el campo *Nivel de borne* de las
+propiedades; o el campo `level` del símbolo en el archivo del proyecto), de modo que
+bornes con la misma designación en varios niveles, como en los esquemas donde cada nivel
+de un bloque se llama `3`, siguen siendo bornes distintos: cada uno es un borne propio
+en la lista de redes bajo su clave (`3@2` para el nivel 2), la regleta lo coloca en el
+bloque de su designación (una designación, un bloque; un bloque dibujado solo en sus
+niveles superiores lista solo esos) y las referencias (lista de conexiones, esquema de
+conexión de bornes, diagrama de bornes, lista de redes de KiCad, búsqueda, tabla de
+bornes) llaman a los superiores `-X1:3@2`. Solo `@1` a `@9` justo tras una designación es un nivel, y `@1` devuelve a 1 un nivel
+propio del símbolo; una etiqueta como `1@0` se queda como está, y un número solo es la etiqueta, como siempre. La tabla de bornes, `set_properties` y las
+propiedades muestran la clave, y lo que se escribe allí es la clave: un número solo
+devuelve al nivel 1 un borne con nivel propio. La designación de un borne (su etiqueta,
+*Designación*, la etiqueta de `update_symbol`, la columna de bornes de la ventana de
+regletas de bornes) conserva un nivel propio, comprobada como una clave. En la ventana de regletas de bornes y en las propiedades un
+número de borne con `@` se toma con Intro o al salir del campo (Escape lo descarta), y el
+campo de nivel entrega su nivel al soltar o al salir del campo. Una designación toma sus niveles de la regleta o de sus símbolos; un cambio
+que los mezclaría, o un cambio de nivel que daría una misma clave a dos símbolos, se
+rechaza con el motivo, y solo los bornes en páginas de esquema tienen niveles. La
+comprobación notifica una designación con niveles de ambos sitios, un bloque con dos
+bornes en un nivel y un nivel en el archivo del proyecto que no es de 1 a 9 (cuenta como ningún nivel, igual
+que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente pertenece a la clave de un borne y une exactamente los bornes
+de sus claves, también en un mismo nivel de un bloque a otro; sigue a su borne a otro
+nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de
+bornes y en el campo *Nivel de borne*, una designación con niveles en sus símbolos recibe
+el nuevo nivel en el símbolo, cualquier otra por la regleta, como antes. La renumeración
+y la copia de un bloque mantienen sus niveles bajo un mismo número, y la lista de
+revisiones nombra un nivel cambiado. Una regleta colocada entera en el plano de montaje
+toma la longitud de sus bloques tras un cambio de nivel (`set_terminal`, `set_properties`, `place_symbol`,
+`update_symbol`, la ventana de regletas de bornes, las propiedades, la tabla de
+bornes) y tras `set_strip`
+con `order` o `spares`, `renumber_strip`, una nueva designación, el número de bornes de reserva y el mover, ordenar y renumerar de la ventana de regletas de
+bornes (los accesorios la dejan como está). En el plano de montaje los niveles superiores caen en los puntos de conexión de
+su bloque (los artículos no tienen puntos por nivel), y un cable entre dos niveles de una
+designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
 enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:

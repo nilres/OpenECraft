@@ -1021,6 +1021,7 @@ Not a project database: {}	Není databáze projektů: {}
 Not a project of Elektroplanung (.epr)	Nejde o projekt programu Elektroplanung (.epr)
 Not a settings scheme: {}	Není schéma nastavení: {}
 Not a structure template: {}	Nejde o šablonu struktury: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Není klíč svorky: {} (patro za @ je 2 až 9)
 Not a valid JSON file: {}	Není platný soubor JSON: {}
 Not a valid KiCad file (line {})	Není platný soubor KiCad (řádek {})
 Not a valid project file: {}	Neplatný soubor projektu: {}
@@ -2103,12 +2104,14 @@ yellow	žlutá
 {}: PV arrays {} and {} lie over each other	{}: FV pole {} a {} se překrývají
 {}: \"{}\" is not one of {}	{}: \"{}\" není jednou z hodnot {}
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: číslo svorky s patrem nastaví set_terminal, tabulka svorek nebo vlastnosti editoru
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: vodič {} mm² je silnější, než přípojný bod pojme (nejvýše {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: vodič {} mm² je slabší, než přípojný bod pojme (nejméně {} mm²)
 {}: accessory {} fits none of the device's parts	{}: příslušenství {} se nehodí k žádnému dílu přístroje
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: ovládací prvek {} je {} mm nad podlahou, doporučeno {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: jímací tyč {} stojí mimo střechy
 {}: auxiliary function(s) without main function	{}: pomocné funkce bez hlavní funkce
+{}: block {} has two terminals on level {}	{}: blok {} má dvě svorky na patře {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: vypínací schopnost {} kA pod zkratovým proudem {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelový kanál na {} mm zaplněn na {} % (mez {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelový kanál na {} mm je příliš malý: jeho {} vodičů nelze položit vedle sebe
@@ -2162,6 +2165,7 @@ yellow	žlutá
 {}: none for this cross-section	{}: žádný pro tento průřez
 {}: not in the single-line diagram	{}: není v jednopólovém schématu
 {}: not placed in the panel layout	{}: není umístěno v rozvržení rozváděče
+{}: only terminals on schematic pages have levels ({})	{}: patra mají jen svorky na stránkách schématu ({})
 {}: operations per year needed for the B10d of {}	{}: pro B10d {} je potřeba počet operací za rok
 {}: part {} is not in the project parts	{}: artikl {} není mezi artikly projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikl {} není mezi artikly projektu (Správa artiklů › synchronizovat)
@@ -2188,6 +2192,11 @@ yellow	žlutá
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: string {} FV pole {} dosahuje {} V při {} °C, více než {} V, které snese {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: string {} FV pole {}: {} má jen {} MPP trackery
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} FV pole {}: {} není zařízení s daty FV vstupu
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: svorka {} má patro z lišty; změňte ho tam (set_terminal bez id) nebo ho nejdřív nastavte na 1
+{}: terminal {} has its levels on its symbols; change them there	{}: svorka {} má patra na svých symbolech; změňte je tam
+{}: terminal {} has levels both from the strip and on its symbols	{}: svorka {} má patra z lišty i na svých symbolech
 {}: terminal {} is on level {}, but no terminal block is before it	{}: svorka {} je na patře {}, ale před ní není žádný svorkový blok
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm

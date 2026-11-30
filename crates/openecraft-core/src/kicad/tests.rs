@@ -441,3 +441,18 @@ fn an_arc_passes_a_middle_point_off_its_centre() {
     assert!(pts[0].dist(crate::geom::p(8.0, 0.0)) < 1e-3 && pts[pts.len() - 1].dist(crate::geom::p(0.0, -8.0)) < 1e-3);
     assert!(pts.windows(2).all(|w| w[0].dist(w[1]) > 1e-3), "{pts:?}");
 }
+
+#[test]
+fn terminals_on_a_level_of_their_symbol_are_pins_of_their_own() {
+    // A second -X1:1 on level 2 on top of the first: two terminals on the same wires.
+    let mut prj = crate::sample::demo_project();
+    let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+    let mut upper = prj.pages[t.page].symbols[t.sym].clone();
+    upper.id = prj.new_id();
+    upper.level = Some(2);
+    prj.pages[t.page].symbols.push(upper);
+    let an = Analysis::checked(&prj);
+    let nl = net::read(&net::export(&prj, &an)).unwrap();
+    let pins: Vec<&str> = nl.nets.iter().flat_map(|n| &n.nodes).filter(|n| n.reference == "-X1").map(|n| n.pin.as_str()).collect();
+    assert!(pins.contains(&"1") && pins.contains(&"1@2"), "{pins:?}");
+}

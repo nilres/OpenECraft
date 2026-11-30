@@ -1116,7 +1116,7 @@ Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {} mm	Lungime {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol
 Level of this kind of message	Nivelul acestui tip de mesaj
 Level on top	Nivel deasupra
 Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clădirea {}; încăperile noi merg pe el

@@ -1415,6 +1415,68 @@ pub fn device_size(prj: &Project, tag: &str) -> Option<DeviceSize> {
     Some(DeviceSize { tag: tag.into(), part: main.number.clone(), w, h: mh, d: strip_depth(&parts), from_part: true })
 }
 
+/// Terminal strips placed whole whose length along the rail is `old` (mm, the length
+/// of their strip layout before a change) take the length of the layout now, so that
+/// the blocks keep their width when levels, spare terminals or the order change the
+/// number of blocks. The start of the strip stays (or its anchor, if it has one);
+/// strips made longer or shorter by hand keep their length. Returns how many changed.
+pub fn refit_strip(prj: &mut Project, tag: &str, old: f32) -> usize {
+    let new = crate::strips::strip_length(prj, tag);
+    if new <= 0.0 || (new - old).abs() < 0.01 {
+        return 0;
+    }
+    let mut fits = Vec::new();
+    for (ei, e) in prj.layout.enclosures.iter().enumerate() {
+        for (k, it) in e.items.iter().enumerate() {
+            let whole = it.kind == ItemKind::Device && it.tag == tag && !it.single_part && it.terminal.is_empty();
+            if !whole || part_by_number(prj, &it.part).is_none_or(|p| !is_strip_part(p)) {
+                continue;
+            }
+            let rotated = device_rotation(prj, it).is_quarter();
+            if ((if rotated { it.h } else { it.w }) - old).abs() < 0.05 {
+                fits.push((ei, k, rotated));
+            }
+        }
+    }
+    for &(ei, k, rotated) in &fits {
+        let e = &mut prj.layout.enclosures[ei];
+        let mut it = e.items[k].clone();
+        if rotated {
+            it.h = new;
+        } else {
+            it.w = new;
+        }
+        apply_one_anchor(e, &mut it);
+        e.items[k] = it;
+    }
+    fits.len()
+}
+
+/// Runs `change` and fits terminal strip `tag`, if placed whole, to the length of its
+/// blocks after it ([`refit_strip`]): the changes of levels, designations, order and
+/// numbering go through here in every front end.
+pub fn refitting<R>(prj: &mut Project, tag: &str, change: impl FnOnce(&mut Project) -> R) -> R {
+    let length = crate::strips::strip_length(prj, tag);
+    let out = change(prj);
+    refit_strip(prj, tag, length);
+    out
+}
+
+/// Gives terminal symbol `id` of strip `tag` the key `key` ([`crate::strips::set_key`]),
+/// the one way the front ends change the number of a terminal symbol; the strip, if placed
+/// whole, takes the length of its blocks after it. Every change of the key can change the
+/// blocks, also a bare designation: it can join the block of another terminal or leave it.
+pub fn set_terminal_key(prj: &mut Project, tag: &str, id: u64, key: &str) -> Result<bool, String> {
+    refitting(prj, tag, |prj| crate::strips::set_key(prj, tag, id, key))
+}
+
+/// Gives terminal symbol `(page, sym)` of strip `tag` the designation `new` as the terminal
+/// strip window does ([`crate::strips::relabel`]); the strip, if placed whole, takes the
+/// length of its blocks after it.
+pub fn relabel_terminal(prj: &mut Project, tag: &str, page: usize, sym: usize, new: &str) -> Result<(), String> {
+    refitting(prj, tag, |prj| crate::strips::relabel(prj, tag, page, sym, new))
+}
+
 /// The main part of a terminal strip: all its functions are terminals.
 pub(crate) fn is_strip_part(main: &crate::parts::Part) -> bool {
     !main.functions.is_empty() && main.functions.iter().all(|f| f.kind == FnKind::Terminal)
@@ -2302,7 +2364,7 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
         let to = crate::netlist::pin_designation(prj, c.b);
-        if sa.tag == sb.tag && (sa.label==sb.label || prj.symbol(&sa.sym).is_none_or(|d|d.func!=crate::symbols::Func::Terminal)
+        if sa.tag == sb.tag && (sa.terminal_key()==sb.terminal_key() || prj.symbol(&sa.sym).is_none_or(|d|d.func!=crate::symbols::Func::Terminal)
             || prj.symbol(&sb.sym).is_none_or(|d|d.func!=crate::symbols::Func::Terminal)) {
             continue; // internal connection (e.g. bridged on the device)
         }

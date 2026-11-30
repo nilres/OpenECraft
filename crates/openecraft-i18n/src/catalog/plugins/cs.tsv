@@ -354,6 +354,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	Hadice, tekutino
 Hyperlink (URL)	Hypertextový odkaz (URL)
 IP address or bus address	Adresa IP nebo adresa na sběrnici
 IT system with distributed neutral	Soustava IT s rozvedeným středním vodičem
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id jednoho symbolu svorky (viz get_strip): jeho patro se nastaví jen na tomto symbolu, takže svorky se stejným označením na více patrech se mohou lišit; propojka patří ke klíči svorky (označení@patro)
 Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je uvádí list_rooms)
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
@@ -395,7 +396,6 @@ Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
 Label shown when the value is asked for	Popisek zobrazený při dotazu na hodnotu
 Label shown with the value	Popisek zobrazený s hodnotou
-Label: terminal number, PLC address or potential name	Popisek: číslo svorky, adresa PLC nebo název potenciálu
 Landscape (true) or portrait (false)	Na šířku (true) nebo na výšku (false)
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
 Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
@@ -413,7 +413,6 @@ Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
 Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v metrech
 Length of a shield pigtail in mm	Délka pigtailu stínění v mm
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	Patro vícepatrové svorky (1 = dole); horní patra sedí na bloku předchozí svorky
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
@@ -576,7 +575,6 @@ No safety function {}	Žádná bezpečnostní funkce {}
 No source {}	Žádný zdroj {}
 No standard size of {} holds the layout of {}	Žádná standardní velikost {} nepojme rozvržení {}
 No terminal strip {}	Žádná svorkovnice {}
-No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No text with id {}	Žádný text s ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	V {} / {} mm se nestýkají tři vodiče: zadejte směr stopky
 No title block named {}	Žádné rohové razítko s názvem {}
@@ -918,7 +916,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Kód cílového jazyka
 Target languages separated by commas or blanks, e.g. de, fr	Cílové jazyky oddělené čárkami nebo mezerami, např. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Nárůst teploty u stropu oproti středu (1 … 2)
-Terminal designation	Označení svorky
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Označení svorky, nebo klíč svorky na patře nastaveném na symbolu (3@2)
 Terminal designations in strip order, separated by commas	Označení svorek v pořadí svorkovnice, oddělená čárkami
 Terminal order, levels, jumpers, spare terminals and accessories	Pořadí svorek, patra, propojky, rezervní svorky a příslušenství
 Text height in mm	Výška textu v mm

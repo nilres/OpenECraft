@@ -134,6 +134,7 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Symbol"), o.sym.clone(), n.sym.clone()),
         (tr_const!("Device tag"), o.tag.clone(), n.tag.clone()),
         (tr_const!("Designation"), o.label.clone(), n.label.clone()),
+        (tr_const!("Terminal level"), o.own_level().map(|l| l.to_string()).unwrap_or_default(), n.own_level().map(|l| l.to_string()).unwrap_or_default()),
         (tr_const!("Function text"), o.function_text.clone(), n.function_text.clone()),
         (tr_const!("Connection points"), o.pins.join(" "), n.pins.join(" ")),
         (tr_const!("Position"), xy(o.pos), xy(n.pos)),

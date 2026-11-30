@@ -1021,6 +1021,7 @@ Not a project database: {}	Ei projektitietokanta: {}
 Not a project of Elektroplanung (.epr)	Ei Elektroplanung-projekti (.epr)
 Not a settings scheme: {}	Ei asetusskeema: {}
 Not a structure template: {}	Ei rakennemalli: {}
+Not a terminal key: {} (the level after @ is 2 to 9)	Ei riviliittimen avain: {} (kerros @-merkin jälkeen on 2–9)
 Not a valid JSON file: {}	Ei kelvollinen JSON-tiedosto: {}
 Not a valid KiCad file (line {})	Ei kelvollinen KiCad-tiedosto (rivi {})
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
@@ -2103,12 +2104,14 @@ yellow	keltainen
 {}: PV arrays {} and {} lie over each other	{}: aurinkopaneelikentät {} ja {} ovat päällekkäin
 {}: \"{}\" is not one of {}	{}: \"{}\" ei ole mikään arvoista {}
 {}: a TT system needs a residual current device	{}: TT-järjestelmä tarvitsee vikavirtasuojan
+{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: kerroksellisen riviliitinnumeron asettaa set_terminal, riviliitintaulukko tai editorin ominaisuudet
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm²:n johto on paksumpi kuin liitäntäpiste ottaa (enintään {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm²:n johto on ohuempi kuin liitäntäpiste ottaa (vähintään {} mm²)
 {}: accessory {} fits none of the device's parts	{}: lisävaruste {} ei sovi mihinkään laitteen osaan
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: käyttöelin {} on {} mm lattian yläpuolella, suositus {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: ukkosenjohdatintanko {} on kattojen ulkopuolella
 {}: auxiliary function(s) without main function	{}: aputoiminto(ja) ilman päätoimintoa
+{}: block {} has two terminals on level {}	{}: lohkossa {} on kaksi riviliitintä kerroksessa {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: katkaisukyky {} kA alle oikosulkuvirran {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: johtokouru kohdassa {} mm täynnä {} % (raja {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: johtokouru kohdassa {} mm liian pieni: sen {} johdinta ei voi asentaa rinnakkain
@@ -2162,6 +2165,7 @@ yellow	keltainen
 {}: none for this cross-section	{}: ei tälle poikkipinnalle
 {}: not in the single-line diagram	{}: ei yksinapaisessa kaaviossa
 {}: not placed in the panel layout	{}: ei sijoitettu kaappiasennukseen
+{}: only terminals on schematic pages have levels ({})	{}: vain kaaviosivujen riviliittimillä on kerroksia ({})
 {}: operations per year needed for the B10d of {}	{}: tarvitaan kytkentäkerrat vuodessa kohteen {} B10d-arvoa varten
 {}: part {} is not in the project parts	{}: osa {} ei ole projektin osissa
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: osa {} ei ole projektin osissa (Osien hallinta › synkronoi)
@@ -2188,6 +2192,11 @@ yellow	keltainen
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: aurinkopaneelikentän {2} merkkijono {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin laitteen {6} kestämät {5} V
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}: aurinkopaneelikentän {2} merkkijono {1}: laitteessa {3} on vain {4} MPP-seurainta
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: aurinkopaneelikentän {2} merkkijono {1}: {3} ei ole laite, jolla on aurinkosähkötulon tiedot
+{}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
+{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: riviliittimellä {} on projektitiedostossa kerros, joka ei ole 1–9; sitä pidetään kerroksettomana
+{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: riviliitin {} saa kerroksensa riviltä; muuta se siellä (set_terminal ilman id:tä) tai aseta ensin 1
+{}: terminal {} has its levels on its symbols; change them there	{}: riviliittimen {} kerrokset ovat sen symboleissa; muuta ne siellä
+{}: terminal {} has levels both from the strip and on its symbols	{}: riviliittimellä {} on kerroksia sekä riviltä että symboleissaan
 {}: terminal {} is on level {}, but no terminal block is before it	{}: riviliitin {} on kerroksessa {}, mutta sitä ennen ei ole riviliitinlohkoa
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan

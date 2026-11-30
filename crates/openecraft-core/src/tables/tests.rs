@@ -284,3 +284,286 @@ fn the_rating_of_a_part_is_imported_from_a_csv() {
     assert_eq!(changed, 0);
     assert!(problems.len() == 1 && problems[0].starts_with("PORTAL.MCB: "), "{problems:?}");
 }
+
+#[test]
+fn the_terminal_table_shows_and_edits_the_key() {
+    let mut prj = demo_project();
+    let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+    let mut upper = prj.pages[t.page].symbols[t.sym].clone();
+    upper.id = prj.new_id();
+    upper.level = Some(2);
+    let id = upper.id;
+    prj.pages[t.page].symbols.push(upper);
+    prj.strips.entry("-X1".into()).or_default().jumpers.insert("1@2".into(), 3);
+    let row = table(&prj, TableKind::Terminals).into_iter().find(|r| r.key == id.to_string()).unwrap();
+    assert_eq!(row.cells[1], "1@2");
+    // A new designation takes the jumper along; a key with a level sets the level.
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &id.to_string(), 1, "7@3").unwrap());
+    let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap();
+    assert_eq!((s.label.as_str(), s.level), ("7", Some(3)));
+    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("7@3", 3)]);
+    // A key with a level another terminal has is refused and changes nothing.
+    let two = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
+    let before = prj.clone();
+    let err = set_cell(&mut prj, &open, TableKind::Terminals, &two.id.to_string(), 1, "7@3");
+    assert!(err.is_err() && prj == before, "{err:?}");
+}
+
+#[test]
+fn the_terminal_table_takes_other_labels_as_they_are_and_refits_after_a_level() {
+    // 3@300 is no key: a label as it is.
+    let mut prj = demo_project();
+    let three = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
+    let key = prj.pages[three.page].symbols[three.sym].id.to_string();
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &key, 1, "3@300").unwrap());
+    assert_eq!((prj.pages[three.page].symbols[three.sym].label.as_str(), prj.pages[three.page].symbols[three.sym].level), ("3@300", None));
+    // Renamed to 2@2, terminal 3 joins block 2: one block less, the placed strip shorter.
+    let mut prj = demo_project();
+    let (ei, id) = prj.layout.find_device("-X1").map(|(e, it)| (e, it.id)).unwrap();
+    let length = crate::strips::strip_length(&prj, "-X1");
+    prj.layout.enclosures[ei].items.iter_mut().find(|i| i.id == id).unwrap().w = length;
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &key, 1, "2@2").unwrap());
+    let w = prj.layout.enclosures[ei].item(id).unwrap().w;
+    assert!((length - w - crate::strips::TERMINAL_WIDTH).abs() < 0.01, "{w} {length}");
+}
+
+#[test]
+fn a_new_key_in_the_table_takes_the_jumper_to_that_key() {
+    // Terminal 2 with jumper 5 becomes 3@2 while 3 exists: the jumper is 3@2's, not 3's.
+    let mut prj = demo_project();
+    crate::strips::set_jumper(&mut prj, "-X1", "2", 5);
+    let two = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &two.id.to_string(), 1, "3@2").unwrap());
+    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("3@2", 5)]);
+}
+
+#[test]
+fn older_ways_of_renumbering_in_the_table_still_work() {
+    let ids = |prj: &Project| -> Vec<(String, String)> {
+        crate::strips::terminals(prj, "-X1").into_iter().map(|t| (t.id.to_string(), t.label)).collect()
+    };
+    let label_of = |prj: &Project, id: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id.to_string() == id).unwrap().label.clone();
+    // Swapping 1 and 2 through a CSV file.
+    let mut prj = demo_project();
+    let (nl, open) = nets(&prj);
+    let list = ids(&prj);
+    let (one, two) = (list[0].0.clone(), list[1].0.clone());
+    let csv = format!("Key;Terminal\n{one};2\n{two};1\n");
+    let (changed, problems) = apply_csv(&mut prj, &nl, &open, TableKind::Terminals, &csv).unwrap();
+    assert_eq!((changed, problems.len()), (2, 0), "{problems:?}");
+    assert_eq!((label_of(&prj, &one), label_of(&prj, &two)), ("2".to_string(), "1".to_string()));
+    // Moving every terminal up by one, the first first.
+    let mut prj = demo_project();
+    let (_, open) = nets(&prj);
+    for (id, label) in ids(&prj).into_iter().filter(|(_, l)| l != "PE") {
+        let next = (label.parse::<u32>().unwrap() + 1).to_string();
+        assert!(set_cell(&mut prj, &open, TableKind::Terminals, &id, 1, &next).unwrap(), "{label} -> {next}");
+    }
+    assert_eq!(ids(&prj).into_iter().map(|(_, l)| l).collect::<Vec<_>>(), ["2", "3", "4", "PE"]);
+    // Replacing in the column: 3 becomes 2, which exists.
+    let mut prj = demo_project();
+    let (nl, open) = nets(&prj);
+    let rows = rows(&prj, &nl, &open, TableKind::Terminals);
+    let (n, problems) = replace(&mut prj, &open, TableKind::Terminals, &rows, 1, "3", "2");
+    assert_eq!((n, problems.len()), (1, 0), "{problems:?}");
+    // An older project renamed from 20 to 12, which another terminal has.
+    let mut prj = demo_project();
+    for (old, new) in [("1", "20"), ("2", "12")] {
+        let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == old).unwrap();
+        prj.pages[t.page].symbols[t.sym].label = new.into();
+    }
+    let (_, open) = nets(&prj);
+    let twenty = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "20").unwrap();
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &twenty.id.to_string(), 1, "12").unwrap());
+}
+
+#[test]
+fn swapping_through_a_csv_file_is_as_before() {
+    // p1: 1 (jumper 5) and 2 (level 2 by the strip) swap their numbers: the labels change,
+    // the jumper and the level of the strip stay with their designations.
+    let mut prj = demo_project();
+    let list = crate::strips::terminals(&prj, "-X1");
+    let (a, b) = (list[0].clone(), list[1].clone());
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.jumpers.insert("1".into(), 5);
+    data.levels.insert("2".into(), 2);
+    let before = prj.strips["-X1"].clone();
+    let (nl, open) = nets(&prj);
+    let csv = format!("Key;Terminal\n{};2\n{};1\n", a.id, b.id);
+    let (changed, problems) = apply_csv(&mut prj, &nl, &open, TableKind::Terminals, &csv).unwrap();
+    assert_eq!((changed, problems.len()), (2, 0), "{problems:?}");
+    assert_eq!((prj.pages[a.page].symbols[a.sym].label.as_str(), prj.pages[b.page].symbols[b.sym].label.as_str()), ("2", "1"));
+    assert_eq!(prj.strips["-X1"], before);
+}
+
+#[test]
+fn a_key_with_level_one_removes_the_level_of_its_own() {
+    // p4: terminal 3 on level 2 of its symbol: 3@1 and 3 (what the table shows is the key)
+    // take it back to level 1; neither gives 3@1@2.
+    let mut prj = demo_project();
+    let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
+    crate::strips::set_key(&mut prj, "-X1", t.id, "3@2").unwrap();
+    for (typed, key) in [("3@1", "3"), ("3", "3")] {
+        let mut p = prj.clone();
+        let (_, open) = nets(&p);
+        set_cell(&mut p, &open, TableKind::Terminals, &t.id.to_string(), 1, typed).unwrap();
+        assert_eq!(p.pages[t.page].symbols[t.sym].terminal_key(), key, "{typed}");
+    }
+}
+
+#[test]
+fn replacing_the_level_in_the_terminal_column() {
+    // Replacing "@2" by nothing takes 3@2 back to 3.
+    let mut prj = demo_project();
+    let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
+    crate::strips::set_key(&mut prj, "-X1", t.id, "3@2").unwrap();
+    let (nl, open) = nets(&prj);
+    let rows = rows(&prj, &nl, &open, TableKind::Terminals);
+    let (n, problems) = replace(&mut prj, &open, TableKind::Terminals, &rows, 1, "@2", "");
+    assert_eq!((n, problems.len()), (1, 0), "{problems:?}");
+    assert_eq!(prj.pages[t.page].symbols[t.sym].terminal_key(), "3");
+}
+
+#[test]
+fn the_terminal_table_moves_a_terminal_with_a_level_of_its_own_only_where_it_fits() {
+    let mut prj = demo_project();
+    let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
+    crate::strips::set_key(&mut prj, "-X1", t.id, "3@2").unwrap();
+    prj.strips.entry("-X2".into()).or_default().levels.insert("3".into(), 3);
+    let (_, open) = nets(&prj);
+    let before = prj.clone();
+    assert!(set_cell(&mut prj, &open, TableKind::Terminals, &t.id.to_string(), 0, "-X2").is_err());
+    assert_eq!(prj, before);
+}
+
+/// The demo with a copy of terminal 1 of -X1 on level 2 of its symbol; returns its id.
+fn upper_one(prj: &mut Project) -> u64 {
+    let t = crate::strips::terminals(prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+    let mut s = prj.pages[t.page].symbols[t.sym].clone();
+    s.id = prj.new_id();
+    s.pos.x += 200.0;
+    s.level = Some(2);
+    let id = s.id;
+    prj.pages[t.page].symbols.push(s);
+    id
+}
+
+#[test]
+fn the_terminal_number_is_shown_and_written_as_its_key() {
+    let mut prj = crate::sample::demo_project();
+    let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+    let obj = crate::properties::Object::Function(t.id);
+    // A level goes through set_property; crate::properties::set alone takes only what it shows.
+    assert!(crate::properties::set(&mut prj, &obj, "terminal.number", "7@2").is_err());
+    set_property(&mut prj, &obj, "terminal.number", "7@2").unwrap();
+    assert_eq!(crate::properties::get(&prj, &obj, "terminal.number"), "7@2");
+    assert!(crate::properties::set(&mut prj, &obj, "terminal.number", "7@2").is_ok(), "the key it shows");
+    // A bare number is what the field shows without a level: level 1.
+    set_property(&mut prj, &obj, "terminal.number", "8").unwrap();
+    assert_eq!(crate::properties::get(&prj, &obj, "terminal.number"), "8");
+}
+
+#[test]
+fn the_designation_of_a_terminal_keeps_its_level() {
+    // The label of 1@2 is 1: written back unchanged nothing happens; written as 5 it is
+    // 5@2, as the terminal strip window renames it; a key with a level sets both.
+    let mut prj = crate::sample::demo_project();
+    let id = upper_one(&mut prj);
+    let obj = crate::properties::Object::Function(id);
+    let shown = crate::properties::get(&prj, &obj, "function.label");
+    assert_eq!(shown, "1");
+    let before = prj.clone();
+    set_property(&mut prj, &obj, "function.label", &shown).unwrap();
+    assert_eq!(prj, before);
+    set_property(&mut prj, &obj, "function.label", "5").unwrap();
+    assert_eq!(crate::properties::get(&prj, &obj, "terminal.number"), "5@2");
+    let mut window = before.clone();
+    let t = crate::strips::terminals(&window, "-X1").into_iter().find(|t| t.id == id).unwrap();
+    crate::strips::relabel(&mut window, "-X1", t.page, t.sym, "5").unwrap();
+    assert_eq!(window.pages[t.page].symbols[t.sym].terminal_key(), "5@2");
+    // p7: function.label and terminal.number take 3@2 alike.
+    for key in ["function.label", "terminal.number"] {
+        let mut p = before.clone();
+        set_property(&mut p, &obj, key, "3@2").unwrap();
+        assert_eq!(crate::properties::get(&p, &obj, "terminal.number"), "3@2", "{key}");
+    }
+}
+
+/// The strip of the demo with terminal 1 twice (levels 1 and 2), placed whole at the length
+/// of its blocks; returns the layout position and id of the strip, and the id of the lower 1.
+fn placed_with_stacked_one(prj: &mut Project) -> ((usize, u64), u64) {
+    let t = crate::strips::terminals(prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+    let mut upper = prj.pages[t.page].symbols[t.sym].clone();
+    upper.id = prj.new_id();
+    upper.level = Some(2);
+    prj.pages[t.page].symbols.push(upper);
+    let (ei, id) = prj.layout.find_device("-X1").map(|(e, it)| (e, it.id)).unwrap();
+    let length = crate::strips::strip_length(prj, "-X1");
+    prj.layout.enclosures[ei].items.iter_mut().find(|i| i.id == id).unwrap().w = length;
+    ((ei, id), prj.pages[t.page].symbols[t.sym].id)
+}
+
+fn order_of_blocks(prj: &Project) -> Vec<Vec<String>> {
+    crate::strips::strip_layout(prj, "-X1")
+        .iter()
+        .filter(|e| matches!(e.kind, crate::strips::ElementKind::Terminal(_)))
+        .map(|e| e.designations().into_iter().map(String::from).collect())
+        .collect()
+}
+
+#[test]
+fn renaming_the_lower_one_refits_the_placed_strip_in_table_properties_and_window() {
+    // -X1 with 1 and 1@2 (one block), the lower 1 renamed to 77: a block more, and the
+    // placed strip is as long as its blocks, whichever front end renames it; 1@2 stays
+    // before 2 in all of them.
+    type Rename = fn(&mut Project, u64);
+    let renamed: [(&str, Rename); 4] = [
+        ("table", |prj, id| {
+            let (_, open) = nets(prj);
+            assert!(set_cell(prj, &open, TableKind::Terminals, &id.to_string(), 1, "77").unwrap());
+        }),
+        ("properties", |prj, id| {
+            set_property(prj, &crate::properties::Object::Function(id), "terminal.number", "77").unwrap();
+        }),
+        ("window", |prj, id| {
+            let t = crate::strips::terminals(prj, "-X1").into_iter().find(|t| t.id == id).unwrap();
+            crate::panel::relabel_terminal(prj, "-X1", t.page, t.sym, "77").unwrap();
+        }),
+        ("symbol panel", |prj, id| {
+            crate::panel::set_terminal_key(prj, "-X1", id, "77").unwrap();
+        }),
+    ];
+    let mut outcomes = Vec::new();
+    for (name, rename) in renamed {
+        let mut prj = demo_project();
+        let ((ei, item), id) = placed_with_stacked_one(&mut prj);
+        let before = crate::strips::strip_length(&prj, "-X1");
+        assert_eq!(order_of_blocks(&prj)[0], ["1", "1@2"], "{name}");
+        rename(&mut prj, id);
+        let after = crate::strips::strip_length(&prj, "-X1");
+        assert!(after > before + 0.01, "{name}: {before} -> {after}");
+        let w = prj.layout.enclosures[ei].item(item).unwrap().w;
+        assert!((w - after).abs() < 0.01, "{name}: placed {w}, blocks {after}");
+        assert_eq!(order_of_blocks(&prj)[0], ["1@2"], "{name}");
+        outcomes.push((order_of_blocks(&prj), w));
+    }
+    assert!(outcomes.windows(2).all(|p| p[0] == p[1]), "{outcomes:?}");
+}
+
+#[test]
+fn a_bare_rename_of_a_level_of_its_own_refits_the_placed_strip_too() {
+    // 1@2 renamed to 3 (the key 3@2, no block of its own on level 2 of 3 yet): through the
+    // window the number of blocks and the length change and the placed strip follows.
+    let mut prj = demo_project();
+    let ((ei, item), _) = placed_with_stacked_one(&mut prj);
+    let up = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.key == "1@2").unwrap();
+    let before = order_of_blocks(&prj);
+    crate::panel::relabel_terminal(&mut prj, "-X1", up.page, up.sym, "3").unwrap();
+    let after = crate::strips::strip_length(&prj, "-X1");
+    assert_ne!(order_of_blocks(&prj), before);
+    let w = prj.layout.enclosures[ei].item(item).unwrap().w;
+    assert!((w - after).abs() < 0.01, "placed {w}, blocks {after}");
+}

@@ -1116,7 +1116,7 @@ Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
 Length {} mm	Längd {} mm
 Letters, digits, space, - _ . (up to 64 characters)	Bokstäver, siffror, blanksteg, - _ . (upp till 64 tecken)
-Level of a multi-level terminal: upper levels sit on the block of the terminal before	Våning för en våningsplint: övre våningar sitter på blocket för föregående plint
+Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Våning för en våningsplint: övre våningar sitter på blocket för föregående plint, eller på blocket för sin beteckning om en plint av den har sin våning på symbolen
 Level of this kind of message	Nivå för den här meddelandetypen
 Level on top	Våning överst
 Level {} added to building {}; new rooms go onto it	Våning {} tillagd i byggnad {}; nya rum hamnar på den

@@ -352,6 +352,7 @@ Hoses, fluid nets and groups, electro-fluid links and PCT loops	软管、流体�
 Hyperlink (URL)	超链接 (URL)
 IP address or bus address	IP 地址或总线地址
 IT system with distributed neutral	带中性线的 IT 系统
+Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	单个端子符号的 ID（见 get_strip）：层只设在该符号上，因此同一代号在多个层上的端子可以不同；跳线属于端子的键（代号@层）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
@@ -390,7 +391,6 @@ Kind: machining, punching or busbar	类型：machining, punching 或 busbar
 Known length of the cable in m (taken instead of the 3D route)	电缆的已知长度，单位 m（代替 3D 路径）
 Label shown when the value is asked for	询问该值时显示的标签
 Label shown with the value	与值一起显示的标签
-Label: terminal number, PLC address or potential name	标签：端子号、PLC 地址或电位名称
 Landscape (true) or portrait (false)	横向 (true) 或纵向 (false)
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
@@ -408,7 +408,6 @@ Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
-Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before	多层端子的层（1 = 底层）；上层位于前一个端子的端子块上
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
 Line in the source language	源语言中的行
@@ -570,7 +569,6 @@ No safety function {}	没有安全功能 {}
 No source {}	没有电源 {}
 No standard size of {} holds the layout of {}	{} 的任何标准尺寸都无法容纳 {} 的布局
 No terminal strip {}	端子排 {} 不存在
-No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No text with id {}	不存在 ID 为 {} 的文本
 No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm 处没有三条连接线相交：请给出主干方向
 No title block named {}	没有名为 {} 的标题栏
@@ -912,7 +910,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	目标语言代码
 Target languages separated by commas or blanks, e.g. de, fr	目标语言，以逗号或空格分隔，例如 de, fr
 Temperature rise at the roof against the middle (1 … 2)	柜顶相对于中部的温升 (1 … 2)
-Terminal designation	端子代号
+Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子代号，或层设在符号上的端子的键 (3@2)
 Terminal designations in strip order, separated by commas	按端子排顺序排列的端子代号，以逗号分隔
 Terminal order, levels, jumpers, spare terminals and accessories	端子顺序、层、跳线、备用端子和附件
 Text height in mm	文本高度 (mm)

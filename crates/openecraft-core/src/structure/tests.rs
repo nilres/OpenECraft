@@ -174,3 +174,25 @@ fn identifiers_keep_no_blanks_or_separators() {
     }
     assert_eq!(check_identifier(Aspect::Location, "").unwrap(), "");
 }
+
+#[test]
+fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
+    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    for (id, function, name) in [(1, "A1", "1"), (2, "A2", "1"), (3, "A2", "2")] {
+        let mut pg = Page::new(id, name, "", PageKind::Schematic);
+        pg.function = function.into();
+        prj.pages.push(pg);
+    }
+    let err = find_page(&prj, "1").unwrap_err();
+    assert!(err.contains("=A1/1") && err.contains("=A2/1"), "{err}");
+    assert_eq!(find_page(&prj, "=A2/1").unwrap(), Some(1));
+    assert_eq!(find_page(&prj, " 2 ").unwrap(), Some(2), "a name only one page has");
+    assert_eq!(find_page(&prj, "9").unwrap(), None);
+    // A page without structure is named by its full name.
+    prj.pages[0].function.clear();
+    assert_eq!(find_page(&prj, "1").unwrap(), Some(0));
+    // A full name several pages have (two projects without structure merged) is refused.
+    prj.pages[1].function.clear();
+    let err = find_page(&prj, "1").unwrap_err();
+    assert!(err.contains("rename"), "{err}");
+}

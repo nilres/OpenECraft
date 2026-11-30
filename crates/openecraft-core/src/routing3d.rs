@@ -783,6 +783,8 @@ fn device_end(prj: &Project, pos: &[V3], tag: &str, pins: &[PinRef]) -> End {
                 if pi!=ei || item.face!=it.face {return End {tag:tag.into(),..Default::default()};}
                 owners.insert(item.id);
                 let placed=panel::device_points(prj,item);
+                // The upper levels of a multi-level block share the point of the block
+                // (see `panel::point_of`).
                 if let Some(p)=panel::point_of(prj,&placed,symbol,pin.pin) {
                     if !at.iter().any(|a|a.0==p.pos) {at.push((p.pos,panel::exit_vector(p.exit)));designations.push(crate::netlist::pin_designation(prj,*pin));}
                 }
