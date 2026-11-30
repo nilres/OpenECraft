@@ -12,7 +12,7 @@ use crate::parts::{self, FnKind};
 use crate::analysis::Analysis;
 use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, Prim, SymbolDef, SymbolRef};
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Ink {
@@ -1597,7 +1597,6 @@ fn hatch(d: &mut dyn Draw, r: R, step: f32, rising: bool) {
 /// hidden (dashed); `inside` draws the door as seen from the inside (the caller
 /// mirrors it): ducts as they are, door devices from the rear.
 #[allow(clippy::too_many_arguments)]
-#[allow(clippy::too_many_lines)]
 pub fn draw_enclosure(
     d: &mut dyn Draw,
     e: &Enclosure,
@@ -1608,6 +1607,130 @@ pub fn draw_enclosure(
     selected: &BTreeSet<u64>,
     problems: &BTreeSet<u64>,
     prj: &Project,
+) {
+    draw_enclosure_tagged(d, e, face, inside, origin, k, selected, problems, prj, &PageTags::default());
+}
+
+/// The smallest height of the tag of a device on a mounting page, mm on paper.
+const PAGE_TAG_MIN: f32 = 2.0;
+/// Width of a column of the legend of numbered tags and the height of a row, mm.
+const TAG_LEGEND_COLUMN: f32 = 32.0;
+const TAG_LEGEND_ROW: f32 = 3.4;
+
+/// How the tags of the devices are printed in a layout view. The editor prints them in
+/// full and as large as the device allows; a mounting page leaves out the location of
+/// its enclosure, keeps them readable and prints a number where a tag does not fit
+/// its device (`numbers`: item and number; the legend of the page lists the tags).
+#[derive(Clone, Copy, Default)]
+struct PageTags<'a> {
+    short: bool,
+    min_size: f32,
+    numbers: Option<&'a BTreeMap<u64, usize>>,
+}
+
+impl PageTags<'_> {
+    fn page(numbers: Option<&BTreeMap<u64, usize>>) -> PageTags<'_> {
+        PageTags { short: true, min_size: PAGE_TAG_MIN, numbers }
+    }
+
+    /// The tag of a device as printed.
+    fn text(&self, e: &Enclosure, it: &PanelItem) -> String {
+        if self.short {
+            crate::marking::marked_tag(&it.tag, &e.name)
+        } else {
+            it.tag.clone()
+        }
+    }
+
+    /// The text height for the height `wanted` by the size of the device.
+    fn size(&self, wanted: f32) -> f32 {
+        wanted.max(self.min_size)
+    }
+}
+
+/// The text height of the tag of a device in a layout: it follows the device, and a
+/// front view is labelled a little smaller.
+fn tag_size(prj: &Project, it: &PanelItem, k: f32) -> f32 {
+    let size = (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k;
+    if prj.parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x)).is_some() {
+        size * 0.8
+    } else {
+        size
+    }
+}
+
+/// Whether a tag of height `size` fits the width of its device.
+fn tag_fits(it: &PanelItem, text: &str, size: f32, k: f32) -> bool {
+    text_width(text, size) + size * 0.4 <= it.w * k
+}
+
+/// The devices of `faces` whose tag does not fit them at the smallest text height of a
+/// page: each tag gets a number, in reading order face by face (rows 50 mm apart, left
+/// to right); a device without a place of its own on its strip is left out. The map
+/// gives the number of each device, the list the tag of each number.
+fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTreeMap<u64, usize>, Vec<String>) {
+    let tags = PageTags::page(None);
+    let (mut numbers, mut list) = (BTreeMap::new(), Vec::<String>::new());
+    for face in faces {
+        let mut items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
+        items.sort_by(|a, b| (a.y / 50.0).floor().total_cmp(&(b.y / 50.0).floor()).then(a.x.total_cmp(&b.x)));
+        for it in items {
+            let text = tags.text(e, it);
+            if tag_fits(it, &text, tags.size(tag_size(prj, it, k)), k) {
+                continue;
+            }
+            let n = list.iter().position(|t| *t == text).unwrap_or_else(|| {
+                list.push(text);
+                list.len() - 1
+            });
+            numbers.insert(it.id, n + 1);
+        }
+    }
+    (numbers, list)
+}
+
+/// Draws a tag on a small label, so that it stays readable on the drawing.
+fn draw_tag_label(d: &mut dyn Draw, c: P, text: &str, size: f32, ink: Ink) {
+    let half = p(text.chars().count() as f32 * size * 0.33 + size * 0.2, size * 0.6);
+    d.rect(c - half, c + half, 0.0, Ink::Plate, true);
+    d.text(c, text, size, Anchor::Center, VAnchor::Middle, ink);
+}
+
+/// How far a number is lifted off the middle of its device: neighbouring numbers that
+/// are wider than their devices take turns on three heights.
+fn number_lift(it: &PanelItem, number: usize, text: &str, size: f32, k: f32) -> f32 {
+    let lift = ((number - 1) % 3) as f32 * size * 1.4 - size * 1.4;
+    if tag_fits(it, text, size, k) || lift.abs() + size * 0.7 > it.h * k / 2.0 {
+        0.0
+    } else {
+        lift
+    }
+}
+
+/// The legend of the numbered tags from `at`, `rows` rows to a column.
+fn draw_tag_legend(d: &mut dyn Draw, list: &[String], at: P, rows: usize) {
+    d.text(at, tr("Tag"), 2.5, Anchor::Left, VAnchor::Middle, Ink::Text);
+    d.line(at + p(0.0, 2.0), at + p(TAG_LEGEND_COLUMN - 4.0, 2.0), 0.15, Ink::Frame, false);
+    for (i, text) in list.iter().enumerate() {
+        let (col, row) = (i / rows, i % rows);
+        let c = at + p(col as f32 * TAG_LEGEND_COLUMN, 2.0 + (row as f32 + 1.0) * TAG_LEGEND_ROW);
+        d.text(c, &format!("{}  {}", i + 1, text), 2.2, Anchor::Left, VAnchor::Middle, Ink::Text);
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_lines)]
+fn draw_enclosure_tagged(
+    d: &mut dyn Draw,
+    e: &Enclosure,
+    face: Face,
+    inside: bool,
+    origin: P,
+    k: f32,
+    selected: &BTreeSet<u64>,
+    problems: &BTreeSet<u64>,
+    prj: &Project,
+    tags: &PageTags,
 ) {
     let parts = &prj.parts[..];
     let m = e.face_offset(face);
@@ -1874,17 +1997,21 @@ pub fn draw_enclosure(
             ItemKind::Device if inside => {
                 // Rear of a door device: its box and tag.
                 d.rect(a, b, 0.0, Ink::Fill, true);
-                let size = (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k;
+                let size = tags.size((it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k);
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink);
+                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), &tags.text(e, it), size, Anchor::Center, VAnchor::Middle, text_ink);
                 d.rect(a, b, 0.3, ink, false);
             }
             ItemKind::Device => {
                 d.rect(a, b, 0.0, Ink::Fill, true);
                 let model = parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x));
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                let size = (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k;
                 let c = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
+                // The tag, or its number where the tag does not fit the device.
+                let size = tags.size(tag_size(prj, it, k));
+                let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
+                let label = number.map_or_else(|| tags.text(e, it), |n| n.to_string());
+                let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n, &label, size, k)));
                 // Terminal strips: every element of the strip in its place.
                 let cells = panel::strip_cells(prj, it);
                 let mounted = panel::mounted(prj, it);
@@ -1900,10 +2027,7 @@ pub fn draw_enclosure(
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }
                         }
-                        let size = size * 0.8;
-                        let half = p(it.tag.chars().count() as f32 * size * 0.33 + size * 0.2, size * 0.6);
-                        d.rect(c - half, c + half, 0.0, Ink::Plate, true);
-                        d.text(c, &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink);
+                        draw_tag_label(d, c + lift, &label, size, text_ink);
                     }
                     Some(_) if mounted.is_some() => {
                         // Accessories on the main part: each part's front view in its
@@ -1920,27 +2044,17 @@ pub fn draw_enclosure(
                         }
                         let main = a.piece_item(it, &a.main);
                         let c = tf(main.x + main.w / 2.0, main.y + main.h / 2.0);
-                        let size = size * 0.8;
-                        let half = p(it.tag.chars().count() as f32 * size * 0.33 + size * 0.2, size * 0.6);
-                        d.rect(c - half, c + half, 0.0, Ink::Plate, true);
-                        d.text(c, &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink);
+                        draw_tag_label(d, c + lift, &label, size, text_ink);
                     }
                     Some(_) if !cells.is_empty() => {
                         draw_strip_2d(d, prj, it, &cells, &tf, k, ink);
-                        let size = size * 0.8;
-                        let half = p(it.tag.chars().count() as f32 * size * 0.33 + size * 0.2, size * 0.6);
-                        d.rect(c - half, c + half, 0.0, Ink::Plate, true);
-                        d.text(c, &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink);
+                        draw_tag_label(d, c + lift, &label, size, text_ink);
                     }
                     Some(m) => {
                         draw_model_2d(d, m, it, &tf, k, ink);
-                        // Tag on a small label so it stays readable on the drawing
-                        let size = size * 0.8;
-                        let half = p(it.tag.chars().count() as f32 * size * 0.33 + size * 0.2, size * 0.6);
-                        d.rect(c - half, c + half, 0.0, Ink::Plate, true);
-                        d.text(c, &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink);
+                        draw_tag_label(d, c + lift, &label, size, text_ink);
                     }
-                    None => d.text(c, &it.tag, size, Anchor::Center, VAnchor::Middle, text_ink),
+                    None => d.text(c + lift, &label, size, Anchor::Center, VAnchor::Middle, text_ink),
                 }
                 d.rect(a, b, 0.3, ink, false);
             }
@@ -2138,14 +2252,32 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, frame: &crate::f
     let sizes: Vec<(f32, f32)> = faces.iter().map(|f| e.view_size(*f)).collect();
     let total_w = sizes.iter().map(|s| s.0).sum::<f32>() + gap * (faces.len() - 1) as f32;
     let total_h = sizes.iter().map(|s| s.1).fold(0.0, f32::max);
-    let n = drawing_scale((total_w, total_h), (x1 - x0, y1 - y0));
+    // The tags that do not fit their devices are numbered and listed in a legend at the
+    // right; the legend takes room from the views, which can make more tags too wide.
+    let legend_rows = (((y1 - y0 - 8.0) / TAG_LEGEND_ROW) as usize).max(1);
+    let mut columns = 0;
+    let (n, numbers, legend) = loop {
+        let width = ((x1 - x0) - columns as f32 * TAG_LEGEND_COLUMN).max(50.0);
+        let n = drawing_scale((total_w, total_h), (width, y1 - y0));
+        let (numbers, legend) = numbered_tags(prj, e, &faces, 1.0 / n);
+        let needed = legend.len().div_ceil(legend_rows);
+        if needed <= columns || columns >= 8 {
+            break (n, numbers, legend);
+        }
+        columns = needed;
+    };
+    let views_x1 = x1 - columns as f32 * TAG_LEGEND_COLUMN;
     let k = 1.0 / n;
     let (w, h) = (e.width * k, e.height * k);
-    let origin = p(x0 + ((x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
+    let origin = p(x0 + ((views_x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
+    let tags = PageTags::page(Some(&numbers));
+    if !legend.is_empty() {
+        draw_tag_legend(d, &legend, p(views_x1 + 4.0, y0), legend_rows);
+    }
     let mut x = origin.x;
     for (f, (fw, _)) in faces.iter().zip(&sizes) {
         let o = p(x, origin.y);
-        draw_enclosure(d, e, *f, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj);
+        draw_enclosure_tagged(d, e, *f, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
         if faces.len() > 1 {
             let title = if *f == Face::Door { tr("Door (front view)") } else { f.title() };
             d.text(p(o.x + fw * k / 2.0, o.y - 3.0), title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);

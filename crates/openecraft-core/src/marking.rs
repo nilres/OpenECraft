@@ -74,7 +74,7 @@ pub struct Marker {
 }
 
 /// A device tag as marked in its enclosure: without the location of the enclosure.
-fn marked_tag(tag: &str, enclosure: &str) -> String {
+pub(crate) fn marked_tag(tag: &str, enclosure: &str) -> String {
     let mut dt = Dt::parse(tag);
     if !dt.location.is_empty() && dt.location == enclosure.trim_start_matches('+') {
         dt.location.clear();
