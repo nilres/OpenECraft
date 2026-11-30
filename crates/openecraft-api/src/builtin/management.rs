@@ -175,7 +175,7 @@ fn remove_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn targets(prj: &Project, a: &Args) -> Result<Vec<u64>, String> {
     let mut ids = a.ids("ids");
     for n in page_list(a) {
-        ids.push(prj.pages.iter().find(|p| p.name == n).map(|p| p.id).ok_or_else(|| tr_fmt!("No page {}", n))?);
+        ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).ok_or_else(|| tr_fmt!("No page {}", n))?);
     }
     if ids.is_empty() {
         return Err(tr("Pass ids or pages").into());
@@ -197,7 +197,7 @@ fn unassign_model_option(prj: &mut Project, a: &Args) -> Result<Value, String> {
             options::Item::Page(pg) if pg.name == n => Some(pg.id),
             _ => None,
         });
-        ids.push(prj.pages.iter().find(|p| p.name == n).map(|p| p.id).or(parked).ok_or_else(|| tr_fmt!("No page {}", n))?);
+        ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(parked).ok_or_else(|| tr_fmt!("No page {}", n))?);
     }
     if ids.is_empty() {
         return Err(tr("Pass ids or pages").into());
