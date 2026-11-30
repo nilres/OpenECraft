@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Автоматический выключател
 Circuit breaker 3-pole QF (GOST)	Автоматический выключатель 3-полюсный QF (ГОСТ)
 Circuit breaker 3-pole, thermal-magnetic	Автоматический выключатель 3-полюсный, термомагнитный
 Circuit breaker 4-pole	Силовой выключатель 4-полюсный
+Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
 Circular milling	Круговое фрезерование
 Clip / snap-on	Защёлка
@@ -320,6 +321,7 @@ Counter switch NC	Выключатель счётчика, размыкающи�
 Counter switch NO	Выключатель счётчика, замыкающий контакт
 Country of origin	Страна происхождения
 Cover	Титульный лист
+Cover and front matter	Титульный лист и вводная часть
 Cover sheet	Титульный лист
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Титульный лист, однолинейный обзор, листы схем, спецификация, отчёты по климату шкафа и короткому замыканию
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульный лист, содержание, листы схем с функциональным назначением и местом установки, список устройств, спецификация, схемы клемм и кабелей
@@ -371,6 +373,7 @@ Density	Плотность
 Description (since last revision)	Описание (с последней ревизии)
 Description and part	Описание и изделие
 Description of the last revision	Описание последней ревизии
+Description of the page's document kind (structure management)	Описание вида документа листа (управление структурой)
 Description of the page's function (structure management)	Описание функционального назначения листа (управление структурой)
 Description of the page's location (structure management)	Описание места установки листа (управление структурой)
 Designer	Разработчик
@@ -422,6 +425,11 @@ Division by zero in the formula	Деление на ноль в формуле
 Document	Документ
 Document (embedded file)	Документ (встроенный файл)
 Document A4 portrait	Документ A4 книжная
+Document kind	Вид документа
+Document kind (&)	Вид документа (&)
+Document kind description	Описание вида документа
+Document kind of the page (EFS)	Вид документа листа (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Виды документов IEC 61355-1 (DCC, примеры)
 Document number	Номер документа
 Document reference	Ссылка на документ
 Documentation language	Язык документации
@@ -593,7 +601,7 @@ From end	От конца
 From start	От начала
 Frozen route of {} is no longer possible and was routed again	Зафиксированная трасса {} больше невозможна и была проложена заново
 Full page name	Полное имя листа
-Full page name (=A1+CAB1/3)	Полное имя листа (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Конструкторская спецификация PLM (JSON)
 PV strings	Фотоэлектрические цепочки
 Page / column (3.4.1)	Лист / столбец (3.4.1)
+Page designation	Обозначение листа
+Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
 Page name	Имя листа
 Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
 Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Зачистка, конец (мм)
 Stroke	Ход
 Structure box on page {} sets no structure identifier	Рамка структуры на листе {} не задаёт ни одного идентификатора структуры
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Рамки структуры на листе {} перекрываются, но ни одна не лежит внутри другой: устройства в обеих получают структуру меньшей
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Идентификатор структуры {} содержит знак {} аспекта листа: обозначения листов с ним неоднозначны
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
-Structure identifier {} must not contain blanks or the signs = + - / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
 Structure identifiers	Идентификаторы структуры
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
@@ -1647,6 +1658,7 @@ Terminal box	Клеммная коробка
 Terminal connection diagram	Схема подключения клемм
 Terminal data	Данные клеммы
 Terminal description	Описание клеммы
+Terminal diagrams	Схемы клемм
 Terminal line-up	Расположение клемм
 Terminal marker	Маркировка клеммы
 Terminal of the motor circuit	Клемма цепи двигателя

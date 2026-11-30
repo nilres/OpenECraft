@@ -32,14 +32,10 @@ impl App {
                         .filter(|&i| i == self.session.page || area.as_ref().is_none_or(|w| w.shows_page(&self.session.prj.pages[i])))
                         .collect();
                     if self.page_tree {
-                        // Groups by structure, in the order they first occur.
-                        for (st, pages) in openecraft_view::structure_groups(&self.session.prj, &shown) {
-                            let title = if st.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::structure_title(&self.session.prj, &st) };
-                            egui::CollapsingHeader::new(title).id_salt(("ptree", st.as_str())).default_open(true).show(ui, |ui| {
-                                for i in pages {
-                                    action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, &mut probe));
-                                }
-                            });
+                        // The page tree of the structure management, groups in the order
+                        // their first page occurs.
+                        for g in openecraft_view::page_tree(&self.session.prj, &shown) {
+                            action = action.or(self.page_group(ui, &g, &mut probe));
                         }
                     } else if !self.session.prj.sections.is_empty() {
                         action = self.section_tree(ui, &shown, &mut probe);
@@ -229,6 +225,21 @@ impl PageAction {
 }
 
 impl App {
+    /// A group of the page tree with its pages and subgroups.
+    fn page_group(&self, ui: &mut egui::Ui, g: &openecraft_view::Group, probe: &mut page_dnd::Probe) -> PageAction {
+        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::group_title(&self.session.prj, g) };
+        let mut action = PageAction::None;
+        egui::CollapsingHeader::new(title).id_salt(("ptree", g.designation.as_str())).default_open(true).show(ui, |ui| {
+            for &i in &g.pages {
+                action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, probe));
+            }
+            for child in &g.children {
+                action = std::mem::replace(&mut action, PageAction::None).or(self.page_group(ui, child, probe));
+            }
+        });
+        action
+    }
+
     /// One page of the page list; it is dragged to move it between pages or onto a
     /// section.
     pub(super) fn page_row(&self, ui: &mut egui::Ui, i: usize, probe: &mut page_dnd::Probe) -> PageAction {

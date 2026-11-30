@@ -76,6 +76,7 @@ Clearance top	顶部间距
 Clearances	间距
 Client	客户
 Close	关闭
+Code	代码
 Coding: {}	编码：{}
 Coil voltage	线圈电压
 Collision class	碰撞类别
@@ -145,6 +146,7 @@ Direction	方向
 Discard	放弃
 Discard changes	放弃更改
 Display	显示
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
 Documentation	文档
 Documents	文档
 Done	完成
@@ -514,6 +516,7 @@ Remark	备注
 Remove	删除
 Remove from favorites	从收藏夹中删除
 Remove the boundary	删除边界
+Remove the level	删除层级
 Remove the lightning protection system	删除防雷系统
 Remove the reference point	删除参考点
 Repair	维修

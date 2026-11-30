@@ -78,6 +78,7 @@ Clearance top	Зазор сверху
 Clearances	Зазоры
 Client	Заказчик
 Close	Закрыть
+Code	Код
 Coding: {}	Кодировка: {}
 Coil voltage	Напряжение катушки
 Collision class	Класс коллизий
@@ -148,6 +149,7 @@ Direction	Направление
 Discard	Отменить
 Discard changes	Отменить изменения
 Display	Отображение
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) листа, например EFS (коды: list_structure); пусто: нет
 Documentation	Документация
 Documents	Документы
 Done	Выполнено
@@ -518,6 +520,7 @@ Remark	Примечание
 Remove	Удалить
 Remove from favorites	Удалить из избранного
 Remove the boundary	Удалить границу
+Remove the level	Удалить уровень
 Remove the lightning protection system	Удалить молниезащиту
 Remove the reference point	Удалить опорную точку
 Repair	Ремонт

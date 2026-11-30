@@ -1,11 +1,13 @@
 //! Structure management window (IEC 81346): aspects of the pages, templates, the
-//! defined and used identifiers with project-wide renaming, and the work areas.
+//! defined and used identifiers with project-wide renaming, the codes of the page
+//! aspects (document kinds) in their order, the page tree and the work areas.
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::io::Purpose;
-use openecraft_core::structure::{self, Aspect, Dt, WorkArea, TEMPLATES};
+use openecraft_core::page_tree::{self, Level};
+use openecraft_core::structure::{self, Aspect, Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
 
 pub struct StructureUi {
@@ -17,6 +19,10 @@ pub struct StructureUi {
     new_description: String,
     /// Identifier being renamed and the new name.
     renaming: Option<(Aspect, String, String)>,
+    /// Code of a page aspect being renamed and the new name.
+    renaming_code: Option<(&'static PageAspectKind, String, String)>,
+    new_code: String,
+    new_code_description: String,
 }
 
 impl Default for StructureUi {
@@ -29,6 +35,9 @@ impl Default for StructureUi {
             new_id: String::new(),
             new_description: String::new(),
             renaming: None,
+            renaming_code: None,
+            new_code: String::new(),
+            new_code_description: String::new(),
         }
     }
 }
@@ -40,6 +49,8 @@ enum Action {
     DefineUsed,
     RemoveUnused,
     Rename(Aspect, String, String),
+    RenameCode(&'static PageAspectKind, String, String),
+    SortPages,
 }
 
 impl App {
@@ -48,6 +59,7 @@ impl App {
         let ctx = &ui.ctx().clone();
         let mut action = None;
         let rows = structure::overview(&self.session.prj);
+        let codes = structure::code_overview(&self.session.prj);
         let st = &mut self.structure_ui;
         let structures = &mut self.session.prj.structures;
         ui.scope(|ui| {
@@ -87,6 +99,16 @@ impl App {
                 if changed {
                     aspects.sort();
                     structures.aspects = aspects;
+                }
+                for kind in PAGE_ASPECTS {
+                    let mut on = structures.page_aspect(kind.key).is_some();
+                    if ui.checkbox(&mut on, format!("{} {}", kind.title(), kind.prefix)).on_hover_text(tr("Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes")).changed() {
+                        if on {
+                            structures.page_aspect_mut(kind.key);
+                        } else {
+                            structures.page_aspects.retain(|p| p.key != kind.key);
+                        }
+                    }
                 }
             });
             ui.separator();
@@ -185,6 +207,13 @@ impl App {
                 ui.weak(tr("Identifiers in use that are not defined are reported by the check."));
             }
             ui.separator();
+            let kinds: Vec<&'static PageAspectKind> = PAGE_ASPECTS.iter().filter(|k| structures.page_aspect(k.key).is_some() || codes.iter().any(|u| u.kind == *k)).collect();
+            for kind in kinds {
+                code_list(ui, st, structures, kind, &codes, &mut action);
+                ui.separator();
+            }
+            page_tree_settings(ui, structures, &mut action);
+            ui.separator();
 
             ui.label(RichText::new(tr("Work areas")).strong());
             ui.weak(tr("A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2."));
@@ -237,7 +266,165 @@ impl App {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", a.format(&old), n)),
                 Err(e) => self.notify_error(ctx, e),
             },
+            Some(Action::RenameCode(kind, old, new)) => match structure::check_code(kind, &new).and_then(|new| structure::rename_code(&mut self.session.prj, kind, &old, &new)) {
+                Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", kind.format(&old), n)),
+                Err(e) => self.notify_error(ctx, e),
+            },
+            Some(Action::SortPages) => self.run(ctx, crate::commands::Cmd::SortPages),
             None => {}
         }
     }
+}
+
+/// The codes of a page aspect: defined ones in their order (the order of the pages),
+/// then the undefined ones in use.
+fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut structure::Structures, kind: &'static PageAspectKind, codes: &[structure::CodeUsage], action: &mut Option<Action>) {
+    ui.horizontal(|ui| {
+        ui.label(RichText::new(format!("{} {}", kind.title(), kind.prefix)).strong());
+        ui.label(tr("Classification"));
+        let scheme = &mut structures.page_aspect_mut(kind.key).scheme;
+        ui.add(egui::TextEdit::singleline(scheme).hint_text(tr("e.g. IEC 61355-1 (DCC)")).desired_width(160.0));
+    });
+    let rows: Vec<&structure::CodeUsage> = codes.iter().filter(|u| u.kind == kind).collect();
+    let defined: Vec<String> = rows.iter().filter(|u| u.defined).map(|u| u.id.clone()).collect();
+    let mut moved = None;
+    egui::Grid::new(("structure_codes", kind.key)).num_columns(4).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
+        ui.strong(tr("Code"));
+        ui.strong(tr("Description"));
+        ui.strong(tr("Pages"));
+        ui.label("");
+        ui.end_row();
+        for r in rows {
+            match &mut st.renaming_code {
+                Some((k, old, new)) if *k == kind && *old == r.id => {
+                    ui.horizontal(|ui| {
+                        ui.label(kind.prefix);
+                        ui.add(egui::TextEdit::singleline(new).desired_width(70.0));
+                    });
+                }
+                _ => {
+                    ui.label(RichText::new(kind.format(&r.id)).monospace().strong());
+                }
+            }
+            match structures.page_aspect_mut(kind.key).entries.iter_mut().find(|c| c.id == r.id) {
+                Some(c) => {
+                    ui.add(egui::TextEdit::singleline(&mut c.description).min_size(egui::vec2(220.0, 0.0)));
+                }
+                None => {
+                    ui.colored_label(crate::style::lock(), tr("not defined"));
+                }
+            }
+            ui.label(r.pages.to_string());
+            ui.horizontal(|ui| {
+                if st.renaming_code.as_ref().is_some_and(|(k, old, _)| *k == kind && *old == r.id) {
+                    if ui.button(tr("Rename")).on_hover_text(tr("Renames the code on all pages")).clicked() {
+                        if let Some((k, old, new)) = st.renaming_code.take() {
+                            *action = Some(Action::RenameCode(k, old, new));
+                        }
+                    }
+                    if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
+                        st.renaming_code = None;
+                    }
+                    return;
+                }
+                if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
+                    st.renaming_code = Some((kind, r.id.clone(), r.id.clone()));
+                }
+                if !r.defined {
+                    if icons::button(ui, Icon::Plus, tr("Define")).clicked() {
+                        structures.define_code(kind.key, &r.id, "", None);
+                    }
+                    return;
+                }
+                let at = defined.iter().position(|d| *d == r.id).unwrap_or(0);
+                if ui.add_enabled_ui(at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Earlier in the order of the pages"))).inner.clicked() {
+                    moved = Some((r.id.clone(), Some(defined[at - 1].clone())));
+                }
+                if ui.add_enabled_ui(at + 1 < defined.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Later in the order of the pages"))).inner.clicked() {
+                    moved = Some((r.id.clone(), defined.get(at + 2).cloned()));
+                }
+                if icons::button(ui, Icon::Delete, tr("Remove the definition (pages and devices keep the identifier)")).clicked() {
+                    structures.remove_code(kind.key, &r.id);
+                }
+            });
+            ui.end_row();
+        }
+    });
+    if let Some((id, before)) = moved {
+        structures.move_code(kind.key, &id, before.as_deref());
+    }
+    ui.horizontal(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut st.new_code).hint_text(tr("Code")).desired_width(70.0));
+        ui.add(egui::TextEdit::singleline(&mut st.new_code_description).hint_text(tr("Description")).desired_width(200.0));
+        let checked = structure::check_code(kind, &st.new_code);
+        let id = checked.clone().unwrap_or_default();
+        let free = !id.is_empty() && structures.code(kind.key, &id).is_none();
+        if let Err(e) = &checked {
+            ui.colored_label(crate::style::error(), e);
+        }
+        if ui.add_enabled_ui(free, |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner.clicked() {
+            structures.define_code(kind.key, &id, &st.new_code_description, None);
+            st.new_code.clear();
+            st.new_code_description.clear();
+        }
+    });
+}
+
+/// The levels of the page tree, what page numbers count in and the sorting.
+fn page_tree_settings(ui: &mut egui::Ui, structures: &mut structure::Structures, action: &mut Option<Action>) {
+    ui.label(RichText::new(tr("Page tree")).strong());
+    ui.weak(tr("The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation."));
+    let mut levels = page_tree::levels(structures);
+    let mut changed = false;
+    ui.horizontal_wrapped(|ui| {
+        let n = levels.len();
+        let mut swap = None;
+        let mut remove = None;
+        for (i, l) in levels.iter().enumerate() {
+            ui.group(|ui| {
+                ui.label(format!("{} {}", l.prefix(), l.title()));
+                if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::Previous, tr("One level up"))).inner.clicked() {
+                    swap = Some(i - 1);
+                }
+                if ui.add_enabled_ui(i + 1 < n, |ui| icons::button(ui, Icon::Next, tr("One level down"))).inner.clicked() {
+                    swap = Some(i);
+                }
+                if icons::button(ui, Icon::Close, tr("Remove the level")).clicked() {
+                    remove = Some(i);
+                }
+            });
+        }
+        if let Some(i) = swap {
+            levels.swap(i, i + 1);
+            changed = true;
+        }
+        if let Some(i) = remove {
+            levels.remove(i);
+            changed = true;
+        }
+        let free: Vec<Level> = Level::all().into_iter().filter(|l| !levels.contains(l)).collect();
+        ui.add_enabled_ui(!free.is_empty(), |ui| {
+            let r = icons::text_button(ui, Icon::Plus, tr("Add a level"));
+            egui::Popup::menu(&r).show(|ui| {
+                for l in free {
+                    if ui.button(format!("{} {}", l.prefix(), l.title())).clicked() {
+                        levels.push(l);
+                        changed = true;
+                        ui.close();
+                    }
+                }
+            });
+        });
+    });
+    if changed {
+        structures.page_tree = levels.into_iter().map(|l| l.key().to_string()).collect();
+    }
+    ui.horizontal(|ui| {
+        ui.label(tr("Page numbers count"));
+        ui.radio_value(&mut structures.page_numbers, PageNumbers::PerSection, tr("per section"));
+        ui.radio_value(&mut structures.page_numbers, PageNumbers::PerDesignation, tr("per designation (&EFS/1 and &EMA/1)"));
+        if icons::text_button(ui, Icon::Structure, tr("Sort pages by designation")).clicked() {
+            *action = Some(Action::SortPages);
+        }
+    });
 }

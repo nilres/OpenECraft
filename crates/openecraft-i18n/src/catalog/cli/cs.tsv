@@ -14,7 +14,7 @@ Also save the project in this local file	Uložit projekt také do tohoto místn�
 Also take over values changed on both sides since the last export	Převzít také hodnoty, které se od posledního exportu změnily na obou stranách
 Also verify each project (slower)	Také ověřit každý projekt (pomalejší)
 Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Použije CSV exportované pomocí table_get (a změněné v tabulkovém procesoru): nastaví se změněné buňky
-Applies a structure template: the aspects of the pages and its identifiers	Použije šablonu struktury: aspekty stránek a její identifikátory
+Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Použije šablonu struktury: aspekty stránek, její identifikátory a kódy jejích aspektů stránek (druhy dokumentů)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Schválí uživatele registrovaného na serveru artiklů, aby se mohl přihlásit (jen správci)
 Archive file (.oecz)	Soubor archivu (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Přiřadí artikl k přístroji (z projektu, vestavěného katalogu nebo serveru artiklů)
@@ -308,7 +308,7 @@ Writes the embedded file of a document page	Zapíše vložený soubor stránky d
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapíše projekt do archivu (.oecz: projekt, manifest, vložené soubory, volitelně PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapíše definice vlastností, definice funkcí a schémata projektu jako soubor knihovny
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapíše nastavení projektu (číslování vodičů, potenciály, výchozí hodnoty a barvy vodičů, popisování, výchozí hodnoty hadic, křížové odkazy, schéma kontroly) do souboru
-Writes the structure management (aspects, identifiers, work areas) as a template file	Zapíše správu struktury (aspekty, identifikátory, pracovní oblasti) jako soubor šablony
+Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Zapíše správu struktury (aspekty, identifikátory, kódy aspektů stránek, strom stránek, pracovní oblasti) jako soubor šablony
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad nebo exchange

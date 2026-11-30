@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Maksimalafbryder 3-polet QF (GB)
 Circuit breaker 3-pole QF (GOST)	Maksimalafbryder 3-polet QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Maksimalafbryder 3-polet, termisk-magnetisk
 Circuit breaker 4-pole	Effektafbryder 4-polet
+Circuit diagrams	Strømskemaer
 Circuits, protective devices, switches and terminals labelled	Kredse, beskyttelsesudstyr, afbrydere og klemmer mærket
 Circular milling	Cirkulær fræsning
 Clip / snap-on	Clips / snap-on
@@ -320,6 +321,7 @@ Counter switch NC	Tællerafbryder, bryde
 Counter switch NO	Tællerafbryder, slutte
 Country of origin	Oprindelsesland
 Cover	Forside
+Cover and front matter	Forside og indledende sider
 Cover sheet	Forside
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Forside, enstreget oversigt, diagramsider, stykliste, rapporter over kapslingsklima og kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
@@ -371,6 +373,7 @@ Density	Densitet
 Description (since last revision)	Beskrivelse (siden seneste revision)
 Description and part	Beskrivelse og artikel
 Description of the last revision	Beskrivelse af den seneste revision
+Description of the page's document kind (structure management)	Beskrivelse af sidens dokumenttype (strukturstyring)
 Description of the page's function (structure management)	Beskrivelse af sidens funktion (strukturstyring)
 Description of the page's location (structure management)	Beskrivelse af sidens placering (strukturstyring)
 Designer	Konstruktør
@@ -422,6 +425,11 @@ Division by zero in the formula	Division med nul i formlen
 Document	Dokument
 Document (embedded file)	Dokument (integreret fil)
 Document A4 portrait	Dokument A4 stående
+Document kind	Dokumenttype
+Document kind (&)	Dokumenttype (&)
+Document kind description	Beskrivelse af dokumenttype
+Document kind of the page (EFS)	Sidens dokumenttype (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Dokumenttyper IEC 61355-1 (DCC, eksempler)
 Document number	Dokumentnummer
 Document reference	Dokumenthenvisning
 Documentation language	Dokumentationssprog
@@ -593,7 +601,7 @@ From end	Fra slut
 From start	Fra start
 Frozen route of {} is no longer possible and was routed again	Den fastlåste føring af {} er ikke længere mulig og er blevet ført igen
 Full page name	Fuldt sidenavn
-Full page name (=A1+CAB1/3)	Fuldt sidenavn (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Fuldt sidenavn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fyldeste strækning (mm)
 Function and location	Funktion og placering
 Function category	Funktionskategori
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstykliste (JSON)
 PV strings	Solcellestrenge
 Page / column (3.4.1)	Side / kolonne (3.4.1)
+Page designation	Sidebetegnelse
+Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
 Page name	Sidenavn
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Afisolering til (mm)
 Stroke	Slaglængde
 Structure box on page {} sets no structure identifier	Strukturboks på side {} angiver ingen strukturbetegnelse
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Strukturbokse på side {} overlapper, uden at den ene ligger inden i den anden: enheder i begge får strukturen fra den mindste
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbetegnelsen {} indeholder tegnet {} for et sideaspekt: sidebetegnelser med den er tvetydige
 Structure identifier {} is not defined in the structure management	Strukturbetegnelsen {} er ikke defineret i strukturstyringen
-Structure identifier {} must not contain blanks or the signs = + - / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - & # / :
 Structure identifiers	Strukturbetegnelser
 Subnet mask	Undernetmaske
 Subproject {} is already out	Delprojekt {} er allerede udtaget
@@ -1647,6 +1658,7 @@ Terminal box	Klemkasse
 Terminal connection diagram	Klemtilslutningsdiagram
 Terminal data	Klemmedata
 Terminal description	Klemmebeskrivelse
+Terminal diagrams	Klemdiagrammer
 Terminal line-up	Klemopstilling
 Terminal marker	Klemmærkat
 Terminal of the motor circuit	Klemme i motorkredsen

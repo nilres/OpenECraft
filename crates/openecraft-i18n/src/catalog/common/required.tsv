@@ -82,6 +82,7 @@ Clearance top	Abstand oben	Dégagement en haut	Distancia superior
 Clearances	Abstände	Distances	Distancias
 Client	Auftraggeber	Client	Cliente
 Close	Schließen	Fermer	Cerrar
+Code	Kurzzeichen	Code	Código
 Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
 Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
@@ -153,6 +154,7 @@ Direction	Richtung	Direction	Dirección
 Discard	Verwerfen	Abandonner	Descartar
 Discard changes	Änderungen verwerfen	Abandonner les modifications	Descartar los cambios
 Display	Darstellung	Affichage	Presentación
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Dokumentart (&) der Seite, z. B. EFS (Codes: list_structure); leer: keine	Type de document (&) de la page, p. ex. EFS (codes : list_structure) ; vide : aucun	Tipo de documento (&) de la página, p. ej. EFS (códigos: list_structure); vacío: ninguno
 Documentation	Dokumentation	Documentation	Documentación
 Documents	Dokumente	Documents	Documentos
 Done	Erledigt	Terminé	Hecho
@@ -544,6 +546,7 @@ Remark	Bemerkung	Remarque	Observación
 Remove	Entfernen	Retirer	Quitar
 Remove from favorites	Aus Favoriten entfernen	Retirer des favoris	Quitar de favoritos
 Remove the boundary	Grenze entfernen	Supprimer la limite	Eliminar el límite
+Remove the level	Ebene entfernen	Supprimer le niveau	Eliminar el nivel
 Remove the lightning protection system	Blitzschutzsystem entfernen	Supprimer le système de protection contre la foudre	Eliminar el sistema de protección contra el rayo
 Remove the reference point	Bezugspunkt entfernen	Supprimer le point de référence	Eliminar el punto de referencia
 Repair	Instandsetzung	Réparation	Reparación

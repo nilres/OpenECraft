@@ -575,6 +575,71 @@ pub fn document_with(prj: &Project, an: &Analysis) -> String {
     document_pages(prj, an, &(0..prj.pages.len()).collect::<Vec<_>>())
 }
 
+/// A bookmark: a page (its place in the selection) or a group of the page tree.
+enum Outline {
+    Page(usize),
+    Group(String, Vec<Outline>),
+}
+
+/// The bookmarks of the pages `sel`: one per page, grouped by the page tree when the
+/// project chooses its levels (`crate::page_tree`).
+fn outline_nodes(prj: &Project, sel: &[usize]) -> Vec<Outline> {
+    if crate::page_tree::levels(&prj.structures).is_empty() {
+        return (0..sel.len()).map(Outline::Page).collect();
+    }
+    let place: BTreeMap<usize, usize> = sel.iter().enumerate().map(|(k, &i)| (i, k)).collect();
+    fn group(prj: &Project, g: &crate::page_tree::Group, place: &BTreeMap<usize, usize>) -> Vec<Outline> {
+        g.pages.iter().map(|i| Outline::Page(place[i])).chain(g.children.iter().map(|c| Outline::Group(crate::page_tree::title(prj, c), group(prj, c, place)))).collect()
+    }
+    crate::page_tree::tree(prj, sel)
+        .iter()
+        .flat_map(|g| if g.designation.is_empty() { group(prj, g, &place) } else { vec![Outline::Group(crate::page_tree::title(prj, g), group(prj, g, &place))] })
+        .collect()
+}
+
+/// Writes the bookmarks below `parent`: a page's is the third object of the page, a
+/// group's a new one. Returns the first and last object and the number of bookmarks.
+fn write_outline(w: &mut Writer, next: &mut usize, nodes: &[Outline], parent: usize, titles: &[String], page_obj: &dyn Fn(usize) -> usize) -> (usize, usize, usize) {
+    let ids: Vec<usize> = nodes
+        .iter()
+        .map(|o| match o {
+            Outline::Page(k) => page_obj(*k) + 2,
+            Outline::Group(..) => {
+                *next += 1;
+                *next - 1
+            }
+        })
+        .collect();
+    fn first_page(o: &Outline) -> usize {
+        match o {
+            Outline::Page(k) => *k,
+            Outline::Group(_, c) => c.first().map_or(0, first_page),
+        }
+    }
+    let mut count = 0;
+    for (j, o) in nodes.iter().enumerate() {
+        let (title, inner) = match o {
+            Outline::Page(k) => (titles[*k].as_str(), String::new()),
+            Outline::Group(title, children) => {
+                let (first, last, n) = write_outline(w, next, children, ids[j], titles, page_obj);
+                count += n;
+                (title.as_str(), format!(" /First {first} 0 R /Last {last} 0 R /Count {n}"))
+            }
+        };
+        let mut bookmark = format!("<< /Title ({}) /Parent {parent} 0 R /Dest [{} 0 R /Fit]{inner}", pdf_string(title), page_obj(first_page(o)));
+        if j > 0 {
+            let _ = write!(bookmark, " /Prev {} 0 R", ids[j - 1]);
+        }
+        if j + 1 < nodes.len() {
+            let _ = write!(bookmark, " /Next {} 0 R", ids[j + 1]);
+        }
+        bookmark.push_str(" >>");
+        w.obj(ids[j], &bookmark);
+        count += 1;
+    }
+    (ids.first().copied().unwrap_or(0), ids.last().copied().unwrap_or(0), count)
+}
+
 /// The PDF of the pages `sel` (indices in project order); links to pages left out are
 /// dropped.
 pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
@@ -608,8 +673,11 @@ pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
     for (k, name) in ["Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique"].into_iter().enumerate() {
         w.obj(fonts[k], &format!("<< /Type /Font /Subtype /Type1 /BaseFont /{name} /Encoding /WinAnsiEncoding >>"));
     }
+    let titles: Vec<String> = sel.iter().map(|&i| format!("{} {}", crate::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect();
+    let nodes = outline_nodes(prj, sel);
+    let (first, last, count) = write_outline(&mut w, &mut next, &nodes, 4, &titles, &page_obj);
     if n > 0 {
-        w.obj(4, &format!("<< /Type /Outlines /First {} 0 R /Last {} 0 R /Count {n} >>", page_obj(0) + 2, page_obj(n - 1) + 2));
+        w.obj(4, &format!("<< /Type /Outlines /First {first} 0 R /Last {last} 0 R /Count {count} >>"));
     } else {
         w.obj(4, "<< /Type /Outlines /Count 0 >>");
     }
@@ -705,16 +773,6 @@ pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
             ),
         );
         w.obj(po + 1, &format!("<< /Length {} >>\nstream\n{}endstream", d.ops.len(), d.ops));
-        let title = format!("{} {}", crate::structure::page_full_name(pg), pg.description).trim().to_string();
-        let mut bookmark = format!("<< /Title ({}) /Parent 4 0 R /Dest [{po} 0 R /Fit]", pdf_string(&title));
-        if k > 0 {
-            let _ = write!(bookmark, " /Prev {} 0 R", page_obj(k - 1) + 2);
-        }
-        if k + 1 < n {
-            let _ = write!(bookmark, " /Next {} 0 R", page_obj(k + 1) + 2);
-        }
-        bookmark.push_str(" >>");
-        w.obj(po + 2, &bookmark);
     }
     let names = if attachments.is_empty() { String::new() } else { format!(" /Names << /EmbeddedFiles << /Names [{}] >> >>", attachments.join(" ")) };
     w.obj(1, &format!("<< /Type /Catalog /Pages 2 0 R /Outlines 4 0 R /PageMode /UseOutlines{names} >>"));

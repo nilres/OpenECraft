@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Wyłącznik nadprądowy 3-biegunowy QF (GB)
 Circuit breaker 3-pole QF (GOST)	Wyłącznik nadprądowy 3-biegunowy QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Wyłącznik nadprądowy 3-biegunowy, termiczno-elektromagnetyczny
 Circuit breaker 4-pole	Wyłącznik nadprądowy 4-biegunowy
+Circuit diagrams	Schematy obwodów
 Circuits, protective devices, switches and terminals labelled	Obwody, zabezpieczenia, łączniki i zaciski oznaczone
 Circular milling	Frezowanie po okręgu
 Clip / snap-on	Zatrzask
@@ -320,6 +321,7 @@ Counter switch NC	Łącznik licznikowy, rozwierny
 Counter switch NO	Łącznik licznikowy, zwierny
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
+Cover and front matter	Strona tytułowa i część wstępna
 Cover sheet	Strona tytułowa
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy i zwarć
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
@@ -371,6 +373,7 @@ Density	Gęstość
 Description (since last revision)	Opis (od ostatniej rewizji)
 Description and part	Opis i artykuł
 Description of the last revision	Opis ostatniej rewizji
+Description of the page's document kind (structure management)	Opis rodzaju dokumentu strony (zarządzanie strukturą)
 Description of the page's function (structure management)	Opis funkcji strony (zarządzanie strukturą)
 Description of the page's location (structure management)	Opis miejsca montażu strony (zarządzanie strukturą)
 Designer	Konstruktor
@@ -422,6 +425,11 @@ Division by zero in the formula	Dzielenie przez zero w formule
 Document	Dokument
 Document (embedded file)	Dokument (plik osadzony)
 Document A4 portrait	Dokument A4 pionowo
+Document kind	Rodzaj dokumentu
+Document kind (&)	Rodzaj dokumentu (&)
+Document kind description	Opis rodzaju dokumentu
+Document kind of the page (EFS)	Rodzaj dokumentu strony (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Rodzaje dokumentów IEC 61355-1 (DCC, przykłady)
 Document number	Numer dokumentu
 Document reference	Odwołanie do dokumentu
 Documentation language	Język dokumentacji
@@ -593,7 +601,7 @@ From end	Od końca
 From start	Od początku
 Frozen route of {} is no longer possible and was routed again	Zamrożona trasa {} nie jest już możliwa i została poprowadzona ponownie
 Full page name	Pełna nazwa strony
-Full page name (=A1+CAB1/3)	Pełna nazwa strony (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Pełna nazwa strony (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Najbardziej wypełniony odcinek (mm)
 Function and location	Funkcja i miejsce montażu
 Function category	Kategoria funkcji
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Konstrukcyjne zestawienie materiałów PLM (JSON)
 PV strings	Łańcuchy PV
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
+Page designation	Oznaczenie strony
+Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
 Page name	Nazwa strony
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
 Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Odizolowanie do (mm)
 Stroke	Skok
 Structure box on page {} sets no structure identifier	Ramka struktury na stronie {} nie ustawia żadnego identyfikatora struktury
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Ramki struktury na stronie {} nakładają się, przy czym żadna nie leży w drugiej: urządzenia w obu przejmują strukturę mniejszej
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identyfikator struktury {} zawiera znak {} aspektu strony: oznaczenia stron z nim są niejednoznaczne
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
-Structure identifier {} must not contain blanks or the signs = + - / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
 Structure identifiers	Identyfikatory struktury
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
@@ -1647,6 +1658,7 @@ Terminal box	Skrzynka zaciskowa
 Terminal connection diagram	Schemat podłączeń zacisków
 Terminal data	Dane zacisku
 Terminal description	Opis zacisku
+Terminal diagrams	Schematy zacisków
 Terminal line-up	Rozmieszczenie zacisków
 Terminal marker	Oznacznik zacisku
 Terminal of the motor circuit	Zacisk obwodu silnika

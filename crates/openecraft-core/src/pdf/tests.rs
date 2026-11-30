@@ -26,6 +26,26 @@ fn document_structure_is_valid() {
 }
 
 #[test]
+fn bookmarks_follow_the_page_tree() {
+    let mut prj = demo_project();
+    for (i, kind) in [(0, "EAA"), (1, "EFS"), (2, "EFS")] {
+        prj.pages[i].designation.insert("document".into(), kind.into());
+    }
+    prj.structures.define_code("document", "EFS", "Circuit diagrams", None);
+    let flat = document(&prj);
+    assert_eq!(flat.matches("/Parent 4 0 R").count(), prj.pages.len(), "without levels one bookmark per page");
+    prj.structures.page_tree = vec!["document".into()];
+    let pdf = document(&prj);
+    let n = prj.pages.len();
+    // Two groups and the pages without a document kind at the top; the pages in the groups.
+    assert_eq!(pdf.matches("/Parent 4 0 R").count(), 2 + n - 3);
+    assert!(pdf.contains("/Title (&EFS  Circuit diagrams)"), "the group is titled");
+    assert_eq!(pdf.matches("/Title (").count(), n + 2 + 1, "pages, groups and the document info");
+    assert!(pdf.contains(&format!("/Count {}", n + 2)), "the root counts every bookmark");
+    assert!(pdf.contains("/Count 2 "), "the group counts its pages");
+}
+
+#[test]
 fn cross_references_are_links() {
     let prj = demo_project();
     let pdf = document(&prj);

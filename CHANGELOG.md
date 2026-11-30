@@ -3,6 +3,24 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.5] - unreleased
+
+- **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
+  the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
+  the structure management, in the order of the pages: DCC of IEC 61355-1 (a template
+  with examples), ICC of IEC/ISO 81355-1 or a customer list. It names the page in cross
+  references, PDF bookmarks, page selections (`&EFS`), title blocks
+  (`{page.document}`, `{page.document.description}`, `{page.designation}`) and the
+  table of contents; devices do not inherit it. The new *Page tree* chooses the levels
+  of the pages grouped by structure (e.g. `=` → `+` → `&`) in the navigator, on the web
+  page of the project server, in the PDF bookmarks and the table of contents; page
+  numbers can count per designation (`&EFS/1` and `&EMA/1`), and *Sort pages by
+  designation* orders the pages. Projects without a document kind keep file format 2;
+  older versions open the others and warn that saving loses it. Commands:
+  `set_page --document`, `add_page --document`, `define_structure` with aspect
+  `document`, `set_page_tree`, `sort_pages`
+  ([schematic](docs/features/schematic.md#structure-identifiers-iec-81346)).
+
 ## [0.1.4] - 2026-11-29
 
 - **Lower title blocks:** a plot frame sets the height it keeps for its title block

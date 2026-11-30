@@ -91,6 +91,26 @@ que uno esté dentro del otro, y los dispositivos dentro de un recuadro cuyo
 identificador tiene otro valor para un aspecto que el recuadro fija.
 Comandos `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Tipo de documento (`&`, IEC 61355).** Las páginas también pueden llevar un tipo de
+documento, la cuarta parte de la designación de página (`=F1+MC&EFS/3`): se activa con
+*Tipo de documento &* en la gestión de identificadores de estructura, donde también se
+definen sus códigos, escritos o tomados de una plantilla (*Tipos de documento IEC
+61355-1 (DCC, ejemplos)*); su orden es el orden de las páginas. Sirve cualquier
+clasificación, DCC de IEC 61355-1, ICC de IEC/ISO 81355-1 o una lista del cliente: los
+códigos son datos del proyecto. Las propiedades de la página fijan el tipo de documento
+de una página. Los dispositivos no lo heredan: nombra la página en las referencias
+cruzadas, los marcadores PDF, las selecciones de páginas (`&EFS` selecciona todas sus
+páginas) y los cajetines (`{page.document}`, `{page.document.description}`,
+`{page.designation}`). El *Árbol de páginas* de la gestión de identificadores de
+estructura elige los niveles de las páginas agrupadas por estructura (p. ej. `=` → `+` →
+`&`) para el navegador, la página web del servidor de proyectos, los marcadores PDF y el
+índice (una columna por nivel); los números de página pueden contar por designación, de
+modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* ordena las
+páginas según ella. Los archivos sin tipo de documento mantienen el formato de archivo 2;
+las versiones anteriores abren los archivos que lo tienen y avisan de que se pierde al
+guardar. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
+`set_page_tree`, `sort_pages`.
+
 ## Referencias cruzadas en vivo
 
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una

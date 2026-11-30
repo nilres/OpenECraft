@@ -14,20 +14,20 @@ pub struct Loc {
 }
 
 impl Loc {
-    /// Complete cross reference, e.g. `/3.4` or `=A1+CAB1/3.4`.
+    /// Complete cross reference, e.g. `/3.4` or `=A1+CAB1&EFS/3.4`.
     pub fn reference(&self, prj: &Project) -> String {
         let page = &prj.pages[self.page];
-        format!("{}{}", structure::page_structure(page), crate::frame::reference(prj, self.page, self.pos))
+        format!("{}{}", structure::page_designation(page), crate::frame::reference(prj, self.page, self.pos))
     }
 
-    /// Cross reference as shown on page `from`: the structure is left out if both
+    /// Cross reference as shown on page `from`: the designation is left out if both
     /// pages have the same.
     pub fn reference_from(&self, prj: &Project, from: usize) -> String {
         let (page, here) = (&prj.pages[self.page], &prj.pages[from]);
         let full = match prj.xref.structure {
             XrefStructure::Always => true,
             XrefStructure::Never => false,
-            XrefStructure::Different => structure::page_structure(page) != structure::page_structure(here),
+            XrefStructure::Different => structure::page_designation(page) != structure::page_designation(here),
         };
         if full {
             self.reference(prj)

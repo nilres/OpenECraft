@@ -831,7 +831,10 @@ fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_structure(pg), pg.name),
+                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
+                "page.designation" => crate::structure::page_designation(pg),
+                "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
+                "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
                 "page.section_pages" => {
                     let section=crate::sections::of_page(prj,page_i);
@@ -934,7 +937,7 @@ fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_structure(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {
@@ -954,10 +957,16 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
             }
         }
         Object::Page(id) => {
-            let pg = prj.pages.iter_mut().find(|p| p.id == *id).ok_or_else(missing)?;
-            if pg.locked {
+            let page_i = prj.pages.iter().position(|p| p.id == *id).ok_or_else(missing)?;
+            if prj.pages[page_i].locked {
                 return Err(tr("The page is released").into());
             }
+            if let Some(kind) = key.strip_prefix("page.").and_then(crate::structure::page_aspect).filter(|k| key == format!("page.{}", k.key)) {
+                let code = crate::structure::check_code(kind, &v)?;
+                crate::structure::set_page_aspect(prj, page_i, kind, &code);
+                return Ok(());
+            }
+            let pg = &mut prj.pages[page_i];
             match key {
                 "page.name" if v.is_empty() => return Err(tr("The page needs a number").into()),
                 "page.name" => pg.name = v,

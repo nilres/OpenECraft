@@ -78,6 +78,7 @@ Clearance top	Afstand øverst
 Clearances	Afstande
 Client	Bygherre
 Close	Luk
+Code	Kode
 Coding: {}	Kodning: {}
 Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
@@ -148,6 +149,7 @@ Direction	Retning
 Discard	Kassér
 Discard changes	Kassér ændringerne
 Display	Visning
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidens dokumenttype (&), f.eks. EFS (koder: list_structure); tom: ingen
 Documentation	Dokumentation
 Documents	Dokumenter
 Done	Udført
@@ -518,6 +520,7 @@ Remark	Bemærkning
 Remove	Fjern
 Remove from favorites	Fjern fra favoritter
 Remove the boundary	Fjern grænsen
+Remove the level	Fjern niveauet
 Remove the lightning protection system	Fjern lynbeskyttelsen
 Remove the reference point	Fjern referencepunktet
 Repair	Reparation

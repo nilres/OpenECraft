@@ -6,7 +6,7 @@ use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
-use openecraft_core::structure::{Aspect, Dt};
+use openecraft_core::structure::{self, Aspect, Dt};
 use openecraft_core::numbering::{self, PageNumbering};
 use openecraft_core::{frame, ops, potentials, sections};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -51,6 +51,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),
             optional("location", Kind::Str, tr_const!("Location aspect (+) of the page; the devices on the page move along")),
             optional("product", Kind::Str, tr_const!("Higher-level product aspect (-) of the page; the devices on the page move along")),
+            DOCUMENT,
             optional("section", Kind::Str, tr_const!("Moves the page into this section (list_sections; empty = top level); its name gets the section number")),
             optional("before", Kind::Str, tr_const!("Moves the page before this page of its section (or of the section given)")),
             optional("condition", Kind::Str, tr_const!("On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always")),
@@ -105,12 +106,18 @@ pub static COMMANDS: &[Spec] = &[
         params: &[
             optional("start", Kind::Int, tr_const!("First page number (default 1)")),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
-            optional("per_structure", Kind::Bool, tr_const!("Start again on every page whose structure differs from the page before")),
+            optional("per_structure", Kind::Bool, tr_const!("Start again on every page whose designation (structure and document kind) differs from the page before")),
             optional("subpages", Kind::Bool, tr_const!("Pages with a suffix (3.a) stay sub-pages of the page before (default true)")),
             optional("sections", Kind::Bool, tr_const!("Number the sections 1, 2, 3 … on every level first")),
             optional("pages", Kind::Str, tr_const!("Only these pages (names separated by commas)")),
         ],
         run: renumber_pages,
+    },
+    Spec {
+        name: "sort_pages",
+        help: tr_const!("Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number"),
+        params: &[],
+        run: sort_pages,
     },
     Spec {
         name: "list_sections",
@@ -149,6 +156,9 @@ pub static COMMANDS: &[Spec] = &[
     },
 ];
 
+/// The page aspect `document` (see `structure::PAGE_ASPECTS`).
+pub const DOCUMENT: crate::params::Param = optional("document", Kind::Str, tr_const!("Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none"));
+
 fn section_json(prj: &Project, id: u64) -> Value {
     let s = sections::get(prj, id).cloned().unwrap_or_default();
     json!({
@@ -157,6 +167,11 @@ fn section_json(prj: &Project, id: u64) -> Value {
         "parent": sections::full_number(prj, s.parent),
         "pages": prj.pages.iter().filter(|p| p.section == id).map(|p| p.name.clone()).collect::<Vec<_>>(),
     })
+}
+
+fn sort_pages(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    let changed = openecraft_core::page_tree::sort_pages(prj);
+    Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(structure::page_full_name).collect::<Vec<_>>() }))
 }
 
 fn list_sections(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -340,7 +355,7 @@ fn set_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
         if name.is_empty() {
             return Err(tr("A page needs a name").to_string());
         }
-        if prj.pages.iter().enumerate().any(|(j, pg)| j != i && pg.name == name) {
+        if structure::name_taken(prj, Some(i), name, &structure::page_designation(&prj.pages[i])) {
             return Err(tr_fmt!("A page named {} already exists", name));
         }
         prj.pages[i].name = name.into();
@@ -378,6 +393,12 @@ fn set_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
             }
         }
         ops::set_page_structure(prj, i, &dt, true);
+    }
+    for kind in structure::PAGE_ASPECTS {
+        if let Some(v) = a.str(kind.key) {
+            let code = structure::check_code(kind, v)?;
+            structure::set_page_aspect(prj, i, kind, &code);
+        }
     }
     let mut i = i;
     let before = match a.str("before").map(str::trim) {

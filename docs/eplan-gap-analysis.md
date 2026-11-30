@@ -381,10 +381,11 @@ acknowledgement were found.
 Good coverage: page kinds (schematic, overview, graphics, cover, report, mounting
 layout, document), plot frames for A0 to A4, Letter, Legal, Tabloid and custom with
 columns / rows / labels, custom title blocks with placeholders, page templates,
-structure templates and four structure aspects.
+structure templates, four structure aspects and the document kind (`&` of IEC 61355,
+codes as project data, configurable page tree, numbering per designation).
 
-- Gap: document type aspect (`&` of IEC 61355) and user-defined aspect blocks
-  (EPLAN allows up to 17 structure blocks), nested identifiers as a tree in the
+- Gap: user-defined aspect blocks (EPLAN allows up to 17 structure blocks; page aspects
+  such as `#` fit the mechanism of the document kind), nested identifiers as a tree in the
   structure management (sub-levels exist in work area filters), sub-pages (`3.a`),
   page property "page type" variants of EPLAN (e.g. single-line vs multi-line vs
   topology vs panel layout as distinct types with their own evaluation), plot frame

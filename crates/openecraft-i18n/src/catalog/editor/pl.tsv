@@ -90,6 +90,7 @@ Accepted messages ({})	Zaakceptowane komunikaty ({})
 Active	Aktywna
 Actuators on the door	Elementy sterownicze na drzwiach
 Add a command	Dodaj polecenie
+Add a level	Dodaj poziom
 Add a target language to translate the project texts.	Dodaj język docelowy, aby przetłumaczyć teksty projektu.
 Add control point	Dodaj punkt pośredni
 Add filter	Dodaj filtr
@@ -331,6 +332,7 @@ Circuits of a generic manifold	Obiegi rozdzielacza ogólnego
 Circuits of the schematic	Obwody schematu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasa ochrony odgromowej: odstęp przewodów odprowadzających, oczko dachów płaskich i kąt ochronny
 Class {}	Klasa {}
+Classification	Klasyfikacja
 Clear	Wyczyść
 Clear the search	Wyczyść wyszukiwanie
 Clearance	Odstęp
@@ -393,6 +395,7 @@ Closed / filled	Zamknięty / wypełniony
 Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
 Closes the project, asking to save unsaved changes, and shows the start page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
+Codes of the structure management	Kody zarządzania strukturą
 Collaboration	Współpraca
 Collect texts from the project	Zbierz teksty z projektu
 Collision classes	Klasy kolizji
@@ -708,6 +711,7 @@ Duct fill limit	Graniczne wypełnienie kanału
 Duplicate	Duplikuj
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
+Earlier in the order of the pages	Wcześniej w kolejności stron
 Earth electrodes	Uziomy
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Uziomy budynku (fundamentowy i otokowy, uziomy pionowe klikane na planie sytuacyjnym) i jego ochrona odgromowa z iglicami klikanymi na dachach
 Earth rod placed at building {}; click for the next one · Esc: stop	Uziom pionowy umieszczony przy budynku {}; kliknij dla następnego · Esc: zakończ
@@ -1090,6 +1094,7 @@ Large dot	Duża kropka
 Larger texts and buttons for a touch screen at the workbench	Większe teksty i przyciski dla ekranu dotykowego przy stole roboczym
 Largest mesh	Największe oczko
 Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez serwer projektów: {}
+Later in the order of the pages	Później w kolejności stron
 Latitude, longitude	Szerokość, długość geograficzna
 Layer	Warstwa
 Layer {}	Warstwa {}
@@ -1431,6 +1436,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Na ekran
 On startup	Przy uruchomieniu
 On the roof, joined to the air-termination conductors; move it to its place	Na dachu, połączona ze zwodami; przesuń ją na jej miejsce
 One leaf	Jedno skrzydło
+One level down	Poziom niżej
+One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
@@ -1546,9 +1553,11 @@ Page macro	Makro strony
 Page macro {} inserted as page {}	Makro strony {} wstawiono jako stronę {}
 Page macro: {}	Makro strony: {}
 Page name / number	Nazwa / numer strony
+Page numbers count	Numeracja stron
 Page properties…	Właściwości strony…
 Page template {} saved	Zapisano szablon strony {}
 Page templates (JSON) from another project	Szablony stron (JSON) z innego projektu
+Page tree	Drzewo stron
 Page {} (deleted)	Strona {} (usunięta)
 Page {} ({})	Strona {} ({})
 Page {} is now page {}	Strona {} jest teraz stroną {}
@@ -1557,6 +1566,7 @@ Page {} – {}	Strona {} – {}
 Pages and templates using the frame follow	Strony i szablony używające tej ramki podążają za zmianą
 Pages of revision {}	Strony rewizji {}
 Pages of the selected block	Strony wybranego bloku
+Pages sorted by designation	Strony posortowane według oznaczenia
 Pages using it get the project default	Strony, które go używają, otrzymują wartość domyślną projektu
 Pages, panel layout and plans	Strony, zabudowa szafy i rzuty
 Pairs in schematic order (1-2, 3-4 …)	Par w kolejności schematu (1-2, 3-4 …)
@@ -1570,6 +1580,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	O wartości parametrów program pyta przy rozpoczynaniu projektu z szablonu; formuły obliczają dalsze wartości. Jedne i drugie wypełniają {NAME} w tekstach projektu. Strona z warunkiem (REPORTS=yes) jest pomijana, gdy warunek nie jest spełniony.
 Parent section	Sekcja nadrzędna
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Tylko część oznaczenia strony (=A1+CAB1&EFS/3): urządzenia go nie dziedziczą. Wyłączenie usuwa jego kody
 Part of the profile: generic types or parts from the parts store	Artykuł profilu: typy ogólne lub artykuły z bazy artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
 Part selection – {}	Wybór artykułu – {}
@@ -1793,6 +1804,7 @@ Rename device	Zmień nazwę urządzenia
 Rename device…	Zmień nazwę urządzenia…
 Rename in the whole project	Zmień nazwę w całym projekcie
 Rename property	Zmień nazwę właściwości
+Renames the code on all pages	Zmienia nazwę kodu na wszystkich stronach
 Renames the devices (all their functions, also on other pages)	Zmienia nazwy urządzeń (wszystkich ich funkcji, także na innych stronach)
 Renames the identifier on all pages and in all device tags	Zmienia nazwę identyfikatora na wszystkich stronach i we wszystkich oznaczeniach urządzeń
 Rename…	Zmień nazwę…
@@ -2111,6 +2123,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Niektóre przewody nie mają długości: umieść ich urządzenia w zabudowie szafy lub ustaw długość pola.
 Sort by designation	Sortuj według oznaczenia
 Sort order	Kolejność sortowania
+Sort pages by designation	Sortuj strony według oznaczenia
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortuje strony w obrębie ich sekcji według oznaczenia: poziomy drzewa stron i kolejność rodzajów dokumentów (zarządzanie strukturą)
 Source language	Język źródłowy
 Space	Spacja
 Space behind the door that devices must keep free (door-mounted devices, handles)	Przestrzeń za drzwiami, którą urządzenia muszą zostawić wolną (urządzenia montowane w drzwiach, uchwyty)
@@ -2255,6 +2269,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Przewód poziomy
 The items are selected and moved together	Elementy są zaznaczane i przesuwane razem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ostatni zapis nie powiódł się: {}. Twoje zmiany nie są zapisane na serwerze projektów; automatyczny zapis ponowi próbę.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -2272,6 +2287,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otwarty projekt jest lokalną kopią odzyskiwania. Jego zmiany nie są zapisane na serwerze projektów; zanim otworzy się wspólny projekt, zdecydujesz, czy zapisać je lokalnie, czy odrzucić.
 The page name gets the section number	Nazwa strony otrzymuje numer sekcji
 The page type, plot frame, title block, structure, description and the whole content are saved.	Zapisywane są typ strony, ramka rysunku, tabliczka rysunkowa, struktura, opis i cała zawartość.
+The pages are already in the order of their designation	Strony są już w kolejności ich oznaczenia
 The pages it generated stay	Wygenerowane przez niego strony pozostają
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
@@ -2531,7 +2547,9 @@ e.g. 400 V AC	np. 400 V AC
 e.g. A1, PUMP.2	np. A1, PUMP.2
 e.g. BU, BK, GNYE	np. BU, BK, GNYE
 e.g. CAB1, FIELD	np. CAB1, FIELD
+e.g. EFS	np. EFS
 e.g. HALL1, PLANT2	np. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	np. IEC 61355-1 (DCC)
 e.g. Motors	np. Silniki
 e.g. NAME=Pump; POWER={POWER}	np. NAME=Pompa; POWER={POWER}
 e.g. STARTER=DOL	np. STARTER=DOL
@@ -2580,6 +2598,8 @@ own class	własna klasa
 page {}	strona {}
 part number	numer artykułu
 part {} not found	nie znaleziono artykułu {}
+per designation (&EFS/1 and &EMA/1)	dla każdego oznaczenia (&EFS/1 i &EMA/1)
+per section	dla każdej sekcji
 pin and socket	pin i gniazdo
 placed / provided by the parts	umieszczone / zapewnione przez artykuły
 reached: PL {}	osiągnięto: PL {}

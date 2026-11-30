@@ -7,7 +7,8 @@ use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::Project;
-use openecraft_core::structure::{self, Aspect, BoxCorner, BoxLine, Dt, StructureBox, WorkArea};
+use openecraft_core::page_tree::{self, Level};
+use openecraft_core::structure::{self, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
 use openecraft_core::structure_boxes;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -33,8 +34,14 @@ pub static COMMANDS: &[Spec] = &[
     },
     Spec {
         name: "define_structure",
-        help: tr_const!("Defines a structure identifier or changes its description"),
-        params: &[ASPECT, param("id", Kind::Str, tr_const!("Identifier, e.g. A1 or CAB1")), optional("description", Kind::Str, tr_const!("Description"))],
+        help: tr_const!("Defines a structure identifier or a code of a page aspect (document kind) or changes its description"),
+        params: &[
+            ASPECT,
+            param("id", Kind::Str, tr_const!("Identifier, e.g. A1 or CAB1")),
+            optional("description", Kind::Str, tr_const!("Description")),
+            optional("before", Kind::Str, tr_const!("Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end")),
+            optional("scheme", Kind::Str, tr_const!("Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)")),
+        ],
         run: define_structure,
     },
     Spec {
@@ -66,8 +73,17 @@ pub static COMMANDS: &[Spec] = &[
     Spec {
         name: "set_structure_aspects",
         help: tr_const!("Sets the aspects the pages use"),
-        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location"))],
+        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)"))],
         run: set_aspects,
+    },
+    Spec {
+        name: "set_page_tree",
+        help: tr_const!("Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in"),
+        params: &[
+            optional("levels", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document; empty: one level per page designation")),
+            optional("numbers", Kind::Str, tr_const!("per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)")),
+        ],
+        run: set_page_tree,
     },
     Spec {
         name: "set_work_area",
@@ -141,11 +157,25 @@ const BOX_PRODUCT: Param = optional("product", Kind::Str, tr_const!("Product (-)
 const BOX_LABEL: Param = optional("label", Kind::Str, tr_const!("Corner of the identifiers: top_left, top_right, bottom_left or bottom_right"));
 const BOX_LINE: Param = optional("line", Kind::Str, tr_const!("Outline: dash_dot, dashed or solid"));
 
-const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("function (=), installation (++), location (+) or product (-)"));
+const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("function (=), installation (++), location (+), product (-) or document (&)"));
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
     let s = a.req("aspect");
     Aspect::from_key(s).ok_or_else(|| tr_fmt!("Unknown aspect: {}", s))
+}
+
+/// An aspect or a page aspect.
+fn level(a: &Args) -> Result<Level, String> {
+    let s = a.req("aspect");
+    Level::from_key(s).ok_or_else(|| tr_fmt!("Unknown aspect: {}", s))
+}
+
+fn page_tree_json(prj: &Project) -> Value {
+    let numbers = match prj.structures.page_numbers {
+        PageNumbers::PerSection => "per_section",
+        PageNumbers::PerDesignation => "per_designation",
+    };
+    json!({ "levels": page_tree::levels(&prj.structures).into_iter().map(Level::key).collect::<Vec<_>>(), "numbers": numbers })
 }
 
 fn work_area_json(w: &WorkArea) -> Value {
@@ -167,15 +197,45 @@ fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    let aspects: Vec<&str> = prj.structures.page_aspects().into_iter().map(Aspect::key).collect();
-    Ok(json!({
-        "aspects": aspects,
+    let codes: Vec<Value> = structure::code_overview(prj)
+        .into_iter()
+        .map(|u| json!({ "aspect": u.kind.key, "id": u.id, "identifier": u.kind.format(&u.id), "description": u.description, "defined": u.defined, "pages": u.pages }))
+        .collect();
+    let schemes: serde_json::Map<String, Value> = prj.structures.page_aspects.iter().filter(|p| !p.scheme.is_empty()).map(|p| (p.key.clone(), p.scheme.clone().into())).collect();
+    let mut v = json!({
+        "aspects": prj.structures.aspect_keys(),
         "identifiers": rows,
         "work_areas": prj.structures.work_areas.iter().map(work_area_json).collect::<Vec<_>>(),
-    }))
+        "page_tree": page_tree_json(prj),
+    });
+    if !codes.is_empty() || !schemes.is_empty() {
+        v["codes"] = codes.into();
+        v["schemes"] = schemes.into();
+    }
+    Ok(v)
 }
 
 fn define_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Level::Page(kind) = level(a)? {
+        let id = structure::check_code(kind, a.req("id"))?;
+        if id.is_empty() {
+            return Err(tr("The identifier must not be empty").into());
+        }
+        let before = a.str("before").map(|b| structure::check_code(kind, b)).transpose()?;
+        if let Some(b) = before.as_deref().filter(|b| prj.structures.code(kind.key, b).is_none()) {
+            return Err(tr_fmt!("{} is not defined", kind.format(b)));
+        }
+        let description = a.str("description").map(String::from).unwrap_or_else(|| prj.structures.code_description(kind.key, &id).to_string());
+        let known = prj.structures.code(kind.key, &id).is_some();
+        prj.structures.define_code(kind.key, &id, &description, before.as_deref());
+        if known && before.is_some() {
+            prj.structures.move_code(kind.key, &id, before.as_deref());
+        }
+        if let Some(s) = a.str("scheme") {
+            prj.structures.page_aspect_mut(kind.key).scheme = s.trim().to_string();
+        }
+        return Ok(json!({ "identifier": kind.format(&id), "description": description }));
+    }
     let aspect = aspect(a)?;
     let id = structure::check_identifier(aspect, a.req("id"))?;
     if id.is_empty() {
@@ -187,6 +247,13 @@ fn define_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn remove_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Level::Page(kind) = level(a)? {
+        let id = structure::check_code(kind, a.req("id"))?;
+        if !prj.structures.remove_code(kind.key, &id) {
+            return Err(tr_fmt!("{} is not defined", kind.format(&id)));
+        }
+        return Ok(json!({ "removed": kind.format(&id) }));
+    }
     let aspect = aspect(a)?;
     let id = structure::clean_aspect(a.req("id"));
     if !prj.structures.remove(aspect, &id) {
@@ -196,6 +263,19 @@ fn remove_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn rename_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Level::Page(kind) = level(a)? {
+        let (old, new) = (structure::check_code(kind, a.req("id"))?, structure::check_code(kind, a.req("new_id"))?);
+        let known = structure::code_overview(prj);
+        let exists = |id: &str| known.iter().any(|u| u.kind == kind && u.id == id);
+        if !old.is_empty() && !exists(&old) {
+            return Err(tr_fmt!("No identifier {} in the project", kind.format(&old)));
+        }
+        if new != old && exists(&new) && !a.flag("merge") {
+            return Err(tr_fmt!("{} exists already: pass merge to make both one identifier", kind.format(&new)));
+        }
+        let n = structure::rename_code(prj, kind, &old, &new)?;
+        return Ok(json!({ "renamed": n, "identifier": kind.format(&new) }));
+    }
     let aspect = aspect(a)?;
     let (old, new) = (structure::check_identifier(aspect, a.req("id"))?, structure::check_identifier(aspect, a.req("new_id"))?);
     let known = structure::overview(prj);
@@ -218,15 +298,41 @@ fn tidy_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn set_aspects(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut aspects = Vec::new();
+    let mut kinds = Vec::new();
     for key in crate::builtin::common::words(a.req("aspects")) {
-        let aspect = Aspect::from_key(key).ok_or_else(|| tr_fmt!("Unknown aspect: {}", key))?;
-        if !aspects.contains(&aspect) {
-            aspects.push(aspect);
+        match Level::from_key(key).ok_or_else(|| tr_fmt!("Unknown aspect: {}", key))? {
+            Level::Aspect(aspect) if !aspects.contains(&aspect) => aspects.push(aspect),
+            Level::Page(kind) if !kinds.contains(&kind) => kinds.push(kind),
+            _ => {}
         }
     }
     prj.structures.aspects = aspects;
-    let aspects: Vec<&str> = prj.structures.page_aspects().into_iter().map(Aspect::key).collect();
-    Ok(json!({ "aspects": aspects }))
+    prj.structures.page_aspects.retain(|p| kinds.iter().any(|k| k.key == p.key) || structure::page_aspect(&p.key).is_none_or(|k| k.key != p.key));
+    for kind in kinds {
+        prj.structures.page_aspect_mut(kind.key);
+    }
+    Ok(json!({ "aspects": prj.structures.aspect_keys() }))
+}
+
+fn set_page_tree(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Some(levels) = a.str("levels") {
+        let mut keys: Vec<String> = Vec::new();
+        for key in crate::builtin::common::words(levels) {
+            let level = Level::from_key(key).ok_or_else(|| tr_fmt!("Unknown aspect: {}", key))?;
+            if !keys.iter().any(|k| k == level.key()) {
+                keys.push(level.key().to_string());
+            }
+        }
+        prj.structures.page_tree = keys;
+    }
+    if let Some(n) = a.str("numbers") {
+        prj.structures.page_numbers = match n.trim().to_ascii_lowercase().as_str() {
+            "per_section" | "section" => PageNumbers::PerSection,
+            "per_designation" | "designation" => PageNumbers::PerDesignation,
+            other => return Err(tr_fmt!("Unknown setting: {}", other)),
+        };
+    }
+    Ok(page_tree_json(prj))
 }
 
 fn set_work_area(prj: &mut Project, a: &Args) -> Result<Value, String> {

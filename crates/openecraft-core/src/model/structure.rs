@@ -15,6 +15,59 @@ pub struct Structures {
     pub entries: Vec<Entry>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub work_areas: Vec<WorkArea>,
+    /// Page aspects the pages use (document kind `&` …) with their codes, in the
+    /// order of `crate::structure::PAGE_ASPECTS`; devices do not inherit them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub page_aspects: Vec<PageAspect>,
+    /// Levels of the page tree by structure: keys of aspects and page aspects
+    /// (`function`, `location`, `document` …); empty = one level per page designation.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub page_tree: Vec<String>,
+    /// What new page numbers count in.
+    #[serde(skip_serializing_if = "PageNumbers::is_default")]
+    pub page_numbers: PageNumbers,
+}
+
+/// An aspect of the page designation that devices do not inherit, with the codes of
+/// its classification (DCC of IEC 61355-1, ICC of IEC/ISO 81355-1, a customer list).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PageAspect {
+    /// `document`; see `crate::structure::PAGE_ASPECTS`.
+    pub key: String,
+    /// Name of the classification, e.g. `IEC 61355-1 (DCC)`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub scheme: String,
+    /// Defined codes; their order is the order of the pages.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub entries: Vec<Code>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Code {
+    pub id: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+}
+
+/// What a new page number counts in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PageNumbers {
+    /// The pages of the section with the same designation: `&EFS/1` and `&EMA/1`.
+    PerDesignation,
+    /// The pages of the section (`3` exists once per section); also for values of
+    /// newer versions.
+    #[default]
+    #[serde(other)]
+    PerSection,
+}
+
+impl PageNumbers {
+    pub fn is_default(&self) -> bool {
+        *self == PageNumbers::PerSection
+    }
 }
 
 /// Aspect of a structure identifier.

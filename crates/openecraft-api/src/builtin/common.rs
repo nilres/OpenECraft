@@ -45,8 +45,9 @@ pub fn kind_name(kind: PageKind) -> String {
     }
 }
 
+/// A page by its full name (`=A1&EFS/3`) or its number.
 pub fn page_index(prj: &Project, name: &str) -> Result<usize, String> {
-    prj.pages.iter().position(|pg| pg.name == name).ok_or_else(|| tr_fmt!("No page named {}", name))
+    structure::find_page(prj, name).ok_or_else(|| tr_fmt!("No page named {}", name))
 }
 
 /// Section by its full number (`2.3`); empty = the top level (0).
@@ -177,6 +178,7 @@ pub fn page_json(pg: &Page) -> Value {
         "description": pg.description,
         "kind": kind_name(pg.kind),
         "structure": structure::page_structure(pg),
+        "full_name": structure::page_full_name(pg),
         "function": pg.function,
         "installation": pg.installation,
         "location": pg.location,
@@ -188,6 +190,9 @@ pub fn page_json(pg: &Page) -> Value {
     });
     if !pg.condition.is_empty() {
         v["condition"] = pg.condition.clone().into();
+    }
+    if !pg.designation.is_empty() {
+        v["designation"] = json!(pg.designation);
     }
     if let PageKind::InstallationPlan(level) = pg.kind {
         v["level"] = level.into();

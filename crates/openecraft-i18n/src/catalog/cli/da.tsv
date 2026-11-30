@@ -14,7 +14,7 @@ Also save the project in this local file	Gem også projektet i denne lokale fil
 Also take over values changed on both sides since the last export	Overtag også værdier, der er ændret på begge sider siden den seneste eksport
 Also verify each project (slower)	Verificér også hvert projekt (langsommere)
 Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Anvender en CSV, der er eksporteret med table_get (og ændret i et regneark): De ændrede celler angives
-Applies a structure template: the aspects of the pages and its identifiers	Anvender en strukturskabelon: sidernes aspekter og dens betegnelser
+Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Anvender en strukturskabelon: sidernes aspekter, dens betegnelser og koderne for dens sideaspekter (dokumenttyper)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Godkender en bruger, der har registreret sig på artikelserveren, så vedkommende kan logge på (kun administratorer)
 Archive file (.oecz)	Arkivfil (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tildeler en artikel til en enhed (fra projektet, det indbyggede katalog eller artikelserveren)
@@ -308,7 +308,7 @@ Writes the embedded file of a document page	Skriver den integrerede fil fra en d
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Skriver projektet til et arkiv (.oecz: projekt, manifest, indlejrede filer, eventuelt en PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Skriver projektets egenskabsdefinitioner, funktionsdefinitioner og skemaer som en biblioteksfil
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Skriver projektets indstillinger (ledningsnummerering, potentialer, ledningsstandarder og -farver, mærkning, slangestandarder, krydsreferencer, kontrolskema) til en fil
-Writes the structure management (aspects, identifiers, work areas) as a template file	Skriver strukturstyringen (aspekter, betegnelser, arbejdsområder) som en skabelonfil
+Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Skriver strukturstyringen (aspekter, betegnelser, koder for sideaspekterne, sidetræ, arbejdsområder) som en skabelonfil
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad eller exchange

@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Interruttore automatico tripolare QF (GB)
 Circuit breaker 3-pole QF (GOST)	Interruttore automatico tripolare QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Interruttore automatico tripolare, magnetotermico
 Circuit breaker 4-pole	Interruttore automatico 4 poli
+Circuit diagrams	Schemi elettrici
 Circuits, protective devices, switches and terminals labelled	Circuiti, dispositivi di protezione, interruttori e morsetti identificati
 Circular milling	Fresatura circolare
 Clip / snap-on	Clip / a scatto
@@ -320,6 +321,7 @@ Counter switch NC	Interruttore contatore NC
 Counter switch NO	Interruttore contatore NA
 Country of origin	Paese di origine
 Cover	Copertina
+Cover and front matter	Copertina e pagine iniziali
 Cover sheet	Pagina di copertina
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Copertina, panoramica unifilare, pagine di schema, distinta base, report di climatizzazione dell'armadio e di cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Copertina, indice, pagine di schema con funzione e luogo, elenco dispositivi, distinta base, schemi di morsettiere e cavi
@@ -371,6 +373,7 @@ Density	Densità
 Description (since last revision)	Descrizione (dall'ultima revisione)
 Description and part	Descrizione e articolo
 Description of the last revision	Descrizione dell'ultima revisione
+Description of the page's document kind (structure management)	Descrizione del tipo di documento della pagina (gestione strutture)
 Description of the page's function (structure management)	Descrizione della funzione della pagina (gestione strutture)
 Description of the page's location (structure management)	Descrizione del luogo della pagina (gestione strutture)
 Designer	Progettista
@@ -422,6 +425,11 @@ Division by zero in the formula	Divisione per zero nella formula
 Document	Documento
 Document (embedded file)	Documento (file incorporato)
 Document A4 portrait	Documento A4 verticale
+Document kind	Tipo di documento
+Document kind (&)	Tipo di documento (&)
+Document kind description	Descrizione del tipo di documento
+Document kind of the page (EFS)	Tipo di documento della pagina (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Tipi di documento IEC 61355-1 (DCC, esempi)
 Document number	Numero documento
 Document reference	Riferimento documento
 Documentation language	Lingua della documentazione
@@ -593,7 +601,7 @@ From end	Dalla fine
 From start	Dall'inizio
 Frozen route of {} is no longer possible and was routed again	Il percorso congelato di {} non è più possibile ed è stato reinstradato
 Full page name	Nome completo della pagina
-Full page name (=A1+CAB1/3)	Nome completo della pagina (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Nome completo della pagina (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Tratto più pieno (mm)
 Function and location	Funzione e luogo
 Function category	Categoria di funzione
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Distinta base di progettazione PLM (JSON)
 PV strings	Stringhe fotovoltaiche
 Page / column (3.4.1)	Pagina / colonna (3.4.1)
+Page designation	Designazione della pagina
+Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
 Page name	Nome della pagina
 Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
 Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Spelatura a (mm)
 Stroke	Corsa
 Structure box on page {} sets no structure identifier	Il riquadro di struttura a pagina {} non imposta alcun identificatore di struttura
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Riquadri di struttura a pagina {} si sovrappongono senza che uno sia dentro l'altro: i dispositivi in entrambi prendono la struttura del più piccolo
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	L'identificatore di struttura {} contiene il segno {} di un aspetto di pagina: le designazioni di pagina che lo usano sono ambigue
 Structure identifier {} is not defined in the structure management	L'identificatore di struttura {} non è definito nella gestione strutture
-Structure identifier {} must not contain blanks or the signs = + - / :	L'identificatore di struttura {} non deve contenere spazi né i segni = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	L'identificatore di struttura {} non deve contenere spazi né i segni = + - & # / :
 Structure identifiers	Identificatori di struttura
 Subnet mask	Subnet mask
 Subproject {} is already out	Il sottoprogetto {} è già estratto
@@ -1647,6 +1658,7 @@ Terminal box	Cassetta morsetti
 Terminal connection diagram	Schema di collegamento morsetti
 Terminal data	Dati del morsetto
 Terminal description	Descrizione del morsetto
+Terminal diagrams	Schemi morsetti
 Terminal line-up	Disposizione morsetti
 Terminal marker	Marcatore morsetto
 Terminal of the motor circuit	Morsetto del circuito motore

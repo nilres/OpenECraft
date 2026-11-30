@@ -78,6 +78,7 @@ Clearance top	Distanza in alto
 Clearances	Distanze
 Client	Committente
 Close	Chiudi
+Code	Codice
 Coding: {}	Codifica: {}
 Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
@@ -148,6 +149,7 @@ Direction	Direzione
 Discard	Scarta
 Discard changes	Scarta le modifiche
 Display	Visualizzazione
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
 Documentation	Documentazione
 Documents	Documenti
 Done	Completato
@@ -518,6 +520,7 @@ Remark	Osservazione
 Remove	Rimuovi
 Remove from favorites	Rimuovi dai preferiti
 Remove the boundary	Rimuovi il confine
+Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
 Repair	Riparazione

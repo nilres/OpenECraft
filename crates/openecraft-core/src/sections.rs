@@ -5,7 +5,8 @@
 //! by the tree: the top-level pages first, then every section with its own pages
 //! before its subsections.
 
-use crate::model::{Project, Section};
+use crate::model::structure::PageNumbers;
+use crate::model::{Page, Project, Section};
 use openecraft_i18n::tr_const;
 use std::collections::{HashMap, HashSet};
 
@@ -116,11 +117,28 @@ pub fn next_page_name(prj: &Project, section: u64) -> String {
 
 /// [`next_page_name`] as if page `skip` were not there.
 fn next_name(prj: &Project, section: u64, skip: Option<usize>) -> String {
+    next_name_in(prj, section, skip, &Page::default())
+}
+
+/// Next free page number of a page whose designation is that of `like`.
+fn next_name_in(prj: &Project, section: u64, skip: Option<usize>, like: &Page) -> String {
     let prefix = prefix(prj, section);
-    let others = |i: &usize| Some(*i) != skip;
-    let max = (0..prj.pages.len()).filter(others).filter(|&i| of_page(prj, i) == section).filter_map(|i| local_name(prj, i).chars().take_while(char::is_ascii_digit).collect::<String>().parse::<u64>().ok()).max().unwrap_or(0);
-    let used: HashSet<&str> = (0..prj.pages.len()).filter(others).map(|i| prj.pages[i].name.as_str()).collect();
+    let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
+    let counted = |i: &usize| Some(*i) != skip && (!per || same_designation(&prj.pages[*i], like));
+    let max = (0..prj.pages.len()).filter(counted).filter(|&i| of_page(prj, i) == section).filter_map(|i| local_name(prj, i).chars().take_while(char::is_ascii_digit).collect::<String>().parse::<u64>().ok()).max().unwrap_or(0);
+    let used: HashSet<&str> = (0..prj.pages.len()).filter(counted).map(|i| prj.pages[i].name.as_str()).collect();
     (max.checked_add(1).unwrap_or(1)..).map(|n| format!("{prefix}{n}")).find(|n| !used.contains(n.as_str())).unwrap_or_default()
+}
+
+/// The next free number of a page in its section and designation, as if it were not
+/// there.
+pub fn next_name_like(prj: &Project, page: usize) -> String {
+    next_name_in(prj, of_page(prj, page), Some(page), &prj.pages[page])
+}
+
+/// Same structure and page aspects (what page numbers count in per designation).
+fn same_designation(a: &Page, b: &Page) -> bool {
+    (&a.function, &a.installation, &a.location, &a.product, &a.designation) == (&b.function, &b.installation, &b.location, &b.product, &b.designation)
 }
 
 /// Sorts the pages by the tree; pages of the same section keep their order.
@@ -290,8 +308,9 @@ pub fn moved_name(prj: &Project, page: usize, section: u64) -> String {
     }
     let local = local_name(prj, page);
     let name = format!("{}{local}", prefix(prj, section));
-    let taken = local.is_empty() || prj.pages.iter().enumerate().any(|(i, p)| i != page && p.name == name);
-    if taken { next_name(prj, section, Some(page)) } else { name }
+    let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
+    let taken = local.is_empty() || prj.pages.iter().enumerate().any(|(i, p)| i != page && p.name == name && (!per || same_designation(p, &prj.pages[page])));
+    if taken { next_name_in(prj, section, Some(page), &prj.pages[page]) } else { name }
 }
 
 /// Moves a page into a section (0: top level) before the page `before` of that

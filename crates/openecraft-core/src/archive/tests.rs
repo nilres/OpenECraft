@@ -41,7 +41,7 @@ fn archive_contains_project_files_and_manifest() {
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: true, compact: true };
     let bytes = archive(&prj, &opts);
     let m = manifest(&bytes).unwrap();
-    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));
+    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", BASE_FORMAT));
     assert_eq!(m.version, ARCHIVE_VERSION);
     // The files of a split project, its index first, and the PDF.
     assert_eq!((m.files.first().map(String::as_str), m.files.last().map(String::as_str)), (Some(storage::INDEX), Some("project.pdf")));
@@ -115,17 +115,49 @@ fn old_files_are_converted() {
     assert!(conv.converted() && !conv.newer());
     assert_eq!(conv.steps.len(), 3);
     assert!(conv.message().unwrap().contains("1"));
-    assert_eq!(prj.format, FORMAT);
+    assert_eq!(prj.format, BASE_FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    assert!(prj.to_json().contains(&format!("\"format\": {FORMAT}")));
+    assert!(prj.to_json().contains(&format!("\"format\": {BASE_FORMAT}")));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
-    let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
+    assert_eq!(current, Conversion { from: BASE_FORMAT, steps: Vec::new() });
+    let newer = prj.to_json().replace(&format!("\"format\": {BASE_FORMAT}"), "\"format\": 99");
     let (_, conv) = convert(&newer).unwrap();
     assert!(conv.newer());
     assert!(conv.message().is_some());
     assert!(convert("{ nope").is_err());
+}
+
+#[test]
+fn page_aspects_raise_the_format_only_when_used() {
+    let mut prj = demo_project();
+    let plain = prj.to_json();
+    assert!(plain.contains(&format!("\"format\": {BASE_FORMAT},")));
+    for key in ["designation", "page_aspects", "page_tree", "page_numbers"] {
+        assert!(!plain.contains(&format!("\"{key}\"")), "{key} in a file without page aspects");
+    }
+    prj.pages[1].designation.insert("document".into(), "EFS".into());
+    prj.structures.page_tree = vec!["document".into()];
+    prj.structures.page_numbers = crate::structure::PageNumbers::PerDesignation;
+    let text = prj.to_json();
+    assert!(text.starts_with(&format!("{{\n  \"format\": {FORMAT},")), "{}", &text[..40]);
+    let (back, conv) = convert(&text).unwrap();
+    assert!(!conv.converted() && !conv.newer() && conv.message().is_none());
+    assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (FORMAT, "EFS"));
+    assert_eq!(back.structures, prj.structures);
+    // As the split files and in archives.
+    let files = storage::split(&prj).unwrap();
+    let texts: Vec<String> = files.values().map(|f| String::from_utf8_lossy(f).replace(' ', "")).collect();
+    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{FORMAT}"))));
+    let bytes = archive(&prj, &ArchiveOptions::default());
+    let (restored, _, conv) = restore(&bytes).unwrap();
+    assert_eq!((conv.from, restored.pages[1].designation.len()), (FORMAT, 1));
+    // Values of newer versions do not make the file unreadable.
+    let future = text.replace("\"per_designation\"", "\"per_volume\"").replace("\"document\": \"EFS\"", "\"document\": \"EFS\", \"volume\": \"2\"");
+    let (later, _) = convert(&future).unwrap();
+    assert_eq!(later.structures.page_numbers, crate::structure::PageNumbers::PerSection);
+    assert_eq!(later.pages[1].designation["volume"], "2", "unknown page aspects are kept");
+    assert_eq!(crate::structure::page_full_name(&later.pages[1]), format!("&EFS/{}", later.pages[1].name));
 }
 
 #[test]

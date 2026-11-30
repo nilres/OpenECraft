@@ -89,6 +89,7 @@ Accepted messages ({})	승인된 메시지({})
 Active	활성
 Actuators on the door	도어의 조작부
 Add a command	명령 추가
+Add a level	수준 추가
 Add a target language to translate the project texts.	프로젝트 텍스트를 번역하려면 대상 언어를 추가하세요.
 Add control point	경유점 추가
 Add filter	필터 추가
@@ -326,6 +327,7 @@ Circuits of a generic manifold	일반 분배기의 회로 수
 Circuits of the schematic	회로도의 회로
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	피뢰 시스템 등급: 인하 도선 간격, 평지붕 메시 및 보호각
 Class {}	등급 {}
+Classification	분류
 Clear	지우기
 Clear the search	검색 지우기
 Clearance	이격 거리
@@ -387,6 +389,7 @@ Closed / filled	닫힘 / 채움
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
 Closes the project, asking to save unsaved changes, and shows the start page	프로젝트를 닫고, 저장하지 않은 변경 사항을 저장할지 묻고, 시작 페이지를 표시합니다
+Codes of the structure management	구조 관리의 코드
 Collaboration	협업
 Collect texts from the project	프로젝트에서 텍스트 수집
 Collision classes	충돌 클래스
@@ -698,6 +701,7 @@ Duct fill limit	덕트 충전율 한계
 Duplicate	복제
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
+Earlier in the order of the pages	페이지 순서에서 앞으로
 Earth electrodes	접지극
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	건물의 접지극 (기초 및 환상 접지극, 배치도에서 클릭해 놓는 접지봉)과 지붕에 클릭해 놓는 피뢰침을 포함한 피뢰
 Earth rod placed at building {}; click for the next one · Esc: stop	건물 {}에 접지봉을 배치했습니다. 다음 것은 클릭 · Esc: 종료
@@ -1070,6 +1074,7 @@ Large dot	큰 점
 Larger texts and buttons for a touch screen at the workbench	작업대 터치스크린을 위한 더 큰 글자와 버튼
 Largest mesh	최대 메시
 Last save confirmed by the project server: {}	프로젝트 서버가 확인한 마지막 저장: {}
+Later in the order of the pages	페이지 순서에서 뒤로
 Latitude, longitude	위도, 경도
 Layer	레이어
 Layer {}	레이어 {}
@@ -1406,6 +1411,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	터치�
 On startup	시작할 때
 On the roof, joined to the air-termination conductors; move it to its place	지붕 위에서 수뢰 도체에 연결됩니다. 제자리로 옮기세요
 One leaf	한 날개
+One level down	한 레벨 아래로
+One level up	한 레벨 위로
 One row per label	라벨당 한 행
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
@@ -1521,9 +1528,11 @@ Page macro	페이지 매크로
 Page macro {} inserted as page {}	페이지 매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
 Page macro: {}	페이지 매크로: {}
 Page name / number	페이지 이름 / 번호
+Page numbers count	페이지 번호 매기기
 Page properties…	페이지 속성…
 Page template {} saved	페이지 템플릿 {} 저장됨
 Page templates (JSON) from another project	다른 프로젝트의 페이지 템플릿(JSON)
+Page tree	페이지 트리
 Page {} (deleted)	페이지 {}(삭제됨)
 Page {} ({})	페이지 {}({})
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
@@ -1532,6 +1541,7 @@ Page {} – {}	페이지 {} – {}
 Pages and templates using the frame follow	이 프레임을 사용하는 페이지와 템플릿이 따라갑니다
 Pages of revision {}	개정 {}의 페이지
 Pages of the selected block	선택한 블록의 페이지
+Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages using it get the project default	이를 사용하는 페이지는 프로젝트 기본값을 받습니다
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
@@ -1545,6 +1555,7 @@ Parameter	매개 변수
 Parameters	매개 변수
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	매개 변수는 템플릿에서 프로젝트를 시작할 때 입력을 요청하고, 수식은 추가 값을 계산합니다. 둘 다 프로젝트 텍스트의 {NAME}을 채웁니다. 조건(REPORTS=yes)이 있는 페이지는 조건이 맞지 않으면 제외됩니다.
 Parent section	상위 구역
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	페이지 식별자의 일부일 뿐임(=A1+CAB1&EFS/3): 장치는 이를 상속하지 않습니다. 끄면 해당 코드가 제거됩니다
 Part of the profile: generic types or parts from the parts store	프로필의 부품: 일반 유형 또는 부품 저장소의 부품
 Part selection from the parts database	부품 데이터베이스에서 부품 선택
 Part selection – {}	부품 선택 – {}
@@ -1762,6 +1773,7 @@ Rename device	장치 이름 바꾸기
 Rename device…	장치 이름 바꾸기…
 Rename in the whole project	전체 프로젝트에서 이름 바꾸기
 Rename property	속성 이름 바꾸기
+Renames the code on all pages	모든 페이지에서 코드의 이름을 바꿉니다
 Renames the devices (all their functions, also on other pages)	장치의 이름을 변경합니다(다른 페이지를 포함한 모든 기능)
 Renames the identifier on all pages and in all device tags	모든 페이지와 모든 장치 태그에서 식별자의 이름을 바꿉니다
 Rename…	이름 바꾸기…
@@ -2076,6 +2088,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	일부 전선에 길이가 없습니다. 패널 레이아웃에 해당 장치를 배치하거나 필드 길이를 설정하세요.
 Sort by designation	명칭순 정렬
 Sort order	정렬 순서
+Sort pages by designation	식별자순으로 페이지 정렬
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)
 Source language	원본 언어
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	장치가 비워 두어야 하는 도어 뒤 공간(도어 장착 장치, 손잡이)
@@ -2219,6 +2233,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	가로 전선
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
 The lock was refused	잠금이 거부됨
 The logo is fitted into this area keeping its aspect ratio	로고는 가로세로 비율을 유지하며 이 영역에 맞춰집니다
@@ -2236,6 +2251,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	열린 프로젝트는 로컬 복구 사본입니다. 변경 사항은 프로젝트 서버에 저장되지 않았습니다. 공유 프로젝트를 열기 전에 로컬에 저장할지 버릴지 결정합니다.
 The page name gets the section number	페이지 이름에 구역 번호가 붙습니다
 The page type, plot frame, title block, structure, description and the whole content are saved.	페이지 유형, 플롯 프레임, 표제란, 구조, 설명 및 전체 내용이 저장됩니다.
+The pages are already in the order of their designation	페이지가 이미 식별자순으로 정렬되어 있습니다
 The pages it generated stay	생성된 페이지는 유지됩니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
@@ -2492,7 +2508,9 @@ e.g. 400 V AC	예: 400 V AC
 e.g. A1, PUMP.2	예: A1, PUMP.2
 e.g. BU, BK, GNYE	예: BU, BK, GNYE
 e.g. CAB1, FIELD	예: CAB1, FIELD
+e.g. EFS	예: EFS
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	예: IEC 61355-1 (DCC)
 e.g. Motors	예: 모터
 e.g. NAME=Pump; POWER={POWER}	예: NAME=펌프; POWER={POWER}
 e.g. STARTER=DOL	예: STARTER=DOL
@@ -2539,6 +2557,8 @@ own class	자체 클래스
 page {}	페이지 {}
 part number	부품 번호
 part {} not found	부품 {}을(를) 찾을 수 없음
+per designation (&EFS/1 and &EMA/1)	식별자별(&EFS/1 및 &EMA/1)
+per section	구역별
 pin and socket	핀 및 소켓
 placed / provided by the parts	배치됨 / 부품에서 제공
 reached: PL {}	달성: PL {}

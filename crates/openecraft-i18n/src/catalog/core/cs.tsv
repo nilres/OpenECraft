@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Jistič 3pólový QF (GB)
 Circuit breaker 3-pole QF (GOST)	Jistič 3pólový QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Jistič 3pólový, tepelně-magnetický
 Circuit breaker 4-pole	Jistič 4pólový
+Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
 Circular milling	Kruhové frézování
 Clip / snap-on	Svorka / nacvaknutí
@@ -320,6 +321,7 @@ Counter switch NC	Čítací spínač, rozpínací
 Counter switch NO	Čítací spínač, spínací
 Country of origin	Země původu
 Cover	Titulní list
+Cover and front matter	Titulní list a úvodní část
 Cover sheet	Titulní list
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně a zkratu
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
@@ -371,6 +373,7 @@ Density	Hustota
 Description (since last revision)	Popis (od poslední revize)
 Description and part	Popis a artikl
 Description of the last revision	Popis poslední revize
+Description of the page's document kind (structure management)	Popis druhu dokumentu stránky (správa struktury)
 Description of the page's function (structure management)	Popis funkce stránky (správa struktury)
 Description of the page's location (structure management)	Popis umístění stránky (správa struktury)
 Designer	Konstruktér
@@ -422,6 +425,11 @@ Division by zero in the formula	Dělení nulou ve vzorci
 Document	Dokument
 Document (embedded file)	Dokument (vložený soubor)
 Document A4 portrait	Dokument A4 na výšku
+Document kind	Druh dokumentu
+Document kind (&)	Druh dokumentu (&)
+Document kind description	Popis druhu dokumentu
+Document kind of the page (EFS)	Druh dokumentu stránky (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Druhy dokumentů IEC 61355-1 (DCC, příklady)
 Document number	Číslo dokumentu
 Document reference	Odkaz na dokument
 Documentation language	Jazyk dokumentace
@@ -593,7 +601,7 @@ From end	Od konce
 From start	Od začátku
 Frozen route of {} is no longer possible and was routed again	Zmrazená trasa {} již není možná a byla vedena znovu
 Full page name	Úplný název stránky
-Full page name (=A1+CAB1/3)	Úplný název stránky (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Úplný název stránky (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Konstrukční kusovník PLM (JSON)
 PV strings	FV stringy
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
+Page designation	Označení stránky
+Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
 Page name	Název stránky
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Odizolování do (mm)
 Stroke	Zdvih
 Structure box on page {} sets no structure identifier	Rámeček struktury na stránce {} nenastavuje žádný identifikátor struktury
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Rámečky struktury na stránce {} se překrývají, aniž by jeden ležel uvnitř druhého: přístroje v obou přebírají strukturu menšího
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identifikátor struktury {} obsahuje znak {} aspektu stránky: označení stránek s ním jsou nejednoznačná
 Structure identifier {} is not defined in the structure management	Identifikátor struktury {} není definován ve správě struktury
-Structure identifier {} must not contain blanks or the signs = + - / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - & # / :
 Structure identifiers	Identifikátory struktury
 Subnet mask	Maska podsítě
 Subproject {} is already out	Podprojekt {} je již vyčleněn
@@ -1647,6 +1658,7 @@ Terminal box	Svorková skříňka
 Terminal connection diagram	Schéma připojení svorek
 Terminal data	Údaje svorky
 Terminal description	Popis svorky
+Terminal diagrams	Schémata svorkovnic
 Terminal line-up	Řazení svorek
 Terminal marker	Štítek svorky
 Terminal of the motor circuit	Svorka obvodu motoru

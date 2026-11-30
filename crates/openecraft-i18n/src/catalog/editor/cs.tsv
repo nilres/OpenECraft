@@ -90,6 +90,7 @@ Accepted messages ({})	Přijatá hlášení ({})
 Active	Aktivní
 Actuators on the door	Ovládací prvky na dveřích
 Add a command	Přidat příkaz
+Add a level	Přidat úroveň
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
 Add control point	Přidat průchozí bod
 Add filter	Přidat filtr
@@ -331,6 +332,7 @@ Circuits of a generic manifold	Okruhy obecného rozdělovače
 Circuits of the schematic	Obvody schématu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Třída ochrany před bleskem: vzdálenost svodů, oko plochých střech a ochranný úhel
 Class {}	Třída {}
+Classification	Klasifikace
 Clear	Vymazat
 Clear the search	Vymazat hledání
 Clearance	Odstup
@@ -393,6 +395,7 @@ Closed / filled	Uzavřené / vyplněné
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
+Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
 Collect texts from the project	Shromáždit texty z projektu
 Collision classes	Třídy kolizí
@@ -708,6 +711,7 @@ Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
+Earlier in the order of the pages	Dříve v pořadí stránek
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
 Earth rod placed at building {}; click for the next one · Esc: stop	Tyčový zemnič umístěn u budovy {}; klikněte pro další · Esc: konec
@@ -1089,6 +1093,7 @@ Large dot	Velká tečka
 Larger texts and buttons for a touch screen at the workbench	Větší texty a tlačítka pro dotykovou obrazovku u pracovního stolu
 Largest mesh	Největší oko
 Last save confirmed by the project server: {}	Poslední uložení potvrzené projektovým serverem: {}
+Later in the order of the pages	Později v pořadí stránek
 Latitude, longitude	Zeměpisná šířka, délka
 Layer	Vrstva
 Layer {}	Vrstva {}
@@ -1430,6 +1435,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Na dotyk
 On startup	Při spuštění
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
 One leaf	Jedno křídlo
+One level down	O úroveň níž
+One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
@@ -1545,9 +1552,11 @@ Page macro	Makro stránky
 Page macro {} inserted as page {}	Makro stránky {} vloženo jako stránka {}
 Page macro: {}	Makro stránky: {}
 Page name / number	Název / číslo stránky
+Page numbers count	Číslování stránek
 Page properties…	Vlastnosti stránky…
 Page template {} saved	Šablona stránky {} uložena
 Page templates (JSON) from another project	Šablony stránek (JSON) z jiného projektu
+Page tree	Strom stránek
 Page {} (deleted)	Stránka {} (odstraněna)
 Page {} ({})	Stránka {} ({})
 Page {} is now page {}	Stránka {} je nyní stránka {}
@@ -1556,6 +1565,7 @@ Page {} – {}	Stránka {} – {}
 Pages and templates using the frame follow	Stránky a šablony s tímto rámečkem se přizpůsobí
 Pages of revision {}	Stránky revize {}
 Pages of the selected block	Stránky vybraného bloku
+Pages sorted by designation	Stránky seřazené podle označení
 Pages using it get the project default	Stránky, které jej používají, dostanou výchozí nastavení projektu
 Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
@@ -1569,6 +1579,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
 Part selection – {}	Výběr artiklu – {}
@@ -1792,6 +1803,7 @@ Rename device	Přejmenovat přístroj
 Rename device…	Přejmenovat přístroj…
 Rename in the whole project	Přejmenovat v celém projektu
 Rename property	Přejmenovat vlastnost
+Renames the code on all pages	Přejmenuje kód na všech stránkách
 Renames the devices (all their functions, also on other pages)	Přejmenuje přístroje (všechny jejich funkce, i na jiných stránkách)
 Renames the identifier on all pages and in all device tags	Přejmenuje identifikátor na všech stránkách a ve všech označeních přístrojů
 Rename…	Přejmenovat…
@@ -2110,6 +2122,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Některé vodiče nemají délku: umístěte jejich přístroje v rozvržení rozváděče nebo nastavte délku pole.
 Sort by designation	Seřadit podle označení
 Sort order	Řazení
+Sort pages by designation	Seřadit stránky podle označení
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Seřadí stránky v rámci jejich oddílů podle označení: úrovně stromu stránek a pořadí druhů dokumentů (správa struktury)
 Source language	Zdrojový jazyk
 Space	Mezerník
 Space behind the door that devices must keep free (door-mounted devices, handles)	Prostor za dveřmi, který musí přístroje ponechat volný (přístroje montované do dveří, rukojeti)
@@ -2254,6 +2268,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Vodorovný vodič
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
 The lock was refused	Zámek byl odmítnut
 The logo is fitted into this area keeping its aspect ratio	Logo se vepíše do této oblasti se zachováním poměru stran
@@ -2271,6 +2286,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otevřený projekt je místní obnovovací kopie. Jeho změny nejsou uloženy na serveru projektů; než se sdílený projekt otevře, rozhodnete, zda je uložit místně, nebo zahodit.
 The page name gets the section number	Název stránky dostane číslo oddílu
 The page type, plot frame, title block, structure, description and the whole content are saved.	Uloží se typ stránky, rámeček výkresu, rohové razítko, struktura, popis a celý obsah.
+The pages are already in the order of their designation	Stránky jsou již v pořadí svého označení
 The pages it generated stay	Stránky, které vytvořil, zůstanou
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
@@ -2529,7 +2545,9 @@ e.g. 400 V AC	např. 400 V AC
 e.g. A1, PUMP.2	např. A1, PUMP.2
 e.g. BU, BK, GNYE	např. BU, BK, GNYE
 e.g. CAB1, FIELD	např. CAB1, FIELD
+e.g. EFS	např. EFS
 e.g. HALL1, PLANT2	např. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	např. IEC 61355-1 (DCC)
 e.g. Motors	např. Motory
 e.g. NAME=Pump; POWER={POWER}	např. NAME=Čerpadlo; POWER={POWER}
 e.g. STARTER=DOL	např. STARTER=DOL
@@ -2578,6 +2596,8 @@ own class	vlastní třída
 page {}	stránka {}
 part number	číslo artiklu
 part {} not found	artikl {} nenalezen
+per designation (&EFS/1 and &EMA/1)	pro každé označení (&EFS/1 a &EMA/1)
+per section	pro každý oddíl
 pin and socket	kolík a zdířka
 placed / provided by the parts	umístěno / poskytnuto artikly
 reached: PL {}	dosaženo: PL {}

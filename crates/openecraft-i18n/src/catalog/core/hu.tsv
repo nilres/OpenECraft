@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Megszakító, 3 pólusú QF (GB)
 Circuit breaker 3-pole QF (GOST)	Megszakító, 3 pólusú QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Megszakító, 3 pólusú, termikus-mágneses
 Circuit breaker 4-pole	Megszakító, 4 pólusú
+Circuit diagrams	Áramútrajzok
 Circuits, protective devices, switches and terminals labelled	Áramkörök, védőkészülékek, kapcsolók és sorkapcsok jelölve
 Circular milling	Körkörös marás
 Clip / snap-on	Bepattintás
@@ -320,6 +321,7 @@ Counter switch NC	Számlálókapcsoló, nyitóérintkező
 Counter switch NO	Számlálókapcsoló, záróérintkező
 Country of origin	Származási ország
 Cover	Fedlap
+Cover and front matter	Fedlap és bevezető oldalak
 Cover sheet	Fedlap
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma- és zárlati kimutatások
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
@@ -371,6 +373,7 @@ Density	Sűrűség
 Description (since last revision)	Leírás (az utolsó revízió óta)
 Description and part	Leírás és alkatrész
 Description of the last revision	Az utolsó revízió leírása
+Description of the page's document kind (structure management)	Az oldal dokumentumfajtájának leírása (struktúrakezelés)
 Description of the page's function (structure management)	Az oldal funkciójának leírása (struktúrakezelés)
 Description of the page's location (structure management)	Az oldal szerelési helyének leírása (struktúrakezelés)
 Designer	Tervező
@@ -422,6 +425,11 @@ Division by zero in the formula	Nullával való osztás a képletben
 Document	Dokumentum
 Document (embedded file)	Dokumentum (beágyazott fájl)
 Document A4 portrait	Dokumentum, A4 álló
+Document kind	Dokumentumfajta
+Document kind (&)	Dokumentumfajta (&)
+Document kind description	Dokumentumfajta leírása
+Document kind of the page (EFS)	Az oldal dokumentumfajtája (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Dokumentumfajták IEC 61355-1 (DCC, példák)
 Document number	Dokumentumszám
 Document reference	Dokumentumhivatkozás
 Documentation language	Dokumentáció nyelve
@@ -593,7 +601,7 @@ From end	A végétől
 From start	Az elejétől
 Frozen route of {} is no longer possible and was routed again	{} rögzített nyomvonala már nem lehetséges, ezért újra lett fektetve
 Full page name	Teljes oldalnév
-Full page name (=A1+CAB1/3)	Teljes oldalnév (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Teljes oldalnév (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Legtelibb szakasz (mm)
 Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
@@ -1137,6 +1145,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM tervezési anyagjegyzék (JSON)
 PV strings	PV-stringek
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
+Page designation	Oldaljelölés
+Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
 Page name	Oldalnév
 Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
@@ -1585,8 +1595,9 @@ Stripping to (mm)	Csupaszítás vége (mm)
 Stroke	Löket
 Structure box on page {} sets no structure identifier	A(z) {} oldal struktúrakerete nem ad meg struktúraazonosítót
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	A(z) {} oldal struktúrakeretei átfedik egymást anélkül, hogy az egyik a másikban lenne: a mindkettőben lévő készülékek a kisebbik struktúráját kapják
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	A(z) {} struktúraazonosító egy oldalaspektus {} jelét tartalmazza: az ezt tartalmazó oldaljelölések nem egyértelműek
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
-Structure identifier {} must not contain blanks or the signs = + - / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - / : jeleket
+Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
 Structure identifiers	Struktúraazonosítók
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
@@ -1647,6 +1658,7 @@ Terminal box	Kapocsdoboz
 Terminal connection diagram	Sorkapocs-bekötési terv
 Terminal data	Sorkapocsadatok
 Terminal description	Sorkapocsleírás
+Terminal diagrams	Sorkapocstervek
 Terminal line-up	Sorkapocs-sorrend
 Terminal marker	Sorkapocsjelölő
 Terminal of the motor circuit	A motoráramkör sorkapcsa

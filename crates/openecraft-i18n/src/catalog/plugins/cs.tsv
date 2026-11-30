@@ -59,7 +59,8 @@ Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
-Aspects separated by commas, e.g. function,location	Aspekty oddělené čárkami, např. function,location
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddělené čárkami, např. function,location,document (document: druh dokumentu & označení stránky; jeho vynechání odstraní jeho kódy)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddělené čárkami, např. function,location,document; prázdné: jedna úroveň na označení stránky
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Přiřadí umístěnému symbolu definici funkce (převezmou se označení a schéma)
 Asynchronous motors add to the short-circuit current	Asynchronní motory přispívají ke zkratovému proudu
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatická konfigurace hardwaru: stanice pro CPU a sběrnicové moduly, sběrnicové systémy, karty ke stanicím, sloty, počáteční adresy, adresy bodů, adresy IP a liniová topologie
@@ -122,6 +123,8 @@ Chosen value	Zvolená hodnota
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Třída ochrany před bleskem, 1 … 4 (I … IV; výchozí III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Odstupy, servisní prostor, výšky, třídy kolizí, tepelná simulace a vyrobitelnost rozvržení rozváděče
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Klimatizace skříní (IEC/TR 60890): ztrátový výkon, vnitřní teplota, potřebný ventilátor nebo chladicí jednotka a topení; na přání změní nastavení jedné skříně
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kód aspektu stránky: název klasifikace, např. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kód aspektu stránky: umístit před tento kód (pořadí kódů je pořadím stránek); výchozí: na konec
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Třída kolize: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, vlastní třída nebo * pro libovolnou
 Colour as #RRGGBB	Barva jako #RRGGBB
 Column and row strips	Pruhy sloupců a řádků
@@ -189,7 +192,7 @@ Default symbol key	Klíč výchozího symbolu
 Default value	Výchozí hodnota
 Define the identifiers in use (default: true)	Definovat použité identifikátory (výchozí: true)
 Defines a reusable project function definition or changes it	Definuje opakovaně použitelnou projektovou definici funkce nebo ji změní
-Defines a structure identifier or changes its description	Definuje identifikátor struktury nebo změní jeho popis
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definuje identifikátor struktury nebo kód aspektu stránky (druh dokumentu) nebo změní jeho popis
 Defines a user property or changes it	Definuje uživatelskou vlastnost nebo ji změní
 Defines all identifiers in use and / or removes the definitions nobody uses	Definuje všechny použité identifikátory a / nebo odebere definice, které nikdo nepoužívá
 Definition to start from	Výchozí definice
@@ -830,6 +833,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Nastaví definici trasy kabelu v poli: uzly, kterými musí projít, a úseky, které nesmí použít
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Nastaví výšku spodní hrany skříně nad podlahou (kontrolují se výšky přístrojů, svorek a ovládacích prvků)
 Sets the level (multi-level terminals) or jumper number of a terminal	Nastaví patro (vícepatrové svorky) nebo číslo propojky svorky
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Nastaví úrovně stromu stránek (navigátor, záložky PDF, obsah, řazení) a v rámci čeho se čísla stránek počítají
 Sets the numbering scheme of the wires (only the given settings) and shows it	Nastaví schéma číslování vodičů (pouze zadaná nastavení) a zobrazí je
 Sets the plot frame of all pages that do not choose one	Nastaví rámeček výkresu všech stránek, které si nevyberou vlastní
 Sets the shield and the outer diameter of a cable	Nastaví stínění a vnější průměr kabelu
@@ -882,9 +886,10 @@ Smallest inner radius as a multiple of the thickness	Nejmenší vnitřní polom�
 Smallest room kept, m² (default 1; kept with the floor plan)	Nejmenší ponechaná místnost, m² (výchozí 1; ukládá se s půdorysem)
 Smallest web at cutouts	Nejmenší můstek u výřezů
 Smallest web between holes	Nejmenší můstek mezi otvory
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
 Springback in percent of the angle	Odpružení v procentech úhlu
-Start again on every page whose structure differs from the page before	Začít znovu na každé stránce, jejíž struktura se liší od předchozí stránky
+Start again on every page whose designation (structure and document kind) differs from the page before	Začít znovu na každé stránce, jejíž označení (struktura a druh dokumentu) se liší od předchozí stránky
 Start and end are the same connection point	Začátek a konec jsou stejný přípojný bod
 Start and end point of the line	Počáteční a koncový bod čáry
 Start: device tag and connection point, e.g. -K1:A1	Začátek: označení přístroje a přípojný bod, např. -K1:A1
@@ -1097,7 +1102,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)
 foundation, ring or rod	foundation, ring nebo rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted nebo middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) nebo product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) nebo document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker nebo other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (držák tyče na střeše) nebo concrete_base (na plochých střechách)
 hose, tube or pipe	hose, tube nebo pipe
@@ -1112,6 +1117,7 @@ mounted, problem or open	mounted, problem nebo open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond nebo accessory
 numbers or letters	numbers nebo letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na střešních hácích), tilted (skloněně) nebo east_west (východ-západ, ploché střechy); pozemní pole: ground (na sloupcích)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (výchozí: číslo jednou v každém oddílu) nebo per_designation (&EFS/1 a &EMA/1)
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof nebo bottom
 plug_in, saddle or wire	plug_in, saddle nebo wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp nebo canopen

@@ -229,6 +229,7 @@ Circuit breaker 3-pole QF (GB)	Vermogensschakelaar 3-polig QF (GB)
 Circuit breaker 3-pole QF (GOST)	Vermogensschakelaar 3-polig QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Vermogensschakelaar 3-polig, thermisch-magnetisch
 Circuit breaker 4-pole	Vermogensschakelaar 4-polig
+Circuit diagrams	Stroomschema's
 Circuits, protective devices, switches and terminals labelled	Stroomkringen, beveiligingen, schakelaars en klemmen gemarkeerd
 Circular milling	Circulair frezen
 Clip / snap-on	Klem / klik
@@ -320,6 +321,7 @@ Counter switch NC	Telschakelaar verbreekcontact
 Counter switch NO	Telschakelaar maakcontact
 Country of origin	Land van herkomst
 Cover	Voorblad
+Cover and front matter	Voorblad en voorwerk
 Cover sheet	Voorblad
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Voorblad, eenlijnig overzicht, schemapagina's, stuklijst, rapporten over klimaatbeheersing van de behuizing en kortsluiting
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Voorblad, inhoudsopgave, schemapagina's met functie en plaats, apparatenlijst, stuklijst, klem- en kabelschema's
@@ -371,6 +373,7 @@ Density	Dichtheid
 Description (since last revision)	Beschrijving (sinds laatste revisie)
 Description and part	Beschrijving en artikel
 Description of the last revision	Beschrijving van de laatste revisie
+Description of the page's document kind (structure management)	Beschrijving van de documentsoort van de pagina (structuurbeheer)
 Description of the page's function (structure management)	Beschrijving van de functie van de pagina (structuurbeheer)
 Description of the page's location (structure management)	Beschrijving van de locatie van de pagina (structuurbeheer)
 Designer	Ontwerper
@@ -422,6 +425,11 @@ Division by zero in the formula	Deling door nul in de formule
 Document	Document
 Document (embedded file)	Document (ingesloten bestand)
 Document A4 portrait	Document A4 staand
+Document kind	Documentsoort
+Document kind (&)	Documentsoort (&)
+Document kind description	Beschrijving van de documentsoort
+Document kind of the page (EFS)	Documentsoort van de pagina (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Documentsoorten IEC 61355-1 (DCC, voorbeelden)
 Document number	Documentnummer
 Document reference	Documentverwijzing
 Documentation language	Documentatietaal
@@ -593,7 +601,7 @@ From end	Vanaf einde
 From start	Vanaf begin
 Frozen route of {} is no longer possible and was routed again	Bevroren route van {} is niet meer mogelijk en is opnieuw gerouteerd
 Full page name	Volledige paginanaam
-Full page name (=A1+CAB1/3)	Volledige paginanaam (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Volledige paginanaam (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Volste gedeelte (mm)
 Function and location	Functie en locatie
 Function category	Functiecategorie
@@ -1139,6 +1147,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM-engineeringstuklijst (JSON)
 PV strings	PV-strings
 Page / column (3.4.1)	Pagina / kolom (3.4.1)
+Page designation	Pagina-aanduiding
+Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page name	Paginanaam
 Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
@@ -1587,8 +1597,9 @@ Stripping to (mm)	Strippen naar (mm)
 Stroke	Slag
 Structure box on page {} sets no structure identifier	Structuurkader op pagina {} stelt geen structuuraanduiding in
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Structuurkaders op pagina {} overlappen zonder dat het ene in het andere ligt: apparaten in beide krijgen de structuur van het kleinste
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Structuuraanduiding {} bevat het teken {} van een pagina-aspect: pagina-aanduidingen ermee zijn dubbelzinnig
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
-Structure identifier {} must not contain blanks or the signs = + - / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - / : bevatten
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
 Structure identifiers	Structuuraanduidingen
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
@@ -1649,6 +1660,7 @@ Terminal box	Klemmenkast
 Terminal connection diagram	Klemaansluitschema
 Terminal data	Klemgegevens
 Terminal description	Klembeschrijving
+Terminal diagrams	Klemmenplannen
 Terminal line-up	Klemmenopstelling
 Terminal marker	Klemmarkering
 Terminal of the motor circuit	Klem van de motorstroomkring

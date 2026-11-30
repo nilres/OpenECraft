@@ -90,6 +90,7 @@ Accepted messages ({})	Godkända meddelanden ({})
 Active	Aktiv
 Actuators on the door	Manöverdon i dörren
 Add a command	Lägg till ett kommando
+Add a level	Lägg till nivå
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
 Add control point	Lägg till stödpunkt
 Add filter	Lägg till filter
@@ -331,6 +332,7 @@ Circuits of a generic manifold	Kretsar för en generisk fördelare
 Circuits of the schematic	Kretsar i schemat
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Åskskyddets klass: avståndet mellan nedledarna, maskan på platta tak och skyddsvinkeln
 Class {}	Klass {}
+Classification	Klassificering
 Clear	Rensa
 Clear the search	Rensa sökningen
 Clearance	Frigång
@@ -393,6 +395,7 @@ Closed / filled	Sluten / fylld
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the start page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
+Codes of the structure management	Strukturhanteringens koder
 Collaboration	Samarbete
 Collect texts from the project	Samla in texter från projektet
 Collision classes	Kollisionsklasser
@@ -708,6 +711,7 @@ Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
+Earlier in the order of the pages	Tidigare i sidornas ordning
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
 Earth rod placed at building {}; click for the next one · Esc: stop	Jordspett placerat vid byggnad {}; klicka för nästa · Esc: avsluta
@@ -1089,6 +1093,7 @@ Large dot	Stor punkt
 Larger texts and buttons for a touch screen at the workbench	Större texter och knappar för en pekskärm vid arbetsbänken
 Largest mesh	Största maska
 Last save confirmed by the project server: {}	Senaste sparning som projektservern har bekräftat: {}
+Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
 Layer	Lager
 Layer {}	Lager {}
@@ -1430,6 +1435,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	På peks
 On startup	Vid start
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
 One leaf	Ett blad
+One level down	En nivå ned
+One level up	En nivå upp
 One row per label	En rad per etikett
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
@@ -1545,9 +1552,11 @@ Page macro	Sidmakro
 Page macro {} inserted as page {}	Sidmakro {} infogat som sida {}
 Page macro: {}	Sidmakro: {}
 Page name / number	Sidnamn / -nummer
+Page numbers count	Sidnumrering
 Page properties…	Sidegenskaper…
 Page template {} saved	Sidmall {} sparad
 Page templates (JSON) from another project	Sidmallar (JSON) från ett annat projekt
+Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
 Page {} is now page {}	Sida {} är nu sida {}
@@ -1556,6 +1565,7 @@ Page {} – {}	Sida {} – {}
 Pages and templates using the frame follow	Sidor och mallar som använder ramen följer med
 Pages of revision {}	Sidor i revision {}
 Pages of the selected block	Sidor i det markerade blocket
+Pages sorted by designation	Sidor sorterade efter beteckning
 Pages using it get the project default	Sidor som använder den får projektstandarden
 Pages, panel layout and plans	Sidor, skåplayout och planer
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
@@ -1569,6 +1579,7 @@ Parameter	Parameter
 Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
 Parent section	Överordnat avsnitt
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Endast en del av sidbeteckningen (=A1+CAB1&EFS/3): apparater ärver den inte. Att stänga av den tar bort dess koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiska typer eller artiklar från artikellagret
 Part selection from the parts database	Artikelval från artikeldatabasen
 Part selection – {}	Artikelval – {}
@@ -1792,6 +1803,7 @@ Rename device	Byt namn på apparat
 Rename device…	Byt namn på apparat…
 Rename in the whole project	Byt namn i hela projektet
 Rename property	Byt namn på egenskap
+Renames the code on all pages	Byter namn på koden på alla sidor
 Renames the devices (all their functions, also on other pages)	Byter namn på apparaterna (alla deras funktioner, även på andra sidor)
 Renames the identifier on all pages and in all device tags	Byter namn på beteckningen på alla sidor och i alla apparatbeteckningar
 Rename…	Byt namn…
@@ -2110,6 +2122,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Vissa ledningar saknar längd: placera deras apparater i skåplayouten eller ange fältlängden.
 Sort by designation	Sortera efter beteckning
 Sort order	Sorteringsordning
+Sort pages by designation	Sortera sidor efter beteckning
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source language	Källspråk
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
@@ -2254,6 +2268,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Den vågräta ledningen
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
 The lock was refused	Låset nekades
 The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas till detta område med bibehållet bildförhållande
@@ -2271,6 +2286,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
 The page name gets the section number	Sidnamnet får avsnittsnumret
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.
+The pages are already in the order of their designation	Sidorna är redan i ordning efter sin beteckning
 The pages it generated stay	De sidor det genererade finns kvar
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
@@ -2529,7 +2545,9 @@ e.g. 400 V AC	t.ex. 400 V AC
 e.g. A1, PUMP.2	t.ex. A1, PUMP.2
 e.g. BU, BK, GNYE	t.ex. BU, BK, GNYE
 e.g. CAB1, FIELD	t.ex. CAB1, FIELD
+e.g. EFS	t.ex. EFS
 e.g. HALL1, PLANT2	t.ex. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	t.ex. IEC 61355-1 (DCC)
 e.g. Motors	t.ex. Motorer
 e.g. NAME=Pump; POWER={POWER}	t.ex. NAME=Pump; POWER={POWER}
 e.g. STARTER=DOL	t.ex. STARTER=DOL
@@ -2578,6 +2596,8 @@ own class	egen klass
 page {}	sida {}
 part number	artikelnummer
 part {} not found	artikel {} hittades inte
+per designation (&EFS/1 and &EMA/1)	per beteckning (&EFS/1 och &EMA/1)
+per section	per avsnitt
 pin and socket	stift och hylsa
 placed / provided by the parts	placerade / tillhandahållna av artiklarna
 reached: PL {}	uppnådd: PL {}

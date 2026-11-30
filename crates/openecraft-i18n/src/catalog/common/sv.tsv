@@ -78,6 +78,7 @@ Clearance top	Avstånd uppåt
 Clearances	Avstånd
 Client	Beställare
 Close	Stäng
+Code	Kod
 Coding: {}	Kodning: {}
 Coil voltage	Spolspänning
 Collision class	Kollisionsklass
@@ -148,6 +149,7 @@ Direction	Riktning
 Discard	Ignorera
 Discard changes	Släng ändringarna
 Display	Visning
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
 Documentation	Dokumentation
 Documents	Dokument
 Done	Klar
@@ -518,6 +520,7 @@ Remark	Anmärkning
 Remove	Ta bort
 Remove from favorites	Ta bort från favoriter
 Remove the boundary	Ta bort gränsen
+Remove the level	Ta bort nivån
 Remove the lightning protection system	Ta bort åskskyddet
 Remove the reference point	Ta bort referenspunkten
 Repair	Reparation

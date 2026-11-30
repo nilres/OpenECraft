@@ -195,7 +195,7 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         if !opts.pages.is_empty() && !opts.pages.contains(&i) {
             continue;
         }
-        let s = structure::page_structure(pg);
+        let s = structure::page_designation(pg);
         let section = sections::of_page(prj, i);
         if (opts.per_structure && structure_before.as_ref().is_some_and(|b| *b != s)) || section_before.is_some_and(|b| b != section) {
             n = None;
