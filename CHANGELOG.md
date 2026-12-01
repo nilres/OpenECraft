@@ -142,7 +142,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   left and clicks that land below the mouse pointer
   ([#339](https://github.com/nilres/OpenECraft/issues/339)). Started with
   `--system-title-bar`, the editor opens with the title bar of the system and turns the
-  setting on, for a window whose clicks miss.
+  setting on, for a window whose clicks miss. With an Intel graphics driver up to build
+  20.19 (HD Graphics 4400, 4600 and the other chips of 2013 to 2015) the main window keeps
+  the title bar of the system without asking, as these drivers are known to draw it
+  shifted otherwise.
 - **Updates when you want them:** *Settings › Updates* chooses between *Install updates
   automatically* (as before), *Tell me of new releases, install them when I say so* (the
   status bar offers *Install update*) and *Do not look for updates* (only *File › Help ›

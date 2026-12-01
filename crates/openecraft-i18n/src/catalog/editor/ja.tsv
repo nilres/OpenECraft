@@ -2396,6 +2396,7 @@ Theme	テーマ
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
 Thickness	厚さ
 Thinner air needs more air flow	空気が薄いほど多くの風量が必要です
+This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	このグラフィック ドライバーは、システムのタイトル バーのないウィンドウをマウス ポインターからずらして描画します。OpenECraft はタイトル バーを残します
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	このインストールはパッケージマネージャーまたは手動で更新されます。OpenECraft は新しいリリースを知らせるだけです。
 This page	このページ
 This page contains schematic content which is not evaluated on non-schematic pages.	このページには回路図の内容が含まれていますが、回路図以外のページでは評価されません。

@@ -13,7 +13,10 @@ sous Windows et Linux : la faire glisser déplace la fenêtre, un double-clic l'
 Réduire, Agrandir et Fermer sont à son extrémité droite et les bords de la fenêtre la
 redimensionnent (*Paramètres › Apparence › Utiliser la barre de titre du système* rend
 à la fenêtre la barre de titre du système ; l'option de ligne de commande
-`--system-title-bar` démarre l'éditeur avec elle et active le paramètre) ; des **panneaux** ancrables pour la page, les
+`--system-title-bar` démarre l'éditeur avec elle et active le paramètre ; avec un pilote
+graphique Intel jusqu'à la build 20.19, comme ceux des HD Graphics 4400 et 4600, la
+fenêtre la garde toujours, car ces pilotes dessinent une fenêtre sans elle décalée par
+rapport au pointeur de la souris) ; des **panneaux** ancrables pour la page, les
 navigateurs, le Centre d'insertion, les propriétés, les messages et chaque outil ; une
 **barre d'état** avec position, grille, calque, zoom, langue, résultats du contrôle et les
 messages de la session.

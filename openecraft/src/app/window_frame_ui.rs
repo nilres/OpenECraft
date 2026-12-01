@@ -4,7 +4,8 @@
 //! maximizes it, its right end has minimize, maximize and close; the edges of the
 //! window resize it. Settings › Appearance gives the window the title bar of the system
 //! back, for graphics drivers that draw a window without it shifted against the mouse
-//! pointer (issue #339).
+//! pointer (issue #339); the old Intel drivers known to do so get it without asking
+//! ([`frame_needed_by_driver`]).
 
 use super::*;
 use eframe::glow::{self, HasContext};
@@ -42,7 +43,27 @@ impl App {
 
     /// Whether the main window has the title bar of the app.
     pub(super) fn own_title_bar(&self) -> bool {
-        self.title_bar_choice() && !self.shell.system_title_bar
+        self.title_bar_choice() && !self.shell.system_title_bar && !self.driver_frame
+    }
+
+    /// Reads the graphics card and driver once, on the first frame: for bug reports and
+    /// to keep the frame of the system for a driver that draws the window shifted
+    /// without it.
+    pub(super) fn read_graphics(&mut self, gl: Option<&glow::Context>) {
+        if self.graphics.is_some() {
+            return;
+        }
+        let Some(gl) = gl else {
+            self.graphics = Some("none".into());
+            return;
+        };
+        // SAFETY: plain queries of strings on the context eframe made current for the frame.
+        let [vendor, renderer, version] = [glow::VENDOR, glow::RENDERER, glow::VERSION].map(|name| unsafe { gl.get_parameter_string(name) });
+        self.graphics = Some(graphics_text(&vendor, &renderer, &version));
+        self.driver_frame = frame_needed_by_driver(&vendor, &renderer, &version);
+        if self.driver_frame {
+            log::info!("the main window keeps the frame of the system for this graphics driver: {vendor}, {renderer}, {version}");
+        }
     }
 
     /// Whether the user can choose the title bar of the main window (Settings ›
@@ -149,14 +170,24 @@ impl App {
     }
 }
 
-/// Vendor, graphics card and OpenGL version with the driver's version (as the driver
-/// names them), for bug reports: a window drawn in the wrong place depends on them.
-pub(super) fn graphics(gl: &glow::Context) -> String {
-    // SAFETY: plain queries of strings on the context eframe made current for the frame.
-    let [vendor, renderer, version] = [glow::VENDOR, glow::RENDERER, glow::VERSION].map(|name| unsafe { gl.get_parameter_string(name) });
-    graphics_text(&vendor, &renderer, &version)
+/// Whether the OpenGL driver draws a window without the frame of the system where the
+/// inside of a standard frame would be, shifted against the mouse pointer (#339,
+/// egui #2770): Intel's Windows drivers up to build 20.19 (HD Graphics 4400, 4600, 5500
+/// and the other chips of 2013 to 2015). The later drivers, from build 21.20 on, and the
+/// Mesa drivers of Linux draw it in its place.
+fn frame_needed_by_driver(vendor: &str, renderer: &str, version: &str) -> bool {
+    let intel = |s: &str| s.to_ascii_lowercase().contains("intel");
+    if !intel(vendor) && !intel(renderer) {
+        return false;
+    }
+    // "4.3.0 - Build 20.19.15.4835"
+    let Some((_, build)) = version.split_once("Build") else { return false };
+    let major = build.trim().split('.').next().and_then(|m| m.trim().parse::<u32>().ok());
+    major.is_some_and(|m| m <= 20)
 }
 
+/// Vendor, graphics card and OpenGL version with the driver's version (as the driver
+/// names them), for bug reports: a window drawn in the wrong place depends on them.
 fn graphics_text(vendor: &str, renderer: &str, version: &str) -> String {
     let parts: Vec<&str> = [vendor, renderer].into_iter().map(str::trim).filter(|p| !p.is_empty()).collect();
     let mut text = parts.join(", ");
