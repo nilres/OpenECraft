@@ -274,6 +274,7 @@ Circuit breaker 3-pole QF (GB)	Leistungsschalter 3-polig QF (GB)	Disjoncteur 3 p
 Circuit breaker 3-pole QF (GOST)	Leistungsschalter 3-polig QF (GOST)	Disjoncteur 3 pôles QF (GOST)	Interruptor automático 3 polos QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Leistungsschalter 3-polig, thermisch-magnetisch	Disjoncteur 3 pôles, magnétothermique	Interruptor automático 3 polos, magnetotérmico
 Circuit breaker 4-pole	Leistungsschalter 4-polig	Disjoncteur 4 pôles	Interruptor automático 4 polos
+Circuit diagrams	Stromlaufpläne	Schémas des circuits	Esquemas de circuitos
 Circuit {}: protective device {} is in no distribution board of the layout	Stromkreis {}: Schutzorgan {} ist in keinem Verteiler des Aufbaus	Circuit {} : le dispositif de protection {} n'est dans aucun tableau de l'implantation	Circuito {}: el dispositivo de protección {} no está en ningún cuadro de la disposición
 Circuit {}: voltage drop {} % over the limit of {} % ({} m)	Stromkreis {}: Spannungsfall {} % über der Grenze von {} % ({} m)	Circuit {} : chute de tension de {} % au-dessus de la limite de {} % ({} m)	Circuito {}: caída de tensión de {} % por encima del límite de {} % ({} m)
 Circuit {}: {} mm² carry {} A, less than the {} A of its protective device	Stromkreis {}: {} mm² tragen {} A, weniger als die {} A seines Schutzorgans	Circuit {} : {} mm² supportent {} A, moins que les {} A de son dispositif de protection	Circuito {}: {} mm² soportan {} A, menos que los {} A de su dispositivo de protección
@@ -377,6 +378,7 @@ Counter switch NC	Zählschalter Öffner	Commutateur de comptage NF	Interruptor d
 Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interruptor de conteo NA
 Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
+Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario y cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
@@ -432,6 +434,7 @@ Depth (mm)	Tiefe (mm)	Profondeur (mm)	Fondo (mm)
 Description (since last revision)	Beschreibung (seit der letzten Revision)	Description (depuis la dernière révision)	Descripción (desde la última revisión)
 Description and part	Beschreibung und Artikel	Description et article	Descripción y artículo
 Description of the last revision	Beschreibung der letzten Revision	Description de la dernière révision	Descripción de la última revisión
+Description of the page's document kind (structure management)	Beschreibung der Dokumentart der Seite (Strukturkennzeichenverwaltung)	Description du type de document de la page (gestion des identificateurs de structure)	Descripción del tipo de documento de la página (gestión de identificadores de estructura)
 Description of the page's function (structure management)	Beschreibung der Funktion der Seite (Strukturkennzeichenverwaltung)	Description de la fonction de la page (gestion de structure)	Descripción de la función de la página (gestión de estructura)
 Description of the page's location (structure management)	Beschreibung des Orts der Seite (Strukturkennzeichenverwaltung)	Description de l'emplacement de la page (gestion de structure)	Descripción de la ubicación de la página (gestión de estructura)
 Designer	Konstrukteur	Concepteur	Proyectista
@@ -483,8 +486,11 @@ Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IE
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
 Document (embedded file)	Dokument (eingebettete Datei)	Document (fichier intégré)	Documento (archivo incrustado)
 Document A4 portrait	Dokument A4 hoch	Document A4 portrait	Documento A4 vertical
-Document kind (&)	Dokumentenart (&)	Type de document (&)	Tipo de documento (&)
-Document kind {} may only contain letters and digits	Die Dokumentenart {} darf nur Buchstaben und Ziffern enthalten	Le type de document {} ne peut contenir que des lettres et des chiffres	El tipo de documento {} solo puede contener letras y cifras
+Document kind	Dokumentart	Type de document	Tipo de documento
+Document kind (&)	Dokumentart (&)	Type de document (&)	Tipo de documento (&)
+Document kind description	Beschreibung der Dokumentart	Description du type de document	Descripción del tipo de documento
+Document kind of the page (EFS)	Dokumentart der Seite (EFS)	Type de document de la page (EFS)	Tipo de documento de la página (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Dokumentarten IEC 61355-1 (DCC, Beispiele)	Types de document IEC 61355-1 (DCC, exemples)	Tipos de documento IEC 61355-1 (DCC, ejemplos)
 Document number	Dokumentnummer	Numéro de document	Número de documento
 Document reference	Dokumentverweis	Référence de document	Referencia de documento
 Documentation language	Dokumentationssprache	Langue de la documentation	Idioma de la documentación
@@ -673,7 +679,7 @@ From start	Vom Anfang	Depuis le début	Desde el inicio
 From the supply (%)	Ab Einspeisung (%)	Depuis l'alimentation (%)	Desde la alimentación (%)
 Frozen route of {} is no longer possible and was routed again	Eingefrorene Verlegung von {} ist nicht mehr möglich und wurde neu verlegt	Le tracé figé de {} n'est plus possible et a été re-routé	El recorrido congelado de {} ya no es posible y se ha vuelto a tender
 Full page name	Vollständiger Seitenname	Nom de page complet	Nombre completo de la página
-Full page name (=A1+CAB1/3)	Vollständiger Seitenname (=A1+CAB1/3)	Nom complet de la page (=A1+CAB1/3)	Nombre completo de la página (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Vollständiger Seitenname (=A1+CAB1&EFS/3)	Nom complet de la page (=A1+CAB1&EFS/3)	Nombre completo de la página (=A1+CAB1&EFS/3)
 Full tag	Vollständige BMK	Repère complet	Identificador completo
 Fullest stretch (mm)	Vollster Abschnitt (mm)	Tronçon le plus rempli (mm)	Tramo más lleno (mm)
 Function and device	Funktion und Gerät	Fonction et appareil	Función y equipo
@@ -1328,6 +1334,8 @@ PV generator	PV-Generator	Générateur PV	Generador FV
 PV generator (single-line)	PV-Generator (einpolig)	Générateur PV (unifilaire)	Generador FV (unifilar)
 PV strings	PV-Strings	Chaînes photovoltaïques	Strings fotovoltaicos
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
+Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
+Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
 Page name	Seitenname	Nom de la page	Nombre de la página
 Page name as shown by list_pages (default: all pages)	Seitenname wie von list_pages angezeigt (Standard: alle Seiten)	Nom de la page tel qu'affiché par list_pages (par défaut : toutes les pages)	Nombre de la página como lo muestra list_pages (por defecto: todas las páginas)
 Page name {} is used more than once: cross references are ambiguous	Der Seitenname {} wird mehrfach verwendet: Querverweise sind nicht eindeutig	Le nom de page {} est utilisé plusieurs fois : les renvois sont ambigus	El nombre de página {} se usa más de una vez: las referencias cruzadas son ambiguas
@@ -1825,8 +1833,9 @@ Stripping to (mm)	Abisolieren nach (mm)	Dénudage fin (mm)	Pelado destino (mm)
 Stroke	Hub	Course	Carrera
 Structure box on page {} sets no structure identifier	Strukturkasten auf Seite {} setzt kein Strukturkennzeichen	Le cadre de structure de la page {} ne définit aucun identifiant de structure	El recuadro de estructura de la página {} no define ningún identificador de estructura
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Strukturkästen auf Seite {} überlappen sich, ohne dass einer im anderen liegt: Betriebsmittel in beiden erhalten die Struktur des kleineren	Des cadres de structure de la page {} se chevauchent sans que l'un soit à l'intérieur de l'autre : les appareils situés dans les deux prennent la structure du plus petit	Recuadros de estructura de la página {} se solapan sin que uno esté dentro del otro: los dispositivos en ambos toman la estructura del más pequeño
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturkennzeichen {} enthält das Zeichen {} eines Seitenaspekts: Seitenkennzeichnungen damit sind mehrdeutig	L'identificateur de structure {} contient le signe {} d'un aspect de page : les désignations de page qui l'utilisent sont ambiguës	El identificador de estructura {} contiene el signo {} de un aspecto de página: las designaciones de página con él son ambiguas
 Structure identifier {} is not defined in the structure management	Strukturkennzeichen {} ist in der Strukturkennzeichenverwaltung nicht definiert	L'identificateur de structure {} n'est pas défini dans la gestion de structure	El identificador de estructura {} no está definido en la gestión de estructura
-Structure identifier {} must not contain blanks or the signs = + - # & / :	Strukturkennzeichen {} darf keine Leerzeichen und keines der Zeichen = + - # & / : enthalten	L'identificateur de structure {} ne doit contenir ni espaces ni les signes = + - # & / :	El identificador de estructura {} no debe contener espacios ni los signos = + - # & / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturkennzeichen {} darf keine Leerzeichen und keines der Zeichen = + - & # / : enthalten	L'identificateur de structure {} ne doit contenir ni espaces ni les signes = + - & # / :	El identificador de estructura {} no debe contener espacios ni los signos = + - & # / :
 Structure identifiers	Strukturkennzeichen	Identifiants de structure	Identificadores de estructura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Unterklassen der Ausgabe von 2009: -KF1 Relais, -QA1 Schütz, -SF1 Taster	Sous-classes de l'édition de 2009 : -KF1 relais, -QA1 contacteur, -SF1 bouton-poussoir	Subclases de la edición de 2009: -KF1 relé, -QA1 contactor, -SF1 pulsador
 Subnet mask	Subnetzmaske	Masque de sous-réseau	Máscara de subred
@@ -1893,6 +1902,7 @@ Terminal box	Klemmenkasten	Boîte à bornes	Caja de bornes
 Terminal connection diagram	Klemmenanschlussplan	Plan de raccordement des bornes	Esquema de conexión de bornes
 Terminal data	Klemmendaten	Données de bornes	Datos de bornes
 Terminal description	Klemmenbeschreibung	Description de la borne	Descripción del borne
+Terminal diagrams	Klemmenpläne	Schémas de borniers	Esquemas de bornas
 Terminal line-up	Klemmenaufreihung	Alignement des bornes	Disposición de bornes
 Terminal marker	Klemmenmarkierer	Repère de borne	Marcador de borna
 Terminal of the motor circuit	Klemme des Motorstromkreises	Borne du circuit moteur	Borne del circuito del motor

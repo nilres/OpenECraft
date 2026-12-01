@@ -222,6 +222,7 @@ Circuit breaker 3-pole QF (GB)	遮断器 3 極 QF (GB)
 Circuit breaker 3-pole QF (GOST)	遮断器 3 極 QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	遮断器 3 極 (熱動電磁式)
 Circuit breaker 4-pole	遮断器 4 極
+Circuit diagrams	回路図
 Circuits, protective devices, switches and terminals labelled	回路、保護装置、スイッチ、端子に表示あり
 Circular milling	円弧フライス加工
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
@@ -317,6 +318,7 @@ Counter switch NC	カウンタースイッチ b接点
 Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
+Cover and front matter	表紙と前付け
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度と短絡のレポート
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
@@ -369,6 +371,7 @@ Density	密度
 Description (since last revision)	説明 (最終リビジョン以降)
 Description and part	説明と部品
 Description of the last revision	最終リビジョンの説明
+Description of the page's document kind (structure management)	ページの文書種別の説明 (構造管理)
 Description of the page's function (structure management)	ページの機能の説明 (構造管理)
 Description of the page's location (structure management)	ページの取付場所の説明 (構造管理)
 Designer	設計者
@@ -418,8 +421,11 @@ Distribution board (IEC 61439)	分電盤 (IEC 61439)
 Division by zero in the formula	数式でゼロ除算が発生しました
 Document (embedded file)	ドキュメント (埋め込みファイル)
 Document A4 portrait	ドキュメント A4 縦
+Document kind	文書種別
 Document kind (&)	文書種別 (&)
-Document kind {} may only contain letters and digits	文書種別 {} には英字と数字のみ使用できます
+Document kind description	文書種別の説明
+Document kind of the page (EFS)	ページの文書種別 (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	文書種別 IEC 61355-1 (DCC、例)
 Document number	ドキュメント番号
 Document reference	ドキュメント参照
 Documentation language	ドキュメントの言語
@@ -591,7 +597,7 @@ From end	終点から
 From start	始点から
 Frozen route of {} is no longer possible and was routed again	{} の固定されたルートが使用できなくなったため、再配線しました
 Full page name	完全なページ名
-Full page name (=A1+CAB1/3)	完全なページ名 (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	完全なページ名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最大充填区間 (mm)
 Function and location	機能と取付場所
 Function category	機能カテゴリ
@@ -1148,6 +1154,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM 設計部品表 (JSON)
 PV strings	PVストリング
 Page / column (3.4.1)	ページ / 列 (3.4.1)
+Page designation	ページ識別子
+Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page name	ページ名
 Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
@@ -1611,8 +1619,9 @@ Stripping to (mm)	接続先側の被覆剥き長 (mm)
 Stroke	ストローク
 Structure box on page {} sets no structure identifier	ページ {} の構造ボックスは構造識別子を設定していません
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	ページ {} の構造ボックスが重なっていますが、一方が他方の内側にありません: 両方にあるデバイスは小さい方の構造を取ります
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	構造識別子 {} にページアスペクトの記号 {} が含まれています: これを含むページ識別子はあいまいです
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
-Structure identifier {} must not contain blanks or the signs = + - # & / :	構造識別子 {} に空白や記号 = + - # & / : を含めることはできません
+Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifiers	構造識別子
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
 Subnet mask	サブネットマスク
@@ -1676,6 +1685,7 @@ Terminal box	端子箱
 Terminal connection diagram	端子接続図
 Terminal data	端子データ
 Terminal description	端子の説明
+Terminal diagrams	端子図
 Terminal line-up	端子配列
 Terminal marker	端子マーカー
 Terminal of the motor circuit	モーター回路の端子

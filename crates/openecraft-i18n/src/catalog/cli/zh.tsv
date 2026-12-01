@@ -15,7 +15,7 @@ Also save the project in this local file	同时将项目保存到此本地文件
 Also take over values changed on both sides since the last export	同时采用自上次导出以来双方都已更改的值
 Also verify each project (slower)	同时校验每个项目（较慢）
 Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	应用通过 table_get 导出（并在电子表格中更改）的 CSV：设置已更改的单元格
-Applies a structure template: the aspects of the pages and its identifiers	应用结构模板：页的方面及其标识符
+Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	应用结构模板：页的方面、其标识符及其页方面的代码（文档类型）
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	批准在部件服务器上注册的用户，使其可以登录（仅限管理员）
 Archive file (.oecz)	归档文件 (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	将部件分配给设备（来自项目、内置目录或部件服务器）
@@ -306,7 +306,7 @@ Writes the embedded file of a document page	写出文档页的嵌入文件
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	将项目写入归档（.oecz：项目、清单、嵌入文件，可选 PDF）
 Writes the project's property definitions, function definitions and schemes as a library file	将项目的属性定义、功能定义和方案写入库文件
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	将项目的设置（导线编号、电位、导线默认值和颜色、标记、软管默认值、交叉引用、检查方案）写入文件
-Writes the structure management (aspects, identifiers, work areas) as a template file	将结构标识符管理（方面、标识符、工作区）写入模板文件
+Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	将结构标识符管理（方面、标识符、页方面的代码、页树、工作区）写入模板文件
 csv (default) or eplan_xml	csv（默认）或 eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad 或 freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad 或 exchange

@@ -222,6 +222,7 @@ Circuit breaker 3-pole QF (GB)	차단기 3극 QF(GB)
 Circuit breaker 3-pole QF (GOST)	차단기 3극 QF(GOST)
 Circuit breaker 3-pole, thermal-magnetic	차단기 3극, 열동-전자식
 Circuit breaker 4-pole	차단기 4극
+Circuit diagrams	회로도
 Circuits, protective devices, switches and terminals labelled	회로, 보호 장치, 스위치 및 단자 표시됨
 Circular milling	원형 밀링
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	고유 기능에 따른 2019년판 클래스: -KF1 릴레이, -QA1 접촉기, -SJ1 푸시 버튼
@@ -317,6 +318,7 @@ Counter switch NC	카운터 스위치 b접점
 Counter switch NO	카운터 스위치 a접점
 Country of origin	원산지
 Cover	표지
+Cover and front matter	표지 및 앞부분
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	표지, 단선 개요, 회로도 페이지, 부품 목록, 외함 공조 및 단락 보고서
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	표지, 목차, 기능 및 위치가 있는 회로도 페이지, 장치 목록, 부품 목록, 단자 및 케이블 다이어그램
 Create projects	프로젝트 만들기
@@ -369,6 +371,7 @@ Density	밀도
 Description (since last revision)	설명(마지막 개정 이후)
 Description and part	설명 및 부품
 Description of the last revision	마지막 개정 설명
+Description of the page's document kind (structure management)	페이지 문서 종류의 설명(구조 관리)
 Description of the page's function (structure management)	페이지 기능의 설명(구조 관리)
 Description of the page's location (structure management)	페이지 위치의 설명(구조 관리)
 Designer	설계자
@@ -418,8 +421,11 @@ Distribution board (IEC 61439)	분전반(IEC 61439)
 Division by zero in the formula	수식에서 0으로 나누기
 Document (embedded file)	문서(포함된 파일)
 Document A4 portrait	문서 A4 세로
+Document kind	문서 종류
 Document kind (&)	문서 종류(&)
-Document kind {} may only contain letters and digits	문서 종류 {}에는 문자와 숫자만 사용할 수 있습니다
+Document kind description	문서 종류 설명
+Document kind of the page (EFS)	페이지의 문서 종류(EFS)
+Document kinds IEC 61355-1 (DCC, examples)	문서 종류 IEC 61355-1(DCC, 예시)
 Document number	문서 번호
 Document reference	문서 참조
 Documentation language	문서 언어
@@ -592,7 +598,7 @@ From end	끝부터
 From start	시작부터
 Frozen route of {} is no longer possible and was routed again	{}의 고정된 경로가 더 이상 불가능하여 경로가 다시 지정되었습니다
 Full page name	전체 페이지 이름
-Full page name (=A1+CAB1/3)	전체 페이지 이름(=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	전체 페이지 이름(=A1+CAB1&EFS/3)
 Fullest stretch (mm)	가장 많이 찬 구간(mm)
 Function and location	기능 및 위치
 Function category	기능 범주
@@ -1149,6 +1155,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM 엔지니어링 BOM(JSON)
 PV strings	태양광 스트링
 Page / column (3.4.1)	페이지 / 열(3.4.1)
+Page designation	페이지 식별자
+Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
 Page name	페이지 이름
 Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
@@ -1612,8 +1620,9 @@ Stripping to (mm)	피복 제거 끝(mm)
 Stroke	스트로크
 Structure box on page {} sets no structure identifier	페이지 {}의 구조 박스가 구조 식별자를 설정하지 않습니다
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	페이지 {}의 구조 박스가 서로 포함하지 않고 겹칩니다: 두 박스에 모두 있는 장치는 더 작은 박스의 구조를 가집니다
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	구조 식별자 {}에 페이지 측면의 기호 {}가 포함되어 있습니다: 이를 포함한 페이지 식별자는 모호합니다
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
-Structure identifier {} must not contain blanks or the signs = + - # & / :	구조 식별자 {}에는 공백이나 기호 = + - # & / :를 사용할 수 없습니다
+Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
 Structure identifiers	구조 식별자
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼
 Subnet mask	서브넷 마스크
@@ -1677,6 +1686,7 @@ Terminal box	단자함
 Terminal connection diagram	단자 연결 다이어그램
 Terminal data	단자 데이터
 Terminal description	단자 설명
+Terminal diagrams	단자 다이어그램
 Terminal line-up	단자 배열
 Terminal marker	단자 마커
 Terminal of the motor circuit	모터 회로의 단자

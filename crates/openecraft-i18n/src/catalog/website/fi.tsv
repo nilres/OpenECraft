@@ -320,7 +320,7 @@ PLC and automation	PLC ja automaatio
 Page not found	Sivua ei löytynyt
 Page not found – OpenECraft	Sivua ei löytynyt – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Sivut ja rakennelaatikot kantavat aspekteja, laitteet ottavat ne käyttöön, ja tunnukset näyttävät vain sen, mikä poikkeaa niiden sivusta.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Sivut saavat lajinsa dokumenttilajin, ja navigaattori ryhmittelee laitteet myös tyypin mukaan.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Sivuilla on dokumenttilaji projektin tunnuksin, ja navigaattori ryhmittelee laitteet myös tyypin mukaan.
 Paid license	Maksullinen lisenssi
 Panel builders	Keskusvalmistajat
 Panel layout in 3D	Kaappiasennus 3D:nä

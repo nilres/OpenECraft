@@ -92,6 +92,7 @@ Accepted messages ({})	Elfogadott üzenetek ({})
 Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add a command	Parancs hozzáadása
+Add a level	Szint hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
 Add control point	Támpont hozzáadása
 Add filter	Szűrő hozzáadása
@@ -334,6 +335,7 @@ Circuits of a generic manifold	Általános osztó körei
 Circuits of the schematic	A kapcsolási rajz áramkörei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	A villámvédelem osztálya: a levezetők távolsága, a lapostetők hálója és a védőszög
 Class {}	{}. osztály
+Classification	Osztályozás
 Clear	Törlés
 Clear the search	Keresés törlése
 Clearance	Szabad tér
@@ -396,6 +398,7 @@ Closed / filled	Zárt / kitöltött
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
+Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
 Collect texts from the project	Szövegek gyűjtése a projektből
 Collision classes	Ütközési osztályok
@@ -635,8 +638,6 @@ Divider	Elválasztó
 Do not look for updates	Ne keressen frissítéseket
 Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
-Document kind (IEC 61355)	Dokumentumfajta (IEC 61355)
-Document kinds of the pages (IEC 61355)	Az oldalak dokumentumfajtái (IEC 61355)
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
@@ -716,6 +717,7 @@ Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
+Earlier in the order of the pages	Előbbre az oldalak sorrendjében
 Earth electrodes	Földelők
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Egy épület földelői (alap- és körföldelő, a helyszínrajzra kattintott rúdföldelők) és villámvédelme a tetőkre kattintott felfogórudakkal
 Earth rod placed at building {}; click for the next one · Esc: stop	Rúdföldelő elhelyezve a(z) {} épületnél; kattintson a következőért · Esc: vége
@@ -759,7 +761,6 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
-Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Minden oldal a teljes nevében megkapja a fajtájának megfelelő dokumentumfajtát: =A1+CAB1&EFS/3 kapcsolási rajz esetén
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Example projects	Mintaprojektek
@@ -1105,6 +1106,7 @@ Large dot	Nagy pont
 Larger texts and buttons for a touch screen at the workbench	Nagyobb szövegek és gombok a munkapad érintőképernyőjéhez
 Largest mesh	Legnagyobb háló
 Last save confirmed by the project server: {}	A projektszerver által utoljára megerősített mentés: {}
+Later in the order of the pages	Hátrébb az oldalak sorrendjében
 Latitude, longitude	Szélesség, hosszúság
 Layer	Réteg
 Layer {}	{} réteg
@@ -1450,6 +1452,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Érintő
 On startup	Indításkor
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
 One leaf	Egy szárny
+One level down	Egy szinttel lejjebb
+One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
@@ -1568,9 +1572,11 @@ Page macro	Oldalmakró
 Page macro {} inserted as page {}	A(z) {} oldalmakró beszúrva {}. oldalként
 Page macro: {}	Oldalmakró: {}
 Page name / number	Oldalnév / -szám
+Page numbers count	Oldalszámozás
 Page properties…	Oldaltulajdonságok…
 Page template {} saved	A(z) {} oldalsablon mentve
 Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik projektből
+Page tree	Oldalfa
 Page {} (deleted)	{}. oldal (törölve)
 Page {} ({})	{}. oldal ({})
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
@@ -1579,6 +1585,7 @@ Page {} – {}	{}. oldal – {}
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the selected block	A kijelölt blokk oldalai
+Pages sorted by designation	Oldalak jelölés szerint rendezve
 Pages using it get the project default	Az ezt használó oldalak a projekt alapértelmezését kapják
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
@@ -1592,7 +1599,7 @@ Parameter	Paraméter
 Parameters	Paraméterek
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	A paramétereket a program akkor kérdezi le, amikor a sablonból projekt indul; a képletek további értékeket számítanak ki. Mindkettő kitölti a {NAME} helyőrzőt a projekt szövegeiben. A feltétellel (REPORTS=yes) rendelkező oldal kimarad, ha a feltétel nem teljesül.
 Parent section	Szülőszakasz
-Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	A teljes oldalnév része (=A1+CAB1&EFS/3), nem a készülékazonosítóké; az EFS kapcsolási rajz
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Csak az oldaljelölés része (=A1+CAB1&EFS/3): a készülékek nem öröklik. Kikapcsolása eltávolítja a kódjait
 Part of the profile: generic types or parts from the parts store	A profil alkatrésze: általános típusok vagy alkatrészek az alkatrész-törzsadatbázisból
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
 Part selection – {}	Alkatrész kiválasztása – {}
@@ -1817,6 +1824,7 @@ Rename devices	Készülékek átnevezése
 Rename device…	Készülék átnevezése…
 Rename in the whole project	Átnevezés a teljes projektben
 Rename property	Tulajdonság átnevezése
+Renames the code on all pages	Átnevezi a kódot az összes oldalon
 Renames the devices (all their functions, also on other pages)	Átnevezi a készülékeket (az összes funkciójukat, más oldalakon is)
 Renames the identifier and the levels below it on all pages and in all device tags	Átnevezi az azonosítót és az alatta lévő szinteket az összes oldalon és az összes készülékazonosítóban
 Renames the identifier on all pages and in all device tags	Átnevezi az azonosítót az összes oldalon és az összes készülékazonosítóban
@@ -2138,6 +2146,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Egyes vezetékeknek nincs hossza: helyezze el a készülékeiket a szekrényelrendezésben, vagy adja meg a mezőhosszt.
 Sort by designation	Rendezés megnevezés szerint
 Sort order	Rendezés
+Sort pages by designation	Oldalak rendezése jelölés szerint
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Rendezi az oldalakat a szakaszaikon belül a jelölésük szerint: az oldalfa szintjei és a dokumentumfajták sorrendje (struktúrakezelés)
 Source language	Forrásnyelv
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
@@ -2283,6 +2293,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	A vízszintes vezeték
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	A struktúra szerint csoportosított oldalak szintjei: navigátor, PDF-könyvjelzők, tartalomjegyzék és rendezés. Szintek nélkül az oldalak a teljes jelölésük szerint csoportosulnak.
 The local recovery copy is of {}: your latest changes are not in it yet	A helyi helyreállítási másolat {} időpontú: a legutóbbi módosításai még nincsenek benne
 The lock was refused	A zárolást elutasították
 The logo is fitted into this area keeping its aspect ratio	A logó a méretarány megtartásával illeszkedik erre a területre
@@ -2300,6 +2311,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	A megnyitott projekt helyi helyreállítási másolat. A módosításai nincsenek mentve a projektkiszolgálón; mielőtt a megosztott projekt megnyílik, eldöntheti, hogy helyben menti vagy elveti őket.
 The page name gets the section number	Az oldal neve megkapja a szakasz számát
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
+The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
@@ -2401,7 +2413,6 @@ Upload to {}	Feltöltés ide: {}
 Upstream part	Előtét alkatrész
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
-Use the document kind of the page's kind	Az oldal fajtája szerinti dokumentumfajta használata
 Use the title bar of the system	A rendszer címsorának használata
 Used	Használatban
 Used by {} pages	{} oldal használja
@@ -2561,7 +2572,9 @@ e.g. 400 V AC	pl. 400 V AC
 e.g. A1, PUMP.2	pl. A1, PUMP.2
 e.g. BU, BK, GNYE	pl. BU, BK, GNYE
 e.g. CAB1, FIELD	pl. CAB1, FIELD
+e.g. EFS	pl. EFS
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
 e.g. Motors	pl. Motorok
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
 e.g. PRD, UTIL	pl. PRD, UTIL
@@ -2612,6 +2625,8 @@ own class	saját osztály
 page {}	{}. oldal
 part number	cikkszám
 part {} not found	a(z) {} alkatrész nem található
+per designation (&EFS/1 and &EMA/1)	jelölésenként (&EFS/1 és &EMA/1)
+per section	szakaszonként
 pin and socket	tű és hüvely
 placed / provided by the parts	elhelyezve / az alkatrészek által biztosítva
 reached: PL {}	elért: PL {}

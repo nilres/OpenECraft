@@ -163,8 +163,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 4 evaluation of the model
     ("index", &["frame", "geom", "model", "structure", "symbols"]),
     ("netlist", &["device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
-    ("structure", &["geom", "model", "ops"]),
+    ("structure", &["geom", "model", "ops", "sections"]),
     ("sections", &["model"]),
+    ("page_tree", &["model", "sections", "structure"]),
     ("frame", &["geom", "model"]),
     ("text", &["frame", "geom", "model", "symbols"]),
     ("numbering", &["frame", "index", "model", "ops", "sections", "structure"]),
@@ -238,13 +239,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("analysis", &["ext", "field", "index", "issue", "model", "netlist", "panel", "parallel", "production", "revision", "routing3d", "table"]),
     ("cross_select", &["analysis", "model", "netlist", "panel", "symbols"]),
     ("checks", &["analysis", "cabledef", "climate", "conndef", "device_boxes", "electrofluid", "emc", "ext", "fluid", "frame", "harness", "index", "installation", "integration", "issue", "letter_codes", "loads", "model", "mounting", "netlist", "panel", "parts", "pinout", "plc", "plc_hw", "plugs", "potentials", "preplanning", "process", "production", "reports", "routing3d", "rules", "safety", "shortcircuit", "singleline", "sizing", "strips", "structure", "structure_boxes", "symbols", "translation", "wirenum", "wiring"]),
-    ("reports", &["analysis", "checks", "climate", "electrofluid", "ext", "field", "fluid", "frame", "geom", "harness", "index", "inspection", "installation", "issue", "loads", "marking", "model", "netlist", "panel", "params", "parts", "plc", "plc_hw", "plugs", "process", "production", "revision", "routing3d", "rules", "safety", "shortcircuit", "sizing", "strips", "symbols", "table", "text"]),
+    ("reports", &["analysis", "checks", "climate", "electrofluid", "ext", "field", "fluid", "frame", "geom", "harness", "index", "inspection", "installation", "issue", "loads", "marking", "model", "netlist", "page_tree", "panel", "params", "parts", "plc", "plc_hw", "plugs", "process", "production", "revision", "routing3d", "rules", "safety", "shortcircuit", "sizing", "strips", "structure", "symbols", "table", "text"]),
     ("ext", &["analysis", "issue", "model", "params", "table"]),
     ("exporters", &["aml", "analysis", "dwg", "dxf", "export3d", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "page_select", "params", "pdf", "pinout", "plc", "plugs", "reports", "svg", "translation", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "model", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("svg", &["analysis", "frame", "geom", "model", "render", "symbols", "text"]),
-    ("pdf", &["analysis", "document", "frame", "geom", "model", "render", "structure", "symbols", "text", "ttf"]),
+    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "render", "structure", "symbols", "text", "ttf"]),
     ("pdf_comments", &["geom", "model", "review"]),
     ("page_select", &["model", "structure"]),
     ("settings_scheme", &["model"]),
@@ -271,7 +272,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("share", &["archive", "model", "parts"]),
     ("project_templates", &["config", "formula", "model", "parts", "potentials", "sample", "structure"]),
     ("verify", &["analysis", "issue", "model", "options", "properties", "structure", "symbols"]),
-    ("sample", &["electrofluid", "geom", "harness", "letter_codes", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "review", "revision", "sections", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["electrofluid", "geom", "harness", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "review", "revision", "sections", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]

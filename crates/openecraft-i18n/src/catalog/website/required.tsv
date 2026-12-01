@@ -152,7 +152,6 @@ Clean air at the set pressure	Gereinigte Luft mit eingestelltem Druck	Air propre
 Click to explore the panel	Klicken, um den Schaltschrank zu erkunden	Cliquez pour explorer l'armoire	Haga clic para explorar el armario
 Click to work in the editor	Klicken, um im Editor zu arbeiten	Cliquez pour travailler dans l'éditeur	Haga clic para trabajar en el editor
 Climate of the enclosure	Schaltschrankklima	Climat de l'armoire	Climatización del armario
-Code	Kurzzeichen	Code	Código
 Coil	Spule	Bobine	Bobina
 Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.	Spulen und Kontakte bilden ein Betriebsmittel mit mitlaufenden Querverweisen und Kontaktspiegeln, Strukturkennzeichen nach IEC 81346, Makros mit Varianten.	Bobines et contacts forment un appareil avec références croisées et images de contacts à jour, repères de structure selon CEI 81346, macros avec variantes.	Bobinas y contactos forman un dispositivo con referencias cruzadas e imágenes de contactos al día, identificadores de estructura según IEC 81346, macros con variantes.
 Colour code of DIN 46228-4	Farbcode nach DIN 46228-4	Code couleur de la DIN 46228-4	Código de colores de DIN 46228-4
@@ -641,7 +640,7 @@ PVC, rubber, silicone rubber, ethylene propylene rubber	PVC, Gummi, Silikonkauts
 Page not found	Seite nicht gefunden	Page introuvable	Página no encontrada
 Page not found – OpenECraft	Seite nicht gefunden – OpenECraft	Page introuvable – OpenECraft	Página no encontrada – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Seiten und Strukturkästen tragen die Aspekte, Betriebsmittel übernehmen sie, und Kennzeichen zeigen nur, was von ihrer Seite abweicht.	Les pages et les cadres de structure portent les aspects, les appareils les reprennent, et les repères ne montrent que ce qui diffère de leur page.	Las páginas y los recuadros de estructura llevan los aspectos, los dispositivos los toman, y los identificadores solo muestran lo que difiere de su página.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Seiten erhalten die Dokumentenart ihrer Art, und der Navigator gruppiert die Betriebsmittel auch nach ihrem Typ.	Les pages reçoivent le type de document de leur sorte, et le navigateur regroupe aussi les appareils par type.	Las páginas reciben el tipo de documento de su clase, y el navegador agrupa también los dispositivos por su tipo.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Seiten tragen eine Dokumentenart mit Codes des Projekts, und der Navigator gruppiert die Betriebsmittel auch nach ihrem Typ.	Les pages portent un type de document avec des codes du projet, et le navigateur regroupe aussi les appareils par type.	Las páginas llevan un tipo de documento con códigos del proyecto, y el navegador agrupa también los dispositivos por su tipo.
 Paid license	Kostenpflichtige Lizenz	Licence payante	Licencia de pago
 Panel builders	Schaltanlagenbauer	Tableautiers	Fabricantes de cuadros
 Panel layout in 3D	Schaltschrankaufbau in 3D	Implantation d'armoire en 3D	Diseño del armario en 3D

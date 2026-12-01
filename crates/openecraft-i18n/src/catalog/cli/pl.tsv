@@ -15,7 +15,7 @@ Also save the project in this local file	Zapisz projekt również w tym pliku lo
 Also take over values changed on both sides since the last export	Przejmij również wartości zmienione po obu stronach od ostatniego eksportu
 Also verify each project (slower)	Sprawdź również każdy projekt (wolniej)
 Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Stosuje plik CSV wyeksportowany za pomocą table_get (i zmieniony w arkuszu kalkulacyjnym): zmienione komórki są ustawiane
-Applies a structure template: the aspects of the pages and its identifiers	Stosuje szablon struktury: aspekty stron i jego identyfikatory
+Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Stosuje szablon struktury: aspekty stron, jego identyfikatory i kody jego aspektów stron (rodzaje dokumentów)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Zatwierdza użytkownika zarejestrowanego na serwerze artykułów, aby mógł się zalogować (tylko administratorzy)
 Archive file (.oecz)	Plik archiwum (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Przypisuje artykuł do urządzenia (z projektu, wbudowanego katalogu lub serwera artykułów)
@@ -313,7 +313,7 @@ Writes the embedded file of a document page	Zapisuje osadzony plik strony dokume
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapisuje projekt do archiwum (.oecz: projekt, manifest, osadzone pliki, opcjonalnie PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapisuje definicje właściwości, definicje funkcji i schematy projektu jako plik biblioteki
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapisuje ustawienia projektu (numeracja przewodów, potencjały, wartości domyślne i kolory przewodów, oznaczenia, wartości domyślne węży, odsyłacze, schemat kontroli) do pliku
-Writes the structure management (aspects, identifiers, work areas) as a template file	Zapisuje zarządzanie strukturą (aspekty, identyfikatory, obszary robocze) jako plik szablonu
+Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Zapisuje zarządzanie strukturą (aspekty, identyfikatory, kody aspektów stron, drzewo stron, obszary robocze) jako plik szablonu
 csv (default) or eplan_xml	csv (domyślnie) lub eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad lub freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad lub exchange

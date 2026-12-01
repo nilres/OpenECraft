@@ -231,6 +231,7 @@ Circuit breaker 3-pole QF (GB)	Автоматичний вимикач, 3-пол
 Circuit breaker 3-pole QF (GOST)	Автоматичний вимикач, 3-полюсний QF (ГОСТ)
 Circuit breaker 3-pole, thermal-magnetic	Автоматичний вимикач, 3-полюсний, тепловий та електромагнітний
 Circuit breaker 4-pole	Автоматичний вимикач, 4-полюсний
+Circuit diagrams	Принципові схеми
 Circuits, protective devices, switches and terminals labelled	Кола, захисні пристрої, вимикачі та клеми марковані
 Circular milling	Кругове фрезерування
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Класи редакції 2019 року за властивою функцією: -KF1 реле, -QA1 контактор, -SJ1 кнопка
@@ -326,6 +327,7 @@ Counter switch NC	Лічильний вимикач, розмикальний
 Counter switch NO	Лічильний вимикач, замикальний
 Country of origin	Країна походження
 Cover	Титульний аркуш
+Cover and front matter	Титульний аркуш і вступна частина
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Титульний аркуш, однолінійний огляд, сторінки схем, специфікація, звіти про клімат корпусу та коротке замикання
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
@@ -378,6 +380,7 @@ Density	Густина
 Description (since last revision)	Опис (після останньої ревізії)
 Description and part	Опис і виріб
 Description of the last revision	Опис останньої ревізії
+Description of the page's document kind (structure management)	Опис виду документа сторінки (керування структурою)
 Description of the page's function (structure management)	Опис функції сторінки (керування структурою)
 Description of the page's location (structure management)	Опис розташування сторінки (керування структурою)
 Designer	Конструктор
@@ -427,8 +430,11 @@ Distribution board (IEC 61439)	Розподільчий щит (IEC 61439)
 Division by zero in the formula	Ділення на нуль у формулі
 Document (embedded file)	Документ (вбудований файл)
 Document A4 portrait	Документ A4 книжкова
+Document kind	Вид документа
 Document kind (&)	Вид документа (&)
-Document kind {} may only contain letters and digits	Вид документа {} може містити лише літери та цифри
+Document kind description	Опис виду документа
+Document kind of the page (EFS)	Вид документа сторінки (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Види документів IEC 61355-1 (DCC, приклади)
 Document number	Номер документа
 Document reference	Посилання на документ
 Documentation language	Мова документації
@@ -604,7 +610,7 @@ From end	Від кінця
 From start	Від початку
 Frozen route of {} is no longer possible and was routed again	Зафіксована траса {} більше неможлива, її прокладено заново
 Full page name	Повна назва сторінки
-Full page name (=A1+CAB1/3)	Повна назва сторінки (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
@@ -1174,6 +1180,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Конструкторська специфікація PLM (JSON)
 PV strings	Фотоелектричні ланцюжки
 Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
+Page designation	Позначення сторінки
+Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
 Page name	Назва сторінки
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
@@ -1640,8 +1648,9 @@ Stripping to (mm)	Зачищення до (мм)
 Stroke	Хід
 Structure box on page {} sets no structure identifier	Рамка структури на сторінці {} не задає жодного структурного позначення
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Рамки структури на сторінці {} перекриваються, але жодна не лежить усередині іншої: пристрої в обох отримують структуру меншої
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Структурне позначення {} містить знак {} аспекту сторінки: позначення сторінок з ним неоднозначні
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
-Structure identifier {} must not contain blanks or the signs = + - # & / :	Структурне позначення {} не повинно містити пробілів і знаків = + - # & / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
 Structure identifiers	Структурні позначення
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
 Subnet mask	Маска підмережі
@@ -1705,6 +1714,7 @@ Terminal box	Клемна коробка
 Terminal connection diagram	Схема підключення клем
 Terminal data	Дані клеми
 Terminal description	Опис клеми
+Terminal diagrams	Схеми клем
 Terminal line-up	Розташування клем
 Terminal marker	Маркер клеми
 Terminal of the motor circuit	Клема кола двигуна

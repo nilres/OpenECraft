@@ -60,7 +60,8 @@ An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Verankering langs de as: free, start:<mm>, center:<mm>, end:<mm> of stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
 Aspects separated by commas, e.g. function,location	Aspecten gescheiden door komma's, bijv. function,location
-Assign (default: true) or remove	Toewijzen (standaard: true) of verwijderen
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecten gescheiden door komma's, bijv. function,location,document (document: de documentsoort & van de pagina-aanduiding; weglaten verwijdert de codes ervan)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecten gescheiden door komma's, bijv. function,location,document; leeg: één niveau per pagina-aanduiding
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Wijst een functiedefinitie toe aan een geplaatst symbool (benamingen en schema worden overgenomen)
 Asynchronous motors add to the short-circuit current	Asynchrone motoren dragen bij aan de kortsluitstroom
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatische hardwareconfiguratie: stations voor CPU's en buskoppelaars, bussystemen, kaarten naar stations, slots, startadressen, adressen van de punten, IP-adressen en een lijntopologie
@@ -123,6 +124,8 @@ Chosen value	Gekozen waarde
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Klasse van de bliksembeveiliging, 1 … 4 (I … IV; standaard III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Afstanden, serviceruimte, hoogten, botsingsklassen, thermische simulatie en maakbaarheid van de kastlay-out
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Klimaatbeheersing van de behuizingen (IEC/TR 60890): vermogensverlies, binnentemperatuur, benodigde ventilator of koelaggregaat en verwarming; wijzigt desgewenst de instellingen van een behuizing
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Code van een pagina-aspect: naam van de classificatie, bijv. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Code van een pagina-aspect: vóór deze code plaatsen (de volgorde van de codes is de volgorde van de pagina's); standaard: aan het einde
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Botsingsklasse: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, een eigen klasse of * voor elke
 Colour as #RRGGBB	Kleur als #RRGGBB
 Column and row strips	Kolom- en rijstroken
@@ -190,7 +193,7 @@ Default symbol key	Sleutel van het standaardsymbool
 Default value	Standaardwaarde
 Define the identifiers in use (default: true)	De gebruikte aanduidingen definiëren (standaard: true)
 Defines a reusable project function definition or changes it	Definieert een herbruikbare projectfunctiedefinitie of wijzigt deze
-Defines a structure identifier or changes its description	Definieert een structuuraanduiding of wijzigt de beschrijving ervan
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definieert een structuuraanduiding of een code van een pagina-aspect (documentsoort) of wijzigt de beschrijving ervan
 Defines a user property or changes it	Definieert een gebruikerseigenschap of wijzigt deze
 Defines all identifiers in use and / or removes the definitions nobody uses	Definieert alle gebruikte aanduidingen en / of verwijdert de definities die niemand gebruikt
 Definition to start from	Uitgangsdefinitie
@@ -243,7 +246,6 @@ Distance of the border from the paper edge in mm	Afstand van de rand tot de papi
 Distribute vertically (default horizontally)	Verticaal verdelen (standaard horizontaal)
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
-Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	Documentsoort van de pagina volgens IEC 61355 (EFS voor een stroomschema), getoond als &EFS in de volledige naam; leeg = geen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
 Draw the contact image below coils (default true)	De contactspiegel onder spoelen tekenen (standaard true)
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
@@ -328,7 +330,6 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Genereert het programma van de railbewerkingsmachine: snedes, geponste gaten en buigingen
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Geeft een gebouw een bliksembeveiliging of wijzigt die: de klasse, het aantal afleidingen en het artikel van de geleiders; opvanggeleiders op de nokken en hoekkepers (een maas op platte daken), afleidingen met meetverbindingen naar de aardelektroden; of verwijdert die
-Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	Geeft elke pagina de documentsoort van haar paginatype (&EFS voor schema's, IEC 61355) of verwijdert de documentsoorten
 Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand van de geleiderhouders, mm (standaard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
@@ -839,6 +840,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Stelt het tracé van een kabel in: knooppunten die het moet passeren en segmenten die het niet mag gebruiken
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Stelt de hoogte van de onderkant van de behuizing boven de vloer in (hoogten van apparaten, klemmen en bedieningselementen worden gecontroleerd)
 Sets the level (multi-level terminals) or jumper number of a terminal	Stelt de etage (etageklemmen) of het brugnummer van een klem in
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Stelt de niveaus van de paginaboom in (navigator, PDF-bladwijzers, inhoudsopgave, sortering) en waarbinnen paginanummers tellen
 Sets the numbering scheme of the wires (only the given settings) and shows it	Stelt het nummeringsschema van de draden in (alleen de opgegeven instellingen) en toont het
 Sets the plot frame of all pages that do not choose one	Stelt het plotkader in van alle pagina's die er geen kiezen
 Sets the shield and the outer diameter of a cable	Stelt de afscherming en de buitendiameter van een kabel in
@@ -891,9 +893,10 @@ Smallest inner radius as a multiple of the thickness	Kleinste binnenradius als v
 Smallest room kept, m² (default 1; kept with the floor plan)	Kleinste ruimte die blijft, m² (standaard 1; opgeslagen met de plattegrond)
 Smallest web at cutouts	Kleinste brug bij uitsparingen
 Smallest web between holes	Kleinste brug tussen boringen
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorteert de pagina's binnen de secties op hun aanduiding: op de niveaus van de paginaboom (zonder niveaus op alle aspecten), op de codes van een pagina-aspect in de volgorde van hun definitie, daarna op paginanummer
 Spare terminals at the end of the strip	Reserveklemmen aan het einde van de strook
 Springback in percent of the angle	Terugvering in procent van de hoek
-Start again on every page whose structure differs from the page before	Opnieuw beginnen bij elke pagina waarvan de structuur verschilt van de vorige pagina
+Start again on every page whose designation (structure and document kind) differs from the page before	Opnieuw beginnen bij elke pagina waarvan de aanduiding (structuur en documentsoort) verschilt van de vorige pagina
 Start and end are the same connection point	Begin en eind zijn hetzelfde aansluitpunt
 Start and end point of the line	Begin- en eindpunt van de lijn
 Start: device tag and connection point, e.g. -K1:A1	Begin: apparaataanduiding en aansluitpunt, bijv. -K1:A1
@@ -1095,7 +1098,7 @@ Y position in mm (downwards)	Y-positie in mm (naar beneden)
 Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm vanaf de achterwand van de behuizing
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
-assignment (==), function (=), installation (++), location (+), other (#) or product (-)	assignment (==), function (=), installation (++), location (+), other (#) of product (-)
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left of right; verwerpt handmatig geplaatste teksten
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip of adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle of auto (zoals de layout adereindhulzen instelt)
@@ -1109,6 +1112,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false trekt de acceptatie in (standaard true)
 foundation, ring or rod	foundation, ring of rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted of middle_wall_mounted_covered
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) of document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker of other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (een staafhouder op het dak) of concrete_base (op platte daken)
 hose, tube or pipe	hose, tube of pipe
@@ -1123,6 +1127,7 @@ mounted, problem or open	mounted, problem of open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standaard: een nummer eenmaal per sectie) of per_designation (&EFS/1 en &EMA/1)
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof of bottom
 plug_in, saddle or wire	plug_in, saddle of wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp of canopen

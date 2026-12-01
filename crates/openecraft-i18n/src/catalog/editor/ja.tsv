@@ -91,6 +91,7 @@ Accepted messages ({})	承認済みメッセージ ({})
 Active	有効
 Actuators on the door	扉の操作部
 Add a command	コマンドを追加
+Add a level	階層を追加
 Add a target language to translate the project texts.	プロジェクトテキストを翻訳するには、ターゲット言語を追加してください。
 Add control point	経由点を追加
 Add filter	フィルターを追加
@@ -330,6 +331,7 @@ Circuits of a generic manifold	汎用ヘッダーの回路数
 Circuits of the schematic	回路図の回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	雷保護システムのクラス：引下げ導線の間隔、陸屋根の網目、保護角
 Class {}	クラス {}
+Classification	分類
 Clear	クリア
 Clear the search	検索をクリア
 Clearance	クリアランス
@@ -392,6 +394,7 @@ Closed / filled	閉じた図形 / 塗りつぶし
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the start page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
+Codes of the structure management	構造管理のコード
 Collaboration	共同作業
 Collect texts from the project	プロジェクトからテキストを収集
 Collision classes	干渉クラス
@@ -627,8 +630,6 @@ Divider	セパレーター
 Do not look for updates	更新を確認しない
 Do the gesture…	ジェスチャーを行ってください…
 Dock	ドッキング
-Document kind (IEC 61355)	文書種別 (IEC 61355)
-Document kinds of the pages (IEC 61355)	ページの文書種別 (IEC 61355)
 Document {} embedded ({})	ドキュメント {} を埋め込みました ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	今回 OpenECraft を閉じるときにはダウンロードした更新をインストールしません。次回の起動時に再び提示されます
 Does not offer this release of OpenECraft again; a newer one is offered as before	この OpenECraft のリリースを再び提示しません。より新しいリリースは今までどおり提示されます
@@ -708,6 +709,7 @@ Duct fill limit	ダクト充填率の上限
 Duplicate	複製
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
+Earlier in the order of the pages	ページの順序で前へ
 Earth electrodes	接地極
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建物の接地極 (基礎接地極と環状接地極、配置図でクリックして置く接地棒) と、屋根の上にクリックして置く突針を含む雷保護
 Earth rod placed at building {}; click for the next one · Esc: stop	建物 {} に接地棒を配置しました。次の接地棒はクリック · Esc：終了
@@ -751,7 +753,6 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
-Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	各ページは、ページタイプに応じた文書種別を完全な名前に含みます。回路図なら =A1+CAB1&EFS/3
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Example projects	サンプルプロジェクト
@@ -1088,6 +1089,7 @@ Large dot	大きい点
 Larger texts and buttons for a touch screen at the workbench	作業台のタッチスクリーン用に文字とボタンを大きく
 Largest mesh	最大の網目
 Last save confirmed by the project server: {}	プロジェクトサーバーが確認した最後の保存: {}
+Later in the order of the pages	ページの順序で後へ
 Latitude, longitude	緯度、経度
 Layer	レイヤー
 Layer {}	レイヤー {}
@@ -1428,6 +1430,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	タッ�
 On startup	起動時
 On the roof, joined to the air-termination conductors; move it to its place	屋根の上で受雷導体に接続されます。位置まで移動してください
 One leaf	片開き
+One level down	1 レベル下へ
+One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
@@ -1546,9 +1550,11 @@ Page macro	ページマクロ
 Page macro {} inserted as page {}	ページマクロ {} をページ {} として挿入しました
 Page macro: {}	ページマクロ: {}
 Page name / number	ページ名 / 番号
+Page numbers count	ページ番号の付け方
 Page properties…	ページプロパティ…
 Page template {} saved	ページテンプレート {} を保存しました
 Page templates (JSON) from another project	別のプロジェクトのページテンプレート (JSON)
+Page tree	ページツリー
 Page {} (deleted)	ページ {} (削除済み)
 Page {} ({})	ページ {} ({})
 Page {} is now page {}	ページ {} はページ {} になりました
@@ -1557,6 +1563,7 @@ Page {} – {}	ページ {} – {}
 Pages and templates using the frame follow	この図枠を使用しているページとテンプレートも変更されます
 Pages of revision {}	リビジョン {} のページ
 Pages of the selected block	選択したブロックのページ
+Pages sorted by designation	識別子順に並べ替えたページ
 Pages using it get the project default	これを使用しているページにはプロジェクトの既定値が適用されます
 Pages, panel layout and plans	ページ、盤レイアウト、図面
 Pairs in schematic order (1-2, 3-4 …)	回路図の順序でペア (1-2、3-4 …)
@@ -1570,7 +1577,7 @@ Parameter	パラメーター
 Parameters	パラメーター
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	パラメーターはテンプレートからプロジェクトを開始するときに入力を求められ、数式はさらに値を計算します。どちらもプロジェクトのテキスト内の {NAME} を置き換えます。条件 (REPORTS=yes) のあるページは、条件が成り立たないときに除外されます。
 Parent section	親セクション
-Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	ページの完全な名前 (=A1+CAB1&EFS/3) の一部で、デバイスタグの一部ではありません。EFS は回路図です
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	ページ識別子の一部のみ (=A1+CAB1&EFS/3): デバイスには継承されません。オフにするとそのコードが削除されます
 Part of the profile: generic types or parts from the parts store	プロファイルの部品: 汎用タイプまたは部品ストアの部品
 Part selection from the parts database	部品データベースからの部品選択
 Part selection – {}	部品選択 – {}
@@ -1790,6 +1797,7 @@ Rename devices	デバイス名を変更
 Rename device…	デバイス名を変更…
 Rename in the whole project	プロジェクト全体で名前を変更
 Rename property	プロパティの名前を変更
+Renames the code on all pages	すべてのページでコードの名前を変更します
 Renames the devices (all their functions, also on other pages)	デバイス名を変更します (すべての機能、他のページも含む)
 Renames the identifier and the levels below it on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子とその下位の階層の名前を変更します
 Renames the identifier on all pages and in all device tags	すべてのページとすべてのデバイスタグで識別子の名前を変更します
@@ -2107,6 +2115,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	一部の電線に長さがありません: 盤レイアウトでそのデバイスを配置するか、フィールド長を設定してください。
 Sort by designation	名称で並べ替え
 Sort order	並べ替え順
+Sort pages by designation	ページを識別子順に並べ替え
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	セクション内でページを識別子順に並べ替えます: ページツリーのレベルと文書種別の順序 (構造管理)
 Source language	ソース言語
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
@@ -2251,6 +2261,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	水平の配線
 The items are selected and moved together	アイテムはまとめて選択、移動されます
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The local recovery copy is of {}: your latest changes are not in it yet	ローカル復元コピーは {} のものです: 最新の変更はまだ含まれていません
 The lock was refused	ロックが拒否されました
 The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を保ってこの領域に収まります
@@ -2268,6 +2279,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	開いているプロジェクトはローカル復元コピーです。その変更はプロジェクトサーバーに保存されていません。共有プロジェクトを開く前に、ローカルに保存するか破棄するかを決めます。
 The page name gets the section number	ページ名にセクション番号が付きます
 The page type, plot frame, title block, structure, description and the whole content are saved.	ページタイプ、図枠、表題欄、構造、説明、すべての内容が保存されます。
+The pages are already in the order of their designation	ページはすでに識別子順に並んでいます
 The pages it generated stay	生成されたページは残ります
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
@@ -2368,7 +2380,6 @@ Upload to {}	{} にアップロード
 Upstream part	上位部品
 Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
-Use the document kind of the page's kind	ページタイプに応じた文書種別を使用
 Use the title bar of the system	システムのタイトル バーを使う
 Used	使用済み
 Used by {} pages	{} ページで使用
@@ -2528,7 +2539,9 @@ e.g. 400 V AC	例: 400 V AC
 e.g. A1, PUMP.2	例: A1、PUMP.2
 e.g. BU, BK, GNYE	例: BU、BK、GNYE
 e.g. CAB1, FIELD	例: CAB1、FIELD
+e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
+e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
 e.g. Motors	例: モーター
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
@@ -2577,6 +2590,8 @@ own class	独自のクラス
 page {}	ページ {}
 part number	部品番号
 part {} not found	部品 {} が見つかりません
+per designation (&EFS/1 and &EMA/1)	識別子ごと (&EFS/1 と &EMA/1)
+per section	セクションごと
 pin and socket	ピンとソケット
 placed / provided by the parts	配置済み / 部品が提供
 reached: PL {}	達成: PL {}

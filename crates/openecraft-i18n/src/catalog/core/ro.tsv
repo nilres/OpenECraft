@@ -231,6 +231,7 @@ Circuit breaker 3-pole QF (GB)	Întrerupător automat tripolar QF (GB)
 Circuit breaker 3-pole QF (GOST)	Întrerupător automat tripolar QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Întrerupător automat tripolar, termomagnetic
 Circuit breaker 4-pole	Întrerupător automat tetrapolar
+Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
 Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
@@ -326,6 +327,7 @@ Counter switch NC	Comutator de numărare NÎ
 Counter switch NO	Comutator de numărare ND
 Country of origin	Țara de origine
 Cover	Copertă
+Cover and front matter	Copertă și pagini introductive
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Pagină de copertă, prezentare monofilară, pagini de schemă, listă de materiale, rapoarte privind climatul carcasei și scurtcircuitul
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Pagină de copertă, cuprins, pagini de schemă cu funcție și loc de montare, listă de dispozitive, listă de materiale, scheme de borne și de cabluri
 Create projects	Creare proiecte
@@ -378,6 +380,7 @@ Density	Densitate
 Description (since last revision)	Descriere (de la ultima revizie)
 Description and part	Descriere și articol
 Description of the last revision	Descrierea ultimei revizii
+Description of the page's document kind (structure management)	Descrierea tipului de document al paginii (gestionarea structurii)
 Description of the page's function (structure management)	Descrierea funcției paginii (gestionare structură)
 Description of the page's location (structure management)	Descrierea locului de montare al paginii (gestionare structură)
 Designer	Proiectant
@@ -427,8 +430,11 @@ Distribution board (IEC 61439)	Tablou de distribuție (IEC 61439)
 Division by zero in the formula	Împărțire la zero în formulă
 Document (embedded file)	Document (fișier încorporat)
 Document A4 portrait	Document A4 portret
+Document kind	Tip de document
 Document kind (&)	Tip de document (&)
-Document kind {} may only contain letters and digits	Tipul de document {} poate conține doar litere și cifre
+Document kind description	Descrierea tipului de document
+Document kind of the page (EFS)	Tipul de document al paginii (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Tipuri de document IEC 61355-1 (DCC, exemple)
 Document number	Număr document
 Document reference	Referință document
 Documentation language	Limba documentației
@@ -604,7 +610,7 @@ From end	De la sfârșit
 From start	De la început
 Frozen route of {} is no longer possible and was routed again	Traseul fixat al lui {} nu mai este posibil și a fost pozat din nou
 Full page name	Nume complet al paginii
-Full page name (=A1+CAB1/3)	Nume complet al paginii (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Nume complet al paginii (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Porțiunea cea mai plină (mm)
 Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
@@ -1174,6 +1180,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	Listă de materiale de proiectare PLM (JSON)
 PV strings	Șiruri fotovoltaice
 Page / column (3.4.1)	Pagină / coloană (3.4.1)
+Page designation	Denumirea paginii
+Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
 Page name	Nume pagină
 Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
@@ -1640,8 +1648,9 @@ Stripping to (mm)	Dezizolare la (mm)
 Stroke	Cursă
 Structure box on page {} sets no structure identifier	Caseta de structură de pe pagina {} nu stabilește niciun identificator de structură
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Casetele de structură de pe pagina {} se suprapun fără ca una să se afle în cealaltă: dispozitivele din ambele preiau structura celei mai mici
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identificatorul de structură {} conține semnul {} al unui aspect de pagină: denumirile de pagină care îl conțin sunt ambigue
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
-Structure identifier {} must not contain blanks or the signs = + - # & / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - # & / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
 Structure identifiers	Identificatori de structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
 Subnet mask	Mască de subrețea
@@ -1705,6 +1714,7 @@ Terminal box	Cutie de borne
 Terminal connection diagram	Schemă de conectare a bornelor
 Terminal data	Date bornă
 Terminal description	Descriere bornă
+Terminal diagrams	Scheme de borne
 Terminal line-up	Dispunere borne
 Terminal marker	Marcaj de bornă
 Terminal of the motor circuit	Borna circuitului motorului

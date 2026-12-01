@@ -24,6 +24,24 @@ fn interruption_references_and_checks_respect_the_connection_scope() {
     assert!(an.issues.iter().any(|i| i.message() == "Interruption point 'A' has no counterpart"));
 }
 
+#[test]
+fn cross_references_name_the_document_kind_of_the_target_page() {
+    let mut prj = project();
+    let idx = Index::build(&prj);
+    let loc = idx.interruption_targets(&prj, &prj.pages[0].symbols[0].interruption_key(), prj.pages[0].symbols[0].id)[0];
+    let (target, other) = (loc.page, 1 - loc.page);
+    for pg in &mut prj.pages {
+        pg.function.clear();
+    }
+    let plain = loc.reference(&prj);
+    prj.pages[target].designation.insert("document".into(), "EFS".into());
+    assert_eq!(loc.reference(&prj), format!("&EFS{plain}"));
+    // Shown in full only from a page of another designation.
+    assert_eq!(loc.reference_from(&prj, other), format!("&EFS{plain}"));
+    prj.pages[other].designation.insert("document".into(), "EFS".into());
+    assert_eq!(loc.reference_from(&prj, other), plain);
+}
+
 /// Four interruption points named `A` on two pages, and a coil on page 2.
 fn project() -> Project {
     let mut prj = Project::default();

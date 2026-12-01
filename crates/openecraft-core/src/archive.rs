@@ -9,7 +9,7 @@ use crate::zip::{read_zip, ZipWriter};
 #[cfg(test)]
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
-use crate::model::{Project, FORMAT};
+use crate::model::{Project, BASE_FORMAT, FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -59,7 +59,7 @@ pub struct Conversion {
 
 impl Conversion {
     pub fn converted(&self) -> bool {
-        self.from < FORMAT
+        self.from < BASE_FORMAT
     }
 
     /// Written by a newer version: data this one does not know is lost on saving.
@@ -72,7 +72,7 @@ impl Conversion {
         if self.newer() {
             Some(tr_fmt!("The file was written by a newer version (format {}): data this version does not know is lost when saving", self.from))
         } else if self.converted() {
-            Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")))
+            Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, BASE_FORMAT, self.steps.join("; ")))
         } else {
             None
         }
@@ -134,7 +134,7 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
 /// Writes the project into an archive.
 pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
     let mut prj = prj.clone();
-    prj.format = FORMAT;
+    prj.format = prj.file_format();
     if opts.compact {
         prj.baselines.clear();
         prj.wiring_marks.clear();
@@ -165,7 +165,7 @@ pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
     let manifest = Manifest {
         generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
         version,
-        format: FORMAT,
+        format: prj.format,
         name: prj.info.name.clone(),
         description: prj.info.description.clone(),
         revision: prj.info.revision.clone(),

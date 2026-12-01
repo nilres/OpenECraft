@@ -60,7 +60,8 @@ An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Derece cinsinden açı, saat yönünün tersine
 Aspects separated by commas, e.g. function,location	Virgülle ayrılmış yönler, ör. function,location
-Assign (default: true) or remove	Ata (varsayılan: true) veya kaldır
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Virgülle ayrılmış yönler, ör. function,location,document (document: sayfa tanımındaki & belge türü; çıkarılırsa kodları kaldırılır)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Virgülle ayrılmış yönler, ör. function,location,document; boş: sayfa tanımı başına bir seviye
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Yerleştirilmiş bir sembole fonksiyon tanımı atar (tanımlar ve şema alınır)
 Asynchronous motors add to the short-circuit current	Asenkron motorlar kısa devre akımına katkıda bulunur
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Otomatik donanım yapılandırması: CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, kartların istasyonlara atanması, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
@@ -123,6 +124,8 @@ Chosen value	Seçilen değer
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Yıldırımdan korunma sisteminin sınıfı, 1 … 4 (I … IV; varsayılan III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Pano yerleşiminin mesafeleri, servis alanı, yükseklikleri, çakışma sınıfları, termik simülasyonu ve üretilebilirliği
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Panoların iklimlendirmesi (IEC/TR 60890): güç kaybı, iç sıcaklık, gereken fan veya soğutma ünitesi ve ısıtma; isteğe bağlı olarak bir panonun ayarlarını değiştirir
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Bir sayfa yönünün kodu: sınıflandırmanın adı, ör. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Bir sayfa yönünün kodu: bu kodun önüne koy (kodların sırası sayfaların sırasıdır); varsayılan: sona
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Çakışma sınıfı: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, kendi sınıfınız veya herhangi biri için *
 Colour as #RRGGBB	#RRGGBB biçiminde renk
 Column and row strips	Sütun ve satır şeritleri
@@ -190,7 +193,7 @@ Default symbol key	Varsayılan sembol anahtarı
 Default value	Varsayılan değer
 Define the identifiers in use (default: true)	Kullanılan tanımlayıcıları tanımla (varsayılan: true)
 Defines a reusable project function definition or changes it	Yeniden kullanılabilir bir proje fonksiyon tanımı tanımlar veya değiştirir
-Defines a structure identifier or changes its description	Bir yapı tanımlayıcısı tanımlar veya açıklamasını değiştirir
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Bir yapı tanımlayıcısını veya bir sayfa yönünün kodunu (belge türü) tanımlar ya da açıklamasını değiştirir
 Defines a user property or changes it	Bir kullanıcı özelliği tanımlar veya değiştirir
 Defines all identifiers in use and / or removes the definitions nobody uses	Kullanılan tüm tanımlayıcıları tanımlar ve / veya kimsenin kullanmadığı tanımları kaldırır
 Definition to start from	Başlangıç tanımı
@@ -243,7 +246,6 @@ Distance of the border from the paper edge in mm	mm cinsinden çerçevenin kâğ
 Distribute vertically (default horizontally)	Dikey dağıt (varsayılan yatay)
 Distributes symbols, texts and graphics evenly between the first and the last one	Sembolleri, metinleri ve grafikleri ilk ve son öğe arasında eşit olarak dağıtır
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlılık faktörü (0: IEC 61439-1, tablo 101)
-Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	Sayfanın IEC 61355'e göre belge türü (devre şeması için EFS), tam adında &EFS olarak gösterilir; boş = yok
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Kapılar ve pencereler: left_in (varsayılan, içeriden bakıldığında menteşe solda, odaya açılır), right_in, left_out, right_out, slide_left veya slide_right
 Draw the contact image below coils (default true)	Kontak görüntüsünü bobinlerin altına çiz (varsayılan true)
 Draw the junction as a connection dot; its routing stays	Parçayı bağlantı noktası olarak çiz; yönlendirmesi kalır
@@ -328,7 +330,6 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Bara işleme makinesinin programını oluşturur: kesimler, zımbalanmış delikler ve bükümler
 Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Bir binaya yıldırımdan korunma sistemi verir veya değiştirir: sınıfı, iniş iletkenlerinin sayısı ve iletkenlerin parçası; mahyalarda ve kırma çizgilerinde yakalama iletkenleri (düz çatılarda bir göz ağı), topraklama elektrotlarına ölçü klemensli iniş iletkenleri; veya kaldırır
-Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	Her sayfaya tipine uygun belge türünü verir (şemalar için &EFS, IEC 61355) veya belge türlerini kaldırır
 Greatest distance of the conductor holders, mm (default 1000)	İletken tutucularının en büyük aralığı, mm (varsayılan 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Bir ray boyunca çatı kancalarının en büyük aralığı (arazi tipi: bir masa boyunca direklerin), mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Öğeleri birlikte seçilen ve taşınan bir montaj grubunda toplar; ad verilmezse öğeler montaj gruplarından çıkar
@@ -839,6 +840,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Bir kablonun saha güzergâhı tanımını ayarlar: geçmesi gereken düğümler ve kullanmaması gereken segmentler
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Pano alt kenarının zeminden yüksekliğini ayarlar (cihazların, klemenslerin ve kumanda elemanlarının yükseklikleri kontrol edilir)
 Sets the level (multi-level terminals) or jumper number of a terminal	Bir klemensin katını (katlı klemensler) veya köprü numarasını ayarlar
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Sayfa ağacının seviyelerini (gezgin, PDF yer işaretleri, içindekiler, sıralama) ve sayfa numaralarının neyin içinde sayıldığını ayarlar
 Sets the numbering scheme of the wires (only the given settings) and shows it	Tellerin numaralandırma şemasını ayarlar (yalnızca verilen ayarlar) ve gösterir
 Sets the plot frame of all pages that do not choose one	Kendi çerçevesini seçmeyen tüm sayfaların çizim çerçevesini ayarlar
 Sets the shield and the outer diameter of a cable	Bir kablonun ekranını ve dış çapını ayarlar
@@ -891,9 +893,10 @@ Smallest inner radius as a multiple of the thickness	Kalınlığın katı olarak
 Smallest room kept, m² (default 1; kept with the floor plan)	Korunan en küçük oda, m² (varsayılan 1; kat planıyla saklanır)
 Smallest web at cutouts	Kesimlerdeki en küçük ara
 Smallest web between holes	Delikler arası en küçük ara
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sayfaları bölümler içinde tanımlarına göre sıralar: sayfa ağacının seviyelerine göre (seviye yoksa tüm yönlere göre), bir sayfa yönünün kodlarına tanımlanma sırasıyla, ardından sayfa numarasına göre
 Spare terminals at the end of the strip	Şeridin sonundaki yedek klemensler
 Springback in percent of the angle	Açının yüzdesi olarak geri esneme
-Start again on every page whose structure differs from the page before	Yapısı önceki sayfadan farklı olan her sayfada yeniden başla
+Start again on every page whose designation (structure and document kind) differs from the page before	Tanımı (yapı ve belge türü) önceki sayfadan farklı olan her sayfada yeniden başla
 Start and end are the same connection point	Başlangıç ve bitiş aynı bağlantı noktası
 Start and end point of the line	Çizginin başlangıç ve bitiş noktası
 Start: device tag and connection point, e.g. -K1:A1	Başlangıç: cihaz etiketi ve bağlantı noktası, ör. -K1:A1
@@ -1095,7 +1098,7 @@ Y position in mm (downwards)	mm cinsinden Y konumu (aşağı doğru)
 Z of the point in mm from the rear wall of the enclosure	Noktanın panonun arka duvarından mm cinsinden Z değeri
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes
-assignment (==), function (=), installation (++), location (+), other (#) or product (-)	assignment (==), function (=), installation (++), location (+), other (#) veya product (-)
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) veya document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left veya right; elle yerleştirilen metinleri bırakır
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip veya adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle veya auto (yerleşimin yüksük ayarına göre)
@@ -1109,6 +1112,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
 foundation, ring or rod	foundation, ring veya rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted veya middle_wall_mounted_covered
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) veya document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker veya other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (çatıda çubuk tutucu) veya concrete_base (düz çatılarda)
 hose, tube or pipe	hose, tube veya pipe
@@ -1123,6 +1127,7 @@ mounted, problem or open	mounted, problem veya open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond veya accessory
 numbers or letters	numbers veya letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (çatı kancaları üzerinde), tilted (eğimli) veya east_west (doğu-batı, düz çatılar); arazi tipi: ground (direkler üzerinde)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (varsayılan: bölüm başına bir kez numara) veya per_designation (&EFS/1 ve &EMA/1)
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof veya bottom
 plug_in, saddle or wire	plug_in, saddle veya wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp veya canopen

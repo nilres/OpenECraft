@@ -80,6 +80,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Code	Код
 Coding: {}	Кодування: {}
 Coil voltage	Напруга котушки
 Collision class	Клас колізій
@@ -155,6 +156,7 @@ Discard changes	Скасувати зміни
 Disconnector, main switch	Роз’єднувач, головний вимикач
 Display	Відображення
 Document	Документ
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) сторінки, напр. EFS (коди: list_structure); порожньо: немає
 Documentation	Документація
 Documents	Документи
 Done	Виконано
@@ -534,6 +536,7 @@ Remark	Примітка
 Remove	Вилучити
 Remove from favorites	Вилучити з вибраного
 Remove the boundary	Видалити межу
+Remove the level	Видалити рівень
 Remove the lightning protection system	Видалити блискавкозахист
 Remove the reference point	Видалити опорну точку
 Repair	Ремонт

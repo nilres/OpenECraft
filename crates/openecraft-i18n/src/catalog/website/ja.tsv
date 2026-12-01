@@ -229,7 +229,7 @@ PLC and automation	PLC と自動化
 Page not found	ページが見つかりません
 Page not found – OpenECraft	ページが見つかりません – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	ページと構造ボックスがアスペクトを持ち、デバイスはそれを引き継ぎます。タグにはページと異なる部分だけが表示されます。
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	ページはページタイプに応じた文書種別を取得し、ナビゲーターはデバイスをタイプ別にもグループ化します。
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	ページはプロジェクトのコードによる文書種別を持ち、ナビゲーターはデバイスを種類でもグループ化します。
 Panel layout in 3D	3D の盤レイアウト
 Parts and data portal	部品とデータポータル
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	部品は CSV、BMEcat、EPLAN 部品 XML、EDZ ファイルから、制御盤用の STEP モデルとともに取り込めます。

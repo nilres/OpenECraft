@@ -231,6 +231,7 @@ Circuit breaker 3-pole QF (GB)	Disjuntor tripolar QF (GB)
 Circuit breaker 3-pole QF (GOST)	Disjuntor tripolar QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Disjuntor tripolar, termomagnético
 Circuit breaker 4-pole	Disjuntor 4 polos
+Circuit diagrams	Esquemas elétricos
 Circuits, protective devices, switches and terminals labelled	Circuitos, dispositivos de proteção, interruptores e bornes identificados
 Circular milling	Fresamento circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classes da edição de 2019 segundo a função inerente: -KF1 relé, -QA1 contator, -SJ1 botão
@@ -326,6 +327,7 @@ Counter switch NC	Chave contadora NF
 Counter switch NO	Chave contadora NA
 Country of origin	País de origem
 Cover	Capa
+Cover and front matter	Capa e páginas preliminares
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Folha de rosto, visão geral unifilar, páginas de esquema elétrico, lista de materiais, relatórios de clima do gabinete e de curto-circuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Folha de rosto, sumário, páginas de esquema elétrico com função e localização, lista de dispositivos, lista de materiais, diagramas de bornes e de cabos
 Create projects	Criar projetos
@@ -378,6 +380,7 @@ Density	Densidade
 Description (since last revision)	Descrição (desde a última revisão)
 Description and part	Descrição e peça
 Description of the last revision	Descrição da última revisão
+Description of the page's document kind (structure management)	Descrição do tipo de documento da página (gerenciamento de estruturas)
 Description of the page's function (structure management)	Descrição da função da página (gerenciamento de estruturas)
 Description of the page's location (structure management)	Descrição da localização da página (gerenciamento de estruturas)
 Designer	Projetista
@@ -427,8 +430,11 @@ Distribution board (IEC 61439)	Quadro de distribuição (IEC 61439)
 Division by zero in the formula	Divisão por zero na fórmula
 Document (embedded file)	Documento (arquivo incorporado)
 Document A4 portrait	Documento A4 retrato
+Document kind	Tipo de documento
 Document kind (&)	Tipo de documento (&)
-Document kind {} may only contain letters and digits	O tipo de documento {} só pode conter letras e dígitos
+Document kind description	Descrição do tipo de documento
+Document kind of the page (EFS)	Tipo de documento da página (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Tipos de documento IEC 61355-1 (DCC, exemplos)
 Document number	Número do documento
 Document reference	Referência do documento
 Documentation language	Idioma da documentação
@@ -604,7 +610,7 @@ From end	A partir do fim
 From start	A partir do início
 Frozen route of {} is no longer possible and was routed again	A rota congelada de {} não é mais possível e foi roteada novamente
 Full page name	Nome completo da página
-Full page name (=A1+CAB1/3)	Nome completo da página (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Nome completo da página (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Trecho mais cheio (mm)
 Function and location	Função e localização
 Function category	Categoria de função
@@ -1174,6 +1180,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	BOM de engenharia do PLM (JSON)
 PV strings	Strings fotovoltaicas
 Page / column (3.4.1)	Página / coluna (3.4.1)
+Page designation	Designação da página
+Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page name	Nome da página
 Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
 Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
@@ -1640,8 +1648,9 @@ Stripping to (mm)	Decapagem para (mm)
 Stroke	Curso
 Structure box on page {} sets no structure identifier	A caixa de estrutura da página {} não define nenhum identificador de estrutura
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Caixas de estrutura da página {} se sobrepõem sem que uma esteja dentro da outra: os dispositivos em ambas recebem a estrutura da menor
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	O identificador de estrutura {} contém o sinal {} de um aspecto de página: as designações de página com ele são ambíguas
 Structure identifier {} is not defined in the structure management	O identificador de estrutura {} não está definido no gerenciamento de estruturas
-Structure identifier {} must not contain blanks or the signs = + - # & / :	O identificador de estrutura {} não pode conter espaços nem os sinais = + - # & / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	O identificador de estrutura {} não pode conter espaços nem os sinais = + - & # / :
 Structure identifiers	Identificadores de estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
 Subnet mask	Máscara de sub-rede
@@ -1705,6 +1714,7 @@ Terminal box	Caixa de bornes
 Terminal connection diagram	Diagrama de conexões de bornes
 Terminal data	Dados do borne
 Terminal description	Descrição do borne
+Terminal diagrams	Diagramas de bornes
 Terminal line-up	Alinhamento de bornes
 Terminal marker	Marcador de borne
 Terminal of the motor circuit	Borne do circuito do motor

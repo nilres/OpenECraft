@@ -92,6 +92,7 @@ Accepted messages ({})	Mensagens aceitas ({})
 Active	Ativa
 Actuators on the door	Atuadores na porta
 Add a command	Adicionar um comando
+Add a level	Adicionar nível
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
 Add control point	Adicionar ponto de passagem
 Add filter	Adicionar filtro
@@ -334,6 +335,7 @@ Circuits of a generic manifold	Circuitos de um coletor genérico
 Circuits of the schematic	Circuitos do esquema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe do SPDA: a distância das descidas, a malha dos telhados planos e o ângulo de proteção
 Class {}	Classe {}
+Classification	Classificação
 Clear	Limpar
 Clear the search	Limpar a pesquisa
 Clearance	Folga
@@ -396,6 +398,7 @@ Closed / filled	Fechado / preenchido
 Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
 Closes the project, asking to save unsaved changes, and shows the start page	Fecha o projeto, perguntando se deseja salvar as alterações não salvas, e mostra a página inicial
+Codes of the structure management	Códigos do gerenciamento de estruturas
 Collaboration	Colaboração
 Collect texts from the project	Coletar textos do projeto
 Collision classes	Classes de colisão
@@ -635,8 +638,6 @@ Divider	Separador
 Do not look for updates	Não procurar atualizações
 Do the gesture…	Faça o gesto…
 Dock	Acoplar
-Document kind (IEC 61355)	Tipo de documento (IEC 61355)
-Document kinds of the pages (IEC 61355)	Tipos de documento das páginas (IEC 61355)
 Document {} embedded ({})	Documento {} incorporado ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Não instala a atualização baixada quando você fechar o OpenECraft desta vez; ela é oferecida de novo na próxima inicialização
 Does not offer this release of OpenECraft again; a newer one is offered as before	Não oferece mais esta versão do OpenECraft; uma mais nova é oferecida como antes
@@ -716,6 +717,7 @@ Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
+Earlier in the order of the pages	Antes na ordem das páginas
 Earth electrodes	Eletrodos de aterramento
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Eletrodos de aterramento de um edifício (de fundação e em anel, hastes colocadas com um clique na planta de situação) e a sua proteção contra descargas atmosféricas com os captores colocados com um clique nos telhados
 Earth rod placed at building {}; click for the next one · Esc: stop	Haste de aterramento colocada no edifício {}; clique para a próxima · Esc: parar
@@ -759,7 +761,6 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
-Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Cada página recebe em seu nome completo o tipo de documento correspondente ao seu tipo: =A1+CAB1&EFS/3 para um esquema elétrico
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
 Example projects	Projetos de exemplo
@@ -1105,6 +1106,7 @@ Large dot	Ponto grande
 Larger texts and buttons for a touch screen at the workbench	Textos e botões maiores para uma tela sensível ao toque na bancada
 Largest mesh	Maior malha
 Last save confirmed by the project server: {}	Último salvamento confirmado pelo servidor de projetos: {}
+Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
 Layer	Camada
 Layer {}	Camada {}
@@ -1450,6 +1452,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Na tela 
 On startup	Ao iniciar
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
 One leaf	Uma folha
+One level down	Um nível abaixo
+One level up	Um nível acima
 One row per label	Uma linha por etiqueta
 Only devices on the current page	Somente dispositivos na página atual
 Only frames no page uses can be deleted	Somente molduras que nenhuma página usa podem ser excluídas
@@ -1568,9 +1572,11 @@ Page macro	Macro de página
 Page macro {} inserted as page {}	Macro de página {} inserida como página {}
 Page macro: {}	Macro de página: {}
 Page name / number	Nome / número da página
+Page numbers count	Numeração das páginas
 Page properties…	Propriedades da página…
 Page template {} saved	Modelo de página {} salvo
 Page templates (JSON) from another project	Modelos de página (JSON) de outro projeto
+Page tree	Árvore de páginas
 Page {} (deleted)	Página {} (excluída)
 Page {} ({})	Página {} ({})
 Page {} is now page {}	A página {} agora é a página {}
@@ -1579,6 +1585,7 @@ Page {} – {}	Página {} – {}
 Pages and templates using the frame follow	As páginas e os modelos que usam a moldura acompanham
 Pages of revision {}	Páginas da revisão {}
 Pages of the selected block	Páginas do bloco selecionado
+Pages sorted by designation	Páginas ordenadas por designação
 Pages using it get the project default	As páginas que o utilizam recebem o padrão do projeto
 Pages, panel layout and plans	Páginas, layout do painel e plantas
 Pairs in schematic order (1-2, 3-4 …)	Pares na ordem do esquema elétrico (1-2, 3-4 …)
@@ -1592,7 +1599,7 @@ Parameter	Parâmetro
 Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
 Parent section	Seção superior
-Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Parte do nome completo da página (=A1+CAB1&EFS/3), não dos identificadores de dispositivo; EFS é um esquema elétrico
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
 Part selection from the parts database	Seleção de peças do banco de dados de peças
 Part selection – {}	Seleção de peças – {}
@@ -1817,6 +1824,7 @@ Rename devices	Renomear dispositivos
 Rename device…	Renomear dispositivo…
 Rename in the whole project	Renomear em todo o projeto
 Rename property	Renomear propriedade
+Renames the code on all pages	Renomeia o código em todas as páginas
 Renames the devices (all their functions, also on other pages)	Renomeia os dispositivos (todas as suas funções, também em outras páginas)
 Renames the identifier and the levels below it on all pages and in all device tags	Renomeia o identificador e os níveis abaixo dele em todas as páginas e em todos os identificadores de dispositivo
 Renames the identifier on all pages and in all device tags	Renomeia o identificador em todas as páginas e em todos os identificadores de dispositivo
@@ -2138,6 +2146,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Alguns fios não têm comprimento: posicione seus dispositivos no layout do painel ou defina o comprimento do campo.
 Sort by designation	Classificar por designação
 Sort order	Ordem de classificação
+Sort pages by designation	Ordenar páginas por designação
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordena as páginas dentro de suas seções por sua designação: os níveis da árvore de páginas e a ordem dos tipos de documento (gerenciamento de estruturas)
 Source language	Idioma de origem
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
@@ -2283,6 +2293,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	O fio horizontal
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
 The lock was refused	O bloqueio foi recusado
 The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustado a esta área mantendo a proporção
@@ -2300,6 +2311,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	O projeto aberto é uma cópia de recuperação local. Suas alterações não estão salvas no servidor de projetos; antes de o projeto compartilhado abrir, você decide se as salva localmente ou as descarta.
 The page name gets the section number	O nome da página recebe o número da seção
 The page type, plot frame, title block, structure, description and the whole content are saved.	O tipo de página, a moldura de plotagem, o selo, a estrutura, a descrição e todo o conteúdo são salvos.
+The pages are already in the order of their designation	As páginas já estão na ordem de sua designação
 The pages it generated stay	As páginas geradas por ele permanecem
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
@@ -2401,7 +2413,6 @@ Upload to {}	Enviar para {}
 Upstream part	Peça a montante
 Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
-Use the document kind of the page's kind	Usar o tipo de documento correspondente ao tipo da página
 Use the title bar of the system	Usar a barra de título do sistema
 Used	Usado
 Used by {} pages	Usado por {} páginas
@@ -2561,7 +2572,9 @@ e.g. 400 V AC	ex.: 400 V CA
 e.g. A1, PUMP.2	ex.: A1, PUMP.2
 e.g. BU, BK, GNYE	ex.: BU, BK, GNYE
 e.g. CAB1, FIELD	ex.: CAB1, FIELD
+e.g. EFS	ex.: EFS
 e.g. HALL1, PLANT2	ex.: HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	ex.: IEC 61355-1 (DCC)
 e.g. Motors	ex.: Motores
 e.g. NAME=Pump; POWER={POWER}	ex.: NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	por exemplo, PRD, UTIL
@@ -2612,6 +2625,8 @@ own class	classe própria
 page {}	página {}
 part number	número da peça
 part {} not found	peça {} não encontrada
+per designation (&EFS/1 and &EMA/1)	por designação (&EFS/1 e &EMA/1)
+per section	por seção
 pin and socket	pino e soquete
 placed / provided by the parts	posicionado / fornecido pelas peças
 reached: PL {}	atingido: PL {}

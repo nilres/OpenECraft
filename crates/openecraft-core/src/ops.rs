@@ -124,9 +124,6 @@ pub fn blank_page(prj: &Project) -> Option<usize> {
 pub fn insert_page(prj: &mut Project, at: usize, mut page: Page) -> usize {
     let at = at.min(prj.pages.len());
     page.section = sections::section_at(prj, at);
-    if prj.structures.document_kinds && page.document_kind.is_empty() {
-        page.document_kind = crate::structure::default_document_kind(page.kind).to_string();
-    }
     prj.pages.insert(at, page);
     at
 }

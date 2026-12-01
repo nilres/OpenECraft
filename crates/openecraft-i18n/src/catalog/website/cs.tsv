@@ -320,7 +320,7 @@ PLC and automation	PLC a automatizace
 Page not found	Stránka nenalezena
 Page not found – OpenECraft	Stránka nenalezena – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Aspekty nesou stránky a rámečky struktury, přístroje je přebírají a označení ukazují jen to, co se liší od jejich stránky.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Stránky dostanou druh dokumentu podle svého typu a navigátor navíc seskupuje přístroje podle typu.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Stránky nesou druh dokumentu s kódy projektu a navigátor seskupuje přístroje také podle typu.
 Paid license	Placená licence
 Panel builders	Výrobci rozváděčů
 Panel layout in 3D	Rozvržení rozváděče ve 3D

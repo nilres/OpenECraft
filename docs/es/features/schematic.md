@@ -97,9 +97,9 @@ estructura pueden llevar una asignación funcional (`==`), un lugar de instalaci
 identificador `==PRD=A1++HALL1+CAB1#S1-U1-K1`; la *Gestión de identificadores de
 estructura* elige cuáles usan las páginas. Un identificador puede tener niveles
 separados por un punto (`=A1.P2`): la gestión de identificadores los muestra como un
-árbol, y el navegador agrupa las páginas y los dispositivos por niveles (*Agrupar las
-páginas por estructura*). Renombrar un nivel renombra también los niveles que tiene
-debajo. Las plantillas empiezan la estructura de una máquina, una planta de proceso,
+árbol, y el navegador de dispositivos agrupa los dispositivos por niveles. Renombrar un nivel
+renombra también los niveles que tiene debajo. Los proyectos que usan estos aspectos o
+códigos de letras se escriben en el formato de archivo 3. Las plantillas empiezan la estructura de una máquina, una planta de proceso,
 una línea de fabricación, un sistema de suministro eléctrico o un edificio con
 identificadores de ejemplo.
 
@@ -115,14 +115,29 @@ con todas sus funciones (un identificador ya ocupado recibe el número siguiente
 elección, los dispositivos reciben las letras de sus símbolos y no se comprueba nada.
 Los plugins añaden esquemas propios. Línea de comandos: `letter_schemes`.
 
-**Tipos de documento y tipos.** *Tipos de documento de las páginas (IEC 61355)* da a
-cada página el tipo de documento de su clase en su nombre completo, `=A1+CAB1&EFS/3`
-(`&EFS` esquema de circuitos, `&EMA` esquemas de conexiones y de bornes, `&EMB`
-esquemas de cables, `&EPB` lista de piezas, `&ELU` plano de montaje); las propiedades
-de la página lo cambian. El aspecto tipo de la IEC 81346-1:2022 (`%`) es el número de
-tipo de la pieza de un dispositivo: el navegador de dispositivos agrupa los
-dispositivos por él, la propiedad *Designación de tipo (%)* lo muestra. Comandos
-`set_document_kinds`, `list_type_designations`.
+**Tipos.** El aspecto tipo de la IEC 81346-1:2022 (`%`) es el número de tipo de la pieza
+de un dispositivo: el navegador de dispositivos agrupa los dispositivos por él, la
+propiedad *Designación de tipo (%)* lo muestra. Comando `list_type_designations`.
+
+**Tipo de documento (`&`, IEC 61355).** Las páginas también pueden llevar un tipo de
+documento, la cuarta parte de la designación de página (`=F1+MC&EFS/3`): se activa con
+*Tipo de documento &* en la gestión de identificadores de estructura, donde también se
+definen sus códigos, escritos o tomados de una plantilla (*Tipos de documento IEC
+61355-1 (DCC, ejemplos)*); su orden es el orden de las páginas. Sirve cualquier
+clasificación, DCC de IEC 61355-1, ICC de IEC/ISO 81355-1 o una lista del cliente: los
+códigos son datos del proyecto. Las propiedades de la página fijan el tipo de documento
+de una página. Los dispositivos no lo heredan: nombra la página en las referencias
+cruzadas, los marcadores PDF, las selecciones de páginas (`&EFS` selecciona todas sus
+páginas) y los cajetines (`{page.document}`, `{page.document.description}`,
+`{page.designation}`). El *Árbol de páginas* de la gestión de identificadores de
+estructura elige los niveles de las páginas agrupadas por estructura (p. ej. `=` → `+` →
+`&`) para el navegador, la página web del servidor de proyectos, los marcadores PDF y el
+índice (una columna por nivel); los números de página pueden contar por designación, de
+modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* ordena las
+páginas según ella. Los archivos sin tipo de documento mantienen el formato de archivo 2;
+las versiones anteriores abren los archivos que lo tienen y avisan de que se pierde al
+guardar. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
+`set_page_tree`, `sort_pages`.
 
 ## Referencias cruzadas en vivo
 

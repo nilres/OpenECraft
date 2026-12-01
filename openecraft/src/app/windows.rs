@@ -485,6 +485,7 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Page properties"), "page_properties", None);
         let mut open = !esc;
         let mut apply_structure = None;
+        let mut apply_code = None;
         let mut document_action = None;
         let mut move_to = None;
         if pi < self.session.prj.pages.len() {
@@ -492,6 +493,7 @@ impl App {
             let frame_names = openecraft_core::frame::names(&self.session.prj);
             let page_aspects = self.session.prj.structures.page_aspects();
             let structure_entries = self.session.prj.structures.entries.clone();
+            let structures = self.session.prj.structures.clone();
             let reports = self.report_list("");
             let levels: Vec<(u64, String)> = self.session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
@@ -596,7 +598,7 @@ impl App {
                 }
                 ui.separator();
                 apply_structure = page_structure_ui(ui, pg, pi, &page_aspects, &structure_entries);
-                document_kind_ui(ui, pg);
+                apply_code = page_aspects_ui(ui, pg, pi, &structures);
             });
         } else {
             open = false;
@@ -611,6 +613,12 @@ impl App {
         }
         if let Some((dt, move_devices)) = apply_structure {
             ops::set_page_structure(&mut self.session.prj, pi, &dt, move_devices);
+        }
+        if let Some((kind, code)) = apply_code {
+            match openecraft_core::structure::check_code(kind, &code) {
+                Ok(code) => openecraft_core::structure::set_page_aspect(&mut self.session.prj, pi, kind, &code),
+                Err(e) => self.notify_error(ctx, e),
+            }
         }
         if let Some(id) = move_to {
             self.section_action(ctx, sections_ui::SectionAction::MovePage(pi, id));
@@ -698,24 +706,45 @@ fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[As
     apply
 }
 
-/// The document kind of a page (IEC 61355, `&EFS`), with the one of its kind as hint.
-fn document_kind_ui(ui: &mut egui::Ui, pg: &mut Page) {
-    ui.horizontal(|ui| {
-        ui.label(tr("Document kind (IEC 61355)"));
-        ui.label("&");
-        let mut text = pg.document_kind.clone();
-        let suggested = openecraft_core::structure::default_document_kind(pg.kind);
-        let r = ui.add(egui::TextEdit::singleline(&mut text).hint_text(suggested).desired_width(80.0));
-        if r.changed() {
-            if let Ok(k) = openecraft_core::structure::check_document_kind(&text) {
-                pg.document_kind = k;
+/// The page aspects of the page properties (document kind) the project uses or the
+/// page has: a code typed in (taken when the field is left) or one of the defined
+/// codes. Returns the code to set.
+fn page_aspects_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, structures: &openecraft_core::structure::Structures) -> Option<(&'static openecraft_core::structure::PageAspectKind, String)> {
+    let mut out = None;
+    for kind in openecraft_core::structure::PAGE_ASPECTS.iter().filter(|k| structures.page_aspect(k.key).is_some() || !k.of(pg).is_empty()) {
+        ui.horizontal(|ui| {
+            ui.label(format!("{}  {}", kind.title(), kind.prefix));
+            let key = ui.scope_id().with(("page_aspect", pi, kind.key));
+            let mut text: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| kind.of(pg).to_string());
+            let r = ui.add_enabled(!pg.locked, egui::TextEdit::singleline(&mut text).hint_text(tr("e.g. EFS")).desired_width(80.0));
+            if r.has_focus() {
+                ui.data_mut(|d| d.insert_temp(key, text.clone()));
+            } else {
+                ui.data_mut(|d| d.remove::<String>(key));
             }
-        }
-        r.on_hover_text(tr("Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram"));
-        if !suggested.is_empty() && pg.document_kind != suggested && icons::button(ui, Icon::Undo, tr("Use the document kind of the page's kind")).clicked() {
-            pg.document_kind = suggested.to_string();
-        }
-    });
+            if r.lost_focus() && text.trim() != kind.of(pg) {
+                out = Some((kind, text.trim().to_string()));
+            }
+            let codes = structures.page_aspect(kind.key).map(|p| p.entries.as_slice()).unwrap_or_default();
+            ui.add_enabled_ui(!codes.is_empty() && !pg.locked, |ui| {
+                let r = icons::button(ui, Icon::ChevronDown, tr("Codes of the structure management"));
+                egui::Popup::menu(&r).show(|ui| {
+                    if ui.button(tr("(none)")).clicked() {
+                        out = Some((kind, String::new()));
+                        ui.close();
+                    }
+                    for c in codes {
+                        if ui.button(format!("{}  {}", kind.format(&c.id), c.description)).clicked() {
+                            out = Some((kind, c.id.clone()));
+                            ui.close();
+                        }
+                    }
+                });
+            });
+            ui.weak(structures.code_description(kind.key, kind.of(pg)));
+        });
+    }
+    out
 }
 
 /// The options of an installation plan page: scale, rooms, what is shown and the parts

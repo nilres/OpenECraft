@@ -58,7 +58,8 @@ An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필�
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
 Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
-Assign (default: true) or remove	할당(기본값: true) 또는 제거
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	배치된 심볼에 기능 정의를 지정합니다(명칭과 스키마를 가져옴)
 Asynchronous motors add to the short-circuit current	비동기 모터가 단락 전류에 기여함
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	자동 하드웨어 구성: CPU와 버스 커플러용 스테이션, 버스 시스템, 스테이션에 카드 지정, 슬롯, 시작 주소, 점 주소, IP 주소 및 라인 토폴로지
@@ -121,6 +122,8 @@ Chosen value	선택한 값
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	피뢰 시스템 등급, 1 … 4 (I … IV, 기본값 III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	패널 레이아웃의 이격 거리, 서비스 공간, 높이, 충돌 클래스, 열 시뮬레이션 및 제조 가능성
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	외함의 온도 관리(IEC/TR 60890): 전력 손실, 내부 온도, 필요한 팬 또는 냉각 장치와 히터. 선택적으로 한 외함의 설정을 변경합니다
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	페이지 측면의 코드: 분류 이름, 예: IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	페이지 측면의 코드: 이 코드 앞에 배치(코드 순서가 페이지 순서임), 기본값: 끝에
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	충돌 클래스: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, 자체 클래스 또는 모두는 *
 Colour as #RRGGBB	색(#RRGGBB)
 Column and row strips	열 및 행 눈금
@@ -188,7 +191,7 @@ Default symbol key	기본 심볼 키
 Default value	기본값
 Define the identifiers in use (default: true)	사용 중인 식별자 정의(기본값: true)
 Defines a reusable project function definition or changes it	재사용 가능한 프로젝트 기능 정의를 정의하거나 변경합니다
-Defines a structure identifier or changes its description	구조 식별자를 정의하거나 설명을 변경합니다
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	구조 식별자 또는 페이지 측면의 코드(문서 종류)를 정의하거나 설명을 변경합니다
 Defines a user property or changes it	사용자 속성을 정의하거나 변경합니다
 Defines all identifiers in use and / or removes the definitions nobody uses	사용 중인 모든 식별자를 정의하거나 아무도 사용하지 않는 정의를 제거합니다
 Definition to start from	시작 정의
@@ -241,7 +244,6 @@ Distance of the border from the paper edge in mm	용지 가장자리에서 테�
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
-Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	IEC 61355에 따른 페이지의 문서 종류(회로도는 EFS). 전체 이름에 &EFS로 표시됩니다. 비우면 없음
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
 Draw the contact image below coils (default true)	코일 아래에 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
@@ -326,7 +328,6 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	부스바 가공기 프로그램(절단, 펀칭 구멍 및 굽힘)을 생성합니다
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
-Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	모든 페이지에 페이지 유형에 맞는 문서 종류(회로도는 &EFS, IEC 61355)를 지정하거나 문서 종류를 제거합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
@@ -833,6 +834,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	케이블의 필드 경로 정의(통과해야 하는 노드 및 사용하지 않을 구간)를 설정합니다
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	바닥으로부터 외함 하단까지의 높이를 설정합니다(장치, 단자 및 조작부의 높이가 검사됨)
 Sets the level (multi-level terminals) or jumper number of a terminal	단자의 단(다단 단자) 또는 점퍼 번호를 설정합니다
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	페이지 트리의 레벨(탐색기, PDF 책갈피, 목차, 정렬)과 페이지 번호를 세는 범위를 설정합니다
 Sets the numbering scheme of the wires (only the given settings) and shows it	전선 번호 지정 체계를 설정하고(지정한 설정만) 표시합니다
 Sets the plot frame of all pages that do not choose one	프레임을 선택하지 않은 모든 페이지의 플롯 프레임을 설정합니다
 Sets the shield and the outer diameter of a cable	케이블의 차폐와 외경을 설정합니다
@@ -885,9 +887,10 @@ Smallest inner radius as a multiple of the thickness	두께의 배수로 나타�
 Smallest room kept, m² (default 1; kept with the floor plan)	유지할 가장 작은 방, m²(기본값 1, 평면도와 함께 저장)
 Smallest web at cutouts	컷아웃의 최소 웹
 Smallest web between holes	구멍 사이 최소 웹
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨순(레벨이 없으면 모든 측면순), 페이지 측면 코드의 정의 순서, 그다음 페이지 번호순
 Spare terminals at the end of the strip	단자대 끝의 예비 단자
 Springback in percent of the angle	각도 대비 스프링백(%)
-Start again on every page whose structure differs from the page before	구조가 이전 페이지와 다른 페이지마다 다시 시작
+Start again on every page whose designation (structure and document kind) differs from the page before	식별자(구조 및 문서 종류)가 이전 페이지와 다른 페이지마다 다시 시작
 Start and end are the same connection point	시작과 끝이 같은 연결 지점입니다
 Start and end point of the line	선의 시작점과 끝점
 Start: device tag and connection point, e.g. -K1:A1	시작: 장치 태그 및 연결 지점(예: -K1:A1)
@@ -1089,7 +1092,7 @@ Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
 Z of the point in mm from the rear wall of the enclosure	외함 후면 벽부터 점의 Z(mm)
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
-assignment (==), function (=), installation (++), location (+), other (#) or product (-)	기능 할당(==), 기능(=), 설치 장소(++), 위치(+), 기타(#) 또는 제품(-)
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left 또는 right. 수동으로 배치된 텍스트를 버립니다
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip 또는 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle 또는 auto(레이아웃의 페룰 설정을 따름)
@@ -1103,6 +1106,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false이면 승인을 취소합니다(기본값 true)
 foundation, ring or rod	foundation, ring 또는 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted 또는 middle_wall_mounted_covered
+function (=), installation (++), location (+), product (-) or document (&)	function(=), installation(++), location(+), product(-) 또는 document(&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 또는 other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
 hose, tube or pipe	hose, tube 또는 pipe
@@ -1117,6 +1121,7 @@ mounted, problem or open	mounted, problem 또는 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section(기본값: 구역마다 번호 한 번) 또는 per_designation(&EFS/1 및 &EMA/1)
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
 plug_in, saddle or wire	plug_in, saddle 또는 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp 또는 canopen

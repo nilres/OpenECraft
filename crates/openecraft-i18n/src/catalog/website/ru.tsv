@@ -320,7 +320,7 @@ PLC and automation	ПЛК и автоматизация
 Page not found	Страница не найдена
 Page not found – OpenECraft	Страница не найдена – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Аспекты задаются листами и рамками структуры, устройства получают их, а обозначения показывают только то, что отличается от их листа.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Листы получают вид документа по своему типу, а навигатор также группирует устройства по их типу.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Листы несут вид документа с кодами проекта, а навигатор группирует устройства также по их типу.
 Paid license	Платная лицензия
 Panel builders	Производители электрошкафов
 Panel layout in 3D	Компоновка шкафа в 3D

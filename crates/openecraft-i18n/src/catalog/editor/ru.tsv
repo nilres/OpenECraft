@@ -92,6 +92,7 @@ Accepted messages ({})	Принятые сообщения ({})
 Active	Активна
 Actuators on the door	Органы управления на двери
 Add a command	Добавить команду
+Add a level	Добавить уровень
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
 Add control point	Добавить опорную точку
 Add filter	Добавить фильтр
@@ -334,6 +335,7 @@ Circuits of a generic manifold	Контуры типового распреде�
 Circuits of the schematic	Цепи схемы
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Класс молниезащиты: расстояние между токоотводами, ячейка плоских крыш и защитный угол
 Class {}	Класс {}
+Classification	Классификация
 Clear	Очистить
 Clear the search	Очистить поиск
 Clearance	Зазор
@@ -396,6 +398,7 @@ Closed / filled	Замкнутый / с заливкой
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the start page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
+Codes of the structure management	Коды управления структурой
 Collaboration	Совместная работа
 Collect texts from the project	Собрать тексты из проекта
 Collision classes	Классы коллизий
@@ -634,8 +637,6 @@ Divider	Перегородка
 Do not look for updates	Не искать обновления
 Do the gesture…	Выполните жест…
 Dock	Закрепить
-Document kind (IEC 61355)	Вид документа (IEC 61355)
-Document kinds of the pages (IEC 61355)	Виды документов листов (IEC 61355)
 Document {} embedded ({})	Документ {} встроен ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не устанавливает загруженное обновление при этом закрытии OpenECraft; оно будет снова предложено при следующем запуске
 Does not offer this release of OpenECraft again; a newer one is offered as before	Больше не предлагает эту версию OpenECraft; более новая предлагается как прежде
@@ -715,6 +716,7 @@ Duct fill limit	Предел заполнения канала
 Duplicate	Дублировать
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
+Earlier in the order of the pages	Раньше в порядке листов
 Earth electrodes	Заземлители
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлители здания (фундаментный и кольцевой, вертикальные заземлители щелчком на ситуационном плане) и его молниезащита с молниеприёмными стержнями, установленными щелчком на крышах
 Earth rod placed at building {}; click for the next one · Esc: stop	Вертикальный заземлитель установлен у здания {}; щёлкните для следующего · Esc: стоп
@@ -758,7 +760,6 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Любая команда редактора и плагинов по имени
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
-Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Каждый лист получает в полном имени вид документа по своему типу: =A1+CAB1&EFS/3 для принципиальной схемы
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Example projects	Примеры проектов
@@ -1104,6 +1105,7 @@ Large dot	Крупная точка
 Larger texts and buttons for a touch screen at the workbench	Более крупные тексты и кнопки для сенсорного экрана на рабочем месте
 Largest mesh	Наибольшая ячейка
 Last save confirmed by the project server: {}	Последнее сохранение, подтверждённое сервером проектов: {}
+Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
 Layer	Слой
 Layer {}	Слой {}
@@ -1449,6 +1451,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	На с�
 On startup	При запуске
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
 One leaf	Одна створка
+One level down	На уровень ниже
+One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
@@ -1567,9 +1571,11 @@ Page macro	Макрос листа
 Page macro {} inserted as page {}	Макрос листа {} вставлен как лист {}
 Page macro: {}	Макрос листа: {}
 Page name / number	Имя / номер листа
+Page numbers count	Нумерация листов
 Page properties…	Свойства листа…
 Page template {} saved	Шаблон листа {} сохранён
 Page templates (JSON) from another project	Шаблоны листов (JSON) из другого проекта
+Page tree	Дерево листов
 Page {} (deleted)	Лист {} (удалён)
 Page {} ({})	Лист {} ({})
 Page {} is now page {}	Лист {} теперь лист {}
@@ -1578,6 +1584,7 @@ Page {} – {}	Лист {} – {}
 Pages and templates using the frame follow	Листы и шаблоны с этой рамкой следуют за ней
 Pages of revision {}	Листы ревизии {}
 Pages of the selected block	Листы выбранного блока
+Pages sorted by designation	Листы отсортированы по обозначению
 Pages using it get the project default	Листы, использующие её, получают значение по умолчанию для проекта
 Pages, panel layout and plans	Страницы, компоновка шкафа и планы
 Pairs in schematic order (1-2, 3-4 …)	Пары в порядке схемы (1-2, 3-4 …)
@@ -1591,7 +1598,7 @@ Parameter	Параметр
 Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
-Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Часть полного имени листа (=A1+CAB1&EFS/3), а не обозначений устройств; EFS – принципиальная схема
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
@@ -1816,6 +1823,7 @@ Rename devices	Переименовать устройства
 Rename device…	Переименовать устройство…
 Rename in the whole project	Переименовать во всём проекте
 Rename property	Переименовать свойство
+Renames the code on all pages	Переименовывает код на всех листах
 Renames the devices (all their functions, also on other pages)	Переименовывает устройства (все их функции, в том числе на других листах)
 Renames the identifier and the levels below it on all pages and in all device tags	Переименовывает идентификатор и уровни под ним на всех листах и во всех обозначениях устройств
 Renames the identifier on all pages and in all device tags	Переименовывает идентификатор на всех листах и во всех обозначениях устройств
@@ -2137,6 +2145,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	У некоторых проводов нет длины: разместите их устройства в компоновке шкафа или задайте длину поля.
 Sort by designation	Сортировать по обозначению
 Sort order	Порядок сортировки
+Sort pages by designation	Сортировать листы по обозначению
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
 Source language	Исходный язык
 Space	Пробел
 Space behind the door that devices must keep free (door-mounted devices, handles)	Пространство за дверью, которое устройства должны оставлять свободным (устройства на двери, ручки)
@@ -2282,6 +2292,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Горизонтальный провод
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
 The lock was refused	Блокировка отклонена
 The logo is fitted into this area keeping its aspect ratio	Логотип вписывается в эту область с сохранением пропорций
@@ -2299,6 +2310,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Открытый проект – локальная копия восстановления. Его изменения не сохранены на сервере проектов; перед открытием общего проекта вы решаете, сохранить их локально или отбросить.
 The page name gets the section number	Имя листа получает номер раздела
 The page type, plot frame, title block, structure, description and the whole content are saved.	Сохраняются тип листа, рамка, основная надпись, структура, описание и всё содержимое.
+The pages are already in the order of their designation	Листы уже расположены в порядке их обозначения
 The pages it generated stay	Созданные им листы остаются
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База данных изделий общая для всех проектов. Изделия копируются в проект, когда их назначают устройству.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
@@ -2400,7 +2412,6 @@ Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
-Use the document kind of the page's kind	Использовать вид документа по типу листа
 Use the title bar of the system	Использовать заголовок окна системы
 Used	Используется
 Used by {} pages	Используется листами: {}
@@ -2560,7 +2571,9 @@ e.g. 400 V AC	например, 400 V AC
 e.g. A1, PUMP.2	например, A1, PUMP.2
 e.g. BU, BK, GNYE	например, BU, BK, GNYE
 e.g. CAB1, FIELD	например, CAB1, FIELD
+e.g. EFS	например EFS
 e.g. HALL1, PLANT2	например, HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	например IEC 61355-1 (DCC)
 e.g. Motors	например, Двигатели
 e.g. NAME=Pump; POWER={POWER}	например, NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	например PRD, UTIL
@@ -2611,6 +2624,8 @@ own class	собственный класс
 page {}	лист {}
 part number	номер изделия
 part {} not found	изделие {} не найдено
+per designation (&EFS/1 and &EMA/1)	по обозначениям (&EFS/1 и &EMA/1)
+per section	по разделам
 pin and socket	штырь и гнездо
 placed / provided by the parts	размещено / предоставлено изделиями
 reached: PL {}	достигнуто: PL {}

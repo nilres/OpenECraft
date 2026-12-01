@@ -61,7 +61,11 @@ pub mod frame;
 pub mod manufacturing;
 pub mod climate;
 pub mod props;
-pub const FORMAT: u32 = 2;
+/// Newest file format this version reads and writes: 3 once pages have page aspects
+/// ([`Project::file_format`]).
+pub const FORMAT: u32 = 3;
+/// Format of the files without page aspects, which older versions read without a warning.
+pub const BASE_FORMAT: u32 = 2;
 /// Ids between the places a working copy starts its new ids at ([`Project::scatter_ids`]).
 pub const ID_SLOT: u64 = 1024;
 /// Number of those places.
@@ -232,7 +236,7 @@ pub struct Project {
 impl Default for Project {
     fn default() -> Self {
         let mut prj = Project {
-            format: FORMAT,
+            format: BASE_FORMAT,
             info: ProjectInfo::default(),
             pages: Vec::new(),
             sections: Vec::new(),
@@ -716,10 +720,11 @@ pub struct Page {
     pub other: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub product: String,
-    /// Document kind (IEC 61355, `EFS`) without its `&`: part of the full page name, not
-    /// of the device tags.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub document_kind: String,
+    /// Page aspects of the page designation (key → code, e.g. `document` → `EFS`),
+    /// see `crate::structure::PAGE_ASPECTS`; devices do not inherit them. Keys this
+    /// version does not know are kept.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub designation: BTreeMap<String, String>,
     /// Released page: no changes until it is unlocked.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub locked: bool,
@@ -972,7 +977,7 @@ impl Page {
             location: String::new(),
             other: String::new(),
             product: String::new(),
-            document_kind: String::new(),
+            designation: BTreeMap::new(),
             locked: false,
             generated: false,
             condition: String::new(),
@@ -2582,11 +2587,23 @@ impl Project {
 
     /// Content of a project file.
     pub fn to_json(&self) -> String {
-        serde_json::to_string_pretty(self).unwrap_or_default()
+        let text = serde_json::to_string_pretty(self).unwrap_or_default();
+        let (stored, written) = (format!("\"format\": {},", self.format), format!("\"format\": {},", self.file_format()));
+        if stored == written { text } else { text.replacen(&stored, &written, 1) }
+    }
+
+    /// File format the project is written in: [`FORMAT`] once a page has page aspects
+    /// or the project uses the functional assignment, the other aspect or letter codes
+    /// (older versions then warn that they lose data on saving), otherwise
+    /// [`BASE_FORMAT`].
+    pub fn file_format(&self) -> u32 {
+        let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
+        let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
+        if pages || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {
-        self.format = FORMAT;
+        self.format = self.file_format();
         self.fix_next_id();
         // Make sure each symbol has a designation for each pin.
         let symbols = self.symbol_table();

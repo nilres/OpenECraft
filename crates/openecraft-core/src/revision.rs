@@ -236,6 +236,7 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                     (tr_const!("Page name"), o.name.clone(), n.name.clone()),
                     (tr_const!("Description"), o.description.clone(), n.description.clone()),
                     (tr_const!("Structure"), crate::structure::page_structure(o), crate::structure::page_structure(n)),
+                    (tr_const!("Document kind"), crate::structure::page_aspects_of(o), crate::structure::page_aspects_of(n)),
                     (tr_const!("Page type"), o.kind.label(), n.kind.label()),
                     (tr_const!("Title block"), o.title_block.clone(), n.title_block.clone()),
                     (tr_const!("Plot frame"), o.frame.clone(), n.frame.clone()),

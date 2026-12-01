@@ -80,6 +80,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Code	Kód
 Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
@@ -155,6 +156,7 @@ Discard changes	Módosítások elvetése
 Disconnector, main switch	Szakaszoló, főkapcsoló
 Display	Megjelenítés
 Document	Dokumentum
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
 Documentation	Dokumentáció
 Documents	Dokumentumok
 Done	Kész
@@ -534,6 +536,7 @@ Remark	Megjegyzés
 Remove	Eltávolítás
 Remove from favorites	Eltávolítás a kedvencek közül
 Remove the boundary	Határ eltávolítása
+Remove the level	Szint eltávolítása
 Remove the lightning protection system	Villámvédelem eltávolítása
 Remove the reference point	Referenciapont eltávolítása
 Repair	Javítás

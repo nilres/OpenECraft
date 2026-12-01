@@ -513,7 +513,7 @@ pub const TEXTS: &[&str] = &[
     tr_const!("PVC, rubber, polychloroprene; none for a single-core wire"),
     tr_const!("PVC, rubber, silicone rubber, ethylene propylene rubber"),
     tr_const!("Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page."),
-    tr_const!("Pages get the document kind of their kind, and the navigator groups the devices by their type as well."),
+    tr_const!("Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well."),
     tr_const!("Paid license"),
     tr_const!("Part"),
     tr_const!("Part clamped, bottom position, top position"),

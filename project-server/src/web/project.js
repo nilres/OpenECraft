@@ -182,9 +182,15 @@ function drawNavigator() {
     html += '<label class="check"><input type="checkbox" id="by-structure"' + (byStructure ? " checked" : "") + "> " + esc(t("Group the pages by structure")) + "</label>";
     const byId = Object.fromEntries(p.pages.map(x => [x.id, x]));
     if (byStructure) {
+      // A group follows the group it is in, one level deeper.
+      let open = 0;
       for (const g of p.structures) {
-        html += "<details open><summary>" + esc(g.structure ? g.title : t("(no structure)")) + "</summary>" + g.pages.map(id => pageRow(byId[id], byId[id].name)).join("") + "</details>";
+        const depth = g.depth || 0;
+        for (; open > depth; open--) html += "</details>";
+        html += "<details open><summary>" + esc(g.structure ? g.title : t("(no structure)")) + "</summary>" + g.pages.map(id => pageRow(byId[id], byId[id].name)).join("");
+        open++;
       }
+      html += "</details>".repeat(open);
     } else {
       const section = id => {
         const s = p.sections.find(x => x.id === id);

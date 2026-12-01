@@ -319,7 +319,7 @@ PLC and automation	PLC e automazione
 Page not found	Pagina non trovata
 Page not found – OpenECraft	Pagina non trovata – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Le pagine e i riquadri di struttura portano gli aspetti, i dispositivi li ereditano e le sigle mostrano solo ciò che differisce dalla loro pagina.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Le pagine ricevono il tipo di documento del loro tipo di pagina e il navigatore raggruppa i dispositivi anche per tipo.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Le pagine hanno un tipo di documento con codici del progetto, e il navigatore raggruppa anche i dispositivi per tipo.
 Paid license	Licenza a pagamento
 Panel builders	Quadristi
 Panel layout in 3D	Layout del quadro in 3D

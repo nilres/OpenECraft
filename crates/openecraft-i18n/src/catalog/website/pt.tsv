@@ -320,7 +320,7 @@ PLC and automation	CLP e automação
 Page not found	Página não encontrada
 Page not found – OpenECraft	Página não encontrada – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Páginas e caixas de estrutura carregam os aspectos, os dispositivos os adotam, e os identificadores mostram apenas o que difere da sua página.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	As páginas recebem o tipo de documento correspondente ao seu tipo, e o navegador também agrupa os dispositivos por tipo.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	As páginas têm um tipo de documento com códigos do projeto, e o navegador também agrupa os dispositivos por tipo.
 Paid license	Licença paga
 Panel builders	Montadores de painéis
 Panel layout in 3D	Layout do painel em 3D

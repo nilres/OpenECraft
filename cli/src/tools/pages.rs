@@ -4,7 +4,7 @@ use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::model::*;
-use openecraft_core::{dwg, dxf_import, frame, ops, page_templates, pdf_comments, sections};
+use openecraft_core::{dwg, dxf_import, frame, ops, page_templates, pdf_comments, sections, structure};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -23,6 +23,7 @@ pub static TOOLS: &[Tool] = &[
             optional("name", Kind::Str, tr_const!("Page name (default: next number)")),
             optional("description", Kind::Str, tr_const!("Description")),
             optional("section", Kind::Str, tr_const!("Section of the page (list_sections; default: that of the page before)")),
+            optional("document", Kind::Str, tr_const!("Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none")),
         ],
         needs_project: true,
         run: add_page,
@@ -135,11 +136,19 @@ fn add_page(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => prj.pages.len(),
     };
     let section = a.str("section").map(|s| section_id(prj, s)).transpose()?;
+    let mut codes = Vec::new();
+    for kind in structure::PAGE_ASPECTS {
+        if let Some(v) = a.str(kind.key) {
+            codes.push((kind, structure::check_code(kind, v)?));
+        }
+    }
     if let Some(name) = a.str("name").map(str::trim) {
         if name.is_empty() {
             return Err(tr("A page needs a name").into());
         }
-        if prj.pages.iter().any(|pg| pg.name == name) {
+        let mut like = Page::default();
+        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
+        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
             return Err(tr_fmt!("A page named {} already exists", name));
         }
     }
@@ -152,6 +161,12 @@ fn add_page(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     if let Some(section) = section {
         i = sections::place_new_page(prj, i, section);
+    }
+    for (kind, code) in &codes {
+        structure::set_page_aspect(prj, i, kind, code);
+    }
+    if !codes.is_empty() && prj.structures.page_numbers == structure::PageNumbers::PerDesignation {
+        prj.pages[i].name = sections::next_name_like(prj, i);
     }
     let pg = &mut prj.pages[i];
     if let Some(f) = a.str("frame") {

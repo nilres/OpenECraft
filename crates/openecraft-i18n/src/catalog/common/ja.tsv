@@ -78,6 +78,7 @@ Clearance top	上のクリアランス
 Clearances	クリアランス
 Client	依頼者
 Close	閉じる
+Code	コード
 Coding: {}	コーディング: {}
 Coil voltage	コイル電圧
 Collision class	干渉クラス
@@ -152,6 +153,7 @@ Discard changes	変更を破棄
 Disconnector, main switch	断路器、主開閉器
 Display	表示
 Document	ドキュメント
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
 Documentation	ドキュメント
 Documents	ドキュメント
 Done	完了
@@ -530,6 +532,7 @@ Remark	備考
 Remove	削除
 Remove from favorites	お気に入りから削除
 Remove the boundary	境界を削除
+Remove the level	レベルを削除
 Remove the lightning protection system	雷保護システムを削除
 Remove the reference point	基準点を削除
 Repair	修理

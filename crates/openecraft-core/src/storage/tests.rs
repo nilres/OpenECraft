@@ -51,7 +51,7 @@ fn pages_and_records_are_files_of_one_line() {
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
     assert_eq!(index["layout"], LAYOUT);
     assert_eq!(index["pages"].as_array().unwrap().len(), prj.pages.len());
-    assert_eq!(index["project"]["format"], FORMAT);
+    assert_eq!(index["project"]["format"], crate::model::BASE_FORMAT);
     assert_eq!(index["project"]["info"]["name"], prj.info.name.as_str());
     for field in ["pages", "devices", "parts", "layout", "next_id"] {
         assert!(index["project"].get(field).is_none(), "{field}");
@@ -369,6 +369,6 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, FORMAT));
+    assert_eq!((conv.from, prj.format), (1, crate::model::BASE_FORMAT));
     assert!(conv.converted());
 }

@@ -1,8 +1,9 @@
 //! Page selection for output (print, PDF): page names and ranges in project order,
-//! e.g. `1-3, 5, =A1/7`.
+//! e.g. `1-3, 5, =A1/7`, and designations (`&EFS`, `=A1+CAB1`) for all their pages.
 
 use crate::model::Project;
 pub use crate::structure::find_page;
+use crate::structure::{page_matches, parse_designation};
 use openecraft_i18n::tr_fmt;
 
 /// The indices of the pages a selection names, in project order without duplicates;
@@ -17,6 +18,13 @@ pub fn parse(prj: &Project, spec: &str) -> Result<Vec<usize>, String> {
         if let Some(i) = find_page(prj, item)? {
             on[i] = true;
             continue;
+        }
+        if let Some((dt, codes)) = parse_designation(item) {
+            let hits: Vec<usize> = (0..prj.pages.len()).filter(|&i| page_matches(&prj.pages[i], &dt, &codes)).collect();
+            if !hits.is_empty() {
+                hits.into_iter().for_each(|i| on[i] = true);
+                continue;
+            }
         }
         let mut ambiguous = None;
         let range = item.match_indices('-').find_map(|(k, _)| match (find_page(prj, &item[..k]), find_page(prj, &item[k + 1..])) {

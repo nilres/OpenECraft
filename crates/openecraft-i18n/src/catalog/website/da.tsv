@@ -320,7 +320,7 @@ PLC and automation	PLC og automatisering
 Page not found	Siden blev ikke fundet
 Page not found – OpenECraft	Siden blev ikke fundet – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Sider og strukturbokse bærer aspekterne, enhederne overtager dem, og mærkningerne viser kun det, der afviger fra deres side.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Siderne får dokumentarten for deres type, og navigatoren grupperer også enhederne efter deres type.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Sider har en dokumentart med projektets koder, og navigatoren grupperer også enhederne efter type.
 Paid license	Betalt licens
 Panel builders	Tavlebyggere
 Panel layout in 3D	Tavlelayout i 3D

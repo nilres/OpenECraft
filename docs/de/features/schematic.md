@@ -98,9 +98,9 @@ funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspe
 Kennzeichens `==PRD=A1++HALL1+CAB1#S1-U1-K1`; die *Strukturkennzeichenverwaltung*
 legt fest, welche davon die Seiten verwenden. Ein Kennzeichen kann Ebenen haben, durch
 einen Punkt getrennt (`=A1.P2`): Die Strukturkennzeichenverwaltung zeigt die
-Kennzeichen als Baum, und der Navigator gruppiert Seiten und Betriebsmittel nach den
-Ebenen (*Seiten nach Struktur gruppieren*). Das Umbenennen einer Ebene benennt auch die
-Ebenen darunter um. Vorlagen beginnen die Struktur einer Maschine, einer
+Kennzeichen als Baum, und der Betriebsmittelnavigator gruppiert die Betriebsmittel nach
+den Ebenen. Das Umbenennen einer Ebene benennt auch die Ebenen darunter um. Projekte,
+die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschrieben. Vorlagen beginnen die Struktur einer Maschine, einer
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.
 
@@ -116,13 +116,28 @@ Kennzeichen, das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalt
 Betriebsmittel die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen
 eigene Schemata hinzu. Kommandozeile: `letter_schemes`.
 
-**Dokumentenarten und Typen.** *Dokumentenarten der Seiten (IEC 61355)* gibt jeder Seite
-die Dokumentenart ihrer Art in ihrem vollständigen Namen, `=A1+CAB1&EFS/3` (`&EFS`
-Stromlaufplan, `&EMA` Anschluss- und Klemmenpläne, `&EMB` Kabelpläne, `&EPB`
-Stückliste, `&ELU` Aufbauplan); die Seiteneigenschaften ändern sie. Der Typaspekt der
-IEC 81346-1:2022 (`%`) ist die Typnummer des Artikels eines Betriebsmittels: Der
-Betriebsmittelnavigator gruppiert die Betriebsmittel danach, die Eigenschaft
-*Typkennzeichen (%)* zeigt ihn. Befehle `set_document_kinds`, `list_type_designations`.
+**Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist die Typnummer des Artikels eines
+Betriebsmittels: Der Betriebsmittelnavigator gruppiert die Betriebsmittel danach, die
+Eigenschaft *Typkennzeichen (%)* zeigt ihn. Befehl `list_type_designations`.
+
+**Dokumentart (`&`, IEC 61355).** Seiten können zusätzlich eine Dokumentart tragen, den
+vierten Teil der Seitenkennzeichnung (`=F1+MC&EFS/3`): eingeschaltet mit *Dokumentart &*
+in der Strukturkennzeichenverwaltung, wo auch ihre Codes festgelegt werden, eingegeben
+oder aus einer Vorlage (*Dokumentarten IEC 61355-1 (DCC, Beispiele)*); ihre Reihenfolge
+ist die Reihenfolge der Seiten. Jede Klassifikation ist möglich, DCC nach IEC 61355-1,
+ICC nach IEC/ISO 81355-1 oder eine Kundenliste: die Codes sind Projektdaten. In den
+Seiteneigenschaften wird die Dokumentart einer Seite gesetzt. Betriebsmittel erben sie
+nicht: sie benennt die Seite in Querverweisen, PDF-Lesezeichen, Seitenauswahlen (`&EFS`
+wählt alle ihre Seiten) und Schriftfeldern (`{page.document}`,
+`{page.document.description}`, `{page.designation}`). Der *Seitenbaum* der
+Strukturkennzeichenverwaltung legt die Ebenen der nach Struktur gruppierten Seiten fest
+(z. B. `=` → `+` → `&`), für den Navigator, die Webseite des Projektservers, die
+PDF-Lesezeichen und das Inhaltsverzeichnis (eine Spalte je Ebene); Seitennummern können
+je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Seiten nach
+Kennzeichnung sortieren* ordnet die Seiten danach. Dateien ohne Dokumentart behalten das
+Dateiformat 2; ältere Versionen öffnen Dateien mit Dokumentart und warnen, dass sie beim
+Speichern verloren geht. Befehle: `define_structure` (Aspekt `document`),
+`set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Mitlaufende Querverweise
 

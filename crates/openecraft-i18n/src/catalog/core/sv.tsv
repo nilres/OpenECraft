@@ -231,6 +231,7 @@ Circuit breaker 3-pole QF (GB)	Effektbrytare 3-polig QF (GB)
 Circuit breaker 3-pole QF (GOST)	Effektbrytare 3-polig QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Effektbrytare 3-polig, termisk-magnetisk
 Circuit breaker 4-pole	Effektbrytare 4-polig
+Circuit diagrams	Kretsscheman
 Circuits, protective devices, switches and terminals labelled	Kretsar, skyddsanordningar, brytare och plintar märkta
 Circular milling	Cirkelfräsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i utgåvan från 2019 efter den inneboende funktionen: -KF1 relä, -QA1 kontaktor, -SJ1 tryckknapp
@@ -326,6 +327,7 @@ Counter switch NC	Räknarbrytare, brytande
 Counter switch NO	Räknarbrytare, slutande
 Country of origin	Ursprungsland
 Cover	Försättsblad
+Cover and front matter	Försättsblad och inledande sidor
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Försättsblad, enlinjeöversikt, schemasidor, stycklista, rapporter för kapslingsklimat och kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
@@ -378,6 +380,7 @@ Density	Densitet
 Description (since last revision)	Beskrivning (sedan senaste revisionen)
 Description and part	Beskrivning och artikel
 Description of the last revision	Beskrivning av den senaste revisionen
+Description of the page's document kind (structure management)	Beskrivning av sidans dokumentslag (strukturhantering)
 Description of the page's function (structure management)	Beskrivning av sidans funktion (strukturhantering)
 Description of the page's location (structure management)	Beskrivning av sidans placering (strukturhantering)
 Designer	Konstruktör
@@ -427,8 +430,11 @@ Distribution board (IEC 61439)	Fördelningscentral (IEC 61439)
 Division by zero in the formula	Division med noll i formeln
 Document (embedded file)	Dokument (inbäddad fil)
 Document A4 portrait	Dokument A4 stående
+Document kind	Dokumentslag
 Document kind (&)	Dokumentslag (&)
-Document kind {} may only contain letters and digits	Dokumentslaget {} får bara innehålla bokstäver och siffror
+Document kind description	Beskrivning av dokumentslag
+Document kind of the page (EFS)	Sidans dokumentslag (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	Dokumentslag IEC 61355-1 (DCC, exempel)
 Document number	Dokumentnummer
 Document reference	Dokumentreferens
 Documentation language	Dokumentationsspråk
@@ -604,7 +610,7 @@ From end	Från slutet
 From start	Från början
 Frozen route of {} is no longer possible and was routed again	Den frysta dragningen av {} är inte längre möjlig och har dragits om
 Full page name	Fullständigt sidnamn
-Full page name (=A1+CAB1/3)	Fullständigt sidnamn (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	Fullständigt sidnamn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
@@ -1174,6 +1180,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstycklista (JSON)
 PV strings	Solcellssträngar
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
+Page designation	Sidbeteckning
+Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
 Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
 Page name {} is used more than once: cross references are ambiguous	Sidnamnet {} används mer än en gång: korsreferenserna är tvetydiga
@@ -1640,8 +1648,9 @@ Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd
 Structure box on page {} sets no structure identifier	Strukturruta på sida {} anger ingen strukturbeteckning
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	Strukturrutor på sida {} överlappar utan att den ena ligger inuti den andra: apparater i båda får strukturen från den mindre
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbeteckningen {} innehåller tecknet {} för en sidaspekt: sidbeteckningar med den är tvetydiga
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
-Structure identifier {} must not contain blanks or the signs = + - # & / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - # & / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
 Structure identifiers	Strukturbeteckningar
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
 Subnet mask	Nätmask
@@ -1705,6 +1714,7 @@ Terminal box	Kopplingslåda
 Terminal connection diagram	Plintanslutningsschema
 Terminal data	Plintdata
 Terminal description	Plintbeskrivning
+Terminal diagrams	Plintscheman
 Terminal line-up	Plintuppställning
 Terminal marker	Plintmärkning
 Terminal of the motor circuit	Plint i motorkretsen

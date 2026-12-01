@@ -60,7 +60,8 @@ An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
 Aspects separated by commas, e.g. function,location	Aspecte separate prin virgule, de ex. function,location
-Assign (default: true) or remove	Atribuie (implicit: true) sau elimină
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecte separate prin virgule, de ex. function,location,document (document: tipul de document & din denumirea paginii; omiterea lui îi elimină codurile)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecte separate prin virgule, de ex. function,location,document; gol: un nivel pentru fiecare denumire de pagină
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribuie o definiție de funcție unui simbol plasat (denumirile și schema sunt preluate)
 Asynchronous motors add to the short-circuit current	Motoarele asincrone contribuie la curentul de scurtcircuit
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configurare hardware automată: stații pentru CPU-uri și cuploare de magistrală, sisteme de magistrală, carduri la stații, sloturi, adrese de start, adrese de puncte, adrese IP și o topologie liniară
@@ -123,6 +124,8 @@ Chosen value	Valoare aleasă
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Clasa protecției contra trăsnetului, 1 … 4 (I … IV; implicit III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Distanțe, spațiu de service, înălțimi, clase de coliziune, simulare termică și fabricabilitatea amplasării în tablou
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Climatizarea carcaselor (IEC/TR 60890): putere disipată, temperatură interioară, ventilator sau unitate de răcire și încălzire necesare; opțional modifică setările uneia dintre ele
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Codul unui aspect de pagină: numele clasificării, de ex. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Codul unui aspect de pagină: plasează-l înaintea acestui cod (ordinea codurilor este ordinea paginilor); implicit: la sfârșit
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Clasă de coliziune: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, o clasă proprie sau * pentru oricare
 Colour as #RRGGBB	Culoare ca #RRGGBB
 Column and row strips	Benzi de coloane și rânduri
@@ -190,7 +193,7 @@ Default symbol key	Cheia simbolului implicit
 Default value	Valoare implicită
 Define the identifiers in use (default: true)	Definire identificatori utilizați (implicit: true)
 Defines a reusable project function definition or changes it	Definește o definiție de funcție reutilizabilă a proiectului sau o modifică
-Defines a structure identifier or changes its description	Definește un identificator de structură sau îi modifică descrierea
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definește un identificator de structură sau un cod al unui aspect de pagină (tip de document) ori îi modifică descrierea
 Defines a user property or changes it	Definește o proprietate de utilizator sau o modifică
 Defines all identifiers in use and / or removes the definitions nobody uses	Definește toți identificatorii utilizați și / sau elimină definițiile pe care nu le folosește nimeni
 Definition to start from	Definiția de pornire
@@ -243,7 +246,6 @@ Distance of the border from the paper edge in mm	Distanța chenarului față de 
 Distribute vertically (default horizontally)	Distribuire verticală (implicit orizontală)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuie simbolurile, textele și grafica uniform între primul și ultimul
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Factorul de simultaneitate al consumatorilor (0: IEC 61439-1, tabelul 101)
-Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	Tipul de document al paginii conform IEC 61355 (EFS pentru o schemă de circuit), afișat ca &EFS în numele ei complet; gol = niciunul
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Uși și ferestre: left_in (implicit, balamale în stânga văzute din interior, se deschide spre încăpere), right_in, left_out, right_out, slide_left sau slide_right
 Draw the contact image below coils (default true)	Desenarea imaginii contactelor sub bobine (implicit true)
 Draw the junction as a connection dot; its routing stays	Desenează piesa T ca punct de conexiune; traseul ei rămâne
@@ -328,7 +330,6 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Generează programul mașinii de prelucrare a barelor: tăieri, găuri poansonate și îndoiri
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dă unei clădiri o protecție contra trăsnetului sau o modifică: clasa, numărul conductoarelor de coborâre și articolul conductoarelor; conductoare de captare pe coame și muchii (o rețea pe acoperișurile plate), conductoare de coborâre cu piese de separație până la prizele de pământ; sau o elimină
-Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	Atribuie fiecărei pagini tipul de document corespunzător tipului ei (&EFS pentru scheme, IEC 61355) sau elimină tipurile de documente
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupează elemente într-un ansamblu care se selectează și se mută împreună; fără nume, elementele își părăsesc ansamblurile
@@ -839,6 +840,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Setează definiția traseului de câmp al unui cablu: nodurile prin care trebuie să treacă și segmentele pe care nu trebuie să le folosească
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Setează înălțimea părții inferioare a carcasei deasupra podelei (sunt verificate înălțimile dispozitivelor, bornelor și elementelor de acționare)
 Sets the level (multi-level terminals) or jumper number of a terminal	Setează nivelul (borne multinivel) sau numărul de punte al unei borne
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Setează nivelurile arborelui paginilor (navigator, marcaje PDF, cuprins, sortare) și în cadrul a ce se numără paginile
 Sets the numbering scheme of the wires (only the given settings) and shows it	Setează schema de numerotare a conductoarelor (numai setările indicate) și o afișează
 Sets the plot frame of all pages that do not choose one	Setează chenarul tuturor paginilor care nu își aleg unul propriu
 Sets the shield and the outer diameter of a cable	Setează ecranul și diametrul exterior al unui cablu
@@ -891,9 +893,10 @@ Smallest inner radius as a multiple of the thickness	Cea mai mică rază interio
 Smallest room kept, m² (default 1; kept with the floor plan)	Cea mai mică încăpere păstrată, m² (implicit 1; salvată cu planul)
 Smallest web at cutouts	Cea mai mică punte de material la decupaje
 Smallest web between holes	Cea mai mică punte de material între găuri
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
 Springback in percent of the angle	Revenirea elastică în procente din unghi
-Start again on every page whose structure differs from the page before	Reîncepe la fiecare pagină a cărei structură diferă de pagina anterioară
+Start again on every page whose designation (structure and document kind) differs from the page before	Reîncepe la fiecare pagină a cărei denumire (structură și tip de document) diferă de pagina anterioară
 Start and end are the same connection point	Începutul și sfârșitul sunt același punct de conexiune
 Start and end point of the line	Punctul de start și cel final al liniei
 Start: device tag and connection point, e.g. -K1:A1	Început: identificator de dispozitiv și punct de conexiune, de ex. -K1:A1
@@ -1095,7 +1098,7 @@ Y position in mm (downwards)	Poziția Y în mm (în jos)
 Z of the point in mm from the rear wall of the enclosure	Z al punctului în mm de la peretele din spate al carcasei
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
-assignment (==), function (=), installation (++), location (+), other (#) or product (-)	alocare (==), funcție (=), amplasament (++), loc de montare (+), altul (#) sau produs (-)
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) sau document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left sau right; renunță la textele plasate manual
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip sau adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle sau auto (după setarea manșoanelor din amplasare)
@@ -1109,6 +1112,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
 foundation, ring or rod	foundation, ring sau rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted sau middle_wall_mounted_covered
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) sau document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker sau other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (un suport de tijă pe acoperiș) sau concrete_base (pe acoperișuri plate)
 hose, tube or pipe	hose, tube sau pipe
@@ -1123,6 +1127,7 @@ mounted, problem or open	mounted, problem sau open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond sau accessory
 numbers or letters	numbers sau letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (pe cârlige de acoperiș), tilted (înclinat) sau east_west (est-vest, acoperișuri plate); la sol: ground (pe stâlpi)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (implicit: un număr o dată pe secțiune) sau per_designation (&EFS/1 și &EMA/1)
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof sau bottom
 plug_in, saddle or wire	plug_in, saddle sau wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp sau canopen

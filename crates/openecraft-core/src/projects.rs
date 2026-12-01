@@ -96,7 +96,7 @@ impl Entry {
             properties: i.properties.clone(),
             pages: prj.pages.len(),
             devices: crate::index::Index::build(prj).devices.len(),
-            format: prj.format,
+            format: prj.file_format(),
             archive: false,
             parent: prj.subprojects.parent.as_ref().map(|p| p.project.clone()).unwrap_or_default(),
             subprojects_out: prj.subprojects.children.iter().filter(|c| c.out).map(|c| c.name.clone()).collect(),

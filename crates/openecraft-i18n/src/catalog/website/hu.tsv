@@ -320,7 +320,7 @@ PLC and automation	PLC és automatizálás
 Page not found	Az oldal nem található
 Page not found – OpenECraft	Az oldal nem található – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Az oldalak és a struktúrakeretek hordozzák az aspektusokat, a készülékek átveszik őket, és az azonosítók csak azt mutatják, ami eltér az oldaluktól.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Az oldalak megkapják a fajtájuk dokumentumfajtáját, és a navigátor a készülékeket típus szerint is csoportosítja.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Az oldalak a projekt kódjaival dokumentumfajtát hordoznak, és a navigátor a készülékeket típus szerint is csoportosítja.
 Paid license	Fizetős licenc
 Panel builders	Kapcsolószekrény-gyártók
 Panel layout in 3D	Szekrényelrendezés 3D-ben

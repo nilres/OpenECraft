@@ -99,6 +99,7 @@ pub mod rules;
 pub mod safety;
 pub mod search;
 pub mod sections;
+pub mod page_tree;
 pub mod sexpr;
 pub mod share;
 pub mod sample;

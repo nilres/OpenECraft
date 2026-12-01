@@ -32,10 +32,11 @@ impl App {
                         .filter(|&i| i == self.session.page || area.as_ref().is_none_or(|w| w.shows_page(&self.session.prj.pages[i])))
                         .collect();
                     if self.page_tree {
-                        // A tree of the levels of the structures, in the order they first occur.
-                        let groups = openecraft_view::structure_groups(&self.session.prj, &shown);
-                        let tree = openecraft_view::structure_tree(&self.session.prj, groups);
-                        self.page_nodes(ui, &tree, &mut probe, &mut action);
+                        // The page tree of the structure management, groups in the order
+                        // their first page occurs.
+                        for g in openecraft_view::page_tree(&self.session.prj, &shown) {
+                            action = action.or(self.page_group(ui, &g, &mut probe));
+                        }
                     } else if !self.session.prj.sections.is_empty() {
                         action = self.section_tree(ui, &shown, &mut probe);
                         // While dragging: the row for the top level, after the sections.
@@ -247,17 +248,19 @@ fn device_nodes(ui: &mut egui::Ui, nodes: &[openecraft_view::Node<&String>], dev
 }
 
 impl App {
-    /// The pages of the levels of the structure tree, each with the levels below it.
-    fn page_nodes(&self, ui: &mut egui::Ui, nodes: &[openecraft_view::Node<usize>], probe: &mut page_dnd::Probe, action: &mut PageAction) {
-        for node in nodes {
-            let title = if node.structure.is_empty() { tr("(no structure)").to_string() } else { node.title.clone() };
-            egui::CollapsingHeader::new(title).id_salt(("ptree", node.structure.as_str())).default_open(true).show(ui, |ui| {
-                for &i in &node.items {
-                    *action = std::mem::replace(action, PageAction::None).or(self.page_row(ui, i, probe));
-                }
-                self.page_nodes(ui, &node.children, probe, action);
-            });
-        }
+    /// A group of the page tree with its pages and subgroups.
+    fn page_group(&self, ui: &mut egui::Ui, g: &openecraft_view::Group, probe: &mut page_dnd::Probe) -> PageAction {
+        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::group_title(&self.session.prj, g) };
+        let mut action = PageAction::None;
+        egui::CollapsingHeader::new(title).id_salt(("ptree", g.designation.as_str())).default_open(true).show(ui, |ui| {
+            for &i in &g.pages {
+                action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, probe));
+            }
+            for child in &g.children {
+                action = std::mem::replace(&mut action, PageAction::None).or(self.page_group(ui, child, probe));
+            }
+        });
+        action
     }
 
     /// One page of the page list; it is dragged to move it between pages or onto a
@@ -269,11 +272,7 @@ impl App {
         let dragged = probe.dragged == Some(page_dnd::Dragged::Page(i));
         let color = if dragged { ui.visuals().weak_text_color() } else { ui.visuals().text_color() };
         let style = egui::TextFormat { color, ..Default::default() };
-        let name = match (self.page_tree, pg.document_kind.as_str()) {
-            (true, "") => pg.name.clone(),
-            (true, kind) => format!("&{kind}/{}", pg.name),
-            (false, _) => structure::page_full_name(pg),
-        };
+        let name = if self.page_tree { pg.name.clone() } else { structure::page_full_name(pg) };
         text.append(&format!("{icon} {name}   {}", pg.description), 0.0, style.clone());
         if let Some((mark, color)) = self.page_lock_mark(pg.id) {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });

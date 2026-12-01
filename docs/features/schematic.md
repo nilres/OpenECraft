@@ -83,9 +83,9 @@ carry a functional assignment (`==`), an installation site (`++`), another aspec
 (`#`) and a higher-level product (`-`), in the order of a tag
 `==PRD=A1++HALL1+CAB1#S1-U1-K1`; *Structure management* chooses which of them the
 pages use. An identifier can have levels separated by a full stop (`=A1.P2`): the
-structure management lists the identifiers as a tree, and the navigator groups pages
-and devices by the levels (*Group the pages by structure*). Renaming a level renames
-the levels below it too. Templates start the structure of a machine, a process plant,
+structure management lists the identifiers as a tree, and the device navigator groups the
+devices by the levels. Renaming a level renames the levels below it too. Projects that
+use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
@@ -99,13 +99,26 @@ tag that is taken gets the next number). Without a choice the devices get the le
 of their symbols and nothing is checked. Plugins add schemes of their own. Command
 line: `letter_schemes`.
 
-**Document kinds and types.** *Document kinds of the pages (IEC 61355)* gives every
-page the document kind of its kind in its full name, `=A1+CAB1&EFS/3` (`&EFS` circuit
-diagram, `&EMA` connection and terminal diagrams, `&EMB` cable diagrams, `&EPB` parts
-list, `&ELU` mounting layout); the page properties change it. The type aspect of IEC
-81346-1:2022 (`%`) is the type number of the part of a device: the device navigator
-groups the devices by it, the property *Type designation (%)* shows it. Commands
-`set_document_kinds`, `list_type_designations`.
+**Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type number of the part of
+a device: the device navigator groups the devices by it, the property *Type
+designation (%)* shows it. Command `list_type_designations`.
+
+**Document kind (`&`, IEC 61355).** Pages can also carry a document kind, the fourth
+part of the page designation (`=F1+MC&EFS/3`): switch it on with *Document kind &* in
+the structure management and define its codes there, typed in or from a template
+(*Document kinds IEC 61355-1 (DCC, examples)*); their order is the order of the pages.
+Any classification works, DCC of IEC 61355-1, ICC of IEC/ISO 81355-1 or a customer
+list: the codes are project data. The page properties set the document kind of a page.
+Devices do not inherit it: it names the page in cross references, PDF bookmarks, page
+selections (`&EFS` selects all its pages) and title blocks (`{page.document}`,
+`{page.document.description}`, `{page.designation}`). The *Page tree* of the structure
+management chooses the levels of the pages grouped by structure (e.g. `=` → `+` → `&`)
+for the navigator, the web page of the project server, the PDF bookmarks and the table
+of contents (a column per level); page numbers can count per designation, so that
+`&EFS/1` and `&EMA/1` both exist, and *Sort pages by designation* orders the pages by
+it. Files without a document kind keep the file format 2; older versions open files with
+one and warn that saving loses it. Commands: `define_structure` (aspect `document`),
+`set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Live cross references
 

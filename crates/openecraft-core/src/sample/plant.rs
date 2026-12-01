@@ -30,9 +30,6 @@ pub(super) fn project() -> Project {
     ] {
         prj.structures.define(aspect, id, desc);
     }
-    // The letters of the tags after IEC 81346-2:2009, checked: the main class (the
-    // contactor is -Q2) or the subclass (-BL1 level sensor, the outlets -XD of the rooms).
-    prj.structures.letters = Some(crate::letter_codes::LetterScheme { name: "iec_81346_2009_two_letters".into(), ..Default::default() });
     let general = crate::sections::add(&mut prj, 0, "General");
     let infeed = crate::sections::add(&mut prj, 0, "Infeed");
     let pump1 = crate::sections::add(&mut prj, 0, "Pump 1");

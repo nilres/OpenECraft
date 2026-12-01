@@ -92,6 +92,7 @@ Accepted messages ({})	Hyväksytyt ilmoitukset ({})
 Active	Aktiivinen
 Actuators on the door	Oven käyttöelimet
 Add a command	Lisää komento
+Add a level	Lisää taso
 Add a target language to translate the project texts.	Lisää kohdekieli kääntääksesi projektin tekstit.
 Add control point	Lisää ohjauspiste
 Add filter	Lisää suodatin
@@ -334,6 +335,7 @@ Circuits of a generic manifold	Yleisen jakotukin piirit
 Circuits of the schematic	Kaavion piirit
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Ukkossuojauksen luokka: alastulojohtimien väli, tasakattojen silmä ja suojakulma
 Class {}	Luokka {}
+Classification	Luokitus
 Clear	Tyhjennä
 Clear the search	Tyhjennä haku
 Clearance	Vapaa etäisyys
@@ -396,6 +398,7 @@ Closed / filled	Suljettu / täytetty
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
+Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
 Collect texts from the project	Kerää tekstit projektista
 Collision classes	Törmäysluokat
@@ -635,8 +638,6 @@ Divider	Erotin
 Do not look for updates	Älä etsi päivityksiä
 Do the gesture…	Tee ele…
 Dock	Telakoi
-Document kind (IEC 61355)	Dokumenttilaji (IEC 61355)
-Document kinds of the pages (IEC 61355)	Sivujen dokumenttilajit (IEC 61355)
 Document {} embedded ({})	Dokumentti {} upotettu ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Ei asenna ladattua päivitystä, kun suljet OpenECraftin tällä kertaa; se tarjotaan uudelleen seuraavalla käynnistyskerralla
 Does not offer this release of OpenECraft again; a newer one is offered as before	Ei tarjoa tätä OpenECraftin versiota uudelleen; uudempi tarjotaan kuten ennenkin
@@ -716,6 +717,7 @@ Duct fill limit	Johtokourun täyttöraja
 Duplicate	Monista
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
+Earlier in the order of the pages	Aiemmaksi sivujen järjestyksessä
 Earth electrodes	Maadoituselektrodit
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Rakennuksen maadoituselektrodit (perustus- ja rengasmaadoitus, asemapiirrokseen napsautetut maadoitussauvat) ja sen ukkossuojaus katoille napsautettuine ukkosenjohdatintankoineen
 Earth rod placed at building {}; click for the next one · Esc: stop	Maadoitussauva sijoitettu rakennukseen {}; napsauta seuraavaa varten · Esc: lopeta
@@ -759,7 +761,6 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Editorin ja laajennusten kaikki komennot nimen mukaan
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
-Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Jokainen sivu saa koko nimeensä lajinsa dokumenttilajin: =A1+CAB1&EFS/3 piirikaaviolle
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Example projects	Esimerkkiprojektit
@@ -1105,6 +1106,7 @@ Large dot	Suuri piste
 Larger texts and buttons for a touch screen at the workbench	Suuremmat tekstit ja painikkeet työpenkin kosketusnäytölle
 Largest mesh	Suurin silmä
 Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvistama tallennus: {}
+Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
 Layer	Taso
 Layer {}	Taso {}
@@ -1450,6 +1452,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Kosketus
 On startup	Käynnistettäessä
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
 One leaf	Yksi lehti
+One level down	Taso alemmas
+One level up	Taso ylemmäs
 One row per label	Yksi rivi merkintäkilpeä kohden
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
@@ -1568,9 +1572,11 @@ Page macro	Sivumakro
 Page macro {} inserted as page {}	Sivumakro {} lisätty sivuksi {}
 Page macro: {}	Sivumakro: {}
 Page name / number	Sivun nimi / numero
+Page numbers count	Sivunumerointi
 Page properties…	Sivun ominaisuudet…
 Page template {} saved	Sivumalli {} tallennettu
 Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektista
+Page tree	Sivupuu
 Page {} (deleted)	Sivu {} (poistettu)
 Page {} ({})	Sivu {} ({})
 Page {} is now page {}	Sivu {} on nyt sivu {}
@@ -1579,6 +1585,7 @@ Page {} – {}	Sivu {} – {}
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
 Pages of revision {}	Revision {} sivut
 Pages of the selected block	Valitun lohkon sivut
+Pages sorted by designation	Sivut lajiteltu tunnuksen mukaan
 Pages using it get the project default	Sitä käyttävät sivut saavat projektin oletuksen
 Pages, panel layout and plans	Sivut, kaappiasennus ja piirrokset
 Pairs in schematic order (1-2, 3-4 …)	Parit piirikaavion järjestyksessä (1-2, 3-4 …)
@@ -1592,7 +1599,7 @@ Parameter	Parametri
 Parameters	Parametrit
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrit kysytään, kun projekti aloitetaan mallista; kaavat laskevat lisäarvoja. Molemmat täyttävät merkinnän {NAME} projektin teksteissä. Sivu, jolla on ehto (REPORTS=yes), jätetään pois, kun ehto ei täyty.
 Parent section	Yläosio
-Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Osa sivun koko nimeä (=A1+CAB1&EFS/3), ei laitetunnuksia; EFS on piirikaavio
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Vain osa sivun tunnusta (=A1+CAB1&EFS/3): laitteet eivät peri sitä. Poiskytkentä poistaa sen koodit
 Part of the profile: generic types or parts from the parts store	Profiilin osa: yleiset tyypit tai osarekisterin osat
 Part selection from the parts database	Osan valinta osatietokannasta
 Part selection – {}	Osan valinta – {}
@@ -1817,6 +1824,7 @@ Rename devices	Nimeä laitteet uudelleen
 Rename device…	Nimeä laite uudelleen…
 Rename in the whole project	Nimeä uudelleen koko projektissa
 Rename property	Nimeä ominaisuus uudelleen
+Renames the code on all pages	Nimeää koodin uudelleen kaikilla sivuilla
 Renames the devices (all their functions, also on other pages)	Nimeää laitteet uudelleen (kaikki niiden toiminnot, myös muilla sivuilla)
 Renames the identifier and the levels below it on all pages and in all device tags	Nimeää tunnuksen ja sen alemmat tasot uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
 Renames the identifier on all pages and in all device tags	Nimeää tunnuksen uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
@@ -2138,6 +2146,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Joillakin johdoilla ei ole pituutta: sijoita niiden laitteet kaappiasennukseen tai aseta kentän pituus.
 Sort by designation	Lajittele nimityksen mukaan
 Sort order	Lajittelujärjestys
+Sort pages by designation	Lajittele sivut tunnuksen mukaan
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Lajittelee sivut osioidensa sisällä tunnuksensa mukaan: sivupuun tasot ja dokumenttilajien järjestys (rakennetunnusten hallinta)
 Source language	Lähdekieli
 Space	Välilyönti
 Space behind the door that devices must keep free (door-mounted devices, handles)	Oven takana oleva tila, joka laitteiden on pidettävä vapaana (oveen asennettavat laitteet, kahvat)
@@ -2283,6 +2293,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Vaakasuora johdin
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
 The lock was refused	Lukitus evättiin
 The logo is fitted into this area keeping its aspect ratio	Logo sovitetaan tälle alueelle kuvasuhde säilyttäen
@@ -2300,6 +2311,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Avoin projekti on paikallinen palautuskopio. Sen muutoksia ei ole tallennettu projektipalvelimelle; ennen kuin jaettu projekti avautuu, päätät, tallennetaanko ne paikallisesti vai hylätäänkö ne.
 The page name gets the section number	Sivun nimi saa osion numeron
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sivutyyppi, piirustuskehys, nimiö, rakenne, kuvaus ja koko sisältö tallennetaan.
+The pages are already in the order of their designation	Sivut ovat jo tunnuksensa mukaisessa järjestyksessä
 The pages it generated stay	Sen luomat sivut jäävät
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Osatietokanta on kaikkien projektien yhteinen. Osat kopioidaan projektiin, kun ne määritetään laitteelle.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
@@ -2401,7 +2413,6 @@ Upload to {}	Lataa kohteeseen {}
 Upstream part	Edeltävä osa
 Use as project default	Käytä projektin oletuksena
 Use for all pages	Käytä kaikille sivuille
-Use the document kind of the page's kind	Käytä sivun lajin dokumenttilajia
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used	Käytetty
 Used by {} pages	Käytössä {} sivulla
@@ -2561,7 +2572,9 @@ e.g. 400 V AC	esim. 400 V AC
 e.g. A1, PUMP.2	esim. A1, PUMP.2
 e.g. BU, BK, GNYE	esim. BU, BK, GNYE
 e.g. CAB1, FIELD	esim. CAB1, FIELD
+e.g. EFS	esim. EFS
 e.g. HALL1, PLANT2	esim. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
 e.g. Motors	esim. Moottorit
 e.g. NAME=Pump; POWER={POWER}	esim. NAME=Pumppu; POWER={POWER}
 e.g. PRD, UTIL	esim. PRD, UTIL
@@ -2612,6 +2625,8 @@ own class	oma luokka
 page {}	sivu {}
 part number	osanumero
 part {} not found	osaa {} ei löytynyt
+per designation (&EFS/1 and &EMA/1)	tunnuksittain (&EFS/1 ja &EMA/1)
+per section	osioittain
 pin and socket	nasta ja holkki
 placed / provided by the parts	sijoitettu / osien tarjoama
 reached: PL {}	saavutettu: PL {}

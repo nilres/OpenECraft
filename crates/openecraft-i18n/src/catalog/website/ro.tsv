@@ -319,7 +319,7 @@ PLC and automation	PLC și automatizare
 Page not found	Pagina nu a fost găsită
 Page not found – OpenECraft	Pagina nu a fost găsită – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Paginile și casetele de structură poartă aspectele, dispozitivele le preiau, iar identificatorii arată doar ce diferă de pagina lor.
-Pages get the document kind of their kind, and the navigator groups the devices by their type as well.	Paginile primesc tipul de document corespunzător tipului lor, iar navigatorul grupează dispozitivele și după tip.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Paginile poartă un tip de document cu codurile proiectului, iar navigatorul grupează dispozitivele și după tip.
 Paid license	Licență plătită
 Panel builders	Constructori de tablouri
 Panel layout in 3D	Amplasare în tablou în 3D
