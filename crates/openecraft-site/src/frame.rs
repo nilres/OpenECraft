@@ -145,6 +145,9 @@ pub fn shortened(text: &str, max: usize) -> String {
 /// The longest title search results show whole.
 pub const TITLE: usize = 70;
 
+/// The copyright line of `LICENSE-MIT`, the notice of the pictures of the site.
+pub const COPYRIGHT: &str = "Copyright (c) 2026 OpenECraft contributors";
+
 /// The title of a page: `full`, or, where that is longer than search results show,
 /// the `name` of what the page is about with the name of the project.
 pub fn title(full: String, name: &str) -> String {
@@ -291,6 +294,7 @@ fn structured(page: &Page, lang: Lang) -> Vec<Value> {
             "license": place.file("LICENSE-MIT"),
             "acquireLicensePage": place.to(&format!("{}/", page.folder.trim_matches('/'))),
             "creditText": "OpenECraft",
+            "copyrightNotice": COPYRIGHT,
             "creator": { "@type": "Organization", "name": "OpenECraft" }
         });
     }

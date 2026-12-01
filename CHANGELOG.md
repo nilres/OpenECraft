@@ -160,6 +160,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   for a tablet in the workshop (`#wiring&server=/projects&open=1E62`). The address is a
   path of the editor's own site, never another server. If the project does not open,
   the dialog offers to try again, and asks for a user name when the browser has none yet.
+- **Copyright notice of the symbol drawings:** the picture data of the page of a
+  symbol names the copyright of its drawing (`copyrightNotice`, the line of
+  `LICENSE-MIT`) beside its license; Google Search Console reported the field as
+  missing ([website](docs/website.md#search-engines-and-link-previews)).
 
 ## [0.1.4] - 2026-11-29
 
