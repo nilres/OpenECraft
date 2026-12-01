@@ -145,6 +145,8 @@ struct ShellState {
     view_3d: crate::panel_ui::Prefs3d,
     /// The title bar shows the frame time and the frames per second.
     frame_stats: bool,
+    /// How cross references of new projects name the target page.
+    xref_page: openecraft_core::model::XrefPage,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     full_crosshair: bool,
     /// Cross-select mode: the schematic and the panel layout select the same.
@@ -200,6 +202,7 @@ impl Default for ShellState {
             wall_opacity: crate::panel_ui::WALL_OPACITY,
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
+            xref_page: openecraft_core::model::XrefPage::Full,
             full_crosshair: false,
             cross_select: false,
             double_click_other: false,
@@ -851,7 +854,7 @@ impl App {
             Action::ShowServer => {
                 // Unsaved work of the last session stays; otherwise no project of it is open.
                 if !self.session.dirty() {
-                    self.replace_project(Project::new_default(), None);
+                    self.replace_project(self.new_project(), None);
                 }
                 self.show_pane(Pane::Tool(ToolPane::ProjectServer));
                 self.remote.list();
@@ -967,6 +970,13 @@ impl App {
                 }
             }
         }
+    }
+
+    /// An empty project with the user's defaults for new projects.
+    fn new_project(&self) -> Project {
+        let mut prj = Project::new_default();
+        prj.xref.page = self.shell.xref_page;
+        prj
     }
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
