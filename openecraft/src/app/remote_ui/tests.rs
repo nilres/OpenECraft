@@ -220,7 +220,7 @@ fn shared_app() -> (App, Project, ServerProject) {
     };
     app.remote.shared = Some(Shared::open("synthetic-project", opened).0);
     let project = app.remote.project().unwrap();
-    app.reconnect = Some(Reconnect { project: project.clone(), state: ReconnectState::Failed("synthetic disconnect".into()) });
+    app.reconnect = Some(Reconnect { project: project.clone(), state: ReconnectState::Failed("synthetic disconnect".into()), ask_name: false });
     app.session.prj.info.name = "Synthetic local work".into();
     assert!(app.session.commit(true));
     assert!(app.session.dirty());
@@ -507,4 +507,60 @@ fn project_list_names_unknown_metadata() {
     let mut meta = ProjectMeta::created("anna", 1_792_713_600);
     meta.changed("ben", 1_792_713_600 + 3723);
     assert_eq!(meta_texts(&meta), ["anna", "ben", "2026-10-23 01:02 UTC"]);
+}
+
+#[test]
+fn a_link_opens_its_server_project_instead_of_the_one_of_the_last_session() {
+    let last = ServerProject { url: "http://127.0.0.1:9/?synthetic-last".into(), name: "synthetic-last".into() };
+    let linked = ServerProject { url: "http://127.0.0.1:9/?synthetic-link".into(), name: "1E62".into() };
+    let app = |link: Option<ServerProject>| {
+        let mut storage = MemoryStorage::default();
+        let shell = crate::app::ShellState { update_check: false, ..Default::default() };
+        crate::stored::set(&mut storage, crate::app::UI_KEY, &shell);
+        crate::stored::set(&mut storage, crate::app::SERVER_PROJECT_KEY, &Some(last.clone()));
+        let mut creation = eframe::CreationContext::_new_kittest(egui::Context::default());
+        creation.storage = Some(&storage);
+        let mut app = App::new(&creation);
+        app.remote = Remote::default();
+        app.link = link;
+        app.start(true, false, None)
+    };
+    // Settings › On startup reopens the project of the last session ...
+    let reopened = app(None);
+    assert_eq!(reopened.reconnect.as_ref().map(|r| &r.project.name), Some(&last.name));
+    // ... a link opens its own project on its own server, and nothing else.
+    let mut opened = app(Some(linked.clone()));
+    assert_eq!(opened.reconnect, Some(Reconnect { project: linked.clone(), state: ReconnectState::Connecting, ask_name: false }));
+    assert_eq!(opened.remote.url, linked.url);
+    assert!(opened.link.is_none() && opened.shell.tablet_once);
+    // The server does not answer (nothing listens on port 9): the dialog offers to retry.
+    idle(&mut opened, &egui::Context::default());
+    assert!(matches!(opened.reconnect.as_ref().map(|r| (&r.project, &r.state)), Some((p, ReconnectState::Failed(_))) if *p == linked));
+    assert!(opened.remote.shared.is_none());
+}
+
+#[test]
+fn the_reconnect_dialog_waits_for_a_user_name() {
+    let (mut app, _, project) = shared_app();
+    let ctx = egui::Context::default();
+    let show = |app: &mut App| ctx.run_ui(egui::RawInput { time: Some(0.), ..Default::default() }, |ui| app.reconnect_window(ui.ctx())).drop_without_applying_deltas();
+    // With a name the dialog does not ask for one.
+    show(&mut app);
+    assert!(app.reconnect.as_ref().is_some_and(|r| !r.ask_name));
+    // Without one it asks, and keeps asking while it is typed.
+    app.remote.user = " ".into();
+    show(&mut app);
+    assert!(app.reconnect.as_ref().is_some_and(|r| r.ask_name));
+    // Without a name, Retry sends nothing.
+    app.reconnect_answer(0);
+    assert!(matches!(app.reconnect.as_ref().map(|r| &r.state), Some(ReconnectState::Failed(_))));
+    assert!(!app.remote.busy());
+    app.remote.user = "B".into();
+    show(&mut app);
+    assert!(app.reconnect.as_ref().is_some_and(|r| r.ask_name), "the field stays after the first letter");
+    // With a name, the project is opened again under it.
+    app.remote.user = "Bench 1".into();
+    app.reconnect_answer(0);
+    assert_eq!(app.reconnect, Some(Reconnect { project, state: ReconnectState::Connecting, ask_name: true }));
+    assert!(app.remote.busy());
 }

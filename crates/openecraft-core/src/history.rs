@@ -16,11 +16,14 @@ pub struct History {
     next_state: u64,
     /// Incremented on every change; used to invalidate caches.
     pub rev: u64,
+    /// Changes are grouped ([`History::begin_group`]): `Some(true)` once the group
+    /// has its undo step.
+    group: Option<bool>,
 }
 
 impl History {
     pub fn new(prj: &Project) -> History {
-        History { undo: Vec::new(), redo: Vec::new(), committed: prj.clone(), state: 1, next_state: 2, rev: 1 }
+        History { undo: Vec::new(), redo: Vec::new(), committed: prj.clone(), state: 1, next_state: 2, rev: 1, group: None }
     }
 
     /// Call once per frame. `can_commit` is false while the user is still dragging
@@ -29,6 +32,17 @@ impl History {
     pub fn track(&mut self, prj: &Project, can_commit: bool) -> bool {
         if !can_commit || *prj == self.committed {
             return false;
+        }
+        if self.group == Some(true) {
+            // A later change of the group: its undo step stays the one before the group.
+            self.committed = prj.clone();
+            self.state = self.new_state();
+            self.redo.clear();
+            self.rev += 1;
+            return true;
+        }
+        if self.group.is_some() {
+            self.group = Some(true);
         }
         let prev = std::mem::replace(&mut self.committed, prj.clone());
         let state = self.new_state();
@@ -39,6 +53,20 @@ impl History {
         self.redo.clear();
         self.rev += 1;
         true
+    }
+
+    /// The changes committed until [`History::end_group`] become one undo step (the
+    /// requests of an AI assistant with many tool calls each).
+    pub fn begin_group(&mut self) {
+        self.group = Some(false);
+    }
+
+    pub fn end_group(&mut self) {
+        self.group = None;
+    }
+
+    pub fn in_group(&self) -> bool {
+        self.group.is_some()
     }
 
     fn new_state(&mut self) -> u64 {
@@ -92,6 +120,9 @@ impl History {
 
     pub fn undo(&mut self, prj: &mut Project) {
         if let Some((prev, id)) = self.undo.pop() {
+            if self.group.is_some() {
+                self.group = Some(false);
+            }
             self.redo.push((std::mem::replace(&mut self.committed, prev), std::mem::replace(&mut self.state, id)));
             *prj = self.committed.clone();
             self.rev += 1;
@@ -100,6 +131,9 @@ impl History {
 
     pub fn redo(&mut self, prj: &mut Project) {
         if let Some((next, id)) = self.redo.pop() {
+            if self.group.is_some() {
+                self.group = Some(false);
+            }
             self.undo.push((std::mem::replace(&mut self.committed, next), std::mem::replace(&mut self.state, id)));
             *prj = self.committed.clone();
             self.rev += 1;

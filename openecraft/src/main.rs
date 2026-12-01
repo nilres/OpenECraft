@@ -7,6 +7,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 mod app;
+mod assistant;
 mod autosave;
 mod shutdown;
 #[cfg(test)]
@@ -54,7 +55,8 @@ fn main() -> eframe::Result {
     let argument = std::env::args().skip(1).find(|a| !a.starts_with("--"));
     let shared = argument.as_deref().and_then(openecraft_core::share::code_of).map(String::from);
     let file = argument.filter(|_| shared.is_none());
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
+    // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
+    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
@@ -80,10 +82,14 @@ fn main() {
     // The worker of the page (`worker.js`) has no window: it only searches routings.
     let Some(window) = web_sys::window() else { return };
     // `…/#wiring` opens the wiring assistant (tablets in the workshop), `…/#project=…`
-    // the project of a share link (`openecraft_core::share`).
+    // the project of a share link, `…/#server=…&open=…` a project of a project server
+    // (`openecraft_core::share`); a server project wins over a share code beside it.
     let hash = window.location().hash().unwrap_or_default();
     let wiring = hash.split(['#', '&']).any(|part| part == "wiring");
-    let shared = openecraft_core::share::code_of(&hash).map(String::from);
+    let origin = window.location().origin().unwrap_or_default();
+    let linked = openecraft_core::share::server_project_of(&hash)
+        .map(|(server, name)| openecraft_core::share::server_address(&server, &origin).map(|url| startup::ServerProject { url, name }));
+    let shared = openecraft_core::share::code_of(&hash).map(String::from).filter(|_| !matches!(linked, Some(Ok(_))));
     wasm_bindgen_futures::spawn_local(async move {
         let document = window.document().expect("no document");
         let canvas = document
@@ -94,7 +100,7 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {

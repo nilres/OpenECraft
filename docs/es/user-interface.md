@@ -60,7 +60,7 @@ comprobación y los mensajes de la sesión.
 | Cajetines / formularios de informe | *Datos maestros › Formularios y marcos*; por página en las propiedades de la página |
 | Producción del armario | pestaña *Espacio de montaje*: *Pletina*, *Recorte*, *Datos CN* (DXF / DWG / CSV) |
 | Dispositivos de puerta | *Espacio de montaje › Puerta (frente)* para los dispositivos de puerta y los recortes, *Puerta (interior)* (reflejada) para las canaletas y el cableado de la puerta; 3D: *Puerta abierta* en la fila de botones de la parte superior de la vista 3D y en *Espacio de montaje › Mostrar*, el ángulo de apertura en el menú del clic derecho (90 … 180°, guardado como los demás ajustes de usuario); la fila de botones cambia los ajustes de *Espacio de montaje › Mostrar* (hilos, canaletas abiertas, paredes delante, …), *Ajustes › Apariencia › Botones de vista* la oculta |
-| Cablear el armario | espacio de trabajo *Cableado*: elegir un hilo en la lista o en 3D, *Cableado* / *Problema*, la flecha a la derecha del hilo actual oculta sus detalles para ampliar la vista 3D; *Cableado › Modo tableta* para pantallas táctiles; `--wiring` (web: `#wiring`) inicia en el espacio de trabajo Cableado con el modo tableta para esa sesión |
+| Cablear el armario | espacio de trabajo *Cableado*: elegir un hilo en la lista o en 3D, *Cableado* / *Problema*, la flecha a la derecha del hilo actual oculta sus detalles para ampliar la vista 3D; *Cableado › Modo tableta* para pantallas táctiles; `--wiring` (web: `#wiring`) inicia en el espacio de trabajo Cableado con el modo tableta para esa sesión, `#wiring&server=/projects&open=<proyecto>` con ese proyecto del servidor de proyectos ([servidor de proyectos](project-server.md)) |
 | Textos del proyecto en varios idiomas | *Datos de proyecto › Idiomas del proyecto*: idiomas de destino, *Recopilar los textos del proyecto*, traducir (o CSV para traductores); *Datos de proyecto › Exportar como PDF en idioma* |
 | Informe de inspección y ensayo | *Herramientas › Informe de inspección y ensayo* (IEC 60364-6 / DIN VDE 0100-600, sin servidor de proyectos): los datos del informe, los valores en el origen y la inspección visual con puntos propios, los límites, *Firmar el informe*, una sección por fuente SELV / PELV y por circuito (rellenada a partir del esquema, *falta* marcado, *Mostrar en el esquema*); los valores se aplican cuando se abandona un campo; *Exportar Excel*; la página web del servidor de proyectos muestra el mismo informe en una tableta |
 | Mangueras / lazos PCT | dibujar hilos entre conexiones de fluidos / P&ID; propiedades y configuración de la manguera en las propiedades del hilo; *Herramientas › Fluidos y proceso* (mangueras, grupos de dispositivos, vínculos electrofluídicos y *Sincronizar*, lazos PCT) |
@@ -77,3 +77,30 @@ comprobación y los mensajes de la sesión.
 ## Conductores curvos en la hoja
 
 En el modo de selección, arrastre un conductor con Ctrl para curvarlo entre sus extremos fijos. Arrastre el tirador central de la curva seleccionada para cambiar su forma en la cuadrícula. Para moverla, arrastre por otra parte del conductor. Para enderezarla, lleve el tirador a la recta entre los extremos. La tecla se puede configurar en los gestos del ratón. La impresión y la exportación conservan la curva.
+
+## Asistente de IA
+
+*Plugins › Asistente de IA* (Ctrl+Alt+I) abre junto a la página un chat con un modelo de
+IA de su elección. En *Ajustes › Asistente de IA* conecta servicios con su propia clave:
+Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modelo en este equipo
+(Ollama, LM Studio) o cualquier otro servicio con la interfaz de OpenAI; *Cargar modelos*
+lista sus modelos. Las claves se guardan en el almacén de credenciales de Windows, en
+otros sistemas hasta que se cierra el editor; nunca en los ajustes ni en el proyecto.
+
+- *Preguntar* responde a partir del proyecto y no cambia nada; *Agente* puede cambiarlo.
+  El asistente usa los comandos de los plugins, la comprobación del proyecto, los
+  informes y las exportaciones: las herramientas del servidor MCP.
+- Un cambio le espera: *Permitir*, *Permitir en este chat*, *Permitir siempre* u
+  *Omitir*. Lo que solo lee se ejecuta enseguida.
+- Cada solicitud es un paso de deshacer; *Restaurar* en una solicitud vuelve al estado
+  anterior, con el proyecto y el chat.
+- Los botones sobre la entrada eligen lo que acompaña a una solicitud: la página
+  mostrada, la selección y los mensajes de la comprobación. `#` nombra una página o un
+  equipo, `/` inicia una instrucción de los plugins
+  (`/draw_circuit un arrancador de motor con relé de sobrecarga`).
+- Los chats se guardan por proyecto (*Chats*). *Preguntar al asistente de IA* en el menú
+  de un mensaje de la comprobación y de la selección en la página se los pasa al
+  asistente.
+- Los agentes de este equipo (Claude Code, VS Code, Cursor, Claude Desktop) pueden usar el
+  proyecto abierto mediante el punto de acceso MCP del editor, configurado en la misma
+  página de ajustes.

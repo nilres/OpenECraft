@@ -155,6 +155,10 @@ impl Origin<'_> {
 pub struct Reconnect {
     pub project: ServerProject,
     pub state: ReconnectState,
+    /// The dialog asks for the user name the session opens with: there was none when it
+    /// opened (a browser opening a link for the first time). It keeps asking while the
+    /// dialog is open, so that the field stays while the name is typed.
+    pub ask_name: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

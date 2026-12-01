@@ -31,6 +31,8 @@
   },
   "tools": [],
   "tools_generated": true,
+  "prompts": [],
+  "prompts_generated": true,
   "keywords": ["electrical", "cae", "schematic", "eplan", "wiring", "panel layout", "engineering"],
   "license": "MIT OR Apache-2.0",
   "compatibility": {

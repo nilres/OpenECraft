@@ -7,8 +7,6 @@
 3D model	Modello 3D
 3D routing	Instradamento 3D
 3D view	Vista 3D
-A page named {} already exists	Esiste già una pagina denominata {}
-A page needs a name	Una pagina ha bisogno di un nome
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti
 A section cannot be moved into itself	Una sezione non può essere spostata in se stessa
 Above	Sopra
@@ -156,7 +154,6 @@ Discard changes	Scarta le modifiche
 Disconnector, main switch	Sezionatore, interruttore generale
 Display	Visualizzazione
 Document	Documento
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
 Documentation	Documentazione
 Documents	Documenti
 Done	Completato
@@ -366,13 +363,12 @@ No enclosure {}	Nessun armadio {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
 No machine {}	Nessuna macchina {}
 No page named {}	Nessuna pagina denominata {}
-No page template named {}	Nessun modello di pagina denominato {}
 No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
 No part {} in the project	Nessun articolo {} nel progetto
 No parts found	Nessun articolo trovato
-No plot frame named {}	Nessuna cornice di stampa denominata {}
 No plug {}	Nessun connettore {}
+No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
 No segment {}	Nessun segmento {}
@@ -414,6 +410,7 @@ Other	Altro
 Other aspect	Altro aspetto
 Outer diameter	Diametro esterno
 Output	Uscita
+Output file; without it the content is returned	File di output; se omesso, viene restituito il contenuto
 Output voltage (V)	Tensione di uscita (V)
 Overview	Panoramica
 Own item of the visual inspection	Voce propria dell'esame a vista
@@ -435,6 +432,7 @@ Page names, separated by ','	Nomi delle pagine, separati da ','
 Page properties	Proprietà pagina
 Page templates	Modelli di pagina
 Page type	Tipo di pagina
+Page {}	Pagina {}
 Page {} is locked	La pagina {} è bloccata
 Page {} of {}	Pagina {} di {}
 Page {}: {}	Pagina {}: {}
@@ -703,6 +701,7 @@ Unknown option {}	Opzione sconosciuta {}
 Unknown parameter: {}	Parametro sconosciuto: {}
 Unknown part: {}	Articolo sconosciuto: {}
 Unknown property: {}	Proprietà sconosciuta: {}
+Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
 Unknown segment	Segmento sconosciuto

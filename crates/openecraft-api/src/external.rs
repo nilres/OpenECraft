@@ -54,6 +54,18 @@ struct Description {
     importers: Vec<ImporterDesc>,
     /// Data only: the codes of the object classes, no requests.
     letter_schemes: Vec<LetterScheme>,
+    prompts: Vec<PromptDesc>,
+}
+
+#[derive(Deserialize)]
+struct PromptDesc {
+    name: String,
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    help: String,
+    #[serde(default)]
+    params: Vec<Param>,
 }
 
 #[derive(Deserialize)]
@@ -370,6 +382,13 @@ impl Plugin for External {
         }
         for s in desc.letter_schemes {
             reg.letter_scheme(s);
+        }
+        for p in desc.prompts {
+            let (t, name) = (self.transport.clone(), p.name.clone());
+            reg.prompt(p.name.clone(), text(p.title, &p.name), text(p.help, &p.name), p.params, move |prj, args| {
+                let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj) }))?;
+                answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
+            });
         }
         Ok(())
     }

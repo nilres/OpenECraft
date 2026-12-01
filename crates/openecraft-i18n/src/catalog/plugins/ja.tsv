@@ -4,6 +4,8 @@
 A cable definition needs a start and an end point	ケーブル定義には始点と終点が必要です
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
 A new formula {} needs its formula	新しい数式 {} には式が必要です
+A page named {} already exists	{} という名前のページは既に存在します
+A page needs a name	ページには名前が必要です
 A segment cannot be moved below itself	セグメントをそれ自身の下に移動することはできません
 A segment needs two different nodes	区間には異なる 2 つのノードが必要です
 A wire needs at least two points	電線には少なくとも 2 つの点が必要です
@@ -21,6 +23,7 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a configurator rule: insert a page macro when the condition holds	コンフィギュレータールールを追加します: 条件が満たされたときにページマクロを挿入
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	電線、ケーブル、チューブのルートが指定した点に最も近く通る位置に経由点を追加します: ルートは経由点を通り、曲げ半径を保ち、何にも触れません
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
+Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
 Adds a project option or changes its description and condition	プロジェクトオプションを追加するか、その説明と条件を変更します
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	取付板上に、ルートが優先的に使用する配線経路 (ケーブルトレイ、チューブガイド) を追加します
@@ -117,6 +120,8 @@ Changes the properties of a wire	電線のプロパティを変更します
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	エンクロージャーのシステム、サイズ、構成部品 (台座、連結側、グランドプレート) を変更します。アンカー付きのアイテムは追従します
 Check {} failed: {}	チェック {} が失敗しました: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	盤レイアウトをチェックします: 干渉、クリアランス (取付、換気、EMC)、サービススペース、床面からの高さ、干渉クラス、温度、製造性
+Checks the project (errors, warnings, hints)	プロジェクトをチェックします (エラー、警告、ヒント)
+Checks the project and explains its errors and warnings	プロジェクトをチェックし、エラーと警告を説明します
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	電線端末の処理を選びます：被覆除去のみ、フェルール、圧着端子。接続点ごと、機器の全接続点、または1本の電線のみ
 Chosen value	選択した値
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	雷保護システムのクラス、1 … 4 (I … IV、既定 III)
@@ -244,13 +249,16 @@ Distance of the border from the paper edge in mm	用紙の端から枠までの�
 Distribute vertically (default horizontally)	垂直方向に均等配置 (既定は水平方向)
 Distributes symbols, texts and graphics evenly between the first and the last one	シンボル、テキスト、グラフィックを最初と最後の間に均等に配置します
 Diversity factor of the loads (0: IEC 61439-1, table 101)	負荷の分散率 (0: IEC 61439-1、表 101)
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	ドアと窓：left_in（既定、内側から見て左吊り元、室内側へ開く）、right_in、left_out、right_out、slide_left または slide_right
+Draw a circuit	回路を描く
 Draw the contact image below coils (default true)	コイルの下に接点イメージを描画 (既定 true)
 Draw the junction as a connection dot; its routing stays	分岐を接続点として描きます。経路は保たれます
 Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
 Drawing	図面
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
+Draws a circuit from a description on a new page	説明から新しいページに回路を描きます
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	2 つの接続ポイント間に電線を描画します。例: -K1:A1 から -S1:14 へ (あいまいな場合は #id:pin、電位の場合は名前、名称のない点の場合は 1、2…)
 Draws a wire through two or more points	2 つ以上の点を通る電線を描画します
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	回路図ページと PDF / SVG エクスポートで電線を色付きまたは黒で描画します
@@ -282,10 +290,16 @@ Enclosures, panel items, accessories and panel macros	エンクロージャー�
 End brackets and end plates from the tech data of the terminal parts	端子部品の技術データに基づくエンドクランプとエンドカバー
 End holes from the bar end as a multiple of the width	バー端からの端部穴位置 (幅に対する倍率)
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
+Explain a page	ページを説明
+Explains the circuits and devices of a page	ページの回路とデバイスを説明します
+Export name as shown by list_exports	list_exports で表示されるエクスポート名
+Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports の形式でプロジェクトをエクスポートします。バイナリ形式 (dwg、jt) には出力ファイルが必要です
 Face: plate, door, left, right, rear, roof or bottom	面: plate、door、left、right、rear、roof または bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	面: plate、door、left、right、rear、roof または bottom。両開き扉の扉には door_left と door_right
 Field plan: nodes, segments, outlines, routes, bonds and accessories	フィールド計画: ノード、区間、輪郭、ルート、ボンディング、付属品
 Figure	指標
+File to write (xlsx)	書き込むファイル (xlsx)
+Files cannot be written here: leave out the path to get the content	ここではファイルを書き込めません: パスを省略すると内容を取得できます
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	すべての (フィルター処理された) 行の列内のテキストを検索して置換します。検索テキストがない場合、列は置換テキストで埋められます
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
@@ -298,6 +312,8 @@ First page number (default 1)	最初のページ番号 (既定 1)
 First port as station:port, e.g. PLC1:X1 P2	1 つ目のポート (ステーション:ポート、例: PLC1:X1 P2)
 First row with the column names	最初の行に列名を含める
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	筐体またはすべての筐体のフィールドグリッドの全パネルの樹脂カバーを取り付けるか、すべて取り外します
+Fix the errors	エラーを修正
+Fixes the errors of the project check one after the other	プロジェクトチェックのエラーを 1 つずつ修正します
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	デバイス名の書式: {letter}、{n} (カウンター)、{page}、{column}、{row}。既定は {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
@@ -311,6 +327,7 @@ Freestanding: height of the lower edge of the modules above the ground in mm (de
 Freestanding: modules on top of each other on a table (default 2)	野立て：1 つの架台に上下に並ぶモジュール数 (既定 2)
 Freezes routes for production (kept by the recalculation while possible) or releases them	製造用にルートを固定するか (再計算でも可能な限り維持)、固定を解除します
 Frequency in Hz	周波数 (Hz)
+Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	AI アシスタントのよくあるタスク: プロジェクトのレビュー、エラーの修正、ページの説明、回路の作図
 Function (= without the sign; empty: the parent's)	機能 (= 記号なし。空欄: 親の機能)
 Function aspect (=) of the page; the devices on the page move along	ページの機能アスペクト (=)。ページ上のデバイスも一緒に移動します
 Function definition key	機能定義のキー
@@ -319,9 +336,11 @@ Functional assignment (==) the box sets; empty = inherited	ボックスが設定
 Functional assignment aspect (==) of the page; the devices on the page move along	ページの機能割り当てアスペクト (==)。ページ上のデバイスも一緒に移動します
 Functional assignment filter (==)	機能割り当てフィルター (==)
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
+Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
 Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
+Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	面の CNC プログラムをその機械用に生成します (ISO G コード、Heidenhain、パンチングコード、または CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	ページの単線シンボルに対する複線回路図 (動力シンボル、導体、電磁接触器コイル) をその後の新しいページに生成します
@@ -400,6 +419,7 @@ Known length of the cable in m (taken instead of the 3D route)	ケーブルの�
 Label shown when the value is asked for	値の入力時に表示されるラベル
 Label shown with the value	値とともに表示されるラベル
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
+Language of the project texts and reports (a project language, default the source language)	プロジェクトテキストとレポートの言語 (プロジェクト言語のいずれか、既定はソース言語)
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
 Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
 Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
@@ -430,6 +450,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	事前計画と P&ID 計器の計装ループを、デバイスと設計状況と共に一覧表示します
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T分岐、コーナー、交差、ブリッジをその経路と接続の電線とともに一覧表示します
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	部品または機器の部品に適合するアクセサリと、アクセサリが適合する部品を一覧表示します（プロジェクト部品、内蔵および同梱カタログ）
+Lists the checks of the project check (built-in and of plugins) and whether they run	プロジェクトチェックのチェック (組み込みおよびプラグイン) と、その実行有無を一覧表示します
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	デバイスをタイプ別に一覧表示します（%、IEC 81346-1 のタイプアスペクト）：設定されたタイプ（プロパティ device.type_designation）、なければ部品の型番
@@ -437,6 +458,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	デバイスとその英字コードのクラス（device.letter_class でデバイスに設定、シンボルから、または部品の製品グループから）を一覧表示し、英字がプロジェクトの方式に合うかを示します
 Lists the enclosures with their system, components (assembly), items per face and assemblies	エンクロージャーを、システム、構成部品 (アセンブリ)、面ごとのアイテム、アセンブリと共に一覧表示します
+Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	エクスポート (組み込みおよびプラグイン) を一覧表示します: export 用の名前、タイトル、ファイル拡張子、パラメーター
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	流体デバイスグループ (バルブターミナル、エアサービスユニット、マニホールド) を、位置順のデバイスと共に一覧表示します
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	ソレノイドまたはリンクを持つ流体デバイスと、それにリンクされた電気デバイスを一覧表示します
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	流体ネットリストを一覧表示します: 各ホースラインとそのライン種類 (圧力、作動、戻り、パイロット …)、媒体、サイズ、機能付きのポート
@@ -451,10 +473,12 @@ Lists the plot frames (paper format, orientation, columns and rows) and the proj
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	使用ピン数、部品のピン数、部品と共にプラグを一覧表示します
 Lists the potential definitions and the wire default of nets without a defined potential	電位定義と、電位が定義されていないネットの電線の既定値を一覧表示します
 Lists the project options that show or hide model content	モデルの内容を表示または非表示にするプロジェクトオプションを一覧表示します
+Lists the prompts of the plugins: tasks for an AI assistant with their parameters	プラグインのプロンプトを一覧表示: AI アシスタント向けのタスクとそのパラメーター
 Lists the properties of an object with their values and where they come from	オブジェクトのプロパティを値とその由来とともに一覧表示します
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	プロパティ定義 (組み込みおよびユーザー定義) をオブジェクトクラス、グループ、型、単位とともに一覧表示します
 Lists the report blocks with their report, scheme, groups and generated pages	レポートブロックを、レポート、スキーム、グループ、生成されたページと共に一覧表示します
 Lists the report schemes (named report forms) with their settings	レポートスキーム (名前付きレポートフォーム) をその設定と共に一覧表示します
+Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	盤レイアウトの配線ルートが設定された電線を、端末処理、状態、進捗付きの配線チェックリストとして一覧表示します
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	セグメントをツリー順に、構造、計画電力、および回路図での状態付きの計画済みデバイスとともに一覧表示します
 Lists the source and target languages of the project texts with the number of untranslated lines	プロジェクトテキストのソース言語とターゲット言語を、未翻訳の行数と共に一覧表示します
@@ -493,6 +517,7 @@ Machine {} is in use	機械 {} は使用中です
 Macro name	マクロ名
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	プラグのピンの電線をフラットケーブルの心線にします: IDC コネクタと同様にピン n に心線 n
+Manufacturer to prefer	優先するメーカー
 Manufacturing package (CNC programs, JSON)	製造パッケージ (CNC プログラム、JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	マーカー (カンマ区切り): device、terminal、wire、cable (空欄: すべて)
 Marks a panel item as mounted or as a problem, or as open again	盤アイテムを取付済み、問題あり、または未完了としてマークします
@@ -528,7 +553,9 @@ Name of the customer rule set to remove	削除する顧客ルールセットの�
 Name of the frame	図枠の名前
 Name of the machine	機械の名前
 Name of the main earthing terminal	主接地端子の名前
+Name of the page	ページの名前
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	プレースホルダーの名前 (例: {POWER_KW} の POWER_KW): 英字、数字、_
+Name of the prompt	プロンプトの名前
 Name of the safety function to remove	削除する安全機能の名前
 Name of the segment	セグメントの名前
 Name of the title block	表題欄の名前
@@ -565,8 +592,10 @@ No item with id {}	ID {} のアイテムはありません
 No item {}	アイテム {} はありません
 No items to save in {}	{} に保存するアイテムがありません
 No macro named {}	{} という名前のマクロはありません
+No page template named {}	{} という名前のページテンプレートはありません
 No panel item with id {}	ID {} の盤アイテムがありません
 No planned device {}	計画済みデバイス {} がありません
+No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
 No routed item {}	配線済みのアイテム {} はありません
@@ -636,6 +665,7 @@ Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar�
 Operations	工程
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
+Option {} needs the form name=value	オプション {} は 名前=値 の形式で指定する必要があります
 Options and rules of the configurator	コンフィギュレーターのオプションとルール
 Other aspect (#) of the page; the devices on the page move along	ページのその他のアスペクト (#)。ページ上のデバイスも一緒に移動します
 Other aspect (#) the box sets; empty = inherited	ボックスが設定するその他のアスペクト (#)。空 = 継承
@@ -648,9 +678,12 @@ Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 
 PCT loop {} already exists	計装ループ {} は既に存在します
 PLC hardware: stations, cards, bus systems and port connections	PLC ハードウェア: ステーション、カード、バスシステム、ポート接続
 PV arrays on roofs are mounted parallel, tilted or east_west	屋根上のPVアレイは parallel、tilted または east_west で取り付けます
+Page (svg: required, dxf, dwg: default all pages)	ページ (svg: 必須、dxf、dwg: 既定はすべてのページ)
 Page macro name	ページマクロ名
 Page macro that generates its schematic	回路図を生成するページマクロ
 Page name (default: all pages)	ページ名（既定：すべてのページ）
+Page name (default: next number)	ページ名 (既定: 次の番号)
+Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page {} is generated and cannot be edited	ページ {} は生成されたページのため編集できません
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
@@ -659,6 +692,7 @@ Panel manufacturing	盤製造
 Panel of a field grid: with its plastic cover (false: taken off)	フィールドグリッドのパネル: 樹脂カバー付き (false: 取り外し)
 Paper height in mm (custom paper)	用紙の高さ (mm、カスタム用紙)
 Paper width in mm (custom paper)	用紙の幅 (mm、カスタム用紙)
+Parameters of the prompt	プロンプトのパラメーター
 Part lifecycle	部品のライフサイクル
 Part number of the accessory	アクセサリの部品番号
 Part number of the base	ベースの部品番号
@@ -703,6 +737,7 @@ Plans the field cables through the route network: routes, lengths, segment fill,
 Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make	面の加工 (工程: 穴あけ、タップ加工、フライス加工、パンチング、ニブリング)、工具、経路、時間、および機械で加工できないものを計画します
 Plant segments with planned devices before the schematic: templates, power budget, state against the schematic, exchange as CSV / Excel	回路図作成前の、計画済みデバイスを含むプラントセグメント: テンプレート、電力収支、回路図との比較状態、CSV / Excel での交換
 Plinth height in mm, 0 without plinth	台座の高さ (mm、0 は台座なし)
+Plot frame (list_frames); default: the project's	図枠 (list_frames)。既定: プロジェクトの図枠
 Plot frame (list_frames); empty = the project default	図枠 (list_frames)。空 = プロジェクトの既定値
 Plot frames, title blocks and page templates of the project	プロジェクトの図枠、表題欄、ページテンプレート
 Plug tag, e.g. -X10	プラグタグ (例: -X10)
@@ -741,6 +776,7 @@ Project reports	プロジェクトレポート
 Project statistics	プロジェクトの統計
 Project templates	プロジェクトテンプレート
 Projects of other programs opened as a project: Elektroplanung (.epr)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)
+Prompts	プロンプト
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5\"})
@@ -791,9 +827,12 @@ Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	プロジェクト全体のフリーテキスト、機能テキスト、ページ・デバイス・ケーブルの説明でテキストを置換します。リリース済みのページは変更されません
 Report blocks and report schemes	レポートブロックとレポートスキーム
+Report name as shown by list_reports	list_reports で表示されるレポート名
+Report scheme: its filter, sort order and columns	レポートスキーム: そのフィルター、並べ替え順、列
 Reserves space over the mounting plate: kept free of routes, or for one class only	取付板上の空間を予約します: ルートを通さない、または 1 つのクラス専用
 Rest (mm)	残り (mm)
 Reuse failed searches during one routing calculation	同じ配線経路計算内で失敗した検索結果を再利用する
+Review the project	プロジェクトをレビュー
 Right side bayed (no side panel)	右側を連結 (側板なし)
 Ring: depth below the ground level, rod: depth of its top, mm (default 500)	環状：地表からの深さ、接地棒：上端の深さ、mm (既定 500)
 Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a flat strip, mm	接地棒: その直径 (既定 20)、基礎接地極と環状接地極: 丸線の直径、帯板は 0、mm
@@ -906,6 +945,8 @@ Stores the calibrated factors	補正係数を保存
 Structure identifiers, aspects, work areas and letter codes	構造識別子、アスペクト、作業領域、英字コード
 Structure of the target page: different (default), always or never	参照先ページの構造: different (既定)、always または never
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
+Suggest parts	部品を推奨
+Suggests parts for the devices that have none	部品のないデバイスに部品を推奨します
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	電源供給 (電圧、系統接地方式、短絡電流) と導体の布設条件。指定された値を変更します
 Switch checks off, change message levels, accept messages as checked	チェックのオフ、メッセージレベルの変更、メッセージの確認済み承認
 Switches a check on or off (names as shown by list_checks)	チェックをオンまたはオフにします (名前は list_checks の表示どおり)
@@ -952,6 +993,7 @@ The devices do not fit onto rail {}	デバイスがレール {} に収まりま�
 The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
 The first page number must not be negative	最初のページ番号に負の値は指定できません
+The format xlsx needs a path	形式 xlsx にはパスが必要です
 The items would leave the page	要素がページの外に出てしまいます
 The length must not be negative	長さに負の値は指定できません
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
@@ -974,6 +1016,7 @@ The wire that jumps: vertical or horizontal	ジャンプする配線: vertical �
 The wrap width must not be negative	折り返し幅に負の値は指定できません
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	取付板の熱シミュレーション: 空気温度、ホットスポット、熱源、各デバイスの温度
 Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
+This format needs an output file (path)	この形式には出力ファイル (path) が必要です
 Tilt of the modules on a flat roof or of freestanding tables in degrees	陸屋根上のモジュールまたは野立て架台の傾斜角 (度)
 Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
 Time per tool change, s	工具交換 1 回あたりの時間 (s)
@@ -1032,12 +1075,14 @@ Unknown numbering scheme: {}	不明な番号付けスキーム: {}
 Unknown object class: {}	不明なオブジェクトクラス: {}
 Unknown order: {}	不明な順序: {}
 Unknown page type: {}	不明なページの種類: {}
+Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	不明なページの種類: {} (schematic、overview、graphic、cover、installation_plan、または list_reports のレポート)
 Unknown paper format: {}	不明な用紙サイズ: {}
 Unknown path kind: {}	不明な経路の種類: {}
 Unknown placeholder {}: possible are {}	不明なプレースホルダー {}: 使用できるのは {}
 Unknown potential kind: {}	不明な電位の種類: {}
 Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
+Unknown prompt: {}	不明なプロンプト: {}
 Unknown segment kind: {}	不明な区間の種類: {}
 Unknown segment: {}	不明な区間: {}
 Unknown separator: {}	不明な区切り文字: {}
@@ -1066,6 +1111,7 @@ Verifies the project data (ids, references, options, subprojects) and runs the c
 Vertical pitch of the pattern in mm	パターンの垂直ピッチ (mm)
 Voltage, e.g. 400 V AC	電圧 (例: 400 V AC)
 What it is: motor, valve, sensor, …	種類: モーター、バルブ、センサー、…
+What the circuit is to do, e.g. a motor starter with overload relay	回路の動作。例: 過負荷リレー付きモータースターター
 Which line the position is on: top (first), middle or bottom (last)	位置に合わせる行: top (先頭行)、middle または bottom (最終行)
 Who accepted it	承認者
 Whole words only	単語単位のみ
@@ -1083,9 +1129,11 @@ Wire number (kept when renumbering)	電線番号 (番号の振り直し時も保
 Wire numbering and wiring marks	電線番号付けと配線マーク
 Wires crossing without connection: none, arc, bridge or gap	接続なしで交差する配線: none、arc、bridge または gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	保護機器に対して細すぎる電線とケーブルの電圧降下 (IEC 60204-1)
+Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	レポートのタイトル、名前、検索語 (VDE 0100-600 などの規格) で検索する語
 Working area in x, mm	X 方向の加工範囲 (mm)
 Working area in y, mm	Y 方向の加工範囲 (mm)
 Wrap width in mm (0: no wrapping)	折り返し幅 (mm) (0: 折り返しなし)
+Writes the text of a prompt of list_prompts for the project	list_prompts のプロンプトのテキストをプロジェクト用に書き出します
 X of the point in mm from the left of the enclosure	エンクロージャー左端からの点の X (mm)
 X position in mm	X 位置 (mm)
 Y of the point in mm from the top of the enclosure	エンクロージャー上端からの点の Y (mm)
@@ -1112,6 +1160,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 hose, tube or pipe	hose、tube、または pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (機械、相導体 BK) または iec60445 (相導体 BN、BK、GY)
+json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xlsx (Excel、path が必要)
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l、n、pe、dc_plus、dc_minus、signal、または other
 left, center, right, top, middle or bottom	left、center、right、top、middle または bottom
@@ -1155,6 +1204,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is ambiguous: use #id:pin	{} があいまいです: #id:pin を使用してください
 {} is an enclosure already	{} は既にエンクロージャーです
 {} is not a connection point (TAG:PIN)	{} は接続ポイントではありません (TAG:PIN)
+{} is not a language of the project	{} はプロジェクトの言語ではありません
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} は check が表示するメッセージコードではありません (例: wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} は check が表示するメッセージのフィンガープリントではありません (code:hash:item)
 {} is not defined	{} は定義されていません

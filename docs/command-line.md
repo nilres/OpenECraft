@@ -184,6 +184,24 @@ it with a double click and ask for the project folder (`OPENECRAFT_MCP_ROOT`) an
 tools (`OPENECRAFT_MCP_TOOLS`). Every release enters these bundles in the official MCP
 Registry as `io.github.nilres/openecraft`.
 
+The server also offers the prompts of the plugins (`prompts/list`, `prompts/get`; on the
+command line `list_prompts` and `get_prompt`): frequent tasks such as `review_project`,
+`fix_errors`, `explain_page` and `draw_circuit`, written for the project.
+
+An agent can also work on the project open in the editor instead of a file: *Settings ›
+AI assistant › Let AI agents use the open project* starts an MCP endpoint of the editor
+on this computer (`http://127.0.0.1:8767/mcp`, only for requests with its token; the
+settings show the lines below with the address and the token filled in). Changes of the
+agent wait in the *AI assistant* pane until you allow them, unless *Changes of agents
+run without asking* is on; each is one undo step. `mcp --attach` passes the messages of
+an agent that starts a program (Claude Desktop) on to the editor;
+`OPENECRAFT_EDITOR_URL` and `OPENECRAFT_EDITOR_TOKEN` can replace its options.
+
+```bash
+claude mcp add --transport http openecraft http://127.0.0.1:8767/mcp --header "Authorization: Bearer <token>"
+openecraft-cli mcp --attach http://127.0.0.1:8767/mcp --token <token>
+```
+
 The agent can read and write any file the server process can access; start it in a
 working directory (and with a parts server token) you are fine with the agent using.
 [Let an AI agent draw your schematic](launch/ai/README.md) has a worked example with

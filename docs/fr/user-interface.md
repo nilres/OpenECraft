@@ -60,7 +60,7 @@ messages de la session.
 | Cartouches / formulaires de rapport | *Données de base › Formulaires et cadres* ; par page dans les propriétés de la page |
 | Fabrication de l'armoire | onglet *Espace de montage* : *Barre de cuivre*, *Découpe*, *Données CN* (DXF / DWG / CSV) |
 | Appareils de porte | *Espace de montage › Porte (face avant)* pour les appareils de porte et les découpes, *Porte (face intérieure)* (en miroir) pour les goulottes et le câblage de la porte ; 3D : *Porte ouverte* dans la rangée de boutons en haut de la vue 3D et dans *Espace de montage › Afficher*, l'angle d'ouverture dans le menu du clic droit (90 … 180°, conservé comme les autres paramètres utilisateur) ; la rangée de boutons bascule les réglages de *Espace de montage › Afficher* (fils, goulottes ouvertes, murs devant, …), *Paramètres › Apparence › Boutons d'affichage* la masque |
-| Câbler l'armoire | espace de travail *Câblage* : choisir un fil dans la liste ou en 3D, *Câblé* / *Problème*, la flèche à droite du fil courant masque ses détails pour agrandir la vue 3D ; *Câblage › Mode tablette* pour les écrans tactiles ; `--wiring` (web : `#wiring`) démarre dans l'espace de travail Câblage avec le mode tablette pour cette session |
+| Câbler l'armoire | espace de travail *Câblage* : choisir un fil dans la liste ou en 3D, *Câblé* / *Problème*, la flèche à droite du fil courant masque ses détails pour agrandir la vue 3D ; *Câblage › Mode tablette* pour les écrans tactiles ; `--wiring` (web : `#wiring`) démarre dans l'espace de travail Câblage avec le mode tablette pour cette session, `#wiring&server=/projects&open=<projet>` avec ce projet du serveur de projets ([serveur de projets](project-server.md)) |
 | Textes du projet en plusieurs langues | *Données de projet › Langues du projet* : langues cibles, *Collecter les textes du projet*, traduire (ou CSV pour les traducteurs) ; *Données de projet › Exporter en PDF dans la langue* |
 | Rapport de vérification | *Outils › Rapport de vérification* (IEC 60364-6 / DIN VDE 0100-600, sans serveur de projets) : les données du rapport, les valeurs à l'origine et l'examen visuel avec des points personnels, les limites, *Signer le rapport*, une section par source TBTS / TBTP et par circuit (remplie à partir du schéma, *manquant* marqué, *Afficher dans le schéma*) ; les valeurs sont reprises quand un champ est quitté ; *Exporter en Excel* ; la page web du serveur de projets montre le même rapport sur une tablette |
 | Flexibles / boucles PCT | tracer des fils entre des orifices fluidiques / P&ID ; propriétés et configuration du flexible dans les propriétés du fil ; *Outils › Fluide et procédé* (flexibles, groupes d'appareils, liens électro-fluidiques et *Synchroniser*, boucles PCT) |
@@ -77,3 +77,30 @@ messages de la session.
 ## Conducteurs courbes sur la feuille
 
 En mode sélection, faire glisser un conducteur avec Ctrl pour le courber entre ses extrémités fixes. Déplacer la poignée centrale de la courbe sélectionnée pour modifier sa forme sur la grille. Faire glisser le corps ailleurs pour le déplacer. Ramener la poignée sur la droite entre les extrémités pour redresser le conducteur. La touche est configurable dans les gestes de la souris. La courbe est conservée à l’impression et à l’exportation.
+
+## Assistant IA
+
+*Plugins › Assistant IA* (Ctrl+Alt+I) ouvre à côté de la page une discussion avec un
+modèle d'IA de votre choix. Dans *Paramètres › Assistant IA*, vous connectez des services
+avec votre propre clé : Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un
+modèle sur cet ordinateur (Ollama, LM Studio) ou tout autre service doté de l'interface
+OpenAI ; *Charger les modèles* liste leurs modèles. Les clés sont conservées dans le
+gestionnaire d'identifiants de Windows, ailleurs jusqu'à la fermeture de l'éditeur ;
+jamais dans les paramètres ou le projet.
+
+- *Demander* répond à partir du projet et ne modifie rien ; *Agent* peut le modifier.
+  L'assistant utilise les commandes des plugins, le contrôle du projet, les rapports et
+  les exports : les outils du serveur MCP.
+- Une modification vous attend : *Autoriser*, *Autoriser dans cette discussion*,
+  *Toujours autoriser* ou *Ignorer*. Ce qui ne fait que lire s'exécute aussitôt.
+- Chaque requête est une étape d'annulation ; *Restaurer* sur une requête revient à
+  l'état d'avant, avec le projet et la discussion.
+- Les boutons au-dessus de la saisie choisissent ce qui accompagne une requête : la page
+  affichée, la sélection et les messages du contrôle. `#` désigne une page ou un
+  appareil, `/` lance une invite des plugins
+  (`/draw_circuit un démarreur moteur avec relais de surcharge`).
+- Les discussions sont conservées par projet (*Discussions*). *Demander à l'assistant IA*
+  dans le menu d'un message du contrôle et de la sélection sur la page les lui confie.
+- Les agents de cet ordinateur (Claude Code, VS Code, Cursor, Claude Desktop) peuvent
+  utiliser le projet ouvert par le point d'accès MCP de l'éditeur, configuré sur la même
+  page des paramètres.

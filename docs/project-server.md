@@ -131,6 +131,18 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   Project: …* (*connection lost* while the server does not answer its status); a
   project restored from the last session or closed on the server shows as *Local
   recovery copy of server project: …* and is saved to a local file.
+- **A link to a server project** (web editor): `…/#server=<address>&open=<project>`
+  opens that project on that server as a shared project, also beside `#wiring`
+  (`https://editor.example.com/#wiring&server=/projects&open=1E62` for a tablet in the
+  workshop). The address is a path of the editor's own site (`/projects`), never a full
+  address: a link from anyone must not point the editor at another server. Both parts are percent-encoded where needed
+  (`open=Cabinet%20A`). The link takes the place of *File › Settings › On startup* for
+  that start, unsaved local work asks first, and the server becomes the remembered one.
+  If the server does not open the project (not there, not reached, refused), the dialog
+  *The project server … could not open …* offers *Retry connection*; when the browser has
+  no user name yet it asks for one there, and keeps it for the next time. Beside a share
+  code (`#project=…`) the server project wins. The editor reads the address when it starts:
+  open a second link in a new tab, or reload the page.
 - **Automatic saving:** while a shared project is open, its finished changes are
   saved to the server by themselves, 30 seconds after a change and then every 30
   seconds while the work goes on (*File › Settings › Servers* or the *Project server*

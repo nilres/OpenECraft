@@ -4,6 +4,8 @@
 A cable definition needs a start and an end point	케이블 정의에는 시작점과 끝점이 필요합니다
 A copper bar needs at least one segment	동바에는 구간이 하나 이상 필요합니다
 A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
+A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
+A page needs a name	페이지에는 이름이 필요합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A wire needs at least two points	전선에는 점이 두 개 이상 필요합니다
@@ -21,6 +23,7 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a configurator rule: insert a page macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 페이지 매크로 삽입
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	전선, 케이블 또는 튜브의 경로가 지정한 점에 가장 가깝게 지나는 곳에 경유점을 추가: 경로는 경유점을 지나며 굽힘 반경을 유지하고 모든 것을 피합니다
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
+Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
 Adds a project option or changes its description and condition	프로젝트 옵션을 추가하거나 설명과 조건을 변경합니다
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	장착 플레이트 위에 경로가 우선 사용하는 배선 경로(케이블 트레이, 튜브 가이드)를 추가합니다
@@ -117,6 +120,8 @@ Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
 Check {} failed: {}	검사 {} 실패: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	패널 레이아웃을 검사합니다(충돌, 이격 거리(장착, 환기, EMC), 서비스 공간, 바닥으로부터의 높이, 충돌 클래스, 온도 및 제조 가능성)
+Checks the project (errors, warnings, hints)	프로젝트를 검사합니다(오류, 경고, 힌트)
+Checks the project and explains its errors and warnings	프로젝트를 검사하고 오류와 경고를 설명합니다
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	전선 끝단 마감 방식 선택: 피복 제거, 페룰 또는 압착 단자; 연결점, 장치의 모든 연결점 또는 전선 하나에만
 Chosen value	선택한 값
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	피뢰 시스템 등급, 1 … 4 (I … IV, 기본값 III)
@@ -244,13 +249,16 @@ Distance of the border from the paper edge in mm	용지 가장자리에서 테�
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
+Draw a circuit	회로 그리기
 Draw the contact image below coils (default true)	코일 아래에 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
 Draw wires in their colour	전선을 해당 색상으로 그리기
 Draw wires to the connection points facing its free arms	비어 있는 가지를 마주하는 접속점까지 연결선을 그립니다
 Drawing	도면
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	도면 배율: 페이지의 밀리미터당 실제 길이(예: 1 : 50은 50, 도형 크기와 새 치수)
+Draws a circuit from a description on a new page	설명에 따라 새 페이지에 회로를 그립니다
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	두 연결 지점 사이에 전선을 그립니다(예: -K1:A1에서 -S1:14로). 모호한 경우 #id:pin, 전위는 이름, 명칭 없는 지점은 1, 2…
 Draws a wire through two or more points	두 개 이상의 점을 지나는 전선을 그립니다
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	회로도 페이지와 PDF / SVG 내보내기에서 전선을 해당 색상 또는 검정으로 그립니다
@@ -282,10 +290,16 @@ Enclosures, panel items, accessories and panel macros	외함, 패널 항목, 부
 End brackets and end plates from the tech data of the terminal parts	단자 부품의 기술 데이터에 따른 엔드 브래킷 및 엔드 플레이트
 End holes from the bar end as a multiple of the width	바 끝에서 끝 구멍까지의 거리(폭의 배수)
 End: device tag and connection point, e.g. -S1:14	끝: 장치 태그 및 연결 지점(예: -S1:14)
+Explain a page	페이지 설명
+Explains the circuits and devices of a page	페이지의 회로와 장치를 설명합니다
+Export name as shown by list_exports	list_exports에 표시되는 내보내기 이름
+Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports의 형식으로 프로젝트를 내보냅니다. 이진 형식(dwg, jt)에는 출력 파일이 필요합니다
 Face: plate, door, left, right, rear, roof or bottom	면: plate, door, left, right, rear, roof 또는 bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	면: plate, door, left, right, rear, roof 또는 bottom; 양문형 도어의 날개는 door_left 및 door_right
 Field plan: nodes, segments, outlines, routes, bonds and accessories	필드 계획: 노드, 구간, 외곽선, 경로, 본딩 및 부속품
 Figure	지표
+File to write (xlsx)	쓸 파일(xlsx)
+Files cannot be written here: leave out the path to get the content	여기서는 파일을 쓸 수 없습니다: 내용을 받으려면 경로를 생략하십시오
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	모든 (필터링된) 행의 열에서 텍스트를 찾아 바꿉니다. 찾을 텍스트가 없으면 열을 바꿀 텍스트로 채웁니다
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
@@ -298,6 +312,8 @@ First page number (default 1)	첫 페이지 번호(기본값 1)
 First port as station:port, e.g. PLC1:X1 P2	station:port 형식의 첫 번째 포트(예: PLC1:X1 P2)
 First row with the column names	열 이름이 있는 첫 행
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	외함 또는 모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버를 장착하거나 모두 분리합니다
+Fix the errors	오류 수정
+Fixes the errors of the project check one after the other	프로젝트 검사의 오류를 차례로 수정합니다
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	평지붕과 지상형: 모듈이 향하는 방향 (도), 위에서 보아 반시계 방향 (0: +z 방향)
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	장치 이름 형식: {letter}, {n}(카운터), {page}, {column}, {row}. 기본값 {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 체계의 형식: {n}(카운터), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -311,6 +327,7 @@ Freestanding: height of the lower edge of the modules above the ground in mm (de
 Freestanding: modules on top of each other on a table (default 2)	지상형: 가대 하나에 위아래로 놓이는 모듈 (기본값 2)
 Freezes routes for production (kept by the recalculation while possible) or releases them	생산을 위해 경로를 고정하거나(가능한 한 다시 계산 시 유지) 고정을 해제합니다
 Frequency in Hz	주파수(Hz)
+Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	AI 어시스턴트가 자주 하는 작업: 프로젝트 검토, 오류 수정, 페이지 설명, 회로 그리기
 Function (= without the sign; empty: the parent's)	기능(= 기호 제외, 비워 두면 상위 세그먼트의 기능)
 Function aspect (=) of the page; the devices on the page move along	페이지의 기능 측면(=). 페이지의 장치가 함께 이동합니다
 Function definition key	기능 정의 키
@@ -319,9 +336,11 @@ Functional assignment (==) the box sets; empty = inherited	박스가 설정하�
 Functional assignment aspect (==) of the page; the devices on the page move along	페이지의 기능 할당 측면(==). 페이지의 장치가 함께 이동합니다
 Functional assignment filter (==)	기능 할당 필터(==)
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
+Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
 Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
+Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	면의 기계용 CNC 프로그램(ISO G 코드, Heidenhain, 펀칭 코드 또는 CSV)을 생성합니다
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	페이지의 단선 심볼에 대해 그 다음의 새 페이지에 복선 회로도(전력 심볼, 도체, 접촉기 코일)를 생성합니다
@@ -400,6 +419,7 @@ Known length of the cable in m (taken instead of the 3D route)	케이블의 알�
 Label shown when the value is asked for	값을 입력받을 때 표시되는 레이블
 Label shown with the value	값과 함께 표시되는 레이블
 Landscape (true) or portrait (false)	가로(true) 또는 세로(false)
+Language of the project texts and reports (a project language, default the source language)	프로젝트 텍스트 및 보고서의 언어(프로젝트 언어, 기본값은 원본 언어)
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
 Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
@@ -430,6 +450,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	사전 계획과 P&ID 계기의 PCT 루프를 장치 및 설계 상태와 함께 나열합니다
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T분기점, 모서리, 교차, 브리지를 경로와 연결의 전선과 함께 나열합니다
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	부품 또는 장치의 부품에 맞는 액세서리와 액세서리가 맞는 부품을 나열합니다(프로젝트 부품, 내장 및 번들 카탈로그)
+Lists the checks of the project check (built-in and of plugins) and whether they run	프로젝트 검사의 검사(기본 제공 및 플러그인)와 실행 여부를 나열합니다
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	펼친 동바를 나열합니다: 길이, 순서대로의 굽힘, 구멍, 문제 및 재고 길이에서의 절단
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC 하드웨어의 장치 설명을 나열합니다: 가져온 설명, 프로젝트 부품의 설명 및 기본 제공 일반 설명
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	장치를 유형별로 나열합니다(%, IEC 81346-1의 유형 관점): 설정된 유형(속성 device.type_designation), 없으면 부품의 형식 번호
@@ -437,6 +458,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	상호 참조 및 지정된 부품과 함께 장치를 나열합니다
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	장치와 그 문자 코드 클래스(device.letter_class에서 장치에 설정, 심볼에서 또는 부품의 제품 그룹에서)를 나열하고 문자가 프로젝트 체계에 맞는지 표시합니다
 Lists the enclosures with their system, components (assembly), items per face and assemblies	시스템, 구성 요소(어셈블리), 면별 항목 및 어셈블리와 함께 외함을 나열합니다
+Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	내보내기(기본 제공 및 플러그인)를 나열합니다: export에 사용할 이름, 제목, 파일 확장명 및 매개 변수
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	유체 장치 그룹(밸브 터미널, 서비스 유닛, 매니폴드)을 자리 순서대로 장치와 함께 나열합니다
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	솔레노이드 또는 연결이 있는 유체 장치와 이에 연결된 전기 장치를 나열합니다
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	유체 네트 목록을 나열합니다: 각 호스 라인과 라인 종류(압력, 작동, 리턴, 파일럿 …), 매체, 크기 및 포트와 그 기능
@@ -451,10 +473,12 @@ Lists the plot frames (paper format, orientation, columns and rows) and the proj
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	사용된 핀 수, 부품의 핀 수 및 부품과 함께 플러그를 나열합니다
 Lists the potential definitions and the wire default of nets without a defined potential	전위 정의와 정의된 전위가 없는 네트의 전선 기본값을 나열합니다
 Lists the project options that show or hide model content	모델 내용을 표시하거나 숨기는 프로젝트 옵션을 나열합니다
+Lists the prompts of the plugins: tasks for an AI assistant with their parameters	플러그인의 지시문 목록: 매개변수가 있는 AI 어시스턴트용 작업
 Lists the properties of an object with their values and where they come from	개체의 속성을 값 및 출처와 함께 나열합니다
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	속성 정의(기본 제공 및 사용자 정의)를 개체 클래스, 그룹, 유형 및 단위와 함께 나열합니다
 Lists the report blocks with their report, scheme, groups and generated pages	보고서, 스키마, 그룹 및 생성된 페이지와 함께 보고서 블록을 나열합니다
 Lists the report schemes (named report forms) with their settings	설정과 함께 보고서 스키마(이름이 지정된 보고서 양식)를 나열합니다
+Lists the reports (built-in and of plugins): name for report and title	보고서(기본 제공 및 플러그인)를 나열합니다: report에 사용할 이름과 제목
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	패널 레이아웃의 배선 경로가 지정된 전선을 끝단 처리, 상태 및 진행률이 포함된 배선 작업 체크리스트로 나열합니다
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	세그먼트를 트리 순서대로 구조, 계획된 전력 및 계획된 장치(회로도 내 상태 포함)와 함께 나열합니다
 Lists the source and target languages of the project texts with the number of untranslated lines	미번역 줄 수와 함께 프로젝트 텍스트의 원본 언어와 대상 언어를 나열합니다
@@ -493,6 +517,7 @@ Machine {} is in use	기계 {}이(가) 사용 중입니다
 Macro name	매크로 이름
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
+Manufacturer to prefer	선호 제조업체
 Manufacturing package (CNC programs, JSON)	제조 패키지(CNC 프로그램, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	마커(쉼표로 구분): device, terminal, wire, cable(비워 두면 모두)
 Marks a panel item as mounted or as a problem, or as open again	패널 항목을 장착됨, 문제 또는 다시 미완료로 표시합니다
@@ -528,7 +553,9 @@ Name of the customer rule set to remove	제거할 고객 규칙 세트 이름
 Name of the frame	프레임 이름
 Name of the machine	기계 이름
 Name of the main earthing terminal	주 접지 단자의 이름
+Name of the page	페이지 이름
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자리 표시자 이름(예: {POWER_KW}의 경우 POWER_KW): 문자, 숫자 및 _
+Name of the prompt	지시문 이름
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the segment	세그먼트 이름
 Name of the title block	표제란 이름
@@ -565,8 +592,10 @@ No item with id {}	ID가 {}인 항목 없음
 No item {}	항목 {} 없음
 No items to save in {}	{}에 저장할 항목이 없습니다
 No macro named {}	이름이 {}인 매크로 없음
+No page template named {}	이름이 {}인 페이지 템플릿 없음
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
 No planned device {}	계획된 장치 {}이(가) 없습니다
+No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
 No routed item {}	배선 경로가 지정된 항목 {} 없음
@@ -636,6 +665,7 @@ Operating pressure in bar (0 = hose ratings are not checked)	작동 압력(bar, 
 Operations	작업
 Option name	옵션 이름
 Option name, e.g. STARTER	옵션 이름(예: STARTER)
+Option {} needs the form name=value	옵션 {}에는 name=value 형식이 필요합니다
 Options and rules of the configurator	컨피규레이터의 옵션 및 규칙
 Other aspect (#) of the page; the devices on the page move along	페이지의 기타 측면(#). 페이지의 장치가 함께 이동합니다
 Other aspect (#) the box sets; empty = inherited	박스가 설정하는 기타 측면(#). 비우면 상속
@@ -648,9 +678,12 @@ Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
 PCT loop {} already exists	PCT 루프 {}이(가) 이미 있습니다
 PLC hardware: stations, cards, bus systems and port connections	PLC 하드웨어: 스테이션, 카드, 버스 시스템 및 포트 연결
 PV arrays on roofs are mounted parallel, tilted or east_west	지붕의 태양광 어레이는 parallel, tilted 또는 east_west로 설치됩니다
+Page (svg: required, dxf, dwg: default all pages)	페이지(svg: 필수, dxf, dwg: 기본값 모든 페이지)
 Page macro name	페이지 매크로 이름
 Page macro that generates its schematic	회로도를 생성하는 페이지 매크로
 Page name (default: all pages)	페이지 이름 (기본: 모든 페이지)
+Page name (default: next number)	페이지 이름(기본값: 다음 번호)
+Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
 Page {} is generated and cannot be edited	페이지 {}은(는) 생성된 페이지이므로 편집할 수 없습니다
 Page {} is out in subproject {}: insert or discard the subproject first	페이지 {}이(가) 하위 프로젝트 {}(으)로 분리되어 있습니다: 먼저 하위 프로젝트를 다시 삽입하거나 취소하십시오
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)
@@ -659,6 +692,7 @@ Panel manufacturing	패널 제조
 Panel of a field grid: with its plastic cover (false: taken off)	필드 그리드의 패널: 플라스틱 커버 장착(false: 분리)
 Paper height in mm (custom paper)	용지 높이(mm, 사용자 지정 용지)
 Paper width in mm (custom paper)	용지 너비(mm, 사용자 지정 용지)
+Parameters of the prompt	지시문 매개변수
 Part lifecycle	부품 수명 주기
 Part number of the accessory	액세서리의 부품 번호
 Part number of the base	베이스의 부품 번호
@@ -703,6 +737,7 @@ Plans the field cables through the route network: routes, lengths, segment fill,
 Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make	면의 가공을 계획합니다: 작업(드릴링, 탭핑, 밀링, 펀칭, 니블링), 공구, 경로, 시간 및 기계가 가공할 수 없는 항목
 Plant segments with planned devices before the schematic: templates, power budget, state against the schematic, exchange as CSV / Excel	회로도 작성 전 계획된 장치가 포함된 플랜트 세그먼트: 템플릿, 전력 수지, 회로도 대비 상태, CSV / Excel로 교환
 Plinth height in mm, 0 without plinth	받침대 높이(mm), 0이면 받침대 없음
+Plot frame (list_frames); default: the project's	플롯 프레임(list_frames). 기본값: 프로젝트의 프레임
 Plot frame (list_frames); empty = the project default	플롯 프레임(list_frames). 비우면 프로젝트 기본값
 Plot frames, title blocks and page templates of the project	프로젝트의 플롯 프레임, 표제란 및 페이지 템플릿
 Plug tag, e.g. -X10	플러그 태그(예: -X10)
@@ -741,6 +776,7 @@ Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
 Projects of other programs opened as a project: Elektroplanung (.epr)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr)
+Prompts	지시문
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5\"})
@@ -791,9 +827,12 @@ Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	프로젝트 전체의 자유 텍스트, 기능 텍스트, 페이지, 장치 및 케이블 설명에서 텍스트를 바꿉니다. 릴리스된 페이지는 그대로 유지됩니다
 Report blocks and report schemes	보고서 블록 및 보고서 스키마
+Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
+Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
 Reserves space over the mounting plate: kept free of routes, or for one class only	장착 플레이트 위에 공간을 예약합니다: 경로가 지나지 않도록 비워 두거나 한 클래스 전용
 Rest (mm)	잔량(mm)
 Reuse failed searches during one routing calculation	하나의 배선 경로 계산 내에서 실패한 검색 결과 재사용
+Review the project	프로젝트 검토
 Right side bayed (no side panel)	오른쪽 측면 결합(측면 패널 없음)
 Ring: depth below the ground level, rod: depth of its top, mm (default 500)	환상: 지면 아래 깊이, 접지봉: 윗단 깊이, mm (기본값 500)
 Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a flat strip, mm	접지봉: 직경 (기본값 20), 기초 및 환상 접지극: 원형 선의 직경, 평형 띠는 0, mm
@@ -906,6 +945,8 @@ Stores the calibrated factors	보정된 계수를 저장합니다
 Structure identifiers, aspects, work areas and letter codes	구조 식별자, 측면, 작업 영역 및 문자 코드
 Structure of the target page: different (default), always or never	대상 페이지의 구조: different(기본값), always 또는 never
 Subprojects, model options and the project data check	하위 프로젝트, 모델 옵션 및 프로젝트 데이터 검사
+Suggest parts	부품 제안
+Suggests parts for the devices that have none	부품이 없는 장치에 부품을 제안합니다
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	전원 공급(전압, 접지 계통, 단락 전류) 및 도체의 설치 조건. 지정된 값을 변경합니다
 Switch checks off, change message levels, accept messages as checked	검사 끄기, 메시지 수준 변경, 메시지를 확인됨으로 승인
 Switches a check on or off (names as shown by list_checks)	검사를 켜거나 끕니다(list_checks에 표시되는 이름)
@@ -952,6 +993,7 @@ The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
 The end: from or to	끝: from 또는 to
 The feedback (CSV with header or JSON)	피드백(머리글이 있는 CSV 또는 JSON)
 The first page number must not be negative	첫 페이지 번호는 음수일 수 없습니다
+The format xlsx needs a path	xlsx 형식에는 경로가 필요합니다
 The items would leave the page	항목이 페이지 밖으로 나갑니다
 The length must not be negative	길이는 음수일 수 없습니다
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
@@ -974,6 +1016,7 @@ The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는
 The wrap width must not be negative	줄 바꿈 너비는 음수일 수 없습니다
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	장착 플레이트의 열 시뮬레이션: 공기 온도, 핫스팟, 열원 및 각 장치의 온도
 Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
+This format needs an output file (path)	이 형식에는 출력 파일(path)이 필요합니다
 Tilt of the modules on a flat roof or of freestanding tables in degrees	평지붕 모듈 또는 지상형 가대의 기울기 (도)
 Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
 Time per tool change, s	공구 교환당 시간(s)
@@ -1032,12 +1075,14 @@ Unknown numbering scheme: {}	알 수 없는 번호 지정 체계: {}
 Unknown object class: {}	알 수 없는 개체 클래스: {}
 Unknown order: {}	알 수 없는 순서: {}
 Unknown page type: {}	알 수 없는 페이지 유형: {}
+Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	알 수 없는 페이지 유형: {}(schematic, overview, graphic, cover, mounting, drilling, installation_plan 또는 list_reports의 보고서)
 Unknown paper format: {}	알 수 없는 용지 형식: {}
 Unknown path kind: {}	알 수 없는 경로 종류: {}
 Unknown placeholder {}: possible are {}	알 수 없는 자리 표시자 {}: 가능한 값은 {}
 Unknown potential kind: {}	알 수 없는 전위 종류: {}
 Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
+Unknown prompt: {}	알 수 없는 지시문: {}
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown segment: {}	알 수 없는 구간: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
@@ -1066,6 +1111,7 @@ Verifies the project data (ids, references, options, subprojects) and runs the c
 Vertical pitch of the pattern in mm	패턴의 세로 간격(mm)
 Voltage, e.g. 400 V AC	전압(예: 400 V AC)
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
+What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
@@ -1083,9 +1129,11 @@ Wire number (kept when renumbering)	전선 번호(번호 다시 지정 시 유�
 Wire numbering and wiring marks	전선 번호 지정 및 배선 표시
 Wires crossing without connection: none, arc, bridge or gap	연결 없이 교차하는 전선: none, arc, bridge 또는 gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	보호 장치에 비해 너무 가는 전선과 케이블의 전압 강하(IEC 60204-1)
+Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	보고서의 제목, 이름, 검색어 (VDE 0100-600 등 표준) 에서 찾을 단어
 Working area in x, mm	x 방향 작업 영역(mm)
 Working area in y, mm	y 방향 작업 영역(mm)
 Wrap width in mm (0: no wrapping)	줄 바꿈 너비(mm, 0: 줄 바꿈 없음)
+Writes the text of a prompt of list_prompts for the project	프로젝트에 대해 list_prompts 지시문의 텍스트를 작성합니다
 X of the point in mm from the left of the enclosure	외함 왼쪽부터 점의 X(mm)
 X position in mm	X 위치(mm)
 Y of the point in mm from the top of the enclosure	외함 위쪽부터 점의 Y(mm)
@@ -1112,6 +1160,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
 hose, tube or pipe	hose, tube 또는 pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204(기계, 선도체 BK) 또는 iec60445(선도체 BN, BK, GY)
+json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx(Excel, path 필요)
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal 또는 other
 left, center, right, top, middle or bottom	left, center, right, top, middle 또는 bottom
@@ -1155,6 +1204,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is ambiguous: use #id:pin	{}이(가) 모호합니다. #id:pin을 사용하세요
 {} is an enclosure already	{}은(는) 이미 외함입니다
 {} is not a connection point (TAG:PIN)	{}은(는) 연결 지점(TAG:PIN)이 아닙니다
+{} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}은(는) check가 표시하는 메시지 코드가 아닙니다(예: wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{}은(는) check가 표시하는 메시지 지문이 아닙니다(code:hash:item)
 {} is not defined	{}이(가) 정의되어 있지 않습니다

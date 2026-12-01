@@ -12,6 +12,7 @@
 (none)	(nessuno)
 (project default)	(predefinito del progetto)
 (repairable)	(riparabile)
+(set, type to replace)	(impostata, digita per sostituirla)
 (several)	(diversi)
 (standard columns)	(colonne standard)
 (top level)	(livello superiore)
@@ -83,6 +84,9 @@ A template of this name is replaced.	Un modello con questo nome verrà sostituit
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Un modello imposta il tipo di pagina, la cornice di stampa, il cartiglio, la struttura e la descrizione di una nuova pagina e ne posiziona il contenuto.
 A way through free air costs this many times the way in a duct or routing path	Un percorso in aria libera costa questo numero di volte il percorso in una canalina o in un percorso di instradamento
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Un'area di lavoro limita le pagine e i dispositivi nel navigatore a una parte del progetto. Filtri: vuoto = qualsiasi, * = qualsiasi carattere; A1 comprende anche A1.2.
+AI agents on this computer (MCP)	Agenti IA su questo computer (MCP)
+AI assistant	Assistente IA
+API key of the service	Chiave API del servizio
 APPROVED	APPROVATO
 About OpenECraft	Informazioni su OpenECraft
 Above the floor	Sopra il pavimento
@@ -94,6 +98,7 @@ Actuators on the door	Attuatori sulla porta
 Add a command	Aggiungi un comando
 Add a level	Aggiungi livello
 Add a target language to translate the project texts.	Aggiungi una lingua di destinazione per tradurre i testi del progetto.
+Add an AI service	Aggiungi un servizio IA
 Add control point	Aggiungi punto di passaggio
 Add filter	Aggiungi filtro
 Add folder…	Aggiungi cartella…
@@ -122,6 +127,9 @@ Adds the identifiers used on pages and in device tags	Aggiunge gli identificator
 Adds the project files and archives of a folder and its subfolders	Aggiunge i file di progetto e gli archivi di una cartella e delle sue sottocartelle
 Adds user defined properties, function definitions and schemes of a property library file	Aggiunge proprietà definite dall'utente, definizioni di funzione e schemi di un file di libreria di proprietà
 Affected pages ({})	Pagine interessate ({})
+Agent	Agente
+Agents set up with the old token lose access	Gli agenti configurati con il vecchio token perdono l'accesso
+Agents that start a program (Claude Desktop)	Agenti che avviano un programma (Claude Desktop)
 Air at devices at most	Aria sui dispositivi al massimo
 Air temperature	Temperatura dell'aria
 Air temperature at the devices	Temperatura dell'aria sui dispositivi
@@ -148,10 +156,18 @@ All pages	Tutte le pagine
 All report pages	Tutte le pagine di report
 All user symbols as library file	Tutti i simboli utente come file di libreria
 All wires of this potential are highlighted.	Tutti i conduttori di questo potenziale sono evidenziati.
+Allow	Consenti
+Allow in this chat	Consenti in questa chat
+Allow until the editor closes	Consenti fino alla chiusura dell'editor
+Along:	Con:
 Also copy revisions, baselines and review records	Copia anche revisioni, baseline e note di revisione
 Also the groups that do not fit the function definition	Anche i gruppi che non corrispondono alla definizione di funzione
 Altitude	Altitudine
 Always	Sempre
+Always allow	Consenti sempre
+Always allowed:	Sempre consentito:
+An AI agent asks to change the project: see the AI assistant.	Un agente IA chiede di modificare il progetto: vedi l'assistente IA.
+An AI agent connected over MCP wants to change the project: {}	Un agente IA connesso tramite MCP vuole modificare il progetto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Un archivio (.oecz) è un file ZIP con il progetto, un manifest e i documenti e le immagini incorporati come file separati.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un vecchio disegno come grafica su una nuova pagina di schema (linee, archi, testi, blocchi)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE elettrico aperto nello spirito di EPLAN Electric P8.
@@ -179,6 +195,11 @@ Arms	Bracci
 Array	Campo
 As defined by the check	Come definito dalla verifica
 As the rules say ({})	Secondo le regole ({})
+Ask	Chiedi
+Ask again before this change	Chiedi di nuovo prima di questa modifica
+Ask or tell the assistant… # names a page or device, / a prompt	Chiedi o affida un compito all'assistente… # indica una pagina o un dispositivo, / un prompt
+Ask the AI assistant	Chiedi all'assistente IA
+Ask the AI assistant about the selection	Chiedi all'assistente IA sulla selezione
 Aspects of the pages	Aspetti delle pagine
 Aspects, identifiers and work areas as a file for other projects	Aspetti, identificatori e aree di lavoro come file per altri progetti
 Assembly {}	Assieme {}
@@ -277,6 +298,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Cavi e tubi
 Cables…	Cavi…
 Calculations	Calcoli
+Calling {}…	Chiamata di {}…
 Cancel / select tool / clear selection	Annulla / seleziona strumento / cancella selezione
 Card	Scheda
 Cards without station: {}	Schede senza stazione: {}
@@ -298,10 +320,14 @@ Changes	Modifiche
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Modifiche non ancora salvate sul server di progetto: le modifiche concluse vengono salvate automaticamente entro {} s
 Changes not saved on the project server: save them when the server answers again.	Modifiche non salvate sul server di progetto: salvarle quando il server risponde di nuovo.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Modifiche non salvate sul server di progetto: vengono salvate non appena il server risponde di nuovo.
+Changes of agents run without asking	Esegui le modifiche degli agenti senza chiedere
 Changes since revision {}	Modifiche dalla revisione {}
 Changes the page order; the name stays	Cambia l'ordine delle pagine; il nome resta
 Changes the tag of all functions of this device	Modifica la sigla di tutte le funzioni di questo dispositivo
+Chat with an AI model of your choice that reads the project and changes it with your approval	Chatta con un modello IA a tua scelta che legge il progetto e lo modifica con la tua approvazione
+Chats	Chat
 Check	Verifica
+Check ({} errors)	Verifica ({} errori)
 Check all	Seleziona tutto
 Check for updates	Cerca aggiornamenti
 Check in project as new version of {}	Esegui il check-in del progetto come nuova versione di {}
@@ -323,6 +349,7 @@ Choices	Scelte
 Choices (separated by commas)	Scelte (separate da virgole)
 Choose	Scegli
 Choose a baseline, a revision or a project file to compare the project with.	Scegli una baseline, una revisione o un file di progetto con cui confrontare il progetto.
+Choose a model of the service	Scegli un modello del servizio
 Choose a project on every start: local files and projects of the project server	Scegli un progetto a ogni avvio: file locali e progetti del server dei progetti
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
 Choose another project	Scegli un altro progetto
@@ -337,6 +364,7 @@ Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
 Class {}	Classe {}
 Classification	Classificazione
+Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
 Clearance	Distanza minima
@@ -433,6 +461,9 @@ Condition	Condizione
 Condition (OPTION=value & …)	Condizione (OPTION=valore & …)
 Conductive frame	Telaio conduttivo
 Conflicts	Conflitti
+Connect an AI service in the settings first.	Collega prima un servizio IA nelle impostazioni.
+Connect an AI service…	Collega un servizio IA…
+Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected devices	Dispositivi collegati
 Connected to:	Collegato a:
 Connection definition point	Punto di definizione collegamento
@@ -452,6 +483,7 @@ Connects to the project server and shows its projects, without the project of th
 Consecutive addresses from the start byte, in schematic order	Indirizzi consecutivi a partire dal byte iniziale, nell'ordine dello schema
 Contact image below coils	Immagine dei contatti sotto le bobine
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Il contenuto di un'opzione non attiva è nascosto: non viene disegnato, valutato, incluso nei report o esportato.
+Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
 Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spostato: nuovo instradamento…
 Control points: {}	Punti di passaggio: {}
@@ -719,6 +751,7 @@ Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
+Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
 Earth electrodes	Dispersori
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Dispersori di un edificio (di fondazione e ad anello, picchetti posizionati con un clic nella planimetria) e la sua protezione contro i fulmini con le aste di captazione posizionate con un clic sui tetti
@@ -763,6 +796,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Tutti i comandi dell'editor e dei plugin per nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
+Every request of the assistant is one undo step	Ogni richiesta dell'assistente è un passaggio di annullamento
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Example projects	Progetti di esempio
@@ -770,6 +804,9 @@ Example: {}	Esempio: {}
 Exchange log	Registro di scambio
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Scambia articoli con un database articoli globale (openecraft-parts-server) o leggi l'EPLAN Data Portal
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Scambio con ERP, PDM, PLM, ECAD, MCAD, acquisti e macchine per la lavorazione dei conduttori
+Explain the selected items and how they are connected.	Spiega gli elementi selezionati e come sono collegati.
+Explain this message of the project check and how to fix it: {}	Spiega questo messaggio della verifica del progetto e come risolverlo: {}
+Explain this message of the project check on page {} and how to fix it: {}	Spiega questo messaggio della verifica del progetto a pagina {} e come risolverlo: {}
 Export	Esportazione
 Export AutomationML…	Esporta AutomationML…
 Export CSV	Esporta CSV
@@ -910,6 +947,7 @@ German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Lista di variabili globali con indirizzi diretti per CODESYS, TwinCAT e altri
+Go back to before this request: the project and the chat	Torna allo stato precedente a questa richiesta: il progetto e la chat
 Go on working locally; Save saves to a local file	Continua a lavorare in locale; Salva salva in un file locale
 Go to page	Vai alla pagina
 Graphic line	Linea grafica
@@ -1023,6 +1061,7 @@ In development: not released yet	In sviluppo: non ancora rilasciata
 In every section counting starts again after the section number (2.3.1).	In ogni sezione il conteggio ricomincia dopo il numero della sezione (2.3.1).
 In review	In revisione
 In strip order; PE and other non-numeric terminals keep their designation	Nell'ordine della morsettiera; PE e gli altri morsetti non numerici mantengono la loro designazione
+In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
 In the filtered rows	Nelle righe filtrate
 In the middle of the first wire	Al centro del primo conduttore
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Al centro della falda anteriore o destra, su un tetto piano inclinato verso il davanti; spostalo al suo posto
@@ -1083,9 +1122,11 @@ Jumper {}	Ponticello {}
 Jumps over the other:	Salta sopra l'altro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Scatole di derivazione, scatole di collegamento per apparecchi fissi e rilevatori di fumo
 K, Q, MM …	K, Q, MM …
+Keep	Mantieni
 Keep connections	Mantieni collegamenti
 Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1) con la pagina precedente
 Keep the degree of protection	Mantieni il grado di protezione
+Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Kept changes	Modifiche conservate
 Key tips of the ribbon	Tasti di accesso della barra multifunzione
@@ -1098,6 +1139,7 @@ Keywords: {}	Parole chiave: {}
 KiCad board imported as device {} on page {}: {} connection points	Scheda KiCad importata come dispositivo {} nella pagina {}: {} punti di connessione
 KiCad import failed: {}	Importazione KiCad non riuscita: {}
 KiCad netlist	Netlist KiCad
+LM Studio (on this computer)	LM Studio (su questo computer)
 Label	Etichetta
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
@@ -1134,6 +1176,7 @@ Length of a shield pigtail where there is no shield clamp	Lunghezza di un pigtai
 Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {} mm	Lunghezza {} mm
+Let AI agents use the open project	Consenti agli agenti IA di usare il progetto aperto
 Letter codes	Codici letterali
 Letters of the symbols (not checked)	Lettere dei simboli (non verificate)
 Letters, digits, space, - _ . (up to 64 characters)	Lettere, cifre, spazio, - _ . (fino a 64 caratteri)
@@ -1158,7 +1201,9 @@ Linked to this request	Collegato a questa richiesta
 Links between buildings	Collegamenti tra edifici
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Collega le elettrovalvole alla bobina con lo stesso numero (-QM3 › -MB3) e copia i testi funzione
 List projects	Elenca progetti
+Listening on {}	In ascolto su {}
 Load losses	Perdite a carico
+Load models	Carica modelli
 Load preset	Carica preimpostazione
 Load reserve	Riserva di carico
 Load template…	Carica modello…
@@ -1242,6 +1287,7 @@ Mirror	Specchia
 Mirror (selection or symbol being placed)	Specchia (selezione o simbolo in fase di posizionamento)
 Mixed	Misto
 Mode	Modalità
+Model	Modello
 Model of a part (2D / 3D)	Modello di un articolo (2D / 3D)
 Modifier keys	Tasti modificatori
 Module area	Superficie dei moduli
@@ -1303,6 +1349,7 @@ New block	Nuovo blocco
 New building	Nuovo edificio
 New cable	Nuovo cavo
 New change request	Nuova richiesta di modifica
+New chat	Nuova chat
 New cover sheet	Nuova copertina
 New devices get the letters of the scheme; the check compares the tags with it	I nuovi dispositivi ricevono le lettere dello schema; la verifica confronta le sigle con esso
 New document page…	Nuova pagina documento…
@@ -1343,6 +1390,7 @@ New stair	Nuova scala
 New sub-page	Nuova sottopagina
 New subsection	Nuova sottosezione
 New tag for {}	Nuova sigla per {}
+New token	Nuovo token
 New zone	Nuova zona
 New, empty placement scheme	Nuovo schema di posizionamento vuoto
 Newer version: {}	Versione più recente: {}
@@ -1448,6 +1496,7 @@ Off	Disattivato
 Offer it again	Proponi di nuovo
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Spostamento da una riga alla successiva: verso il basso per gli elenchi, lateralmente per righe affiancate
 Older version: {}	Versione precedente: {}
+Ollama (on this computer)	Ollama (su questo computer)
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Su touch screen e trackpad. Solo spostare: il pizzico non esegue lo zoom; solo zoom: lo scorrimento con due dita sul trackpad esegue anche lo zoom, dove il sistema distingue i trackpad. Un dito funziona come il tasto sinistro del mouse.
 On a touch screen; trackpads leave three-finger gestures to the system.	Sul touch screen; i trackpad lasciano i gesti a tre dita al sistema.
 On startup	All'avvio
@@ -1532,6 +1581,7 @@ Ordinary cable	Cavo normale
 Orientation	Orientamento
 Origin	Origine
 Origin of the plant	Origine dell'impianto
+Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
 Out since {} (pages locked)	Estratto dal {} (pagine bloccate)
@@ -1684,6 +1734,7 @@ Points	Punti
 Polygon	Poligono
 Polyline	Polilinea
 Polyline / rectangle	Polilinea / rettangolo
+Port	Porta
 Port A	Porta A
 Port B	Porta B
 Portrait	Verticale
@@ -1873,6 +1924,7 @@ Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
 Reset to standard	Ripristina standard
 Restart and update	Riavvia e aggiorna
+Restore	Ripristina
 Restore down	Ripristina
 Resulting: {} · {} · {} · {} m	Risultato: {} · {} · {} · {} m
 Results of the project check	Risultati della verifica del progetto
@@ -1944,6 +1996,7 @@ Rule sets and verification	Set di regole e verifica
 Rules	Regole
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Le regole inseriscono macro di pagina quando la loro condizione è soddisfatta. La generazione sostituisce le pagine generate in precedenza; i valori delle opzioni compilano i segnaposto {OPTION}.
 Run	Esegui
+Run every change of the assistant without asking	Esegui ogni modifica dell'assistente senza chiedere
 SVG drawing	Disegno SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funzioni di sicurezza della ISO 13849-1: ogni sottosistema (ingresso, logica, uscita) con i dispositivi di un canale, la sua categoria, la copertura diagnostica e le manovre all'anno. I dispositivi contano con PL / PFHd, MTTFd o B10d dei loro articoli.
 Save a selection under this name with another variant to add one.	Salva una selezione con questo nome e un'altra variante per aggiungerne una.
@@ -2050,9 +2103,11 @@ Select none	Deseleziona tutto
 Select on this page	Seleziona in questa pagina
 Select wire	Seleziona filo
 Select wires on this page	Seleziona i conduttori in questa pagina
+Selection ({})	Selezione ({})
 Selective up to (kA)	Selettivo fino a (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selettività e protezione di back-up di coppie di dispositivi come testate dal produttore, per codice articolo. Sostituiscono la stima ricavata dalle curve tempo-corrente.
 Semicolon	Punto e virgola
+Send	Invia
 Separator	Separatore
 Server URL	URL del server
 Server address and sign-in	Indirizzo del server e accesso
@@ -2135,6 +2190,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Planimetria, edificio {}
 Size {} × {} mm	Dimensioni {} × {} mm
 Sizes at the scale of the page, {}	Dimensioni nella scala della pagina, {}
+Skip	Salta
 Skip this version	Salta questa versione
 Slot	Asola
 Slot depth	Profondità della traccia
@@ -2180,6 +2236,8 @@ Step	Passo
 Still reported	Ancora segnalato
 Stock length	Lunghezza di magazzino
 Stop placing for this device	Termina il posizionamento per questo dispositivo
+Stop request	Interrompi richiesta
+Stopped after {} requests to the model. Send a message to go on.	Interrotto dopo {} richieste al modello. Invia un messaggio per continuare.
 Stratification (factor c)	Stratificazione (fattore c)
 Strings	Stringhe
 Strings of this kind in parallel	Stringhe di questo tipo in parallelo
@@ -2274,7 +2332,14 @@ Text size	Dimensione testo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	L'EPLAN Data Portal offre solo la ricerca e la lettura di articoli: apri la finestra del Data Portal per aggiungerne gli articoli.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Il centro di inserimento trova simboli, macro, dispositivi e funzioni non posizionate; preferiti e usati di recente vengono prima.
 The accessory fits none of the device's parts	L'accessorio non è compatibile con nessun articolo del dispositivo
+The address of the service must start with https:// or http://	L'indirizzo del servizio deve iniziare con https:// o http://
+The answer reached its length limit.	La risposta ha raggiunto il limite di lunghezza.
 The aspect ratio is kept.	Le proporzioni vengono mantenute.
+The assistant may change the project; you allow each change	L'assistente può modificare il progetto; tu consenti ogni modifica
+The assistant reads the project and answers; it changes nothing	L'assistente legge il progetto e risponde; non modifica nulla
+The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	L'assistente invia le tue richieste, ciò che le accompagna (pagina, selezione, messaggi della verifica) e i risultati dei suoi strumenti al servizio IA scelto. Le condizioni del servizio decidono cosa ne avviene.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows) o solo per questa sessione; mai nelle impostazioni o nel progetto.
+The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
@@ -2290,10 +2355,12 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
+The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
 The horizontal wire	Il filo orizzontale
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
+The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
@@ -2302,6 +2369,9 @@ The logo is fitted into this area keeping its aspect ratio	Il logo viene adattat
 The logo of the project properties, e.g. the customer's	Il logo delle proprietà del progetto, ad es. quello del cliente
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	I loghi dei cataloghi dei produttori sul server degli articoli, accanto ai dettagli di un articolo
 The macro library has no page macros (Macros › Save page as macro…).	La libreria macro non contiene macro di pagina (Macro › Salva pagina come macro…).
+The messages of the project check go along with the request	I messaggi della verifica del progetto accompagnano la richiesta
+The model declined the request.	Il modello ha rifiutato la richiesta.
+The model gave no answer.	Il modello non ha risposto.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	I modificatori che fanno spostare la rotella di lato o eseguire lo zoom si impostano in Tasti modificatori.
 The modules no string takes yet in series, on the first inverter	I moduli che nessuna stringa prende ancora, in serie, sul primo inverter
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Il nome sul server richiede lettere, cifre, spazi, - _ . (fino a 64 caratteri).
@@ -2312,6 +2382,7 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Il progetto aperto è una copia di ripristino locale di questo progetto. Le sue modifiche non sono sul server di progetto e non fanno parte della copia.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Il progetto aperto è una copia di ripristino locale. Le sue modifiche non sono salvate sul server dei progetti; prima che il progetto condiviso si apra, decidi se salvarle in locale o scartarle.
 The page name gets the section number	Il nome della pagina riceve il numero della sezione
+The page shown goes along with the request	La pagina mostrata accompagna la richiesta
 The page type, plot frame, title block, structure, description and the whole content are saved.	Vengono salvati tipo di pagina, cornice di stampa, cartiglio, struttura, descrizione e l'intero contenuto.
 The pages are already in the order of their designation	Le pagine sono già nell'ordine della loro designazione
 The pages it generated stay	Le pagine generate restano
@@ -2341,6 +2412,11 @@ The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.
 The rooms of the level side by side; click the level again for all of the plant	I locali del piano affiancati; clicca di nuovo sul piano per tutto l'impianto
 The second fault is checked at the line-to-earth voltage	Il secondo guasto viene verificato alla tensione fase-terra
 The selected devices side by side on the selected rail, from its left end	I dispositivi selezionati affiancati sulla guida selezionata, a partire dalla sua estremità sinistra
+The service answered with an error ({}): {}	Il servizio ha risposto con un errore ({}): {}
+The service answered with an error: {}	Il servizio ha risposto con un errore: {}
+The service cannot be reached: {}	Il servizio non è raggiungibile: {}
+The service is busy or the limit of the account is reached ({}): {}	Il servizio è occupato o è stato raggiunto il limite dell'account ({}): {}
+The service refused the key ({}): {}	Il servizio ha rifiutato la chiave ({}): {}
 The side of {} is open	Il lato di {} è aperto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
@@ -2393,9 +2469,11 @@ Two wires must meet here at a right angle. With Auto-connect on, connection poin
 Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm o @dx dy rispetto all'ultimo punto; agisce come un clic dello strumento corrente
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scala dell'interfaccia
+Understood	Capito
 Undo brings it back.	Annulla lo ripristina.
 Undo list	Elenco annullamenti
 Undo {} steps	Annulla {} passaggi
+Unexpected answer of the service: {}	Risposta inattesa del servizio: {}
 Ungroup	Separa
 Unlock all	Sblocca tutto
 Unplaced	Non posizionati
@@ -2415,6 +2493,7 @@ Upload to {}	Carica in {}
 Upstream part	Articolo a monte
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
+Use key	Usa chiave
 Use the title bar of the system	Usa la barra del titolo del sistema
 Used	Utilizzato
 Used by {} pages	Utilizzata da {} pagine
@@ -2456,6 +2535,7 @@ Visible	Visibile
 Voltage (line to line)	Tensione (concatenata)
 Voltage at maximum power	Tensione alla potenza massima
 WGS 84, written into the site of IFC exports	WGS 84, scritta nel sito delle esportazioni IFC
+Waiting for the model…	In attesa del modello…
 Waiting for the server	In attesa del server
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Parete {}, {} m: trascina per spostarla, doppio clic per mostrarla e attrezzarla
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Parete {}, {} m: la parete mostrata nella vista della parete (evidenziata); trascina per spostarla
@@ -2541,6 +2621,7 @@ Workspaces	Aree di lavoro
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Aree di lavoro per lo schema, il layout del quadro, gli assistenti di cablatura e montaggio, il riesame e la preprogettazione.
 Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
+Writing…	Scrittura…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-GG
 You may only view this project.	Puoi solo visualizzare questo progetto.
@@ -2833,6 +2914,7 @@ x y	x y
 {} symbols and {} wires generated on page {}	{} simboli e {} conduttori generati sulla pagina {}
 {} texts changed	{} testi modificati
 {} translations imported	{} traduzioni importate
+{} undo steps	{} passaggi di annullamento
 {} unused entries removed	{} voci non utilizzate rimosse
 {} unused project parts removed	{} articoli del progetto non utilizzati rimossi
 {} unused structure identifiers removed	{} identificatori di struttura non utilizzati rimossi

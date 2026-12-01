@@ -4,6 +4,8 @@
 A cable definition needs a start and an end point	Een kabeldefinitie heeft een begin- en een eindpunt nodig
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
+A page named {} already exists	Er bestaat al een pagina met de naam {}
+A page needs a name	Een pagina heeft een naam nodig
 A segment cannot be moved below itself	Een segment kan niet onder zichzelf worden verplaatst
 A segment needs two different nodes	Een segment heeft twee verschillende knooppunten nodig
 A wire needs at least two points	Een draad heeft minstens twee punten nodig
@@ -22,6 +24,7 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a configurator rule: insert a page macro when the condition holds	Voegt een configuratorregel toe: een paginamacro invoegen als aan de voorwaarde is voldaan
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Voegt een steunpunt toe aan de route van een draad, kabel of buis waar die het dichtst bij het opgegeven punt loopt: de route loopt via zijn steunpunten, houdt zijn buigradius en blijft vrij van alles
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
+Adds a page	Voegt een pagina toe
 Adds a planned device to a segment or changes it	Voegt een gepland apparaat aan een segment toe of wijzigt het
 Adds a project option or changes its description and condition	Voegt een projectoptie toe of wijzigt de beschrijving en voorwaarde ervan
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Voegt boven de montageplaat een routeringspad toe (kabelgoot, slanggeleiding) dat routes bij voorkeur volgen
@@ -119,6 +122,8 @@ Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
 Check {} failed: {}	Controle {} mislukt: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Controleert de kastlay-out: botsingen, afstanden (montage, ventilatie, EMC), serviceruimte, hoogten boven de vloer, botsingsklassen, temperaturen en maakbaarheid
+Checks the project (errors, warnings, hints)	Controleert het project (fouten, waarschuwingen, tips)
+Checks the project and explains its errors and warnings	Controleert het project en legt de fouten en waarschuwingen uit
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Kiest hoe draadeinden worden afgewerkt: blank, met adereindhuls of gekrimpte kabelschoen; op een aansluitpunt, op alle aansluitpunten van een apparaat of alleen voor één draad
 Chosen value	Gekozen waarde
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Klasse van de bliksembeveiliging, 1 … 4 (I … IV; standaard III)
@@ -246,13 +251,16 @@ Distance of the border from the paper edge in mm	Afstand van de rand tot de papi
 Distribute vertically (default horizontally)	Verticaal verdelen (standaard horizontaal)
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
+Draw a circuit	Stroomkring tekenen
 Draw the contact image below coils (default true)	De contactspiegel onder spoelen tekenen (standaard true)
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
 Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
 Drawing	Tekening
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tekenschaal: werkelijke lengte per millimeter op de pagina, bijv. 50 voor 1 : 50 (afmetingen van vormen, nieuwe maatvoeringen)
+Draws a circuit from a description on a new page	Tekent een stroomkring volgens een beschrijving op een nieuwe pagina
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tekent een draad tussen twee aansluitpunten, bijv. -K1:A1 naar -S1:14 (#id:pin bij dubbelzinnige, de naam bij potentialen, 1, 2… bij punten zonder benaming)
 Draws a wire through two or more points	Tekent een draad door twee of meer punten
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tekent de draden in hun kleur op de schemapagina's en in de PDF- / SVG-export, of in zwart
@@ -284,10 +292,16 @@ Enclosures, panel items, accessories and panel macros	Behuizingen, montage-eleme
 End brackets and end plates from the tech data of the terminal parts	Eindsteunen en eindplaten uit de technische gegevens van de klemartikelen
 End holes from the bar end as a multiple of the width	Eindboringen vanaf het railuiteinde als veelvoud van de breedte
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
+Explain a page	Pagina uitleggen
+Explains the circuits and devices of a page	Legt de stroomkringen en apparaten van een pagina uit
+Export name as shown by list_exports	Exportnaam zoals weergegeven door list_exports
+Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
 Face: plate, door, left, right, rear, roof or bottom	Vlak: plate, door, left, right, rear, roof of bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Vlak: plate, door, left, right, rear, roof of bottom; door_left en door_right voor de vleugels van een dubbele deur
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Veldplan: knooppunten, segmenten, contouren, tracés, potentiaalvereffening en toebehoren
 Figure	Kengetal
+File to write (xlsx)	Te schrijven bestand (xlsx)
+Files cannot be written here: leave out the path to get the content	Bestanden kunnen hier niet worden geschreven: laat het pad weg om de inhoud te krijgen
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Zoekt en vervangt tekst in een kolom van alle (gefilterde) rijen; zonder zoektekst wordt de kolom gevuld met de vervangende tekst
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Zoekt tekst in het hele project: pagina's, apparaataanduidingen, functieteksten, vrije teksten, draadnummers, klemmen, kabels, artikelen, beschrijvingen
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Zoekt de kleinste standaardmaat van een behuizingssysteem die plaats biedt aan de lay-out en past deze toe
@@ -300,6 +314,8 @@ First page number (default 1)	Eerste paginanummer (standaard 1)
 First port as station:port, e.g. PLC1:X1 P2	Eerste poort als station:poort, bijv. PLC1:X1 P2
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
+Fix the errors	Fouten verhelpen
+Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Indeling van de apparaatnaam: {letter}, {n} (teller), {page}, {column}, {row}; standaard {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Indeling van het schema format: {n} (teller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -313,6 +329,7 @@ Freestanding: height of the lower edge of the modules above the ground in mm (de
 Freestanding: modules on top of each other on a table (default 2)	Vrijstaand: modules boven elkaar op een tafel (standaard 2)
 Freezes routes for production (kept by the recalculation while possible) or releases them	Bevriest routes voor de productie (door de herberekening behouden zolang mogelijk) of geeft ze vrij
 Frequency in Hz	Frequentie in Hz
+Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Veelvoorkomende taken voor AI-assistenten: project beoordelen, fouten verhelpen, pagina uitleggen, stroomkring tekenen
 Function (= without the sign; empty: the parent's)	Functie (= zonder het teken; leeg: die van het bovenliggende segment)
 Function aspect (=) of the page; the devices on the page move along	Functieaspect (=) van de pagina; de apparaten op de pagina gaan mee
 Function definition key	Sleutel van de functiedefinitie
@@ -321,9 +338,11 @@ Functional assignment (==) the box sets; empty = inherited	Functionele toewijzin
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspect functionele toewijzing (==) van de pagina; de apparaten op de pagina gaan mee
 Functional assignment filter (==)	Filter functionele toewijzing (==)
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
+Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
 Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
+Generates a report as table	Genereert een rapport als tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genereert het CNC-programma van een vlak voor de bijbehorende machine (ISO-G-code, Heidenhain, ponscode of CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genereert het meerlijnige schema (vermogenssymbolen, geleiders, magneetschakelaarspoelen) voor de eenlijnige symbolen van een pagina op een nieuwe pagina daarna
@@ -405,6 +424,7 @@ Known length of the cable in m (taken instead of the 3D route)	Bekende lengte va
 Label shown when the value is asked for	Label dat wordt getoond wanneer om de waarde wordt gevraagd
 Label shown with the value	Label dat bij de waarde wordt getoond
 Landscape (true) or portrait (false)	Liggend (true) of staand (false)
+Language of the project texts and reports (a project language, default the source language)	Taal van de projectteksten en rapporten (een projecttaal, standaard de brontaal)
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
 Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
@@ -436,6 +456,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Geeft een lijst van de PCT-lussen van de voorplanning en van de P&ID-instrumenten met hun apparaten en engineeringstatus
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Toont de T-stukken, hoeken, kruisingen en bruggen met hun routering en de draden van hun verbinding
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Toont het toebehoren dat past op een artikel of de artikelen van een apparaat, en de artikelen waarop een toebehoren past (projectartikelen, ingebouwde en meegeleverde catalogi)
+Lists the checks of the project check (built-in and of plugins) and whether they run	Toont de controles van de projectcontrole (ingebouwd en van plugins) en of ze worden uitgevoerd
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Toont de uitgeslagen koperrails: lengte, buigingen in volgorde, boringen, problemen en het zagen uit voorraadlengten
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Geeft een lijst van de apparaatbeschrijvingen van PLC-hardware: geïmporteerde, uit de projectartikelen en de ingebouwde generieke
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Toont de apparaten per type (%, het typeaspect van IEC 81346-1): het type dat voor ze is ingesteld (eigenschap device.type_designation), anders het typenummer van hun artikel
@@ -443,6 +464,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Geeft een lijst van de apparaten met kruisverwijzingen en toegewezen artikelen
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Toont de apparaten met hun lettercodeklasse (ingesteld voor het apparaat in device.letter_class, van hun symbool of uit de productgroep van hun artikel) en of hun letters bij het schema van het project passen
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Geeft een lijst van de behuizingen met hun systeem, componenten (samenstel), elementen per vlak en samenstellen
+Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Toont de exports (ingebouwd en van plugins): naam voor export, titel, bestandsextensie en parameters
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Geeft een lijst van de vloeistoftechnische apparaatgroepen (ventieleilanden, verzorgingseenheden, verdeelblokken) met hun apparaten in plaatsvolgorde
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Geeft een lijst van de vloeistoftechnische apparaten met magneetspoelen of koppelingen en de daaraan gekoppelde elektrische apparaten
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Geeft de fluïdumnetlijst weer: elke slangleiding met het leidingtype (druk, werk, retour, stuur …), medium, diameter en de poorten met hun functie
@@ -457,10 +479,12 @@ Lists the plot frames (paper format, orientation, columns and rows) and the proj
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Geeft een lijst van de stekkers met het aantal gebruikte pennen, het aantal polen van hun artikelen en de artikelen
 Lists the potential definitions and the wire default of nets without a defined potential	Geeft een lijst van de potentiaaldefinities en de draadstandaard van netten zonder gedefinieerde potentiaal
 Lists the project options that show or hide model content	Toont de projectopties die modelinhoud weergeven of verbergen
+Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Toont de prompts van de plugins: taken voor een AI-assistent met hun parameters
 Lists the properties of an object with their values and where they come from	Toont de eigenschappen van een object met hun waarden en hun herkomst
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Toont de eigenschapsdefinities (ingebouwd en door de gebruiker gedefinieerd) met objectklasse, groep, type en eenheid
 Lists the report blocks with their report, scheme, groups and generated pages	Geeft een lijst van de rapportblokken met hun rapport, schema, groepen en gegenereerde pagina's
 Lists the report schemes (named report forms) with their settings	Geeft een lijst van de rapportschema's (benoemde rapportformulieren) met hun instellingen
+Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Geeft een lijst van de gerouteerde draden van de kastlay-out als bedradingschecklist met eindbehandeling, status en voortgang
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Toont de segmenten in boomvolgorde met structuur, gepland vermogen en de geplande apparaten met hun status in het schema
 Lists the source and target languages of the project texts with the number of untranslated lines	Geeft een lijst van de bron- en doeltalen van de projectteksten met het aantal onvertaalde regels
@@ -499,6 +523,7 @@ Machine {} is in use	Machine {} is in gebruik
 Macro name	Macronaam
 Makes pages or page items content of a project option	Maakt pagina's of pagina-elementen tot inhoud van een projectoptie
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Maakt de draden aan de pinnen van een connector aders van een platte (lint)kabel: pin n krijgt ader n, zoals bij IDC-connectoren
+Manufacturer to prefer	Voorkeursfabrikant
 Manufacturing package (CNC programs, JSON)	Productiepakket (CNC-programma's, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Markeringen, gescheiden door komma's: device, terminal, wire, cable (leeg: alle)
 Marks a panel item as mounted or as a problem, or as open again	Markeert een element als gemonteerd of als probleem, of weer als open
@@ -534,7 +559,9 @@ Name of the customer rule set to remove	Naam van de te verwijderen klantspecifie
 Name of the frame	Naam van het kader
 Name of the machine	Naam van de machine
 Name of the main earthing terminal	Naam van de hoofdaardrail
+Name of the page	Naam van de pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Naam van de tijdelijke aanduiding, bijv. POWER_KW voor {POWER_KW}: letters, cijfers en _
+Name of the prompt	Naam van de prompt
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
 Name of the segment	Naam van het segment
 Name of the title block	Naam van het titelblok
@@ -571,8 +598,10 @@ No item with id {}	Geen element met id {}
 No item {}	Geen element {}
 No items to save in {}	Geen elementen om op te slaan in {}
 No macro named {}	Geen macro met de naam {}
+No page template named {}	Geen paginasjabloon met de naam {}
 No panel item with id {}	Geen element met de ID {}
 No planned device {}	Geen gepland apparaat {}
+No plot frame named {}	Geen plotkader met de naam {}
 No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
 No routed item {}	Geen gerouteerd element {}
@@ -642,6 +671,7 @@ Operating pressure in bar (0 = hose ratings are not checked)	Werkdruk in bar (0 
 Operations	Bewerkingen
 Option name	Optienaam
 Option name, e.g. STARTER	Optienaam, bijv. STARTER
+Option {} needs the form name=value	Optie {} vereist de vorm naam=waarde
 Options and rules of the configurator	Opties en regels van de configurator
 Other aspect (#) of the page; the devices on the page move along	Ander aspect (#) van de pagina; de apparaten op de pagina gaan mee
 Other aspect (#) the box sets; empty = inherited	Ander aspect (#) dat het kader instelt; leeg = geërfd
@@ -654,10 +684,13 @@ Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
 PCT loop {} already exists	PCT-lus {} bestaat al
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stations, kaarten, bussystemen en poortverbindingen
 PV arrays on roofs are mounted parallel, tilted or east_west	PV-velden op daken worden parallel, tilted of east_west gemonteerd
+Page (svg: required, dxf, dwg: default all pages)	Pagina (svg: verplicht, dxf, dwg: standaard alle pagina's)
 Page macro name	Naam van de paginamacro
 Page macro that generates its schematic	Paginamacro die het schema ervan genereert
 Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
+Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
+Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
@@ -666,6 +699,7 @@ Panel manufacturing	Kastbouw
 Panel of a field grid: with its plastic cover (false: taken off)	Veld van een veldraster: met zijn kunststof afdekking (false: verwijderd)
 Paper height in mm (custom paper)	Papierhoogte in mm (aangepast papier)
 Paper width in mm (custom paper)	Papierbreedte in mm (aangepast papier)
+Parameters of the prompt	Parameters van de prompt
 Part lifecycle	Levenscyclus van artikelen
 Part number of the accessory	Artikelnummer van het toebehoren
 Part number of the base	Artikelnummer van de basis
@@ -710,6 +744,7 @@ Plans the field cables through the route network: routes, lengths, segment fill,
 Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make	Plant de bewerking van een vlak: bewerkingen (boren, draadtappen, frezen, ponsen, nibbelen), gereedschappen, weg, tijd en wat de machine niet kan maken
 Plant segments with planned devices before the schematic: templates, power budget, state against the schematic, exchange as CSV / Excel	Installatiesegmenten met geplande apparaten vóór het schema: sjablonen, vermogensbalans, status ten opzichte van het schema, uitwisseling als CSV / Excel
 Plinth height in mm, 0 without plinth	Sokkelhoogte in mm, 0 zonder sokkel
+Plot frame (list_frames); default: the project's	Plotkader (list_frames); standaard: dat van het project
 Plot frame (list_frames); empty = the project default	Plotkader (list_frames); leeg = de projectstandaard
 Plot frames, title blocks and page templates of the project	Plotkaders, titelblokken en paginasjablonen van het project
 Plug tag, e.g. -X10	Stekkeraanduiding, bijv. -X10
@@ -748,6 +783,7 @@ Project reports	Projectrapporten
 Project statistics	Projectstatistieken
 Project templates	Projectsjablonen
 Projects of other programs opened as a project: Elektroplanung (.epr)	Projecten van andere programma's geopend als project: Elektroplanung (.epr)
+Prompts	Prompts
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Eigenschapssleutels en waarden, bijv. {\"device.rated_power\": \"5.5\"}
@@ -798,9 +834,12 @@ Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Vervangt tekst in vrije teksten, functieteksten, pagina-, apparaat- en kabelbeschrijvingen van het hele project; vrijgegeven pagina's blijven ongewijzigd
 Report blocks and report schemes	Rapportblokken en rapportschema's
+Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_reports
+Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserveert ruimte boven de montageplaat: vrij van routes, of alleen voor één klasse
 Rest (mm)	Rest (mm)
 Reuse failed searches during one routing calculation	Mislukte zoekacties binnen één routeringsberekening hergebruiken
+Review the project	Project beoordelen
 Right side bayed (no side panel)	Rechterzijde gekoppeld (geen zijwand)
 Ring: depth below the ground level, rod: depth of its top, mm (default 500)	Ring: diepte onder maaiveld, pen: diepte van de bovenkant, mm (standaard 500)
 Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a flat strip, mm	Aardpen: zijn diameter (standaard 20), fundering en ring: die van een ronddraad, 0 voor een strip, mm
@@ -913,6 +952,8 @@ Stores the calibrated factors	Slaat de gekalibreerde factoren op
 Structure identifiers, aspects, work areas and letter codes	Structuuraanduidingen, aspecten, werkgebieden en lettercodes
 Structure of the target page: different (default), always or never	Structuur van de doelpagina: different (standaard), always of never
 Subprojects, model options and the project data check	Deelprojecten, modelopties en de controle van de projectgegevens
+Suggest parts	Artikelen voorstellen
+Suggests parts for the devices that have none	Stelt artikelen voor voor de apparaten die er geen hebben
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Voeding (spanning, aardingsstelsel, kortsluitstromen) en installatieomstandigheden van de geleiders; wijzigt de opgegeven waarden
 Switch checks off, change message levels, accept messages as checked	Controles uitschakelen, meldingsniveaus wijzigen, meldingen als gecontroleerd accepteren
 Switches a check on or off (names as shown by list_checks)	Schakelt een controle in of uit (namen zoals weergegeven door list_checks)
@@ -959,6 +1000,7 @@ The devices do not fit onto rail {}	De apparaten passen niet op rail {}
 The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
+The format xlsx needs a path	De indeling xlsx vereist een pad
 The items would leave the page	De elementen zouden buiten de pagina komen
 The length must not be negative	De lengte mag niet negatief zijn
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
@@ -981,6 +1023,7 @@ The wire that jumps: vertical or horizontal	De draad die springt: vertical of ho
 The wrap width must not be negative	De terugloopbreedte mag niet negatief zijn
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Thermische simulatie van de montageplaat: luchttemperaturen, hotspot, warmtebronnen en de temperatuur bij elk apparaat
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
+This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hellingshoek van de modules op een plat dak of van vrijstaande tafels in graden
 Time per drilling, punching or bending operation, s	Tijd per boor-, pons- of buigbewerking, s
 Time per tool change, s	Tijd per gereedschapswissel, s
@@ -1039,12 +1082,14 @@ Unknown numbering scheme: {}	Onbekend nummeringsschema: {}
 Unknown object class: {}	Onbekende objectklasse: {}
 Unknown order: {}	Onbekende volgorde: {}
 Unknown page type: {}	Onbekend paginatype: {}
+Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Onbekend paginatype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan of een rapport uit list_reports)
 Unknown paper format: {}	Onbekend papierformaat: {}
 Unknown path kind: {}	Onbekend padtype: {}
 Unknown placeholder {}: possible are {}	Onbekende plaatsaanduiding {}: mogelijk zijn {}
 Unknown potential kind: {}	Onbekend potentiaaltype: {}
 Unknown preset: {}	Onbekende voorinstelling: {}
 Unknown program format {}	Onbekende programma-indeling {}
+Unknown prompt: {}	Onbekende prompt: {}
 Unknown segment kind: {}	Onbekende segmentsoort: {}
 Unknown segment: {}	Onbekend segment: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
@@ -1073,6 +1118,7 @@ Verifies the project data (ids, references, options, subprojects) and runs the c
 Vertical pitch of the pattern in mm	Verticale steek van het patroon in mm
 Voltage, e.g. 400 V AC	Spanning, bijv. 400 V AC
 What it is: motor, valve, sensor, …	Wat het is: motor, ventiel, sensor, …
+What the circuit is to do, e.g. a motor starter with overload relay	Wat de stroomkring moet doen, bijv. een motorstarter met overbelastingsrelais
 Which line the position is on: top (first), middle or bottom (last)	Op welke regel de positie ligt: top (eerste), middle of bottom (laatste)
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
@@ -1090,9 +1136,11 @@ Wire number (kept when renumbering)	Draadnummer (blijft behouden bij hernummeren
 Wire numbering and wiring marks	Draadnummering en bedradingsmarkeringen
 Wires crossing without connection: none, arc, bridge or gap	Draden die elkaar kruisen zonder verbinding: none, arc, bridge of gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Draden die te dun zijn voor hun beveiliging en de spanningsval van de kabels (IEC 60204-1)
+Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm
 Working area in y, mm	Werkbereik in y, mm
 Wrap width in mm (0: no wrapping)	Afbreekbreedte in mm (0: geen tekstterugloop)
+Writes the text of a prompt of list_prompts for the project	Schrijft de tekst van een prompt van list_prompts voor het project
 X of the point in mm from the left of the enclosure	X van het punt in mm vanaf links in de behuizing
 X position in mm	X-positie in mm
 Y of the point in mm from the top of the enclosure	Y van het punt in mm vanaf boven in de behuizing
@@ -1119,6 +1167,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (een staafhouder op het dak) of concrete_base (op platte daken)
 hose, tube or pipe	hose, tube of pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (machines, fasegeleiders BK) of iec60445 (fasegeleiders BN, BK, GY)
+json (default), csv or xlsx (Excel, needs path)	json (standaard), csv of xlsx (Excel, vereist path)
 keepout (default), power, control, signal or fluid	keepout (standaard), power, control, signal of fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal of other
 left, center, right, top, middle or bottom	left, center, right, top, middle of bottom
@@ -1162,6 +1211,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
 {} is not a connection point (TAG:PIN)	{} is geen aansluitpunt (AANDUIDING:PIN)
+{} is not a language of the project	{} is geen taal van het project
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} is geen meldingscode zoals check die toont (bijv. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} is geen vingerafdruk van een melding zoals check die toont (code:hash:item)
 {} is not defined	{} is niet gedefinieerd

@@ -32,6 +32,25 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
   `generate_meter_cabinet`, `new_project --wizard`
   ([panel layout](docs/features/panel-layout.md#meter-cabinets-the-wizard-and-the-rules-of-the-grid-operators)).
+- **AI assistant** (#337): *Plugins › AI assistant* (Ctrl+Alt+I) opens a chat beside
+  the page with the AI service of your choice and your own key: Anthropic (Claude),
+  OpenAI, Google Gemini, Mistral, OpenRouter, Ollama and LM Studio on this computer, or
+  any service with the OpenAI interface. In *Ask* mode it reads the project and answers,
+  in *Agent* mode it changes it with the commands of the plugins, the project check,
+  reports and exports; every change waits for your approval (once, for the chat or
+  always), every request is one undo step and *Restore* goes back to before it. The
+  page shown, the selection and the messages of the check go along when you choose,
+  `#` names a page or device, `/` starts a prompt, chats are kept per project, and a
+  message of the check or the selection can be handed to it from their menus. Keys are
+  kept in the credential store of Windows, elsewhere for the session only. Agents on
+  this computer (Claude Code, VS Code, Cursor, Claude Desktop with
+  `openecraft-cli mcp --attach`) can use the project open in the editor through its
+  MCP endpoint. Plugins add prompts, tasks for AI assistants (`Registry::prompt`,
+  `prompt` of the external protocol), offered as MCP prompts and by `list_prompts` /
+  `get_prompt`; the built-in ones review the project, fix its errors, explain a page,
+  draw a circuit and suggest parts
+  ([user interface](docs/user-interface.md#ai-assistant),
+  [command line](docs/command-line.md)).
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`);
@@ -133,6 +152,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Bug reports name the system and the graphics:** the technical details give the
   version of the operating system (the build of Windows), the graphics card with the
   version of its driver and OpenGL, and which title bar the main window has.
+- **Open a server project from a link:** the web editor at `…/#server=<address>&open=<project>`
+  opens that project on that project server as a shared project, also with `#wiring`
+  for a tablet in the workshop (`#wiring&server=/projects&open=1E62`). The address is a
+  path of the editor's own site, never another server. If the project does not open,
+  the dialog offers to try again, and asks for a user name when the browser has none yet.
 
 ## [0.1.4] - 2026-11-29
 

@@ -1,6 +1,6 @@
 //! Extension points: what a plugin or a built-in area adds to a [`Registry`]. The
 //! front ends (editor, command line, MCP server) take commands, checks, reports,
-//! exporters, importers and letter code schemes from the registries of
+//! exporters, importers, letter code schemes and prompts from the registries of
 //! `openecraft_api::Plugins`, so an extension is available everywhere at once.
 
 pub use crate::model::structure::LetterScheme;
@@ -19,6 +19,7 @@ pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send 
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
+pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -175,6 +176,20 @@ impl Importer {
     }
 }
 
+/// A task for an AI assistant: the text of a request, written from the project and the
+/// parameters (editor: `/name` in the AI assistant, MCP: `prompts/get`, command line:
+/// `get_prompt`). The text is for the model and stays English; the model answers in
+/// the language of the user.
+#[derive(Clone)]
+pub struct Prompt {
+    pub name: String,
+    pub title: Text,
+    /// What the prompt asks for, shown in the lists of prompts.
+    pub help: Text,
+    pub params: Vec<Param>,
+    pub run: Arc<PromptFn>,
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -186,6 +201,7 @@ pub struct Registry {
     pub importers: Vec<Importer>,
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
+    pub prompts: Vec<Prompt>,
 }
 
 impl Registry {
@@ -274,6 +290,19 @@ impl Registry {
         self
     }
 
+    /// A prompt for AI assistants ([`Prompt`]).
+    pub fn prompt(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        help: impl Into<Text>,
+        params: Vec<Param>,
+        run: impl Fn(&Project, &Args) -> Result<String, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.prompts.push(Prompt { name: name.into(), title: title.into(), help: help.into(), params, run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -282,7 +311,8 @@ impl Registry {
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
         let i = self.importers.iter().map(|x| ("importer", x.name.as_str()));
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l)
+        let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p)
     }
 }
 
