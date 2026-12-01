@@ -8,8 +8,6 @@
 3D routing	3D-Verlegung	Routage 3D	Enrutado 3D
 3D view	3D-Ansicht	Vue 3D	Vista 3D
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
-A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
-A page needs a name	Eine Seite braucht einen Namen	Une page doit avoir un nom	Una página necesita un nombre
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
 A section cannot be moved into itself	Ein Abschnitt kann nicht in sich selbst verschoben werden	Une section ne peut pas être déplacée dans elle-même	Una sección no puede moverse dentro de sí misma
 Above	Oberhalb	Au-dessus	Arriba
@@ -161,7 +159,6 @@ Discard changes	Änderungen verwerfen	Abandonner les modifications	Descartar los
 Disconnector, main switch	Trennschalter, Hauptschalter	Sectionneur, interrupteur principal	Seccionador, interruptor principal
 Display	Darstellung	Affichage	Presentación
 Document	Dokument	Document	Documento
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Dokumentart (&) der Seite, z. B. EFS (Codes: list_structure); leer: keine	Type de document (&) de la page, p. ex. EFS (codes : list_structure) ; vide : aucun	Tipo de documento (&) de la página, p. ej. EFS (códigos: list_structure); vacío: ninguno
 Documentation	Dokumentation	Documentation	Documentación
 Documents	Dokumente	Documents	Documentos
 Done	Erledigt	Terminé	Hecho
@@ -388,13 +385,12 @@ No labeling scheme named {}	Kein Beschriftungsschema namens {}	Aucun schéma de 
 No level {} in {}	Keine Ebene {} in {}	Pas de niveau {} dans {}	No hay nivel {} en {}
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
-No page template named {}	Keine Seitenvorlage namens {}	Aucun modèle de page nommé {}	Ninguna plantilla de página llamada {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
 No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron artículos
-No plot frame named {}	Kein Plotrahmen namens {}	Aucun cadre nommé {}	Ningún marco llamado {}
 No plug {}	Kein Stecker {}	Aucun connecteur {}	No hay conector {}
+No project is open: use open_project or new_project first	Kein Projekt geöffnet: zuerst open_project oder new_project verwenden	Aucun projet ouvert : utilisez d'abord open_project ou new_project	No hay ningún proyecto abierto: use primero open_project o new_project
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
 No report block named {}	Kein Auswertungsblock namens {}	Aucun bloc de rapports nommé {}	Ningún bloque de informes llamado {}
 No segment {}	Kein Segment {}	Aucun segment {}	No hay ningún segmento {}
@@ -437,6 +433,7 @@ Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
 Output	Ausgang	Sortie	Salida
+Output file; without it the content is returned	Ausgabedatei; ohne sie wird der Inhalt zurückgegeben	Fichier de sortie ; sans lui, le contenu est renvoyé	Archivo de salida; sin él se devuelve el contenido
 Output voltage (V)	Ausgangsspannung (V)	Tension de sortie (V)	Tensión de salida (V)
 Overview	Übersicht	Vue d'ensemble	Vista general
 Own item of the visual inspection	Eigener Punkt der Besichtigung	Point propre de l'examen visuel	Punto propio de la inspección visual
@@ -458,6 +455,7 @@ Page names, separated by ','	Seitennamen, durch ',' getrennt	Noms de page, sépa
 Page properties	Seiteneigenschaften	Propriétés de la page	Propiedades de la página
 Page templates	Seitenvorlagen	Modèles de page	Plantillas de página
 Page type	Seitentyp	Type de page	Tipo de página
+Page {}	Seite {}	Page {}	Página {}
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
 Page {} of {}	Seite {} von {}	Page {} sur {}	Página {} de {}
 Page {}: {}	Seite {}: {}	Page {} : {}	Página {}: {}
@@ -730,9 +728,11 @@ Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocid
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
 Unknown option {}	Unbekannte Option {}	Option inconnue {}	Opción desconocida {}
+Unknown page: {}	Unbekannte Seite: {}	Page inconnue : {}	Página desconocida: {}
 Unknown parameter: {}	Unbekannter Parameter: {}	Paramètre inconnu : {}	Parámetro desconocido: {}
 Unknown part: {}	Unbekannter Artikel: {}	Article inconnu : {}	Artículo desconocido: {}
 Unknown property: {}	Unbekannte Eigenschaft: {}	Propriété inconnue : {}	Propiedad desconocida: {}
+Unknown report scheme: {}	Unbekanntes Auswertungsschema: {}	Schéma de rapport inconnu : {}	Esquema de informe desconocido: {}
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido

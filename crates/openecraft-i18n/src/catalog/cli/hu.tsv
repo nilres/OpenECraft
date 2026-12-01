@@ -4,7 +4,6 @@ A template needs a name	A sablonnak névre van szüksége
 Access token for changes	Hozzáférési token a módosításokhoz
 Access token of a Vault session or an Autodesk account instead of user and password	Vault-munkamenet vagy Autodesk-fiók hozzáférési tokenje a felhasználó és jelszó helyett
 Address of the Vault server, e.g. https://vault.example.com	A Vault-szerver címe, pl. https://vault.example.com
-Adds a page	Oldalt ad hozzá
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Képet (pl. a cég logóját) ad a projekt egyik szövegmezőjéhez; fájl nélkül a projekt logóját mutatja
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	A cég űrlapkönyvtárát (szövegmezők, jelentéssémák, rajzkeretek) az alkatrészkiszolgálóról a projekthez adja
 Adds the definitions and schemes of a property library file to the project	Egy tulajdonságkönyvtár-fájl definícióit és sémáit hozzáadja a projekthez
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
 Check scheme file (JSON)	Ellenőrzésiséma-fájl (JSON)
 Check-in comment	Beadási megjegyzés
-Checks the project (errors, warnings, hints)	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások)
 Column mapping {field code: column name} (added to the profile's)	Oszlop-hozzárendelés {mezőkód: oszlopnév} (kiegészíti a profilét)
 Comment stored in the archive	Az archívumban tárolt megjegyzés
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Összehasonlítja a projektalkatrészeket az alkatrészszerverrel: újabb verziók, kifutó, megszűnt és eltávolított alkatrészek
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Letölti egy alkatrész fájlj�
 Downloads a file version from the vault	Letölt egy fájlverziót a vaultból
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Fájlt (PDF, Office-dokumentum, kép …) ágyaz be dokumentumoldalként; a PDF-export csatolja az oldalhoz
 Error: {}	Hiba: {}
-Export name as shown by list_exports	Az export neve, ahogy a list_exports megjeleníti
 Export name as shown by list_exports, e.g. pdf or step	Az export neve, ahogy a list_exports megjeleníti, pl. pdf vagy step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Az alkatrészszerver összes alkatrészét exportálja CSV vagy EPLAN-alkatrész-XML formátumban
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Exportálja a projektet egy összekötővel egy másik rendszer számára, vagy semleges cserefájlként (exchange összekötő); az összekötő későbbi importjai ehhez az exporthoz képest észlelik az ütközéseket
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	A projektet a list_exports egyik formátumában exportálja; a bináris formátumokhoz (dwg, jt) kimeneti fájl szükséges
 Field or property whose value is searched ('*' for all)	Mező vagy tulajdonság, amelynek értékében keres ('*' = mind)
 File content instead of a file	Fájltartalom fájl helyett
 File id (see the attachments of parts_get)	Fájlazonosító (lásd a parts_get attachments mezőjét)
@@ -81,7 +77,6 @@ File to embed	Beágyazandó fájl
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	A fájl, amelybe a projekt mentésre kerül (.oec; .oecp: felosztott projekt a fájl mappájában)
 File to upload	Feltöltendő fájl
 File to write	Írandó fájl
-File to write (xlsx)	Írandó fájl (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Projekteket keres a projektadatbázisban vagy egy mappában: a kifejezéseket ';' választja el, mindegyik kulcs=érték, kulcs~szöveg vagy egyszerű szöveg
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Megkeresi a projektalkatrészek Vault-elemeit (elemszám vagy Part Number tulajdonság alapján), és felsorolja a tételazonosító, a revízió és az életciklus-állapot változásait; apply esetén átveszi őket
 Folder id (default root)	Mappaazonosító (alapértelmezés: root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	P
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	A generált oldalak funkciója (=)
 Further parameters of the export as name=value, separated by commas	Az export további paraméterei név=érték formában, vesszővel elválasztva
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
 GSDML or ESI file	GSDML- vagy ESI-fájl
-Generates a report as table	Kimutatást készít táblázatként
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Oldalmakróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként generál egy kapcsolásirajz-oldalt
 Generates the pages of the report blocks again (replacing the pages they generated before)	Újragenerálja a kimutatásblokkok oldalait (lecseréli a korábban generált oldalakat)
 Give either template or path	Adja meg vagy a template, vagy a path paramétert
@@ -117,20 +110,16 @@ Invalid form: {}	Érvénytelen űrlap: {}
 Keep the file checked out after the check-in	A fájl a beadás után is kivett állapotban marad
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	A szerver típusa: OpenECraft (alkatrészszerver) vagy Eplan (EPLAN Data Portal: csak keresés és olvasás, a token az EPLAN-fiók személyes hozzáférési tokenje)
 Language of the export (a project language)	Az export nyelve (egy projektnyelv)
-Language of the project texts and reports (a project language, default the source language)	A projektszövegek és kimutatások nyelve (egy projektnyelv, alapértelmezés: a forrásnyelv)
 Left edge in mm from the left of the title block area	Bal szél mm-ben a szövegmező területének bal szélétől
 Library file	Könyvtárfájl
 Lifecycle: Active, PhaseOut or Discontinued	Életciklus: Active, PhaseOut vagy Discontinued
 Lists the built-in structure templates	Felsorolja a beépített struktúrasablonokat
 Lists the catalogs of the parts server with their number of parts	Felsorolja az alkatrészszerver katalógusait az alkatrészeik számával
-Lists the checks of the project check (built-in and of plugins) and whether they run	Felsorolja a projektellenőrzés ellenőrzéseit (beépítetteket és a bővítményekét), és hogy futnak-e
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Felsorolja az integrációs réteg összekötőit (ERP, PDM, PLM, ECAD, MCAD, beszerzés, huzalfeldolgozó automata) a cserélt mezőkkel, valamint a projekt profiljait
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Felsorolja a szekrényrendszereket a szabványos méreteikkel, falvastagságukkal, lábazatukkal, és azzal, hogy sorolhatók-e
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Felsorolja a mintaprojekteket az első áramkörtől a teljes létesítményig, az általuk bemutatott funkciókkal
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Felsorolja az exportokat (beépítetteket és a bővítményekét): név az export számára, cím, fájlkiterjesztés és paraméterek
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Felsorolja egy Vault-mappa mappáit és fájljait, vagy keres az alatta lévő (vagy a teljes vaultban lévő) fájltulajdonságokban
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Felsorolja a projektsablonokat (a mellékelteket és a sablonmappában lévőket: --templates / OPENECRAFT_TEMPLATES) a paramétereikkel, képleteikkel és azokkal az oldalakkal, amelyeket egy feltétel kihagy
-Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Kilistázza a készülékazonosítók betűkód-sémáit (IEC 81346-2 és a bővítményekéi) és a projekt sémáját; scheme megadásával kiválasztja azt, amelyet az új készülékek kapnak, és amellyel az ellenőrzés összeveti az azonosítókat
 Lists the users of the parts server (administrators only)	Felsorolja az alkatrészszerver felhasználóit (csak rendszergazdák)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Betöltött bővítmények (beépítettek és a --plugins / OPENECRAFT_PLUGINS bővítménymappáiból származók) a parancsaikkal, ellenőrzéseikkel, kimutatásaikkal és exportjaikkal; egyet engedélyez vagy letilt ebben a munkamenetben
@@ -157,7 +146,6 @@ No grant of {} found	Nem található hozzárendelés ehhez: {}
 No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})
 No profile named {}	Nincs ilyen nevű profil: {}
-No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No role {} defined	Nincs definiálva {} szerepkör
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
 Not a valid catalog: {}	Nem érvényes katalógus: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Megnyit egy projektfájlt vagy archívumot (a régebbi verziók fájljai átalakításra kerülnek)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Megnyit egy projektfájlt vagy archívumot a vaultból; a cél nélküli vault_upload ennek új verzióját adja be
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Egy másik program, pl. az Elektroplanung (.epr) projektfájlját új projektként nyitja meg; nincs fájlja, amíg a save_project nem kap útvonalat
-Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
 Order: Number, Manufacturer, Description, Price or Modified	Sorrend: Number, Manufacturer, Description, Price vagy Modified
 Output file	Kimeneti fájl
 Output file (JSON)	Kimeneti fájl (JSON)
-Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Rögzített oldalakként egy másik projektfájlba adja ki a kimutatásoldalakat; az ebből a projektből korábban kiadott oldalak lecserélődnek
 PDF file with comments	PDF-fájl megjegyzésekkel
 PNG or JPEG file kept in the title block (default: the project logo)	A szövegmezőben tárolt PNG- vagy JPEG-fájl (alapértelmezés: a projekt logója)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	A projekt logójának PNG- vagy JPEG-fájlja (fedlap, szövegmezők); üresen törli
-Page (svg: required, dxf, dwg: default all pages)	Oldal (svg: kötelező, dxf, dwg: alapértelmezés az összes oldal)
-Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the export	Az export oldala
-Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page {} has no embedded document	A(z) {} oldalnak nincs beágyazott dokumentuma
 Pages whose structure starts with this, e.g. =A1+CAB1	Oldalak, amelyek struktúrája ezzel kezdődik, pl. =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Az importáló paraméterei név=érték formában, vesszővel elválasztva, pl. fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Jelszó (új felhas
 Password of the Vault user	A Vault-felhasználó jelszava
 Password of the user	A felhasználó jelszava
 Path of the file in the project (%P of git): its name says how it is merged	A fájl útvonala a projektben (git %P): a neve határozza meg az egyesítés módját
-Plot frame (list_frames); default: the project's	Rajzkeret (list_frames); alapértelmezés: a projekté
 Product top group: Electrical, Fluid, Mechanics or Process	Termék-főcsoport: Electrical, Fluid, Mechanics vagy Process
 Profile whose column mapping is used	Profil, amelynek oszlop-hozzárendelése használatos
 Project database file (JSON)	Projektadatbázis-fájl (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	A projektalkatrészek l
 Replacement text	Csereszöveg
 Replaces the content of the macro boxes whose macro changed in a macro library file	Lecseréli azoknak a makródobozoknak a tartalmát, amelyek makrója megváltozott egy makrókönyvtár-fájlban
 Replaces the pages generated before by the page macros of the rules whose condition holds	A korábban generált oldalakat azon szabályok oldalmakróira cseréli, amelyek feltétele teljesül
-Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
-Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatás űrlapja
 Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Cserélendő szöveg
 Text to search for	Keresendő szöveg
 The catalog needs a name	A katalógushoz név szükséges
-The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
-This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
 Undoes the last change	Visszavonja az utolsó módosítást
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples
 Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oec, oecp vagy oecz értéket
 Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ismeretlen oldaltípus: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan vagy egy list_reports szerinti kimutatás)
 Unknown part {} (parts server: {})	Ismeretlen alkatrész: {} (alkatrészszerver: {})
 Unknown plugin: {}	Ismeretlen bővítmény: {}
-Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown structure template: {}	Ismeretlen struktúrasablon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ismeretlen sablon: {}; adjon meg egy beépítettet ({}) vagy egy projektfájlt
 Unknown {}: {} (possible: {})	Ismeretlen {}: {} (lehetséges: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	Beállítandó é
 Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	A kimutatások címében, nevében és keresőszavaiban (például VDE 0100-600 szabvány) keresendő szavak
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Kiszámítja egy projektsablon értékeit a megadott paraméterekhez (névleges áram, beállítási tartományok, cikkek) projekt indítása nélkül
 Write the table as CSV to this file	A táblázat írása CSV-ként ebbe a fájlba
 Writes the check scheme of the project (checks switched off, message levels) to a file	Fájlba írja a projekt ellenőrzési sémáját (kikapcsolt ellenőrzések, üzenetszintek)
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (alapértelmezett) vagy eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad vagy freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad vagy exchange
-json (default), csv or xlsx (Excel, needs path)	json (alapértelmezett), csv vagy xlsx (Excel, path szükséges)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Az mcp --attach a szerkesztő címét és tokenjét igényli (MI-asszisztens beállításai): --attach <url> --token <token> vagy OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nTovábbítja az üzeneteket a futó szerkesztő MCP-szerverének (cím és token az MI-asszisztens beállításaiban, továbbá OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN): az ügynök a szerkesztőben megnyitott projekten dolgozik.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nMegjeleníti a parancssor verzióját (--version vagy -V is)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	Az undo és a redo csak MCP-munkamenetben működik: a parancssor minden parancshoz újra megnyitja a projektet
 user or group	user vagy group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	A(z) {} archívum, és nem változik: mentse a projektet projektfájlként (save_project --path <file>.oec), vagy alakítsa át az archívumot (convert_project)
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez
-{} is not a language of the project	{} nem a projekt nyelve
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ütközés, ennek az oldalnak az értékei megmaradtak: {}

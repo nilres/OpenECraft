@@ -12,6 +12,7 @@
 (none)	(žádný)
 (project default)	(výchozí nastavení projektu)
 (repairable)	(opravitelné)
+(set, type to replace)	(nastaven, pište pro nahrazení)
 (several)	(více)
 (standard columns)	(standardní sloupce)
 (top level)	(nejvyšší úroveň)
@@ -83,6 +84,9 @@ A template of this name is replaced.	Šablona s tímto názvem bude nahrazena.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Šablona určuje typ stránky, rámeček výkresu, rohové razítko, strukturu a popis nové stránky a umístí její obsah.
 A way through free air costs this many times the way in a duct or routing path	Cesta volným prostorem stojí tolikrát více než cesta v kanálu nebo trase vedení
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Pracovní oblast omezí stránky a přístroje v navigátoru na část projektu. Filtry: prázdné = libovolné, * = libovolné znaky; A1 zahrnuje i A1.2.
+AI agents on this computer (MCP)	Agenti AI na tomto počítači (MCP)
+AI assistant	Asistent AI
+API key of the service	Klíč API služby
 APPROVED	SCHVÁLENO
 About OpenECraft	O aplikaci OpenECraft
 Above the floor	Nad podlahou
@@ -94,6 +98,7 @@ Actuators on the door	Ovládací prvky na dveřích
 Add a command	Přidat příkaz
 Add a level	Přidat úroveň
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
+Add an AI service	Přidat službu AI
 Add control point	Přidat průchozí bod
 Add filter	Přidat filtr
 Add folder…	Přidat složku…
@@ -122,6 +127,9 @@ Adds the identifiers used on pages and in device tags	Přidá identifikátory po
 Adds the project files and archives of a folder and its subfolders	Přidá projektové soubory a archivy složky a jejích podsložek
 Adds user defined properties, function definitions and schemes of a property library file	Přidá uživatelské vlastnosti, definice funkcí a schémata ze souboru knihovny vlastností
 Affected pages ({})	Dotčené stránky ({})
+Agent	Agent
+Agents set up with the old token lose access	Agenti nastavení se starým tokenem ztratí přístup
+Agents that start a program (Claude Desktop)	Agenti, kteří spouštějí program (Claude Desktop)
 Air at devices at most	Vzduch u přístrojů nejvýše
 Air temperature	Teplota vzduchu
 Air temperature at the devices	Teplota vzduchu u přístrojů
@@ -148,10 +156,18 @@ All pages	Všechny stránky
 All report pages	Všechny stránky výkazů
 All user symbols as library file	Všechny uživatelské symboly jako soubor knihovny
 All wires of this potential are highlighted.	Všechny vodiče tohoto potenciálu jsou zvýrazněny.
+Allow	Povolit
+Allow in this chat	Povolit v tomto chatu
+Allow until the editor closes	Povolit do zavření editoru
+Along:	Spolu s:
 Also copy revisions, baselines and review records	Kopírovat také revize, základní verze a záznamy z revizí
 Also the groups that do not fit the function definition	I skupiny, které neodpovídají definici funkce
 Altitude	Nadmořská výška
 Always	Vždy
+Always allow	Vždy povolit
+Always allowed:	Vždy povoleno:
+An AI agent asks to change the project: see the AI assistant.	Agent AI žádá o změnu projektu: viz asistent AI.
+An AI agent connected over MCP wants to change the project: {}	Agent AI připojený přes MCP chce změnit projekt: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Archiv (.oecz) je soubor ZIP s projektem, manifestem a vloženými dokumenty a obrázky jako samostatnými soubory.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Starý výkres jako grafika na nové stránce schématu (čáry, oblouky, texty, bloky)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Otevřený elektrotechnický CAE editor v duchu EPLAN Electric P8.
@@ -179,6 +195,11 @@ Arms	Ramena
 Array	Pole
 As defined by the check	Podle definice kontroly
 As the rules say ({})	Podle pravidel ({})
+Ask	Ptát se
+Ask again before this change	Před touto změnou se znovu zeptat
+Ask or tell the assistant… # names a page or device, / a prompt	Zeptejte se asistenta nebo mu zadejte úkol… # označuje stránku nebo přístroj, / prompt
+Ask the AI assistant	Zeptat se asistenta AI
+Ask the AI assistant about the selection	Zeptat se asistenta AI na výběr
 Aspects of the pages	Aspekty stránek
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identifikátory a pracovní oblasti jako soubor pro jiné projekty
 Assembly {}	Sestava {}
@@ -277,6 +298,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Kabely a hadice
 Cables…	Kabely…
 Calculations	Výpočty
+Calling {}…	Volání {}…
 Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výběr
 Card	Karta
 Cards without station: {}	Karty bez stanice: {}
@@ -298,10 +320,14 @@ Changes	Změny
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Změny ještě nejsou uloženy na projektovém serveru: dokončené změny se automaticky uloží do {} s
 Changes not saved on the project server: save them when the server answers again.	Změny nejsou uloženy na projektovém serveru: uložte je, až server znovu odpoví.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Změny nejsou uloženy na projektovém serveru: uloží se, jakmile server znovu odpoví.
+Changes of agents run without asking	Provádět změny agentů bez ptaní
 Changes since revision {}	Změny od revize {}
 Changes the page order; the name stays	Změní pořadí stránek; název zůstane
 Changes the tag of all functions of this device	Změní označení všech funkcí tohoto přístroje
+Chat with an AI model of your choice that reads the project and changes it with your approval	Chat s modelem AI podle vašeho výběru, který čte projekt a mění ho s vaším souhlasem
+Chats	Chaty
 Check	Kontrola
+Check ({} errors)	Kontrola (chyby: {})
 Check all	Zaškrtnout vše
 Check for updates	Zkontrolovat aktualizace
 Check in project as new version of {}	Vrátit projekt se změnami jako novou verzi {}
@@ -323,6 +349,7 @@ Choices	Možnosti výběru
 Choices (separated by commas)	Možnosti výběru (oddělené čárkami)
 Choose	Vybrat
 Choose a baseline, a revision or a project file to compare the project with.	Vyberte základní verzi, revizi nebo soubor projektu, se kterým se projekt porovná.
+Choose a model of the service	Vyberte model služby
 Choose a project on every start: local files and projects of the project server	Při každém spuštění vybrat projekt: místní soubory a projekty serveru projektů
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
 Choose another project	Vybrat jiný projekt
@@ -337,6 +364,7 @@ Circuits of the schematic	Obvody schématu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Třída ochrany před bleskem: vzdálenost svodů, oko plochých střech a ochranný úhel
 Class {}	Třída {}
 Classification	Klasifikace
+Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor a další agenti mohou používat projekt otevřený v editoru přes Model Context Protocol. Přístup mají jen programy na tomto počítači, které mají token.
 Clear	Vymazat
 Clear the search	Vymazat hledání
 Clearance	Odstup
@@ -433,6 +461,9 @@ Condition	Podmínka
 Condition (OPTION=value & …)	Podmínka (OPTION=hodnota & …)
 Conductive frame	Vodivý rám
 Conflicts	Konflikty
+Connect an AI service in the settings first.	Nejprve připojte službu AI v nastavení.
+Connect an AI service…	Připojit službu AI…
+Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected devices	Připojené přístroje
 Connected to:	Připojeno k:
 Connection definition point	Bod definice spojení
@@ -452,6 +483,7 @@ Connects to the project server and shows its projects, without the project of th
 Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí adresy od počátečního bajtu, v pořadí ve schématu
 Contact image below coils	Zrcadlo kontaktů pod cívkami
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Obsah neaktivní volby je skrytý: nekreslí se, nevyhodnocuje, nevykazuje ani neexportuje.
+Context	Kontext
 Control point {} added to {}: routing again…	Průchozí bod {} přidán k {}: nové vedení…
 Control point {} of {} moved: routing again…	Průchozí bod {} prvku {} přesunut: nové vedení…
 Control points: {}	Průchozí body: {}
@@ -719,6 +751,7 @@ Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
+Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
@@ -763,6 +796,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
+Every request of the assistant is one undo step	Každý požadavek asistenta je jeden krok zpět
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Example projects	Ukázkové projekty
@@ -770,6 +804,9 @@ Example: {}	Příklad: {}
 Exchange log	Protokol výměny
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Vyměňovat artikly s globální databází artiklů (openecraft-parts-server) nebo číst EPLAN Data Portal
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Výměna dat s ERP, PDM, PLM, ECAD, MCAD, nákupem a automaty na zpracování vodičů
+Explain the selected items and how they are connected.	Vysvětli vybrané prvky a jak jsou propojeny.
+Explain this message of the project check and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu a jak ji odstranit: {}
+Explain this message of the project check on page {} and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu na stránce {} a jak ji odstranit: {}
 Export	Export
 Export AutomationML…	Exportovat AutomationML…
 Export CSV	Exportovat CSV
@@ -910,6 +947,7 @@ German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Seznam globálních proměnných s přímými adresami pro CODESYS, TwinCAT a další
+Go back to before this request: the project and the chat	Vrátit se do stavu před tímto požadavkem: projekt i chat
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
 Go to page	Přejít na stránku
 Graphic line	Grafická čára
@@ -1025,6 +1063,7 @@ In development: not released yet	Ve vývoji: dosud nevydáno
 In every section counting starts again after the section number (2.3.1).	V každém oddílu začíná číslování znovu za číslem oddílu (2.3.1).
 In review	V kontrole
 In strip order; PE and other non-numeric terminals keep their designation	V pořadí na svorkovnici; PE a ostatní nečíselné svorky si ponechají své označení
+In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	V prohlížeči fungují jen služby, které povolují požadavky z webových stránek (Anthropic ano; pro Ollama nastavte OLLAMA_ORIGINS).
 In the filtered rows	Ve filtrovaných řádcích
 In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
@@ -1085,9 +1124,11 @@ Jumper {}	Propojka {}
 Jumps over the other:	Přeskakuje druhý:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odbočné krabice, přípojné krabice pro pevně připojené spotřebiče a hlásiče kouře
 K, Q, MM …	K, Q, MM …
+Keep	Ponechat
 Keep connections	Zachovat propojení
 Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u předchozí stránky
 Keep the degree of protection	Zachovat stupeň krytí
+Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Kept changes	Uchované změny
 Key tips of the ribbon	Přístupové klávesy pásu karet
@@ -1100,6 +1141,7 @@ Keywords: {}	Klíčová slova: {}
 KiCad board imported as device {} on page {}: {} connection points	Deska KiCad importována jako přístroj {} na stránce {}: připojovací body: {}
 KiCad import failed: {}	Import KiCad se nezdařil: {}
 KiCad netlist	Seznam sítí KiCad
+LM Studio (on this computer)	LM Studio (na tomto počítači)
 Label	Popisek
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
@@ -1137,6 +1179,7 @@ Length of a shield pigtail where there is no shield clamp	Délka pigtailu stín�
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
 Length {} mm	Délka {} mm
+Let AI agents use the open project	Nechat agenty AI používat otevřený projekt
 Letter codes	Písmenné kódy
 Letters of the symbols (not checked)	Písmena symbolů (nekontroluje se)
 Letters, digits, space, - _ . (up to 64 characters)	Písmena, číslice, mezera, - _ . (až 64 znaků)
@@ -1161,7 +1204,9 @@ Linked to this request	Propojeno s tímto požadavkem
 Links between buildings	Propojení mezi budovami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Propojí elektromagnetické ventily s cívkou stejného čísla (-QM3 › -MB3) a zkopíruje texty funkcí
 List projects	Vypsat projekty
+Listening on {}	Naslouchá na {}
 Load losses	Ztráty nakrátko
+Load models	Načíst modely
 Load preset	Načíst předvolbu
 Load reserve	Rezerva zatížení
 Load template…	Načíst šablonu…
@@ -1245,6 +1290,7 @@ Mirror	Zrcadlit
 Mirror (selection or symbol being placed)	Zrcadlit (výběr nebo umísťovaný symbol)
 Mixed	Smíšené
 Mode	Režim
+Model	Model
 Model of a part (2D / 3D)	Model artiklu (2D / 3D)
 Modifier keys	Modifikační klávesy
 Module area	Plocha modulů
@@ -1307,6 +1353,7 @@ New block	Nový blok
 New building	Nová budova
 New cable	Nový kabel
 New change request	Nový požadavek na změnu
+New chat	Nový chat
 New cover sheet	Nový titulní list
 New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
 New document page…	Nová stránka dokumentu…
@@ -1350,6 +1397,7 @@ New sub-page	Nová podstránka
 New subsection	Nový pododdíl
 New swing frame	Nový výklopný rám
 New tag for {}	Nové označení pro {}
+New token	Nový token
 New zone	Nová zóna
 New, empty placement scheme	Nové prázdné schéma umístění
 Newer version: {}	Novější verze: {}
@@ -1456,6 +1504,7 @@ Off	Vypnuto
 Offer it again	Nabídnout znovu
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Posun z jednoho řádku na další: dolů pro seznamy, do strany pro řádky vedle sebe
 Older version: {}	Starší verze: {}
+Ollama (on this computer)	Ollama (na tomto počítači)
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na dotykové obrazovce a touchpadu. Jen posouvat: roztažení prstů nepřibližuje; jen přibližovat: posouvání dvěma prsty na touchpadu také přibližuje, kde systém touchpady rozlišuje. Jeden prst funguje jako levé tlačítko myši.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na dotykové obrazovce; touchpady nechávají gesta třemi prsty systému.
 On startup	Při spuštění
@@ -1540,6 +1589,7 @@ Ordinary cable	Běžný kabel
 Orientation	Orientace
 Origin	Původ
 Origin of the plant	Počátek zařízení
+Other service (OpenAI compatible)	Jiná služba (kompatibilní s OpenAI)
 Other values ({})	Další hodnoty ({})
 Otherwise from the plant layout, or next to the other line-ups	Jinak z dispozice zařízení nebo vedle ostatních řad skříní
 Out since {} (pages locked)	Vyčleněno od {} (stránky zamčeny)
@@ -1693,6 +1743,7 @@ Points	Body
 Polygon	Mnohoúhelník
 Polyline	Lomená čára
 Polyline / rectangle	Lomená čára / obdélník
+Port	Port
 Port A	Port A
 Port B	Port B
 Portrait	Na výšku
@@ -1883,6 +1934,7 @@ Reset the ribbon	Obnovit pás karet
 Reset to automatic placement	Obnovit automatické umístění
 Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
+Restore	Obnovit
 Restore down	Obnovit
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
 Results of the project check	Výsledky kontroly projektu
@@ -1954,6 +2006,7 @@ Rule sets and verification	Sady pravidel a ověření
 Rules	Pravidla
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Pravidla vkládají makra stránek, je-li splněna jejich podmínka. Generování nahradí dříve vytvořené stránky; hodnoty voleb vyplní zástupné symboly {OPTION}.
 Run	Spustit
+Run every change of the assistant without asking	Provádět každou změnu asistenta bez ptaní
 SVG drawing	Výkres SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Bezpečnostní funkce podle ISO 13849-1: každý subsystém (vstup, logika, výstup) s přístroji jednoho kanálu, jeho kategorií, diagnostickým pokrytím a počtem operací za rok. Přístroje se započítávají s PL / PFHd, MTTFd nebo B10d svých artiklů.
 Save a selection under this name with another variant to add one.	Chcete-li přidat variantu, uložte výběr pod tímto názvem s jinou variantou.
@@ -2060,9 +2113,11 @@ Select none	Nevybrat nic
 Select on this page	Vybrat na této stránce
 Select wire	Vybrat vodič
 Select wires on this page	Vybrat vodiče na této stránce
+Selection ({})	Výběr ({})
 Selective up to (kA)	Selektivní do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivita a záložní ochrana dvojic přístrojů podle zkoušek výrobce, podle čísla artiklu. Nahrazují odhad z ampérsekundových charakteristik.
 Semicolon	Středník
+Send	Odeslat
 Separator	Odlučovač
 Server URL	Adresa URL serveru
 Server address and sign-in	Adresa serveru a přihlášení
@@ -2145,6 +2200,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situační plán, budova {}
 Size {} × {} mm	Velikost {} × {} mm
 Sizes at the scale of the page, {}	Velikosti v měřítku stránky, {}
+Skip	Přeskočit
 Skip this version	Přeskočit tuto verzi
 Slot	Drážka
 Slot depth	Hloubka drážky
@@ -2190,6 +2246,8 @@ Step	Krok
 Still reported	Stále se hlásí
 Stock length	Skladová délka
 Stop placing for this device	Ukončit umísťování pro tento přístroj
+Stop request	Zastavit požadavek
+Stopped after {} requests to the model. Send a message to go on.	Zastaveno po požadavcích na model: {}. Pokračujte odesláním zprávy.
 Stratification (factor c)	Teplotní vrstvení (součinitel c)
 Strings	Stringy
 Strings of this kind in parallel	Stringy tohoto druhu paralelně
@@ -2284,7 +2342,14 @@ Text size	Velikost textu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal nabízí pouze vyhledávání a čtení artiklů: chcete-li jeho artikly přidat, otevřete okno datového portálu.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Centrum vkládání najde symboly, makra, přístroje a neumístěné funkce; oblíbené a naposledy použité jsou první.
 The accessory fits none of the device's parts	Příslušenství se nehodí k žádnému dílu přístroje
+The address of the service must start with https:// or http://	Adresa služby musí začínat https:// nebo http://
+The answer reached its length limit.	Odpověď dosáhla limitu délky.
 The aspect ratio is kept.	Poměr stran se zachová.
+The assistant may change the project; you allow each change	Asistent smí měnit projekt; každou změnu povolujete vy
+The assistant reads the project and answers; it changes nothing	Asistent čte projekt a odpovídá; nic nemění
+The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistent odesílá vaše požadavky, to, co k nim patří (stránku, výběr, zprávy kontroly), a výsledky svých nástrojů zvolené službě AI. Co se s nimi stane, určují její podmínky.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistent používá službu AI, kterou připojíte, s vaším vlastním klíčem. Klíče se uchovávají ve správci pověření systému (Windows) nebo jen pro tuto relaci; nikdy v nastavení ani v projektu.
+The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The changes are written in English.	Změny jsou popsány anglicky.
 The check warns about cable ducts filled above this level	Kontrola upozorní na kabelové kanály zaplněné nad tuto mez
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroly dodržují vzdálenosti mezi třídami a nechávají třídy překrývat podle nastavení v Kontrolách rozvržení
@@ -2300,10 +2365,12 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Prvek se kreslí jen tehdy, když tento text se zástupnými symboly není prázdný, např. řádky tabulky revizí
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
+The endpoint cannot start: {}	Koncový bod nelze spustit: {}
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The horizontal wire	Vodorovný vodič
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
+The items selected on the page go along with the request	Prvky vybrané na stránce se odešlou s požadavkem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
@@ -2312,6 +2379,9 @@ The logo is fitted into this area keeping its aspect ratio	Logo se vepíše do t
 The logo of the project properties, e.g. the customer's	Logo z vlastností projektu, např. logo zákazníka
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Loga katalogů výrobců na serveru artiklů, vedle podrobností artiklu
 The macro library has no page macros (Macros › Save page as macro…).	Knihovna maker neobsahuje žádná makra stránek (Makra › Uložit stránku jako makro…).
+The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
+The model declined the request.	Model požadavek odmítl.
+The model gave no answer.	Model neodpověděl.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikační klávesy, se kterými kolečko posouvá do strany nebo přibližuje, se nastavují v části Modifikační klávesy.
 The modules no string takes yet in series, on the first inverter	Moduly, které ještě žádný string nebere, v sérii, na prvním střídači
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
@@ -2322,6 +2392,7 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otevřený projekt je místní obnovovací kopie tohoto projektu. Jeho změny nejsou na projektovém serveru a nepatří do kopie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otevřený projekt je místní obnovovací kopie. Jeho změny nejsou uloženy na serveru projektů; než se sdílený projekt otevře, rozhodnete, zda je uložit místně, nebo zahodit.
 The page name gets the section number	Název stránky dostane číslo oddílu
+The page shown goes along with the request	Zobrazená stránka se odešle s požadavkem
 The page type, plot frame, title block, structure, description and the whole content are saved.	Uloží se typ stránky, rámeček výkresu, rohové razítko, struktura, popis a celý obsah.
 The pages are already in the order of their designation	Stránky jsou již v pořadí svého označení
 The pages it generated stay	Stránky, které vytvořil, zůstanou
@@ -2351,6 +2422,11 @@ The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
+The service answered with an error ({}): {}	Služba odpověděla chybou ({}): {}
+The service answered with an error: {}	Služba odpověděla chybou: {}
+The service cannot be reached: {}	Služba není dostupná: {}
+The service is busy or the limit of the account is reached ({}): {}	Služba je vytížená nebo byl dosažen limit účtu ({}): {}
+The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
 The side of {} is open	Strana {} je otevřená
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
 The symbol is placed in the project	Symbol je v projektu použit
@@ -2403,9 +2479,11 @@ Two wires must meet here at a right angle. With Auto-connect on, connection poin
 Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm nebo @dx dy relativně k poslednímu bodu; působí jako kliknutí aktuálním nástrojem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Měřítko rozhraní
+Understood	Rozumím
 Undo brings it back.	Zpět jej obnoví.
 Undo list	Seznam zpět
 Undo {} steps	Vrátit kroky: {}
+Unexpected answer of the service: {}	Neočekávaná odpověď služby: {}
 Ungroup	Zrušit seskupení
 Unlock all	Odemknout vše
 Unplaced	Neumístěné
@@ -2425,6 +2503,7 @@ Upload to {}	Nahrát do {}
 Upstream part	Předřazený artikl
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
+Use key	Použít klíč
 Use the title bar of the system	Použít záhlaví systému
 Used	Použito
 Used by {} pages	Používá stránek: {}
@@ -2466,6 +2545,7 @@ Visible	Viditelná
 Voltage (line to line)	Napětí (sdružené)
 Voltage at maximum power	Napětí při maximálním výkonu
 WGS 84, written into the site of IFC exports	WGS 84, zapisuje se do pozemku exportů IFC
+Waiting for the model…	Čekání na model…
 Waiting for the server	Čekání na server
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Stěna {}, {} m: přetažením ji přesunete, dvojklik ji zobrazí k osazení
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Stěna {}, {} m: stěna zobrazená v pohledu na stěnu (zvýrazněná); přetažením ji přesunete
@@ -2551,6 +2631,7 @@ Workspaces	Pracovní prostory
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Pracovní prostory pro schéma, rozvržení rozváděče, asistenty zapojování a montáže, komentáře a předběžné plánování.
 Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
+Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Tento projekt si můžete pouze prohlížet.
@@ -2845,6 +2926,7 @@ x y	x y
 {} symbols and {} wires generated on page {}	Na stránce {2} vygenerováno {0} symbolů a {1} vodičů
 {} texts changed	Změněno {} textů
 {} translations imported	Importováno překladů: {}
+{} undo steps	Kroky zpět: {}
 {} unused entries removed	Odebráno nepoužívaných položek: {}
 {} unused project parts removed	Odebráno nepoužitých artiklů projektu: {}
 {} unused structure identifiers removed	Odebráno nepoužívaných identifikátorů struktury: {}

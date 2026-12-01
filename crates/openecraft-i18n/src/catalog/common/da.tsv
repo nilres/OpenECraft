@@ -7,8 +7,6 @@
 3D model	3D-model
 3D routing	3D-føring
 3D view	3D-visning
-A page named {} already exists	Der findes allerede en side med navnet {}
-A page needs a name	En side skal have et navn
 A routing path needs {} points at least	En føringsvej kræver mindst {} punkter
 A section cannot be moved into itself	Et afsnit kan ikke flyttes ind i sig selv
 Above	Over
@@ -156,7 +154,6 @@ Discard changes	Kassér ændringerne
 Disconnector, main switch	Adskiller, hovedafbryder
 Display	Visning
 Document	Dokument
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidens dokumenttype (&), f.eks. EFS (koder: list_structure); tom: ingen
 Documentation	Dokumentation
 Documents	Dokumenter
 Done	Udført
@@ -364,13 +361,12 @@ No enclosure {}	Ingen kapsling {}
 No labeling scheme named {}	Intet mærkningsskema med navnet {}
 No machine {}	Ingen maskine {}
 No page named {}	Ingen side med navnet {}
-No page template named {}	Ingen sideskabelon med navnet {}
 No page {}	Ingen side {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen del {} i projektet
 No parts found	Ingen artikler fundet
-No plot frame named {}	Ingen plotramme med navnet {}
 No plug {}	Intet stik {}
+No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No segment {}	Intet segment {}
@@ -411,6 +407,7 @@ Other	Andet
 Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
 Output	Udgang
+Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
 Overview	Oversigt
 Own item of the visual inspection	Eget punkt i den visuelle kontrol
@@ -432,6 +429,7 @@ Page names, separated by ','	Sidenavne adskilt af ','
 Page properties	Sideegenskaber
 Page templates	Sideskabeloner
 Page type	Sidetype
+Page {}	Side {}
 Page {} is locked	Side {} er låst
 Page {} of {}	Side {} af {}
 Page {}: {}	Side {}: {}
@@ -699,6 +697,7 @@ Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
+Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
 Unknown segment	Ukendt segment

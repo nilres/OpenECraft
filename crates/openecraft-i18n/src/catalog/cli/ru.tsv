@@ -4,7 +4,6 @@ A template needs a name	Шаблону нужно имя
 Access token for changes	Маркер доступа для изменений
 Access token of a Vault session or an Autodesk account instead of user and password	Маркер доступа сеанса Vault или учётной записи Autodesk вместо пользователя и пароля
 Address of the Vault server, e.g. https://vault.example.com	Адрес сервера Vault, например https://vault.example.com
-Adds a page	Добавляет лист
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Добавляет изображение (например, логотип компании) в основную надпись проекта; без файла показывается логотип проекта
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Добавляет в проект библиотеку форм компании с сервера изделий (основные надписи, схемы отчётов, рамки чертежа)
 Adds the definitions and schemes of a property library file to the project	Добавляет в проект определения и схемы из файла библиотеки свойств
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
-Checks the project (errors, warnings, hints)	Проверяет проект (ошибки, предупреждения, подсказки)
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
 Comment stored in the archive	Комментарий, сохраняемый в архиве
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Сравнивает изделия проекта с сервером изделий: более новые версии, снимаемые, снятые с производства и удалённые изделия
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Скачивает файл и�
 Downloads a file version from the vault	Скачивает версию файла из хранилища
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Встраивает файл (PDF, документ Office, изображение …) как лист документа; при экспорте в PDF он прикрепляется к листу
 Error: {}	Ошибка: {}
-Export name as shown by list_exports	Имя экспорта, как показывает list_exports
 Export name as shown by list_exports, e.g. pdf or step	Имя экспорта, как показывает list_exports, например pdf или step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Экспортирует все изделия сервера изделий в CSV или XML изделий EPLAN
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Экспортирует проект с помощью коннектора для другой системы или как нейтральный файл обмена (коннектор exchange); последующие импорты этого коннектора выявляют конфликты относительно этого экспорта
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Экспортирует проект в формат из list_exports; для двоичных форматов (dwg, jt) требуется выходной файл
 Field or property whose value is searched ('*' for all)	Поле или свойство, в значении которого выполняется поиск ('*' – все)
 File content instead of a file	Содержимое файла вместо файла
 File id (see the attachments of parts_get)	ID файла (см. attachments в parts_get)
@@ -81,7 +77,6 @@ File to embed	Файл для встраивания
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	Файл, в который сохраняется проект (.oec; .oecp: разделённый проект в папке файла)
 File to upload	Выгружаемый файл
 File to write	Записываемый файл
-File to write (xlsx)	Записываемый файл (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Ищет проекты в базе данных проектов или папке: условия через ';', каждое в виде ключ=значение, ключ~текст или простой текст
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Ищет элементы Vault для изделий проекта (по номеру элемента или свойству Part Number) и выводит изменения ID позиции, ревизии и состояния жизненного цикла; с apply они принимаются
 Folder id (default root)	ID папки (по умолчанию root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	�
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Функциональное назначение (=) создаваемых листов
 Further parameters of the export as name=value, separated by commas	Дополнительные параметры экспорта в виде имя=значение через запятую
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
 GSDML or ESI file	Файл GSDML или ESI
-Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Создаёт лист схемы для каждого запланированного устройства, у которого есть макрос листа и которого ещё нет на схеме
 Generates the pages of the report blocks again (replacing the pages they generated before)	Заново создаёт листы блоков отчётов (заменяя ранее созданные ими листы)
 Give either template or path	Укажите либо template, либо path
@@ -117,20 +110,16 @@ Invalid form: {}	Недопустимая форма: {}
 Keep the file checked out after the check-in	Оставить файл извлечённым после возврата
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер изделий) или Eplan (EPLAN Data Portal: только поиск и чтение, маркер – персональный маркер доступа учётной записи EPLAN)
 Language of the export (a project language)	Язык экспорта (язык проекта)
-Language of the project texts and reports (a project language, default the source language)	Язык текстов проекта и отчётов (язык проекта, по умолчанию исходный язык)
 Left edge in mm from the left of the title block area	Левый край в мм от левой границы области основной надписи
 Library file	Файл библиотеки
 Lifecycle: Active, PhaseOut or Discontinued	Жизненный цикл: Active, PhaseOut или Discontinued
 Lists the built-in structure templates	Выводит список встроенных шаблонов структуры
 Lists the catalogs of the parts server with their number of parts	Выводит список каталогов сервера изделий с числом изделий в них
-Lists the checks of the project check (built-in and of plugins) and whether they run	Выводит список проверок проекта (встроенных и из плагинов) и сведения о том, выполняются ли они
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Выводит список коннекторов уровня интеграции (ERP, PDM, PLM, ECAD, MCAD, закупки, автомат обработки проводов) с передаваемыми полями, а также профили проекта
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Выводит список систем корпусов со стандартными размерами, толщиной стенок, цоколем и возможностью установки в ряд
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Выводит примеры проектов от первой цепи до целой установки с функциями, которые показывает каждый
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Выводит список экспортов (встроенных и из плагинов): имя для export, заголовок, расширение файла и параметры
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Выводит список папок и файлов папки Vault или ищет по свойствам файлов в ней (или во всём хранилище)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Выводит шаблоны проектов (поставляемые и из папки шаблонов: --templates / OPENECRAFT_TEMPLATES) с их параметрами, формулами и листами, которые исключает условие
-Lists the reports (built-in and of plugins): name for report and title	Выводит список отчётов (встроенных и из плагинов): имя для report и заголовок
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Выводит системы буквенных кодов для обозначений устройств (IEC 81346-2 и из плагинов) и систему проекта; с scheme выбирает ту, которую получают новые устройства и с которой проверка сравнивает обозначения
 Lists the users of the parts server (administrators only)	Выводит список пользователей сервера изделий (только администраторы)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Загруженные плагины (встроенные и из папок плагинов --plugins / OPENECRAFT_PLUGINS) с их командами, проверками, отчётами и экспортами; включает или отключает плагин для этого сеанса
@@ -157,7 +146,6 @@ No grant of {} found	Назначение для {} не найдено
 No importer named {} (importers: {})	Нет импортёра с именем {} (импортёры: {})
 No importer reads {} (importers: {})	Ни один импортёр не читает {} (импортёры: {})
 No profile named {}	Нет профиля с именем {}
-No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No role {} defined	Роль {} не определена
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Нет папки шаблонов: укажите --templates <папка> или задайте OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Недопустимый каталог: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Открывает файл проекта или архив (файлы старых версий преобразуются)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Открывает файл проекта или архив из хранилища; vault_upload без цели возвращает его новую версию
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект; у него нет файла, пока save_project не получит путь
-Option {} needs the form name=value	Параметр {} должен иметь вид имя=значение
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price или Modified
 Output file	Выходной файл
 Output file (JSON)	Выходной файл (JSON)
-Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Выводит листы отчётов как постоянные листы в другой файл проекта; листы, ранее выведенные из этого проекта, заменяются
 PDF file with comments	Файл PDF с комментариями
 PNG or JPEG file kept in the title block (default: the project logo)	Файл PNG или JPEG, хранящийся в основной надписи (по умолчанию: логотип проекта)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Файл PNG или JPEG логотипа проекта (титульный лист, основные надписи); пустое значение удаляет его
-Page (svg: required, dxf, dwg: default all pages)	Лист (svg: обязательно, dxf, dwg: по умолчанию все листы)
-Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
 Page of the export	Лист экспорта
-Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
 Page {} has no embedded document	У листа {} нет встроенного документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Листы, структура которых начинается с этого, например =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Параметры импортёра в виде имя=значение через запятую, например fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Пароль (об�
 Password of the Vault user	Пароль пользователя Vault
 Password of the user	Пароль пользователя
 Path of the file in the project (%P of git): its name says how it is merged	Путь к файлу в проекте (%P в git): его имя определяет способ слияния
-Plot frame (list_frames); default: the project's	Рамка листа (list_frames); по умолчанию: рамка проекта
 Product top group: Electrical, Fluid, Mechanics or Process	Основная группа продуктов: Electrical, Fluid, Mechanics или Process
 Profile whose column mapping is used	Профиль, сопоставление столбцов которого используется
 Project database file (JSON)	Файл базы данных проектов (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	Заменить изд
 Replacement text	Текст замены
 Replaces the content of the macro boxes whose macro changed in a macro library file	Заменяет содержимое рамок макросов, макрос которых изменился в файле библиотеки макросов
 Replaces the pages generated before by the page macros of the rules whose condition holds	Заменяет ранее созданные листы макросами листов тех правил, условие которых выполнено
-Report name as shown by list_reports	Имя отчёта, как показывает list_reports
-Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
 Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
 Report the scheme belongs to	Отчёт, к которому относится схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
 The catalog needs a name	Для каталога требуется имя
-The format xlsx needs a path	Для формата xlsx требуется путь
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм
 The project has no file yet: pass a path	У проекта ещё нет файла: укажите путь
 The project has no title blocks, report schemes or plot frames of its own	У проекта нет собственных основных надписей, схем отчётов или рамок
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
-This format needs an output file (path)	Для этого формата нужен выходной файл (path)
 Title block of the project (list_title_blocks)	Основная надпись проекта (list_title_blocks)
 Top edge in mm from the top of the title block area	Верхний край в мм от верхней границы области основной надписи
 Undoes the last change	Отменяет последнее изменение
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная 
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples
 Unknown format {}: give oec, oecp or oecz	Неизвестный формат {}: укажите oec, oecp или oecz
 Unknown letter code scheme: {}	Неизвестная система буквенных кодов: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Неизвестный тип листа: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan или отчёт из list_reports)
 Unknown part {} (parts server: {})	Неизвестное изделие {} (сервер изделий: {})
 Unknown plugin: {}	Неизвестный плагин: {}
-Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown structure template: {}	Неизвестный шаблон структуры: {}
 Unknown template {}: give a built-in one ({}) or a project file	Неизвестный шаблон {}: укажите встроенный ({}) или файл проекта
 Unknown {}: {} (possible: {})	Неизвестное значение {}: {} (допустимо: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	Задаваем�
 Vault user name (signs in)	Имя пользователя Vault (выполняет вход)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Слова для поиска в названиях, именах и ключевых словах (стандартах, например VDE 0100-600) отчётов
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект
 Write the table as CSV to this file	Записать таблицу в этот файл в формате CSV
 Writes the check scheme of the project (checks switched off, message levels) to a file	Записывает схему проверки проекта (отключённые проверки, уровни сообщений) в файл
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (по умолчанию) или eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad или freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad или exchange
-json (default), csv or xlsx (Excel, needs path)	json (по умолчанию), csv или xlsx (Excel, требуется path)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach нужны адрес и маркер редактора (настройки ИИ-помощника): --attach <url> --token <token> или OPENECRAFT_EDITOR_URL и OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nПередаёт сообщения серверу MCP запущенного редактора (адрес и маркер в настройках его ИИ-помощника, также OPENECRAFT_EDITOR_URL и OPENECRAFT_EDITOR_TOKEN): агент работает с проектом, открытым в редакторе.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nПоказывает версию командной строки (также --version или -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo и redo работают только в сеансе MCP: командная строка открывает проект заново для каждой команды
 user or group	user или group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — это архив, он не изменяется: сохраните проект как файл проекта (save_project --path <file>.oec) или преобразуйте архив (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — это архив: укажите путь, чтобы сохранить проект как файл проекта
-{} is not a language of the project	{} не является языком проекта
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}

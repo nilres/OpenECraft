@@ -5,6 +5,10 @@
 //! base64 ([`code`], [`project`]). A part of the project that is a part of the
 //! built-in library, as it comes, is written as its number alone and taken from the
 //! library again: the parts are most of a small project file.
+//!
+//! A project of a project server is named in the address too, by its server and name
+//! (`…/#wiring&server=/projects&open=1E62`, [`server_project_of`]): the editor opens it
+//! there as a shared project, so that what is done in it is saved on the server.
 
 use crate::model::Project;
 use openecraft_i18n::tr;
@@ -15,6 +19,12 @@ pub const PUBLIC_EDITOR: &str = "https://editor.openecraft.org/";
 
 /// The name of the project in the part of the address after `#`.
 pub const KEY: &str = "project";
+
+/// The address of a project server in the part of an address after `#`.
+pub const SERVER_KEY: &str = "server";
+
+/// The name of a project on that server in the part of an address after `#`.
+pub const OPEN_KEY: &str = "open";
 
 /// Addresses longer than this are cut or refused by many chats, forums and mail
 /// programs; a link that long still opens where it is pasted whole.
@@ -107,6 +117,56 @@ pub fn link(editor: &str, prj: &Project) -> String {
 pub fn code_of(fragment: &str) -> Option<&str> {
     let fragment = fragment.rsplit_once('#').map_or(fragment, |(_, after)| after);
     fragment.split('&').find_map(|part| part.strip_prefix(KEY)?.strip_prefix('=')).filter(|code| !code.is_empty())
+}
+
+/// The value of `key` in the part of an address after `#` (`…#a&key=value`), percent-decoded;
+/// None when it is missing, empty or not text.
+fn value_of(fragment: &str, key: &str) -> Option<String> {
+    let fragment = fragment.rsplit_once('#').map_or(fragment, |(_, after)| after);
+    let raw = fragment.split('&').find_map(|part| part.strip_prefix(key)?.strip_prefix('='))?;
+    let value = percent_decode(raw)?;
+    let value = value.trim();
+    (!value.is_empty()).then(|| value.to_string())
+}
+
+/// `%XX` escapes of an address part as text (`+` stays a plus, as in a fragment).
+fn percent_decode(text: &str) -> Option<String> {
+    let mut bytes = Vec::with_capacity(text.len());
+    let mut rest = text.bytes();
+    while let Some(b) = rest.next() {
+        if b == b'%' {
+            let hex = [rest.next()?, rest.next()?];
+            // `from_str_radix` would take a sign (`%+1`).
+            if !hex.iter().all(u8::is_ascii_hexdigit) {
+                return None;
+            }
+            bytes.push(u8::from_str_radix(std::str::from_utf8(&hex).ok()?, 16).ok()?);
+        } else {
+            bytes.push(b);
+        }
+    }
+    String::from_utf8(bytes).ok()
+}
+
+/// The server address and the project name of a link to a project of a project server
+/// (`#server=<address>&open=<name>`, also beside other parts: `#wiring&server=…&open=…`),
+/// with or without the `#`. Both are needed; the address is as written in the link (a
+/// path of the editor's own site or a full address), the caller resolves it.
+pub fn server_project_of(fragment: &str) -> Option<(String, String)> {
+    Some((value_of(fragment, SERVER_KEY)?, value_of(fragment, OPEN_KEY)?))
+}
+
+/// The address of the project server of a link ([`server_project_of`]): a path of the
+/// editor's own site (`/projects`), joined to `origin` (the site of the page,
+/// `https://host`). Anything else is refused with the address, a full address too: a
+/// link from anyone must not point the editor at a server of someone else, which would
+/// get the user name and, after *Sign in…*, the password, and stay the remembered one.
+pub fn server_address(server: &str, origin: &str) -> Result<String, String> {
+    let server = server.trim();
+    let origin = origin.trim().trim_end_matches('/');
+    let site = origin.split_once("://").is_some_and(|(scheme, host)| matches!(scheme.to_ascii_lowercase().as_str(), "http" | "https") && !host.is_empty());
+    let path = server.starts_with('/') && !server.starts_with("//") && !server.contains('\\') && !server.chars().any(char::is_control);
+    if site && path { Ok(format!("{origin}{server}")) } else { Err(server.to_string()) }
 }
 
 #[cfg(test)]

@@ -1163,7 +1163,6 @@ Page number	ページ番号
 Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
-Page {}	ページ {}
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています

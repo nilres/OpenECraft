@@ -6,7 +6,7 @@ description = "Requests to the OpenECraft parts and project servers and the deco
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-ehttp = "0.7"
+ehttp = { version = "0.7", features = ["streaming"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"

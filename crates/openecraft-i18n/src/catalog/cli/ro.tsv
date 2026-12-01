@@ -4,7 +4,6 @@ A template needs a name	Un șablon are nevoie de un nume
 Access token for changes	Token de acces pentru modificări
 Access token of a Vault session or an Autodesk account instead of user and password	Tokenul de acces al unei sesiuni Vault sau al unui cont Autodesk în locul utilizatorului și parolei
 Address of the Vault server, e.g. https://vault.example.com	Adresa serverului Vault, de ex. https://vault.example.com
-Adds a page	Adaugă o pagină
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Adaugă în proiect biblioteca de formulare a firmei de pe serverul de piese (cartușe, scheme de rapoarte, chenare)
 Adds the definitions and schemes of a property library file to the project	Adaugă în proiect definițiile și schemele unui fișier de bibliotecă de proprietăți
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
 Check scheme file (JSON)	Fișier de schemă de verificare (JSON)
 Check-in comment	Comentariu de check-in
-Checks the project (errors, warnings, hints)	Verifică proiectul (erori, avertismente, indicații)
 Column mapping {field code: column name} (added to the profile's)	Maparea coloanelor {cod câmp: nume coloană} (adăugată la cea a profilului)
 Comment stored in the archive	Comentariu stocat în arhivă
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Compară articolele proiectului cu serverul de articole: versiuni mai noi, articole în curs de retragere, scoase din fabricație și eliminate
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Descarcă un fișier al unui ar
 Downloads a file version from the vault	Descarcă o versiune de fișier din vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Încorporează un fișier (PDF, document Office, imagine …) ca pagină de document; exportul PDF îl atașează paginii
 Error: {}	Eroare: {}
-Export name as shown by list_exports	Numele exportului, așa cum este afișat de list_exports
 Export name as shown by list_exports, e.g. pdf or step	Numele exportului, așa cum este afișat de list_exports, de ex. pdf sau step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exportă toate articolele serverului de articole ca CSV sau XML de articole EPLAN
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Exportă proiectul pentru un alt sistem cu un conector sau ca fișier de schimb neutru (conectorul exchange); importurile ulterioare ale acelui conector detectează conflictele față de acest export
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
 Field or property whose value is searched ('*' for all)	Câmpul sau proprietatea a cărei valoare este căutată ('*' pentru toate)
 File content instead of a file	Conținutul fișierului în locul unui fișier
 File id (see the attachments of parts_get)	ID fișier (vezi attachments din parts_get)
@@ -81,7 +77,6 @@ File to embed	Fișier de încorporat
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	Fișierul în care se salvează proiectul (.oec; .oecp: un proiect divizat în dosarul fișierului)
 File to upload	Fișierul de încărcat
 File to write	Fișierul de scris
-File to write (xlsx)	Fișierul de scris (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Găsește proiecte în baza de date de proiecte sau într-un folder: termeni separați prin ';', fiecare cheie=valoare, cheie~text sau text simplu
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Găsește elementele Vault ale articolelor proiectului (după numărul elementului sau proprietatea Part Number) și listează modificările ID-ului de articol, reviziei și stării ciclului de viață; cu apply sunt preluate
 Folder id (default root)	ID folder (implicit root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	F
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Funcția (=) paginilor generate
 Further parameters of the export as name=value, separated by commas	Alți parametri ai exportului ca nume=valoare, separați prin virgule
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Alți parametri ai exportului ca nume=valoare, separați prin virgulă (vezi list_exports), de ex. harness=-WH1
 GSDML or ESI file	Fișier GSDML sau ESI
-Generates a report as table	Generează un raport sub formă de tabel
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generează o pagină de schemă pentru fiecare dispozitiv planificat care are un macro de pagină și nu este încă în schemă
 Generates the pages of the report blocks again (replacing the pages they generated before)	Generează din nou paginile blocurilor de raport (înlocuind paginile generate anterior de acestea)
 Give either template or path	Indicați fie template, fie path
@@ -117,20 +110,16 @@ Invalid form: {}	Formular nevalid: {}
 Keep the file checked out after the check-in	Păstrarea fișierului în check-out după check-in
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Tipul serverului: OpenECraft (server de articole) sau Eplan (EPLAN Data Portal: numai căutare și citire, tokenul este tokenul de acces personal al contului EPLAN)
 Language of the export (a project language)	Limba exportului (o limbă a proiectului)
-Language of the project texts and reports (a project language, default the source language)	Limba textelor și rapoartelor proiectului (o limbă a proiectului, implicit limba sursă)
 Left edge in mm from the left of the title block area	Marginea stângă în mm de la stânga zonei cartușului
 Library file	Fișier bibliotecă
 Lifecycle: Active, PhaseOut or Discontinued	Ciclu de viață: Active, PhaseOut sau Discontinued
 Lists the built-in structure templates	Listează șabloanele de structură integrate
 Lists the catalogs of the parts server with their number of parts	Listează cataloagele serverului de articole cu numărul lor de articole
-Lists the checks of the project check (built-in and of plugins) and whether they run	Listează verificările din verificarea proiectului (integrate și ale pluginurilor) și dacă rulează
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Listează conectorii stratului de integrare (ERP, PDM, PLM, ECAD, MCAD, achiziții, automat de prelucrare a conductoarelor) cu câmpurile pe care le schimbă, precum și profilurile proiectului
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Listează sistemele de carcase cu dimensiunile standard, grosimea peretelui, soclul și dacă pot fi alăturate
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Listează proiectele exemplu, de la un prim circuit la o instalație întreagă, cu funcțiile pe care le arată fiecare
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Listează exporturile (integrate și ale pluginurilor): numele pentru export, titlul, extensia de fișier și parametrii
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listează folderele și fișierele unui folder Vault sau caută în proprietățile fișierelor de sub acesta (sau în întregul vault)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listează șabloanele de proiect (cele integrate și cele din folderul de șabloane: --templates / OPENECRAFT_TEMPLATES) cu parametrii, formulele lor și paginile pe care le omite o condiție
-Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listează schemele de coduri literale pentru identificatorii de dispozitiv (IEC 81346-2 și cele ale pluginurilor) și schema proiectului; cu scheme alege schema pe care o primesc dispozitivele noi și cu care verificarea compară identificatorii
 Lists the users of the parts server (administrators only)	Listează utilizatorii serverului de articole (numai administratori)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Pluginuri încărcate (integrate și din folderele de pluginuri din --plugins / OPENECRAFT_PLUGINS) cu comenzile, verificările, rapoartele și exporturile lor; activează sau dezactivează unul pentru această sesiune
@@ -157,7 +146,6 @@ No grant of {} found	Nu s-a găsit nicio atribuire pentru {}
 No importer named {} (importers: {})	Niciun importator numit {} (importatoare: {})
 No importer reads {} (importers: {})	Niciun importator nu citește {} (importatoare: {})
 No profile named {}	Niciun profil cu numele {}
-No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
 No role {} defined	Nu este definit niciun rol {}
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciun folder de șabloane: indicați --templates <folder> sau setați OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Nu este un catalog valid: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Deschide un fișier de proiect sau o arhivă (fișierele versiunilor mai vechi sunt convertite)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Deschide fișierul de proiect al altui program, de ex. Elektroplanung (.epr), ca proiect nou; nu are fișier până când save_project primește o cale
-Option {} needs the form name=value	Opțiunea {} necesită forma nume=valoare
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price sau Modified
 Output file	Fișier de ieșire
 Output file (JSON)	Fișier de ieșire (JSON)
-Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Transmite paginile de raport ca pagini fixe într-un alt fișier de proiect; paginile transmise anterior din acest proiect sunt înlocuite
 PDF file with comments	Fișier PDF cu comentarii
 PNG or JPEG file kept in the title block (default: the project logo)	Fișier PNG sau JPEG păstrat în cartuș (implicit: sigla proiectului)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Fișier PNG sau JPEG al siglei proiectului (copertă, cartușe); gol o elimină
-Page (svg: required, dxf, dwg: default all pages)	Pagină (svg: obligatoriu, dxf, dwg: implicit toate paginile)
-Page name (default: next number)	Nume pagină (implicit: următorul număr)
 Page of the export	Pagina exportului
-Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
 Page {} has no embedded document	Pagina {} nu are document încorporat
 Pages whose structure starts with this, e.g. =A1+CAB1	Paginile a căror structură începe cu aceasta, de ex. =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametrii importatorului ca nume=valoare, separați prin virgule, de ex. fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Parolă (necesară 
 Password of the Vault user	Parola utilizatorului Vault
 Password of the user	Parola utilizatorului
 Path of the file in the project (%P of git): its name says how it is merged	Calea fișierului în proiect (%P din git): numele lui arată cum este îmbinat
-Plot frame (list_frames); default: the project's	Chenar (list_frames); implicit: cel al proiectului
 Product top group: Electrical, Fluid, Mechanics or Process	Grupă principală de produse: Electrical, Fluid, Mechanics sau Process
 Profile whose column mapping is used	Profilul a cărui mapare a coloanelor este folosită
 Project database file (JSON)	Fișierul bazei de date de proiecte (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	Înlocuirea articolelor
 Replacement text	Text de înlocuire
 Replaces the content of the macro boxes whose macro changed in a macro library file	Înlocuiește conținutul casetelor macro al căror macro s-a modificat într-un fișier de bibliotecă de macro-uri
 Replaces the pages generated before by the page macros of the rules whose condition holds	Înlocuiește paginile generate anterior cu macro-urile de pagină ale regulilor a căror condiție este îndeplinită
-Report name as shown by list_reports	Numele raportului, așa cum este afișat de list_reports
-Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
 Report scheme; empty: the form of the report	Schemă de raport; gol: formularul raportului
 Report the scheme belongs to	Raportul căruia îi aparține schema
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, de ex. terminal_diagram, terminal_lineup, cable_connections (obligatoriu pentru un bloc nou)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text de înlocuit
 Text to search for	Text de căutat
 The catalog needs a name	Catalogul necesită un nume
-The format xlsx needs a path	Formatul xlsx necesită o cale
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
-This format needs an output file (path)	Acest format necesită un fișier de ieșire (path)
 Title block of the project (list_title_blocks)	Cartuș al proiectului (list_title_blocks)
 Top edge in mm from the top of the title block area	Marginea de sus în mm de la partea de sus a zonei cartușului
 Undoes the last change	Anulează ultima modificare
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Comandă necunoscută: 
 Unknown example {}: see list_examples	Exemplu necunoscut {}: vezi list_examples
 Unknown format {}: give oec, oecp or oecz	Format necunoscut {}: indicați oec, oecp sau oecz
 Unknown letter code scheme: {}	Schemă de coduri de litere necunoscută: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tip de pagină necunoscut: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan sau un raport din list_reports)
 Unknown part {} (parts server: {})	Articol necunoscut {} (server de articole: {})
 Unknown plugin: {}	Plugin necunoscut: {}
-Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	Valori de setat (
 Vault user name (signs in)	Nume de utilizator Vault (pentru conectare)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Cuvinte de căutat în titlurile, numele și termenii de căutare (standarde precum VDE 0100-600) ale rapoartelor
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
 Writes the check scheme of the project (checks switched off, message levels) to a file	Scrie schema de verificare a proiectului (verificări dezactivate, niveluri de mesaj) într-un fișier
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad sau exchange
-json (default), csv or xlsx (Excel, needs path)	json (implicit), csv sau xlsx (Excel, necesită path)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach are nevoie de adresa și tokenul editorului (setările asistentului IA): --attach <url> --token <token> sau OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nTransmite mesajele serverului MCP al editorului în execuție (adresa și tokenul în setările asistentului său IA, de asemenea OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN): agentul lucrează la proiectul deschis în editor.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nAfișează versiunea liniei de comandă (și --version sau -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo și redo funcționează doar într-o sesiune MCP: linia de comandă redeschide proiectul pentru fiecare comandă
 user or group	user sau group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
-{} is not a language of the project	{} nu este o limbă a proiectului
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}

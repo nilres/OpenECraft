@@ -4,7 +4,6 @@ A template needs a name	模板需要名称
 Access token for changes	用于更改的访问令牌
 Access token of a Vault session or an Autodesk account instead of user and password	Vault 会话或 Autodesk 帐户的访问令牌，代替用户和密码
 Address of the Vault server, e.g. https://vault.example.com	Vault 服务器地址，例如 https://vault.example.com
-Adds a page	添加页
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	向项目的标题栏添加图像（例如公司标志）；没有文件时显示项目标志
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	将零件服务器上的公司表单库（标题栏、报表方案、图框）添加到项目中
 Adds the definitions and schemes of a property library file to the project	将属性库文件的定义和方案添加到项目中
@@ -33,7 +32,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	更改部件服务器上部件的编号
 Check scheme file (JSON)	检查方案文件 (JSON)
 Check-in comment	签入注释
-Checks the project (errors, warnings, hints)	检查项目（错误、警告、提示）
 Column mapping {field code: column name} (added to the profile's)	列映射 {字段代码: 列名}（添加到配置文件的映射中）
 Comment stored in the archive	存储在归档中的注释
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	将项目部件与部件服务器进行比较：更新版本、即将停产、已停产和已删除的部件
@@ -63,11 +61,9 @@ Downloads a file of a part from the parts server	从部件服务器下载部件�
 Downloads a file version from the vault	从 Vault 下载文件版本
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	将文件（PDF、Office 文档、图像 …）作为文档页嵌入；PDF 导出会将其附加到该页
 Error: {}	错误：{}
-Export name as shown by list_exports	list_exports 显示的导出名称
 Export name as shown by list_exports, e.g. pdf or step	list_exports 显示的导出名称，例如 pdf 或 step
 Exports all parts of the parts server as CSV or EPLAN parts XML	将部件服务器的所有部件导出为 CSV 或 EPLAN 部件 XML
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	使用接口为其他系统导出项目，或导出为中性交换文件（接口 exchange）；该接口之后的导入将检测与此导出的冲突
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	以 list_exports 中的格式导出项目；二进制格式（dwg、jt）需要输出文件
 Field or property whose value is searched ('*' for all)	要搜索其值的字段或属性（'*' 表示全部）
 File content instead of a file	文件内容（代替文件）
 File id (see the attachments of parts_get)	文件 ID（参见 parts_get 的 attachments）
@@ -77,7 +73,6 @@ File to embed	要嵌入的文件
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	保存项目的文件（.oec；.oecp：在该文件所在文件夹中的拆分项目）
 File to upload	要上传的文件
 File to write	要写入的文件
-File to write (xlsx)	要写入的文件 (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	在项目数据库或文件夹中查找项目：各条件以 ';' 分隔，每个条件为 键=值、键~文本 或纯文本
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	查找项目部件对应的 Vault 项（按项编号或 Part Number 属性），并列出物料 ID、修订和生命周期状态的更改；使用 apply 时采用这些更改
 Folder id (default root)	文件夹 ID（默认 root）
@@ -86,9 +81,7 @@ Folder with project files (instead of a database; default: the current folder)	�
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	生成页的功能 (=)
 Further parameters of the export as name=value, separated by commas	导出的其他参数，格式为 name=value，以逗号分隔
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1
 GSDML or ESI file	GSDML 或 ESI 文件
-Generates a report as table	以表格形式生成报表
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	为每个具有页宏且尚未在原理图中的已规划设备生成一个原理图页
 Generates the pages of the report blocks again (replacing the pages they generated before)	重新生成报表块的页（替换之前生成的页）
 Give either template or path	请指定 template 或 path 之一
@@ -113,20 +106,16 @@ Invalid form: {}	无效表单：{}
 Keep the file checked out after the check-in	签入后保持文件签出
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	服务器类型：OpenECraft（部件服务器）或 Eplan（EPLAN Data Portal：仅搜索和读取，令牌为 EPLAN 帐户的个人访问令牌）
 Language of the export (a project language)	导出的语言（项目语言之一）
-Language of the project texts and reports (a project language, default the source language)	项目文本和报表的语言（项目语言之一，默认为源语言）
 Left edge in mm from the left of the title block area	左边缘，从标题栏区域左侧起（毫米）
 Library file	库文件
 Lifecycle: Active, PhaseOut or Discontinued	生命周期：Active, PhaseOut 或 Discontinued
 Lists the built-in structure templates	列出内置结构模板
 Lists the catalogs of the parts server with their number of parts	列出部件服务器的目录及其部件数量
-Lists the checks of the project check (built-in and of plugins) and whether they run	列出项目检查的各项检查（内置和插件的）及其是否运行
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	列出集成层的接口（ERP、PDM、PLM、ECAD、MCAD、采购、导线加工机）及其交换的字段，以及项目的配置文件
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	列出机柜系统及其标准尺寸、壁厚、底座以及是否可并柜
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	列出从第一个电路到整个工厂的示例项目以及每个项目展示的功能
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	列出导出（内置和插件的）：用于 export 的名称、标题、文件扩展名和参数
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	列出 Vault 文件夹中的文件夹和文件，或搜索其下（或整个 Vault）的文件属性
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	列出项目模板（内置模板和模板文件夹中的模板：--templates / OPENECRAFT_TEMPLATES）及其参数、公式和被条件省略的页
-Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	列出设备标识符的字母代码方案（IEC 81346-2 及插件提供的方案）和项目的方案；使用 scheme 时选择新设备使用、检查用来比较标识符的方案
 Lists the users of the parts server (administrators only)	列出部件服务器的用户（仅限管理员）
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	已加载的插件（内置插件以及来自 --plugins / OPENECRAFT_PLUGINS 插件文件夹的插件）及其命令、检查、报表和导出；为本会话启用或禁用插件
@@ -152,7 +141,6 @@ No grant of {} found	未找到 {} 的授权
 No importer named {} (importers: {})	没有名为 {} 的导入器（导入器：{}）
 No importer reads {} (importers: {})	没有可读取 {} 的导入器（导入器：{}）
 No profile named {}	没有名为 {} 的配置文件
-No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
 No role {} defined	未定义角色 {}
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	没有模板文件夹：请指定 --templates <文件夹> 或设置 OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	不是有效的目录：{}
@@ -169,19 +157,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	打开项目文件或归档（旧版本的文件将被转换）
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	从 Vault 打开项目文件或归档；不带目标的 vault_upload 会签入其新版本
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	将其他程序（例如 Elektroplanung (.epr)）的项目文件作为新项目打开；在 save_project 得到路径之前它没有文件
-Option {} needs the form name=value	选项 {} 需要 name=value 形式
 Order: Number, Manufacturer, Description, Price or Modified	排序：Number, Manufacturer, Description, Price 或 Modified
 Output file	输出文件
 Output file (JSON)	输出文件 (JSON)
-Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	将报表页作为固定页输出到另一个项目文件中；之前从此项目输出的页将被替换
 PDF file with comments	带批注的 PDF 文件
 PNG or JPEG file kept in the title block (default: the project logo)	保存在标题栏中的 PNG 或 JPEG 文件（默认：项目标志）
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	项目标志的 PNG 或 JPEG 文件（封面、标题栏）；留空则删除
-Page (svg: required, dxf, dwg: default all pages)	页（svg：必需；dxf、dwg：默认所有页）
-Page name (default: next number)	页名（默认：下一个编号）
 Page of the export	导出的页
-Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
 Page {} has no embedded document	页 {} 没有嵌入的文档
 Pages whose structure starts with this, e.g. =A1+CAB1	结构以此开头的页，例如 =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	导入器的参数，格式为 名称=值，用逗号分隔，例如 fit=true
@@ -192,7 +175,6 @@ Pass files or a folder	请指定文件或文件夹
 Password (needed for new users; empty keeps the current one)	密码（新用户必填；留空则保留当前密码）
 Password of the Vault user	Vault 用户的密码
 Password of the user	用户的密码
-Plot frame (list_frames); default: the project's	图框 (list_frames)；默认：项目的图框
 Product top group: Electrical, Fluid, Mechanics or Process	产品主组：Electrical, Fluid, Mechanics 或 Process
 Profile whose column mapping is used	使用其列映射的配置文件
 Project database file (JSON)	项目数据库文件 (JSON)
@@ -219,8 +201,6 @@ Replace the project parts by their newer server versions	用服务器上的更�
 Replacement text	替换文本
 Replaces the content of the macro boxes whose macro changed in a macro library file	替换其宏在宏库文件中已更改的宏边框的内容
 Replaces the pages generated before by the page macros of the rules whose condition holds	用条件成立的规则的页宏替换之前生成的页
-Report name as shown by list_reports	list_reports 显示的报表名称
-Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
 Report scheme; empty: the form of the report	报表方案；空：报表的表单
 Report the scheme belongs to	方案所属的报表
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
@@ -266,14 +246,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	要替换的文本
 Text to search for	要搜索的文本
 The catalog needs a name	目录需要名称
-The format xlsx needs a path	xlsx 格式需要路径
 The open project has unsaved changes: save it first or pass discard	已打开的项目有未保存的更改：请先保存或传递 discard
 The part number must not be empty	部件编号不能为空
 The parts server has no form library yet	零件服务器上还没有表单库
 The project has no file yet: pass a path	项目尚无文件：请传递路径
 The project has no title blocks, report schemes or plot frames of its own	项目没有自有的标题栏、报表方案或图框
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
-This format needs an output file (path)	此格式需要输出文件 (path)
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
 Top edge in mm from the top of the title block area	上边缘，从标题栏区域顶部起（毫米）
 Undoes the last change	撤消上次更改
@@ -281,10 +259,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples
 Unknown format {}: give oec, oecp or oecz	未知格式 {}：请指定 oec、oecp 或 oecz
 Unknown letter code scheme: {}	未知字母代码方案：{}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	未知页面类型：{}（schematic、overview、graphic、cover、installation_plan 或 list_reports 中的报表）
 Unknown part {} (parts server: {})	未知部件 {}（部件服务器：{}）
 Unknown plugin: {}	未知插件：{}
-Unknown report scheme: {}	未知报表方案：{}
 Unknown structure template: {}	未知结构模板：{}
 Unknown template {}: give a built-in one ({}) or a project file	未知模板 {}：请指定内置模板（{}）或项目文件
 Unknown {}: {} (possible: {})	未知的 {}：{}（可能的值：{}）
@@ -298,7 +274,6 @@ Values to set (name: value; an empty value removes a property)	要设置的值�
 Vault user name (signs in)	Vault 用户名（用于登录）
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 Width and height must be greater than 0	宽度和高度必须大于 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目
 Write the table as CSV to this file	将表格以 CSV 格式写入此文件
 Writes the check scheme of the project (checks switched off, message levels) to a file	将项目的检查方案（已关闭的检查、消息级别）写入文件
@@ -310,10 +285,10 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv（默认）或 eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad 或 freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad 或 exchange
-json (default), csv or xlsx (Excel, needs path)	json（默认）、csv 或 xlsx（Excel，需要 path）
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach 需要编辑器的地址和令牌（AI 助手设置）：--attach <url> --token <token> 或 OPENECRAFT_EDITOR_URL 和 OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\n将消息转发给正在运行的编辑器的 MCP 服务器（地址和令牌在其 AI 助手设置中，也可用 OPENECRAFT_EDITOR_URL 和 OPENECRAFT_EDITOR_TOKEN）：智能体处理编辑器中打开的项目。\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\n显示命令行的版本（也可用 --version 或 -V）\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo 和 redo 仅在 MCP 会话中有效：命令行会为每个命令重新打开项目
 user or group	user 或 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} 是归档文件，保持不变：请将项目另存为项目文件 (save_project --path <file>.oec) 或转换归档 (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} 是归档文件：请指定路径以将项目另存为项目文件
-{} is not a language of the project	{} 不是项目语言

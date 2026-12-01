@@ -425,6 +425,7 @@ impl App {
             T::Vault => self.vault_pane(ui),
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
+            T::Assistant => self.assistant_pane(ui),
         }
     }
 
@@ -614,6 +615,12 @@ impl App {
             }
             for c in [Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
+            }
+            ui.separator();
+            if icons::text_button(ui, Icon::Assistant, tr("Ask the AI assistant about the selection")).clicked() {
+                self.assistant.settings.along.selection = true;
+                self.ask_assistant(tr("Explain the selected items and how they are connected.").to_string());
+                ui.close();
             }
         } else {
             for c in [Cmd::Paste, Cmd::SelectAll, Cmd::InsertCenter, Cmd::WireTool, Cmd::TextTool].into_iter().filter(|c| shown(*c)) {

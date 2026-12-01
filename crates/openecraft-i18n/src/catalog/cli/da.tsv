@@ -4,7 +4,6 @@ A template needs a name	En skabelon skal have et navn
 Access token for changes	Adgangstoken til ændringer
 Access token of a Vault session or an Autodesk account instead of user and password	Adgangstoken for en Vault-session eller en Autodesk-konto i stedet for bruger og adgangskode
 Address of the Vault server, e.g. https://vault.example.com	Adressen på Vault-serveren, f.eks. https://vault.example.com
-Adds a page	Tilføjer en side
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Føjer firmaets formularbibliotek fra komponentserveren (tegningshoveder, rapportskemaer, tegningsrammer) til projektet
 Adds the definitions and schemes of a property library file to the project	Føjer definitionerne og skemaerne fra en egenskabsbiblioteksfil til projektet
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
 Check scheme file (JSON)	Kontrolskemafil (JSON)
 Check-in comment	Kommentar til indtjekning
-Checks the project (errors, warnings, hints)	Kontrollerer projektet (fejl, advarsler, tip)
 Column mapping {field code: column name} (added to the profile's)	Kolonnetilknytning {feltkode: kolonnenavn} (føjes til profilens)
 Comment stored in the archive	Kommentar, der gemmes i arkivet
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Sammenligner projektartiklerne med artikelserveren: nyere versioner, udfasede, udgåede og fjernede artikler
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Downloader en fil for en artike
 Downloads a file version from the vault	Downloader en filversion fra vaulten
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Integrerer en fil (PDF, Office-dokument, billede …) som en dokumentside; PDF-eksporten vedhæfter den til siden
 Error: {}	Fejl: {}
-Export name as shown by list_exports	Eksportnavn som vist af list_exports
 Export name as shown by list_exports, e.g. pdf or step	Eksportnavn som vist af list_exports, f.eks. pdf eller step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Eksporterer alle artikler på artikelserveren som CSV eller EPLAN-artikel-XML
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Eksporterer projektet til et andet system med en connector eller som den neutrale udvekslingsfil (connector exchange); senere importer fra denne connector registrerer konflikter i forhold til denne eksport
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksporterer projektet i et format fra list_exports; binære formater (dwg, jt) kræver en outputfil
 Field or property whose value is searched ('*' for all)	Felt eller egenskab, hvis værdi gennemsøges ('*' for alle)
 File content instead of a file	Filindhold i stedet for en fil
 File id (see the attachments of parts_get)	Fil-id (se attachments i parts_get)
@@ -81,7 +77,6 @@ File to embed	Fil, der skal integreres
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	Fil, som projektet gemmes i (.oec; .oecp: et opdelt projekt i filens mappe)
 File to upload	Fil, der skal uploades
 File to write	Fil, der skal skrives
-File to write (xlsx)	Fil, der skal skrives (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Finder projekter i projektdatabasen eller en mappe: termer adskilt af ';', hver nøgle=værdi, nøgle~tekst eller almindelig tekst
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Finder Vault-elementerne for projektartiklerne (via varenummer eller egenskaben Part Number) og viser ændringerne af vare-id, revision og livscyklusstatus; med apply overtages de
 Folder id (default root)	Mappe-id (standard root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	M
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Funktion (=) for de genererede sider
 Further parameters of the export as name=value, separated by commas	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
 GSDML or ESI file	GSDML- eller ESI-fil
-Generates a report as table	Genererer en rapport som tabel
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererer en diagramside pr. planlagt enhed, der har en sidemakro og endnu ikke er i diagrammet
 Generates the pages of the report blocks again (replacing the pages they generated before)	Genererer siderne for rapportblokkene igen (erstatter de sider, de tidligere har genereret)
 Give either template or path	Angiv enten template eller path
@@ -117,20 +110,16 @@ Invalid form: {}	Ugyldig formular: {}
 Keep the file checked out after the check-in	Behold filen tjekket ud efter indtjekningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Servertype: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: kun søgning og læsning, tokenet er EPLAN-kontoens personlige adgangstoken)
 Language of the export (a project language)	Eksportens sprog (et projektsprog)
-Language of the project texts and reports (a project language, default the source language)	Sprog for projekttekster og rapporter (et projektsprog, standard er kildesproget)
 Left edge in mm from the left of the title block area	Venstre kant i mm fra tegningshovedets venstre side
 Library file	Biblioteksfil
 Lifecycle: Active, PhaseOut or Discontinued	Livscyklus: Active, PhaseOut eller Discontinued
 Lists the built-in structure templates	Viser de indbyggede strukturskabeloner
 Lists the catalogs of the parts server with their number of parts	Viser artikelserverens kataloger med deres antal artikler
-Lists the checks of the project check (built-in and of plugins) and whether they run	Viser projektkontrollens kontroller (indbyggede og fra plugins), og om de køres
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Viser integrationslagets connectorer (ERP, PDM, PLM, ECAD, MCAD, indkøb, ledningsbearbejdningsmaskine) med de felter, de udveksler, samt projektets profiler
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Viser kapslingssystemerne med deres standardstørrelser, vægtykkelse, sokkel og om de kan sammenbygges
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Viser eksempelprojekterne, fra en første kreds til et helt anlæg, med de funktioner hvert enkelt viser
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Viser eksporterne (indbyggede og fra plugins): navn til export, titel, filtypenavn og parametre
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Viser mapperne og filerne i en Vault-mappe eller søger i filegenskaberne under den (eller i hele vaulten)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Viser projektskabelonerne (de medfølgende og dem i skabelonmappen: --templates / OPENECRAFT_TEMPLATES) med deres parametre, formler og de sider, en betingelse udelader
-Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Viser skemaer for bogstavkoder i enhedsmærkninger (IEC 81346-2 og plugins' skemaer) og projektets; med scheme vælges det, nye enheder får, og som kontrollen sammenligner mærkningerne med
 Lists the users of the parts server (administrators only)	Viser artikelserverens brugere (kun administratorer)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Indlæste plugins (indbyggede og fra plugin-mapperne i --plugins / OPENECRAFT_PLUGINS) med deres kommandoer, kontroller, rapporter og eksporter; aktiverer eller deaktiverer et for denne session
@@ -157,7 +146,6 @@ No grant of {} found	Ingen tildeling for {} fundet
 No importer named {} (importers: {})	Ingen importør med navnet {} (importører: {})
 No importer reads {} (importers: {})	Ingen importør læser {} (importører: {})
 No profile named {}	Ingen profil med navnet {}
-No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
 No role {} defined	Ingen rolle {} defineret
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen skabelonmappe: angiv --templates <mappe> eller sæt OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Ikke et gyldigt katalog: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Åbner en projektfil eller et arkiv (filer fra ældre versioner konverteres)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Åbner en projektfil eller et arkiv fra vaulten; vault_upload uden mål tjekker en ny version af den ind
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Åbner projektfilen fra et andet program, f.eks. Elektroplanung (.epr), som et nyt projekt; det har ingen fil, før save_project får en sti
-Option {} needs the form name=value	Option {} skal have formen navn=værdi
 Order: Number, Manufacturer, Description, Price or Modified	Rækkefølge: Number, Manufacturer, Description, Price eller Modified
 Output file	Outputfil
 Output file (JSON)	Outputfil (JSON)
-Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Udskriver rapportsider som faste sider til en anden projektfil; sider, der tidligere er udskrevet fra dette projekt, erstattes
 PDF file with comments	PDF-fil med kommentarer
 PNG or JPEG file kept in the title block (default: the project logo)	PNG- eller JPEG-fil, der gemmes i tegningshovedet (standard: projektets logo)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	PNG- eller JPEG-fil med projektets logo (forside, tegningshoveder); tom fjerner det
-Page (svg: required, dxf, dwg: default all pages)	Side (svg: påkrævet, dxf, dwg: standard alle sider)
-Page name (default: next number)	Sidenavn (standard: næste nummer)
 Page of the export	Eksportens side
-Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
 Page {} has no embedded document	Side {} har intet integreret dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Sider, hvis struktur begynder med dette, f.eks. =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Importørens parametre som navn=værdi, adskilt af kommaer, f.eks. fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Adgangskode (påkr�
 Password of the Vault user	Vault-brugerens adgangskode
 Password of the user	Brugerens adgangskode
 Path of the file in the project (%P of git): its name says how it is merged	Filens sti i projektet (%P i git): navnet afgør, hvordan den flettes
-Plot frame (list_frames); default: the project's	Plotramme (list_frames); standard: projektets
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthovedgruppe: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil, hvis kolonnetilknytning bruges
 Project database file (JSON)	Projektdatabasefil (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	Erstat projektartiklern
 Replacement text	Erstatningstekst
 Replaces the content of the macro boxes whose macro changed in a macro library file	Erstatter indholdet af de makrobokse, hvis makro er ændret i en makrobiblioteksfil
 Replaces the pages generated before by the page macros of the rules whose condition holds	Erstatter de tidligere genererede sider med sidemakroerne fra de regler, hvis betingelse er opfyldt
-Report name as shown by list_reports	Rapportnavn som vist af list_reports
-Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
 Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
 Report the scheme belongs to	Rapport, som skemaet hører til
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Tekst, der skal erstattes
 Text to search for	Tekst, der skal søges efter
 The catalog needs a name	Kataloget skal have et navn
-The format xlsx needs a path	Formatet xlsx kræver en sti
 The open project has unsaved changes: save it first or pass discard	Det åbne projekt har ikke-gemte ændringer: Gem det først, eller angiv discard
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The parts server has no form library yet	Komponentserveren har endnu intet formularbibliotek
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti
 The project has no title blocks, report schemes or plot frames of its own	Projektet har ingen egne tegningshoveder, rapportskemaer eller tegningsrammer
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
-This format needs an output file (path)	Dette format kræver en outputfil (path)
 Title block of the project (list_title_blocks)	Tegningshoved i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Øverste kant i mm fra tegningshovedets top
 Undoes the last change	Fortryder den seneste ændring
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Ukendt kommando: {}. K�
 Unknown example {}: see list_examples	Ukendt eksempel {}: se list_examples
 Unknown format {}: give oec, oecp or oecz	Ukendt format {}: angiv oec, oecp eller oecz
 Unknown letter code scheme: {}	Ukendt skema for bogstavkoder: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ukendt sidetype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan eller en rapport fra list_reports)
 Unknown part {} (parts server: {})	Ukendt artikel {} (artikelserver: {})
 Unknown plugin: {}	Ukendt plugin: {}
-Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown structure template: {}	Ukendt strukturskabelon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ukendt skabelon {}: angiv en indbygget ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Ukendt {}: {} (mulige: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	Værdier, der ska
 Vault user name (signs in)	Vault-brugernavn (logger på)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Hvad der skrives: oec (projektfil), oecp (opdelt projekt i sin egen mappe) eller oecz (arkiv); standard: efter outputfilens filendelse
 Width and height must be greater than 0	Bredde og højde skal være større end 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beregner værdierne i en projektskabelon for de angivne parametre (mærkestrøm, indstillingsområder, artikler) uden at starte et projekt
 Write the table as CSV to this file	Skriv tabellen som CSV til denne fil
 Writes the check scheme of the project (checks switched off, message levels) to a file	Skriver projektets kontrolskema (kontroller, der er slået fra, meddelelsesniveauer) til en fil
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad eller exchange
-json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx (Excel, kræver path)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach kræver editorens adresse og token (AI-assistentens indstillinger): --attach <url> --token <token> eller OPENECRAFT_EDITOR_URL og OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nVideresender meddelelserne til MCP-serveren i den kørende editor (adresse og token i dens AI-assistents indstillinger, også OPENECRAFT_EDITOR_URL og OPENECRAFT_EDITOR_TOKEN): agenten arbejder på projektet, der er åbent i editoren.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nViser kommandolinjens version (også --version eller -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo og redo virker kun i en MCP-session: kommandolinjen åbner projektet på ny for hver kommando
 user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} er et arkiv og forbliver uændret: gem projektet som projektfil (save_project --path <file>.oec), eller konvertér arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} er et arkiv: angiv en sti for at gemme projektet som projektfil
-{} is not a language of the project	{} er ikke et sprog i projektet
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}

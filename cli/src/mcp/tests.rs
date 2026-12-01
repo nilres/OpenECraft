@@ -1,4 +1,5 @@
 use super::*;
+use serde_json::json;
 use crate::testing::session;
 
 fn request(id: u64, method: &str, params: Value) -> Value {
@@ -303,4 +304,36 @@ fn tools_have_a_title_and_annotations() {
     let r = call_tool(&mut s, "describe_tool", json!({ "name": "check_panel" }));
     let described: Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!((described["title"].as_str(), described["annotations"]["readOnlyHint"].as_bool()), (Some("Check panel"), Some(true)));
+}
+
+fn response(status: u16, body: Value) -> openecraft_client::ehttp::Response {
+    let bytes = if body.is_null() { Vec::new() } else { body.to_string().into_bytes() };
+    openecraft_client::ehttp::Response { url: String::new(), ok: status < 300, status, status_text: "Status".into(), headers: Default::default(), bytes }
+}
+
+#[test]
+fn attach_passes_the_messages_on_to_the_editor() {
+    let input = [
+        json!({ "jsonrpc": "2.0", "id": 1, "method": "ping" }),
+        json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
+        json!({ "jsonrpc": "2.0", "id": 2, "method": "tools/list" }),
+    ]
+    .map(|m| m.to_string())
+    .join("\n");
+    let mut out = Vec::new();
+    attach("http://127.0.0.1:9/mcp", "tok", input.as_bytes(), &mut out, |r| {
+        assert_eq!(r.headers.get("Authorization"), Some("Bearer tok"));
+        let msg: Value = serde_json::from_slice(&r.body).unwrap();
+        Ok(match msg.get("id").and_then(Value::as_u64) {
+            Some(1) => response(200, json!({ "jsonrpc": "2.0", "id": 1, "result": {} })),
+            Some(_) => response(401, Value::Null),
+            None => response(202, Value::Null),
+        })
+    })
+    .unwrap();
+    let lines: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(lines.len(), 2, "the notification gets no answer");
+    assert_eq!(lines[0]["id"], 1);
+    assert_eq!((lines[1]["id"].clone(), lines[1]["error"]["code"].clone()), (json!(2), json!(-32000)));
+    assert!(editor_from(Some("http://127.0.0.1:9/mcp"), Some("t")).is_ok());
 }

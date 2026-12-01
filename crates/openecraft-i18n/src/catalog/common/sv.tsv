@@ -7,8 +7,6 @@
 3D model	3D-modell
 3D routing	3D-dragning
 3D view	3D-vy
-A page named {} already exists	Det finns redan en sida med namnet {}
-A page needs a name	En sida behöver ett namn
 A routing path needs {} points at least	En dragningsväg kräver minst {} punkter
 A section cannot be moved into itself	Ett avsnitt kan inte flyttas in i sig självt
 Above	Ovanför
@@ -156,7 +154,6 @@ Discard changes	Släng ändringarna
 Disconnector, main switch	Frånskiljare, huvudbrytare
 Display	Visning
 Document	Dokument
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
 Documentation	Dokumentation
 Documents	Dokument
 Done	Klar
@@ -364,13 +361,12 @@ No enclosure {}	Ingen kapsling {}
 No labeling scheme named {}	Inget märkningsschema med namnet {}
 No machine {}	Ingen maskin {}
 No page named {}	Ingen sida med namnet {}
-No page template named {}	Ingen sidmall med namnet {}
 No page {}	Ingen sida {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen artikel {} i projektet
 No parts found	Inga artiklar hittades
-No plot frame named {}	Ingen ritningsram med namnet {}
 No plug {}	Inget kontaktdon {}
+No project is open: use open_project or new_project first	Inget projekt är öppet: använd först open_project eller new_project
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
 No segment {}	Inget segment {}
@@ -411,6 +407,7 @@ Other	Övrigt
 Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Output	Utgång
+Output file; without it the content is returned	Utdatafil; utan den returneras innehållet
 Output voltage (V)	Utspänning (V)
 Overview	Översikt
 Own item of the visual inspection	Egen punkt i den okulära besiktningen
@@ -432,6 +429,7 @@ Page names, separated by ','	Sidnamn, åtskilda med ','
 Page properties	Sidegenskaper
 Page templates	Sidmallar
 Page type	Sidtyp
+Page {}	Sida {}
 Page {} is locked	Sida {} är låst
 Page {} of {}	Sida {} av {}
 Page {}: {}	Sida {}: {}
@@ -700,6 +698,7 @@ Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}
 Unknown part: {}	Okänd artikel: {}
 Unknown property: {}	Okänd egenskap: {}
+Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
 Unknown segment	Okänt segment

@@ -50,7 +50,7 @@ impl Session {
             history: None,
             server,
             vault,
-            plugins: Plugins::new(crate::tools::all().map(|t| t.name)),
+            plugins: Plugins::new(crate::tools::names()),
             mcp_tools: Vec::new(),
             mcp_root: None,
             templates: None,
@@ -63,6 +63,11 @@ impl Session {
 
     pub fn project_mut(&mut self) -> Result<&mut Project, String> {
         self.project.as_mut().ok_or_else(no_project)
+    }
+
+    /// The plugins and the open project, for tools that need both.
+    pub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {
+        (&self.plugins, self.project.as_mut())
     }
 
     /// Replaces the project. `path` is the file it was read from (counts as saved).

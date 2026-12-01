@@ -149,6 +149,20 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   serveur ne répond pas à son état) ; un projet restauré de la dernière session ou fermé sur
   le serveur apparaît comme *Copie de récupération locale du projet du serveur : …* et est
   enregistré dans un fichier local.
+- **Un lien vers un projet du serveur** (éditeur web) : `…/#server=<adresse>&open=<projet>`
+  ouvre ce projet sur ce serveur comme projet partagé, aussi à côté de `#wiring`
+  (`https://editor.example.com/#wiring&server=/projects&open=1E62` pour une tablette à
+  l'atelier). L'adresse est un chemin du site de l'éditeur lui-même (`/projects`), jamais une
+  adresse complète : un lien venant de n'importe qui ne doit pas diriger l'éditeur vers un
+  autre serveur. Les deux parties sont encodées en pourcentage si
+  besoin (`open=Armoire%20A`). Le lien remplace *Fichier › Paramètres › Au démarrage*
+  pour ce démarrage, un travail local non enregistré demande d'abord, et le serveur
+  devient celui retenu. Si le serveur n'ouvre pas le projet (absent, injoignable, refusé),
+  le dialogue *Le serveur de projets … n'a pas pu ouvrir …* propose *Réessayer la
+  connexion* ; si le navigateur n'a pas encore de nom d'utilisateur, il le demande là et
+  le garde pour la fois suivante. À côté d'un code de partage (`#project=…`), le projet du
+  serveur l'emporte. L'éditeur lit l'adresse à son démarrage : ouvrir un deuxième lien dans
+  un nouvel onglet, ou recharger la page.
 - **Enregistrement automatique :** tant qu'un projet partagé est ouvert, ses modifications
   terminées sont enregistrées d'elles-mêmes sur le serveur, 30 secondes après une
   modification puis toutes les 30 secondes tant que le travail continue (*Fichier ›

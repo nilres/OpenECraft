@@ -217,3 +217,26 @@ fn external_plugins_import_project_files() {
     assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
     assert!(request.get("project").is_none());
 }
+
+#[test]
+fn external_plugins_add_prompts() {
+    let info = Info { id: "tasks".into(), name: Text::Owned("Tasks".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "prompts": [{ "name": "count_pages", "title": "Count pages", "help": "Counts the pages", "params": [{ "name": "unit", "kind": "str", "required": false }] }] }),
+                _ => json!({ "text": format!("Count the {} pages in {}", req["project"]["pages"].as_array().unwrap().len(), req["params"]["unit"].as_str().unwrap_or("numbers")) }),
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("tasks".into())).unwrap();
+    let prompt = p.prompt("count_pages").unwrap().clone();
+    assert_eq!(crate::params::text(&prompt.title), "Count pages");
+    let prj = openecraft_core::model::Project::new_default();
+    let args = json!({ "unit": "words" }).as_object().unwrap().clone();
+    assert_eq!(p.prompt_text(&prompt, &prj, &args).unwrap(), "Count the 1 pages in words");
+    let wrong = json!({ "pages": 3 }).as_object().unwrap().clone();
+    assert!(p.prompt_text(&prompt, &prj, &wrong).is_err());
+}

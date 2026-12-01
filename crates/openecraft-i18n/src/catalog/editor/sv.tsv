@@ -12,6 +12,7 @@
 (none)	(ingen)
 (project default)	(projektstandard)
 (repairable)	(reparerbar)
+(set, type to replace)	(angiven, skriv för att ersätta)
 (several)	(flera)
 (standard columns)	(standardkolumner)
 (top level)	(översta nivån)
@@ -83,6 +84,9 @@ A template of this name is replaced.	En mall med det här namnet ersätts.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	En mall anger sidtyp, ritningsram, namnruta, struktur och beskrivning för en ny sida och placerar dess innehåll.
 A way through free air costs this many times the way in a duct or routing path	En väg genom fri luft kostar så här många gånger vägen i en kanal eller dragningsväg
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Ett arbetsområde begränsar sidorna och apparaterna i navigatorn till en del av projektet. Filter: tomt = valfritt, * = valfria tecken; A1 omfattar även A1.2.
+AI agents on this computer (MCP)	AI-agenter på den här datorn (MCP)
+AI assistant	AI-assistent
+API key of the service	Tjänstens API-nyckel
 APPROVED	GODKÄND
 About OpenECraft	Om OpenECraft
 Above the floor	Över golvet
@@ -94,6 +98,7 @@ Actuators on the door	Manöverdon i dörren
 Add a command	Lägg till ett kommando
 Add a level	Lägg till nivå
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
+Add an AI service	Lägg till en AI-tjänst
 Add control point	Lägg till stödpunkt
 Add filter	Lägg till filter
 Add folder…	Lägg till mapp…
@@ -122,6 +127,9 @@ Adds the identifiers used on pages and in device tags	Lägger till de beteckning
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
 Affected pages ({})	Berörda sidor ({})
+Agent	Agent
+Agents set up with the old token lose access	Agenter som konfigurerats med den gamla token förlorar åtkomsten
+Agents that start a program (Claude Desktop)	Agenter som startar ett program (Claude Desktop)
 Air at devices at most	Luft vid apparater högst
 Air temperature	Lufttemperatur
 Air temperature at the devices	Lufttemperatur vid apparaterna
@@ -148,10 +156,18 @@ All pages	Alla sidor
 All report pages	Alla rapportsidor
 All user symbols as library file	Alla användarsymboler som biblioteksfil
 All wires of this potential are highlighted.	Alla ledningar med den här potentialen är markerade.
+Allow	Tillåt
+Allow in this chat	Tillåt i den här chatten
+Allow until the editor closes	Tillåt tills redigeraren stängs
+Along:	Med:
 Also copy revisions, baselines and review records	Kopiera även revisioner, baslinjer och granskningsposter
 Also the groups that do not fit the function definition	Även de grupper som inte passar funktionsdefinitionen
 Altitude	Höjd över havet
 Always	Alltid
+Always allow	Tillåt alltid
+Always allowed:	Alltid tillåtet:
+An AI agent asks to change the project: see the AI assistant.	En AI-agent ber om att få ändra projektet: se AI-assistenten.
+An AI agent connected over MCP wants to change the project: {}	En AI-agent ansluten via MCP vill ändra projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ett arkiv (.oecz) är en ZIP-fil med projektet, ett manifest och de inbäddade dokumenten och bilderna som egna filer.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En öppen el-CAE-redigerare i EPLAN Electric P8:s anda.
@@ -179,6 +195,11 @@ Arms	Armar
 Array	Fält
 As defined by the check	Som kontrollen definierar
 As the rules say ({})	Enligt reglerna ({})
+Ask	Fråga
+Ask again before this change	Fråga igen före den här ändringen
+Ask or tell the assistant… # names a page or device, / a prompt	Fråga assistenten eller ge den en uppgift… # anger en sida eller apparat, / en prompt
+Ask the AI assistant	Fråga AI-assistenten
+Ask the AI assistant about the selection	Fråga AI-assistenten om markeringen
 Aspects of the pages	Sidornas aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, beteckningar och arbetsområden som en fil för andra projekt
 Assembly {}	Byggrupp {}
@@ -277,6 +298,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Kablar och slangar
 Cables…	Kablar…
 Calculations	Beräkningar
+Calling {}…	Anropar {}…
 Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Card	Kort
 Cards without station: {}	Kort utan station: {}
@@ -298,10 +320,14 @@ Changes	Ändringar
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Ändringarna är inte sparade på projektservern ännu: avslutade ändringar sparas automatiskt inom {} s
 Changes not saved on the project server: save them when the server answers again.	Ändringarna är inte sparade på projektservern: spara dem när servern svarar igen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Ändringarna är inte sparade på projektservern: de sparas så snart servern svarar igen.
+Changes of agents run without asking	Utför agenternas ändringar utan att fråga
 Changes since revision {}	Ändringar sedan revision {}
 Changes the page order; the name stays	Ändrar sidordningen; namnet består
 Changes the tag of all functions of this device	Ändrar beteckningen för alla funktioner i den här apparaten
+Chat with an AI model of your choice that reads the project and changes it with your approval	Chatta med en valfri AI-modell som läser projektet och ändrar det med ditt godkännande
+Chats	Chattar
 Check	Kontroll
+Check ({} errors)	Kontroll ({} fel)
 Check all	Markera alla
 Check for updates	Sök efter uppdateringar
 Check in project as new version of {}	Checka in projektet som ny version av {}
@@ -323,6 +349,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a baseline, a revision or a project file to compare the project with.	Välj en baslinje, en revision eller en projektfil att jämföra projektet med.
+Choose a model of the service	Välj en modell från tjänsten
 Choose a project on every start: local files and projects of the project server	Välj ett projekt vid varje start: lokala filer och projekt på projektservern
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
 Choose another project	Välj ett annat projekt
@@ -337,6 +364,7 @@ Circuits of the schematic	Kretsar i schemat
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Åskskyddets klass: avståndet mellan nedledarna, maskan på platta tak och skyddsvinkeln
 Class {}	Klass {}
 Classification	Klassificering
+Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor och andra agenter kan använda projektet som är öppet i redigeraren via Model Context Protocol. Bara program på den här datorn som har token når det.
 Clear	Rensa
 Clear the search	Rensa sökningen
 Clearance	Frigång
@@ -433,6 +461,9 @@ Condition	Villkor
 Condition (OPTION=value & …)	Villkor (OPTION=värde & …)
 Conductive frame	Ledande stativ
 Conflicts	Konflikter
+Connect an AI service in the settings first.	Anslut först en AI-tjänst i inställningarna.
+Connect an AI service…	Anslut en AI-tjänst…
+Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected devices	Anslutna apparater
 Connected to:	Ansluten till:
 Connection definition point	Förbindelsedefinitionspunkt
@@ -452,6 +483,7 @@ Connects to the project server and shows its projects, without the project of th
 Consecutive addresses from the start byte, in schematic order	Löpande adresser från startbyten, i schemaordning
 Contact image below coils	Kontaktavbildning under spolar
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
+Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
 Control point {} of {} moved: routing again…	Stödpunkt {} för {} flyttad: dras om…
 Control points: {}	Stödpunkter: {}
@@ -719,6 +751,7 @@ Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
+Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
 Earth electrodes	Jordtag
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En byggnads jordtag (grund- och ringjordtag, jordspett klickade i situationsplanen) och dess åskskydd med spetsledarna klickade på taken
@@ -763,6 +796,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Alla kommandon i redigeraren och i plugins efter namn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
+Every request of the assistant is one undo step	Varje förfrågan från assistenten är ett ångringssteg
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Example projects	Exempelprojekt
@@ -770,6 +804,9 @@ Example: {}	Exempel: {}
 Exchange log	Utbyteslogg
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Utbyt artiklar med en global artikeldatabas (openecraft-parts-server) eller läs EPLAN Data Portal
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Utbyte med ERP, PDM, PLM, ECAD, MCAD, inköp och kabelbearbetningsmaskiner
+Explain the selected items and how they are connected.	Förklara de markerade objekten och hur de är anslutna.
+Explain this message of the project check and how to fix it: {}	Förklara det här meddelandet från projektkontrollen och hur det åtgärdas: {}
+Explain this message of the project check on page {} and how to fix it: {}	Förklara det här meddelandet från projektkontrollen på sida {} och hur det åtgärdas: {}
 Export	Export
 Export AutomationML…	Exportera AutomationML…
 Export CSV	Exportera CSV
@@ -910,6 +947,7 @@ German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabellista med direkta adresser för CODESYS, TwinCAT och andra
+Go back to before this request: the project and the chat	Gå tillbaka till läget före den här förfrågan: projektet och chatten
 Go on working locally; Save saves to a local file	Fortsätt arbeta lokalt; Spara sparar till en lokal fil
 Go to page	Gå till sidan
 Graphic line	Grafisk linje
@@ -1025,6 +1063,7 @@ In development: not released yet	Under utveckling: inte släppt ännu
 In every section counting starts again after the section number (2.3.1).	I varje avsnitt börjar räkningen om efter avsnittsnumret (2.3.1).
 In review	Under granskning
 In strip order; PE and other non-numeric terminals keep their designation	I plintradsordning; PE och andra icke-numeriska plintar behåller sin beteckning
+In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
@@ -1085,9 +1124,11 @@ Jumper {}	Bygel {}
 Jumps over the other:	Hoppar över den andra:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kopplingsdosor, anslutningsdosor för fast anslutna apparater och brandvarnare
 K, Q, MM …	K, Q, MM …
+Keep	Behåll
 Keep connections	Behåll anslutningar
 Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med föregående sida
 Keep the degree of protection	Behåll kapslingsklassen
+Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Kept changes	Sparade ändringar
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
@@ -1100,6 +1141,7 @@ Keywords: {}	Nyckelord: {}
 KiCad board imported as device {} on page {}: {} connection points	KiCad-kretskort importerat som apparat {} på sida {}: {} anslutningspunkter
 KiCad import failed: {}	KiCad-importen misslyckades: {}
 KiCad netlist	KiCad-nätlista
+LM Studio (on this computer)	LM Studio (på den här datorn)
 Label	Etikett
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
@@ -1137,6 +1179,7 @@ Length of a shield pigtail where there is no shield clamp	Längd på en skärm-p
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
 Length {} mm	Längd {} mm
+Let AI agents use the open project	Låt AI-agenter använda det öppna projektet
 Letter codes	Bokstavskoder
 Letters of the symbols (not checked)	Symbolernas bokstäver (kontrolleras inte)
 Letters, digits, space, - _ . (up to 64 characters)	Bokstäver, siffror, blanksteg, - _ . (upp till 64 tecken)
@@ -1161,7 +1204,9 @@ Linked to this request	Länkad till den här begäran
 Links between buildings	Förbindelser mellan byggnader
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter
 List projects	Lista projekt
+Listening on {}	Lyssnar på {}
 Load losses	Belastningsförluster
+Load models	Läs in modeller
 Load preset	Läs in förinställning
 Load reserve	Lastreserv
 Load template…	Läs in mall…
@@ -1245,6 +1290,7 @@ Mirror	Spegelvänd
 Mirror (selection or symbol being placed)	Spegla (markering eller symbol som placeras)
 Mixed	Blandat
 Mode	Läge
+Model	Modell
 Model of a part (2D / 3D)	Modell för en artikel (2D / 3D)
 Modifier keys	Modifieringstangenter
 Module area	Modulyta
@@ -1307,6 +1353,7 @@ New block	Nytt block
 New building	Ny byggnad
 New cable	Ny kabel
 New change request	Ny ändringsbegäran
+New chat	Ny chatt
 New cover sheet	Nytt försättsblad
 New devices get the letters of the scheme; the check compares the tags with it	Nya apparater får schemats bokstäver; kontrollen jämför beteckningarna med det
 New document page…	Ny dokumentsida…
@@ -1350,6 +1397,7 @@ New sub-page	Ny undersida
 New subsection	Nytt underavsnitt
 New swing frame	Ny svängram
 New tag for {}	Ny beteckning för {}
+New token	Ny token
 New zone	Ny zon
 New, empty placement scheme	Nytt, tomt placeringsschema
 Newer version: {}	Nyare version: {}
@@ -1456,6 +1504,7 @@ Off	Av
 Offer it again	Erbjud igen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Förskjutning från en rad till nästa: nedåt för listor, åt sidan för rader bredvid varandra
 Older version: {}	Äldre version: {}
+Ollama (on this computer)	Ollama (på den här datorn)
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På pekskärm och styrplatta. Endast panorera: nypning zoomar inte; endast zooma: rullning med två fingrar på styrplattan zoomar också, där systemet skiljer ut styrplattor. Ett finger fungerar som vänster musknapp.
 On a touch screen; trackpads leave three-finger gestures to the system.	På pekskärm; styrplattor lämnar gester med tre fingrar åt systemet.
 On startup	Vid start
@@ -1540,6 +1589,7 @@ Ordinary cable	Vanlig kabel
 Orientation	Orientering
 Origin	Ursprung
 Origin of the plant	Anläggningens origo
+Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
 Out since {} (pages locked)	Utlyft sedan {} (sidorna är låsta)
@@ -1693,6 +1743,7 @@ Points	Punkter
 Polygon	Polygon
 Polyline	Polylinje
 Polyline / rectangle	Polylinje / rektangel
+Port	Port
 Port A	Port A
 Port B	Port B
 Portrait	Stående
@@ -1883,6 +1934,7 @@ Reset the ribbon	Återställ menyfliksområdet
 Reset to automatic placement	Återställ automatisk placering
 Reset to standard	Återställ till standard
 Restart and update	Starta om och uppdatera
+Restore	Återställ
 Restore down	Återställ
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
 Results of the project check	Resultat av projektkontrollen
@@ -1954,6 +2006,7 @@ Rule sets and verification	Regelverk och verifiering
 Rules	Regler
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Regler infogar sidmakron när deras villkor är uppfyllt. Generering ersätter de tidigare genererade sidorna; alternativvärden fyller i {OPTION}-platshållare.
 Run	Kör
+Run every change of the assistant without asking	Utför varje ändring från assistenten utan att fråga
 SVG drawing	SVG-ritning
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Säkerhetsfunktioner enligt ISO 13849-1: varje delsystem (ingång, logik, utgång) med apparaterna i en kanal, dess kategori, diagnostisk täckning och antal manövrer per år. Apparater räknas med PL / PFHd, MTTFd eller B10d för sina artiklar.
 Save a selection under this name with another variant to add one.	Spara en markering under det här namnet med en annan variant för att lägga till en.
@@ -2060,9 +2113,11 @@ Select none	Markera ingen
 Select on this page	Markera på den här sidan
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
+Selection ({})	Markering ({})
 Selective up to (kA)	Selektiv upp till (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivitet och back-up-skydd för apparatpar enligt tillverkarens provning, efter artikelnummer. De ersätter uppskattningen från tid-strömkurvorna.
 Semicolon	Semikolon
+Send	Skicka
 Separator	Avskiljare
 Server URL	Server-URL
 Server address and sign-in	Serveradress och inloggning
@@ -2145,6 +2200,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situationsplan, byggnad {}
 Size {} × {} mm	Storlek {} × {} mm
 Sizes at the scale of the page, {}	Storlekar i sidans skala, {}
+Skip	Hoppa över
 Skip this version	Hoppa över den här versionen
 Slot	Kortplats
 Slot depth	Spårdjup
@@ -2190,6 +2246,8 @@ Step	Steg
 Still reported	Rapporteras fortfarande
 Stock length	Lagerlängd
 Stop placing for this device	Sluta placera för den här apparaten
+Stop request	Stoppa förfrågan
+Stopped after {} requests to the model. Send a message to go on.	Stoppade efter {} förfrågningar till modellen. Skicka ett meddelande för att fortsätta.
 Stratification (factor c)	Skiktning (faktor c)
 Strings	Strängar
 Strings of this kind in parallel	Strängar av detta slag parallellt
@@ -2284,7 +2342,14 @@ Text size	Textstorlek
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal erbjuder endast sökning och läsning av artiklar: öppna dataportalfönstret för att lägga till dess artiklar.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Infogningscentret hittar symboler, makron, apparater och oplacerade funktioner; favoriter och senast använda kommer först.
 The accessory fits none of the device's parts	Tillbehöret passar inte till någon av enhetens artiklar
+The address of the service must start with https:// or http://	Tjänstens adress måste börja med https:// eller http://
+The answer reached its length limit.	Svaret nådde sin längdgräns.
 The aspect ratio is kept.	Proportionerna behålls.
+The assistant may change the project; you allow each change	Assistenten får ändra projektet; du tillåter varje ändring
+The assistant reads the project and answers; it changes nothing	Assistenten läser projektet och svarar; den ändrar ingenting
+The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten skickar dina förfrågningar, det som följer med dem (sida, markering, meddelanden från kontrollen) och resultaten av sina verktyg till den valda AI-tjänsten. Tjänstens villkor avgör vad som händer med dem.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten använder den AI-tjänst du ansluter, med din egen nyckel. Nycklar sparas i systemets autentiseringsarkiv (Windows) eller bara för den här sessionen; aldrig i inställningarna eller projektet.
+The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check warns about cable ducts filled above this level	Kontrollen varnar för kabelkanaler som är fyllda över den här nivån
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerna håller avstånden mellan klasser och låter klasser överlappa enligt inställningarna i Layoutkontroller
@@ -2300,10 +2365,12 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
+The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The horizontal wire	Den vågräta ledningen
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
+The items selected on the page go along with the request	Objekten som är markerade på sidan följer med förfrågan
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
@@ -2312,6 +2379,9 @@ The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas ti
 The logo of the project properties, e.g. the customer's	Logotypen i projektegenskaperna, t.ex. kundens
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logotyperna för tillverkarnas kataloger på artikelservern, bredvid en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har inga sidmakron (Makron › Spara sida som makro…).
+The messages of the project check go along with the request	Projektkontrollens meddelanden följer med förfrågan
+The model declined the request.	Modellen avböjde förfrågan.
+The model gave no answer.	Modellen gav inget svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifieringstangenterna som får hjulet att panorera i sidled eller zooma ställs in under Modifieringstangenter.
 The modules no string takes yet in series, on the first inverter	Modulerna som ingen sträng tar ännu, i serie, på den första växelriktaren
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Namnet på servern består av bokstäver, siffror, blanksteg, - _ . (högst 64 tecken).
@@ -2322,6 +2392,7 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
 The page name gets the section number	Sidnamnet får avsnittsnumret
+The page shown goes along with the request	Den visade sidan följer med förfrågan
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.
 The pages are already in the order of their designation	Sidorna är redan i ordning efter sin beteckning
 The pages it generated stay	De sidor det genererade finns kvar
@@ -2351,6 +2422,11 @@ The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
+The service answered with an error ({}): {}	Tjänsten svarade med ett fel ({}): {}
+The service answered with an error: {}	Tjänsten svarade med ett fel: {}
+The service cannot be reached: {}	Tjänsten kan inte nås: {}
+The service is busy or the limit of the account is reached ({}): {}	Tjänsten är upptagen eller kontots gräns är nådd ({}): {}
+The service refused the key ({}): {}	Tjänsten avvisade nyckeln ({}): {}
 The side of {} is open	Sidan av {} är öppen
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Sparningens tillstånd visas i statusfältet och i panelen Projektserver: sparat, inte sparat ännu, sparar, väntar på servern, misslyckades eller delvis sparat. Den lokala återställningskopian förs dessutom; den är ingen sparning på projektservern.
 The symbol is placed in the project	Symbolen är placerad i projektet
@@ -2403,9 +2479,11 @@ Two wires must meet here at a right angle. With Auto-connect on, connection poin
 Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, eller @dx dy relativt till den senaste punkten; det fungerar som ett klick med det aktuella verktyget
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Gränssnittets skala
+Understood	Uppfattat
 Undo brings it back.	Ångra tar tillbaka det.
 Undo list	Ångralista
 Undo {} steps	Ångra {} steg
+Unexpected answer of the service: {}	Oväntat svar från tjänsten: {}
 Ungroup	Dela upp grupp
 Unlock all	Lås upp alla
 Unplaced	Oplacerade
@@ -2425,6 +2503,7 @@ Upload to {}	Ladda upp till {}
 Upstream part	Överordnad artikel
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
+Use key	Använd nyckel
 Use the title bar of the system	Använd systemets namnlist
 Used	Används
 Used by {} pages	Används av {} sidor
@@ -2466,6 +2545,7 @@ Visible	Synligt
 Voltage (line to line)	Spänning (huvudspänning)
 Voltage at maximum power	Spänning vid maximal effekt
 WGS 84, written into the site of IFC exports	WGS 84, skrivs in i tomten vid IFC-export
+Waiting for the model…	Väntar på modellen…
 Waiting for the server	Väntar på servern
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Vägg {}, {} m: dra för att flytta, dubbelklick visar den för att utrusta den
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Vägg {}, {} m: väggen som visas i väggvyn (markerad); dra för att flytta den
@@ -2551,6 +2631,7 @@ Workspaces	Arbetsytor
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Arbetsytor för schemat, skåplayouten, inkopplings- och monteringsassistenterna, granskningen och förplaneringen.
 Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
+Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du får endast visa det här projektet.
@@ -2845,6 +2926,7 @@ x y	x y
 {} symbols and {} wires generated on page {}	{} symboler och {} ledningar genererade på sidan {}
 {} texts changed	{} texter ändrade
 {} translations imported	{} översättningar importerade
+{} undo steps	{} ångringssteg
 {} unused entries removed	{} oanvända poster borttagna
 {} unused project parts removed	{} oanvända projektartiklar borttagna
 {} unused structure identifiers removed	{} oanvända strukturbeteckningar borttagna

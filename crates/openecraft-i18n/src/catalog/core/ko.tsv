@@ -1164,7 +1164,6 @@ Page number	페이지 번호
 Page order	페이지 순서
 Page property of the property database (by key)	속성 데이터베이스의 페이지 속성(키 기준)
 Page structure (=A1+CAB1)	페이지 구조(=A1+CAB1)
-Page {}	페이지 {}
 Page {} has no single-line symbols	{} 페이지에 단선 심볼이 없습니다
 Page {} is released: unlock it to rename its devices	페이지 {}이(가) 릴리스되었습니다. 장치 이름을 바꾸려면 잠금을 해제하십시오
 Page {} shows an enclosure that no longer exists	{} 페이지에 더 이상 존재하지 않는 외함이 표시됩니다

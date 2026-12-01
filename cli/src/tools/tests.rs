@@ -32,7 +32,7 @@ fn tool_and_parameter_names_are_unique_snake_case() {
 #[test]
 fn schema_lists_types_and_required_parameters() {
     let session = session();
-    let s = schema(lookup(&session, "add_wire").unwrap());
+    let s = params::schema(lookup(&session, "add_wire").unwrap().params());
     assert_eq!(s["type"], "object");
     assert_eq!(s["additionalProperties"], false);
     assert_eq!(s["required"], json!(["page", "points"]));

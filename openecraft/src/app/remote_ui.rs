@@ -197,22 +197,41 @@ impl App {
 
     /// The server project of the start could not be opened: try again, sign in, choose
     /// another project or go on with the local copy (never shown as the shared project).
+    /// Without a user name (a browser opening a link for the first time) it asks for the
+    /// name the session opens with; the server refuses a session without one.
     pub(super) fn reconnect_window(&mut self, ctx: &egui::Context) {
         let Some(r) = &self.reconnect else { return };
         let ReconnectState::Failed(error) = &r.state else { return };
         let copy = self.recovery.as_ref() == Some(&r.project) && self.remote.shared.is_none();
+        let title = tr_fmt!("The project server {} could not open {}.", r.project.url, r.project.name);
+        let error = error.clone();
+        if self.remote.user.trim().is_empty() {
+            if let Some(r) = &mut self.reconnect {
+                r.ask_name = true;
+            }
+        }
+        let ask_name = self.reconnect.as_ref().is_some_and(|r| r.ask_name);
+        let previous = (self.remote.url.clone(), self.remote.user.clone(), self.remote.token.clone());
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("reconnect_project")).show(ctx, |ui| {
             ui.set_width(440.0);
-            ui.label(RichText::new(tr_fmt!("The project server {} could not open {}.", r.project.url, r.project.name)).strong());
+            ui.label(RichText::new(title).strong());
             ui.weak(error);
             if copy {
                 ui.add_space(4.0);
                 ui.label(tr("The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them."));
             }
+            if ask_name {
+                ui.add_space(4.0);
+                ui.horizontal(|ui| {
+                    let label = ui.label(tr("User name"));
+                    ui.text_edit_singleline(&mut self.remote.user).labelled_by(label.id);
+                });
+            }
             ui.add_space(8.0);
             ui.horizontal_wrapped(|ui| {
-                if icons::text_button(ui, Icon::Rotate, tr("Retry connection")).clicked() {
+                let named = !self.remote.user.trim().is_empty();
+                if ui.add_enabled_ui(named, |ui| icons::text_button(ui, Icon::Rotate, tr("Retry connection"))).inner.clicked() {
                     answer = Some(0);
                 }
                 if ui.button(tr("Sign in…")).on_hover_text(tr("Sign in in the Project server pane; the project opens afterwards")).clicked() {
@@ -226,10 +245,22 @@ impl App {
                 }
             });
         });
-        let Some(answer) = answer else { return };
+        // As the pane does after its fields: a new user name is a new identity.
+        self.remote.credentials_edited(&previous.0, &previous.1, &previous.2);
+        if let Some(answer) = answer {
+            self.reconnect_answer(answer);
+        }
+    }
+
+    /// An answer of the reconnect dialog: 0 retry, 1 sign in, 2 another project, 3 the
+    /// local copy. Retry waits for a user name.
+    pub(super) fn reconnect_answer(&mut self, answer: u8) {
         let Some(r) = &mut self.reconnect else { return };
         match answer {
             0 => {
+                if self.remote.user.trim().is_empty() {
+                    return;
+                }
                 // The unsaved changes were decided on before the first attempt.
                 r.state = ReconnectState::Connecting;
                 let name = r.project.name.clone();

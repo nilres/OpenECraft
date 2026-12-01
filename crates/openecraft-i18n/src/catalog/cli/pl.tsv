@@ -4,7 +4,6 @@ A template needs a name	Szablon musi mieć nazwę
 Access token for changes	Token dostępu do zmian
 Access token of a Vault session or an Autodesk account instead of user and password	Token dostępu sesji Vault lub konta Autodesk zamiast użytkownika i hasła
 Address of the Vault server, e.g. https://vault.example.com	Adres serwera Vault, np. https://vault.example.com
-Adds a page	Dodaje stronę
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Dodaje obraz (np. logo firmy) do tabliczki rysunkowej projektu; bez pliku pokazuje logo projektu
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Dodaje do projektu bibliotekę formularzy firmy z serwera części (tabliczki, schematy raportów, ramki rysunku)
 Adds the definitions and schemes of a property library file to the project	Dodaje do projektu definicje i schematy z pliku biblioteki właściwości
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Zmienia numer artykułu na serwerze artykułów
 Check scheme file (JSON)	Plik schematu kontroli (JSON)
 Check-in comment	Komentarz do zaewidencjonowania
-Checks the project (errors, warnings, hints)	Sprawdza projekt (błędy, ostrzeżenia, wskazówki)
 Column mapping {field code: column name} (added to the profile's)	Mapowanie kolumn {field code: column name} (dodawane do mapowania profilu)
 Comment stored in the archive	Komentarz zapisany w archiwum
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Porównuje artykuły projektu z serwerem artykułów: nowsze wersje, artykuły wycofywane, wycofane i usunięte
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Pobiera plik artykułu z serwer
 Downloads a file version from the vault	Pobiera wersję pliku z magazynu Vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Osadza plik (PDF, dokument Office, obraz …) jako stronę dokumentu; eksport PDF dołącza go do strony
 Error: {}	Błąd: {}
-Export name as shown by list_exports	Nazwa eksportu wyświetlana przez list_exports
 Export name as shown by list_exports, e.g. pdf or step	Nazwa eksportu wyświetlana przez list_exports, np. pdf lub step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Eksportuje wszystkie artykuły serwera artykułów jako CSV lub XML artykułów EPLAN
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Eksportuje projekt za pomocą konektora do innego systemu lub jako neutralny plik wymiany (konektor exchange); późniejsze importy tego konektora wykrywają konflikty względem tego eksportu
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksportuje projekt w formacie z list_exports; formaty binarne (dwg, jt) wymagają pliku wyjściowego
 Field or property whose value is searched ('*' for all)	Pole lub właściwość, której wartość jest przeszukiwana ('*' dla wszystkich)
 File content instead of a file	Zawartość pliku zamiast pliku
 File id (see the attachments of parts_get)	Identyfikator pliku (zobacz attachments w parts_get)
@@ -81,7 +77,6 @@ File to embed	Plik do osadzenia
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	Plik, w którym zapisywany jest projekt (.oec; .oecp: projekt podzielony w folderze pliku)
 File to upload	Plik do przekazania
 File to write	Plik do zapisania
-File to write (xlsx)	Plik do zapisania (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Wyszukuje projekty w bazie danych projektów lub folderze: terminy rozdzielone znakiem ';', każdy w postaci klucz=wartość, klucz~tekst lub zwykły tekst
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Znajduje elementy Vault artykułów projektu (według numeru elementu lub właściwości Part Number) i wyświetla listę zmian identyfikatora pozycji, rewizji i stanu cyklu życia; z apply są one przejmowane
 Folder id (default root)	Identyfikator folderu (domyślnie root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	F
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Funkcja (=) generowanych stron
 Further parameters of the export as name=value, separated by commas	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
 GSDML or ESI file	Plik GSDML lub ESI
-Generates a report as table	Generuje raport w postaci tabeli
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generuje stronę schematu dla każdego zaplanowanego urządzenia, które ma makro strony i nie występuje jeszcze na schemacie
 Generates the pages of the report blocks again (replacing the pages they generated before)	Ponownie generuje strony bloków raportów (zastępując wcześniej wygenerowane strony)
 Give either template or path	Podaj template lub path
@@ -117,20 +110,16 @@ Invalid form: {}	Nieprawidłowy formularz: {}
 Keep the file checked out after the check-in	Pozostaw plik wyewidencjonowany po zaewidencjonowaniu
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Rodzaj serwera: OpenECraft (serwer artykułów) lub Eplan (EPLAN Data Portal: tylko wyszukiwanie i odczyt, token to osobisty token dostępu konta EPLAN)
 Language of the export (a project language)	Język eksportu (język projektu)
-Language of the project texts and reports (a project language, default the source language)	Język tekstów projektu i raportów (język projektu, domyślnie język źródłowy)
 Left edge in mm from the left of the title block area	Lewa krawędź w mm od lewej strony obszaru tabliczki
 Library file	Plik biblioteki
 Lifecycle: Active, PhaseOut or Discontinued	Cykl życia: Active, PhaseOut lub Discontinued
 Lists the built-in structure templates	Wyświetla listę wbudowanych szablonów struktury
 Lists the catalogs of the parts server with their number of parts	Wyświetla listę katalogów serwera artykułów z liczbą artykułów
-Lists the checks of the project check (built-in and of plugins) and whether they run	Wyświetla listę kontroli wchodzących w skład kontroli projektu (wbudowanych i z wtyczek) oraz informację, czy są uruchamiane
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Wyświetla listę konektorów warstwy integracji (ERP, PDM, PLM, ECAD, MCAD, zaopatrzenie, automat do obróbki przewodów) z wymienianymi polami oraz profile projektu
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Wyświetla listę systemów obudów z ich rozmiarami standardowymi, grubością ścian, cokołem i informacją, czy można je szeregować
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Wyświetla projekty przykładowe, od pierwszego obwodu do całej instalacji, z funkcjami, które każdy pokazuje
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Wyświetla listę eksportów (wbudowanych i z wtyczek): nazwa dla export, tytuł, rozszerzenie pliku i parametry
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Wyświetla listę folderów i plików folderu Vault lub przeszukuje właściwości plików poniżej niego (albo w całym magazynie)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Wyświetla listę szablonów projektów (dołączonych i z folderu szablonów: --templates / OPENECRAFT_TEMPLATES) z ich parametrami, formułami i stronami pomijanymi przez warunek
-Lists the reports (built-in and of plugins): name for report and title	Wyświetla listę raportów (wbudowanych i z wtyczek): nazwa dla report i tytuł
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Wyświetla systemy kodów literowych oznaczeń urządzeń (IEC 81346-2 i te z wtyczek) oraz system projektu; z scheme wybiera ten, który otrzymują nowe urządzenia i z którym kontrola porównuje oznaczenia
 Lists the users of the parts server (administrators only)	Wyświetla listę użytkowników serwera artykułów (tylko administratorzy)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Załadowane wtyczki (wbudowane i z folderów wtyczek z --plugins / OPENECRAFT_PLUGINS) z ich poleceniami, kontrolami, raportami i eksportami; włącza lub wyłącza wtyczkę dla tej sesji
@@ -157,7 +146,6 @@ No grant of {} found	Nie znaleziono przydziału dla {}
 No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
 No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
 No profile named {}	Brak profilu o nazwie {}
-No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No role {} defined	Nie zdefiniowano roli {}
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Brak folderu szablonów: podaj --templates <folder> lub ustaw OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	To nie jest prawidłowy katalog: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Otwiera plik projektu lub archiwum (pliki starszych wersji są konwertowane)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otwiera plik projektu lub archiwum z magazynu Vault; vault_upload bez celu zaewidencjonowuje jego nową wersję
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt; nie ma on pliku, dopóki save_project nie otrzyma ścieżki
-Option {} needs the form name=value	Opcja {} wymaga postaci nazwa=wartość
 Order: Number, Manufacturer, Description, Price or Modified	Kolejność: Number, Manufacturer, Description, Price lub Modified
 Output file	Plik wyjściowy
 Output file (JSON)	Plik wyjściowy (JSON)
-Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Wyprowadza strony raportów jako stałe strony do innego pliku projektu; strony wcześniej wyprowadzone z tego projektu są zastępowane
 PDF file with comments	Plik PDF z komentarzami
 PNG or JPEG file kept in the title block (default: the project logo)	Plik PNG lub JPEG zapisany w tabliczce (domyślnie: logo projektu)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Plik PNG lub JPEG logo projektu (strona tytułowa, tabliczki); pusty je usuwa
-Page (svg: required, dxf, dwg: default all pages)	Strona (svg: wymagana, dxf, dwg: domyślnie wszystkie strony)
-Page name (default: next number)	Nazwa strony (domyślnie: następny numer)
 Page of the export	Strona eksportu
-Page template (list_page_templates) instead of kind	Szablon strony (list_page_templates) zamiast kind
 Page {} has no embedded document	Strona {} nie ma osadzonego dokumentu
 Pages whose structure starts with this, e.g. =A1+CAB1	Strony, których struktura zaczyna się od tego, np. =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametry importera jako nazwa=wartość, oddzielone przecinkami, np. fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Hasło (wymagane dl
 Password of the Vault user	Hasło użytkownika Vault
 Password of the user	Hasło użytkownika
 Path of the file in the project (%P of git): its name says how it is merged	Ścieżka pliku w projekcie (%P w git): jego nazwa określa sposób scalania
-Plot frame (list_frames); default: the project's	Ramka rysunku (list_frames); domyślnie: ramka projektu
 Product top group: Electrical, Fluid, Mechanics or Process	Główna grupa produktów: Electrical, Fluid, Mechanics lub Process
 Profile whose column mapping is used	Profil, którego mapowanie kolumn jest używane
 Project database file (JSON)	Plik bazy danych projektów (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	Zastąp artykuły proje
 Replacement text	Tekst zastępczy
 Replaces the content of the macro boxes whose macro changed in a macro library file	Zastępuje zawartość ramek makr, których makro zmieniło się w pliku biblioteki makr
 Replaces the pages generated before by the page macros of the rules whose condition holds	Zastępuje wcześniej wygenerowane strony makrami stron z reguł, których warunek jest spełniony
-Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_reports
-Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
 Report scheme; empty: the form of the report	Wzorzec raportu; puste: formularz raportu
 Report the scheme belongs to	Raport, do którego należy wzorzec
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, np. terminal_diagram, terminal_lineup, cable_connections (wymagany dla nowego bloku)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Tekst do zamiany
 Text to search for	Tekst do wyszukania
 The catalog needs a name	Katalog wymaga nazwy
-The format xlsx needs a path	Format xlsx wymaga ścieżki
 The open project has unsaved changes: save it first or pass discard	Otwarty projekt ma niezapisane zmiany: najpierw go zapisz lub podaj discard
 The part number must not be empty	Numer artykułu nie może być pusty
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
-This format needs an output file (path)	Ten format wymaga pliku wyjściowego (path)
 Title block of the project (list_title_blocks)	Tabliczka rysunkowa projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Górna krawędź w mm od góry obszaru tabliczki
 Undoes the last change	Cofa ostatnią zmianę
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Nieznane polecenie: {}.
 Unknown example {}: see list_examples	Nieznany przykład {}: zobacz list_examples
 Unknown format {}: give oec, oecp or oecz	Nieznany format {}: podaj oec, oecp lub oecz
 Unknown letter code scheme: {}	Nieznany system kodów literowych: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Nieznany typ strony: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan lub raport z list_reports)
 Unknown part {} (parts server: {})	Nieznany artykuł {} (serwer artykułów: {})
 Unknown plugin: {}	Nieznana wtyczka: {}
-Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown structure template: {}	Nieznany szablon struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Nieznany szablon {}: podaj wbudowany ({}) lub plik projektu
 Unknown {}: {} (possible: {})	Nieznana wartość {}: {} (możliwe: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	Wartości do usta
 Vault user name (signs in)	Nazwa użytkownika Vault (logowanie)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co jest zapisywane: oec (plik projektu), oecp (projekt podzielony we własnym folderze) lub oecz (archiwum); domyślnie: według rozszerzenia wyjścia
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Słowa do wyszukania w tytułach, nazwach i hasłach (normach takich jak VDE 0100-600) raportów
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Oblicza wartości szablonu projektu dla podanych parametrów (prąd znamionowy, zakresy nastawy, artykuły) bez rozpoczynania projektu
 Write the table as CSV to this file	Zapisz tabelę jako CSV w tym pliku
 Writes the check scheme of the project (checks switched off, message levels) to a file	Zapisuje schemat kontroli projektu (wyłączone kontrole, poziomy komunikatów) do pliku
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (domyślnie) lub eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad lub freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad lub exchange
-json (default), csv or xlsx (Excel, needs path)	json (domyślnie), csv lub xlsx (Excel, wymaga path)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach wymaga adresu i tokenu edytora (ustawienia asystenta AI): --attach <url> --token <token> lub OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nPrzekazuje wiadomości do serwera MCP uruchomionego edytora (adres i token w ustawieniach jego asystenta AI, także OPENECRAFT_EDITOR_URL i OPENECRAFT_EDITOR_TOKEN): agent pracuje nad projektem otwartym w edytorze.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nWyświetla wersję wiersza poleceń (także --version lub -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo i redo działają tylko w sesji MCP: wiersz poleceń otwiera projekt od nowa dla każdego polecenia
 user or group	user lub group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} jest archiwum i pozostaje bez zmian: zapisz projekt jako plik projektu (save_project --path <file>.oec) lub przekonwertuj archiwum (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} jest archiwum: podaj ścieżkę, aby zapisać projekt jako plik projektu
-{} is not a language of the project	{} nie jest językiem projektu
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktów, zachowano wartości tej strony: {}

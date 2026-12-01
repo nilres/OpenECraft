@@ -7,8 +7,6 @@
 3D model	3D-модель
 3D routing	3D-прокладка
 3D view	3D-вид
-A page named {} already exists	Лист с именем {} уже существует
-A page needs a name	Странице нужно имя
 A routing path needs {} points at least	Пути прокладки нужно не менее {} точек
 A section cannot be moved into itself	Раздел нельзя переместить в самого себя
 Above	Сверху
@@ -156,7 +154,6 @@ Discard changes	Отменить изменения
 Disconnector, main switch	Разъединитель, главный выключатель
 Display	Отображение
 Document	Документ
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) листа, например EFS (коды: list_structure); пусто: нет
 Documentation	Документация
 Documents	Документы
 Done	Выполнено
@@ -364,13 +361,12 @@ No enclosure {}	Нет корпуса {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
 No machine {}	Нет станка {}
 No page named {}	Нет листа с именем {}
-No page template named {}	Нет шаблона листа с именем {}
 No page {}	Нет листа {}
 No part {}	Нет изделия {}
 No part {} in the project	Нет изделия {} в проекте
 No parts found	Изделия не найдены
-No plot frame named {}	Нет рамки листа с именем {}
 No plug {}	Нет штекера {}
+No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No segment {}	Нет сегмента {}
@@ -411,6 +407,7 @@ Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
 Output	Выход
+Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
 Overview	Обзор
 Own item of the visual inspection	Собственный пункт осмотра
@@ -432,6 +429,7 @@ Page names, separated by ','	Имена листов через ','
 Page properties	Свойства листа
 Page templates	Шаблоны листов
 Page type	Тип листа
+Page {}	Страница {}
 Page {} is locked	Лист {} заблокирован
 Page {} of {}	Страница {} из {}
 Page {}: {}	Лист {}: {}
@@ -700,6 +698,7 @@ Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
 Unknown property: {}	Неизвестное свойство: {}
+Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
 Unknown segment	Неизвестный сегмент

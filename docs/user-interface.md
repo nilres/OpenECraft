@@ -57,7 +57,7 @@ zoom, language, check results and the messages of the session.
 | Title blocks / report forms | *Master data › Forms and frames*; per page in the page properties |
 | Panel production | *Layout space* tab: *Busbar*, *Cutout*, *NC data* (DXF / DWG / CSV) |
 | Door devices | *Layout space › Door (front)* for door devices and cutouts, *Door (inside)* (mirrored) for cable ducts and the door wiring; 3D: *Door open* in the row of buttons at the top of the 3D view and in *Layout space › Show*, the opening angle in the menu of a right click (90 … 180°, kept like the other user settings); the row of buttons switches the settings of *Layout space › Show* (wires, open cable ducts, walls in front, …), *Settings › Appearance › View buttons* hides it |
-| Wiring the panel | *Wiring* workspace: pick a wire in the list or in 3D, *Wired* / *Problem*, the arrow at the right of the current wire hides its details for a larger 3D view; *Wiring › Tablet mode* for touch screens; `--wiring` (web: `#wiring`) starts in the Wiring workspace with tablet mode for that session |
+| Wiring the panel | *Wiring* workspace: pick a wire in the list or in 3D, *Wired* / *Problem*, the arrow at the right of the current wire hides its details for a larger 3D view; *Wiring › Tablet mode* for touch screens; `--wiring` (web: `#wiring`) starts in the Wiring workspace with tablet mode for that session, `#wiring&server=/projects&open=<project>` with that project of the project server ([project server](project-server.md)) |
 | Project texts in several languages | *Project data › Project languages*: target languages, *Collect texts from the project*, translate (or CSV for translators); *Project data › Export as PDF in language* |
 | Inspection and test report | *Tools › Inspection and test report* (IEC 60364-6 / DIN VDE 0100-600, without a project server): the report data, origin values and visual inspection with own items, the limits, *Sign the report*, a section per SELV / PELV source and per circuit (filled in from the schematic, *missing* marked, *Show in the schematic*); values are taken over when a field is left; *Export Excel*; the web page of the project server shows the same report on a tablet |
 | Hoses / PCT loops | draw wires between fluid / P&ID ports; hose properties and configuration in the wire properties; *Tools › Fluid and process* (hoses, device groups, electro-fluid links and *Synchronize*, PCT loops) |
@@ -74,3 +74,27 @@ zoom, language, check results and the messages of the session.
 ## Curved wires on a sheet
 
 In Select mode, Ctrl-drag a wire to bend it between its fixed endpoints. Select the curve and drag its middle handle to reshape it on the grid. Drag elsewhere on the body to move it. Drag the handle back onto the straight line between the endpoints to straighten it. The bend modifier is configurable in the mouse gesture settings. Printed and exported pages use the same curve. Physical cable routes are edited separately.
+
+## AI assistant
+
+*Plugins › AI assistant* (Ctrl+Alt+I) opens a chat beside the page with an AI model of
+your choice. In *Settings › AI assistant* you connect services with your own key:
+Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer
+(Ollama, LM Studio) or any other service with the OpenAI interface; *Load models* lists
+their models. Keys are kept in the credential store of Windows, elsewhere until the
+editor closes; never in the settings or the project.
+
+- *Ask* answers from the project and changes nothing; *Agent* may change it. The
+  assistant uses the commands of the plugins, the project check, the reports and the
+  exports: the tools of the MCP server.
+- A change waits for you: *Allow*, *Allow in this chat*, *Always allow* or *Skip*. What
+  only reads runs at once.
+- Every request is one undo step; *Restore* on a request goes back to before it, with
+  the project and the chat.
+- The buttons above the input choose what goes along with a request: the page shown,
+  the selection and the messages of the check. `#` names a page or a device, `/` starts
+  a prompt of the plugins (`/draw_circuit a motor starter with overload relay`).
+- The chats are kept per project (*Chats*). *Ask the AI assistant* in the menu of a
+  message of the check and of the selection on the page hands them to the assistant.
+- Agents on this computer (Claude Code, VS Code, Cursor, Claude Desktop) can use the open
+  project through the MCP endpoint of the editor, set up on the same settings page.

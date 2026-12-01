@@ -7,8 +7,6 @@
 3D model	3D モデル
 3D routing	3D 配線ルート
 3D view	3D ビュー
-A page named {} already exists	{} という名前のページは既に存在します
-A page needs a name	ページには名前が必要です
 A routing path needs {} points at least	配線経路には少なくとも {} 個の点が必要です
 A section cannot be moved into itself	セクションをそれ自身の中に移動することはできません
 Above	上
@@ -153,7 +151,6 @@ Discard changes	変更を破棄
 Disconnector, main switch	断路器、主開閉器
 Display	表示
 Document	ドキュメント
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
 Documentation	ドキュメント
 Documents	ドキュメント
 Done	完了
@@ -361,13 +358,12 @@ No enclosure {}	エンクロージャー {} はありません
 No labeling scheme named {}	{} という名前のラベリングスキームはありません
 No machine {}	機械 {} がありません
 No page named {}	{} という名前のページはありません
-No page template named {}	{} という名前のページテンプレートはありません
 No page {}	ページ {} がありません
 No part {}	部品 {} がありません
 No part {} in the project	プロジェクトに部品 {} がありません
 No parts found	部品が見つかりません
-No plot frame named {}	{} という名前の図枠はありません
 No plug {}	プラグ {} はありません
+No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
 No protective measure of its own	独自の保護方式なし
 No report block named {}	{} という名前のレポートブロックはありません
 No segment {}	セグメント {} がありません
@@ -408,6 +404,7 @@ Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
 Output	出力
+Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
 Overview	概要
 Own item of the visual inspection	目視点検の独自項目
@@ -429,6 +426,7 @@ Page names, separated by ','	ページ名 (',' 区切り)
 Page properties	ページプロパティ
 Page templates	ページテンプレート
 Page type	ページタイプ
+Page {}	ページ {}
 Page {} is locked	ページ {} はロックされています
 Page {} of {}	{} / {} ページ
 Page {}: {}	ページ {}: {}
@@ -695,6 +693,7 @@ Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
+Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
 Unknown segment	不明なセグメント

@@ -4,7 +4,6 @@ A template needs a name	Een sjabloon heeft een naam nodig
 Access token for changes	Toegangstoken voor wijzigingen
 Access token of a Vault session or an Autodesk account instead of user and password	Toegangstoken van een Vault-sessie of een Autodesk-account in plaats van gebruiker en wachtwoord
 Address of the Vault server, e.g. https://vault.example.com	Adres van de Vault-server, bijv. https://vault.example.com
-Adds a page	Voegt een pagina toe
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Voegt een afbeelding (bijv. het bedrijfslogo) toe aan een titelblok van het project; zonder bestand toont het het projectlogo
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Voegt de formulierbibliotheek van het bedrijf van de onderdelenserver (titelblokken, rapportschema's, plotkaders) aan het project toe
 Adds the definitions and schemes of a property library file to the project	Voegt de definities en schema's van een eigenschappenbibliotheekbestand toe aan het project
@@ -34,7 +33,6 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Wijzigt het nummer van een artikel op de artikelserver
 Check scheme file (JSON)	Controleschemabestand (JSON)
 Check-in comment	Opmerking bij inchecken
-Checks the project (errors, warnings, hints)	Controleert het project (fouten, waarschuwingen, tips)
 Column mapping {field code: column name} (added to the profile's)	Kolomtoewijzing {veldcode: kolomnaam} (aanvulling op die van het profiel)
 Comment stored in the archive	In het archief opgeslagen opmerking
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergelijkt de projectartikelen met de artikelserver: nieuwere versies, uitlopende, niet meer leverbare en verwijderde artikelen
@@ -64,11 +62,9 @@ Downloads a file of a part from the parts server	Downloadt een bestand van een a
 Downloads a file version from the vault	Downloadt een bestandsversie uit de vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Sluit een bestand (PDF, Office-document, afbeelding …) in als documentpagina; de PDF-export koppelt het aan de pagina
 Error: {}	Fout: {}
-Export name as shown by list_exports	Exportnaam zoals weergegeven door list_exports
 Export name as shown by list_exports, e.g. pdf or step	Exportnaam zoals weergegeven door list_exports, bijv. pdf of step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exporteert alle artikelen van de artikelserver als CSV of EPLAN-artikel-XML
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Exporteert het project met een connector voor een ander systeem, of als neutraal uitwisselingsbestand (connector exchange); latere imports van die connector detecteren conflicten ten opzichte van deze export
-Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
 Field or property whose value is searched ('*' for all)	Veld of eigenschap waarvan de waarde wordt doorzocht ('*' voor alle)
 File content instead of a file	Bestandsinhoud in plaats van een bestand
 File id (see the attachments of parts_get)	Bestands-ID (zie de attachments van parts_get)
@@ -81,7 +77,6 @@ File to embed	In te sluiten bestand
 File to save the project to (.oec; .oecp: a split project in the folder of the file)	Bestand waarin het project wordt opgeslagen (.oec; .oecp: een gesplitst project in de map van het bestand)
 File to upload	Te uploaden bestand
 File to write	Te schrijven bestand
-File to write (xlsx)	Te schrijven bestand (xlsx)
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Zoekt projecten in de projectdatabase of een map: termen gescheiden door ';', elk sleutel=waarde, sleutel~tekst of gewone tekst
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Zoekt de Vault-items van de projectartikelen (op itemnummer of de eigenschap Part Number) en toont de wijzigingen van item-ID, revisie en levenscyclusstatus; met apply worden ze overgenomen
 Folder id (default root)	Map-ID (standaard root)
@@ -90,9 +85,7 @@ Folder with project files (instead of a database; default: the current folder)	M
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Functie (=) van de gegenereerde pagina's
 Further parameters of the export as name=value, separated by commas	Verdere parameters van de export als naam=waarde, gescheiden door komma's
-Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 GSDML or ESI file	GSDML- of ESI-bestand
-Generates a report as table	Genereert een rapport als tabel
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genereert een schemapagina per gepland apparaat dat een paginamacro heeft en nog niet in het schema staat
 Generates the pages of the report blocks again (replacing the pages they generated before)	Genereert de pagina's van de rapportblokken opnieuw (vervangt de pagina's die ze eerder hebben gegenereerd)
 Give either template or path	Geef template of path op
@@ -117,20 +110,16 @@ Invalid form: {}	Ongeldig formulier: {}
 Keep the file checked out after the check-in	Het bestand na het inchecken uitgecheckt laten
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Soort server: OpenECraft (artikelserver) of Eplan (EPLAN Data Portal: alleen zoeken en lezen, het token is het persoonlijke toegangstoken van het EPLAN-account)
 Language of the export (a project language)	Taal van de export (een projecttaal)
-Language of the project texts and reports (a project language, default the source language)	Taal van de projectteksten en rapporten (een projecttaal, standaard de brontaal)
 Left edge in mm from the left of the title block area	Linkerrand in mm vanaf de linkerkant van het titelblokgebied
 Library file	Bibliotheekbestand
 Lifecycle: Active, PhaseOut or Discontinued	Levenscyclus: Active, PhaseOut of Discontinued
 Lists the built-in structure templates	Geeft een lijst van de ingebouwde structuursjablonen
 Lists the catalogs of the parts server with their number of parts	Toont de catalogi van de artikelserver met hun aantal artikelen
-Lists the checks of the project check (built-in and of plugins) and whether they run	Toont de controles van de projectcontrole (ingebouwd en van plugins) en of ze worden uitgevoerd
 Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machine) with the fields they exchange, and the profiles of the project	Toont de connectors van de integratielaag (ERP, PDM, PLM, ECAD, MCAD, inkoop, draadbewerkingsmachine) met de velden die ze uitwisselen, en de profielen van het project
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Geeft een lijst van de behuizingssystemen met hun standaardformaten, wanddikte, sokkel en of ze kunnen worden gekoppeld
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Toont de voorbeeldprojecten, van een eerste stroomkring tot een hele installatie, met de functies die elk laat zien
-Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Toont de exports (ingebouwd en van plugins): naam voor export, titel, bestandsextensie en parameters
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Toont de mappen en bestanden van een Vault-map, of doorzoekt de bestandseigenschappen daaronder (of in de hele vault)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Toont de projectsjablonen (de meegeleverde en die van de sjablonenmap: --templates / OPENECRAFT_TEMPLATES) met hun parameters, formules en de pagina's die een voorwaarde weglaat
-Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Toont de schema's van lettercodes voor apparaataanduidingen (IEC 81346-2 en die van plug-ins) en dat van het project; met scheme kiest het het schema dat nieuwe apparaten krijgen en waarmee de controle de aanduidingen vergelijkt
 Lists the users of the parts server (administrators only)	Toont de gebruikers van de artikelserver (alleen beheerders)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Geladen plugins (ingebouwd en uit de pluginmappen van --plugins / OPENECRAFT_PLUGINS) met hun opdrachten, controles, rapporten en exports; schakelt er een in of uit voor deze sessie
@@ -157,7 +146,6 @@ No grant of {} found	Geen toekenning voor {} gevonden
 No importer named {} (importers: {})	Geen importeerder met de naam {} (importeerders: {})
 No importer reads {} (importers: {})	Geen importeerder leest {} (importeerders: {})
 No profile named {}	Geen profiel met de naam {}
-No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
 No role {} defined	Geen rol {} gedefinieerd
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Geen sjablonenmap: geef --templates <map> op of stel OPENECRAFT_TEMPLATES in
 Not a valid catalog: {}	Geen geldige catalogus: {}
@@ -174,19 +162,14 @@ Open the template itself to change it: placeholders, parameters and page conditi
 Opens a project file or archive (files of older versions are converted)	Opent een projectbestand of archief (bestanden van oudere versies worden geconverteerd)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Opent een projectbestand of archief uit de vault; vault_upload zonder doel checkt er een nieuwe versie van in
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Opent het projectbestand van een ander programma, bijv. van Elektroplanung (.epr), als nieuw project; het heeft geen bestand totdat save_project een pad krijgt
-Option {} needs the form name=value	Optie {} vereist de vorm naam=waarde
 Order: Number, Manufacturer, Description, Price or Modified	Volgorde: Number, Manufacturer, Description, Price of Modified
 Output file	Uitvoerbestand
 Output file (JSON)	Uitvoerbestand (JSON)
-Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Voert rapportpagina's als vaste pagina's uit naar een ander projectbestand; pagina's die eerder vanuit dit project zijn uitgevoerd, worden vervangen
 PDF file with comments	PDF-bestand met opmerkingen
 PNG or JPEG file kept in the title block (default: the project logo)	PNG- of JPEG-bestand dat in het titelblok wordt bewaard (standaard: het projectlogo)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	PNG- of JPEG-bestand van het projectlogo (voorblad, titelblokken); leeg verwijdert het
-Page (svg: required, dxf, dwg: default all pages)	Pagina (svg: verplicht, dxf, dwg: standaard alle pagina's)
-Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the export	Pagina van de export
-Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page {} has no embedded document	Pagina {} heeft geen ingesloten document
 Pages whose structure starts with this, e.g. =A1+CAB1	Pagina's waarvan de structuur hiermee begint, bijv. =A1+CAB1
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parameters van de importeerder als naam=waarde, gescheiden door komma's, bijv. fit=true
@@ -198,7 +181,6 @@ Password (needed for new users; empty keeps the current one)	Wachtwoord (vereist
 Password of the Vault user	Wachtwoord van de Vault-gebruiker
 Password of the user	Wachtwoord van de gebruiker
 Path of the file in the project (%P of git): its name says how it is merged	Pad van het bestand in het project (%P van git): de naam bepaalt hoe het wordt samengevoegd
-Plot frame (list_frames); default: the project's	Plotkader (list_frames); standaard: dat van het project
 Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: Electrical, Fluid, Mechanics of Process
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
@@ -226,8 +208,6 @@ Replace the project parts by their newer server versions	De projectartikelen ver
 Replacement text	Vervangende tekst
 Replaces the content of the macro boxes whose macro changed in a macro library file	Vervangt de inhoud van de macrokaders waarvan de macro in een macrobibliotheekbestand is gewijzigd
 Replaces the pages generated before by the page macros of the rules whose condition holds	Vervangt de eerder gegenereerde pagina's door de paginamacro's van de regels waarvan aan de voorwaarde is voldaan
-Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_reports
-Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
 Report scheme; empty: the form of the report	Rapportschema; leeg: het formulier van het rapport
 Report the scheme belongs to	Rapport waartoe het schema behoort
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, bijv. terminal_diagram, terminal_lineup, cable_connections (vereist voor een nieuw blok)
@@ -273,14 +253,12 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Te vervangen tekst
 Text to search for	Te zoeken tekst
 The catalog needs a name	De catalogus heeft een naam nodig
-The format xlsx needs a path	De indeling xlsx vereist een pad
 The open project has unsaved changes: save it first or pass discard	Het geopende project heeft niet-opgeslagen wijzigingen: sla het eerst op of geef discard op
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The parts server has no form library yet	De onderdelenserver heeft nog geen formulierbibliotheek
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
-This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
 Title block of the project (list_title_blocks)	Titelblok van het project (list_title_blocks)
 Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bovenkant van het titelblokgebied
 Undoes the last change	Maakt de laatste wijziging ongedaan
@@ -288,10 +266,8 @@ Unknown command: {}. Run openecraft-cli help for a list.	Onbekende opdracht: {}.
 Unknown example {}: see list_examples	Onbekend voorbeeld {}: zie list_examples
 Unknown format {}: give oec, oecp or oecz	Onbekende indeling {}: geef oec, oecp of oecz op
 Unknown letter code scheme: {}	Onbekend lettercodeschema: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Onbekend paginatype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan of een rapport uit list_reports)
 Unknown part {} (parts server: {})	Onbekend artikel {} (artikelserver: {})
 Unknown plugin: {}	Onbekende plugin: {}
-Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown structure template: {}	Onbekende structuursjabloon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Onbekende sjabloon {}: geef een ingebouwde ({}) of een projectbestand op
 Unknown {}: {} (possible: {})	Onbekend voor {}: {} (mogelijk: {})
@@ -305,7 +281,6 @@ Values to set (name: value; an empty value removes a property)	In te stellen waa
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
-Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten
 Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
 Writes the check scheme of the project (checks switched off, message levels) to a file	Schrijft het controleschema van het project (uitgeschakelde controles, meldingsniveaus) naar een bestand
@@ -317,11 +292,11 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (standaard) of eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad of freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad of exchange
-json (default), csv or xlsx (Excel, needs path)	json (standaard), csv of xlsx (Excel, vereist path)
+mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach heeft het adres en het token van de editor nodig (instellingen van de AI-assistent): --attach <url> --token <token> of OPENECRAFT_EDITOR_URL en OPENECRAFT_EDITOR_TOKEN
+openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nGeeft de berichten door aan de MCP-server van de draaiende editor (adres en token in de instellingen van zijn AI-assistent, ook OPENECRAFT_EDITOR_URL en OPENECRAFT_EDITOR_TOKEN): de agent werkt aan het in de editor geopende project.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nToont de versie van de opdrachtregel (ook --version of -V)\n
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo en redo werken alleen in een MCP-sessie: de opdrachtregel opent het project voor elke opdracht opnieuw
 user or group	user of group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} is een archief en blijft ongewijzigd: sla het project op als projectbestand (save_project --path <file>.oec) of converteer het archief (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan
-{} is not a language of the project	{} is geen taal van het project
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

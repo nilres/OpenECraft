@@ -47,6 +47,8 @@ enum Action {
     Accept(Issue, bool),
     Level(String, Option<Level>),
     Disable(String),
+    /// The AI assistant explains the message.
+    Ask(Issue),
 }
 
 impl App {
@@ -189,6 +191,11 @@ impl App {
                             action = Some(Action::Disable(issue.check.clone()));
                             ui.close();
                         }
+                        ui.separator();
+                        if icons::text_button(ui, Icon::Assistant, tr("Ask the AI assistant")).clicked() {
+                            action = Some(Action::Ask((*issue).clone()));
+                            ui.close();
+                        }
                     });
                 }
             });
@@ -214,6 +221,7 @@ impl App {
                 self.session.prj.check_settings.levels.remove(&code);
             }
             Some(Action::Disable(name)) => self.session.prj.check_settings.disabled.push(name),
+            Some(Action::Ask(issue)) => self.ask_about_issue(&issue),
             None => {}
         }
     }

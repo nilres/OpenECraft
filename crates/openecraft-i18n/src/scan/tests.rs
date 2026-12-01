@@ -5,6 +5,7 @@ fn members_map_to_areas() {
     assert_eq!(area_of_member("openecraft"), "editor");
     assert_eq!(area_of_member("crates/openecraft-core"), "core");
     assert_eq!(area_of_member("crates/openecraft-api"), "plugins");
+    assert_eq!(area_of_member("crates/openecraft-assistant"), "editor");
     assert_eq!(area_of_member("cli"), "cli");
     assert_eq!(area_of_member("crates/openecraft-ui"), "ui");
     assert_eq!(area_of_member("parts-server"), "parts");
