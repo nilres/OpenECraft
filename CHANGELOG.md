@@ -32,6 +32,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
   `generate_meter_cabinet`, `new_project --wizard`
   ([panel layout](docs/features/panel-layout.md#meter-cabinets-the-wizard-and-the-rules-of-the-grid-operators)).
+- **Letters in PDF bookmarks:** the bookmarks of a PDF export, its document title and
+  the names of embedded files keep letters outside Western European scripts (`ł`, `ő`,
+  `ч`, `Ω`, CJK) and dashes, which readers showed as `?` or other letters; the text
+  on the pages was right already.
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template
