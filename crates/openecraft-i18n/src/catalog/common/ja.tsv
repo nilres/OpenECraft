@@ -283,6 +283,7 @@ Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
 Letter-code class	英字コードのクラス
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
 Lifecycle	ライフサイクル
 Light	ライト
@@ -539,6 +540,7 @@ Remove the boundary	境界を削除
 Remove the level	レベルを削除
 Remove the lightning protection system	雷保護システムを削除
 Remove the reference point	基準点を削除
+Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Repair	修理
 Report	レポート
 Report blocks	レポートブロック

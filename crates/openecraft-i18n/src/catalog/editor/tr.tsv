@@ -52,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Bir panodan çıkan ve onu alacak boş rakor bulamayan her kablo için bir kablo rakoru
 A cable of the bus type for every connection without cable	Kablosu olmayan her bağlantı için bus tipinde bir kablo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan kablo kendi boyutunda bir rakor alır: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Değiştirilen bir kod, düzeni projenin kendi düzeni yapar; bir proje şablonu onu aktarır. Cihazlar yeniden adlandırılana kadar etiketlerini korur.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Komşunun yan duvarında aynı yerde aynı boyutta bir kesim: birlikte bir kablo geçişi oluştururlar
 A drag to the side turns the 3D view the other way round	Yana sürükleme 3B görünümü ters yönde döndürür
 A drag up or down tilts the 3D view the other way round	Yukarı veya aşağı sürükleme 3B görünümü ters yönde eğer
@@ -427,6 +428,7 @@ Closed / filled	Kapalı / dolu
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
 Closes the project, asking to save unsaved changes, and shows the start page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
+Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
@@ -1178,6 +1180,7 @@ Length of wires that are not routed in the panel layout	Pano yerleşiminde yönl
 Length {} mm	Uzunluk {} mm
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Letter codes	Harf kodları
+Letters of the symbols	Sembollerin harfleri
 Letters of the symbols (not checked)	Sembollerin harfleri (kontrol edilmez)
 Letters, digits, space, - _ . (up to 64 characters)	Harfler, rakamlar, boşluk, - _ . (en fazla 64 karakter)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur, ya da bir klemensinin katı sembolde verilmişse kendi tanımının bloğu üzerinde

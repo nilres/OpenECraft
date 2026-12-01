@@ -310,6 +310,7 @@ First address of the subnet, e.g. 192.168.0.0	Az alhálózat első címe, pl. 19
 First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
 First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja, ha eltér; a -1 eltávolítja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First port as station:port, e.g. PLC1:X1 P2	Első port állomás:port alakban, pl. PLC1:X1 P2
 First row with the column names	Első sor az oszlopnevekkel
@@ -441,6 +442,7 @@ Length in metres	Hossz méterben
 Length in metres (default from the node positions)	Hossz méterben (alapértelmezés: a csomópontok pozíciójából)
 Length inside an enclosure per end in metres	Hossz a szekrényen belül végenként, méterben
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
+Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
@@ -472,6 +474,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Felsorolja a tömlőket és csöveket (fluidcsatlakozások közötti összeköttetések) közeggel, névleges mérettel, színnel és hosszal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Felsorolja a szekrényelrendezés elemeit szerelési sorrendben, hellyel, mérettel, alkatrésszel és szerelési állapottal
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the pages of the project	Felsorolja a projekt oldalait
 Lists the placement schemes with their properties and the number of symbols using them	Felsorolja az elhelyezési sémákat a tulajdonságaikkal és az őket használó szimbólumok számával
@@ -875,6 +878,7 @@ Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áth
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton
 Sets property values of an object; an empty value removes it	Beállítja egy objektum tulajdonságértékeit; az üres érték eltávolítja az értéket
 Sets the aspects the pages use	Beállítja az oldalak által használt aspektusokat
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Beállítja a kódot, amelyet egy betűkód-osztály új eszközei kapnak (pl. relé KF, kontaktor QA); a séma a projekt saját sémája lesz, a korábban választott kódjaiból kiindulva, és a projektsablon továbbadja
 Sets the collision class of a panel item (empty: automatic)	Beállítja egy elrendezési elem ütközési osztályát (üres: automatikus)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Beállítja a saját értékek nélküli tömlők alapértékeit és a tömlőszámok előtagját
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Beállítja két ütközési osztály közötti távolságot, vagy engedélyezi az átfedésüket; lecseréli az azonos osztályokra vonatkozó szabályt
@@ -1012,6 +1016,7 @@ The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plugin program did not answer within {} s and was stopped	A bővítményprogram nem válaszolt {} mp alatt, ezért leállt
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie

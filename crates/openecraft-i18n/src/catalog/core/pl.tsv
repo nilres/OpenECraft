@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
+A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
@@ -836,6 +837,7 @@ Length (m)	Długość (m)
 Length (mm)	Długość (mm)
 Length known (not calculated)	Długość znana (nie obliczona)
 Letter codes of the device tags	Kody literowe oznaczeń urządzeń
+Letter codes of the project	Kody literowe projektu
 Letter landscape	Letter poziomo
 Letters (A, B, C)	Litery (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litery sprzed IEC 81346: -K1 przekaźnik i stycznik, -H1 lampka sygnalizacyjna, -V1 dioda, -Y1 zawór elektromagnetyczny
@@ -1741,6 +1743,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Należy podać produc
 The board has no outline on the layer Edge.Cuts	Płytka nie ma obrysu na warstwie Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Szereg szaf w swoim pomieszczeniu: rzut w kształcie litery L, ściana wewnętrzna, drzwi i okno, szereg szaf na swoim miejscu, szyna z gniazdem na ścianie, oprawa awaryjna montowana na ścianie i korytko kablowe pod sufitem.
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
+The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
@@ -1898,6 +1901,7 @@ Unknown cable {}	Nieznany kabel {}
 Unknown device: {}	Nieznane urządzenie: {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
+Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
 Unknown macro box	Nieznana ramka makra
 Unknown name {} in the formula	Nieznana nazwa {} w formule

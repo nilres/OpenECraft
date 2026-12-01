@@ -286,6 +286,7 @@ Legal notice	Oikeudelliset tiedot
 Legal notice of the operator, disclaimer and privacy notice	Ylläpitäjän oikeudelliset tiedot, vastuuvapauslauseke ja tietosuojaseloste
 Length	Pituus
 Letter-code class	Kirjaintunnuksen luokka
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Kirjaimet A:sta Z:aan, muut hyväksytyt tunnukset |-merkin jälkeen (QA|FC); tyhjä: symbolien kirjaimet
 Level	Pinnankorkeus
 Lifecycle	Elinkaari
 Light	Vaalea
@@ -543,6 +544,7 @@ Remove the boundary	Poista raja
 Remove the level	Poista taso
 Remove the lightning protection system	Poista ukkossuojaus
 Remove the reference point	Poista vertailupiste
+Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Repair	Korjaus
 Report	Raportti
 Report blocks	Raporttilohkot

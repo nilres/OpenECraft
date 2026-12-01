@@ -52,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Azonos méretű kivágás ugyanott a szomszéd oldalfalában: együtt kábelátvezetést alkotnak
 A drag to the side turns the 3D view the other way round	Oldalra húzás a 3D nézetet a másik irányba forgatja
 A drag up or down tilts the 3D view the other way round	Felfelé vagy lefelé húzás a 3D nézetet a másik irányba dönti
@@ -427,6 +428,7 @@ Closed / filled	Zárt / kitöltött
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
+Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
 Collect texts from the project	Szövegek gyűjtése a projektből
@@ -1178,6 +1180,7 @@ Length of wires that are not routed in the panel layout	A szekrényelrendezésbe
 Length {} mm	Hossz: {} mm
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
 Letter codes	Betűkódok
+Letters of the symbols	A szimbólumok betűi
 Letters of the symbols (not checked)	A szimbólumok betűi (nincs ellenőrzés)
 Letters, digits, space, - _ . (up to 64 characters)	Betűk, számjegyek, szóköz, - _ . (legfeljebb 64 karakter)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Emeletes sorkapocs szintje: a felső szintek az előző sorkapocs blokkján ülnek, vagy a jelölésük blokkján, ha annak egy sorkapcsa a szimbólumon kapta a szintjét

@@ -308,6 +308,7 @@ First address of the subnet, e.g. 192.168.0.0	子网的第一个地址，例如 
 First byte of the inputs (and outputs)	输入（及输出）的第一个字节
 First byte of the outputs if it differs; -1 removes it	输出的第一个字节（如有不同）；-1 将其移除
 First counter value (default 1)	计数器起始值（默认 1）
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先将字母与项目字母代码不符的设备改为其类别的代码（-K3 改为 -QA3，连同其所有功能）
 First page number (default 1)	起始页号（默认 1）
 First port as station:port, e.g. PLC1:X1 P2	第一个端口，格式为 station:port，例如 PLC1:X1 P2
 First row with the column names	包含列名的第一行
@@ -436,6 +437,7 @@ Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
+Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
 Line in the source language	源语言中的行
@@ -466,6 +468,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	列出软管和管道（流体接口之间的连接）及其介质、公称尺寸、颜色和长度
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	列出字母代码类别及其符号的字母和在项目方案中的代码
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the pages of the project	列出项目的页
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
@@ -868,6 +871,7 @@ Sets how the terminals of a jumper are bridged	设置跳线的端子桥接方式
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	设置未选择端接方式的导线端如何处理：使用冷压端子或剥线，两根导线共用一个连接点时使用双线管型端子
 Sets property values of an object; an empty value removes it	设置对象的属性值；值为空时删除该值
 Sets the aspects the pages use	设置页使用的方面
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	设定字母代码类别的新设备所得的代码（例如继电器 KF、接触器 QA）；方案成为项目自己的方案，以之前所选方案的代码为起点，项目模板会将其传递下去
 Sets the collision class of a panel item (empty: automatic)	设置布局元件的碰撞类别（留空：自动）
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	设置未设定自身值的软管的默认值以及软管编号前缀
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	设置两个碰撞类别之间的距离或允许它们重叠；替换相同类别的规则
@@ -1005,6 +1009,7 @@ The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
 The plugin program did not answer within {} s and was stopped	插件程序在 {} 秒内没有响应，已被停止
 The plugin program failed: {}	插件程序失败：{}
+The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm

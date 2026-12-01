@@ -52,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Změněný kód udělá ze systému vlastní systém projektu; šablona projektu jej předává dál. Přístroje si ponechají označení, dokud se nepřejmenují.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Výřez stejné velikosti na stejném místě v boční stěně souseda: společně tvoří kabelovou průchodku
 A drag to the side turns the 3D view the other way round	Tažení do strany otáčí 3D pohled opačně
 A drag up or down tilts the 3D view the other way round	Tažení nahoru nebo dolů naklání 3D pohled opačně
@@ -427,6 +428,7 @@ Closed / filled	Uzavřené / vyplněné
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
+Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
 Collect texts from the project	Shromáždit texty z projektu
@@ -1178,6 +1180,7 @@ Length of wires that are not routed in the panel layout	Délka vodičů, které 
 Length {} mm	Délka {} mm
 Let AI agents use the open project	Nechat agenty AI používat otevřený projekt
 Letter codes	Písmenné kódy
+Letters of the symbols	Písmena symbolů
 Letters of the symbols (not checked)	Písmena symbolů (nekontroluje se)
 Letters, digits, space, - _ . (up to 64 characters)	Písmena, číslice, mezera, - _ . (až 64 znaků)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Patro vícepatrové svorky: horní patra sedí na bloku předchozí svorky, nebo na bloku svého označení, pokud některá jeho svorka má patro na symbolu

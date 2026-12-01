@@ -28,6 +28,9 @@ pub struct StructureUi {
     renaming_code: Option<(&'static PageAspectKind, String, String)>,
     new_code: String,
     new_code_description: String,
+    /// Letter-code class whose code is being typed and the text so far.
+    letter_code: Option<(String, String)>,
+    letter_filter: String,
 }
 
 impl Default for StructureUi {
@@ -44,6 +47,8 @@ impl Default for StructureUi {
             renaming_code: None,
             new_code: String::new(),
             new_code_description: String::new(),
+            letter_code: None,
+            letter_filter: String::new(),
         }
     }
 }
@@ -57,6 +62,8 @@ enum Action {
     Rename(Aspect, String, String),
     /// Chooses the letter codes (none: the letters of the symbols); `true` renames the devices.
     Letters(Option<LetterScheme>, bool),
+    /// Sets the code of a letter-code class (empty: none).
+    LetterCode(String, String),
     RenameCode(&'static PageAspectKind, String, String),
     SortPages,
 }
@@ -71,6 +78,7 @@ impl App {
         // From the analysis, which the check keeps up to date (not recomputed every frame).
         let not_fitting = self.session.analysis.issues.iter().filter(|i| i.check == "letter_codes").count();
         let codes = structure::code_overview(&self.session.prj);
+        let letter_rows = letter_codes::code_rows(&self.session.prj);
         let st = &mut self.structure_ui;
         let structures = &mut self.session.prj.structures;
         ui.scope(|ui| {
@@ -130,6 +138,9 @@ impl App {
                     if ui.selectable_label(current.is_none(), tr("Letters of the symbols (not checked)")).clicked() && current.is_some() {
                         action = Some(Action::Letters(None, false));
                     }
+                    if let Some(c) = current.as_ref().filter(|c| !schemes.iter().any(|s| s.name == c.name)) {
+                        ui.selectable_label(true, letter_codes::title(c)).on_hover_text(letter_codes::description(c));
+                    }
                     for s in &schemes {
                         let on = current.as_ref().is_some_and(|c| c.name == s.name);
                         if ui.selectable_label(on, letter_codes::title(s)).on_hover_text(letter_codes::description(s)).clicked() && !on {
@@ -150,6 +161,7 @@ impl App {
                     }
                 }
             });
+            letter_code_table(ui, st, &letter_rows, &mut action);
             ui.separator();
 
             ui.horizontal(|ui| {
@@ -357,6 +369,11 @@ impl App {
                 Ok(renamed) => self.notify(ctx, tr_fmt!("{} devices renamed", renamed.len())),
                 Err(e) => self.notify_error(ctx, e),
             },
+            Some(Action::LetterCode(class, code)) => {
+                if let Err(e) = letter_codes::set_code(&mut self.session.prj, &class, Some(&code)) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Some(Action::RenameCode(kind, old, new)) => match structure::check_code(kind, &new).and_then(|new| structure::rename_code(&mut self.session.prj, kind, &old, &new)) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", kind.format(&old), n)),
                 Err(e) => self.notify_error(ctx, e),
@@ -365,6 +382,40 @@ impl App {
             None => {}
         }
     }
+}
+
+/// The code of every letter-code class in the project's scheme, editable: a changed code
+/// makes the scheme the project's own.
+fn letter_code_table(ui: &mut egui::Ui, st: &mut StructureUi, rows: &[letter_codes::CodeRow], action: &mut Option<Action>) {
+    egui::CollapsingHeader::new(tr("Codes of the classes")).id_salt("letter_code_table").show(ui, |ui| {
+        ui.weak(tr("A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed."));
+        ui.add(egui::TextEdit::singleline(&mut st.letter_filter).hint_text(tr("Filter…")).desired_width(160.0));
+        let f = st.letter_filter.to_lowercase();
+        egui::ScrollArea::vertical().id_salt("letter_codes").max_height(260.0).auto_shrink([false, true]).show(ui, |ui| {
+            egui::Grid::new("letter_code_grid").num_columns(3).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
+                ui.strong(tr("Class"));
+                ui.strong(tr("Letters of the symbols"));
+                ui.strong(tr("Code"));
+                ui.end_row();
+                for r in rows.iter().filter(|r| f.is_empty() || r.title.to_lowercase().contains(&f) || r.class.contains(&f)) {
+                    ui.label(&r.title).on_hover_text(&r.class);
+                    ui.label(RichText::new(&r.symbols).monospace());
+                    let typing = st.letter_code.as_ref().filter(|(c, _)| *c == r.class).map(|(_, t)| t.clone());
+                    let mut text = typing.clone().unwrap_or_else(|| r.code.clone().unwrap_or_default());
+                    let resp = ui.add(egui::TextEdit::singleline(&mut text).font(egui::TextStyle::Monospace).desired_width(110.0).hint_text(tr("none")));
+                    let resp = resp.on_hover_text(tr("Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols"));
+                    if resp.changed() {
+                        st.letter_code = Some((r.class.clone(), text.clone()));
+                    }
+                    if resp.lost_focus() && typing.is_some() {
+                        st.letter_code = None;
+                        *action = Some(Action::LetterCode(r.class.clone(), text));
+                    }
+                    ui.end_row();
+                }
+            });
+        });
+    });
 }
 
 /// The codes of a page aspect: defined ones in their order (the order of the pages),

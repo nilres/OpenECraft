@@ -286,6 +286,7 @@ Legal notice	Colofon
 Legal notice of the operator, disclaimer and privacy notice	Colofon van de exploitant, disclaimer en privacyverklaring
 Length	Lengte
 Letter-code class	Lettercodeklasse
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
 Lifecycle	Levenscyclus
 Light	Licht
@@ -543,6 +544,7 @@ Remove the boundary	Grens verwijderen
 Remove the level	Niveau verwijderen
 Remove the lightning protection system	De bliksembeveiliging verwijderen
 Remove the reference point	Referentiepunt verwijderen
+Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Repair	Reparatie
 Report	Rapport
 Report blocks	Rapportblokken

@@ -111,3 +111,31 @@ fn devices_are_listed_with_their_letter_classes() {
     let types = run(&mut s, "list_type_designations", json!({})).unwrap();
     assert_eq!(types[0]["type"], "%CON-1");
 }
+
+#[test]
+fn letter_codes_are_set_class_by_class_and_devices_renamed() {
+    let mut s = new_session();
+    let v = run(&mut s, "list_letter_codes", json!({})).unwrap();
+    assert_eq!(v["scheme"], Value::Null);
+    let relay = v["classes"].as_array().unwrap().iter().find(|c| c["class"] == "relay").unwrap().clone();
+    assert_eq!(relay, json!({ "class": "relay", "title": "Relay, time relay, counter", "symbols": "K", "code": null }));
+
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 40, "y": 40 })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "main3", "x": 80, "y": 40, "tag": "-K1" })).unwrap();
+    let v = run(&mut s, "set_letter_code", json!({ "class": "contactor", "code": "qa" })).unwrap();
+    assert_eq!((v["code"].as_str(), v["scheme"]["name"].as_str(), v["not_fitting"].as_u64()), (Some("QA"), Some("project"), Some(1)));
+    let v = run(&mut s, "renumber_devices", json!({ "letter_codes": true, "format": "{page}{letter}{n}", "dry_run": true })).unwrap();
+    assert_eq!(v["letter_codes"], json!([{ "old": "-K1", "new": "-QA1" }]));
+    assert_eq!(v["renamed"], json!([{ "old": "-QA1", "new": "-1QA1" }]));
+    assert!(s.project().unwrap().pages[0].symbols.iter().all(|x| x.tag == "-K1"), "a dry run changes nothing");
+    run(&mut s, "renumber_devices", json!({ "letter_codes": true, "format": "{page}{letter}{n}" })).unwrap();
+    assert!(s.project().unwrap().pages[0].symbols.iter().all(|x| x.tag == "-1QA1"), "the coil and its main contacts");
+
+    let v = run(&mut s, "set_letter_code", json!({ "class": "relay", "code": "KF", "convert": true })).unwrap();
+    assert_eq!(v["renamed"], json!([]));
+    assert!(run(&mut s, "set_letter_code", json!({ "class": "dragon", "code": "D" })).unwrap_err().contains("Unknown letter-code class"));
+    run(&mut s, "set_letter_code", json!({ "class": "relay" })).unwrap();
+    run(&mut s, "set_letter_code", json!({ "class": "contactor", "code": "" })).unwrap();
+    assert_eq!(run(&mut s, "list_letter_codes", json!({})).unwrap()["scheme"], Value::Null);
+    assert!(run(&mut s, "renumber_devices", json!({ "letter_codes": true })).unwrap_err().contains("no letter codes"));
+}

@@ -304,6 +304,7 @@ Legal notice	Impressum	Mentions légales	Aviso legal
 Legal notice of the operator, disclaimer and privacy notice	Impressum des Betreibers, Haftungsausschluss und Datenschutzerklärung	Mentions légales de l'exploitant, clause de non-responsabilité et déclaration de confidentialité	Aviso legal del operador, exención de responsabilidad y aviso de privacidad
 Length	Länge	Longueur	Longitud
 Letter-code class	Kennbuchstabenklasse	Classe des codes lettres	Clase del código de letras
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Buchstaben A bis Z, weitere zulässige Kennbuchstaben nach | (QA|FC); leer: die Buchstaben der Symbole	Lettres A à Z, autres codes admis après | (QA|FC) ; vide : les lettres des symboles	Letras de la A a la Z, otros códigos admitidos tras | (QA|FC); vacío: las letras de los símbolos
 Level	Füllstand	Niveau	Nivel
 Level {} has no floor plan	Ebene {} hat keinen Grundriss	Le niveau {} n'a pas de plan	El nivel {} no tiene plano
 Level: its name or number (1 = the lowest)	Ebene: ihr Name oder ihre Nummer (1 = die unterste)	Niveau : son nom ou son numéro (1 = le plus bas)	Nivel: su nombre o número (1 = el más bajo)
@@ -575,6 +576,7 @@ Remove the boundary	Grenze entfernen	Supprimer la limite	Eliminar el límite
 Remove the level	Ebene entfernen	Supprimer le niveau	Eliminar el nivel
 Remove the lightning protection system	Blitzschutzsystem entfernen	Supprimer le système de protection contre la foudre	Eliminar el sistema de protección contra el rayo
 Remove the reference point	Bezugspunkt entfernen	Supprimer le point de référence	Eliminar el punto de referencia
+Rename the devices whose letters do not fit the scheme	Die Betriebsmittel umbenennen, deren Buchstaben nicht zum Schema passen	Renommer les appareils dont les lettres ne conviennent pas au schéma	Renombrar los dispositivos cuyas letras no encajan con el esquema
 Repair	Instandsetzung	Réparation	Reparación
 Report	Bericht	Rapport	Informe
 Report blocks	Auswertungsblöcke	Blocs de rapports	Bloques de informes

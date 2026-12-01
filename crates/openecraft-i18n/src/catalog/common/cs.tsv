@@ -286,6 +286,7 @@ Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
 Letter-code class	Třída písmenného kódu
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
 Lifecycle	Životní cyklus
 Light	Světlý
@@ -543,6 +544,7 @@ Remove the boundary	Odstranit hranici
 Remove the level	Odebrat úroveň
 Remove the lightning protection system	Odstranit ochranu před bleskem
 Remove the reference point	Odstranit referenční bod
+Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Repair	Oprava
 Report	Výkaz
 Report blocks	Bloky výkazů

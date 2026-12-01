@@ -51,6 +51,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	コードを変更すると、スキームはプロジェクト独自のものになります。プロジェクトテンプレートが引き継ぎます。機器は名前を変更するまでタグを保持します。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります
 A drag to the side turns the 3D view the other way round	横にドラッグすると 3D ビューが逆向きに回転します
 A drag up or down tilts the 3D view the other way round	上下にドラッグすると 3D ビューが逆向きに傾きます
@@ -422,6 +423,7 @@ Closed / filled	閉じた図形 / 塗りつぶし
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the start page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
+Codes of the classes	クラスのコード
 Codes of the structure management	構造管理のコード
 Collaboration	共同作業
 Collect texts from the project	プロジェクトからテキストを収集
@@ -1159,6 +1161,7 @@ Length of wires that are not routed in the panel layout	盤レイアウトで配
 Length {} mm	長さ {} mm
 Let AI agents use the open project	AI エージェントに開いているプロジェクトの使用を許可
 Letter codes	英字コード
+Letters of the symbols	シンボルの文字
 Letters of the symbols (not checked)	シンボルの文字 (チェックなし)
 Letters, digits, space, - _ . (up to 64 characters)	英字、数字、スペース、- _ . (最大 64 文字)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	多段端子の段: 上の段は前の端子のブロックに載ります。記号に段がある端子の名前では、その名前のブロックに載ります

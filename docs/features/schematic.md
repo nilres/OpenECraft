@@ -99,8 +99,18 @@ the product group of its part. The check *Letter codes of the device tags* repor
 tags that do not fit and classes the project does not know, and *Rename devices*
 renames them with all their functions (a tag that is taken gets the next number).
 Without a choice the devices get the letters of their symbols and nothing is checked.
-Plugins add schemes of their own, also with classes of their own. Command line:
-`letter_schemes`, `list_letter_classes`.
+Plugins add schemes of their own, also with classes of their own.
+
+*Codes of the classes* below the choice lists every class with the letters of its
+symbols and its code, and the codes can be changed there: the scheme then becomes the
+project's own (*Letter codes of the project*), starting with the codes of the scheme
+chosen before; a class without a code gives its devices the letters of their symbols.
+A project template passes the codes on to every project created from it, so a company
+keeps its letters (`-QA1` contactor, `-KF1` relay, `-TB1` power supply unit) in its
+template. Devices already placed, and devices copied with pages or macros from other
+projects, keep their tags until they are renamed. Command line: `letter_schemes`,
+`list_letter_classes`, `list_letter_codes`, `set_letter_code`, `renumber_devices
+--letter_codes`.
 
 **Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type set in the property
 *Type designation (%)* of a device, else the type number of its part: the device

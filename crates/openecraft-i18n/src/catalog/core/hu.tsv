@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
+A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
@@ -836,6 +837,7 @@ Length (m)	Hossz (m)
 Length (mm)	Hossz (mm)
 Length known (not calculated)	Hossz ismert (nem számított)
 Letter codes of the device tags	A készülékazonosítók betűkódjai
+Letter codes of the project	A projekt betűkódjai
 Letter landscape	Letter fekvő
 Letters (A, B, C)	Betűk (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
@@ -1739,6 +1741,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	A berendezés gyárt�
 The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az Edge.Cuts rétegen
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
+The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
 The coordinates of the reference point must be numbers	A referenciapont koordinátáinak számoknak kell lenniük
@@ -1896,6 +1899,7 @@ Unknown cable {}	Ismeretlen kábel: {}
 Unknown device: {}	Ismeretlen készülék: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
 Unknown job {}	Ismeretlen megbízás: {}
+Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}

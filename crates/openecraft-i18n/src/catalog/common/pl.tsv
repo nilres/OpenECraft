@@ -286,6 +286,7 @@ Legal notice	Nota prawna
 Legal notice of the operator, disclaimer and privacy notice	Nota prawna operatora, wyłączenie odpowiedzialności i informacja o ochronie prywatności
 Length	Długość
 Letter-code class	Klasa kodu literowego
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
 Lifecycle	Cykl życia
 Light	Jasny
@@ -543,6 +544,7 @@ Remove the boundary	Usuń granicę
 Remove the level	Usuń poziom
 Remove the lightning protection system	Usuń ochronę odgromową
 Remove the reference point	Usuń punkt odniesienia
+Rename the devices whose letters do not fit the scheme	Zmień nazwy urządzeń, których litery nie pasują do systemu
 Repair	Naprawa
 Report	Raport
 Report blocks	Bloki raportów

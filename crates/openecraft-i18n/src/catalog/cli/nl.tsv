@@ -200,7 +200,6 @@ Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieu
 Remove the grants of the user or group (only of this role and scope, if given)	De toekenningen van de gebruiker of groep verwijderen (alleen van deze rol en dit bereik, indien opgegeven)
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Removes a file from a part on the parts server	Verwijdert een bestand van een artikel op de artikelserver
-Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Replace a template of the same name	Een sjabloon met dezelfde naam vervangen
 Replace the file at path if it exists	Het bestand op path vervangen als het bestaat
 Replace the project parts by their newer server versions	De projectartikelen vervangen door hun nieuwere serverversies

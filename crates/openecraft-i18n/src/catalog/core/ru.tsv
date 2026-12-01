@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A device tag must not be empty	Обозначение устройства не может быть пустым
+A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
@@ -836,6 +837,7 @@ Length (m)	Длина (м)
 Length (mm)	Длина (мм)
 Length known (not calculated)	Длина известна (не рассчитана)
 Letter codes of the device tags	Буквенные коды обозначений устройств
+Letter codes of the project	Буквенные коды проекта
 Letter landscape	Letter альбомная
 Letters (A, B, C)	Буквы (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Буквы до IEC 81346: -K1 реле и контактор, -H1 сигнальная лампа, -V1 диод, -Y1 электромагнитный клапан
@@ -1739,6 +1741,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Должен быть
 The board has no outline on the layer Edge.Cuts	У платы нет контура на слое Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шкафов в своём помещении: Г-образный план, внутренняя стена, дверь и окно, ряд шкафов на своём месте, рейка с розеткой на стене, настенный аварийный светильник и кабельный лоток под потолком.
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
+The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
 The coordinates of the reference point must be numbers	Координаты опорной точки должны быть числами
@@ -1896,6 +1899,7 @@ Unknown cable {}	Неизвестный кабель {}
 Unknown device: {}	Неизвестное устройство: {}
 Unknown function {} in the formula	Неизвестная функция {} в формуле
 Unknown job {}	Неизвестное задание {}
+Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown macro	Неизвестный макрос
 Unknown macro box	Неизвестная рамка макроса
 Unknown name {} in the formula	Неизвестное имя {} в формуле

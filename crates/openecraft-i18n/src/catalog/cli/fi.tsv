@@ -200,7 +200,6 @@ Redoes the last undone change	Tekee uudelleen viimeksi kumotun muutoksen
 Remove the grants of the user or group (only of this role and scope, if given)	Poista käyttäjän tai ryhmän myönnöt (vain tämän roolin ja laajuuden, jos annettu)
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Removes a file from a part on the parts server	Poistaa tiedoston osasta osapalvelimella
-Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Replace a template of the same name	Korvaa samanniminen malli
 Replace the file at path if it exists	Korvaa path-tiedosto, jos se on olemassa
 Replace the project parts by their newer server versions	Korvaa projektin osat niiden uudemmilla palvelinversioilla

@@ -200,7 +200,6 @@ Redoes the last undone change	Gör om den senast ångrade ändringen
 Remove the grants of the user or group (only of this role and scope, if given)	Ta bort användarens eller gruppens tilldelningar (endast för den här rollen och det här omfånget, om de anges)
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
-Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Replace a template of the same name	Ersätt en mall med samma namn
 Replace the file at path if it exists	Ersätt filen på path om den finns
 Replace the project parts by their newer server versions	Ersätt projektartiklarna med deras nyare serverversioner

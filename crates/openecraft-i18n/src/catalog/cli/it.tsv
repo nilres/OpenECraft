@@ -200,7 +200,6 @@ Redoes the last undone change	Ripete l'ultima modifica annullata
 Remove the grants of the user or group (only of this role and scope, if given)	Rimuovi le assegnazioni dell'utente o del gruppo (solo di questo ruolo e ambito, se indicati)
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
 Removes a file from a part on the parts server	Rimuove un file da un articolo sul server articoli
-Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Replace a template of the same name	Sostituisci un modello con lo stesso nome
 Replace the file at path if it exists	Sostituire il file in path se esiste
 Replace the project parts by their newer server versions	Sostituisci gli articoli del progetto con le loro versioni più recenti del server

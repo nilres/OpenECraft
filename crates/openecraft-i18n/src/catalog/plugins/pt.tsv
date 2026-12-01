@@ -310,6 +310,7 @@ First address of the subnet, e.g. 192.168.0.0	Primeiro endereço da sub-rede, po
 First byte of the inputs (and outputs)	Primeiro byte das entradas (e saídas)
 First byte of the outputs if it differs; -1 removes it	Primeiro byte das saídas, se for diferente; -1 o remove
 First counter value (default 1)	Primeiro valor do contador (padrão 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dar primeiro aos dispositivos cujas letras não se ajustam aos códigos de letras do projeto o código da sua classe (-K3 para -QA3, com todas as suas funções)
 First page number (default 1)	Primeiro número de página (padrão 1)
 First port as station:port, e.g. PLC1:X1 P2	Primeira porta como estação:porta, por exemplo, PLC1:X1 P2
 First row with the column names	Primeira linha com os nomes das colunas
@@ -441,6 +442,7 @@ Length in metres	Comprimento em metros
 Length in metres (default from the node positions)	Comprimento em metros (padrão a partir das posições dos nós)
 Length inside an enclosure per end in metres	Comprimento dentro de um gabinete por extremidade em metros
 Length of a shield pigtail in mm	Comprimento de um rabicho da blindagem em mm
+Letter-code class (list_letter_codes), e.g. relay	Classe do código de letras (list_letter_codes), p. ex. relay
 Library id or customer rule set name to no longer verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual não verificar mais
 Library id or customer rule set name to verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual verificar
 Library the symbols are listed under (default: KiCad)	Biblioteca na qual os símbolos são listados (padrão: KiCad)
@@ -472,6 +474,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Lista as mangueiras e as tubulações (conexões entre portas de fluido) com meio, diâmetro nominal, cor e comprimento
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Lista os itens do layout do painel na ordem de montagem com local, tamanho, peça e estado da montagem
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Lista os esquemas de etiquetagem para programas de marcação (integrados e do projeto) e o selecionado
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Lista as classes do código de letras com as letras dos seus símbolos e o seu código no esquema do projeto
 Lists the page templates (built-in and the project's own)	Lista os modelos de página (integrados e os próprios do projeto)
 Lists the pages of the project	Lista as páginas do projeto
 Lists the placement schemes with their properties and the number of symbols using them	Lista os esquemas de posicionamento com suas propriedades e o número de símbolos que os utilizam
@@ -875,6 +878,7 @@ Sets how the terminals of a jumper are bridged	Define como os bornes de uma pont
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Define como as extremidades de fio sem terminação escolhida são terminadas: com ponteiras ou desencapadas, e com terminais tubulares duplos onde dois fios compartilham um ponto de conexão
 Sets property values of an object; an empty value removes it	Define valores de propriedades de um objeto; um valor vazio o remove
 Sets the aspects the pages use	Define os aspectos que as páginas usam
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Define o código que os novos dispositivos de uma classe do código de letras recebem (p. ex. relé KF, contator QA); o esquema passa a ser o próprio do projeto, partindo dos códigos do escolhido antes, e um modelo de projeto o transmite
 Sets the collision class of a panel item (empty: automatic)	Define a classe de colisão de um item do painel (vazio: automático)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Define os padrões das mangueiras que não definem valores próprios e o prefixo dos números de mangueira
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Define a distância entre duas classes de colisão ou permite que se sobreponham; substitui a regra das mesmas classes
@@ -1012,6 +1016,7 @@ The plinth height must not be negative	A altura da base não pode ser negativa
 The plot frame {} is in use	A moldura de plotagem {} está em uso
 The plugin program did not answer within {} s and was stopped	O programa do plug-in não respondeu em {} s e foi interrompido
 The plugin program failed: {}	O programa do plug-in falhou: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	O projeto não tem códigos de letras: escolha um esquema ou defina os códigos das classes
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
 The straight line of a crossing: vertical or horizontal (default vertical)	A linha reta de um cruzamento: vertical ou horizontal (padrão vertical)
 The text height must be at least 0.5 mm	A altura do texto deve ser de pelo menos 0,5 mm

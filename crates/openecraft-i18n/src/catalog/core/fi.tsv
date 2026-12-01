@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
+A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
@@ -836,6 +837,7 @@ Length (m)	Pituus (m)
 Length (mm)	Pituus (mm)
 Length known (not calculated)	Pituus tunnettu (ei laskettu)
 Letter codes of the device tags	Laitetunnusten kirjaintunnukset
+Letter codes of the project	Projektin kirjaintunnukset
 Letter landscape	Letter vaaka
 Letters (A, B, C)	Kirjaimet (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Kirjaimet ennen IEC 81346:ta: -K1 rele ja kontaktori, -H1 merkkivalo, -V1 diodi, -Y1 magneettiventtiili
@@ -1739,6 +1741,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Kojeiston valmistaja 
 The board has no outline on the layer Edge.Cuts	Piirilevyllä ei ole ääriviivaa tasolla Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Kaappirivi tilassaan: L-muotoinen pohjapiirros, väliseinä, ovi ja ikkuna, kaappirivi paikallaan, seinällä kisko ja pistorasia, seinään asennettu turvavalaisin ja kaapelihylly katon alla.
 The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintään {} johdinta
+The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
@@ -1896,6 +1899,7 @@ Unknown cable {}	Tuntematon kaapeli {}
 Unknown device: {}	Tuntematon laite: {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
 Unknown job {}	Tuntematon työ {}
+Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa

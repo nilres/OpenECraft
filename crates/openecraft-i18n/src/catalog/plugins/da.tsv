@@ -310,6 +310,7 @@ First address of the subnet, e.g. 192.168.0.0	Første adresse i undernettet, f.e
 First byte of the inputs (and outputs)	Første byte for indgangene (og udgangene)
 First byte of the outputs if it differs; -1 removes it	Første byte for udgangene, hvis den afviger; -1 fjerner den
 First counter value (default 1)	Første tællerværdi (standard 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Giv først de komponenter, hvis bogstaver ikke passer til projektets bogstavkoder, deres klasses kode (-K3 til -QA3, med alle deres funktioner)
 First page number (default 1)	Første sidenummer (standard 1)
 First port as station:port, e.g. PLC1:X1 P2	Første port som station:port, f.eks. PLC1:X1 P2
 First row with the column names	Første række med kolonnenavnene
@@ -441,6 +442,7 @@ Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
+Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
@@ -472,6 +474,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Viser slanger og rør (forbindelser mellem fluidporte) med medie, nominel størrelse, farve og længde
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Viser elementerne i tavlelayoutet i monteringsrækkefølge med plads, størrelse, artikel og monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Viser bogstavkodeklasserne med deres symbolers bogstaver og deres kode i projektets skema
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the pages of the project	Viser projektets sider
 Lists the placement schemes with their properties and the number of symbols using them	Viser placeringsskemaerne med deres egenskaber og antallet af symboler, der bruger dem
@@ -875,6 +878,7 @@ Sets how the terminals of a jumper are bridged	Angiver, hvordan klemmerne i en b
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Angiver hvordan ledningsender uden valgt afslutning afsluttes: med terminalrør eller afisolerede, og med dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
 Sets property values of an object; an empty value removes it	Angiver egenskabsværdier for et objekt; en tom værdi fjerner den
 Sets the aspects the pages use	Angiver de aspekter, som siderne bruger
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Angiver den kode, nye komponenter i en bogstavkodeklasse får (f.eks. relæ KF, kontaktor QA); skemaet bliver projektets eget, med udgangspunkt i koderne fra det tidligere valgte, og en projektskabelon giver det videre
 Sets the collision class of a panel item (empty: automatic)	Angiver kollisionsklassen for et layoutelement (tom: automatisk)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Angiver standardværdierne for slanger, der ikke angiver deres egne værdier, og præfikset for slangenumre
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Angiver afstanden mellem to kollisionsklasser eller lader dem overlappe; erstatter reglen for de samme klasser
@@ -1012,6 +1016,7 @@ The plinth height must not be negative	Sokkelhøjden må ikke være negativ
 The plot frame {} is in use	Plotrammen {} er i brug
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarede ikke inden for {} s og blev stoppet
 The plugin program failed: {}	Plugin-programmet mislykkedes: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm

@@ -52,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Un decupaj de aceeași dimensiune în același loc în peretele lateral al vecinului: împreună formează o trecere de cabluri
 A drag to the side turns the 3D view the other way round	O tragere în lateral rotește vizualizarea 3D în sens invers
 A drag up or down tilts the 3D view the other way round	O tragere în sus sau în jos înclină vizualizarea 3D în sens invers
@@ -427,6 +428,7 @@ Closed / filled	Închis / umplut
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
+Codes of the classes	Codurile claselor
 Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
 Collect texts from the project	Colectare texte din proiect
@@ -1178,6 +1180,7 @@ Length of wires that are not routed in the panel layout	Lungimea conductoarelor 
 Length {} mm	Lungime {} mm
 Let AI agents use the open project	Permite agenților IA să folosească proiectul deschis
 Letter codes	Coduri de litere
+Letters of the symbols	Literele simbolurilor
 Letters of the symbols (not checked)	Literele simbolurilor (neverificate)
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol

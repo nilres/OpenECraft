@@ -283,6 +283,7 @@ Legal notice	법적 고지
 Legal notice of the operator, disclaimer and privacy notice	운영자의 법적 고지, 면책 조항 및 개인정보 처리방침
 Length	길이
 Letter-code class	문자 코드 클래스
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
 Lifecycle	수명 주기
 Light	밝게
@@ -539,6 +540,7 @@ Remove the boundary	경계 제거
 Remove the level	레벨 제거
 Remove the lightning protection system	피뢰 시스템 삭제
 Remove the reference point	기준점 제거
+Rename the devices whose letters do not fit the scheme	문자가 스키마에 맞지 않는 장치 이름 바꾸기
 Repair	수리
 Report	보고서
 Report blocks	보고서 블록

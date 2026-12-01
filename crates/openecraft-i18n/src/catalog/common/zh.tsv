@@ -283,6 +283,7 @@ Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
 Letter-code class	字母代码类别
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
 Lifecycle	生命周期
 Light	浅色
@@ -539,6 +540,7 @@ Remove the boundary	删除边界
 Remove the level	删除层级
 Remove the lightning protection system	删除防雷系统
 Remove the reference point	删除参考点
+Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
 Repair	维修
 Report	报表
 Report blocks	报表块

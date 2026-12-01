@@ -50,3 +50,20 @@ fn templates_of_the_user_are_saved_in_the_folder() {
     assert_eq!(s.project().unwrap().info.name, "Conveyor", "the bundled one is back");
     assert!(run(&mut s, "delete_project_template", json!({ "name": "Motor starter reversing" })).unwrap_err().contains("No template"));
 }
+
+#[test]
+fn a_template_of_the_user_passes_its_letter_codes_on() {
+    let dir = temp_dir("templates-letter-codes");
+    let mut s = session();
+    s.templates = Some(dir);
+    run(&mut s, "new_project", json!({ "template": "Empty (IEC 60204-1)", "edit": true })).unwrap();
+    for (class, code) in [("relay", "QA"), ("contactor", "QA"), ("manual_switch", "SJ")] {
+        run(&mut s, "set_letter_code", json!({ "class": class, "code": code })).unwrap();
+    }
+    run(&mut s, "save_project_template", json!({ "name": "Company A3" })).unwrap();
+    run(&mut s, "new_project", json!({ "template": "Company A3", "discard": true })).unwrap();
+    let page = s.project().unwrap().pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let coil = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 })).unwrap();
+    let pb = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "pb_no", "x": 80, "y": 40 })).unwrap();
+    assert_eq!((coil["tag"].as_str(), pb["tag"].as_str()), (Some("-QA1"), Some("-SJ1")));
+}

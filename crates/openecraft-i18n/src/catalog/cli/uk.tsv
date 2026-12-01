@@ -200,7 +200,6 @@ Redoes the last undone change	Повторює останню скасовану
 Remove the grants of the user or group (only of this role and scope, if given)	Вилучити призначення користувача або групи (лише для цієї ролі та області, якщо їх задано)
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Removes a file from a part on the parts server	Вилучає файл виробу на сервері виробів
-Rename the devices whose letters do not fit the scheme	Перейменувати пристрої, літери яких не відповідають системі
 Replace a template of the same name	Замінити шаблон із тією самою назвою
 Replace the file at path if it exists	Замінити файл path, якщо він існує
 Replace the project parts by their newer server versions	Замінити вироби проєкту їхніми новішими версіями із сервера

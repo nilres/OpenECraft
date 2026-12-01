@@ -116,7 +116,18 @@ conviennent pas et les classes que le projet ne connaît pas, et *Renommer les
 appareils* les renomme avec toutes leurs fonctions (un repère déjà pris reçoit le
 numéro suivant). Sans choix, les appareils reçoivent les lettres de leurs symboles et
 rien n'est vérifié. Les plugins ajoutent leurs propres schémas, aussi avec leurs
-propres classes. Ligne de commande : `letter_schemes`, `list_letter_classes`.
+propres classes.
+
+*Codes des classes* sous le choix liste chaque classe avec les lettres de ses symboles et
+son code, et les codes peuvent y être modifiés : le schéma devient alors celui du projet
+(*Codes lettres du projet*), en partant des codes du schéma choisi auparavant ; une
+classe sans code donne à ses appareils les lettres de leurs symboles. Un modèle de projet
+transmet les codes à chaque projet créé à partir de lui, ainsi une entreprise garde ses
+lettres (`-QA1` contacteur, `-KF1` relais, `-TB1` alimentation) dans son modèle. Les
+appareils déjà placés, et ceux copiés avec des pages ou des macros d'autres projets,
+gardent leur repère jusqu'à ce qu'ils soient renommés. Ligne de commande :
+`letter_schemes`, `list_letter_classes`, `list_letter_codes`, `set_letter_code`,
+`renumber_devices --letter_codes`.
 
 **Types.** L'aspect type de l'IEC 81346-1:2022 (`%`) est le type attribué dans la
 propriété *Désignation de type (%)* d'un appareil, sinon la référence de type de son

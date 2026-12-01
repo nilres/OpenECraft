@@ -200,7 +200,6 @@ Redoes the last undone change	Son geri alınan değişikliği yineler
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
-Rename the devices whose letters do not fit the scheme	Harfleri düzene uymayan cihazları yeniden adlandır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
 Replace the project parts by their newer server versions	Proje parçalarını daha yeni sunucu sürümleriyle değiştir

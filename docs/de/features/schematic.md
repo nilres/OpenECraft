@@ -117,7 +117,19 @@ Kennzeichen, die nicht passen, und Klassen, die das Projekt nicht kennt, und
 *Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein Kennzeichen,
 das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die Betriebsmittel
 die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen eigene Schemata
-hinzu, auch mit eigenen Klassen. Kommandozeile: `letter_schemes`, `list_letter_classes`.
+hinzu, auch mit eigenen Klassen.
+
+*Kennbuchstaben der Klassen* unter der Auswahl listet jede Klasse mit den Buchstaben
+ihrer Symbole und ihrem Kennbuchstaben, und dort lassen sich die Kennbuchstaben ändern:
+Das Schema wird dann das eigene des Projekts (*Kennbuchstaben des Projekts*), ausgehend
+von den Kennbuchstaben des zuvor gewählten Schemas; eine Klasse ohne Kennbuchstaben gibt
+ihren Betriebsmitteln die Buchstaben ihrer Symbole. Eine Projektvorlage gibt die
+Kennbuchstaben an jedes daraus erstellte Projekt weiter, so behält ein Unternehmen seine
+Buchstaben (`-QA1` Schütz, `-KF1` Relais, `-TB1` Netzteil) in seiner Vorlage. Bereits
+platzierte Betriebsmittel und mit Seiten oder Makros aus anderen Projekten kopierte
+Betriebsmittel behalten ihre Kennzeichen, bis sie umbenannt werden. Kommandozeile:
+`letter_schemes`, `list_letter_classes`, `list_letter_codes`, `set_letter_code`,
+`renumber_devices --letter_codes`.
 
 **Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist der in der Eigenschaft
 *Typkennzeichen (%)* eines Betriebsmittels gesetzte Typ, sonst die Typnummer seines

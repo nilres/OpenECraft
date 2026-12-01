@@ -310,6 +310,7 @@ First address of the subnet, e.g. 192.168.0.0	Перша адреса підме
 First byte of the inputs (and outputs)	Перший байт входів (і виходів)
 First byte of the outputs if it differs; -1 removes it	Перший байт виходів, якщо відрізняється; -1 вилучає його
 First counter value (default 1)	Перше значення лічильника (за замовчуванням 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Спочатку дати пристроям, літери яких не відповідають літерним кодам проєкту, код їхнього класу (-K3 на -QA3, з усіма їхніми функціями)
 First page number (default 1)	Номер першої сторінки (за замовчуванням 1)
 First port as station:port, e.g. PLC1:X1 P2	Перший порт у форматі станція:порт, напр. PLC1:X1 P2
 First row with the column names	Перший рядок із назвами стовпців
@@ -441,6 +442,7 @@ Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
 Length of a shield pigtail in mm	Довжина косички екрана в мм
+Letter-code class (list_letter_codes), e.g. relay	Клас літерного коду (list_letter_codes), напр. relay
 Library id or customer rule set name to no longer verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким більше не виконується перевірка
 Library id or customer rule set name to verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким виконується перевірка
 Library the symbols are listed under (default: KiCad)	Бібліотека, у якій перелічуються символи (за замовчуванням: KiCad)
@@ -472,6 +474,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Перелічує шланги й трубопроводи (з’єднання між портами гідро-/пневмотехніки) із середовищем, номінальним розміром, кольором і довжиною
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Перелічує елементи компонування шафи в порядку монтажу з місцем, розміром, виробом і станом монтажу
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Перелічує схеми маркування для програм маркування (вбудовані та проєкту) і вибрану схему
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Виводить класи літерних кодів з літерами їхніх символів і їхнім кодом у системі проєкту
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
 Lists the pages of the project	Перелічує сторінки проєкту
 Lists the placement schemes with their properties and the number of symbols using them	Перелічує схеми розміщення з їхніми властивостями та кількістю символів, що їх використовують
@@ -875,6 +878,7 @@ Sets how the terminals of a jumper are bridged	Задає спосіб з’єд
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задає оконцювання кінців проводів без вибраного оконцювання: з наконечниками або без них, і з подвійними наконечниками там, де два проводи підключені до однієї точки
 Sets property values of an object; an empty value removes it	Задає значення властивостей об’єкта; порожнє значення вилучає його
 Sets the aspects the pages use	Задає аспекти, які використовують сторінки
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Задає код, який отримують нові пристрої класу літерного коду (напр. реле KF, контактор QA); система стає власною системою проєкту, починаючи з кодів обраної раніше, і шаблон проєкту передає її далі
 Sets the collision class of a panel item (empty: automatic)	Задає клас колізій елемента компонування (порожньо: автоматично)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Задає параметри за замовчуванням для шлангів, які не мають власних значень, і префікс номерів шлангів
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Задає відстань між двома класами колізій або дозволяє їм перекриватися; замінює правило для тих самих класів
@@ -1012,6 +1016,7 @@ The plinth height must not be negative	Висота цоколя не може �
 The plot frame {} is in use	Рамка аркуша {} використовується
 The plugin program did not answer within {} s and was stopped	Програма плагіна не відповіла за {} с і була зупинена
 The plugin program failed: {}	Помилка програми плагіна: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
 The text height must be at least 0.5 mm	Висота тексту має бути щонайменше 0,5 мм

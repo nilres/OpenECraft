@@ -193,7 +193,6 @@ Redoes the last undone change	最後に元に戻した変更をやり直しま�
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
-Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Replace a template of the same name	同じ名前のテンプレートを置き換える
 Replace the file at path if it exists	path のファイルが存在する場合は置き換える
 Replace the project parts by their newer server versions	プロジェクト部品をサーバーの新しいバージョンに置き換える

@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
+A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
@@ -836,6 +837,7 @@ Length (m)	Lungime (m)
 Length (mm)	Lungime (mm)
 Length known (not calculated)	Lungime cunoscută (necalculată)
 Letter codes of the device tags	Codurile de litere ale identificatorilor de dispozitiv
+Letter codes of the project	Codurile de litere ale proiectului
 Letter landscape	Letter vedere
 Letters (A, B, C)	Litere (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litere dinainte de IEC 81346: -K1 releu și contactor, -H1 lampă de semnalizare, -V1 diodă, -Y1 electrovalvă
@@ -1739,6 +1741,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Producătorul ansambl
 The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
+The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
@@ -1896,6 +1899,7 @@ Unknown cable {}	Cablu necunoscut {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
 Unknown job {}	Comandă de lucru necunoscută {}
+Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown macro box	Casetă macro necunoscută
 Unknown name {} in the formula	Nume necunoscut {} în formulă

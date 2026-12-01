@@ -308,6 +308,7 @@ First address of the subnet, e.g. 192.168.0.0	サブネットの先頭アドレ�
 First byte of the inputs (and outputs)	入力 (および出力) の先頭バイト
 First byte of the outputs if it differs; -1 removes it	出力の先頭バイト (異なる場合)。-1 で削除
 First counter value (default 1)	カウンターの開始値 (既定 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先に、文字がプロジェクトの英字コードに合わない機器にそのクラスのコードを付けます (-K3 から -QA3、すべての機能とともに)
 First page number (default 1)	最初のページ番号 (既定 1)
 First port as station:port, e.g. PLC1:X1 P2	1 つ目のポート (ステーション:ポート、例: PLC1:X1 P2)
 First row with the column names	最初の行に列名を含める
@@ -436,6 +437,7 @@ Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
+Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Line in the source language	ソース言語の行
@@ -466,6 +468,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	ホースと配管 (流体ポート間の接続) を媒体、呼び径、色、長さと共に一覧表示します
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	盤レイアウトのアイテムを取付順に位置、サイズ、部品、取付状況とともに一覧表示します
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
@@ -868,6 +871,7 @@ Sets how the terminals of a jumper are bridged	ジャンパーの端子の橋絡
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	端末処理が選ばれていない電線端の処理を設定します: フェルール付きか剥き出しか、2本の電線が接続ポイントを共有する場合はツインフェルール
 Sets property values of an object; an empty value removes it	オブジェクトのプロパティ値を設定します。空の値を指定すると削除されます
 Sets the aspects the pages use	ページで使用するアスペクトを設定します
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	英字コードのクラスの新しい機器が受け取るコードを設定します (例: リレー KF、コンタクタ QA)。スキームはプロジェクト独自のものになり、以前に選んだスキームのコードから始まり、プロジェクトテンプレートが引き継ぎます
 Sets the collision class of a panel item (empty: automatic)	盤アイテムの干渉クラスを設定します (空欄: 自動)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	独自の値を設定していないホースの既定値と、ホース番号のプレフィックスを設定します
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	2 つの干渉クラス間の距離を設定するか、重なりを許可します。同じクラスのルールは置き換えられます
@@ -1005,6 +1009,7 @@ The plinth height must not be negative	台座の高さに負の値は指定で�
 The plot frame {} is in use	図枠 {} は使用中です
 The plugin program did not answer within {} s and was stopped	プラグインプログラムが {} 秒以内に応答しなかったため停止しました
 The plugin program failed: {}	プラグインプログラムが失敗しました: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります

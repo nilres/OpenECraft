@@ -308,6 +308,7 @@ First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예
 First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이트
 First byte of the outputs if it differs; -1 removes it	출력의 첫 번째 바이트(다른 경우). -1이면 제거
 First counter value (default 1)	첫 카운터 값(기본값 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	먼저 문자가 프로젝트의 문자 코드에 맞지 않는 장치에 해당 클래스의 코드를 부여합니다(-K3에서 -QA3로, 모든 기능과 함께)
 First page number (default 1)	첫 페이지 번호(기본값 1)
 First port as station:port, e.g. PLC1:X1 P2	station:port 형식의 첫 번째 포트(예: PLC1:X1 P2)
 First row with the column names	열 이름이 있는 첫 행
@@ -436,6 +437,7 @@ Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
+Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
 Library id or customer rule set name to no longer verify against	더 이상 검증 기준으로 사용하지 않을 라이브러리 ID 또는 고객 규칙 세트 이름
 Library id or customer rule set name to verify against	검증 기준으로 사용할 라이브러리 ID 또는 고객 규칙 세트 이름
 Line in the source language	원본 언어의 줄
@@ -466,6 +468,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	매체, 호칭경, 색상 및 길이와 함께 호스와 배관(유체 포트 간 연결)을 나열합니다
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	문자 코드 클래스를 기호의 문자 및 프로젝트 스키마의 코드와 함께 나열합니다
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
 Lists the placement schemes with their properties and the number of symbols using them	배치 스키마를 해당 속성 및 이를 사용하는 심볼 수와 함께 나열합니다
@@ -868,6 +871,7 @@ Sets how the terminals of a jumper are bridged	점퍼의 단자를 연결하는 
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	마감을 선택하지 않은 전선 끝의 처리를 설정합니다: 페룰 또는 피복만 벗김, 두 전선이 연결 지점을 공유하는 곳에는 이중 페룰
 Sets property values of an object; an empty value removes it	개체의 속성 값을 설정합니다. 값이 비어 있으면 제거됩니다
 Sets the aspects the pages use	페이지에 사용할 측면을 설정합니다
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	문자 코드 클래스의 새 장치가 받는 코드를 설정합니다(예: 릴레이 KF, 접촉기 QA). 스키마는 이전에 선택한 스키마의 코드에서 시작하는 프로젝트 고유의 스키마가 되며, 프로젝트 템플릿이 이를 전달합니다
 Sets the collision class of a panel item (empty: automatic)	패널 항목의 충돌 클래스를 설정합니다(비워 두면 자동)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	고유 값을 설정하지 않은 호스의 기본값과 호스 번호 접두사를 설정합니다
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	두 충돌 클래스 간 거리를 설정하거나 겹침을 허용합니다. 같은 클래스의 규칙을 대체합니다
@@ -1005,6 +1009,7 @@ The plinth height must not be negative	받침대 높이는 음수일 수 없습�
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
 The plugin program did not answer within {} s and was stopped	플러그인 프로그램이 {}초 안에 응답하지 않아 중지되었습니다
 The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어야 합니다

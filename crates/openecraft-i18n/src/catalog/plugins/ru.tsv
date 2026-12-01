@@ -310,6 +310,7 @@ First address of the subnet, e.g. 192.168.0.0	Первый адрес подсе
 First byte of the inputs (and outputs)	Первый байт входов (и выходов)
 First byte of the outputs if it differs; -1 removes it	Первый байт выходов, если отличается; -1 удаляет его
 First counter value (default 1)	Первое значение счётчика (по умолчанию 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Сначала дать устройствам, буквы которых не соответствуют буквенным кодам проекта, код их класса (-K3 в -QA3, со всеми их функциями)
 First page number (default 1)	Номер первого листа (по умолчанию 1)
 First port as station:port, e.g. PLC1:X1 P2	Первый порт в виде станция:порт, например PLC1:X1 P2
 First row with the column names	Первая строка с именами столбцов
@@ -441,6 +442,7 @@ Length in metres	Длина в метрах
 Length in metres (default from the node positions)	Длина в метрах (по умолчанию по положениям узлов)
 Length inside an enclosure per end in metres	Длина внутри корпуса на конец в метрах
 Length of a shield pigtail in mm	Длина косички экрана в мм
+Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
 Library id or customer rule set name to no longer verify against	ID библиотеки или имя набора правил заказчика, по которому больше не выполняется проверка
 Library id or customer rule set name to verify against	ID библиотеки или имя набора правил заказчика, по которому выполняется проверка
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)
@@ -472,6 +474,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Выводит список шлангов и труб (соединений между портами гидропневматики) со средой, условным проходом, цветом и длиной
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the pages of the project	Выводит список листов проекта
 Lists the placement schemes with their properties and the number of symbols using them	Выводит список схем размещения с их свойствами и числом использующих их символов
@@ -875,6 +878,7 @@ Sets how the terminals of a jumper are bridged	Задаёт способ сое�
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задаёт оконцевание концов проводов без выбранного оконцевания: с наконечниками или без них, и с двойными наконечниками там, где два провода подключены к одной точке
 Sets property values of an object; an empty value removes it	Задаёт значения свойств объекта; пустое значение удаляет свойство
 Sets the aspects the pages use	Задаёт аспекты, используемые листами
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Задаёт код, который получают новые устройства класса буквенного кода (напр. реле KF, контактор QA); система становится собственной системой проекта, начиная с кодов выбранной ранее, и шаблон проекта передаёт её дальше
 Sets the collision class of a panel item (empty: automatic)	Задаёт класс коллизий элемента компоновки (пусто: автоматически)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Задаёт значения по умолчанию для шлангов без собственных значений и префикс номеров шлангов
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Задаёт расстояние между двумя классами коллизий или разрешает их перекрытие; заменяет правило для тех же классов
@@ -1012,6 +1016,7 @@ The plinth height must not be negative	Высота цоколя не может
 The plot frame {} is in use	Рамка листа {} используется
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The text height must be at least 0.5 mm	Высота текста должна быть не меньше 0,5 мм

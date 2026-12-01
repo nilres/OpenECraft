@@ -20,6 +20,7 @@
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En apparatbeteckning får inte vara tom
+A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
@@ -836,6 +837,7 @@ Length (m)	Längd (m)
 Length (mm)	Längd (mm)
 Length known (not calculated)	Längd känd (inte beräknad)
 Letter codes of the device tags	Apparatbeteckningarnas bokstavskoder
+Letter codes of the project	Projektets bokstavskoder
 Letter landscape	Letter liggande
 Letters (A, B, C)	Bokstäver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bokstäver före IEC 81346: -K1 relä och kontaktor, -H1 signallampa, -V1 diod, -Y1 magnetventil
@@ -1739,6 +1741,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Tillverkaren av koppl
 The board has no outline on the layer Edge.Cuts	Kretskortet har ingen kontur på lagret Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Skåpraden i sitt rum: L-format planritning, innervägg, dörr och fönster, skåpraden på sin plats, en skena med ett vägguttag, en väggmonterad nödbelysning och en kabelstege under taket.
 The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
+The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
 The coordinates of the reference point must be numbers	Referenspunktens koordinater måste vara tal
@@ -1896,6 +1899,7 @@ Unknown cable {}	Okänd kabel {}
 Unknown device: {}	Okänd enhet: {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
 Unknown job {}	Okänd order {}
+Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
 Unknown macro box	Okänd makroruta
 Unknown name {} in the formula	Okänt namn {} i formeln

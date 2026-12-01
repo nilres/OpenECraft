@@ -17,6 +17,7 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 A device tag must not be empty	设备标识不能为空
+A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
@@ -816,6 +817,7 @@ Length (m)	长度 (m)
 Length (mm)	长度 (mm)
 Length known (not calculated)	已知长度（不计算）
 Letter codes of the device tags	设备标识符的字母代码
+Letter codes of the project	项目的字母代码
 Letter landscape	Letter 横向
 Letters (A, B, C)	字母（A、B、C）
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 之前的字母：-K1 继电器和接触器、-H1 信号灯、-V1 二极管、-Y1 电磁阀
@@ -1705,6 +1707,7 @@ The archive was written by a newer version (archive version {})	该归档由更�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	必须指明成套设备制造商 (IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	并柜后的控制柜在其房间中：L 形平面图、内墙、门和窗、放置到位的并柜、墙上带插座的导轨、墙装应急灯以及顶部下方的电缆桥架。
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
+The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
 The configuration is not a JSON object	配置不是 JSON 对象
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	第一次发布后的输送机：已发布并锁定的修订、此后标记的更改、带红线标注的审查注释、一个变更请求、处于审批流程中的修订 B 以及用于比较的基线。
 The coordinates of the reference point must be numbers	参考点的坐标必须是数字
@@ -1855,6 +1858,7 @@ Unknown cable {}	未知电缆 {}
 Unknown device: {}	未知设备：{}
 Unknown function {} in the formula	公式中有未知运算 {}
 Unknown job {}	未知作业 {}
+Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown macro	未知宏
 Unknown macro box	未知宏边框
 Unknown name {} in the formula	公式中有未知名称 {}

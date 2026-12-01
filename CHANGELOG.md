@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
+  Codes of the classes* lists every letter-code class with the letters of its symbols
+  and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a
+  push button): the scheme becomes the project's own, starting with the codes of the one
+  chosen before, and a project template passes it on to the projects created from it.
+  Commands `list_letter_codes` and `set_letter_code`; `renumber_devices --letter_codes`
+  first gives the devices whose letters do not fit the code of their class.
 - **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
   which page they lead to (`targets` of the answer to `report`), so a table of contents
   built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps

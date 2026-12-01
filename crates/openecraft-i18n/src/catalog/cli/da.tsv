@@ -200,7 +200,6 @@ Redoes the last undone change	Gentager den sidst fortrudte ændring
 Remove the grants of the user or group (only of this role and scope, if given)	Fjern brugerens eller gruppens tildelinger (kun for denne rolle og dette område, hvis angivet)
 Remove the parts assigned so far	Fjern de hidtil tildelte artikler
 Removes a file from a part on the parts server	Fjerner en fil fra en artikel på artikelserveren
-Rename the devices whose letters do not fit the scheme	Omdøb de enheder, hvis bogstaver ikke passer til skemaet
 Replace a template of the same name	Erstat en skabelon med samme navn
 Replace the file at path if it exists	Erstat filen på path, hvis den findes
 Replace the project parts by their newer server versions	Erstat projektartiklerne med deres nyere serverversioner
