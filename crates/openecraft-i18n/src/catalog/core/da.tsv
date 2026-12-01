@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
 Report pages	Rapportsider
+Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst
 Residual current device	Fejlstrømsafbryder
 Residual current device 1-pole	Fejlstrømsafbryder 1-polet
 Residual current device 2-pole	Fejlstrømsafbryder 2-polet

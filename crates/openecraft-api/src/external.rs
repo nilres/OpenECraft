@@ -256,10 +256,12 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "form_customization",
 ];
 
-/// Sends a request; `{"error": …}` becomes an error.
+/// Sends a request; `{"error": …}` becomes an error. Every request names the
+/// language the host generates its texts in.
 fn ask(transport: &Transport, mut request: Value) -> Result<Value, String> {
     request["api"] = API_VERSION.into();
     request["project_features"] = json!(PROJECT_FEATURES);
+    request["lang"] = openecraft_i18n::lang().code().into();
     let answer = transport(&request)?;
     match answer.get("error") {
         Some(e) => Err(e.as_str().map(String::from).unwrap_or_else(|| e.to_string())),
@@ -277,6 +279,14 @@ fn decode<T: for<'a> Deserialize<'a>>(v: Value) -> Result<T, String> {
 
 fn text(s: String, name: &str) -> Text {
     Text::Owned(if s.is_empty() { name.to_string() } else { s })
+}
+
+/// Where a row of a report leads: a page (index in `pages`) and an item on it.
+#[derive(Deserialize)]
+struct TargetDesc {
+    page: usize,
+    #[serde(default)]
+    item: u64,
 }
 
 #[derive(Deserialize)]
@@ -334,11 +344,16 @@ impl Plugin for External {
                     headers: Vec<String>,
                     #[serde(default)]
                     rows: Vec<Vec<String>>,
+                    /// Per row; a page the project does not have leads nowhere.
+                    #[serde(default)]
+                    targets: Vec<Option<TargetDesc>>,
                 }
                 let a: Answer = decode(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj) }))?)?;
                 let mut table = Table::new(a.headers);
+                let mut targets = a.targets.into_iter();
                 for row in a.rows {
-                    table.push(row, None);
+                    let target = targets.next().flatten().filter(|t| t.page < prj.pages.len()).map(|t| (t.page, t.item));
+                    table.push(row, target);
                 }
                 Ok(table)
             })

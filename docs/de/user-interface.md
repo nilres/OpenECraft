@@ -13,7 +13,10 @@ des Hauptfensters: Ziehen verschiebt das Fenster, ein Doppelklick maximiert es,
 Minimieren, Maximieren und Schließen stehen an ihrem rechten Ende und die Ränder des
 Fensters ändern seine Größe (*Einstellungen › Erscheinungsbild › Titelleiste des Systems
 verwenden* gibt dem Fenster die Titelleiste des Systems zurück; die Befehlszeilenoption
-`--system-title-bar` startet den Editor mit ihr und schaltet die Einstellung ein); andockbare **Fenster** für die Seite, die
+`--system-title-bar` startet den Editor mit ihr und schaltet die Einstellung ein; mit
+einem Intel-Grafiktreiber bis Build 20.19, etwa dem der HD Graphics 4400 und 4600, behält
+das Fenster sie immer, da diese Treiber ein Fenster ohne sie gegen den Mauszeiger
+verschoben zeichnen); andockbare **Fenster** für die Seite, die
 Navigatoren, das Einfügezentrum, die Eigenschaften, die Meldungen und jedes Werkzeug;
 eine **Statusleiste** mit Position, Raster, Ebene, Zoom, Sprache, Prüfergebnissen und den
 Meldungen der Sitzung.

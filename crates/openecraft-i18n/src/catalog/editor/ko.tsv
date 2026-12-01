@@ -2392,6 +2392,7 @@ Theme	테마
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
 Thickness	두께
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다
+This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	이 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 마우스 포인터와 다른 위치에 그립니다. OpenECraft는 시스템 제목 표시줄을 유지합니다
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	이 설치는 패키지 관리자나 수동으로 업데이트됩니다. OpenECraft는 새 릴리스를 알리기만 합니다.
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.

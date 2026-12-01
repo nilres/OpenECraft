@@ -339,6 +339,9 @@ pub struct App {
     decorated: bool,
     /// Graphics card, driver and OpenGL version, for bug reports (read once).
     graphics: Option<String>,
+    /// The graphics driver draws the main window shifted without the frame of the system:
+    /// it keeps that frame (`window_frame_ui::frame_needed_by_driver`).
+    driver_frame: bool,
     /// The document pane the user worked in last (keys go to it).
     active_doc: Pane,
     /// The pane last clicked (F6 cycles from it).
@@ -676,6 +679,7 @@ impl App {
             own_windows: false,
             decorated: !openecraft_ui::io::OWN_TITLE_BAR,
             graphics: None,
+            driver_frame: false,
             active_doc: Pane::Page,
             active_pane: None,
             page_tabs: Vec::new(),
@@ -1400,10 +1404,8 @@ impl eframe::App for App {
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
+        self.read_graphics(frame.gl().map(|gl| gl.as_ref()));
         self.follow_title_bar(&ctx);
-        if self.graphics.is_none() {
-            self.graphics = Some(frame.gl().map(|gl| window_frame_ui::graphics(gl)).unwrap_or_else(|| "none".into()));
-        }
         crate::style::set_dark(self.dark);
         self.apply_scale(&ctx);
         self.panel_ui.wall_opacity = self.shell.wall_opacity;

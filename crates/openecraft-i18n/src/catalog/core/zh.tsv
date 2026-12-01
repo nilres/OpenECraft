@@ -1411,6 +1411,7 @@ Remote I/O {} has no controller	分布式 I/O {} 没有控制器
 Replace needs the text to find	替换需要提供要查找的文本
 Replacement part number	替换部件编号
 Report pages	报表页
+Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
 Residual current device	剩余电流保护装置
 Residual current device 1-pole	剩余电流保护装置，1 极
 Residual current device 2-pole	剩余电流保护装置，2 极

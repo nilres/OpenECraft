@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	Rozproszone wejścia/wyjścia {} nie mają stero
 Replace needs the text to find	Zamiana wymaga tekstu do wyszukania
 Replacement part number	Numer artykułu zamiennego
 Report pages	Strony raportów
+Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
 Residual current device	Wyłącznik różnicowoprądowy
 Residual current device 1-pole	Wyłącznik różnicowoprądowy 1-biegunowy
 Residual current device 2-pole	Wyłącznik różnicowoprądowy 2-biegunowy

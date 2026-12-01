@@ -1442,6 +1442,7 @@ Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
 Report pages	Rapportpagina's
+Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
 Residual current device	Aardlekschakelaar
 Residual current device 1-pole	Aardlekschakelaar 1-polig
 Residual current device 2-pole	Aardlekschakelaar 2-polig

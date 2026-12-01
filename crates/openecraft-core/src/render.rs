@@ -146,15 +146,16 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
     let frame = crate::frame::of_page(prj, page_i);
     match page.kind {
         PageKind::Cover => draw_cover(d, prj, &frame),
-        PageKind::Report(kind) => {
-            if let Some(t) = crate::report_blocks::page_table(prj, an, page_i) {
+        PageKind::Report(kind) => match crate::report_blocks::page_table(prj, an, page_i) {
+            Some(t) => {
                 if let Some(layout) = &t.layout {
                     crate::forms::draw_layout(d, layout, &t, prj, page_i, frame.area().min);
                 } else if !(t.graphic && report_graphics::draw(d, kind, &t, &frame)) {
                     draw_report(d, &t, &frame);
                 }
             }
-        }
+            None => draw_missing_report(d, kind, &frame),
+        },
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame),
@@ -1448,6 +1449,15 @@ pub const REPORT_ROWS_PER_PAGE: usize = crate::report_blocks::ROWS_PER_PAGE;
 
 /// Height of the terminal line-up drawing above the table.
 const LINEUP_H: f32 = 58.0;
+
+/// A report page whose report no plugin provides (a plugin that is not loaded) and
+/// that has no frozen table: says so instead of staying empty.
+fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::PlotFrame) {
+    let area = frame.area();
+    d.text(p(area.min.x + 7.0, area.min.y + 9.0), &kind.title(), 6.0, Anchor::Left, VAnchor::Middle, Ink::Text);
+    let note = tr_fmt!("Report {} is not available: the plugin that provides it is not loaded", kind.as_str());
+    d.text(area.center(), &note, 3.5, Anchor::Center, VAnchor::Middle, Ink::Text);
+}
 
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
     let area = frame.area();

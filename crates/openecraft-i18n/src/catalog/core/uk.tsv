@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	Розподілений ввід/вивід {} 
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
 Report pages	Сторінки звітів
+Report {} is not available: the plugin that provides it is not loaded	Звіт {} недоступний: плагін, який його надає, не завантажено
 Residual current device	Пристрій захисного вимкнення
 Residual current device 1-pole	Пристрій захисного вимкнення, 1-полюсний
 Residual current device 2-pole	Пристрій захисного вимкнення, 2-полюсний

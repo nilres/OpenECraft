@@ -139,6 +139,8 @@ fn the_page_of_a_symbol_names_its_category_and_its_drawing() {
     assert_eq!(image["license"], "../../LICENSE-MIT");
     assert_eq!(image["acquireLicensePage"], "../../symbols/no-contact/");
     assert_eq!(image["creditText"], "OpenECraft");
+    assert_eq!(image["copyrightNotice"], COPYRIGHT);
+    assert!(include_str!("../../../../LICENSE-MIT").lines().any(|line| line == COPYRIGHT), "the notice is the line of the license");
     let german = openecraft_i18n::with_lang(Lang::De, || html(&crate::symbols::symbol_page(def, Lang::De), Lang::De));
     assert_eq!(structured(&german)["primaryImageOfPage"]["name"], "Symbol: Schließer");
     assert_eq!(structured(&german)["primaryImageOfPage"]["acquireLicensePage"], "../../symbols/no-contact/de.html");

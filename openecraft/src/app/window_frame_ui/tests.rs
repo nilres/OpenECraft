@@ -96,3 +96,36 @@ fn the_command_line_option_keeps_the_title_bar_of_the_system() {
     let expected = openecraft_ui::io::OWN_TITLE_BAR.then_some(false);
     assert_eq!(app.decorations_to_send(), expected, "turned off in the settings, the app's title bar comes back");
 }
+
+#[test]
+fn old_intel_drivers_keep_the_frame_of_the_system() {
+    // The PC of issue #339 and the one of egui #2770.
+    assert!(frame_needed_by_driver("Intel", "Intel(R) HD Graphics 4400", "4.3.0 - Build 20.19.15.4835"));
+    assert!(frame_needed_by_driver("Intel", "Intel(R) HD Graphics 4600", "4.3.0 - Build 20.19.15.4624"));
+    assert!(frame_needed_by_driver("Intel", "Intel(R) HD Graphics 4000", "4.0.0 - Build 10.18.10.4358"));
+    // The laptop of the same reporter, where 0.1.4 works, and other drivers.
+    assert!(!frame_needed_by_driver("Intel", "Intel(R) HD Graphics 620", "4.6.0 - Build 27.20.100.8681"));
+    assert!(!frame_needed_by_driver("Intel", "Intel(R) UHD Graphics 630", "4.6.0 - Build 31.0.101.2111"));
+    assert!(!frame_needed_by_driver("NVIDIA Corporation", "NVIDIA GeForce RTX 3060/PCIe/SSE2", "4.6.0 NVIDIA 560.94"));
+    assert!(!frame_needed_by_driver("ATI Technologies Inc.", "AMD Radeon RX 6600", "4.6.0 Compatibility Profile Context 24.10.1.240924"));
+    assert!(!frame_needed_by_driver("Intel", "Mesa Intel(R) HD Graphics 4400 (HSW GT2)", "4.6 (Core Profile) Mesa 24.0.5"), "Linux");
+    assert!(!frame_needed_by_driver("", "", ""));
+}
+
+#[test]
+fn a_driver_that_draws_the_window_shifted_gets_the_frame_of_the_system() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.own_windows = true;
+    app.driver_frame = true;
+    assert!(!app.own_title_bar(), "whatever the setting says");
+    let expected = openecraft_ui::io::OWN_TITLE_BAR.then_some(true);
+    assert_eq!(app.decorations_to_send(), expected);
+    assert!(!app.shell.system_title_bar, "nothing is stored: another graphics card gets the app's title bar again");
+    // Without a context (the tests, a renderer without OpenGL) nothing is read.
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.read_graphics(None);
+    assert_eq!(app.graphics.as_deref(), Some("none"));
+    assert!(!app.driver_frame);
+}
