@@ -263,7 +263,7 @@ impl App {
         let place = tr_fmt!("3. Insert › Insert center ({}): search a symbol and click into the page to place it. Select a coil, then place contacts: they are assigned to it and numbered.", sc.cmd_text(Cmd::InsertCenter));
         let wires = tr_fmt!("4. Draw wires with the wire tool ({}); they end on connection points. Potentials and interruption points name the nets across pages.", sc.cmd_text(Cmd::WireTool));
         let steps: [(String, usize); 8] = [
-            (tr("1. File › New creates a project (or open the demo from the start page).").to_string(), 1),
+            (tr("1. File › New creates a project (or open the demo from File › Start).").to_string(), 1),
             (tr("2. Home › Page adds pages; the page properties give them a structure (=A1 +CAB1).").to_string(), 2),
             (place, 3),
             (wires, 4),

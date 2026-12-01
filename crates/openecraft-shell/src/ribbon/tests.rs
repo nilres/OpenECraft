@@ -32,6 +32,21 @@ fn the_backstage_offers_files_and_settings() {
 }
 
 #[test]
+fn file_start_works_without_a_project() {
+    assert_eq!(BACKSTAGE[0], Entry::Page(Page::Start), "the first page of the File tab");
+    assert!(!Page::Start.needs_project());
+    for &c in Page::Start.commands() {
+        assert!(!commands::needs_project(c), "{c:?}");
+    }
+    for p in [Page::Export, Page::Print, Page::Info] {
+        assert!(p.needs_project(), "{p:?} shows the open project");
+    }
+    for p in [Page::New, Page::Open, Page::Import, Page::Help] {
+        assert!(!p.needs_project(), "{p:?}");
+    }
+}
+
+#[test]
 fn key_tips_take_free_letters_of_the_titles() {
     let titles: Vec<String> = ["Paste", "Cut", "Copy", "Paste special", "?"].iter().map(|s| s.to_string()).collect();
     let tips = key_tips(&titles, &['F']);

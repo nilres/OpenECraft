@@ -207,27 +207,27 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
             ui.end_row();
             ui.label(tr("Ambient temperature"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut c.ambient_min).speed(0.5).range(-50.0..=80.0).suffix(" °C"));
+                ui.add(egui::DragValue::new(&mut c.ambient_min).speed(0.5).range(-50.0..=80.0).clamp_existing_to_range(false).suffix(" °C"));
                 ui.label("…");
-                ui.add(egui::DragValue::new(&mut c.ambient_max).speed(0.5).range(-50.0..=80.0).suffix(" °C"));
+                ui.add(egui::DragValue::new(&mut c.ambient_max).speed(0.5).range(-50.0..=80.0).clamp_existing_to_range(false).suffix(" °C"));
             });
             ui.end_row();
             ui.label(tr("Inside temperature"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut c.inside_min).speed(0.5).range(-50.0..=80.0).suffix(" °C"));
+                ui.add(egui::DragValue::new(&mut c.inside_min).speed(0.5).range(-50.0..=80.0).clamp_existing_to_range(false).suffix(" °C"));
                 ui.label("…");
-                ui.add(egui::DragValue::new(&mut c.inside_max).speed(0.5).range(-50.0..=80.0).suffix(" °C"));
+                ui.add(egui::DragValue::new(&mut c.inside_max).speed(0.5).range(-50.0..=80.0).clamp_existing_to_range(false).suffix(" °C"));
             });
             ui.end_row();
             ui.label(tr("Additional power loss"));
-            ui.add(egui::DragValue::new(&mut c.extra_loss).speed(1.0).range(0.0..=100000.0).suffix(" W"))
+            ui.add(egui::DragValue::new(&mut c.extra_loss).speed(1.0).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" W"))
                 .on_hover_text(tr("Power loss not covered by the parts (tech data Power loss: 7.5 W)"));
             ui.end_row();
             ui.label(tr("Altitude"));
-            ui.add(egui::DragValue::new(&mut c.altitude).speed(10.0).range(0.0..=5000.0).suffix(" m")).on_hover_text(tr("Thinner air needs more air flow"));
+            ui.add(egui::DragValue::new(&mut c.altitude).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Thinner air needs more air flow"));
             ui.end_row();
             ui.label(tr("Relative humidity"));
-            ui.add(egui::DragValue::new(&mut c.humidity).speed(1.0).range(0.0..=100.0).suffix(" %")).on_hover_text(tr("At the highest ambient temperature; the heater keeps the dew point. 0 = not considered"));
+            ui.add(egui::DragValue::new(&mut c.humidity).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" %")).on_hover_text(tr("At the highest ambient temperature; the heater keeps the dew point. 0 = not considered"));
             ui.end_row();
             ui.label("");
             ui.checkbox(&mut c.sealed, tr("Keep the degree of protection")).on_hover_text(tr("No filter fans: an air/air heat exchanger or a cooling unit"));
@@ -308,13 +308,13 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
                 e.elevation = known.then_some(0.0);
             }
             if let Some(h) = &mut e.elevation {
-                ui.add(egui::DragValue::new(h).speed(5.0).range(0.0..=5000.0).suffix(" mm"));
+                ui.add(egui::DragValue::new(h).speed(5.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
             }
         });
         let r = &mut prj.layout.checks;
         let row = |ui: &mut egui::Ui, label: &str, v: &mut f32, max: f32, suffix: &str, tip: &str| {
             ui.label(label);
-            let resp = ui.add(egui::DragValue::new(v).speed(1.0).range(0.0..=max).suffix(suffix));
+            let resp = ui.add(egui::DragValue::new(v).speed(1.0).range(0.0..=max).clamp_existing_to_range(false).suffix(suffix));
             if !tip.is_empty() {
                 resp.on_hover_text(tip);
             }
@@ -323,9 +323,9 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
         let range = |ui: &mut egui::Ui, label: &str, a: &mut f32, b: &mut f32, tip: &str| {
             ui.label(label);
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(a).speed(5.0).range(0.0..=5000.0));
+                ui.add(egui::DragValue::new(a).speed(5.0).range(0.0..=5000.0).clamp_existing_to_range(false));
                 ui.label("…");
-                ui.add(egui::DragValue::new(b).speed(5.0).range(0.0..=5000.0).suffix(" mm"));
+                ui.add(egui::DragValue::new(b).speed(5.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
             })
             .response
             .on_hover_text(tip);
@@ -348,7 +348,7 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
         egui::Grid::new("pchecks_thermal").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             row(ui, tr("Air at devices at most"), &mut r.device_temperature, 150.0, " °C", tr("For parts without temperature data (Max temperature, Operating temperature); 0: not checked"));
             ui.label(tr("Stratification (factor c)"));
-            ui.add(egui::DragValue::new(&mut r.stratification).speed(0.01).range(1.0..=2.0)).on_hover_text(tr("Temperature rise at the roof against the middle (IEC/TR 60890)"));
+            ui.add(egui::DragValue::new(&mut r.stratification).speed(0.01).range(1.0..=2.0).clamp_existing_to_range(false)).on_hover_text(tr("Temperature rise at the roof against the middle (IEC/TR 60890)"));
             ui.end_row();
         });
         ui.label(RichText::new(tr("Manufacturing")).strong());
@@ -365,7 +365,7 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
             for (i, c) in r.classes.iter_mut().enumerate() {
                 class_combo(ui, &format!("cls_a{i}"), &mut c.a, &custom);
                 class_combo(ui, &format!("cls_b{i}"), &mut c.b, &custom);
-                ui.add_enabled(!c.ignore, egui::DragValue::new(&mut c.distance).speed(1.0).range(0.0..=1000.0).suffix(" mm"));
+                ui.add_enabled(!c.ignore, egui::DragValue::new(&mut c.distance).speed(1.0).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
                 ui.checkbox(&mut c.ignore, tr("may overlap"));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                     remove = Some(i);
@@ -1849,8 +1849,8 @@ impl PanelUi {
                 if matches!(it.kind, ItemKind::Device | ItemKind::Accessory) {
                     ui.label(tr("Width × height"));
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0));
-                        ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0));
+                        ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
                     });
                     ui.end_row();
                     ui.label(tr("Mounted on"));
@@ -1874,8 +1874,8 @@ impl PanelUi {
                     ui.end_row();
                     ui.label(tr("Depth / mounted at"));
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut it.d).speed(0.5).range(1.0..=2000.0));
-                        ui.add(egui::DragValue::new(&mut it.z).speed(0.5).range(0.0..=2000.0).prefix("z "));
+                        ui.add(egui::DragValue::new(&mut it.d).speed(0.5).range(1.0..=2000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut it.z).speed(0.5).range(0.0..=2000.0).clamp_existing_to_range(false).prefix("z "));
                     });
                     ui.end_row();
                 } else if it.kind == ItemKind::Cutout && room_wall {
@@ -1902,8 +1902,8 @@ impl PanelUi {
                     ui.label(tr("Width × height"));
                     let floor = it.y + it.h;
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut it.w).speed(5.0).range(100.0..=20_000.0));
-                        ui.add(egui::DragValue::new(&mut it.h).speed(5.0).range(100.0..=room_height).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut it.w).speed(5.0).range(100.0..=20_000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut it.h).speed(5.0).range(100.0..=room_height).clamp_existing_to_range(false).suffix(" mm"));
                     });
                     ui.end_row();
                     let mut sill = room_height - floor;
@@ -1911,7 +1911,7 @@ impl PanelUi {
                         sill = 0.0;
                     } else {
                         ui.label(tr("Above the floor"));
-                        ui.add(egui::DragValue::new(&mut sill).speed(5.0).range(0.0..=room_height).suffix(" mm")).on_hover_text(tr("Height of the sill (bottom edge) above the floor"));
+                        ui.add(egui::DragValue::new(&mut sill).speed(5.0).range(0.0..=room_height).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the sill (bottom edge) above the floor"));
                         ui.end_row();
                     }
                     // Openings keep their bottom edge when they grow; doors stand on the floor.
@@ -1925,14 +1925,14 @@ impl PanelUi {
                     ui.end_row();
                     if it.round {
                         ui.label(tr("Diameter"));
-                        if ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=2000.0).suffix(" mm")).changed() {
+                        if ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=2000.0).clamp_existing_to_range(false).suffix(" mm")).changed() {
                             it.h = it.w;
                         }
                     } else {
                         ui.label(tr("Width × height"));
                         ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0));
-                            ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0));
+                            ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
+                            ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
                         });
                     }
                     ui.end_row();
@@ -1942,7 +1942,7 @@ impl PanelUi {
                 } else {
                     ui.label(tr("Length"));
                     let mut len = it.length();
-                    let field = egui::DragValue::new(&mut len).speed(5.0).range(it.min_length()..=5000.0).suffix(" mm");
+                    let field = egui::DragValue::new(&mut len).speed(5.0).range(it.min_length()..=5000.0).clamp_existing_to_range(false).suffix(" mm");
                     if ui.add(field.update_while_editing(false)).changed() {
                         it.set_length(len);
                     }
@@ -1952,7 +1952,7 @@ impl PanelUi {
                     ui.end_row();
                     if it.kind == ItemKind::Rail {
                         ui.label(tr("Standoff height"));
-                        ui.add(egui::DragValue::new(&mut it.z).speed(1.0).range(0.0..=200.0).suffix(" mm"))
+                        ui.add(egui::DragValue::new(&mut it.z).speed(1.0).range(0.0..=200.0).clamp_existing_to_range(false).suffix(" mm"))
                             .on_hover_text(tr("Rail raised on standoffs above the plate (devices on it move up)"));
                         ui.end_row();
                     }
@@ -2165,15 +2165,15 @@ impl PanelUi {
             ui.label(tr("Width × height"));
             let old_width = e.width;
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut e.width).speed(5.0).range(100.0..=5000.0));
-                ui.add(egui::DragValue::new(&mut e.height).speed(5.0).range(100.0..=5000.0));
+                ui.add(egui::DragValue::new(&mut e.width).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
+                ui.add(egui::DragValue::new(&mut e.height).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
             });
             ui.end_row();
             ui.label(tr("Depth"));
-            ui.add(egui::DragValue::new(&mut e.depth).speed(5.0).range(60.0..=2000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut e.depth).speed(5.0).range(60.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             ui.label(tr("Plinth"));
-            ui.add(egui::DragValue::new(&mut e.build.plinth).speed(5.0).range(0.0..=300.0).suffix(" mm")).on_hover_text(tr("Height of the plinth, 0 without plinth"));
+            ui.add(egui::DragValue::new(&mut e.build.plinth).speed(5.0).range(0.0..=300.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the plinth, 0 without plinth"));
             ui.end_row();
             if e.system().is_some_and(|s| s.data.bayable) {
                 ui.label(tr("Bayed"));
@@ -2187,7 +2187,7 @@ impl PanelUi {
             ui.checkbox(&mut e.build.gland_plate, tr("Bottom with removable gland plate"));
             ui.end_row();
             ui.label(tr("Door clearance"));
-            ui.add(egui::DragValue::new(&mut e.door_clearance).speed(1.0).range(0.0..=500.0).suffix(" mm"))
+            ui.add(egui::DragValue::new(&mut e.door_clearance).speed(1.0).range(0.0..=500.0).clamp_existing_to_range(false).suffix(" mm"))
                 .on_hover_text(tr("Space behind the door that devices must keep free (door-mounted devices, handles)"));
             ui.end_row();
             // The leaves keep their shares of a new width.
@@ -2208,7 +2208,7 @@ impl PanelUi {
             if e.door_leaves.len() > 1 {
                 ui.label(tr("Left leaf"));
                 let mut left = e.door_leaves[0].w;
-                let r = ui.add(egui::DragValue::new(&mut left).speed(5.0).range(50.0..=(e.width - 50.0).max(50.0)).suffix(" mm"));
+                let r = ui.add(egui::DragValue::new(&mut left).speed(5.0).range(50.0..=(e.width - 50.0).max(50.0)).clamp_existing_to_range(false).suffix(" mm"));
                 if r.on_hover_text(tr("Width of the left leaf; the right one takes the rest of the front")).changed() && e.door_leaves.len() == 2 {
                     panel::doors::split(e, Some(left));
                 }
@@ -2247,11 +2247,11 @@ impl PanelUi {
         self.routing_section(ui, prj, an, ei);
         ui.horizontal(|ui| {
             ui.label(tr("Wire reserve per connection"));
-            ui.add(egui::DragValue::new(&mut prj.layout.wire_reserve).speed(5.0).range(0.0..=2000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut prj.layout.wire_reserve).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
         });
         ui.horizontal(|ui| {
             ui.label(tr("Duct fill limit"));
-            ui.add(egui::DragValue::new(&mut prj.layout.duct_fill_limit).speed(1.0).range(5.0..=100.0).suffix(" %"))
+            ui.add(egui::DragValue::new(&mut prj.layout.duct_fill_limit).speed(1.0).range(5.0..=100.0).clamp_existing_to_range(false).suffix(" %"))
                 .on_hover_text(tr("The check warns about cable ducts filled above this level"));
         });
         ui.checkbox(&mut prj.layout.ferrules, tr("Wire ends with ferrules")).on_hover_text(tr("Production wire list and bill of materials"));
@@ -2394,8 +2394,8 @@ impl PanelUi {
             ui.label(tr("Width × depth"));
             if e.outline.is_empty() {
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut e.width).speed(10.0).range(500.0..=100_000.0));
-                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(500.0..=100_000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut e.width).speed(10.0).range(500.0..=100_000.0).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(500.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm"));
                 });
             } else {
                 ui.label(tr_fmt!("{} × {} mm, {} walls", format!("{:.0}", e.width), format!("{:.0}", e.depth), e.outline.len()))
@@ -2403,7 +2403,7 @@ impl PanelUi {
             }
             ui.end_row();
             ui.label(tr("Height"));
-            ui.add(egui::DragValue::new(&mut e.height).speed(10.0).range(500.0..=20_000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut e.height).speed(10.0).range(500.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             level = Self::level_row(ui, &levels, e);
             ui.label(if building.is_some() { tr("Place in the building") } else { tr("Place in the plant") });
@@ -2418,7 +2418,7 @@ impl PanelUi {
                 ui.add_enabled_ui(by_hand, |ui| {
                     changed |= ui.add(egui::DragValue::new(&mut place.x).speed(10.0).prefix("x ").suffix(" mm")).changed();
                     changed |= ui.add(egui::DragValue::new(&mut place.z).speed(10.0).prefix("z ").suffix(" mm")).changed();
-                    changed |= ui.add(egui::DragValue::new(&mut place.angle).speed(1.0).range(-360.0..=360.0).suffix(" °")).changed();
+                    changed |= ui.add(egui::DragValue::new(&mut place.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °")).changed();
                 });
                 if changed {
                     site = Some(by_hand.then_some(place));
@@ -2495,7 +2495,7 @@ impl PanelUi {
                 match f {
                     Face::Wall(n) => {
                         let mut length = walls[n as usize].length();
-                        let r = ui.add(egui::DragValue::new(&mut length).speed(10.0).range(panel::MIN_WALL..=100_000.0).suffix(" mm").update_while_editing(false));
+                        let r = ui.add(egui::DragValue::new(&mut length).speed(10.0).range(panel::MIN_WALL..=100_000.0).clamp_existing_to_range(false).suffix(" mm").update_while_editing(false));
                         if r.on_hover_text(tr("Length of the wall; its end moves, the next wall with it")).changed() {
                             match panel::wall_length_set(&corners, n as usize, (length / 10.0).round() * 10.0) {
                                 Ok(o) => new_outline = Some(o),
@@ -2570,8 +2570,8 @@ impl PanelUi {
                 }
                 let mut length = (w.b[0] - w.a[0]).abs() + (w.b[1] - w.a[1]).abs();
                 let mut thickness = w.thickness;
-                let l = ui.add(egui::DragValue::new(&mut length).speed(10.0).range(panel::MIN_WALL..=100_000.0).suffix(" mm")).on_hover_text(tr("Length; its end moves"));
-                let t = ui.add(egui::DragValue::new(&mut thickness).speed(1.0).range(10.0..=1000.0).suffix(" mm")).on_hover_text(tr("Thickness"));
+                let l = ui.add(egui::DragValue::new(&mut length).speed(10.0).range(panel::MIN_WALL..=100_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Length; its end moves"));
+                let t = ui.add(egui::DragValue::new(&mut thickness).speed(1.0).range(10.0..=1000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Thickness"));
                 if l.changed() || t.changed() {
                     change = Some((w.id, (length / 10.0).round() * 10.0, thickness));
                 }
@@ -2661,7 +2661,7 @@ impl PanelUi {
                         changed |= ui.add(egui::DragValue::new(&mut place.x).speed(10.0).prefix("x ").suffix(" mm")).changed();
                         changed |= ui.add(egui::DragValue::new(&mut place.z).speed(10.0).prefix("z ").suffix(" mm")).changed();
                         changed |= ui
-                            .add(egui::DragValue::new(&mut place.angle).speed(1.0).range(-360.0..=360.0).suffix(" °"))
+                            .add(egui::DragValue::new(&mut place.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"))
                             .on_hover_text(tr("Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)"))
                             .changed();
                     });
@@ -2690,7 +2690,7 @@ impl PanelUi {
             if let Some(r) = right {
                 ui.horizontal(|ui| {
                     add = icons::text_button(ui, Icon::Plus, &tr_fmt!("Cable passage to {}", prj.layout.enclosures[r].name)).on_hover_text(tr("Round cutouts facing each other in both side walls")).clicked();
-                    ui.add(egui::DragValue::new(&mut self.passage_diameter).speed(1.0).range(10.0..=300.0).suffix(" mm")).on_hover_text(tr("Diameter"));
+                    ui.add(egui::DragValue::new(&mut self.passage_diameter).speed(1.0).range(10.0..=300.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Diameter"));
                 });
             }
         });
@@ -2786,7 +2786,7 @@ impl PanelUi {
                 ui.horizontal(|ui| {
                     let line_up = ui.button(tr("Line up on the rail")).on_hover_text(tr("The selected devices side by side on the selected rail, from its left end")).clicked();
                     ui.label(tr("Gap"));
-                    ui.add(egui::DragValue::new(&mut self.rail_gap).speed(0.5).range(0.0..=100.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut self.rail_gap).speed(0.5).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" mm"));
                     if line_up && !panel::arrange_on_rail(e, rail, sel, self.rail_gap) {
                         self.status = tr("The devices do not fit onto the rail").to_string();
                     }
@@ -2907,8 +2907,8 @@ impl PanelUi {
             egui::Grid::new("pattern").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Columns × rows"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut pd.nx).range(1..=50));
-                    ui.add(egui::DragValue::new(&mut pd.ny).range(1..=50));
+                    ui.add(egui::DragValue::new(&mut pd.nx).range(1..=50).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut pd.ny).range(1..=50).clamp_existing_to_range(false));
                 });
                 ui.end_row();
                 ui.label(tr("Pitch X / Y"));
@@ -3973,7 +3973,7 @@ impl PanelUi {
             ui.separator();
             ui.horizontal(|ui| {
                 ui.label(tr("Circuits of a generic manifold"));
-                ui.add(egui::DragValue::new(&mut self.manifold_circuits).range(2..=12));
+                ui.add(egui::DragValue::new(&mut self.manifold_circuits).range(2..=12).clamp_existing_to_range(false));
                 if ui.button(tr("Choose")).clicked() {
                     let number = format!("GEN.HCM-{}", self.manifold_circuits);
                     chosen = parts::catalog().iter().find(|p| p.number == number).cloned();

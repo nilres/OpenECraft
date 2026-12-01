@@ -9,7 +9,12 @@ Makrobibliothek speichern (mit der Anwendung gespeichert, JSON-Import / -Export)
 Fenstermakros werden mit der Maus platziert (Geistervorschau, Betriebsmittel erhalten
 neue Kennzeichen), Seitenmakros fügen eine Seite ein.
 Kopierte Makros führen eigene Symboldefinitionen, Betriebsmittelzuordnungen und
-referenzierte Katalogartikel mit. Vorschauen lösen diese mitgeführten Definitionen vor
+referenzierte Katalogartikel mit, für ihre Klemmen, Steckerstifte und SPS-Punkte
+auch die Reihenfolge, Brücken und Ebenen der Klemmenleiste, die Reihenfolge der Stifte
+und die SPS-Karte mit ihrer Station. Eingefügte Klemmen und Stifte erhalten die
+nächsten freien Nummern in dieser Reihenfolge, ein Stecker, den das Projekt schon hat,
+ein neues Kennzeichen, ein SPS-Punkt auf einer Karte des Projekts deren nächste freie
+Adresse, eine Karte, die dem Projekt fehlt, wird angelegt. Vorschauen lösen diese mitgeführten Definitionen vor
 dem Einfügen auf. Das Einfügen
 in ein anderes Projekt erhält vorhandene Katalogeinträge und lokale Symboländerungen.
 Platzhalter wie `{MOTOR}` in Kennzeichen, Texten, Funktionstexten und Bezeichnungen

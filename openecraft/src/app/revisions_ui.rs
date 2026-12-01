@@ -101,7 +101,7 @@ impl App {
                         ui.horizontal(|ui| {
                             ui.label(tr("Approvals needed"));
                             let n = wf.approvers.len();
-                            ui.add(egui::DragValue::new(&mut wf.required).range(0..=n));
+                            ui.add(egui::DragValue::new(&mut wf.required).range(0..=n).clamp_existing_to_range(false));
                             ui.weak(if wf.required == 0 { tr("0 = all approvers") } else { "" });
                         });
                         ui.weak(tr("New revisions start as drafts, are submitted for review and can be released once approved."));

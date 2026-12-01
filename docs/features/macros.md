@@ -8,7 +8,11 @@ Save a selection (window macro) or a whole page (page macro) into a macro
 library (stored with the application, JSON import / export). Window macros are placed
 with the mouse (ghost preview, devices get new tags), page macros insert a page.
 Copied macros carry custom symbol definitions, device assignments and referenced
-catalog parts. Previews resolve those bundled definitions before insertion. Inserting
+catalog parts, and for their terminals, plug pins and PLC points the strip order,
+jumpers and levels, the pin order and the PLC card with its station. Inserted
+terminals and pins take the next free numbers in that order, a plug the project has
+already gets a new tag, a PLC point on a card the project has takes its next free
+address, and a card the project lacks is added. Previews resolve those bundled definitions before insertion. Inserting
 into another project preserves existing catalog entries and local symbol edits.
 Placeholders such as `{MOTOR}` in tags, texts, function texts and designations are
 filled from **value sets** when inserting. **Variants**: a macro can hold the same

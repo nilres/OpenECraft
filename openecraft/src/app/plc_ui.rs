@@ -180,7 +180,7 @@ impl App {
             ui.label(tr("IP / bus address"));
             ui.add(egui::TextEdit::singleline(&mut st.address).desired_width(120.0));
             ui.label(tr("Device number"));
-            ui.add(egui::DragValue::new(&mut st.device_number).range(0..=9999));
+            ui.add(egui::DragValue::new(&mut st.device_number).range(0..=9999).clamp_existing_to_range(false));
             ui.end_row();
             if st.kind != StationKind::Controller {
                 ui.label(tr("Controller"));
@@ -231,8 +231,8 @@ impl App {
                 let mut data = self.session.prj.plc_cards.get(&m.card).cloned().unwrap_or_default();
                 let before = data.clone();
                 let (mut rack, mut slot) = (m.rack, m.slot);
-                ui.add(egui::DragValue::new(&mut rack).range(0..=99));
-                ui.add(egui::DragValue::new(&mut slot).range(0..=999));
+                ui.add(egui::DragValue::new(&mut rack).range(0..=99).clamp_existing_to_range(false));
+                ui.add(egui::DragValue::new(&mut slot).range(0..=999).clamp_existing_to_range(false));
                 data.rack = rack.to_string();
                 data.slot = slot.to_string();
                 ui.label(RichText::new(&m.card).monospace());
@@ -252,12 +252,12 @@ impl App {
                 ui.label(cap(m.outputs_used, m.description.as_ref().map(|d| d.outputs)));
                 let range = |start: u32, bytes: u32| if bytes == 0 { "–".to_string() } else { format!("{start} … {}", start + bytes - 1) };
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut data.start_byte).range(0..=65535));
+                    ui.add(egui::DragValue::new(&mut data.start_byte).range(0..=65535).clamp_existing_to_range(false));
                     ui.weak(range(m.input_start, m.input_bytes));
                 });
                 ui.horizontal(|ui| {
                     let mut out = data.output_byte.unwrap_or(data.start_byte);
-                    ui.add(egui::DragValue::new(&mut out).range(0..=65535));
+                    ui.add(egui::DragValue::new(&mut out).range(0..=65535).clamp_existing_to_range(false));
                     data.output_byte = (out != data.start_byte).then_some(out);
                     ui.weak(range(m.output_start, m.output_bytes));
                 });

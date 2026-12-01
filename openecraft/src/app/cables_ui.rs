@@ -75,7 +75,7 @@ impl App {
                         });
                         ui.add_sized([140.0, 20.0], egui::TextEdit::singleline(&mut c.cores)).on_hover_text(tr("Core designations separated by blanks"));
                         ui.add_sized([70.0, 20.0], egui::TextEdit::singleline(&mut c.cross_section));
-                        ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).suffix(" m"));
+                        ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
                         ui.horizontal(|ui| {
                             ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(120.0));
                             ui.menu_button("…", |ui| {
@@ -157,13 +157,13 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut s.prefix).desired_width(60.0).hint_text(tr("e.g. W")));
                 ui.end_row();
                 ui.label(tr("Start at"));
-                ui.add(egui::DragValue::new(&mut s.start).range(0..=1_000_000));
+                ui.add(egui::DragValue::new(&mut s.start).range(0..=1_000_000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Step"));
-                ui.add(egui::DragValue::new(&mut s.step).range(1..=1000));
+                ui.add(egui::DragValue::new(&mut s.step).range(1..=1000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Digits"));
-                ui.add(egui::DragValue::new(&mut s.digits).range(0..=9)).on_hover_text(tr("Minimum digits of the counter (leading zeros)"));
+                ui.add(egui::DragValue::new(&mut s.digits).range(0..=9).clamp_existing_to_range(false)).on_hover_text(tr("Minimum digits of the counter (leading zeros)"));
                 ui.end_row();
                 if s.scheme == NumberScheme::Format {
                     ui.label(tr("Format"));

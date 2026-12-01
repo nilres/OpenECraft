@@ -88,7 +88,7 @@ impl App {
                         renamed.push((old.clone(), h.tag.clone()));
                     }
                     ui.add_sized([180.0, 20.0], egui::TextEdit::singleline(&mut h.description));
-                    ui.add(egui::DragValue::new(&mut h.length).speed(0.1).range(0.0..=1000.0).suffix(" m"))
+                    ui.add(egui::DragValue::new(&mut h.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"))
                         .on_hover_text(tr("Length of wires that are not routed in the panel layout"));
                     ui.add_sized([110.0, 20.0], egui::TextEdit::singleline(&mut h.part).hint_text(tr("part number")));
                     let (n, c, dia) = stats[i];
@@ -254,7 +254,7 @@ fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t: &To
                         for k in 0..3 {
                             ui.add(egui::DragValue::new(&mut s.pos[k]).speed(1.0).suffix(" mm"));
                         }
-                        ui.add(egui::DragValue::new(&mut s.bend_radius).speed(1.0).range(0.0..=10_000.0).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut s.bend_radius).speed(1.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                     }
                     None => {
                         for k in 0..3 {
@@ -278,7 +278,7 @@ fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t: &To
                 ui.label(format!("{} – {}", t.nodes[s.start].id, t.nodes[s.end].id));
                 match h.segments.get_mut(i).filter(|x| editable && x.id == s.id) {
                     Some(x) => {
-                        ui.add(egui::DragValue::new(&mut x.length).speed(1.0).range(0.0..=1e6).suffix(" mm")).on_hover_text(tr("0: the length of the centre curve"));
+                        ui.add(egui::DragValue::new(&mut x.length).speed(1.0).range(0.0..=1e6).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("0: the length of the centre curve"));
                     }
                     None => {
                         ui.label(format!("{:.0} mm", s.length));
@@ -370,9 +370,9 @@ fn protections_section(ui: &mut egui::Ui, h: &mut Harness, t: &Topology) {
             ui.add_sized([110.0, 20.0], egui::TextEdit::singleline(&mut p.part).hint_text(tr("part number")));
             segment_combo(ui, ("hps", i), &mut p.segment, t, true);
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut p.start).speed(0.01).range(0.0..=1.0));
+                ui.add(egui::DragValue::new(&mut p.start).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false));
                 ui.label("…");
-                ui.add(egui::DragValue::new(&mut p.end).speed(0.01).range(0.0..=1.0));
+                ui.add(egui::DragValue::new(&mut p.end).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false));
             });
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                 drop_p = Some(i);
@@ -394,7 +394,7 @@ fn protections_section(ui: &mut egui::Ui, h: &mut Harness, t: &Topology) {
             });
             ui.add_sized([110.0, 20.0], egui::TextEdit::singleline(&mut f.part).hint_text(tr("part number")));
             segment_combo(ui, ("hfs", i), &mut f.segment, t, false);
-            ui.add(egui::DragValue::new(&mut f.location).speed(0.01).range(0.0..=1.0)).on_hover_text(tr("Location along the segment, 0 … 1"));
+            ui.add(egui::DragValue::new(&mut f.location).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false)).on_hover_text(tr("Location along the segment, 0 … 1"));
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                 drop_f = Some(i);
             }

@@ -430,9 +430,10 @@ impl Draw for EguiDraw<'_> {
         let key = egui::Id::unique(("symbol-bitmap", fingerprint(&img.file)));
         let texture = self.painter.ctx().data_mut(|data| data.get_temp::<Option<egui::TextureHandle>>(key));
         let texture = texture.unwrap_or_else(|| {
-            let texture = decode_image(&img.file).map(|image| self.painter.ctx().load_texture(
+            let ctx = self.painter.ctx();
+            let texture = decode_image(ctx, &img.file).map(|image| ctx.load_texture(
                 format!("symbol-bitmap-{}", img.id), image, egui::TextureOptions::LINEAR));
-            self.painter.ctx().data_mut(|data| data.insert_temp(key, texture.clone()));
+            ctx.data_mut(|data| data.insert_temp(key, texture.clone()));
             texture
         });
         if let Some(texture) = texture.filter(|_| self.force.is_none()) {
@@ -786,17 +787,15 @@ pub fn load_pictures(ctx: &egui::Context, textures: &mut Textures, pics: &[opene
     for pic in pics {
         let id = openecraft_core::forms::picture_id(pic);
         textures.entry(id).or_insert_with(|| {
-            let tex = decode_image(&pic.file).map(|ci| ctx.load_texture(format!("form-picture-{id}"), ci, egui::TextureOptions::LINEAR));
+            let tex = decode_image(ctx, &pic.file).map(|ci| ctx.load_texture(format!("form-picture-{id}"), ci, egui::TextureOptions::LINEAR));
             (id, tex)
         });
     }
 }
 
-fn decode_image(doc: &openecraft_core::document::Document) -> Option<egui::ColorImage> {
-    let bytes = doc.bytes().ok()?;
-    let img = image::load_from_memory(&bytes).ok()?.to_rgba8();
-    let size = [img.width() as usize, img.height() as usize];
-    Some(egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw()))
+/// A picture as an image the graphics card takes.
+fn decode_image(ctx: &egui::Context, doc: &openecraft_core::document::Document) -> Option<egui::ColorImage> {
+    openecraft_ui::pictures::decode(&doc.bytes().ok()?, openecraft_ui::pictures::max_side(ctx))
 }
 
 fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P, pts: Vec<P>, sweep_deg: f32) {
@@ -1265,7 +1264,7 @@ impl Editor {
             if self.textures.get(&img.id).is_some_and(|t| t.0 == fp) {
                 continue;
             }
-            let tex = decode_image(&img.file).map(|ci| ctx.load_texture(format!("page-image-{}", img.id), ci, egui::TextureOptions::LINEAR));
+            let tex = decode_image(ctx, &img.file).map(|ci| ctx.load_texture(format!("page-image-{}", img.id), ci, egui::TextureOptions::LINEAR));
             self.textures.insert(img.id, (fp, tex));
         }
         load_pictures(ctx, &mut self.textures, &openecraft_core::forms::page_pictures(prj, page_i));

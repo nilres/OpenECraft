@@ -162,8 +162,8 @@ fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String], v
         ui.horizontal_wrapped(|ui| {
             ui.add_space(42.0);
             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(30.0));
-            ui.add(egui::DragValue::new(&mut s.series).range(1..=200).suffix(" ×")).on_hover_text(tr("Modules in series"));
-            ui.add(egui::DragValue::new(&mut s.parallel).range(1..=50)).on_hover_text(tr("Strings of this kind in parallel"));
+            ui.add(egui::DragValue::new(&mut s.series).range(1..=200).clamp_existing_to_range(false).suffix(" ×")).on_hover_text(tr("Modules in series"));
+            ui.add(egui::DragValue::new(&mut s.parallel).range(1..=50).clamp_existing_to_range(false)).on_hover_text(tr("Strings of this kind in parallel"));
             let shown = if s.inverter.is_empty() { tr("No inverter").to_string() } else { s.inverter.clone() };
             egui::ComboBox::from_id_salt(("bldpvstring", id, s_k)).selected_text(shown).width(90.0).show_ui(ui, |ui| {
                 ui.selectable_value(&mut s.inverter, String::new(), tr("No inverter"));
@@ -173,7 +173,7 @@ fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String], v
             })
             .response
             .on_hover_text(tr("Inverter or charge controller (devices with PV input data)"));
-            ui.add(egui::DragValue::new(&mut s.mppt).range(1..=64).prefix("MPPT ")).on_hover_text(tr("Its MPP tracker (input), from 1"));
+            ui.add(egui::DragValue::new(&mut s.mppt).range(1..=64).clamp_existing_to_range(false).prefix("MPPT ")).on_hover_text(tr("Its MPP tracker (input), from 1"));
             ui.label(values.get(s_k).map_or("", String::as_str)).on_hover_text(tr("Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power"));
             if icons::button(ui, Icon::Delete, tr("Delete string")).clicked() {
                 gone = Some(s_k);
@@ -253,12 +253,12 @@ fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, view:
         ui.add(egui::DragValue::new(&mut a.x).speed(10.0).prefix("x ").suffix(" mm"));
         let middle = if freestanding { tr("Middle of the PV array in the plant") } else { tr("Middle of the PV array in the floor plan of the building") };
         ui.add(egui::DragValue::new(&mut a.z).speed(10.0).prefix("z ").suffix(" mm")).on_hover_text(middle);
-        ui.add(egui::DragValue::new(&mut a.columns).range(1..=200).suffix(" ×")).on_hover_text(tr("Modules side by side in a row"));
+        ui.add(egui::DragValue::new(&mut a.columns).range(1..=200).clamp_existing_to_range(false).suffix(" ×")).on_hover_text(tr("Modules side by side in a row"));
         if ground {
-            ui.add(egui::DragValue::new(&mut a.stack).range(1..=10).suffix(" ×")).on_hover_text(tr("Modules on top of each other on a table"));
-            ui.add(egui::DragValue::new(&mut a.rows).range(1..=100)).on_hover_text(tr("Rows of tables behind each other"));
+            ui.add(egui::DragValue::new(&mut a.stack).range(1..=10).clamp_existing_to_range(false).suffix(" ×")).on_hover_text(tr("Modules on top of each other on a table"));
+            ui.add(egui::DragValue::new(&mut a.rows).range(1..=100).clamp_existing_to_range(false)).on_hover_text(tr("Rows of tables behind each other"));
         } else {
-            ui.add(egui::DragValue::new(&mut a.rows).range(1..=100)).on_hover_text(tr("Rows of modules (east-west: rows of pairs)"));
+            ui.add(egui::DragValue::new(&mut a.rows).range(1..=100).clamp_existing_to_range(false)).on_hover_text(tr("Rows of modules (east-west: rows of pairs)"));
         }
         ui.checkbox(&mut a.landscape, tr("landscape")).on_hover_text(tr("The long side of the modules along the rows"));
     });
@@ -266,23 +266,23 @@ fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, view:
         ui.add_space(28.0);
         if a.mounting.is_tilted() {
             ui.label(tr("Tilt"));
-            ui.add(egui::DragValue::new(&mut a.tilt).speed(0.5).range(0.0..=60.0).suffix(" °"));
+            ui.add(egui::DragValue::new(&mut a.tilt).speed(0.5).range(0.0..=60.0).clamp_existing_to_range(false).suffix(" °"));
             ui.label(tr("Facing"));
             ui.add(egui::DragValue::new(&mut a.azimuth).speed(1.0).suffix(" °")).on_hover_text(tr("Direction the modules face, counter-clockwise seen from above (0: towards the front)"));
             ui.label(tr("Row distance"));
-            ui.add(egui::DragValue::new(&mut a.row_gap).speed(10.0).range(0.0..=20_000.0).suffix(" mm")).on_hover_text(tr("From row to row; 0: free of shade in winter"));
+            ui.add(egui::DragValue::new(&mut a.row_gap).speed(10.0).range(0.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("From row to row; 0: free of shade in winter"));
             if ground {
                 ui.label(tr("Lower edge"));
-                ui.add(egui::DragValue::new(&mut a.clearance).speed(10.0).range(300.0..=5000.0).suffix(" mm")).on_hover_text(tr("Height of the lower edge of the modules above the ground"));
+                ui.add(egui::DragValue::new(&mut a.clearance).speed(10.0).range(300.0..=5000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the lower edge of the modules above the ground"));
                 ui.label(tr("Post distance"));
-                ui.add(egui::DragValue::new(&mut a.span).speed(10.0).range(300.0..=3000.0).suffix(" mm")).on_hover_text(tr("Greatest distance of the posts along a table"));
+                ui.add(egui::DragValue::new(&mut a.span).speed(10.0).range(300.0..=3000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Greatest distance of the posts along a table"));
             } else {
                 ui.label(tr("Ballast"));
-                ui.add(egui::DragValue::new(&mut a.ballast).speed(0.5).range(0.0..=500.0).suffix(" kg")).on_hover_text(tr("Ballast per module"));
+                ui.add(egui::DragValue::new(&mut a.ballast).speed(0.5).range(0.0..=500.0).clamp_existing_to_range(false).suffix(" kg")).on_hover_text(tr("Ballast per module"));
             }
         } else {
             ui.label(tr("Hook distance"));
-            ui.add(egui::DragValue::new(&mut a.span).speed(10.0).range(300.0..=3000.0).suffix(" mm")).on_hover_text(tr("Greatest distance of the roof hooks along a rail"));
+            ui.add(egui::DragValue::new(&mut a.span).speed(10.0).range(300.0..=3000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Greatest distance of the roof hooks along a rail"));
         }
     });
     ui.horizontal_wrapped(|ui| {
@@ -336,9 +336,9 @@ fn pv_design_row(ui: &mut egui::Ui, prj: &mut Project) {
     let d = &mut prj.layout.pv_design;
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(tr("Cell temperatures of the strings")).weak());
-        ui.add(egui::DragValue::new(&mut d.t_min).speed(0.5).range(-60.0..=40.0).suffix(" °C")).on_hover_text(tr("Lowest: the highest open-circuit voltage"));
-        ui.add(egui::DragValue::new(&mut d.t_mean).speed(0.5).range(-40.0..=70.0).suffix(" °C")).on_hover_text(tr("Mean: typical operation"));
-        ui.add(egui::DragValue::new(&mut d.t_max).speed(0.5).range(0.0..=110.0).suffix(" °C")).on_hover_text(tr("Highest: the lowest voltage"));
+        ui.add(egui::DragValue::new(&mut d.t_min).speed(0.5).range(-60.0..=40.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Lowest: the highest open-circuit voltage"));
+        ui.add(egui::DragValue::new(&mut d.t_mean).speed(0.5).range(-40.0..=70.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Mean: typical operation"));
+        ui.add(egui::DragValue::new(&mut d.t_max).speed(0.5).range(0.0..=110.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Highest: the lowest voltage"));
     });
     d.t_mean = d.t_mean.clamp(d.t_min, d.t_max.max(d.t_min));
 }
@@ -407,16 +407,16 @@ fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
                 ElectrodeKind::Rod => {
                     ui.add(egui::DragValue::new(&mut e.x).speed(10.0).prefix("x ").suffix(" mm"));
                     ui.add(egui::DragValue::new(&mut e.z).speed(10.0).prefix("z ").suffix(" mm"));
-                    ui.add(egui::DragValue::new(&mut e.length).speed(10.0).range(500.0..=30_000.0).suffix(" mm")).on_hover_text(tr("Length of the rod"));
-                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).suffix(" mm")).on_hover_text(tr("Depth of its top below the ground"));
+                    ui.add(egui::DragValue::new(&mut e.length).speed(10.0).range(500.0..=30_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Length of the rod"));
+                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Depth of its top below the ground"));
                 }
                 ElectrodeKind::Ring => {
-                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).suffix(" mm")).on_hover_text(tr("How far outside the outer walls"));
-                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).suffix(" mm")).on_hover_text(tr("Depth below the ground"));
+                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("How far outside the outer walls"));
+                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Depth below the ground"));
                 }
                 ElectrodeKind::Foundation => {
-                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).suffix(" mm")).on_hover_text(tr("How far inside the outer walls"));
-                    ui.add(egui::DragValue::new(&mut e.mesh).speed(100.0).range(2000.0..=50_000.0).suffix(" mm")).on_hover_text(tr("Largest mesh"));
+                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("How far inside the outer walls"));
+                    ui.add(egui::DragValue::new(&mut e.mesh).speed(100.0).range(2000.0..=50_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Largest mesh"));
                 }
             }
             if e.kind != ElectrodeKind::Rod {
@@ -455,7 +455,7 @@ fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
         .response
         .on_hover_text(tr("Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle"));
         ui.label(tr("Down conductors"));
-        ui.add(egui::DragValue::new(&mut lp.down_conductors).range(0..=200)).on_hover_text(tr("Number of down conductors (0: as many as the class needs for the walls)"));
+        ui.add(egui::DragValue::new(&mut lp.down_conductors).range(0..=200).clamp_existing_to_range(false)).on_hover_text(tr("Number of down conductors (0: as many as the class needs for the walls)"));
         if icons::text_button(ui, Icon::Plus, tr("Air-termination rod")).on_hover_text(tr("On the roof, joined to the air-termination conductors; move it to its place")).clicked() {
             let middle = b.roofs.first().map_or([0.0, 0.0], |r| [r.x + r.width / 2.0, r.z + r.depth / 2.0]);
             let id = lp.rods.iter().map(|r| r.id).max().unwrap_or_default() + 1;
@@ -471,7 +471,7 @@ fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
             ui.add(egui::TextEdit::singleline(&mut r.name).desired_width(30.0));
             ui.add(egui::DragValue::new(&mut r.x).speed(10.0).prefix("x ").suffix(" mm"));
             ui.add(egui::DragValue::new(&mut r.z).speed(10.0).prefix("z ").suffix(" mm"));
-            ui.add(egui::DragValue::new(&mut r.height).speed(10.0).range(100.0..=20_000.0).suffix(" mm")).on_hover_text(tr("Height of the rod above the covering"));
+            ui.add(egui::DragValue::new(&mut r.height).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the rod above the covering"));
             if icons::button(ui, Icon::Delete, tr("Delete air-termination rod")).clicked() {
                 gone = Some(k);
             }
@@ -680,7 +680,7 @@ fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
             ui.add(egui::TextEdit::singleline(&mut r.crs).hint_text(CRS_EXAMPLE).desired_width(140.0));
             ui.end_row();
             ui.label(tr("Grid north"));
-            if ui.add(egui::DragValue::new(&mut r.north).speed(0.5).range(-360.0..=360.0).suffix(" °")).on_hover_text(tr("Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)")).changed() {
+            if ui.add(egui::DragValue::new(&mut r.north).speed(0.5).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °")).on_hover_text(tr("Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)")).changed() {
                 r.north = r.north.rem_euclid(360.0);
             }
             ui.end_row();
@@ -691,8 +691,8 @@ fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
                     (r.latitude, r.longitude) = if known { (Some(0.0), Some(0.0)) } else { (None, None) };
                 }
                 if let (Some(lat), Some(lon)) = (&mut r.latitude, &mut r.longitude) {
-                    ui.add(egui::DragValue::new(lat).speed(0.000_01).range(-90.0..=90.0).fixed_decimals(7).suffix(" °"));
-                    ui.add(egui::DragValue::new(lon).speed(0.000_01).range(-180.0..=180.0).fixed_decimals(7).suffix(" °"));
+                    ui.add(egui::DragValue::new(lat).speed(0.000_01).range(-90.0..=90.0).clamp_existing_to_range(false).fixed_decimals(7).suffix(" °"));
+                    ui.add(egui::DragValue::new(lon).speed(0.000_01).range(-180.0..=180.0).clamp_existing_to_range(false).fixed_decimals(7).suffix(" °"));
                 }
             });
             ui.end_row();
@@ -730,7 +730,7 @@ fn building_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, 
         ui.horizontal(|ui| {
             ui.add(egui::DragValue::new(&mut b.site.x).speed(50.0).prefix("x ").suffix(" mm"));
             ui.add(egui::DragValue::new(&mut b.site.z).speed(50.0).prefix("z ").suffix(" mm"));
-            ui.add(egui::DragValue::new(&mut b.site.angle).speed(1.0).range(-360.0..=360.0).suffix(" °"));
+            ui.add(egui::DragValue::new(&mut b.site.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
         })
         .response
         .on_hover_text(tr("Origin of the building's floor plan in the plant; its rooms move with it"));
@@ -776,7 +776,7 @@ fn levels_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi
                 change = Some((l.id, Some(elevation), None));
             }
             let mut height = l.height;
-            if ui.add(egui::DragValue::new(&mut height).speed(50.0).range(1000.0..=50_000.0).suffix(" mm")).changed() {
+            if ui.add(egui::DragValue::new(&mut height).speed(50.0).range(1000.0..=50_000.0).clamp_existing_to_range(false).suffix(" mm")).changed() {
                 change = Some((l.id, None, Some(height)));
             }
             ui.horizontal(|ui| {
@@ -859,8 +859,8 @@ fn shafts_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
                 ui.add(egui::DragValue::new(&mut s.z).speed(10.0).prefix("z ").suffix(" mm"));
             });
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut s.width).speed(10.0).range(100.0..=20_000.0));
-                ui.add(egui::DragValue::new(&mut s.depth).speed(10.0).range(100.0..=20_000.0).suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut s.width).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false));
+                ui.add(egui::DragValue::new(&mut s.depth).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm"));
             });
             ui.horizontal(|ui| {
                 for (salt, value) in [("bot", &mut s.bottom), ("top", &mut s.top)] {
@@ -953,13 +953,13 @@ fn stairs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi
             ui.horizontal(|ui| {
                 ui.add(egui::DragValue::new(&mut s.x).speed(10.0).prefix("x ").suffix(" mm"));
                 ui.add(egui::DragValue::new(&mut s.z).speed(10.0).prefix("z ").suffix(" mm"));
-                ui.add(egui::DragValue::new(&mut s.angle).speed(1.0).range(-360.0..=360.0).suffix(" °"));
+                ui.add(egui::DragValue::new(&mut s.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
             })
             .response
             .on_hover_text(tr("Middle of the front edge of the lowest step in the building's floor plan, and the direction of the first flight"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut s.width).speed(10.0).range(500.0..=5000.0));
-                ui.add(egui::DragValue::new(&mut s.tread).speed(1.0).range(150.0..=500.0).suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut s.width).speed(10.0).range(500.0..=5000.0).clamp_existing_to_range(false));
+                ui.add(egui::DragValue::new(&mut s.tread).speed(1.0).range(150.0..=500.0).clamp_existing_to_range(false).suffix(" mm"));
             });
             ui.horizontal(|ui| {
                 level_combo(ui, ("bldstairbot", k), &levels, &mut s.bottom);
@@ -1083,8 +1083,8 @@ fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvView, 
         ui.label(tr("Covers"));
         ui.add(egui::DragValue::new(&mut r.x).speed(10.0).prefix("x ").suffix(" mm"));
         ui.add(egui::DragValue::new(&mut r.z).speed(10.0).prefix("z ").suffix(" mm"));
-        ui.add(egui::DragValue::new(&mut r.width).speed(10.0).range(500.0..=200_000.0).prefix("w "));
-        ui.add(egui::DragValue::new(&mut r.depth).speed(10.0).range(500.0..=200_000.0).prefix("d ").suffix(" mm"));
+        ui.add(egui::DragValue::new(&mut r.width).speed(10.0).range(500.0..=200_000.0).clamp_existing_to_range(false).prefix("w "));
+        ui.add(egui::DragValue::new(&mut r.depth).speed(10.0).range(500.0..=200_000.0).clamp_existing_to_range(false).prefix("d ").suffix(" mm"));
     })
     .response
     .on_hover_text(tr("Rear left corner and size of the rectangle it covers (the outer walls) in the building's floor plan"));
@@ -1093,12 +1093,12 @@ fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvView, 
         ui.add(egui::DragValue::new(&mut r.eaves).speed(10.0).suffix(" mm")).on_hover_text(tr("Height of the underside of the roof over the walls above the ground level of the building; below the ceiling of a level it slopes the ceilings of the rooms there"));
         if r.shape != RoofShape::Flat {
             ui.label(tr("Pitch"));
-            ui.add(egui::DragValue::new(&mut r.pitch).speed(0.5).range(1.0..=75.0).suffix(" °"));
+            ui.add(egui::DragValue::new(&mut r.pitch).speed(0.5).range(1.0..=75.0).clamp_existing_to_range(false).suffix(" °"));
         }
         ui.label(tr("Overhang"));
-        ui.add(egui::DragValue::new(&mut r.overhang).speed(10.0).range(0.0..=3000.0).suffix(" mm"));
+        ui.add(egui::DragValue::new(&mut r.overhang).speed(10.0).range(0.0..=3000.0).clamp_existing_to_range(false).suffix(" mm"));
         ui.label(tr("Thickness"));
-        ui.add(egui::DragValue::new(&mut r.thickness).speed(5.0).range(50.0..=1000.0).suffix(" mm"));
+        ui.add(egui::DragValue::new(&mut r.thickness).speed(5.0).range(50.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
     });
     let (window_hint, pv_hint) = if at_click {
         (tr("Where the roof was clicked in the 3D view"), tr("With its middle where the roof was clicked in the 3D view"))
@@ -1117,8 +1117,8 @@ fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvView, 
             ui.add_space(14.0);
             ui.add(egui::DragValue::new(&mut w.x).speed(10.0).prefix("x ").suffix(" mm"));
             ui.add(egui::DragValue::new(&mut w.z).speed(10.0).prefix("z ").suffix(" mm"));
-            ui.add(egui::DragValue::new(&mut w.width).speed(5.0).range(200.0..=5000.0).prefix("w "));
-            ui.add(egui::DragValue::new(&mut w.length).speed(5.0).range(200.0..=5000.0).prefix("l ").suffix(" mm"))
+            ui.add(egui::DragValue::new(&mut w.width).speed(5.0).range(200.0..=5000.0).clamp_existing_to_range(false).prefix("w "));
+            ui.add(egui::DragValue::new(&mut w.length).speed(5.0).range(200.0..=5000.0).clamp_existing_to_range(false).prefix("l ").suffix(" mm"))
                 .on_hover_text(tr("Width along the eaves and length up the slope"));
             if icons::button(ui, Icon::Delete, tr("Delete roof window")).clicked() {
                 gone = Some(w_k);
@@ -1165,7 +1165,7 @@ fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi) {
                         l.length = if given { lengths[k].unwrap_or(1000.0).round() } else { 0.0 };
                     }
                     if given {
-                        ui.add(egui::DragValue::new(&mut l.length).speed(100.0).range(1.0..=10_000_000.0).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut l.length).speed(100.0).range(1.0..=10_000_000.0).clamp_existing_to_range(false).suffix(" mm"));
                     } else {
                         ui.label(lengths[k].map_or_else(|| tr("unknown").to_string(), |v| format!("{:.1} m", v / 1000.0)));
                     }
@@ -1665,15 +1665,15 @@ impl App {
                             ui.end_row();
                             row(ui, tr("Diameter").into());
                             let rod = e.kind == panel::ElectrodeKind::Rod;
-                            ui.add(egui::DragValue::new(&mut e.diameter).speed(0.5).range(if rod { 10.0..=40.0 } else { 0.0..=20.0 }).suffix(" mm")).on_hover_text(if rod { tr("Diameter of the rod") } else { tr("Diameter of a round wire; 0: a flat strip 30 x 3.5 mm") });
+                            ui.add(egui::DragValue::new(&mut e.diameter).speed(0.5).range(if rod { 10.0..=40.0 } else { 0.0..=20.0 }).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(if rod { tr("Diameter of the rod") } else { tr("Diameter of a round wire; 0: a flat strip 30 x 3.5 mm") });
                             ui.end_row();
                             match e.kind {
                                 panel::ElectrodeKind::Rod => {
                                     row(ui, tr("Length of the rod").into());
-                                    ui.add(egui::DragValue::new(&mut e.length).speed(10.0).range(500.0..=30_000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.length).speed(10.0).range(500.0..=30_000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                     row(ui, tr("Depth of its top below the ground").into());
-                                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                     row(ui, tr("Place").into());
                                     ui.horizontal(|ui| {
@@ -1684,18 +1684,18 @@ impl App {
                                 }
                                 panel::ElectrodeKind::Ring => {
                                     row(ui, tr("How far outside the outer walls").into());
-                                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                     row(ui, tr("Depth below the ground").into());
-                                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.depth).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                 }
                                 panel::ElectrodeKind::Foundation => {
                                     row(ui, tr("How far inside the outer walls").into());
-                                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.distance).speed(10.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                     row(ui, tr("Largest mesh").into());
-                                    ui.add(egui::DragValue::new(&mut e.mesh).speed(100.0).range(2000.0..=50_000.0).suffix(" mm"));
+                                    ui.add(egui::DragValue::new(&mut e.mesh).speed(100.0).range(2000.0..=50_000.0).clamp_existing_to_range(false).suffix(" mm"));
                                     ui.end_row();
                                 }
                             }
@@ -1737,14 +1737,14 @@ impl App {
                             });
                             ui.end_row();
                             row(ui, tr("Down conductors").into());
-                            ui.add(egui::DragValue::new(&mut lp.down_conductors).range(0..=200)).on_hover_text(tr("Number of down conductors (0: as many as the class needs for the walls)"));
+                            ui.add(egui::DragValue::new(&mut lp.down_conductors).range(0..=200).clamp_existing_to_range(false)).on_hover_text(tr("Number of down conductors (0: as many as the class needs for the walls)"));
                             ui.end_row();
                             row(ui, tr("Material").into());
                             let current = lps::material_of(lp);
                             material_combo(ui, ("lpsmat", bi), &mut lp.material, current);
                             ui.end_row();
                             row(ui, tr("Diameter").into());
-                            ui.add(egui::DragValue::new(&mut lp.diameter).speed(0.5).range(5.0..=20.0).suffix(" mm"));
+                            ui.add(egui::DragValue::new(&mut lp.diameter).speed(0.5).range(5.0..=20.0).clamp_existing_to_range(false).suffix(" mm"));
                             ui.end_row();
                             row(ui, tr("Conductor").into());
                             part_combo(ui, ("lpspart", bi), &mut lp.part, &auto_conductor, &conductor_parts);
@@ -1756,10 +1756,10 @@ impl App {
                             part_combo(ui, ("lpswallh", bi), &mut lp.wall_holder, "GEN.LP-HOLDER-WALL", &wall_holders);
                             ui.end_row();
                             row(ui, tr("Holder distance").into());
-                            ui.add(egui::DragValue::new(&mut lp.holder_spacing).speed(10.0).range(300.0..=3000.0).suffix(" mm")).on_hover_text(tr("Greatest distance of the conductor holders on the roof and on the walls"));
+                            ui.add(egui::DragValue::new(&mut lp.holder_spacing).speed(10.0).range(300.0..=3000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Greatest distance of the conductor holders on the roof and on the walls"));
                             ui.end_row();
                             row(ui, tr("Test joints").into());
-                            ui.add(egui::DragValue::new(&mut lp.test_joint).speed(10.0).range(300.0..=2000.0).suffix(" mm")).on_hover_text(tr("Height of the test joints above the ground"));
+                            ui.add(egui::DragValue::new(&mut lp.test_joint).speed(10.0).range(300.0..=2000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the test joints above the ground"));
                             ui.end_row();
                             if let Some(g) = &geometry {
                                 row(ui, tr("Down conductors").into());
@@ -1792,14 +1792,14 @@ impl App {
                             });
                             ui.end_row();
                             row(ui, tr("Height of the rod above the covering").into());
-                            ui.add(egui::DragValue::new(&mut r.height).speed(10.0).range(100.0..=20_000.0).suffix(" mm"));
+                            ui.add(egui::DragValue::new(&mut r.height).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm"));
                             ui.end_row();
                             row(ui, tr("Material").into());
                             let current = lps::rod_material(r);
                             material_combo(ui, ("rodmat", id), &mut r.material, current);
                             ui.end_row();
                             row(ui, tr("Diameter").into());
-                            ui.add(egui::DragValue::new(&mut r.diameter).speed(0.5).range(8.0..=40.0).suffix(" mm"));
+                            ui.add(egui::DragValue::new(&mut r.diameter).speed(0.5).range(8.0..=40.0).clamp_existing_to_range(false).suffix(" mm"));
                             ui.end_row();
                             row(ui, tr("Mounting").into());
                             ui.horizontal(|ui| {

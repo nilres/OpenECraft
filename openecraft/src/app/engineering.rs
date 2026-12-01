@@ -443,7 +443,7 @@ impl App {
                 });
                 ui.separator();
                 ui.label(tr("Spare terminals"));
-                ui.add(egui::DragValue::new(&mut data.spares).range(0..=500));
+                ui.add(egui::DragValue::new(&mut data.spares).range(0..=500).clamp_existing_to_range(false));
                 ui.separator();
                 renumber = ui.button(tr("Renumber 1 … n")).on_hover_text(tr("In strip order; PE and other non-numeric terminals keep their designation")).clicked();
                 sort = ui.button(tr("Sort by designation")).clicked();
@@ -542,7 +542,7 @@ impl App {
                         }
                         // Jumpers know the terminal by its key (`designation@level` on a level of its symbol).
                         let mut j = r.jumper;
-                        if ui.add(egui::DragValue::new(&mut j).range(0..=99)).on_hover_text(tr("0 = no jumper")).changed() {
+                        if ui.add(egui::DragValue::new(&mut j).range(0..=99).clamp_existing_to_range(false)).on_hover_text(tr("0 = no jumper")).changed() {
                             jumpers_set.push((t.key.clone(), j));
                         }
                         ui.label(&r.external);
@@ -733,7 +733,7 @@ impl App {
             if !card.is_empty() {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Start byte"));
-                    ui.add(egui::DragValue::new(&mut data.start_byte).range(0..=65535));
+                    ui.add(egui::DragValue::new(&mut data.start_byte).range(0..=65535).clamp_existing_to_range(false));
                     ui.label(tr("Rack"));
                     ui.add(egui::TextEdit::singleline(&mut data.rack).desired_width(40.0));
                     ui.label(tr("Slot"));

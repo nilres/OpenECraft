@@ -35,6 +35,12 @@ impl Node {
     const PROJECT: [Node; 7] = [Node::WireNumbering, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
     const USER: [Node; 7] = [Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
+    /// The node shown: the settings of the project wait for one (greyed out while none
+    /// is open), the dialog shows the appearance instead.
+    fn shown(self, project_open: bool) -> Node {
+        if project_open || !Node::PROJECT.contains(&self) { self } else { Node::Appearance }
+    }
+
     fn title(self) -> &'static str {
         match self {
             Node::WireNumbering => tr("Wire numbering"),
@@ -146,11 +152,13 @@ impl App {
         let size = egui::vec2(860.0f32.min(screen.width() - 40.0), 560.0f32.min(screen.height() - 120.0));
         let (window, esc) = self.dialogs.window(ctx, tr("Settings"), "settings", None);
         let mut open = !esc;
+        self.settings.node = self.settings.node.shown(!self.closed);
         window.open(&mut open).fixed_size(size).show(ctx, |ui| {
             egui::Panel::left("settings_tree").resizable(true).default_size(200.0).show(ui, |ui| {
                 ui.label(RichText::new(tr("Project")).strong());
                 for n in Node::PROJECT {
-                    if ui.selectable_label(self.settings.node == n, n.title()).clicked() {
+                    let r = ui.add_enabled(!self.closed, egui::Button::selectable(self.settings.node == n, n.title()));
+                    if r.on_disabled_hover_text(tr("Open or create a project first")).clicked() {
                         self.settings.node = n;
                     }
                 }

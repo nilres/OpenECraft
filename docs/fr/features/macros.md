@@ -9,7 +9,12 @@ une bibliothèque de macros (enregistrée avec l'application, import / export JS
 macros de fenêtre se placent à la souris (aperçu fantôme, les appareils reçoivent de
 nouveaux repères), les macros de page insèrent une page.
 Les macros copiées emportent les définitions de symboles personnalisés, les affectations
-d'appareils et les articles de catalogue référencés. Les aperçus résolvent ces
+d'appareils et les articles de catalogue référencés, et pour leurs bornes, broches de
+connecteur et points API l'ordre, les ponts et les niveaux du bornier, l'ordre des
+broches et la carte API avec sa station. Les bornes et broches insérées prennent les
+prochains numéros libres dans cet ordre, un connecteur que le projet a déjà reçoit un
+nouveau repère, un point API sur une carte du projet prend sa prochaine adresse libre,
+et une carte absente du projet y est ajoutée. Les aperçus résolvent ces
 définitions embarquées avant l'insertion. L'insertion dans un autre projet préserve les
 entrées de catalogue existantes et les modifications locales de symboles.
 Les espaces réservés tels que `{MOTOR}` dans les repères, les textes, les textes de

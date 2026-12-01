@@ -66,8 +66,17 @@ pub(super) fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String
 }
 
 impl App {
+    /// The commands of the plugins act on the open project: without one they are
+    /// greyed out (File › Start).
+    pub(super) fn plugin_commands_enabled(&self) -> bool {
+        !self.closed
+    }
+
     /// Opens the parameter form of a command (runs it at once when it has none).
     pub(super) fn start_plugin_command(&mut self, c: Command) {
+        if !self.plugin_commands_enabled() {
+            return;
+        }
         self.plugin_cmds.used(&c.name);
         let texts = vec![String::new(); c.params.len()];
         self.plugins_ui.result = None;
@@ -186,7 +195,9 @@ impl App {
                             if icons::toggle_button(ui, if fav { Icon::StarFilled } else { Icon::Star }, tip, fav).clicked() {
                                 star = Some(c.name.clone());
                             }
-                            if icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name)).on_hover_text(text(&c.help)).clicked() {
+                            let enabled = self.plugin_commands_enabled();
+                            let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
+                            if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
                                 start = Some(c.clone());
                             }
                             ui.add(egui::Label::new(RichText::new(text(&c.help)).weak()).truncate());

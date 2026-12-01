@@ -188,3 +188,27 @@ fn replies_keep_their_author_only_unchanged() {
     let replies: Vec<(&str, &str)> = mine.comments[0].replies.iter().map(|r| (r.author.as_str(), r.text.as_str())).collect();
     assert_eq!(replies, [("mallory", "Approved, ship it"), ("chief", "ok"), ("mallory", "not done")]);
 }
+
+#[test]
+fn a_page_name_several_pages_share_refuses_the_import() {
+    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    for function in ["A1", "A2"] {
+        let id = prj.new_id();
+        let mut pg = crate::model::Page::new(id, "1", "", crate::model::PageKind::Schematic);
+        pg.function = function.into();
+        prj.pages.push(pg);
+    }
+    let err = import_requests(&mut prj, "Number;Title;Pages\nCR-1;Motor;=A1/1\nCR-2;Pump;1\n").unwrap_err();
+    assert!(err.starts_with("Change request CR-2: ") && err.contains("=A1/1, =A2/1"), "{err}");
+    assert!(prj.review.requests.is_empty());
+    assert_eq!(import_requests(&mut prj, "Number;Title;Pages\nCR-1;Motor;=A2/1, 7\n").unwrap(), (1, 0));
+    assert_eq!(prj.review.live_requests().next().unwrap().pages, vec![prj.pages[1].id]);
+    // A full name two pages share (merged projects): re-importing the project's own
+    // export is refused as a whole too, the update of CR-1 before it included.
+    prj.pages[0].function = "A2".into();
+    let before = prj.review.clone();
+    let export = requests_csv(&prj).replace(";Motor;", ";Changed;");
+    let err = import_requests(&mut prj, &export).unwrap_err();
+    assert!(err.starts_with("Change request CR-1: ") && err.contains("rename one of them"), "{err}");
+    assert_eq!(prj.review, before);
+}

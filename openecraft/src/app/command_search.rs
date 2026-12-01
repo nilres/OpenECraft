@@ -158,7 +158,7 @@ impl App {
                                 let d = commands::def(*c);
                                 (d.icon, tr(d.title).to_string(), self.cmd_place(*c), self.editor.shortcuts.cmd_text(*c), self.cmd_enabled(*c))
                             }
-                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), true),
+                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_commands_enabled()),
                             sub => {
                                 let c = sub.cmd().unwrap_or(Cmd::Align);
                                 let title = match sub {
@@ -203,7 +203,10 @@ impl App {
             open = false;
         }
         if enter {
-            run = hits.get(self.search.selected).map(|h| h.item.clone()).filter(|e| e.cmd().is_none_or(|c| self.cmd_enabled(c)));
+            run = hits.get(self.search.selected).map(|h| h.item.clone()).filter(|e| match e {
+                Entry::Plugin(_) => self.plugin_commands_enabled(),
+                e => e.cmd().is_none_or(|c| self.cmd_enabled(c)),
+            });
         }
         if esc || !open {
             self.search.open = false;

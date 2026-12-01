@@ -9,7 +9,13 @@ biblioteca de macros (guardada con la aplicación, importación / exportación J
 macros de ventana se colocan con el ratón (vista previa fantasma, los dispositivos
 reciben identificadores nuevos), las macros de página insertan una página.
 Las macros copiadas llevan consigo las definiciones de símbolos personalizados, las
-asignaciones de dispositivos y los artículos de catálogo referenciados. Las vistas
+asignaciones de dispositivos y los artículos de catálogo referenciados, y para sus
+bornes, pines de conector y puntos PLC el orden, los puentes y los niveles de la regleta
+de bornes, el orden de los pines y la tarjeta PLC con su estación. Los bornes y pines
+insertados toman los siguientes números libres en ese orden, un conector que el
+proyecto ya tiene recibe un identificador nuevo, un punto PLC en una tarjeta del
+proyecto toma su siguiente dirección libre y una tarjeta que falta en el proyecto se
+añade. Las vistas
 previas resuelven esas definiciones incluidas antes de la inserción. Insertar en otro
 proyecto conserva las entradas de catálogo existentes y las ediciones locales de
 símbolos.

@@ -370,7 +370,7 @@ fn restricted_table(ui: &mut egui::Ui, list: &mut Vec<RestrictedArea>) {
                         }
                     });
                     for v in [&mut a.x, &mut a.y] {
-                        ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).suffix(" mm"));
+                        ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
                     }
                     ui.add(cutout_size(&mut a.w));
                     ui.add(cutout_size(&mut a.h));
@@ -391,7 +391,7 @@ fn restricted_table(ui: &mut egui::Ui, list: &mut Vec<RestrictedArea>) {
 }
 
 fn cutout_size(v: &mut f32) -> egui::DragValue<'_> {
-    egui::DragValue::new(v).speed(0.5).range(0.1..=5000.0).suffix(" mm")
+    egui::DragValue::new(v).speed(0.5).range(0.1..=5000.0).clamp_existing_to_range(false).suffix(" mm")
 }
 
 /// The cutouts of a list with their shape, size, place, turn and corner radius.
@@ -425,14 +425,14 @@ fn cutout_table(ui: &mut egui::Ui, id: &str, list: &mut Vec<PlacedCutout>) {
                     }
                 }
                 for v in &mut c.offset {
-                    ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
                 }
                 if round {
                     ui.label("");
                     ui.label("");
                 } else {
-                    ui.add(egui::DragValue::new(&mut c.angle).speed(1.0).range(-360.0..=360.0).suffix("°"));
-                    ui.add(egui::DragValue::new(&mut c.radius).speed(0.25).range(0.0..=1000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut c.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix("°"));
+                    ui.add(egui::DragValue::new(&mut c.radius).speed(0.25).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
                 }
                 if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                     remove = Some(i);
@@ -519,7 +519,7 @@ pub fn wall_badge(ui: &mut egui::Ui) {
 
 fn num_row(ui: &mut egui::Ui, label: &str, value: &mut f32, suffix: &str) {
     ui.label(label);
-    ui.add(egui::DragValue::new(value).speed(0.1).range(0.0..=1.0e7).suffix(suffix));
+    ui.add(egui::DragValue::new(value).speed(0.1).range(0.0..=1.0e7).clamp_existing_to_range(false).suffix(suffix));
     ui.end_row();
 }
 
@@ -605,15 +605,15 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             egui::Grid::new("pc").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Price"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut part.price).speed(0.1).range(0.0..=1.0e7).fixed_decimals(2));
+                    ui.add(egui::DragValue::new(&mut part.price).speed(0.1).range(0.0..=1.0e7).clamp_existing_to_range(false).fixed_decimals(2));
                     ui.add(egui::TextEdit::singleline(&mut part.currency).desired_width(40.0));
                 });
                 ui.end_row();
                 ui.label(tr("Price unit"));
-                ui.add(egui::DragValue::new(&mut part.price_unit).range(1..=100000)).on_hover_text(tr("The price refers to this many units"));
+                ui.add(egui::DragValue::new(&mut part.price_unit).range(1..=100000).clamp_existing_to_range(false)).on_hover_text(tr("The price refers to this many units"));
                 ui.end_row();
                 ui.label(tr("Packaging quantity"));
-                ui.add(egui::DragValue::new(&mut part.pack_quantity).range(1..=100000));
+                ui.add(egui::DragValue::new(&mut part.pack_quantity).range(1..=100000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Quantity unit"));
                 ui.add(egui::TextEdit::singleline(&mut part.quantity_unit).desired_width(60.0));
@@ -766,7 +766,7 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 for (i, c) in part.components.iter_mut().enumerate() {
                     let known = all_numbers.contains(&c.number);
                     ui.label(RichText::new(&c.number).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
-                    ui.add(egui::DragValue::new(&mut c.quantity).speed(0.1).range(0.0..=100000.0).prefix("× "));
+                    ui.add(egui::DragValue::new(&mut c.quantity).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false).prefix("× "));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -948,16 +948,16 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                 }
                 ui.add(egui::TextEdit::singleline(&mut c.pin).desired_width(60.0).font(egui::TextStyle::Monospace));
                 for v in &mut c.pos {
-                    ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=5000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
                 }
                 egui::ComboBox::from_id_salt(("cpx", i)).selected_text(exit_title(c.exit)).width(110.0).show_ui(ui, |ui| {
                     for e in Exit::ALL {
                         ui.selectable_value(&mut c.exit, e, exit_title(e));
                     }
                 });
-                ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).max_decimals(2));
-                ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).max_decimals(2));
-                ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99));
+                ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
+                ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
+                ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
                 if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                     remove = Some(i);
                 }
@@ -1081,7 +1081,7 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
             }
             ui.separator();
             ui.label(tr("Scale ×"));
-            ui.add(egui::DragValue::new(model_scale).speed(0.01).range(0.001..=10000.0));
+            ui.add(egui::DragValue::new(model_scale).speed(0.01).range(0.001..=10000.0).clamp_existing_to_range(false));
             if ui.button(tr("Apply")).on_hover_text(tr("e.g. 25.4 for models in inch, 1000 for models in metres")).clicked() {
                 m.make_mut().scale(*model_scale);
             }
@@ -1463,10 +1463,7 @@ fn picture_texture(ctx: &egui::Context, picture: &str) -> Option<egui::TextureHa
     let texture = match kept.iter().position(|(k, _)| *k == key) {
         Some(i) => kept.remove(i).1,
         None => {
-            let image = openecraft_parts::base64::decode(picture).and_then(|bytes| image::load_from_memory(&bytes).ok()).map(|img| {
-                let rgba = img.to_rgba8();
-                egui::ColorImage::from_rgba_unmultiplied([rgba.width() as usize, rgba.height() as usize], rgba.as_raw())
-            });
+            let image = openecraft_parts::base64::decode(picture).and_then(|bytes| crate::pictures::decode(&bytes, crate::pictures::max_side(ctx)));
             image.map(|img| ctx.load_texture("part_picture", img, egui::TextureOptions::LINEAR))
         }
     };
