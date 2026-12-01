@@ -1092,15 +1092,19 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
 - Eine **Platte auf Abstandsbolzen** steht vor der Fläche, zu der sie parallel liegt
   (Montageplatte, eine Seite, Rückwand, Dach oder Boden), im Abstand ihrer
   Abstandsbolzen. Sie stehen nahe ihren Ecken und entlang ihrer Kanten höchstens 500 mm
-  auseinander; mit einer Artikelnummer stehen sie in der Stückliste, und ihre
-  M6-Bohrungen stehen im Bohrbild der Fläche unter ihnen und in dem der Platte.
+  auseinander und stehen in der Stückliste: der M6-Abstandsbolzen aus dem Katalog in
+  der Länge des Abstands (`GEN.STANDOFF-M6X50`, 10 bis 200 mm), solange kein anderer
+  Artikel gesetzt ist. Ihre M6-Bohrungen stehen im Bohrbild der Fläche unter ihnen und
+  in dem der Platte.
 - Eine **Trennwand** ist an den Wänden ringsum befestigt und unterteilt den Schrank: ein
   Blech parallel zu einer Seite zwischen zwei Abteilen oder ein Boden parallel zum
   Schrankboden.
 - Ein **Schwenkrahmen** liegt parallel zur Front und ist an seiner linken oder rechten
   Kante angeschlagen. Die Prüfung meldet einen Rahmen, der nicht ausschwenken kann, weil
   seine freie Kante oder ein Betriebsmittel auf seiner Rückseite an die Seite des
-  Schranks stoßen würde.
+  Schranks stoßen würde. *Layoutbereich › Anzeigen › Schwenkrahmen ausgeschwenkt*
+  schwenkt die Rahmen in der 3D-Ansicht aus dem offenen Schrank, mit allem, was auf
+  ihnen montiert ist, und ihren Drähten bis zum Scharnier.
 - Jede Seite einer Ebene ist eine eigene Fläche mit ihrer Frontansicht, wie die
   Montageplatte auf das Blech gesehen (*von vorn*, *von hinten*, *von links*, …); in der
   Kommandozeile heißen die Seiten der ersten Ebene `plane1a` und `plane1b`. Alles, was
@@ -1108,7 +1112,8 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
   die Werkzeuge zeichnen Schienen, Kanäle, Sammelschienen und Ausschnitte. Die Elemente
   behalten ihren Platz auf dem Blech, wenn die Ebene verschoben oder in der Größe
   geändert wird, und gehen mit ihr, wenn sie entfernt wird. Die Ansicht der Fläche, zu
-  der eine Ebene parallel liegt, zeigt ihren Umriss gestrichelt mit ihrem Namen.
+  der eine Ebene parallel liegt, zeigt ihren Umriss gestrichelt mit ihrem Namen; die
+  Ansicht einer Seite zeigt die Drähte und Kabel, die an dieser Seite verlaufen.
 - Das Blech wird in der 3D-Ansicht gezeichnet und mit dem Schrank exportiert, seine
   Ausschnitte als Öffnungen. Es ist ein Blech des Bohrbilds und der NC-Daten (`plane1`):
   die Bohrungen und Ausschnitte beider Seiten, die der Rückseite gespiegelt.
@@ -1123,13 +1128,14 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
   Kabelkanälen der Ebene, der Montageplatte und der Wände. Ihre Längen sind die dieser
   Wege. Ein Draht oder Kabel zwischen einem Schwenkrahmen und dem Schrank wird am
   Scharnier des Rahmens vorbeigeführt und erhält dort eine Schlaufe von 150 mm; fehlt
-  der Platz neben dem Scharnier, meldet die Verlegung das. Drähte zwischen zwei
-  Betriebsmitteln auf der Montageplatte und Drähte zur Tür werden wie bisher verlegt.
+  der Platz neben dem Scharnier, meldet die Verlegung das. Ein Draht von der Tür zu
+  einer Ebene läuft wie jeder Türdraht an der Tür entlang und über ihr Scharnier und
+  von der Montageplatte an durch den Raum zur Ebene. Drähte zwischen zwei
+  Betriebsmitteln auf der Montageplatte werden wie bisher verlegt.
 
 Ebenen liegen parallel zu einer Fläche des Schranks; Räume und offene Montageaufbauten
-haben keine. Die 3D-Ansicht zeigt einen Schwenkrahmen geschlossen. Ein Draht zwischen
-Tür und Ebene läuft an der Tür und der Montageplatte entlang, sein Weg hinauf zur Ebene
-wird geschätzt. Das Beispiel *Schaltschrank mit einer Platte auf Abstandsbolzen* zeigt
+haben keine. Ein Projekt mit Montageebenen wird im neuesten Dateiformat geschrieben,
+das Versionen vor ihnen nicht lesen können. Das Beispiel *Schaltschrank mit einer Platte auf Abstandsbolzen* zeigt
 ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
 Ebenen.
 

@@ -349,6 +349,7 @@ Choices	Seçenekler
 Choices (separated by commas)	Seçenekler (virgülle ayrılmış)
 Choose	Seç
 Choose a baseline, a revision or a project file to compare the project with.	Projeyi karşılaştırmak için bir referans sürüm, bir revizyon veya bir proje dosyası seçin.
+Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin: montaj düzlemleri onun içini böler.
 Choose a model of the service	Hizmetin bir modelini seçin
 Choose a project on every start: local files and projects of the project server	Her başlangıçta bir proje seç: yerel dosyalar ve proje sunucusunun projeleri
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
@@ -660,6 +661,7 @@ Distance	Mesafe
 Distance from devices, rails and busbars	Cihazlara, raylara ve baralara olan mesafe
 Distance of signals and fluids from power	Sinyallerin ve akışkanların güç hatlarına olan mesafesi
 Distance of the opening from the left end of the wall, seen from inside the room	Açıklığın, odanın içinden bakıldığında duvarın sol ucuna uzaklığı
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Sacın paralel olduğu yüzeye uzaklığı: bir plakanın mesafe parçalarının uzunluğu
 Distance to cable ducts	Kablo kanallarına mesafe
 Distance to the plate edge	Plaka kenarına mesafe
 Distances between classes of items, or classes that may overlap	Öğe sınıfları arasındaki mesafeler veya üst üste binebilecek sınıflar
@@ -766,6 +768,7 @@ Easting, northing	Doğu, kuzey koordinatı
 Eaves	Saçak
 Edge length of the routing grid: smaller is finer and slower	Yönlendirme ızgarasının kenar uzunluğu: küçük değer daha hassas ve daha yavaştır
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kapının menteşeli olduğu kenar, önden bakıldığında: 3B görünüm kapıyı orada açar ve kapı kabloları oradan geçer
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Döner çerçevenin menteşelendiği kenar, önden bakışta: telleri orada panoya geçer
 Edit in table	Tabloda düzenle
 Edit in table…	Tabloda düzenle…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Düzenleme modu: binaları vaziyet planında yerlerine sürükleyin ve döndürün; bir odaya tıklamak artık onu açmaz
@@ -1660,6 +1663,7 @@ Parameter	Parametre
 Parameters	Parametreler
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Şablondan bir proje başlatılırken parametreler sorulur; formüller başka değerleri hesaplar. Her ikisi de projenin metinlerindeki {NAME} yer tutucularını doldurur. Koşulu olan bir sayfa (REPORTS=yes), koşul sağlanmadığında dışarıda bırakılır.
 Parent section	Üst bölüm
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Malzeme listesi için mesafe parçalarının parça numarası; boş: uzaklık kadar uzun katalog mesafe parçası
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Yalnızca sayfa tanımının parçası (=A1+CAB1&EFS/3): cihazlar onu devralmaz. Kapatmak kodlarını kaldırır
 Part of the profile: generic types or parts from the parts store	Profilin parçası: genel tipler veya parça deposundaki parçalar
 Part selection from the parts database	Parça veritabanından parça seçimi
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Şemadan önce planlanm
 Plastic cover	Plastik kapak
 Plastic covers off	Plastik kapaklar çıkarıldı
 Plate outline, holes per diameter, cutouts	Plaka dış hattı, çapa göre delikler, kesimler
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Pano içindeki mesafe parçalı plakalar, bölmeler ve döner çerçeveler: bir taraflarını göster veya yenisini ekle
 Plot boundary	Arsa sınırı
 Plot boundary drawn: {} m²	Arsa sınırı çizildi: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Arsa sınırı çizildi: {} m²; dışında: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Tanımı kaldır (
 Remove the folder from the database	Klasörü veritabanından kaldır
 Remove the language (its translations stay in the dictionary)	Dili kaldır (çevirileri sözlükte kalır)
 Remove the macro box (its items stay)	Makro kutusunu kaldır (öğeleri kalır)
+Remove the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldır
 Remove the value	Değeri kaldır
 Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldır
 Remove unused	Kullanılmayanları kaldır
@@ -1880,6 +1886,7 @@ Remove unused project parts	Kullanılmayan proje parçalarını kaldır
 Remove {}	{} kaldır
 Remove {} old marks	{} eski işareti kaldır
 Removes the definitions no page or device uses	Hiçbir sayfanın veya cihazın kullanmadığı tanımları kaldırır
+Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
@@ -2275,8 +2282,10 @@ Suggested texts	Önerilen metinler
 Sums the column in a row below the last row of the report	Sütunu raporun son satırının altındaki bir satırda toplar
 Supply and conditions	Besleme ve koşullar
 Surge protection	Aşırı gerilim koruması
+Swing frames out	Döner çerçeveler dışarıda
 Swing the enclosure door open or shut (door devices and their wires move with it)	Pano kapısını aç veya kapat (kapı cihazları ve telleri onunla birlikte döner)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Pano kapısını açar veya kapatır (kapı cihazları ve kabloları onunla birlikte hareket eder); açı sağ tıklama menüsündedir
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Döner çerçeveleri açık panodan dışarı veya geri döndür: çerçeveye monte edilenler onunla, telleri menteşeye kadar döner
 Switch off the check \"{}\"	\"{}\" kontrolünü kapat
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
 Switches	Anahtarlar
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Gösterilen pano veya oda (adı) ve görünümü: bir yüz, kat planı veya 3B
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Pano sol tarafıyla seçilen panonun sağ tarafına dayanır; teller aralarında kablo geçişlerinden geçer
 The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Dosya, parçaların okunduğu biçimlerden hiçbiri değil: CSV, JSON, BMEcat, EPLAN XML, EDZ veya bir pano yapılandırıcısının ZIP paketi.
 The horizontal wire	Yatay tel

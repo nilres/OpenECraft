@@ -349,6 +349,7 @@ Choices	Wartości do wyboru
 Choices (separated by commas)	Wartości do wyboru (oddzielone przecinkami)
 Choose	Wybierz
 Choose a baseline, a revision or a project file to compare the project with.	Wybierz wersję bazową, rewizję lub plik projektu, z którym ma zostać porównany projekt.
+Choose a cabinet first: mounting planes divide its inside.	Najpierw wybierz szafę: płaszczyzny montażowe dzielą jej wnętrze.
 Choose a model of the service	Wybierz model usługi
 Choose a project on every start: local files and projects of the project server	Wybieraj projekt przy każdym uruchomieniu: pliki lokalne i projekty serwera projektów
 Choose a room first: floor-standing parts go on its floor.	Najpierw wybierz pomieszczenie: artykuły stojące na podłodze stawia się na jego podłodze.
@@ -660,6 +661,7 @@ Distance	Odległość
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
 Distance of the opening from the left end of the wall, seen from inside the room	Odległość otworu od lewego końca ściany, patrząc z wnętrza pomieszczenia
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Odległość blachy od powierzchni, do której jest równoległa: długość kołków dystansowych płyty
 Distance to cable ducts	Odstęp od kanałów kablowych
 Distance to the plate edge	Odstęp od krawędzi płyty
 Distances between classes of items, or classes that may overlap	Odstępy między klasami elementów lub klasy, które mogą się nakładać
@@ -766,6 +768,7 @@ Easting, northing	Współrzędna wschodnia, północna
 Eaves	Okap
 Edge length of the routing grid: smaller is finer and slower	Długość krawędzi siatki prowadzenia: mniejsza oznacza dokładniej i wolniej
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Krawędź, na której zawieszone są drzwi, widziana z przodu: widok 3D otwiera tam drzwi, a przewody drzwi biegną przez nią
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Krawędź, przy której rama uchylna ma zawiasy, widziana z przodu: tam jej przewody przechodzą do szafy
 Edit in table	Edytuj w tabeli
 Edit in table…	Edytuj w tabeli…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Tryb edycji: przeciągnij budynki na ich miejsca na planie sytuacyjnym i obróć je; kliknięcie pomieszczenia już go nie otwiera
@@ -1661,6 +1664,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	O wartości parametrów program pyta przy rozpoczynaniu projektu z szablonu; formuły obliczają dalsze wartości. Jedne i drugie wypełniają {NAME} w tekstach projektu. Strona z warunkiem (REPORTS=yes) jest pomijana, gdy warunek nie jest spełniony.
 Parent section	Sekcja nadrzędna
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Numer artykułu kołków dystansowych do zestawienia materiałów; puste: kołek dystansowy z katalogu o długości równej odległości
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Tylko część oznaczenia strony (=A1+CAB1&EFS/3): urządzenia go nie dziedziczą. Wyłączenie usuwa jego kody
 Part of the profile: generic types or parts from the parts store	Artykuł profilu: typy ogólne lub artykuły z bazy artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
@@ -1731,6 +1735,7 @@ Plant segments with planned devices before the schematic	Segmenty instalacji z z
 Plastic cover	Osłona z tworzywa
 Plastic covers off	Osłony z tworzywa zdjęte
 Plate outline, holes per diameter, cutouts	Obrys płyty, otwory wg średnicy, wycięcia
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Płyty na kołkach dystansowych, przegrody i ramy uchylne wewnątrz szafy: pokaż jedną z ich stron lub dodaj nową
 Plot boundary	Granica działki
 Plot boundary drawn: {} m²	Narysowano granicę działki: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Narysowano granicę działki: {} m²; poza nią: {}
@@ -1873,6 +1878,7 @@ Remove the definition (pages and devices keep the identifier)	Usuń definicję (
 Remove the folder from the database	Usuń folder z bazy danych
 Remove the language (its translations stay in the dictionary)	Usuń język (jego tłumaczenia pozostają w słowniku)
 Remove the macro box (its items stay)	Usuń ramkę makra (jej elementy pozostają)
+Remove the mounting plane with everything mounted on it	Usuń płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Remove the value	Usuń wartość
 Remove the {} messages no longer reported	Usuń komunikaty, które nie są już zgłaszane ({})
 Remove unused	Usuń nieużywane
@@ -1881,6 +1887,7 @@ Remove unused project parts	Usuń nieużywane artykuły projektu
 Remove {}	Usuń: {}
 Remove {} old marks	Usuń stare znaczniki ({})
 Removes the definitions no page or device uses	Usuwa definicje, których nie używa żadna strona ani urządzenie
+Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
@@ -2276,8 +2283,10 @@ Suggested texts	Proponowane teksty
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
 Supply and conditions	Zasilanie i warunki
 Surge protection	Ochrona przeciwprzepięciowa
+Swing frames out	Ramy uchylne wychylone
 Swing the enclosure door open or shut (door devices and their wires move with it)	Otwórz lub zamknij drzwi obudowy (urządzenia na drzwiach i ich przewody obracają się razem z nimi)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otwórz lub zamknij drzwi szafy (urządzenia na drzwiach i ich przewody poruszają się razem z nimi); kąt jest w menu prawego kliknięcia
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Wychyl ramy uchylne z otwartej szafy lub z powrotem: to, co jest zamontowane na ramie, obraca się z nią, jej przewody do zawiasu
 Switch off the check \"{}\"	Wyłącz kontrolę \"{}\"
 Switched off on this computer ({})	Wyłączone na tym komputerze ({})
 Switches	Łączniki
@@ -2367,6 +2376,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Obudowa przylega lewą stroną do prawej strony wybranej obudowy; przewody przechodzą między nimi przez przepusty kablowe
 The endpoint cannot start: {}	Nie można uruchomić punktu końcowego: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Powierzchnia szafy, do której blacha jest równoległa: jej położenie i odległość mierzy się na tej powierzchni i od niej
 The file could not be imported as parts.	Pliku nie udało się zaimportować jako artykułów.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
 The horizontal wire	Przewód poziomy

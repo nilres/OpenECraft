@@ -2617,7 +2617,9 @@ impl Project {
         let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
         let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
         let classes = self.symbols.iter().any(|u| !u.class.is_empty());
-        if pages || classes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
+        // Mounting planes too: versions before them cannot read the faces of their items.
+        let planes = self.layout.enclosures.iter().any(|e| !e.planes.is_empty());
+        if pages || classes || planes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {

@@ -455,6 +455,7 @@ Pin layout: {}	Disposição dos pinos: {}
 Pin side	Lado do pino
 Place	Posição
 Placement scheme	Esquema de posicionamento
+Plate standoff	Espaçador de placa
 Plinth	Base
 Plot	Terreno
 Plot frame	Moldura de plotagem
@@ -758,6 +759,7 @@ the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
 yes	sim
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} já tem um plano de montagem {}
 {} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso
 {} exists already	{} já existe

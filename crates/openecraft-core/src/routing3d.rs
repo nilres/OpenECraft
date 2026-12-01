@@ -18,7 +18,7 @@
 
 use crate::model::{Cable, Project};
 use crate::netlist::{Connection, Netlist, PinRef};
-use crate::panel::{self, Face, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
+use crate::panel::{self, Face, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
 use crate::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{BTreeMap, HashMap};
@@ -601,6 +601,23 @@ pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
     open(w.enclosure) || open(w.last_enclosure()) || on_plane(layout, w)
 }
 
+/// A wire from a device on the door to one on a mounting plane of the same cabinet: it
+/// runs along the door and over its hinge like every wire of the door, and from where
+/// it comes onto the mounting plate through the space to the plane, like the other
+/// wires of the plane ([`on_plane`]). Its route in the routing is that second part.
+pub fn door_to_plane(layout: &Layout, w: &RoutedWire) -> bool {
+    w.legs.is_empty() && (w.door.0.is_some() != w.door.1.is_some()) && on_plane(layout, w)
+}
+
+/// What a wire from the door to a mounting plane ([`door_to_plane`]) is longer than its
+/// way in the cabinet: along the door and over its hinge, with the reserve (what was
+/// estimated for its way up to the plane is the way that is routed).
+fn door_side(prj: &Project, w: &RoutedWire) -> f32 {
+    let e = &prj.layout.enclosures[w.enclosure];
+    let up = [w.terminals.0, w.terminals.1].into_iter().flatten().map(|t| panel::way_to_plate(e, t).1).sum::<f32>();
+    w.length - w.plate_length() - up
+}
+
 /// An end of the wire is on a mounting plane: the wire runs through the space from the
 /// plane to its other end (over the edge of the sheet or through a cutout in it, in the
 /// cable ducts of the plane and of the mounting plate), not along the mounting plate
@@ -936,7 +953,7 @@ fn entry_end(prj: &Project, pos: &[V3], ei: usize, near: V3, glands: &mut Glands
         // Through the middle of the bottom: where every gland is taken, an end that
         // the routing reports ([`gland_taken`]).
         Entry::None | Entry::Taken => {
-            let q = [e.width / 2.0, e.height - e.wall() - 5.0, (PLATE_Z + e.depth) / 2.0];
+            let q = [e.width / 2.0, e.height - e.wall() - 5.0, (e.mounting_z() + e.depth) / 2.0];
             End { tag: tr("Bottom").to_string(), enclosure: Some(ei), point: Some(add(q, pos[ei])), item: None, leave: Some([0.0, -1.0, 0.0]), ..Default::default() }
         }
     }
@@ -1124,12 +1141,12 @@ fn ends_between(prj: &Project, pos: &[V3], a: &str, b: &str, pins: [&[PinRef]; 2
 
 /// The 3D route of a wire routed through the cable ducts: its stretches on the
 /// plates at duct depth, joined through the cable passages.
-fn wire_points(pos: &[V3], w: &RoutedWire) -> Vec<V3> {
+fn wire_points(layout: &Layout, pos: &[V3], w: &RoutedWire) -> Vec<V3> {
     let mut v = Vec::new();
     for (ei, route, entry, exit) in w.stretch_passages() {
-        let z = if route.via_ducts { PLATE_Z + DUCT_PROFILE.1 / 2.0 } else { PLATE_Z + 5.0 };
+        let z = if route.via_ducts { DUCT_PROFILE.1 / 2.0 } else { 5.0 };
         v.extend(entry);
-        v.extend(route.points.iter().map(|q| add([PLATE_MARGIN + q.x, PLATE_MARGIN + q.y, z], pos[ei])));
+        v.extend(route.points.iter().map(|q| add(layout.enclosures[ei].plate_point(*q, z), pos[ei])));
         v.extend(exit);
     }
     grid::simplify(v)
@@ -1341,20 +1358,33 @@ fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netli
         let end = |tag: &str, ei: usize, item: u64, q: Option<&crate::geom::P>| End {
             tag: tag.into(),
             enclosure: Some(ei),
-            point: q.map(|q| add([PLATE_MARGIN + q.x, PLATE_MARGIN + q.y, PLATE_Z + 5.0], pos[ei])),
+            point: q.map(|q| add(prj.layout.enclosures[ei].plate_point(*q, 5.0), pos[ei])),
             item: Some(item),
             ..Default::default()
         };
         let last = w.stretches().last().map(|s| s.1).unwrap_or(&w.route);
-        let free = wire_in_3d(&prj.layout, w) && !w.route.points.is_empty();
+        // From the door to a mounting plane: the part in the cabinet is routed, from where
+        // the wire comes onto the mounting plate to its connection point on the plane.
+        let from_door = conn.filter(|_| door_to_plane(&prj.layout, w) && !w.route.points.is_empty());
+        let free = (wire_in_3d(&prj.layout, w) || from_door.is_some()) && !w.route.points.is_empty();
         // In a room and in a cabinet without cable ducts from connection point to
         // connection point (there is no plate, or no duct on it, to come down to).
-        let direct = free && (between_points(&prj.layout, w) || has_controls(&prj.layout, w));
-        let ends = match (direct, conn) {
-            (true, Some(c)) => [c.a, c.b].map(|p| device_end(prj, &pos, &prj.pages[p.page].symbols[p.sym].tag, std::slice::from_ref(&p))),
+        let direct = free && from_door.is_none() && (between_points(&prj.layout, w) || has_controls(&prj.layout, w));
+        let device = |p: &PinRef| device_end(prj, &pos, &prj.pages[p.page].symbols[p.sym].tag, std::slice::from_ref(p));
+        let ends = match (from_door, direct, conn) {
+            (Some(c), ..) => {
+                let (door, on_plate) = match w.door.0 {
+                    Some(_) => (w.items.0, end(&w.from, w.enclosure, w.items.0, w.route.points.first())),
+                    None => (w.items.1, end(&w.to, w.last_enclosure(), w.items.1, last.points.last())),
+                };
+                let [a, b] = [c.a, c.b].map(|p| device(&p));
+                [on_plate, if a.item == Some(door) { b } else { a }]
+            }
+            (None, true, Some(c)) => [c.a, c.b].map(|p| device(&p)),
             _ => [end(&w.from, w.enclosure, w.items.0, w.route.points.first()), end(&w.to, w.last_enclosure(), w.items.1, last.points.last())],
         };
-        let fixed = (!free).then(|| wire_points(&pos, w));
+        let door_side = from_door.map(|_| door_side(prj, w));
+        let fixed = (!free).then(|| wire_points(&prj.layout, &pos, w));
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);
         let straight = match (direct, conn) {
@@ -1376,7 +1406,7 @@ fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netli
             fixed,
             // Laid from connection point to connection point it needs its reserve only,
             // along the plate also the ways from the connection points down to it.
-            extra: if direct { prj.layout.wire_reserve } else { w.length - w.plate_length() },
+            extra: door_side.unwrap_or(if direct { prj.layout.wire_reserve } else { w.length - w.plate_length() }),
             bend: 0.0,
             straight,
             set_length: 0.0,
@@ -1495,7 +1525,7 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
 fn keep_around(space: &mut grid::Space, prj: &Project, wiring: &[RoutedWire], ei: usize, it: &RoutedItem, reach: f32) {
     // A wire laid in the cable ducts of the plate takes no room (it is laid out with the
     // others in the 3D view).
-    let along_plate = it.kind == RouteKind::Wire && it.wire.and_then(|wi| wiring.get(wi)).is_some_and(|w| !wire_in_3d(&prj.layout, w));
+    let along_plate = it.kind == RouteKind::Wire && it.wire.and_then(|wi| wiring.get(wi)).is_some_and(|w| !wire_in_3d(&prj.layout, w) && !door_to_plane(&prj.layout, w));
     let items: Vec<u64> = it.ends.iter().filter_map(|e| e.item).collect();
     let area = std::f32::consts::PI / 4.0 * it.diameter * it.diameter;
     for points in it.stretches_in_lineup(&prj.layout, ei).into_iter().filter(|p| p.len() > 1) {
@@ -2067,8 +2097,8 @@ fn apply_to_wire(prj: &Project, pos: &[V3], w: &mut RoutedWire, points: &[V3], e
         let (pw, ph) = e.plate_size();
         let mut plate: Vec<crate::geom::P> = Vec::new();
         for q in pts {
-            let l = sub(*q, pos[k]);
-            let pq = crate::geom::p((l[0] - PLATE_MARGIN).clamp(0.0, pw), (l[1] - PLATE_MARGIN).clamp(0.0, ph));
+            let (l, _) = e.over_plate(sub(*q, pos[k]));
+            let pq = crate::geom::p(l.x.clamp(0.0, pw), l.y.clamp(0.0, ph));
             if plate.last().is_none_or(|x| !x.same(pq)) {
                 plate.push(pq);
             }

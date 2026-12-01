@@ -349,6 +349,7 @@ Choices	Scelte
 Choices (separated by commas)	Scelte (separate da virgole)
 Choose	Scegli
 Choose a baseline, a revision or a project file to compare the project with.	Scegli una baseline, una revisione o un file di progetto con cui confrontare il progetto.
+Choose a cabinet first: mounting planes divide its inside.	Scegliere prima un armadio: i piani di montaggio ne dividono l'interno.
 Choose a model of the service	Scegli un modello del servizio
 Choose a project on every start: local files and projects of the project server	Scegli un progetto a ogni avvio: file locali e progetti del server dei progetti
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
@@ -660,6 +661,7 @@ Distance	Distanza
 Distance from devices, rails and busbars	Distanza da dispositivi, guide e sbarre
 Distance of signals and fluids from power	Distanza di segnali e fluidi dalla potenza
 Distance of the opening from the left end of the wall, seen from inside the room	Distanza dell'apertura dall'estremità sinistra della parete, vista dall'interno del locale
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distanza della lamiera dalla faccia a cui è parallela: la lunghezza dei distanziali di una piastra
 Distance to cable ducts	Distanza dalle canaline
 Distance to the plate edge	Distanza dal bordo della piastra
 Distances between classes of items, or classes that may overlap	Distanze tra classi di elementi o classi che possono sovrapporsi
@@ -766,6 +768,7 @@ Easting, northing	Coordinata est, nord
 Eaves	Gronda
 Edge length of the routing grid: smaller is finer and slower	Lato della griglia di instradamento: più piccolo è più fine e più lento
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Bordo su cui è incernierata la porta, visto dal davanti: la vista 3D apre la porta lì e i fili della porta passano da lì
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Bordo su cui il telaio girevole è incernierato, visto da davanti: lì i suoi fili passano all'armadio
 Edit in table	Modifica in tabella
 Edit in table…	Modifica in tabella…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modalità modifica: trascinare gli edifici al loro posto nella planimetria e ruotarli; un clic su un locale non lo apre più
@@ -1660,6 +1663,7 @@ Parameter	Parametro
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	I parametri vengono richiesti quando si avvia un progetto dal modello; le formule calcolano altri valori. Entrambi compilano {NAME} nei testi del progetto. Una pagina con una condizione (REPORTS=yes) viene esclusa quando la condizione non è soddisfatta.
 Parent section	Sezione superiore
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Codice articolo dei distanziali per la distinta base; vuoto: il distanziale del catalogo lungo quanto la distanza
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Solo parte della designazione della pagina (=A1+CAB1&EFS/3): i dispositivi non lo ereditano. Disattivarlo rimuove i suoi codici
 Part of the profile: generic types or parts from the parts store	Articolo del profilo: tipi generici o articoli dell'archivio articoli
 Part selection from the parts database	Selezione articoli dal database articoli
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Segmenti dell'impianto 
 Plastic cover	Copertura in plastica
 Plastic covers off	Coperture in plastica tolte
 Plate outline, holes per diameter, cutouts	Contorno della piastra, fori per diametro, aperture
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Piastre su distanziali, divisori e telai girevoli all'interno dell'armadio: mostrare uno dei loro lati o aggiungerne uno nuovo
 Plot boundary	Confine del lotto
 Plot boundary drawn: {} m²	Confine del lotto disegnato: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Confine del lotto disegnato: {} m²; fuori: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Rimuovi la definiz
 Remove the folder from the database	Rimuovi la cartella dal database
 Remove the language (its translations stay in the dictionary)	Rimuovi la lingua (le sue traduzioni restano nel dizionario)
 Remove the macro box (its items stay)	Rimuovi il riquadro macro (i suoi elementi restano)
+Remove the mounting plane with everything mounted on it	Rimuovi il piano di montaggio con tutto ciò che vi è montato
 Remove the value	Rimuovi il valore
 Remove the {} messages no longer reported	Rimuovi i {} messaggi non più segnalati
 Remove unused	Rimuovi non utilizzati
@@ -1880,6 +1886,7 @@ Remove unused project parts	Rimuovi articoli del progetto non utilizzati
 Remove {}	Rimuovi {}
 Remove {} old marks	Rimuovi {} contrassegni obsoleti
 Removes the definitions no page or device uses	Rimuove le definizioni che nessuna pagina o dispositivo utilizza
+Removes the mounting plane with everything mounted on it	Rimuove il piano di montaggio con tutto ciò che vi è montato
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
 Rename	Rinomina
 Rename device	Rinomina dispositivo
@@ -2275,8 +2282,10 @@ Suggested texts	Testi suggeriti
 Sums the column in a row below the last row of the report	Somma la colonna in una riga sotto l'ultima riga del report
 Supply and conditions	Alimentazione e condizioni
 Surge protection	Protezione contro le sovratensioni
+Swing frames out	Telai girevoli aperti
 Swing the enclosure door open or shut (door devices and their wires move with it)	Apri o chiudi la porta dell'armadio (i dispositivi sulla porta e i loro conduttori si muovono con essa)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Aprire o chiudere la porta dell'armadio (i dispositivi sulla porta e i loro fili si muovono con essa); l'angolo è nel menu del clic destro
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Ruotare i telai girevoli fuori dall'armadio aperto o di nuovo dentro: ciò che è montato su un telaio ruota con esso, i suoi fili fino alla cerniera
 Switch off the check \"{}\"	Disattiva la verifica \"{}\"
 Switched off on this computer ({})	Disattivato su questo computer ({})
 Switches	Interruttori
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
 The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	La faccia dell'armadio a cui la lamiera è parallela: la sua posizione e la sua distanza si misurano su quella faccia e a partire da essa
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
 The horizontal wire	Il filo orizzontale

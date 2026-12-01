@@ -349,6 +349,7 @@ Choices	Opțiuni de alegere
 Choices (separated by commas)	Opțiuni de alegere (separate prin virgule)
 Choose	Alegeți
 Choose a baseline, a revision or a project file to compare the project with.	Alegeți o versiune de referință, o revizie sau un fișier de proiect cu care să comparați proiectul.
+Choose a cabinet first: mounting planes divide its inside.	Alegeți mai întâi un dulap: planurile de montaj îi împart interiorul.
 Choose a model of the service	Alegeți un model al serviciului
 Choose a project on every start: local files and projects of the project server	Alege un proiect la fiecare pornire: fișiere locale și proiecte ale serverului de proiecte
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
@@ -660,6 +661,7 @@ Distance	Distanță
 Distance from devices, rails and busbars	Distanța față de dispozitive, șine și bare colectoare
 Distance of signals and fluids from power	Distanța semnalelor și fluidelor față de circuitele de putere
 Distance of the opening from the left end of the wall, seen from inside the room	Distanța deschiderii față de capătul stâng al peretelui, văzută din interiorul încăperii
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distanța tablei față de fața cu care este paralelă: lungimea distanțierelor unei plăci
 Distance to cable ducts	Distanță față de canalele de cablu
 Distance to the plate edge	Distanță față de marginea plăcii
 Distances between classes of items, or classes that may overlap	Distanțe între clase de elemente sau clase care se pot suprapune
@@ -766,6 +768,7 @@ Easting, northing	Coordonată est, nord
 Eaves	Streașină
 Edge length of the routing grid: smaller is finer and slower	Lungimea laturii grilei de pozare: mai mică înseamnă mai fină și mai lentă
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Marginea pe care este prinsă ușa în balamale, văzută din față: vederea 3D deschide ușa acolo, iar firele ușii trec peste ea
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Marginea la care cadrul rabatabil are balamalele, văzut din față: acolo firele lui trec la dulap
 Edit in table	Editare în tabel
 Edit in table…	Editare în tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Mod de editare: trageți clădirile la locul lor în planul de situație și rotiți-le; un clic pe o încăpere nu o mai deschide
@@ -1660,6 +1663,7 @@ Parameter	Parametru
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrii sunt ceruți la pornirea unui proiect din șablon; formulele calculează alte valori. Ambele completează {NAME} în textele proiectului. O pagină cu o condiție (REPORTS=yes) este omisă când aceasta nu este îndeplinită.
 Parent section	Secțiune părinte
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Numărul de articol al distanțierelor pentru lista de materiale; gol: distanțierul din catalog cu lungimea distanței
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Doar parte din denumirea paginii (=A1+CAB1&EFS/3): dispozitivele nu îl moștenesc. Dezactivarea lui îi elimină codurile
 Part of the profile: generic types or parts from the parts store	Articolul profilului: tipuri generice sau articole din catalogul de articole
 Part selection from the parts database	Selecție articol din baza de date de articole
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Segmente de instalație
 Plastic cover	Capac din plastic
 Plastic covers off	Capace din plastic scoase
 Plate outline, holes per diameter, cutouts	Contur placă, găuri pe diametru, decupaje
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Plăci pe distanțiere, pereți despărțitori și cadre rabatabile în interiorul dulapului: arată una dintre părțile lor sau adaugă una nouă
 Plot boundary	Limita terenului
 Plot boundary drawn: {} m²	Limita terenului desenată: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Limita terenului desenată: {} m²; în afara ei: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Eliminare definiț
 Remove the folder from the database	Eliminarea folderului din baza de date
 Remove the language (its translations stay in the dictionary)	Eliminare limbă (traducerile ei rămân în dicționar)
 Remove the macro box (its items stay)	Eliminarea casetei macro (elementele sale rămân)
+Remove the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Remove the value	Eliminarea valorii
 Remove the {} messages no longer reported	Eliminare {} mesaje care nu mai sunt raportate
 Remove unused	Eliminare neutilizați
@@ -1880,6 +1886,7 @@ Remove unused project parts	Eliminare articole neutilizate ale proiectului
 Remove {}	Elimină {}
 Remove {} old marks	Eliminare {} marcaje vechi
 Removes the definitions no page or device uses	Elimină definițiile pe care nu le folosește nicio pagină și niciun dispozitiv
+Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
@@ -2275,8 +2282,10 @@ Suggested texts	Texte sugerate
 Sums the column in a row below the last row of the report	Însumează coloana într-un rând sub ultimul rând al raportului
 Supply and conditions	Alimentare și condiții
 Surge protection	Protecție la supratensiune
+Swing frames out	Cadre rabatabile scoase
 Swing the enclosure door open or shut (door devices and their wires move with it)	Deschiderea sau închiderea ușii carcasei (dispozitivele de pe ușă și conductoarele lor se rotesc odată cu ea)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Deschide sau închide ușa dulapului (aparatele de pe ușă și firele lor se mișcă odată cu ea); unghiul este în meniul clicului dreapta
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Rabatează cadrele rabatabile în afara dulapului deschis sau înapoi: ce este montat pe un cadru se rotește cu el, firele lui până la balama
 Switch off the check \"{}\"	Dezactivare verificare \"{}\"
 Switched off on this computer ({})	Dezactivat pe acest computer ({})
 Switches	Întrerupătoare
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Dulapul sau camera afișate (numele) și vederea: o față, planul sau 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
 The endpoint cannot start: {}	Punctul final nu poate porni: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The horizontal wire	Firul orizontal

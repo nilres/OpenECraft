@@ -374,7 +374,7 @@ const PLANE_BASE: &str = tr_const!("Face the plane is parallel to: plate, left, 
 const PLANE_X: &str = tr_const!("Left edge in the coordinates of the face it is parallel to, mm");
 const PLANE_Y: &str = tr_const!("Top edge in the coordinates of the face it is parallel to, mm");
 const PLANE_DISTANCE: &str = tr_const!("Distance from the face it is parallel to in mm (the length of the stand-offs)");
-const PLANE_STANDOFF: &str = tr_const!("Part number of the stand-offs of a plate");
+const PLANE_STANDOFF: &str = tr_const!("Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance");
 const PLANE_HINGE: &str = tr_const!("Edge a swing frame is hinged at, seen from the front: left or right");
 
 const ANCHOR: &str = tr_const!("Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>");
@@ -405,7 +405,7 @@ fn plane_json(e: &Enclosure, pl: &panel::MountingPlane) -> Value {
         "distance": pl.distance,
         "thickness": pl.thickness,
         "part": pl.part,
-        "standoff_part": pl.standoff,
+        "standoff_part": panel::standoff_part(pl),
         "standoffs": panel::standoff_points(pl).len(),
         "hinge": pl.hinge.key(),
         "sheet_box": [lo, hi],

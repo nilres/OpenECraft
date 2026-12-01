@@ -967,20 +967,24 @@ planes* in the properties of the enclosure, commands `add_mounting_plane`,
 - A **plate on stand-offs** stands in front of the face it is parallel to (the mounting
   plate, a side, the rear wall, the roof or the bottom) at the distance of its
   stand-offs. They stand near its corners and along its edges no more than 500 mm
-  apart; with a part number they are in the bill of materials, and their M6 holes are
-  in the drilling pattern of the face under them and in that of the plate.
+  apart and are in the bill of materials: the M6 stand-off of the catalog as long as
+  the distance (`GEN.STANDOFF-M6X50`, 10 to 200 mm) unless another part is set. Their
+  M6 holes are in the drilling pattern of the face under them and in that of the plate.
 - A **partition** is fixed to the walls around it and divides the cabinet: a sheet
   parallel to a side between two compartments, or a shelf parallel to the bottom.
 - A **swing frame** is parallel to the front and hinged at its left or its right edge.
   The check reports a frame that cannot swing out because its free edge, or a device on
-  its back, would hit the side of the cabinet.
+  its back, would hit the side of the cabinet. *Layout space › Show › Swing frames out*
+  swings the frames out of the open cabinet in the 3D view, with what is mounted on
+  them and their wires up to the hinge.
 - Each side of a plane is a face of its own with its front view, seen onto the sheet
   like the mounting plate (*from the front*, *from behind*, *from the left*, …); on the
   command line the sides of the first plane are `plane1a` and `plane1b`. Everything the
   mounting plate takes works there: devices snap onto rails, the tools draw rails,
   ducts, busbars and cutouts. The items keep their place on the sheet when the plane is
   moved or resized and go with it when it is removed. The view of the face a plane is
-  parallel to shows its outline dashed, with its name.
+  parallel to shows its outline dashed, with its name; the view of a side shows the
+  wires and cables that run at that side.
 - The sheet is drawn in the 3D view and exported with the cabinet, its cutouts as
   openings. It is one sheet of the drilling pattern and of the NC data (`plane1`): the
   holes and cutouts of both of its sides, those of its back mirrored.
@@ -993,12 +997,14 @@ planes* in the properties of the enclosure, commands `add_mounting_plane`,
   the sheet or a stand-off, and in the cable ducts of the plane, the mounting plate and
   the walls. Their lengths are those of these ways. A wire or cable between a swing
   frame and the cabinet is led past the hinge of the frame and gets a loop of 150 mm
-  there; where there is no room beside the hinge the routing says so. Wires between two
-  devices on the mounting plate and wires to the door are laid as before.
+  there; where there is no room beside the hinge the routing says so. A wire from the
+  door to a plane runs along the door and over its hinge like every wire of the door,
+  and from the mounting plate on through the space to the plane. Wires between two
+  devices on the mounting plate are laid as before.
 
 Planes are parallel to a face of the cabinet; rooms and open mounting assemblies have
-none. The 3D view shows a swing frame closed. A wire between the door and a plane runs
-along the door and the mounting plate, its way up to the plane estimated. The example
+none. A project with mounting planes is written in the newest file format, which
+versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
 

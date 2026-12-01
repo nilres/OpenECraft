@@ -349,6 +349,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a baseline, a revision or a project file to compare the project with.	Välj en baslinje, en revision eller en projektfil att jämföra projektet med.
+Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
 Choose a model of the service	Välj en modell från tjänsten
 Choose a project on every start: local files and projects of the project server	Välj ett projekt vid varje start: lokala filer och projekt på projektservern
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
@@ -660,6 +661,7 @@ Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Plåtens avstånd från ytan den är parallell med: längden på en plåts distanser
 Distance to cable ducts	Avstånd till kabelkanaler
 Distance to the plate edge	Avstånd till plåtkanten
 Distances between classes of items, or classes that may overlap	Avstånd mellan klasser av objekt, eller klasser som får överlappa
@@ -766,6 +768,7 @@ Easting, northing	Östkoordinat, nordkoordinat
 Eaves	Takfot
 Edge length of the routing grid: smaller is finer and slower	Kantlängd för dragningsrutnätet: mindre är finare och långsammare
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kanten där dörren är hängd, sett framifrån: 3D-vyn öppnar dörren där och dörrens ledningar går över den
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kant där svängramen är gångjärnsupphängd, sett framifrån: där går dess ledare över till skåpet
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
@@ -1660,6 +1663,7 @@ Parameter	Parameter
 Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
 Parent section	Överordnat avsnitt
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer för distanserna till stycklistan; tomt: katalogens distans med avståndets längd
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Endast en del av sidbeteckningen (=A1+CAB1&EFS/3): apparater ärver den inte. Att stänga av den tar bort dess koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiska typer eller artiklar från artikellagret
 Part selection from the parts database	Artikelval från artikeldatabasen
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Anläggningssegment med
 Plastic cover	Plastkåpa
 Plastic covers off	Plastkåpor av
 Plate outline, holes per diameter, cutouts	Plåtkontur, hål per diameter, urtag
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Plåtar på distanser, skiljeväggar och svängramar inne i skåpet: visa en av deras sidor eller lägg till en ny
 Plot boundary	Tomtgräns
 Plot boundary drawn: {} m²	Tomtgräns ritad: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Tomtgräns ritad: {} m²; utanför: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Ta bort definition
 Remove the folder from the database	Ta bort mappen från databasen
 Remove the language (its translations stay in the dictionary)	Ta bort språket (dess översättningar finns kvar i ordlistan)
 Remove the macro box (its items stay)	Ta bort makrorutan (dess objekt behålls)
+Remove the mounting plane with everything mounted on it	Ta bort monteringsplanet med allt som är monterat på det
 Remove the value	Ta bort värdet
 Remove the {} messages no longer reported	Ta bort de {} meddelanden som inte längre rapporteras
 Remove unused	Ta bort oanvända
@@ -1880,6 +1886,7 @@ Remove unused project parts	Ta bort oanvända projektartiklar
 Remove {}	Ta bort {}
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
+Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Rename	Byt namn
 Rename device	Byt namn på apparat
@@ -2275,8 +2282,10 @@ Suggested texts	Föreslagna texter
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
 Supply and conditions	Matning och förhållanden
 Surge protection	Överspänningsskydd
+Swing frames out	Svängramar utsvängda
 Swing the enclosure door open or shut (door devices and their wires move with it)	Sväng upp eller stäng kapslingsdörren (dörrapparater och deras ledningar följer med)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sväng skåpsdörren öppen eller stängd (dörrapparater och deras ledare följer med); vinkeln finns i högerklicksmenyn
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sväng ut svängramarna ur det öppna skåpet eller in igen: det som är monterat på en ram vrids med den, dess ledare fram till gångjärnet
 Switch off the check \"{}\"	Stäng av kontrollen \"{}\"
 Switched off on this computer ({})	Avstängt på den här datorn ({})
 Switches	Strömbrytare
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The horizontal wire	Den vågräta ledningen

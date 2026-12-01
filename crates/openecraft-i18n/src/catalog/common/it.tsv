@@ -455,6 +455,7 @@ Pin layout: {}	Disposizione dei pin: {}
 Pin side	Lato maschio
 Place	Posto
 Placement scheme	Schema di posizionamento
+Plate standoff	Distanziale per piastra
 Plinth	Zoccolo
 Plot	Lotto
 Plot frame	Cornice di stampa
@@ -758,6 +759,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già

@@ -343,6 +343,7 @@ Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a baseline, a revision or a project file to compare the project with.	프로젝트와 비교할 기준선, 개정 또는 프로젝트 파일을 선택하세요.
+Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
 Choose a model of the service	서비스의 모델 선택
 Choose a project on every start: local files and projects of the project server	시작할 때마다 프로젝트 선택: 로컬 파일과 프로젝트 서버의 프로젝트
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
@@ -649,6 +650,7 @@ Distance	거리
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the opening from the left end of the wall, seen from inside the room	방 안에서 볼 때 벽 왼쪽 끝에서 개구부까지의 거리
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	판과 그것이 평행한 면 사이의 거리: 판의 스페이서 길이
 Distance to cable ducts	케이블 덕트까지의 거리
 Distance to the plate edge	플레이트 가장자리까지의 거리
 Distances between classes of items, or classes that may overlap	항목 클래스 간 거리 또는 겹쳐도 되는 클래스
@@ -754,6 +756,7 @@ Easting, northing	동쪽 좌표, 북쪽 좌표
 Eaves	처마
 Edge length of the routing grid: smaller is finer and slower	배선 경로 그리드의 모서리 길이: 작을수록 정밀하지만 느려짐
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	정면에서 본 도어 힌지 쪽 가장자리: 3D 보기는 그곳에서 도어를 열고 도어 배선은 그곳을 지나갑니다
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	회전 프레임의 힌지가 있는 가장자리, 정면에서 볼 때: 전선이 거기에서 외함으로 넘어갑니다
 Edit in table	표에서 편집
 Edit in table…	표에서 편집…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	편집 모드: 배치도에서 건물을 제자리로 드래그하고 회전합니다. 방을 클릭해도 더 이상 열리지 않습니다
@@ -977,6 +980,7 @@ Hide the levels below	하위 레벨 숨기기
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
+Hinge	힌지
 Holder distance	지지대 간격
 Holders on the roof	지붕 위 지지대
 Holders on the walls	벽의 지지대
@@ -1146,6 +1150,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D 보기에서
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D 보기에서 모든 케이블 덕트의 덮개를 생략합니다: 안의 전선이 보입니다
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
 Leave repeated values of the first column blank	첫 번째 열의 반복 값을 비워 둠
+Left / top edge	왼쪽 / 위쪽 가장자리
 Left button	왼쪽 단추
 Left edges	왼쪽 가장자리
 Left leaf	왼쪽 날개
@@ -1275,6 +1280,7 @@ Mounted on	장착 대상
 Mounting assistant: the panel items in mounting order with their place and part	장착 도우미: 장착 순서에 따른 패널 항목과 위치 및 부품
 Mounting clearance side by side; parts add theirs (Clearance left / right)	나란히 배치할 때의 장착 이격 거리. 부품은 자체 값을 추가합니다(Clearance left / right)
 Mounting height: {}	설치 높이: {}
+Mounting planes	장착면
 Mounting plate: {} holes, {} cutouts	장착 플레이트: 구멍 {}개, 컷아웃 {}개
 Mounting system	설치 시스템
 Mouse	마우스
@@ -1345,6 +1351,8 @@ New page after the current one	현재 페이지 다음에 새 페이지
 New page from template	템플릿에서 새 페이지
 New page in this section	이 구역에 새 페이지
 New pages for every group (strip, plug, cable, device …)	각 그룹(단자대, 플러그, 케이블, 장치 …)마다 새 페이지
+New partition	격벽 새로 만들기
+New plate on stand-offs	스페이서 위의 판 새로 만들기
 New potential	새 전위
 New project	새 프로젝트
 New project from template	템플릿에서 새 프로젝트
@@ -1364,6 +1372,7 @@ New section	새 구역
 New stair	새 계단
 New sub-page	새 하위 페이지
 New subsection	새 하위 구역
+New swing frame	회전 프레임 새로 만들기
 New tag for {}	{}의 새 태그
 New token	새 토큰
 New zone	새 구역
@@ -1621,10 +1630,12 @@ Pane menu	창 메뉴
 Panel wiring report	패널 배선 보고서
 Panes	창
 Paper	용지
+Parallel to	평행한 면
 Parameter	매개 변수
 Parameters	매개 변수
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	매개 변수는 템플릿에서 프로젝트를 시작할 때 입력을 요청하고, 수식은 추가 값을 계산합니다. 둘 다 프로젝트 텍스트의 {NAME}을 채웁니다. 조건(REPORTS=yes)이 있는 페이지는 조건이 맞지 않으면 제외됩니다.
 Parent section	상위 구역
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	자재 명세서용 스페이서 부품 번호. 비어 있으면: 거리와 같은 길이의 카탈로그 스페이서
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	페이지 식별자의 일부일 뿐임(=A1+CAB1&EFS/3): 장치는 이를 상속하지 않습니다. 끄면 해당 코드가 제거됩니다
 Part of the profile: generic types or parts from the parts store	프로필의 부품: 일반 유형 또는 부품 저장소의 부품
 Part selection from the parts database	부품 데이터베이스에서 부품 선택
@@ -1693,6 +1704,7 @@ Plant segments with planned devices before the schematic	회로도 작성 전 �
 Plastic cover	플라스틱 커버
 Plastic covers off	플라스틱 커버 분리
 Plate outline, holes per diameter, cutouts	플레이트 외곽선, 직경별 구멍, 컷아웃
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	외함 안의 스페이서 위의 판, 격벽, 회전 프레임: 한쪽을 표시하거나 새로 추가
 Plot boundary	부지 경계
 Plot boundary drawn: {} m²	부지 경계를 그렸습니다: {} m²
 Plot boundary drawn: {} m²; outside it: {}	부지 경계를 그렸습니다: {} m², 바깥: {}
@@ -1831,13 +1843,16 @@ Remove the definition (pages and devices keep the identifier)	정의 제거(페�
 Remove the folder from the database	데이터베이스에서 폴더 제거
 Remove the language (its translations stay in the dictionary)	언어 제거(번역은 사전에 남음)
 Remove the macro box (its items stay)	매크로 박스 제거(항목은 유지됨)
+Remove the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거
 Remove the value	값 제거
 Remove the {} messages no longer reported	더 이상 보고되지 않는 메시지 {}개 제거
 Remove unused	사용하지 않는 항목 제거
 Remove unused entries	사용하지 않는 항목 제거
 Remove unused project parts	사용하지 않는 프로젝트 부품 제거
+Remove {}	{} 제거
 Remove {} old marks	오래된 표시 {}개 제거
 Removes the definitions no page or device uses	어떤 페이지나 장치도 사용하지 않는 정의를 제거합니다
+Removes the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
 Removes the option; its content stays in the project	옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
 Rename	이름 바꾸기
 Rename device	장치 이름 바꾸기
@@ -2229,8 +2244,10 @@ Suggested texts	추천 텍스트
 Sums the column in a row below the last row of the report	보고서 마지막 행 아래 행에 열의 합계를 표시합니다
 Supply and conditions	전원 공급 및 조건
 Surge protection	서지 보호
+Swing frames out	회전 프레임 열기
 Swing the enclosure door open or shut (door devices and their wires move with it)	외함 도어를 열거나 닫습니다(도어 장치와 해당 전선이 함께 움직임)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	외함 도어를 열거나 닫습니다(도어 기기와 전선이 함께 움직임). 각도는 마우스 오른쪽 클릭 메뉴에 있습니다
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	회전 프레임을 열린 외함 밖으로 회전하거나 되돌립니다: 프레임에 장착된 것은 함께 회전하고, 전선은 힌지까지 회전합니다
 Switch off the check \"{}\"	\"{}\" 검사 끄기
 Switched off on this computer ({})	이 PC에서 꺼져 있습니다({})
 Switches	스위치
@@ -2319,6 +2336,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
 The horizontal wire	가로 전선
@@ -2719,6 +2737,7 @@ x y	x y
 {} PLC function texts updated	PLC 기능 텍스트 {}개 업데이트됨
 {} Vault items found for the project parts	프로젝트 부품에 대한 Vault 항목 {}개를 찾았습니다
 {} Vault items found: review the changes in the integration window	Vault 항목 {}개를 찾았습니다. 통합 창에서 변경 내용을 검토하세요
+{} added	{} 추가됨
 {} added to building {}	{0}이(가) 건물 {1}에 추가되었습니다
 {} added to device {}	{0}을(를) 장치 {1}에 추가함
 {} addresses changed	주소 {}개 변경됨
@@ -2854,6 +2873,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	속성 정의 {}개, 값 {}개(인덱스 값 포함)
 {} rails	레일 {}개
 {} records, {} changes, {} conflicts, {} not found in the project	레코드 {}개, 변경 {}개, 충돌 {}개, 프로젝트에서 찾을 수 없음 {}개
+{} removed	{} 제거됨
 {} renamed: {} pages and devices	{} 이름 변경됨: 페이지 및 장치 {}개
 {} report pages output to {}	보고서 페이지 {0}개를 {1}(으)로 출력함
 {} routes frozen	경로 {}개 고정됨

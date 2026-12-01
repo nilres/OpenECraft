@@ -1100,16 +1100,19 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
 - Una **placa sobre separadores** está delante de la cara a la que es paralela (la placa
   de montaje, un lateral, la pared trasera, el techo o el fondo), a la distancia de sus
   separadores. Están cerca de sus esquinas y a lo largo de sus bordes, a 500 mm como
-  máximo entre sí; con un número de artículo figuran en la lista de materiales, y sus
-  taladros M6 figuran en el patrón de taladrado de la cara que hay debajo y en el de la
-  placa.
+  máximo entre sí, y figuran en la lista de materiales: el separador M6 del catálogo
+  con la longitud de la distancia (`GEN.STANDOFF-M6X50`, de 10 a 200 mm) mientras no se
+  indique otro artículo. Sus taladros M6 figuran en el patrón de taladrado de la cara
+  que hay debajo y en el de la placa.
 - Una **pared de separación** está fijada a las paredes que la rodean y divide el
   armario: una chapa paralela a un lateral entre dos compartimentos, o una bandeja
   paralela al fondo.
 - Un **bastidor pivotante** es paralelo al frente y tiene las bisagras en su borde
   izquierdo o derecho. La comprobación notifica un bastidor que no puede girar hacia
   fuera porque su borde libre, o un dispositivo de su parte trasera, chocaría con el
-  lateral del armario.
+  lateral del armario. *Espacio de montaje › Mostrar › Bastidores pivotantes fuera*
+  gira los bastidores hacia fuera del armario abierto en la vista 3D, con lo montado en
+  ellos y sus hilos hasta la bisagra.
 - Cada lado de un plano es una cara propia con su vista frontal, vista sobre la chapa
   como la placa de montaje (*visto de frente*, *visto desde atrás*, *visto desde la
   izquierda*, …); en la línea de comandos los lados del primer plano son `plane1a` y
@@ -1117,7 +1120,8 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
   ajustan a los carriles, las herramientas dibujan carriles, canaletas, sistemas de
   barras y recortes. Los elementos conservan su sitio en la chapa cuando el plano se
   mueve o cambia de tamaño y se van con él cuando se quita. La vista de la cara a la que
-  un plano es paralelo muestra su contorno a trazos, con su nombre.
+  un plano es paralelo muestra su contorno a trazos, con su nombre; la vista de un
+  lado muestra los hilos y cables que discurren por ese lado.
 - La chapa se dibuja en la vista 3D y se exporta con el armario, con sus recortes como
   aberturas. Es una chapa del patrón de taladrado y de los datos NC (`plane1`): los
   taladros y recortes de sus dos lados, los de su parte trasera reflejados.
@@ -1132,13 +1136,14 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
   del plano, de la placa de montaje y de las paredes. Sus longitudes son las de esos
   caminos. Un hilo o cable entre un bastidor pivotante y el armario pasa junto a la
   bisagra del bastidor y recibe allí un bucle de 150 mm; si no hay sitio junto a la
-  bisagra, el tendido lo indica. Los hilos entre dos dispositivos de la placa de montaje
-  y los hilos hacia la puerta se tienden como antes.
+  bisagra, el tendido lo indica. Un hilo de la puerta a un plano discurre por la puerta
+  y sobre su bisagra como todo hilo de la puerta, y desde la placa de montaje atraviesa
+  el espacio hasta el plano. Los hilos entre dos dispositivos de la placa de montaje se
+  tienden como antes.
 
 Los planos son paralelos a una cara del armario; las salas y los conjuntos de montaje
-abiertos no tienen ninguno. La vista 3D muestra un bastidor pivotante cerrado. Un hilo
-entre la puerta y un plano discurre por la puerta y la placa de montaje, y su camino
-hasta el plano se estima. El ejemplo *Armario con una placa sobre separadores* muestra
+abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el formato
+de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
 
 ## Racks de 19 pulgadas

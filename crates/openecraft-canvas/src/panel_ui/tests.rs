@@ -1,5 +1,6 @@
 use super::*;
 use openecraft_core::panel::buildings as bld;
+use openecraft_core::panel::{PLATE_MARGIN, PLATE_Z};
 use openecraft_core::parts::vec3;
 use openecraft_ui::view_cube::ViewCube;
 
@@ -3063,4 +3064,89 @@ fn mounting_planes_are_added_shown_and_removed_in_the_layout() {
     let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
     ui.enclosure = room;
     assert!(ui.add_plane(&mut prj, panel::PlaneKind::Plate).is_none());
+}
+
+#[test]
+fn swing_frames_swing_out_with_what_is_on_them() {
+    // A cabinet 600 x 800 x 300 with a swing frame hinged on the left 150 mm behind the
+    // door, a device on its front and one on the mounting plate.
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, depth: 300.0, ..Default::default() });
+    let frame = panel::MountingPlane { kind: panel::PlaneKind::SwingFrame, x: 50.0, y: 100.0, w: 400.0, h: 500.0, distance: 127.0, thickness: 3.0, ..Default::default() };
+    let id = panel::add_plane(&mut prj, 0, frame).unwrap();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 11, kind: ItemKind::Device, tag: "-K1".into(), x: 300.0, y: 200.0, w: 40.0, h: 60.0, d: 50.0, face: Face::Plane(id, 0), ..Default::default() });
+    prj.layout.enclosures[0].items.push(PanelItem { id: 12, kind: ItemKind::Device, tag: "-K2".into(), x: 100.0, y: 600.0, w: 40.0, h: 60.0, d: 50.0, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    let shown = ui.shown_3d(&prj, 0);
+    let centre = |ui: &mut PanelUi, id: u64| -> [f32; 3] {
+        let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts).collect();
+        [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).sum::<f32>() / pts.len() as f32)
+    };
+    let around = |pts: &[[f32; 3]]| -> ([f32; 3], [f32; 3]) {
+        ([0, 1, 2].map(|k| pts.iter().map(|q| q[k]).fold(f32::INFINITY, f32::min)), [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).fold(f32::NEG_INFINITY, f32::max)))
+    };
+    let sheet = |ui: &mut PanelUi| -> ([f32; 3], [f32; 3]) {
+        let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        // The faces as large as the sheet: 400 x 500.
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item.is_none() && f.n == 4).filter(|f| {
+            let (lo, hi) = around(&f.pts);
+            (hi[1] - lo[1] - 500.0).abs() < 0.5 && ((hi[0] - lo[0] - 400.0).abs() < 0.5 || (hi[2] - lo[2] - 400.0).abs() < 0.5)
+        }).flat_map(|f| f.pts).collect();
+        around(&pts)
+    };
+    // In: the device 350 mm right of the hinge edge of the frame (x 75), in front of it.
+    let (at, plate) = (centre(&mut ui, 11), centre(&mut ui, 12));
+    assert!((at[0] - 395.0).abs() < 1.0 && at[2] > 150.0 && at[2] < 210.0, "{at:?}");
+    let (lo, hi) = sheet(&mut ui);
+    assert!((lo[0] - 75.0).abs() < 0.5 && (hi[0] - 475.0).abs() < 0.5 && (hi[2] - 150.0).abs() < 0.5, "{lo:?} {hi:?}");
+    // Out by a quarter turn about its hinge edge at x 75, z 150: the sheet stands out of
+    // the cabinet, the device at its end 320 mm in front of the hinge and left of it.
+    ui.frame_angle = FRAME_OPEN_ANGLE;
+    let out = centre(&mut ui, 11);
+    assert!(out[0] < 75.0 && (out[2] - 470.0).abs() < 1.0 && (out[1] - at[1]).abs() < 0.01, "{out:?}");
+    let (lo, hi) = sheet(&mut ui);
+    assert!((lo[0] - 75.0).abs() < 0.5 && (hi[0] - 78.0).abs() < 0.5 && (lo[2] - 150.0).abs() < 0.5 && (hi[2] - 550.0).abs() < 0.5, "{lo:?} {hi:?}");
+    // What is on the mounting plate stays where it is.
+    assert_eq!(centre(&mut ui, 12), plate);
+    // The command of the 3D view: frames come out only through the open door.
+    assert_eq!(ui.view_setting(Cmd::LayoutFramesOpen), Some(false));
+    assert!(ui.view_bar_commands().contains(&Cmd::LayoutFramesOpen));
+}
+
+#[test]
+fn routes_turn_with_a_swing_frame_up_to_its_hinge() {
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, depth: 300.0, ..Default::default() });
+    let frame = panel::MountingPlane { kind: panel::PlaneKind::SwingFrame, x: 50.0, y: 100.0, w: 400.0, h: 500.0, distance: 127.0, thickness: 3.0, ..Default::default() };
+    let id = panel::add_plane(&mut prj, 0, frame).unwrap();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 11, kind: ItemKind::Device, face: Face::Plane(id, 0), ..Default::default() });
+    prj.layout.enclosures[0].items.push(PanelItem { id: 12, kind: ItemKind::Device, ..Default::default() });
+    let pos = panel::positions(&prj.layout);
+    let end = |item: u64| openecraft_core::routing3d::End { enclosure: Some(0), item: Some(item), ..Default::default() };
+    // From the device on the frame along it to the point beside its hinge, then to the plate.
+    let e = &prj.layout.enclosures[0];
+    let hinge = panel::planes::hinge_point(e, panel::plane(e, id).unwrap(), 300.0);
+    let points = vec![[400.0, 300.0, 200.0], [100.0, 300.0, 200.0], hinge, [38.5, 300.0, 40.0], [150.0, 300.0, 40.0]];
+    // A routed item to put the ends and the points into: any one of an example.
+    let any = Analysis::build(&openecraft_core::sample::example("mounting_planes").unwrap()).routing.items[0].clone();
+    let it = openecraft_core::routing3d::RoutedItem { ends: [end(11), end(12)], points: points.clone(), ..any.clone() };
+    let mut ui = PanelUi::default();
+    assert_eq!(ui.swung_with_frames(&prj, &pos, &it, &points, (true, true)), points);
+    ui.frame_angle = FRAME_OPEN_ANGLE;
+    let out = ui.swung_with_frames(&prj, &pos, &it, &points, (true, true));
+    // The hinge line is at x 75, z 150: 325 right of it and 50 in front becomes 50 left and 325 in front.
+    assert!((out[0][0] - 25.0).abs() < 0.01 && (out[0][2] - 475.0).abs() < 0.01 && out[0][1] == 300.0, "{:?}", out[0]);
+    assert!((out[1][0] - 25.0).abs() < 0.01 && (out[1][2] - 175.0).abs() < 0.01, "{:?}", out[1]);
+    assert_eq!(&out[2..], &points[2..]);
+    // The other way round the same points turn; a stretch that does not reach the frame stays.
+    let back = openecraft_core::routing3d::RoutedItem { ends: [end(12), end(11)], points: points.iter().rev().copied().collect(), ..any };
+    let turned = ui.swung_with_frames(&prj, &pos, &back, &back.points, (true, true));
+    assert_eq!(turned.iter().rev().copied().collect::<Vec<_>>(), out);
+    assert_eq!(ui.swung_with_frames(&prj, &pos, &back, &back.points, (true, false)), back.points);
+    // Between two devices on the frame everything turns.
+    prj.layout.enclosures[0].items[1].face = Face::Plane(id, 1);
+    let all = ui.swung_with_frames(&prj, &pos, &it, &points, (true, true));
+    assert!(all.iter().zip(&points).all(|(a, b)| a != b));
 }

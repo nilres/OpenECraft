@@ -455,6 +455,7 @@ Pin layout: {}	Розташування контактів: {}
 Pin side	Сторона штирів
 Place	Місце
 Placement scheme	Схема розміщення
+Plate standoff	Стійка панелі
 Plinth	Цоколь
 Plot	Ділянка
 Plot frame	Рамка аркуша
@@ -758,6 +759,7 @@ the file exists already	файл уже існує
 this is a folder	це папка
 yes	так
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} вже має монтажну площину {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує

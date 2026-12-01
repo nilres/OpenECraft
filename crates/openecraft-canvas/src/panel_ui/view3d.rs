@@ -123,6 +123,13 @@ impl PanelUi {
             self.door_angle += (target - self.door_angle).clamp(-step, step);
             ui.ctx().request_repaint();
         }
+        // The swing frames follow: out of the cabinet only through its open door.
+        let target = if self.frames_open && self.door_open { super::FRAME_OPEN_ANGLE } else { 0.0 };
+        if (self.frame_angle - target).abs() > 1e-3 {
+            let step = dt * 2.5;
+            self.frame_angle += (target - self.frame_angle).clamp(-step, step);
+            ui.ctx().request_repaint();
+        }
         // A camera set elsewhere (fit, focus) ends the glide to a view.
         if self.cam_goal.is_some_and(|(_, left)| self.cam != Some(left)) {
             self.cam_goal = None;

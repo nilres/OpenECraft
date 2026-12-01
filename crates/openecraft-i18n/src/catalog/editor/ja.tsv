@@ -344,6 +344,7 @@ Choices	選択肢
 Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a baseline, a revision or a project file to compare the project with.	プロジェクトの比較対象として、ベースライン、リビジョン、またはプロジェクトファイルを選択してください。
+Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
 Choose a model of the service	サービスのモデルを選択
 Choose a project on every start: local files and projects of the project server	起動のたびにプロジェクトを選択：ローカルファイルとプロジェクトサーバーのプロジェクト
 Choose a room first: floor-standing parts go on its floor.	まず部屋を選択してください: 床置き部品はその床に設置します。
@@ -650,6 +651,7 @@ Distance	距離
 Distance from devices, rails and busbars	デバイス、レール、ブスバーからの距離
 Distance of signals and fluids from power	信号と流体の動力からの距離
 Distance of the opening from the left end of the wall, seen from inside the room	部屋の内側から見た、壁の左端から開口部までの距離
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	板と、それが平行になる面との距離: 板のスペーサーの長さ
 Distance to cable ducts	配線ダクトまでの距離
 Distance to the plate edge	取付板の端までの距離
 Distances between classes of items, or classes that may overlap	アイテムのクラス間の距離、または重なってもよいクラス
@@ -756,6 +758,7 @@ Easting, northing	東座標、北座標
 Eaves	軒
 Edge length of the routing grid: smaller is finer and slower	配線グリッドの辺の長さ: 小さいほど精細になり、処理は遅くなります
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	正面から見た扉のヒンジ側の端: 3D ビューはそこで扉を開き、扉の配線はそこを通ります
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	スイングフレームのヒンジがある端、正面から見て: 電線はそこでエンクロージャーへ渡ります
 Edit in table	表で編集
 Edit in table…	表で編集…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	編集モード：配置図で建物をその位置へドラッグして回転します。部屋をクリックしても開かなくなります
@@ -979,6 +982,7 @@ Hide the levels below	下位の階層を隠す
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
+Hinge	ヒンジ
 Holder distance	支持金具の間隔
 Holders on the roof	屋根の支持金具
 Holders on the walls	壁の支持金具
@@ -1148,6 +1152,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D ビューで
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D ビューですべての配線ダクトのふたを省略します：中の電線が見えます
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
+Left / top edge	左 / 上の端
 Left button	左ボタン
 Left edges	左端
 Left leaf	左扉
@@ -1277,6 +1282,7 @@ Mounted on	取付先
 Mounting assistant: the panel items in mounting order with their place and part	取付アシスタント: 盤アイテムを取付順に位置と部品とともに表示
 Mounting clearance side by side; parts add theirs (Clearance left / right)	横方向の取付クリアランス。部品は独自の値を加算します (Clearance left / right)
 Mounting height: {}	取付高さ: {}
+Mounting planes	取付面
 Mounting plate: {} holes, {} cutouts	取付板: 穴 {} 個、切り欠き {} 個
 Mounting system	架台システム
 Mouse	マウス
@@ -1347,6 +1353,8 @@ New page after the current one	現在のページの後に新しいページ
 New page from template	テンプレートから新しいページ
 New page in this section	このセクションに新しいページ
 New pages for every group (strip, plug, cable, device …)	グループ (端子台、プラグ、ケーブル、デバイス …) ごとに新しいページ
+New partition	仕切り板を新規作成
+New plate on stand-offs	スペーサー上の板を新規作成
 New potential	新しい電位
 New project	新しいプロジェクト
 New project from template	テンプレートから新規プロジェクト
@@ -1366,6 +1374,7 @@ New section	新しいセクション
 New stair	新しい階段
 New sub-page	新しいサブページ
 New subsection	新しいサブセクション
+New swing frame	スイングフレームを新規作成
 New tag for {}	{} の新しいタグ
 New token	新しいトークン
 New zone	新しいゾーン
@@ -1623,10 +1632,12 @@ Pane menu	ペインメニュー
 Panel wiring report	盤配線レポート
 Panes	ペイン
 Paper	用紙
+Parallel to	平行にする面
 Parameter	パラメーター
 Parameters	パラメーター
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	パラメーターはテンプレートからプロジェクトを開始するときに入力を求められ、数式はさらに値を計算します。どちらもプロジェクトのテキスト内の {NAME} を置き換えます。条件 (REPORTS=yes) のあるページは、条件が成り立たないときに除外されます。
 Parent section	親セクション
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	部品表用のスペーサーの部品番号。空の場合: 距離と同じ長さのカタログのスペーサー
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	ページ識別子の一部のみ (=A1+CAB1&EFS/3): デバイスには継承されません。オフにするとそのコードが削除されます
 Part of the profile: generic types or parts from the parts store	プロファイルの部品: 汎用タイプまたは部品ストアの部品
 Part selection from the parts database	部品データベースからの部品選択
@@ -1696,6 +1707,7 @@ Plant segments with planned devices before the schematic	回路図作成前の�
 Plastic cover	樹脂カバー
 Plastic covers off	樹脂カバーを外す
 Plate outline, holes per diameter, cutouts	板の外形、直径ごとの穴、切り欠き
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	エンクロージャー内のスペーサー上の板、仕切り板、スイングフレーム: いずれかの側を表示するか、新しく追加します
 Plot boundary	敷地境界
 Plot boundary drawn: {} m²	敷地境界を描きました：{} m²
 Plot boundary drawn: {} m²; outside it: {}	敷地境界を描きました：{} m²。外側：{}
@@ -1834,13 +1846,16 @@ Remove the definition (pages and devices keep the identifier)	定義を削除 (�
 Remove the folder from the database	フォルダーをデータベースから削除
 Remove the language (its translations stay in the dictionary)	言語を削除 (その翻訳は辞書に残ります)
 Remove the macro box (its items stay)	マクロボックスを削除 (アイテムは残ります)
+Remove the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除
 Remove the value	値を削除
 Remove the {} messages no longer reported	報告されなくなった {} 件のメッセージを削除
 Remove unused	未使用のものを削除
 Remove unused entries	未使用のエントリを削除
 Remove unused project parts	未使用のプロジェクト部品を削除
+Remove {}	{} を削除
 Remove {} old marks	{} 個の古いマークを削除
 Removes the definitions no page or device uses	どのページやデバイスでも使用されていない定義を削除します
+Removes the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes the option; its content stays in the project	オプションを削除します。その内容はプロジェクトに残ります
 Rename	名前の変更
 Rename device	デバイス名を変更
@@ -2232,8 +2247,10 @@ Suggested texts	推奨テキスト
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
 Supply and conditions	電源供給と条件
 Surge protection	サージ保護
+Swing frames out	スイングフレームを開く
 Swing the enclosure door open or shut (door devices and their wires move with it)	エンクロージャーの扉を開閉します (扉取付機器とその電線も一緒に動きます)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	盤の扉を開閉します（扉の機器とその電線も一緒に動きます）。角度は右クリックのメニューにあります
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	スイングフレームを開いたエンクロージャーから外へ出すか戻します: フレームに取り付けたものは一緒に回り、電線はヒンジまで回ります
 Switch off the check \"{}\"	チェック「{}」をオフにする
 Switched off on this computer ({})	このコンピューターではオフになっています（{}）
 Switches	スイッチ
@@ -2322,6 +2339,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
 The horizontal wire	水平の配線
@@ -2723,6 +2741,7 @@ x y	x y
 {} PLC function texts updated	{} 件の PLC 機能テキストを更新しました
 {} Vault items found for the project parts	プロジェクト部品の Vault アイテムが {} 件見つかりました
 {} Vault items found: review the changes in the integration window	Vault アイテムが {} 件見つかりました: 統合ウィンドウで変更を確認してください
+{} added	{} を追加しました
 {} added to building {}	{0} を建物 {1} に追加しました
 {} added to device {}	{0} をデバイス {1} に追加しました
 {} addresses changed	{} 個のアドレスを変更しました
@@ -2859,6 +2878,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	プロパティ定義 {} 件、値 {} 件 (インデックス付きの値を含む)
 {} rails	レール {}
 {} records, {} changes, {} conflicts, {} not found in the project	レコード {} 件、変更 {} 件、競合 {} 件、プロジェクトに見つからないもの {} 件
+{} removed	{} を削除しました
 {} renamed: {} pages and devices	{} の名前を変更しました: {} 個のページとデバイス
 {} report pages output to {}	{} ページのレポートページを {} に出力しました
 {} routes frozen	{} 件のルートを固定しました

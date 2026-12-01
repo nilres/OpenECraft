@@ -349,6 +349,7 @@ Choices	Valgmuligheder
 Choices (separated by commas)	Valgmuligheder (adskilt af kommaer)
 Choose	Vælg
 Choose a baseline, a revision or a project file to compare the project with.	Vælg en baseline, en revision eller en projektfil, som projektet skal sammenlignes med.
+Choose a cabinet first: mounting planes divide its inside.	Vælg først et skab: monteringsplaner opdeler dets indre.
 Choose a model of the service	Vælg en model fra tjenesten
 Choose a project on every start: local files and projects of the project server	Vælg et projekt ved hver start: lokale filer og projekter på projektserveren
 Choose a room first: floor-standing parts go on its floor.	Vælg først et rum: gulvstående artikler står på dets gulv.
@@ -660,6 +661,7 @@ Distance	Afstand
 Distance from devices, rails and busbars	Afstand fra enheder, skinner og samleskinner
 Distance of signals and fluids from power	Afstand fra signaler og fluider til kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Åbningens afstand fra væggens venstre ende, set inde fra rummet
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Pladens afstand fra den flade, den er parallel med: længden af en plades afstandsbolte
 Distance to cable ducts	Afstand til kabelkanaler
 Distance to the plate edge	Afstand til pladekanten
 Distances between classes of items, or classes that may overlap	Afstande mellem klasser af elementer eller klasser, der må overlappe
@@ -766,6 +768,7 @@ Easting, northing	Østkoordinat, nordkoordinat
 Eaves	Tagfod
 Edge length of the routing grid: smaller is finer and slower	Kantlængde for føringsgitteret: mindre er finere og langsommere
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kanten, døren er hængslet ved, set forfra: 3D-visningen åbner døren der, og dørens ledninger går over den
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kant, som svingrammen er hængslet i, set forfra: dér går dens ledninger over til skabet
 Edit in table	Rediger i tabel
 Edit in table…	Rediger i tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringstilstand: træk bygningerne på plads i situationsplanen og drej dem; et klik på et rum åbner det ikke længere
@@ -1660,6 +1663,7 @@ Parameter	Parameter
 Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
 Parent section	Overordnet afsnit
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Varenummer for afstandsboltene til styklisten; tomt: katalogets afstandsbolt i afstandens længde
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Anlægssegmenter med pl
 Plastic cover	Plastafdækning
 Plastic covers off	Plastafdækninger af
 Plate outline, holes per diameter, cutouts	Pladekontur, huller pr. diameter, udskæringer
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Plader på afstandsbolte, skillevægge og svingrammer inde i skabet: vis en af deres sider, eller tilføj en ny
 Plot boundary	Grundgrænse
 Plot boundary drawn: {} m²	Grundgrænse tegnet: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Grundgrænse tegnet: {} m²; uden for: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Fjern definitionen
 Remove the folder from the database	Fjern mappen fra databasen
 Remove the language (its translations stay in the dictionary)	Fjern sproget (dets oversættelser bliver i ordbogen)
 Remove the macro box (its items stay)	Fjern makroboksen (dens elementer bevares)
+Remove the mounting plane with everything mounted on it	Fjern monteringsplanet med alt, hvad der er monteret på det
 Remove the value	Fjern værdien
 Remove the {} messages no longer reported	Fjern de {} meddelelser, der ikke længere rapporteres
 Remove unused	Fjern ubrugte
@@ -1880,6 +1886,7 @@ Remove unused project parts	Fjern ubrugte projektartikler
 Remove {}	Fjern {}
 Remove {} old marks	Fjern {} gamle markeringer
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
+Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
 Rename	Omdøb
 Rename device	Omdøb enhed
@@ -2275,8 +2282,10 @@ Suggested texts	Foreslåede tekster
 Sums the column in a row below the last row of the report	Summerer kolonnen i en række under rapportens sidste række
 Supply and conditions	Forsyning og forhold
 Surge protection	Overspændingsbeskyttelse
+Swing frames out	Svingrammer svinget ud
 Swing the enclosure door open or shut (door devices and their wires move with it)	Sving kapslingsdøren op eller i (dørenheder og deres ledninger følger med)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sving tavledøren åben eller lukket (dørapparater og deres ledninger følger med); vinklen findes i højrekliksmenuen
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sving svingrammerne ud af det åbne skab eller ind igen: det, der er monteret på en ramme, drejer med den, dens ledninger hen til hængslet
 Switch off the check \"{}\"	Slå kontrollen \"{}\" fra
 Switched off on this computer ({})	Slået fra på denne computer ({})
 Switches	Afbrydere
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Det viste skab eller rum (dets navn) og visningen: en side, plantegningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
 The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
 The horizontal wire	Den vandrette ledning

@@ -452,6 +452,7 @@ Pin layout: {}	ピン配置: {}
 Pin side	ピン側
 Place	位置
 Placement scheme	配置スキーム
+Plate standoff	板用スペーサー
 Plinth	台座
 Plot	敷地
 Plot frame	図枠
@@ -614,6 +615,7 @@ Socket side	ソケット側
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Stand-offs	スペーサー
 Standard	規格
 Start	開始
 Start page	スタートページ
@@ -751,6 +753,7 @@ the file exists already	ファイルは既に存在します
 this is a folder	これはフォルダーです
 yes	はい
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} にはすでに取付面 {} があります
 {} circuits	{} 回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
 {} exists already	{} は既に存在します

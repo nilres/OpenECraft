@@ -912,3 +912,32 @@ fn a_wire_from_a_swing_frame_crosses_at_its_hinge_with_a_loop() {
     assert!(it.routed(), "{:?} {:?}", it.status, an.routing.problems);
     assert!((w.length - crate::parts::vec3::path_length(&it.points) - prj.layout.wire_reserve).abs() < 1.0, "{}", w.length);
 }
+
+#[test]
+fn a_wire_from_the_door_to_a_mounting_plane_is_routed_from_the_mounting_plate_on() {
+    let (mut prj, id) = plane_project(0);
+    // -K1 into the door: its wire runs along the door, over the hinge on the left and
+    // from the edge of the mounting plate there through the space to -K2 on the plane.
+    prj.layout.enclosures[0].items.retain(|i| i.tag != "-K1");
+    panel::place_device_on(&mut prj, 0, "-K1", crate::geom::p(100.0, 400.0), Face::Door).unwrap();
+    let an = Analysis::build(&prj);
+    assert_eq!(an.wiring.len(), 1, "{:?}", an.open_wires);
+    let w = &an.wiring[0];
+    assert!(door_to_plane(&prj.layout, w) && !wire_in_3d(&prj.layout, w));
+    let it = an.routing.item(&wire_key(w)).expect("its way in the cabinet is routed");
+    assert!(it.routed(), "{:?} {:?}", it.status, an.routing.problems);
+    assert!(!an.routing.problems.iter().any(|p| p.level == Level::Error), "{:?}", an.routing.problems);
+    let e = &prj.layout.enclosures[0];
+    let sheet = panel::sheet_box(e, panel::plane(e, id).unwrap());
+    let (first, last) = (it.points[0], *it.points.last().unwrap());
+    assert!((first[0] - 25.0).abs() < 1.0 && first[2] < 40.0, "{first:?}");
+    assert!(last[2] > sheet.1[2], "{last:?}");
+    assert!(!runs_through(&it.points, sheet), "{:?}", it.points);
+    // Its length: along the door with the loop over the hinge, the routed way, the reserve.
+    let routed = crate::parts::vec3::path_length(&it.points);
+    assert!(w.length > routed + prj.layout.wire_reserve + panel::DOOR_LOOP, "{} {routed}", w.length);
+    assert!(w.length < routed + prj.layout.wire_reserve + panel::DOOR_LOOP + 1200.0, "{} {routed}", w.length);
+    assert!((w.length - it.length).abs() < 1.0);
+    // The mounting plate shows it as far as it runs in the cabinet, the door its part there.
+    assert!(!w.paths_in(0, Face::Plate).is_empty() && !w.paths_in(0, Face::Door).is_empty());
+}

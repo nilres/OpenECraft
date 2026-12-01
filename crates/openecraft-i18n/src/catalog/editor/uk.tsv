@@ -349,6 +349,7 @@ Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
 Choose a baseline, a revision or a project file to compare the project with.	Виберіть базову версію, ревізію або файл проєкту для порівняння з проєктом.
+Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
 Choose a model of the service	Виберіть модель служби
 Choose a project on every start: local files and projects of the project server	Вибирати проєкт під час кожного запуску: локальні файли та проєкти сервера проєктів
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
@@ -659,6 +660,7 @@ Distance	Відстань
 Distance from devices, rails and busbars	Відстань від пристроїв, рейок і збірних шин
 Distance of signals and fluids from power	Відстань сигнальних ліній і гідропневматики від силових
 Distance of the opening from the left end of the wall, seen from inside the room	Відстань прорізу від лівого кінця стіни, якщо дивитися зсередини приміщення
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Відстань від листа до поверхні, до якої він паралельний: довжина стійок панелі
 Distance to cable ducts	Відстань до кабельних каналів
 Distance to the plate edge	Відстань до краю панелі
 Distances between classes of items, or classes that may overlap	Відстані між класами елементів або класи, що можуть перекриватися
@@ -765,6 +767,7 @@ Easting, northing	Східна, північна координата
 Eaves	Карниз
 Edge length of the routing grid: smaller is finer and slower	Довжина ребра сітки прокладання: менше – точніше й повільніше
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Край, на якому навішені двері, вигляд спереду: 3D-вигляд відчиняє двері там, і проводи дверей проходять через нього
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Край, на якому навішено поворотну раму, вигляд спереду: там її проводи переходять до шафи
 Edit in table	Редагувати в таблиці
 Edit in table…	Редагувати в таблиці…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим редагування: перетягуйте будівлі на їхні місця на ситуаційному плані й повертайте їх; клацання по приміщенню більше не відкриває його
@@ -1659,6 +1662,7 @@ Parameter	Параметр
 Parameters	Параметри
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметри запитуються під час створення проєкту із шаблону; формули обчислюють подальші значення. І ті, й інші заповнюють {NAME} у текстах проєкту. Сторінка з умовою (REPORTS=yes) виключається, якщо умова не виконується.
 Parent section	Батьківський розділ
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Артикул стійок для специфікації; порожньо: стійка з каталогу завдовжки як відстань
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Лише частина позначення сторінки (=A1+CAB1&EFS/3): пристрої його не успадковують. Вимкнення видаляє його коди
 Part of the profile: generic types or parts from the parts store	Вироби профілю: загальні типи або вироби з довідника виробів
 Part selection from the parts database	Вибір виробу з бази даних виробів
@@ -1729,6 +1733,7 @@ Plant segments with planned devices before the schematic	Сегменти уст
 Plastic cover	Пластикова кришка
 Plastic covers off	Пластикові кришки зняті
 Plate outline, holes per diameter, cutouts	Контур панелі, отвори за діаметрами, вирізи
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Панелі на стійках, перегородки та поворотні рами всередині шафи: показати одну з їхніх сторін або додати нову
 Plot boundary	Межа ділянки
 Plot boundary drawn: {} m²	Межу ділянки намальовано: {} м²
 Plot boundary drawn: {} m²; outside it: {}	Межу ділянки намальовано: {} м²; за нею: {}
@@ -1871,6 +1876,7 @@ Remove the definition (pages and devices keep the identifier)	Вилучити �
 Remove the folder from the database	Вилучити папку з бази даних
 Remove the language (its translations stay in the dictionary)	Вилучити мову (її переклади залишаються в словнику)
 Remove the macro box (its items stay)	Вилучити рамку макросу (її елементи залишаються)
+Remove the mounting plane with everything mounted on it	Вилучити монтажну площину з усім, що на ній змонтовано
 Remove the value	Вилучити значення
 Remove the {} messages no longer reported	Вилучити повідомлення, про які більше не повідомляється ({})
 Remove unused	Вилучити невикористані
@@ -1879,6 +1885,7 @@ Remove unused project parts	Вилучити невикористані виро
 Remove {}	Вилучити: {}
 Remove {} old marks	Вилучити старі позначки ({})
 Removes the definitions no page or device uses	Вилучає визначення, які не використовує жодна сторінка чи пристрій
+Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
@@ -2274,8 +2281,10 @@ Suggested texts	Запропоновані тексти
 Sums the column in a row below the last row of the report	Підсумовує стовпець у рядку під останнім рядком звіту
 Supply and conditions	Живлення та умови
 Surge protection	Захист від перенапруг
+Swing frames out	Поворотні рами висунуто
 Swing the enclosure door open or shut (door devices and their wires move with it)	Відчинити або зачинити двері корпусу (пристрої на дверях і їхні проводи рухаються разом із ними)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Відчинити або зачинити двері шафи (пристрої на дверях і їхні дроти рухаються разом із ними); кут — у меню правого клацання
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернути поворотні рами з відкритої шафи або назад: усе, що змонтовано на рамі, повертається з нею, її проводи — до петлі
 Switch off the check \"{}\"	Вимкнути перевірку «{}»
 Switched off on this computer ({})	Вимкнено на цьому комп'ютері ({})
 Switches	Вимикачі
@@ -2365,6 +2374,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показана шафа чи приміщення (назва) та вигляд: сторона, план або 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
 The endpoint cannot start: {}	Кінцева точка не може запуститися: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не належить до жодного з форматів, з яких читаються вироби: CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP-пакет конфігуратора корпусів.
 The horizontal wire	Горизонтальний провід

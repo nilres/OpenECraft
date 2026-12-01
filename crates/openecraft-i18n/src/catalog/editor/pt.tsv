@@ -349,6 +349,7 @@ Choices	Opções
 Choices (separated by commas)	Opções (separadas por vírgulas)
 Choose	Escolher
 Choose a baseline, a revision or a project file to compare the project with.	Escolha uma linha de base, uma revisão ou um arquivo de projeto para comparar com o projeto.
+Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
 Choose a model of the service	Escolha um modelo do serviço
 Choose a project on every start: local files and projects of the project server	Escolher um projeto a cada início: arquivos locais e projetos do servidor de projetos
 Choose a room first: floor-standing parts go on its floor.	Escolha primeiro uma sala: peças apoiadas no piso vão no piso dela.
@@ -660,6 +661,7 @@ Distance	Distância
 Distance from devices, rails and busbars	Distância de dispositivos, trilhos e barramentos
 Distance of signals and fluids from power	Distância dos sinais e fluidos em relação à potência
 Distance of the opening from the left end of the wall, seen from inside the room	Distância da abertura a partir da extremidade esquerda da parede, vista de dentro da sala
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distância da chapa à face à qual é paralela: o comprimento dos espaçadores de uma placa
 Distance to cable ducts	Distância das canaletas
 Distance to the plate edge	Distância da borda da placa
 Distances between classes of items, or classes that may overlap	Distâncias entre classes de itens ou classes que podem se sobrepor
@@ -766,6 +768,7 @@ Easting, northing	Coordenada leste, norte
 Eaves	Beiral
 Edge length of the routing grid: smaller is finer and slower	Comprimento da aresta da grade de roteamento: menor é mais fino e mais lento
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Borda em que a porta é articulada, vista de frente: a vista 3D abre a porta ali e os fios da porta passam por ela
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Borda em que o quadro basculante tem as dobradiças, visto de frente: ali seus fios passam para o armário
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
@@ -1660,6 +1663,7 @@ Parameter	Parâmetro
 Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
 Parent section	Seção superior
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Número de artigo dos espaçadores para a lista de materiais; vazio: o espaçador do catálogo com o comprimento da distância
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
 Part selection from the parts database	Seleção de peças do banco de dados de peças
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Segmentos da planta com
 Plastic cover	Tampa plástica
 Plastic covers off	Tampas plásticas retiradas
 Plate outline, holes per diameter, cutouts	Contorno da placa, furos por diâmetro, recortes
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Placas sobre espaçadores, divisórias e quadros basculantes dentro do armário: mostrar um de seus lados ou adicionar um novo
 Plot boundary	Limite do terreno
 Plot boundary drawn: {} m²	Limite do terreno desenhado: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Limite do terreno desenhado: {} m²; fora dele: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Remover a definiç
 Remove the folder from the database	Remover a pasta do banco de dados
 Remove the language (its translations stay in the dictionary)	Remover o idioma (suas traduções permanecem no dicionário)
 Remove the macro box (its items stay)	Remover a caixa de macro (seus itens permanecem)
+Remove the mounting plane with everything mounted on it	Remover o plano de montagem com tudo o que está montado nele
 Remove the value	Remover o valor
 Remove the {} messages no longer reported	Remover as {} mensagens que não são mais relatadas
 Remove unused	Remover não usados
@@ -1880,6 +1886,7 @@ Remove unused project parts	Remover peças do projeto não usadas
 Remove {}	Remover {}
 Remove {} old marks	Remover {} marcas antigas
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
+Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
 Rename	Renomear
 Rename device	Renomear dispositivo
@@ -2275,8 +2282,10 @@ Suggested texts	Textos sugeridos
 Sums the column in a row below the last row of the report	Soma a coluna em uma linha abaixo da última linha do relatório
 Supply and conditions	Alimentação e condições
 Surge protection	Proteção contra surtos
+Swing frames out	Quadros basculantes para fora
 Swing the enclosure door open or shut (door devices and their wires move with it)	Abrir ou fechar a porta do gabinete (os dispositivos da porta e seus fios acompanham)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Abrir ou fechar a porta do armário (os dispositivos da porta e os seus fios movem-se com ela); o ângulo está no menu do clique direito
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Girar os quadros basculantes para fora do armário aberto ou de volta: o que está montado num quadro gira com ele, seus fios até a dobradiça
 Switch off the check \"{}\"	Desativar a verificação \"{}\"
 Switched off on this computer ({})	Desativado neste computador ({})
 Switches	Interruptores
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
 The endpoint cannot start: {}	O endpoint não pode iniciar: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	O arquivo não está em nenhum dos formatos dos quais as peças são lidas: CSV, JSON, BMEcat, XML do EPLAN, EDZ ou o pacote ZIP de um configurador de gabinetes.
 The horizontal wire	O fio horizontal

@@ -455,6 +455,7 @@ Pin layout: {}	Nastajärjestys: {}
 Pin side	Nastapuoli
 Place	Paikka
 Placement scheme	Sijoitteluskeema
+Plate standoff	Levyn välitappi
 Plinth	Sokkeli
 Plot	Tontti
 Plot frame	Piirustuskehys
@@ -758,6 +759,7 @@ the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
 yes	kyllä
 {} ({})	{} ({})
+{} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa

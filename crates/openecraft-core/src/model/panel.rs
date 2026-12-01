@@ -1300,7 +1300,8 @@ pub struct MountingPlane {
     /// Part of the sheet, empty for none (not in the bill of materials).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
-    /// Part of the stand-offs that hold a plate, empty for none.
+    /// Part of the stand-offs that hold a plate; empty: the stand-off of the catalog as
+    /// long as `distance` (`crate::panel::standoff_part`).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub standoff: String,
     /// Swing frames: the edge the frame is hinged at, seen from the front.

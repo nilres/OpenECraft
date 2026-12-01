@@ -289,3 +289,44 @@ fn ids_given_after_loading_stay_clear_of_the_planes() {
     back.normalize();
     assert!(back.new_id() > id);
 }
+
+#[test]
+fn stand_offs_come_from_the_catalog_by_their_length() {
+    let (mut prj, _) = cabinet();
+    let id = plate(&mut prj);
+    let part = |prj: &Project| standoff_part(plane(&prj.layout.enclosures[0], id).unwrap());
+    // 50 mm in front of the mounting plate: the M6 stand-off of that length, four of it.
+    assert_eq!(part(&prj), "GEN.STANDOFF-M6X50");
+    assert!(crate::parts::catalog().iter().any(|p| p.number == "GEN.STANDOFF-M6X50" && p.subgroup == "Plate standoff"));
+    assert!(layout_material(&prj).iter().any(|m| m.0 == "GEN.STANDOFF-M6X50" && m.1 == 4.0));
+    // A length the catalog does not have: none, until a part is set.
+    prj.layout.enclosures[0].planes[0].distance = 55.0;
+    assert_eq!(part(&prj), "");
+    assert!(!layout_material(&prj).iter().any(|m| m.0.starts_with("GEN.STANDOFF")));
+    prj.layout.enclosures[0].planes[0].standoff = "P.OWN".into();
+    assert_eq!(part(&prj), "P.OWN");
+    assert!(layout_material(&prj).iter().any(|m| m.0 == "P.OWN" && m.1 == 4.0));
+}
+
+#[test]
+fn the_view_of_a_side_shows_the_routes_at_that_side() {
+    let (mut prj, _) = cabinet();
+    let id = plate(&mut prj);
+    let e = &prj.layout.enclosures[0];
+    // The sheet: x 75 .. 375, y 125 .. 525, z 70 .. 73. A route along the mounting
+    // plate, up beside the sheet, over its front and on to the door.
+    let route = [[40.0, 300.0, 30.0], [40.0, 300.0, 100.0], [200.0, 300.0, 100.0], [200.0, 300.0, 240.0]];
+    let front = route_on_side(e, Face::Plane(id, 0), &route);
+    assert_eq!(front.len(), 1);
+    // From 25 mm beside the sheet over it, then away from it towards the door.
+    assert_eq!(front[0], vec![[-25.0, 175.0, 27.0], [125.0, 175.0, 27.0], [125.0, 175.0, 167.0]]);
+    // No further from the sheet than items may stand out (up to the door).
+    let far = route_on_side(e, Face::Plane(id, 0), &[[200.0, 300.0, 100.0], [200.0, 300.0, 400.0]]);
+    assert!((far[0][1][2] - e.face_room(Face::Plane(id, 0))).abs() < 0.01, "{far:?}");
+    // Behind the sheet only what runs between it and the mounting plate.
+    let back = route_on_side(e, Face::Plane(id, 1), &[[100.0, 200.0, 40.0], [300.0, 200.0, 40.0], [300.0, 200.0, 200.0]]);
+    assert_eq!(back.len(), 1);
+    assert_eq!(back[0], vec![[275.0, 75.0, 30.0], [75.0, 75.0, 30.0], [75.0, 75.0, -0.5]]);
+    // A route elsewhere in the cabinet is not shown at all.
+    assert!(route_on_side(e, Face::Plane(id, 0), &[[40.0, 600.0, 30.0], [500.0, 600.0, 30.0]]).is_empty());
+}

@@ -157,7 +157,9 @@ impl PanelUi {
                         if pl.kind == PlaneKind::Plate {
                             ui.label(tr("Stand-offs"));
                             ui.horizontal(|ui| {
-                                ui.add(egui::TextEdit::singleline(&mut pl.standoff).desired_width(110.0)).on_hover_text(tr("Part number of the stand-offs for the bill of materials"));
+                                let auto = openecraft_core::parts::mechanics::plate_standoff_number(pl.distance).unwrap_or_default();
+                                ui.add(egui::TextEdit::singleline(&mut pl.standoff).desired_width(110.0).hint_text(auto))
+                                    .on_hover_text(tr("Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance"));
                                 ui.weak(format!("{} ×", panel::standoff_points(&pl).len()));
                             });
                             ui.end_row();

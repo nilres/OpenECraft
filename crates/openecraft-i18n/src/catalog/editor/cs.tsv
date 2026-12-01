@@ -349,6 +349,7 @@ Choices	Možnosti výběru
 Choices (separated by commas)	Možnosti výběru (oddělené čárkami)
 Choose	Vybrat
 Choose a baseline, a revision or a project file to compare the project with.	Vyberte základní verzi, revizi nebo soubor projektu, se kterým se projekt porovná.
+Choose a cabinet first: mounting planes divide its inside.	Nejprve vyberte rozváděč: montážní roviny dělí jeho vnitřek.
 Choose a model of the service	Vyberte model služby
 Choose a project on every start: local files and projects of the project server	Při každém spuštění vybrat projekt: místní soubory a projekty serveru projektů
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
@@ -660,6 +661,7 @@ Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Vzdálenost plechu od plochy, se kterou je rovnoběžný: délka distančních sloupků desky
 Distance to cable ducts	Vzdálenost od kabelových kanálů
 Distance to the plate edge	Vzdálenost od okraje desky
 Distances between classes of items, or classes that may overlap	Vzdálenosti mezi třídami prvků nebo třídy, které se smějí překrývat
@@ -766,6 +768,7 @@ Easting, northing	Východní, severní souřadnice
 Eaves	Okap
 Edge length of the routing grid: smaller is finer and slower	Délka hrany rastru vedení: menší je jemnější a pomalejší
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Hrana, na které jsou dveře zavěšeny, při pohledu zepředu: 3D pohled tam dveře otevírá a vodiče dveří vedou přes ni
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Okraj, na kterém je výklopný rám zavěšen, při pohledu zepředu: tam jeho vodiče přecházejí do rozváděče
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
@@ -1660,6 +1663,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Číslo artiklu distančních sloupků pro kusovník; prázdné: distanční sloupek z katalogu dlouhý jako vzdálenost
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Segmenty zařízení s 
 Plastic cover	Plastový kryt
 Plastic covers off	Plastové kryty sejmuté
 Plate outline, holes per diameter, cutouts	Obrys desky, otvory podle průměru, výřezy
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Desky na distančních sloupcích, přepážky a výklopné rámy uvnitř rozváděče: zobrazit jednu z jejich stran nebo přidat novou
 Plot boundary	Hranice pozemku
 Plot boundary drawn: {} m²	Hranice pozemku nakreslena: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Hranice pozemku nakreslena: {} m²; mimo ni: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Odebrat definici (
 Remove the folder from the database	Odebrat složku z databáze
 Remove the language (its translations stay in the dictionary)	Odebrat jazyk (jeho překlady zůstanou ve slovníku)
 Remove the macro box (its items stay)	Odebrat rámeček makra (jeho prvky zůstanou)
+Remove the mounting plane with everything mounted on it	Odebrat montážní rovinu se vším, co je na ní namontováno
 Remove the value	Odebrat hodnotu
 Remove the {} messages no longer reported	Odebrat {} hlášení, která se již nehlásí
 Remove unused	Odebrat nepoužívané
@@ -1880,6 +1886,7 @@ Remove unused project parts	Odebrat nepoužité artikly projektu
 Remove {}	Odebrat: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
+Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
@@ -2275,8 +2282,10 @@ Suggested texts	Navržené texty
 Sums the column in a row below the last row of the report	Sečte sloupec v řádku pod posledním řádkem sestavy
 Supply and conditions	Napájení a podmínky
 Surge protection	Přepěťová ochrana
+Swing frames out	Výklopné rámy vyklopené
 Swing the enclosure door open or shut (door devices and their wires move with it)	Otevřít nebo zavřít dveře skříně (přístroje ve dveřích a jejich vodiče se otáčejí s nimi)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otevřít nebo zavřít dveře rozvaděče (přístroje na dveřích a jejich vodiče se pohybují s nimi); úhel je v nabídce pravého kliknutí
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Vyklopit výklopné rámy z otevřeného rozváděče nebo zpět: co je na rámu namontováno, otáčí se s ním, jeho vodiče až k závěsu
 Switch off the check \"{}\"	Vypnout kontrolu \"{}\"
 Switched off on this computer ({})	Vypnuto na tomto počítači ({})
 Switches	Spínače
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The horizontal wire	Vodorovný vodič

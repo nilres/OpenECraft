@@ -10,7 +10,7 @@ use crate::gestures::{MouseAction, Role};
 use crate::shortcuts::Action;
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::panel::{self, Align, Anchor, Enclosure, Face, Fastening, ItemKind, Opening, PanelItem, SitePlace, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z};
+use openecraft_core::panel::{self, Align, Anchor, Enclosure, Face, Fastening, ItemKind, Opening, PanelItem, SitePlace, PLATE_THICKNESS};
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::parts::vec3::Orbit;
 use openecraft_core::render::{self, Draw, Ink};
@@ -510,6 +510,10 @@ pub struct PanelUi {
     pub door_open: bool,
     /// Current opening angle of the door (radians), animated towards `door_open`.
     door_angle: f32,
+    /// The swing frames are swung out of the cabinet in the 3D view (with the door open).
+    pub frames_open: bool,
+    /// Current angle of the swing frames (radians), animated towards `frames_open`.
+    frame_angle: f32,
     /// The user's settings of the 3D view (stored by the application).
     pub prefs_3d: Prefs3d,
     /// Cable ducts coloured by their fill level.
@@ -792,6 +796,8 @@ impl Default for PanelUi {
             done_items: HashSet::new(),
             door_open: true,
             door_angle: DOOR_OPEN_ANGLE,
+            frames_open: false,
+            frame_angle: 0.0,
             prefs_3d: Prefs3d::default(),
             show_fill: true,
             show_heat: false,
@@ -926,6 +932,33 @@ fn door_swing(e: &Enclosure, leaf: &panel::DoorLeaf, angle: f32, q: [f32; 3]) ->
     let hinge_x = leaf.hinge_x();
     let r = door_swing_dir(leaf, angle, [q[0] - hinge_x, q[1], q[2] - e.depth]);
     [r[0] + hinge_x, r[1], r[2] + e.depth]
+}
+
+/// How far a swing frame swings out of the cabinet in the 3D view (radians).
+const FRAME_OPEN_ANGLE: f32 = std::f32::consts::FRAC_PI_2;
+
+/// The hinge line of a swing frame: its x and z (the hinge edge of the sheet at its
+/// front) and whether it is the right edge.
+type FrameHinge = (f32, f32, bool);
+
+fn frame_hinge(e: &Enclosure, pl: &panel::MountingPlane) -> FrameHinge {
+    let (lo, hi) = panel::sheet_box(e, pl);
+    let right = pl.hinge == panel::DoorHinge::Right;
+    (if right { hi[0] } else { lo[0] }, hi[2], right)
+}
+
+/// Direction `v` on a swing frame swung out by `angle`: like a leaf of the door about
+/// its own hinge line.
+fn frame_swing_dir(hinge: FrameHinge, angle: f32, v: [f32; 3]) -> [f32; 3] {
+    let leaf = panel::DoorLeaf { hinge: if hinge.2 { panel::DoorHinge::Right } else { panel::DoorHinge::Left }, ..Default::default() };
+    door_swing_dir(&leaf, angle, v)
+}
+
+/// Point `q` (x and z as in the enclosure, y up or down alike) on a swing frame swung
+/// out by `angle`.
+fn frame_swing(hinge: FrameHinge, angle: f32, q: [f32; 3]) -> [f32; 3] {
+    let r = frame_swing_dir(hinge, angle, [q[0] - hinge.0, q[1], q[2] - hinge.1]);
+    [r[0] + hinge.0, r[1], r[2] + hinge.1]
 }
 
 /// The middle of item `it` of `e` in view coordinates; on the door where it is with the
@@ -1384,7 +1417,8 @@ impl PanelUi {
         }
         let n = pts.len() as f32;
         let c = p(pts.iter().map(|q| q.x).sum::<f32>() / n, pts.iter().map(|q| q.y).sum::<f32>() / n);
-        self.aim_camera(prj, w.enclosure, [PLATE_MARGIN + c.x, e.height - PLATE_MARGIN - c.y, PLATE_Z]);
+        let at = e.plate_point(c, 0.0);
+        self.aim_camera(prj, w.enclosure, [at[0], e.height - at[1], at[2]]);
     }
 
     /// Turns a zoomed-in 3D camera to `at` (enclosure coordinates). A new camera, or one
@@ -1415,7 +1449,8 @@ impl PanelUi {
             self.door_open = true;
             item_middle(e, it, self.prefs_3d.door_open_angle())
         } else {
-            [PLATE_MARGIN + it.x + it.w / 2.0, e.height - PLATE_MARGIN - it.y - it.h / 2.0, PLATE_Z]
+            let at = e.plate_point(it.center(), 0.0);
+            [at[0], e.height - at[1], at[2]]
         };
         self.aim_camera(prj, enclosure, at);
     }
@@ -3064,6 +3099,7 @@ impl PanelUi {
             Cmd::LayoutHeat => self.show_heat,
             Cmd::LayoutLineup => self.show_lineup,
             Cmd::LayoutDoorOpen => self.door_open,
+            Cmd::LayoutFramesOpen => self.frames_open,
             Cmd::LayoutSite => self.show_site,
             Cmd::LayoutBuilding => self.show_building,
             Cmd::LayoutZones => self.show_zones,
@@ -3097,6 +3133,7 @@ impl PanelUi {
             Cmd::LayoutDuctFill => &mut self.show_fill,
             Cmd::LayoutHeat => &mut self.show_heat,
             Cmd::LayoutDoorOpen => &mut self.door_open,
+            Cmd::LayoutFramesOpen => &mut self.frames_open,
             Cmd::LayoutZones => &mut self.show_zones,
             Cmd::LayoutPaperPlan => &mut self.show_paper,
             Cmd::LayoutOpenWalls => &mut self.open_walls,
@@ -3118,7 +3155,7 @@ impl PanelUi {
         if self.in_room || self.site {
             &[C::LayoutWires, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideCeiling, C::LayoutOpenWalls, C::LayoutZones, C::LayoutHidePvModules, C::LayoutSeeThroughPv, C::LayoutBuilding, C::LayoutSite]
         } else {
-            &[C::LayoutDoorOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
+            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutLineup, C::LayoutSite]
         }
     }
 

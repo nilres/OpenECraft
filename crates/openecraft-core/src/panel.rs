@@ -57,7 +57,7 @@ pub use fill::{duct_capacity, duct_fill, duct_inside, duct_lanes, duct_lanes_in_
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
-pub use planes::{swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
+pub use planes::{swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
@@ -481,6 +481,20 @@ impl Enclosure {
 
     pub fn mounting_z(&self)->f32 {
         self.mounting_origin.map(|o|o[2]).unwrap_or(if self.is_assembly() {0.} else {PLATE_Z})
+    }
+
+    /// A point of the mounting plate (plate x and y, height above its surface) in
+    /// enclosure coordinates.
+    pub fn plate_point(&self, q: P, z: f32) -> V3 {
+        let o = self.face_offset(Face::Plate);
+        [o.x + q.x, o.y + q.y, self.mounting_z() + z]
+    }
+
+    /// A point in enclosure coordinates over the mounting plate: its plate x and y and
+    /// its height above the surface of the plate (the inverse of [`Self::plate_point`]).
+    pub fn over_plate(&self, l: V3) -> (P, f32) {
+        let o = self.face_offset(Face::Plate);
+        (p(l[0] - o.x, l[1] - o.y), l[2] - self.mounting_z())
     }
 
     pub fn plate_rect(&self) -> R {
@@ -1825,7 +1839,7 @@ fn joined_on_the_left(layout: &Layout, pos: &[V3], (ei, bar): (usize, u64)) -> O
     let b = e.items.iter().find(|i| i.id == bar)?;
     let height = |k: usize, it: &PanelItem| pos[k][1] + it.y;
     let other = l.items.iter().find(|o| {
-        let gap = (b.x + PLATE_MARGIN) + (l.width - (o.x + o.w + PLATE_MARGIN));
+        let gap = (b.x + e.face_offset(b.face).x) + (l.width - (o.x + o.w + l.face_offset(o.face).x));
         o.kind == ItemKind::Busbar && o.face == b.face && o.part == b.part && (height(left, o) - height(ei, b)).abs() < 1.0 && (o.h - b.h).abs() < 1.0 && gap <= BUSBAR_JOINT
     })?;
     Some((left, other.id))
@@ -2590,19 +2604,26 @@ pub fn wiring_end(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>) ->
             let x = leaf.hinge_x() + if right { -DOOR_FRAME / 2.0 } else { DOOR_FRAME / 2.0 };
             let r = route_door(e, at, p(x, at.y));
             let hinge = r.points.last().copied().unwrap_or(at);
-            let length = r.plate_length + height + DOOR_LOOP + (e.depth - PLATE_Z);
+            let length = r.plate_length + height + DOOR_LOOP + (e.depth - e.mounting_z());
             let plate_x = if leaf.hinge_x() > e.width / 2.0 { pw } else { 0.0 };
-            (WireEnd::at(p(plate_x, (hinge.y - PLATE_MARGIN).clamp(0.0, ph))), length, Some(r))
+            (WireEnd::at(p(plate_x, (hinge.y - e.face_offset(Face::Plate).y).clamp(0.0, ph))), length, Some(r))
         }
         wall => {
             // Devices on the walls (fans, lights): straight to the nearest plate edge.
-            let at = face_point(e, wall, [at.x, at.y, height]);
-            let (pw, ph) = e.plate_size();
-            let q = p((at[0] - PLATE_MARGIN).clamp(0.0, pw), (at[1] - PLATE_MARGIN).clamp(0.0, ph));
-            let length = (at[2] - PLATE_Z).abs() + (at[0] - PLATE_MARGIN - q.x).abs() + (at[1] - PLATE_MARGIN - q.y).abs();
+            let (q, length) = way_to_plate(e, face_point(e, wall, [at.x, at.y, height]));
             (WireEnd::at(q), length, None)
         }
     }
+}
+
+/// Where a point of the enclosure (enclosure coordinates) comes onto the mounting plate
+/// the shortest way, and how long that way is: straight to the plate, and along it to
+/// the plate's edge for a point beside it.
+pub fn way_to_plate(e: &Enclosure, at: V3) -> (P, f32) {
+    let (pw, ph) = e.plate_size();
+    let (l, above) = e.over_plate(at);
+    let q = p(l.x.clamp(0.0, pw), l.y.clamp(0.0, ph));
+    (q, above.abs() + (l.x - q.x).abs() + (l.y - q.y).abs())
 }
 
 /// Physical device bindings remain material devices without a schematic function.

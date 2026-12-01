@@ -4,7 +4,7 @@
 //! between configurable collision classes and the hot spots of the thermal simulation
 //! ([`super::thermal`]). Manufacturability: [`super::manufacturing`].
 
-use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem, PLATE_MARGIN};
+use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::geom::R;
 use crate::model::Project;
 use crate::parts::{kind_of_symbol, FnKind, Part};
@@ -285,7 +285,7 @@ pub fn floor_height(e: &Enclosure) -> Option<f32> {
 pub fn heights(e: &Enclosure, it: &PanelItem) -> Option<(f32, f32)> {
     let base = floor_height(e)?;
     let top = match it.face {
-        Face::Plate => e.height - PLATE_MARGIN,
+        Face::Plate => e.height - e.face_offset(Face::Plate).y,
         Face::Door | Face::Left | Face::Right | Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => e.height,
         Face::Roof | Face::Bottom | Face::RoofTop => return None,
         // An upright mounting plane: from the top edge of its sheet.

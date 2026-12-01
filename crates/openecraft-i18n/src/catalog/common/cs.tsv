@@ -455,6 +455,7 @@ Pin layout: {}	Rozložení pinů: {}
 Pin side	Strana kolíků
 Place	Místo
 Placement scheme	Schéma umístění
+Plate standoff	Distanční sloupek desky
 Plinth	Sokl
 Plot	Pozemek
 Plot frame	Rámeček výkresu
@@ -758,6 +759,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} už má montážní rovinu {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje

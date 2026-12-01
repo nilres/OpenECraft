@@ -1125,14 +1125,18 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
 - Une **plaque sur entretoises** se trouve devant la face à laquelle elle est parallèle
   (la plaque de montage, un côté, la paroi arrière, le toit ou le fond), à la distance de
   ses entretoises. Elles se trouvent près de ses coins et le long de ses bords, à 500 mm
-  au plus l'une de l'autre ; avec un numéro d'article elles figurent dans la
-  nomenclature, et leurs perçages M6 figurent dans le plan de perçage de la face située
-  dessous et dans celui de la plaque.
+  au plus l'une de l'autre, et figurent dans la nomenclature : l'entretoise M6 du
+  catalogue de la longueur de la distance (`GEN.STANDOFF-M6X50`, de 10 à 200 mm) tant
+  qu'aucun autre article n'est défini. Leurs perçages M6 figurent dans le plan de perçage
+  de la face située dessous et dans celui de la plaque.
 - Une **séparation** est fixée aux parois qui l'entourent et divise l'armoire : une tôle
   parallèle à un côté entre deux compartiments, ou une tablette parallèle au fond.
 - Un **cadre pivotant** est parallèle à la face avant et monté sur charnières à son bord
   gauche ou droit. Le contrôle signale un cadre qui ne peut pas pivoter parce que son
   bord libre, ou un appareil sur sa face arrière, heurterait le côté de l'armoire.
+  *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
+  de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
+  charnière.
 - Chaque côté d'un plan est une face à part entière avec sa vue de face, vue sur la tôle
   comme la plaque de montage (*vu de face*, *vu de l'arrière*, *vu de la gauche*, …) ; en
   ligne de commande, les côtés du premier plan sont `plane1a` et `plane1b`. Tout ce que
@@ -1140,7 +1144,8 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   les outils dessinent des rails, des goulottes, des jeux de barres et des découpes. Les
   éléments gardent leur place sur la tôle quand le plan est déplacé ou redimensionné et
   partent avec lui quand il est retiré. La vue de la face à laquelle un plan est
-  parallèle montre son contour en pointillés, avec son nom.
+  parallèle montre son contour en pointillés, avec son nom ; la vue d'un côté montre
+  les fils et les câbles qui passent de ce côté.
 - La tôle est dessinée dans la vue 3D et exportée avec l'armoire, ses découpes comme
   ouvertures. C'est une tôle du plan de perçage et des données CN (`plane1`) : les
   perçages et les découpes de ses deux côtés, ceux de sa face arrière en miroir.
@@ -1154,13 +1159,15 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   plan, de la plaque de montage et des parois. Leurs longueurs sont celles de ces
   chemins. Un fil ou un câble entre un cadre pivotant et l'armoire passe à côté de la
   charnière du cadre et y reçoit une boucle de 150 mm ; s'il n'y a pas de place à côté de
-  la charnière, le routage le signale. Les fils entre deux appareils de la plaque de
-  montage et les fils vers la porte sont posés comme avant.
+  la charnière, le routage le signale. Un fil de la porte vers un plan longe la porte
+  et passe par sa charnière comme tout fil de porte, puis traverse l'espace de la plaque
+  de montage jusqu'au plan. Les fils entre deux appareils de la plaque de montage sont
+  posés comme avant.
 
 Les plans sont parallèles à une face de l'armoire ; les salles et les ensembles de
-montage ouverts n'en ont pas. La vue 3D montre un cadre pivotant fermé. Un fil entre la
-porte et un plan longe la porte et la plaque de montage, son chemin jusqu'au plan est
-estimé. L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
+montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dans le
+format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
+L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
 
 ## Baies 19 pouces

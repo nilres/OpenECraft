@@ -223,7 +223,7 @@ pub fn components(e: &Enclosure) -> Vec<Component> {
         v.push(one(Role::Plane(pl.id), pl.part.clone(), super::planes::sheet_pieces(e, pl)));
         let boxes = super::standoff_boxes(e, pl);
         if !boxes.is_empty() {
-            v.push(Component { role: Role::Standoffs(pl.id), part: pl.standoff.clone(), count: boxes.len() as u32, boxes });
+            v.push(Component { role: Role::Standoffs(pl.id), part: super::standoff_part(pl), count: boxes.len() as u32, boxes });
         }
     }
     let p = e.build.plinth;

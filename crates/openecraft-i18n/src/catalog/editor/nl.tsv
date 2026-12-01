@@ -349,6 +349,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
+Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a model of the service	Kies een model van de dienst
 Choose a project on every start: local files and projects of the project server	Bij elke start een project kiezen: lokale bestanden en projecten van de projectserver
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
@@ -660,6 +661,7 @@ Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Afstand van de plaat tot het vlak waaraan ze evenwijdig is: de lengte van de afstandsbouten van een plaat
 Distance to cable ducts	Afstand tot kabelgoten
 Distance to the plate edge	Afstand tot de plaatrand
 Distances between classes of items, or classes that may overlap	Afstanden tussen klassen van elementen, of klassen die mogen overlappen
@@ -766,6 +768,7 @@ Easting, northing	Oostwaarde, noordwaarde
 Eaves	Dakgoot
 Edge length of the routing grid: smaller is finer and slower	Randlengte van het routeringsraster: kleiner is fijner en langzamer
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Rand waaraan de deur scharniert, van voren gezien: de 3D-weergave opent de deur daar en de deurdraden lopen eroverheen
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Rand waaraan het zwenkframe scharniert, van voren gezien: daar gaan de draden over naar de kast
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
@@ -1660,6 +1663,7 @@ Parameter	Parameter
 Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer van de afstandsbouten voor de stuklijst; leeg: de afstandsbout uit de catalogus met de lengte van de afstand
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Alleen deel van de pagina-aanduiding (=A1+CAB1&EFS/3): apparaten erven het niet. Uitschakelen verwijdert de codes ervan
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Installatiesegmenten me
 Plastic cover	Kunststof afdekking
 Plastic covers off	Kunststof afdekkingen eraf
 Plate outline, holes per diameter, cutouts	Plaatcontour, boringen per diameter, uitsparingen
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Platen op afstandsbouten, scheidingswanden en zwenkframes in de kast: een van hun zijden tonen of een nieuwe toevoegen
 Plot boundary	Perceelgrens
 Plot boundary drawn: {} m²	Perceelgrens getekend: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Perceelgrens getekend: {} m²; erbuiten: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	De definitie verwi
 Remove the folder from the database	De map uit de database verwijderen
 Remove the language (its translations stay in the dictionary)	De taal verwijderen (de vertalingen blijven in het woordenboek)
 Remove the macro box (its items stay)	Het macrokader verwijderen (de elementen ervan blijven)
+Remove the mounting plane with everything mounted on it	Het montagevlak verwijderen met alles wat erop gemonteerd is
 Remove the value	Waarde verwijderen
 Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verwijderen
 Remove unused	Ongebruikte verwijderen
@@ -1880,6 +1886,7 @@ Remove unused project parts	Ongebruikte projectartikelen verwijderen
 Remove {}	{} verwijderen
 Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
+Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
@@ -2275,8 +2282,10 @@ Suggested texts	Voorgestelde teksten
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
 Supply and conditions	Voeding en omstandigheden
 Surge protection	Overspanningsbeveiliging
+Swing frames out	Zwenkframes uitgezwenkt
 Swing the enclosure door open or shut (door devices and their wires move with it)	De kastdeur open- of dichtzwaaien (deurapparaten en hun draden zwaaien mee)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	De kastdeur open- of dichtzwaaien (deurapparaten en hun draden bewegen mee); de hoek staat in het menu van een rechtsklik
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switches	Schakelaars
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The horizontal wire	De horizontale draad

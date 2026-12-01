@@ -268,6 +268,7 @@ pub enum Cmd {
     LayoutHeat,
     LayoutLineup,
     LayoutDoorOpen,
+    LayoutFramesOpen,
     LayoutSite,
     LayoutBuilding,
     LayoutPlotBoundary,
@@ -888,6 +889,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutDoorOpen, "layout_door_open", tr_const!("Door open"), I::Door)
         .toggle()
         .tip(tr_const!("Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click")),
+    d(C::LayoutFramesOpen, "layout_frames_open", tr_const!("Swing frames out"), I::Planes)
+        .toggle()
+        .tip(tr_const!("Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge")),
     d(C::LayoutSite, "layout_all_enclosures", tr_const!("All enclosures"), I::Eye)
         .toggle()
         .tip(tr_const!("Show all enclosures side by side at their places in the room")),
@@ -960,6 +964,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutHeat
             | C::LayoutLineup
             | C::LayoutDoorOpen
+            | C::LayoutFramesOpen
             | C::LayoutSite
             | C::LayoutBuilding
             | C::LayoutHideFrontWalls

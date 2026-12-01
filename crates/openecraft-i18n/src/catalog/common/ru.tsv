@@ -455,6 +455,7 @@ Pin layout: {}	Расположение контактов: {}
 Pin side	Сторона штырей
 Place	Место
 Placement scheme	Схема размещения
+Plate standoff	Стойка панели
 Plinth	Цоколь
 Plot	Участок
 Plot frame	Рамка листа
@@ -758,6 +759,7 @@ the file exists already	файл уже существует
 this is a folder	это папка
 yes	да
 {} ({})	{} ({})
+{} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует

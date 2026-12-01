@@ -192,6 +192,33 @@ pub fn sheet_pieces(e: &Enclosure, pl: &MountingPlane) -> Vec<(V3, V3)> {
     boxes
 }
 
+/// How far beside the sheet of a plane a route is still shown in the view of its
+/// sides, mm.
+pub const VIEW_MARGIN: f32 = 25.0;
+
+/// The stretches of a route (`points`, enclosure coordinates) at a side of a plane, in
+/// the coordinates of that side (x, y, distance from the sheet): where it runs over the
+/// sheet or no further than [`VIEW_MARGIN`] beside it, in front of that side and no
+/// further from it than items may stand out. What the view of the side shows of a
+/// route: not what runs behind the sheet or elsewhere in the cabinet.
+pub fn route_on_side(e: &Enclosure, face: Face, points: &[V3]) -> Vec<Vec<V3>> {
+    let (w, h) = e.face_size(face);
+    let room = e.face_room(face).max(1.0);
+    let bounds = ([-VIEW_MARGIN, -VIEW_MARGIN, -0.5], [w + VIEW_MARGIN, h + VIEW_MARGIN, room]);
+    let local: Vec<V3> = points.iter().map(|q| super::point_on_face(e, face, *q)).collect();
+    let mut out: Vec<Vec<V3>> = Vec::new();
+    for s in local.windows(2) {
+        let Some((t0, t1)) = crate::parts::vec3::segment_in_box(s[0], s[1], bounds) else { continue };
+        let at = |t: f32| -> V3 { std::array::from_fn(|k| s[0][k] + (s[1][k] - s[0][k]) * t) };
+        let (a, b) = (at(t0), at(t1));
+        match out.last_mut() {
+            Some(piece) if piece.last().is_some_and(|q| (0..3).all(|k| (q[k] - a[k]).abs() < 0.01)) => piece.push(b),
+            _ => out.push(vec![a, b]),
+        }
+    }
+    out
+}
+
 /// The directions of x and y of a surface facing `n`, seen onto it.
 fn seen_onto(n: V3) -> (V3, V3) {
     if n[2] > 0.5 {
@@ -357,6 +384,16 @@ pub fn standoff_points(pl: &MountingPlane) -> Vec<P> {
         }
     }
     v
+}
+
+/// The part of the stand-offs of a plate: the one set for it, otherwise the stand-off
+/// of the catalog as long as its distance (none where the catalog has no such length).
+pub fn standoff_part(pl: &MountingPlane) -> String {
+    if pl.standoff.is_empty() {
+        crate::parts::mechanics::plate_standoff_number(pl.distance).unwrap_or_default()
+    } else {
+        pl.standoff.clone()
+    }
 }
 
 /// The stand-offs of a plate as boxes in enclosure coordinates, from the surface of

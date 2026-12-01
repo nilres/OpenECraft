@@ -349,6 +349,7 @@ Choices	Valinnat
 Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a baseline, a revision or a project file to compare the project with.	Valitse lähtötaso, revisio tai projektitiedosto, johon projektia verrataan.
+Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
 Choose a model of the service	Valitse palvelun malli
 Choose a project on every start: local files and projects of the project server	Valitse projekti joka käynnistyksessä: paikalliset tiedostot ja projektipalvelimen projektit
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
@@ -660,6 +661,7 @@ Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Levyn etäisyys pinnasta, jonka kanssa se on yhdensuuntainen: levyn välitappien pituus
 Distance to cable ducts	Etäisyys johtokouruihin
 Distance to the plate edge	Etäisyys levyn reunaan
 Distances between classes of items, or classes that may overlap	Etäisyydet kohdeluokkien välillä tai luokat, jotka saavat olla päällekkäin
@@ -766,6 +768,7 @@ Easting, northing	Itäkoordinaatti, pohjoiskoordinaatti
 Eaves	Räystäs
 Edge length of the routing grid: smaller is finer and slower	Reititysruudukon sivun pituus: pienempi on tarkempi ja hitaampi
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Reuna, johon ovi on saranoitu, edestä katsottuna: 3D-näkymä avaa oven siitä ja oven johdot kulkevat sen yli
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Reuna, jossa kääntökehyksen saranat ovat, edestä katsottuna: siinä sen johtimet siirtyvät kaappiin
 Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
@@ -1660,6 +1663,7 @@ Parameter	Parametri
 Parameters	Parametrit
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrit kysytään, kun projekti aloitetaan mallista; kaavat laskevat lisäarvoja. Molemmat täyttävät merkinnän {NAME} projektin teksteissä. Sivu, jolla on ehto (REPORTS=yes), jätetään pois, kun ehto ei täyty.
 Parent section	Yläosio
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Välitappien nimikenumero osaluetteloa varten; tyhjä: luettelon välitappi, joka on etäisyyden pituinen
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Vain osa sivun tunnusta (=A1+CAB1&EFS/3): laitteet eivät peri sitä. Poiskytkentä poistaa sen koodit
 Part of the profile: generic types or parts from the parts store	Profiilin osa: yleiset tyypit tai osarekisterin osat
 Part selection from the parts database	Osan valinta osatietokannasta
@@ -1730,6 +1734,7 @@ Plant segments with planned devices before the schematic	Laitoksen segmentit suu
 Plastic cover	Muovisuojus
 Plastic covers off	Muovisuojat irti
 Plate outline, holes per diameter, cutouts	Levyn ääriviiva, reiät halkaisijoittain, aukot
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Levyt välitapeilla, väliseinät ja kääntökehykset kaapin sisällä: näytä jokin niiden puolista tai lisää uusi
 Plot boundary	Tontin raja
 Plot boundary drawn: {} m²	Tontin raja piirretty: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Tontin raja piirretty: {} m²; sen ulkopuolella: {}
@@ -1872,6 +1877,7 @@ Remove the definition (pages and devices keep the identifier)	Poista määritys 
 Remove the folder from the database	Poista kansio tietokannasta
 Remove the language (its translations stay in the dictionary)	Poista kieli (sen käännökset jäävät sanakirjaan)
 Remove the macro box (its items stay)	Poista makrolaatikko (sen kohteet säilyvät)
+Remove the mounting plane with everything mounted on it	Poista asennustaso ja kaikki siihen asennettu
 Remove the value	Poista arvo
 Remove the {} messages no longer reported	Poista {} ilmoitusta, joita ei enää ilmoiteta
 Remove unused	Poista käyttämättömät
@@ -1880,6 +1886,7 @@ Remove unused project parts	Poista käyttämättömät projektin osat
 Remove {}	Poista {}
 Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
+Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
 Rename	Nimeä uudelleen
 Rename device	Nimeä laite uudelleen
@@ -2275,8 +2282,10 @@ Suggested texts	Ehdotetut tekstit
 Sums the column in a row below the last row of the report	Laskee sarakkeen summan raportin viimeisen rivin alle
 Supply and conditions	Syöttö ja olosuhteet
 Surge protection	Ylijännitesuojaus
+Swing frames out	Kääntökehykset käännetty ulos
 Swing the enclosure door open or shut (door devices and their wires move with it)	Avaa tai sulje kotelon ovi (ovilaitteet ja niiden johdot liikkuvat mukana)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Käännä kotelon ovi auki tai kiinni (oven laitteet ja niiden johtimet liikkuvat mukana); kulma on hiiren oikean painikkeen valikossa
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Käännä kääntökehykset ulos avoimesta kaapista tai takaisin: kehykseen asennettu kääntyy sen mukana, sen johtimet saranaan asti
 Switch off the check \"{}\"	Poista tarkistus \"{}\" käytöstä
 Switched off on this computer ({})	Poistettu käytöstä tässä tietokoneessa ({})
 Switches	Kytkimet
@@ -2366,6 +2375,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Näytetty kotelo tai tila (sen nimi) ja näkymä: sivu, pohjapiirros tai 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Tiedosto ei ole missään muodoista, joista osia luetaan: CSV, JSON, BMEcat, EPLAN XML, EDZ tai kotelokonfiguraattorin ZIP-paketti.
 The horizontal wire	Vaakasuora johdin

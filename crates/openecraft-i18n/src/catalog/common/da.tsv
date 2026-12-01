@@ -455,6 +455,7 @@ Pin layout: {}	Benplacering: {}
 Pin side	Benside
 Place	Plads
 Placement scheme	Placeringsskema
+Plate standoff	Pladeafstandsbolt
 Plinth	Sokkel
 Plot	Grund
 Plot frame	Plotramme
@@ -757,6 +758,7 @@ the file exists already	filen findes allerede
 this is a folder	dette er en mappe
 yes	ja
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede

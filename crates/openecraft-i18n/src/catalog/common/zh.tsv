@@ -452,6 +452,7 @@ Pin layout: {}	引脚布局：{}
 Pin side	插针侧
 Place	位置
 Placement scheme	放置方案
+Plate standoff	板支座
 Plinth	底座
 Plot	场地
 Plot frame	图框
@@ -614,6 +615,7 @@ Socket side	插孔侧
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Stand-offs	支座
 Standard	标准
 Start	开始
 Start page	开始页
@@ -752,6 +754,7 @@ the file exists already	文件已存在
 this is a folder	这是一个文件夹
 yes	是
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} 已有安装平面 {}
 {} circuits	{} 个回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
 {} exists already	{} 已存在
