@@ -44,6 +44,15 @@ fn devices_are_grouped_by_structure() {
 }
 
 #[test]
+fn devices_are_also_in_the_groups_of_their_further_designations() {
+    let mut prj = Project::default();
+    let tags = ["=A1-K1", "-K2"].map(String::from);
+    prj.devices.entry("=A1-K1".into()).or_default().values.insert(structure::FURTHER_DESIGNATIONS.into(), "=B2-K5\n=A1\nbad".into());
+    let groups = device_groups_in(&prj, &tags);
+    assert_eq!(groups, vec![(String::new(), vec![&tags[1]]), ("=A1".to_string(), vec![&tags[0]]), ("=B2".to_string(), vec![&tags[0]])]);
+}
+
+#[test]
 fn places_name_the_symbol_and_its_reference() {
     let prj = sample::demo_project();
     let idx = Index::build(&prj);

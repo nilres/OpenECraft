@@ -101,9 +101,10 @@ impl App {
                     let mut jump = None;
                     let f = self.device_filter.to_lowercase();
                     // Devices as a tree of their structure (=function+location and its levels), or by type.
-                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || t.to_lowercase().contains(&f)).collect();
+                    let matches = |t: &String| t.to_lowercase().contains(&f) || structure::further_designations(&self.session.prj, t).iter().any(|d| d.to_lowercase().contains(&f));
+                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || matches(t)).collect();
                     let by_type = self.devices_by_type;
-                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups(tags.iter().copied()) };
+                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups_in(&self.session.prj, tags.iter().copied()) };
                     let structured = !by_type && groups.iter().any(|g| !g.0.is_empty());
                     let prj = &self.session.prj;
                     let placing = self.editor.place_tag.clone();
@@ -119,17 +120,20 @@ impl App {
                         if is_sel {
                             text = text.background_color(ui.visuals().selection.bg_fill);
                         }
-                        let header = egui::CollapsingHeader::new(text).id_salt(tag).show(ui, |ui| {
+                        // A device with further designations is shown in several groups.
+                        let header = egui::CollapsingHeader::new(text).id_salt((tag, ui.scope_id())).show(ui, |ui| {
                             for place in openecraft_view::places(prj, dev) {
                                 if ui.link(place.text(tr)).clicked() {
                                     jump = Some((place.loc.page, place.loc.sym_id));
                                 }
                             }
                         });
+                        let further = structure::further_designations(prj, tag);
+                        let response = if further.is_empty() { header.header_response } else { header.header_response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
                         if is_sel && scroll {
-                            header.header_response.scroll_to_me(None);
+                            response.scroll_to_me(None);
                         }
-                        header.header_response.context_menu(|ui| {
+                        response.context_menu(|ui| {
                             if let Some(a) = drawing_ui::device_menu(ui, placing.as_deref() == Some(tag.as_str())) {
                                 menu = Some((tag.clone(), a));
                             }

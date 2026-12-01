@@ -25,9 +25,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   letter (`-Q1` contactor) or two (`-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or the
   older DIN 40719-2 (`-H1` signal lamp). New devices and cables get the code of their
   class, the check *Letter codes of the device tags* reports tags that do not fit, and
-  *Rename devices* renames them with all their functions. Plugins add schemes of their
-  own (`Registry::letter_scheme`, `letter_schemes` of external plugins). Command
-  `letter_schemes`. The symbols give the letters of the edition of 2009 instead of the
+  *Rename devices* renames them with all their functions. A device has its class from
+  its property *Letter-code class*, else from its symbol (user symbols get a class in
+  the symbol editor), else from the product group of its part, so black boxes and
+  devices of the panel layout are checked too. Plugins add schemes of their own, also
+  with classes of their own (`Registry::letter_scheme`, `letter_schemes` of external
+  plugins). Commands `letter_schemes`, `list_letter_classes`. The symbols give the letters of the edition of 2009 instead of the
   older ones (diode `-R`, solenoid `-M`, valve coil `-QM`, brake and thyristor `-Q`,
   inductor `-R`, optocoupler and transistor `-K`); the contactor of the pump station
   example is `-Q2`
@@ -36,7 +39,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   functional assignment (`==`) and another aspect (`#`) too. Identifiers with levels
   (`=A1.P2`) are a tree in the structure management and in the device navigator, and
   renaming a level renames the levels below. The device navigator groups the devices
-  by their type (`%`, the type aspect of IEC 81346-1:2022; `list_type_designations`).
+  by their type (`%`, the type aspect of IEC 81346-1:2022; `list_type_designations`):
+  the type set in the device's property *Type designation (%)*, else the type number
+  of its part. A device can carry further reference designations, one in each other
+  structure it belongs to (*Further reference designations*, `=B2-K5`): the device
+  navigator shows it there too, and the device list shows them and the own types.
   Projects that use the new aspects or letter codes are written in file format 3. New
   structure templates for a manufacturing line, a power supply system and a building.
   The website explains reference designations and the letters of the edition of 2019.

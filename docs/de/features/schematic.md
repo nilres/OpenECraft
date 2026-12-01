@@ -108,17 +108,31 @@ oder eines Gebäudes mit Beispielkennzeichen.
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
 81346-2:2019 (`-SJ1` Taster) oder die ältere DIN 40719-2 (`-H1` Meldeleuchte). Neue
-Betriebsmittel erhalten den Code ihrer Klasse (Relais, Schütz, Sicherung, Motor …, aus
-dem Symbol der Hauptfunktion; ein Relais mit Hauptkontakten ist ein Schütz), die
-Prüfung *Kennbuchstaben der Betriebsmittelkennzeichen* meldet Kennzeichen, die nicht
-passen, und *Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein
-Kennzeichen, das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die
-Betriebsmittel die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen
-eigene Schemata hinzu. Kommandozeile: `letter_schemes`.
+Betriebsmittel erhalten den Code ihrer Klasse (Relais, Schütz, Sicherung, Motor …): der
+in der Eigenschaft *Kennbuchstabenklasse* des Betriebsmittels gewählten, sonst der des
+Symbols seiner Hauptfunktion (ein Relais mit Hauptkontakten ist ein Schütz; ein
+Benutzersymbol hat die im Symboleditor gewählte Klasse), sonst der der Produktgruppe
+seines Artikels. Die Prüfung *Kennbuchstaben der Betriebsmittelkennzeichen* meldet
+Kennzeichen, die nicht passen, und Klassen, die das Projekt nicht kennt, und
+*Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein Kennzeichen,
+das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die Betriebsmittel
+die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen eigene Schemata
+hinzu, auch mit eigenen Klassen. Kommandozeile: `letter_schemes`, `list_letter_classes`.
 
-**Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist die Typnummer des Artikels eines
-Betriebsmittels: Der Betriebsmittelnavigator gruppiert die Betriebsmittel danach, die
-Eigenschaft *Typkennzeichen (%)* zeigt ihn. Befehl `list_type_designations`.
+**Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist der in der Eigenschaft
+*Typkennzeichen (%)* eines Betriebsmittels gesetzte Typ, sonst die Typnummer seines
+Artikels: Der Betriebsmittelnavigator gruppiert die Betriebsmittel danach, und die
+Betriebsmittelliste zeigt ihn, sobald ein Betriebsmittel einen eigenen Typ hat. Befehl
+`list_type_designations`.
+
+**Weitere Kennzeichen.** Ein Objekt kann mehrere Referenzkennzeichen haben, eines in
+jeder Struktur, zu der es gehört. Ein Betriebsmittel behält sein Kennzeichen und erhält
+die weiteren in seiner Eigenschaft *Weitere Referenzkennzeichen*, eines pro Zeile
+(`=B2-K5`, oder `=B2`, wo es seinen Namen behält): Der Betriebsmittelnavigator zeigt es
+auch in diesen Strukturen und findet es über sie, die Betriebsmittelliste zeigt sie,
+das Umbenennen eines Kennzeichens benennt sie mit um, und die Prüfung meldet nicht
+definierte Kennzeichen in ihnen, fehlerhafte Kennzeichen und solche, die das
+Kennzeichen eines anderen Betriebsmittels sind.
 
 **Dokumentart (`&`, IEC 61355).** Seiten können zusätzlich eine Dokumentart tragen, den
 vierten Teil der Seitenkennzeichnung (`=F1+MC&EFS/3`): eingeschaltet mit *Dokumentart &*

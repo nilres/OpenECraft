@@ -2465,6 +2465,7 @@ Welcome to OpenECraft	Üdvözli az OpenECraft
 What is new	Újdonságok
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ami a szekrényelrendezésben vagy a 3D nézetben ki van jelölve, a kapcsolási rajz saját lapján: egy készülék fő funkciója, egy összeköttetés vezetékei, egy kábel erei
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ami a kapcsolási rajzon ki van jelölve, az a szekrényelrendezésben és a 3D nézetben is ki lesz jelölve, és fordítva: készülékek, sorkapcsok, vezetékek és kábelek
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
 What's new in OpenECraft {}	Az OpenECraft {} újdonságai
 Wheel and touch	Görgő és érintés

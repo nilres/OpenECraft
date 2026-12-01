@@ -384,6 +384,45 @@ fn devices_are_grouped_by_the_type_of_their_part() {
 }
 
 #[test]
+fn a_device_can_have_a_type_of_its_own() {
+    use crate::properties::{get, set, Object};
+    let mut prj = Project::default();
+    prj.parts.push(crate::parts::Part { number: "SIE.3RT2015".into(), type_number: "3RT2015".into(), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(crate::model::PartRef { number: "SIE.3RT2015".into(), ..Default::default() });
+    let dev = Object::Device("-Q1".into());
+    assert_eq!(get(&prj, &dev, TYPE_DESIGNATION), "%3RT2015", "from the part");
+    set(&mut prj, &dev, TYPE_DESIGNATION, "%CON-400V").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%CON-400V"));
+    set(&mut prj, &dev, TYPE_DESIGNATION, "CON-230V").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%CON-230V"), "the sign is added");
+    assert_eq!(get(&prj, &dev, "device.part_type"), "%3RT2015");
+    set(&mut prj, &dev, TYPE_DESIGNATION, "").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015"));
+}
+
+#[test]
+fn a_device_can_have_further_designations() {
+    use crate::properties::{set, Object};
+    assert!(is_designation("=B2-K5") && is_designation("=B2") && is_designation("+CAB2"));
+    for bad in ["B2", "=B2 -K5", "-", "+CAB1=A1"] {
+        assert!(!is_designation(bad), "{bad}");
+    }
+    let mut prj = Project::default();
+    prj.devices.insert("-K9".into(), Default::default());
+    prj.structures.define(Aspect::Function, "A1", "");
+    set(&mut prj, &Object::Device("=A1-K1".into()), FURTHER_DESIGNATIONS, "=B2-K5\n\n =C3 \nB4\n-K9").unwrap();
+    assert_eq!(further_designations(&prj, "=A1-K1"), ["=B2-K5", "=C3", "B4", "-K9"]);
+    let usage = overview(&prj);
+    assert!(usage.iter().any(|u| u.aspect == Aspect::Function && u.id == "B2" && u.devices == 1), "{usage:?}");
+    let found = problems(&prj);
+    assert!(found.contains(&"Structure identifier =B2 is not defined in the structure management".to_string()), "{found:?}");
+    assert!(found.contains(&"=A1-K1: the further designation B4 is not a reference designation".to_string()), "{found:?}");
+    assert!(found.contains(&"=A1-K1: the further designation -K9 is the tag of another device".to_string()), "{found:?}");
+    rename(&mut prj, Aspect::Function, "B2", "D2").unwrap();
+    assert_eq!(further_designations(&prj, "=A1-K1")[0], "=D2-K5", "renaming an identifier renames it in the further designations");
+}
+
+#[test]
 fn identifiers_with_levels_form_a_tree() {
     assert_eq!(levels(Aspect::Function, "A1.P2.M"), ["A1", "A1.P2", "A1.P2.M"]);
     assert_eq!(levels(Aspect::Product, "U1-A2"), ["U1", "U1-A2"]);

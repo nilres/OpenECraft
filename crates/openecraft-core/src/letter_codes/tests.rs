@@ -123,9 +123,96 @@ fn a_relay_with_main_contacts_is_a_contactor() {
     put(&mut prj, "no", "-K2");
     prj.cables.push(Cable { id: 99, tag: "-W1".into(), ..Default::default() });
     let c = device_classes(&prj);
-    assert_eq!(c["-K1"], Classified { class: "contactor", target: Some((0, coil)) });
+    assert_eq!(c["-K1"], Classified { class: "contactor".into(), target: Some((0, coil)), source: Source::Symbol });
     assert_eq!(c["-K2"].class, "relay");
-    assert_eq!(c["-W1"], Classified { class: "cable", target: None });
+    assert_eq!(c["-W1"], Classified { class: "cable".into(), target: None, source: Source::Cable });
+    assert_eq!(class_of_device(&prj, "-K1"), Some(c["-K1"].clone()));
+    assert_eq!(class_of_device(&prj, "-X9"), None);
+}
+
+fn part(number: &str, group: &str, subgroup: &str) -> openecraft_parts::Part {
+    openecraft_parts::Part { number: number.into(), group: group.into(), subgroup: subgroup.into(), ..Default::default() }
+}
+
+fn with_part(prj: &mut Project, tag: &str, part: openecraft_parts::Part) {
+    prj.devices.entry(tag.into()).or_default().parts.push(crate::model::PartRef { number: part.number.clone(), count: 1, ..Default::default() });
+    prj.parts.push(part);
+}
+
+#[test]
+fn parts_give_their_class_by_product_group() {
+    assert_eq!(class_of_part(&part("A", "Relays, contactors", "Power contactor")), Some("contactor"));
+    assert_eq!(class_of_part(&part("A", "Motors", "")), Some("motor"));
+    assert_eq!(class_of_part(&part("A", "relays, contactors", "")), None, "relays and contactors share the group");
+    assert_eq!(class_of_part(&part("A", "", "frequency converter")), Some("frequency_converter"), "without case");
+    for (_, class) in PART_GROUPS {
+        assert!(CLASSES.iter().any(|c| c.0 == *class), "{class}");
+    }
+    for (group, subgroups) in openecraft_parts::PRODUCT_GROUPS {
+        for name in std::iter::once(group).chain(subgroups.iter()) {
+            if let Some((known, _)) = PART_GROUPS.iter().find(|g| g.0.eq_ignore_ascii_case(name)) {
+                assert_eq!(known, name, "the spelling of the parts editor");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_device_takes_its_own_class_then_its_symbol_then_its_part() {
+    let mut prj = with("iec_81346_2019");
+    let black_box = crate::symbols::library().iter().find(|d| d.category == Category::BlackBox && class_of_symbol(d).is_none()).unwrap();
+    let box_id = put(&mut prj, black_box.key, "-A1");
+    with_part(&mut prj, "-A1", part("VFD.1", "Converters", "Frequency converter"));
+    put(&mut prj, "coil", "-K1");
+    with_part(&mut prj, "-K1", part("CON.1", "Relays, contactors", "Power contactor"));
+    with_part(&mut prj, "-P5", part("MOT.1", "Motors", "Three-phase motor"));
+    let c = device_classes(&prj);
+    assert_eq!(c["-A1"], Classified { class: "frequency_converter".into(), target: Some((0, box_id)), source: Source::Part });
+    assert_eq!((c["-K1"].class.as_str(), c["-K1"].source), ("relay", Source::Symbol), "the symbol before the part");
+    assert_eq!((c["-P5"].class.as_str(), c["-P5"].target), ("motor", None), "a device of the panel layout alone");
+    let found: Vec<String> = problems(&prj).iter().map(Issue::message).collect();
+    assert_eq!(found.len(), 2, "-A1 and -P5: {found:?}");
+    assert!(found[0].starts_with("-A1: the class Frequency converter has the letter code TA"), "{found:?}");
+    prj.devices.get_mut("-K1").unwrap().values.insert(DEVICE_CLASS.into(), "contactor".into());
+    assert_eq!((class_of_device(&prj, "-K1").unwrap().class.as_str(), class_of_device(&prj, "-K1").unwrap().source), ("contactor", Source::Device));
+    prj.devices.get_mut("-K1").unwrap().values.insert(DEVICE_CLASS.into(), "flux_capacitor".into());
+    let found: Vec<String> = problems(&prj).iter().map(Issue::message).collect();
+    assert!(found.contains(&"-K1: there is no letter-code class flux_capacitor".to_string()), "{found:?}");
+}
+
+#[test]
+fn a_user_symbol_gives_its_class_to_its_devices() {
+    let mut prj = with("iec_81346_2019");
+    prj.symbols.push(crate::model::symlib::UserSymbol { key: "user:lamp".into(), letter: "H".into(), class: "signal_lamp".into(), ..Default::default() });
+    let def = prj.symbol("user:lamp").unwrap();
+    assert_eq!(symbol_class(&prj, &def).as_deref(), Some("signal_lamp"));
+    assert_eq!(letter(&prj, &def), "PF", "new devices get the scheme's letters");
+    put(&mut prj, "user:lamp", "-H1");
+    assert_eq!(device_classes(&prj)["-H1"].class, "signal_lamp");
+    assert_eq!(problems(&prj).len(), 1);
+    let mut plain = project();
+    assert_eq!(plain.file_format(), crate::model::BASE_FORMAT);
+    plain.symbols.push(crate::model::symlib::UserSymbol { key: "user:relay".into(), class: "relay".into(), ..Default::default() });
+    assert_eq!(plain.file_format(), crate::model::FORMAT, "older versions would lose the class");
+}
+
+#[test]
+fn a_scheme_can_bring_classes_of_its_own() {
+    let mut prj = project();
+    put(&mut prj, "coil", "-Q1");
+    prj.devices.entry("-Q1".into()).or_default().values.insert(DEVICE_CLASS.into(), "grid_relay".into());
+    assert_eq!(problems(&prj).len(), 1, "unknown without the scheme");
+    let to = LetterScheme {
+        name: "utility".into(),
+        codes: [("grid_relay".to_string(), "KFG".to_string()), ("relay".to_string(), "KF".to_string())].into(),
+        classes: [("grid_relay".to_string(), "Grid protection relay".to_string())].into(),
+        ..Default::default()
+    };
+    assert_eq!(convert(&mut prj, &to).unwrap(), vec![("-Q1".to_string(), "-KFG1".to_string())]);
+    assert!(classes(&prj).contains(&("grid_relay".to_string(), "Grid protection relay".to_string())));
+    assert_eq!(class_title_in(&prj, "grid_relay"), "Grid protection relay");
+    assert!(problems(&prj).is_empty());
+    assert_eq!(prj.devices["-KFG1"].values[DEVICE_CLASS], "grid_relay", "the device keeps its class when renamed");
 }
 
 #[test]

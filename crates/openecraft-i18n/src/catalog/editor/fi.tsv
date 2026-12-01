@@ -2465,6 +2465,7 @@ Welcome to OpenECraft	Tervetuloa OpenECraftiin
 What is new	Uutta
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Kaappiasennuksessa tai 3D-näkymässä valittu kaavion sivullaan: laitteen päätoiminto, liitännän johdot, kaapelin johtimet
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Kaaviossa valittu valitaan myös kaappiasennuksessa ja 3D-näkymässä, ja päinvastoin: laitteet, riviliittimet, johdot ja kaapelit
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus

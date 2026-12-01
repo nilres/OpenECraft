@@ -607,6 +607,7 @@ Function, installation site and location	기능, 설치 장소 및 위치
 Functional assignment	기능 할당
 Functional assignment (==)	기능 할당(==)
 Functional bonding	기능 등전위 본딩
+Further reference designations	추가 참조 지정
 Fuse (NFPA)	퓨즈(NFPA)
 Fuse (single-line)	퓨즈(단선)
 Fuse 2-pole	퓨즈 2극
@@ -1845,6 +1846,7 @@ Two connection symbols on page {} lie on the same point	페이지 {}의 두 연�
 Two-way switch (installation)	3로 스위치(옥내 배선)
 Type designation (%)	유형 지정(%)
 Type numbers	유형 번호
+Type of the part (%)	부품의 유형(%)
 U max (V)	U 최대 (V)
 U mean (V)	U 평균 (V)
 U min (V)	U 최소 (V)
@@ -2237,6 +2239,8 @@ yellow	노랑
 {}: the earthing busbar {} of PV array {} does not exist	{0}: 태양광 어레이 {2}의 접지 부스바 {1}이(가) 없습니다
 {}: the freestanding PV array {} stands on {}	{}: 지상형 태양광 어레이 {}이(가) {} 위에 있습니다
 {}: the freestanding PV arrays {} and {} stand on each other	{}: 지상형 태양광 어레이 {}와(과) {}이(가) 겹칩니다
+{}: the further designation {} is not a reference designation	{}: 추가 지정 {}은(는) 참조 지정이 아닙니다
+{}: the further designation {} is the tag of another device	{}: 추가 지정 {}은(는) 다른 장치의 태그입니다
 {}: the generator junction box {} of PV array {} does not exist	{0}: 태양광 어레이 {2}의 접속함 {1}이(가) 없습니다
 {}: the lightning protection has no earth electrode	{}: 피뢰에 접지극이 없습니다
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
@@ -2245,6 +2249,7 @@ yellow	노랑
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: 태양광 어레이 {}의 스트링이 모듈 {}개를 연결하지만 어레이에는 {}개가 있습니다
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {}({} x {} mm)이(가) {}의 작업 영역보다 큽니다
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {}의 두께는 {} mm이며, {}은(는) 최대 {} mm까지 가공합니다
+{}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함
 {}: wire colour {} differs from the potential definition ({})	{0}: 전선 색상 {1}이(가) 전위 정의({2})와 다릅니다
 {}: wire without core designation	{}: 심선 명칭 없는 전선

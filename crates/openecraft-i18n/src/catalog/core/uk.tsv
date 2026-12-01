@@ -619,6 +619,7 @@ Function, installation site and location	Функція, місце встано
 Functional assignment	Функціональна належність
 Functional assignment (==)	Функціональна належність (==)
 Functional bonding	Функціональне вирівнювання потенціалів
+Further reference designations	Інші референсні позначення
 Fuse (NFPA)	Запобіжник (NFPA)
 Fuse (single-line)	Запобіжник (однолінійне зображення)
 Fuse 2-pole	Запобіжник, 2-полюсний
@@ -1883,6 +1884,7 @@ Two connection symbols on page {} lie on the same point	Два символи з
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
 Type designation (%)	Позначення типу (%)
 Type numbers	Номери типів
+Type of the part (%)	Тип виробу (%)
 U max (V)	U макс. (В)
 U mean (V)	U середн. (В)
 U min (V)	U мін. (В)
@@ -2279,6 +2281,8 @@ yellow	жовтий
 {}: the earthing busbar {} of PV array {} does not exist	{}: шини заземлення {} фотоелектричного поля {} не існує
 {}: the freestanding PV array {} stands on {}	{}: наземне фотоелектричне поле {} стоїть на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземні фотоелектричні поля {} і {} накладаються одне на одне
+{}: the further designation {} is not a reference designation	{}: додаткове позначення {} не є референсним позначенням
+{}: the further designation {} is the tag of another device	{}: додаткове позначення {} є позначенням іншого пристрою
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторної з'єднувальної коробки {} фотоелектричного поля {} не існує
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
@@ -2287,6 +2291,7 @@ yellow	жовтий
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) більше за робочу зону {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
+{}: there is no letter-code class {}	{}: класу літерного коду {} немає
 {}: voltage drop {} V ({} %) above {} %	{}: спад напруги {} V ({} %) понад {} %
 {}: wire colour {} differs from the potential definition ({})	{}: колір проводу {} відрізняється від визначення потенціалу ({})
 {}: wire without core designation	{}: провід без позначення жили

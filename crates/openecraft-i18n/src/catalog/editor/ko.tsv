@@ -2428,6 +2428,7 @@ Welcome to OpenECraft	OpenECraft에 오신 것을 환영합니다
 What is new	새로운 기능
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	패널 레이아웃 또는 3D 뷰에서 선택한 것을 회로도의 해당 페이지에서: 장치의 주 기능, 연결의 전선, 케이블의 심선
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	회로도에서 선택한 것이 패널 레이아웃과 3D 뷰에서도 선택되며 그 반대도 마찬가지입니다: 장치, 단자, 전선 및 케이블
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
 What's new in OpenECraft {}	OpenECraft {}의 새로운 기능
 Wheel and touch	휠 및 터치

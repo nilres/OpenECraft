@@ -2432,6 +2432,7 @@ Welcome to OpenECraft	OpenECraft へようこそ
 What is new	新機能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	盤レイアウトまたは3Dビューで選択したものを回路図のそのページで表示：デバイスの主機能、接続の電線、ケーブルの心線
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	回路図で選択したものは盤レイアウトと3Dビューでも選択され、その逆も同様です：デバイス、端子、電線、ケーブル
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What's new in OpenECraft {}	OpenECraft {} の新機能
 Wheel and touch	ホイールとタッチ

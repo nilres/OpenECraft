@@ -606,6 +606,7 @@ Function, installation site and location	機能、設置場所、取付場所
 Functional assignment	機能割り当て
 Functional assignment (==)	機能割り当て (==)
 Functional bonding	機能等電位ボンディング
+Further reference designations	その他の参照指定
 Fuse (NFPA)	ヒューズ (NFPA)
 Fuse (single-line)	ヒューズ (単線)
 Fuse 2-pole	ヒューズ 2 極
@@ -1844,6 +1845,7 @@ Two connection symbols on page {} lie on the same point	ページ {} の2つの�
 Two-way switch (installation)	3 路スイッチ (屋内配線)
 Type designation (%)	タイプ指定 (%)
 Type numbers	型番
+Type of the part (%)	部品のタイプ (%)
 U max (V)	U 最大 (V)
 U mean (V)	U 平均 (V)
 U min (V)	U 最小 (V)
@@ -2236,6 +2238,8 @@ yellow	黄
 {}: the earthing busbar {} of PV array {} does not exist	{0}：PVアレイ {2} の接地ブスバー {1} は存在しません
 {}: the freestanding PV array {} stands on {}	{}: 野立てPVアレイ {} が {} の上にあります
 {}: the freestanding PV arrays {} and {} stand on each other	{}: 野立てPVアレイ {} と {} が重なっています
+{}: the further designation {} is not a reference designation	{}: 追加の指定 {} は参照指定ではありません
+{}: the further designation {} is the tag of another device	{}: 追加の指定 {} は別のデバイスのタグです
 {}: the generator junction box {} of PV array {} does not exist	{0}：PVアレイ {2} の接続箱 {1} は存在しません
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
@@ -2244,6 +2248,7 @@ yellow	黄
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
+{}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線

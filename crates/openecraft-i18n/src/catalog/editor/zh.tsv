@@ -2431,6 +2431,7 @@ Welcome to OpenECraft	欢迎使用 OpenECraft
 What is new	新功能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	安装板布局或三维视图中选中的内容在原理图中所在的页面：设备的主功能、连接的导线、电缆的芯线
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	在原理图中选中的内容也会在安装板布局和三维视图中选中，反过来也一样：设备、端子、导线和电缆
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
 What's new in OpenECraft {}	OpenECraft {} 的新功能
 Wheel and touch	滚轮和触摸

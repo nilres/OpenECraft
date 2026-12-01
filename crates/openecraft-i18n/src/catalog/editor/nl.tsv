@@ -2465,6 +2465,7 @@ Welcome to OpenECraft	Welkom bij OpenECraft
 What is new	Nieuw
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Wat in de kastlay-out of de 3D-weergave geselecteerd is, op zijn pagina van het schema: de hoofdfunctie van een apparaat, de draden van een verbinding, de aders van een kabel
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Wat in het schema geselecteerd is, wordt ook in de kastlay-out en de 3D-weergave geselecteerd, en omgekeerd: apparaten, klemmen, draden en kabels
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
 What's new in OpenECraft {}	Nieuw in OpenECraft {}
 Wheel and touch	Wiel en aanraking

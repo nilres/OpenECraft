@@ -7,8 +7,9 @@
 //! Tags are stored complete. Pages carry a structure; on a page a tag is shown
 //! without the aspects that equal the page's, and aspects missing in an entered tag
 //! are taken from the page. Pages also carry a document kind (`&EFS`, IEC 61355) in
-//! their full name; the type aspect (`%`, IEC 81346-1:2022) of a device is the type of
-//! its part ([`type_designation`]).
+//! their full name; the type aspect (`%`, IEC 81346-1:2022) of a device is set for it or
+//! is the type of its part ([`type_designation`]). A device can have further reference
+//! designations in other structures ([`further_designations`]).
 //!
 //! The structure management of the project ([`Structures`]) holds the defined
 //! identifiers with their descriptions, the aspects the pages use (set by a
@@ -254,13 +255,38 @@ pub fn page_structure(page: &Page) -> String {
     Dt::of_page(page).structure()
 }
 
-/// The type aspect of a device (IEC 81346-1:2022, prefix `%`): the type number of its
-/// first part, else its part number; None without a part.
+/// The device property holding the type designation set for a device.
+pub const TYPE_DESIGNATION: &str = "device.type_designation";
+/// The device property holding the further reference designations of a device.
+pub const FURTHER_DESIGNATIONS: &str = "device.designations";
+
+/// The type aspect of a device (IEC 81346-1:2022, prefix `%`): the one set for the
+/// device, else the type of its part ([`part_type`]).
 pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
+    let own = prj.devices.get(tag).and_then(|d| d.values.get(TYPE_DESIGNATION)).map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
+    own.map(|t| format!("%{t}")).or_else(|| part_type(prj, tag))
+}
+
+/// The type of the part of a device as type designation: the type number of its first
+/// part, else its part number; None without a part.
+pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
     let number = &prj.devices.get(tag)?.parts.first()?.number;
     let part = prj.parts.iter().find(|p| p.number == *number);
     let ty = part.map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
     (!ty.trim().is_empty()).then(|| format!("%{}", ty.trim()))
+}
+
+/// The further reference designations of a device (IEC 81346-1: an object can have
+/// several, one in each structure it belongs to): `=B2-K5`, or `=B2` when it keeps its
+/// name there; one per line of [`FURTHER_DESIGNATIONS`].
+pub fn further_designations(prj: &Project, tag: &str) -> Vec<String> {
+    prj.devices.get(tag).and_then(|d| d.values.get(FURTHER_DESIGNATIONS)).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
+}
+
+/// A further designation is a reference designation: it starts with the sign of an
+/// aspect and has no blanks.
+pub fn is_designation(d: &str) -> bool {
+    d.starts_with(['=', '+', '#', '-']) && !d.trim_start_matches(['=', '+', '#', '-']).is_empty() && !d.contains(char::is_whitespace) && Dt::parse(d).tag() == d
 }
 
 /// The devices `tags` grouped by their type designation ([`type_designation`]), the
@@ -1103,7 +1129,8 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
             }
         }
     }
-    for tag in device_tags(prj) {
+    let further = prj.devices.keys().flat_map(|t| further_designations(prj, t)).filter(|d| is_designation(d));
+    for tag in device_tags(prj).into_iter().chain(further) {
         let dt = Dt::parse(&tag);
         for a in Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()) {
             counts.push((row(a, dt.get(a)), false));
@@ -1198,6 +1225,23 @@ pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result
             h.tag = to.clone();
         }
     }
+    for d in prj.devices.values_mut() {
+        let Some(v) = d.values.get_mut(FURTHER_DESIGNATIONS) else { continue };
+        let lines: Vec<String> = v
+            .lines()
+            .map(|l| {
+                let mut dt = Dt::parse(l.trim());
+                match renamed(aspect, dt.get(aspect), &old, &new) {
+                    Some(id) if is_designation(l.trim()) => {
+                        *dt.get_mut(aspect) = id;
+                        dt.tag()
+                    }
+                    _ => l.to_string(),
+                }
+            })
+            .collect();
+        *v = lines.join("\n");
+    }
     let s = &mut prj.structures;
     let moved: Vec<(String, String)> = s.entries.iter().filter(|e| e.aspect == aspect).filter_map(|e| renamed(aspect, &e.id, &old, &new).map(|to| (e.id.clone(), to))).collect();
     for (from, to) in moved {
@@ -1238,6 +1282,16 @@ pub fn problems(prj: &Project) -> Vec<String> {
     for u in code_overview(prj).into_iter().filter(|u| !u.defined) {
         if prj.structures.page_aspect(u.kind.key).is_some_and(|p| !p.entries.is_empty()) {
             out.push(tr_fmt!("Structure identifier {} is not defined in the structure management", u.kind.format(&u.id)));
+        }
+    }
+    let tags = device_tags(prj);
+    for tag in prj.devices.keys() {
+        for d in further_designations(prj, tag) {
+            if !is_designation(&d) {
+                out.push(tr_fmt!("{}: the further designation {} is not a reference designation", tag, d));
+            } else if d != *tag && tags.contains(&d) {
+                out.push(tr_fmt!("{}: the further designation {} is the tag of another device", tag, d));
+            }
         }
     }
     if prj.file_format() > crate::model::BASE_FORMAT {

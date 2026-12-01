@@ -2465,6 +2465,7 @@ Welcome to OpenECraft	Bun venit în OpenECraft
 What is new	Noutăți
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ce este selectat în amplasarea în tablou sau în vederea 3D, pe pagina sa din schemă: funcția principală a unui dispozitiv, conductoarele unei conexiuni, firele unui cablu
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ce este selectat în schemă este selectat și în amplasarea în tablou și în vederea 3D, și invers: dispozitive, borne, conductoare și cabluri
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
 What's new in OpenECraft {}	Noutăți în OpenECraft {}
 Wheel and touch	Rotiță și atingere

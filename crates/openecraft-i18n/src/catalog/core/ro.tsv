@@ -619,6 +619,7 @@ Function, installation site and location	Funcție, amplasament și loc de montar
 Functional assignment	Alocare funcțională
 Functional assignment (==)	Alocare funcțională (==)
 Functional bonding	Legătură echipotențială funcțională
+Further reference designations	Alte denumiri de referință
 Fuse (NFPA)	Siguranță fuzibilă (NFPA)
 Fuse (single-line)	Siguranță fuzibilă (monofilar)
 Fuse 2-pole	Siguranță fuzibilă bipolară
@@ -1883,6 +1884,7 @@ Two connection symbols on page {} lie on the same point	Două simboluri de conex
 Two-way switch (installation)	Comutator cap-scară (instalații)
 Type designation (%)	Denumire de tip (%)
 Type numbers	Numere de tip
+Type of the part (%)	Tipul articolului (%)
 U max (V)	U max. (V)
 U mean (V)	U medie (V)
 U min (V)	U min. (V)
@@ -2279,6 +2281,8 @@ yellow	galben
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
+{}: the further designation {} is not a reference designation	{}: denumirea suplimentară {} nu este o denumire de referință
+{}: the further designation {} is the tag of another device	{}: denumirea suplimentară {} este identificatorul altui dispozitiv
 {}: the generator junction box {} of PV array {} does not exist	{}: cutia de joncțiune a generatorului {} a câmpului PV {} nu există
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
@@ -2287,6 +2291,7 @@ yellow	galben
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
+{}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir

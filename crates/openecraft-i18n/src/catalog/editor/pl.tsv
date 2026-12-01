@@ -2467,6 +2467,7 @@ Welcome to OpenECraft	Witamy w OpenECraft
 What is new	Co nowego
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	To, co jest zaznaczone w zabudowie szafy lub w widoku 3D, na jego stronie schematu: funkcja główna urządzenia, przewody połączenia, żyły kabla
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	To, co jest zaznaczone na schemacie, jest zaznaczane także w zabudowie szafy i w widoku 3D, i odwrotnie: urządzenia, zaciski, przewody i kable
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Do czego służą jego urządzenia (IEC 81346-2): nadaje im litery schematu projektu i pozwala kontroli porównać ich oznaczenia
 What should be checked or changed?	Co należy sprawdzić lub zmienić?
 What's new in OpenECraft {}	Nowości w OpenECraft {}
 Wheel and touch	Kółko i dotyk

@@ -96,3 +96,18 @@ fn letter_schemes_are_listed_chosen_and_converted() {
     run(&mut s, "letter_schemes", json!({ "scheme": "none" })).unwrap();
     assert_eq!(run(&mut s, "letter_schemes", json!({})).unwrap()["project"], Value::Null);
 }
+
+#[test]
+fn devices_are_listed_with_their_letter_classes() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 40, "y": 40, "tag": "-K1" })).unwrap();
+    run(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019" })).unwrap();
+    let v = run(&mut s, "list_letter_classes", json!({})).unwrap();
+    assert_eq!(v["scheme"], "iec_81346_2019");
+    assert_eq!(v["devices"][0], json!({ "tag": "-K1", "class": "relay", "title": "Relay, time relay, counter", "from": "symbol", "letters": "K", "code": "KF", "fits": true }));
+    run(&mut s, "set_properties", json!({ "object": "device:-K1", "values": { "device.letter_class": "contactor", "device.type_designation": "CON-1" } })).unwrap();
+    let v = run(&mut s, "list_letter_classes", json!({})).unwrap();
+    assert_eq!((v["devices"][0]["from"].as_str(), v["devices"][0]["fits"].as_bool()), (Some("device"), Some(false)));
+    let types = run(&mut s, "list_type_designations", json!({})).unwrap();
+    assert_eq!(types[0]["type"], "%CON-1");
+}

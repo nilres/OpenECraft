@@ -105,7 +105,8 @@ reg.letter_scheme(LetterScheme {
     name: "company_x".into(),
     title: "Company X".into(),
     description: "Two letters, contactors as KM".into(),
-    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string())].into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
     one_letter: false,
 });
 ```
@@ -119,6 +120,12 @@ keinem der Codes passen (eine gröbere oder feinere Ebene zählt, `Q` und `QAA` 
 des Symbols (mit `one_letter` nur den ersten). Die eingebauten Schemata (IEC
 81346-2:2009 mit einem oder zwei Buchstaben, IEC 81346-2:2019, DIN 40719-2) sind
 Einträge des Plugins `structure`; `letter_schemes` mit `codes` listet die Klassen.
+
+Ein Schema kann eigene Klassen mitbringen (`classes`, Schlüssel → Titel) samt ihren
+Codes: Betriebsmittel erhalten sie wie die eingebauten über die für sie gesetzte
+Klasse (Eigenschaft `device.letter_class`), ein Benutzersymbol oder die Produktgruppe
+ihres Artikels; die Prüfung meldet ein Betriebsmittel einer Klasse, die das Projekt
+nicht kennt.
 
 ## Externe Plugins
 
@@ -168,7 +175,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "one_letter"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |

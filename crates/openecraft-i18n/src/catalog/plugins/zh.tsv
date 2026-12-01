@@ -432,9 +432,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	列出适配某部件或某设备部件的附件，以及某附件适配的部件（项目部件、内置和随附目录）
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	列出展开的铜排：长度、按顺序排列的折弯、孔、问题以及从库存长度下料
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	列出 PLC 硬件的设备描述：导入的、来自项目部件的以及内置的通用设备描述
-Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part	按类型列出设备（%，IEC 81346-1 的类型方面）：其部件的型号
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	按类型列出设备（%，IEC 81346-1 的类型方面）：为其设置的类型（属性 device.type_designation），否则为其部件的型号
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	列出单线图中的设备和原理图中的动力设备及其状态：已规划、已设计、不在单线图中或不匹配
 Lists the devices with cross references and assigned parts	列出带有交叉引用和已分配部件的设备
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	列出设备及其字母代码类别（在 device.letter_class 中为设备设置、来自其符号或来自其部件的产品组），以及其字母是否符合项目的方案
 Lists the enclosures with their system, components (assembly), items per face and assemblies	列出机柜及其系统、构件（组件）、每个面的元素和组件
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	列出流体设备组（阀岛、气源处理单元、汇流板）及其按位置顺序排列的设备
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	列出带电磁线圈或关联的流体设备以及与其关联的电气设备

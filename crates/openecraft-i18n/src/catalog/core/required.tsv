@@ -691,6 +691,7 @@ Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonct
 Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
 Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional bonding	Funktionspotentialausgleich	Liaison équipotentielle fonctionnelle	Conexión equipotencial funcional
+Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
 Fuse (NFPA)	Sicherung (NFPA)	Fusible (NFPA)	Fusible (NFPA)
 Fuse (single-line)	Sicherung (einpolig dargestellt)	Fusible (unifilaire)	Fusible (unifilar)
 Fuse 2-pole	Sicherung 2-polig	Fusible 2 pôles	Fusible 2 polos
@@ -2096,6 +2097,7 @@ Two connection symbols on page {} lie on the same point	Zwei Verbindungssymbole 
 Two-way switch (installation)	Wechselschalter (Installation)	Va-et-vient (installation)	Conmutador (instalación)
 Type designation (%)	Typkennzeichen (%)	Désignation de type (%)	Designación de tipo (%)
 Type numbers	Typnummern	Références de type	Números de tipo
+Type of the part (%)	Typ des Artikels (%)	Type de l'article (%)	Tipo de la pieza (%)
 U max (V)	U max (V)	U max (V)	U máx. (V)
 U mean (V)	U mittel (V)	U moy. (V)	U media (V)
 U min (V)	U min (V)	U min (V)	U mín. (V)
@@ -2545,6 +2547,8 @@ yellow	gelb	jaune	amarillo
 {}: the earthing busbar {} of PV array {} does not exist	{}: die Erdungsschiene {} der PV-Anlage {} existiert nicht	{} : la barre de terre {} du champ photovoltaïque {} n'existe pas	{}: la barra de tierra {} del campo fotovoltaico {} no existe
 {}: the freestanding PV array {} stands on {}	{}: die Freiflächenanlage {} steht auf {}	{} : le champ au sol {} se trouve sur {}	{}: el campo sobre suelo {} está sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: die Freiflächenanlagen {} und {} stehen übereinander	{} : les champs au sol {} et {} se superposent	{}: los campos sobre suelo {} y {} se superponen
+{}: the further designation {} is not a reference designation	{}: Das weitere Kennzeichen {} ist kein Referenzkennzeichen	{} : la désignation supplémentaire {} n'est pas une désignation de référence	{}: la designación adicional {} no es una designación de referencia
+{}: the further designation {} is the tag of another device	{}: Das weitere Kennzeichen {} ist das Kennzeichen eines anderen Betriebsmittels	{} : la désignation supplémentaire {} est le repère d'un autre appareil	{}: la designación adicional {} es el identificador de otro dispositivo
 {}: the generator junction box {} of PV array {} does not exist	{}: der Generatoranschlusskasten {} der PV-Anlage {} existiert nicht	{} : la boîte de jonction générateur {} du champ photovoltaïque {} n'existe pas	{}: la caja de conexión del generador {} del campo fotovoltaico {} no existe
 {}: the level of the room no longer exists	{}: die Ebene des Raums existiert nicht mehr	{} : le niveau de la pièce n'existe plus	{}: el nivel de la sala ya no existe
 {}: the lightning protection has no earth electrode	{}: der Blitzschutz hat keinen Erder	{} : la protection contre la foudre n'a pas de prise de terre	{}: la protección contra el rayo no tiene electrodo de tierra
@@ -2554,6 +2558,7 @@ yellow	gelb	jaune	amarillo
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) ist größer als der Arbeitsbereich von {}	{} : {} ({} x {} mm) est plus grand que la zone de travail de {}	{}: {} ({} x {} mm) es mayor que el área de trabajo de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ist {} mm dick, {} nimmt höchstens {} mm	{} : {} a {} mm d'épaisseur, {} accepte au plus {} mm	{}: {} tiene {} mm de espesor, {} admite como máximo {} mm
+{}: there is no letter-code class {}	{}: Es gibt keine Kennbuchstabenklasse {}	{} : il n'existe pas de classe de codes lettres {}	{}: no existe la clase de código de letras {}
 {}: voltage drop {} V ({} %) above {} %	{}: Spannungsfall {} V ({} %) über {} %	{} : chute de tension {} V ({} %) au-dessus de {} %	{}: caída de tensión {} V ({} %) por encima del {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Aderfarbe {} weicht von der Potenzialdefinition ab ({})	{} : la couleur {} diffère de la définition du potentiel ({})	{}: el color {} difiere de la definición del potencial ({})
 {}: wire without core designation	{}: Leitung ohne Aderbezeichnung	{} : fil sans désignation d'âme	{}: hilo sin designación de núcleo

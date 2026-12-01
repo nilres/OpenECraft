@@ -619,6 +619,7 @@ Function, installation site and location	Funktion, opstillingssted og placering
 Functional assignment	Funktionel tilordning
 Functional assignment (==)	Funktionel tilordning (==)
 Functional bonding	Funktionel udligning
+Further reference designations	Yderligere referencebetegnelser
 Fuse (NFPA)	Sikring (NFPA)
 Fuse (single-line)	Sikring (enstreget)
 Fuse 2-pole	Sikring 2-polet
@@ -1882,6 +1883,7 @@ Two connection symbols on page {} lie on the same point	To forbindelsessymboler 
 Two-way switch (installation)	Korrespondanceafbryder (installation)
 Type designation (%)	Typebetegnelse (%)
 Type numbers	Typenumre
+Type of the part (%)	Artiklens type (%)
 U max (V)	U maks. (V)
 U mean (V)	U middel (V)
 U min (V)	U min. (V)
@@ -2278,6 +2280,8 @@ yellow	gul
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordskinnen {} for solcellefelt {} findes ikke
 {}: the freestanding PV array {} stands on {}	{}: det jordmonterede solcellefelt {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de jordmonterede solcellefelter {} og {} overlapper hinanden
+{}: the further designation {} is not a reference designation	{}: den yderligere betegnelse {} er ikke en referencebetegnelse
+{}: the further designation {} is the tag of another device	{}: den yderligere betegnelse {} er mærkningen af en anden enhed
 {}: the generator junction box {} of PV array {} does not exist	{}: generatortilslutningsboksen {} for solcellefelt {} findes ikke
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
@@ -2286,6 +2290,7 @@ yellow	gul
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) er større end arbejdsområdet for {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
+{}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Ledningsfarven {} afviger fra potentialedefinitionen ({})
 {}: wire without core designation	{}: ledning uden lederbetegnelse

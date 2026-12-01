@@ -432,9 +432,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	部品または機器の部品に適合するアクセサリと、アクセサリが適合する部品を一覧表示します（プロジェクト部品、内蔵および同梱カタログ）
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
-Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part	デバイスをタイプ別に一覧表示します (%、IEC 81346-1 のタイプアスペクト): 部品の型番
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	デバイスをタイプ別に一覧表示します（%、IEC 81346-1 のタイプアスペクト）：設定されたタイプ（プロパティ device.type_designation）、なければ部品の型番
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	単線結線図のデバイスと回路図の動力デバイスを状態 (計画済み、設計済み、単線結線図にない、一致しない) とともに一覧表示します
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	デバイスとその英字コードのクラス（device.letter_class でデバイスに設定、シンボルから、または部品の製品グループから）を一覧表示し、英字がプロジェクトの方式に合うかを示します
 Lists the enclosures with their system, components (assembly), items per face and assemblies	エンクロージャーを、システム、構成部品 (アセンブリ)、面ごとのアイテム、アセンブリと共に一覧表示します
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	流体デバイスグループ (バルブターミナル、エアサービスユニット、マニホールド) を、位置順のデバイスと共に一覧表示します
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	ソレノイドまたはリンクを持つ流体デバイスと、それにリンクされた電気デバイスを一覧表示します

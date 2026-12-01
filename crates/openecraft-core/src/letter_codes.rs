@@ -1,7 +1,8 @@
 //! Letter codes of device tags (IEC 81346-2): the letters of `-K1`, `-QA1` say what
-//! the device is for. Devices are sorted into object classes ([`CLASSES`]) by the
-//! symbol of their main function; a scheme ([`LetterScheme`]) gives the code of every
-//! class. The project's scheme gives new devices their letters, the check compares
+//! the device is for. Devices are sorted into object classes ([`CLASSES`], and the
+//! classes a scheme adds) by the class set for them, the symbol of their main function
+//! or the product group of their part ([`device_classes`]); a scheme ([`LetterScheme`])
+//! gives the code of every class. The project's scheme gives new devices their letters, the check compares
 //! the tags with it and [`convert`] renames the devices of a project into another one.
 //!
 //! Built in are the main classes and the subclasses of IEC 81346-2:2009, the classes
@@ -172,9 +173,130 @@ static SYMBOLS: &[(&str, &[&str])] = &[
     ("plc", &["plc_ai", "plc_ao", "plc_in", "plc_out", "plcbox_di8", "plcbox_do8"]),
 ];
 
-/// Title of a class in the current language (the key for an unknown one).
+/// The classes of parts by their product subgroup or group (the names of the parts
+/// editor and of EPLAN), compared without case; groups that hold devices of several
+/// classes (relays and contactors, signal devices) have none.
+static PART_GROUPS: &[(&str, &str)] = &[
+    ("Power contactor", "contactor"),
+    ("Relay", "relay"),
+    ("Timer relay", "relay"),
+    ("Safety relay", "relay"),
+    ("Motor protection switch", "motor_protection"),
+    ("Circuit breaker", "circuit_breaker"),
+    ("Residual current device", "residual_current_device"),
+    ("Fuse", "fuse"),
+    ("Overload relay", "overload_relay"),
+    ("Main switch", "disconnector"),
+    ("Surge protection", "surge_protection"),
+    ("Pushbutton", "manual_switch"),
+    ("Emergency stop", "manual_switch"),
+    ("Selector switch", "manual_switch"),
+    ("Key switch", "manual_switch"),
+    ("Proximity sensor", "position_switch"),
+    ("Position switch", "position_switch"),
+    ("Pressure switch", "pressure_sensor"),
+    ("Temperature switch", "temperature_sensor"),
+    ("Level switch", "level_sensor"),
+    ("Transmitter", "sensor"),
+    ("Indicator lamp", "signal_lamp"),
+    ("Horn", "acoustic_signal"),
+    ("Ammeter", "meter"),
+    ("Voltmeter", "meter"),
+    ("Current transformer", "current_transformer"),
+    ("Three-phase motor", "motor"),
+    ("Single-phase motor", "motor"),
+    ("Brake motor", "motor"),
+    ("DC motor", "motor"),
+    ("Frequency converter", "frequency_converter"),
+    ("Soft starter", "soft_starter"),
+    ("Power supply", "power_supply"),
+    ("Control transformer", "transformer"),
+    ("Battery", "battery"),
+    ("DC-DC converter", "converter"),
+    ("Inverter / charger", "converter"),
+    ("Solar charge controller", "converter"),
+    ("PV module", "pv_generator"),
+    ("Socket outlet", "plug"),
+    ("Enclosure heater", "heater"),
+    ("Feed-through terminal", "terminal"),
+    ("PE terminal", "terminal"),
+    ("N terminal", "terminal"),
+    ("Disconnect terminal", "terminal"),
+    ("Fuse terminal", "terminal"),
+    ("Plug connector", "plug"),
+    ("Digital input module", "plc"),
+    ("Digital output module", "plc"),
+    ("Analog input module", "plc"),
+    ("Analog output module", "plc"),
+    ("CPU", "plc"),
+    ("Bus coupler", "plc"),
+    ("Solenoid valve", "valve"),
+    ("Directional valve", "valve"),
+    ("Resistor", "resistor"),
+    ("Capacitor", "capacitor"),
+    ("Varistor", "surge_protection"),
+    ("Diode", "diode"),
+    ("Power cable", "cable"),
+    ("Control cable", "cable"),
+    // Product groups
+    ("Terminals", "terminal"),
+    ("Plugs", "plug"),
+    ("Connectors", "plug"),
+    ("Motors", "motor"),
+    ("Capacitors", "capacitor"),
+    ("Resistors", "resistor"),
+    ("Inductors", "inductor"),
+    ("Transformers", "transformer"),
+    ("PLC", "plc"),
+    ("Cables", "cable"),
+    ("Valves", "valve"),
+    ("Brake", "brake"),
+    ("Heating", "heater"),
+    ("Light", "luminaire"),
+    ("Rectifier", "rectifier"),
+    ("Ventilator", "fan"),
+];
+
+/// The property of a device that sets its class.
+pub const DEVICE_CLASS: &str = "device.letter_class";
+
+/// Title of a built-in class in the current language (the key for another one).
 pub fn class_title(class: &str) -> String {
     CLASSES.iter().find(|r| r.0 == class).map_or_else(|| class.to_string(), |r| tr(r.1).to_string())
+}
+
+/// Title of a class of the project: a built-in one or one of its scheme.
+pub fn class_title_in(prj: &Project, class: &str) -> String {
+    if CLASSES.iter().any(|r| r.0 == class) {
+        return class_title(class);
+    }
+    scheme(prj).and_then(|s| s.classes.get(class).filter(|t| !t.is_empty()).cloned()).unwrap_or_else(|| class.to_string())
+}
+
+/// The classes a device of the project can have (key, title): the built-in ones and
+/// the ones its scheme adds.
+pub fn classes(prj: &Project) -> Vec<(String, String)> {
+    let mut v: Vec<(String, String)> = CLASSES.iter().map(|r| (r.0.to_string(), tr(r.1).to_string())).collect();
+    if let Some(s) = scheme(prj) {
+        for (key, title) in &s.classes {
+            if !v.iter().any(|c| c.0 == *key) {
+                v.push((key.clone(), if title.is_empty() { key.clone() } else { title.clone() }));
+            }
+        }
+    }
+    v
+}
+
+/// The class of a part by its product subgroup, else its product group.
+pub fn class_of_part(part: &openecraft_parts::Part) -> Option<&'static str> {
+    let find = |name: &str| PART_GROUPS.iter().find(|g| g.0.eq_ignore_ascii_case(name.trim())).map(|g| g.1);
+    find(&part.subgroup).or_else(|| find(&part.group))
+}
+
+/// The class of the devices of a symbol: the one of a user symbol, else the built-in one.
+pub fn symbol_class(prj: &Project, def: &SymbolDef) -> Option<String> {
+    let own = prj.symbols.iter().find(|u| u.key == def.key).map(|u| u.class.trim()).filter(|c| !c.is_empty());
+    own.map(str::to_string).or_else(|| class_of_symbol(def).map(str::to_string))
 }
 
 /// The built-in schemes with their codes.
@@ -184,7 +306,7 @@ pub fn builtin() -> Vec<LetterScheme> {
 
 fn builtin_scheme(name: &str, title: &str, description: &str, column: usize, one_letter: bool) -> LetterScheme {
     let codes = CLASSES.iter().map(|r| (r.0.to_string(), [r.2, r.3, r.4, r.5][column].to_string())).collect();
-    LetterScheme { name: name.into(), title: title.into(), description: description.into(), codes, one_letter }
+    LetterScheme { name: name.into(), title: title.into(), description: description.into(), codes, classes: BTreeMap::new(), one_letter }
 }
 
 /// The scheme with its codes: a built-in one stored by its name is completed.
@@ -296,25 +418,69 @@ pub fn letter(prj: &Project, def: &SymbolDef) -> String {
     if national(def) {
         return def.letter.to_string();
     }
-    letter_for(prj, class_of_symbol(def), def.letter)
+    letter_for(prj, symbol_class(prj, def).as_deref(), def.letter)
 }
 
-/// A device with its class and the place of the symbol it takes it from (page index,
-/// item id; none for a cable).
+/// Where a device has its class from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source {
+    /// Set for the device ([`DEVICE_CLASS`]).
+    Device,
+    /// The symbol of its main function (a user symbol's class or a built-in one).
+    Symbol,
+    /// The product group of its part.
+    Part,
+    Cable,
+}
+
+impl Source {
+    /// Name in commands.
+    pub fn key(self) -> &'static str {
+        match self {
+            Source::Device => "device",
+            Source::Symbol => "symbol",
+            Source::Part => "part",
+            Source::Cable => "cable",
+        }
+    }
+}
+
+/// A device with its class, where it comes from and the place of a symbol of the
+/// device (page index, item id; none for a device without symbol).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Classified {
-    pub class: &'static str,
+    pub class: String,
     pub target: Option<(usize, u64)>,
+    pub source: Source,
 }
 
-/// The classes of the devices of the project, by tag: from the main function (else a
-/// PLC, terminal or plug function, else an overview); a relay with main contacts is a
-/// contactor. Cables are of the class `cable`.
+/// The class set for a device, if any.
+pub fn device_class<'a>(prj: &'a Project, tag: &str) -> Option<&'a str> {
+    prj.devices.get(tag)?.values.get(DEVICE_CLASS).map(|c| c.trim()).filter(|c| !c.is_empty())
+}
+
+/// The classes of the devices of the project, by tag: the class set for the device,
+/// else the one of the symbol of its main function (else a PLC, terminal or plug
+/// function, else an overview; a relay with main contacts is a contactor), else the one
+/// of its part. Cables are of the class `cable`.
 pub fn device_classes(prj: &Project) -> BTreeMap<String, Classified> {
+    classify(prj, None)
+}
+
+/// The class of one device ([`device_classes`]).
+pub fn class_of_device(prj: &Project, tag: &str) -> Option<Classified> {
+    classify(prj, Some(tag)).remove(tag)
+}
+
+fn classify(prj: &Project, only: Option<&str>) -> BTreeMap<String, Classified> {
+    let wanted = |tag: &str| !tag.is_empty() && only.is_none_or(|t| t == tag);
+    let own: BTreeMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.class.trim())).filter(|u| !u.1.is_empty()).collect();
     let mut best: BTreeMap<String, (u8, Classified)> = BTreeMap::new();
+    let mut first: BTreeMap<&str, (usize, u64)> = BTreeMap::new();
     let mut main_contacts: BTreeSet<&str> = BTreeSet::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
+        for s in pg.symbols.iter().filter(|s| wanted(&s.tag)) {
+            first.entry(&s.tag).or_insert((pi, s.id));
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if def.func == Func::Aux(ContactKind::MainNo) {
                 main_contacts.insert(&s.tag);
@@ -325,9 +491,9 @@ pub fn device_classes(prj: &Project) -> BTreeMap<String, Classified> {
                 Func::Overview => 2,
                 _ => continue,
             };
-            let Some(class) = class_of_symbol(&def) else { continue };
+            let Some(class) = own.get(def.key).copied().or_else(|| class_of_symbol(&def)) else { continue };
             if best.get(&s.tag).is_none_or(|(r, _)| rank < *r) {
-                best.insert(s.tag.clone(), (rank, Classified { class, target: Some((pi, s.id)) }));
+                best.insert(s.tag.clone(), (rank, Classified { class: class.to_string(), target: Some((pi, s.id)), source: Source::Symbol }));
             }
         }
     }
@@ -335,27 +501,43 @@ pub fn device_classes(prj: &Project) -> BTreeMap<String, Classified> {
         .into_iter()
         .map(|(tag, (_, mut c))| {
             if c.class == "relay" && main_contacts.contains(tag.as_str()) {
-                c.class = "contactor";
+                c.class = "contactor".into();
             }
             (tag, c)
         })
         .collect();
-    for c in prj.cables.iter().filter(|c| !c.tag.is_empty()) {
-        out.entry(c.tag.clone()).or_insert(Classified { class: "cable", target: None });
+    for (tag, d) in prj.devices.iter().filter(|(t, _)| wanted(t)) {
+        let target = first.get(tag.as_str()).copied();
+        if let Some(class) = device_class(prj, tag) {
+            out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Device });
+        } else if !out.contains_key(tag) {
+            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::lookup(prj, None, &r.number).and_then(class_of_part)) {
+                out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Part });
+            }
+        }
+    }
+    for c in prj.cables.iter().filter(|c| wanted(&c.tag)) {
+        out.entry(c.tag.clone()).or_insert(Classified { class: "cable".into(), target: None, source: Source::Cable });
     }
     out
 }
 
-/// Devices whose letters do not fit the project's scheme (none without a scheme).
+/// Devices whose letters do not fit the project's scheme (none without a scheme) and
+/// devices of a class the project does not know.
 pub fn problems(prj: &Project) -> Vec<Issue> {
-    let Some(s) = scheme(prj) else { return Vec::new() };
-    let name = title(&s);
+    let s = scheme(prj);
+    let known: BTreeSet<String> = classes(prj).into_iter().map(|c| c.0).collect();
     let mut v = Vec::new();
     for (tag, c) in device_classes(prj) {
-        let (Some(codes), Some(letters)) = (s.codes.get(c.class), letters_of(&Dt::parse(&tag).name)) else { continue };
+        if !known.contains(&c.class) {
+            v.push(crate::issue!(Severity::Warning, c.target, "{}: there is no letter-code class {}", tag, c.class));
+            continue;
+        }
+        let Some(s) = &s else { continue };
+        let (Some(codes), Some(letters)) = (s.codes.get(&c.class), letters_of(&Dt::parse(&tag).name)) else { continue };
         if !fits(codes, &letters) {
-            let want = code(&s, c.class).unwrap_or_default();
-            v.push(crate::issue!(Severity::Warning, c.target, "{}: the class {} has the letter code {} in {}", tag, class_title(c.class), want, name));
+            let want = code(s, &c.class).unwrap_or_default();
+            v.push(crate::issue!(Severity::Warning, c.target, "{}: the class {} has the letter code {} in {}", tag, class_title_in(prj, &c.class), want, title(s)));
         }
     }
     v
@@ -383,7 +565,7 @@ pub fn convert(prj: &mut Project, to: &LetterScheme) -> Result<Vec<(String, Stri
     let plans: Vec<(String, String)> = device_classes(prj)
         .into_iter()
         .filter_map(|(tag, c)| {
-            let (codes, want, letters) = (to.codes.get(c.class)?, code(&to, c.class)?, letters_of(&Dt::parse(&tag).name)?);
+            let (codes, want, letters) = (to.codes.get(&c.class)?, code(&to, &c.class)?, letters_of(&Dt::parse(&tag).name)?);
             (!fits(codes, &letters)).then(|| (tag, want.to_string()))
         })
         .collect();

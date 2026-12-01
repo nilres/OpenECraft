@@ -619,6 +619,7 @@ Function, installation site and location	Funzione, sito di installazione e luogo
 Functional assignment	Assegnazione funzionale
 Functional assignment (==)	Assegnazione funzionale (==)
 Functional bonding	Collegamento equipotenziale funzionale
+Further reference designations	Altre designazioni di riferimento
 Fuse (NFPA)	Fusibile (NFPA)
 Fuse (single-line)	Fusibile (unifilare)
 Fuse 2-pole	Fusibile bipolare
@@ -1883,6 +1884,7 @@ Two connection symbols on page {} lie on the same point	Due simboli di collegame
 Two-way switch (installation)	Deviatore (installazione)
 Type designation (%)	Designazione del tipo (%)
 Type numbers	Numeri di tipo
+Type of the part (%)	Tipo dell'articolo (%)
 U max (V)	U max (V)
 U mean (V)	U media (V)
 U min (V)	U min (V)
@@ -2279,6 +2281,8 @@ yellow	giallo
 {}: the earthing busbar {} of PV array {} does not exist	{}: la barra di terra {} del campo FV {} non esiste
 {}: the freestanding PV array {} stands on {}	{}: il campo FV a terra {} si trova su {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: i campi FV a terra {} e {} si sovrappongono
+{}: the further designation {} is not a reference designation	{}: la designazione aggiuntiva {} non è una designazione di riferimento
+{}: the further designation {} is the tag of another device	{}: la designazione aggiuntiva {} è la sigla di un altro dispositivo
 {}: the generator junction box {} of PV array {} does not exist	{}: il quadro di campo {} del campo FV {} non esiste
 {}: the lightning protection has no earth electrode	{}: la protezione contro i fulmini non ha dispersore
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
@@ -2287,6 +2291,7 @@ yellow	giallo
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: le stringhe del campo fotovoltaico {} collegano {} moduli, il campo ne ha {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) è più grande dell'area di lavoro di {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
+{}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %
 {}: wire colour {} differs from the potential definition ({})	{}: il colore del conduttore {} differisce dalla definizione del potenziale ({})
 {}: wire without core designation	{}: conduttore senza designazione dell'anima

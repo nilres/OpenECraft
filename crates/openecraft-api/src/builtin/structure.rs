@@ -105,9 +105,15 @@ pub static COMMANDS: &[Spec] = &[
     },
     Spec {
         name: "list_type_designations",
-        help: tr_const!("Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part"),
+        help: tr_const!("Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part"),
         params: &[],
         run: list_type_designations,
+    },
+    Spec {
+        name: "list_letter_classes",
+        help: tr_const!("Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme"),
+        params: &[],
+        run: list_letter_classes,
     },
     Spec {
         name: "delete_work_area",
@@ -241,6 +247,20 @@ fn list_type_designations(prj: &mut Project, _: &Args) -> Result<Value, String> 
     let tags: Vec<String> = structure::device_tags(prj).into_iter().collect();
     let groups: Vec<Value> = structure::type_groups(prj, &tags).into_iter().map(|(ty, tags)| json!({ "type": ty, "devices": tags })).collect();
     Ok(Value::Array(groups))
+}
+
+fn list_letter_classes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    let scheme = letter_codes::scheme(prj);
+    let devices: Vec<Value> = letter_codes::device_classes(prj)
+        .into_iter()
+        .map(|(tag, c)| {
+            let letters = structure::letters_of(&Dt::parse(&tag).name).unwrap_or_default();
+            let code = scheme.as_ref().and_then(|s| letter_codes::code(s, &c.class)).map(str::to_string);
+            let fits = scheme.as_ref().and_then(|s| s.codes.get(&c.class)).map(|codes| letter_codes::fits(codes, &letters));
+            json!({ "tag": tag, "class": c.class, "title": letter_codes::class_title_in(prj, &c.class), "from": c.source.key(), "letters": letters, "code": code, "fits": fits })
+        })
+        .collect();
+    Ok(json!({ "scheme": scheme.map(|s| s.name), "devices": devices }))
 }
 
 fn define_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {

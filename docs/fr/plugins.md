@@ -105,7 +105,8 @@ reg.letter_scheme(LetterScheme {
     name: "company_x".into(),
     title: "Company X".into(),
     description: "Two letters, contactors as KM".into(),
-    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string())].into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
     one_letter: false,
 });
 ```
@@ -120,6 +121,12 @@ code garde les lettres du symbole (seulement la première avec `one_letter`). Le
 schémas intégrés (IEC 81346-2:2009 à une ou deux lettres, IEC 81346-2:2019, DIN
 40719-2) sont des entrées du plugin `structure` ; `letter_schemes` avec `codes`
 liste les classes.
+
+Un schéma peut apporter ses propres classes (`classes`, clé → titre) avec leurs codes :
+les appareils les reçoivent comme les classes intégrées, par la classe qui leur est
+attribuée (propriété `device.letter_class`), par un symbole utilisateur ou par le groupe
+de produits de leur article ; la vérification signale un appareil d'une classe que le
+projet ne connaît pas.
 
 ## Plugins externes
 
@@ -170,7 +177,7 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "one_letter"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |

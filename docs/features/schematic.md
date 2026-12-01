@@ -92,16 +92,28 @@ a manufacturing line, a power supply system or a building with example identifie
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
 the older DIN 40719-2 (`-H1` signal lamp). New devices get the code of their class
-(relay, contactor, fuse, motor …, from the symbol of the main function; a relay with
-main contacts is a contactor), the check *Letter codes of the device tags* reports
-tags that do not fit, and *Rename devices* renames them with all their functions (a
-tag that is taken gets the next number). Without a choice the devices get the letters
-of their symbols and nothing is checked. Plugins add schemes of their own. Command
-line: `letter_schemes`.
+(relay, contactor, fuse, motor …): the one chosen in the device's property *Letter-code
+class*, else the one of the symbol of its main function (a relay with main contacts is
+a contactor; a user symbol has the class chosen in the symbol editor), else the one of
+the product group of its part. The check *Letter codes of the device tags* reports
+tags that do not fit and classes the project does not know, and *Rename devices*
+renames them with all their functions (a tag that is taken gets the next number).
+Without a choice the devices get the letters of their symbols and nothing is checked.
+Plugins add schemes of their own, also with classes of their own. Command line:
+`letter_schemes`, `list_letter_classes`.
 
-**Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type number of the part of
-a device: the device navigator groups the devices by it, the property *Type
-designation (%)* shows it. Command `list_type_designations`.
+**Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type set in the property
+*Type designation (%)* of a device, else the type number of its part: the device
+navigator groups the devices by it, and the device list shows it once a device has a
+type of its own. Command `list_type_designations`.
+
+**Further designations.** An object can have several reference designations, one in
+each structure it belongs to. A device keeps its tag and gets the further ones in its
+property *Further reference designations*, one per line (`=B2-K5`, or `=B2` where it
+keeps its name): the device navigator shows it in those structures too and finds it by
+them, the device list shows them, renaming an identifier renames them, and the check
+*Structure identifiers* reports undefined identifiers in them, designations that are
+malformed and designations that are the tag of another device.
 
 **Document kind (`&`, IEC 61355).** Pages can also carry a document kind, the fourth
 part of the page designation (`=F1+MC&EFS/3`): switch it on with *Document kind &* in

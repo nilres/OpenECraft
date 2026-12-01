@@ -63,12 +63,19 @@ fn list_letter_schemes(s: &mut Session, a: &Args) -> Result<Value, String> {
             let mut v = json!({ "name": l.name, "title": letter_codes::title(l), "description": letter_codes::description(l), "one_letter": l.one_letter });
             if codes {
                 v["codes"] = json!(l.codes);
+                if !l.classes.is_empty() {
+                    v["classes"] = json!(l.classes);
+                }
             }
             v
         })
         .collect();
     let current = s.project().ok().and_then(|p| p.structures.letters.as_ref().map(|l| l.name.clone()));
-    let classes: Vec<Value> = letter_codes::CLASSES.iter().map(|c| json!({ "class": c.0, "title": letter_codes::class_title(c.0) })).collect();
+    let classes: Vec<(String, String)> = match s.project() {
+        Ok(prj) => letter_codes::classes(prj),
+        Err(_) => letter_codes::CLASSES.iter().map(|c| (c.0.to_string(), letter_codes::class_title(c.0))).collect(),
+    };
+    let classes: Vec<Value> = classes.into_iter().map(|(class, title)| json!({ "class": class, "title": title })).collect();
     Ok(json!({ "schemes": list, "project": current, "classes": if codes { json!(classes) } else { Value::Null } }))
 }
 

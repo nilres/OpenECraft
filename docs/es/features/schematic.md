@@ -107,17 +107,32 @@ identificadores de ejemplo.
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC
 81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),
 IEC 81346-2:2019 (`-SJ1` pulsador) o la antigua DIN 40719-2 (`-H1` luz de aviso). Los
-dispositivos nuevos reciben el código de su clase (relé, contactor, fusible, motor …,
-según el símbolo de la función principal; un relé con contactos principales es un
-contactor), la comprobación *Códigos de letras de los identificadores de dispositivo*
-notifica los identificadores que no encajan, y *Renombrar dispositivos* los renombra
-con todas sus funciones (un identificador ya ocupado recibe el número siguiente). Sin
-elección, los dispositivos reciben las letras de sus símbolos y no se comprueba nada.
-Los plugins añaden esquemas propios. Línea de comandos: `letter_schemes`.
+dispositivos nuevos reciben el código de su clase (relé, contactor, fusible, motor …):
+la elegida en la propiedad *Clase del código de letras* del dispositivo, si no, la del
+símbolo de su función principal (un relé con contactos principales es un contactor; un
+símbolo de usuario tiene la clase elegida en el editor de símbolos), si no, la del
+grupo de productos de su pieza. La comprobación *Códigos de letras de los
+identificadores de dispositivo* notifica los identificadores que no encajan y las
+clases que el proyecto no conoce, y *Renombrar dispositivos* los renombra con todas sus
+funciones (un identificador ya ocupado recibe el número siguiente). Sin elección, los
+dispositivos reciben las letras de sus símbolos y no se comprueba nada. Los plugins
+añaden esquemas propios, también con clases propias. Línea de comandos:
+`letter_schemes`, `list_letter_classes`.
 
-**Tipos.** El aspecto tipo de la IEC 81346-1:2022 (`%`) es el número de tipo de la pieza
-de un dispositivo: el navegador de dispositivos agrupa los dispositivos por él, la
-propiedad *Designación de tipo (%)* lo muestra. Comando `list_type_designations`.
+**Tipos.** El aspecto tipo de la IEC 81346-1:2022 (`%`) es el tipo asignado en la
+propiedad *Designación de tipo (%)* de un dispositivo, si no, el número de tipo de su
+pieza: el navegador de dispositivos agrupa los dispositivos por él, y la lista de
+dispositivos lo muestra en cuanto un dispositivo tiene un tipo propio. Comando
+`list_type_designations`.
+
+**Otras designaciones.** Un objeto puede tener varias designaciones de referencia, una
+en cada estructura a la que pertenece. Un dispositivo conserva su identificador y
+recibe las demás en su propiedad *Otras designaciones de referencia*, una por línea
+(`=B2-K5`, o `=B2` donde conserva su nombre): el navegador de dispositivos lo muestra
+también en esas estructuras y lo encuentra por ellas, la lista de dispositivos las
+muestra, renombrar un identificador las renombra, y la comprobación notifica los
+identificadores no definidos en ellas, las designaciones mal formadas y las que son el
+identificador de otro dispositivo.
 
 **Tipo de documento (`&`, IEC 61355).** Las páginas también pueden llevar un tipo de
 documento, la cuarta parte de la designación de página (`=F1+MC&EFS/3`): se activa con

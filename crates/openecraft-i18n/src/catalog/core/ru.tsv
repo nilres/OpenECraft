@@ -619,6 +619,7 @@ Function, installation site and location	Функциональное назна
 Functional assignment	Функциональная принадлежность
 Functional assignment (==)	Функциональная принадлежность (==)
 Functional bonding	Функциональное уравнивание потенциалов
+Further reference designations	Другие референсные обозначения
 Fuse (NFPA)	Предохранитель (NFPA)
 Fuse (single-line)	Предохранитель (однолинейное изображение)
 Fuse 2-pole	Предохранитель 2-полюсный
@@ -1883,6 +1884,7 @@ Two connection symbols on page {} lie on the same point	Два символа с
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
 Type designation (%)	Обозначение типа (%)
 Type numbers	Номера типов
+Type of the part (%)	Тип изделия (%)
 U max (V)	U макс. (В)
 U mean (V)	U средн. (В)
 U min (V)	U мин. (В)
@@ -2279,6 +2281,8 @@ yellow	жёлтый
 {}: the earthing busbar {} of PV array {} does not exist	{}: шины заземления {} фотоэлектрического поля {} не существует
 {}: the freestanding PV array {} stands on {}	{}: наземное фотоэлектрическое поле {} стоит на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземные фотоэлектрические поля {} и {} накладываются друг на друга
+{}: the further designation {} is not a reference designation	{}: дополнительное обозначение {} не является референсным обозначением
+{}: the further designation {} is the tag of another device	{}: дополнительное обозначение {} является обозначением другого устройства
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторной соединительной коробки {} фотоэлектрического поля {} не существует
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
@@ -2287,6 +2291,7 @@ yellow	жёлтый
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
+{}: there is no letter-code class {}	{}: класса буквенного кода {} нет
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы

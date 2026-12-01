@@ -619,6 +619,7 @@ Function, installation site and location	Funkció, telepítési hely és szerel�
 Functional assignment	Funkcionális hozzárendelés
 Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
+Further reference designations	További referenciajelölések
 Fuse (NFPA)	Biztosító (NFPA)
 Fuse (single-line)	Biztosító (egyvonalas)
 Fuse 2-pole	Biztosító, 2 pólusú
@@ -1883,6 +1884,7 @@ Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapc
 Two-way switch (installation)	Váltókapcsoló (installációs)
 Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok
+Type of the part (%)	Az alkatrész típusa (%)
 U max (V)	U max. (V)
 U mean (V)	U átl. (V)
 U min (V)	U min. (V)
@@ -2279,6 +2281,8 @@ yellow	sárga
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
+{}: the further designation {} is not a reference designation	{}: a(z) {} további jelölés nem referenciajelölés
+{}: the further designation {} is the tag of another device	{}: a(z) {} további jelölés egy másik készülék azonosítója
 {}: the generator junction box {} of PV array {} does not exist	{}: a(z) {} generátor csatlakozódoboz a(z) {} PV mezőhöz nem létezik
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
@@ -2287,6 +2291,7 @@ yellow	sárga
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
+{}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a(z) {} érszín eltér a potenciáldefiníciótól ({})
 {}: wire without core designation	{}: vezeték érmegnevezés nélkül

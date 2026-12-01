@@ -2593,13 +2593,14 @@ impl Project {
     }
 
     /// File format the project is written in: [`FORMAT`] once a page has page aspects
-    /// or the project uses the functional assignment, the other aspect or letter codes
-    /// (older versions then warn that they lose data on saving), otherwise
-    /// [`BASE_FORMAT`].
+    /// or the project uses the functional assignment, the other aspect, letter codes or
+    /// letter-code classes of user symbols (older versions then warn that they lose data
+    /// on saving), otherwise [`BASE_FORMAT`].
     pub fn file_format(&self) -> u32 {
         let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
         let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
-        if pages || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
+        let classes = self.symbols.iter().any(|u| !u.class.is_empty());
+        if pages || classes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {

@@ -185,8 +185,8 @@ pub enum Aspect {
 }
 
 /// Letter codes of device tags after a classification such as IEC 81346-2: the code of
-/// every object class (`crate::letter_codes::CLASSES`). A built-in scheme is stored by
-/// its name alone, one of a plugin with its codes.
+/// every object class (`crate::letter_codes::CLASSES` and the scheme's own `classes`).
+/// A built-in scheme is stored by its name alone, one of a plugin with its codes.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct LetterScheme {
@@ -200,6 +200,10 @@ pub struct LetterScheme {
     /// `|` (`QA|FC`).
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub codes: std::collections::BTreeMap<String, String>,
+    /// Classes the scheme adds to the built-in ones: key (snake_case) → title. Devices
+    /// get them from their own class, their symbol or their part.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub classes: std::collections::BTreeMap<String, String>,
     /// A device of no class keeps only the first letter of its symbol's letters.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub one_letter: bool,

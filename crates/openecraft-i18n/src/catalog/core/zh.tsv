@@ -604,6 +604,7 @@ Function, installation site and location	功能、安装地点和位置
 Functional assignment	功能分配
 Functional assignment (==)	功能分配 (==)
 Functional bonding	功能等电位联结
+Further reference designations	其他参照代号
 Fuse (NFPA)	熔断器 (NFPA)
 Fuse (single-line)	熔断器（单线）
 Fuse 2-pole	熔断器，2 极
@@ -1842,6 +1843,7 @@ Two connection symbols on page {} lie on the same point	第 {} 页上有两个�
 Two-way switch (installation)	双控开关（建筑安装）
 Type designation (%)	类型代号 (%)
 Type numbers	型号
+Type of the part (%)	部件的类型 (%)
 U max (V)	U 最大 (V)
 U mean (V)	U 平均 (V)
 U min (V)	U 最小 (V)
@@ -2234,6 +2236,8 @@ yellow	黄色
 {}: the earthing busbar {} of PV array {} does not exist	{0}：光伏阵列 {2} 的接地母线 {1} 不存在
 {}: the freestanding PV array {} stands on {}	{}：地面光伏阵列 {} 位于 {} 上
 {}: the freestanding PV arrays {} and {} stand on each other	{}：地面光伏阵列 {} 和 {} 相互重叠
+{}: the further designation {} is not a reference designation	{}：其他代号 {} 不是参照代号
+{}: the further designation {} is the tag of another device	{}：其他代号 {} 是另一设备的标识符
 {}: the generator junction box {} of PV array {} does not exist	{0}：光伏阵列 {2} 的光伏汇流箱 {1} 不存在
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
@@ -2242,6 +2246,7 @@ yellow	黄色
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：光伏阵列 {} 的组串连接了 {} 块组件，阵列共有 {} 块
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}：{} ({} x {} mm) 大于 {} 的加工区域
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
+{}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
 {}: wire colour {} differs from the potential definition ({})	{}：导线颜色 {} 与电位定义不同（{}）
 {}: wire without core designation	{}：导线没有芯线标识

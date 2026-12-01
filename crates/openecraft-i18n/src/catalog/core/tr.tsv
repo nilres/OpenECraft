@@ -619,6 +619,7 @@ Function, installation site and location	Fonksiyon, kurulum yeri ve konum
 Functional assignment	Fonksiyonel atama
 Functional assignment (==)	Fonksiyonel atama (==)
 Functional bonding	Fonksiyonel eş potansiyel kuşaklama
+Further reference designations	Diğer referans tanımları
 Fuse (NFPA)	Sigorta (NFPA)
 Fuse (single-line)	Sigorta (tek hat)
 Fuse 2-pole	Sigorta 2 kutuplu
@@ -1882,6 +1883,7 @@ Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki b
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
 Type designation (%)	Tip tanımı (%)
 Type numbers	Tip numaraları
+Type of the part (%)	Parçanın tipi (%)
 U max (V)	U maks. (V)
 U mean (V)	U ort. (V)
 U min (V)	U min. (V)
@@ -2278,6 +2280,8 @@ yellow	sarı
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
+{}: the further designation {} is not a reference designation	{}: ek tanım {} bir referans tanımı değil
+{}: the further designation {} is the tag of another device	{}: ek tanım {} başka bir cihazın etiketi
 {}: the generator junction box {} of PV array {} does not exist	{0}: PV dizisi {2} için jeneratör bağlantı kutusu {1} yok
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
@@ -2286,6 +2290,7 @@ yellow	sarı
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: PV dizisi {} içindeki diziler {} modül bağlıyor, dizide {} var
 {}: the {} ({} x {} mm) is larger than the working area of {}	{0}: {1} ({2} x {3} mm), {4} çalışma alanından büyük
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
+{}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
 {}: wire colour {} differs from the potential definition ({})	{}: {} tel rengi potansiyel tanımından farklı ({})
 {}: wire without core designation	{}: damar tanımı olmayan tel

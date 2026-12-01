@@ -41,6 +41,28 @@ pub fn device_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(Str
     groups
 }
 
+/// [`device_groups`] with every device also in the groups of its further reference
+/// designations (`=B2-K5` puts it under `=B2` as well).
+pub fn device_groups_in<'a>(prj: &Project, tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
+    let tags: Vec<&String> = tags.into_iter().collect();
+    let mut groups = device_groups(tags.iter().copied());
+    for tag in tags {
+        for d in structure::further_designations(prj, tag).iter().filter(|d| structure::is_designation(d)) {
+            let st = Dt::parse(d).structure();
+            if st.is_empty() {
+                continue;
+            }
+            match groups.iter_mut().find(|g| g.0 == st) {
+                Some(g) if !g.1.contains(&tag) => g.1.push(tag),
+                Some(_) => {}
+                None => groups.push((st, vec![tag])),
+            }
+        }
+    }
+    groups.sort_by(|a, b| natural_cmp(&a.0, &b.0));
+    groups
+}
+
 /// A level of the structure tree: the structure up to it (`=A1.P2`), its text (`.P2`),
 /// its title with the description of the identifier, the items of exactly this
 /// structure and the levels below.

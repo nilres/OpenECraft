@@ -882,7 +882,7 @@ fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.installation" => dt.installation.clone(),
                 "device.location" => dt.location.clone(),
                 "device.other" => dt.other.clone(),
-                "device.type_designation" => crate::structure::type_designation(prj, tag).unwrap_or_default(),
+                "device.part_type" => crate::structure::part_type(prj, tag).unwrap_or_default(),
                 "device.main_position" => syms.first().map(|(pi, s)| position(prj, *pi, s)).unwrap_or_default(),
                 "device.functions" => syms.len().to_string(),
                 "device.definition" => function_def(prj, obj).map(|f| f.title()).unwrap_or_default(),

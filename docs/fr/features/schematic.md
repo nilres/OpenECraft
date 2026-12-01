@@ -107,17 +107,31 @@ comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec 
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
 81346-2:2019 (`-SJ1` bouton-poussoir) ou l'ancienne DIN 40719-2 (`-H1` témoin
 d'avertissement). Les nouveaux appareils reçoivent le code de leur classe (relais,
-contacteur, fusible, moteur …, d'après le symbole de la fonction principale ; un relais
-avec des contacts principaux est un contacteur), la vérification *Codes lettres des
-repères d'appareil* signale les repères qui ne conviennent pas, et *Renommer les
+contacteur, fusible, moteur …) : celle choisie dans la propriété *Classe des codes
+lettres* de l'appareil, sinon celle du symbole de sa fonction principale (un relais avec
+des contacts principaux est un contacteur ; un symbole utilisateur a la classe choisie
+dans l'éditeur de symboles), sinon celle du groupe de produits de son article. La
+vérification *Codes lettres des repères d'appareil* signale les repères qui ne
+conviennent pas et les classes que le projet ne connaît pas, et *Renommer les
 appareils* les renomme avec toutes leurs fonctions (un repère déjà pris reçoit le
 numéro suivant). Sans choix, les appareils reçoivent les lettres de leurs symboles et
-rien n'est vérifié. Les plugins ajoutent leurs propres schémas. Ligne de commande :
-`letter_schemes`.
+rien n'est vérifié. Les plugins ajoutent leurs propres schémas, aussi avec leurs
+propres classes. Ligne de commande : `letter_schemes`, `list_letter_classes`.
 
-**Types.** L'aspect type de l'IEC 81346-1:2022 (`%`) est la référence de type de
-l'article d'un appareil : le navigateur d'appareils regroupe les appareils d'après lui,
-la propriété *Désignation de type (%)* le montre. Commande `list_type_designations`.
+**Types.** L'aspect type de l'IEC 81346-1:2022 (`%`) est le type attribué dans la
+propriété *Désignation de type (%)* d'un appareil, sinon la référence de type de son
+article : le navigateur d'appareils regroupe les appareils d'après lui, et la liste des
+appareils le montre dès qu'un appareil a son propre type. Commande
+`list_type_designations`.
+
+**Autres désignations.** Un objet peut avoir plusieurs désignations de référence, une
+dans chaque structure à laquelle il appartient. Un appareil garde son repère et reçoit
+les autres dans sa propriété *Autres désignations de référence*, une par ligne
+(`=B2-K5`, ou `=B2` là où il garde son nom) : le navigateur d'appareils le montre aussi
+dans ces structures et le trouve par elles, la liste des appareils les montre, renommer
+un identificateur les renomme, et la vérification signale les identificateurs non
+définis qu'elles contiennent, les désignations mal formées et celles qui sont le repère
+d'un autre appareil.
 
 **Type de document (`&`, IEC 61355).** Les pages peuvent aussi porter un type de
 document, la quatrième partie de la désignation de page (`=F1+MC&EFS/3`) : il s'active
