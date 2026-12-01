@@ -5,6 +5,33 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Meter cabinet wizard and the rules of the grid operators** (#265): *File › New ›
+  Meter cabinet wizard…* plans a meter cabinet and its distribution from a few answers
+  (site and grid operator, building, units, general supply, heat pump, charging points,
+  PV) and creates the project: single-line diagram, main supply with the meters,
+  circuit pages, the cabinets with their panels and devices, bill of materials. It works
+  out the meter places, selective main circuit breakers, main switches, circuits and
+  module spaces without a manufacturer, then takes the parts of the manufacturer chosen
+  for each role (cabinet system, selective main circuit breakers, protective devices,
+  surge arrester), generic ones where it has none. Grid operator profiles (national
+  rules of Germany after VDE-AR-N 4100 and the TAB 2026 with the additions of seven grid
+  operators, national entries for Austria, Switzerland, the Netherlands, France and
+  Spain, the areas of 93 German, 14 Austrian and 17 Swiss grid operators by postcode,
+  town or region) are
+  JSON data with their documents and the day they were checked; a postcode or a town
+  suggests the operator, else the one serving most of the postcode's region, and an
+  operator missing from the list is entered by name (a profile of the project's own with
+  the national rules). The wizard reminds that the user answers for the correctness of
+  the rules and the part data. The new check *Grid operator rules* compares any project's
+  meter cabinets with them. Meter cabinets, panels and device roles are read typed from
+  the part data; generic meter cabinets after DIN VDE 0603-1 and the selective main
+  circuit breakers of Hager, Siemens and ABB join the catalogs, as do Hager's univers Z meter
+  cabinets with their meter, distribution, APZ and media panels. Meter panels carry a
+  mounting rail in the connection room after the meter, where the main switches go. Commands:
+  `grid_settings`, `grid_operators`, `grid_requirements`, `import_grid_profiles`,
+  `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
+  `generate_meter_cabinet`, `new_project --wizard`
+  ([panel layout](docs/features/panel-layout.md#meter-cabinets-the-wizard-and-the-rules-of-the-grid-operators)).
 - **AI assistant** (#337): *Plugins › AI assistant* (Ctrl+Alt+I) opens a chat beside
   the page with the AI service of your choice and your own key: Anthropic (Claude),
   OpenAI, Google Gemini, Mistral, OpenRouter, Ollama and LM Studio on this computer, or

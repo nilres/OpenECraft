@@ -1,0 +1,511 @@
+[
+  {
+    "id": "at",
+    "name": "Austria (TAEV)",
+    "country": "AT",
+    "documents": [
+      { "title": "TAEV, Technische Anschlussbedingungen fuer den Anschluss an oeffentliche Versorgungsnetze, with the implementing provisions of the grid operators", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The national TAEV applies with implementing provisions of each grid operator or federal state.",
+      "No rules are entered for Austria yet: check the meter place against the documents of the grid operator."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "at-tinetz",
+    "name": "TINETZ-Tiroler Netze GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausfuehrungsbestimmungen zu den TAEV, Tirol", "url": "https://www.tinetz.at/uploads/tx_bh/ausfuehrungsbestimmungen_taev_tirol.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the implementing provisions."],
+    "rules": {}
+  },
+  {
+    "id": "ch",
+    "name": "Switzerland (WV-CH)",
+    "country": "CH",
+    "documents": [
+      { "title": "VSE, Werkvorschriften WV-CH 2021", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The Werkvorschriften WV-CH serve as technical connection conditions, with regional supplements of the grid operators.",
+      "No rules are entered for Switzerland yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "ch-ebl",
+    "name": "EBL (Genossenschaft Elektra Baselland)",
+    "country": "CH",
+    "documents": [
+      { "title": "Regionale Werkvorschriften 2022", "url": "https://www.ebl.ch/hubfs/Regionale%20Werkvorschriften%202022.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the regional Werkvorschriften."],
+    "rules": {}
+  },
+  {
+    "id": "nl",
+    "name": "Netherlands (NEN 2768)",
+    "country": "NL",
+    "documents": [
+      { "title": "NEN 2768, Meterruimten en bijbehorende voorzieningen", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "NEN 2768 sets the meter cupboard; the grid operators add guidelines.",
+      "No rules are entered for the Netherlands yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "nl-liander",
+    "name": "Liander N.V.",
+    "country": "NL",
+    "documents": [
+      { "title": "Richtlijnen meterkast (2024-11)", "url": "https://www.liander.nl/-/media/files/kv-meterkast-richtlijnen/202411_richtlijnen-meterkast.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the guidelines."],
+    "rules": {}
+  },
+  {
+    "id": "fr",
+    "name": "France (NF C 14-100)",
+    "country": "FR",
+    "documents": [
+      { "title": "NF C 14-100, Installations de branchement a basse tension", "url": "https://www.boutique.afnor.org/fr-fr/norme/nf-c14100/installations-de-branchement-a-basse-tension/fa192206/261079" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "NF C 14-100 covers the service connection up to the meter; Enedis publishes the layouts of the panels.",
+      "No rules are entered for France yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "es",
+    "name": "Spain (REBT ITC-BT-16)",
+    "country": "ES",
+    "documents": [
+      { "title": "Reglamento electrotecnico para baja tension, ITC-BT-16", "url": "https://boe.es/buscar/pdf/2002/BOE-A-2002-18099-consolidado.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "More than 16 meters need a room of their own (ITC-BT-16); the distributors add their particular specifications.",
+      "No rules are entered for Spain yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "at-wiener-netze",
+    "name": "Wiener Netze GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Technische Anschlußbestimmungen zu den TAEV für das Versorgungsgebiet der Wiener Netze GmbH", "url": "https://partner.wienernetze.at/richtlinien-zu-den-taev" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["1010", "1020", "1030", "1040", "1050", "1060", "1070", "1080", "1090", "1100", "1110", "1120", "1130", "1140", "1150", "1160", "1170", "1180", "1190", "1200", "1210", "1220", "1230"],
+    "towns": ["Wien"],
+    "rules": {}
+  },
+  {
+    "id": "at-netz-niederoesterreich",
+    "name": "Netz Niederösterreich GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Technische Ausführungsbestimmungen für den Netzanschluss in Netzebene 6 und 7 der Netz Niederösterreich GmbH", "url": "https://netz-noe.at/wissen/downloads" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["3100", "3104", "3105", "3107", "3140", "3151", "3385", "2700", "2752"],
+    "towns": ["St. Pölten", "Wiener Neustadt"],
+    "rules": {}
+  },
+  {
+    "id": "at-netz-oberoesterreich",
+    "name": "Netz Oberösterreich GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Versorgungsgebiete der oberösterreichischen Elektrizitätsversorgungsunternehmen", "url": "https://www.ooe-ausfuehrungsbestimmungen.at/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["4400", "4407"],
+    "towns": ["Steyr"],
+    "rules": {}
+  },
+  {
+    "id": "at-linz-netz",
+    "name": "LINZ NETZ GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Versorgungsgebiete der oberösterreichischen Elektrizitätsversorgungsunternehmen", "url": "https://www.ooe-ausfuehrungsbestimmungen.at/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["4040"],
+    "towns": ["Linz"],
+    "rules": {}
+  },
+  {
+    "id": "at-eww",
+    "name": "eww ag",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Versorgungsgebiete der oberösterreichischen Elektrizitätsversorgungsunternehmen", "url": "https://www.ooe-ausfuehrungsbestimmungen.at/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Wels"],
+    "rules": {}
+  },
+  {
+    "id": "at-salzburg-netz",
+    "name": "Salzburg Netz GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Verteilernetze der Elektrizitätsunternehmen im Bundesland Salzburg", "url": "https://www.salzburgnetz.at/content/dam/salzburgnetz/dokumente/netzanschluss/Stromnetz-TAEV-Ausfuehrungsbestimmungen.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["5020", "5023", "5026", "5061", "5071", "5081"],
+    "towns": ["Salzburg"],
+    "rules": {}
+  },
+  {
+    "id": "at-innsbrucker-kommunalbetriebe",
+    "name": "Innsbrucker Kommunalbetriebe AG",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Verteilernetze der Elektrizitätsunternehmen im Bundesland Tirol", "url": "https://www.tinetz.at/uploads/tx_bh/157/ausfuehrungsbestimmungen_taev_tirol.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["6020", "6080"],
+    "towns": ["Innsbruck"],
+    "rules": {}
+  },
+  {
+    "id": "at-energie-klagenfurt",
+    "name": "Energie Klagenfurt GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsrichtlinien TAEV im Netzbereich der Energie Klagenfurt GmbH", "url": "https://www.stw.at/wp-content/uploads/2024/03/ausfuehrungsrichtlinien-taev-im-netzbereich-der-energie-klagenfurt-gmbh.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Klagenfurt am Wörthersee"],
+    "rules": {}
+  },
+  {
+    "id": "at-kng-kaernten-netz",
+    "name": "KNG-Kärnten Netz GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Versorgungsgebiete der Elektrizitätsversorgungsunternehmen im Bundesland Kärnten", "url": "https://www.kaerntennetz.at/dokumente/Strom/TAEV_Ausfuehrungsbestimmungen_der_KNG.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["9241", "9500", "9504", "9523", "9524", "9580", "9585", "9586", "9587"],
+    "towns": ["Villach"],
+    "rules": {}
+  },
+  {
+    "id": "at-stromnetz-graz",
+    "name": "Stromnetz Graz GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Stromnetz Graz GmbH", "url": "https://www.stromnetz-graz.at/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Graz"],
+    "rules": {}
+  },
+  {
+    "id": "at-energienetze-steiermark",
+    "name": "Energienetze Steiermark GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsrichtlinien für Niederspannungsanschlüsse (Energienetze Steiermark GmbH)", "url": "https://www.e-netze.at/downloads-data/pdf.aspx?pdf=EN_Ausfu%CC%88hrungsrichtlinie_NSp_Anschlu%CC%88sse_Juli%202026_bf.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "at-vorarlberger-energienetze",
+    "name": "Vorarlberger Energienetze GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausführungsbestimmungen zu den TAEV für die Verteilernetze der Elektrizitätsunternehmen im Bundesland Vorarlberg", "url": "https://www.vorarlbergnetz.at/media/TAEV_AB_2026_10_11_26_final.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["6850"],
+    "towns": ["Dornbirn"],
+    "rules": {}
+  },
+  {
+    "id": "at-netz-burgenland",
+    "name": "Netz Burgenland GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Netz Burgenland GmbH", "url": "https://www.netzburgenland.at/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["7000"],
+    "towns": ["Eisenstadt"],
+    "rules": {}
+  },
+  {
+    "id": "ch-elektrizitaetswerk-der-stadt-zuerich-ewz",
+    "name": "Elektrizitätswerk der Stadt Zürich (ewz)",
+    "country": "CH",
+    "documents": [
+      { "title": "Spezielle Anschlussbestimmungen ewz 2026 (zu Werkvorschriften WV-CH 2025)", "url": "https://www.ewz.ch/dam/ewz/Geschaeftskunden/Strom/Netzdienstleistungen/Spezielle-Anschlussbestimmungen-ewz-2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["8001", "8002", "8003", "8004", "8005", "8006", "8008", "8032", "8037", "8038", "8045", "8046", "8047", "8048", "8049", "8050", "8053", "8055", "8057", "8064"],
+    "towns": ["Zürich"],
+    "rules": {}
+  },
+  {
+    "id": "ch-services-industriels-de-geneve-sig",
+    "name": "Services Industriels de Genève (SIG)",
+    "country": "CH",
+    "documents": [
+      { "title": "PDIE – Dispositions particulières SIG", "url": "https://media.sig-ge.ch/documents/partenaires/support_documents/electricite/pdie/PDIE_Dispositions_Particulieres_SIG.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["1201", "1202", "1203", "1204", "1205", "1206", "1207", "1208", "1209"],
+    "towns": ["Genève"],
+    "rules": {}
+  },
+  {
+    "id": "ch-iwb-industrielle-werke-basel",
+    "name": "IWB Industrielle Werke Basel",
+    "country": "CH",
+    "documents": [
+      { "title": "Regionale Werkvorschriften Strom 2025 (TAB)", "url": "https://www.iwb.ch/dam/jcr:687ad484-623e-4393-a3b5-ed4d4fc302da/iwb_werksvorschriften_0526.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["4001", "4031", "4051", "4054", "4055", "4056", "4057", "4059"],
+    "towns": ["Basel"],
+    "rules": {}
+  },
+  {
+    "id": "ch-services-industriels-de-lausanne-sil",
+    "name": "Services industriels de Lausanne (SiL)",
+    "country": "CH",
+    "documents": [
+      { "title": "PDIE – dispositions particulières SiL (dès 1.4.2026)", "url": "https://www.lausanne.ch/dam/jcr:338c7499-356a-4bcc-b5c3-2a9ee65c24d2/PDIE_dispositions_particulieres_SiL.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["1000", "1003", "1004", "1005", "1006", "1007", "1010", "1011", "1012", "1018"],
+    "towns": ["Lausanne"],
+    "rules": {}
+  },
+  {
+    "id": "ch-energie-wasser-bern-ewb",
+    "name": "Energie Wasser Bern (ewb)",
+    "country": "CH",
+    "documents": [
+      { "title": "Werknormen Elektro (ewb)", "url": "https://www.ewb.ch/media/docs/pdf/rechtliches/werknormen-e.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["3004", "3005", "3006", "3008", "3010", "3011", "3012", "3013", "3014", "3015", "3018", "3019", "3027"],
+    "towns": ["Bern"],
+    "rules": {}
+  },
+  {
+    "id": "ch-stadtwerk-winterthur",
+    "name": "Stadtwerk Winterthur",
+    "country": "CH",
+    "documents": [
+      { "title": "Spezielle Bestimmungen von Stadtwerk Winterthur zu Werkvorschriften ab Dezember 2025", "url": "https://stadtwerk.winterthur.ch/dam/jcr:1ad01455-fe2c-46ab-a5b5-ec200a2ff8b5/Spezielle%20Bestimmungen%20von%20Stadtwerk%20Winterthur%20zu%20Werkvorschriften%20ab%20Dezember%202025.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["8352", "8400", "8404", "8406", "8408", "8409"],
+    "towns": ["Winterthur"],
+    "rules": {}
+  },
+  {
+    "id": "ch-ewl-kabelnetz",
+    "name": "ewl Kabelnetz AG",
+    "country": "CH",
+    "documents": [
+      { "title": "Regeln Netzanschluss Strom (Ausgabe Januar 2026)", "url": "https://www.ewl-luzern.ch/content-media/documents/ewl/AGB/Regeln-Netzanschluss-Strom-Januar-2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["6003"],
+    "towns": ["Luzern"],
+    "rules": {}
+  },
+  {
+    "id": "ch-st-galler-stadtwerke-sgsw",
+    "name": "St.Galler Stadtwerke (sgsw)",
+    "country": "CH",
+    "documents": [
+      { "title": "Werkvorschriften CH – Spezielle Anschlussbedingungen der St.Galler Stadtwerke", "url": "https://www.sgsw.ch/content/dam/dokument_library/sgsw-onlinewelt/downloads1/technische-dokumente/Werkvorschriften%20CH%20Spezielle%20Anschlussbedingungen%20der%20St.Galler%20Stadtwerke.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["9000", "9010", "9011", "9016"],
+    "towns": ["St. Gallen"],
+    "rules": {}
+  },
+  {
+    "id": "ch-aziende-industriali-di-lugano-ail",
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "country": "CH",
+    "documents": [
+      { "title": "Prescrizioni PAE", "url": "https://www.ail.ch/installatori/Prescrizione-PAE.html" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["6912", "6913", "6914", "6915", "6917", "6918", "6932", "6951", "6959", "6962", "6963", "6964", "6965", "6966", "6967", "6968", "6974", "6976", "6977", "6978", "6979"],
+    "towns": ["Lugano"],
+    "rules": {}
+  },
+  {
+    "id": "ch-energie-service-biel-bienne-esb",
+    "name": "Energie Service Biel/Bienne (ESB)",
+    "country": "CH",
+    "documents": [
+      { "title": "Richtlinie: Netzanschluss Elektrizität Niederspannung", "url": "https://www.esb.ch/system/files/2026-08/richtlinie_netzanschluss_elektrizitaet_d.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["2502"],
+    "towns": ["Biel/Bienne"],
+    "rules": {}
+  },
+  {
+    "id": "ch-energie-thun",
+    "name": "Energie Thun AG",
+    "country": "CH",
+    "documents": [
+      { "title": "Stromanschluss (Bauen und anschliessen)", "url": "https://energiethun.ch/servicecenter/bauen-und-anschliessen/stromanschluss/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["3604", "3608"],
+    "towns": ["Thun"],
+    "rules": {}
+  },
+  {
+    "id": "ch-sh-power",
+    "name": "SH POWER",
+    "country": "CH",
+    "documents": [
+      { "title": "Zusätzliche Anschlussbedingungen des VNB 2026 (zu Werkvorschriften CH 2025)", "url": "https://shpower.ch/fileadmin/images/downloads/netze/stromnetz/Bestimmungen-WV-SH-2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Schaffhausen"],
+    "rules": {}
+  },
+  {
+    "id": "ch-groupe-e",
+    "name": "Groupe E SA",
+    "country": "CH",
+    "documents": [
+      { "title": "Se raccorder (conditions générales de raccordement 2026)", "url": "https://www.groupe-e.ch/fr/electricite/reseau/raccordement" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Fribourg"],
+    "rules": {}
+  },
+  {
+    "id": "ch-ibc-energie-wasser-chur",
+    "name": "IBC Energie Wasser Chur",
+    "country": "CH",
+    "documents": [
+      { "title": "Werkvorschriften Strom (WV CH 2025 und Anhang IBC 2026)", "url": "https://ibc-chur.ch/werkvorschriften-strom/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["7023", "7026", "7063", "7064"],
+    "towns": ["Chur"],
+    "rules": {}
+  },
+  {
+    "id": "ch-viteos",
+    "name": "Viteos SA",
+    "country": "CH",
+    "documents": [
+      { "title": "Dispositions particulières Viteos aux PDIE Suisse", "url": "https://www.viteos.ch/wp-content/uploads/2024/07/Dispositions-particulieres-Viteos-aux-PDIE-Suisse_V4.0.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "towns": ["Neuchâtel"],
+    "rules": {}
+  },
+  {
+    "id": "ch-wwz-energie",
+    "name": "WWZ Energie AG",
+    "country": "CH",
+    "documents": [
+      { "title": "Stromanschluss melden (Werkvorschriften Zentralschweiz)", "url": "https://www.wwz.ch/de/unternehmen/services/meldewesen/strom/stromanschluss-melden" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["6317"],
+    "towns": ["Zug"],
+    "rules": {}
+  }
+]

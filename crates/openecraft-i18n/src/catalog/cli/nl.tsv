@@ -5,7 +5,6 @@ Access token for changes	Toegangstoken voor wijzigingen
 Access token of a Vault session or an Autodesk account instead of user and password	Toegangstoken van een Vault-sessie of een Autodesk-account in plaats van gebruiker en wachtwoord
 Address of the Vault server, e.g. https://vault.example.com	Adres van de Vault-server, bijv. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Voegt een afbeelding (bijv. het bedrijfslogo) toe aan een titelblok van het project; zonder bestand toont het het projectlogo
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Voegt de formulierbibliotheek van het bedrijf van de onderdelenserver (titelblokken, rapportschema's, plotkaders) aan het project toe
 Adds the definitions and schemes of a property library file to the project	Voegt de definities en schema's van een eigenschappenbibliotheekbestand toe aan het project
 All project files of a folder	Alle projectbestanden van een map
 Also list the code of every object class	Ook de code van elke objectklasse weergeven

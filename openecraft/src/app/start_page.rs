@@ -14,7 +14,7 @@ impl App {
             ui.add_space(12.0);
             ui.label(RichText::new(tr("Start")).strong());
             ui.horizontal_wrapped(|ui| {
-                for c in [Cmd::NewProject, Cmd::Open, Cmd::OpenDemo, Cmd::NewFromTemplateFile] {
+                for c in [Cmd::NewProject, Cmd::ProjectWizard, Cmd::Open, Cmd::OpenDemo, Cmd::NewFromTemplateFile] {
                     let d = commands::def(c);
                     let r = super::backstage::tile(ui, d.icon, tr(d.title));
                     let r = if d.tip.is_empty() { r } else { r.on_hover_text(tr(d.tip)) };

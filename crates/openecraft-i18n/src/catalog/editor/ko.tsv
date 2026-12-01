@@ -955,7 +955,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Porta
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header row	머리글 행
 Heat map	열 지도
-Heating	히터
 Heating elements, heating circuit manifolds and control boxes	발열체, 난방 분배기 및 제어 박스
 Height (mm)	높이(mm)
 Height above sea level	해발 고도
@@ -1432,7 +1431,6 @@ No subprojects were taken out of this project.	이 프로젝트에서 반출된 
 No terminal strips: place terminals in a schematic first.	단자대 없음: 먼저 회로도에 단자를 배치하세요.
 No user symbols yet. Create one or copy a built-in symbol.	아직 사용자 심볼이 없습니다. 새로 만들거나 기본 제공 심볼을 복사하세요.
 Node	노드
-None	없음
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}

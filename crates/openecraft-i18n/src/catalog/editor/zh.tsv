@@ -958,7 +958,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TI
 Head (CPU / coupler)	头模块（CPU / 耦合器）
 Header row	标题行
 Heat map	热分布图
-Heating	加热
 Heating elements, heating circuit manifolds and control boxes	加热元件、供暖分配器和控制盒
 Height (mm)	高度 (mm)
 Height above sea level	海拔高度
@@ -1435,7 +1434,6 @@ No subprojects were taken out of this project.	尚未从此项目中移出任何
 No terminal strips: place terminals in a schematic first.	无端子排：请先在原理图中放置端子。
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 Node	节点
-None	无
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 Not a page template file: {}	不是页模板文件：{}

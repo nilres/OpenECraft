@@ -312,6 +312,23 @@ fn company_forms_are_published_and_added_to_projects() {
 }
 
 #[test]
+fn grid_operator_profiles_are_shared_on_the_parts_server() {
+    let srv = server();
+    let mut s = session_with(&srv);
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap_err().contains("no grid operator profiles"));
+    assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap_err().contains("no grid operator profiles"));
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
+    run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
+    assert!(srv.libraries.borrow()["grid_operators"].contains("de-local"));
+    run(&mut s, "new_project", json!({ "discard": true })).unwrap();
+    let got = run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap();
+    assert_eq!(got["imported"], json!(["de-local"]));
+    assert_eq!(s.project().unwrap().grid.profiles[0].name, "Local grid");
+}
+
+#[test]
 fn eplan_uses_shared_pat_without_caching_it_or_requiring_a_token_argument() {
     struct SharedCredentials(std::sync::Arc<std::sync::Mutex<String>>);
     impl openecraft_client::credentials::CredentialStore for SharedCredentials {

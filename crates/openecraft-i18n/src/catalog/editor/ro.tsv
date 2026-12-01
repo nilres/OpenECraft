@@ -970,7 +970,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configura
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header row	Rând de antet
 Heat map	Hartă termică
-Heating	Încălzire
 Heating elements, heating circuit manifolds and control boxes	Elemente de încălzire, distribuitoare de încălzire și cutii de reglare
 Height (mm)	Înălțime (mm)
 Height above sea level	Altitudine
@@ -1464,7 +1463,6 @@ No subprojects were taken out of this project.	Din acest proiect nu a fost extra
 No terminal strips: place terminals in a schematic first.	Fără șiruri de borne: plasați mai întâi borne într-o schemă.
 No user symbols yet. Create one or copy a built-in symbol.	Încă nu există simboluri ale utilizatorului. Creați unul sau copiați un simbol integrat.
 Node	Nod
-None	Niciuna
 None – draw it with the redline / greenline tools of the toolbar.	Niciuna – desenați-le cu instrumentele redline / greenline din bara de instrumente.
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
 Not a page template file: {}	Nu este un fișier de șabloane de pagină: {}

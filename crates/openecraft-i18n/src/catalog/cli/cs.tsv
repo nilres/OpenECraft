@@ -5,7 +5,6 @@ Access token for changes	Přístupový token pro změny
 Access token of a Vault session or an Autodesk account instead of user and password	Přístupový token relace Vault nebo účtu Autodesk místo uživatele a hesla
 Address of the Vault server, e.g. https://vault.example.com	Adresa serveru Vault, např. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Přidá obrázek (např. logo firmy) do rohového razítka projektu; bez souboru zobrazí logo projektu
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Přidá do projektu knihovnu formulářů firmy ze serveru dílů (razítka, schémata sestav, rámečky výkresů)
 Adds the definitions and schemes of a property library file to the project	Přidá do projektu definice a schémata ze souboru knihovny vlastností
 All project files of a folder	Všechny projektové soubory složky
 Also list the code of every object class	Vypsat také kód každé třídy objektů

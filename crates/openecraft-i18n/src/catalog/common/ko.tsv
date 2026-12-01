@@ -229,6 +229,7 @@ Harness data	하네스 데이터
 Harness tag, e.g. -WH1	하네스 태그(예: -WH1)
 Harness {} has no wires	하네스 {}에 전선이 없습니다
 Harnesses	하네스
+Heating	히터
 Height	높이
 Height above floor	바닥으로부터의 높이
 Highest short-circuit current	최대 단락 전류
@@ -345,6 +346,7 @@ Never	안 함
 New group	새 그룹
 New installation	신규 설치
 New name	새 이름
+Next	다음
 Next inspection	다음 점검
 Next page	다음 페이지
 No	아니요
@@ -375,6 +377,7 @@ No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
 Nominal size	호칭경
+None	없음
 Not OK	OK 아님
 Not a language code: {}	언어 코드가 아님: {}
 Not a macro file: {}	매크로 파일이 아님: {}
@@ -445,6 +448,7 @@ Password	암호
 Phase sequence	상순
 Phases	상
 Phone	전화
+Photovoltaics	태양광
 Picture	이미지
 Pieces	개수
 Pin	핀

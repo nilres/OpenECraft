@@ -970,7 +970,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarek
 Head (CPU / coupler)	Hoved (CPU / kobler)
 Header row	Overskriftsrække
 Heat map	Varmekort
-Heating	Opvarmning
 Heating elements, heating circuit manifolds and control boxes	Varmelegemer, gulvvarmefordelere og reguleringsbokse
 Height (mm)	Højde (mm)
 Height above sea level	Højde over havet
@@ -1464,7 +1463,6 @@ No subprojects were taken out of this project.	Der er ikke udtaget delprojekter 
 No terminal strips: place terminals in a schematic first.	Ingen klemrækker: Placer først klemmer i et diagram.
 No user symbols yet. Create one or copy a built-in symbol.	Endnu ingen brugersymboler. Opret et, eller kopiér et indbygget symbol.
 Node	Knude
-None	Ingen
 None – draw it with the redline / greenline tools of the toolbar.	Ingen – tegn dem med redline- / greenline-værktøjerne på værktøjslinjen.
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 Not a page template file: {}	Ikke en sideskabelonfil: {}

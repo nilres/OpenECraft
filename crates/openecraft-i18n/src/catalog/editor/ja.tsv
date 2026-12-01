@@ -957,7 +957,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Porta
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header row	ヘッダー行
 Heat map	ヒートマップ
-Heating	ヒーター
 Heating elements, heating circuit manifolds and control boxes	発熱体、暖房ヘッダーと制御ボックス
 Height (mm)	高さ (mm)
 Height above sea level	標高
@@ -1434,7 +1433,6 @@ No subprojects were taken out of this project.	このプロジェクトから切
 No terminal strips: place terminals in a schematic first.	端子台がありません: 最初に回路図に端子を配置してください。
 No user symbols yet. Create one or copy a built-in symbol.	ユーザーシンボルはまだありません。作成するか、組み込みシンボルをコピーしてください。
 Node	ノード
-None	なし
 None – draw it with the redline / greenline tools of the toolbar.	なし – ツールバーのレッドライン / グリーンラインツールで描画してください。
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 Not a page template file: {}	ページテンプレートファイルではありません: {}

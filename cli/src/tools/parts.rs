@@ -113,12 +113,15 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "parts_company_forms",
-        help: tr_const!("Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project"),
-        params: &[optional(
-            "publish",
-            Kind::Bool,
-            tr_const!("Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)"),
-        )],
+        help: tr_const!("Adds the company's form library of the parts server (title blocks, report schemes, plot frames) or its grid operator profiles to the project"),
+        params: &[
+            optional(
+                "publish",
+                Kind::Bool,
+                tr_const!("Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)"),
+            ),
+            optional("library", Kind::Str, tr_const!("forms (default) or grid_operators: the grid operator profiles the project brings along")),
+        ],
         needs_project: true,
         run: company_forms,
     },
@@ -397,6 +400,11 @@ fn file(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_core::forms::{self, FormLibrary};
+    match a.str("library").unwrap_or("forms") {
+        "forms" => {}
+        "grid_operators" => return grid_profiles(s, a),
+        other => return Err(tr_fmt!("Unknown library: {}", other)),
+    }
     if a.flag("publish") {
         return publish_company_forms(s);
     }
@@ -415,6 +423,23 @@ fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
     let json = serde_json::to_string(&lib).unwrap_or_default();
     s.server.save_library(openecraft_parts::api::FORMS_LIBRARY, &json)?;
     Ok(json!({ "title_blocks": lib.title_blocks.len(), "schemes": lib.schemes.len(), "frames": lib.frames.len(), "bytes": json.len() }))
+}
+
+fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {
+    use openecraft_core::grid;
+    if a.flag("publish") {
+        let profiles = s.project()?.grid.profiles.clone();
+        if profiles.is_empty() {
+            return Err(tr("The project brings no grid operator profiles along").into());
+        }
+        s.server.save_library(grid::LIBRARY, &grid::export(&profiles))?;
+        return Ok(json!({ "published": profiles.iter().map(|p| p.id.clone()).collect::<Vec<_>>() }));
+    }
+    let json = s.server.library(grid::LIBRARY)?.ok_or_else(|| tr("The parts server has no grid operator profiles yet").to_string())?;
+    let profiles = grid::import(&json)?;
+    let ids: Vec<String> = profiles.iter().map(|p| p.id.clone()).collect();
+    grid::add_profiles(s.project_mut()?, profiles);
+    Ok(json!({ "imported": ids }))
 }
 
 fn catalogs(s: &mut Session, _: &Args) -> Result<Value, String> {

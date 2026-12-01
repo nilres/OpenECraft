@@ -145,10 +145,14 @@ fn the_rails_of_other_panels() {
     let narrow = get("1V3A");
     assert_eq!(panel_rails(narrow, 1050.0), [150.0, 275.0, 400.0, 525.0, 650.0, 775.0, 900.0]);
     assert_eq!(rail_part(narrow), "GEN.RAIL-TS35X15-1M");
-    // Blind panels, meter panels and the cabinets carry none.
-    for t in ["1B3A", "FD17R", "A37"] {
+    // Blind panels and the cabinets carry none, a meter panel one in the connection room
+    // after the meter at its top (300 mm high, 150 mm in a panel of six rows).
+    for t in ["1B3A", "A37"] {
         assert!(panel_rails(get(t), 1050.0).is_empty(), "{t}");
     }
+    assert_eq!(panel_rails(get("FD17R"), 1050.0), [150.0]);
+    assert_eq!(panel_rails(get("BF16A2"), 900.0), [75.0]);
+    assert_eq!(panel_rails(get("FD17R"), 1350.0), [150.0]);
     // Part data of any other panel.
     let mut other = Part { number: "X.PANEL".into(), tech_data: "Device rows: 2".into(), ..Default::default() };
     assert_eq!(panel_rails(&other, 300.0), [75.0, 225.0]);
@@ -325,4 +329,15 @@ fn the_covers_of_all_panels_are_taken_off_and_fitted_at_once() {
     assert_eq!((covers(&prj, Some(ei)), set_covers(&mut prj, None, false)), ((0, 2), 0));
     assert_eq!(set_covers(&mut prj, None, true), 2);
     assert_eq!(covers(&prj, None), (2, 0));
+}
+
+#[test]
+fn the_rails_of_a_panel_with_its_connection_point_zone_at_the_bottom() {
+    let parts = bundled::load("hager").unwrap().parts;
+    let get = |t: &str| parts.iter().find(|p| p.type_number == t).unwrap();
+    // Hager's distribution panels: rows of 150 mm, the APZ below five rails.
+    assert_eq!(panel_rails(get("ZU37VT5APZ2"), 1050.0), [75.0, 225.0, 375.0, 525.0, 675.0]);
+    assert_eq!(panel_rails(get("ZU37KS"), 1050.0).len(), 7);
+    assert!(openecraft_parts::cabinet::panel(get("ZU37VT5APZ2")).unwrap().apz);
+    assert_eq!(panel_rails(get("ZH3EL22T"), 1050.0), [150.0]);
 }

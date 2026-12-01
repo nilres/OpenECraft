@@ -13,6 +13,7 @@
 //! - the HTTP API types of the parts server ([`api`]), its data portal model
 //!   (catalogs, lifecycle, attachments, users, faceted search, update check: [`portal`])
 //! - accessories that fit other parts ([`accessory`])
+//! - meter cabinets, their panels and the roles of devices in them ([`cabinet`])
 //! - the EPLAN product groups with their exchange numbers ([`productgroups`])
 //! - pin layouts and mating faces of plug connectors ([`connector`])
 //! - the version history of `CHANGELOG.md` ([`changelog`])
@@ -23,6 +24,7 @@ pub mod api;
 pub mod base64;
 mod bmecat;
 pub mod bundled;
+pub mod cabinet;
 mod catalog;
 pub mod changelog;
 mod connection;

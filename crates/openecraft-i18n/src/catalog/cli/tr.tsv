@@ -5,7 +5,6 @@ Access token for changes	Değişiklikler için erişim belirteci
 Access token of a Vault session or an Autodesk account instead of user and password	Kullanıcı ve parola yerine bir Vault oturumunun veya Autodesk hesabının erişim belirteci
 Address of the Vault server, e.g. https://vault.example.com	Vault sunucusunun adresi, ör. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Projenin bir antedine bir görüntü (ör. şirket logosu) ekler; dosya olmadan proje logosunu gösterir
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Parça sunucusundaki şirket form kütüphanesini (antetler, rapor şemaları, çizim çerçeveleri) projeye ekler
 Adds the definitions and schemes of a property library file to the project	Bir özellik kütüphanesi dosyasının tanımlarını ve şemalarını projeye ekler
 All project files of a folder	Bir klasörün tüm proje dosyaları
 Also list the code of every object class	Her nesne sınıfının kodunu da listele

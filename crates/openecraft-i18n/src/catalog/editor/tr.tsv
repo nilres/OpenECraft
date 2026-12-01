@@ -970,7 +970,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Porta
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header row	Başlık satırı
 Heat map	Isı haritası
-Heating	Isıtma
 Heating elements, heating circuit manifolds and control boxes	Isıtıcı elemanlar, ısıtma devresi kollektörleri ve kontrol kutuları
 Height (mm)	Yükseklik (mm)
 Height above sea level	Deniz seviyesinden yükseklik
@@ -1464,7 +1463,6 @@ No subprojects were taken out of this project.	Bu projeden hiçbir alt proje dı
 No terminal strips: place terminals in a schematic first.	Klemens şeridi yok: önce bir şemaya klemens yerleştirin.
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 Node	Düğüm
-None	Yok
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 Not a page template file: {}	Sayfa şablonu dosyası değil: {}

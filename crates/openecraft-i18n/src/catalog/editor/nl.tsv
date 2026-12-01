@@ -970,7 +970,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarec
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header row	Koprij
 Heat map	Warmtekaart
-Heating	Verwarming
 Heating elements, heating circuit manifolds and control boxes	Verwarmingselementen, verdelers voor vloerverwarming en regelboxen
 Height (mm)	Hoogte (mm)
 Height above sea level	Hoogte boven zeeniveau
@@ -1464,7 +1463,6 @@ No subprojects were taken out of this project.	Uit dit project zijn geen deelpro
 No terminal strips: place terminals in a schematic first.	Geen klemmenstroken: plaats eerst klemmen in een schema.
 No user symbols yet. Create one or copy a built-in symbol.	Nog geen gebruikerssymbolen. Maak er een of kopieer een ingebouwd symbool.
 Node	Knooppunt
-None	Geen
 None – draw it with the redline / greenline tools of the toolbar.	Geen – teken ze met de redline- / greenline-gereedschappen van de werkbalk.
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
 Not a page template file: {}	Geen paginasjabloonbestand: {}

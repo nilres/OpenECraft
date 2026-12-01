@@ -369,10 +369,15 @@ const RAIL_MARGIN: f32 = 10.0;
 
 /// The mounting rails a panel accessory of height `h` carries: as many as its part data
 /// `Device rows` says, for a distribution panel without it one per row of its module
-/// spaces (12 per field width), else none. Their centre lines (y from the top of the panel) in its
+/// spaces (12 per field width), for a meter panel one in the connection room after the
+/// meter (AAR, [`aar_rail`]), else none. Their centre lines (y from the top of the panel) in its
 /// rows (`Rows`, `Row spacing`), in the lowest rows when it has fewer rails than rows
-/// (a connection point zone above them).
+/// (a connection point zone above them), in the highest ones when its connection point
+/// zone is at the bottom (`Connection point zone: bottom`).
 pub fn panel_rails(part: &Part, h: f32) -> Vec<f32> {
+    if let Some(y) = aar_rail(part, h) {
+        return vec![y];
+    }
     let rows = parts::count_value(part, "Rows");
     let distribution = || {
         let fields = parts::count_value(part, "Fields").unwrap_or(1).max(1);
@@ -385,7 +390,23 @@ pub fn panel_rails(part: &Part, h: f32) -> Vec<f32> {
     let rows = rows.unwrap_or(rails).max(rails);
     let pitch = super::tech_number(part, "Row spacing").filter(|s| *s > 0.0 && *s * rows as f32 <= h + 0.5).unwrap_or(h / rows as f32);
     let top = (h - pitch * rows as f32) / 2.0;
-    (rows - rails..rows).map(|i| top + pitch * (i as f32 + 0.5)).collect()
+    let first = if part.tech_value("Connection point zone").is_some_and(|v| v.trim().eq_ignore_ascii_case("bottom")) { 0 } else { rows - rails };
+    (first..first + rails).map(|i| top + pitch * (i as f32 + 0.5)).collect()
+}
+
+/// Height of the meter field (meter and room for additional devices) and of the
+/// connection room before the meter (NAR) below it in a meter panel (DIN VDE 0603-1), mm.
+const METER_FIELD: f32 = 450.0;
+const NAR: f32 = 300.0;
+
+/// The rail of the connection room after the meter (AAR) of a meter panel of height
+/// `h`: at the top, over the meter field and the connection room before the meter, 300
+/// mm high (150 in a panel of six rows), for the main switch and the terminals after
+/// the meter. Its centre line from the top of the panel; None for other panels.
+pub fn aar_rail(part: &Part, h: f32) -> Option<f32> {
+    let meters = part.subgroup == "Meter panel" && parts::count_value(part, "Meter places").unwrap_or(0) > 0;
+    let room = (h - METER_FIELD - NAR).min(300.0);
+    (meters && room >= 100.0).then_some(room / 2.0)
 }
 
 /// Zinc-plated sheet steel of the frame of a panel and its brackets, the white plastic

@@ -232,6 +232,7 @@ Harness data	Dati cablaggio
 Harness tag, e.g. -WH1	Sigla del cablaggio, ad es. -WH1
 Harness {} has no wires	Il cablaggio {} non ha conduttori
 Harnesses	Cablaggi
+Heating	Riscaldamento
 Height	Altezza
 Height above floor	Altezza dal pavimento
 Highest short-circuit current	Corrente di cortocircuito massima
@@ -348,6 +349,7 @@ Never	Mai
 New group	Nuovo gruppo
 New installation	Nuovo impianto
 New name	Nuovo nome
+Next	Avanti
 Next inspection	Prossima ispezione
 Next page	Pagina successiva
 No	No
@@ -378,6 +380,7 @@ No symbol with id {}	Nessun simbolo con ID {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
 Nominal size	Diametro nominale
+None	Nessuno
 Not OK	Non OK
 Not a language code: {}	Non è un codice lingua: {}
 Not a macro file: {}	Non è un file di macro: {}
@@ -448,6 +451,7 @@ Password	Password
 Phase sequence	Senso ciclico delle fasi
 Phases	Fasi
 Phone	Telefono
+Photovoltaics	Fotovoltaico
 Picture	Immagine
 Pieces	Pezzi
 Pin	Pin

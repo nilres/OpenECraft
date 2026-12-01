@@ -232,6 +232,7 @@ Harness data	Date de cablaj
 Harness tag, e.g. -WH1	Identificatorul cablajului, de ex. -WH1
 Harness {} has no wires	Cablajul {} nu are conductoare
 Harnesses	Cablaje
+Heating	Încălzire
 Height	Înălțime
 Height above floor	Înălțime deasupra podelei
 Highest short-circuit current	Cel mai mare curent de scurtcircuit
@@ -348,6 +349,7 @@ Never	Niciodată
 New group	Grup nou
 New installation	Instalație nouă
 New name	Nume nou
+Next	Următorul
 Next inspection	Următoarea inspecție
 Next page	Pagina următoare
 No	Nu
@@ -378,6 +380,7 @@ No symbol with id {}	Niciun simbol cu ID-ul {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
 Nominal size	Diametru nominal
+None	Niciuna
 Not OK	Nu este OK
 Not a language code: {}	Nu este un cod de limbă: {}
 Not a macro file: {}	Nu este un fișier de macro-uri: {}
@@ -448,6 +451,7 @@ Password	Parolă
 Phase sequence	Succesiunea fazelor
 Phases	Faze
 Phone	Telefon
+Photovoltaics	Fotovoltaic
 Picture	Imagine
 Pieces	Bucăți
 Pin	Pin
