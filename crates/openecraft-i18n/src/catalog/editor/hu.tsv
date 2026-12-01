@@ -282,6 +282,7 @@ Card	Kártya
 Cards without station: {}	Állomás nélküli kártyák: {}
 Cell temperatures of the strings	A stringek cellahőmérsékletei
 Centre	Közép
+Chain: outgoing points to the next page, incoming points to the previous one	Lánc: kimenő pontok a következő oldalra, bejövők az előzőre
 Change project properties of the selected projects	A kijelölt projektek projekttulajdonságainak módosítása
 Change request	Módosítási kérelem
 Change requests	Módosítási kérelmek
@@ -525,6 +526,7 @@ Decimals	Tizedesjegyek
 Default	Alapértelmezett
 Default (part data or definition)	Alapértelmezés (alkatrészadatok vagy definíció)
 Default ({})	Alapértelmezett ({})
+Default for new projects	Alapértelmezés új projektekhez
 Default label	Alapértelmezett felirat
 Default medium	Alapértelmezett közeg
 Default rules	Alapértelmezett szabályok
@@ -1435,6 +1437,7 @@ Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number prefix	Számelőtag
 Number wires	Vezetékek számozása
+Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
 Numbering	Számozás
 Numbers removed from {} wires	Számok eltávolítva {} vezetékről
 Numeric	Szám
@@ -1571,6 +1574,7 @@ Page macro {} inserted as page {}	A(z) {} oldalmakró beszúrva {}. oldalként
 Page macro: {}	Oldalmakró: {}
 Page name / number	Oldalnév / -szám
 Page numbers count	Oldalszámozás
+Page of the target	A cél oldala
 Page properties…	Oldaltulajdonságok…
 Page template {} saved	A(z) {} oldalsablon mentve
 Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik projektből
@@ -2418,6 +2422,7 @@ Used on {} of {} pages	{} / {} oldalon használatban
 User / group	Felhasználó / csoport
 User defined property	Felhasználó által definiált tulajdonság
 User names, separated by commas	Felhasználónevek vesszővel elválasztva
+User setting: the page of the target in projects created with New project	Felhasználói beállítás: a cél oldala az Új projekt paranccsal létrehozott projektekben
 Value set	Értékkészlet
 Value sets	Értékkészletek
 Values	Értékek
