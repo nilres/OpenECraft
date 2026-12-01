@@ -232,6 +232,7 @@ Harness data	Johtosarjan tiedot
 Harness tag, e.g. -WH1	Johtosarjan tunnus, esim. -WH1
 Harness {} has no wires	Johtosarjassa {} ei ole johtoja
 Harnesses	Johtosarjat
+Heating	Lämmitys
 Height	Korkeus
 Height above floor	Korkeus lattiasta
 Highest short-circuit current	Suurin oikosulkuvirta
@@ -348,6 +349,7 @@ Never	Ei koskaan
 New group	Uusi ryhmä
 New installation	Uusi asennus
 New name	Uusi nimi
+Next	Seuraava
 Next inspection	Seuraava tarkastus
 Next page	Seuraava sivu
 No	Ei
@@ -378,6 +380,7 @@ No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 Nominal size	Nimelliskoko
+None	Ei mitään
 Not OK	Ei OK
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
@@ -448,6 +451,7 @@ Password	Salasana
 Phase sequence	Vaihejärjestys
 Phases	Vaiheet
 Phone	Puhelin
+Photovoltaics	Aurinkosähkö
 Picture	Kuva
 Pieces	Kappaleet
 Pin	Nasta

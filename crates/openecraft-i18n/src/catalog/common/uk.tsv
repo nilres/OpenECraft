@@ -232,6 +232,7 @@ Harness data	Дані джгута
 Harness tag, e.g. -WH1	Позначення джгута, напр. -WH1
 Harness {} has no wires	Джгут {} не має проводів
 Harnesses	Джгути
+Heating	Обігрів
 Height	Висота
 Height above floor	Висота над підлогою
 Highest short-circuit current	Найбільший струм короткого замикання
@@ -348,6 +349,7 @@ Never	Ніколи
 New group	Нова група
 New installation	Нова установка
 New name	Нова назва
+Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка
 No	Ні
@@ -378,6 +380,7 @@ No symbol with id {}	Немає символу з ідентифікатором
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
 Nominal size	Номінальний розмір
+None	Немає
 Not OK	Не OK
 Not a language code: {}	Не код мови: {}
 Not a macro file: {}	Не файл макросів: {}
@@ -448,6 +451,7 @@ Password	Пароль
 Phase sequence	Чергування фаз
 Phases	Фази
 Phone	Телефон
+Photovoltaics	Фотовольтаїка
 Picture	Зображення
 Pieces	Штук
 Pin	Штир

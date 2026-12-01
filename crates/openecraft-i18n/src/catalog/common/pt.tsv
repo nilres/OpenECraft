@@ -232,6 +232,7 @@ Harness data	Dados do chicote
 Harness tag, e.g. -WH1	Identificador do chicote, por exemplo, -WH1
 Harness {} has no wires	O chicote {} não tem fios
 Harnesses	Chicotes
+Heating	Aquecimento
 Height	Altura
 Height above floor	Altura acima do piso
 Highest short-circuit current	Maior corrente de curto-circuito
@@ -348,6 +349,7 @@ Never	Nunca
 New group	Novo grupo
 New installation	Instalação nova
 New name	Novo nome
+Next	Próximo
 Next inspection	Próxima inspeção
 Next page	Próxima página
 No	Não
@@ -378,6 +380,7 @@ No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 Nominal size	Diâmetro nominal
+None	Nenhum
 Not OK	Não OK
 Not a language code: {}	Não é um código de idioma: {}
 Not a macro file: {}	Não é um arquivo de macro: {}
@@ -448,6 +451,7 @@ Password	Senha
 Phase sequence	Sequência de fases
 Phases	Fases
 Phone	Telefone
+Photovoltaics	Fotovoltaica
 Picture	Imagem
 Pieces	Unidades
 Pin	Pino

@@ -5,7 +5,6 @@ Access token for changes	変更用のアクセストークン
 Access token of a Vault session or an Autodesk account instead of user and password	ユーザーとパスワードの代わりに使用する、Vault セッションまたは Autodesk アカウントのアクセストークン
 Address of the Vault server, e.g. https://vault.example.com	Vault サーバーのアドレス (例: https://vault.example.com)
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	プロジェクトの表題欄に画像（例: 会社のロゴ）を追加します。ファイルがない場合はプロジェクトのロゴを表示します
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	部品サーバーの会社のフォームライブラリ（表題欄、レポートスキーム、図枠）をプロジェクトに追加します
 Adds the definitions and schemes of a property library file to the project	プロパティライブラリファイルの定義とスキームをプロジェクトに追加します
 All project files of a folder	フォルダー内のすべてのプロジェクトファイル
 Also list the code of every object class	各オブジェクトクラスのコードも一覧表示

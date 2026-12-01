@@ -232,6 +232,7 @@ Harness data	Kabelboomgegevens
 Harness tag, e.g. -WH1	Aanduiding van de kabelboom, bijv. -WH1
 Harness {} has no wires	Kabelboom {} heeft geen draden
 Harnesses	Kabelbomen
+Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
 Highest short-circuit current	Hoogste kortsluitstroom
@@ -348,6 +349,7 @@ Never	Nooit
 New group	Nieuwe groep
 New installation	Nieuwe installatie
 New name	Nieuwe naam
+Next	Volgende
 Next inspection	Volgende keuring
 Next page	Volgende pagina
 No	Nee
@@ -378,6 +380,7 @@ No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
 Nominal size	Nominale diameter
+None	Geen
 Not OK	Niet OK
 Not a language code: {}	Geen taalcode: {}
 Not a macro file: {}	Geen macrobestand: {}
@@ -448,6 +451,7 @@ Password	Wachtwoord
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon
+Photovoltaics	Fotovoltaïsche systemen
 Picture	Afbeelding
 Pieces	Stuks
 Pin	Pen

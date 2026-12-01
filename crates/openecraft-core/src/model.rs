@@ -42,6 +42,7 @@ pub mod revision;
 pub mod compare;
 pub mod properties;
 pub mod electrical;
+pub mod grid;
 pub mod integration;
 pub mod field;
 pub mod plc_hw;
@@ -202,6 +203,10 @@ pub struct Project {
     /// Supply, installation conditions, safety functions and rule sets.
     #[serde(skip_serializing_if = "electrical::Electrical::is_default")]
     pub electrical: electrical::Electrical,
+    /// Country, grid operator and site of the grid connection and the profiles of
+    /// grid operators the project brings along (`crate::grid`).
+    #[serde(skip_serializing_if = "grid::Grid::is_default")]
+    pub grid: grid::Grid,
     /// User defined properties, function definitions and placement schemes.
     #[serde(skip_serializing_if = "properties::Library::is_empty")]
     pub property_db: properties::Library,
@@ -276,6 +281,7 @@ impl Default for Project {
             review: Default::default(),
             inspection: Default::default(),
             electrical: Default::default(),
+            grid: Default::default(),
             property_db: Default::default(),
             field: Default::default(),
             subprojects: Default::default(),

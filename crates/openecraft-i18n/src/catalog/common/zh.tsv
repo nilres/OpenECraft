@@ -229,6 +229,7 @@ Harness data	线束数据
 Harness tag, e.g. -WH1	线束标识符，例如 -WH1
 Harness {} has no wires	线束 {} 没有导线
 Harnesses	线束
+Heating	加热
 Height	高度
 Height above floor	离地高度
 Highest short-circuit current	最大短路电流
@@ -345,6 +346,7 @@ Never	从不
 New group	新建组
 New installation	新安装
 New name	新名称
+Next	下一页
 Next inspection	下次检验
 Next page	下一页
 No	否
@@ -375,6 +377,7 @@ No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block of the project named {}	项目中没有名为 {} 的标题栏
 Nominal size	公称尺寸
+None	无
 Not OK	不合格
 Not a language code: {}	不是语言代码：{}
 Not a macro file: {}	不是宏文件：{}
@@ -445,6 +448,7 @@ Password	密码
 Phase sequence	相序
 Phases	相
 Phone	电话
+Photovoltaics	光伏
 Picture	图片
 Pieces	件数
 Pin	插针

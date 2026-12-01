@@ -5,7 +5,6 @@ Access token for changes	用于更改的访问令牌
 Access token of a Vault session or an Autodesk account instead of user and password	Vault 会话或 Autodesk 帐户的访问令牌，代替用户和密码
 Address of the Vault server, e.g. https://vault.example.com	Vault 服务器地址，例如 https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	向项目的标题栏添加图像（例如公司标志）；没有文件时显示项目标志
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	将零件服务器上的公司表单库（标题栏、报表方案、图框）添加到项目中
 Adds the definitions and schemes of a property library file to the project	将属性库文件的定义和方案添加到项目中
 All project files of a folder	文件夹中的所有项目文件
 Also list the code of every object class	同时列出每个对象类别的代码

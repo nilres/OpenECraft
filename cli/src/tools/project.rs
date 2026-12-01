@@ -23,6 +23,7 @@ pub static TOOLS: &[Tool] = &[
             optional("example", Kind::Str, tr_const!("Start from an example project (names: list_examples)")),
             optional("template", Kind::Str, tr_const!("Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file")),
             optional("values", Kind::Object, tr_const!("Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default")),
+            optional("wizard", Kind::Object, tr_const!("Start from the project wizard for meter cabinets with these answers (see plan_meter_cabinet)")),
             optional("edit", Kind::Bool, tr_const!("Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)")),
             optional("overwrite", Kind::Bool, tr_const!("Replace the file at path if it exists")),
             DISCARD,
@@ -134,6 +135,9 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         sample::demo_project()
     } else if let Some(key) = a.str("example") {
         sample::example(key).ok_or_else(|| tr_fmt!("Unknown example {}: see list_examples", key))?
+    } else if let Some(answers) = a.value("wizard") {
+        let w: openecraft_core::project_wizard::Wizard = serde_json::from_value(answers.clone()).map_err(|e| tr_fmt!("Not valid answers of the wizard: {}", e))?;
+        openecraft_core::project_wizard::build(&w, &openecraft_core::project_wizard::catalog())?
     } else if let Some(t) = a.str("template") {
         let template = super::templates::find(s, t)?;
         if a.flag("edit") {

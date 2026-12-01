@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "de",
+    "name": "Germany (VDE-AR-N 4100, TAB 2026)",
+    "country": "DE",
+    "documents": [
+      { "title": "VDE-AR-N 4100:2026-04, Technische Anschlussregeln Niederspannung", "url": "https://www.vde.com/de/fnn/arbeitsgebiete/tar/tar-niederspannung" },
+      { "title": "BDEW, Technische Anschlussbedingungen Niederspannung (TAB 2026)", "url": "https://www.bdew.de/energie/technische-anschlussbedingungen-niederspannung-tab-2026/" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "VDE-AR-N 4100 itself was not read: the values come from the BDEW TAB 2026 and summaries of the manufacturers. The 2019 edition may be applied until 31 March 2027.",
+      "Meter field 450 mm high: 300 mm for the meter and 150 mm room for additional devices (RfZ, 12 modules) for the smart meter gateway and the control box (section 14a EnWG).",
+      "Connection room before the meter (NAR) 300 mm high with a 5-pole busbar and the selective main circuit breaker, operable by laypersons, lockable and sealable. The main line must not enter from above.",
+      "Connection room after the meter (AAR) 300 mm high, no circuit distributor: main switch or residual current device, main line branch terminal, control terminal strip, RJ45 (CLS), up to three single-phase circuits up to 16 A, surge arrester of type 1 or 2.",
+      "Since the 2026 edition a main switch in the AAR is required after a meter place for 3-point mounting, not after a BKE-I place.",
+      "Connection point zone (APZ) at least 300 mm high with its own sealable cover, at the top or bottom edge inside the cabinet, supplied from the NAR, with a Cat. 5 link to the RfZ.",
+      "Main supply for at least 63 A, sized to DIN 18015-1, voltage drop at most 0.5 %. Meter wiring at least 10 mm2 flexible.",
+      "Direct metering up to 63 A; above it the metering is agreed with the grid operator (semi-indirect up to 200 A after VDE-AR-N 4100).",
+      "The metering point operator decides between direct and transformer-rated metering and between 3-point mounting and plug-in meters; the grid operator gives the network system and the size of the service fuse.",
+      "The surge arrester follows from DIN VDE 0100-443 and -534; a combined arrester may sit in the NAR."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"],
+      "direct_metering_max": 63.0,
+      "main_breaker": true,
+      "main_breaker_default": 35.0,
+      "main_breaker_max": 63.0,
+      "main_switch_three_point": true,
+      "apz": true,
+      "rfz": true,
+      "rfz_height": 150.0,
+      "surge_protection": true,
+      "surge_type1": true,
+      "meter_wiring": 10.0
+    }
+  },
+  {
+    "id": "de-stromnetz-berlin",
+    "name": "Stromnetz Berlin GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzungen und Konkretisierungen zur TAB NS Nord 2023, v2.0", "url": "https://www.stromnetz.berlin/files/globalassets/dokumente/technische-anschlussbedingungen/tab-ns-nord-2023/Ergaenzungen_Konkretisierungen_TAB_NS_Nord_2023_v2-0.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "eHZ on BKE-I by default, or 3-point mounting with a complete adapter.",
+      "3-point mounting for mainly commercial buildings (over 30,000 kWh a year or over 30 kW) and above 63 A.",
+      "Direct meters up to 100 A under conditions; current transformers 250, 500 and 1000 A.",
+      "APZ required in outdoor cabinets.",
+      "Mobile network at the meter at least -100 dBm (LTE), else a conduit to a place with reception."
+    ],
+    "postcodes": ["10115-10963", "10967-10997", "12043-12357", "12435-12437", "12487", "12524", "12527", "12555-13129", "13158-13469", "13505-13627", "14050-14089", "14129-14199"],
+    "towns": ["Berlin"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-netze-bw",
+    "name": "Netze BW GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzung zur TAB 2023 durch die Netze BW", "url": "https://assets.cdn.netze-bw.de/xytfb1vrn7of/1hliYAzGOiWEc8OCg00wyO/94ebcd0aa8b911c5fbcc377f83e371a2/ergaenzung-zur-tab-2023-durch-die-netze-bw.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "TN-C system at the connection point.",
+      "Load profile metering (over 100,000 kWh a year) needs a meter place for 3-point mounting and a 3-point control field: fuse up to 16 A / 25 kA, 7-core control cable.",
+      "Cabinets for transformer-rated metering must be of a type-sampled design."
+    ],
+    "rules": {
+      "network": "tn"
+    }
+  },
+  {
+    "id": "de-n-ergie",
+    "name": "N-ERGIE Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Erlaeuterungen und Hinweise zu Kapitel 7 der TAB (Zaehlerplaetze)", "url": "https://www.n-ergie-netz.de/public/remotemedien/media/nng/partner_2/installateur_1/info_1/strom_9/N_Erlaeuterungen_Hinweise_Kapitel_7.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "The customer chooses between 3-point mounting and BKE-I.",
+      "A meter place for 3-point mounting needs a meter plug-in terminal.",
+      "Fields of the TSG type for ripple control with a B10 A / 25 kA circuit breaker and 7-pole control terminals."
+    ],
+    "postcodes": ["90402-90425", "90429-90473", "90478-90491"],
+    "towns": ["Nuernberg", "Nürnberg"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-westnetz",
+    "name": "Westnetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Anforderungen und Hinweise zu gMSB-Zaehlerplaetzen", "url": "https://www.westnetz.de/content/dam/revu-global/westnetz/documents/bauen/ihr-weg-zum-netzanschluss/niederspannung/250901-anforderungen-hinweise-gmsb-zaehlerplaetze.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it.",
+      "BKE-I is the standard, 3-point mounting for load profile and transformer-rated metering.",
+      "No control terminal strip in the APZ or the RfZ.",
+      "A meter place for 3-point mounting without a control field or BKE-AZ adapter needs an additional room for additional devices (zRfZ)."
+    ],
+    "postcodes": ["41460-41470", "45127-45481", "45657-45665", "57072-57080"],
+    "towns": ["Essen", "Mülheim an der Ruhr", "Neuss", "Recklinghausen", "Siegen"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-avacon",
+    "name": "Avacon Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Erlaeuternde Ergaenzungen der Avacon Netz GmbH zur TAB NS Nord", "url": "https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/Energie_anschliessen/Stromnetz/TAB/Erl%C3%A4uternde_Erg%C3%A4nzungen_Avacon_Netz_GmbH_TAB_NS_Nord.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it.",
+      "A 3-pole main switch (not a residual current device) in the AAR after every meter.",
+      "BKE-I preferred.",
+      "Transformer-rated metering above 32 A / 44 A of continuous load."
+    ],
+    "postcodes": ["38226-38259"],
+    "towns": ["Salzgitter"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"],
+      "main_switch_every_meter": true
+    }
+  },
+  {
+    "id": "de-bayernwerk",
+    "name": "Bayernwerk Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Informationen fuer Elektrotechniker", "url": "https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/kommunen/installateure/bayernwerk-informationen-elektrotechniker.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it and from manufacturer tools.",
+      "BKE-I for new installations up to 63 A.",
+      "No audio-frequency ripple control; a control field only on request."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz"],
+      "control_field": false
+    }
+  },
+  {
+    "id": "de-bs-netz",
+    "name": "BS|NETZ GmbH (Braunschweig)",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzende Hinweise zu Zaehlerplaetzen 2026", "url": "https://www.bs-netz.de/fileadmin/BSNetz/Main_Menu/Partner/Installateure/Downloads___Links/Strom/Ergaenzende-Hinweise-zu-Zaehlerplaetzen-2026-4.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": ["Drawings for both meter mountings with selective main circuit breaker, surge arrester, APZ and a 6 A fuse."],
+    "postcodes": ["38100-38126"],
+    "towns": ["Braunschweig"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-hamburger-energienetze",
+    "name": "Hamburger Energienetze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung | Hamburger Energienetze (TAB NS Nord 2023 + Beiblatt)", "url": "https://www.hamburger-energienetze.de/verbrauchen-erzeugen/planen-anmelden/technische-anschlussbedingungen/niederspannung" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["20095-21037", "21073-21149", "22041-22111", "22115-22143", "22147-22395", "22399-22527", "22547-22769"],
+    "towns": ["Hamburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-swm-infrastruktur",
+    "name": "SWM Infrastruktur GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Mindestanforderungen – TAB-Niederspannung (BDEW TAB 2023 + Hinweise der SWM)", "url": "https://www.swm-infrastruktur.de/netzanschluss/strom/technische-mindestanforderungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["80331-81929"],
+    "towns": ["München"],
+    "rules": {}
+  },
+  {
+    "id": "de-rheinnetz",
+    "name": "RheinNetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz der RheinNetz GmbH (RNG), Ausgabe 09/2026", "url": "https://web.cdn.rheinnetz.de/cms/dokumente/anschlussbedingungen/tab-niederspannung-rng.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["50667-51103", "51107-51371", "51375-51381", "51427-51465", "51469"],
+    "towns": ["Köln", "Leverkusen", "Bergisch Gladbach"],
+    "rules": {}
+  },
+  {
+    "id": "de-nrm-netzdienste-rhein-main",
+    "name": "NRM Netzdienste Rhein-Main GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzsparte Strom – TAB für den Anschluss an das 0,4-kV-Niederspannungsnetz (gültig ab 01.01.2025)", "url": "https://www.nrm-netzdienste.de/de/netzanschluss/netzsparte-strom" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["60310-60386", "60389-60599"],
+    "towns": ["Frankfurt am Main"],
+    "rules": {}
+  },
+  {
+    "id": "de-netzgesellschaft-duesseldorf",
+    "name": "Netzgesellschaft Düsseldorf mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (Ergänzende Bedingungen zur TAB 2023 v2.0, gültig ab 01.08.2025)", "url": "https://www.netz-duesseldorf.de/netzanschluss/technische-anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["40210-40470", "40474-40629"],
+    "towns": ["Düsseldorf"],
+    "rules": {}
+  },
+  {
+    "id": "de-stuttgart-netze",
+    "name": "Stuttgart Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzungen zu den TAB 2023 (Stuttgart Netze GmbH, 21.12.2023)", "url": "https://www.stuttgart-netze.de/media//filer_public/86/a2/86a20cde-04d5-4cc8-998c-25688ff937e9/erganzungen_zu_den_tab_2023_202312.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["70173-70376", "70435-70619"],
+    "towns": ["Stuttgart"],
+    "rules": {}
+  },
+  {
+    "id": "de-netz-leipzig",
+    "name": "Netz Leipzig GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzung der Technischen Anschlussbedingungen 2023_V2.0 der Netz Leipzig GmbH", "url": "https://files.l.de/lde-typo3/Netz/Downloads/Netzanschluss/Strom/Ergaenzung_der_Technischen_Anschlussbedingungen_2023_V2.0_der_Netz_Leipzig_GmbH.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["04103-04157", "04159-04357"],
+    "towns": ["Leipzig"],
+    "rules": {}
+  },
+  {
+    "id": "de-dortmunder-netz",
+    "name": "Dortmunder Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz der Dortmunder Netz GmbH (gültig ab 01.01.2025)", "url": "https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Technische_Vorschriften/TAB_Niederspannung_DONETZ_2025-01-01_Final.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["44135-44225", "44229-44388"],
+    "towns": ["Dortmund"],
+    "rules": {}
+  },
+  {
+    "id": "de-wesernetz-bremen",
+    "name": "wesernetz Bremen GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB NS Nord 2023 v2.0 und Beiblatt (Ergänzungen wesernetz)", "url": "https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-bauende/downloads/strom/dokumente-fuer-mehrere-akkordeons/netze_hb-bhv_105_tab-ns-nord-und-beiblatt.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["28195-28719", "28757-28779"],
+    "towns": ["Bremen"],
+    "rules": {}
+  },
+  {
+    "id": "de-sachsennetze",
+    "name": "SachsenNetze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anforderungen (BDEW TAB 2026 ab 01.12.2026 + Ergänzung der SachsenNetze)", "url": "https://www.sachsen-netze.de/netzanschluss/niederspannung-strom/technische-anforderungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["01067-01328", "01465"],
+    "towns": ["Dresden"],
+    "rules": {}
+  },
+  {
+    "id": "de-enercity-netz",
+    "name": "enercity Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung 2026", "url": "https://www.enercity-netz.de/assets/cms/eng/installateure/pdfs/TAB_Niederspannung_2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["30159-30659"],
+    "towns": ["Hannover"],
+    "rules": {}
+  },
+  {
+    "id": "de-netze-duisburg",
+    "name": "Netze Duisburg GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bedingungen der Netze Duisburg GmbH zu den TAB Niederspannung (TAB 2026), gültig ab 01.11.2026", "url": "https://www.netze-duisburg.de/fileadmin/user_upload/Servicewelt/Erg%C3%A4nzende_Bedingungen_Netze_Duisburg_GmbH_zu_den_BDEW_Musterwortlaut_TAB-NSP_ab_1.11.2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["47051-47259", "47279"],
+    "towns": ["Duisburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-wsw-netz",
+    "name": "WSW Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Haus-Netzanschluss Strom (Ergänzende technische Anschlussbedingungen Niederspannung)", "url": "https://www.wsw-netz.de/netzanschluss/strom/haus-netzanschluss/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["42103-42277", "42281-42349"],
+    "towns": ["Wuppertal"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-bochum-netz",
+    "name": "Stadtwerke Bochum Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bedingungen TAB Niederspannung ab Mai 2026", "url": "https://www.stwbo-netz.de/fileadmin/Dateien_Netz/Dokumente/TAB_Strom/Niederspannung/Ergaenzende_Bedingungen_TAB_NS_ab_Mai_2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["44787-44894"],
+    "towns": ["Bochum"],
+    "rules": {}
+  },
+  {
+    "id": "de-bielefelder-netz",
+    "name": "Bielefelder Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB 2023 v2.0 mit BDEW-Ergänzung (Stand Mai 2024)", "url": "https://www.bielefelder-netz.de/fileadmin/user_upload/TAB_2023_v2_0.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["33602-33729"],
+    "towns": ["Bielefeld"],
+    "rules": {}
+  },
+  {
+    "id": "de-bonn-netz",
+    "name": "Bonn-Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB NS 2025 – Technische Anschlussbedingungen Niederspannungsnetz, gültig ab 01.09.2025", "url": "https://www.bonn-netz.de/fileadmin/dokumente/Anschliessen/BonnNetz_Technische_Anschlussbedingungen_NS_2025.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["53111-53119", "53123", "53127-53175", "53179"],
+    "towns": ["Bonn"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtnetze-muenster",
+    "name": "Stadtnetze Münster GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Technische Anschlussbedingungen der Stadtnetze Münster GmbH zur TAB 2023 (Stand 08.2026)", "url": "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Unsere%20Netze%20Strom/Erg%C3%A4nzende%20TAB-Niederspannung%20Stadtnetze%20M%C3%BCnster%20GmbH%2008.2026.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["48143-48165"],
+    "towns": ["Münster"],
+    "rules": {}
+  },
+  {
+    "id": "de-mvv-netze",
+    "name": "MVV Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "MVV Netze GmbH", "url": "https://www.mvv-netze.de/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["68159-68167", "68219-68309"],
+    "towns": ["Mannheim"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-karlsruhe-netzservice",
+    "name": "Stadtwerke Karlsruhe Netzservice GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Anschlussbedingungen – Ergänzende Anschlussbedingungen 1 kV (EAB 1 kV)", "url": "https://www.netzservice-swka.de/netze/fuer-bauherren/anschlussbedingungen.php" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["76131-76135", "76139-76187", "76199-76229"],
+    "towns": ["Karlsruhe"],
+    "rules": {}
+  },
+  {
+    "id": "de-swa-netze",
+    "name": "swa Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz – TAB 2023", "url": "https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/01_Netzanschluss_und_Preise/06_TAB/Technische_Anschlussbedingungen_fuer_den_Anschluss_an_das_Niederspannungsnetz_-_TAB_2023.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["86150-86154", "86157-86179"],
+    "towns": ["Augsburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-wiesbaden-netz",
+    "name": "Stadtwerke Wiesbaden Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (TAB 2023 + Erläuterungen zur TAB 2023)", "url": "https://www.sw-netz.de/netzanschluss/technische-anschlussbedingungen/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["65183-65201", "65207"],
+    "towns": ["Wiesbaden"],
+    "rules": {}
+  },
+  {
+    "id": "de-new-netz",
+    "name": "NEW Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Richtlinien Stromversorgung – TAB Niederspannung (BDEW TAB 2023 v2.0, ab 01.05.2025)", "url": "https://www.new-netz.de/fp/technische-richtlinien/stromversorgung" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["41061-41239"],
+    "towns": ["Mönchengladbach"],
+    "rules": {}
+  },
+  {
+    "id": "de-ele-verteilnetz",
+    "name": "ELE Verteilnetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "ELE Verteilnetz GmbH – Technische Anschlussbedingungen Niederspannung, gültig ab 01.01.2026", "url": "https://www.evng.de/content/dam/revu-global/evng/documents/energie_beziehen/strom/ns_tab_strom.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["45879-45899", "46236-46244"],
+    "towns": ["Gelsenkirchen", "Bottrop"],
+    "rules": {}
+  },
+  {
+    "id": "de-regionetz",
+    "name": "Regionetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung der Regionetz GmbH (gültig ab 01.03.2024)", "url": "https://www.regionetz.de/de/Privatkunden/Elektromobilitaet/Technische-Anforderungen/TAB-NS-2024.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["52062-52080"],
+    "towns": ["Aachen"],
+    "rules": {}
+  },
+  {
+    "id": "de-swkiel-netz",
+    "name": "SWKiel Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "SWKiel Netz GmbH", "url": "https://www.swkiel-netz.de/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["24103-24106", "24111", "24114-24118", "24143-24159"],
+    "towns": ["Kiel"],
+    "rules": {}
+  },
+  {
+    "id": "de-inetz",
+    "name": "inetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung inetz (Richtlinie)", "url": "https://www.inetz.de/fileadmin/dokumente/04_Service/Installateure/Elektro/Dokumente_zur_TAR_ab_19-04-27/TAB_NS_inetz/S_TAB_Niederspannung_inetz_Richtlinie_Version_Homepage.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["09111-09122", "09125-09126", "09130-09131"],
+    "towns": ["Chemnitz"],
+    "rules": {}
+  },
+  {
+    "id": "de-energieversorgung-halle-netz",
+    "name": "Energieversorgung Halle Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzung zur TAB 2023 (gültig ab 01.11.2023)", "url": "https://netzhalle.de/sixcms/media.php/233/Erg%C3%A4nzung%20zur%20TAB%202023.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["06108-06114", "06118-06132"],
+    "towns": ["Halle (Saale)"],
+    "rules": {}
+  },
+  {
+    "id": "de-netze-magdeburg",
+    "name": "Netze Magdeburg GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Umsetzungshilfe der Netze Magdeburg GmbH für Anschlüsse in der Niederspannung", "url": "https://www.netze-magdeburg.de/wp-content/uploads/pdf/umsetzungshilfe_nmd_anschluesse_ns_01012025.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["39104-39114", "39118-39124", "39128-39130"],
+    "towns": ["Magdeburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-badenova-netze",
+    "name": "Badenova Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzungen von Badenova Netze zu den TAB im Niederspannungsnetz", "url": "https://www.badenovanetze.de/api/files/f/307935/x/e5eb9e2255/ergaenzungen-zur-tab-der-bnnetze.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["79098-79117"],
+    "towns": ["Freiburg im Breisgau"],
+    "rules": {}
+  },
+  {
+    "id": "de-ngn-netzgesellschaft-niederrhein",
+    "name": "NGN Netzgesellschaft Niederrhein mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (TAB Niederspannung, BDEW TAB 2023 v2.0)", "url": "https://www.ngn-mbh.de/de/anschliessen/technische-anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["47798-47803", "47805-47829"],
+    "towns": ["Krefeld"],
+    "rules": {}
+  },
+  {
+    "id": "de-mainzer-netze",
+    "name": "Mainzer Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Dokumente Netzanschluss Strom – Technische Anschlussbedingungen (TAB) NS ab 01.11.2026", "url": "https://www.mainzer-netze.de/strom/netzanschluss/dokumente" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["55116-55131", "55246-55252"],
+    "towns": ["Mainz"],
+    "rules": {}
+  },
+  {
+    "id": "de-travenetz",
+    "name": "TraveNetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen | TraveNetz", "url": "https://www.travenetz.de/anschluss/technische-anschlussbedingungen/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["23552-23570"],
+    "towns": ["Lübeck"],
+    "rules": {}
+  },
+  {
+    "id": "de-swe-netz",
+    "name": "SWE Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Niederspannung TAB - SWE Erfurt Netz", "url": "https://www.swe-netz.de/pb/netz/startseite/ueberuns/niederspannung_tab" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["99084-99099"],
+    "towns": ["Erfurt"],
+    "rules": {}
+  },
+  {
+    "id": "de-oberhausener-netzgesellschaft",
+    "name": "Oberhausener Netzgesellschaft mbH",
+    "country": "DE",
+    "documents": [],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["46045-46149"],
+    "towns": ["Oberhausen"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-rostock-netzgesellschaft",
+    "name": "Stadtwerke Rostock Netzgesellschaft mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB NS Nord 2023 (SWRNG)", "url": "https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/2024-09-01%20TAB%20NS%20Nord%202023%20v2%20SWRNG.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["18055-18057", "18106", "18109-18147"],
+    "towns": ["Rostock"],
+    "rules": {}
+  },
+  {
+    "id": "de-staedtische-werke-netz-service",
+    "name": "Städtische Werke Netz + Service GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bedingungen zu den Technischen Anschlussbedingungen 2023 (TAB)", "url": "https://netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_fuer-elektroinstallateure/250114_Ergaenzende_Bedingungen_TAB_2023_V3.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["34117-34121", "34125", "34128-34134"],
+    "towns": ["Kassel"],
+    "rules": {}
+  },
+  {
+    "id": "de-enervie-vernetzt",
+    "name": "ENERVIE Vernetzt GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Niederspannung – technische Vorschriften (Ergänzung zur TAB 2023 v2.0)", "url": "https://www.enervie-vernetzt.de/Home/strom/technische-vorschriften/niederspannung.aspx" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["58089-58099"],
+    "towns": ["Hagen"],
+    "rules": {}
+  },
+  {
+    "id": "de-netzgesellschaft-potsdam",
+    "name": "Netzgesellschaft Potsdam GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzbetreiberspezifische Ergänzungen der NGP zur TAB NS Nord 2023 v2.0", "url": "https://www.ngp-potsdam.de/content/pdf/fuer_kunden/ueberblick_zu_ihren_anschluessen/hausanschluss/netzbetreiberspezifische_ergaenzungen_der_ngp_zur_tab_ns_nord_2023_v2_0.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["14467-14482"],
+    "towns": ["Potsdam"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-saarbruecken-netz",
+    "name": "Stadtwerke Saarbrücken Netz AG",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzanschluss Strom (Erläuterungen zu den Technischen Anschlussbedingungen 2023)", "url": "https://www.saarbruecker-stadtwerke.de/energie/strom/netzanschluss_strom" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["66111-66133"],
+    "towns": ["Saarbrücken"],
+    "rules": {}
+  },
+  {
+    "id": "de-energie-und-wasserversorgung-hamm",
+    "name": "Energie- und Wasserversorgung Hamm GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Anlage 4 TAB Technische Anschlussbedingungen", "url": "https://www.ewv-hamm-netz.de/fileadmin/03-Bauprojekte/Downloads/TAB_2023.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["59063-59077"],
+    "towns": ["Hamm"],
+    "rules": {}
+  },
+  {
+    "id": "de-twl-netze",
+    "name": "TWL Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen Strom Niederspannung", "url": "https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/04_Netzkunden/4.4_Technische_Anschlussbedingungen/a_Strom/4.4.TAB_Strom_NS.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["67061-67063", "67069"],
+    "towns": ["Ludwigshafen am Rhein"],
+    "rules": {}
+  },
+  {
+    "id": "de-ewe-netz",
+    "name": "EWE NETZ GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen Niederspannung (EWE NETZ, 22.07.2024)", "url": "https://www.ewe-netz.de/-/media/hip/ewe-netz/dokumente-cms/strom/strom-privatkunden/ihr-hausanschluss/kn_s_400_001_2024_07_22_ewe_netz_tab-ns_web.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["26121-26135", "27499"],
+    "towns": ["Oldenburg (Oldb)"],
+    "regions": ["26"],
+    "rules": {}
+  },
+  {
+    "id": "de-swo-netz",
+    "name": "SWO Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Veröffentlichungspflichten – Technische Mindestanforderungen SWO-NS", "url": "https://swo-netz.de/ueber-uns/veroeffentlichungspflichten" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["49074-49090"],
+    "towns": ["Osnabrück"],
+    "rules": {}
+  },
+  {
+    "id": "de-e-netz-suedhessen",
+    "name": "e-netz Südhessen AG",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzungen der e-netz Südhessen zum BDEW-Bundesmusterwortlaut (Stand Januar 2026)", "url": "https://www.e-netz-suedhessen.de/fileadmin/download/Ergaenzungen_zum_BDEW-Bundesmusterwortlaut.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["64283-64295"],
+    "towns": ["Darmstadt"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-heidelberg-netze",
+    "name": "Stadtwerke Heidelberg Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung 2026-04 (TAB-U000-K100)", "url": "https://www.netze-heidelberg.de/de/Installation-Stromanlagen-/TAB-U000-K100-TAB-Niederspannung-2026-04.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["69115-69126"],
+    "towns": ["Heidelberg"],
+    "rules": {}
+  },
+  {
+    "id": "de-sws-netze-solingen",
+    "name": "SWS Netze Solingen GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bedingungen der SWS Netze Solingen GmbH zur TAB 2023", "url": "https://www.netze-solingen.de/fileadmin/SWS_Netze/Installateure/Technische_Richtlinien/Strom/Ergaenzende_Bedingungen_zur_TAB_2023_Niederspannung_25.09.2024.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["42651-42719"],
+    "towns": ["Solingen"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-herne",
+    "name": "Stadtwerke Herne AG",
+    "country": "DE",
+    "documents": [
+      { "title": "Stadtwerke Herne AG", "url": "https://www.stadtwerke-herne.de/netze" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["44623-44653"],
+    "towns": ["Herne"],
+    "rules": {}
+  },
+  {
+    "id": "de-regensburg-netz",
+    "name": "Regensburg Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (BDEW TAB 2023 v2.0 + Ergänzungen)", "url": "https://www.regensburg-netz.de/fuer-partner/installateure/technische-anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["93047-93059"],
+    "towns": ["Regensburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-westfalen-weser-netz",
+    "name": "Westfalen Weser Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bestimmungen zu den TAB 2023 v2.0 Niederspannung (19.02.2026)", "url": "https://www.ww-netz.com/fileadmin/WWN/Wir/Unternehmen/Netzdaten/Strom/Netzanschluss/Technische_Anforderungen/Ergaenzende_Bestimmungen_zu_den_TAB_2023_v2.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["33098-33106"],
+    "towns": ["Paderborn"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-ingolstadt-netze",
+    "name": "Stadtwerke Ingolstadt Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Strom Niederspannung 2023 v2.0 und VBEW-Hinweise", "url": "https://swi-netze.de/netzbeschreibung-1/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["85049-85051", "85057"],
+    "towns": ["Ingolstadt"],
+    "rules": {}
+  },
+  {
+    "id": "de-energienetze-offenbach",
+    "name": "Energienetze Offenbach GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Energienetze Offenbach GmbH", "url": "https://www.energienetze-offenbach.de/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["63065-63075"],
+    "towns": ["Offenbach am Main"],
+    "rules": {}
+  },
+  {
+    "id": "de-infra-fuerth",
+    "name": "infra fürth gmbh",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz der infra fürth gmbh", "url": "https://www.infra-fuerth.de/fileadmin/pdf/leistungen/Hausanschluss_Netzanschlussbedingungen/Hausanschluss_Strom/Technische_Anschlussbedingungen_der_infra_fuerth_gmbh.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["90762-90763", "90766-90768"],
+    "towns": ["Fürth"],
+    "rules": {}
+  },
+  {
+    "id": "de-mainfranken-netze",
+    "name": "Mainfranken Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Hinweise der MFN zur TAB 2023 v2.0 (Juli 2024)", "url": "https://www.mainfrankennetze.de/media-mfn/dokumente/netzkunden/strom/veroeffentlichungspflichten/technische-mindestanforderungen/ergaenzende-hinweise-mfn-zu-tab-2023-v2.0_juli-2024.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["97070-97084"],
+    "towns": ["Würzburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-ulm-neu-ulm-netze",
+    "name": "Stadtwerke Ulm/Neu-Ulm Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende TAB Niederspannung (SWU Netze)", "url": "https://www.ulm-netze.de/fileadmin/content/downloadcenter/Strom/Informationen_fuer_Installateure/Netze-Strom-Ergaenzende-TAB-Niederspannung.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["89073-89079"],
+    "towns": ["Ulm"],
+    "rules": {}
+  },
+  {
+    "id": "de-nhf-netzgesellschaft-heilbronn-franken",
+    "name": "NHF Netzgesellschaft Heilbronn-Franken mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische und allgemeine Anschlussbedingungen Niederspannung (TAB 2026 + Ergänzung)", "url": "https://www.n-hf.de/netzanschluss/technische-anschlussbedingungen-niederspannung.html" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["74072-74074", "74078-74081"],
+    "towns": ["Heilbronn"],
+    "rules": {}
+  },
+  {
+    "id": "de-swp-stadtwerke-pforzheim",
+    "name": "SWP Stadtwerke Pforzheim GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "SWP-Erläuterungen zur TAB 2023", "url": "https://www.stadtwerke-pforzheim.de/fileadmin/user_upload/Downloads/Netze/Netzanschluss_Strom/SWP-Erlaeuterungen-zur-TAB-2023.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["75172-75175", "75179-75181"],
+    "towns": ["Pforzheim"],
+    "rules": {}
+  },
+  {
+    "id": "de-lsw-netz",
+    "name": "LSW Netz GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzanschluss Strom (TAB NS Nord 2023 + Beiblatt)", "url": "https://www.lsw-netz.de/bauen-wohnen/netzanschluss/netzanschluss-strom/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["38440-38448"],
+    "towns": ["Wolfsburg"],
+    "rules": {}
+  },
+  {
+    "id": "de-eam-netz",
+    "name": "EAM Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz der EAM Netz GmbH", "url": "https://www.eam-netz.de/fileadmin/user_upload/Fuer_Zuhause/Hausanschluss/Anschlussbedingungen/TAB_NS_EAM_Netz.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["37073-37085"],
+    "towns": ["Göttingen"],
+    "rules": {}
+  },
+  {
+    "id": "de-fairnetz",
+    "name": "FairNetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Installateure – TAB Niederspannung und Erläuterungen der FairNetz", "url": "https://www.fairnetzgmbh.de/de/marktpartner-installateure/installateure" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["72760-72766"],
+    "towns": ["Reutlingen"],
+    "rules": {}
+  },
+  {
+    "id": "de-erlanger-stadtwerke",
+    "name": "Erlanger Stadtwerke AG",
+    "country": "DE",
+    "documents": [
+      { "title": "Installateure Strom (BDEW TAB Niederspannung 2026, VBEW-Hinweise)", "url": "https://netze.estw.de/de/Installateure/Strom/" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["91052", "91056-91058"],
+    "towns": ["Erlangen"],
+    "rules": {}
+  },
+  {
+    "id": "de-wesernetz-bremerhaven",
+    "name": "wesernetz Bremerhaven GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB NS Nord 2023 v2.0 und Beiblatt (Ergänzungen wesernetz)", "url": "https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-bauende/downloads/strom/dokumente-fuer-mehrere-akkordeons/netze_hb-bhv_105_tab-ns-nord-und-beiblatt.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["27570", "27574-27580"],
+    "towns": ["Bremerhaven"],
+    "rules": {}
+  },
+  {
+    "id": "de-energienetze-mittelrhein",
+    "name": "Energienetze Mittelrhein GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung der Energienetze Mittelrhein (Stand 01.01.2026)", "url": "https://www.energienetze-mittelrhein.de/mediendateien/downloads/stromnetz/netzanschluss/2026-01-01-tab-niederspannung-enm.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["56068-56077"],
+    "towns": ["Koblenz"],
+    "rules": {}
+  },
+  {
+    "id": "de-ewr",
+    "name": "EWR GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "EWR-spezifische Ergänzungen zum BDEW-Musterwortlaut TAB Niederspannung (TAB 2026)", "url": "https://www.ewr-netze-remscheid.de/de/Rund-ums-Haus/Netzanschluss-Strom/Anmeldung-Elektromobilitaet/EWR-spezifische-Ergaenzungen-zum-BDEW-Musterwortlaut-TAB-Niederspannung.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["42853", "42897-42899"],
+    "towns": ["Remscheid"],
+    "rules": {}
+  },
+  {
+    "id": "de-swt-stadtwerke-trier-versorgungs",
+    "name": "SWT Stadtwerke Trier Versorgungs-GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB – ergänzende technische Anschlussbedingungen SWT Niederspannung", "url": "https://www.swt.de/api/media/file/V04_TAB_SWT_NS.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["54290-54296"],
+    "towns": ["Trier"],
+    "rules": {}
+  },
+  {
+    "id": "de-stadtwerke-jena-netze",
+    "name": "Stadtwerke Jena Netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Strom (TAB 2026, Hinweise TAB Thüringen)", "url": "https://www.stadtwerke-jena-netze.de/installateure/tab/strom-tab" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["07743-07749"],
+    "towns": ["Jena"],
+    "rules": {}
+  },
+  {
+    "id": "de-netzgesellschaft-guetersloh",
+    "name": "Netzgesellschaft Gütersloh mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Installateure (Technische Mindestanforderungen der NGt, TAB)", "url": "https://netze-gt.de/service/installateure" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["33330-33332", "33335"],
+    "towns": ["Gütersloh"],
+    "rules": {}
+  },
+  {
+    "id": "de-evi-energieversorgung-hildesheim",
+    "name": "EVI Energieversorgung Hildesheim GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzanschlussbedingungen (TAB Niederspannung Nord + Ergänzende Bedingungen)", "url": "https://www.evi-netz.de/netz/Anschliessen/Netzanschlussbedingungen.html" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["31134-31137", "31141"],
+    "towns": ["Hildesheim"],
+    "rules": {}
+  },
+  {
+    "id": "de-elektroenergieversorgung-cottbus",
+    "name": "Elektroenergieversorgung Cottbus GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen ab 01.07.2024 (TAB NS Nord)", "url": "https://www.energienetze-cottbus.de/de/Netzanschluss/Strom/Strom/TP-E-TAB-NS-Nord-2023-V01-2024.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["03050"],
+    "towns": ["Cottbus"],
+    "rules": {}
+  },
+  {
+    "id": "de-geranetz",
+    "name": "GeraNetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Vorschriften (Ergänzung zum BDEW Musterwortlaut TAB Niederspannung)", "url": "https://www.geranetz.de/strom/veroeffentlichungen/technische-vorschriften" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["07545-07552"],
+    "towns": ["Gera"],
+    "rules": {}
+  },
+  {
+    "id": "de-netzgesellschaft-schwerin",
+    "name": "Netzgesellschaft Schwerin mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Allgemeine Vorschriften (TAB NS Nord 2023 v2, Beiblatt, TAB 1050 Ergänzungen)", "url": "https://www.ngs-schwerin.de/fuer-bauherren/allgemeine-vorschriften" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["19053-19063"],
+    "towns": ["Schwerin"],
+    "rules": {}
+  },
+  {
+    "id": "de-zwickauer-energieversorgung",
+    "name": "Zwickauer Energieversorgung GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Netzanschluss Strom (TAB Niederspannung 2023)", "url": "https://www.zev-energie.de/netzanschluss-strom.php" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["08060-08062", "08066"],
+    "towns": ["Zwickau"],
+    "rules": {}
+  },
+  {
+    "id": "de-dessauer-stromversorgung",
+    "name": "Dessauer Stromversorgung GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung 2026 (BDEW-Bundesmusterwortlaut v1.0)", "url": "https://www.dvv-dessau.de/wp-content/uploads/2026/08/TAB-Niederspannung-2026_v1_0.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["06842-06862"],
+    "towns": ["Dessau-Roßlau"],
+    "rules": {}
+  },
+  {
+    "id": "de-syna",
+    "name": "Syna GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Anschlussbedingungen (TAB Niederspannung der Syna GmbH)", "url": "https://www.syna.de/corp/energie-beziehen/verordnungen-und-vertraege-strom/preise-allgemeine-bedingungen/anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["65929-65931", "65934-65936"],
+    "rules": {}
+  },
+  {
+    "id": "de-mitteldeutsche-netzgesellschaft-strom",
+    "name": "Mitteldeutsche Netzgesellschaft Strom mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Regeln – TAB Niederspannung (TAB 2023 v2.0, gültig ab 01.09.2024)", "url": "https://www.mitnetz-strom.de/energie-beziehen/verträge--verordnungen-und-technische-details/technische-regeln" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "postcodes": ["03051-03054", "09224-09228", "09247"],
+    "rules": {}
+  },
+  {
+    "id": "de-schleswig-holstein-netz",
+    "name": "Schleswig-Holstein Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen für den Anschluss an das Niederspannungsnetz – gültig ab 01.11.2026", "url": "https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Energie_anschliessen/Stromnetz/Technische_Mindestanforderungen/sh-netz_technische_anschlussbedingungen_niederspannung_009p_1026_web.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "regions": ["24", "25"],
+    "rules": {}
+  },
+  {
+    "id": "de-e-dis-netz",
+    "name": "E.DIS Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "TAB Niederspannung (BMWL + Ergänzungen)", "url": "https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/TAB_NS.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "regions": ["17"],
+    "rules": {}
+  },
+  {
+    "id": "de-ten-thueringer-energienetze",
+    "name": "TEN Thüringer Energienetze GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "Hinweise zur Umsetzung der Technischen Anschlussbedingungen Niederspannung (TAB Thüringen, Juli 2026)", "url": "https://www.thueringer-energienetze.com/Content/Documents/Anschluss/Hinweise_TAB-2026_Thueringen.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-wemag-netz",
+    "name": "WEMAG Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzungen zur TAB NS Nord 2023 (Beiblatt WEMAG Netz GmbH)", "url": "https://www.wemag-netz.de/sites/default/files/2025-12/tab-ns-nord-2023-beiblatt-wemag-netz-gmbh_240515.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-pfalzwerke-netz",
+    "name": "Pfalzwerke Netz AG",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen Niederspannungsnetz der Pfalzwerke Netz AG (Version 2.1, Januar 2025)", "url": "https://www.pfalzwerke-netz.de/pfalzwerke-netz/downloads/netz-anschliessen/technische_anschlusbedingungen_niederspannung_2025.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-e-werk-netze",
+    "name": "E-Werk Netze GmbH & Co. KG",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (TAB-Niederspannung Ergänzungen)", "url": "https://www.ew-netze.de/technische-anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-lew-verteilnetz",
+    "name": "LEW Verteilnetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen Niederspannung der LEW Verteilnetz GmbH, gültig ab 01.12.2026", "url": "https://www.lew-verteilnetz.de/media/nsodeeqr/2026-11_lvn_tab_ns.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-netze-odr",
+    "name": "Netze ODR GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzungen zu den TAB 2023 v2.0 Niederspannungsnetz der Netze ODR GmbH (Januar 2025)", "url": "https://netze-odr.de/fileadmin/Netze-ODR/Dokumente/Partner/Elektroinstallateure/Technische_Anschlussbedingungen/Niederspannung/Ergaenzung_TAB.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-naturenergie-netze",
+    "name": "naturenergie netze GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzung zu den TAB 2023 v2.0 – naturenergie netze GmbH (Version 3.0, Februar 2026)", "url": "https://www.naturenergie-netze.de/fileadmin/ednetze/PDF/Netzkunden/Bezugskunden/Anschlussbedingungen/TAB_2023/Ergaenzungen_TAB_naturenergie_netze_GmbH_3.0.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-uez-mainfranken",
+    "name": "ÜZ Mainfranken eG",
+    "country": "DE",
+    "documents": [
+      { "title": "Installateure (BDEW TAB Niederspannung 2026 v1.0)", "url": "https://uez.de/stromnetz/installateure" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-energis-netzgesellschaft",
+    "name": "energis-Netzgesellschaft mbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Technische Anschlussbedingungen (BDEW TAB Niederspannung 2026)", "url": "https://www.energis-netzgesellschaft.de/energie-beziehen/strom-verordnungen-und-vertraege/technische-anschlussbedingungen" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  },
+  {
+    "id": "de-ovag-netz",
+    "name": "ovag Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergänzende Bedingungen zur TAB 2023 v2.0 Niederspannungsnetz (01.12.2024)", "url": "https://www.ovag-netz.de/files/on/downloads/anschluss/tab_anschluss/ovagNetz_Ergaenzungen_TAB_Niederspannung%20TAB%202023%20V2.0_20241201.pdf" }
+    ],
+    "checked": "2026-12-01",
+    "verified": false,
+    "notes": ["Only the area of this grid operator is entered: the national rules apply until its additions to them are entered."],
+    "rules": {}
+  }
+]

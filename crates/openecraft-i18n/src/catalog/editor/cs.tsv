@@ -973,7 +973,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigura
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header row	Řádek záhlaví
 Heat map	Tepelná mapa
-Heating	Topení
 Heating elements, heating circuit manifolds and control boxes	Topná tělesa, rozdělovače topných okruhů a regulační boxy
 Height (mm)	Výška (mm)
 Height above sea level	Nadmořská výška
@@ -1467,7 +1466,6 @@ No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčlen�
 No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: nejprve umístěte svorky do schématu.
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
 Node	Uzel
-None	Žádné
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 Not a page template file: {}	Nejde o soubor šablon stránek: {}

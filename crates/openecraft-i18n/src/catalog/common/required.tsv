@@ -69,6 +69,7 @@ Change	Änderung	Modification	Cambio
 Changing the data or the results afterwards takes the signature away.	Werden Daten oder Ergebnisse danach geändert, entfällt die Unterschrift.	Modifier ensuite les données ou les résultats retire la signature.	Cambiar después los datos o los resultados retira la firma.
 Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
+Charging points	Ladepunkte	Points de charge	Puntos de carga
 Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comprobación
 Checks	Prüfungen	Vérifications	Comprobaciones
 Circuit	Stromkreis	Circuit	Circuito
@@ -158,6 +159,7 @@ Discard	Verwerfen	Abandonner	Descartar
 Discard changes	Änderungen verwerfen	Abandonner les modifications	Descartar los cambios
 Disconnector, main switch	Trennschalter, Hauptschalter	Sectionneur, interrupteur principal	Seccionador, interruptor principal
 Display	Darstellung	Affichage	Presentación
+Distribution	Verteilung	Distribution	Distribución
 Document	Dokument	Document	Documento
 Documentation	Dokumentation	Documentation	Documentación
 Documents	Dokumente	Documents	Documentos
@@ -234,6 +236,7 @@ Generator junction box (device) the strings run to, from there a DC main cable t
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
 Graphics	Grafik	Graphiques	Gráficos
+Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
 Groups	Gruppen	Groupes	Grupos
@@ -243,6 +246,8 @@ Harness tag, e.g. -WH1	Kennzeichen des Kabelbaums, z. B. -WH1	Repère du faiscea
 Harness tag, e.g. -WH1 (default: all harnesses)	Kabelbaum-BMK, z. B. -WH1 (Vorgabe: alle Kabelbäume)	Repère du faisceau, p. ex. -WH1 (par défaut : tous les faisceaux)	Identificador del mazo, p. ej. -WH1 (por defecto: todos los mazos)
 Harness {} has no wires	Kabelbaum {} hat keine Leitungen	Le faisceau {} n'a aucun fil	El mazo {} no tiene hilos
 Harnesses	Kabelbäume	Faisceaux	Mazos
+Heat pump	Wärmepumpe	Pompe à chaleur	Bomba de calor
+Heating	Heizung	Chauffage	Calefacción
 Height	Höhe	Hauteur	Altura
 Height above floor	Höhe über Boden	Hauteur au-dessus du sol	Altura sobre el suelo
 Hide automatic wire and cable labels	Automatische Draht- und Kabelbeschriftungen ausblenden	Masquer les étiquettes automatiques des fils et câbles	Ocultar las etiquetas automáticas de hilos y cables
@@ -369,6 +374,7 @@ Never	Nie	Jamais	Nunca
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
+Next	Weiter	Suivant	Siguiente
 Next inspection	Nächste Prüfung	Prochaine inspection	Próxima inspección
 Next page	Nächste Seite	Page suivante	Página siguiente
 No	Nein	Non	No
@@ -404,6 +410,7 @@ No symbol with id {}	Kein Symbol mit der ID {}	Aucun symbole avec l'ID {}	Ningú
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
 Nominal size	Nennweite	Diamètre nominal	Diámetro nominal
+None	Keine	Aucun	Ninguno
 Not OK	Nicht OK	Non conforme	No conforme
 Not a language code: {}	Kein Sprachcode: {}	Pas un code de langue : {}	No es un código de idioma: {}
 Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}	No es un archivo de macros: {}
@@ -415,6 +422,7 @@ Not in the schematic	Nicht im Schaltplan	Pas dans le schéma	No está en el esqu
 Not passed	Nicht bestanden	Non conforme	No aprobado
 Not signed	Nicht unterschrieben	Non signé	Sin firmar
 Not tested	Nicht geprüft	Non vérifié	No verificado
+Not valid answers of the wizard: {}	Keine gültigen Antworten des Assistenten: {}	Réponses de l'assistant non valides : {}	Respuestas del asistente no válidas: {}
 Note	Hinweis	Remarque	Nota
 Notes	Notizen	Notes	Notas
 Number	Nummer	Numéro	Número
@@ -474,6 +482,7 @@ Password	Passwort	Mot de passe	Contraseña
 Phase sequence	Drehfeld	Ordre des phases	Secuencia de fases
 Phases	Phasen	Phases	Fases
 Phone	Telefon	Téléphone	Teléfono
+Photovoltaics	Photovoltaik	Photovoltaïque	Fotovoltaica
 Picture	Bild	Image	Imagen
 Pieces	Stück	Pièces	Piezas
 Pin	Stift	Broche	Pin
@@ -667,6 +676,7 @@ Summary	Zusammenfassung	Résumé	Resumen
 Supplier	Lieferant	Fournisseur	Proveedor
 Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
+Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica

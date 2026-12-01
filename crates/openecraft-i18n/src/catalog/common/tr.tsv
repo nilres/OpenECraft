@@ -232,6 +232,7 @@ Harness data	Kablo demeti verileri
 Harness tag, e.g. -WH1	Kablo demeti etiketi, ör. -WH1
 Harness {} has no wires	Kablo demeti {} içinde tel yok
 Harnesses	Kablo demetleri
+Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik
 Highest short-circuit current	En yüksek kısa devre akımı
@@ -348,6 +349,7 @@ Never	Hiçbir zaman
 New group	Yeni grup
 New installation	Yeni tesisat
 New name	Yeni ad
+Next	İleri
 Next inspection	Sonraki muayene
 Next page	Sonraki sayfa
 No	Hayır
@@ -378,6 +380,7 @@ No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block of the project named {}	Projede {} adında antet yok
 Nominal size	Nominal çap
+None	Yok
 Not OK	Tamam değil
 Not a language code: {}	Dil kodu değil: {}
 Not a macro file: {}	Makro dosyası değil: {}
@@ -448,6 +451,7 @@ Password	Parola
 Phase sequence	Faz sırası
 Phases	Fazlar
 Phone	Telefon
+Photovoltaics	Fotovoltaik
 Picture	Resim
 Pieces	Adet
 Pin	Pin

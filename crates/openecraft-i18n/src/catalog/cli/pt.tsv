@@ -5,7 +5,6 @@ Access token for changes	Token de acesso para alterações
 Access token of a Vault session or an Autodesk account instead of user and password	Token de acesso de uma sessão do Vault ou de uma conta Autodesk em vez de usuário e senha
 Address of the Vault server, e.g. https://vault.example.com	Endereço do servidor Vault, por exemplo, https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adiciona uma imagem (p. ex. o logotipo da empresa) a um selo do projeto; sem arquivo, mostra o logotipo do projeto
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Adiciona ao projeto a biblioteca de formulários da empresa do servidor de peças (selos, esquemas de relatório, molduras de desenho)
 Adds the definitions and schemes of a property library file to the project	Adiciona ao projeto as definições e esquemas de um arquivo de biblioteca de propriedades
 All project files of a folder	Todos os arquivos de projeto de uma pasta
 Also list the code of every object class	Listar também o código de cada classe de objetos

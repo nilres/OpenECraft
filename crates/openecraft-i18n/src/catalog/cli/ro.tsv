@@ -5,7 +5,6 @@ Access token for changes	Token de acces pentru modificări
 Access token of a Vault session or an Autodesk account instead of user and password	Tokenul de acces al unei sesiuni Vault sau al unui cont Autodesk în locul utilizatorului și parolei
 Address of the Vault server, e.g. https://vault.example.com	Adresa serverului Vault, de ex. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Adaugă în proiect biblioteca de formulare a firmei de pe serverul de piese (cartușe, scheme de rapoarte, chenare)
 Adds the definitions and schemes of a property library file to the project	Adaugă în proiect definițiile și schemele unui fișier de bibliotecă de proprietăți
 All project files of a folder	Toate fișierele de proiect ale unui folder
 Also list the code of every object class	Listează și codul fiecărei clase de obiecte

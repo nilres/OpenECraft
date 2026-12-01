@@ -5,7 +5,6 @@ Access token for changes	Adgangstoken til ændringer
 Access token of a Vault session or an Autodesk account instead of user and password	Adgangstoken for en Vault-session eller en Autodesk-konto i stedet for bruger og adgangskode
 Address of the Vault server, e.g. https://vault.example.com	Adressen på Vault-serveren, f.eks. https://vault.example.com
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Føjer firmaets formularbibliotek fra komponentserveren (tegningshoveder, rapportskemaer, tegningsrammer) til projektet
 Adds the definitions and schemes of a property library file to the project	Føjer definitionerne og skemaerne fra en egenskabsbiblioteksfil til projektet
 All project files of a folder	Alle projektfiler i en mappe
 Also list the code of every object class	Vis også koden for hver objektklasse

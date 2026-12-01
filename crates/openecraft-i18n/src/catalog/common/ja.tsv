@@ -229,6 +229,7 @@ Harness data	ハーネスデータ
 Harness tag, e.g. -WH1	ハーネスのタグ (例: -WH1)
 Harness {} has no wires	ハーネス {} には電線がありません
 Harnesses	ハーネス
+Heating	ヒーター
 Height	高さ
 Height above floor	床面からの高さ
 Highest short-circuit current	最大短絡電流
@@ -345,6 +346,7 @@ Never	表示しない
 New group	新しいグループ
 New installation	新設
 New name	新しい名前
+Next	次へ
 Next inspection	次回の点検
 Next page	次のページ
 No	いいえ
@@ -375,6 +377,7 @@ No symbol with id {}	ID {} のシンボルはありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
 Nominal size	呼び径
+None	なし
 Not OK	NG
 Not a language code: {}	言語コードではありません: {}
 Not a macro file: {}	マクロファイルではありません: {}
@@ -445,6 +448,7 @@ Password	パスワード
 Phase sequence	相順
 Phases	相
 Phone	電話
+Photovoltaics	太陽光発電
 Picture	画像
 Pieces	個数
 Pin	ピン

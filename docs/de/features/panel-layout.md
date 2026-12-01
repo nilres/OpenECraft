@@ -1080,6 +1080,68 @@ gespeist. Keiner von beiden hat Kabelkanäle: Jeder Leiter darin wird von der
 3D-Verlegung gelegt, so dass die hohen Ströme über die Schienen laufen und nur das ein
 Draht ist, was sich mit seinem Radius biegen lässt.
 
+## Zählerschränke: der Assistent und die Regeln der Netzbetreiber
+
+*Datei › Neu › Zählerschrank-Assistent…* (auch auf der Startseite) plant einen
+Zählerschrank mit seiner Verteilung aus wenigen Antworten und legt das Projekt an. Er
+fragt Schritt für Schritt:
+
+- **Standort:** das Land, die Adresse des Standorts und den Netzbetreiber. Postleitzahl
+  oder Ort schlagen den Netzbetreiber vor, sonst den, der die meisten Orte des
+  Postleitbereichs versorgt; die dort geltenden Regeln werden mit ihren Dokumenten
+  gezeigt. Ein Netzbetreiber, der in der Liste fehlt, wird mit seinem Namen eingegeben:
+  das Projekt erhält ein eigenes Profil für ihn mit den nationalen Regeln.
+- **Gebäude:** Ein- oder Zweifamilienhaus, Mehrfamilienhaus oder Gewerbegebäude, die
+  Zahl der Einheiten, ein Zähler für den Allgemeinstrom, eine Wärmepumpe, Ladepunkte und
+  eine PV-Anlage, jeweils am Haushaltszähler oder an einem eigenen Zähler.
+- **Hersteller:** einen je Aufgabe: das Schranksystem mit seinen Feldern (generisch,
+  Hager univers Z, Striebel & John), die selektiven Hauptleitungsschutzschalter, die
+  Leitungsschutzschalter und Fehlerstromschutzschalter, den Überspannungsableiter. Eine
+  Aufgabe, die ein Hersteller nicht erfüllen kann, übernimmt ein generischer Artikel,
+  und die Zusammenfassung führt ihn auf.
+- **Schrank:** Reihen, Zählerbefestigung, der Bemessungsstrom der selektiven
+  Hauptleitungsschutzschalter, ein Multimediafeld; die Front der Schränke wird so
+  gezeichnet, wie sie geplant ist.
+- **Stromkreise und Zusammenfassung:** die einphasigen Stromkreise einer Einheit, die
+  frei zu haltenden Teilungseinheiten, die Zähler mit ihren Artikeln und die Hinweise.
+
+Der Assistent ermittelt zuerst ohne Hersteller, was die Anlage braucht: die Zählerplätze
+und die Befestigung der Zähler, einen selektiven Hauptleitungsschutzschalter vor jedem
+Zähler, einen Hauptschalter danach, wo die Regeln ihn verlangen, eine Wandlermessung
+über der Grenze der direkten Messung, die Stromkreise hinter Fehlerstromschutzschaltern
+und die Teilungseinheiten, die sie belegen. Dann sucht er die Artikel in den Katalogen
+der gewählten Hersteller. Das Projekt erhält ein Deckblatt, den Übersichtsschaltplan,
+die Hauptstromversorgung mit den Zählern, eine Seite je Fehlerstromschutzschalter, die
+Schränke mit ihren Zähler-, Verteiler- und Multimediafeldern (die selektiven
+Hauptleitungsschutzschalter auf der Sammelschiene des netzseitigen Anschlussraums, die
+Hauptschalter auf der Hutschiene des anlagenseitigen Anschlussraums, die Geräte der
+Verteilung auf den Hutschienen), Stückliste und Geräteliste.
+
+Die Regeln kommen aus Profilen: einem nationalen (Deutschland: VDE-AR-N 4100 und die TAB
+2026) und einem je Netzbetreiber darüber, mit ihren Dokumenten, dem Tag, an dem sie
+zuletzt mit ihnen abgeglichen wurden, und ob sie in den Dokumenten selbst gelesen
+wurden. Land, Netzbetreiber und Standort eines Projekts stehen in den
+*Projekteigenschaften* (*Netzanschluss*). Die Prüfung *Regeln des Netzbetreibers*
+vergleicht die Zählerschränke mit ihnen: Zählerbefestigungen, Abschlusspunkt Zählerplatz
+(APZ), Raum für Zusatzanwendungen (RfZ), Zählerverdrahtung, selektive
+Hauptleitungsschutzschalter, Hauptschalter, Überspannungsableiter, Wandlermessung,
+Netzform und die freien Teilungseinheiten. Ihre Meldungen nennen das Profil; ein Profil,
+das nicht mit seinen Dokumenten abgeglichen wurde, sagt das. Die mitgelieferten Profile
+sind ein Ausgangspunkt, kein Ersatz für die Dokumente des Netzbetreibers. Der Assistent
+sagt das auf seinem ersten und seinem letzten Schritt: Sie sind für die Richtigkeit der
+Regeln, der zu einer Postleitzahl vorgeschlagenen Netzbetreiber und der Artikeldaten
+verantwortlich; prüfen Sie sie an den aktuellen Unterlagen des Netzbetreibers und der
+Hersteller.
+
+Ein Unternehmen ergänzt eigene Profile als JSON-Dateien (`import_grid_profiles`; ein
+Profil oder eine Liste, anstelle eines mitgelieferten derselben ID) und teilt sie auf
+dem Artikelserver als Bibliothek `grid_operators`. Befehle: `grid_settings` (mit
+`operator_name` für einen Netzbetreiber ohne Profil), `grid_operators` (auch nach
+Postleitzahl oder Ort), `grid_requirements`, `import_grid_profiles`,
+`export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`,
+`plan_meter_cabinet`, `generate_meter_cabinet`; die Kommandozeile beginnt ein Projekt
+mit `new_project --wizard`.
+
 ## Montageebenen
 
 Neben Montageplatte, Tür und Wänden nimmt ein Schaltschrank **Montageebenen** auf:

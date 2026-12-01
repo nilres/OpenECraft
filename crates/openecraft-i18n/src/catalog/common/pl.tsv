@@ -232,6 +232,7 @@ Harness data	Dane wiązki
 Harness tag, e.g. -WH1	Oznaczenie wiązki, np. -WH1
 Harness {} has no wires	Wiązka {} nie ma przewodów
 Harnesses	Wiązki przewodów
+Heating	Ogrzewanie
 Height	Wysokość
 Height above floor	Wysokość nad podłogą
 Highest short-circuit current	Największy prąd zwarciowy
@@ -348,6 +349,7 @@ Never	Nigdy
 New group	Nowa grupa
 New installation	Nowa instalacja
 New name	Nowa nazwa
+Next	Dalej
 Next inspection	Następna kontrola
 Next page	Następna strona
 No	Nie
@@ -378,6 +380,7 @@ No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 Nominal size	Średnica nominalna
+None	Brak
 Not OK	Nie OK
 Not a language code: {}	To nie jest kod języka: {}
 Not a macro file: {}	To nie jest plik makr: {}
@@ -448,6 +451,7 @@ Password	Hasło
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon
+Photovoltaics	Fotowoltaika
 Picture	Obraz
 Pieces	Sztuki
 Pin	Pin

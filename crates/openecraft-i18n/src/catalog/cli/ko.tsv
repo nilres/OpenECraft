@@ -5,7 +5,6 @@ Access token for changes	변경용 액세스 토큰
 Access token of a Vault session or an Autodesk account instead of user and password	사용자 및 암호 대신 사용할 Vault 세션 또는 Autodesk 계정의 액세스 토큰
 Address of the Vault server, e.g. https://vault.example.com	Vault 서버 주소(예: https://vault.example.com)
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	프로젝트의 표제란에 이미지(예: 회사 로고)를 추가합니다. 파일이 없으면 프로젝트 로고를 표시합니다
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	부품 서버의 회사 양식 라이브러리(표제란, 보고서 체계, 플롯 프레임)를 프로젝트에 추가합니다
 Adds the definitions and schemes of a property library file to the project	속성 라이브러리 파일의 정의와 스키마를 프로젝트에 추가합니다
 All project files of a folder	폴더의 모든 프로젝트 파일
 Also list the code of every object class	모든 객체 클래스의 코드도 나열

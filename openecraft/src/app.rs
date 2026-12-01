@@ -73,6 +73,7 @@ mod integration_ui;
 mod languages_ui;
 mod config_ui;
 mod templates_ui;
+mod wizard_ui;
 mod drawing_ui;
 mod electrical_ui;
 mod inspection_ui;
@@ -448,6 +449,7 @@ pub struct App {
     tables_ui: tables_ui::TablesUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
+    wizard_ui: wizard_ui::WizardUi,
     /// Wire numbering: also renumber / remove manually set numbers.
     numbering_overwrite: bool,
     page_props: Option<usize>,
@@ -752,6 +754,7 @@ impl App {
             tables_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi::new(stored_templates),
+            wizard_ui: Default::default(),
             numbering_overwrite: false,
             page_props: None,
             section_props: None,

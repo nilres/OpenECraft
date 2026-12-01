@@ -232,6 +232,7 @@ Harness data	Kabelstamsdata
 Harness tag, e.g. -WH1	Kabelstammens beteckning, t.ex. -WH1
 Harness {} has no wires	Kabelstam {} har inga ledningar
 Harnesses	Kabelstammar
+Heating	Värme
 Height	Höjd
 Height above floor	Höjd över golv
 Highest short-circuit current	Högsta kortslutningsström
@@ -348,6 +349,7 @@ Never	Aldrig
 New group	Ny grupp
 New installation	Ny installation
 New name	Nytt namn
+Next	Nästa
 Next inspection	Nästa besiktning
 Next page	Nästa sida
 No	Nej
@@ -378,6 +380,7 @@ No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
 Nominal size	Nominell storlek
+None	Inga
 Not OK	Inte OK
 Not a language code: {}	Inte en språkkod: {}
 Not a macro file: {}	Inte en makrofil: {}
@@ -448,6 +451,7 @@ Password	Lösenord
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon
+Photovoltaics	Solceller
 Picture	Bild
 Pieces	Antal
 Pin	Stift
