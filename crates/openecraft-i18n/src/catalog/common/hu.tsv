@@ -7,8 +7,6 @@
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
-A page named {} already exists	Már létezik {} nevű oldal
-A page needs a name	Az oldalnak nevet kell adni
 A routing path needs {} points at least	A fektetési úthoz legalább {} pont szükséges
 A section cannot be moved into itself	Egy szakasz nem helyezhető át önmagába
 Above	Felül
@@ -149,7 +147,6 @@ Direction	Irány
 Discard	Elvetés
 Discard changes	Módosítások elvetése
 Display	Megjelenítés
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
 Documentation	Dokumentáció
 Documents	Dokumentumok
 Done	Kész
@@ -352,13 +349,12 @@ No enclosure {}	Nincs {} szekrény
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
 No machine {}	Nincs ilyen gép: {}
 No page named {}	Nincs {} nevű oldal
-No page template named {}	Nincs {} nevű oldalsablon
 No page {}	Nincs ilyen oldal: {}
 No part {}	Nincs {} alkatrész
 No part {} in the project	Nincs {} alkatrész a projektben
 No parts found	Nem található alkatrész
-No plot frame named {}	Nincs {} nevű rajzkeret
 No plug {}	Nincs {} csatlakozódugó
+No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No segment {}	Nincs ilyen szegmens: {}
@@ -398,6 +394,7 @@ Order number	Rendelési szám
 Other	Egyéb
 Outer diameter	Külső átmérő
 Output	Kimenet
+Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
 Overview	Áttekintés
 Own item of the visual inspection	A szemrevételezés saját pontja
@@ -419,6 +416,7 @@ Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
 Page templates	Oldalsablonok
 Page type	Oldaltípus
+Page {}	Oldal {}
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
@@ -678,6 +676,7 @@ Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
+Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens

@@ -55,11 +55,16 @@ pub fn run(argv: &[String]) -> Result<String, String> {
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
-            Some("mcp") => Ok(tr("openecraft-cli mcp\n\nRuns a Model Context Protocol server on stdin / stdout: the tools of this list for AI agents, with the project kept in memory (save_project writes it, undo / redo revert single tool calls). It offers the tools for schematics and reaches the others through find_tools, describe_tool and call_tool; OPENECRAFT_MCP_TOOLS chooses the tools offered (* for all), OPENECRAFT_MCP_ROOT the folder of the files.\n").to_string()),
+            Some("mcp") => Ok(tr("openecraft-cli mcp\n\nRuns a Model Context Protocol server on stdin / stdout: the tools of this list for AI agents, with the project kept in memory (save_project writes it, undo / redo revert single tool calls). It offers the tools for schematics and reaches the others through find_tools, describe_tool and call_tool; OPENECRAFT_MCP_TOOLS chooses the tools offered (* for all), OPENECRAFT_MCP_ROOT the folder of the files.\n").to_string() + "\n" + tr("openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n")),
             Some("version") => Ok(tr("openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n").to_string()),
             Some(name) => Ok(tools::help(tools::lookup(&session, name).ok_or_else(|| unknown(name))?)),
         },
         "mcp" => {
+            if let Some((_, url)) = inv.params.iter().find(|(k, _)| k == "attach") {
+                let (url, token) = mcp::editor_from(url.as_deref(), inv.options.token.as_deref())?;
+                mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| openecraft_client::ehttp::fetch_blocking(&r))?;
+                return Ok(String::new());
+            }
             session.mcp_tools = mcp::tools_from_env();
             session.mcp_root = mcp::root_from_env();
             mcp::serve(&mut session, std::io::stdin().lock(), std::io::stdout().lock())?;

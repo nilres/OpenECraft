@@ -7,8 +7,6 @@
 3D model	Model 3D
 3D routing	Prowadzenie 3D
 3D view	Widok 3D
-A page named {} already exists	Strona o nazwie {} już istnieje
-A page needs a name	Strona musi mieć nazwę
 A routing path needs {} points at least	Ścieżka prowadzenia wymaga co najmniej {} punktów
 A section cannot be moved into itself	Sekcji nie można przenieść do niej samej
 Above	Powyżej
@@ -149,7 +147,6 @@ Direction	Kierunek
 Discard	Odrzuć
 Discard changes	Odrzuć zmiany
 Display	Wyświetlanie
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Rodzaj dokumentu (&) strony, np. EFS (kody: list_structure); puste: brak
 Documentation	Dokumentacja
 Documents	Dokumenty
 Done	Wykonano
@@ -352,13 +349,12 @@ No enclosure {}	Brak obudowy {}
 No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
 No machine {}	Brak maszyny {}
 No page named {}	Brak strony o nazwie {}
-No page template named {}	Brak szablonu strony o nazwie {}
 No page {}	Brak strony {}
 No part {}	Brak artykułu {}
 No part {} in the project	Brak części {} w projekcie
 No parts found	Nie znaleziono artykułów
-No plot frame named {}	Brak ramki rysunku o nazwie {}
 No plug {}	Brak wtyku {}
+No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No segment {}	Brak segmentu {}
@@ -398,6 +394,7 @@ Order number	Numer zamówieniowy
 Other	Inne
 Outer diameter	Średnica zewnętrzna
 Output	Wyjście
+Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
 Overview	Przegląd
 Own item of the visual inspection	Własny punkt oględzin
@@ -419,6 +416,7 @@ Page names, separated by ','	Nazwy stron, rozdzielone znakiem ','
 Page properties	Właściwości strony
 Page templates	Szablony stron
 Page type	Typ strony
+Page {}	Strona {}
 Page {} is locked	Strona {} jest zablokowana
 Page {} of {}	Strona {} z {}
 Page {}: {}	Strona {}: {}
@@ -678,6 +676,7 @@ Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}
 Unknown property: {}	Nieznana właściwość: {}
+Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown scheme: {}	Nieznany schemat: {}
 Unknown segment	Nieznany segment

@@ -83,3 +83,47 @@ fn undo_and_redo_bring_back_the_id_of_a_state() {
     h.redo(&mut prj);
     assert_eq!(h.state(), rebased);
 }
+
+#[test]
+fn a_group_of_changes_is_one_undo_step() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    h.begin_group();
+    assert!(!h.track(&prj, true) && h.in_group());
+    for name in ["B", "C", "D"] {
+        prj.info.name = name.into();
+        assert!(h.track(&prj, true));
+    }
+    h.end_group();
+    assert_eq!(h.undo_steps(), 2);
+    h.undo(&mut prj);
+    assert_eq!(prj.info.name, "A");
+    h.redo(&mut prj);
+    assert_eq!(prj.info.name, "D");
+    // After the group every change is a step again.
+    prj.info.name = "E".into();
+    h.track(&prj, true);
+    assert_eq!(h.undo_steps(), 3);
+}
+
+#[test]
+fn undo_inside_a_group_starts_a_new_step() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    let initial = prj.info.name.clone();
+    h.begin_group();
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    h.undo(&mut prj);
+    assert_eq!(prj.info.name, initial);
+    prj.info.name = "B".into();
+    h.track(&prj, true);
+    prj.info.name = "C".into();
+    h.track(&prj, true);
+    h.end_group();
+    assert_eq!(h.undo_steps(), 1);
+    h.undo(&mut prj);
+    assert_eq!(prj.info.name, initial);
+}

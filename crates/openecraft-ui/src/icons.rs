@@ -170,6 +170,7 @@ pub enum Icon {
     TurnLeft,
     TurnRight,
     Bug,
+    Assistant,
     SplitRight,
     SplitDown,
     FullScreen,
@@ -182,7 +183,7 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 165] = [
+    pub const ALL: [Icon; 166] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -208,6 +209,7 @@ impl Icon {
         Icon::TurnLeft,
         Icon::TurnRight,
         Icon::Bug,
+        Icon::Assistant,
         Icon::SplitRight,
         Icon::SplitDown,
         Icon::FullScreen,
@@ -236,6 +238,7 @@ impl Icon {
             Icon::SplitDown => "R 1.5 2.5 13 11 ; M 1.5 8 14.5 8",
             Icon::FullScreen => "M 1.5 5.5 1.5 1.5 5.5 1.5 ; M 10.5 1.5 14.5 1.5 14.5 5.5 ; M 14.5 10.5 14.5 14.5 10.5 14.5 ; M 5.5 14.5 1.5 14.5 1.5 10.5 ; M 1.5 1.5 6 6 ; M 14.5 1.5 10 6 ; M 14.5 14.5 10 10 ; M 1.5 14.5 6 10",
             Icon::Windows => "R 1.5 6 9 8 ; M 5.5 6 5.5 2 14.5 2 14.5 10 10.5 10",
+            Icon::Assistant => "P 2 2.5 14 2.5 14 11 8 11 4.5 14 4.5 11 2 11 ; F 8 3.8 8.8 6 11 6.8 8.8 7.6 8 9.8 7.2 7.6 5 6.8 7.2 6",
             Icon::Bug => "E 8 10 3.5 4.5 ; A 8 5.5 2.5 180 360 ; M 8 5.5 8 14.5 ; M 4.5 8 1.5 6.5 ; M 4.5 10.5 1.5 10.5 ; M 5 13 2 14.5 ; M 11.5 8 14.5 6.5 ; M 11.5 10.5 14.5 10.5 ; M 11 13 14 14.5 ; M 6.5 3.5 5 1.5 ; M 9.5 3.5 11 1.5",
             // The head of the Discord logo; its eyes are drawn by `discord_button`.
             Icon::Discord => "F 3.8 3 6.3 2.5 9.7 2.5 12.2 3 14 6 14.6 11.3 12.2 13.2 11.2 12 4.8 12 3.8 13.2 1.4 11.3 2 6",

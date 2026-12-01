@@ -1,0 +1,13 @@
+[package]
+name = "openecraft-assistant"
+version.workspace = true
+edition = "2021"
+description = "The AI assistant of OpenECraft without UI: model providers and their wire formats, the agent loop with its approvals, the tools of a project for AI agents and the MCP protocol (shared by the editor and the command line)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+openecraft-api = { path = "../openecraft-api" }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }

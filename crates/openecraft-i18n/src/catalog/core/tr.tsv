@@ -1157,7 +1157,6 @@ Page number	Sayfa numarası
 Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
-Page {}	Sayfa {}
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil

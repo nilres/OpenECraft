@@ -7,6 +7,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 mod app;
+mod assistant;
 mod autosave;
 mod shutdown;
 #[cfg(test)]

@@ -1157,7 +1157,6 @@ Page number	Oldalszám
 Page order	Oldalsorrend
 Page property of the property database (by key)	Oldal tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
-Page {}	Oldal {}
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik

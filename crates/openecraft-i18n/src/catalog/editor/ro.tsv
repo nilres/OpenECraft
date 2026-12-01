@@ -11,6 +11,7 @@
 (none)	(niciunul)
 (project default)	(implicit proiect)
 (repairable)	(reparabil)
+(set, type to replace)	(setată, tastați pentru a înlocui)
 (several)	(diverse)
 (standard columns)	(coloane standard)
 (top level)	(nivelul superior)
@@ -82,6 +83,9 @@ A template of this name is replaced.	Un șablon cu acest nume va fi înlocuit.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Un șablon setează tipul paginii, chenarul, cartușul, structura și descrierea unei pagini noi și îi plasează conținutul.
 A way through free air costs this many times the way in a duct or routing path	Un traseu prin aer liber costă de atâtea ori mai mult decât un traseu într-un canal sau pe o cale de pozare
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	O zonă de lucru limitează paginile și dispozitivele din navigator la o parte a proiectului. Filtre: gol = oricare, * = orice caractere; A1 include și A1.2.
+AI agents on this computer (MCP)	Agenți IA pe acest computer (MCP)
+AI assistant	Asistent IA
+API key of the service	Cheia API a serviciului
 APPROVED	APROBAT
 About OpenECraft	Despre OpenECraft
 Above the floor	Deasupra podelei
@@ -93,6 +97,7 @@ Actuators on the door	Elemente de acționare pe ușă
 Add a command	Adăugare comandă
 Add a level	Adăugați un nivel
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
+Add an AI service	Adăugare serviciu IA
 Add control point	Adăugare punct de trecere
 Add filter	Adăugare filtru
 Add folder…	Adăugare folder…
@@ -121,6 +126,9 @@ Adds the identifiers used on pages and in device tags	Adaugă identificatorii ut
 Adds the project files and archives of a folder and its subfolders	Adaugă fișierele de proiect și arhivele unui folder și ale subfolderelor sale
 Adds user defined properties, function definitions and schemes of a property library file	Adaugă proprietăți definite de utilizator, definiții de funcție și scheme dintr-un fișier de bibliotecă de proprietăți
 Affected pages ({})	Pagini afectate ({})
+Agent	Agent
+Agents set up with the old token lose access	Agenții configurați cu tokenul vechi pierd accesul
+Agents that start a program (Claude Desktop)	Agenți care pornesc un program (Claude Desktop)
 Air at devices at most	Aer la dispozitive cel mult
 Air temperature	Temperatura aerului
 Air temperature at the devices	Temperatura aerului la dispozitive
@@ -146,10 +154,18 @@ All pages	Toate paginile
 All report pages	Toate paginile de raport
 All user symbols as library file	Toate simbolurile utilizatorului ca fișier de bibliotecă
 All wires of this potential are highlighted.	Toate conductoarele acestui potențial sunt evidențiate.
+Allow	Permite
+Allow in this chat	Permite în acest chat
+Allow until the editor closes	Permite până la închiderea editorului
+Along:	Împreună cu:
 Also copy revisions, baselines and review records	Copiază și reviziile, versiunile de referință și înregistrările de revizuire
 Also the groups that do not fit the function definition	Inclusiv grupele care nu corespund definiției de funcție
 Altitude	Altitudine
 Always	Întotdeauna
+Always allow	Permite întotdeauna
+Always allowed:	Permis întotdeauna:
+An AI agent asks to change the project: see the AI assistant.	Un agent IA cere să modifice proiectul: vedeți asistentul IA.
+An AI agent connected over MCP wants to change the project: {}	Un agent IA conectat prin MCP vrea să modifice proiectul: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	O arhivă (.oecz) este un fișier ZIP cu proiectul, un manifest și documentele și imaginile încorporate ca fișiere separate.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un desen vechi ca grafică pe o pagină de schemă nouă (linii, arce, texte, blocuri)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE electric deschis, în spiritul EPLAN Electric P8.
@@ -177,6 +193,11 @@ Arms	Brațe
 Array	Câmp
 As defined by the check	Așa cum este definit de verificare
 As the rules say ({})	Conform regulilor ({})
+Ask	Întreabă
+Ask again before this change	Întreabă din nou înaintea acestei modificări
+Ask or tell the assistant… # names a page or device, / a prompt	Întrebați asistentul sau dați-i o sarcină… # numește o pagină sau un dispozitiv, / un prompt
+Ask the AI assistant	Întreabă asistentul IA
+Ask the AI assistant about the selection	Întreabă asistentul IA despre selecție
 Aspects of the pages	Aspectele paginilor
 Aspects, identifiers and work areas as a file for other projects	Aspecte, identificatori și zone de lucru ca fișier pentru alte proiecte
 Assembly {}	Ansamblu {}
@@ -275,6 +296,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Cabluri și tuburi
 Cables…	Cabluri…
 Calculations	Calcule
+Calling {}…	Se apelează {}…
 Cancel / select tool / clear selection	Anulare / selectare instrument / golire selecție
 Card	Card
 Cards without station: {}	Carduri fără stație: {}
@@ -295,10 +317,14 @@ Changes	Modificări
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Modificările nu sunt încă salvate pe serverul de proiecte: modificările încheiate sunt salvate automat în cel mult {} s
 Changes not saved on the project server: save them when the server answers again.	Modificările nu sunt salvate pe serverul de proiecte: salvați-le când serverul răspunde din nou.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Modificările nu sunt salvate pe serverul de proiecte: vor fi salvate de îndată ce serverul răspunde din nou.
+Changes of agents run without asking	Execută modificările agenților fără a întreba
 Changes since revision {}	Modificări de la revizia {}
 Changes the page order; the name stays	Schimbă ordinea paginilor; numele rămâne
 Changes the tag of all functions of this device	Modifică identificatorul tuturor funcțiilor acestui dispozitiv
+Chat with an AI model of your choice that reads the project and changes it with your approval	Discutați cu un model IA ales de dvs. care citește proiectul și îl modifică cu aprobarea dvs.
+Chats	Discuții
 Check	Verificare
+Check ({} errors)	Verificare ({} erori)
 Check all	Bifare totală
 Check for updates	Caută actualizări
 Check in project as new version of {}	Check-in proiect ca versiune nouă a {}
@@ -320,6 +346,7 @@ Choices	Opțiuni de alegere
 Choices (separated by commas)	Opțiuni de alegere (separate prin virgule)
 Choose	Alegeți
 Choose a baseline, a revision or a project file to compare the project with.	Alegeți o versiune de referință, o revizie sau un fișier de proiect cu care să comparați proiectul.
+Choose a model of the service	Alegeți un model al serviciului
 Choose a project on every start: local files and projects of the project server	Alege un proiect la fiecare pornire: fișiere locale și proiecte ale serverului de proiecte
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
 Choose another project	Alege alt proiect
@@ -334,6 +361,7 @@ Circuits of the schematic	Circuitele schemei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Clasa protecției contra trăsnetului: distanța dintre conductoarele de coborâre, ochiul acoperișurilor plate și unghiul de protecție
 Class {}	Clasa {}
 Classification	Clasificare
+Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor și alți agenți pot folosi proiectul deschis în editor prin Model Context Protocol. Doar programele de pe acest computer care au tokenul ajung la el.
 Clear	Golire
 Clear the search	Șterge căutarea
 Clearance	Distanță
@@ -430,6 +458,9 @@ Condition	Condiție
 Condition (OPTION=value & …)	Condiție (OPTION=valoare & …)
 Conductive frame	Cadru conductor
 Conflicts	Conflicte
+Connect an AI service in the settings first.	Conectați mai întâi un serviciu IA în setări.
+Connect an AI service…	Conectare serviciu IA…
+Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conectați serviciul IA ales: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un model pe acest computer (Ollama, LM Studio) sau orice serviciu cu interfața OpenAI.
 Connected devices	Dispozitive conectate
 Connected to:	Conectat la:
 Connection definition point	Punct de definire a conexiunii
@@ -450,6 +481,7 @@ Consecutive addresses from the start byte, in schematic order	Adrese consecutive
 Contact image below coils	Imaginea contactelor sub bobine
 Content	Conținut
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
+Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
 Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fost mutat: se pozează din nou…
 Control points: {}	Puncte de trecere: {}
@@ -716,6 +748,7 @@ Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
+Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
 Earth electrodes	Prize de pământ
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Prizele de pământ ale unei clădiri (de fundație și inelare, electrozi verticali plasați cu clic în planul de situație) și protecția ei contra trăsnetului cu tijele de captare plasate cu clic pe acoperișuri
@@ -760,6 +793,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
+Every request of the assistant is one undo step	Fiecare cerere a asistentului este un pas de anulare
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Example projects	Proiecte exemplu
@@ -767,6 +801,9 @@ Example: {}	Exemplu: {}
 Exchange log	Jurnal de schimb
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Schimbați articole cu o bază de date globală de articole (openecraft-parts-server) sau citiți EPLAN Data Portal
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Schimb cu ERP, PDM, PLM, ECAD, MCAD, achiziții și automate de prelucrare a conductoarelor
+Explain the selected items and how they are connected.	Explică elementele selectate și cum sunt conectate.
+Explain this message of the project check and how to fix it: {}	Explică acest mesaj al verificării proiectului și cum se remediază: {}
+Explain this message of the project check on page {} and how to fix it: {}	Explică acest mesaj al verificării proiectului de pe pagina {} și cum se remediază: {}
 Export	Export
 Export AutomationML…	Export AutomationML…
 Export CSV	Export CSV
@@ -906,6 +943,7 @@ Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Listă de variabile globale cu adrese directe pentru CODESYS, TwinCAT și altele
+Go back to before this request: the project and the chat	Revenire la starea dinaintea acestei cereri: proiectul și discuția
 Go on working locally; Save saves to a local file	Continuă lucrul local; Salvează salvează într-un fișier local
 Go to page	Salt la pagină
 Graphic line	Linie grafică
@@ -1018,6 +1056,7 @@ In development: not released yet	În dezvoltare: încă nelansată
 In every section counting starts again after the section number (2.3.1).	În fiecare secțiune numărarea reîncepe după numărul secțiunii (2.3.1).
 In review	În verificare
 In strip order; PE and other non-numeric terminals keep their designation	În ordinea din șir; PE și alte borne nenumerice își păstrează denumirea
+In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	În browser funcționează doar serviciile care permit cereri de la pagini web (Anthropic le permite; pentru Ollama setați OLLAMA_ORIGINS).
 In the filtered rows	În rândurile filtrate
 In the middle of the first wire	În mijlocul primului conductor
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	În mijlocul versantului din față sau din dreapta, pe acoperiș plat înclinat spre față; mutați-l la locul lui
@@ -1078,9 +1117,11 @@ Jumper {}	Puntea {}
 Jumps over the other:	Sare peste celălalt:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Doze de derivație, doze de conectare pentru aparate fixe și detectoare de fum
 K, Q, MM …	K, Q, MM …
+Keep	Păstrează
 Keep connections	Păstrează conexiunile
 Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1) cu pagina anterioară
 Keep the degree of protection	Menținerea gradului de protecție
+Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Kept changes	Modificări păstrate
 Key tips of the ribbon	Tastele de acces ale panglicii
@@ -1093,6 +1134,7 @@ Keywords: {}	Cuvinte cheie: {}
 KiCad board imported as device {} on page {}: {} connection points	Placă KiCad importată ca dispozitivul {} pe pagina {}: {} puncte de conexiune
 KiCad import failed: {}	Importul KiCad nu a reușit: {}
 KiCad netlist	Listă de conexiuni KiCad
+LM Studio (on this computer)	LM Studio (pe acest computer)
 Label	Etichetă
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
@@ -1129,6 +1171,7 @@ Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail 
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {} mm	Lungime {} mm
+Let AI agents use the open project	Permite agenților IA să folosească proiectul deschis
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol
 Level of this kind of message	Nivelul acestui tip de mesaj
@@ -1151,7 +1194,9 @@ Linked to this request	Legat de această cerere
 Links between buildings	Legături între clădiri
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție
 List projects	Listare proiecte
+Listening on {}	Ascultă pe {}
 Load losses	Pierderi în sarcină
+Load models	Încarcă modelele
 Load preset	Încărcare presetare
 Load reserve	Rezervă de sarcină
 Load template…	Încărcare șablon…
@@ -1235,6 +1280,7 @@ Mirror	Oglindire
 Mirror (selection or symbol being placed)	Oglindire (selecția sau simbolul care se plasează)
 Mixed	Mixt
 Mode	Mod
+Model	Model
 Model of a part (2D / 3D)	Model al unui articol (2D / 3D)
 Modifier keys	Taste modificatoare
 Module area	Suprafața modulelor
@@ -1296,6 +1342,7 @@ New block	Bloc nou
 New building	Clădire nouă
 New cable	Cablu nou
 New change request	Cerere de modificare nouă
+New chat	Discuție nouă
 New cover sheet	Pagină de copertă nouă
 New document page…	Pagină de document nouă…
 New empty	Nou, gol
@@ -1335,6 +1382,7 @@ New stair	Scară nouă
 New sub-page	Subpagină nouă
 New subsection	Subsecțiune nouă
 New tag for {}	Identificator nou pentru {}
+New token	Token nou
 New zone	Zonă nouă
 New, empty placement scheme	Schemă de plasare nouă, goală
 Newer version: {}	Versiune mai nouă: {}
@@ -1440,6 +1488,7 @@ Off	Dezactivat
 Offer it again	Oferă din nou
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Decalajul de la un rând la următorul: în jos pentru liste, lateral pentru rânduri alăturate
 Older version: {}	Versiune mai veche: {}
+Ollama (on this computer)	Ollama (pe acest computer)
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Pe ecranul tactil și pe touchpad. Doar deplasare: ciupirea nu mărește; doar mărire: derularea cu două degete pe touchpad mărește și ea, acolo unde sistemul deosebește touchpadurile. Un deget funcționează ca butonul stâng al mouse-ului.
 On a touch screen; trackpads leave three-finger gestures to the system.	Pe ecranul tactil; touchpadurile lasă gesturile cu trei degete sistemului.
 On startup	La pornire
@@ -1524,6 +1573,7 @@ Ordinary cable	Cablu obișnuit
 Orientation	Orientare
 Origin	Origine
 Origin of the plant	Originea instalației
+Other service (OpenAI compatible)	Alt serviciu (compatibil OpenAI)
 Other values ({})	Alte valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altfel din planul de amplasare a instalației sau lângă celelalte rânduri de carcase
 Out since {} (pages locked)	Extras de la {} (pagini blocate)
@@ -1675,6 +1725,7 @@ Points	Puncte
 Polygon	Poligon
 Polyline	Polilinie
 Polyline / rectangle	Polilinie / dreptunghi
+Port	Port
 Port A	Port A
 Port B	Port B
 Portrait	Portret
@@ -1862,6 +1913,7 @@ Reset the ribbon	Resetarea panglicii
 Reset to automatic placement	Revenire la plasarea automată
 Reset to standard	Resetare la standard
 Restart and update	Repornește și actualizează
+Restore	Restaurare
 Restore down	Restabilire
 Resulting: {} · {} · {} · {} m	Rezultat: {} · {} · {} · {} m
 Results of the project check	Rezultatele verificării proiectului
@@ -1933,6 +1985,7 @@ Rule sets and verification	Seturi de reguli și verificare
 Rules	Reguli
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Regulile inserează macro-uri de pagină când condiția lor este îndeplinită. Generarea înlocuiește paginile generate anterior; valorile opțiunilor completează substituenții {OPTION}.
 Run	Executare
+Run every change of the assistant without asking	Execută fiecare modificare a asistentului fără a întreba
 SVG drawing	Desen SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funcții de securitate conform ISO 13849-1: fiecare subsistem (intrare, logică, ieșire) cu dispozitivele unui canal, categoria sa, acoperirea diagnosticului și manevrele pe an. Dispozitivele contează cu PL / PFHd, MTTFd sau B10d ale articolelor lor.
 Save a selection under this name with another variant to add one.	Salvați o selecție sub acest nume cu altă variantă pentru a adăuga una.
@@ -2039,9 +2092,11 @@ Select none	Deselectare totală
 Select on this page	Selectare pe această pagină
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
+Selection ({})	Selecție ({})
 Selective up to (kA)	Selectiv până la (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectivitatea și protecția de rezervă a perechilor de dispozitive, așa cum au fost testate de producător, după numărul de articol. Acestea înlocuiesc estimarea din caracteristicile timp-curent.
 Semicolon	Punct și virgulă
+Send	Trimite
 Separator	Separator
 Server URL	URL server
 Server address and sign-in	Adresa serverului și autentificare
@@ -2123,6 +2178,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Plan de situație, clădirea {}
 Size {} × {} mm	Dimensiune {} × {} mm
 Sizes at the scale of the page, {}	Dimensiuni la scara paginii, {}
+Skip	Omite
 Skip this version	Omite această versiune
 Slot	Fantă
 Slot depth	Adâncimea șlițului
@@ -2168,6 +2224,8 @@ Step	Pas
 Still reported	Încă raportat
 Stock length	Lungime de stoc
 Stop placing for this device	Oprire plasare pentru acest dispozitiv
+Stop request	Oprește cererea
+Stopped after {} requests to the model. Send a message to go on.	Oprit după {} cereri către model. Trimiteți un mesaj pentru a continua.
 Stratification (factor c)	Stratificare (factor c)
 Strings	Șiruri
 Strings of this kind in parallel	Șiruri de acest fel în paralel
@@ -2262,7 +2320,14 @@ Text size	Dimensiune text
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal oferă numai căutarea și citirea articolelor: deschideți fereastra portalului de date pentru a adăuga articolele sale.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Centrul de inserare găsește simboluri, macro-uri, dispozitive și funcții neplasate; favoritele și cele folosite recent apar primele.
 The accessory fits none of the device's parts	Accesoriul nu se potrivește cu niciun articol al aparatului
+The address of the service must start with https:// or http://	Adresa serviciului trebuie să înceapă cu https:// sau http://
+The answer reached its length limit.	Răspunsul a atins limita de lungime.
 The aspect ratio is kept.	Raportul de aspect se păstrează.
+The assistant may change the project; you allow each change	Asistentul poate modifica proiectul; dvs. permiteți fiecare modificare
+The assistant reads the project and answers; it changes nothing	Asistentul citește proiectul și răspunde; nu modifică nimic
+The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistentul trimite cererile dvs., ceea ce le însoțește (pagina, selecția, mesajele verificării) și rezultatele instrumentelor sale către serviciul IA ales. Condițiile acestuia decid ce se întâmplă cu ele.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
+The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
@@ -2278,10 +2343,12 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementul este desenat doar când acest text cu substituenții săi nu este gol, de ex. rândurile unui tabel de revizii
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Dulapul sau camera afișate (numele) și vederea: o față, planul sau 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
+The endpoint cannot start: {}	Punctul final nu poate porni: {}
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The horizontal wire	Firul orizontal
 The items are selected and moved together	Elementele se selectează și se mută împreună
+The items selected on the page go along with the request	Elementele selectate pe pagină însoțesc cererea
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
@@ -2290,6 +2357,9 @@ The logo is fitted into this area keeping its aspect ratio	Sigla este încadrat�
 The logo of the project properties, e.g. the customer's	Sigla din proprietățile proiectului, de ex. cea a clientului
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logourile cataloagelor producătorilor de pe serverul de articole, lângă detaliile unui articol
 The macro library has no page macros (Macros › Save page as macro…).	Biblioteca de macro-uri nu are macro-uri de pagină (Macro-uri › Salvare pagină ca macro…).
+The messages of the project check go along with the request	Mesajele verificării proiectului însoțesc cererea
+The model declined the request.	Modelul a refuzat cererea.
+The model gave no answer.	Modelul nu a dat niciun răspuns.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Tastele modificatoare cu care rotița deplasează lateral sau mărește se setează la Taste modificatoare.
 The modules no string takes yet in series, on the first inverter	Modulele pe care încă nu le ia niciun șir, în serie, pe primul invertor
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Numele de pe server este format din litere, cifre, spații, - _ . (cel mult 64 de caractere).
@@ -2300,6 +2370,7 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
 The page name gets the section number	Numele paginii primește numărul secțiunii
+The page shown goes along with the request	Pagina afișată însoțește cererea
 The page type, plot frame, title block, structure, description and the whole content are saved.	Se salvează tipul paginii, chenarul, cartușul, structura, descrierea și întregul conținut.
 The pages are already in the order of their designation	Paginile sunt deja în ordinea denumirii lor
 The pages it generated stay	Paginile generate de acesta rămân
@@ -2329,6 +2400,11 @@ The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
+The service answered with an error ({}): {}	Serviciul a răspuns cu o eroare ({}): {}
+The service answered with an error: {}	Serviciul a răspuns cu o eroare: {}
+The service cannot be reached: {}	Serviciul nu poate fi accesat: {}
+The service is busy or the limit of the account is reached ({}): {}	Serviciul este ocupat sau limita contului a fost atinsă ({}): {}
+The service refused the key ({}): {}	Serviciul a refuzat cheia ({}): {}
 The side of {} is open	Partea lui {} este deschisă
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
 The symbol is placed in the project	Simbolul este plasat în proiect
@@ -2381,9 +2457,11 @@ Two wires must meet here at a right angle. With Auto-connect on, connection poin
 Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Introduceți un punct și apăsați Enter: x y în mm sau @dx dy relativ la ultimul punct; acționează ca un clic al instrumentului curent
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scara interfeței
+Understood	Am înțeles
 Undo brings it back.	Anulare îl readuce.
 Undo list	Listă de anulare
 Undo {} steps	Anulare pași: {}
+Unexpected answer of the service: {}	Răspuns neașteptat al serviciului: {}
 Ungroup	Anulare grupare
 Unlock all	Deblocare toate
 Unplaced	Neplasate
@@ -2403,6 +2481,7 @@ Upload to {}	Încărcare în {}
 Upstream part	Articol din amonte
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
+Use key	Folosește cheia
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used	Utilizat
 Used by {} pages	Utilizat de {} pagini
@@ -2443,6 +2522,7 @@ Visible	Vizibil
 Voltage (line to line)	Tensiune (între faze)
 Voltage at maximum power	Tensiune la putere maximă
 WGS 84, written into the site of IFC exports	WGS 84, scrisă în terenul exporturilor IFC
+Waiting for the model…	Se așteaptă modelul…
 Waiting for the server	Se așteaptă serverul
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Peretele {}, {} m: trageți pentru a-l muta, dublu clic îl afișează pentru echipare
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Peretele {}, {} m: peretele afișat în vederea peretelui (evidențiat); trageți pentru a-l muta
@@ -2527,6 +2607,7 @@ Workspaces	Spații de lucru
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Spații de lucru pentru schemă, amplasarea în tablou, asistenții de cablare și montaj, comentarii și preplanificare.
 Wrap width (mm)	Lățime de rupere a rândurilor (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrieți fișierul pentru celălalt sistem; importurile ulterioare detectează conflictele față de acest export
+Writing…	Se scrie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-LL-ZZ
 You may only view this project.	Puteți doar vizualiza acest proiect.
@@ -2816,6 +2897,7 @@ x y	x y
 {} symbols and {} wires generated on page {}	{} simboluri și {} conductoare generate pe pagina {}
 {} texts changed	{} texte modificate
 {} translations imported	{} traduceri importate
+{} undo steps	{} pași de anulare
 {} unused entries removed	{} intrări neutilizate eliminate
 {} unused project parts removed	S-au eliminat {} articole neutilizate ale proiectului
 {} unused structure identifiers removed	{} identificatori de structură neutilizați eliminați

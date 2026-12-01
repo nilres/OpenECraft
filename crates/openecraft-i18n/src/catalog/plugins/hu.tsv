@@ -4,6 +4,8 @@
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
+A page named {} already exists	Már létezik {} nevű oldal
+A page needs a name	Az oldalnak nevet kell adni
 A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga alá
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A wire needs at least two points	Egy vezetékhez legalább két pont szükséges
@@ -22,6 +24,7 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a configurator rule: insert a page macro when the condition holds	Konfigurátorszabályt ad hozzá: oldalmakró beszúrása, ha a feltétel teljesül
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Támpontot ad egy vezeték, kábel vagy cső nyomvonalához ott, ahol az a legközelebb halad a megadott ponthoz: a nyomvonal áthalad a támpontjain, megtartja hajlítási sugarát és mindentől távol marad
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Csomópontot ad a terepi nyomvonalhálózathoz (elágazás, átvezetés, szekrény vagy készülék elérési pontja)
+Adds a page	Oldalt ad hozzá
 Adds a planned device to a segment or changes it	Tervezett készüléket ad hozzá egy szegmenshez, vagy módosítja
 Adds a project option or changes its description and condition	Projektopciót ad hozzá, vagy módosítja a leírását és a feltételét
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Fektetési utat (kábeltálca, csővezető) ad hozzá a szerelőlap fölé, amelyet a nyomvonalak előnyben részesítenek
@@ -118,6 +121,8 @@ Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
+Checks the project (errors, warnings, hints)	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások)
+Checks the project and explains its errors and warnings	Ellenőrzi a projektet, és elmagyarázza a hibáit és figyelmeztetéseit
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Kiválasztja a vezetékvégek lezárását: csupaszon, érvéghüvellyel vagy krimpelt sarúval; egy csatlakozási ponton, egy eszköz összes csatlakozási pontján vagy csak egy vezetékhez
 Chosen value	Választott érték
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	A villámvédelem osztálya, 1 … 4 (I … IV; alapértelmezés III)
@@ -245,13 +250,16 @@ Distance of the border from the paper edge in mm	A keret távolsága a papír sz
 Distribute vertically (default horizontally)	Függőleges elosztás (alapértelmezés: vízszintes)
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ajtók és ablakok: left_in (alapértelmezés, zsanér balra belülről nézve, a helyiség felé nyílik), right_in, left_out, right_out, slide_left vagy slide_right
+Draw a circuit	Áramkör rajzolása
 Draw the contact image below coils (default true)	Érintkezőtükör rajzolása a tekercsek alá (alapértelmezés: true)
 Draw the junction as a connection dot; its routing stays	A T-elemet csatlakozási pontként rajzolja; az útvonala megmarad
 Draw wires in their colour	Vezetékek rajzolása a saját színükben
 Draw wires to the connection points facing its free arms	Vezetékek rajzolása a szabad karjaival szemközti csatlakozási pontokhoz
 Drawing	Rajz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Rajz léptéke: valós hossz az oldal milliméterenként, pl. 50 az 1 : 50 léptékhez (alakzatok méretei, új méretezések)
+Draws a circuit from a description on a new page	Leírás alapján áramkört rajzol egy új oldalra
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Vezetéket rajzol két csatlakozási pont között, pl. -K1:A1 és -S1:14 között (#id:pin a nem egyértelműeknél, potenciáloknál a név, megnevezés nélküli pontoknál 1, 2…)
 Draws a wire through two or more points	Vezetéket rajzol két vagy több ponton át
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	A vezetékeket a kapcsolásirajz-oldalakon és a PDF- / SVG-exportban a saját színükben vagy feketén rajzolja
@@ -283,10 +291,16 @@ Enclosures, panel items, accessories and panel macros	Szekrények, elrendezési 
 End brackets and end plates from the tech data of the terminal parts	Végbakok és zárólapok a sorkapocs-alkatrészek műszaki adataiból
 End holes from the bar end as a multiple of the width	Végfuratok a sín végétől a szélesség többszöröseként
 End: device tag and connection point, e.g. -S1:14	Vég: készülékazonosító és csatlakozási pont, pl. -S1:14
+Explain a page	Oldal magyarázata
+Explains the circuits and devices of a page	Elmagyarázza egy oldal áramköreit és készülékeit
+Export name as shown by list_exports	Az export neve, ahogy a list_exports megjeleníti
+Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	A projektet a list_exports egyik formátumában exportálja; a bináris formátumokhoz (dwg, jt) kimeneti fájl szükséges
 Face: plate, door, left, right, rear, roof or bottom	Felület: plate, door, left, right, rear, roof vagy bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Felület: plate, door, left, right, rear, roof vagy bottom; door_left és door_right a kétszárnyú ajtó szárnyaihoz
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Terepi terv: csomópontok, szakaszok, körvonalak, nyomvonalak, potenciálkiegyenlítés és tartozékok
 Figure	Mutató
+File to write (xlsx)	Írandó fájl (xlsx)
+Files cannot be written here: leave out the path to get the content	Itt nem lehet fájlokat írni: hagyja el az elérési utat a tartalom lekéréséhez
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Szöveget keres és cserél az összes (szűrt) sor egy oszlopában; keresőszöveg nélkül az oszlop a cserével töltődik ki
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Szöveget keres a teljes projektben: oldalak, készülékazonosítók, funkciószövegek, szabad szövegek, vezetékszámok, sorkapcsok, kábelek, alkatrészek, leírások
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Megkeresi egy szekrényrendszer legkisebb szabványos méretét, amely befogadja az elrendezést, és alkalmazza
@@ -299,6 +313,8 @@ First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First port as station:port, e.g. PLC1:X1 P2	Első port állomás:port alakban, pl. PLC1:X1 P2
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
+Fix the errors	Hibák javítása
+Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	A készüléknév formátuma: {letter}, {n} (számláló), {page}, {column}, {row}; alapértelmezés: {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	A format séma formátuma: {n} (számláló), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -312,14 +328,17 @@ Freestanding: height of the lower edge of the modules above the ground in mm (de
 Freestanding: modules on top of each other on a table (default 2)	Szabadföldi: egymás fölötti modulok egy asztalon (alapértelmezés 2)
 Freezes routes for production (kept by the recalculation while possible) or releases them	Rögzíti a nyomvonalakat a gyártáshoz (az újraszámítás megtartja, amíg lehetséges), vagy feloldja őket
 Frequency in Hz	Frekvencia Hz-ben
+Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Gyakori feladatok MI-asszisztenseknek: a projekt áttekintése, hibáinak javítása, egy oldal magyarázata, áramkör rajzolása
 Function (= without the sign; empty: the parent's)	Funkció (= jel nélkül; üres: a szülőé)
 Function aspect (=) of the page; the devices on the page move along	Az oldal funkcióaspektusa (=); az oldalon lévő készülékek vele mozognak
 Function definition key	Funkciódefiníció kulcsa
 Function filter (= A1, A*; empty = any)	Funkciószűrő (= A1, A*; üres = bármi)
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
+Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
 Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
 Gap between the devices on the rail in mm	A készülékek közötti hézag a sínen, mm-ben
+Generates a report as table	Kimutatást készít táblázatként
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generálja a kapcsolási rajz azon erősáramú készülékeinek egyvonalas rajzát, amelyeknek még nincs, egy adott oldal utáni új áttekintő oldalon
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Generálja egy felület CNC-programját a gépe számára (ISO G-kód, Heidenhain, lyukasztókód vagy CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generálja a többvonalas kapcsolási rajzot (erősáramú szimbólumok, vezetők, mágneskapcsoló-tekercsek) egy oldal egyvonalas szimbólumaihoz, egy utána következő új oldalon
@@ -400,6 +419,7 @@ Known length of the cable in m (taken instead of the 3D route)	A kábel ismert h
 Label shown when the value is asked for	A felirat, amely az érték lekérdezésekor jelenik meg
 Label shown with the value	Az értékkel együtt megjelenő felirat
 Landscape (true) or portrait (false)	Fekvő (true) vagy álló (false)
+Language of the project texts and reports (a project language, default the source language)	A projektszövegek és kimutatások nyelve (egy projektnyelv, alapértelmezés: a forrásnyelv)
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
@@ -431,11 +451,13 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Felsorolja az előtervezés és a P&ID-műszerek PCT-köreit a készülékeikkel és a tervezési állapottal
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Felsorolja a T-elemeket, sarkokat, kereszteződéseket és hidakat az útvonalukkal és a kapcsolatuk vezetékeivel
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Felsorolja a cikkhez vagy egy készülék cikkeihez illeszkedő tartozékokat, és azokat a cikkeket, amelyekhez egy tartozék illeszkedik (projektcikkek, beépített és mellékelt katalógusok)
+Lists the checks of the project check (built-in and of plugins) and whether they run	Felsorolja a projektellenőrzés ellenőrzéseit (beépítetteket és a bővítményekét), és hogy futnak-e
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Felsorolja a kiterített rézsíneket: hossz, hajlítások sorrendben, furatok, problémák és a szabás szálhosszakból
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Felsorolja a PLC-hardver eszközleírásait: az importáltakat, a projektalkatrészekből származókat és a beépített általánosakat
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Felsorolja az egyvonalas rajz készülékeit és a kapcsolási rajz erősáramú készülékeit az állapotukkal: tervezett, kidolgozott, nincs az egyvonalas rajzon vagy nem egyezik
 Lists the devices with cross references and assigned parts	Felsorolja a készülékeket kereszthivatkozásokkal és hozzárendelt alkatrészekkel
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Felsorolja a szekrényeket a rendszerükkel, alkotóelemeikkel (szerelvény), felületenkénti elemeikkel és szerelvényeikkel
+Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Felsorolja az exportokat (beépítetteket és a bővítményekét): név az export számára, cím, fájlkiterjesztés és paraméterek
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Felsorolja a fluid-készülékcsoportokat (szelepszigetek, levegő-előkészítő egységek, elosztóblokkok) a készülékeikkel helysorrendben
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Felsorolja a mágnestekercses vagy kapcsolt fluidkészülékeket és a hozzájuk kapcsolt villamos készülékeket
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Felsorolja a fluid-hálózatlistát: minden tömlővezetéket a vezetékfajtájával (nyomó, munka, visszafolyó, vezérlő …), közeggel, mérettel és a csatlakozásokkal azok funkciójával
@@ -450,10 +472,12 @@ Lists the plot frames (paper format, orientation, columns and rows) and the proj
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Felsorolja a csatlakozódugókat a foglalt érintkezőtűk számával, az alkatrészeik pólusszámával és az alkatrészekkel
 Lists the potential definitions and the wire default of nets without a defined potential	Felsorolja a potenciáldefiníciókat és a definiált potenciál nélküli hálózatok vezeték-alapértelmezését
 Lists the project options that show or hide model content	Felsorolja a modelltartalmat megjelenítő vagy elrejtő projektopciókat
+Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Felsorolja a bővítmények promptjait: feladatok MI-asszisztensnek a paramétereikkel
 Lists the properties of an object with their values and where they come from	Felsorolja egy objektum tulajdonságait az értékeikkel és azok eredetével
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Felsorolja a tulajdonságdefiníciókat (beépített és felhasználó által definiált) objektumosztállyal, csoporttal, típussal és mértékegységgel
 Lists the report blocks with their report, scheme, groups and generated pages	Felsorolja a kimutatásblokkokat a kimutatásukkal, sémájukkal, csoportjaikkal és generált oldalaikkal
 Lists the report schemes (named report forms) with their settings	Felsorolja a kimutatássémákat (elnevezett kimutatás-űrlapok) a beállításaikkal
+Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Felsorolja a szekrényelrendezés fektetett vezetékeit huzalozási ellenőrzőlistaként végkezeléssel, állapottal és előrehaladással
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Felsorolja a szegmenseket fa sorrendben a struktúrával, a tervezett teljesítménnyel és a tervezett készülékekkel, azok kapcsolási rajzbeli állapotával együtt
 Lists the source and target languages of the project texts with the number of untranslated lines	Felsorolja a projektszövegek forrás- és célnyelveit a le nem fordított sorok számával
@@ -492,6 +516,7 @@ Machine {} is in use	A(z) {} gép használatban van
 Macro name	Makrónév
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	A csatlakozó lábain lévő vezetékeket szalagkábel ereivé teszi: az n. láb az n. eret kapja, mint az IDC csatlakozóknál
+Manufacturer to prefer	Előnyben részesített gyártó
 Manufacturing package (CNC programs, JSON)	Gyártási csomag (CNC-programok, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Jelölők, vesszővel elválasztva: device, terminal, wire, cable (üres: mind)
 Marks a panel item as mounted or as a problem, or as open again	Egy elrendezési elemet felszereltként, problémásként vagy ismét nyitottként jelöl meg
@@ -527,7 +552,9 @@ Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabályké
 Name of the frame	A keret neve
 Name of the machine	A gép neve
 Name of the main earthing terminal	A fő földelősín neve
+Name of the page	Az oldal neve
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	A helyőrző neve, pl. POWER_KW a {POWER_KW} esetén: betűk, számjegyek és _
+Name of the prompt	A prompt neve
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the segment	A szegmens neve
 Name of the title block	A szövegmező neve
@@ -564,8 +591,10 @@ No item with id {}	Nincs {} azonosítójú elem
 No item {}	Nincs {} elem
 No items to save in {}	Nincs menthető elem itt: {}
 No macro named {}	Nincs {} nevű makró
+No page template named {}	Nincs {} nevű oldalsablon
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
 No planned device {}	Nincs ilyen tervezett készülék: {}
+No plot frame named {}	Nincs {} nevű rajzkeret
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No routed item {}	Nincs {} fektetett elem
@@ -635,6 +664,7 @@ Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-
 Operations	Műveletek
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
+Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
 Options and rules of the configurator	A konfigurátor opciói és szabályai
 Other end of the wire, e.g. -X1:3: only this wire	A vezeték másik vége, pl. -X1:3: csak ez a vezeték
 Other end, e.g. -X1:3	A másik vég, pl. -X1:3
@@ -644,9 +674,12 @@ Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9
 PCT loop {} already exists	A(z) {} PCT-kör már létezik
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardver: állomások, kártyák, buszrendszerek és portkapcsolatok
 PV arrays on roofs are mounted parallel, tilted or east_west	A tetőkön lévő PV-mezők szerelése parallel, tilted vagy east_west
+Page (svg: required, dxf, dwg: default all pages)	Oldal (svg: kötelező, dxf, dwg: alapértelmezés az összes oldal)
 Page macro name	Oldalmakró neve
 Page macro that generates its schematic	A kapcsolási rajzát generáló oldalmakró
 Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
+Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
+Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)
@@ -655,6 +688,7 @@ Panel manufacturing	Szekrénygyártás
 Panel of a field grid: with its plastic cover (false: taken off)	Mezőrács mezője: a műanyag burkolatával (false: levéve)
 Paper height in mm (custom paper)	Papírmagasság mm-ben (egyéni papír)
 Paper width in mm (custom paper)	Papírszélesség mm-ben (egyéni papír)
+Parameters of the prompt	A prompt paraméterei
 Part lifecycle	Alkatrész életciklusa
 Part number of the accessory	A tartozék cikkszáma
 Part number of the base	Az alaplap cikkszáma
@@ -699,6 +733,7 @@ Plans the field cables through the route network: routes, lengths, segment fill,
 Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make	Megtervezi egy felület megmunkálását: műveletek (fúrás, menetfúrás, marás, lyukasztás, nibbelés), szerszámok, pálya, idő és az, amit a gép nem tud elkészíteni
 Plant segments with planned devices before the schematic: templates, power budget, state against the schematic, exchange as CSV / Excel	Létesítményszegmensek tervezett készülékekkel a kapcsolási rajz előtt: sablonok, teljesítménymérleg, állapot a kapcsolási rajzhoz képest, csere CSV / Excel formátumban
 Plinth height in mm, 0 without plinth	Lábazat magassága mm-ben, 0 lábazat nélkül
+Plot frame (list_frames); default: the project's	Rajzkeret (list_frames); alapértelmezés: a projekté
 Plot frame (list_frames); empty = the project default	Rajzkeret (list_frames); üres = a projekt alapértelmezése
 Plot frames, title blocks and page templates of the project	A projekt rajzkeretei, szövegmezői és oldalsablonjai
 Plug tag, e.g. -X10	Csatlakozódugó-azonosító, pl. -X10
@@ -737,6 +772,7 @@ Project reports	Projektkimutatások
 Project statistics	Projektstatisztika
 Project templates	Projektsablonok
 Projects of other programs opened as a project: Elektroplanung (.epr)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr)
+Prompts	Promptok
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Tulajdonságkulcsok és értékek, pl. {\"device.rated_power\": \"5.5\"}
@@ -787,9 +823,12 @@ Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Szöveget cserél a teljes projekt szabad szövegeiben, funkciószövegeiben, valamint oldal-, készülék- és kábelleírásaiban; a kiadott oldalak változatlanok maradnak
 Report blocks and report schemes	Kimutatásblokkok és kimutatássémák
+Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
+Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Reserves space over the mounting plate: kept free of routes, or for one class only	Teret foglal a szerelőlap fölött: nyomvonalaktól mentesen tartva, vagy csak egy osztály számára
 Rest (mm)	Maradék (mm)
 Reuse failed searches during one routing calculation	Sikertelen keresések újrafelhasználása egy útvonalszámításon belül
+Review the project	Projekt áttekintése
 Right side bayed (no side panel)	Jobb oldal sorolva (nincs oldalfal)
 Ring: depth below the ground level, rod: depth of its top, mm (default 500)	Kör: mélység a terepszint alatt, rúd: a felső vég mélysége, mm (alapértelmezés 500)
 Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a flat strip, mm	Rúdföldelő: átmérője (alapértelmezés 20), alap- és körföldelő: a körhuzalé, szalagnál 0, mm
@@ -902,6 +941,8 @@ Stores the calibrated factors	Tárolja a kalibrált tényezőket
 Structure identifiers, aspects and work areas	Struktúraazonosítók, aspektusok és munkaterületek
 Structure of the target page: different (default), always or never	A céloldal struktúrája: different (alapértelmezett), always vagy never
 Subprojects, model options and the project data check	Alprojektek, modellopciók és a projektadatok ellenőrzése
+Suggest parts	Alkatrészek javaslása
+Suggests parts for the devices that have none	Alkatrészt javasol azoknak a készülékeknek, amelyeknek nincs
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Betáplálás (feszültség, földelési rendszer, zárlati áramok) és a vezetők fektetési feltételei; módosítja a megadott értékeket
 Switch checks off, change message levels, accept messages as checked	Ellenőrzések kikapcsolása, üzenetszintek módosítása, üzenetek elfogadása ellenőrzöttként
 Switches a check on or off (names as shown by list_checks)	Be- vagy kikapcsol egy ellenőrzést (nevek a list_checks szerint)
@@ -948,6 +989,7 @@ The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} síne
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
+The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The items would leave the page	Az elemek kikerülnének az oldalról
 The length must not be negative	A hossz nem lehet negatív
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
@@ -970,6 +1012,7 @@ The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy 
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	A szerelőlap termikus szimulációja: léghőmérsékletek, forró pont, hőforrások és a hőmérséklet minden készüléknél
 Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
+This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban
 Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
 Time per tool change, s	Idő szerszámcserénként, s
@@ -1028,12 +1071,14 @@ Unknown numbering scheme: {}	Ismeretlen számozási séma: {}
 Unknown object class: {}	Ismeretlen objektumosztály: {}
 Unknown order: {}	Ismeretlen sorrend: {}
 Unknown page type: {}	Ismeretlen oldaltípus: {}
+Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ismeretlen oldaltípus: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan vagy egy list_reports szerinti kimutatás)
 Unknown paper format: {}	Ismeretlen papírformátum: {}
 Unknown path kind: {}	Ismeretlen útfajta: {}
 Unknown placeholder {}: possible are {}	Ismeretlen helyőrző: {}; lehetséges: {}
 Unknown potential kind: {}	Ismeretlen potenciálfajta: {}
 Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
+Unknown prompt: {}	Ismeretlen prompt: {}
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
@@ -1062,6 +1107,7 @@ Verifies the project data (ids, references, options, subprojects) and runs the c
 Vertical pitch of the pattern in mm	A minta függőleges osztása mm-ben
 Voltage, e.g. 400 V AC	Feszültség, pl. 400 V AC
 What it is: motor, valve, sensor, …	Mi ez: motor, szelep, érzékelő, …
+What the circuit is to do, e.g. a motor starter with overload relay	Mit kell tennie az áramkörnek, pl. motorindító túlterhelésrelével
 Which line the position is on: top (first), middle or bottom (last)	Melyik sor van a pozíción: top (első), middle vagy bottom (utolsó)
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
@@ -1079,9 +1125,11 @@ Wire number (kept when renumbering)	Vezetékszám (újraszámozáskor megmarad)
 Wire numbering and wiring marks	Vezetékszámozás és huzalozási jelölések
 Wires crossing without connection: none, arc, bridge or gap	Csatlakozás nélkül keresztező vezetékek: none, arc, bridge vagy gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	A védőkészülékükhöz túl vékony vezetékek és a kábelek feszültségesése (IEC 60204-1)
+Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	A kimutatások címében, nevében és keresőszavaiban (például VDE 0100-600 szabvány) keresendő szavak
 Working area in x, mm	Munkaterület x irányban, mm
 Working area in y, mm	Munkaterület y irányban, mm
 Wrap width in mm (0: no wrapping)	Tördelési szélesség mm-ben (0: nincs tördelés)
+Writes the text of a prompt of list_prompts for the project	Megírja a list_prompts egy promptjának szövegét a projekthez
 X of the point in mm from the left of the enclosure	A pont X koordinátája mm-ben a szekrény bal szélétől
 X position in mm	X pozíció mm-ben
 Y of the point in mm from the top of the enclosure	A pont Y koordinátája mm-ben a szekrény tetejétől
@@ -1107,6 +1155,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (rúdtartó a tetőn) vagy concrete_base (lapostetőkön)
 hose, tube or pipe	hose, tube vagy pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (gépek, fázisvezetők BK) vagy iec60445 (fázisvezetők BN, BK, GY)
+json (default), csv or xlsx (Excel, needs path)	json (alapértelmezett), csv vagy xlsx (Excel, path szükséges)
 keepout (default), power, control, signal or fluid	keepout (alapértelmezés), power, control, signal vagy fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal vagy other
 left, center, right, top, middle or bottom	left, center, right, top, middle vagy bottom
@@ -1150,6 +1199,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
+{} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	A(z) {} nem a check által mutatott üzenet-ujjlenyomat (code:hash:item)
 {} is not defined	{} nincs definiálva

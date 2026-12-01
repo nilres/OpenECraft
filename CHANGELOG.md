@@ -5,6 +5,25 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **AI assistant** (#337): *Plugins › AI assistant* (Ctrl+Alt+I) opens a chat beside
+  the page with the AI service of your choice and your own key: Anthropic (Claude),
+  OpenAI, Google Gemini, Mistral, OpenRouter, Ollama and LM Studio on this computer, or
+  any service with the OpenAI interface. In *Ask* mode it reads the project and answers,
+  in *Agent* mode it changes it with the commands of the plugins, the project check,
+  reports and exports; every change waits for your approval (once, for the chat or
+  always), every request is one undo step and *Restore* goes back to before it. The
+  page shown, the selection and the messages of the check go along when you choose,
+  `#` names a page or device, `/` starts a prompt, chats are kept per project, and a
+  message of the check or the selection can be handed to it from their menus. Keys are
+  kept in the credential store of Windows, elsewhere for the session only. Agents on
+  this computer (Claude Code, VS Code, Cursor, Claude Desktop with
+  `openecraft-cli mcp --attach`) can use the project open in the editor through its
+  MCP endpoint. Plugins add prompts, tasks for AI assistants (`Registry::prompt`,
+  `prompt` of the external protocol), offered as MCP prompts and by `list_prompts` /
+  `get_prompt`; the built-in ones review the project, fix its errors, explain a page,
+  draw a circuit and suggest parts
+  ([user interface](docs/user-interface.md#ai-assistant),
+  [command line](docs/command-line.md)).
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template

@@ -4,7 +4,8 @@
 //! (from which the JSON schema and the command line parsing follow) and returns JSON.
 //! Help texts are English (`tr_const!`); the command line shows them translated, MCP
 //! clients get them as they are. The commands of plugins (`openecraft_api`) follow the
-//! built-in tools.
+//! built-in tools. The project check, reports, exports and prompts are shared with the
+//! editor's AI assistant (`openecraft_api::output`).
 
 mod config;
 mod devices;
@@ -48,13 +49,18 @@ pub struct Tool {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, output::TOOLS, reports::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
+    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, reports::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
+}
+
+/// Names of the tools of the command line, which plugins must not take.
+pub fn names() -> impl Iterator<Item = &'static str> {
+    all().map(|t| t.name).chain(openecraft_api::output::TOOLS.iter().map(|t| t.name))
 }
 
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "check", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items"];
+const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
@@ -68,6 +74,8 @@ pub fn find(name: &str) -> Option<&'static Tool> {
 #[derive(Clone)]
 pub enum Entry {
     Tool(&'static Tool),
+    /// Check, reports, exports and prompts (shared with the editor).
+    Output(&'static openecraft_api::output::Tool),
     Plugin(Command),
 }
 
@@ -81,6 +89,7 @@ impl Entry {
     pub fn name(&self) -> &str {
         match self {
             Entry::Tool(t) => t.name,
+            Entry::Output(t) => t.name,
             Entry::Plugin(c) => &c.name,
         }
     }
@@ -89,6 +98,7 @@ impl Entry {
     pub fn help(&self) -> &str {
         match self {
             Entry::Tool(t) => t.help,
+            Entry::Output(t) => t.help,
             Entry::Plugin(c) => &c.help,
         }
     }
@@ -97,6 +107,7 @@ impl Entry {
     pub fn help_text(&self) -> &str {
         match self {
             Entry::Tool(t) => tr(t.help),
+            Entry::Output(t) => tr(t.help),
             Entry::Plugin(c) => params::text(&c.help),
         }
     }
@@ -104,6 +115,7 @@ impl Entry {
     pub fn params(&self) -> &[Param] {
         match self {
             Entry::Tool(t) => t.params,
+            Entry::Output(t) => t.params,
             Entry::Plugin(c) => &c.params,
         }
     }
@@ -113,6 +125,7 @@ impl Entry {
         match self {
             Entry::Tool(t) if READ.contains(&t.name) => Effect::Read,
             Entry::Tool(t) => openecraft_api::builtin::effect(t.name),
+            Entry::Output(t) => t.effect,
             Entry::Plugin(c) => c.effect,
         }
     }
@@ -122,6 +135,7 @@ impl Entry {
     pub fn open_world(&self, session: &Session) -> bool {
         match self {
             Entry::Tool(t) => t.name.starts_with("parts_") || t.name.starts_with("vault_") || SERVER.contains(&t.name),
+            Entry::Output(_) => false,
             Entry::Plugin(c) => !session.plugins.list().iter().any(|l| l.origin == Origin::BuiltIn && l.registry.commands.iter().any(|b| b.name == c.name)),
         }
     }
@@ -129,6 +143,7 @@ impl Entry {
     pub fn needs_project(&self) -> bool {
         match self {
             Entry::Tool(t) => t.needs_project,
+            Entry::Output(t) => t.needs_project,
             Entry::Plugin(_) => true,
         }
     }
@@ -136,11 +151,15 @@ impl Entry {
 
 /// The built-in tools followed by the commands of the enabled plugins.
 pub fn entries(session: &Session) -> Vec<Entry> {
-    all().map(Entry::Tool).chain(session.plugins.commands().cloned().map(Entry::Plugin)).collect()
+    let output = openecraft_api::output::TOOLS.iter().map(Entry::Output);
+    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().map(Entry::Plugin)).collect()
 }
 
 pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
-    find(name).map(Entry::Tool).or_else(|| session.plugins.command(name).cloned().map(Entry::Plugin))
+    find(name)
+        .map(Entry::Tool)
+        .or_else(|| openecraft_api::output::find(name).map(Entry::Output))
+        .or_else(|| session.plugins.command(name).cloned().map(Entry::Plugin))
 }
 
 /// Checks the parameters against the tool and runs it. Changes of the project become
@@ -152,6 +171,10 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     let before = if entry.needs_project() { Some(session.project()?.clone()) } else { None };
     let mut result = match &entry {
         Entry::Tool(t) => (t.run)(session, &Args(values)),
+        Entry::Output(t) => {
+            let (plugins, prj) = session.plugins_and_project();
+            (t.run)(plugins, prj, &Args(values), &mut output::Disk)
+        }
         Entry::Plugin(c) => session.run_command(c, values),
     };
     match (&mut result, before) {
@@ -180,28 +203,7 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     result
 }
 
-/// Numbers of the project are `f32`: as JSON they would show the binary noise of the
-/// conversion (`41.79999923706055`). Numbers that are exactly an `f32` are written
-/// as the shortest decimal of that `f32` (`41.8`); other numbers stay as they are.
-pub fn tidy(value: &mut Value) {
-    match value {
-        Value::Number(n) if n.is_f64() => {
-            if let Some(f) = n.as_f64().filter(|f| f.is_finite() && (*f as f32) as f64 == *f) {
-                if let Some(short) = format!("{}", f as f32).parse::<f64>().ok().and_then(serde_json::Number::from_f64) {
-                    *n = short;
-                }
-            }
-        }
-        Value::Array(items) => items.iter_mut().for_each(tidy),
-        Value::Object(map) => map.values_mut().for_each(tidy),
-        _ => {}
-    }
-}
-
-/// JSON schema of the tool's parameters (MCP `inputSchema`).
-pub fn schema(entry: impl Into<Entry>) -> Value {
-    params::schema(entry.into().params())
-}
+pub use openecraft_assistant::host::tidy;
 
 /// Parameters from the command line: `--json` first, then `--name value` pairs
 /// converted to the parameter's type.

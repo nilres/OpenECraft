@@ -77,3 +77,30 @@ messages de la session.
 ## Conducteurs courbes sur la feuille
 
 En mode sélection, faire glisser un conducteur avec Ctrl pour le courber entre ses extrémités fixes. Déplacer la poignée centrale de la courbe sélectionnée pour modifier sa forme sur la grille. Faire glisser le corps ailleurs pour le déplacer. Ramener la poignée sur la droite entre les extrémités pour redresser le conducteur. La touche est configurable dans les gestes de la souris. La courbe est conservée à l’impression et à l’exportation.
+
+## Assistant IA
+
+*Plugins › Assistant IA* (Ctrl+Alt+I) ouvre à côté de la page une discussion avec un
+modèle d'IA de votre choix. Dans *Paramètres › Assistant IA*, vous connectez des services
+avec votre propre clé : Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un
+modèle sur cet ordinateur (Ollama, LM Studio) ou tout autre service doté de l'interface
+OpenAI ; *Charger les modèles* liste leurs modèles. Les clés sont conservées dans le
+gestionnaire d'identifiants de Windows, ailleurs jusqu'à la fermeture de l'éditeur ;
+jamais dans les paramètres ou le projet.
+
+- *Demander* répond à partir du projet et ne modifie rien ; *Agent* peut le modifier.
+  L'assistant utilise les commandes des plugins, le contrôle du projet, les rapports et
+  les exports : les outils du serveur MCP.
+- Une modification vous attend : *Autoriser*, *Autoriser dans cette discussion*,
+  *Toujours autoriser* ou *Ignorer*. Ce qui ne fait que lire s'exécute aussitôt.
+- Chaque requête est une étape d'annulation ; *Restaurer* sur une requête revient à
+  l'état d'avant, avec le projet et la discussion.
+- Les boutons au-dessus de la saisie choisissent ce qui accompagne une requête : la page
+  affichée, la sélection et les messages du contrôle. `#` désigne une page ou un
+  appareil, `/` lance une invite des plugins
+  (`/draw_circuit un démarreur moteur avec relais de surcharge`).
+- Les discussions sont conservées par projet (*Discussions*). *Demander à l'assistant IA*
+  dans le menu d'un message du contrôle et de la sélection sur la page les lui confie.
+- Les agents de cet ordinateur (Claude Code, VS Code, Cursor, Claude Desktop) peuvent
+  utiliser le projet ouvert par le point d'accès MCP de l'éditeur, configuré sur la même
+  page des paramètres.

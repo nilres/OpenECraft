@@ -4,6 +4,8 @@
 A cable definition needs a start and an end point	Una definizione cavo richiede un punto iniziale e un punto finale
 A copper bar needs at least one segment	Una barra di rame richiede almeno un tratto
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
+A page named {} already exists	Esiste già una pagina denominata {}
+A page needs a name	Una pagina ha bisogno di un nome
 A segment cannot be moved below itself	Un segmento non può essere spostato sotto se stesso
 A segment needs two different nodes	Un tratto richiede due nodi diversi
 A wire needs at least two points	Un conduttore richiede almeno due punti
@@ -22,6 +24,7 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a configurator rule: insert a page macro when the condition holds	Aggiunge una regola del configuratore: inserisce una macro di pagina quando la condizione è soddisfatta
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Aggiunge un punto di passaggio al percorso di un conduttore, cavo o tubo dove passa più vicino al punto dato: il percorso passa per i suoi punti di passaggio, mantiene il raggio di curvatura ed è libero da tutto
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Aggiunge un nodo della rete dei percorsi cavi (diramazione, attraversamento, punto in cui si raggiunge un armadio o un dispositivo)
+Adds a page	Aggiunge una pagina
 Adds a planned device to a segment or changes it	Aggiunge un dispositivo pianificato a un segmento o lo modifica
 Adds a project option or changes its description and condition	Aggiunge un'opzione di progetto o ne modifica la descrizione e la condizione
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Aggiunge sopra la piastra di montaggio un percorso di instradamento (passerella portacavi, guida tubi) preferito dai percorsi
@@ -118,6 +121,8 @@ Changes the properties of a wire	Modifica le proprietà di un conduttore
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifica sistema, dimensioni e componenti di un armadio (zoccolo, lati affiancati, piastra passacavi); gli elementi ancorati lo seguono
 Check {} failed: {}	Verifica {} non riuscita: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifica il layout del quadro: collisioni, distanze (montaggio, ventilazione, EMC), spazio di servizio, altezze dal pavimento, classi di collisione, temperature e producibilità
+Checks the project (errors, warnings, hints)	Verifica il progetto (errori, avvisi, suggerimenti)
+Checks the project and explains its errors and warnings	Verifica il progetto e ne spiega errori e avvisi
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Sceglie come sono terminate le estremità dei fili: spelate, con puntalino o capocorda crimpato; a un punto di connessione, a tutti i punti di connessione di un dispositivo o solo per un filo
 Chosen value	Valore scelto
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Classe del sistema di protezione contro i fulmini, 1 … 4 (I … IV; predefinita III)
@@ -245,13 +250,16 @@ Distance of the border from the paper edge in mm	Distanza della cornice dal bord
 Distribute vertically (default horizontally)	Distribuisci verticalmente (predefinito orizzontalmente)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuisce simboli, testi e grafica in modo uniforme tra il primo e l'ultimo
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fattore di contemporaneità delle utenze (0: IEC 61439-1, tabella 101)
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Porte e finestre: left_in (predefinito, cerniere a sinistra viste dall'interno, apre nel locale), right_in, left_out, right_out, slide_left o slide_right
+Draw a circuit	Disegna un circuito
 Draw the contact image below coils (default true)	Disegna l'immagine dei contatti sotto le bobine (predefinito true)
 Draw the junction as a connection dot; its routing stays	Disegnare il pezzo a T come punto di collegamento; il suo instradamento resta
 Draw wires in their colour	Disegna i conduttori nel loro colore
 Draw wires to the connection points facing its free arms	Disegnare conduttori verso i punti di collegamento rivolti ai suoi bracci liberi
 Drawing	Disegno
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Scala del disegno: lunghezza reale per millimetro sulla pagina, ad es. 50 per 1 : 50 (dimensioni delle forme, nuove quote)
+Draws a circuit from a description on a new page	Disegna un circuito da una descrizione su una nuova pagina
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Disegna un conduttore tra due punti di connessione, ad es. da -K1:A1 a -S1:14 (#id:pin per quelli ambigui, il nome per i potenziali, 1, 2… per i punti senza designazione)
 Draws a wire through two or more points	Disegna un conduttore attraverso due o più punti
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Disegna i conduttori nel loro colore sulle pagine di schema e nell'esportazione PDF / SVG, oppure in nero
@@ -283,10 +291,16 @@ Enclosures, panel items, accessories and panel macros	Armadi, elementi del layou
 End brackets and end plates from the tech data of the terminal parts	Fermi terminali e piastre terminali dai dati tecnici degli articoli dei morsetti
 End holes from the bar end as a multiple of the width	Fori di estremità dall'estremità della barra come multiplo della larghezza
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
+Explain a page	Spiega una pagina
+Explains the circuits and devices of a page	Spiega i circuiti e i dispositivi di una pagina
+Export name as shown by list_exports	Nome dell'esportazione come mostrato da list_exports
+Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Esporta il progetto in un formato di list_exports; i formati binari (dwg, jt) richiedono un file di output
 Face: plate, door, left, right, rear, roof or bottom	Faccia: plate, door, left, right, rear, roof o bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Faccia: plate, door, left, right, rear, roof o bottom; door_left e door_right per le ante di una porta a due ante
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Piano di campo: nodi, tratti, contorni, percorsi, collegamenti equipotenziali e accessori
 Figure	Indicatore
+File to write (xlsx)	File da scrivere (xlsx)
+Files cannot be written here: leave out the path to get the content	Qui non si possono scrivere file: ometti il percorso per ottenere il contenuto
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Trova e sostituisce il testo in una colonna di tutte le righe (filtrate); senza testo da trovare la colonna viene compilata con il testo sostitutivo
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Cerca testo in tutto il progetto: pagine, sigle dispositivo, testi di funzione, testi liberi, numeri conduttore, morsetti, cavi, articoli, descrizioni
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Cerca la grandezza standard più piccola di un sistema di armadi che contiene il layout e la applica
@@ -299,6 +313,8 @@ First page number (default 1)	Primo numero di pagina (predefinito 1)
 First port as station:port, e.g. PLC1:X1 P2	Prima porta come stazione:porta, ad es. PLC1:X1 P2
 First row with the column names	Prima riga con i nomi delle colonne
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta le coperture in plastica di tutti i campi della griglia di un involucro, o di ogni involucro, o le toglie tutte
+Fix the errors	Correggi gli errori
+Fixes the errors of the project check one after the other	Corregge gli errori della verifica del progetto uno dopo l'altro
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tetti piani e campi a terra: direzione verso cui sono rivolti i moduli in gradi, in senso antiorario visto dall'alto (0: verso +z)
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formato del nome del dispositivo: {letter}, {n} (contatore), {page}, {column}, {row}; predefinito {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Formato dello schema format: {n} (contatore), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -312,14 +328,17 @@ Freestanding: height of the lower edge of the modules above the ground in mm (de
 Freestanding: modules on top of each other on a table (default 2)	A terra: moduli uno sopra l'altro su un tavolo (predefinito 2)
 Freezes routes for production (kept by the recalculation while possible) or releases them	Congela i percorsi per la produzione (mantenuti dal ricalcolo finché possibile) o li sblocca
 Frequency in Hz	Frequenza in Hz
+Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Attività frequenti per gli assistenti IA: esaminare il progetto, correggerne gli errori, spiegare una pagina, disegnare un circuito
 Function (= without the sign; empty: the parent's)	Funzione (= senza il segno; vuoto: quella del segmento superiore)
 Function aspect (=) of the page; the devices on the page move along	Aspetto funzione (=) della pagina; i dispositivi della pagina lo seguono
 Function definition key	Chiave della definizione di funzione
 Function filter (= A1, A*; empty = any)	Filtro funzione (= A1, A*; vuoto = qualsiasi)
 Further device tags of the loop, separated by commas or blanks	Altre sigle dispositivo del loop, separate da virgole o spazi
+Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Altri parametri dell'esportazione come nome=valore, separati da virgola (vedi list_exports), ad es. harness=-WH1
 Fuse overview	Panoramica dei fusibili
 Gap between devices side by side	Distanza tra dispositivi affiancati
 Gap between the devices on the rail in mm	Distanza tra i dispositivi sulla guida in mm
+Generates a report as table	Genera un report come tabella
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genera uno schema unifilare dei dispositivi di potenza dello schema che non ne hanno ancora uno, su una nuova pagina panoramica dopo una pagina
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genera il programma CNC di una faccia per la sua macchina (codice G ISO, Heidenhain, codice di punzonatura o CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genera lo schema multifilare (simboli di potenza, conduttori, bobine dei contattori) per i simboli unifilari di una pagina su una nuova pagina successiva
@@ -400,6 +419,7 @@ Known length of the cable in m (taken instead of the 3D route)	Lunghezza nota de
 Label shown when the value is asked for	Etichetta mostrata quando viene richiesto il valore
 Label shown with the value	Etichetta mostrata con il valore
 Landscape (true) or portrait (false)	Orizzontale (true) o verticale (false)
+Language of the project texts and reports (a project language, default the source language)	Lingua dei testi del progetto e dei report (una lingua del progetto, predefinita la lingua di origine)
 Language the project texts are written in, e.g. en	Lingua in cui sono scritti i testi del progetto, ad es. en
 Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
 Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
@@ -431,11 +451,13 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Elenca i loop PCT della preprogettazione e degli strumenti P&ID con i loro dispositivi e lo stato di progettazione
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Elenca i pezzi a T, angoli, incroci e ponti con il loro instradamento e i fili del loro collegamento
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Elenca gli accessori compatibili con un articolo o con gli articoli di un dispositivo e gli articoli con cui è compatibile un accessorio (articoli del progetto, cataloghi integrati e inclusi)
+Lists the checks of the project check (built-in and of plugins) and whether they run	Elenca le verifiche della verifica del progetto (predefinite e dei plugin) e se vengono eseguite
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Elenca le barre di rame sviluppate in piano: lunghezza, piegature nel loro ordine, fori, problemi e il taglio dalle lunghezze di magazzino
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Elenca le descrizioni dispositivo dell'hardware PLC: quelle importate, quelle dagli articoli del progetto e quelle generiche integrate
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Elenca i dispositivi dello schema unifilare e i dispositivi di potenza dello schema con il loro stato: pianificato, progettato, non nello schema unifilare o non corrispondente
 Lists the devices with cross references and assigned parts	Elenca i dispositivi con i riferimenti incrociati e gli articoli assegnati
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Elenca gli armadi con sistema, componenti (assieme), elementi per faccia e assiemi
+Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Elenca le esportazioni (predefinite e dei plugin): nome per export, titolo, estensione del file e parametri
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Elenca i gruppi di dispositivi fluidici (isole di valvole, gruppi trattamento aria, collettori) con i loro dispositivi nell'ordine dei posti
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Elenca i dispositivi fluidici con bobine o collegamenti e i dispositivi elettrici a essi collegati
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Elenca la netlist fluidica: ogni linea con il suo tipo (pressione, lavoro, ritorno, pilotaggio …), fluido, diametro e gli attacchi con la loro funzione
@@ -450,10 +472,12 @@ Lists the plot frames (paper format, orientation, columns and rows) and the proj
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Elenca i connettori con il numero di pin utilizzati, il numero di poli dei loro articoli e gli articoli
 Lists the potential definitions and the wire default of nets without a defined potential	Elenca le definizioni di potenziale e il valore predefinito dei conduttori per le reti senza potenziale definito
 Lists the project options that show or hide model content	Elenca le opzioni di progetto che mostrano o nascondono il contenuto del modello
+Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Elenca i prompt dei plugin: attività per un assistente IA con i relativi parametri
 Lists the properties of an object with their values and where they come from	Elenca le proprietà di un oggetto con i relativi valori e la loro provenienza
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Elenca le definizioni delle proprietà (predefinite e definite dall'utente) con classe di oggetto, gruppo, tipo e unità
 Lists the report blocks with their report, scheme, groups and generated pages	Elenca i blocchi di report con report, schema, gruppi e pagine generate
 Lists the report schemes (named report forms) with their settings	Elenca gli schemi di report (moduli di report con nome) con le loro impostazioni
+Lists the reports (built-in and of plugins): name for report and title	Elenca i report (predefiniti e dei plugin): nome per report e titolo
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Elenca i conduttori instradati del layout quadro come elenco di controllo della cablatura con trattamento estremità, stato e avanzamento
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Elenca i segmenti nell'ordine dell'albero con struttura, potenza pianificata e i dispositivi pianificati con il loro stato nello schema
 Lists the source and target languages of the project texts with the number of untranslated lines	Elenca le lingue di origine e di destinazione dei testi del progetto con il numero di righe non tradotte
@@ -492,6 +516,7 @@ Machine {} is in use	La macchina {} è in uso
 Macro name	Nome macro
 Makes pages or page items content of a project option	Rende pagine o elementi di pagina contenuto di un'opzione di progetto
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Rende i fili ai pin di un connettore conduttori di un cavo piatto: il pin n riceve il conduttore n, come sui connettori IDC
+Manufacturer to prefer	Produttore preferito
 Manufacturing package (CNC programs, JSON)	Pacchetto di produzione (programmi CNC, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcatori, separati da virgola: device, terminal, wire, cable (vuoto: tutti)
 Marks a panel item as mounted or as a problem, or as open again	Contrassegna un elemento del layout come montato, come problema o di nuovo come aperto
@@ -527,7 +552,9 @@ Name of the customer rule set to remove	Nome del set di regole del cliente da ri
 Name of the frame	Nome della cornice
 Name of the machine	Nome della macchina
 Name of the main earthing terminal	Nome del collettore principale di terra
+Name of the page	Nome della pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nome del segnaposto, ad es. POWER_KW per {POWER_KW}: lettere, cifre e _
+Name of the prompt	Nome del prompt
 Name of the safety function to remove	Nome della funzione di sicurezza da rimuovere
 Name of the segment	Nome del segmento
 Name of the title block	Nome del cartiglio
@@ -564,8 +591,10 @@ No item with id {}	Nessun elemento con ID {}
 No item {}	Nessun elemento {}
 No items to save in {}	Nessun elemento da salvare in {}
 No macro named {}	Nessuna macro denominata {}
+No page template named {}	Nessun modello di pagina denominato {}
 No panel item with id {}	Nessun elemento del layout con ID {}
 No planned device {}	Nessun dispositivo pianificato {}
+No plot frame named {}	Nessuna cornice di stampa denominata {}
 No potential definition {}	Nessuna definizione di potenziale {}
 No project function definition {}	Nessuna definizione di funzione di progetto {}
 No routed item {}	Nessun elemento instradato {}
@@ -635,6 +664,7 @@ Operating pressure in bar (0 = hose ratings are not checked)	Pressione di eserci
 Operations	Operazioni
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
+Option {} needs the form name=value	L'opzione {} richiede la forma nome=valore
 Options and rules of the configurator	Opzioni e regole del configuratore
 Other end of the wire, e.g. -X1:3: only this wire	Altra estremità del filo, ad es. -X1:3: solo questo filo
 Other end, e.g. -X1:3	Altra estremità, ad es. -X1:3
@@ -644,9 +674,12 @@ Overlap of nibbling hits (0 … 0.9)	Sovrapposizione dei colpi di roditura (0 �
 PCT loop {} already exists	Il loop PCT {} esiste già
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stazioni, schede, sistemi bus e collegamenti delle porte
 PV arrays on roofs are mounted parallel, tilted or east_west	I campi FV sui tetti sono montati parallel, tilted o east_west
+Page (svg: required, dxf, dwg: default all pages)	Pagina (svg: obbligatoria, dxf, dwg: predefinito tutte le pagine)
 Page macro name	Nome macro di pagina
 Page macro that generates its schematic	Macro di pagina che genera il suo schema
 Page name (default: all pages)	Nome della pagina (predefinito: tutte le pagine)
+Page name (default: next number)	Nome pagina (predefinito: numero successivo)
+Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
 Page {} is generated and cannot be edited	La pagina {} è generata e non può essere modificata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Le pagine con un suffisso (3.a) restano sottopagine della pagina precedente (predefinito true)
@@ -655,6 +688,7 @@ Panel manufacturing	Produzione quadri
 Panel of a field grid: with its plastic cover (false: taken off)	Pannello di una griglia di campi: con la sua copertura in plastica (false: rimossa)
 Paper height in mm (custom paper)	Altezza del foglio in mm (formato personalizzato)
 Paper width in mm (custom paper)	Larghezza del foglio in mm (formato personalizzato)
+Parameters of the prompt	Parametri del prompt
 Part lifecycle	Ciclo di vita degli articoli
 Part number of the accessory	Codice articolo dell'accessorio
 Part number of the base	Codice articolo della base
@@ -699,6 +733,7 @@ Plans the field cables through the route network: routes, lengths, segment fill,
 Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make	Pianifica la lavorazione di una faccia: operazioni (foratura, filettatura, fresatura, punzonatura, roditura), utensili, percorso, tempo e ciò che la macchina non può produrre
 Plant segments with planned devices before the schematic: templates, power budget, state against the schematic, exchange as CSV / Excel	Segmenti dell'impianto con dispositivi pianificati prima dello schema: modelli, bilancio di potenza, stato rispetto allo schema, scambio come CSV / Excel
 Plinth height in mm, 0 without plinth	Altezza dello zoccolo in mm, 0 senza zoccolo
+Plot frame (list_frames); default: the project's	Cornice di stampa (list_frames); predefinito: quella del progetto
 Plot frame (list_frames); empty = the project default	Cornice di stampa (list_frames); vuoto = predefinito del progetto
 Plot frames, title blocks and page templates of the project	Cornici di stampa, cartigli e modelli di pagina del progetto
 Plug tag, e.g. -X10	Sigla connettore, ad es. -X10
@@ -737,6 +772,7 @@ Project reports	Report del progetto
 Project statistics	Statistiche del progetto
 Project templates	Modelli di progetto
 Projects of other programs opened as a project: Elektroplanung (.epr)	Progetti di altri programmi aperti come progetto: Elektroplanung (.epr)
+Prompts	Prompt
 Property and function definitions, property values and placement schemes	Definizioni delle proprietà e di funzione, valori delle proprietà e schemi di posizionamento
 Property key	Chiave di proprietà
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chiavi e valori delle proprietà, ad es. {\"device.rated_power\": \"5.5\"}
@@ -787,9 +823,12 @@ Repair the repairable findings	Ripara i risultati riparabili
 Replacement	Testo sostitutivo
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Sostituisce testo in testi liberi, testi di funzione, descrizioni di pagine, dispositivi e cavi dell'intero progetto; le pagine rilasciate restano invariate
 Report blocks and report schemes	Blocchi di report e schemi di report
+Report name as shown by list_reports	Nome del report come mostrato da list_reports
+Report scheme: its filter, sort order and columns	Schema di report: filtro, ordinamento e colonne
 Reserves space over the mounting plate: kept free of routes, or for one class only	Riserva spazio sopra la piastra di montaggio: libero da percorsi o per una sola classe
 Rest (mm)	Resto (mm)
 Reuse failed searches during one routing calculation	Riutilizza le ricerche non riuscite durante uno stesso calcolo dei percorsi
+Review the project	Esamina il progetto
 Right side bayed (no side panel)	Lato destro affiancato (senza parete laterale)
 Ring: depth below the ground level, rod: depth of its top, mm (default 500)	Anello: profondità sotto il terreno, picchetto: profondità della sommità, mm (predefinita 500)
 Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a flat strip, mm	Picchetto: il suo diametro (predefinito 20), fondazione e anello: quello di un tondino, 0 per una bandella, mm
@@ -902,6 +941,8 @@ Stores the calibrated factors	Salva i fattori calibrati
 Structure identifiers, aspects and work areas	Identificativi di struttura, aspetti e aree di lavoro
 Structure of the target page: different (default), always or never	Struttura della pagina di destinazione: different (predefinito), always o never
 Subprojects, model options and the project data check	Sottoprogetti, opzioni del modello e verifica dei dati del progetto
+Suggest parts	Suggerisci articoli
+Suggests parts for the devices that have none	Suggerisce articoli per i dispositivi che non ne hanno
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentazione (tensione, sistema di distribuzione, correnti di cortocircuito) e condizioni di posa dei conduttori; modifica i valori indicati
 Switch checks off, change message levels, accept messages as checked	Disattiva verifiche, modifica i livelli dei messaggi, accetta i messaggi come verificati
 Switches a check on or off (names as shown by list_checks)	Attiva o disattiva una verifica (nomi come mostrati da list_checks)
@@ -948,6 +989,7 @@ The devices do not fit onto rail {}	I dispositivi non entrano sulla guida {}
 The end: from or to	L'estremità: from o to
 The feedback (CSV with header or JSON)	Il riscontro (CSV con intestazione o JSON)
 The first page number must not be negative	Il primo numero di pagina non deve essere negativo
+The format xlsx needs a path	Il formato xlsx richiede un percorso
 The items would leave the page	Gli elementi uscirebbero dalla pagina
 The length must not be negative	La lunghezza non deve essere negativa
 The line of a crossing is vertical or horizontal, not {}	La linea di un incrocio è vertical o horizontal, non {}
@@ -970,6 +1012,7 @@ The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizo
 The wrap width must not be negative	La larghezza di a capo non deve essere negativa
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulazione termica della piastra di montaggio: temperature dell'aria, punto caldo, sorgenti di calore e temperatura su ogni dispositivo
 Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
+This format needs an output file (path)	Questo formato richiede un file di output (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinazione dei moduli su un tetto piano o dei tavoli a terra in gradi
 Time per drilling, punching or bending operation, s	Tempo per operazione di foratura, punzonatura o piegatura, s
 Time per tool change, s	Tempo per cambio utensile, s
@@ -1028,12 +1071,14 @@ Unknown numbering scheme: {}	Schema di numerazione sconosciuto: {}
 Unknown object class: {}	Classe di oggetto sconosciuta: {}
 Unknown order: {}	Ordine sconosciuto: {}
 Unknown page type: {}	Tipo di pagina sconosciuto: {}
+Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tipo di pagina sconosciuto: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan o un report di list_reports)
 Unknown paper format: {}	Formato carta sconosciuto: {}
 Unknown path kind: {}	Tipo di percorso sconosciuto: {}
 Unknown placeholder {}: possible are {}	Segnaposto sconosciuto {}: possibili sono {}
 Unknown potential kind: {}	Tipo di potenziale sconosciuto: {}
 Unknown preset: {}	Preimpostazione sconosciuta: {}
 Unknown program format {}	Formato di programma sconosciuto {}
+Unknown prompt: {}	Prompt sconosciuto: {}
 Unknown segment kind: {}	Tipo di tratto sconosciuto: {}
 Unknown segment: {}	Tratto sconosciuto: {}
 Unknown separator: {}	Separatore sconosciuto: {}
@@ -1062,6 +1107,7 @@ Verifies the project data (ids, references, options, subprojects) and runs the c
 Vertical pitch of the pattern in mm	Passo verticale della matrice in mm
 Voltage, e.g. 400 V AC	Tensione, ad es. 400 V AC
 What it is: motor, valve, sensor, …	Che cos'è: motore, valvola, sensore, …
+What the circuit is to do, e.g. a motor starter with overload relay	Cosa deve fare il circuito, ad es. un avviatore motore con relè di sovraccarico
 Which line the position is on: top (first), middle or bottom (last)	Riga su cui si trova la posizione: top (prima), middle o bottom (ultima)
 Who accepted it	Chi lo ha accettato
 Whole words only	Solo parole intere
@@ -1079,9 +1125,11 @@ Wire number (kept when renumbering)	Numero conduttore (mantenuto durante la rinu
 Wire numbering and wiring marks	Numerazione conduttori e contrassegni di cablatura
 Wires crossing without connection: none, arc, bridge or gap	Fili che si incrociano senza collegamento: none, arc, bridge o gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Conduttori troppo sottili per il loro dispositivo di protezione e caduta di tensione dei cavi (IEC 60204-1)
+Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Parole da cercare nei titoli, nomi e termini di ricerca (norme come VDE 0100-600) dei report
 Working area in x, mm	Area di lavoro in x, mm
 Working area in y, mm	Area di lavoro in y, mm
 Wrap width in mm (0: no wrapping)	Larghezza di a capo in mm (0: nessun a capo)
+Writes the text of a prompt of list_prompts for the project	Scrive il testo di un prompt di list_prompts per il progetto
 X of the point in mm from the left of the enclosure	X del punto in mm dalla sinistra dell'armadio
 X position in mm	Posizione X in mm
 Y of the point in mm from the top of the enclosure	Y del punto in mm dall'alto dell'armadio
@@ -1107,6 +1155,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (un supporto per asta sul tetto) o concrete_base (sui tetti piani)
 hose, tube or pipe	hose, tube o pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (macchine, fasi BK) o iec60445 (fasi BN, BK, GY)
+json (default), csv or xlsx (Excel, needs path)	json (predefinito), csv o xlsx (Excel, richiede path)
 keepout (default), power, control, signal or fluid	keepout (predefinito), power, control, signal o fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal o other
 left, center, right, top, middle or bottom	left, center, right, top, middle o bottom
@@ -1150,6 +1199,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
 {} is not a connection point (TAG:PIN)	{} non è un punto di connessione (SIGLA:PIN)
+{} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} non è un'impronta di messaggio come mostrata da check (code:hash:item)
 {} is not defined	{} non è definito

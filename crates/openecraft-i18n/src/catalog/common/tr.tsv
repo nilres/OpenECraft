@@ -7,8 +7,6 @@
 3D model	3D model
 3D routing	3D yönlendirme
 3D view	3B görünüm
-A page named {} already exists	{} adlı bir sayfa zaten var
-A page needs a name	Bir sayfanın adı olmalı
 A routing path needs {} points at least	Bir yönlendirme yolu en az {} nokta gerektirir
 A section cannot be moved into itself	Bir bölüm kendi içine taşınamaz
 Above	Üstte
@@ -149,7 +147,6 @@ Direction	Yön
 Discard	At
 Discard changes	Değişiklikleri at
 Display	Görünüm
-Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
 Documentation	Dokümantasyon
 Documents	Belgeler
 Done	Tamamlandı
@@ -352,13 +349,12 @@ No enclosure {}	{} panosu yok
 No labeling scheme named {}	{} adlı etiketleme şeması yok
 No machine {}	{} makinesi yok
 No page named {}	{} adlı sayfa yok
-No page template named {}	{} adlı sayfa şablonu yok
 No page {}	{} sayfası yok
 No part {}	{} parçası yok
 No part {} in the project	Projede {} parçası yok
 No parts found	Parça bulunamadı
-No plot frame named {}	{} adlı çizim çerçevesi yok
 No plug {}	{} fişi yok
+No project is open: use open_project or new_project first	Açık proje yok: önce open_project veya new_project kullanın
 No protective measure of its own	Kendi koruma önlemi yok
 No report block named {}	{} adlı rapor bloğu yok
 No segment {}	{} segmenti yok
@@ -398,6 +394,7 @@ Order number	Sipariş numarası
 Other	Diğer
 Outer diameter	Dış çap
 Output	Çıkış
+Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
 Output voltage (V)	Çıkış gerilimi (V)
 Overview	Genel bakış
 Own item of the visual inspection	Gözle muayenenin kendi maddesi
@@ -419,6 +416,7 @@ Page names, separated by ','	Sayfa adları, ',' ile ayrılmış
 Page properties	Sayfa özellikleri
 Page templates	Sayfa şablonları
 Page type	Sayfa tipi
+Page {}	Sayfa {}
 Page {} is locked	Sayfa {} kilitli
 Page {} of {}	Sayfa {} / {}
 Page {}: {}	Sayfa {}: {}
@@ -678,6 +676,7 @@ Unknown option {}	Bilinmeyen seçenek {}
 Unknown parameter: {}	Bilinmeyen parametre: {}
 Unknown part: {}	Bilinmeyen parça: {}
 Unknown property: {}	Bilinmeyen özellik: {}
+Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown report: {}	Bilinmeyen rapor: {}
 Unknown scheme: {}	Bilinmeyen şema: {}
 Unknown segment	Bilinmeyen segment

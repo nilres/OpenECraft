@@ -20,6 +20,7 @@ openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page 
 openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
+openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for agents, MCP) ─► editor, cli
 ```
 
 - Library crates live under `crates/`; executables are `openecraft/` (editor),
@@ -42,6 +43,11 @@ openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of t
   ([website.md](website.md)) builds its live demos from them, with the plugins of
   `openecraft-api` for checks, reports, commands and exports; the editor binary adds
   the windows, files, servers and settings around them.
+- `openecraft-assistant` is the AI assistant without UI and without input / output of
+  its own: the wire formats of the AI services, the loop of a request with its
+  approvals, the tools a host offers agents (`Host`: the editor's open project, the
+  command line's project file) and the MCP protocol both serve. The editor sends its
+  requests and keeps keys and chats; the command line serves MCP on stdin / stdout.
 - `openecraft-site` writes the pages of the website that come from the library crates
   and the repository instead of from a hand: the symbol library, the example
   projects, the documentation, the release notes and the content files of

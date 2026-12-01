@@ -11,6 +11,7 @@
 (none)	(geen)
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
+(set, type to replace)	(ingesteld, typ om te vervangen)
 (several)	(meerdere)
 (standard columns)	(standaardkolommen)
 (top level)	(hoogste niveau)
@@ -82,6 +83,9 @@ A template of this name is replaced.	Een sjabloon met deze naam wordt vervangen.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Een sjabloon bepaalt het paginatype, het plotkader, het titelblok, de structuur en de beschrijving van een nieuwe pagina en plaatst de inhoud ervan.
 A way through free air costs this many times the way in a duct or routing path	Een weg vrij door de lucht kost zoveel keer de weg in een goot of routeringspad
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Een werkgebied beperkt de pagina's en apparaten in de navigator tot een deel van het project. Filters: leeg = alles, * = willekeurige tekens; A1 omvat ook A1.2.
+AI agents on this computer (MCP)	AI-agents op deze computer (MCP)
+AI assistant	AI-assistent
+API key of the service	API-sleutel van de dienst
 APPROVED	GOEDGEKEURD
 About OpenECraft	Over OpenECraft
 Above the floor	Boven de vloer
@@ -93,6 +97,7 @@ Actuators on the door	Bedieningselementen in de deur
 Add a command	Een opdracht toevoegen
 Add a level	Niveau toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
+Add an AI service	AI-dienst toevoegen
 Add control point	Steunpunt toevoegen
 Add filter	Filter toevoegen
 Add folder…	Map toevoegen…
@@ -121,6 +126,9 @@ Adds the identifiers used on pages and in device tags	Voegt de aanduidingen toe 
 Adds the project files and archives of a folder and its subfolders	Voegt de projectbestanden en archieven van een map en de submappen ervan toe
 Adds user defined properties, function definitions and schemes of a property library file	Voegt door de gebruiker gedefinieerde eigenschappen, functiedefinities en schema's van een eigenschappenbibliotheekbestand toe
 Affected pages ({})	Betrokken pagina's ({})
+Agent	Agent
+Agents set up with the old token lose access	Agents die met het oude token zijn ingesteld, verliezen de toegang
+Agents that start a program (Claude Desktop)	Agents die een programma starten (Claude Desktop)
 Air at devices at most	Lucht bij apparaten maximaal
 Air temperature	Luchttemperatuur
 Air temperature at the devices	Luchttemperatuur bij de apparaten
@@ -146,10 +154,18 @@ All pages	Alle pagina's
 All report pages	Alle rapportpagina's
 All user symbols as library file	Alle gebruikerssymbolen als bibliotheekbestand
 All wires of this potential are highlighted.	Alle draden van deze potentiaal zijn gemarkeerd.
+Allow	Toestaan
+Allow in this chat	Toestaan in deze chat
+Allow until the editor closes	Toestaan tot de editor sluit
+Along:	Mee:
 Also copy revisions, baselines and review records	Ook revisies, baselines en reviewgegevens kopiëren
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Altitude	Opstellingshoogte
 Always	Altijd
+Always allow	Altijd toestaan
+Always allowed:	Altijd toegestaan:
+An AI agent asks to change the project: see the AI assistant.	Een AI-agent vraagt om het project te wijzigen: zie de AI-assistent.
+An AI agent connected over MCP wants to change the project: {}	Een via MCP verbonden AI-agent wil het project wijzigen: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Een archief (.oecz) is een ZIP-bestand met het project, een manifest en de ingesloten documenten en afbeeldingen als afzonderlijke bestanden.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Een oude tekening als grafiek op een nieuwe schemapagina (lijnen, bogen, teksten, blokken)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
@@ -177,6 +193,11 @@ Arms	Armen
 Array	Veld
 As defined by the check	Zoals gedefinieerd door de controle
 As the rules say ({})	Volgens de regels ({})
+Ask	Vragen
+Ask again before this change	Vóór deze wijziging opnieuw vragen
+Ask or tell the assistant… # names a page or device, / a prompt	Vraag de assistent iets of geef een opdracht… # noemt een pagina of apparaat, / een prompt
+Ask the AI assistant	AI-assistent vragen
+Ask the AI assistant about the selection	AI-assistent vragen over de selectie
 Aspects of the pages	Aspecten van de pagina's
 Aspects, identifiers and work areas as a file for other projects	Aspecten, aanduidingen en werkgebieden als bestand voor andere projecten
 Assembly {}	Samenstel {}
@@ -275,6 +296,7 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Kabels en slangen
 Cables…	Kabels…
 Calculations	Berekeningen
+Calling {}…	{} wordt aangeroepen…
 Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie opheffen
 Card	Kaart
 Cards without station: {}	Kaarten zonder station: {}
@@ -295,10 +317,14 @@ Changes	Wijzigingen
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Wijzigingen nog niet opgeslagen op de projectserver: voltooide wijzigingen worden binnen {} s automatisch opgeslagen
 Changes not saved on the project server: save them when the server answers again.	Wijzigingen niet opgeslagen op de projectserver: sla ze op zodra de server weer antwoordt.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Wijzigingen niet opgeslagen op de projectserver: ze worden opgeslagen zodra de server weer antwoordt.
+Changes of agents run without asking	Wijzigingen van agents zonder vragen uitvoeren
 Changes since revision {}	Wijzigingen sinds revisie {}
 Changes the page order; the name stays	Wijzigt de paginavolgorde; de naam blijft
 Changes the tag of all functions of this device	Wijzigt de aanduiding van alle functies van dit apparaat
+Chat with an AI model of your choice that reads the project and changes it with your approval	Chat met een AI-model naar keuze dat het project leest en met uw toestemming wijzigt
+Chats	Chats
 Check	Controle
+Check ({} errors)	Controle ({} fouten)
 Check all	Alles aanvinken
 Check for updates	Controleren op updates
 Check in project as new version of {}	Project inchecken als nieuwe versie van {}
@@ -320,6 +346,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
+Choose a model of the service	Kies een model van de dienst
 Choose a project on every start: local files and projects of the project server	Bij elke start een project kiezen: lokale bestanden en projecten van de projectserver
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
@@ -334,6 +361,7 @@ Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
 Class {}	Klasse {}
 Classification	Classificatie
+Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor en andere agents kunnen het in de editor geopende project gebruiken via het Model Context Protocol. Alleen programma's op deze computer met het token bereiken het.
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
 Clearance	Vrije ruimte
@@ -430,6 +458,9 @@ Condition	Voorwaarde
 Condition (OPTION=value & …)	Voorwaarde (OPTION=waarde & …)
 Conductive frame	Geleidend frame
 Conflicts	Conflicten
+Connect an AI service in the settings first.	Verbind eerst een AI-dienst in de instellingen.
+Connect an AI service…	AI-dienst verbinden…
+Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected devices	Aangesloten apparaten
 Connected to:	Verbonden met:
 Connection definition point	Verbindingsdefinitiepunt
@@ -450,6 +481,7 @@ Consecutive addresses from the start byte, in schematic order	Opeenvolgende adre
 Contact image below coils	Contactspiegel onder spoelen
 Content	Inhoud
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
+Context	Context
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
 Control point {} of {} moved: routing again…	Steunpunt {} van {} verplaatst: opnieuw routeren…
 Control points: {}	Steunpunten: {}
@@ -716,6 +748,7 @@ Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
+Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
 Earth electrodes	Aardelektroden
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Aardelektroden van een gebouw (funderings- en ringaarde, aardpennen met een klik in de situatietekening) en zijn bliksembeveiliging met de opvangstaven die met een klik op de daken worden geplaatst
@@ -760,6 +793,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
+Every request of the assistant is one undo step	Elke aanvraag van de assistent is één stap ongedaan maken
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Example projects	Voorbeeldprojecten
@@ -767,6 +801,9 @@ Example: {}	Voorbeeld: {}
 Exchange log	Uitwisselingslogboek
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikelen uitwisselen met een globale artikeldatabase (openecraft-parts-server) of het EPLAN Data Portal lezen
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwisseling met ERP, PDM, PLM, ECAD, MCAD, inkoop en draadbewerkingsmachines
+Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
+Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
+Explain this message of the project check on page {} and how to fix it: {}	Leg deze melding van de projectcontrole op pagina {} uit en hoe ze te verhelpen is: {}
 Export	Exporteren
 Export AutomationML…	AutomationML exporteren…
 Export CSV	CSV exporteren
@@ -906,6 +943,7 @@ Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globale variabelenlijst met directe adressen voor CODESYS, TwinCAT en andere
+Go back to before this request: the project and the chat	Terug naar de toestand vóór deze aanvraag: het project en de chat
 Go on working locally; Save saves to a local file	Lokaal verder werken; Opslaan slaat op in een lokaal bestand
 Go to page	Naar pagina
 Graphic line	Grafische lijn
@@ -1018,6 +1056,7 @@ In development: not released yet	In ontwikkeling: nog niet uitgebracht
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
 In review	In beoordeling
 In strip order; PE and other non-numeric terminals keep their designation	In volgorde van de klemmenstrook; PE en andere niet-numerieke klemmen behouden hun benaming
+In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
 In the filtered rows	In de gefilterde rijen
 In the middle of the first wire	In het midden van de eerste draad
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	In het midden van het voorste of rechter dakvlak, op een plat dak naar voren gekanteld; verplaats het naar zijn plek
@@ -1078,9 +1117,11 @@ Jumper {}	Brug {}
 Jumps over the other:	Springt over de andere:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Aftakdozen, aansluitdozen voor vast aangesloten apparaten en rookmelders
 K, Q, MM …	K, Q, MM …
+Keep	Behouden
 Keep connections	Verbindingen behouden
 Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vorige pagina houden
 Keep the degree of protection	Beschermingsgraad behouden
+Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Kept changes	Bewaarde wijzigingen
 Key tips of the ribbon	Toegangstoetsen van het lint
@@ -1093,6 +1134,7 @@ Keywords: {}	Trefwoorden: {}
 KiCad board imported as device {} on page {}: {} connection points	KiCad-printplaat geïmporteerd als apparaat {} op pagina {}: {} aansluitpunten
 KiCad import failed: {}	KiCad importeren mislukt: {}
 KiCad netlist	KiCad-netlijst
+LM Studio (on this computer)	LM Studio (op deze computer)
 Label	Label
 Label (grey)	Label (grijs)
 Label field	Labelveld
@@ -1129,6 +1171,7 @@ Length of a shield pigtail where there is no shield clamp	Lengte van een afscher
 Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {} mm	Lengte {} mm
+Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Letters, digits, space, - _ . (up to 64 characters)	Letters, cijfers, spatie, - _ . (maximaal 64 tekens)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage van een etageklem: hogere etages zitten op het blok van de voorgaande klem, of op het blok van hun aanduiding als een klem daarvan zijn etage op het symbool heeft
 Level of this kind of message	Niveau van deze soort melding
@@ -1151,7 +1194,9 @@ Linked to this request	Gekoppeld aan dit verzoek
 Links between buildings	Verbindingen tussen gebouwen
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten
 List projects	Projecten weergeven
+Listening on {}	Luistert op {}
 Load losses	Kortsluitverliezen
+Load models	Modellen laden
 Load preset	Voorinstelling laden
 Load reserve	Belastingsreserve
 Load template…	Sjabloon laden…
@@ -1235,6 +1280,7 @@ Mirror	Spiegelen
 Mirror (selection or symbol being placed)	Spiegelen (selectie of symbool dat wordt geplaatst)
 Mixed	Gemengd
 Mode	Modus
+Model	Model
 Model of a part (2D / 3D)	Model van een artikel (2D / 3D)
 Modifier keys	Combinatietoetsen
 Module area	Moduleoppervlak
@@ -1296,6 +1342,7 @@ New block	Nieuw blok
 New building	Nieuw gebouw
 New cable	Nieuwe kabel
 New change request	Nieuw wijzigingsverzoek
+New chat	Nieuwe chat
 New cover sheet	Nieuw voorblad
 New document page…	Nieuwe documentpagina…
 New empty	Nieuw, leeg
@@ -1335,6 +1382,7 @@ New stair	Nieuwe trap
 New sub-page	Nieuwe subpagina
 New subsection	Nieuwe subsectie
 New tag for {}	Nieuwe aanduiding voor {}
+New token	Nieuw token
 New zone	Nieuwe zone
 New, empty placement scheme	Nieuw, leeg plaatsingsschema
 Newer version: {}	Nieuwere versie: {}
@@ -1440,6 +1488,7 @@ Off	Uit
 Offer it again	Opnieuw aanbieden
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Verschuiving van de ene rij naar de volgende: omlaag voor lijsten, zijwaarts voor rijen naast elkaar
 Older version: {}	Oudere versie: {}
+Ollama (on this computer)	Ollama (op deze computer)
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Op een touchscreen en een trackpad. Alleen verschuiven: knijpen zoomt niet; alleen zoomen: scrollen met twee vingers op een trackpad zoomt ook, waar het systeem trackpads herkent. Eén vinger werkt als de linkermuisknop.
 On a touch screen; trackpads leave three-finger gestures to the system.	Op een touchscreen; trackpads laten gebaren met drie vingers aan het systeem.
 On startup	Bij het starten
@@ -1524,6 +1573,7 @@ Ordinary cable	Gewone kabel
 Orientation	Oriëntatie
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
+Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
 Out since {} (pages locked)	Afgesplitst sinds {} (pagina's vergrendeld)
@@ -1675,6 +1725,7 @@ Points	Punten
 Polygon	Veelhoek
 Polyline	Polylijn
 Polyline / rectangle	Polylijn / rechthoek
+Port	Poort
 Port A	Poort A
 Port B	Poort B
 Portrait	Staand
@@ -1862,6 +1913,7 @@ Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
+Restore	Herstellen
 Restore down	Vorig formaat
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
 Results of the project check	Resultaten van de projectcontrole
@@ -1933,6 +1985,7 @@ Rule sets and verification	Regelsets en verificatie
 Rules	Regels
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Regels voegen paginamacro's in als aan hun voorwaarde is voldaan. Genereren vervangt de eerder gegenereerde pagina's; optiewaarden vullen tijdelijke aanduidingen {OPTION} in.
 Run	Uitvoeren
+Run every change of the assistant without asking	Elke wijziging van de assistent zonder vragen uitvoeren
 SVG drawing	SVG-tekening
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Veiligheidsfuncties volgens ISO 13849-1: elk subsysteem (ingang, logica, uitgang) met de apparaten van een kanaal, de categorie, de diagnostische dekkingsgraad en het aantal schakelcycli per jaar. Apparaten tellen mee met PL / PFHd, MTTFd of B10d van hun artikelen.
 Save a selection under this name with another variant to add one.	Sla een selectie op onder deze naam met een andere variant om er een toe te voegen.
@@ -2039,9 +2092,11 @@ Select none	Niets selecteren
 Select on this page	Selecteren op deze pagina
 Select wire	Draad selecteren
 Select wires on this page	Draden op deze pagina selecteren
+Selection ({})	Selectie ({})
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
 Semicolon	Puntkomma
+Send	Verzenden
 Separator	Afscheider
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
@@ -2123,6 +2178,7 @@ Single-line symbols for the power devices of the schematic that have none yet, o
 Site plan, building {}	Situatietekening, gebouw {}
 Size {} × {} mm	Afmeting {} × {} mm
 Sizes at the scale of the page, {}	Afmetingen op de schaal van de pagina, {}
+Skip	Overslaan
 Skip this version	Deze versie overslaan
 Slot	Sleuf
 Slot depth	Sleufdiepte
@@ -2168,6 +2224,8 @@ Step	Stap
 Still reported	Wordt nog gemeld
 Stock length	Voorraadlengte
 Stop placing for this device	Plaatsen voor dit apparaat beëindigen
+Stop request	Aanvraag stoppen
+Stopped after {} requests to the model. Send a message to go on.	Gestopt na {} aanvragen aan het model. Stuur een bericht om verder te gaan.
 Stratification (factor c)	Stratificatie (factor c)
 Strings	Strings
 Strings of this kind in parallel	Strings van deze soort parallel
@@ -2262,7 +2320,14 @@ Text size	Tekstgrootte
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Het EPLAN Data Portal biedt alleen het zoeken en lezen van artikelen: open het venster Dataportaal om de artikelen ervan toe te voegen.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Het invoegcentrum vindt symbolen, macro's, apparaten en niet geplaatste functies; favorieten en recent gebruikte komen eerst.
 The accessory fits none of the device's parts	Het toebehoren past op geen enkel artikel van het apparaat
+The address of the service must start with https:// or http://	Het adres van de dienst moet beginnen met https:// of http://
+The answer reached its length limit.	Het antwoord heeft de maximale lengte bereikt.
 The aspect ratio is kept.	De hoogte-breedteverhouding blijft behouden.
+The assistant may change the project; you allow each change	De assistent mag het project wijzigen; u staat elke wijziging toe
+The assistant reads the project and answers; it changes nothing	De assistent leest het project en antwoordt; hij wijzigt niets
+The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	De assistent stuurt uw aanvragen, wat ermee meegaat (pagina, selectie, meldingen van de controle) en de resultaten van zijn tools naar de gekozen AI-dienst. De voorwaarden van die dienst bepalen wat ermee gebeurt.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows) of alleen voor deze sessie; nooit in de instellingen of het project.
+The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
@@ -2278,10 +2343,12 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
+The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The horizontal wire	De horizontale draad
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
+The items selected on the page go along with the request	De op de pagina geselecteerde elementen gaan mee met de aanvraag
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
@@ -2290,6 +2357,9 @@ The logo is fitted into this area keeping its aspect ratio	Het logo wordt met be
 The logo of the project properties, e.g. the customer's	Het logo uit de projecteigenschappen, bijv. dat van de klant
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	De logo's van de catalogi van de fabrikanten op de artikelserver, naast de details van een artikel
 The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
+The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
+The model declined the request.	Het model heeft de aanvraag geweigerd.
+The model gave no answer.	Het model gaf geen antwoord.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	De combinatietoetsen waarmee het wiel zijwaarts verschuift of zoomt, stelt u in onder Combinatietoetsen.
 The modules no string takes yet in series, on the first inverter	De modules die nog geen string neemt, in serie, op de eerste omvormer
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	De naam op de server bestaat uit letters, cijfers, spaties, - _ . (maximaal 64 tekens).
@@ -2300,6 +2370,7 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Het geopende project is een lokale herstelkopie van dit project. De wijzigingen ervan staan niet op de projectserver en horen niet bij de kopie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Het geopende project is een lokale herstelkopie. De wijzigingen ervan zijn niet op de projectserver opgeslagen; voordat het gedeelde project opent, beslist u of u ze lokaal opslaat of verwerpt.
 The page name gets the section number	De paginanaam krijgt het sectienummer
+The page shown goes along with the request	De getoonde pagina gaat mee met de aanvraag
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
 The pages are already in the order of their designation	De pagina's staan al in de volgorde van hun aanduiding
 The pages it generated stay	De gegenereerde pagina's blijven behouden
@@ -2329,6 +2400,11 @@ The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde
+The service answered with an error ({}): {}	De dienst antwoordde met een fout ({}): {}
+The service answered with an error: {}	De dienst antwoordde met een fout: {}
+The service cannot be reached: {}	De dienst is niet bereikbaar: {}
+The service is busy or the limit of the account is reached ({}): {}	De dienst is bezet of de limiet van het account is bereikt ({}): {}
+The service refused the key ({}): {}	De dienst heeft de sleutel geweigerd ({}): {}
 The side of {} is open	De zijde van {} is open
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
@@ -2381,9 +2457,11 @@ Two wires must meet here at a right angle. With Auto-connect on, connection poin
 Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Typ een punt en druk op Enter: x y in mm, of @dx dy ten opzichte van het laatste punt; dit werkt als een klik met het huidige gereedschap
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Schaal van de interface
+Understood	Begrepen
 Undo brings it back.	Ongedaan maken haalt het terug.
 Undo list	Ongedaan-maken-lijst
 Undo {} steps	{} stappen ongedaan maken
+Unexpected answer of the service: {}	Onverwacht antwoord van de dienst: {}
 Ungroup	Groepering opheffen
 Unlock all	Alles ontgrendelen
 Unplaced	Niet geplaatst
@@ -2403,6 +2481,7 @@ Upload to {}	Uploaden naar {}
 Upstream part	Voorgeschakeld artikel
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
+Use key	Sleutel gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used	Gebruikt
 Used by {} pages	Gebruikt door {} pagina's
@@ -2443,6 +2522,7 @@ Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
 WGS 84, written into the site of IFC exports	WGS 84, wordt in het terrein van IFC-exports geschreven
+Waiting for the model…	Wachten op het model…
 Waiting for the server	Wachten op de server
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Wand {}, {} m: slepen om te verplaatsen, dubbelklik toont hem om uit te rusten
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Wand {}, {} m: de wand die in het wandaanzicht wordt getoond (gemarkeerd); slepen om te verplaatsen
@@ -2527,6 +2607,7 @@ Workspaces	Werkruimten
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Werkruimten voor het schema, de kastlay-out, de bedradings- en montageassistenten, de review en de voorplanning.
 Wrap width (mm)	Afbreekbreedte (mm)
 Write the file for the other system; later imports detect conflicts against this export	Het bestand voor het andere systeem schrijven; latere imports detecteren conflicten ten opzichte van deze export
+Writing…	Schrijven…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	JJJJ-MM-DD
 You may only view this project.	Je mag dit project alleen bekijken.
@@ -2816,6 +2897,7 @@ x y	x y
 {} symbols and {} wires generated on page {}	{} symbolen en {} draden gegenereerd op pagina {}
 {} texts changed	{} teksten gewijzigd
 {} translations imported	{} vertalingen geïmporteerd
+{} undo steps	{} stappen voor ongedaan maken
 {} unused entries removed	{} ongebruikte items verwijderd
 {} unused project parts removed	{} ongebruikte projectartikelen verwijderd
 {} unused structure identifiers removed	{} ongebruikte structuuraanduidingen verwijderd

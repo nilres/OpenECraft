@@ -198,6 +198,25 @@ instalan con un doble clic y preguntan por la carpeta de proyectos
 (`OPENECRAFT_MCP_ROOT`) y las herramientas (`OPENECRAFT_MCP_TOOLS`). Cada versión inscribe
 estos paquetes en el MCP Registry oficial como `io.github.nilres/openecraft`.
 
+El servidor también ofrece las instrucciones de los plugins (`prompts/list`, `prompts/get`;
+en la línea de comandos `list_prompts` y `get_prompt`): tareas frecuentes como
+`review_project`, `fix_errors`, `explain_page` y `draw_circuit`, escritas para el proyecto.
+
+Un agente también puede trabajar en el proyecto abierto en el editor en lugar de un
+archivo: *Ajustes › Asistente de IA › Permitir que los agentes de IA usen el proyecto
+abierto* inicia un punto de acceso MCP del editor en este equipo
+(`http://127.0.0.1:8767/mcp`, solo para solicitudes con su token; los ajustes muestran las
+líneas de abajo con la dirección y el token ya puestos). Los cambios del agente esperan
+en el panel *Asistente de IA* hasta que usted los permita, salvo que *Ejecutar los cambios
+de los agentes sin preguntar* esté activado; cada uno es un paso de deshacer.
+`mcp --attach` pasa los mensajes de un agente que inicia un programa (Claude Desktop) al
+editor; `OPENECRAFT_EDITOR_URL` y `OPENECRAFT_EDITOR_TOKEN` pueden sustituir sus opciones.
+
+```bash
+claude mcp add --transport http openecraft http://127.0.0.1:8767/mcp --header "Authorization: Bearer <token>"
+openecraft-cli mcp --attach http://127.0.0.1:8767/mcp --token <token>
+```
+
 El agente puede leer y escribir cualquier archivo al que tenga acceso el proceso del
 servidor; inícielo en un directorio de trabajo (y con un token del servidor de artículos)
 que le parezca bien que use el agente.

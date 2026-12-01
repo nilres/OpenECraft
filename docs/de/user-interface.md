@@ -77,3 +77,30 @@ Meldungen der Sitzung.
 ## Gebogene Leitungen auf dem Blatt
 
 Im Auswahlmodus eine Leitung mit Strg ziehen, um sie zwischen ihren festen Endpunkten zu biegen. Den mittleren Griff der ausgewählten Kurve ziehen, um die Form am Raster zu ändern. Zum Verschieben an einer anderen Stelle ziehen. Den Griff auf die Gerade zwischen den Endpunkten ziehen, um die Leitung zu begradigen. Die Taste lässt sich in den Mausgesten einstellen. Druck und Export übernehmen die Kurve.
+
+## KI-Assistent
+
+*Plugins › KI-Assistent* (Strg+Alt+I) öffnet neben der Seite einen Chat mit einem
+KI-Modell Ihrer Wahl. In *Einstellungen › KI-Assistent* verbinden Sie Dienste mit Ihrem
+eigenen Schlüssel: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, ein
+Modell auf diesem Computer (Ollama, LM Studio) oder einen anderen Dienst mit der
+OpenAI-Schnittstelle; *Modelle laden* listet ihre Modelle auf. Schlüssel liegen in der
+Anmeldeinformationsverwaltung von Windows, anderswo bis der Editor schließt; nie in den
+Einstellungen oder im Projekt.
+
+- *Fragen* antwortet aus dem Projekt und ändert nichts; *Agent* darf es ändern. Der
+  Assistent nutzt die Befehle der Plugins, die Projektprüfung, die Auswertungen und die
+  Exporte: die Werkzeuge des MCP-Servers.
+- Eine Änderung wartet auf Sie: *Erlauben*, *In diesem Chat erlauben*, *Immer erlauben*
+  oder *Überspringen*. Was nur liest, läuft sofort.
+- Jede Anfrage ist ein Rückgängig-Schritt; *Wiederherstellen* an einer Anfrage kehrt zum
+  Stand davor zurück, mit Projekt und Chat.
+- Die Schaltflächen über der Eingabe wählen, was mit einer Anfrage mitgeht: die
+  angezeigte Seite, die Auswahl und die Meldungen der Prüfung. `#` nennt eine Seite oder
+  ein Gerät, `/` startet einen Prompt der Plugins
+  (`/draw_circuit ein Motorstarter mit Überlastrelais`).
+- Die Chats bleiben je Projekt erhalten (*Chats*). *KI-Assistenten fragen* im Menü einer
+  Meldung der Prüfung und der Auswahl auf der Seite übergibt sie dem Assistenten.
+- Agenten auf diesem Computer (Claude Code, VS Code, Cursor, Claude Desktop) können das
+  geöffnete Projekt über den MCP-Endpunkt des Editors nutzen, eingerichtet auf derselben
+  Einstellungsseite.

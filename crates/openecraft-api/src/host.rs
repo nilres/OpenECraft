@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, Command, Exporter, Importer, Registry, Report};
+use crate::{Check, Command, Exporter, Importer, Prompt, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -75,8 +75,9 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
-        for c in &registry.commands {
-            if let Some(p) = c.params.iter().find(|p| !is_snake_case(&p.name)) {
+        let params = registry.commands.iter().flat_map(|c| &c.params).chain(registry.prompts.iter().flat_map(|p| &p.params));
+        for p in params {
+            if !is_snake_case(&p.name) {
                 return Err(tr_fmt!("Plugin {}: the name '{}' is invalid or already taken", info.id, p.name));
             }
         }
@@ -175,6 +176,20 @@ impl Plugins {
     /// The importer that reads files with this name.
     pub fn importer_for(&self, file: &str) -> Option<&Importer> {
         self.importers().find(|i| i.reads(file))
+    }
+
+    pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {
+        self.enabled().flat_map(|r| &r.prompts)
+    }
+
+    pub fn prompt(&self, name: &str) -> Option<&Prompt> {
+        self.prompts().find(|p| p.name == name)
+    }
+
+    /// The text of a prompt with its arguments checked.
+    pub fn prompt_text(&self, prompt: &Prompt, prj: &Project, args: &Map<String, Value>) -> Result<String, String> {
+        params::check(&prompt.params, args)?;
+        (prompt.run)(prj, &Args(args))
     }
 
     /// Checks the arguments (renamed parameters are also taken by their old names) and

@@ -6,6 +6,7 @@
 //! parts server ([`Connection`]). [`update`] looks for new releases of OpenECraft on
 //! GitHub. [`places`] names the folders of the user (data, project templates).
 
+pub mod assistant_keys;
 mod connection;
 pub mod credentials;
 pub mod project_credentials;

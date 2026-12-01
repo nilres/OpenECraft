@@ -77,3 +77,30 @@ comprobación y los mensajes de la sesión.
 ## Conductores curvos en la hoja
 
 En el modo de selección, arrastre un conductor con Ctrl para curvarlo entre sus extremos fijos. Arrastre el tirador central de la curva seleccionada para cambiar su forma en la cuadrícula. Para moverla, arrastre por otra parte del conductor. Para enderezarla, lleve el tirador a la recta entre los extremos. La tecla se puede configurar en los gestos del ratón. La impresión y la exportación conservan la curva.
+
+## Asistente de IA
+
+*Plugins › Asistente de IA* (Ctrl+Alt+I) abre junto a la página un chat con un modelo de
+IA de su elección. En *Ajustes › Asistente de IA* conecta servicios con su propia clave:
+Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modelo en este equipo
+(Ollama, LM Studio) o cualquier otro servicio con la interfaz de OpenAI; *Cargar modelos*
+lista sus modelos. Las claves se guardan en el almacén de credenciales de Windows, en
+otros sistemas hasta que se cierra el editor; nunca en los ajustes ni en el proyecto.
+
+- *Preguntar* responde a partir del proyecto y no cambia nada; *Agente* puede cambiarlo.
+  El asistente usa los comandos de los plugins, la comprobación del proyecto, los
+  informes y las exportaciones: las herramientas del servidor MCP.
+- Un cambio le espera: *Permitir*, *Permitir en este chat*, *Permitir siempre* u
+  *Omitir*. Lo que solo lee se ejecuta enseguida.
+- Cada solicitud es un paso de deshacer; *Restaurar* en una solicitud vuelve al estado
+  anterior, con el proyecto y el chat.
+- Los botones sobre la entrada eligen lo que acompaña a una solicitud: la página
+  mostrada, la selección y los mensajes de la comprobación. `#` nombra una página o un
+  equipo, `/` inicia una instrucción de los plugins
+  (`/draw_circuit un arrancador de motor con relé de sobrecarga`).
+- Los chats se guardan por proyecto (*Chats*). *Preguntar al asistente de IA* en el menú
+  de un mensaje de la comprobación y de la selección en la página se los pasa al
+  asistente.
+- Los agentes de este equipo (Claude Code, VS Code, Cursor, Claude Desktop) pueden usar el
+  proyecto abierto mediante el punto de acceso MCP del editor, configurado en la misma
+  página de ajustes.

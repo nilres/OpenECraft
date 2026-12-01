@@ -3,31 +3,11 @@
 use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::model::*;
-use openecraft_core::{dwg, dxf_import, frame, ops, page_templates, pdf_comments, sections, structure};
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::{dwg, dxf_import, pdf_comments};
+use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub static TOOLS: &[Tool] = &[
-    Tool {
-        name: "add_page",
-        help: tr_const!("Adds a page"),
-        params: &[
-            optional("kind", Kind::Str, tr_const!("schematic, overview, graphic, cover, mounting or drilling (with enclosure), installation_plan (with building and level) or a report: table_of_contents, device_list, bill_of_materials, terminal_diagram, terminal_lineup, terminal_strip_overview, terminal_connections, plug_diagram, pin_connections, connection_list, device_connections, plc_assignment, potential_list, panel_wiring, cable_overview, cable_diagram, cable_connections, cable_sizing, revision_overview, harness_data, duct_fill, panel_legend, climate, marking, hose_list, pct_loops, fluid_netlist, hose_configuration, tubing_list, fluid_device_groups, electro_fluid")),
-            optional("template", Kind::Str, tr_const!("Page template (list_page_templates) instead of kind")),
-            optional("enclosure", Kind::Str, tr_const!("Enclosure of a mounting layout or drilling pattern page")),
-            optional("building", Kind::Str, tr_const!("Building of an installation plan page")),
-            optional("level", Kind::Str, tr_const!("Level of an installation plan page: its name or number (1 = the lowest)")),
-            optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); default: the project's")),
-            optional("after", Kind::Str, tr_const!("Insert after this page (default: at the end)")),
-            optional("name", Kind::Str, tr_const!("Page name (default: next number)")),
-            optional("description", Kind::Str, tr_const!("Description")),
-            optional("section", Kind::Str, tr_const!("Section of the page (list_sections; default: that of the page before)")),
-            optional("document", Kind::Str, tr_const!("Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none")),
-        ],
-        needs_project: true,
-        run: add_page,
-    },
     Tool {
         name: "import_dxf",
         help: tr_const!("Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page"),
@@ -95,104 +75,6 @@ fn import_drawing(s: &mut Session, a: &Args) -> Result<Value, String> {
     v["page_origin"] = json!(r.page_origin);
     v["not_imported"] = json!(r.skipped);
     Ok(v)
-}
-
-fn add_page(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let report = match a.str("kind").map(|k| k.trim().to_ascii_lowercase()) {
-        Some(k) if !matches!(k.as_str(), "schematic" | "overview" | "graphic" | "graphics" | "cover" | "mounting" | "drilling" | "installation_plan") => {
-            Some(report_id(&s.plugins, &k).map_err(|_| tr_fmt!("Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)", k))?)
-        }
-        _ => None,
-    };
-    let prj = s.project_mut()?;
-    let template = match a.str("template") {
-        Some(name) => Some(page_templates::find(prj, name).ok_or_else(|| tr_fmt!("No page template named {}", name))?),
-        None => None,
-    };
-    let kind = match (a.str("kind").map(|k| k.trim().to_ascii_lowercase()), &template) {
-        (Some(k), _) => match k.as_str() {
-            "schematic" => PageKind::Schematic,
-            "overview" => PageKind::Overview,
-            "graphic" | "graphics" => PageKind::Graphic,
-            "cover" => PageKind::Cover,
-            "mounting" | "drilling" => {
-                let name = a.str("enclosure").ok_or_else(|| tr("A mounting layout or drilling pattern page needs its enclosure").to_string())?;
-                let id = prj.layout.enclosures.get(enclosure_index(prj, name)?).map(|e| e.id).unwrap_or_default();
-                if k == "mounting" { PageKind::Mounting(id) } else { PageKind::Drilling(id) }
-            }
-            "installation_plan" => PageKind::InstallationPlan(plan_level(prj, a)?),
-            _ => PageKind::Report(report.unwrap_or(ReportKind::DeviceList.into())),
-        },
-        (None, Some(t)) => t.kind,
-        (None, None) => PageKind::Schematic,
-    };
-    if let Some(f) = a.str("frame") {
-        if !frame::names(prj).iter().any(|n| n == f) {
-            return Err(tr_fmt!("No plot frame named {}", f));
-        }
-    }
-    let at = match a.str("after") {
-        Some(after) => page_index(prj, after)? + 1,
-        None => prj.pages.len(),
-    };
-    let section = a.str("section").map(|s| section_id(prj, s)).transpose()?;
-    let mut codes = Vec::new();
-    for kind in structure::PAGE_ASPECTS {
-        if let Some(v) = a.str(kind.key) {
-            codes.push((kind, structure::check_code(kind, v)?));
-        }
-    }
-    if let Some(name) = a.str("name").map(str::trim) {
-        if name.is_empty() {
-            return Err(tr("A page needs a name").into());
-        }
-        let mut like = Page::default();
-        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
-            return Err(tr_fmt!("A page named {} already exists", name));
-        }
-    }
-    let mut i = match template {
-        Some(mut t) => {
-            t.kind = kind;
-            page_templates::insert(prj, &t, at)
-        }
-        None => ops::add_page(prj, kind, at),
-    };
-    if let Some(section) = section {
-        i = sections::place_new_page(prj, i, section);
-    }
-    for (kind, code) in &codes {
-        structure::set_page_aspect(prj, i, kind, code);
-    }
-    if !codes.is_empty() && prj.structures.page_numbers == structure::PageNumbers::PerDesignation {
-        prj.pages[i].name = sections::next_name_like(prj, i);
-    }
-    let pg = &mut prj.pages[i];
-    if let Some(f) = a.str("frame") {
-        pg.frame = f.into();
-    }
-    if let Some(name) = a.str("name") {
-        pg.name = name.into();
-    }
-    if let Some(d) = a.str("description") {
-        pg.description = d.into();
-    }
-    Ok(page_json(pg))
-}
-
-/// The level of an installation plan page: `building` and `level`; the only building
-/// may be left out.
-fn plan_level(prj: &Project, a: &Args) -> Result<u64, String> {
-    use openecraft_core::panel::buildings as bld;
-    let bi = match a.str("building") {
-        Some(name) => bld::building_index(&prj.layout, name).ok_or_else(|| tr_fmt!("No building named {}", name))?,
-        None if prj.layout.buildings.len() == 1 => 0,
-        None => return Err(tr("An installation plan page needs its building and level").into()),
-    };
-    let b = &prj.layout.buildings[bi];
-    let key = a.str("level").ok_or_else(|| tr("An installation plan page needs its building and level").to_string())?;
-    bld::level_index(b, key).map(|li| b.levels[li].id).ok_or_else(|| tr_fmt!("No level {} in {}", key, b.name))
 }
 
 #[cfg(test)]
