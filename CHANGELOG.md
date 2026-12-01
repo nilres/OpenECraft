@@ -14,13 +14,20 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   module spaces without a manufacturer, then takes the parts of the manufacturer chosen
   for each role (cabinet system, selective main circuit breakers, protective devices,
   surge arrester), generic ones where it has none. Grid operator profiles (national
-  rules of Germany after VDE-AR-N 4100 and the TAB 2026 with seven grid operators,
-  national entries for Austria, Switzerland, the Netherlands, France and Spain) are
+  rules of Germany after VDE-AR-N 4100 and the TAB 2026 with the additions of seven grid
+  operators, national entries for Austria, Switzerland, the Netherlands, France and
+  Spain, the areas of 93 German, 14 Austrian and 17 Swiss grid operators by postcode,
+  town or region) are
   JSON data with their documents and the day they were checked; a postcode or a town
-  suggests the operator. The new check *Grid operator rules* compares any project's
+  suggests the operator, else the one serving most of the postcode's region, and an
+  operator missing from the list is entered by name (a profile of the project's own with
+  the national rules). The wizard reminds that the user answers for the correctness of
+  the rules and the part data. The new check *Grid operator rules* compares any project's
   meter cabinets with them. Meter cabinets, panels and device roles are read typed from
   the part data; generic meter cabinets after DIN VDE 0603-1 and the selective main
-  circuit breakers of Hager, Siemens and ABB join the catalogs. Commands:
+  circuit breakers of Hager, Siemens and ABB join the catalogs, as do Hager's univers Z meter
+  cabinets with their meter, distribution, APZ and media panels. Meter panels carry a
+  mounting rail in the connection room after the meter, where the main switches go. Commands:
   `grid_settings`, `grid_operators`, `grid_requirements`, `import_grid_profiles`,
   `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
   `generate_meter_cabinet`, `new_project --wizard`

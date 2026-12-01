@@ -93,6 +93,16 @@ fn three_point_meters_get_their_main_switches() {
     assert!(errors.is_empty(), "{errors:#?}");
     assert!(warnings.is_empty(), "{warnings:#?}");
     assert!(crate::grid::problems(&prj).is_empty());
+    // Each main switch sits on the rail at the top of its meter panel, in the
+    // connection room after the meter.
+    let e = &prj.layout.enclosures[0];
+    for m in &p.meters {
+        let q2 = e.items.iter().find(|i| i.tag == build::tag(&m.function, "Q2")).expect("main switch placed");
+        let rail = e.items.iter().find(|r| r.kind == crate::model::panel::ItemKind::Rail && r.rect().contains(q2.center())).expect("on a rail");
+        let panel = e.item(rail.mounted_on).unwrap();
+        assert!(crate::panel::part_by_number(&prj, &panel.part).and_then(cabinet::panel).is_some_and(|d| d.role == PanelRole::Meter), "{}", panel.part);
+        assert!(q2.center().y < panel.y + 300.0);
+    }
 }
 
 #[test]
@@ -139,4 +149,29 @@ fn the_grid_check_finds_what_the_operator_forbids() {
     prj.grid.operator = "de-netze-bw".into();
     let texts: Vec<String> = crate::grid::problems(&prj).iter().map(|i| i.message()).collect();
     assert!(texts.iter().any(|t| t.contains("TN system")), "{texts:#?}");
+}
+
+#[test]
+fn hager_cabinets_take_hager_panels() {
+    let parts = catalog();
+    assert!(cabinet_makers(&parts).iter().any(|m| m == "Hager"));
+    for rows in [7, 9] {
+        let w = Wizard {
+            building: Building::TwoFamily,
+            units: 2,
+            general: true,
+            media: true,
+            rows,
+            operator: "de-stromnetz-berlin".into(),
+            makers: Makers { cabinet: "Hager".into(), main_breaker: "Hager".into(), protection: "Hager".into(), surge: "Hager".into() },
+            ..Default::default()
+        };
+        let p = plan(&w, &parts);
+        assert_eq!(p.cabinet_maker, "Hager", "{:?}", p.notes);
+        assert!(p.cabinets.iter().all(|c| c.part.starts_with("HAG.ZB") && c.panels.iter().all(|n| n.starts_with("HAG."))), "{:?}", p.cabinets);
+        let (prj, errors, warnings) = issues(&w);
+        assert!(errors.is_empty(), "{rows} rows: {errors:#?}");
+        assert!(warnings.is_empty(), "{rows} rows: {warnings:#?}");
+        assert!(crate::grid::problems(&prj).is_empty(), "{:?}", crate::grid::problems(&prj));
+    }
 }

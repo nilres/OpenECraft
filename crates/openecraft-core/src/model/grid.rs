@@ -62,6 +62,10 @@ pub struct Profile {
     /// Towns the operator serves (also a hint).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub towns: Vec<String>,
+    /// Leading digits of the postcodes of regions where the operator serves most places
+    /// (`24`): a weaker hint, for a site no operator names by its postcode or town.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub regions: Vec<String>,
     pub rules: Requirements,
 }
 

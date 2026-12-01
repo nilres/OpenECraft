@@ -24,6 +24,8 @@ struct State {
     /// The answers the plan was worked out for.
     planned: Wizard,
     makers: Makers,
+    /// Name of a grid operator the list lacks, being typed.
+    new_operator: String,
 }
 
 /// The manufacturers to choose from for each role.
@@ -48,7 +50,7 @@ impl WizardUi {
             surge: wizard::makers(&parts, Role::Surge),
         };
         let plan = wizard::plan(&w, &parts);
-        self.state = Some(State { step: 0, planned: planned(&w), w, parts, plan, makers });
+        self.state = Some(State { step: 0, planned: planned(&w), w, parts, plan, makers, new_operator: String::new() });
     }
 }
 
@@ -73,7 +75,17 @@ fn combo<T: PartialEq + Clone>(ui: &mut egui::Ui, id: &str, value: &mut T, optio
     });
 }
 
-fn location(ui: &mut egui::Ui, w: &mut Wizard) {
+/// The user answers for the data the wizard works with.
+fn responsibility(ui: &mut egui::Ui) {
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.colored_label(crate::style::warning(), RichText::new(tr("You are responsible for the data")).strong());
+        ui.label(tr("The rules of the grid operators, the operators suggested for a postcode and the part data of the manufacturers are collected with care, but they can be incomplete, out of date or wrong. You are responsible for their correctness and for the planning: check them against the current documents of your grid operator and of the manufacturers before you order or build."));
+    });
+    ui.add_space(6.0);
+}
+
+fn location(ui: &mut egui::Ui, w: &mut Wizard, new_operator: &mut String) {
+    responsibility(ui);
     let lib = grid::merged(&w.profiles);
     egui::Grid::new("wizard_location").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
         ui.label(tr("Country"));
@@ -98,6 +110,24 @@ fn location(ui: &mut egui::Ui, w: &mut Wizard) {
         options.extend(grid::operators(&lib, &w.country).into_iter().map(|p| (p.id.clone(), p.name.clone())));
         combo(ui, "wizard_operator", &mut w.operator, &options);
         ui.end_row();
+        ui.label(tr("Other grid operator"));
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(new_operator).hint_text(tr("Name, if it is not in the list")).desired_width(200.0));
+            let name = new_operator.trim().to_string();
+            if ui.add_enabled(!name.is_empty() && !w.country.is_empty(), egui::Button::new(tr("Add"))).clicked() {
+                w.operator = match grid::operator_named(&lib, &w.country, &name) {
+                    Some(p) => p.id.clone(),
+                    None => {
+                        let p = grid::own_profile(&lib, &w.country, &name);
+                        let id = p.id.clone();
+                        w.profiles.push(p);
+                        id
+                    }
+                };
+                new_operator.clear();
+            }
+        });
+        ui.end_row();
         ui.label(tr("Network system"));
         let networks: Vec<(Earthing, String)> = NETWORKS.iter().map(|e| (*e, grid::earthing_code(*e).to_string())).collect();
         combo(ui, "wizard_network", &mut w.network, &networks);
@@ -110,10 +140,18 @@ fn location(ui: &mut egui::Ui, w: &mut Wizard) {
         ui.end_row();
     });
     let current = w.operator.clone();
+    let lib = grid::merged(&w.profiles);
     let found = grid::lookup(&lib, &w.country, &w.site.postcode, &w.site.town);
+    if found.is_empty() && w.operator.is_empty() && !(w.site.postcode.trim().is_empty() && w.site.town.trim().is_empty()) {
+        ui.weak(tr("No grid operator is known for this site: choose yours in the list or enter its name."));
+    }
     for (p, by) in found.iter().filter(|(p, _)| p.id != current) {
         ui.horizontal(|ui| {
-            let why = if *by == grid::Match::Postcode { tr_fmt!("The postcode suggests {}", p.name) } else { tr_fmt!("The town suggests {}", p.name) };
+            let why = match by {
+                grid::Match::Postcode => tr_fmt!("The postcode suggests {}", p.name),
+                grid::Match::Town => tr_fmt!("The town suggests {}", p.name),
+                grid::Match::Region => tr_fmt!("Most places of the postcode's region are served by {}", p.name),
+            };
             ui.label(why);
             if ui.button(tr("Take it")).clicked() {
                 w.operator = p.id.clone();
@@ -355,6 +393,7 @@ fn circuits(ui: &mut egui::Ui, w: &mut Wizard, plan: &Plan) {
 }
 
 fn summary(ui: &mut egui::Ui, w: &mut Wizard, plan: &Plan) {
+    responsibility(ui);
     egui::Grid::new("wizard_summary").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
         ui.label(tr("Project name"));
         ui.add(egui::TextEdit::singleline(&mut w.name).hint_text(w.site.street.clone()).desired_width(260.0));
@@ -392,7 +431,7 @@ impl App {
             });
             ui.separator();
             egui::ScrollArea::vertical().min_scrolled_height(height).max_height(height).auto_shrink([false, false]).show(ui, |ui| match s.step {
-                0 => location(ui, &mut s.w),
+                0 => location(ui, &mut s.w, &mut s.new_operator),
                 1 => building(ui, &mut s.w),
                 2 => makers(ui, &mut s.w, &s.makers, &s.plan),
                 3 => cabinet_step(ui, &mut s.w, &s.plan, &s.parts),

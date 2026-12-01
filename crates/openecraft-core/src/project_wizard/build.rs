@@ -20,7 +20,7 @@ pub fn build(w: &Wizard, parts: &[Part]) -> Result<Project, String> {
 }
 
 /// Tag of a device of a meter's function in the meter cabinet.
-fn tag(function: &str, name: &str) -> String {
+pub(super) fn tag(function: &str, name: &str) -> String {
     format!("={function}+ZS-{name}")
 }
 
@@ -336,7 +336,7 @@ const NAR_BUSBAR: &str = "GEN.BB-4X12X5";
 /// The cabinets with their panels and the devices placed in them.
 fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
     // Meter panels and distribution rails in the order of the fields.
-    let mut meter_slots: Vec<(usize, R, u32)> = Vec::new();
+    let mut meter_slots: Vec<(usize, R, u32, Option<u64>)> = Vec::new();
     let mut rails: Vec<(usize, u64)> = Vec::new();
     for (ci, c) in plan.cabinets.iter().enumerate() {
         crate::parts::ensure_in_project(prj, db, &c.part);
@@ -352,7 +352,9 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
             match data {
                 Some(d) if d.role == PanelRole::Meter => {
                     set_class(prj, ei, id, METER_PANEL);
-                    meter_slots.push((ei, r, d.meter_places));
+                    // The rail of its connection room after the meters (AAR).
+                    let aar = prj.layout.enclosures[ei].items.iter().find(|i| i.kind == ItemKind::Rail && i.mounted_on == id).map(|i| i.id);
+                    meter_slots.push((ei, r, d.meter_places, aar));
                 }
                 Some(d) if d.role == PanelRole::Distribution => {
                     let e = &prj.layout.enclosures[ei];
@@ -366,11 +368,11 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
     }
     // The 5-pole busbar of the connection rooms before the meters (NAR) across the
     // meter panels of a cabinet: the selective main circuit breakers sit on it.
-    for (ei, _, _) in &meter_slots {
+    for (ei, _, _, _) in &meter_slots {
         if prj.layout.enclosures[*ei].items.iter().any(|i| i.kind == ItemKind::Busbar) {
             continue;
         }
-        let slots: Vec<R> = meter_slots.iter().filter(|(k, _, _)| k == ei).map(|(_, r, _)| *r).collect();
+        let slots: Vec<R> = meter_slots.iter().filter(|(k, _, _, _)| k == ei).map(|(_, r, _, _)| *r).collect();
         let (x0, x1) = (slots.iter().map(|r| r.min.x).fold(f32::MAX, f32::min), slots.iter().map(|r| r.max.x).fold(0.0, f32::max));
         let y = slots[0].max.y - 85.0;
         crate::parts::ensure_in_project(prj, db, NAR_BUSBAR);
@@ -387,7 +389,8 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
     order.extend(plan.meters.iter().filter(|m| m.mounting == MeterMounting::ThreePoint));
     let mut meters = order.into_iter();
     let mut spd_placed = plan.surge.is_empty();
-    for (ei, r, places) in meter_slots {
+    let mut switched: Vec<String> = Vec::new();
+    for (ei, r, places, aar) in meter_slots {
         for j in 0..places {
             let Some(m) = meters.next() else { break };
             let x = r.min.x + 12.0 + 118.0 * j as f32;
@@ -404,6 +407,15 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
                 id.inspect(|id| set_class(prj, ei, *id, CONNECTION_ROOM));
                 spd_placed = true;
             }
+            // The main switch after the meter on the rail of the connection room above it.
+            let t = tag(&m.function, "Q2");
+            if let (false, Some(rid), Some(size)) = (m.main_switch.is_empty(), aar, panel::device_size(prj, &t)) {
+                let e = &prj.layout.enclosures[ei];
+                if let Some((x, y)) = e.item(rid).and_then(|rail| panel::modules::next_place(e, rail, size.w).map(|x| (x, rail.center().y))) {
+                    panel::place_device(prj, ei, &t, p(x, y - size.h / 2.0));
+                    switched.push(t);
+                }
+            }
         }
     }
     // The devices of the distributions along the rails, each meter on a rail of its own.
@@ -413,9 +425,9 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
         list.push(vec![tag("GRID", "F1")]);
     }
     for m in &plan.meters {
-        // The main switch at the head of its distribution: the panels model no rail in
-        // the connection room after the meter yet.
-        let mut tags: Vec<String> = (!m.main_switch.is_empty()).then(|| tag(&m.function, "Q2")).into_iter().collect();
+        // A main switch without a rail in its connection room at the head of its
+        // distribution.
+        let mut tags: Vec<String> = (!m.main_switch.is_empty()).then(|| tag(&m.function, "Q2")).filter(|t| !switched.contains(t)).into_iter().collect();
         for (r, _) in m.rcds.iter().enumerate() {
             tags.push(tag(&m.function, &format!("F{}", r + 1)));
             tags.extend(m.circuits.iter().enumerate().filter(|(_, c)| c.rcd == Some(r)).map(|(i, _)| tag(&m.function, &format!("F{}", 11 + i))));

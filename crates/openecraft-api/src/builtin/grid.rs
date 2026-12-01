@@ -37,6 +37,7 @@ pub static COMMANDS: &[Spec] = &[
         params: &[
             optional("country", Kind::Str, tr_const!("Country of the site, e.g. DE (empty: no grid connection)")),
             optional("operator", Kind::Str, tr_const!("Profile id of the grid operator, e.g. de-netze-bw (empty: national rules only)")),
+            optional("operator_name", Kind::Str, tr_const!("Name of a grid operator without a profile: the project gets a profile of its own for it, with the national rules")),
             optional("street", Kind::Str, tr_const!("Street and number of the site")),
             optional("postcode", Kind::Str, tr_const!("Postcode of the site")),
             optional("town", Kind::Str, tr_const!("Town of the site")),
@@ -131,6 +132,21 @@ fn grid_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         prj.grid.operator = o.to_string();
     }
+    if let Some(name) = a.str("operator_name").map(str::trim).filter(|n| !n.is_empty()) {
+        if prj.grid.country.is_empty() {
+            return Err(tr_fmt!("The project has no country: set it with {}", "grid_settings"));
+        }
+        let lib = grid::library(prj);
+        prj.grid.operator = match grid::operator_named(&lib, &prj.grid.country, name) {
+            Some(p) => p.id.clone(),
+            None => {
+                let p = grid::own_profile(&lib, &prj.grid.country, name);
+                let id = p.id.clone();
+                grid::add_profiles(prj, vec![p]);
+                id
+            }
+        };
+    }
     for (name, field) in [("street", &mut prj.grid.site.street), ("postcode", &mut prj.grid.site.postcode), ("town", &mut prj.grid.site.town)] {
         if let Some(v) = a.str(name) {
             *field = v.trim().to_string();
@@ -153,7 +169,7 @@ fn grid_operators(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (postcode, town) = (a.str("postcode").unwrap_or_default(), a.str("town").unwrap_or_default());
     let found: Vec<Value> = grid::lookup(&lib, &country, postcode, town)
         .into_iter()
-        .map(|(p, m)| json!({"id": p.id, "name": p.name, "by": if m == grid::Match::Postcode { "postcode" } else { "town" }}))
+        .map(|(p, m)| json!({"id": p.id, "name": p.name, "by": m.key()}))
         .collect();
     Ok(json!({"countries": countries, "country": country, "operators": operators, "suggested": found}))
 }

@@ -786,6 +786,7 @@ Name (default SL1, SL2, …)	Name (Standard SL1, SL2, …)	Nom (par défaut SL1,
 Name (default ST1, ST2, …)	Name (Standard ST1, ST2, …)	Nom (par défaut ST1, ST2, …)	Nombre (por defecto ST1, ST2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Gebäude und Dach beide angeben, oder keines von beiden für eine Freiflächenanlage	Indiquer à la fois le bâtiment et le toit, ou aucun des deux pour un champ au sol	Indique el edificio y la cubierta, o ninguno de los dos para un campo sobre suelo
 Name in the list of templates	Name in der Liste der Vorlagen	Nom dans la liste des modèles	Nombre en la lista de plantillas
+Name of a grid operator without a profile: the project gets a profile of its own for it, with the national rules	Name eines Netzbetreibers ohne Profil: das Projekt erhält ein eigenes Profil für ihn, mit den nationalen Regeln	Nom d'un gestionnaire de réseau sans profil : le projet reçoit un profil propre pour lui, avec les règles nationales	Nombre de un operador de red sin perfil: el proyecto recibe un perfil propio para él, con las reglas nacionales
 Name of the assembly	Name der Baugruppe	Nom de l'ensemble	Nombre del conjunto
 Name of the bar, e.g. L1 -Q1	Name der Schiene, z. B. L1 -Q1	Nom de la barre, p. ex. L1 -Q1	Nombre de la pletina, p. ej. L1 -Q1
 Name of the check	Name der Prüfung	Nom de la vérification	Nombre de la comprobación

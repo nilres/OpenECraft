@@ -15,8 +15,9 @@ pub struct RailFill {
     pub modules: f32,
     /// Module spaces the devices on it take.
     pub used: f32,
-    /// The rail belongs to a panel of a cabinet's field grid.
-    pub on_panel: bool,
+    /// The rail belongs to a distribution panel of a cabinet's field grid (not to the
+    /// connection room of a meter panel).
+    pub distribution: bool,
 }
 
 impl RailFill {
@@ -44,7 +45,8 @@ pub fn fill(prj: &Project, e: &Enclosure) -> Vec<RailFill> {
         let per_row = panel.as_ref().filter(|d| d.module_spaces > 0 && d.device_rows > 0).map(|d| (d.module_spaces / d.device_rows) as f32);
         let modules = per_row.unwrap_or((rail.w / cabinet::MODULE).floor());
         let used = e.items.iter().filter(|it| on(rail, it)).map(|it| device_modules(prj, it)).sum();
-        out.push(RailFill { rail: rail.id, modules, used, on_panel: panel.is_some() });
+        let distribution = panel.is_some_and(|d| d.role == cabinet::PanelRole::Distribution);
+        out.push(RailFill { rail: rail.id, modules, used, distribution });
     }
     out
 }

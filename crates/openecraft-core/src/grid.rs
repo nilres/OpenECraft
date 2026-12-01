@@ -113,10 +113,23 @@ pub fn rules(prj: &Project) -> Option<Rules> {
 pub enum Match {
     Postcode,
     Town,
+    /// The operator serves most places of the postcode's region.
+    Region,
 }
 
-/// The grid operators of a country that serve a postcode or a town, by their lists
-/// (a hint: the operator's own information decides).
+impl Match {
+    pub fn key(self) -> &'static str {
+        match self {
+            Match::Postcode => "postcode",
+            Match::Town => "town",
+            Match::Region => "region",
+        }
+    }
+}
+
+/// The grid operators of a country that serve a postcode or a town, by their lists;
+/// without one those that serve most of the postcode's region (a hint: the operator's
+/// own information decides).
 pub fn lookup<'a>(lib: &'a [Profile], country: &str, postcode: &str, town: &str) -> Vec<(&'a Profile, Match)> {
     let code = postcode.trim();
     let town = town.trim().to_lowercase();
@@ -127,6 +140,9 @@ pub fn lookup<'a>(lib: &'a [Profile], country: &str, postcode: &str, town: &str)
         } else if !town.is_empty() && p.towns.iter().any(|t| t.to_lowercase() == town) {
             out.push((p, Match::Town));
         }
+    }
+    if out.is_empty() && code.len() > 2 {
+        out.extend(operators(lib, country).into_iter().filter(|p| p.regions.iter().any(|r| !r.trim().is_empty() && code.starts_with(r.trim()))).map(|p| (p, Match::Region)));
     }
     out
 }
@@ -154,6 +170,29 @@ pub fn import(text: &str) -> Result<Vec<Profile>, String> {
 
 pub fn export(profiles: &[Profile]) -> String {
     serde_json::to_string_pretty(profiles).unwrap_or_default()
+}
+
+/// A profile for a grid operator the library lacks, named by the user: the national
+/// rules only until its additions are entered. Its id is the country and the name
+/// (`de-stadtwerke-musterstadt`), with a number where `lib` has that id already.
+pub fn own_profile(lib: &[Profile], country: &str, name: &str) -> Profile {
+    let country = country.trim().to_uppercase();
+    let plain = name.trim().to_lowercase().replace('ä', "ae").replace('ö', "oe").replace('ü', "ue").replace('ß', "ss");
+    let words: Vec<String> = plain.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_string).collect();
+    let base = format!("{}-{}", country.to_lowercase(), if words.is_empty() { "operator".to_string() } else { words.join("-") });
+    let mut id = base.clone();
+    let mut n = 2;
+    while lib.iter().any(|p| p.id == id) {
+        id = format!("{base}-{n}");
+        n += 1;
+    }
+    Profile { id, name: name.trim().to_string(), country, ..Default::default() }
+}
+
+/// The grid operator of a country with name `name` (case and spaces aside).
+pub fn operator_named<'a>(lib: &'a [Profile], country: &str, name: &str) -> Option<&'a Profile> {
+    let key = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase();
+    operators(lib, country).into_iter().find(|p| key(&p.name) == key(name))
 }
 
 /// Takes profiles into the project, in the place of those of the same id; how many.
@@ -239,7 +278,7 @@ fn has(p: &Part, k: FnKind) -> bool {
 pub fn free_modules(prj: &Project) -> Option<f32> {
     let (mut all, mut used) = (0.0, 0.0);
     for e in &prj.layout.enclosures {
-        for f in crate::panel::modules::fill(prj, e).iter().filter(|f| f.on_panel) {
+        for f in crate::panel::modules::fill(prj, e).iter().filter(|f| f.distribution) {
             all += f.modules;
             used += f.used.min(f.modules);
         }

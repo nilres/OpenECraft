@@ -20,6 +20,15 @@ fn settings_operators_and_requirements() {
     assert_eq!(r["requirements"]["meter_mountings"], json!(["three_point"]));
     let x = run(&mut s, "export_grid_profiles", json!({})).unwrap();
     assert!(x["json"].as_str().unwrap().contains("de-local"));
+    // An operator without a profile gets one of the project's with the national rules;
+    // a known name takes the known profile.
+    let e = run(&mut s, "grid_settings", json!({ "operator_name": "Stadtwerke Müllheim" })).unwrap();
+    assert_eq!((e["operator"].as_str(), e["operator_name"].as_str()), (Some("de-stadtwerke-muellheim"), Some("Stadtwerke Müllheim")));
+    let r = run(&mut s, "grid_requirements", json!({})).unwrap();
+    assert_eq!(r["requirements"]["main_breaker_default"].as_f64(), Some(35.0));
+    assert_eq!(r["verified"].as_bool(), Some(false));
+    let e = run(&mut s, "grid_settings", json!({ "operator_name": " netze  bw gmbh" })).unwrap();
+    assert_eq!(e["operator"].as_str(), Some("de-netze-bw"));
 }
 
 #[test]

@@ -1091,25 +1091,28 @@ puede doblar con su radio.
 ## Armarios de contadores: el asistente y las reglas de las distribuidoras
 
 *Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de inicio)
-planifica un armario de contadores y su distribución a partir de unas pocas respuestas
-y crea el proyecto. Pregunta paso a paso:
+planifica un armario de contadores y su distribución a partir de unas pocas respuestas y
+crea el proyecto. Pregunta paso a paso:
 
 - **Ubicación:** el país, la dirección del emplazamiento y la distribuidora. El código
-  postal o la localidad sugiere la distribuidora; las reglas aplicables allí se muestran
-  con sus documentos.
+  postal o la localidad sugiere la distribuidora, si no, la que abastece la mayoría de
+  las localidades de la zona postal; las reglas aplicables allí se muestran con sus
+  documentos. Una distribuidora que falta en la lista se introduce por su nombre: el
+  proyecto recibe un perfil propio para ella con las reglas nacionales.
 - **Edificio:** vivienda unifamiliar o bifamiliar, edificio de viviendas o comercial, el
   número de unidades, un contador de servicios comunes, una bomba de calor, puntos de
   carga y una instalación FV, cada uno en el contador de la vivienda o en un contador
   propio.
-- **Fabricantes:** uno por función: el sistema de armario con sus paneles, los
-  interruptores automáticos selectivos de acometida, los interruptores automáticos y
-  diferenciales, el descargador de sobretensiones. Una función que un fabricante no
-  pueda cubrir la toma un artículo genérico y el resumen lo indica.
+- **Fabricantes:** uno por función: el sistema de armario con sus paneles (genérico,
+  Hager univers Z, Striebel & John), los interruptores automáticos selectivos de
+  acometida, los interruptores automáticos y diferenciales, el descargador de
+  sobretensiones. Una función que un fabricante no pueda cubrir la toma un artículo
+  genérico y el resumen lo indica.
 - **Armario:** filas, fijación del contador, la intensidad de los interruptores
   selectivos de acometida, un campo multimedia; el frente de los armarios se dibuja tal
   como está planificado.
-- **Circuitos y resumen:** los circuitos monofásicos de una unidad, los módulos que deben
-  quedar libres, los contadores con sus artículos y las notas.
+- **Circuitos y resumen:** los circuitos monofásicos de una unidad, los módulos que
+  deben quedar libres, los contadores con sus artículos y las notas.
 
 El asistente determina primero lo que necesita la instalación sin fabricante: los
 puestos de contador y la fijación de los contadores, un interruptor selectivo de
@@ -1119,9 +1122,10 @@ interruptores diferenciales y los módulos que ocupan. Luego busca los artículo
 catálogos de los fabricantes elegidos. El proyecto recibe una portada, el esquema
 unifilar, la alimentación principal con los contadores, una página por interruptor
 diferencial, los armarios con sus paneles de contadores, distribución y multimedia (los
-interruptores selectivos de acometida sobre el embarrado del espacio de conexión, los
-aparatos de la distribución sobre los carriles), la lista de materiales y la lista de
-dispositivos.
+interruptores selectivos de acometida sobre el embarrado del espacio de conexión antes
+del contador, los interruptores principales sobre el carril del espacio de conexión
+después de él, los aparatos de la distribución sobre los carriles), la lista de
+materiales y la lista de dispositivos.
 
 Las reglas proceden de perfiles: uno nacional (Alemania: VDE-AR-N 4100 y la TAB 2026) y
 uno por distribuidora encima, con sus documentos, el día de su última comparación con
@@ -1133,15 +1137,19 @@ aparatos adicionales (RfZ), cableado de los contadores, interruptores selectivos
 acometida, interruptores principales, descargador de sobretensiones, medida indirecta,
 esquema de conexión a tierra y módulos libres. Sus mensajes nombran el perfil; un perfil
 no comparado con sus documentos lo indica. Los perfiles incluidos son un punto de
-partida, no un sustituto de los documentos de la distribuidora.
+partida, no un sustituto de los documentos de la distribuidora. El asistente lo dice en
+su primer y en su último paso: usted es responsable de la exactitud de las reglas, de
+las distribuidoras propuestas para un código postal y de los datos de artículos;
+compruébelos con los documentos actuales de la distribuidora y de los fabricantes.
 
 Una empresa añade sus propios perfiles como archivos JSON (`import_grid_profiles`; un
 perfil o una lista, en lugar de uno incluido del mismo id) y los comparte en el servidor
-de artículos como biblioteca `grid_operators`. Comandos: `grid_settings`,
-`grid_operators` (también por código postal o localidad), `grid_requirements`,
-`import_grid_profiles`, `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
-`generate_meter_cabinet`; la línea de comandos empieza un proyecto con
-`new_project --wizard`.
+de artículos como biblioteca `grid_operators`. Comandos: `grid_settings` (con
+`operator_name` para una distribuidora sin perfil), `grid_operators` (también por código
+postal o localidad), `grid_requirements`, `import_grid_profiles`,
+`export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`,
+`plan_meter_cabinet`, `generate_meter_cabinet`; la línea de comandos empieza un proyecto
+con `new_project --wizard`.
 
 ## Racks de 19 pulgadas
 

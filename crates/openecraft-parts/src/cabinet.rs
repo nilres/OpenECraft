@@ -85,7 +85,8 @@ pub struct PanelData {
     pub control_places: u32,
     pub module_spaces: u32,
     pub device_rows: u32,
-    /// Connection point zone (APZ) of the grid operator in the panel.
+    /// Connection point zone (APZ) of the grid operator in the panel (part data
+    /// `Connection point zone: yes`, or `top` / `bottom` where it sits).
     pub apz: bool,
     /// Height of the room for additional devices (RfZ), mm; 0: none.
     pub rfz: f32,
@@ -162,7 +163,7 @@ pub fn panel(p: &Part) -> Option<PanelData> {
         "Mounting plate panel" => PanelRole::MountingPlate,
         _ => return None,
     };
-    let apz = p.tech_value("Connection point zone").map(|v| v.eq_ignore_ascii_case("yes")).unwrap_or_else(|| desc.contains("(apz)") || desc.contains("with apz"));
+    let apz = p.tech_value("Connection point zone").map(|v| ["yes", "top", "bottom"].iter().any(|k| v.trim().eq_ignore_ascii_case(k))).unwrap_or_else(|| desc.contains("(apz)") || desc.contains("with apz"));
     Some(PanelData {
         role,
         fields,
