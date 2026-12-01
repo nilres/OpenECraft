@@ -78,6 +78,7 @@ Clearance top	Üst mesafe
 Clearances	Mesafeler
 Client	Müşteri
 Close	Kapat
+Code	Kod
 Coding: {}	Kodlama: {}
 Coil voltage	Bobin gerilimi
 Collision class	Çakışma sınıfı
@@ -148,6 +149,7 @@ Direction	Yön
 Discard	At
 Discard changes	Değişiklikleri at
 Display	Görünüm
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
 Documentation	Dokümantasyon
 Documents	Belgeler
 Done	Tamamlandı
@@ -519,6 +521,7 @@ Remark	Not
 Remove	Kaldır
 Remove from favorites	Sık kullanılanlardan kaldır
 Remove the boundary	Sınırı kaldır
+Remove the level	Seviyeyi kaldır
 Remove the lightning protection system	Yıldırımdan korunma sistemini kaldır
 Remove the reference point	Referans noktasını kaldır
 Repair	Onarım

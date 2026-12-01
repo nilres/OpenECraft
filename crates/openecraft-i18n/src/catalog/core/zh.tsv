@@ -218,6 +218,7 @@ Circuit breaker 3-pole QF (GB)	断路器，3 极 QF (GB)
 Circuit breaker 3-pole QF (GOST)	断路器，3 极 QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	断路器，3 极，热磁式
 Circuit breaker 4-pole	断路器 4 极
+Circuit diagrams	电路图
 Circuits, protective devices, switches and terminals labelled	回路、保护装置、开关和端子已标识
 Circular milling	圆周铣削
 Clip / snap-on	卡扣 / 卡装
@@ -309,6 +310,7 @@ Counter switch NC	计数开关，常闭
 Counter switch NO	计数开关，常开
 Country of origin	原产国
 Cover	封面
+Cover and front matter	封面和前言
 Cover sheet	封面
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	封面、单线概览、原理图页、物料清单、机柜温控和短路报表
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
@@ -360,6 +362,7 @@ Density	密度
 Description (since last revision)	描述（自上次修订以来）
 Description and part	描述和部件
 Description of the last revision	最新修订的描述
+Description of the page's document kind (structure management)	页的文档类型描述（结构标识符管理）
 Description of the page's function (structure management)	页的功能描述（结构标识符管理）
 Description of the page's location (structure management)	页的位置描述（结构标识符管理）
 Designer	设计者
@@ -411,6 +414,11 @@ Division by zero in the formula	公式中除以零
 Document	文档
 Document (embedded file)	文档（嵌入的文件）
 Document A4 portrait	文档 A4 纵向
+Document kind	文档类型
+Document kind (&)	文档类型 (&)
+Document kind description	文档类型描述
+Document kind of the page (EFS)	页的文档类型 (EFS)
+Document kinds IEC 61355-1 (DCC, examples)	文档类型 IEC 61355-1（DCC，示例）
 Document number	文档编号
 Document reference	文档引用
 Documentation language	文档语言
@@ -578,7 +586,7 @@ From end	从终点
 From start	从起点
 Frozen route of {} is no longer possible and was routed again	{} 的冻结布线已不可行，已重新布线
 Full page name	完整页名
-Full page name (=A1+CAB1/3)	完整页名 (=A1+CAB1/3)
+Full page name (=A1+CAB1&EFS/3)	完整页名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最满段 (mm)
 Function and location	功能和位置
 Function category	功能类别
@@ -1112,6 +1120,8 @@ PLM	PLM
 PLM engineering BOM (JSON)	PLM 工程物料清单 (JSON)
 PV strings	光伏组串
 Page / column (3.4.1)	页 / 列 (3.4.1)
+Page designation	页标识
+Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
@@ -1558,8 +1568,9 @@ Stripping to (mm)	终点端剥线长度 (mm)
 Stroke	行程
 Structure box on page {} sets no structure identifier	页 {} 上的结构框未设置结构标识符
 Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one	页 {} 上的结构框相互重叠但互不包含：位于两者中的设备采用较小框的结构
+Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	结构标识符 {} 包含页方面的符号 {}：使用它的页标识不明确
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
-Structure identifier {} must not contain blanks or the signs = + - / :	结构标识符 {} 不得包含空格或符号 = + - / :
+Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
 Structure identifiers	结构标识符
 Subnet mask	子网掩码
 Subproject {} is already out	子项目 {} 已移出
@@ -1620,6 +1631,7 @@ Terminal box	端子箱
 Terminal connection diagram	端子连接图
 Terminal data	端子数据
 Terminal description	端子描述
+Terminal diagrams	端子图
 Terminal line-up	端子排列图
 Terminal marker	端子标记
 Terminal of the motor circuit	电机电路的端子

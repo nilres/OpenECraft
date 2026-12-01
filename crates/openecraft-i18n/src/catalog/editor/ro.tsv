@@ -91,6 +91,7 @@ Accepted messages ({})	Mesaje acceptate ({})
 Active	Activă
 Actuators on the door	Elemente de acționare pe ușă
 Add a command	Adăugare comandă
+Add a level	Adăugați un nivel
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
 Add control point	Adăugare punct de trecere
 Add filter	Adăugare filtru
@@ -332,6 +333,7 @@ Circuits of a generic manifold	Circuitele unui distribuitor generic
 Circuits of the schematic	Circuitele schemei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Clasa protecției contra trăsnetului: distanța dintre conductoarele de coborâre, ochiul acoperișurilor plate și unghiul de protecție
 Class {}	Clasa {}
+Classification	Clasificare
 Clear	Golire
 Clear the search	Șterge căutarea
 Clearance	Distanță
@@ -394,6 +396,7 @@ Closed / filled	Închis / umplut
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
+Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
 Collect texts from the project	Colectare texte din proiect
 Collision classes	Clase de coliziune
@@ -713,6 +716,7 @@ Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
+Earlier in the order of the pages	Mai devreme în ordinea paginilor
 Earth electrodes	Prize de pământ
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Prizele de pământ ale unei clădiri (de fundație și inelare, electrozi verticali plasați cu clic în planul de situație) și protecția ei contra trăsnetului cu tijele de captare plasate cu clic pe acoperișuri
 Earth rod placed at building {}; click for the next one · Esc: stop	Electrod vertical plasat la clădirea {}; clic pentru următorul · Esc: oprire
@@ -1099,6 +1103,7 @@ Large dot	Punct mare
 Larger texts and buttons for a touch screen at the workbench	Texte și butoane mai mari pentru un ecran tactil la banca de lucru
 Largest mesh	Cel mai mare ochi
 Last save confirmed by the project server: {}	Ultima salvare confirmată de serverul de proiecte: {}
+Later in the order of the pages	Mai târziu în ordinea paginilor
 Latitude, longitude	Latitudine, longitudine
 Layer	Strat
 Layer {}	Stratul {}
@@ -1446,6 +1451,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Pe ecran
 On startup	La pornire
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
 One leaf	Un canat
+One level down	Un nivel mai jos
+One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
@@ -1564,9 +1571,11 @@ Page macro	Macro de pagină
 Page macro {} inserted as page {}	Macro-ul de pagină {} a fost inserat ca pagina {}
 Page macro: {}	Macro de pagină: {}
 Page name / number	Nume / număr pagină
+Page numbers count	Numerotarea paginilor
 Page properties…	Proprietăți pagină…
 Page template {} saved	Șablonul de pagină {} a fost salvat
 Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt proiect
+Page tree	Arborele paginilor
 Page {} (deleted)	Pagina {} (ștearsă)
 Page {} ({})	Pagina {} ({})
 Page {} is now page {}	Pagina {} este acum pagina {}
@@ -1575,6 +1584,7 @@ Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Paginile și șabloanele care folosesc chenarul urmează modificarea
 Pages of revision {}	Paginile reviziei {}
 Pages of the selected block	Paginile blocului selectat
+Pages sorted by designation	Pagini sortate după denumire
 Pages using it get the project default	Paginile care îl folosesc primesc valoarea implicită a proiectului
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
@@ -1589,6 +1599,7 @@ Parameter	Parametru
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrii sunt ceruți la pornirea unui proiect din șablon; formulele calculează alte valori. Ambele completează {NAME} în textele proiectului. O pagină cu o condiție (REPORTS=yes) este omisă când aceasta nu este îndeplinită.
 Parent section	Secțiune părinte
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Doar parte din denumirea paginii (=A1+CAB1&EFS/3): dispozitivele nu îl moștenesc. Dezactivarea lui îi elimină codurile
 Part of the profile: generic types or parts from the parts store	Articolul profilului: tipuri generice sau articole din catalogul de articole
 Part selection from the parts database	Selecție articol din baza de date de articole
 Part selection – {}	Selecție articol – {}
@@ -1813,6 +1824,7 @@ Rename device	Redenumire dispozitiv
 Rename device…	Redenumire dispozitiv…
 Rename in the whole project	Redenumire în tot proiectul
 Rename property	Redenumire proprietate
+Renames the code on all pages	Redenumește codul pe toate paginile
 Renames the devices (all their functions, also on other pages)	Redenumește dispozitivele (toate funcțiile lor, inclusiv pe alte pagini)
 Renames the identifier on all pages and in all device tags	Redenumește identificatorul pe toate paginile și în toți identificatorii de dispozitiv
 Rename…	Redenumire…
@@ -2132,6 +2144,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Unele conductoare nu au lungime: plasați dispozitivele lor în amplasarea în tablou sau setați lungimea câmpului.
 Sort by designation	Sortare după denumire
 Sort order	Ordine de sortare
+Sort pages by designation	Sortează paginile după denumire
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
 Source language	Limbă sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
@@ -2277,6 +2291,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Firul orizontal
 The items are selected and moved together	Elementele se selectează și se mută împreună
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
 The lock was refused	Blocarea a fost refuzată
 The logo is fitted into this area keeping its aspect ratio	Sigla este încadrată în această zonă păstrând proporțiile
@@ -2294,6 +2309,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
 The page name gets the section number	Numele paginii primește numărul secțiunii
 The page type, plot frame, title block, structure, description and the whole content are saved.	Se salvează tipul paginii, chenarul, cartușul, structura, descrierea și întregul conținut.
+The pages are already in the order of their designation	Paginile sunt deja în ordinea denumirii lor
 The pages it generated stay	Paginile generate de acesta rămân
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
@@ -2554,7 +2570,9 @@ e.g. 400 V AC	de ex. 400 V AC
 e.g. A1, PUMP.2	de ex. A1, PUMP.2
 e.g. BU, BK, GNYE	de ex. BU, BK, GNYE
 e.g. CAB1, FIELD	de ex. CAB1, FIELD
+e.g. EFS	de ex. EFS
 e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	de ex. IEC 61355-1 (DCC)
 e.g. Motors	de ex. Motoare
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
 e.g. STARTER=DOL	de ex. STARTER=DOL
@@ -2603,6 +2621,8 @@ own class	clasă proprie
 page {}	pagina {}
 part number	număr de articol
 part {} not found	articolul {} nu a fost găsit
+per designation (&EFS/1 and &EMA/1)	pe denumire (&EFS/1 și &EMA/1)
+per section	pe secțiune
 pin and socket	pin și mufă
 placed / provided by the parts	plasat / furnizat de articole
 reached: PL {}	atins: PL {}

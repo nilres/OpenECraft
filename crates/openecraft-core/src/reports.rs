@@ -463,13 +463,23 @@ pub(crate) fn loc_str(prj: &Project, page: usize, pos: crate::geom::P) -> String
     crate::frame::reference(prj, page, pos)
 }
 
+/// The pages with a column per level of the page tree, or per page aspect in use
+/// when the project chooses no levels.
 fn toc(prj: &Project) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Page"), 1.0), (tr_const!("Description"), 4.0), (tr_const!("Type"), 2.0), (tr_const!("Devices"), 1.0)]);
+    use crate::page_tree::Level;
+    let mut levels = crate::page_tree::levels(&prj.structures);
+    if levels.is_empty() {
+        levels = crate::structure::PAGE_ASPECTS.iter().filter(|k| prj.structures.page_aspect(k.key).is_some() || prj.pages.iter().any(|p| !k.of(p).is_empty())).map(Level::Page).collect();
+    }
+    let mut cols = vec![(tr_const!("Page"), 1.0)];
+    cols.extend(levels.iter().map(|l| (l.title_key(), 1.0)));
+    cols.extend([(tr_const!("Description"), 4.0), (tr_const!("Type"), 2.0), (tr_const!("Devices"), 1.0)]);
+    let mut t = Table::with_widths(&cols);
     for (i, pg) in prj.pages.iter().enumerate() {
-        t.push(
-            vec![pg.name.clone(), pg.description.clone(), pg.kind.label(), pg.symbols.len().to_string()],
-            Some((i, 0)),
-        );
+        let mut row = vec![pg.name.clone()];
+        row.extend(levels.iter().map(|l| l.of(pg)));
+        row.extend([pg.description.clone(), pg.kind.label(), pg.symbols.len().to_string()]);
+        t.push(row, Some((i, 0)));
     }
     t
 }

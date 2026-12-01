@@ -91,6 +91,7 @@ Accepted messages ({})	Accepterede meddelelser ({})
 Active	Aktiv
 Actuators on the door	Betjeningselementer på døren
 Add a command	Tilføj en kommando
+Add a level	Tilføj niveau
 Add a target language to translate the project texts.	Tilføj et målsprog for at oversætte projektteksterne.
 Add control point	Tilføj støttepunkt
 Add filter	Tilføj filter
@@ -332,6 +333,7 @@ Circuits of a generic manifold	Kredse i en generisk fordeler
 Circuits of the schematic	Kredse i diagrammet
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Lynbeskyttelsens klasse: afstanden mellem nedlederne, masken på flade tage og beskyttelsesvinklen
 Class {}	Klasse {}
+Classification	Klassifikation
 Clear	Ryd
 Clear the search	Ryd søgningen
 Clearance	Frigang
@@ -394,6 +396,7 @@ Closed / filled	Lukket / udfyldt
 Closed {} on the project server	{} er lukket på projektserveren
 Closes OpenECraft, installs the downloaded update and starts it again	Lukker OpenECraft, installerer den hentede opdatering og starter det igen
 Closes the project, asking to save unsaved changes, and shows the start page	Lukker projektet, spørger om ikke-gemte ændringer skal gemmes, og viser startsiden
+Codes of the structure management	Strukturstyringens koder
 Collaboration	Samarbejde
 Collect texts from the project	Indsaml tekster fra projektet
 Collision classes	Kollisionsklasser
@@ -713,6 +716,7 @@ Duct fill limit	Grænse for kanalfyldning
 Duplicate	Dupliker
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
+Earlier in the order of the pages	Tidligere i sidernes rækkefølge
 Earth electrodes	Jordelektroder
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En bygnings jordelektroder (fundament- og ringjord, jordspyd klikket ind i situationsplanen) og dens lynbeskyttelse med fangstængerne klikket på tagene
 Earth rod placed at building {}; click for the next one · Esc: stop	Jordspyd placeret ved bygning {}; klik for det næste · Esc: stop
@@ -1099,6 +1103,7 @@ Large dot	Stor prik
 Larger texts and buttons for a touch screen at the workbench	Større tekster og knapper til en berøringsskærm ved arbejdsbordet
 Largest mesh	Største maske
 Last save confirmed by the project server: {}	Seneste lagring bekræftet af projektserveren: {}
+Later in the order of the pages	Senere i sidernes rækkefølge
 Latitude, longitude	Bredde, længde
 Layer	Lag
 Layer {}	Lag {}
@@ -1446,6 +1451,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	På ber�
 On startup	Ved start
 On the roof, joined to the air-termination conductors; move it to its place	På taget, forbundet med fanglederne; flyt den på plads
 One leaf	Én fløj
+One level down	Ét niveau ned
+One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
@@ -1564,9 +1571,11 @@ Page macro	Sidemakro
 Page macro {} inserted as page {}	Sidemakroen {} er indsat som side {}
 Page macro: {}	Sidemakro: {}
 Page name / number	Sidenavn / -nummer
+Page numbers count	Sidenummerering
 Page properties…	Sideegenskaber…
 Page template {} saved	Sideskabelonen {} er gemt
 Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet projekt
+Page tree	Sidetræ
 Page {} (deleted)	Side {} (slettet)
 Page {} ({})	Side {} ({})
 Page {} is now page {}	Side {} er nu side {}
@@ -1575,6 +1584,7 @@ Page {} – {}	Side {} – {}
 Pages and templates using the frame follow	Sider og skabeloner, der bruger rammen, følger med
 Pages of revision {}	Sider i revision {}
 Pages of the selected block	Siderne i den valgte blok
+Pages sorted by designation	Sider sorteret efter betegnelse
 Pages using it get the project default	Sider, der bruger den, får projektstandarden
 Pages, panel layout and plans	Sider, tavlelayout og planer
 Pairs in schematic order (1-2, 3-4 …)	Par i diagramrækkefølge (1-2, 3-4 …)
@@ -1589,6 +1599,7 @@ Parameter	Parameter
 Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
 Parent section	Overordnet afsnit
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
 Part selection – {}	Artikelvalg – {}
@@ -1813,6 +1824,7 @@ Rename device	Omdøb enhed
 Rename device…	Omdøb enhed…
 Rename in the whole project	Omdøb i hele projektet
 Rename property	Omdøb egenskab
+Renames the code on all pages	Omdøber koden på alle sider
 Renames the devices (all their functions, also on other pages)	Omdøber enhederne (alle deres funktioner, også på andre sider)
 Renames the identifier on all pages and in all device tags	Omdøber betegnelsen på alle sider og i alle enhedsmærkninger
 Rename…	Omdøb…
@@ -2132,6 +2144,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Nogle ledninger har ingen længde: Placer deres enheder i tavlelayoutet, eller angiv feltlængden.
 Sort by designation	Sortér efter betegnelse
 Sort order	Sorteringsrækkefølge
+Sort pages by designation	Sortér sider efter betegnelse
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
 Source language	Kildesprog
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
@@ -2277,6 +2291,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Den vandrette ledning
 The items are selected and moved together	Elementerne markeres og flyttes samlet
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
 The lock was refused	Låsen blev afvist
 The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dette område med bevaret billedformat
@@ -2294,6 +2309,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
 The page name gets the section number	Sidenavnet får afsnitsnummeret
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
+The pages are already in the order of their designation	Siderne er allerede i rækkefølge efter deres betegnelse
 The pages it generated stay	De sider, den har genereret, bevares
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
@@ -2554,7 +2570,9 @@ e.g. 400 V AC	f.eks. 400 V AC
 e.g. A1, PUMP.2	f.eks. A1, PUMP.2
 e.g. BU, BK, GNYE	f.eks. BU, BK, GNYE
 e.g. CAB1, FIELD	f.eks. CAB1, FIELD
+e.g. EFS	f.eks. EFS
 e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
 e.g. Motors	f.eks. Motorer
 e.g. NAME=Pump; POWER={POWER}	f.eks. NAME=Pumpe; POWER={POWER}
 e.g. STARTER=DOL	f.eks. STARTER=DOL
@@ -2603,6 +2621,8 @@ own class	egen klasse
 page {}	side {}
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet
+per designation (&EFS/1 and &EMA/1)	pr. betegnelse (&EFS/1 og &EMA/1)
+per section	pr. afsnit
 pin and socket	ben og bøsning
 placed / provided by the parts	placeret / leveret af artiklerne
 reached: PL {}	opnået: PL {}

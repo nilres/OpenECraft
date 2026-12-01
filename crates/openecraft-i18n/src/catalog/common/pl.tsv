@@ -78,6 +78,7 @@ Clearance top	Odstęp górny
 Clearances	Odstępy
 Client	Zleceniodawca
 Close	Zamknij
+Code	Kod
 Coding: {}	Kodowanie: {}
 Coil voltage	Napięcie cewki
 Collision class	Klasa kolizji
@@ -148,6 +149,7 @@ Direction	Kierunek
 Discard	Odrzuć
 Discard changes	Odrzuć zmiany
 Display	Wyświetlanie
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Rodzaj dokumentu (&) strony, np. EFS (kody: list_structure); puste: brak
 Documentation	Dokumentacja
 Documents	Dokumenty
 Done	Wykonano
@@ -519,6 +521,7 @@ Remark	Uwaga
 Remove	Usuń
 Remove from favorites	Usuń z ulubionych
 Remove the boundary	Usuń granicę
+Remove the level	Usuń poziom
 Remove the lightning protection system	Usuń ochronę odgromową
 Remove the reference point	Usuń punkt odniesienia
 Repair	Naprawa

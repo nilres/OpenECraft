@@ -131,6 +131,7 @@ Acquiring locks for the cable rename…	Sperren zum Umbenennen des Kabels werden
 Active	Aktiv	Active	Activa
 Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	Actuadores en la puerta
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
+Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
 Add control point	Stützpunkt hinzufügen	Ajouter un point de passage	Añadir punto de paso
 Add default property	Standardeigenschaft hinzufügen	Ajouter une propriété par défaut	Añadir propiedad predeterminada
@@ -411,6 +412,7 @@ Circuits of a generic manifold	Heizkreise eines generischen Verteilers	Circuits 
 Circuits of the schematic	Stromkreise des Schaltplans	Circuits du schéma	Circuitos del esquema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse des Blitzschutzsystems: Abstand der Ableitungen, Maschenweite auf Flachdächern und Schutzwinkel	Classe du système de protection contre la foudre : distance des conducteurs de descente, maille des toits plats et angle de protection	Clase del sistema de protección contra el rayo: la distancia de sus bajantes, la malla de los tejados planos y el ángulo de protección
 Class {}	Klasse {}	Classe {}	Clase {}
+Classification	Klassifikation	Classification	Clasificación
 Clear	Leeren	Effacer	Borrar
 Clear the search	Suche leeren	Effacer la recherche	Borrar la búsqueda
 Clearance	Abstand	Distance	Distancia
@@ -508,6 +510,7 @@ Closes OpenECraft, installs the downloaded update and starts it again	Schließt 
 Closes the project, asking to save unsaved changes, and shows the start page	Schließt das Projekt, fragt bei ungespeicherten Änderungen nach dem Speichern und zeigt die Startseite	Ferme le projet, propose d'enregistrer les modifications non enregistrées et affiche la page d'accueil	Cierra el proyecto, pregunta si guardar los cambios sin guardar y muestra la página de inicio
 Closing OpenECraft	OpenECraft wird geschlossen	Fermeture d’OpenECraft	Cerrando OpenECraft
 Code: {}	Code: {}	Code : {}	Código: {}
+Codes of the structure management	Codes der Strukturkennzeichenverwaltung	Codes de la gestion des identificateurs de structure	Códigos de la gestión de identificadores de estructura
 Collaboration	Zusammenarbeit	Collaboration	Colaboración
 Collect texts from the project	Texte aus dem Projekt sammeln	Collecter les textes du projet	Recopilar los textos del proyecto
 Collision classes	Kollisionsklassen	Classes de collision	Clases de colisión
@@ -876,6 +879,7 @@ Duct fill limit	Grenzwert Kanalfüllung	Limite de remplissage des goulottes	Lím
 Duplicate	Duplizieren	Dupliquer	Duplicar
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
+Earlier in the order of the pages	Früher in der Reihenfolge der Seiten	Plus tôt dans l'ordre des pages	Antes en el orden de las páginas
 Earth electrodes	Erder	Prises de terre	Electrodos de tierra
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Erder eines Gebäudes (Fundament- und Ringerder, Tiefenerder per Klick in den Lageplan) und sein Blitzschutz mit den per Klick auf die Dächer gesetzten Fangstangen	Prises de terre d'un bâtiment (prises de terre de fondation et boucles, piquets placés par clic dans le plan de situation) et sa protection contre la foudre avec les tiges captrices placées par clic sur ses toits	Electrodos de tierra de un edificio (de cimentación y en anillo, picas colocadas con un clic en el plano de situación) y su protección contra el rayo con las puntas captadoras colocadas con un clic en sus tejados
 Earth rod placed at building {}; click for the next one · Esc: stop	Tiefenerder bei Gebäude {} gesetzt; für den nächsten klicken · Esc: beenden	Piquet de terre placé au bâtiment {} ; cliquer pour le suivant · Échap : arrêter	Pica de tierra colocada en el edificio {}; haga clic para la siguiente · Esc: terminar
@@ -1319,6 +1323,7 @@ Large dot	Großer Punkt	Gros point	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo
 Largest mesh	Größte Masche	Plus grande maille	Malla más grande
 Last save confirmed by the project server: {}	Letzte vom Projektserver bestätigte Speicherung: {}	Dernier enregistrement confirmé par le serveur de projets : {}	Último guardado confirmado por el servidor de proyectos: {}
+Later in the order of the pages	Später in der Reihenfolge der Seiten	Plus tard dans l'ordre des pages	Después en el orden de las páginas
 Latitude, longitude	Breite, Länge	Latitude, longitude	Latitud, longitud
 Layer	Ebene	Calque	Capa
 Layer {}	Ebene {}	Calque {}	Capa {}
@@ -1713,6 +1718,8 @@ On startup	Beim Start	Au démarrage	Al iniciar
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One leaf	Ein Flügel	Un vantail	Una hoja
+One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
+One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
 One row per label	Eine Zeile je Schild	Une ligne par repère	Una fila por etiqueta
 Only devices on the current page	Nur Betriebsmittel auf der aktuellen Seite	Seulement les appareils de la page courante	Solo los dispositivos de la página actual
 Only frames no page uses can be deleted	Nur Rahmen, die keine Seite verwendet, sind löschbar	Seuls les cadres qu'aucune page n'utilise peuvent être supprimés	Solo se pueden eliminar marcos que ninguna página usa
@@ -1839,9 +1846,11 @@ Page macro	Seitenmakro	Macro de page	Macro de página
 Page macro {} inserted as page {}	Seitenmakro {} als Seite {} eingefügt	Macro de page {} insérée comme page {}	Macro de página {} insertada como página {}
 Page macro: {}	Seitenmakro: {}	Macro de page : {}	Macro de página: {}
 Page name / number	Seitenname / -nummer	Nom / numéro de page	Nombre / número de página
+Page numbers count	Seitennummern zählen	Les numéros de page comptent	Los números de página cuentan
 Page properties…	Seiteneigenschaften…	Propriétés de la page…	Propiedades de la página…
 Page template {} saved	Seitenvorlage {} gespeichert	Modèle de page {} enregistré	Plantilla de página {} guardada
 Page templates (JSON) from another project	Seitenvorlagen (JSON) aus einem anderen Projekt	Modèles de page (JSON) d'un autre projet	Plantillas de página (JSON) de otro proyecto
+Page tree	Seitenbaum	Arborescence des pages	Árbol de páginas
 Page {} (deleted)	Seite {} (gelöscht)	Page {} (supprimée)	Página {} (eliminada)
 Page {} ({})	Seite {} ({})	Page {} ({})	Página {} ({})
 Page {} added	Seite {} angelegt	Page {} ajoutée	Página {} añadida
@@ -1853,6 +1862,7 @@ Pages and structure	Seiten und Struktur	Pages et structure	Páginas y estructura
 Pages and templates using the frame follow	Seiten und Vorlagen mit diesem Rahmen ziehen mit	Les pages et modèles utilisant ce cadre suivent	Las páginas y plantillas que usan el marco lo siguen
 Pages of revision {}	Seiten der Revision {}	Pages de la révision {}	Páginas de la revisión {}
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
+Pages sorted by designation	Seiten nach Kennzeichnung sortiert	Pages triées par désignation	Páginas ordenadas por designación
 Pages using it get the project default	Seiten, die es verwenden, erhalten den Projektstandard	Les pages qui l'utilisent prennent la valeur par défaut du projet	Las páginas que lo usan reciben el valor predeterminado del proyecto
 Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, implantation d'armoire et plans	Páginas, diseño del armario y planos
 Pairs in schematic order (1-2, 3-4 …)	Paare in Schaltplanreihenfolge (1-2, 3-4 …)	Paires dans l'ordre du schéma (1-2, 3-4 …)	Pares en el orden del esquema (1-2, 3-4 …)
@@ -1868,6 +1878,7 @@ Parameters	Parameter	Paramètres	Parámetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameter werden beim Anlegen eines Projekts aus der Vorlage abgefragt; Formeln berechnen weitere Werte. Beide füllen {NAME} in den Texten des Projekts. Eine Seite mit einer Bedingung (REPORTS=yes) entfällt, wenn sie nicht zutrifft.	Les paramètres sont demandés quand un projet est démarré à partir du modèle ; les formules calculent d'autres valeurs. Les deux remplissent {NAME} dans les textes du projet. Une page avec une condition (REPORTS=yes) est omise quand elle n'est pas remplie.	Los parámetros se piden al iniciar un proyecto a partir de la plantilla; las fórmulas calculan otros valores. Ambos rellenan {NAME} en los textos del proyecto. Una página con una condición (REPORTS=yes) se omite cuando no se cumple.
 Parent section	Übergeordneter Abschnitt	Section parente	Sección superior
 Part number of the stand-offs for the bill of materials	Artikelnummer der Abstandsbolzen für die Stückliste	Numéro d'article des entretoises pour la nomenclature	Número de artículo de los separadores para la lista de materiales
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Nur Teil der Seitenkennzeichnung (=A1+CAB1&EFS/3): Betriebsmittel erben sie nicht. Ausschalten entfernt ihre Codes	Seulement partie de la désignation de page (=A1+CAB1&EFS/3) : les appareils n'en héritent pas. Le désactiver supprime ses codes	Solo parte de la designación de página (=A1+CAB1&EFS/3): los dispositivos no lo heredan. Desactivarlo elimina sus códigos
 Part of the profile: generic types or parts from the parts store	Artikel des Profils: generische Typen oder Artikel aus dem Artikelstamm	Article du profilé : types génériques ou articles de la base d'articles	Artículo del perfil: tipos genéricos o artículos de la base de artículos
 Part selection from the parts database	Artikelauswahl aus der Artikeldatenbank	Sélection d'article dans la base d'articles	Selección de artículo de la base de datos de artículos
 Part selection – {}	Artikelauswahl – {}	Sélection d'article – {}	Selección de artículo – {}
@@ -2133,6 +2144,7 @@ Rename device	Betriebsmittel umbenennen	Renommer l'appareil	Renombrar dispositiv
 Rename device…	Betriebsmittel umbenennen…	Renommer l'appareil…	Renombrar dispositivo…
 Rename in the whole project	Im ganzen Projekt umbenennen	Renommer dans tout le projet	Renombrar en todo el proyecto
 Rename property	Eigenschaft umbenennen	Renommer la propriété	Renombrar propiedad
+Renames the code on all pages	Benennt den Code auf allen Seiten um	Renomme le code sur toutes les pages	Renombra el código en todas las páginas
 Renames the devices (all their functions, also on other pages)	Benennt die Betriebsmittel um (alle ihre Funktionen, auch auf anderen Seiten)	Renomme les appareils (toutes leurs fonctions, y compris sur d'autres pages)	Renombra los dispositivos (todas sus funciones, también en otras páginas)
 Renames the identifier on all pages and in all device tags	Benennt das Kennzeichen auf allen Seiten und in allen Betriebsmittelkennzeichen um	Renomme l'identificateur sur toutes les pages et dans tous les repères d'appareils	Renombra el identificador en todas las páginas y en todas las referencias de dispositivos
 Rename…	Umbenennen…	Renommer…	Renombrar…
@@ -2494,6 +2506,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Einige Leitungen haben keine Länge: Platzieren Sie ihre Betriebsmittel im Schaltschrank-Layout oder setzen Sie die Feldlänge.	Certains fils n'ont pas de longueur : placez leurs appareils dans l'implantation de l'armoire ou définissez la longueur sur site.	Algunos hilos no tienen longitud: coloca sus dispositivos en la distribución del armario o define la longitud en campo.
 Sort by designation	Nach Bezeichnung sortieren	Trier par désignation	Ordenar por designación
 Sort order	Sortierung	Ordre de tri	Orden
+Sort pages by designation	Seiten nach Kennzeichnung sortieren	Trier les pages par désignation	Ordenar páginas por designación
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortiert die Seiten innerhalb ihrer Abschnitte nach ihrer Kennzeichnung: die Ebenen des Seitenbaums und die Reihenfolge der Dokumentarten (Strukturkennzeichenverwaltung)	Trie les pages dans leurs sections par leur désignation : les niveaux de l'arborescence des pages et l'ordre des types de document (gestion des identificateurs de structure)	Ordena las páginas dentro de sus secciones por su designación: los niveles del árbol de páginas y el orden de los tipos de documento (gestión de identificadores de estructura)
 Source language	Quellsprache	Langue source	Idioma de origen
 Space	Leertaste	Espace	Espacio
 Space behind the door that devices must keep free (door-mounted devices, handles)	Raum hinter der Tür, den Betriebsmittel freihalten müssen (Türeinbaugeräte, Griffe)	Espace derrière la porte à laisser libre (appareils en porte, poignées)	Espacio detrás de la puerta que los dispositivos deben dejar libre (dispositivos en puerta, manetas)
@@ -2659,6 +2673,7 @@ The last save failed: the changes are not saved on the project server	Das letzte
 The last save failed: {}. Your changes are not saved on the project server.	Das letzte Speichern ist fehlgeschlagen: {}. Ihre Änderungen sind nicht auf dem Projektserver gespeichert.	Le dernier enregistrement a échoué : {}. Vos modifications ne sont pas enregistrées sur le serveur de projets.	El último guardado falló: {}. Sus cambios no están guardados en el servidor de proyectos.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Die letzte Speicherung ist fehlgeschlagen: {}. Ihre Änderungen sind nicht auf dem Projektserver gespeichert; die automatische Speicherung versucht es erneut.	Le dernier enregistrement a échoué : {}. Vos modifications ne sont pas enregistrées sur le serveur de projets ; l'enregistrement automatique réessaie.	El último guardado ha fallado: {}. Sus cambios no están guardados en el servidor de proyectos; el guardado automático lo intenta de nuevo.
 The level of a building the room is on (Layout space › Buildings); it moves with the building and its level	Die Ebene eines Gebäudes, auf der der Raum liegt (Layoutraum › Gebäude); er bewegt sich mit dem Gebäude und seiner Ebene	Le niveau d'un bâtiment sur lequel se trouve la pièce (Espace de montage › Bâtiments) ; elle suit le bâtiment et son niveau	El nivel de un edificio en el que está la sala (Espacio de montaje › Edificios); se mueve con el edificio y su nivel
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Die Ebenen der nach Struktur gruppierten Seiten: Navigator, PDF-Lesezeichen, Inhaltsverzeichnis und Sortierung. Ohne Ebenen werden die Seiten nach ihrer ganzen Kennzeichnung gruppiert.	Les niveaux des pages groupées par structure : navigateur, signets PDF, table des matières et tri. Sans niveaux, les pages sont groupées par leur désignation entière.	Los niveles de las páginas agrupadas por estructura: navegador, marcadores PDF, índice y ordenación. Sin niveles, las páginas se agrupan por su designación completa.
 The local recovery copy is of {}: your latest changes are not in it yet	Die lokale Wiederherstellungskopie ist von {}: Ihre letzten Änderungen sind noch nicht darin	La copie de récupération locale date de {} : vos dernières modifications n'y figurent pas encore	La copia de recuperación local es de {}: sus últimos cambios aún no están en ella
 The lock was refused	Die Sperre wurde abgelehnt	Le verrou a été refusé	El bloqueo fue rechazado
 The logo is fitted into this area keeping its aspect ratio	Das Logo wird mit seinem Seitenverhältnis in diesen Bereich eingepasst	Le logo est ajusté à cette zone en conservant ses proportions	El logotipo se ajusta a esta área manteniendo su relación de aspecto
@@ -2680,6 +2695,7 @@ The page is centred on the rooms ticked; what does not fit is cut off at the edg
 The page is read only	Die Seite ist schreibgeschützt	La page est en lecture seule	La página es de solo lectura
 The page name gets the section number	Der Seitenname erhält die Abschnittsnummer	Le nom de la page reçoit le numéro de la section	El nombre de la página recibe el número de la sección
 The page type, plot frame, title block, structure, description and the whole content are saved.	Seitentyp, Plotrahmen, Schriftfeld, Struktur, Beschreibung und der ganze Inhalt werden gespeichert.	Le type de page, le cadre, le cartouche, la structure, la description et tout le contenu sont enregistrés.	Se guardan el tipo de página, el marco, el cajetín, la estructura, la descripción y todo el contenido.
+The pages are already in the order of their designation	Die Seiten stehen bereits in der Reihenfolge ihrer Kennzeichnung	Les pages sont déjà dans l'ordre de leur désignation	Las páginas ya están en el orden de su designación
 The pages it generated stay	Die erzeugten Seiten bleiben	Les pages générées restent	Las páginas generadas se mantienen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Die Artikeldatenbank wird von allen Projekten gemeinsam genutzt. Artikel werden in ein Projekt kopiert, wenn sie einem Betriebsmittel zugewiesen werden.	La base d'articles est partagée par tous les projets. Les articles sont copiés dans un projet lorsqu'ils sont affectés à un appareil.	La base de datos de artículos es común a todos los proyectos. Los artículos se copian en un proyecto cuando se asignan a un dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Die Kunststoffabdeckung des Feldes; ohne sie sind der Rahmen, die Tragschienen und die Verdrahtung dahinter zu sehen	Le capot plastique du panneau ; sans lui, on voit le cadre, les rails et le câblage derrière	La cubierta de plástico del panel; sin ella se ven el bastidor, los carriles y el cableado de detrás
@@ -2996,7 +3012,9 @@ e.g. 400 V AC	z. B. 400 V AC	p. ex. 400 V CA	p. ej. 400 V CA
 e.g. A1, PUMP.2	z. B. A1, PUMP.2	p. ex. A1, PUMP.2	p. ej. A1, PUMP.2
 e.g. BU, BK, GNYE	z. B. BU, BK, GNYE	p. ex. BU, BK, GNYE	p. ej. BU, BK, GNYE
 e.g. CAB1, FIELD	z. B. CAB1, FIELD	p. ex. CAB1, FIELD	p. ej. CAB1, FIELD
+e.g. EFS	z. B. EFS	p. ex. EFS	p. ej. EFS
 e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
 e.g. Motors	z. B. Motoren	p. ex. Moteurs	p. ej. Motores
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
 e.g. STARTER=DOL	z. B. STARTER=DOL	p. ex. STARTER=DOL	p. ej. STARTER=DOL
@@ -3048,6 +3066,8 @@ own class	eigene Klasse	classe propre	clase propia
 page {}	Seite {}	page {}	página {}
 part number	Artikelnummer	numéro d'article	número de artículo
 part {} not found	Artikel {} nicht gefunden	article {} introuvable	artículo {} no encontrado
+per designation (&EFS/1 and &EMA/1)	je Kennzeichnung (&EFS/1 und &EMA/1)	par désignation (&EFS/1 et &EMA/1)	por designación (&EFS/1 y &EMA/1)
+per section	je Abschnitt	par section	por sección
 pin and socket	Stift und Buchse	broche et douille	macho y hembra
 placed / provided by the parts	platziert / von den Artikeln bereitgestellt	placé / fourni par les articles	colocado / proporcionado por los artículos
 reached: PL {}	erreicht: PL {}	atteint : PL {}	alcanzado: PL {}

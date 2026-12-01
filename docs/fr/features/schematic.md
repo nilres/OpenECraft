@@ -89,6 +89,26 @@ chevauchent sans que l'un soit à l'intérieur de l'autre, et les appareils à l
 d'un cadre dont le repère a une autre valeur pour un aspect que le cadre fixe.
 Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Type de document (`&`, IEC 61355).** Les pages peuvent aussi porter un type de
+document, la quatrième partie de la désignation de page (`=F1+MC&EFS/3`) : il s'active
+avec *Type de document &* dans la gestion des identificateurs de structure, où l'on
+définit aussi ses codes, saisis ou repris d'un modèle (*Types de document IEC 61355-1
+(DCC, exemples)*) ; leur ordre est l'ordre des pages. Toute classification convient, DCC
+de l'IEC 61355-1, ICC de l'IEC/ISO 81355-1 ou une liste du client : les codes sont des
+données du projet. Les propriétés de la page fixent le type de document d'une page. Les
+appareils n'en héritent pas : il nomme la page dans les renvois, les signets PDF, les
+sélections de pages (`&EFS` sélectionne toutes ses pages) et les cartouches
+(`{page.document}`, `{page.document.description}`, `{page.designation}`).
+L'*Arborescence des pages* de la gestion des identificateurs de structure choisit les
+niveaux des pages groupées par structure (par ex. `=` → `+` → `&`) pour le navigateur, la
+page web du serveur de projets, les signets PDF et la table des matières (une colonne
+par niveau) ; les numéros de page peuvent compter par désignation, de sorte que `&EFS/1`
+et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les pages
+selon elle. Les fichiers sans type de document gardent le format de fichier 2 ; les
+versions antérieures ouvrent les fichiers qui en ont un et avertissent qu'il est perdu à
+l'enregistrement. Commandes : `define_structure` (aspect `document`),
+`set_page --document`, `set_page_tree`, `sort_pages`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une

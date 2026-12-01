@@ -59,7 +59,8 @@ Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w 
 An outline needs {} points at least	Obrys wymaga co najmniej {} punktów
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Zakotwiczenie wzdłuż osi: free, start:<mm>, center:<mm>, end:<mm> lub stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kąt w stopniach, przeciwnie do ruchu wskazówek zegara
-Aspects separated by commas, e.g. function,location	Aspekty oddzielone przecinkami, np. function,location
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddzielone przecinkami, np. function,location,document (document: rodzaj dokumentu & oznaczenia strony; pominięcie go usuwa jego kody)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddzielone przecinkami, np. function,location,document; puste: jeden poziom na oznaczenie strony
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Przypisuje definicję funkcji do umieszczonego symbolu (oznaczenia i schemat są przejmowane)
 Asynchronous motors add to the short-circuit current	Silniki asynchroniczne zwiększają prąd zwarciowy
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatyczna konfiguracja sprzętowa: stacje dla CPU i sprzęgieł magistrali, systemy magistral, przypisanie kart do stacji, gniazda, adresy początkowe, adresy punktów, adresy IP i topologia liniowa
@@ -122,6 +123,8 @@ Chosen value	Wybrana wartość
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Klasa ochrony odgromowej, 1 … 4 (I … IV; domyślnie III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Odstępy, przestrzeń serwisowa, wysokości, klasy kolizji, symulacja termiczna i wykonalność produkcyjna zabudowy szafy
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Klimatyzacja obudów (IEC/TR 60890): straty mocy, temperatura wewnętrzna, wymagany wentylator lub klimatyzator i ogrzewanie; opcjonalnie zmienia ustawienia jednej z nich
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kod aspektu strony: nazwa klasyfikacji, np. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kod aspektu strony: umieść go przed tym kodem (kolejność kodów jest kolejnością stron); domyślnie: na końcu
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Klasa kolizji: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, własna klasa lub * dla dowolnej
 Colour as #RRGGBB	Kolor jako #RRGGBB
 Column and row strips	Paski kolumn i wierszy
@@ -189,7 +192,7 @@ Default symbol key	Klucz symbolu domyślnego
 Default value	Wartość domyślna
 Define the identifiers in use (default: true)	Zdefiniuj używane identyfikatory (domyślnie: true)
 Defines a reusable project function definition or changes it	Definiuje wielokrotnie używaną definicję funkcji projektu lub ją zmienia
-Defines a structure identifier or changes its description	Definiuje identyfikator struktury lub zmienia jego opis
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definiuje identyfikator struktury lub kod aspektu strony (rodzaj dokumentu) albo zmienia jego opis
 Defines a user property or changes it	Definiuje właściwość użytkownika lub ją zmienia
 Defines all identifiers in use and / or removes the definitions nobody uses	Definiuje wszystkie używane identyfikatory i / lub usuwa definicje, których nikt nie używa
 Definition to start from	Definicja wyjściowa
@@ -828,6 +831,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Ustawia definicję trasy obiektowej kabla: węzły, przez które musi przejść, i odcinki, których nie może używać
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Ustawia wysokość dolnej krawędzi obudowy nad podłogą (sprawdzane są wysokości urządzeń, zacisków i elementów sterowniczych)
 Sets the level (multi-level terminals) or jumper number of a terminal	Ustawia piętro (zaciski wielopiętrowe) lub numer mostka zacisku
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Ustawia poziomy drzewa stron (nawigator, zakładki PDF, spis treści, sortowanie) oraz to, w obrębie czego liczone są numery stron
 Sets the numbering scheme of the wires (only the given settings) and shows it	Ustawia schemat numeracji przewodów (tylko podane ustawienia) i wyświetla go
 Sets the plot frame of all pages that do not choose one	Ustawia ramkę rysunku wszystkich stron, które nie wybierają własnej
 Sets the shield and the outer diameter of a cable	Ustawia ekran i średnicę zewnętrzną kabla
@@ -880,9 +884,10 @@ Smallest inner radius as a multiple of the thickness	Najmniejszy promień wewnę
 Smallest room kept, m² (default 1; kept with the floor plan)	Najmniejsze zachowane pomieszczenie, m² (domyślnie 1; zapisywane z rzutem)
 Smallest web at cutouts	Najmniejszy mostek przy wycięciach
 Smallest web between holes	Najmniejszy mostek między otworami
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortuje strony według ich oznaczenia w obrębie sekcji: według poziomów drzewa stron (bez nich według wszystkich aspektów), według kodów aspektu strony w kolejności ich definicji, następnie według numeru strony
 Spare terminals at the end of the strip	Zaciski rezerwowe na końcu listwy
 Springback in percent of the angle	Sprężynowanie w procentach kąta
-Start again on every page whose structure differs from the page before	Zacznij od nowa na każdej stronie, której struktura różni się od poprzedniej strony
+Start again on every page whose designation (structure and document kind) differs from the page before	Zacznij od nowa na każdej stronie, której oznaczenie (struktura i rodzaj dokumentu) różni się od poprzedniej strony
 Start and end are the same connection point	Początek i koniec to ten sam punkt przyłączenia
 Start and end point of the line	Punkt początkowy i końcowy linii
 Start: device tag and connection point, e.g. -K1:A1	Początek: oznaczenie urządzenia i punkt połączenia, np. -K1:A1
@@ -1099,7 +1104,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false cofa akceptację (domyślnie true)
 foundation, ring or rod	foundation, ring lub rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted lub middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) lub product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) lub document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker lub other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (uchwyt iglicy na dachu) lub concrete_base (na dachach płaskich)
 hose, tube or pipe	hose, tube lub pipe
@@ -1114,6 +1119,8 @@ mounted, problem or open	mounted, problem lub open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond lub accessory
 numbers or letters	numbers lub letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na hakach dachowych), tilted (pochylone) lub east_west (wschód-zachód, dachy płaskie); pole naziemne: ground (na słupach)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (domyślnie: numer raz na sekcję) lub per_designation (&EFS/1 i &EMA/1)
+plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof lub bottom
 plug_in, saddle or wire	plug_in, saddle lub wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp lub canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc lub cable

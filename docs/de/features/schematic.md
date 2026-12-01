@@ -92,6 +92,25 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Dokumentart (`&`, IEC 61355).** Seiten können zusätzlich eine Dokumentart tragen, den
+vierten Teil der Seitenkennzeichnung (`=F1+MC&EFS/3`): eingeschaltet mit *Dokumentart &*
+in der Strukturkennzeichenverwaltung, wo auch ihre Codes festgelegt werden, eingegeben
+oder aus einer Vorlage (*Dokumentarten IEC 61355-1 (DCC, Beispiele)*); ihre Reihenfolge
+ist die Reihenfolge der Seiten. Jede Klassifikation ist möglich, DCC nach IEC 61355-1,
+ICC nach IEC/ISO 81355-1 oder eine Kundenliste: die Codes sind Projektdaten. In den
+Seiteneigenschaften wird die Dokumentart einer Seite gesetzt. Betriebsmittel erben sie
+nicht: sie benennt die Seite in Querverweisen, PDF-Lesezeichen, Seitenauswahlen (`&EFS`
+wählt alle ihre Seiten) und Schriftfeldern (`{page.document}`,
+`{page.document.description}`, `{page.designation}`). Der *Seitenbaum* der
+Strukturkennzeichenverwaltung legt die Ebenen der nach Struktur gruppierten Seiten fest
+(z. B. `=` → `+` → `&`), für den Navigator, die Webseite des Projektservers, die
+PDF-Lesezeichen und das Inhaltsverzeichnis (eine Spalte je Ebene); Seitennummern können
+je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Seiten nach
+Kennzeichnung sortieren* ordnet die Seiten danach. Dateien ohne Dokumentart behalten das
+Dateiformat 2; ältere Versionen öffnen Dateien mit Dokumentart und warnen, dass sie beim
+Speichern verloren geht. Befehle: `define_structure` (Aspekt `document`),
+`set_page --document`, `set_page_tree`, `sort_pages`.
+
 ## Mitlaufende Querverweise
 
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen

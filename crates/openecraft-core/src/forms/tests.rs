@@ -2,6 +2,21 @@ use super::*;
 use crate::sample::demo_project;
 
 #[test]
+fn placeholders_name_the_document_kind() {
+    let mut prj = demo_project();
+    prj.structures.define_code("document", "EFS", "Circuit diagrams", None);
+    let pg = &mut prj.pages[1];
+    pg.function = "F1".into();
+    pg.designation.insert("document".into(), "EFS".into());
+    let name = pg.name.clone();
+    assert_eq!(fill("{page.document} – {page.document.description}", &prj, 1), "EFS – Circuit diagrams");
+    assert_eq!(fill("{page.designation} {page} {page.structure}", &prj, 1), format!("=F1&EFS =F1&EFS/{name} =F1"));
+    assert_eq!(fill("{page.document}{page.document.description}", &prj, 0), "");
+    assert_eq!(fill("{page.document.other}", &prj, 1), "{page.document.other}");
+    assert!(PLACEHOLDERS.iter().any(|(p, _)| *p == "{page.document}"));
+}
+
+#[test]
 fn placeholders_are_filled() {
     let mut prj = demo_project();
     prj.info.properties.insert("Customer".into(), "ACME".into());

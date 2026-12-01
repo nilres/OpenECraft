@@ -52,6 +52,7 @@ pub enum Cmd {
     NewDocumentPage,
     PageProperties,
     RenumberPages,
+    SortPages,
     MovePageUp,
     MovePageDown,
     DeletePage,
@@ -530,6 +531,8 @@ pub static ALL: &[Def] = &[
     d(C::NewDocumentPage, "new_document_page", tr_const!("New document page…"), I::File).tip(tr_const!("Embeds a file (PDF, Word, Excel, image …) as a page")),
     d(C::PageProperties, "page_properties", tr_const!("Page properties…"), I::PageProperties),
     d(C::RenumberPages, "renumber_pages", tr_const!("Renumber pages…"), I::Renumber),
+    d(C::SortPages, "sort_pages", tr_const!("Sort pages by designation"), I::Structure)
+        .tip(tr_const!("Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)")),
     d(C::MovePageUp, "move_page_up", tr_const!("Move page up"), I::ChevronUp),
     d(C::MovePageDown, "move_page_down", tr_const!("Move page down"), I::ChevronDown),
     d(C::DeletePage, "delete_page", tr_const!("Delete page"), I::Delete),

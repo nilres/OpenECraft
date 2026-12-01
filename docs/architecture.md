@@ -100,7 +100,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    their data types from here and keep the logic.
 4. Evaluation of the model that everything else builds on: `index`, `references` (live function and discipline links), `netlist` (with
    `netlist::junctions`, the target tracing of directed T-junctions),
-   `structure`, `sections` (page sections: tree, numbers in the page names), `frame`, `wirenum`, `history`, `translation`, `options`,
+   `structure` (with the page aspects of a page designation such as the document
+   kind), `sections` (page sections: tree, numbers in the page names), `page_tree`
+   (the pages grouped by the levels of their designation, sorting by designation), `frame`, `wirenum`, `history`, `translation`, `options`,
    `potentials`, `functions`, `properties`, `props`, `numbering` (device and page
    renumbering), `text` (free texts: lines,
    wrapping, rotation, path function texts).

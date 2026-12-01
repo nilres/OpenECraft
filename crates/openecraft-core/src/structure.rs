@@ -9,11 +9,16 @@
 //! The structure management of the project ([`Structures`]) holds the defined
 //! identifiers with their descriptions, the aspects the pages use (set by a
 //! [`Template`]) and the work areas that limit the pages and devices shown.
+//!
+//! Page aspects ([`PAGE_ASPECTS`]) such as the document kind (`&EFS`, IEC 61082 /
+//! IEC 61355) belong to the page designation only: `=A1+CAB1&EFS/3` names the page,
+//! the devices on it inherit `=A1+CAB1`. Their codes are project data
+//! ([`PageAspect`]), so any classification (DCC, ICC, a customer list) works.
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{P as Pt, R};
 use crate::model::{natural_cmp, Page, PageKind, Project};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl Aspect {
     pub const ALL: [Aspect; 4] = [Aspect::Function, Aspect::Installation, Aspect::Location, Aspect::Product];
@@ -196,21 +201,134 @@ pub fn clean_aspect(s: &str) -> String {
     s.trim().trim_start_matches(['=', '+', '-']).replace(' ', "")
 }
 
+/// Signs that separate the aspects of a tag or a page designation.
+const SIGNS: [char; 6] = ['=', '+', '&', '#', '/', ':'];
+
 /// A structure identifier of `aspect` as entered (`CAB1`, `+CAB1`), without its
 /// prefix. Blanks and the signs that separate the aspects of a tag are refused
 /// instead of dropped; a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     let id = s.trim().trim_start_matches(['=', '+', '-']);
-    let bad = |c: char| c.is_whitespace() || c.is_control() || matches!(c, '=' | '+' | '/' | ':') || (c == '-' && aspect != Aspect::Product);
+    let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
     if id.chars().any(bad) {
-        return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - / :", s.trim()));
+        return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
     }
     Ok(id.to_string())
 }
 
-/// Structure of a page, e.g. `=A1+CAB1`.
+/// Structure of a page, e.g. `=A1+CAB1` (what the devices on it inherit).
 pub fn page_structure(page: &Page) -> String {
     Dt::of_page(page).structure()
+}
+
+/// An aspect of the page designation that devices do not inherit.
+#[derive(Debug, PartialEq, Eq)]
+pub struct PageAspectKind {
+    /// Name in files and commands.
+    pub key: &'static str,
+    pub prefix: &'static str,
+    title: &'static str,
+}
+
+/// The page aspects, in the order they follow the structure in a page designation.
+pub static PAGE_ASPECTS: &[PageAspectKind] = &[PageAspectKind { key: "document", prefix: "&", title: tr_const!("Document kind") }];
+
+impl PageAspectKind {
+    pub fn title(&self) -> &'static str {
+        tr(self.title)
+    }
+
+    /// The title in English (a catalog key).
+    pub fn title_key(&self) -> &'static str {
+        self.title
+    }
+
+    /// `&EFS`.
+    pub fn format(&self, id: &str) -> String {
+        format!("{}{id}", self.prefix)
+    }
+
+    /// The code of a page (empty without).
+    pub fn of<'a>(&self, page: &'a Page) -> &'a str {
+        page.designation.get(self.key).map_or("", String::as_str)
+    }
+}
+
+/// A page aspect by its key or its sign.
+pub fn page_aspect(s: &str) -> Option<&'static PageAspectKind> {
+    let s = s.trim().to_lowercase();
+    PAGE_ASPECTS.iter().find(|k| k.key == s || k.prefix == s)
+}
+
+/// A code of a page aspect as entered (`EFS`, `&EFS`), without its sign; blanks and
+/// the signs that separate the aspects are refused.
+pub fn check_code(kind: &PageAspectKind, s: &str) -> Result<String, String> {
+    let id = s.trim().strip_prefix(kind.prefix).unwrap_or(s.trim());
+    if id.chars().any(|c| c.is_whitespace() || c.is_control() || c == '-' || SIGNS.contains(&c)) {
+        return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
+    }
+    Ok(id.to_string())
+}
+
+/// The page aspects of a page as written in its designation, e.g. `&EFS`.
+pub fn page_aspects_of(page: &Page) -> String {
+    PAGE_ASPECTS.iter().filter(|k| !k.of(page).is_empty()).map(|k| k.format(k.of(page))).collect()
+}
+
+/// Designation of a page without its number, e.g. `=A1+CAB1&EFS`.
+pub fn page_designation(page: &Page) -> String {
+    format!("{}{}", page_structure(page), page_aspects_of(page))
+}
+
+/// Sets a page aspect of a page (empty: removes it). When page numbers count per
+/// designation and the page's name is taken in its new designation, it gets the next
+/// free number there.
+pub fn set_page_aspect(prj: &mut Project, page: usize, kind: &PageAspectKind, code: &str) {
+    let pg = &mut prj.pages[page];
+    if code.is_empty() {
+        pg.designation.remove(kind.key);
+    } else {
+        pg.designation.insert(kind.key.to_string(), code.to_string());
+    }
+    if prj.structures.page_numbers == PageNumbers::PerDesignation && name_taken(prj, Some(page), &prj.pages[page].name, &page_designation(&prj.pages[page])) {
+        prj.pages[page].name = crate::sections::next_name_like(prj, page);
+    }
+}
+
+/// Is `name` taken by another page than `except` for a page of `designation`
+/// ([`page_designation`])? Numbers per section: by any page; per designation: by a
+/// page of the same designation.
+pub fn name_taken(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> bool {
+    let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
+    prj.pages.iter().enumerate().any(|(i, p)| Some(i) != except && p.name == name && (!per || page_designation(p) == designation))
+}
+
+/// Splits a page designation (`=A1+CAB1&EFS`, `&EFS`) into its structure and page
+/// aspects; None if it is no designation.
+pub fn parse_designation(s: &str) -> Option<(Dt, BTreeMap<String, String>)> {
+    let s = s.trim();
+    let is_sign = |c: char| PAGE_ASPECTS.iter().any(|k| k.prefix.starts_with(c));
+    if !(s.starts_with(['=', '+', '-']) || s.starts_with(is_sign)) || s.contains('/') {
+        return None;
+    }
+    let cut = s.find(is_sign).unwrap_or(s.len());
+    let dt = Dt::parse_structure(&s[..cut]);
+    let mut codes = BTreeMap::new();
+    let mut rest = &s[cut..];
+    while let Some(kind) = PAGE_ASPECTS.iter().find(|k| rest.starts_with(k.prefix)) {
+        let after = &rest[kind.prefix.len()..];
+        let end = after.find(is_sign).unwrap_or(after.len());
+        codes.insert(kind.key.to_string(), after[..end].to_string());
+        rest = &after[end..];
+    }
+    rest.is_empty().then_some((dt, codes))
+}
+
+/// Does a page have every aspect and page aspect a designation sets (see
+/// [`parse_designation`])?
+pub fn page_matches(page: &Page, dt: &Dt, codes: &BTreeMap<String, String>) -> bool {
+    let own = Dt::of_page(page);
+    Aspect::ALL.into_iter().all(|a| dt.get(a).is_empty() || own.get(a) == dt.get(a)) && codes.iter().all(|(k, v)| page.designation.get(k).map_or("", String::as_str) == v)
 }
 
 /// Splits the device name of a tag (`-K12`, `-1CR2`) into the identifying letters
@@ -221,9 +339,9 @@ pub fn letters_of(name: &str) -> Option<String> {
     (!l.is_empty()).then_some(l)
 }
 
-/// Page name with structure, e.g. `=A1+CAB1/3` (just `3` without structure).
+/// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without).
 pub fn page_full_name(page: &Page) -> String {
-    let s = page_structure(page);
+    let s = page_designation(page);
     if s.is_empty() {
         page.name.clone()
     } else {
@@ -425,6 +543,78 @@ impl Structures {
         self.entries.sort_by(|a, b| a.aspect.cmp(&b.aspect).then_with(|| natural_cmp(&a.id, &b.id)));
     }
 
+    /// Keys of the aspects and page aspects the pages use, in designation order.
+    pub fn aspect_keys(&self) -> Vec<&'static str> {
+        let own = self.page_aspects().into_iter().map(Aspect::key);
+        own.chain(PAGE_ASPECTS.iter().filter(|k| self.page_aspect(k.key).is_some()).map(|k| k.key)).collect()
+    }
+
+    pub fn page_aspect(&self, key: &str) -> Option<&PageAspect> {
+        self.page_aspects.iter().find(|p| p.key == key)
+    }
+
+    /// The page aspect of `key`, added (in the order of [`PAGE_ASPECTS`]) if the
+    /// project does not use it yet.
+    pub fn page_aspect_mut(&mut self, key: &str) -> &mut PageAspect {
+        let i = match self.page_aspects.iter().position(|p| p.key == key) {
+            Some(i) => i,
+            None => {
+                let rank = |k: &str| PAGE_ASPECTS.iter().position(|p| p.key == k).unwrap_or(usize::MAX);
+                let i = self.page_aspects.iter().position(|p| rank(&p.key) > rank(key)).unwrap_or(self.page_aspects.len());
+                self.page_aspects.insert(i, PageAspect { key: key.into(), ..Default::default() });
+                i
+            }
+        };
+        &mut self.page_aspects[i]
+    }
+
+    pub fn code(&self, key: &str, id: &str) -> Option<&Code> {
+        self.page_aspect(key)?.entries.iter().find(|c| c.id == id)
+    }
+
+    /// Defines a code of a page aspect or changes its description. A new code goes
+    /// before the defined code `before`, otherwise to the end: the order of the codes
+    /// is the order of the pages.
+    pub fn define_code(&mut self, key: &str, id: &str, description: &str, before: Option<&str>) {
+        let codes = &mut self.page_aspect_mut(key).entries;
+        match codes.iter_mut().find(|c| c.id == id) {
+            Some(c) => c.description = description.to_string(),
+            None => {
+                let at = before.and_then(|b| codes.iter().position(|c| c.id == b)).unwrap_or(codes.len());
+                codes.insert(at, Code { id: id.to_string(), description: description.to_string() });
+            }
+        }
+    }
+
+    /// Moves a defined code before another one (None: to the end).
+    pub fn move_code(&mut self, key: &str, id: &str, before: Option<&str>) -> bool {
+        let codes = &mut self.page_aspect_mut(key).entries;
+        let Some(from) = codes.iter().position(|c| c.id == id) else { return false };
+        let code = codes.remove(from);
+        let at = before.and_then(|b| codes.iter().position(|c| c.id == b)).unwrap_or(codes.len());
+        codes.insert(at, code);
+        true
+    }
+
+    /// Removes the definition of a code; the page aspect stays in use.
+    pub fn remove_code(&mut self, key: &str, id: &str) -> bool {
+        let Some(p) = self.page_aspects.iter_mut().find(|p| p.key == key) else { return false };
+        let n = p.entries.len();
+        p.entries.retain(|c| c.id != id);
+        p.entries.len() != n
+    }
+
+    /// Description of a code (empty if it is not defined).
+    pub fn code_description(&self, key: &str, id: &str) -> &str {
+        self.code(key, id).map_or("", |c| c.description.as_str())
+    }
+
+    /// Order of a code among the pages: the defined codes in their order, then the
+    /// others.
+    pub fn code_rank(&self, key: &str, id: &str) -> usize {
+        self.page_aspect(key).and_then(|p| p.entries.iter().position(|c| c.id == id)).unwrap_or(usize::MAX)
+    }
+
     pub fn work_area(&self, name: &str) -> Option<&WorkArea> {
         self.work_areas.iter().find(|w| w.name == name)
     }
@@ -446,14 +636,32 @@ impl Structures {
         serde_json::from_str(text).map_err(|e| tr_fmt!("Not a structure template: {}", e))
     }
 
-    /// Takes the aspects of a template file (if it has any), adds its identifiers
-    /// (descriptions of defined ones stay) and work areas. Returns the number of
-    /// identifiers added.
+    /// Takes the aspects, the page tree and the page numbering of a template file
+    /// (those it sets), adds its identifiers and codes (descriptions of defined ones
+    /// stay) and work areas. Returns the number of identifiers and codes added.
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
             self.aspects = other.aspects.clone();
         }
+        if !other.page_tree.is_empty() {
+            self.page_tree = other.page_tree.clone();
+        }
+        if !other.page_numbers.is_default() {
+            self.page_numbers = other.page_numbers;
+        }
         let mut n = 0;
+        for p in &other.page_aspects {
+            let own = self.page_aspect_mut(&p.key);
+            if own.scheme.is_empty() {
+                own.scheme = p.scheme.clone();
+            }
+            for c in &p.entries {
+                if !own.entries.iter().any(|o| o.id == c.id) {
+                    own.entries.push(c.clone());
+                    n += 1;
+                }
+            }
+        }
         for e in &other.entries {
             if self.entry(e.aspect, &e.id).is_none() {
                 self.define(e.aspect, &e.id, &e.description);
@@ -506,22 +714,27 @@ pub fn matches(pattern: &str, id: &str) -> bool {
     rest.ends_with(last)
 }
 
-/// Built-in structure template: the aspects the pages use and identifiers to start with.
+/// Built-in structure template: the aspects the pages use and identifiers to start
+/// with, or codes of a page aspect.
 pub struct Template {
     pub name: &'static str,
     pub aspects: &'static [Aspect],
     /// Aspect, identifier, description (translated when applied).
     pub entries: &'static [(Aspect, &'static str, &'static str)],
+    /// Classification of the codes.
+    pub scheme: &'static str,
+    /// Page aspect, code, description (translated when applied).
+    pub codes: &'static [(&'static str, &'static str, &'static str)],
 }
 
 use Aspect::{Function as F, Installation as I, Location as L, Product as P};
-pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Dt, Entry, StructureBox, Structures, WorkArea};
+pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, Entry, PageAspect, PageNumbers, StructureBox, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
-    Template { name: tr_const!("Function and location"), aspects: &[F, L], entries: &[] },
-    Template { name: tr_const!("Installation site and location"), aspects: &[I, L], entries: &[] },
-    Template { name: tr_const!("Function, installation site and location"), aspects: &[F, I, L], entries: &[] },
-    Template { name: tr_const!("All aspects (with product)"), aspects: &[F, I, L, P], entries: &[] },
+    Template { name: tr_const!("Function and location"), aspects: &[F, L], entries: &[], scheme: "", codes: &[] },
+    Template { name: tr_const!("Installation site and location"), aspects: &[I, L], entries: &[], scheme: "", codes: &[] },
+    Template { name: tr_const!("Function, installation site and location"), aspects: &[F, I, L], entries: &[], scheme: "", codes: &[] },
+    Template { name: tr_const!("All aspects (with product)"), aspects: &[F, I, L, P], entries: &[], scheme: "", codes: &[] },
     Template {
         name: tr_const!("Machine (example identifiers)"),
         aspects: &[F, L],
@@ -534,6 +747,8 @@ pub static TEMPLATES: &[Template] = &[
             (L, "DESK", tr_const!("Operator desk")),
             (L, "FIELD", tr_const!("Field devices")),
         ],
+        scheme: "",
+        codes: &[],
     },
     Template {
         name: tr_const!("Process plant (example identifiers)"),
@@ -547,6 +762,21 @@ pub static TEMPLATES: &[Template] = &[
             (L, "CAB1", tr_const!("Control cabinet")),
             (L, "FIELD", tr_const!("Field devices")),
         ],
+        scheme: "",
+        codes: &[],
+    },
+    Template {
+        name: tr_const!("Document kinds IEC 61355-1 (DCC, examples)"),
+        aspects: &[],
+        entries: &[],
+        scheme: "IEC 61355-1 (DCC)",
+        codes: &[
+            ("document", "EAA", tr_const!("Cover and front matter")),
+            ("document", "EAB", tr_const!("Table of contents")),
+            ("document", "EFS", tr_const!("Circuit diagrams")),
+            ("document", "EMA", tr_const!("Terminal diagrams")),
+            ("document", "EPA", tr_const!("Bill of materials")),
+        ],
     },
 ];
 
@@ -557,12 +787,76 @@ pub fn template(name: &str) -> Option<&'static Template> {
 /// Sets the aspects of a template and adds its identifiers. Returns the number of
 /// identifiers added.
 pub fn apply_template(s: &mut Structures, t: &Template) -> usize {
-    let other = Structures {
+    let mut other = Structures {
         aspects: t.aspects.to_vec(),
         entries: t.entries.iter().map(|(aspect, id, d)| Entry { aspect: *aspect, id: id.to_string(), description: tr(d).to_string() }).collect(),
-        work_areas: Vec::new(),
+        ..Default::default()
     };
+    for (key, id, d) in t.codes {
+        let p = other.page_aspect_mut(key);
+        p.scheme = t.scheme.to_string();
+        p.entries.push(Code { id: id.to_string(), description: tr(d).to_string() });
+    }
     s.merge(&other)
+}
+
+/// A code of a page aspect: defined, used or both.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CodeUsage {
+    pub kind: &'static PageAspectKind,
+    pub id: String,
+    pub description: String,
+    pub defined: bool,
+    /// Pages with this code.
+    pub pages: usize,
+}
+
+/// The codes of the page aspects: per page aspect the defined ones in their order,
+/// then the undefined ones in use.
+pub fn code_overview(prj: &Project) -> Vec<CodeUsage> {
+    let mut rows = Vec::new();
+    for kind in PAGE_ASPECTS {
+        let mut own: Vec<CodeUsage> = prj.structures.page_aspect(kind.key).map_or(&[][..], |p| &p.entries).iter().map(|c| CodeUsage { kind, id: c.id.clone(), description: c.description.clone(), defined: true, pages: 0 }).collect();
+        let mut used: Vec<CodeUsage> = Vec::new();
+        for pg in &prj.pages {
+            let id = kind.of(pg);
+            if id.is_empty() {
+                continue;
+            }
+            match own.iter_mut().chain(used.iter_mut()).find(|u| u.id == id) {
+                Some(u) => u.pages += 1,
+                None => used.push(CodeUsage { kind, id: id.to_string(), description: String::new(), defined: false, pages: 1 }),
+            }
+        }
+        used.sort_by(|a, b| natural_cmp(&a.id, &b.id));
+        own.append(&mut used);
+        rows.append(&mut own);
+    }
+    rows
+}
+
+/// Renames a code of a page aspect on all pages and in its definition. Returns the
+/// number of pages renamed.
+pub fn rename_code(prj: &mut Project, kind: &PageAspectKind, old: &str, new: &str) -> Result<usize, String> {
+    if old.is_empty() || new.is_empty() {
+        return Err(tr("The identifier must not be empty").into());
+    }
+    if old == new {
+        return Ok(0);
+    }
+    let mut n = 0;
+    for pg in prj.pages.iter_mut().filter(|p| kind.of(p) == old) {
+        pg.designation.insert(kind.key.to_string(), new.to_string());
+        n += 1;
+    }
+    if let Some(p) = prj.structures.page_aspects.iter_mut().find(|p| p.key == kind.key) {
+        if p.entries.iter().any(|c| c.id == new) {
+            p.entries.retain(|c| c.id != old);
+        } else if let Some(c) = p.entries.iter_mut().find(|c| c.id == old) {
+            c.id = new.to_string();
+        }
+    }
+    Ok(n)
 }
 
 /// Every device tag of the project (symbols, cables, harnesses, panel layout, device data).
@@ -631,22 +925,32 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
     rows
 }
 
-/// Defines every identifier in use that is not defined yet. Returns their number.
+/// Defines every identifier and code in use that is not defined yet. Returns their
+/// number.
 pub fn define_used(prj: &mut Project) -> usize {
     let new: Vec<Usage> = overview(prj).into_iter().filter(|u| !u.defined).collect();
     for u in &new {
         prj.structures.define(u.aspect, &u.id, "");
     }
-    new.len()
+    let codes: Vec<CodeUsage> = code_overview(prj).into_iter().filter(|u| !u.defined).collect();
+    for u in &codes {
+        prj.structures.define_code(u.kind.key, &u.id, "", None);
+    }
+    new.len() + codes.len()
 }
 
-/// Removes the definitions of identifiers no page or device uses. Returns their number.
+/// Removes the definitions of identifiers and codes no page or device uses. Returns
+/// their number.
 pub fn remove_unused(prj: &mut Project) -> usize {
     let unused: Vec<Usage> = overview(prj).into_iter().filter(|u| u.defined && u.pages == 0 && u.devices == 0).collect();
     for u in &unused {
         prj.structures.remove(u.aspect, &u.id);
     }
-    unused.len()
+    let codes: Vec<CodeUsage> = code_overview(prj).into_iter().filter(|u| u.defined && u.pages == 0).collect();
+    for u in &codes {
+        prj.structures.remove_code(u.kind.key, &u.id);
+    }
+    unused.len() + codes.len()
 }
 
 /// Renames an identifier in the whole project: pages, structure boxes, device tags (with all their
@@ -711,17 +1015,28 @@ pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result
     Ok(n)
 }
 
-/// Identifiers in use that the structure management does not define (only checked
-/// once it defines any).
+/// Identifiers and codes in use that the structure management does not define (only
+/// checked once it defines any of the aspect or page aspect); identifiers with the
+/// sign of a page aspect once the project uses page aspects.
 pub fn problems(prj: &Project) -> Vec<String> {
-    if prj.structures.entries.is_empty() {
-        return Vec::new();
+    let mut out = Vec::new();
+    let usage = overview(prj);
+    if !prj.structures.entries.is_empty() {
+        out.extend(usage.iter().filter(|u| !u.defined).map(|u| tr_fmt!("Structure identifier {} is not defined in the structure management", u.aspect.format(&u.id))));
     }
-    overview(prj)
-        .into_iter()
-        .filter(|u| !u.defined)
-        .map(|u| tr_fmt!("Structure identifier {} is not defined in the structure management", u.aspect.format(&u.id)))
-        .collect()
+    for u in code_overview(prj).into_iter().filter(|u| !u.defined) {
+        if prj.structures.page_aspect(u.kind.key).is_some_and(|p| !p.entries.is_empty()) {
+            out.push(tr_fmt!("Structure identifier {} is not defined in the structure management", u.kind.format(&u.id)));
+        }
+    }
+    if prj.file_format() > crate::model::BASE_FORMAT {
+        for u in &usage {
+            if let Some(kind) = PAGE_ASPECTS.iter().find(|k| u.id.contains(k.prefix)) {
+                out.push(tr_fmt!("Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous", u.aspect.format(&u.id), kind.prefix));
+            }
+        }
+    }
+    out
 }
 
 #[cfg(test)]

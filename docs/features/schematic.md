@@ -78,6 +78,23 @@ from. Boxes are copied, pasted and saved in macros with their devices; the check
 devices inside a box whose tag has another value for an aspect the box sets.
 Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Document kind (`&`, IEC 61355).** Pages can also carry a document kind, the fourth
+part of the page designation (`=F1+MC&EFS/3`): switch it on with *Document kind &* in
+the structure management and define its codes there, typed in or from a template
+(*Document kinds IEC 61355-1 (DCC, examples)*); their order is the order of the pages.
+Any classification works, DCC of IEC 61355-1, ICC of IEC/ISO 81355-1 or a customer
+list: the codes are project data. The page properties set the document kind of a page.
+Devices do not inherit it: it names the page in cross references, PDF bookmarks, page
+selections (`&EFS` selects all its pages) and title blocks (`{page.document}`,
+`{page.document.description}`, `{page.designation}`). The *Page tree* of the structure
+management chooses the levels of the pages grouped by structure (e.g. `=` → `+` → `&`)
+for the navigator, the web page of the project server, the PDF bookmarks and the table
+of contents (a column per level); page numbers can count per designation, so that
+`&EFS/1` and `&EMA/1` both exist, and *Sort pages by designation* orders the pages by
+it. Files without a document kind keep the file format 2; older versions open files with
+one and warn that saving loses it. Commands: `define_structure` (aspect `document`),
+`set_page --document`, `set_page_tree`, `sort_pages`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a

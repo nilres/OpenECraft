@@ -91,6 +91,7 @@ Accepted messages ({})	Прийняті повідомлення ({})
 Active	Активна
 Actuators on the door	Органи керування на дверцятах
 Add a command	Додати команду
+Add a level	Додати рівень
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
 Add control point	Додати опорну точку
 Add filter	Додати фільтр
@@ -332,6 +333,7 @@ Circuits of a generic manifold	Контури типового розподіл�
 Circuits of the schematic	Кола схеми
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Клас блискавкозахисту: відстань між струмовідводами, комірка плоских дахів і захисний кут
 Class {}	Клас {}
+Classification	Класифікація
 Clear	Очистити
 Clear the search	Очистити пошук
 Clearance	Відступ
@@ -394,6 +396,7 @@ Closed / filled	Замкнений / заповнений
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the start page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
+Codes of the structure management	Коди керування структурою
 Collaboration	Співпраця
 Collect texts from the project	Зібрати тексти з проєкту
 Collision classes	Класи колізій
@@ -712,6 +715,7 @@ Duct fill limit	Межа заповнення каналу
 Duplicate	Дублювати
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
+Earlier in the order of the pages	Раніше в порядку сторінок
 Earth electrodes	Заземлювачі
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлювачі будівлі (фундаментний і кільцевий, вертикальні заземлювачі клацанням на ситуаційному плані) та її блискавкозахист із блискавкоприймальними стрижнями, встановленими клацанням на дахах
 Earth rod placed at building {}; click for the next one · Esc: stop	Вертикальний заземлювач встановлено біля будівлі {}; клацніть для наступного · Esc: стоп
@@ -1098,6 +1102,7 @@ Large dot	Велика крапка
 Larger texts and buttons for a touch screen at the workbench	Більші тексти й кнопки для сенсорного екрана на робочому місці
 Largest mesh	Найбільша комірка
 Last save confirmed by the project server: {}	Останнє збереження, підтверджене сервером проєктів: {}
+Later in the order of the pages	Пізніше в порядку сторінок
 Latitude, longitude	Широта, довгота
 Layer	Шар
 Layer {}	Шар {}
@@ -1445,6 +1450,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	На с�
 On startup	Під час запуску
 On the roof, joined to the air-termination conductors; move it to its place	На даху, з'єднаний з блискавкоприймальними провідниками; перемістіть його на місце
 One leaf	Одна стулка
+One level down	На рівень нижче
+One level up	На рівень вище
 One row per label	Один рядок на кожну мітку
 Only devices on the current page	Лише пристрої на поточній сторінці
 Only frames no page uses can be deleted	Видаляти можна лише рамки, які не використовує жодна сторінка
@@ -1563,9 +1570,11 @@ Page macro	Макрос сторінки
 Page macro {} inserted as page {}	Макрос сторінки {} вставлено як сторінку {}
 Page macro: {}	Макрос сторінки: {}
 Page name / number	Назва / номер сторінки
+Page numbers count	Нумерація сторінок
 Page properties…	Властивості сторінки…
 Page template {} saved	Шаблон сторінки {} збережено
 Page templates (JSON) from another project	Шаблони сторінок (JSON) з іншого проєкту
+Page tree	Дерево сторінок
 Page {} (deleted)	Сторінка {} (видалено)
 Page {} ({})	Сторінка {} ({})
 Page {} is now page {}	Сторінка {} тепер сторінка {}
@@ -1574,6 +1583,7 @@ Page {} – {}	Сторінка {} – {}
 Pages and templates using the frame follow	Сторінки й шаблони з цією рамкою оновлюються разом із нею
 Pages of revision {}	Сторінки ревізії {}
 Pages of the selected block	Сторінки вибраного блоку
+Pages sorted by designation	Сторінки відсортовані за позначенням
 Pages using it get the project default	Сторінки, які його використовують, отримують стандарт проєкту
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
 Pairs in schematic order (1-2, 3-4 …)	Пари в порядку схеми (1-2, 3-4 …)
@@ -1588,6 +1598,7 @@ Parameter	Параметр
 Parameters	Параметри
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметри запитуються під час створення проєкту із шаблону; формули обчислюють подальші значення. І ті, й інші заповнюють {NAME} у текстах проєкту. Сторінка з умовою (REPORTS=yes) виключається, якщо умова не виконується.
 Parent section	Батьківський розділ
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Лише частина позначення сторінки (=A1+CAB1&EFS/3): пристрої його не успадковують. Вимкнення видаляє його коди
 Part of the profile: generic types or parts from the parts store	Вироби профілю: загальні типи або вироби з довідника виробів
 Part selection from the parts database	Вибір виробу з бази даних виробів
 Part selection – {}	Вибір виробу – {}
@@ -1812,6 +1823,7 @@ Rename device	Перейменувати пристрій
 Rename device…	Перейменувати пристрій…
 Rename in the whole project	Перейменувати в усьому проєкті
 Rename property	Перейменувати властивість
+Renames the code on all pages	Перейменовує код на всіх сторінках
 Renames the devices (all their functions, also on other pages)	Перейменовує пристрої (усі їхні функції, також на інших сторінках)
 Renames the identifier on all pages and in all device tags	Перейменовує позначення на всіх сторінках і в усіх позначеннях пристроїв
 Rename…	Перейменувати…
@@ -2131,6 +2143,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Деякі проводи не мають довжини: розмістіть їхні пристрої в компонуванні шафи або задайте довжину поля.
 Sort by designation	Сортувати за позначенням
 Sort order	Порядок сортування
+Sort pages by designation	Сортувати сторінки за позначенням
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортує сторінки в межах їхніх розділів за позначенням: рівні дерева сторінок і порядок видів документів (керування структурою)
 Source language	Мова оригіналу
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
@@ -2276,6 +2290,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Горизонтальний провід
 The items are selected and moved together	Елементи вибираються й переміщуються разом
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
@@ -2293,6 +2308,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Відкритий проєкт – локальна копія відновлення. Його зміни не збережено на сервері проєктів; перед відкриттям спільного проєкту ви вирішуєте, зберегти їх локально чи відкинути.
 The page name gets the section number	Ім'я сторінки отримує номер розділу
 The page type, plot frame, title block, structure, description and the whole content are saved.	Зберігаються тип сторінки, рамка аркуша, основний напис, структура, опис і весь вміст.
+The pages are already in the order of their designation	Сторінки вже розташовані в порядку їхнього позначення
 The pages it generated stay	Згенеровані ним сторінки залишаються
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
@@ -2553,7 +2569,9 @@ e.g. 400 V AC	напр. 400 V AC
 e.g. A1, PUMP.2	напр. A1, PUMP.2
 e.g. BU, BK, GNYE	напр. BU, BK, GNYE
 e.g. CAB1, FIELD	напр. CAB1, FIELD
+e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
 e.g. Motors	напр. Двигуни
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. STARTER=DOL	напр. STARTER=DOL
@@ -2602,6 +2620,8 @@ own class	власний клас
 page {}	сторінка {}
 part number	номер виробу
 part {} not found	виріб {} не знайдено
+per designation (&EFS/1 and &EMA/1)	за позначеннями (&EFS/1 і &EMA/1)
+per section	за розділами
 pin and socket	штир і гніздо
 placed / provided by the parts	розміщено / надано виробами
 reached: PL {}	досягнуто: PL {}

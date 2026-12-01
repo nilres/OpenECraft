@@ -78,6 +78,7 @@ Clearance top	Distanță sus
 Clearances	Distanțe
 Client	Beneficiar
 Close	Închidere
+Code	Cod
 Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
@@ -148,6 +149,7 @@ Direction	Direcție
 Discard	Renunțare
 Discard changes	Renunță la modificări
 Display	Afișare
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipul de document (&) al paginii, de ex. EFS (coduri: list_structure); gol: niciunul
 Documentation	Documentație
 Documents	Documente
 Done	Terminat
@@ -519,6 +521,7 @@ Remark	Observație
 Remove	Eliminare
 Remove from favorites	Eliminare din favorite
 Remove the boundary	Eliminați limita
+Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
 Repair	Reparație

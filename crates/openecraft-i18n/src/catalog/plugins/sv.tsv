@@ -59,7 +59,8 @@ Ambient temperature of the conductors in °C	Ledarnas omgivningstemperatur i °C
 An outline needs {} points at least	En kontur behöver minst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Förankring längs axeln: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, moturs
-Aspects separated by commas, e.g. function,location	Aspekter åtskilda med kommatecken, t.ex. function,location
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekter åtskilda med kommatecken, t.ex. function,location,document (document: dokumentslaget & i sidbeteckningen; utelämnas det tas dess koder bort)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekter åtskilda med kommatecken, t.ex. function,location,document; tomt: en nivå per sidbeteckning
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Tilldelar en placerad symbol en funktionsdefinition (beteckningar och schema överförs)
 Asynchronous motors add to the short-circuit current	Asynkronmotorer bidrar till kortslutningsströmmen
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatisk hårdvarukonfiguration: stationer för CPU:er och busskopplare, bussystem, kort till stationer, kortplatser, startadresser, punktadresser, IP-adresser och en linjetopologi
@@ -122,6 +123,8 @@ Chosen value	Valt värde
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Åskskyddets klass, 1 … 4 (I … IV; standard III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Avstånd, serviceutrymme, höjder, kollisionsklasser, termisk simulering och tillverkningsbarhet för skåplayouten
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Kapslingarnas klimat (IEC/TR 60890): effektförlust, innertemperatur, fläkt eller kylaggregat och värme som behövs; ändrar valfritt inställningarna för en av dem
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kod för en sidaspekt: klassificeringens namn, t.ex. IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kod för en sidaspekt: placera den före denna kod (kodernas ordning är sidornas ordning); standard: sist
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Kollisionsklass: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, en egen klass eller * för valfri
 Colour as #RRGGBB	Färg som #RRGGBB
 Column and row strips	Kolumn- och radlister
@@ -189,7 +192,7 @@ Default symbol key	Nyckel för standardsymbol
 Default value	Standardvärde
 Define the identifiers in use (default: true)	Definiera de använda beteckningarna (standard: true)
 Defines a reusable project function definition or changes it	Definierar en återanvändbar funktionsdefinition i projektet eller ändrar den
-Defines a structure identifier or changes its description	Definierar en strukturbeteckning eller ändrar dess beskrivning
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definierar en strukturbeteckning eller en kod för en sidaspekt (dokumentslag) eller ändrar dess beskrivning
 Defines a user property or changes it	Definierar en användaregenskap eller ändrar den
 Defines all identifiers in use and / or removes the definitions nobody uses	Definierar alla använda beteckningar och / eller tar bort de definitioner som ingen använder
 Definition to start from	Utgångsdefinition
@@ -827,6 +830,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Anger fältkabelvägen för en kabel: noder som den måste passera och avsnitt som den inte får använda
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Anger höjden för kapslingens underkant över golvet (höjderna för apparater, plintar och manöverdon kontrolleras)
 Sets the level (multi-level terminals) or jumper number of a terminal	Anger våningen (våningsplintar) eller bygelnumret för en plint
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Anger nivåerna i sidträdet (navigator, PDF-bokmärken, innehållsförteckning, sortering) och inom vad sidnummer räknas
 Sets the numbering scheme of the wires (only the given settings) and shows it	Anger numreringsschemat för ledningarna (endast de angivna inställningarna) och visar det
 Sets the plot frame of all pages that do not choose one	Anger ritningsramen för alla sidor som inte väljer någon
 Sets the shield and the outer diameter of a cable	Anger skärmen och ytterdiametern för en kabel
@@ -879,9 +883,10 @@ Smallest inner radius as a multiple of the thickness	Minsta innerradie som en mu
 Smallest room kept, m² (default 1; kept with the floor plan)	Minsta rum som behålls, m² (standard 1; sparas med planritningen)
 Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
 Springback in percent of the angle	Återfjädring i procent av vinkeln
-Start again on every page whose structure differs from the page before	Börja om på varje sida vars struktur skiljer sig från föregående sida
+Start again on every page whose designation (structure and document kind) differs from the page before	Börja om på varje sida vars beteckning (struktur och dokumentslag) skiljer sig från föregående sida
 Start and end are the same connection point	Början och slut är samma anslutningspunkt
 Start and end point of the line	Linjens start- och slutpunkt
 Start: device tag and connection point, e.g. -K1:A1	Start: apparatbeteckning och anslutningspunkt, t.ex. -K1:A1
@@ -1096,7 +1101,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false tar tillbaka godkännandet (standard true)
 foundation, ring or rod	foundation, ring eller rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted eller middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) eller product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) eller document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker eller other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (en stavhållare på taket) eller concrete_base (på platta tak)
 hose, tube or pipe	hose, tube eller pipe
@@ -1111,6 +1116,8 @@ mounted, problem or open	mounted, problem eller open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på takkrokar), tilted (lutat) eller east_west (öst-väst, platta tak); markmonterat: ground (på stolpar)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: ett nummer en gång per avsnitt) eller per_designation (&EFS/1 och &EMA/1)
+plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
 plug_in, saddle or wire	plug_in, saddle eller wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp eller canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc eller cable

@@ -3,7 +3,7 @@
 use openecraft_core::index::{DeviceEntry, Index, Loc};
 use openecraft_core::model::{natural_cmp, PageKind, Project};
 use openecraft_core::sections;
-use openecraft_core::structure::{self, Aspect, Dt};
+use openecraft_core::structure::{self, Dt};
 use openecraft_i18n::{tr_const, translate, Lang};
 use serde::{Deserialize, Serialize};
 
@@ -21,31 +21,10 @@ pub fn page_icon(kind: PageKind) -> &'static str {
     }
 }
 
-/// The pages `shown` (indices) grouped by their structure (`=A1+CAB1`), in the order
-/// the structures first occur; pages without structure have an empty one.
-pub fn structure_groups(prj: &Project, shown: &[usize]) -> Vec<(String, Vec<usize>)> {
-    let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
-    for &i in shown {
-        let st = structure::page_structure(&prj.pages[i]);
-        match groups.iter_mut().find(|g| g.0 == st) {
-            Some(g) => g.1.push(i),
-            None => groups.push((st, vec![i])),
-        }
-    }
-    groups
-}
-
-/// `=A1+CAB1  Pump station` (descriptions from the structure management).
-pub fn structure_title(prj: &Project, st: &str) -> String {
-    let dt = Dt::parse_structure(st);
-    let s = &prj.structures;
-    let desc: Vec<String> = Aspect::ALL.into_iter().filter_map(|a| s.entry(a, dt.get(a)).map(|e| e.description.clone())).filter(|d| !d.is_empty()).collect();
-    if desc.is_empty() {
-        st.to_string()
-    } else {
-        format!("{st}  {}", desc.join(", "))
-    }
-}
+/// The pages `shown` (indices) as the page tree of the project: grouped level by
+/// level by the aspects it chooses, otherwise by their whole designation
+/// (`=A1+CAB1&EFS`), the groups in the order their first page occurs.
+pub use openecraft_core::page_tree::{title as group_title, tree as page_tree, Group};
 
 /// Device tags grouped by their structure (=function+location), the groups in natural
 /// order; the tags keep their order.
@@ -181,12 +160,14 @@ pub struct SectionView {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct StructureView {
-    /// `=A1+CAB1`; empty: pages without structure.
+    /// `=A1+CAB1&EFS`: the group with those above it; empty: pages without structure.
     pub structure: String,
-    /// The structure with its descriptions.
+    /// The group's identifier with its description.
     pub title: String,
-    /// Ids of the pages.
+    /// Ids of the pages directly in the group.
     pub pages: Vec<u64>,
+    /// Level in the page tree: 0 at the top; a group follows the group it is in.
+    pub depth: usize,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -235,9 +216,10 @@ pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
         .map(|(id, _)| SectionView { id, parent: sections::get(prj, id).map_or(0, |s| s.parent), title: sections::title(prj, id) })
         .collect();
     let all: Vec<usize> = (0..prj.pages.len()).collect();
-    let structures = structure_groups(prj, &all)
+    let tree = page_tree(prj, &all);
+    let structures = openecraft_core::page_tree::flatten(&tree)
         .into_iter()
-        .map(|(st, pages)| StructureView { title: structure_title(prj, &st), structure: st, pages: pages.into_iter().map(|i| prj.pages[i].id).collect() })
+        .map(|(depth, g)| StructureView { title: group_title(prj, g), structure: g.designation.clone(), pages: g.pages.iter().map(|&i| prj.pages[i].id).collect(), depth })
         .collect();
     let groups = device_groups(idx.sorted_tags());
     let structured = groups.iter().any(|g| !g.0.is_empty());

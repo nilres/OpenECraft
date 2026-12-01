@@ -59,7 +59,8 @@ Ambient temperature of the conductors in °C	Температура окружа
 An outline needs {} points at least	Для контура требуется не менее {} точек
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Привязка вдоль оси: free, start:<mm>, center:<mm>, end:<mm> или stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Угол в градусах, против часовой стрелки
-Aspects separated by commas, e.g. function,location	Аспекты через запятую, например function,location
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекты через запятую, например function,location,document (document: вид документа & в обозначении листа; без него его коды удаляются)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекты через запятую, например function,location,document; пусто: один уровень на обозначение листа
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Назначает определение функции размещённому символу (обозначения и схема принимаются)
 Asynchronous motors add to the short-circuit current	Асинхронные двигатели увеличивают ток короткого замыкания
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Автоматическая аппаратная конфигурация: станции для CPU и шинных соединителей, шинные системы, назначение плат станциям, слоты, начальные адреса, адреса точек, IP-адреса и линейная топология
@@ -122,6 +123,8 @@ Chosen value	Выбранное значение
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Класс молниезащиты, 1 … 4 (I … IV; по умолчанию III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Зазоры, зона обслуживания, высоты, классы коллизий, тепловое моделирование и технологичность компоновки шкафа
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Климат корпусов (IEC/TR 60890): потери мощности, внутренняя температура, требуемый вентилятор или холодильный агрегат и обогрев; при необходимости изменяет настройки одного корпуса
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Код аспекта листа: название классификации, например IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Код аспекта листа: поставить перед этим кодом (порядок кодов задаёт порядок листов); по умолчанию: в конец
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Класс коллизий: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, собственный класс или * для любого
 Colour as #RRGGBB	Цвет в виде #RRGGBB
 Column and row strips	Полосы столбцов и строк
@@ -189,7 +192,7 @@ Default symbol key	Ключ символа по умолчанию
 Default value	Значение по умолчанию
 Define the identifiers in use (default: true)	Определить используемые идентификаторы (по умолчанию: true)
 Defines a reusable project function definition or changes it	Определяет многократно используемое определение функции проекта или изменяет его
-Defines a structure identifier or changes its description	Определяет идентификатор структуры или изменяет его описание
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Определяет идентификатор структуры или код аспекта листа (вид документа) либо изменяет его описание
 Defines a user property or changes it	Определяет пользовательское свойство или изменяет его
 Defines all identifiers in use and / or removes the definitions nobody uses	Определяет все используемые идентификаторы и / или удаляет неиспользуемые определения
 Definition to start from	Исходное определение
@@ -827,6 +830,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	Задаёт полевую трассу кабеля: узлы, через которые он должен пройти, и участки, которые нельзя использовать
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	Задаёт высоту нижнего края корпуса над полом (проверяются высоты устройств, клемм и органов управления)
 Sets the level (multi-level terminals) or jumper number of a terminal	Задаёт ярус (многоярусные клеммы) или номер перемычки клеммы
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Задаёт уровни дерева листов (навигатор, закладки PDF, содержание, сортировка) и то, в пределах чего считаются номера листов
 Sets the numbering scheme of the wires (only the given settings) and shows it	Задаёт схему нумерации проводов (только указанные настройки) и показывает её
 Sets the plot frame of all pages that do not choose one	Задаёт рамку всех листов, для которых она не выбрана
 Sets the shield and the outer diameter of a cable	Задаёт экран и наружный диаметр кабеля
@@ -879,9 +883,10 @@ Smallest inner radius as a multiple of the thickness	Минимальный вн
 Smallest room kept, m² (default 1; kept with the floor plan)	Наименьшее сохраняемое помещение, m² (по умолчанию 1; хранится с планом)
 Smallest web at cutouts	Минимальная перемычка у вырезов
 Smallest web between holes	Минимальная перемычка между отверстиями
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
 Springback in percent of the angle	Пружинение в процентах от угла
-Start again on every page whose structure differs from the page before	Начинать заново на каждом листе, структура которого отличается от предыдущего
+Start again on every page whose designation (structure and document kind) differs from the page before	Начинать заново на каждом листе, обозначение которого (структура и вид документа) отличается от предыдущего
 Start and end are the same connection point	Начало и конец – одна и та же точка подключения
 Start and end point of the line	Начальная и конечная точки линии
 Start: device tag and connection point, e.g. -K1:A1	Начало: обозначение устройства и точка подключения, например -K1:A1
@@ -1096,7 +1101,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
 foundation, ring or rod	foundation, ring или rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted или middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) или product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=), installation (++), location (+), product (-) или document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker или other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (держатель стержня на крыше) или concrete_base (на плоских крышах)
 hose, tube or pipe	hose, tube или pipe
@@ -1111,6 +1116,8 @@ mounted, problem or open	mounted, problem или open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond или accessory
 numbers or letters	numbers или letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на кровельных крюках), tilted (с наклоном) или east_west (восток-запад, плоские крыши); наземное поле: ground (на стойках)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (по умолчанию: номер один раз на раздел) или per_designation (&EFS/1 и &EMA/1)
+plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof или bottom
 plug_in, saddle or wire	plug_in, saddle или wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp или canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc или cable

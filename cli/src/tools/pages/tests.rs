@@ -21,6 +21,40 @@ fn pages_are_added_renamed_and_deleted() {
 }
 
 #[test]
+fn document_kinds_name_count_and_sort_the_pages() {
+    let mut s = new_session();
+    run(&mut s, "apply_structure_template", json!({ "template": "Document kinds IEC 61355-1 (DCC, examples)" })).unwrap();
+    let st = run(&mut s, "list_structure", json!({})).unwrap();
+    assert_eq!(st["aspects"], json!(["function", "location", "document"]));
+    assert_eq!((st["codes"][2]["identifier"].as_str(), st["schemes"]["document"].as_str()), (Some("&EFS"), Some("IEC 61355-1 (DCC)")));
+    run(&mut s, "set_page", json!({ "page": "1", "document": "&EFS" })).unwrap();
+    let tree = run(&mut s, "set_page_tree", json!({ "levels": "&", "numbers": "per_designation" })).unwrap();
+    assert_eq!(tree, json!({ "levels": ["document"], "numbers": "per_designation" }));
+    assert!(run(&mut s, "set_page_tree", json!({ "levels": "volume" })).is_err());
+    // Page numbers count per document kind.
+    let ema = run(&mut s, "add_page", json!({ "document": "EMA" })).unwrap();
+    assert_eq!((ema["name"].as_str(), ema["full_name"].as_str()), (Some("1"), Some("&EMA/1")));
+    assert_eq!(run(&mut s, "add_page", json!({ "document": "EFS" })).unwrap()["full_name"], "&EFS/2");
+    assert!(run(&mut s, "add_page", json!({ "document": "EMA", "name": "1" })).unwrap_err().contains("already exists"));
+    run(&mut s, "add_page", json!({ "document": "EAA", "name": "1" })).unwrap();
+    assert!(run(&mut s, "set_page", json!({ "page": "&EMA/1", "document": "E F" })).is_err());
+    // Sorted in the order of the codes.
+    let sorted = run(&mut s, "sort_pages", json!({})).unwrap();
+    assert_eq!(sorted["pages"], json!(["&EAA/1", "&EFS/1", "&EFS/2", "&EMA/1"]));
+    assert_eq!(run(&mut s, "list_pages", json!({})).unwrap()[0]["designation"], json!({ "document": "EAA" }));
+    // Codes are defined in their order, renamed and removed like identifiers.
+    run(&mut s, "define_structure", json!({ "aspect": "&", "id": "EMB", "description": "Cable diagrams", "before": "EMA" })).unwrap();
+    assert!(run(&mut s, "rename_structure", json!({ "aspect": "document", "id": "EMA", "new_id": "EMB" })).unwrap_err().contains("pass merge"));
+    assert_eq!(run(&mut s, "rename_structure", json!({ "aspect": "document", "id": "EMA", "new_id": "EMC" })).unwrap()["renamed"], 1);
+    run(&mut s, "remove_structure", json!({ "aspect": "document", "id": "EMB" })).unwrap();
+    assert!(run(&mut s, "define_structure", json!({ "aspect": "document", "id": "X", "before": "NOSUCH" })).is_err());
+    // Switching the page aspect off removes its codes; the pages keep theirs.
+    run(&mut s, "set_structure_aspects", json!({ "aspects": "function,location" })).unwrap();
+    let st = run(&mut s, "list_structure", json!({})).unwrap();
+    assert_eq!((st["aspects"].as_array().unwrap().len(), st["codes"][0]["defined"].as_bool()), (2, Some(false)));
+}
+
+#[test]
 fn released_pages_are_not_deleted() {
     let mut s = new_session();
     run(&mut s, "add_page", json!({ "kind": "schematic" })).unwrap();

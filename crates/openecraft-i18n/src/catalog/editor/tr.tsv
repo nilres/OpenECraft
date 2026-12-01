@@ -91,6 +91,7 @@ Accepted messages ({})	Kabul edilen mesajlar ({})
 Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add a command	Komut ekle
+Add a level	Düzey ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
 Add control point	Ara nokta ekle
 Add filter	Filtre ekle
@@ -332,6 +333,7 @@ Circuits of a generic manifold	Genel bir kollektörün devreleri
 Circuits of the schematic	Şemanın devreleri
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Yıldırımdan korunma sisteminin sınıfı: iniş iletkenlerinin aralığı, düz çatıların gözü ve koruma açısı
 Class {}	Sınıf {}
+Classification	Sınıflandırma
 Clear	Temizle
 Clear the search	Aramayı temizle
 Clearance	Açıklık mesafesi
@@ -394,6 +396,7 @@ Closed / filled	Kapalı / dolu
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
 Closes the project, asking to save unsaved changes, and shows the start page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
+Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
 Collision classes	Çakışma sınıfları
@@ -713,6 +716,7 @@ Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
+Earlier in the order of the pages	Sayfa sırasında daha önce
 Earth electrodes	Topraklama elektrotları
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Bir binanın topraklama elektrotları (temel ve halka topraklama, vaziyet planına tıklanan kazıklar) ve çatılarına tıklanarak yerleştirilen paratoner çubuklarıyla yıldırımdan korunması
 Earth rod placed at building {}; click for the next one · Esc: stop	{} binasına topraklama kazığı yerleştirildi; sonraki için tıklayın · Esc: dur
@@ -1099,6 +1103,7 @@ Large dot	Büyük nokta
 Larger texts and buttons for a touch screen at the workbench	Tezgâhtaki dokunmatik ekran için daha büyük metinler ve düğmeler
 Largest mesh	En büyük göz
 Last save confirmed by the project server: {}	Proje sunucusunun onayladığı son kayıt: {}
+Later in the order of the pages	Sayfa sırasında daha sonra
 Latitude, longitude	Enlem, boylam
 Layer	Katman
 Layer {}	Katman {}
@@ -1446,6 +1451,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Dokunmat
 On startup	Başlangıçta
 On the roof, joined to the air-termination conductors; move it to its place	Çatıda, yakalama iletkenlerine bağlı; yerine taşıyın
 One leaf	Tek kanat
+One level down	Bir seviye aşağı
+One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
@@ -1564,9 +1571,11 @@ Page macro	Sayfa makrosu
 Page macro {} inserted as page {}	{} sayfa makrosu {} sayfası olarak eklendi
 Page macro: {}	Sayfa makrosu: {}
 Page name / number	Sayfa adı / numarası
+Page numbers count	Sayfa numaralandırma
 Page properties…	Sayfa özellikleri…
 Page template {} saved	Sayfa şablonu {} kaydedildi
 Page templates (JSON) from another project	Başka bir projeden sayfa şablonları (JSON)
+Page tree	Sayfa ağacı
 Page {} (deleted)	Sayfa {} (silindi)
 Page {} ({})	Sayfa {} ({})
 Page {} is now page {}	{} sayfası artık {} sayfası
@@ -1575,6 +1584,7 @@ Page {} – {}	Sayfa {} – {}
 Pages and templates using the frame follow	Çerçeveyi kullanan sayfalar ve şablonlar değişikliği izler
 Pages of revision {}	Revizyon {} sayfaları
 Pages of the selected block	Seçili bloğun sayfaları
+Pages sorted by designation	Tanıma göre sıralanmış sayfalar
 Pages using it get the project default	Bunu kullanan sayfalar proje varsayılanını alır
 Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
 Pairs in schematic order (1-2, 3-4 …)	Şema sırasına göre çiftler (1-2, 3-4 …)
@@ -1589,6 +1599,7 @@ Parameter	Parametre
 Parameters	Parametreler
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Şablondan bir proje başlatılırken parametreler sorulur; formüller başka değerleri hesaplar. Her ikisi de projenin metinlerindeki {NAME} yer tutucularını doldurur. Koşulu olan bir sayfa (REPORTS=yes), koşul sağlanmadığında dışarıda bırakılır.
 Parent section	Üst bölüm
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Yalnızca sayfa tanımının parçası (=A1+CAB1&EFS/3): cihazlar onu devralmaz. Kapatmak kodlarını kaldırır
 Part of the profile: generic types or parts from the parts store	Profilin parçası: genel tipler veya parça deposundaki parçalar
 Part selection from the parts database	Parça veritabanından parça seçimi
 Part selection – {}	Parça seçimi – {}
@@ -1813,6 +1824,7 @@ Rename device	Cihazı yeniden adlandır
 Rename device…	Cihazı yeniden adlandır…
 Rename in the whole project	Tüm projede yeniden adlandır
 Rename property	Özelliği yeniden adlandır
+Renames the code on all pages	Kodu tüm sayfalarda yeniden adlandırır
 Renames the devices (all their functions, also on other pages)	Cihazları yeniden adlandırır (tüm fonksiyonları, diğer sayfalarda da)
 Renames the identifier on all pages and in all device tags	Tanımlayıcıyı tüm sayfalarda ve tüm cihaz etiketlerinde yeniden adlandırır
 Rename…	Yeniden adlandır…
@@ -2132,6 +2144,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Bazı tellerin uzunluğu yok: cihazlarını pano yerleşimine yerleştirin veya alan uzunluğunu ayarlayın.
 Sort by designation	Tanıma göre sırala
 Sort order	Sıralama
+Sort pages by designation	Sayfaları tanıma göre sırala
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sayfaları bölümleri içinde tanımlarına göre sıralar: sayfa ağacının seviyeleri ve belge türlerinin sırası (yapı yönetimi)
 Source language	Kaynak dil
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
@@ -2277,6 +2291,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	Yatay tel
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
 The lock was refused	Kilit reddedildi
 The logo is fitted into this area keeping its aspect ratio	Logo, en boy oranı korunarak bu alana sığdırılır
@@ -2294,6 +2309,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Açık proje yerel bir kurtarma kopyasıdır. Değişiklikleri proje sunucusuna kaydedilmedi; paylaşılan proje açılmadan önce bunları yerel olarak kaydetmeye veya atmaya siz karar verirsiniz.
 The page name gets the section number	Sayfa adı bölüm numarasını alır
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sayfa tipi, çizim çerçevesi, antet, yapı, açıklama ve tüm içerik kaydedilir.
+The pages are already in the order of their designation	Sayfalar zaten tanımlarının sırasında
 The pages it generated stay	Oluşturduğu sayfalar kalır
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
@@ -2554,7 +2570,9 @@ e.g. 400 V AC	ör. 400 V AC
 e.g. A1, PUMP.2	ör. A1, PUMP.2
 e.g. BU, BK, GNYE	ör. BU, BK, GNYE
 e.g. CAB1, FIELD	ör. CAB1, FIELD
+e.g. EFS	ör. EFS
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	ör. IEC 61355-1 (DCC)
 e.g. Motors	ör. Motorlar
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
 e.g. STARTER=DOL	ör. STARTER=DOL
@@ -2603,6 +2621,8 @@ own class	kendi sınıfı
 page {}	sayfa {}
 part number	parça numarası
 part {} not found	{} parçası bulunamadı
+per designation (&EFS/1 and &EMA/1)	tanım başına (&EFS/1 ve &EMA/1)
+per section	bölüm başına
 pin and socket	pin ve soket
 placed / provided by the parts	yerleştirilen / parçaların sağladığı
 reached: PL {}	ulaşılan: PL {}

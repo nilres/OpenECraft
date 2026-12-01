@@ -12,7 +12,7 @@ fn project(name: &str, company: &str) -> Project {
 fn entries_are_read_from_files_and_archives() {
     let prj = demo_project();
     let e = Entry::read("/p/demo.oec", prj.to_json().as_bytes(), true);
-    assert_eq!((e.name.as_str(), e.pages, e.format, e.archive), ("Demo conveyor", prj.pages.len(), crate::model::FORMAT, false));
+    assert_eq!((e.name.as_str(), e.pages, e.format, e.archive), ("Demo conveyor", prj.pages.len(), crate::model::BASE_FORMAT, false));
     assert!(e.devices > 3);
     assert_eq!(e.verified, Some((0, 0)));
     let z = archive::archive(&prj, &Default::default());

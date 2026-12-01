@@ -78,6 +78,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Code	Code
 Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
 Collision class	Botsingsklasse
@@ -148,6 +149,7 @@ Direction	Richting
 Discard	Verwerpen
 Discard changes	Wijzigingen verwerpen
 Display	Weergave
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
 Documentation	Documentatie
 Documents	Documenten
 Done	Gereed
@@ -519,6 +521,7 @@ Remark	Opmerking
 Remove	Verwijderen
 Remove from favorites	Verwijderen uit favorieten
 Remove the boundary	Grens verwijderen
+Remove the level	Niveau verwijderen
 Remove the lightning protection system	De bliksembeveiliging verwijderen
 Remove the reference point	Referentiepunt verwijderen
 Repair	Reparatie

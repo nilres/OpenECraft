@@ -7,14 +7,31 @@ fn pages_are_grouped_by_structure_in_their_order() {
     prj.pages[1].location = "CAB1".into();
     prj.pages[2].location = "CAB1".into();
     let all: Vec<usize> = (0..prj.pages.len()).collect();
-    let groups = structure_groups(&prj, &all);
+    let groups = page_tree(&prj, &all);
     // Pages without structure stay together, wherever they are.
-    assert_eq!(groups[0].0, "");
-    assert_eq!(groups[0].1[0], 0);
-    assert_eq!(groups[1], ("+CAB1".to_string(), vec![1, 2]));
+    assert_eq!(groups[0].designation, "");
+    assert_eq!(groups[0].pages[0], 0);
+    assert_eq!((groups[1].designation.as_str(), groups[1].pages.as_slice()), ("+CAB1", &[1, 2][..]));
     assert_eq!(groups.len(), 2);
-    assert_eq!(groups.iter().map(|g| g.1.len()).sum::<usize>(), prj.pages.len());
-    assert_eq!(structure_title(&prj, "+CAB1"), "+CAB1");
+    assert_eq!(groups.iter().map(|g| g.pages.len()).sum::<usize>(), prj.pages.len());
+    assert_eq!(group_title(&prj, &groups[1]), "+CAB1");
+}
+
+#[test]
+fn the_view_shows_the_page_tree_with_depths() {
+    let mut prj = sample::demo_project();
+    prj.structures.page_tree = vec!["location".into(), "document".into()];
+    prj.structures.define_code("document", "EFS", "Circuit diagrams", None);
+    for pg in &mut prj.pages[1..3] {
+        pg.location = "CAB1".into();
+        pg.designation.insert("document".into(), "EFS".into());
+    }
+    let view = project_view(&prj, &Index::build(&prj), Lang::En);
+    let rows: Vec<(usize, &str, &str)> = view.structures.iter().map(|g| (g.depth, g.structure.as_str(), g.title.as_str())).collect();
+    assert_eq!(rows[..2], [(0, "", ""), (0, "+CAB1", "+CAB1")]);
+    assert_eq!(rows[2], (1, "+CAB1&EFS", "&EFS  Circuit diagrams"));
+    assert_eq!(view.structures[2].pages, vec![prj.pages[1].id, prj.pages[2].id]);
+    assert_eq!(view.pages[1].full_name, format!("+CAB1&EFS/{}", prj.pages[1].name));
 }
 
 #[test]

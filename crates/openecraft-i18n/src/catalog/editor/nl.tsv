@@ -91,6 +91,7 @@ Accepted messages ({})	Geaccepteerde meldingen ({})
 Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add a command	Een opdracht toevoegen
+Add a level	Niveau toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
 Add control point	Steunpunt toevoegen
 Add filter	Filter toevoegen
@@ -332,6 +333,7 @@ Circuits of a generic manifold	Groepen van een generieke verdeler
 Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
 Class {}	Klasse {}
+Classification	Classificatie
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
 Clearance	Vrije ruimte
@@ -394,6 +396,7 @@ Closed / filled	Gesloten / gevuld
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
+Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
 Collision classes	Botsingsklassen
@@ -713,6 +716,7 @@ Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
+Earlier in the order of the pages	Eerder in de volgorde van de pagina's
 Earth electrodes	Aardelektroden
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Aardelektroden van een gebouw (funderings- en ringaarde, aardpennen met een klik in de situatietekening) en zijn bliksembeveiliging met de opvangstaven die met een klik op de daken worden geplaatst
 Earth rod placed at building {}; click for the next one · Esc: stop	Aardpen bij gebouw {} geplaatst; klik voor de volgende · Esc: stoppen
@@ -1099,6 +1103,7 @@ Large dot	Grote punt
 Larger texts and buttons for a touch screen at the workbench	Grotere teksten en knoppen voor een aanraakscherm aan de werkbank
 Largest mesh	Grootste maas
 Last save confirmed by the project server: {}	Laatste door de projectserver bevestigde opslag: {}
+Later in the order of the pages	Later in de volgorde van de pagina's
 Latitude, longitude	Breedtegraad, lengtegraad
 Layer	Laag
 Layer {}	Laag {}
@@ -1446,6 +1451,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	Op een t
 On startup	Bij het starten
 On the roof, joined to the air-termination conductors; move it to its place	Op het dak, verbonden met de opvanggeleiders; verplaats hem naar zijn plaats
 One leaf	Eén vleugel
+One level down	Eén niveau omlaag
+One level up	Eén niveau omhoog
 One row per label	Eén rij per label
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
@@ -1564,9 +1571,11 @@ Page macro	Paginamacro
 Page macro {} inserted as page {}	Paginamacro {} ingevoegd als pagina {}
 Page macro: {}	Paginamacro: {}
 Page name / number	Paginanaam / -nummer
+Page numbers count	Paginanummering
 Page properties…	Pagina-eigenschappen…
 Page template {} saved	Paginasjabloon {} opgeslagen
 Page templates (JSON) from another project	Paginasjablonen (JSON) uit een ander project
+Page tree	Paginaboom
 Page {} (deleted)	Pagina {} (verwijderd)
 Page {} ({})	Pagina {} ({})
 Page {} is now page {}	Pagina {} is nu pagina {}
@@ -1575,6 +1584,7 @@ Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Pagina's en sjablonen die het kader gebruiken, volgen
 Pages of revision {}	Pagina's van revisie {}
 Pages of the selected block	Pagina's van het geselecteerde blok
+Pages sorted by designation	Pagina's gesorteerd op aanduiding
 Pages using it get the project default	Pagina's die het gebruiken, krijgen de projectstandaard
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
@@ -1589,6 +1599,7 @@ Parameter	Parameter
 Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Alleen deel van de pagina-aanduiding (=A1+CAB1&EFS/3): apparaten erven het niet. Uitschakelen verwijdert de codes ervan
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
 Part selection – {}	Artikelselectie – {}
@@ -1813,6 +1824,7 @@ Rename device	Apparaat hernoemen
 Rename device…	Apparaat hernoemen…
 Rename in the whole project	Hernoemen in het hele project
 Rename property	Eigenschap hernoemen
+Renames the code on all pages	Hernoemt de code op alle pagina's
 Renames the devices (all their functions, also on other pages)	Hernoemt de apparaten (al hun functies, ook op andere pagina's)
 Renames the identifier on all pages and in all device tags	Hernoemt de aanduiding op alle pagina's en in alle apparaataanduidingen
 Rename…	Naam wijzigen…
@@ -2132,6 +2144,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Sommige draden hebben geen lengte: plaats hun apparaten in de kastlay-out of stel de veldlengte in.
 Sort by designation	Sorteren op benaming
 Sort order	Sorteervolgorde
+Sort pages by designation	Pagina's sorteren op aanduiding
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorteert de pagina's binnen hun secties op hun aanduiding: de niveaus van de paginaboom en de volgorde van de documentsoorten (structuurbeheer)
 Source language	Brontaal
 Space	Spatiebalk
 Space behind the door that devices must keep free (door-mounted devices, handles)	Ruimte achter de deur die apparaten vrij moeten houden (deurinbouwapparaten, handgrepen)
@@ -2277,6 +2291,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	De horizontale draad
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
@@ -2294,6 +2309,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Het geopende project is een lokale herstelkopie. De wijzigingen ervan zijn niet op de projectserver opgeslagen; voordat het gedeelde project opent, beslist u of u ze lokaal opslaat of verwerpt.
 The page name gets the section number	De paginanaam krijgt het sectienummer
 The page type, plot frame, title block, structure, description and the whole content are saved.	Het paginatype, het plotkader, het titelblok, de structuur, de beschrijving en de volledige inhoud worden opgeslagen.
+The pages are already in the order of their designation	De pagina's staan al in de volgorde van hun aanduiding
 The pages it generated stay	De gegenereerde pagina's blijven behouden
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
@@ -2554,7 +2570,9 @@ e.g. 400 V AC	bijv. 400 V AC
 e.g. A1, PUMP.2	bijv. A1, PUMP.2
 e.g. BU, BK, GNYE	bijv. BU, BK, GNYE
 e.g. CAB1, FIELD	bijv. CAB1, FIELD
+e.g. EFS	bijv. EFS
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
+e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
 e.g. Motors	bijv. Motoren
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
 e.g. STARTER=DOL	bijv. STARTER=DOL
@@ -2603,6 +2621,8 @@ own class	eigen klasse
 page {}	pagina {}
 part number	artikelnummer
 part {} not found	artikel {} niet gevonden
+per designation (&EFS/1 and &EMA/1)	per aanduiding (&EFS/1 en &EMA/1)
+per section	per sectie
 pin and socket	pen en bus
 placed / provided by the parts	geplaatst / door de artikelen geleverd
 reached: PL {}	bereikt: PL {}

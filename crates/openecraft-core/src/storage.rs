@@ -27,7 +27,7 @@ pub mod merge;
 use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
-use crate::model::{Page, Project, FORMAT};
+use crate::model::{Page, Project};
 use openecraft_i18n::tr_fmt;
 use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeStruct};
@@ -189,7 +189,7 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
         let skip = |field: &str| (own_pages && field == PAGES) || kept.fields.contains(&field);
         prj.serialize(Capture { skip: &skip }).map_err(unwritable)
     })?;
-    project.insert("format".into(), raw(&FORMAT));
+    project.insert("format".into(), raw(&prj.file_format()));
     for (field, rule) in RULES {
         let Some(raw) = project.remove(*field) else { continue };
         let folder = format!("data/{field}");

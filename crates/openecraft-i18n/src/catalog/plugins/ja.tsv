@@ -57,7 +57,8 @@ Ambient temperature of the conductors in °C	導体の周囲温度 (°C)
 An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
-Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
 Asynchronous motors add to the short-circuit current	誘導電動機が短絡電流に寄与する
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	自動ハードウェア構成: CPU とバスカプラーのステーション、バスシステム、カードのステーションへの割り当て、スロット、開始アドレス、ポイントアドレス、IP アドレス、ライントポロジー
@@ -120,6 +121,8 @@ Chosen value	選択した値
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	雷保護システムのクラス、1 … 4 (I … IV、既定 III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	盤レイアウトのクリアランス、サービススペース、高さ、干渉クラス、熱シミュレーション、製造性
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	エンクロージャーの温度管理 (IEC/TR 60890): 損失電力、内部温度、必要なファンまたはクーラーとヒーター。必要に応じてエンクロージャーの設定を変更します
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	ページアスペクトのコード: 分類の名前、例: IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	ページアスペクトのコード: このコードの前に配置します (コードの順序がページの順序になります)。既定: 末尾
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	干渉クラス: power、drive、control、signal、terminal、rail、duct、busbar、cutout、accessory、独自のクラス、またはすべての場合は *
 Colour as #RRGGBB	色（#RRGGBB）
 Column and row strips	列と行の区域帯
@@ -187,7 +190,7 @@ Default symbol key	既定シンボルのキー
 Default value	既定値
 Define the identifiers in use (default: true)	使用中の識別子を定義する (既定: true)
 Defines a reusable project function definition or changes it	再利用可能なプロジェクト機能定義を定義または変更します
-Defines a structure identifier or changes its description	構造識別子を定義するか、その説明を変更します
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	構造識別子またはページアスペクトのコード (文書種別) を定義するか、その説明を変更します
 Defines a user property or changes it	ユーザープロパティを定義または変更します
 Defines all identifiers in use and / or removes the definitions nobody uses	使用中のすべての識別子を定義するか、どこでも使用されていない定義を削除します (または両方)
 Definition to start from	元にする定義
@@ -821,6 +824,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	ケーブルのフィールドルート定義 (通過必須のノードと使用禁止の区間) を設定します
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	床面からのエンクロージャー下端の高さを設定します (デバイス、端子、操作部の高さがチェックされます)
 Sets the level (multi-level terminals) or jumper number of a terminal	端子の段 (多段端子) またはジャンパー番号を設定します
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	ページツリーのレベル (ナビゲーター、PDF ブックマーク、目次、並べ替え) と、ページ番号を数える範囲を設定します
 Sets the numbering scheme of the wires (only the given settings) and shows it	電線の番号付けスキームを設定 (指定した設定のみ) して表示します
 Sets the plot frame of all pages that do not choose one	図枠を選択していないすべてのページの図枠を設定します
 Sets the shield and the outer diameter of a cable	ケーブルのシールドと外径を設定します
@@ -873,9 +877,10 @@ Smallest inner radius as a multiple of the thickness	板厚に対する最小内
 Smallest room kept, m² (default 1; kept with the floor plan)	残す最小の部屋、m²（既定 1。平面図と一緒に保存）
 Smallest web at cutouts	切り欠きの最小残し幅
 Smallest web between holes	穴間の最小残し幅
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Spare terminals at the end of the strip	端子台の末尾の予備端子
 Springback in percent of the angle	角度に対するスプリングバック (%)
-Start again on every page whose structure differs from the page before	構造が前のページと異なるページごとに番号をリセットする
+Start again on every page whose designation (structure and document kind) differs from the page before	識別子 (構造と文書種別) が前のページと異なるページごとに番号をリセットする
 Start and end are the same connection point	始点と終点が同じ接続ポイントです
 Start and end point of the line	線の始点と終点
 Start: device tag and connection point, e.g. -K1:A1	始点: デバイスタグと接続ポイント (例: -K1:A1)
@@ -1090,7 +1095,7 @@ error, warning, info, off, or default to take the change back	error、warning、
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing、wall_mounted、end_free_standing、end_wall_mounted、middle_free_standing、middle_wall_mounted、または middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=)、installation (++)、location (+)、または product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=)、installation (++)、location (+)、product (-)、または document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland、emc_gland、connector、strain_relief、shield_clamp、protective_hose、end_sleeve、marker または other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 hose, tube or pipe	hose、tube、または pipe
@@ -1105,6 +1110,8 @@ mounted, problem or open	mounted、problem または open
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (既定: セクションごとに 1 回番号を付ける) または per_designation (&EFS/1 と &EMA/1)
+plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof、または bottom
 plug_in, saddle or wire	plug_in、saddle または wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp、または canopen
 project, page, device, function, terminal, plc or cable	project、page、device、function、terminal、plc または cable

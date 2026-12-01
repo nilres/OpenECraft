@@ -90,6 +90,7 @@ Accepted messages ({})	已接受的消息 ({})
 Active	激活
 Actuators on the door	柜门上的操作元件
 Add a command	添加命令
+Add a level	添加层级
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
 Add control point	添加控制点
 Add filter	添加筛选
@@ -328,6 +329,7 @@ Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	防雷系统的类别：引下线间距、平屋顶网格和保护角
 Class {}	类别 {}
+Classification	分类
 Clear	清除
 Clear the search	清除搜索
 Clearance	间距
@@ -390,6 +392,7 @@ Closed / filled	闭合 / 填充
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
 Closes the project, asking to save unsaved changes, and shows the start page	关闭项目，询问是否保存未保存的更改，并显示起始页
+Codes of the structure management	结构标识符管理的代码
 Collaboration	协作
 Collect texts from the project	从项目中收集文本
 Collision classes	碰撞类别
@@ -706,6 +709,7 @@ Duct fill limit	线槽填充限值
 Duplicate	复制
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
+Earlier in the order of the pages	在页顺序中前移
 Earth electrodes	接地极
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建筑物的接地极（基础接地极和环形接地极，在总平面图中单击放置的垂直接地极）及其防雷，包括在屋顶上单击放置的接闪杆
 Earth rod placed at building {}; click for the next one · Esc: stop	垂直接地极已放置在建筑物 {} 处；单击放置下一个 · Esc：结束
@@ -1082,6 +1086,7 @@ Large dot	大圆点
 Larger texts and buttons for a touch screen at the workbench	为工作台触摸屏提供更大的文字和按钮
 Largest mesh	最大网格
 Last save confirmed by the project server: {}	项目服务器确认的上次保存：{}
+Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
 Layer	图层
 Layer {}	图层 {}
@@ -1419,6 +1424,8 @@ On a touch screen; trackpads leave three-finger gestures to the system.	适用�
 On startup	启动时
 On the roof, joined to the air-termination conductors; move it to its place	在屋顶上，连接到接闪导体；将其移到所需位置
 One leaf	单扇
+One level down	下移一级
+One level up	上移一级
 One row per label	每个标签一行
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
@@ -1537,9 +1544,11 @@ Page macro	页宏
 Page macro {} inserted as page {}	已将页宏 {} 插入为页 {}
 Page macro: {}	页宏：{}
 Page name / number	页名 / 页码
+Page numbers count	页码计数
 Page properties…	页属性…
 Page template {} saved	已保存页模板 {}
 Page templates (JSON) from another project	来自其他项目的页模板 (JSON)
+Page tree	页树
 Page {} (deleted)	页 {}（已删除）
 Page {} ({})	页 {}（{}）
 Page {} is now page {}	页 {} 现在是页 {}
@@ -1548,6 +1557,7 @@ Page {} – {}	页 {} – {}
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
 Pages of revision {}	修订 {} 的页
 Pages of the selected block	所选块的页
+Pages sorted by designation	已按标识排序的页
 Pages using it get the project default	使用它的页将获得项目默认值
 Pages, panel layout and plans	页面、安装板布局和平面图
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
@@ -1561,6 +1571,7 @@ Parameter	参数
 Parameters	参数
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	从模板新建项目时会询问参数；公式计算其他值。两者都会填入项目文本中的 {NAME}。带条件 (REPORTS=yes) 的页在条件不成立时会被省略。
 Parent section	上级分节
+Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	仅为页标识的一部分 (=A1+CAB1&EFS/3)：设备不继承它。关闭后会删除其代码
 Part of the profile: generic types or parts from the parts store	型材的部件：通用类型或部件库中的部件
 Part selection from the parts database	从部件数据库中选择部件
 Part selection – {}	部件选择 – {}
@@ -1779,6 +1790,7 @@ Rename device	重命名设备
 Rename device…	重命名设备…
 Rename in the whole project	在整个项目中重命名
 Rename property	重命名属性
+Renames the code on all pages	在所有页上重命名该代码
 Renames the devices (all their functions, also on other pages)	重命名设备（其所有功能，包括其他页上的功能）
 Renames the identifier on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符
 Rename…	重命名…
@@ -2093,6 +2105,8 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	部分导线没有长度：请在安装板布局中放置其设备或设置字段长度。
 Sort by designation	按标识排序
 Sort order	排序顺序
+Sort pages by designation	按标识对页排序
+Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	在各分节内按标识对页排序：页树的层级和文档类型的顺序（结构标识符管理）
 Source language	源语言
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
@@ -2237,6 +2251,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The horizontal wire	水平导线
 The items are selected and moved together	这些元素将一起被选择和移动
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	上次保存失败：{}。您的更改未保存到项目服务器；自动保存将重试。
+The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -2254,6 +2269,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	打开的项目是本地恢复副本。其更改未保存在项目服务器上；在打开共享项目之前，由您决定将其保存到本地还是放弃。
 The page name gets the section number	页名称获得分节号
 The page type, plot frame, title block, structure, description and the whole content are saved.	将保存页类型、图框、标题栏、结构、描述和全部内容。
+The pages are already in the order of their designation	页已按其标识排序
 The pages it generated stay	其生成的页保留
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
@@ -2512,7 +2528,9 @@ e.g. 400 V AC	例如 400 V AC
 e.g. A1, PUMP.2	例如 A1、PUMP.2
 e.g. BU, BK, GNYE	例如 BU、BK、GNYE
 e.g. CAB1, FIELD	例如 CAB1、FIELD
+e.g. EFS	例如 EFS
 e.g. HALL1, PLANT2	例如 HALL1、PLANT2
+e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
 e.g. Motors	例如 电机
 e.g. NAME=Pump; POWER={POWER}	例如 NAME=Pump; POWER={POWER}
 e.g. STARTER=DOL	例如 STARTER=DOL
@@ -2559,6 +2577,8 @@ own class	自有类别
 page {}	页 {}
 part number	部件编号
 part {} not found	未找到部件 {}
+per designation (&EFS/1 and &EMA/1)	按标识 (&EFS/1 和 &EMA/1)
+per section	按分节
 pin and socket	插针和插孔
 placed / provided by the parts	已放置 / 由部件提供
 reached: PL {}	已达到：PL {}

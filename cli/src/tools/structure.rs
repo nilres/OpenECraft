@@ -3,7 +3,7 @@
 
 use super::{optional, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::structure::{self, Aspect, Structures};
+use openecraft_core::structure::{self, Structures};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -17,7 +17,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "apply_structure_template",
-        help: tr_const!("Applies a structure template: the aspects of the pages and its identifiers"),
+        help: tr_const!("Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)"),
         params: &[
             optional("template", Kind::Str, tr_const!("Name of a built-in template (list_structure_templates)")),
             optional("path", Kind::Str, tr_const!("Template file written by export_structure_template")),
@@ -27,7 +27,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "export_structure_template",
-        help: tr_const!("Writes the structure management (aspects, identifiers, work areas) as a template file"),
+        help: tr_const!("Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file"),
         params: &[optional("path", Kind::Str, tr_const!("Output file; without it the content is returned"))],
         needs_project: true,
         run: export_template,
@@ -39,7 +39,7 @@ fn list_templates(_: &mut Session, _: &Args) -> Result<Value, String> {
         json!({
             "name": t.name,
             "aspects": t.aspects.iter().map(|a| a.key()).collect::<Vec<_>>(),
-            "identifiers": t.entries.iter().map(|(a, id, _)| a.format(id)).collect::<Vec<_>>(),
+            "identifiers": t.entries.iter().map(|(a, id, _)| a.format(id)).chain(t.codes.iter().filter_map(|(k, id, _)| structure::page_aspect(k).map(|k| k.format(id)))).collect::<Vec<_>>(),
         })
     });
     Ok(Value::Array(list.collect()))
@@ -59,8 +59,7 @@ fn apply_template(s: &mut Session, a: &Args) -> Result<Value, String> {
         _ => return Err(tr("Give either template or path").into()),
     };
     let prj = s.project()?;
-    let aspects: Vec<&str> = prj.structures.page_aspects().into_iter().map(Aspect::key).collect();
-    Ok(json!({ "added": added, "aspects": aspects }))
+    Ok(json!({ "added": added, "aspects": prj.structures.aspect_keys() }))
 }
 
 fn export_template(s: &mut Session, a: &Args) -> Result<Value, String> {

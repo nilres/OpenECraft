@@ -78,6 +78,7 @@ Clearance top	Etäisyys ylhäällä
 Clearances	Etäisyydet
 Client	Tilaaja
 Close	Sulje
+Code	Koodi
 Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
@@ -148,6 +149,7 @@ Direction	Suunta
 Discard	Hylkää
 Discard changes	Hylkää muutokset
 Display	Esitys
+Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sivun dokumenttilaji (&), esim. EFS (koodit: list_structure); tyhjä: ei mitään
 Documentation	Dokumentaatio
 Documents	Dokumentit
 Done	Valmis
@@ -519,6 +521,7 @@ Remark	Huomautus
 Remove	Poista
 Remove from favorites	Poista suosikeista
 Remove the boundary	Poista raja
+Remove the level	Poista taso
 Remove the lightning protection system	Poista ukkossuojaus
 Remove the reference point	Poista vertailupiste
 Repair	Korjaus

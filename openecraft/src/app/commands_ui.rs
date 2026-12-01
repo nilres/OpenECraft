@@ -339,6 +339,15 @@ impl App {
             Cmd::NewSection => self.new_section(),
             Cmd::PageProperties => self.page_props = Some(page),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
+            Cmd::SortPages => {
+                let id = self.session.prj.pages[page].id;
+                if openecraft_core::page_tree::sort_pages(&mut self.session.prj) {
+                    self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
+                    self.notify(ctx, tr("Pages sorted by designation"));
+                } else {
+                    self.notify(ctx, tr("The pages are already in the order of their designation"));
+                }
+            }
             Cmd::MovePageUp => self.session.page = ops::move_page(&mut self.session.prj, page, page - 1),
             Cmd::MovePageDown => self.session.page = ops::move_page(&mut self.session.prj, page, page + 1),
             // A page with contents is deleted after the confirmation (`delete_page_window`).

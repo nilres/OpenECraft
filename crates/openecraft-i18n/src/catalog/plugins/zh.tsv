@@ -57,7 +57,8 @@ Ambient temperature of the conductors in °C	导体的环境温度 (°C)
 An outline needs {} points at least	轮廓至少需要 {} 个点
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	沿轴的锚定：free、start:<mm>、center:<mm>、end:<mm> 或 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度），逆时针
-Aspects separated by commas, e.g. function,location	方面，以逗号分隔，例如 function,location
+Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	方面，以逗号分隔，例如 function,location,document（document：页标识中的文档类型 &；省略它会删除其代码）
+Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	方面，以逗号分隔，例如 function,location,document；留空：每个页标识一个层级
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	将功能定义分配给已放置的符号（采用标识和方案）
 Asynchronous motors add to the short-circuit current	异步电机会增大短路电流
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	自动硬件组态：CPU 和总线耦合器的站、总线系统、卡件到站的分配、插槽、起始地址、点地址、IP 地址和线形拓扑
@@ -120,6 +121,8 @@ Chosen value	所选值
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	防雷系统的类别，1 … 4（I … IV；默认 III）
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	安装板布局的间距、维护空间、高度、碰撞类别、热仿真和可制造性
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	机柜温控 (IEC/TR 60890)：功率损耗、内部温度、所需的风扇或冷却装置以及加热；也可更改某一机柜的设置
+Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	页方面的代码：分类的名称，例如 IEC 61355-1 (DCC)
+Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	页方面的代码：放在此代码之前（代码的顺序即页的顺序）；默认：放在末尾
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	碰撞类别：power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory、自有类别或 * 表示任意
 Colour as #RRGGBB	颜色，格式 #RRGGBB
 Column and row strips	列和行条
@@ -187,7 +190,7 @@ Default symbol key	默认符号键
 Default value	默认值
 Define the identifiers in use (default: true)	定义已使用的标识符（默认：true）
 Defines a reusable project function definition or changes it	定义或更改可重用的项目功能定义
-Defines a structure identifier or changes its description	定义结构标识符或更改其描述
+Defines a structure identifier or a code of a page aspect (document kind) or changes its description	定义结构标识符或页方面的代码（文档类型），或更改其描述
 Defines a user property or changes it	定义或更改用户属性
 Defines all identifiers in use and / or removes the definitions nobody uses	定义所有已使用的标识符和 / 或移除无人使用的定义
 Definition to start from	起始定义
@@ -821,6 +824,7 @@ Sets the distance between two collision classes or lets them overlap; replaces t
 Sets the field route definition of a cable: nodes it must pass and segments it must not use	设置电缆的现场路径定义：必须经过的节点和不得使用的布线段
 Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)	设置机柜底部的离地高度（将检查设备、端子和操作元件的高度）
 Sets the level (multi-level terminals) or jumper number of a terminal	设置端子的层（多层端子）或跳线编号
+Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	设置页树的层级（导航器、PDF 书签、目录、排序）以及页码在什么范围内计数
 Sets the numbering scheme of the wires (only the given settings) and shows it	设置导线的编号方案（仅设置给定的项）并显示
 Sets the plot frame of all pages that do not choose one	设置所有未选择图框的页的图框
 Sets the shield and the outer diameter of a cable	设置电缆的屏蔽和外径
@@ -873,9 +877,10 @@ Smallest inner radius as a multiple of the thickness	最小内半径为厚度的
 Smallest room kept, m² (default 1; kept with the floor plan)	保留的最小房间，m²（默认 1；随平面图保存）
 Smallest web at cutouts	开孔处最小筋宽
 Smallest web between holes	孔间最小筋宽
+Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
 Spare terminals at the end of the strip	端子排末端的备用端子
 Springback in percent of the angle	回弹量，以角度的百分比表示
-Start again on every page whose structure differs from the page before	在结构与前一页不同的每一页重新开始
+Start again on every page whose designation (structure and document kind) differs from the page before	在标识（结构和文档类型）与前一页不同的每一页重新开始
 Start and end are the same connection point	起点和终点是同一个连接点
 Start and end point of the line	线的起点和终点
 Start: device tag and connection point, e.g. -K1:A1	起点：设备标识符和连接点，例如 -K1:A1
@@ -1090,7 +1095,7 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false 撤销接受（默认 true）
 foundation, ring or rod	foundation、ring 或 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing、wall_mounted、end_free_standing、end_wall_mounted、middle_free_standing、middle_wall_mounted 或 middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=)、installation (++)、location (+) 或 product (-)
+function (=), installation (++), location (+), product (-) or document (&)	function (=)、installation (++)、location (+)、product (-) 或 document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 或 other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder（屋顶上的接闪杆支架）或 concrete_base（平屋顶上）
 hose, tube or pipe	hose、tube 或 pipe
@@ -1105,6 +1110,8 @@ mounted, problem or open	mounted, problem 或 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 或 accessory
 numbers or letters	numbers 或 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel（在屋面挂钩上）、tilted（倾斜）或 east_west（东西向，平屋顶）；地面安装：ground（在立柱上）
+per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section（默认：每个分节编号一次）或 per_designation (&EFS/1 和 &EMA/1)
+plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof 或 bottom
 plug_in, saddle or wire	plug_in, saddle 或 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp 或 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 或 cable

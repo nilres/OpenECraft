@@ -2,6 +2,21 @@ use super::*;
 use crate::sample::demo_project;
 
 #[test]
+fn the_table_of_contents_shows_the_levels_of_the_page_tree() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let plain = table(&prj, &an, ReportKind::TableOfContents);
+    assert_eq!(plain.headers.len(), 4);
+    prj.pages[1].designation.insert("document".into(), "EFS".into());
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::TableOfContents);
+    assert_eq!(t.header_texts(), ["Page", "Document kind", "Description", "Type", "Devices"]);
+    assert_eq!((t.rows[0][1].as_str(), t.rows[1][1].as_str()), ("", "EFS"));
+    prj.structures.page_tree = vec!["location".into(), "document".into()];
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::TableOfContents);
+    assert_eq!(t.header_texts()[..3], ["Page", "Location", "Document kind"]);
+}
+
+#[test]
 fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
     use crate::parts::Part;
     let mut prj=Project::default();
