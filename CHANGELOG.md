@@ -44,7 +44,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (`page:1`) or a subproject that is given such a name refuses it and lists the full
   names, instead of taking the first of the pages; a full name several pages have (merged
   projects) is refused too. The full name of a page names it as before, and commands such
-  as `set_page` now take full names too.
+  as `set_page` now take full names too. An import of change requests (CSV or JSON) that
+  gives such a name in *Pages* is refused before it changes anything.
 - **Title bar of the system:** *Settings › Appearance › Use the title bar of the system*
   gives the main window on Windows and Linux the title bar of the system back. Some
   graphics drivers draw a window without it shifted, with a black edge at the top and
