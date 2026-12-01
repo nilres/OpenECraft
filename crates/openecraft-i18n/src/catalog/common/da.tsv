@@ -226,6 +226,7 @@ Harness data	Ledningsnetdata
 Harness tag, e.g. -WH1	Ledningsnettets betegnelse, f.eks. -WH1
 Harness {} has no wires	Ledningsnet {} har ingen ledninger
 Harnesses	Ledningsnet
+Heating	Opvarmning
 Height	Højde
 Height above floor	Højde over gulv
 Highest short-circuit current	Højeste kortslutningsstrøm
@@ -339,6 +340,7 @@ Never	Aldrig
 New group	Ny gruppe
 New installation	Ny installation
 New name	Nyt navn
+Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side
 No	Nej
@@ -370,6 +372,7 @@ No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
 Nominal size	Nominel størrelse
+None	Ingen
 Not OK	Ikke OK
 Not a language code: {}	Ikke en sprogkode: {}
 Not a macro file: {}	Ikke en makrofil: {}

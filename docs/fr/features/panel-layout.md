@@ -1113,6 +1113,62 @@ Aucune des deux n'a de goulottes : chaque conducteur y est posé par le routage 
 sorte que les forts courants passent par les barres et que seul ce qui peut être
 courbé avec son rayon est un fil.
 
+## Armoires de comptage : l'assistant et les règles des gestionnaires de réseau
+
+*Fichier › Nouveau › Assistant d'armoire de comptage…* (aussi sur la page d'accueil)
+planifie une armoire de comptage et sa distribution à partir de quelques réponses et
+crée le projet. Il demande, étape par étape :
+
+- **Emplacement :** le pays, l'adresse du site et le gestionnaire de réseau. Le code
+  postal ou la ville suggère le gestionnaire ; les règles applicables y sont affichées
+  avec leurs documents.
+- **Bâtiment :** maison individuelle ou bifamiliale, immeuble collectif ou bâtiment
+  commercial, le nombre de logements, un compteur des services généraux, une pompe à
+  chaleur, des points de charge et une installation PV, chacun sur le compteur du
+  logement ou sur un compteur propre.
+- **Fabricants :** un par rôle : le système d'armoire avec ses panneaux, les
+  disjoncteurs de branchement sélectifs, les disjoncteurs et interrupteurs différentiels,
+  le parafoudre. Un rôle qu'un fabricant ne peut pas remplir prend un article générique
+  et le résumé l'indique.
+- **Armoire :** rangées, fixation du compteur, le calibre des disjoncteurs de branchement
+  sélectifs, un champ multimédia ; la face avant des armoires est dessinée telle qu'elle
+  est planifiée.
+- **Circuits et résumé :** les circuits monophasés d'un logement, les modules à garder
+  libres, les compteurs avec leurs articles et les remarques.
+
+L'assistant détermine d'abord ce dont l'installation a besoin sans fabricant : les
+emplacements de compteur et la fixation des compteurs, un disjoncteur de branchement
+sélectif avant chaque compteur, un interrupteur principal après lui là où les règles
+l'exigent, un comptage sur transformateurs au-delà de la limite du comptage direct, les
+circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis il
+cherche les articles dans les catalogues des fabricants choisis. Le projet reçoit une
+page de garde, le schéma unifilaire, l'alimentation principale avec les compteurs, une
+page par interrupteur différentiel, les armoires avec leurs panneaux de comptage, de
+distribution et multimédia (les disjoncteurs de branchement sélectifs sur le jeu de
+barres de l'espace de raccordement, les appareils de la distribution sur les rails), la
+nomenclature et la liste des appareils.
+
+Les règles viennent de profils : un profil national (Allemagne : VDE-AR-N 4100 et la TAB
+2026) et un par gestionnaire de réseau par-dessus, avec leurs documents, le jour de leur
+dernière comparaison avec ceux-ci et l'indication s'ils ont été lus dans les documents
+mêmes. Le pays, le gestionnaire de réseau et le site d'un projet se trouvent dans
+*Propriétés du projet* (*Raccordement au réseau*). La vérification *Règles du
+gestionnaire de réseau* compare les armoires de comptage avec eux : fixations des
+compteurs, zone du point de raccordement (APZ), espace pour appareils supplémentaires
+(RfZ), câblage des compteurs, disjoncteurs de branchement sélectifs, interrupteurs
+principaux, parafoudre, comptage sur transformateurs, schéma de liaison à la terre et
+modules libres. Ses messages nomment le profil ; un profil non comparé à ses documents
+le signale. Les profils fournis sont un point de départ, pas un remplacement des
+documents du gestionnaire de réseau.
+
+Une entreprise ajoute ses propres profils sous forme de fichiers JSON
+(`import_grid_profiles` ; un profil ou une liste, à la place d'un profil fourni de même
+identifiant) et les partage sur le serveur d'articles comme bibliothèque
+`grid_operators`. Commandes : `grid_settings`, `grid_operators` (aussi par code postal
+ou ville), `grid_requirements`, `import_grid_profiles`, `export_grid_profiles`,
+`module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`, `generate_meter_cabinet` ; la ligne de commande
+démarre un projet avec `new_project --wizard`.
+
 ## Baies 19 pouces
 
 Le système d'armoire *Baie 19 pouces* (`rack19`, *Espace de montage › Nouvelle

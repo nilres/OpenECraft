@@ -5,6 +5,26 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Meter cabinet wizard and the rules of the grid operators** (#265): *File › New ›
+  Meter cabinet wizard…* plans a meter cabinet and its distribution from a few answers
+  (site and grid operator, building, units, general supply, heat pump, charging points,
+  PV) and creates the project: single-line diagram, main supply with the meters,
+  circuit pages, the cabinets with their panels and devices, bill of materials. It works
+  out the meter places, selective main circuit breakers, main switches, circuits and
+  module spaces without a manufacturer, then takes the parts of the manufacturer chosen
+  for each role (cabinet system, selective main circuit breakers, protective devices,
+  surge arrester), generic ones where it has none. Grid operator profiles (national
+  rules of Germany after VDE-AR-N 4100 and the TAB 2026 with seven grid operators,
+  national entries for Austria, Switzerland, the Netherlands, France and Spain) are
+  JSON data with their documents and the day they were checked; a postcode or a town
+  suggests the operator. The new check *Grid operator rules* compares any project's
+  meter cabinets with them. Meter cabinets, panels and device roles are read typed from
+  the part data; generic meter cabinets after DIN VDE 0603-1 and the selective main
+  circuit breakers of Hager, Siemens and ABB join the catalogs. Commands:
+  `grid_settings`, `grid_operators`, `grid_requirements`, `import_grid_profiles`,
+  `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
+  `generate_meter_cabinet`, `new_project --wizard`
+  ([panel layout](docs/features/panel-layout.md#meter-cabinets-the-wizard-and-the-rules-of-the-grid-operators)).
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template

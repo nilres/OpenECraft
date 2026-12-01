@@ -15,6 +15,7 @@ pub enum Cmd {
     Backstage,
     StartPage,
     NewProject,
+    ProjectWizard,
     NewFromTemplateFile,
     OpenDemo,
     OpenExample,
@@ -301,6 +302,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::Backstage,
     Cmd::StartPage,
     Cmd::NewProject,
+    Cmd::ProjectWizard,
     Cmd::NewFromTemplateFile,
     Cmd::OpenDemo,
     Cmd::OpenExample,
@@ -479,6 +481,8 @@ pub static ALL: &[Def] = &[
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
     d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tool(ToolPane::Start),
     d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
+    d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
+        .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),
     d(C::NewFromTemplateFile, "new_from_template_file", tr_const!("From a template file…"), I::Template)
         .tip(tr_const!("Any project file: its settings, forms, structure, potentials and pages start the new project")),
     d(C::OpenDemo, "open_demo", tr_const!("Open demo project"), I::Book),

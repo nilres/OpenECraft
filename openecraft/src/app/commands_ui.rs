@@ -247,6 +247,10 @@ impl App {
                 self.floating.retain(|p| !commands::pane_needs_project(*p));
                 self.remote.list();
             }
+            Cmd::ProjectWizard => {
+                self.backstage = None;
+                self.wizard_ui.open(self.session.prj.grid.profiles.clone());
+            }
             Cmd::NewFromTemplateFile => self.io.open(ctx, Purpose::ProjectTemplate),
             Cmd::OpenDemo => self.replace_project(sample::demo_project(), None),
             Cmd::OpenExample => match self.pending_example.take().and_then(|key| sample::example(key).map(|prj| (key, prj))) {

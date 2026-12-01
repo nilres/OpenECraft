@@ -364,3 +364,18 @@ fn following_a_cross_reference_opens_the_page_and_selects_the_counterpart() {
     s.goto(s.session.prj.pages.len(), 0);
     assert_eq!(s.session.page, 0, "a page that does not exist is not opened");
 }
+
+#[test]
+fn the_console_runs_the_meter_cabinet_wizard() {
+    let mut s = studio();
+    ok(&mut s, "open", "lamp_circuit");
+    loaded(&mut s);
+    let line = r#"generate_meter_cabinet --wizard '{"building": "two_family", "units": 2, "general": true, "operator": "de-stromnetz-berlin", "makers": {"protection": "Hager"}}'"#;
+    let answer = ok(&mut s, "run", line);
+    let answer: Value = serde_json::from_str(answer.as_str().unwrap()).unwrap();
+    assert_eq!(answer["plan"]["meters"].as_array().unwrap().len(), 3);
+    assert_eq!(s.session.prj.grid.operator, "de-stromnetz-berlin");
+    assert!(!s.session.prj.layout.enclosures.is_empty());
+    let rules = ok(&mut s, "run", "grid_requirements");
+    assert!(rules.as_str().unwrap().contains("Stromnetz Berlin"));
+}

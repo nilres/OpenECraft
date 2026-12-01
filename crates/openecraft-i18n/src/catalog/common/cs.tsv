@@ -226,6 +226,7 @@ Harness data	Data kabelového svazku
 Harness tag, e.g. -WH1	Označení kabelového svazku, např. -WH1
 Harness {} has no wires	Kabelový svazek {} nemá žádné vodiče
 Harnesses	Kabelové svazky
+Heating	Topení
 Height	Výška
 Height above floor	Výška nad podlahou
 Highest short-circuit current	Nejvyšší zkratový proud
@@ -339,6 +340,7 @@ Never	Nikdy
 New group	Nová skupina
 New installation	Nová instalace
 New name	Nový název
+Next	Další
 Next inspection	Příští revize
 Next page	Další stránka
 No	Ne
@@ -370,6 +372,7 @@ No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
 Nominal size	Jmenovitá světlost
+None	Žádné
 Not OK	Nevyhovuje
 Not a language code: {}	Nejde o kód jazyka: {}
 Not a macro file: {}	Nejde o soubor maker: {}

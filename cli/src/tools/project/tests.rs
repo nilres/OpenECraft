@@ -132,3 +132,13 @@ fn projects_of_other_programs_are_imported() {
     assert_eq!((&seen["importer"], &seen["notes"], &seen["parameters"][0]["name"]), (&json!("epr"), &json!([]), &json!("fit")));
     assert_eq!(s.project().unwrap().info.name, "Changed");
 }
+
+#[test]
+fn new_project_from_the_wizard() {
+    let mut s = session();
+    let info = run(&mut s, "new_project", json!({ "wizard": { "building": "two_family", "units": 2, "general": true, "operator": "de-stromnetz-berlin", "site": { "street": "Unter den Linden 1" } } })).unwrap();
+    assert_eq!(info["name"].as_str(), Some("Unter den Linden 1"));
+    assert_eq!(s.project().unwrap().grid.operator, "de-stromnetz-berlin");
+    assert_eq!(s.project().unwrap().layout.enclosures.len(), 1);
+    assert!(run(&mut s, "new_project", json!({ "wizard": { "units": "many" }, "discard": true })).unwrap_err().contains("wizard"));
+}

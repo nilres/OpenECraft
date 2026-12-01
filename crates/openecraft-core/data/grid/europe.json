@@ -1,0 +1,113 @@
+[
+  {
+    "id": "at",
+    "name": "Austria (TAEV)",
+    "country": "AT",
+    "documents": [
+      { "title": "TAEV, Technische Anschlussbedingungen fuer den Anschluss an oeffentliche Versorgungsnetze, with the implementing provisions of the grid operators", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The national TAEV applies with implementing provisions of each grid operator or federal state.",
+      "No rules are entered for Austria yet: check the meter place against the documents of the grid operator."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "at-tinetz",
+    "name": "TINETZ-Tiroler Netze GmbH",
+    "country": "AT",
+    "documents": [
+      { "title": "Ausfuehrungsbestimmungen zu den TAEV, Tirol", "url": "https://www.tinetz.at/uploads/tx_bh/ausfuehrungsbestimmungen_taev_tirol.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the implementing provisions."],
+    "rules": {}
+  },
+  {
+    "id": "ch",
+    "name": "Switzerland (WV-CH)",
+    "country": "CH",
+    "documents": [
+      { "title": "VSE, Werkvorschriften WV-CH 2021", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The Werkvorschriften WV-CH serve as technical connection conditions, with regional supplements of the grid operators.",
+      "No rules are entered for Switzerland yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "ch-ebl",
+    "name": "EBL (Genossenschaft Elektra Baselland)",
+    "country": "CH",
+    "documents": [
+      { "title": "Regionale Werkvorschriften 2022", "url": "https://www.ebl.ch/hubfs/Regionale%20Werkvorschriften%202022.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the regional Werkvorschriften."],
+    "rules": {}
+  },
+  {
+    "id": "nl",
+    "name": "Netherlands (NEN 2768)",
+    "country": "NL",
+    "documents": [
+      { "title": "NEN 2768, Meterruimten en bijbehorende voorzieningen", "url": "" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "NEN 2768 sets the meter cupboard; the grid operators add guidelines.",
+      "No rules are entered for the Netherlands yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "nl-liander",
+    "name": "Liander N.V.",
+    "country": "NL",
+    "documents": [
+      { "title": "Richtlijnen meterkast (2024-11)", "url": "https://www.liander.nl/-/media/files/kv-meterkast-richtlijnen/202411_richtlijnen-meterkast.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": ["No rules are entered yet: see the guidelines."],
+    "rules": {}
+  },
+  {
+    "id": "fr",
+    "name": "France (NF C 14-100)",
+    "country": "FR",
+    "documents": [
+      { "title": "NF C 14-100, Installations de branchement a basse tension", "url": "https://www.boutique.afnor.org/fr-fr/norme/nf-c14100/installations-de-branchement-a-basse-tension/fa192206/261079" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "NF C 14-100 covers the service connection up to the meter; Enedis publishes the layouts of the panels.",
+      "No rules are entered for France yet."
+    ],
+    "rules": {}
+  },
+  {
+    "id": "es",
+    "name": "Spain (REBT ITC-BT-16)",
+    "country": "ES",
+    "documents": [
+      { "title": "Reglamento electrotecnico para baja tension, ITC-BT-16", "url": "https://boe.es/buscar/pdf/2002/BOE-A-2002-18099-consolidado.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "More than 16 meters need a room of their own (ITC-BT-16); the distributors add their particular specifications.",
+      "No rules are entered for Spain yet."
+    ],
+    "rules": {}
+  }
+]

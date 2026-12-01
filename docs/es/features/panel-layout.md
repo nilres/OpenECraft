@@ -1088,6 +1088,61 @@ Ninguno de los dos tiene canaletas: cada conductor lo tiende en ellos el tendido
 modo que las corrientes elevadas circulan por las barras y solo es un hilo lo que se
 puede doblar con su radio.
 
+## Armarios de contadores: el asistente y las reglas de las distribuidoras
+
+*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de inicio)
+planifica un armario de contadores y su distribución a partir de unas pocas respuestas
+y crea el proyecto. Pregunta paso a paso:
+
+- **Ubicación:** el país, la dirección del emplazamiento y la distribuidora. El código
+  postal o la localidad sugiere la distribuidora; las reglas aplicables allí se muestran
+  con sus documentos.
+- **Edificio:** vivienda unifamiliar o bifamiliar, edificio de viviendas o comercial, el
+  número de unidades, un contador de servicios comunes, una bomba de calor, puntos de
+  carga y una instalación FV, cada uno en el contador de la vivienda o en un contador
+  propio.
+- **Fabricantes:** uno por función: el sistema de armario con sus paneles, los
+  interruptores automáticos selectivos de acometida, los interruptores automáticos y
+  diferenciales, el descargador de sobretensiones. Una función que un fabricante no
+  pueda cubrir la toma un artículo genérico y el resumen lo indica.
+- **Armario:** filas, fijación del contador, la intensidad de los interruptores
+  selectivos de acometida, un campo multimedia; el frente de los armarios se dibuja tal
+  como está planificado.
+- **Circuitos y resumen:** los circuitos monofásicos de una unidad, los módulos que deben
+  quedar libres, los contadores con sus artículos y las notas.
+
+El asistente determina primero lo que necesita la instalación sin fabricante: los
+puestos de contador y la fijación de los contadores, un interruptor selectivo de
+acometida antes de cada contador, un interruptor principal después donde las reglas lo
+piden, medida indirecta por encima del límite de la medida directa, los circuitos tras
+interruptores diferenciales y los módulos que ocupan. Luego busca los artículos en los
+catálogos de los fabricantes elegidos. El proyecto recibe una portada, el esquema
+unifilar, la alimentación principal con los contadores, una página por interruptor
+diferencial, los armarios con sus paneles de contadores, distribución y multimedia (los
+interruptores selectivos de acometida sobre el embarrado del espacio de conexión, los
+aparatos de la distribución sobre los carriles), la lista de materiales y la lista de
+dispositivos.
+
+Las reglas proceden de perfiles: uno nacional (Alemania: VDE-AR-N 4100 y la TAB 2026) y
+uno por distribuidora encima, con sus documentos, el día de su última comparación con
+ellos y si se leyeron en los propios documentos. El país, la distribuidora y el
+emplazamiento de un proyecto están en *Propiedades del proyecto* (*Conexión a la red*).
+La comprobación *Reglas de la distribuidora* compara con ellas los armarios de
+contadores: fijaciones de contador, zona del punto de conexión (APZ), espacio para
+aparatos adicionales (RfZ), cableado de los contadores, interruptores selectivos de
+acometida, interruptores principales, descargador de sobretensiones, medida indirecta,
+esquema de conexión a tierra y módulos libres. Sus mensajes nombran el perfil; un perfil
+no comparado con sus documentos lo indica. Los perfiles incluidos son un punto de
+partida, no un sustituto de los documentos de la distribuidora.
+
+Una empresa añade sus propios perfiles como archivos JSON (`import_grid_profiles`; un
+perfil o una lista, en lugar de uno incluido del mismo id) y los comparte en el servidor
+de artículos como biblioteca `grid_operators`. Comandos: `grid_settings`,
+`grid_operators` (también por código postal o localidad), `grid_requirements`,
+`import_grid_profiles`, `export_grid_profiles`, `module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
+`generate_meter_cabinet`; la línea de comandos empieza un proyecto con
+`new_project --wizard`.
+
 ## Racks de 19 pulgadas
 
 El sistema de envolventes *Rack de 19 pulgadas* (`rack19`, *Espacio de montaje › Nueva

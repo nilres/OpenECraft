@@ -1078,6 +1078,7 @@ Breaking capacity: 100 kA".into();
         p.tech_data = format!("Cores: {cores}\nCross-section: {cs}\nCable form: Flat\nWidth: {width} mm\nThickness: {thick} mm");
     }
 
+    meter::parts(&mut c);
     door_fronts(&mut c);
     let mut parts = c.parts;
     parts.iter_mut().for_each(add_generated_models);
@@ -1580,6 +1581,7 @@ const DARK_INSIDE: [u8; 3] = [46, 48, 52];
 /// The pushers of push-in terminals.
 const PUSHER: [u8; 3] = [236, 116, 34];
 
+pub(crate) mod meter;
 mod models;
 mod mounting;
 pub use mounting::GLAND_GAP;

@@ -893,6 +893,7 @@ fn with_data(out: &mut Project, src: &Project) {
         workflow,
         baselines,
         electrical,
+        grid,
         property_db,
         format: _,
         field,
@@ -943,6 +944,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.workflow = workflow.clone();
     out.baselines = baselines.clone();
     out.electrical = electrical.clone();
+    out.grid = grid.clone();
     out.property_db = property_db.clone();
     out.field = field.clone();
     out.subprojects = subprojects.clone();
@@ -993,6 +995,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         workflow,
         baselines,
         electrical,
+        grid,
         property_db,
         field,
         subprojects,
@@ -1044,6 +1047,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *workflow == b.workflow
         && *baselines == b.baselines
         && *electrical == b.electrical
+        && *grid == b.grid
         && *property_db == b.property_db
         && *field == b.field
         && *subprojects == b.subprojects

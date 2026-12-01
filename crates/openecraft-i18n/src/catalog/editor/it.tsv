@@ -927,7 +927,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configura
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header row	Riga di intestazione
 Heat map	Mappa termica
-Heating	Riscaldamento
 Heating elements, heating circuit manifolds and control boxes	Elementi riscaldanti, collettori di riscaldamento e scatole di regolazione
 Height (mm)	Altezza (mm)
 Height above sea level	Quota sul livello del mare
@@ -1401,7 +1400,6 @@ No subprojects were taken out of this project.	Da questo progetto non è stato e
 No terminal strips: place terminals in a schematic first.	Nessuna morsettiera: posiziona prima i morsetti in uno schema.
 No user symbols yet. Create one or copy a built-in symbol.	Ancora nessun simbolo utente. Creane uno o copia un simbolo integrato.
 Node	Nodo
-None	Nessuno
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
 Not a page template file: {}	Non è un file di modelli di pagina: {}

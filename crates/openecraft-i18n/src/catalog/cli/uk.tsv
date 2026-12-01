@@ -6,7 +6,6 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Адреса сервера Vault, напр. https://vault.example.com
 Adds a page	Додає сторінку
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Додає зображення (наприклад, логотип компанії) до основного напису проєкту; без файлу показується логотип проєкту
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Додає до проєкту бібліотеку форм компанії із сервера виробів (основні написи, схеми звітів, рамки креслень)
 Adds the definitions and schemes of a property library file to the project	Додає до проєкту визначення та схеми з файлу бібліотеки властивостей
 All project files of a folder	Усі файли проєктів із папки
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Також повертати фасети: значення груп, виробників, каталогів, життєвого циклу й технічних даних з їхньою кількістю

@@ -926,7 +926,6 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апар�
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header row	Рядок заголовка
 Heat map	Теплова карта
-Heating	Обігрів
 Heating elements, heating circuit manifolds and control boxes	Нагрівальні елементи, розподільники опалення та регулювальні коробки
 Height (mm)	Висота (мм)
 Height above sea level	Висота над рівнем моря
@@ -1400,7 +1399,6 @@ No subprojects were taken out of this project.	З цього проєкту не
 No terminal strips: place terminals in a schematic first.	Немає клемних колодок: спочатку розмістіть клеми на схемі.
 No user symbols yet. Create one or copy a built-in symbol.	Символів користувача ще немає. Створіть символ або скопіюйте вбудований.
 Node	Вузол
-None	Немає
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 Not a page template file: {}	Не файл шаблонів сторінок: {}

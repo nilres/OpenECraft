@@ -6,7 +6,6 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault-palvelimen osoite, esim. https://vault.example.com
 Adds a page	Lisää sivun
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lisää kuvan (esim. yrityksen logon) projektin nimiöön; ilman tiedostoa se näyttää projektin logon
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Lisää projektiin osapalvelimen yrityksen lomakekirjaston (nimiöt, raporttimallit, piirustuskehykset)
 Adds the definitions and schemes of a property library file to the project	Lisää ominaisuuskirjastotiedoston määrittelyt ja skeemat projektiin
 All project files of a folder	Kansion kaikki projektitiedostot
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Palauta myös fasetit: ryhmien, valmistajien, luetteloiden, elinkaaren ja teknisten tietojen arvot lukumäärineen

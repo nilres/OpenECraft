@@ -1,0 +1,175 @@
+[
+  {
+    "id": "de",
+    "name": "Germany (VDE-AR-N 4100, TAB 2026)",
+    "country": "DE",
+    "documents": [
+      { "title": "VDE-AR-N 4100:2026-04, Technische Anschlussregeln Niederspannung", "url": "https://www.vde.com/de/fnn/arbeitsgebiete/tar/tar-niederspannung" },
+      { "title": "BDEW, Technische Anschlussbedingungen Niederspannung (TAB 2026)", "url": "https://www.bdew.de/energie/technische-anschlussbedingungen-niederspannung-tab-2026/" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "VDE-AR-N 4100 itself was not read: the values come from the BDEW TAB 2026 and summaries of the manufacturers. The 2019 edition may be applied until 31 March 2027.",
+      "Meter field 450 mm high: 300 mm for the meter and 150 mm room for additional devices (RfZ, 12 modules) for the smart meter gateway and the control box (section 14a EnWG).",
+      "Connection room before the meter (NAR) 300 mm high with a 5-pole busbar and the selective main circuit breaker, operable by laypersons, lockable and sealable. The main line must not enter from above.",
+      "Connection room after the meter (AAR) 300 mm high, no circuit distributor: main switch or residual current device, main line branch terminal, control terminal strip, RJ45 (CLS), up to three single-phase circuits up to 16 A, surge arrester of type 1 or 2.",
+      "Since the 2026 edition a main switch in the AAR is required after a meter place for 3-point mounting, not after a BKE-I place.",
+      "Connection point zone (APZ) at least 300 mm high with its own sealable cover, at the top or bottom edge inside the cabinet, supplied from the NAR, with a Cat. 5 link to the RfZ.",
+      "Main supply for at least 63 A, sized to DIN 18015-1, voltage drop at most 0.5 %. Meter wiring at least 10 mm2 flexible.",
+      "Direct metering up to 63 A; above it the metering is agreed with the grid operator (semi-indirect up to 200 A after VDE-AR-N 4100).",
+      "The metering point operator decides between direct and transformer-rated metering and between 3-point mounting and plug-in meters; the grid operator gives the network system and the size of the service fuse.",
+      "The surge arrester follows from DIN VDE 0100-443 and -534; a combined arrester may sit in the NAR."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"],
+      "direct_metering_max": 63.0,
+      "main_breaker": true,
+      "main_breaker_default": 35.0,
+      "main_breaker_max": 63.0,
+      "main_switch_three_point": true,
+      "apz": true,
+      "rfz": true,
+      "rfz_height": 150.0,
+      "surge_protection": true,
+      "surge_type1": true,
+      "meter_wiring": 10.0
+    }
+  },
+  {
+    "id": "de-stromnetz-berlin",
+    "name": "Stromnetz Berlin GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzungen und Konkretisierungen zur TAB NS Nord 2023, v2.0", "url": "https://www.stromnetz.berlin/files/globalassets/dokumente/technische-anschlussbedingungen/tab-ns-nord-2023/Ergaenzungen_Konkretisierungen_TAB_NS_Nord_2023_v2-0.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "eHZ on BKE-I by default, or 3-point mounting with a complete adapter.",
+      "3-point mounting for mainly commercial buildings (over 30,000 kWh a year or over 30 kW) and above 63 A.",
+      "Direct meters up to 100 A under conditions; current transformers 250, 500 and 1000 A.",
+      "APZ required in outdoor cabinets.",
+      "Mobile network at the meter at least -100 dBm (LTE), else a conduit to a place with reception."
+    ],
+    "postcodes": ["10115-14199"],
+    "towns": ["Berlin"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-netze-bw",
+    "name": "Netze BW GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzung zur TAB 2023 durch die Netze BW", "url": "https://assets.cdn.netze-bw.de/xytfb1vrn7of/1hliYAzGOiWEc8OCg00wyO/94ebcd0aa8b911c5fbcc377f83e371a2/ergaenzung-zur-tab-2023-durch-die-netze-bw.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "TN-C system at the connection point.",
+      "Load profile metering (over 100,000 kWh a year) needs a meter place for 3-point mounting and a 3-point control field: fuse up to 16 A / 25 kA, 7-core control cable.",
+      "Cabinets for transformer-rated metering must be of a type-sampled design."
+    ],
+    "rules": {
+      "network": "tn"
+    }
+  },
+  {
+    "id": "de-n-ergie",
+    "name": "N-ERGIE Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Erlaeuterungen und Hinweise zu Kapitel 7 der TAB (Zaehlerplaetze)", "url": "https://www.n-ergie-netz.de/public/remotemedien/media/nng/partner_2/installateur_1/info_1/strom_9/N_Erlaeuterungen_Hinweise_Kapitel_7.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "The customer chooses between 3-point mounting and BKE-I.",
+      "A meter place for 3-point mounting needs a meter plug-in terminal.",
+      "Fields of the TSG type for ripple control with a B10 A / 25 kA circuit breaker and 7-pole control terminals."
+    ],
+    "postcodes": ["90402-90491"],
+    "towns": ["Nuernberg", "Nürnberg"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-westnetz",
+    "name": "Westnetz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Anforderungen und Hinweise zu gMSB-Zaehlerplaetzen", "url": "https://www.westnetz.de/content/dam/revu-global/westnetz/documents/bauen/ihr-weg-zum-netzanschluss/niederspannung/250901-anforderungen-hinweise-gmsb-zaehlerplaetze.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it.",
+      "BKE-I is the standard, 3-point mounting for load profile and transformer-rated metering.",
+      "No control terminal strip in the APZ or the RfZ.",
+      "A meter place for 3-point mounting without a control field or BKE-AZ adapter needs an additional room for additional devices (zRfZ)."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  },
+  {
+    "id": "de-avacon",
+    "name": "Avacon Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Erlaeuternde Ergaenzungen der Avacon Netz GmbH zur TAB NS Nord", "url": "https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/Energie_anschliessen/Stromnetz/TAB/Erl%C3%A4uternde_Erg%C3%A4nzungen_Avacon_Netz_GmbH_TAB_NS_Nord.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it.",
+      "A 3-pole main switch (not a residual current device) in the AAR after every meter.",
+      "BKE-I preferred.",
+      "Transformer-rated metering above 32 A / 44 A of continuous load."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"],
+      "main_switch_every_meter": true
+    }
+  },
+  {
+    "id": "de-bayernwerk",
+    "name": "Bayernwerk Netz GmbH",
+    "country": "DE",
+    "documents": [
+      { "title": "Informationen fuer Elektrotechniker", "url": "https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/kommunen/installateure/bayernwerk-informationen-elektrotechniker.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": false,
+    "notes": [
+      "The document could not be opened; the rules come from summaries of it and from manufacturer tools.",
+      "BKE-I for new installations up to 63 A.",
+      "No audio-frequency ripple control; a control field only on request."
+    ],
+    "rules": {
+      "meter_mountings": ["ehz"],
+      "control_field": false
+    }
+  },
+  {
+    "id": "de-bs-netz",
+    "name": "BS|NETZ GmbH (Braunschweig)",
+    "country": "DE",
+    "documents": [
+      { "title": "Ergaenzende Hinweise zu Zaehlerplaetzen 2026", "url": "https://www.bs-netz.de/fileadmin/BSNetz/Main_Menu/Partner/Installateure/Downloads___Links/Strom/Ergaenzende-Hinweise-zu-Zaehlerplaetzen-2026-4.pdf" }
+    ],
+    "checked": "2026-11-30",
+    "verified": true,
+    "notes": [
+      "Drawings for both meter mountings with selective main circuit breaker, surge arrester, APZ and a 6 A fuse."
+    ],
+    "postcodes": ["38100-38126"],
+    "towns": ["Braunschweig"],
+    "rules": {
+      "meter_mountings": ["ehz", "three_point"]
+    }
+  }
+]

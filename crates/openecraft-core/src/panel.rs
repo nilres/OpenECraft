@@ -36,6 +36,7 @@ pub mod earthing;
 pub mod fit;
 pub mod floorplan;
 pub mod lightning;
+pub mod modules;
 pub mod order;
 pub mod plot;
 mod points;

@@ -161,6 +161,7 @@ impl App {
         self.section_properties_window(ctx);
         self.whats_new_window(ctx);
         self.template_windows(ctx);
+        self.wizard_window(ctx);
     }
 
     /// What is done while a project opens (its analysis is built in the background):
@@ -431,6 +432,8 @@ impl App {
                 });
                 ui.end_row();
             });
+            ui.separator();
+            super::wizard_ui::grid_connection(ui, &mut self.session.prj.grid);
             ui.separator();
             // The list fills the height the user gives the dialog (at least a few rows)
             // and scrolls; the slack below keeps the window from growing with it.

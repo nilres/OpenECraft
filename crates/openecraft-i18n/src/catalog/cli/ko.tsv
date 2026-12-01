@@ -6,7 +6,6 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault 서버 주소(예: https://vault.example.com)
 Adds a page	페이지를 추가합니다
 Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	프로젝트의 표제란에 이미지(예: 회사 로고)를 추가합니다. 파일이 없으면 프로젝트 로고를 표시합니다
-Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	부품 서버의 회사 양식 라이브러리(표제란, 보고서 체계, 플롯 프레임)를 프로젝트에 추가합니다
 Adds the definitions and schemes of a property library file to the project	속성 라이브러리 파일의 정의와 스키마를 프로젝트에 추가합니다
 All project files of a folder	폴더의 모든 프로젝트 파일
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	패싯도 반환: 그룹, 제조업체, 카탈로그, 수명 주기 및 기술 데이터의 값과 개수

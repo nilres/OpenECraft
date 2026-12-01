@@ -226,6 +226,7 @@ Harness data	Kábelköteg-adatok
 Harness tag, e.g. -WH1	A kábelköteg azonosítója, pl. -WH1
 Harness {} has no wires	A(z) {} kábelkötegnek nincsenek vezetékei
 Harnesses	Kábelkötegek
+Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság
 Highest short-circuit current	Legnagyobb zárlati áram
@@ -339,6 +340,7 @@ Never	Soha
 New group	Új csoport
 New installation	Új létesítés
 New name	Új név
+Next	Következő
 Next inspection	Következő felülvizsgálat
 Next page	Következő oldal
 No	Nem
@@ -370,6 +372,7 @@ No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 Nominal size	Névleges méret
+None	Nincs
 Not OK	Nem OK
 Not a language code: {}	Nem nyelvkód: {}
 Not a macro file: {}	Nem makrófájl: {}

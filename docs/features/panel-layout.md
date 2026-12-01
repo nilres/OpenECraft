@@ -956,6 +956,55 @@ measured ones, the coupling switches of the NA protection fed from busbar termin
 Neither has cable ducts: every conductor in them is laid by the 3D routing, so the
 high currents run over the bars and only what can be bent with its radius is a wire.
 
+## Meter cabinets: the wizard and the rules of the grid operators
+
+*File › New › Meter cabinet wizard…* (also on the start page) plans a meter cabinet
+and its distribution from a few answers and creates the project. It asks, step by step:
+
+- **Location:** the country, the address of the site and the grid operator. The
+  postcode or the town suggests the operator; the rules that apply there are shown with
+  their documents.
+- **Building:** single- or two-family house, apartment or commercial building, the
+  number of units, a meter for the general supply, a heat pump, charging points and a
+  PV system, each on the household meter or on a meter of its own.
+- **Manufacturers:** one for each role: the cabinet system with its panels, the
+  selective main circuit breakers, the circuit breakers and residual current devices,
+  the surge arrester. A role a manufacturer cannot fill takes a generic part and the
+  summary lists it.
+- **Cabinet:** rows, meter mounting, the rating of the selective main circuit breakers,
+  a media field; the front of the cabinets is drawn as it is planned.
+- **Circuits and summary:** the single-phase circuits of a unit, the module spaces to
+  keep free, the meters with their parts and the notes.
+
+The wizard first works out what the installation needs without a manufacturer: the
+meter places and how the meters are mounted, a selective main circuit breaker before
+each meter, a main switch after it where the rules ask for one, transformer-rated
+metering above the limit of direct metering, the circuits behind residual current
+devices and the module spaces they take. Then it looks for the parts in the catalogs of
+the chosen manufacturers. The project gets a cover sheet, the single-line diagram, the
+main supply with the meters, a page per residual current device, the cabinets with their
+meter, distribution and media panels (the selective main circuit breakers on the busbar
+of the connection room, the distribution devices on the rails), bill of materials and
+device list.
+
+The rules come from profiles: a national one (Germany: VDE-AR-N 4100 and the TAB 2026)
+and one per grid operator on top of it, with their documents, the day they were last
+compared with them and whether they were read in the documents themselves. The country,
+the grid operator and the site of a project are in *Project properties* (*Grid
+connection*). The check *Grid operator rules* compares the meter cabinets with them:
+meter mountings, connection point zone (APZ), room for additional devices (RfZ), meter
+wiring, selective main circuit breakers, main switches, surge arrester, transformer-rated
+metering, network system and the free module spaces. Its messages name the profile; a
+profile not compared with its documents says so. The bundled profiles are a starting
+point, not a replacement for the documents of the grid operator.
+
+A company adds its own profiles as JSON files (`import_grid_profiles`; one profile or a
+list, in the place of a bundled one of the same id) and shares them on the parts server
+as the library `grid_operators`. Commands: `grid_settings`, `grid_operators` (also by
+postcode or town), `grid_requirements`, `import_grid_profiles`, `export_grid_profiles`,
+`module_fill`, `parts_company_forms --library grid_operators`, `plan_meter_cabinet`, `generate_meter_cabinet`; the command line starts
+a project with `new_project --wizard`.
+
 ## 19-inch racks
 
 The enclosure system *19-inch rack* (`rack19`, *Layout space › New enclosure*, command
