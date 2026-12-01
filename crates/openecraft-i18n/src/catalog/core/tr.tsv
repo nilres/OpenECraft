@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	Uzak I/O {} için kontrolör yok
 Replace needs the text to find	Değiştirme için aranacak metin gerekli
 Replacement part number	Yedek parça numarası
 Report pages	Rapor sayfaları
+Report {} is not available: the plugin that provides it is not loaded	{} raporu kullanılamıyor: onu sağlayan eklenti yüklü değil
 Residual current device	Kaçak akım koruma cihazı
 Residual current device 1-pole	Kaçak akım koruma cihazı 1 kutuplu
 Residual current device 2-pole	Kaçak akım koruma cihazı 2 kutuplu

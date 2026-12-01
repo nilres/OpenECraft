@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	A E/S remota {} não tem controlador
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
 Report pages	Páginas de relatório
+Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
 Residual current device	Dispositivo DR
 Residual current device 1-pole	Dispositivo DR unipolar
 Residual current device 2-pole	Dispositivo DR bipolar

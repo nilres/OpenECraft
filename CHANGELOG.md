@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
+  which page they lead to (`targets` of the answer to `report`), so a table of contents
+  built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps
+  where its rows lead (`links`, page ids). The PDF of a project archive now has the
+  report pages of the loaded plugins too; a report page whose plugin is not loaded and
+  that has no frozen table says so instead of staying empty. Every request to an
+  external plugin names the language the texts are generated in (`lang`).
 - **Meter cabinet wizard and the rules of the grid operators** (#265): *File › New ›
   Meter cabinet wizard…* plans a meter cabinet and its distribution from a few answers
   (site and grid operator, building, units, general supply, heat pump, charging points,

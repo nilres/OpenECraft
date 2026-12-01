@@ -1635,6 +1635,7 @@ Remote I/O {} has no controller	Dezentrale Peripherie {} hat keine Steuerung	Les
 Replace needs the text to find	Ersetzen braucht den zu suchenden Text	Remplacer nécessite le texte à rechercher	Reemplazar necesita el texto a buscar
 Replacement part number	Ersatzartikelnummer	Référence de remplacement	Número de artículo de sustitución
 Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
+Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
 Residual current device	Fehlerstromschutzschalter	Interrupteur différentiel	Interruptor diferencial
 Residual current device 1-pole	Fehlerstromschutzschalter 1-polig	Interrupteur différentiel 1 pôle	Interruptor diferencial 1 polo

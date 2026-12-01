@@ -138,7 +138,7 @@ impl App {
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
                 let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf, compact: st.compact };
-                let bytes = archive::archive(&self.session.prj, &opts);
+                let bytes = archive::archive_with(&self.session.prj, &opts, self.plugins.reports().cloned().collect());
                 self.export_bytes(ctx, self.suggested_name(archive::ARCHIVE_EXT), (tr("OpenECraft project archive"), archive::ARCHIVE_EXT), &bytes);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),

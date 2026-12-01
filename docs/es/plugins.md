@@ -166,7 +166,7 @@ Para cada petición OpenECraft inicia el programa (`run`, en la carpeta del plug
 un objeto JSON en su stdin y lee un objeto JSON de su stdout, ambos en UTF-8
 (Python se inicia con `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8`; donde `python3` no está
 instalado, como en Windows, se inicia `python` en su lugar). Cada petición
-tiene `"api": 1` y un `method`. Una respuesta `{"error": "message"}` (o un código de salida
+tiene `"api": 1`, un `method` y `lang`, el código del idioma en el que el host escribe sus textos (`en`, `de`, `fr`, …), para los textos que un plugin escribe en el idioma del usuario. Una respuesta `{"error": "message"}` (o un código de salida
 distinto de cero, con el mensaje en stderr) es un error. `project` es el proyecto como en
 un archivo `.oec`. Un programa que no ha respondido al cabo de 5 minutos se detiene y la
 petición falla. Los plugins se ejecutan con los derechos del usuario: cargue solo carpetas
@@ -186,7 +186,7 @@ editor más antiguo.
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (todas las listas son opcionales, también `params` de los exportadores y `keywords` de los informes; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada |
-| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
+| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (texto; `params` contiene lo que pasó la interfaz: por convención `page`, el nombre de una página, y `file`, el nombre del archivo) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` es el contenido del archivo, codificado en base64; `left_out` (opcional) dice en frases lo que el archivo contiene y el proyecto no |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – solo se pide a un importador descrito con `"notes": true`: lo que hay que saber del archivo antes de importarlo, en frases; a una frase pueden seguirle líneas de detalles (tras `\n`), que el editor enumera debajo |
@@ -205,6 +205,13 @@ muestra: `{"Report": "terminal_diagram"}` (un informe por su nombre en `list_rep
 también el de un plugin), `{"Mounting": 12}` y `{"Drilling": 12}` (el identificador de
 la envolvente). Un proyecto que OpenECraft no puede leer se rechaza con el lugar del
 error (`pages[2].kind.Report: invalid type: unit variant, expected newtype variant`).
+
+Una página de informe de un informe de plugin se calcula cada vez que se dibuja: en el
+editor y en cada exportación (PDF, SVG, DXF, DWG, el PDF de un archivo) de un host que
+ha cargado el plugin. Donde el plugin no está cargado, la página muestra su tabla
+congelada (`report.frozen` de la página) si tiene una, si no una nota de que el informe
+no está disponible. Una tabla congelada guarda en `links` adónde llevan sus filas: por
+fila `[<page id>, <item id>]` (elemento 0: la página) o `null`.
 
 Un comando que construye una serie de páginas rellena la página de inicio de un proyecto
 nuevo (su única página, una página de esquema sin contenido;

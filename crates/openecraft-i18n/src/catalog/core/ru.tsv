@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	У распределённого ввода-в�
 Replace needs the text to find	Для замены требуется искомый текст
 Replacement part number	Номер заменяющего изделия
 Report pages	Листы отчётов
+Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
 Residual current device	Устройство защитного отключения
 Residual current device 1-pole	Устройство защитного отключения 1-полюсное
 Residual current device 2-pole	Устройство защитного отключения 2-полюсное

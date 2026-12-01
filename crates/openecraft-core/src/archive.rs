@@ -9,6 +9,7 @@ use crate::zip::{read_zip, ZipWriter};
 #[cfg(test)]
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
+use crate::analysis::Analysis;
 use crate::model::{Project, BASE_FORMAT, FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
@@ -131,8 +132,14 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
     }
 }
 
-/// Writes the project into an archive.
+/// Writes the project into an archive; its PDF has the built-in reports.
 pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
+    archive_with(prj, opts, crate::reports::builtin())
+}
+
+/// Writes the project into an archive; its PDF has the reports of a registry
+/// (built-in and of plugins), as the host shows the report pages.
+pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Vec<u8> {
     let mut prj = prj.clone();
     prj.format = prj.file_format();
     if opts.compact {
@@ -159,7 +166,9 @@ pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
         }
     };
     if opts.pdf {
-        zip.add(PDF_FILE, crate::pdf::document(&prj).as_bytes());
+        let mut an = Analysis::build(&prj);
+        an.set_reports(reports);
+        zip.add(PDF_FILE, crate::pdf::document_with(&prj, &an).as_bytes());
         files.push(PDF_FILE.to_string());
     }
     let manifest = Manifest {

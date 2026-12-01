@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	I/O descentralizate {} nu au controler
 Replace needs the text to find	Înlocuirea necesită textul de căutat
 Replacement part number	Număr articol de înlocuire
 Report pages	Pagini de raport
+Report {} is not available: the plugin that provides it is not loaded	Raportul {} nu este disponibil: pluginul care îl furnizează nu este încărcat
 Residual current device	Dispozitiv diferențial rezidual
 Residual current device 1-pole	Dispozitiv diferențial rezidual monopolar
 Residual current device 2-pole	Dispozitiv diferențial rezidual bipolar

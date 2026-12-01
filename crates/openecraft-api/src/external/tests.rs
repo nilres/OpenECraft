@@ -240,3 +240,46 @@ fn external_plugins_add_prompts() {
     let wrong = json!({ "pages": 3 }).as_object().unwrap().clone();
     assert!(p.prompt_text(&prompt, &prj, &wrong).is_err());
 }
+
+/// A plugin with a table of contents: a row per page, leading to it; the second
+/// row leads to a page the project does not have. Records the requests.
+fn contents(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "toc".into(), name: Text::Owned("Contents".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "reports": [{ "name": "plugin_contents", "title": "Contents" }] }),
+                _ => json!({
+                    "headers": ["Page"],
+                    "rows": [["Cover sheet"], ["Gone"], ["Circuit"]],
+                    "targets": [{ "page": 0 }, { "page": 99, "item": 4 }, { "page": 2, "item": 7 }],
+                }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&contents(log.clone()), Origin::External("toc".into())).unwrap();
+    let mut prj = openecraft_core::model::Project::new_default();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "Contents", openecraft_core::model::PageKind::Report(openecraft_core::model::ReportId::new("plugin_contents"))));
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "3", "Circuit", openecraft_core::model::PageKind::Schematic));
+    let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || (p.report("plugin_contents").unwrap().run)(&prj, &Analysis::default())).unwrap();
+    assert_eq!(table.targets, [Some((0, 0)), None, Some((2, 7))]);
+    // The plugin is told the language the texts are generated in.
+    assert_eq!(log.lock().unwrap().last().unwrap()["lang"], "de");
+    // The export asks the plugin like the editor does: its rows are in the PDF, with
+    // a link for each row that leads somewhere.
+    let args = json!({ "format": "pdf" }).as_object().unwrap().clone();
+    let pdf = crate::output::export_content(&p, &prj, &Args(&args), None).unwrap().text().unwrap();
+    assert!(pdf.contains("(Cover sheet) Tj") && pdf.contains("(Gone) Tj"));
+    assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
+    assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
+}

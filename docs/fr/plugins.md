@@ -166,7 +166,7 @@ Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier d
 écrit un objet JSON sur son stdin et lit un objet JSON sur son stdout, tous deux en UTF-8
 (Python est démarré avec `PYTHONUTF8=1` et `PYTHONIOENCODING=utf-8` ; là où `python3` n'est
 pas installé, comme sous Windows, `python` est démarré à la place). Chaque requête
-a `"api": 1` et une `method`. Une réponse `{"error": "message"}` (ou un code de sortie non
+a `"api": 1`, une `method` et `lang`, le code de la langue dans laquelle l'hôte écrit ses textes (`en`, `de`, `fr`, …), pour les textes qu'un plugin écrit dans la langue de l'utilisateur. Une réponse `{"error": "message"}` (ou un code de sortie non
 nul, avec le message sur stderr) est une erreur. `project` est le projet tel qu'il est dans
 un fichier `.oec`. Un programme qui n'a pas répondu après 5 minutes est arrêté et la requête
 échoue. Les plugins s'exécutent avec les droits de l'utilisateur : ne chargez que des
@@ -186,7 +186,7 @@ fonctionnalités à un éditeur plus ancien.
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
-| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
+| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (texte ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
@@ -204,6 +204,13 @@ qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans
 `list_reports`, aussi celui d'un plugin), `{"Mounting": 12}` et `{"Drilling": 12}`
 (l'identifiant de l'enveloppe). Un projet qu'OpenECraft ne peut pas lire est refusé avec
 l'endroit de l'erreur (`pages[2].kind.Report: invalid type: unit variant, expected newtype variant`).
+
+Une page de rapport d'un rapport de plugin est calculée chaque fois qu'elle est dessinée :
+dans l'éditeur et dans chaque export (PDF, SVG, DXF, DWG, le PDF d'une archive) d'un hôte
+qui a chargé le plugin. Là où le plugin n'est pas chargé, la page montre sa table figée
+(`report.frozen` de la page) si elle en a une, sinon une note indiquant que le rapport
+n'est pas disponible. Une table figée garde dans `links` où mènent ses lignes : par ligne
+`[<page id>, <item id>]` (élément 0 : la page) ou `null`.
 
 Une commande qui construit une série de pages remplit la page de départ d'un nouveau
 projet (sa seule page, une page de schéma sans contenu ;

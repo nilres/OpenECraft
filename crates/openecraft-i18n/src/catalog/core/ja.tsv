@@ -1413,6 +1413,7 @@ Remote I/O {} has no controller	リモート I/O {} にコントローラーが�
 Replace needs the text to find	置換には検索するテキストが必要です
 Replacement part number	代替部品番号
 Report pages	レポートページ
+Report {} is not available: the plugin that provides it is not loaded	レポート {} は使用できません：提供するプラグインが読み込まれていません
 Residual current device	漏電遮断器
 Residual current device 1-pole	漏電遮断器 1 極
 Residual current device 2-pole	漏電遮断器 2 極

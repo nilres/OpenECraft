@@ -1441,6 +1441,7 @@ Remote I/O {} has no controller	Hajautetulla I/O:lla {} ei ole ohjainta
 Replace needs the text to find	Korvaaminen tarvitsee etsittävän tekstin
 Replacement part number	Korvaavan osan numero
 Report pages	Raporttisivut
+Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu
 Residual current device	Vikavirtasuojakytkin
 Residual current device 1-pole	Vikavirtasuoja, 1-napainen
 Residual current device 2-pole	Vikavirtasuoja, 2-napainen
