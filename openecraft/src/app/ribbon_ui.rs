@@ -464,6 +464,7 @@ impl App {
     /// After the fixed group: the favorite and the recently used commands, and a menu per
     /// external plugin. Every command is in the Plugin commands pane.
     fn plugin_tab(&mut self, ui: &mut egui::Ui) {
+        let enabled = self.plugin_commands_enabled();
         let all: Vec<openecraft_api::Command> = self.plugin_groups().into_iter().flat_map(|(_, c)| c).collect();
         let mut start = None;
         let favorites = plugin_commands::pick(&self.plugin_cmds.favorites, &all, |c| &c.name);
@@ -485,7 +486,8 @@ impl App {
                         ui.vertical(|ui| {
                             ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
                             for c in chunk {
-                                if icons::text_button(ui, Icon::Plugin, &humanize(&c.name)).on_hover_text(text(&c.help)).clicked() {
+                                let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &humanize(&c.name))).inner;
+                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
                                     start = Some((*c).clone());
                                 }
                             }
@@ -501,7 +503,11 @@ impl App {
             ui.vertical(|ui| {
                 let row = ui.horizontal_top(|ui| {
                     for (name, cmds) in &external {
-                        let r = self.large_widget(ui, Icon::Plugin, name, false, true, true);
+                        let r = self.large_widget(ui, Icon::Plugin, name, false, enabled, true);
+                        if !enabled {
+                            r.on_hover_text(tr("Open or create a project first"));
+                            continue;
+                        }
                         egui::Popup::menu(&r).show(|ui| {
                             for c in cmds {
                                 if icons::text_button(ui, Icon::Plugin, &humanize(&c.name)).on_hover_text(text(&c.help)).clicked() {

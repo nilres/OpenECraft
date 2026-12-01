@@ -73,7 +73,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   Close project*. The projects opened last are listed beside the demo and the example
   projects. While no project is open, the tools that need none (parts management, data
   portal, project management, project server, Vault, plugins, help) open as windows over
-  it, also when they are docked in the workspace; before, they did not show.
+  it, also when they are docked in the workspace; before, they did not show. What needs
+  a project is greyed out until one is open: besides the ribbon also the commands of the
+  plugins (Plugins tab, *Find a command*), the project pages of *Settings* and the
+  project parts of *Parts management*.
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`);

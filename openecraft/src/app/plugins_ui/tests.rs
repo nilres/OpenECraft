@@ -38,3 +38,18 @@ fn form_texts_become_typed_arguments() {
     assert_eq!(form_args(&params, &texts(["-K1", "", "1, 2"])).unwrap()["ids"], json!([1, 2]));
     assert!(form_args(&params, &texts(["-K1", "three", ""])).is_err());
 }
+
+#[test]
+fn plugin_commands_wait_for_a_project() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let command = app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.params.is_empty()).expect("a built-in command without parameters");
+    app.closed = true;
+    assert!(!app.plugin_commands_enabled());
+    app.start_plugin_command(command.clone());
+    assert!(app.plugins_ui.command.is_none() && app.plugins_ui.result.is_none(), "nothing runs on the empty project behind File › Start");
+    app.closed = false;
+    assert!(app.plugin_commands_enabled());
+    app.start_plugin_command(command);
+    assert!(app.plugins_ui.command.is_some());
+}

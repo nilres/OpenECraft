@@ -470,6 +470,7 @@ impl App {
     /// The parts management (database and project parts) as a pane.
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
+        self.parts_ui.no_project = self.closed;
         let actions = self.parts_ui.manager(ui, &mut self.parts_db, &mut self.session.prj);
         self.parts_actions(&ctx, actions);
     }
