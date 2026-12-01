@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Letters in PDF bookmarks:** the bookmarks of a PDF export, its document title and
+  the names of embedded files keep letters outside Western European scripts (`ł`, `ő`,
+  `ч`, `Ω`, CJK) and dashes, which readers showed as `?` or other letters; the text
+  on the pages was right already.
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template
