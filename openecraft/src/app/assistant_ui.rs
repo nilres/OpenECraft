@@ -667,7 +667,7 @@ impl App {
         ui.checkbox(&mut s.endpoint, tr("Let AI agents use the open project"));
         ui.horizontal(|ui| {
             ui.label(tr("Port"));
-            ui.add(egui::DragValue::new(&mut s.port).range(1024..=65535));
+            ui.add(egui::DragValue::new(&mut s.port).range(1024..=65535).clamp_existing_to_range(false));
             if s.port != DEFAULT_PORT && ui.small_button(tr("Default")).clicked() {
                 s.port = DEFAULT_PORT;
             }

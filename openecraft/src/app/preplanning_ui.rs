@@ -176,7 +176,7 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut d.tag).desired_width(60.0).font(egui::TextStyle::Monospace));
                     ui.add(egui::TextEdit::singleline(&mut d.kind).desired_width(70.0));
                     ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(120.0));
-                    ui.add(egui::DragValue::new(&mut d.power).speed(0.1).range(0.0..=100000.0));
+                    ui.add(egui::DragValue::new(&mut d.power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
                     ui.add(egui::TextEdit::singleline(&mut d.voltage).desired_width(55.0));
                     ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(90.0));
                     egui::ComboBox::from_id_salt(("pp_macro", i)).width(110.0).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {

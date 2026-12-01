@@ -128,7 +128,7 @@ struct ShellState {
     dirty: bool,
     /// No project was open (File › Close project) when the app was closed.
     closed: bool,
-    /// The start page was shown once.
+    /// The editor was started once.
     started: bool,
     workspace: String,
     /// Arrangements of the workspaces not shown (key → dock JSON).
@@ -179,6 +179,8 @@ struct ShellState {
     wheel_source_policy_migrated: bool,
     /// What the editor opens when it starts.
     startup: crate::startup::Startup,
+    /// Reopen last project, the default of earlier versions, became File › Start.
+    startup_migrated: bool,
     /// The version that was started last (What's new shows what came since).
     seen_version: String,
     /// Automatic saving of shared projects to the project server.
@@ -218,6 +220,7 @@ impl Default for ShellState {
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
+            startup_migrated: false,
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
         }
@@ -229,6 +232,17 @@ impl ShellState {
     fn migrate_update_check(&mut self) {
         if !self.update_check {
             self.updates = crate::updater::Policy::Off;
+        }
+    }
+
+    /// Earlier versions reopened the last project by default and stored that choice:
+    /// the editor starts on File › Start now (Settings › On startup brings it back).
+    fn migrate_startup(&mut self) {
+        if !self.startup_migrated {
+            if self.startup == crate::startup::Startup::ReopenLast {
+                self.startup = crate::startup::Startup::ProjectManager;
+            }
+            self.startup_migrated = true;
         }
     }
 
@@ -628,6 +642,7 @@ impl App {
         }
         shell.migrate_wheel_source_policy();
         shell.migrate_update_check();
+        shell.migrate_startup();
         openecraft_i18n::init(language.as_deref());
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
         let parts_db = parts_db.unwrap_or_default();
@@ -825,10 +840,6 @@ impl App {
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
-        if first_start {
-            // The start page comes first; the demo project waits behind it.
-            app.show_pane(Pane::Tool(ToolPane::Start));
-        }
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
         // In the background: without a connection nothing waits for it.
@@ -882,8 +893,14 @@ impl App {
         match crate::startup::plan(&self.shell.startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
             Action::Keep => {}
             Action::ShowStart => {
-                self.show_pane(Pane::Tool(ToolPane::Start));
-                self.remote.list();
+                // Unsaved work of the last session stays open behind File › Start;
+                // otherwise no project is open until one is chosen there.
+                if self.session.dirty() {
+                    self.backstage = Some(crate::ribbon::Page::Start);
+                    self.remote.list();
+                } else {
+                    self.close_project();
+                }
             }
             Action::ShowServer => {
                 // Unsaved work of the last session stays; otherwise no project of it is open.
@@ -1013,6 +1030,22 @@ impl App {
         prj
     }
 
+    /// The page of the File tab shown: the one chosen, File › Start while no project is
+    /// open.
+    fn backstage_page(&self) -> Option<crate::ribbon::Page> {
+        self.backstage.or(self.closed.then_some(crate::ribbon::Page::Start))
+    }
+
+    /// File › Close project and the start: no project stays open, File › Start takes the
+    /// place of the pages, the layout and the tools of the project (an empty project,
+    /// saved nowhere, stays behind it until a project is opened).
+    fn close_project(&mut self) {
+        self.replace_project(self.new_project(), None);
+        self.closed = true;
+        self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
+        self.remote.list();
+    }
+
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.remote.close();
@@ -1026,8 +1059,7 @@ impl App {
         let tracked = self.opened.take();
         self.session.replace(prj, file_name, tracked);
         if std::mem::take(&mut self.closed) {
-            // Opened from the start page that stood alone: the project comes to the front.
-            crate::dock::close(&mut self.dock, Pane::Tool(ToolPane::Start));
+            // Opened from File › Start that stood alone: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));
         }
         self.example = None;
@@ -1131,6 +1163,18 @@ impl App {
     pub(super) fn show_pane(&mut self, pane: Pane) {
         if self.in_dock {
             self.deferred.push(Deferred::Show(pane));
+            return;
+        }
+        if self.closed {
+            // The dock and the windows of panes wait behind File › Start: a pane that
+            // needs no project opens as a window over it, wherever it is kept.
+            if !crate::commands::pane_needs_project(pane) {
+                if !self.floating.contains(&pane) {
+                    self.floating.push(pane);
+                }
+                self.raise = Some(pane);
+                self.active_pane = Some(pane);
+            }
             return;
         }
         // A pane in a window of its own: its tab in front, the window too.
@@ -1472,12 +1516,9 @@ impl eframe::App for App {
         self.page_pick();
         egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
         egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
-        match self.backstage {
+        match self.backstage_page() {
             Some(page) => {
                 egui::CentralPanel::default().show(ui, |ui| self.backstage_ui(ui, page));
-            }
-            None if self.closed => {
-                egui::CentralPanel::default().show(ui, |ui| self.start_page(ui));
             }
             None => {
                 let fill = ui.visuals().panel_fill;

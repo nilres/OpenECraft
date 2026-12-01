@@ -27,14 +27,14 @@ fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model::wi
                 });
                 egui::Grid::new("layout").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Position"));
-                    ui.add(egui::DragValue::new(&mut label.along).speed(0.01).range(0.0..=1.0));ui.end_row();
+                    ui.add(egui::DragValue::new(&mut label.along).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false));ui.end_row();
                     ui.label(tr("Offset"));
                     ui.horizontal(|ui| {
                         ui.add(egui::DragValue::new(&mut label.offset.x).speed(0.1).prefix("X "));
                         ui.add(egui::DragValue::new(&mut label.offset.y).speed(0.1).prefix("Y "));
                     });ui.end_row();
                     ui.label(tr("Size"));
-                    ui.add(egui::DragValue::new(&mut label.size).speed(0.1).range(0.5..=100.0));ui.end_row();
+                    ui.add(egui::DragValue::new(&mut label.size).speed(0.1).range(0.5..=100.0).clamp_existing_to_range(false));ui.end_row();
                     ui.label(tr("Angle"));
                     ui.add(egui::DragValue::new(&mut label.angle).speed(1.0));ui.end_row();
                 });
@@ -525,10 +525,10 @@ impl App {
         ui.separator();
         egui::Grid::new("devbox").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Width"));
-            ui.add(egui::DragValue::new(&mut w).speed(1.0).range(4.0..=2000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut w).speed(1.0).range(4.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             ui.label(tr("Height"));
-            ui.add(egui::DragValue::new(&mut h).speed(1.0).range(4.0..=2000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut h).speed(1.0).range(4.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             ui.label(tr("Connection points"));
             ui.label(points.to_string());
@@ -836,7 +836,7 @@ impl App {
             if base.starts_with(openecraft_core::symlib::PREFIX) {
                 ui.label(tr("Scale"));
                 let (lo, hi) = openecraft_core::symlib::SCALE_RANGE;
-                let r = ui.add(egui::DragValue::new(&mut factor).range(lo..=hi).speed(0.01).max_decimals(3).prefix("× "));
+                let r = ui.add(egui::DragValue::new(&mut factor).range(lo..=hi).clamp_existing_to_range(false).speed(0.01).max_decimals(3).prefix("× "));
                 if r.on_hover_text(tr("Draws the symbol larger or smaller; its texts keep their size and connected wires follow")).changed() {
                     scale = Some(factor);
                 }
@@ -945,7 +945,7 @@ impl App {
                         show_part = Some(r.number.clone());
                     }
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut r.count).range(if r.total {0..=999} else {1..=999}).prefix("× "));
+                        ui.add(egui::DragValue::new(&mut r.count).range(if r.total {0..=999} else {1..=999}).clamp_existing_to_range(false).prefix("× "));
                         ui.checkbox(&mut r.total,tr("Total quantity")).on_hover_text(tr("Count once for the whole device or terminal strip"));
                         if !r.total {r.count=r.count.max(1);}
                         if icons::button(ui, Icon::Delete, tr("Remove part")).clicked() {

@@ -119,7 +119,24 @@ fn the_startup_setting_is_stored_with_the_shell() {
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
     assert_eq!(stored.startup, startup);
     let old: ShellState = serde_json::from_str("{}").unwrap();
-    assert_eq!(old.startup, Startup::ReopenLast, "stores written before reopen the last project");
+    assert_eq!(old.startup, Startup::ProjectManager, "the editor starts on File › Start");
+}
+
+#[test]
+fn the_former_default_of_reopening_the_last_project_becomes_the_start_page() {
+    use crate::startup::Startup;
+    // Stored by an earlier version, which reopened the last project by default.
+    let mut old: ShellState = serde_json::from_str(r#"{"startup":"ReopenLast"}"#).unwrap();
+    old.migrate_startup();
+    assert_eq!(old.startup, Startup::ProjectManager);
+    // Chosen again in Settings › On startup: it stays.
+    let mut chosen: ShellState = serde_json::from_str(&serde_json::to_string(&old).unwrap()).unwrap();
+    chosen.startup = Startup::ReopenLast;
+    chosen.migrate_startup();
+    assert_eq!(chosen.startup, Startup::ReopenLast);
+    let mut other: ShellState = serde_json::from_str(r#"{"startup":"ProjectServer"}"#).unwrap();
+    other.migrate_startup();
+    assert_eq!(other.startup, Startup::ProjectServer);
 }
 
 #[test]

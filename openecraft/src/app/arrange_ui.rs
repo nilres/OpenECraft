@@ -93,7 +93,7 @@ impl App {
             ui.radio_value(&mut before, false, tr("Below / right of the definition line"));
             ui.horizontal(|ui| {
                 ui.label(tr("Clearance (mm)"));
-                ui.add(egui::DragValue::new(&mut gap).range(0.5..=10.).speed(0.1));
+                ui.add(egui::DragValue::new(&mut gap).range(0.5..=10.).clamp_existing_to_range(false).speed(0.1));
             });
             let labels = render::preview_core_labels(&self.session.prj, pi, id, before, gap);
             let conflicts = labels.iter().filter(|l| l.conflict).count();
@@ -155,7 +155,7 @@ impl App {
                 ui.label(tr("Copies the selection several times; devices get new tags, terminals new numbers."));
                 egui::Grid::new("multicopy").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Copies"));
-                    ui.add(egui::DragValue::new(&mut st.count).range(1..=100));
+                    ui.add(egui::DragValue::new(&mut st.count).range(1..=100).clamp_existing_to_range(false));
                     ui.end_row();
                     ui.label(tr("Horizontal (mm)"));
                     ui.add(egui::DragValue::new(&mut st.copy_by.0).speed(1.0));

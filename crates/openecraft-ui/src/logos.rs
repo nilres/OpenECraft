@@ -21,12 +21,8 @@ pub fn decode(name: &str, data: &[u8]) -> Option<ColorImage> {
     if name.to_lowercase().ends_with(".svg") {
         decode_svg(data)
     } else {
-        let img = image::load_from_memory(data).ok()?.to_rgba8();
-        let (w, h) = (img.width(), img.height());
-        if w == 0 || h == 0 {
-            return None;
-        }
-        Some(ColorImage::from_rgba_unmultiplied([w as usize, h as usize], img.as_raw()))
+        // Shown at most a few hundred pixels wide: any texture takes that.
+        crate::pictures::decode(data, 2048)
     }
 }
 

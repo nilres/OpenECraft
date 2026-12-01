@@ -252,7 +252,7 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, d: &mut PropDef, choices: &mut
         ui.add(egui::TextEdit::singleline(&mut d.unit).desired_width(60.0));
         ui.end_row();
         ui.label(tr("Indices"));
-        ui.add(egui::DragValue::new(&mut d.indices).range(0..=500)).on_hover_text(tr("0 = a single value; otherwise values [1] … [n]"));
+        ui.add(egui::DragValue::new(&mut d.indices).range(0..=500).clamp_existing_to_range(false)).on_hover_text(tr("0 = a single value; otherwise values [1] … [n]"));
         ui.label(tr("Default"));
         ui.text_edit_singleline(&mut d.default);
         ui.end_row();
@@ -492,7 +492,7 @@ fn schemes_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, acti
                 ui.label(&titles[i]).on_hover_text(&e.key);
                 ui.add(egui::DragValue::new(&mut e.offset.x).speed(0.5).prefix("x ").suffix(" mm"));
                 ui.add(egui::DragValue::new(&mut e.offset.y).speed(0.5).prefix("y ").suffix(" mm"));
-                ui.add(egui::DragValue::new(&mut e.size).range(1.0..=10.0).speed(0.1).suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut e.size).range(1.0..=10.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
                 ui.horizontal(|ui| {
                     anchor_combo(ui, ("scheme_anchor", i), &mut e.anchor);
                     ui.checkbox(&mut e.name, tr("Name")).on_hover_text(tr("Shown as \"Name: value\""));
@@ -760,7 +760,7 @@ pub(super) fn key_picker(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClas
                     ui.horizontal(|ui| {
                         let iid = id.with(&d.key);
                         let mut i: u16 = ui.data_mut(|x| x.get_temp(iid)).unwrap_or(1);
-                        ui.add(egui::DragValue::new(&mut i).range(1..=d.indices));
+                        ui.add(egui::DragValue::new(&mut i).range(1..=d.indices).clamp_existing_to_range(true));
                         if ui.button(d.title()).on_hover_text(&d.key).clicked() {
                             picked = Some(format!("{}[{i}]", d.key));
                         }

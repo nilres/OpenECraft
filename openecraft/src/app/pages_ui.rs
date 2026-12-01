@@ -128,8 +128,8 @@ impl App {
                         if f.paper == Paper::Custom {
                             ui.label(tr("Width / height (mm)"));
                             ui.horizontal(|ui| {
-                                ui.add(egui::DragValue::new(&mut f.custom[0]).range(50.0..=5000.0));
-                                ui.add(egui::DragValue::new(&mut f.custom[1]).range(50.0..=5000.0));
+                                ui.add(egui::DragValue::new(&mut f.custom[0]).range(50.0..=5000.0).clamp_existing_to_range(false));
+                                ui.add(egui::DragValue::new(&mut f.custom[1]).range(50.0..=5000.0).clamp_existing_to_range(false));
                             });
                         } else {
                             ui.label(tr("Orientation"));
@@ -140,7 +140,7 @@ impl App {
                         }
                         ui.end_row();
                         ui.label(tr("Border distance (mm)"));
-                        ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).speed(0.5));
+                        ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5));
                         ui.end_row();
                         ui.label(if f.artwork.is_empty() {tr("Show generated frame")} else {tr("Show frame artwork")});
                         ui.checkbox(&mut f.visible, "");
@@ -148,13 +148,13 @@ impl App {
                         ui.label(tr("Column / row strips"));
                         ui.horizontal(|ui| {
                             ui.checkbox(&mut f.strips, "");
-                            ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).speed(0.5).suffix(" mm"));
+                            ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
                         });
                         ui.end_row();
                         ui.label(tr("Columns / rows"));
                         ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut f.columns).range(1..=60));
-                            ui.add(egui::DragValue::new(&mut f.rows).range(1..=40));
+                            ui.add(egui::DragValue::new(&mut f.columns).range(1..=60).clamp_existing_to_range(false));
+                            ui.add(egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
                         });
                         ui.end_row();
                         for (label, value, salt) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
@@ -178,7 +178,7 @@ impl App {
                         .on_hover_text(tr("Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait"));
                         ui.end_row();
                         ui.label(tr("Title block height (mm)"));
-                        ui.add(egui::DragValue::new(&mut f.title_height).range(0.0..=100.0).speed(0.5))
+                        ui.add(egui::DragValue::new(&mut f.title_height).range(0.0..=100.0).clamp_existing_to_range(false).speed(0.5))
                             .on_hover_text(tr("Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm"));
                         ui.end_row();
                     });
@@ -345,3 +345,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

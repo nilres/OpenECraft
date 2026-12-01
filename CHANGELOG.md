@@ -12,6 +12,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   chosen before, and a project template passes it on to the projects created from it.
   Commands `list_letter_codes` and `set_letter_code`; `renumber_devices --letter_codes`
   first gives the devices whose letters do not fit the code of their class.
+- **Macros keep their strip, plug and PLC data** (#361): a copied selection or window
+  macro carries the order, jumpers and levels of its terminals, the pin order of its
+  plugs and the PLC cards of its points with their stations. Inserted terminals and
+  pins take the next free numbers in that order, with the jumpers under new numbers and
+  the spare terminals on a new strip; a jumper to a terminal outside the macro is left
+  out. A plug the project has already gets a new tag, like a device, instead of growing
+  past the pins of its part; PLC points on a card the project has take its next free
+  addresses, and a card the project lacks is added with its station.
 - **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
   which page they lead to (`targets` of the answer to `report`), so a table of contents
   built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps
@@ -65,6 +73,17 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   draw a circuit and suggest parts
   ([user interface](docs/user-interface.md#ai-assistant),
   [command line](docs/command-line.md)).
+- **The editor starts on File › Start** (#260): the start page became the first page of
+  the File tab and the title screen of the editor. Every start shows it without opening
+  the last project (unsaved work of the last session stays open behind it; *Settings ›
+  On startup › Reopen last project* brings the old behaviour back), and so does *File ›
+  Close project*. The projects opened last are listed beside the demo and the example
+  projects. While no project is open, the tools that need none (parts management, data
+  portal, project management, project server, Vault, plugins, help) open as windows over
+  it, also when they are docked in the workspace; before, they did not show. What needs
+  a project is greyed out until one is open: besides the ribbon also the commands of the
+  plugins (Plugins tab, *Find a command*), the project pages of *Settings* and the
+  project parts of *Parts management*.
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`);
@@ -130,6 +149,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   only, because the outer poles of the wide symbol were taken to face sideways. The
   connection points on the top and bottom edge of a symbol now face up and down
   however wide it is, so every pole is connected.
+- **The editor keeps the values it shows** (#365): a number field with limits put a
+  value outside them back into the limits as soon as it was shown. Selecting an element
+  of a title block moved it into the 400 × 32 mm area, so a cover page built as a title
+  block reaching above its area lost its pictures (an image got a height of 0); opening
+  an imported plot frame with a wider margin or more columns than the fields offer
+  changed the frame. Positions in forms are no longer limited to the area, and no field
+  of the editor, the panel layout or the part editor changes a value until it is edited;
+  the limits apply to what is typed or dragged.
+- **Large pictures no longer end the program:** a logo, a page image or a part picture
+  larger than the graphics card takes as a texture (8192 or even 4096 pixels on old
+  drivers) ended the editor, also on every start while the last project was reopened.
+  Such pictures are now shrunk for the screen; prints and exports keep the file.
 - **A wire from a connection point is not joined to a wire running across it** (#317):
   where terminals are staggered by one grid step, the wire from the side of one terminal
   runs across a connection point of the next. A wire drawn from that point used to
@@ -149,7 +180,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (`page:1`) or a subproject that is given such a name refuses it and lists the full
   names, instead of taking the first of the pages; a full name several pages have (merged
   projects) is refused too. The full name of a page names it as before, and commands such
-  as `set_page` now take full names too.
+  as `set_page` now take full names too. An import of change requests (CSV or JSON) that
+  gives such a name in *Pages* is refused before it changes anything.
 - **Title bar of the system:** *Settings › Appearance › Use the title bar of the system*
   gives the main window on Windows and Linux the title bar of the system back. Some
   graphics drivers draw a window without it shifted, with a black edge at the top and

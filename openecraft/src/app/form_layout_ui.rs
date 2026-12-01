@@ -82,7 +82,7 @@ pub(super) fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, 
         ui.separator();
         ui.vertical(|ui| {
             ui.set_width(330.0);
-            item_properties(ui, fu, items, size);
+            item_properties(ui, fu, items);
         });
         ui.separator();
         ui.vertical(|ui| {

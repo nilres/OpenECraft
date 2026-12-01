@@ -141,9 +141,9 @@ impl PanelUi {
                 ui.horizontal(|ui| {
                     ui.label(tr("Width × height × depth"));
                     ui.add_enabled_ui(ne.part.is_empty(), |ui| {
-                        ui.add(egui::DragValue::new(&mut ne.width).speed(5.0).range(100.0..=5000.0));
-                        ui.add(egui::DragValue::new(&mut ne.height).speed(5.0).range(100.0..=5000.0));
-                        ui.add(egui::DragValue::new(&mut ne.depth).speed(5.0).range(60.0..=2000.0).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut ne.width).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut ne.height).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut ne.depth).speed(5.0).range(60.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
                     });
                 });
                 ui.horizontal(|ui| {
@@ -317,9 +317,9 @@ fn sort_title(s: EnclosureSort) -> &'static str {
 fn range(ui: &mut egui::Ui, r: &mut SizeRange) {
     let any = |v: f64, _| if v <= 0.0 { tr("any").to_string() } else { format!("{v:.0}") };
     ui.horizontal(|ui| {
-        ui.add(egui::DragValue::new(&mut r.min).speed(10.0).range(0.0..=5000.0).custom_formatter(any)).on_hover_text(tr("At least, mm (0: any)"));
+        ui.add(egui::DragValue::new(&mut r.min).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).custom_formatter(any)).on_hover_text(tr("At least, mm (0: any)"));
         ui.label("–");
-        ui.add(egui::DragValue::new(&mut r.max).speed(10.0).range(0.0..=5000.0).custom_formatter(any)).on_hover_text(tr("At most, mm (0: any)"));
+        ui.add(egui::DragValue::new(&mut r.max).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).custom_formatter(any)).on_hover_text(tr("At most, mm (0: any)"));
     });
 }
 

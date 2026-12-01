@@ -115,6 +115,16 @@ fn saved_windows_are_read_and_tidied() {
 }
 
 #[test]
+fn the_start_page_of_earlier_versions_leaves_the_windows() {
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Tool(ToolPane::Reports)).unwrap();
+    dock::show(&mut w.get_mut(a).unwrap().tree, Pane::Tool(ToolPane::Start));
+    let read = PaneWindows::from_json(&w.to_json(), &main);
+    assert_eq!(read.panes(), vec![Pane::Tool(ToolPane::Reports)], "File › Start took its place");
+}
+
+#[test]
 fn a_window_keeps_its_pixels_on_monitors_of_another_scale() {
     // On the upright monitor at 100 % beside a 4K one at 150 %.
     let g = Geometry::of([3840.0, 229.0], [1200.0, 1880.0], 1.0);

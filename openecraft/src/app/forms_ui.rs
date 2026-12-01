@@ -261,7 +261,7 @@ impl App {
                     ui.separator();
                     ui.vertical(|ui| {
                         ui.set_width(330.0);
-                        item_properties(ui, fu, &mut form.items, p(forms::AREA_W, forms::AREA_H));
+                        item_properties(ui, fu, &mut form.items);
                     });
                     ui.separator();
                     ui.vertical(|ui| {
@@ -380,12 +380,12 @@ impl App {
                 ui.label(tr("Rows per page"));
                 let default_rows = openecraft_core::report_blocks::rows_per_page(kind, None);
                 let mut rows = if form.rows == 0 { default_rows } else { form.rows };
-                if ui.add(egui::DragValue::new(&mut rows).range(5..=80)).changed() {
+                if ui.add(egui::DragValue::new(&mut rows).range(5..=80).clamp_existing_to_range(false)).changed() {
                     form.rows = if rows == default_rows { 0 } else { rows };
                 }
                 ui.end_row();
                 ui.label(tr("Text size"));
-                ui.add(egui::DragValue::new(&mut form.text_size).speed(0.05).range(0.0..=5.0).suffix(" mm"))
+                ui.add(egui::DragValue::new(&mut form.text_size).speed(0.05).range(0.0..=5.0).clamp_existing_to_range(false).suffix(" mm"))
                     .on_hover_text(tr("0 = fitted to the rows per page"));
                 ui.end_row();
                 ui.label(tr("Group column"));
@@ -481,7 +481,7 @@ fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], ti
             }
             let h = headers[*c];
             let mut w = form.widths.get(h).copied().unwrap_or(widths[*c]);
-            if ui.add(egui::DragValue::new(&mut w).speed(0.05).range(0.1..=10.0)).on_hover_text(tr("Relative column width")).changed() {
+            if ui.add(egui::DragValue::new(&mut w).speed(0.05).range(0.1..=10.0).clamp_existing_to_range(false)).on_hover_text(tr("Relative column width")).changed() {
                 if (w - widths[*c]).abs() < 0.001 {
                     form.widths.remove(h);
                 } else {
@@ -620,10 +620,10 @@ fn stamp_editor(ui: &mut egui::Ui, prj: &mut openecraft_core::model::Project) {
             ui.end_row();
         }
         ui.label(tr("Size"));
-        ui.add(egui::DragValue::new(&mut s.size).speed(0.5).range(0.0..=200.0).suffix(" mm")).on_hover_text(tr("0 = fitted to the page"));
+        ui.add(egui::DragValue::new(&mut s.size).speed(0.5).range(0.0..=200.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("0 = fitted to the page"));
         ui.end_row();
         ui.label(tr("Angle"));
-        ui.add(egui::DragValue::new(&mut s.angle).speed(1.0).range(-90.0..=90.0).suffix(" °"));
+        ui.add(egui::DragValue::new(&mut s.angle).speed(1.0).range(-90.0..=90.0).clamp_existing_to_range(false).suffix(" °"));
         ui.end_row();
         ui.label(tr("Colour"));
         ui.color_edit_button_srgb(&mut s.color);
@@ -725,8 +725,8 @@ pub(super) fn item_list(ui: &mut egui::Ui, id: &str, items: &[FormItem], selecte
     clicked
 }
 
-/// Properties of the selected element (coordinates up to `max`).
-pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut Vec<FormItem>, max: P) {
+/// Properties of the selected element.
+pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut Vec<FormItem>) {
     let Some(i) = fu.item.filter(|i| *i < items.len()) else {
         ui.weak(tr("Select an element in the list or the drawing."));
         return;
@@ -739,8 +739,9 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
     let pt = |ui: &mut egui::Ui, label: &str, q: &mut P| {
         ui.label(label);
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut q.x).speed(0.5).range(-max.x..=max.x).prefix("x "));
-            ui.add(egui::DragValue::new(&mut q.y).speed(0.5).range(-max.y..=max.y).prefix("y "));
+            // Not limited to the area: a form may reach beyond it (e.g. a cover page).
+            ui.add(egui::DragValue::new(&mut q.x).speed(0.5).prefix("x "));
+            ui.add(egui::DragValue::new(&mut q.y).speed(0.5).prefix("y "));
         });
         ui.end_row();
     };
@@ -752,7 +753,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             pt(ui, tr("Start"), a);
             pt(ui, tr("End"), b);
             ui.label(tr("Line width"));
-            ui.add(egui::DragValue::new(width).speed(0.05).range(0.05..=2.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(width).speed(0.05).range(0.05..=2.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             color_row(ui, color);
             ui.label(tr("Dashed"));
@@ -763,7 +764,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             pt(ui, tr("Corner"), a);
             pt(ui, tr("Corner"), b);
             ui.label(tr("Line width"));
-            ui.add(egui::DragValue::new(width).speed(0.05).range(0.0..=2.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(width).speed(0.05).range(0.0..=2.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             ui.label(tr("Filled"));
             ui.checkbox(fill, "");
@@ -779,7 +780,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             ui.end_row();
             pt(ui, tr("Corner"), a);
             ui.label(tr("Size"));
-            ui.add(egui::DragValue::new(size).speed(0.5).range(5.0..=200.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(size).speed(0.5).range(5.0..=200.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
         }
         FormItem::Text { pos, text, size, anchor, label, max_width, bold, italic, angle, color, .. } => {
@@ -788,7 +789,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             ui.end_row();
             pt(ui, tr("Position"), pos);
             ui.label(tr("Size"));
-            ui.add(egui::DragValue::new(size).speed(0.1).range(0.8..=20.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(size).speed(0.1).range(0.8..=20.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
             ui.label(tr("Alignment"));
             ui.horizontal(|ui| {
@@ -804,7 +805,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             });
             ui.end_row();
             ui.label(tr("Max. width"));
-            ui.add(egui::DragValue::new(max_width).speed(0.5).range(0.0..=max.x).suffix(" mm"))
+            ui.add(egui::DragValue::new(max_width).speed(0.5).range(0.0..=f32::INFINITY).clamp_existing_to_range(false).suffix(" mm"))
                 .on_hover_text(tr("Longer values are drawn smaller (0 = no limit)"));
             ui.end_row();
             ui.label(tr("Font"));
@@ -814,7 +815,7 @@ pub(super) fn item_properties(ui: &mut egui::Ui, fu: &mut FormsUi, items: &mut V
             });
             ui.end_row();
             ui.label(tr("Angle"));
-            ui.add(egui::DragValue::new(angle).speed(1.0).range(-360.0..=360.0).suffix(" °")).on_hover_text(tr("Counter-clockwise, e.g. 90 for texts running upwards"));
+            ui.add(egui::DragValue::new(angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °")).on_hover_text(tr("Counter-clockwise, e.g. 90 for texts running upwards"));
             ui.end_row();
             color_row(ui, color);
         }
@@ -931,7 +932,7 @@ pub(super) fn draw_handles(ui: &egui::Ui, fu: &FormsUi, items: &[FormItem], (pai
 /// Width and height of a rectangle or image and the length of a line, typed to change
 /// them.
 fn size_rows(ui: &mut egui::Ui, item: &mut FormItem) {
-    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=2000.0).speed(0.5).suffix(" mm")).changed();
+    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=2000.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm")).changed();
     if let FormItem::Line { a, b, .. } = item {
         let mut l = a.dist(*b);
         ui.label(tr("Length"));
@@ -1015,3 +1016,6 @@ pub(super) fn pick(fu: &mut FormsUi, resp: &egui::Response, ui: &egui::Ui, items
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

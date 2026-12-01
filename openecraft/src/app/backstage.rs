@@ -1,6 +1,7 @@
-//! The backstage view behind the File tab: a left column of pages and commands (home,
+//! The backstage view behind the File tab: a left column of pages and commands (start,
 //! new, open, save, import, export, print, info, settings, help, quit) and the page
-//! chosen on the right. Esc or the arrow at the top goes back to the project.
+//! chosen on the right. Esc or the arrow at the top goes back to the project; while no
+//! project is open the backstage stays (File › Start, `start_page`).
 
 use super::*;
 use crate::commands;
@@ -11,14 +12,16 @@ impl App {
         let ctx = ui.ctx().clone();
         egui::Panel::left("backstage_nav").exact_size(250.0).show(ui, |ui| {
             ui.add_space(6.0);
-            if icons::text_button(ui, Icon::ChevronLeft, tr("Back")).on_hover_text(tr("Back to the project (Esc)")).clicked() {
+            let back = ui.add_enabled_ui(!self.closed, |ui| icons::text_button(ui, Icon::ChevronLeft, tr("Back"))).inner;
+            if back.on_hover_text(tr("Back to the project (Esc)")).on_disabled_hover_text(tr("No project is open: open or create one")).clicked() {
                 self.backstage = None;
             }
             ui.add_space(8.0);
             for e in BACKSTAGE {
                 match *e {
                     Entry::Page(p) => {
-                        let r = backstage_entry(ui, p.icon(), tr(p.title()), p == page);
+                        let enabled = !(self.closed && p.needs_project());
+                        let r = ui.add_enabled_ui(enabled, |ui| backstage_entry(ui, p.icon(), tr(p.title()), p == page)).inner;
                         if r.clicked() {
                             self.backstage = Some(p);
                             // Templates saved meanwhile (also by the command line) show.
@@ -48,14 +51,14 @@ impl App {
                 ui.heading(tr(page.title()));
                 ui.add_space(8.0);
                 match page {
-                    Page::Home => self.backstage_home(ui),
+                    Page::Start => self.start_page(ui),
                     Page::New => self.backstage_new(ui),
                     Page::Open => self.backstage_open(ui),
                     Page::Export => self.backstage_export(ui),
                     Page::Info => self.backstage_info(ui),
                     _ => {}
                 }
-                if !matches!(page, Page::Home) {
+                if !matches!(page, Page::Start) {
                     ui.add_space(12.0);
                     for &c in page.commands() {
                         self.backstage_command(ui, c);
@@ -113,22 +116,6 @@ impl App {
         });
     }
 
-    fn backstage_home(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new(tr_fmt!("Project: {}", self.session.prj.info.name)).strong());
-        ui.add_space(8.0);
-        ui.horizontal_wrapped(|ui| {
-            for c in [Cmd::NewProject, Cmd::Open, Cmd::OpenDemo, Cmd::StartPage, Cmd::Help] {
-                let d = commands::def(c);
-                if tile(ui, d.icon, tr(d.title)).clicked() {
-                    self.run(&ui.ctx().clone(), c);
-                    self.backstage = None;
-                }
-            }
-        });
-        ui.add_space(12.0);
-        self.recent_list(ui);
-    }
-
     /// Projects opened or saved lately (desktop: open by click).
     pub(super) fn recent_list(&mut self, ui: &mut egui::Ui) {
         ui.label(RichText::new(tr("Recent projects")).strong());
@@ -145,10 +132,10 @@ impl App {
                 if r.clicked() {
                     open = Some(path.clone());
                 }
-                ui.weak(path);
                 if icons::button(ui, Icon::Close, tr("Remove from the list")).clicked() {
                     forget = Some(path.clone());
                 }
+                ui.add(egui::Label::new(RichText::new(path).weak()).truncate());
             });
         }
         if let Some(p) = open {
@@ -233,7 +220,6 @@ fn backstage_entry(ui: &mut egui::Ui, icon: Icon, title: &str, selected: bool) -
     resp
 }
 
-/// A large square tile with an icon and a title (backstage, start page).
 /// The icon of an export: what it puts out.
 fn export_icon(e: &openecraft_api::Exporter) -> Icon {
     let name: &str = e.name.as_ref();
@@ -270,6 +256,7 @@ fn export_entry(ui: &mut egui::Ui, icon: Icon, title: &str, extension: &str) -> 
     resp
 }
 
+/// A large square tile with an icon and a title (File › Start).
 pub(super) fn tile(ui: &mut egui::Ui, icon: Icon, title: &str) -> egui::Response {
     let size = egui::vec2(120.0, 92.0);
     let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());

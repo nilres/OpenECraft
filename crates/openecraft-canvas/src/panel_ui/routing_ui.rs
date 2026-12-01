@@ -1075,7 +1075,7 @@ impl PanelUi {
                 });
                 ui.horizontal(|ui| {
                     ui.label(tr("Outer diameter"));
-                    ui.add(egui::DragValue::new(&mut c.diameter).speed(0.1).range(0.0..=100.0).suffix(" mm")).on_hover_text(tr("0 = estimated from cores and cross-section"));
+                    ui.add(egui::DragValue::new(&mut c.diameter).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("0 = estimated from cores and cross-section"));
                 });
             }
         }
@@ -1177,8 +1177,8 @@ impl PanelUi {
         ui.label(RichText::new(tr("Routing paths")).strong());
         ui.horizontal(|ui| {
             ui.label(tr("New"));
-            ui.add(egui::DragValue::new(&mut self.path_height).speed(1.0).range(0.0..=1000.0).prefix("z ").suffix(" mm")).on_hover_text(tr("Height above the mounting plate"));
-            ui.add(egui::DragValue::new(&mut self.path_width).speed(1.0).range(5.0..=500.0).suffix(" mm")).on_hover_text(tr("Width"));
+            ui.add(egui::DragValue::new(&mut self.path_height).speed(1.0).range(0.0..=1000.0).clamp_existing_to_range(false).prefix("z ").suffix(" mm")).on_hover_text(tr("Height above the mounting plate"));
+            ui.add(egui::DragValue::new(&mut self.path_width).speed(1.0).range(5.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Width"));
             kind_choice(ui, "newpathkind", &mut self.path_kind);
         });
         let e = &mut prj.layout.enclosures[ei];
@@ -1213,16 +1213,16 @@ impl PanelUi {
                     kind_choice(ui, "pathkind", &mut path.kind);
                     ui.end_row();
                     ui.label(tr("Width"));
-                    ui.add(egui::DragValue::new(&mut path.width).speed(1.0).range(5.0..=500.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut path.width).speed(1.0).range(5.0..=500.0).clamp_existing_to_range(false).suffix(" mm"));
                     ui.end_row();
                     ui.label(tr("Height above the plate"));
                     let mut z = path.points.first().map(|q| q[2] - PLATE_Z).unwrap_or(0.0);
-                    if ui.add(egui::DragValue::new(&mut z).speed(1.0).range(0.0..=2000.0).suffix(" mm")).changed() {
+                    if ui.add(egui::DragValue::new(&mut z).speed(1.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm")).changed() {
                         path.points.iter_mut().for_each(|q| q[2] = PLATE_Z + z);
                     }
                     ui.end_row();
                     ui.label(tr("Reserve"));
-                    ui.add(egui::DragValue::new(&mut path.reserve).speed(1.0).range(0.0..=90.0).suffix(" %")).on_hover_text(tr("Share of the capacity kept free for later additions"));
+                    ui.add(egui::DragValue::new(&mut path.reserve).speed(1.0).range(0.0..=90.0).clamp_existing_to_range(false).suffix(" %")).on_hover_text(tr("Share of the capacity kept free for later additions"));
                     ui.end_row();
                     ui.label(tr("Classes"));
                     ui.horizontal_wrapped(|ui| {
@@ -1270,8 +1270,8 @@ impl PanelUi {
                 });
                 ui.horizontal(|ui| {
                     ui.label(tr("Depth from / to"));
-                    ui.add(egui::DragValue::new(&mut res.min[2]).speed(1.0).range(0.0..=2000.0));
-                    ui.add(egui::DragValue::new(&mut res.max[2]).speed(1.0).range(0.0..=2000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut res.min[2]).speed(1.0).range(0.0..=2000.0).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut res.max[2]).speed(1.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
                 });
             }
         }
@@ -1332,8 +1332,8 @@ fn installation_zones(ui: &mut egui::Ui, r: &mut routing3d::RoutingRules) {
                     }
                 });
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut z.from).speed(5.0).range(0.0..=10_000.0));
-                    ui.add(egui::DragValue::new(&mut z.to).speed(5.0).range(0.0..=10_000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut z.from).speed(5.0).range(0.0..=10_000.0).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut z.to).speed(5.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                 });
                 ui.checkbox(&mut z.on, "").on_hover_text(tr("Lines run in the zone"));
                 if icons::button(ui, Icon::Delete, tr("Delete zone")).clicked() {
@@ -1364,7 +1364,7 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
         egui::Grid::new("rrulesgrid").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             let row = |ui: &mut egui::Ui, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, suffix: &str, tip: &str| {
                 ui.label(label);
-                let resp = ui.add(egui::DragValue::new(v).speed(0.5).range(range).suffix(suffix));
+                let resp = ui.add(egui::DragValue::new(v).speed(0.5).range(range).clamp_existing_to_range(false).suffix(suffix));
                 if !tip.is_empty() {
                     resp.on_hover_text(tip);
                 }

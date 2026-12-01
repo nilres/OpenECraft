@@ -21,8 +21,10 @@ pasos siguientes se pueden probar en él.
 - *Archivo › Nuevo › Nuevo proyecto* inicia un proyecto vacío con una página de esquema;
   las plantillas que hay debajo parten de una plantilla integrada (marcos de estilo IEC
   o NFPA, estructura, potenciales) y *Desde un archivo de plantilla…* de cualquier
-  proyecto guardado. La página de inicio muestra las mismas opciones y los proyectos
-  abiertos por última vez.
+  proyecto guardado. *Archivo › Inicio*, con el que se abre el
+  editor, muestra las mismas opciones, los proyectos abiertos por última vez junto a los
+  proyectos de demostración y de ejemplo y los proyectos del servidor de proyectos
+  (*Archivo › Ajustes › Al iniciar* vuelve a abrir el último proyecto en su lugar).
 - *Datos de proyecto › Propiedades del proyecto…* contiene los datos del proyecto que se
   muestran en los cajetines (nombre, cliente, autor) y el marco y el cajetín
   predeterminados.
@@ -34,7 +36,7 @@ pasos siguientes se pueden probar en él.
   dispositivo y artículo, de modo que un cambio solo toca los archivos a los que afecta.
 - *Archivo › Cerrar el proyecto* (Ctrl+Shift+F4) cierra el proyecto, pregunta si
   guardar los cambios sin guardar y cierra sus páginas de esquema, disposiciones de
-  armario y herramientas: solo queda la página de inicio hasta que se abre o se empieza
+  armario y herramientas: solo queda *Archivo › Inicio* hasta que se abre o se empieza
   un proyecto.
 
 ## 2. Páginas y estructura

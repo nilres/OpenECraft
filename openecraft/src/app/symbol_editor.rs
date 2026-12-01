@@ -382,11 +382,11 @@ fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock)
     point_edit(ui, tr("Position"), &mut block.pos, 0.1);
     point_edit(ui, tr("Row step"), &mut block.step, 0.1);
     ui.label(tr("Size"));
-    ui.add(egui::DragValue::new(&mut block.size).speed(0.1).range(0.5..=20.0));
+    ui.add(egui::DragValue::new(&mut block.size).speed(0.1).range(0.5..=20.0).clamp_existing_to_range(false));
     ui.end_row();
     anchor_edit(ui, &mut block.anchor);
     ui.label(tr("Angle"));
-    ui.add(egui::DragValue::new(&mut block.angle).range(-360.0..=360.0));
+    ui.add(egui::DragValue::new(&mut block.angle).range(-360.0..=360.0).clamp_existing_to_range(false));
     ui.end_row();
     ui.label(tr("Flow alignment"));
     egui::ComboBox::from_id_salt("block_align").selected_text(match block.align { BlockAlign::Start => tr("Start"), BlockAlign::Middle => tr("Centre"), BlockAlign::End => tr("End") }).show_ui(ui, |ui| {
@@ -500,7 +500,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                 Prim::Circle { c, r, fill, .. } => {
                     point_edit(ui, tr("Centre"), c, 0.1);
                     ui.label(tr("Radius"));
-                    ui.add(egui::DragValue::new(r).speed(0.1).range(0.1..=100.0));
+                    ui.add(egui::DragValue::new(r).speed(0.1).range(0.1..=100.0).clamp_existing_to_range(false));
                     ui.end_row();
                     ui.label(tr("Filled"));
                     ui.checkbox(fill, "");
@@ -512,7 +512,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     ui.end_row();
                     point_edit(ui, tr("Position"), pos, 0.1);
                     ui.label(tr("Size"));
-                    ui.add(egui::DragValue::new(size).speed(0.1).range(0.5..=20.0));
+                    ui.add(egui::DragValue::new(size).speed(0.1).range(0.5..=20.0).clamp_existing_to_range(false));
                     ui.end_row();
                     anchor_edit(ui, anchor);
                 }
@@ -520,12 +520,12 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     field_kind_edit(ui, kind);
                     point_edit(ui, tr("Position"), pos, 0.1);
                     ui.label(tr("Size"));
-                    ui.add(egui::DragValue::new(size).speed(0.1).range(0.5..=20.0));
+                    ui.add(egui::DragValue::new(size).speed(0.1).range(0.5..=20.0).clamp_existing_to_range(false));
                     ui.end_row();
                     anchor_edit(ui, anchor);
                     ui.label(tr("Angle"));
                     let mut degrees = angle.unwrap_or_default();
-                    if ui.add(egui::DragValue::new(&mut degrees).range(-360.0..=360.)).changed() {
+                    if ui.add(egui::DragValue::new(&mut degrees).range(-360.0..=360.).clamp_existing_to_range(false)).changed() {
                         *angle = Some(degrees);
                     }
                     ui.end_row();
@@ -537,7 +537,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     super::drawing_ui::color_field(ui,color);
                     ui.horizontal(|ui| {
                         ui.label(tr("Width"));
-                        ui.add(egui::DragValue::new(width).speed(0.05).range(0.01..=10.));
+                        ui.add(egui::DragValue::new(width).speed(0.05).range(0.01..=10.).clamp_existing_to_range(false));
                         ui.checkbox(dashed,tr("Dashed"));
                     });
                 }
@@ -546,7 +546,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     let mut degrees=angle.unwrap_or_default();
                     ui.horizontal(|ui| {
                         ui.label(tr("Angle"));
-                        if ui.add(egui::DragValue::new(&mut degrees).range(-360.0..=360.)).changed() {
+                        if ui.add(egui::DragValue::new(&mut degrees).range(-360.0..=360.).clamp_existing_to_range(false)).changed() {
                             *angle=Some(degrees);
                         }
                     });
@@ -569,7 +569,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
 /// Width and height of a rectangle or an image and the length of a line, typed to
 /// change them.
 fn size_rows(ui: &mut egui::Ui, prim: &mut Prim) {
-    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1000.0).speed(0.1).suffix(" mm")).changed();
+    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1000.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm")).changed();
     if let Prim::Line { a, b, .. } = prim {
         let mut l = a.dist(*b);
         ui.label(tr("Length"));
@@ -607,7 +607,7 @@ fn field_kind_edit(ui: &mut egui::Ui, kind: &mut FieldKind) {
     match kind {
         FieldKind::Product(levels) => {
             ui.label(tr("Product designation levels"));
-            ui.add(egui::DragValue::new(levels).range(1..=usize::MAX).speed(1));
+            ui.add(egui::DragValue::new(levels).range(1..=usize::MAX).clamp_existing_to_range(false).speed(1));
             ui.end_row();
         }
         FieldKind::Pin(index) => {
