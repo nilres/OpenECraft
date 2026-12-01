@@ -36,6 +36,7 @@ Bill of materials	Listă de materiale
 Bold	Aldin
 Bottom	Bază
 Bottom with removable gland plate	Bază cu placă pentru presetupe detașabilă
+Brake	Frână
 Breaking capacity	Capacitate de rupere
 Breaking capacity of {} below the fault current at the origin	Capacitatea de rupere a {} sub curentul de defect la origine
 Bridge	Punte
@@ -67,6 +68,7 @@ Characteristic	Caracteristică
 Check settings	Setări de verificare
 Checks	Verificări
 Circuit	Circuit
+Circuit breaker	Întrerupător automat
 Circuits	Circuite
 Class	Clasă
 Classes	Clase
@@ -98,6 +100,7 @@ Connections	Conexiuni
 Connector	Conector
 Contact voltage UB (V)	Tensiune de atingere UB (V)
 Contactor	Contactor
+Content	Conținut
 Control	Comandă
 Control voltage	Tensiune de comandă
 Controller	Controler
@@ -108,6 +111,7 @@ Cores	Fire
 Corner	Colț
 Cost of running closer than the segregation distance	Costul trecerii mai aproape decât distanța de separare
 Count	Număr
+Cover sheet	Pagină de copertă
 Created by	Creat de
 Cross references	Referințe încrucișate
 Cross-section	Secțiune
@@ -143,10 +147,13 @@ Device {}	Dispozitiv {}
 Devices	Dispozitive
 Diameter (mm)	Diametru (mm)
 Dimensions	Dimensiuni
+Diode	Diodă
 Direction	Direcție
 Discard	Renunțare
 Discard changes	Renunță la modificări
+Disconnector, main switch	Separator, întrerupător principal
 Display	Afișare
+Document	Document
 Documentation	Documentație
 Documents	Documente
 Done	Terminat
@@ -210,6 +217,7 @@ Function test	Probă de funcționare
 Function text	Text de funcție
 Functional safety	Siguranță funcțională
 Functions	Funcții
+Fuse	Siguranță fuzibilă
 General	General
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Cutie de joncțiune a generatorului (aparat) la care merg șirurile, de acolo un cablu principal CC la fiecare invertor; gol: niciuna
 Gives up a subproject: its pages are unlocked again	Renunță la un subproiect: paginile sale sunt deblocate din nou
@@ -275,12 +283,14 @@ Legal and privacy	Informații legale și confidențialitate
 Legal notice	Informații legale
 Legal notice of the operator, disclaimer and privacy notice	Informații legale ale operatorului, declinarea răspunderii și notificarea de confidențialitate
 Length	Lungime
+Letter-code class	Clasa codului de litere
 Level	Nivel
 Lifecycle	Ciclu de viață
 Light	Luminos
 Limit (%)	Limită (%)
 Limits	Limite
 Line	Linie
+Linear motor	Motor liniar
 Link	Legătură
 Linked	Legat
 Load	Consumator
@@ -315,6 +325,7 @@ Module	Modul
 Modules	Module
 Modules in series	Module în serie
 Modules side by side in a row	Module unul lângă altul într-un rând
+Motor	Motor
 Motor protection switch	Întrerupător de protecție a motorului
 Mounted	Montat
 Mounting	Montaj
@@ -392,6 +403,7 @@ Operating pressure	Presiune de lucru
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Other	Altele
+Other aspect	Alt aspect
 Outer diameter	Diametru exterior
 Output	Ieșire
 Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
@@ -453,6 +465,7 @@ Polarity	Polaritate
 Poles	Poli
 Ports	Porturi
 Position	Poziție
+Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Potential	Potențial
 Potential name	Nume potențial
 Potential overview	Prezentare potențiale
@@ -469,6 +482,7 @@ Price unit	Unitate de preț
 Privacy	Confidențialitate
 Problems	Probleme
 Process engineering	Inginerie de proces
+Product	Produs
 Product group	Grupă de produse
 Product subgroup	Subgrupă de produse
 Product top group	Grupă principală de produse
@@ -489,6 +503,7 @@ Protective conductor (Ω)	Conductor de protecție (Ω)
 Protective device	Dispozitiv de protecție
 Protective measure	Măsură de protecție
 Pump	Pompă
+Push button, switch	Buton, comutator
 Quantity	Cantitate
 Quantity (default 1)	Cantitate (implicit 1)
 Quantity unit	Unitate de cantitate
@@ -513,6 +528,7 @@ Register entry	Înregistrare în registru
 Reject	Respingere
 Relative humidity	Umiditate relativă
 Relay	Releu
+Relay, time relay, counter	Releu, releu de timp, contor
 Released	Aprobat
 Released pages cannot be moved	Paginile aprobate nu pot fi mutate
 Remark	Observație
@@ -531,6 +547,7 @@ Reports	Rapoarte
 Represented by	Reprezentat de
 Required	Necesar
 Reserve	Rezervă
+Resistor	Rezistor
 Resolution	Rezoluție
 Responsible for the content	Responsabil pentru conținut
 Result	Rezultat
@@ -584,6 +601,7 @@ Side	Parte
 Sign in	Conectare
 Sign out	Deconectare
 Sign the report	Semnează raportul
+Signal lamp	Lampă de semnalizare
 Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
@@ -622,6 +640,7 @@ Symbolic address	Adresă simbolică
 Symbols	Simboluri
 System	Sistem
 T-junction	Piesă T
+Table of contents	Cuprins
 Tables	Tabele
 Tag	Identificator
 Technical characteristics	Caracteristici tehnice
@@ -649,6 +668,7 @@ The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
+Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
 Title block	Cartuș
 To	Către

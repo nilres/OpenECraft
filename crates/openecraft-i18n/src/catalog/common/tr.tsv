@@ -36,6 +36,7 @@ Bill of materials	Malzeme listesi
 Bold	Kalın
 Bottom	Taban
 Bottom with removable gland plate	Sökülebilir rakor plakalı taban
+Brake	Fren
 Breaking capacity	Kesme kapasitesi
 Breaking capacity of {} below the fault current at the origin	{} kesme kapasitesi besleme noktasındaki arıza akımının altında
 Bridge	Köprü
@@ -67,6 +68,7 @@ Characteristic	Karakteristik
 Check settings	Kontrol ayarları
 Checks	Kontroller
 Circuit	Devre
+Circuit breaker	Minyatür devre kesici
 Circuits	Devreler
 Class	Sınıf
 Classes	Sınıflar
@@ -98,6 +100,7 @@ Connections	Bağlantılar
 Connector	Konnektör
 Contact voltage UB (V)	Dokunma gerilimi UB (V)
 Contactor	Kontaktör
+Content	İçerik
 Control	Kumanda
 Control voltage	Kumanda gerilimi
 Controller	Kontrolör
@@ -108,6 +111,7 @@ Cores	Damarlar
 Corner	Köşe
 Cost of running closer than the segregation distance	Ayırma mesafesinden daha yakın geçmenin maliyeti
 Count	Adet
+Cover sheet	Kapak sayfası
 Created by	Oluşturan
 Cross references	Çapraz referanslar
 Cross-section	Kesit
@@ -143,10 +147,13 @@ Device {}	Cihaz {}
 Devices	Cihazlar
 Diameter (mm)	Çap (mm)
 Dimensions	Boyutlar
+Diode	Diyot
 Direction	Yön
 Discard	At
 Discard changes	Değişiklikleri at
+Disconnector, main switch	Ayırıcı, ana şalter
 Display	Görünüm
+Document	Belge
 Documentation	Dokümantasyon
 Documents	Belgeler
 Done	Tamamlandı
@@ -210,6 +217,7 @@ Function test	Fonksiyon testi
 Function text	Fonksiyon metni
 Functional safety	Fonksiyonel güvenlik
 Functions	Fonksiyonlar
+Fuse	Sigorta
 General	Genel
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Dizilerin gittiği jeneratör bağlantı kutusu (cihaz), oradan her invertere bir DC ana kablo; boş: yok
 Gives up a subproject: its pages are unlocked again	Bir alt projeden vazgeçer: sayfalarının kilidi yeniden açılır
@@ -275,12 +283,14 @@ Legal and privacy	Yasal bilgiler ve gizlilik
 Legal notice	Künye
 Legal notice of the operator, disclaimer and privacy notice	İşletmecinin künyesi, sorumluluk reddi ve gizlilik bildirimi
 Length	Uzunluk
+Letter-code class	Harf kodu sınıfı
 Level	Seviye
 Lifecycle	Yaşam döngüsü
 Light	Açık
 Limit (%)	Sınır (%)
 Limits	Sınırlar
 Line	Çizgi
+Linear motor	Lineer motor
 Link	Bağlantı
 Linked	İlişkilendirilmiş
 Load	Yük
@@ -315,6 +325,7 @@ Module	Modül
 Modules	Modüller
 Modules in series	Seri bağlı modüller
 Modules side by side in a row	Bir sırada yan yana modüller
+Motor	Motor
 Motor protection switch	Motor koruma şalteri
 Mounted	Monte edildi
 Mounting	Montaj
@@ -392,6 +403,7 @@ Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Other	Diğer
+Other aspect	Diğer yön
 Outer diameter	Dış çap
 Output	Çıkış
 Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
@@ -453,6 +465,7 @@ Polarity	Polarite
 Poles	Kutuplar
 Ports	Portlar
 Position	Konum
+Position switch, proximity sensor	Konum şalteri, yaklaşım sensörü
 Potential	Potansiyel
 Potential name	Potansiyel adı
 Potential overview	Potansiyel genel bakışı
@@ -469,6 +482,7 @@ Price unit	Fiyat birimi
 Privacy	Gizlilik
 Problems	Sorunlar
 Process engineering	Proses mühendisliği
+Product	Ürün
 Product group	Ürün grubu
 Product subgroup	Ürün alt grubu
 Product top group	Ürün ana grubu
@@ -489,6 +503,7 @@ Protective conductor (Ω)	Koruma iletkeni (Ω)
 Protective device	Koruma cihazı
 Protective measure	Koruma önlemi
 Pump	Pompa
+Push button, switch	Buton, şalter
 Quantity	Miktar
 Quantity (default 1)	Miktar (varsayılan 1)
 Quantity unit	Miktar birimi
@@ -513,6 +528,7 @@ Register entry	Sicil kaydı
 Reject	Reddet
 Relative humidity	Bağıl nem
 Relay	Röle
+Relay, time relay, counter	Röle, zaman rölesi, sayaç
 Released	Yayımlanmış
 Released pages cannot be moved	Yayımlanmış sayfalar taşınamaz
 Remark	Not
@@ -531,6 +547,7 @@ Reports	Raporlar
 Represented by	Temsilci
 Required	Gerekli
 Reserve	Yedek
+Resistor	Direnç
 Resolution	Çözünürlük
 Responsible for the content	İçerikten sorumlu
 Result	Sonuç
@@ -584,6 +601,7 @@ Side	Taraf
 Sign in	Oturum aç
 Sign out	Oturumu kapat
 Sign the report	Raporu imzala
+Signal lamp	Sinyal lambası
 Signed	İmzalandı
 Signed by {} on {}	{} tarafından {} tarihinde imzalandı
 Signed in as {}	{} olarak oturum açıldı
@@ -622,6 +640,7 @@ Symbolic address	Sembolik adres
 Symbols	Semboller
 System	Sistem
 T-junction	T parçası
+Table of contents	İçindekiler
 Tables	Tablolar
 Tag	Etiket
 Technical characteristics	Teknik özellikler
@@ -649,6 +668,7 @@ The template has no parameter {}	Şablonda {} parametresi yok
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
+Thyristor, triac, transistor	Tristör, triyak, transistör
 Time	Zaman
 Title block	Antet
 To	Hedef

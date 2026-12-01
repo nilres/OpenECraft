@@ -36,6 +36,7 @@ Bill of materials	Спецификация
 Bold	Полужирный
 Bottom	Дно
 Bottom with removable gland plate	Дно со съёмной фланцевой панелью
+Brake	Тормоз
 Breaking capacity	Отключающая способность
 Breaking capacity of {} below the fault current at the origin	Отключающая способность {} ниже тока КЗ на вводе
 Bridge	Мост
@@ -67,6 +68,7 @@ Characteristic	Характеристика
 Check settings	Настройки проверки
 Checks	Проверки
 Circuit	Цепь
+Circuit breaker	Автоматический выключатель
 Circuits	Цепи
 Class	Класс
 Classes	Классы
@@ -98,6 +100,7 @@ Connections	Соединения
 Connector	Разъём
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
 Contactor	Контактор
+Content	Содержимое
 Control	Управление
 Control voltage	Напряжение управления
 Controller	Контроллер
@@ -108,6 +111,7 @@ Cores	Жилы
 Corner	Угол
 Cost of running closer than the segregation distance	Штраф за прохождение ближе расстояния разделения
 Count	Количество
+Cover sheet	Титульный лист
 Created by	Создал
 Cross references	Перекрёстные ссылки
 Cross-section	Сечение
@@ -143,10 +147,13 @@ Device {}	Устройство {}
 Devices	Устройства
 Diameter (mm)	Диаметр (мм)
 Dimensions	Размеры
+Diode	Диод
 Direction	Направление
 Discard	Отменить
 Discard changes	Отменить изменения
+Disconnector, main switch	Разъединитель, главный выключатель
 Display	Отображение
+Document	Документ
 Documentation	Документация
 Documents	Документы
 Done	Выполнено
@@ -210,6 +217,7 @@ Function test	Проверка функционирования
 Function text	Текст функции
 Functional safety	Функциональная безопасность
 Functions	Функции
+Fuse	Предохранитель
 General	Общие
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
@@ -275,12 +283,14 @@ Legal and privacy	Правовая информация и конфиденци�
 Legal notice	Выходные данные
 Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
 Length	Длина
+Letter-code class	Класс буквенного кода
 Level	Уровень
 Lifecycle	Жизненный цикл
 Light	Светлая
 Limit (%)	Предел (%)
 Limits	Пределы
 Line	Линия
+Linear motor	Линейный двигатель
 Link	Связь
 Linked	Связано
 Load	Нагрузка
@@ -315,6 +325,7 @@ Module	Модуль
 Modules	Модули
 Modules in series	Модули последовательно
 Modules side by side in a row	Модули рядом в ряду
+Motor	Двигатель
 Motor protection switch	Автомат защиты двигателя
 Mounted	Смонтировано
 Mounting	Монтаж
@@ -392,6 +403,7 @@ Operating pressure	Рабочее давление
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
 Other	Прочее
+Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
 Output	Выход
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
@@ -453,6 +465,7 @@ Polarity	Полярность
 Poles	Полюсы
 Ports	Порты
 Position	Позиция
+Position switch, proximity sensor	Позиционный выключатель, бесконтактный датчик
 Potential	Потенциал
 Potential name	Имя потенциала
 Potential overview	Обзор потенциалов
@@ -469,6 +482,7 @@ Price unit	Единица цены
 Privacy	Конфиденциальность
 Problems	Проблемы
 Process engineering	Технология процессов
+Product	Продукт
 Product group	Группа продуктов
 Product subgroup	Подгруппа продуктов
 Product top group	Основная группа продуктов
@@ -489,6 +503,7 @@ Protective conductor (Ω)	Защитный проводник (Ом)
 Protective device	Защитное устройство
 Protective measure	Мера защиты
 Pump	Насос
+Push button, switch	Кнопка, выключатель
 Quantity	Количество
 Quantity (default 1)	Количество (по умолчанию 1)
 Quantity unit	Единица количества
@@ -513,6 +528,7 @@ Register entry	Запись в реестре
 Reject	Отклонить
 Relative humidity	Относительная влажность
 Relay	Реле
+Relay, time relay, counter	Реле, реле времени, счётчик
 Released	Выпущено
 Released pages cannot be moved	Выпущенные листы нельзя перемещать
 Remark	Примечание
@@ -531,6 +547,7 @@ Reports	Отчёты
 Represented by	Представитель
 Required	Требуется
 Reserve	Резерв
+Resistor	Резистор
 Resolution	Разрешение
 Responsible for the content	Ответственный за содержание
 Result	Результат
@@ -584,6 +601,7 @@ Side	Сторона
 Sign in	Войти
 Sign out	Выйти
 Sign the report	Подписать протокол
+Signal lamp	Сигнальная лампа
 Signed	Подписано
 Signed by {} on {}	Подписал {} {}
 Signed in as {}	Вход выполнен как {}
@@ -622,6 +640,7 @@ Symbolic address	Символьный адрес
 Symbols	Символы
 System	Система
 T-junction	Т-образный узел
+Table of contents	Содержание
 Tables	Таблицы
 Tag	Обозначение
 Technical characteristics	Технические характеристики
@@ -649,6 +668,7 @@ The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 Thermal	Тепловой режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
+Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
 Title block	Основная надпись
 To	К

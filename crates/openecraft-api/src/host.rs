@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, Command, Exporter, Importer, Prompt, Registry, Report};
+use crate::{Check, Command, Exporter, Importer, LetterScheme, Prompt, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -176,6 +176,15 @@ impl Plugins {
     /// The importer that reads files with this name.
     pub fn importer_for(&self, file: &str) -> Option<&Importer> {
         self.importers().find(|i| i.reads(file))
+    }
+
+    /// The schemes of letter codes the plugins offer (the built-in ones first).
+    pub fn letter_schemes(&self) -> impl Iterator<Item = &LetterScheme> {
+        self.enabled().flat_map(|r| &r.letter_schemes)
+    }
+
+    pub fn letter_scheme(&self, name: &str) -> Option<&LetterScheme> {
+        self.letter_schemes().find(|s| s.name == name)
     }
 
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {
