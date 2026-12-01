@@ -199,8 +199,16 @@ fn a_page_name_several_pages_share_refuses_the_import() {
         prj.pages.push(pg);
     }
     let err = import_requests(&mut prj, "Number;Title;Pages\nCR-1;Motor;=A1/1\nCR-2;Pump;1\n").unwrap_err();
-    assert!(err.contains("=A1/1, =A2/1"), "{err}");
+    assert!(err.starts_with("Change request CR-2: ") && err.contains("=A1/1, =A2/1"), "{err}");
     assert!(prj.review.requests.is_empty());
     assert_eq!(import_requests(&mut prj, "Number;Title;Pages\nCR-1;Motor;=A2/1, 7\n").unwrap(), (1, 0));
     assert_eq!(prj.review.live_requests().next().unwrap().pages, vec![prj.pages[1].id]);
+    // A full name two pages share (merged projects): re-importing the project's own
+    // export is refused as a whole too, the update of CR-1 before it included.
+    prj.pages[0].function = "A2".into();
+    let before = prj.review.clone();
+    let export = requests_csv(&prj).replace(";Motor;", ";Changed;");
+    let err = import_requests(&mut prj, &export).unwrap_err();
+    assert!(err.starts_with("Change request CR-1: ") && err.contains("rename one of them"), "{err}");
+    assert_eq!(prj.review, before);
 }

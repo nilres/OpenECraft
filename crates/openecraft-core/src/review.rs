@@ -518,7 +518,13 @@ pub fn import_requests(prj: &mut Project, text: &str) -> Result<(usize, usize), 
     let list = parse_requests(text)?;
     let pages = list
         .iter()
-        .map(|e| e.pages.iter().filter_map(|n| page_id(prj, n).transpose()).collect::<Result<Vec<u64>, String>>())
+        .map(|e| {
+            e.pages
+                .iter()
+                .filter_map(|n| page_id(prj, n).transpose())
+                .collect::<Result<Vec<u64>, String>>()
+                .map_err(|err| tr_fmt!("Change request {}: {}", e.number, err))
+        })
         .collect::<Result<Vec<_>, String>>()?;
     let (mut added, mut updated) = (0, 0);
     for (e, pages) in list.into_iter().zip(pages) {
