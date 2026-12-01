@@ -57,6 +57,7 @@ Cannot write {}: {}	无法写入 {}：{}
 Catalog	目录
 Catalog id	目录 ID
 Category	类别
+Category, e.g. Motors	类别，例如电机
 Centred	居中
 Certificates	证书
 Change	更改
@@ -132,6 +133,7 @@ Deny	拒绝
 Depth	深度
 Descending	降序
 Description	描述
+Description (page macros: default the page description)	描述（页宏：默认为页描述）
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
@@ -261,6 +263,7 @@ Internal (bottom)	内部（下）
 Interruption point	中断点
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
+Item ids (default: the whole page as a page macro)	元素 ID（默认：整页作为页宏）
 Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
 Join the Discord server	加入 Discord 服务器
@@ -303,6 +306,8 @@ Logo	标志
 Loop impedance Zs (Ω)	回路阻抗 Zs (Ω)
 MTTFd (years)	MTTFd（年）
 Machine	机器
+Macro name	宏名称
+Macro of the library (default: its only macro)	库中的宏（默认：库中仅有的宏）
 Main	主
 Main earthing busbar (device) it is connected to; empty: none	所连接的总接地母线（设备）；空：无
 Main earthing terminal	总接地端子
@@ -357,8 +362,11 @@ No circuits found	未找到回路
 No connection point {}	没有连接点 {}
 No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
+No item with id {}	没有 ID 为 {} 的元素
+No items to save in {}	{} 中没有要保存的元素
 No labeling scheme named {}	没有名为 {} 的标记方案
 No machine {}	机器 {} 不存在
+No macro named {}	没有名为 {} 的宏
 No page named {}	没有名为 {} 的页
 No page {}	页 {} 不存在
 No part {}	没有部件 {}
@@ -663,6 +671,7 @@ Texts	文本
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
+The macro needs a name	宏需要名称
 The page is released	该页已发布
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The template has no parameter {}	模板没有参数 {}
@@ -710,6 +719,7 @@ User name	用户名
 Users	用户
 VAT ID	增值税号
 Value	值
+Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本
 Viewer	查看者
 Visual inspection	目视检查
@@ -731,6 +741,8 @@ Wire numbering	导线编号
 Wired	已接线
 Wires	导线
 Wiring	接线
+X position in mm (window macros)	X 位置 (mm)（窗口宏）
+Y position in mm, downwards (window macros)	Y 位置 (mm)，向下（窗口宏）
 Yes	是
 Zs max (Ω)	Zs 最大值 (Ω)
 access denied	拒绝访问

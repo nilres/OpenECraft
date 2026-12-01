@@ -57,6 +57,7 @@ Cannot write {}: {}	{} に書き込めません: {}
 Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
+Category, e.g. Motors	カテゴリ、例: モーター
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -132,6 +133,7 @@ Deny	拒否
 Depth	奥行き
 Descending	降順
 Description	説明
+Description (page macros: default the page description)	説明 (ページマクロ: 既定はページの説明)
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
@@ -261,6 +263,7 @@ Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
+Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
 Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
@@ -303,6 +306,8 @@ Logo	ロゴ
 Loop impedance Zs (Ω)	ループインピーダンス Zs (Ω)
 MTTFd (years)	MTTFd (年)
 Machine	機械
+Macro name	マクロ名
+Macro of the library (default: its only macro)	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ)
 Main	メイン
 Main earthing busbar (device) it is connected to; empty: none	接続先の主接地ブスバー (デバイス)。空欄: なし
 Main earthing terminal	主接地端子
@@ -357,8 +362,11 @@ No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
+No item with id {}	ID {} のアイテムはありません
+No items to save in {}	{} に保存するアイテムがありません
 No labeling scheme named {}	{} という名前のラベリングスキームはありません
 No machine {}	機械 {} がありません
+No macro named {}	{} という名前のマクロはありません
 No page named {}	{} という名前のページはありません
 No page {}	ページ {} がありません
 No part {}	部品 {} がありません
@@ -663,6 +671,7 @@ Texts	テキスト
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
+The macro needs a name	マクロには名前が必要です
 The page is released	ページはリリース済みです
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The template has no parameter {}	テンプレートにパラメーター {} はありません
@@ -710,6 +719,7 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
 Viewer	ビューアー
 Visual inspection	目視点検
@@ -730,6 +740,8 @@ Wire numbering	電線番号付け
 Wired	配線済み
 Wires	電線
 Wiring	配線作業
+X position in mm (window macros)	X 位置 (mm、ウィンドウマクロ)
+Y position in mm, downwards (window macros)	Y 位置 (mm、下向き、ウィンドウマクロ)
 Yes	はい
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました

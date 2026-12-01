@@ -59,6 +59,7 @@ Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
+Category, e.g. Motors	Kategorie, např. Motory
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
@@ -134,6 +135,7 @@ Deny	Odepřít
 Depth	Hloubka
 Descending	Sestupně
 Description	Popis
+Description (page macros: default the page description)	Popis (makra stránek: výchozí je popis stránky)
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
@@ -264,6 +266,7 @@ Internal (bottom)	Interní (dole)
 Interruption point	Bod přerušení
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
+Item ids (default: the whole page as a page macro)	ID prvků (výchozí: celá stránka jako makro stránky)
 Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
@@ -306,6 +309,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Impedance smyčky Zs (Ω)
 MTTFd (years)	MTTFd (roky)
 Machine	Stroj
+Macro name	Název makra
+Macro of the library (default: its only macro)	Makro knihovny (výchozí: její jediné makro)
 Main	Hlavní
 Main earthing busbar (device) it is connected to; empty: none	Hlavní uzemňovací přípojnice (zařízení), ke které je připojen; prázdné: žádná
 Main earthing terminal	Hlavní uzemňovací svorka
@@ -360,8 +365,11 @@ No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
 No device {}	Přístroj {} neexistuje
 No enclosure {}	Žádná skříň {}
+No item with id {}	Žádný prvek s ID {}
+No items to save in {}	Žádné prvky k uložení v {}
 No labeling scheme named {}	Žádné schéma popisování s názvem {}
 No machine {}	Žádný stroj {}
+No macro named {}	Žádné makro s názvem {}
 No page named {}	Žádná stránka s názvem {}
 No page {}	Žádná stránka {}
 No part {}	Žádný artikl {}
@@ -667,6 +675,7 @@ Texts	Texty
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
+The macro needs a name	Makro potřebuje název
 The page is released	Stránka je uvolněna
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The template has no parameter {}	Šablona nemá parametr {}
@@ -714,6 +723,7 @@ User name	Uživatelské jméno
 Users	Uživatelé
 VAT ID	DIČ
 Value	Hodnota
+Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze
 Viewer	Prohlížející
 Visual inspection	Prohlídka
@@ -735,6 +745,8 @@ Wire numbering	Číslování vodičů
 Wired	Zapojeno
 Wires	Vodiče
 Wiring	Zapojování
+X position in mm (window macros)	Poloha X v mm (makra oken)
+Y position in mm, downwards (window macros)	Poloha Y v mm, směrem dolů (makra oken)
 Yes	Ano
 Zs max (Ω)	Zs max (Ω)
 access denied	přístup odepřen

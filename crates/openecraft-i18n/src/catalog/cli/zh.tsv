@@ -100,6 +100,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	不导入：说明导入前需要了解的信息（例如有多少页的图超出绘图区域）以及导入器有哪些参数
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	从 CSV 或 Excel 导入预规划段和已规划设备（列 Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro）
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	将审阅者在项目 PDF 导出中添加的批注（注释、文本框、突出显示、形状、回复）导入审阅层；跳过之前已导入的批注
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	插入宏库文件中的宏：窗口宏作为宏边框插入到页上，页宏作为其后的新页插入
 Inserts an edited subproject: its pages replace the pages taken out	插入已编辑的子项目：其页替换已移出的页
 Invalid form: {}	无效表单：{}
 Keep the file checked out after the check-in	签入后保持文件签出
@@ -114,6 +115,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	列出机柜系统及其标准尺寸、壁厚、底座以及是否可并柜
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	列出从第一个电路到整个工厂的示例项目以及每个项目展示的功能
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	列出 Vault 文件夹中的文件夹和文件，或搜索其下（或整个 Vault）的文件属性
+Lists the macros of a macro library file with their kind, variants and placeholders	列出宏库文件中的宏及其类型、变体和占位符
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	列出项目模板（内置模板和模板文件夹中的模板：--templates / OPENECRAFT_TEMPLATES）及其参数、公式和被条件省略的页
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	列出设备标识符的字母代码方案（IEC 81346-2 及插件提供的方案）和项目的方案；使用 scheme 时选择新设备使用、检查用来比较标识符的方案
 Lists the users of the parts server (administrators only)	列出部件服务器的用户（仅限管理员）
@@ -122,6 +124,9 @@ Local file to put into the vault	要放入 Vault 的本地文件
 Local groups of the user, separated by commas	用户的本地组，以逗号分隔
 Location (+) of the generated pages	生成页的位置 (+)
 Macro library file (JSON, exported by the editor)	宏库文件（JSON，由编辑器导出）
+Macro library file (JSON; created if missing)	宏库文件（JSON；不存在时创建）
+Macro {} is a page macro	宏 {} 是页宏
+Macro {} is a window macro	宏 {} 是窗口宏
 Manufacturer (wildcards); default * (everything)	制造商（可用通配符）；默认 *（全部）
 Manufacturer whose parts a manufacturer user maintains	制造商用户所维护部件的制造商
 Maximum number of hits (default 50)	最大命中数（默认 50）
@@ -151,6 +156,7 @@ Only show the changes, write nothing	仅显示更改，不写入
 Only the pages of this report block; default all report pages	仅限此报表块的页；默认为所有报表页
 Only the projects that match these search terms	仅限与这些搜索条件匹配的项目
 Only this block	仅此块
+Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
 Open (true) or close (false) the registration	开放 (true) 或关闭 (false) 注册
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
 Opens a project file or archive (files of older versions are converted)	打开项目文件或归档（旧版本的文件将被转换）
@@ -193,6 +199,7 @@ Redoes the last undone change	恢复上次撤消的更改
 Remove the grants of the user or group (only of this role and scope, if given)	删除用户或组的授权（如已指定，则仅删除该角色和范围的授权）
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
+Removes a macro, or one of its further variants, from a macro library file	从宏库文件中删除宏或其某个附加变体
 Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
 Replace a template of the same name	替换同名模板
 Replace the file at path if it exists	如果 path 处的文件已存在则替换
@@ -209,6 +216,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	角色名称
 Role of requests without sign-in; none: sign-in needed for reading	未登录请求的角色；none：读取需要登录
 Role: reader, manufacturer, editor, admin or a defined role	角色：reader, manufacturer, editor, admin 或已定义的角色
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	将页上的元素（窗口宏）或整页（页宏）连同其使用的项目数据作为宏或宏的变体保存到宏库文件中
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	将项目作为模板保存到模板文件夹中，包括其参数、公式和页条件；与内置模板同名的用户模板将取代该内置模板
 Saves the project to its file or to a new path	将项目保存到其文件或新路径
 Scale drawings down that do not fit on the page (default: true)	缩小不适合页面的图纸（默认：true）
@@ -270,6 +278,7 @@ User or group name (wildcards; directory groups as directory:group)	用户名或
 Values of the parameters (name: value); the others keep their default	参数值（名称: 值）；其余参数保持默认值
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	模板的参数值（名称: 值，例如 POWER_KW: 7.5）；其余参数保持默认值
 Values to set (name: value; an empty value removes a property)	要设置的值（名称: 值；值为空时删除属性）
+Variant (default A): another variant of a macro of this name	变体（默认 A）：同名宏的另一个变体
 Vault user name (signs in)	Vault 用户名（用于登录）
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 Width and height must be greater than 0	宽度和高度必须大于 0

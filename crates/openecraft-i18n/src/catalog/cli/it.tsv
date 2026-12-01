@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Non importa nulla: dice che cosa sapere prima dell'importazione (ad es. quanti fogli non entrano nella loro pagina) e quali parametri ha l'importatore
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importa segmenti di preprogettazione e dispositivi pianificati da CSV o Excel (colonne Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importa nel livello di riesame i commenti che un revisore ha inserito in un'esportazione PDF del progetto (note, caselle di testo, evidenziazioni, forme, risposte); i commenti già importati vengono ignorati
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Inserisce una macro di un file di libreria di macro: una macro finestra su una pagina come riquadro macro, una macro di pagina come nuova pagina dopo di essa
 Inserts an edited subproject: its pages replace the pages taken out	Inserisce un sottoprogetto modificato: le sue pagine sostituiscono le pagine estratte
 Invalid form: {}	Modulo non valido: {}
 Keep the file checked out after the check-in	Mantieni il check-out del file dopo il check-in
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Elenca i sistemi di armadi con le dimensioni standard, lo spessore delle pareti, lo zoccolo e se sono affiancabili
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Elenca i progetti di esempio, dal primo circuito a un intero impianto, con le funzioni che ognuno mostra
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Elenca le cartelle e i file di una cartella Vault o cerca nelle proprietà dei file al di sotto di essa (o nell'intero vault)
+Lists the macros of a macro library file with their kind, variants and placeholders	Elenca le macro di un file di libreria delle macro con tipo, varianti e segnaposto
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Elenca i modelli di progetto (quelli inclusi e quelli della cartella dei modelli: --templates / OPENECRAFT_TEMPLATES) con i relativi parametri, formule e le pagine che una condizione esclude
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Elenca gli schemi di codici letterali per le sigle dei dispositivi (IEC 81346-2 e quelli dei plugin) e quello del progetto; con scheme sceglie quello che ricevono i nuovi dispositivi e con cui la verifica confronta le sigle
 Lists the users of the parts server (administrators only)	Elenca gli utenti del server articoli (solo amministratori)
@@ -126,6 +128,9 @@ Local file to put into the vault	File locale da inserire nel vault
 Local groups of the user, separated by commas	Gruppi locali dell'utente, separati da virgole
 Location (+) of the generated pages	Luogo (+) delle pagine generate
 Macro library file (JSON, exported by the editor)	File di libreria macro (JSON, esportato dall'editor)
+Macro library file (JSON; created if missing)	File di libreria delle macro (JSON; creato se mancante)
+Macro {} is a page macro	La macro {} è una macro di pagina
+Macro {} is a window macro	La macro {} è una macro finestra
 Manufacturer (wildcards); default * (everything)	Produttore (caratteri jolly); predefinito * (tutto)
 Manufacturer whose parts a manufacturer user maintains	Produttore i cui articoli sono gestiti da un utente produttore
 Maximum number of hits (default 50)	Numero massimo di risultati (predefinito 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Mostra solo le modifiche, non scrivere null
 Only the pages of this report block; default all report pages	Solo le pagine di questo blocco di report; predefinito tutte le pagine di report
 Only the projects that match these search terms	Solo i progetti che corrispondono a questi termini di ricerca
 Only this block	Solo questo blocco
+Only this further variant (default: the whole macro)	Solo questa altra variante (predefinito: l'intera macro)
 Open (true) or close (false) the registration	Apri (true) o chiudi (false) la registrazione
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Apri il modello stesso per modificarlo: segnaposto, parametri e condizioni di pagina restano (save_project_template lo salva)
 Opens a project file or archive (files of older versions are converted)	Apre un file di progetto o un archivio (i file di versioni precedenti vengono convertiti)
@@ -200,6 +206,7 @@ Redoes the last undone change	Ripete l'ultima modifica annullata
 Remove the grants of the user or group (only of this role and scope, if given)	Rimuovi le assegnazioni dell'utente o del gruppo (solo di questo ruolo e ambito, se indicati)
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
 Removes a file from a part on the parts server	Rimuove un file da un articolo sul server articoli
+Removes a macro, or one of its further variants, from a macro library file	Rimuove una macro, o una delle sue altre varianti, da un file di libreria delle macro
 Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Replace a template of the same name	Sostituisci un modello con lo stesso nome
 Replace the file at path if it exists	Sostituire il file in path se esiste
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Nome del ruolo
 Role of requests without sign-in; none: sign-in needed for reading	Ruolo delle richieste senza accesso; none: accesso necessario per la lettura
 Role: reader, manufacturer, editor, admin or a defined role	Ruolo: reader, manufacturer, editor, admin o un ruolo definito
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Salva elementi di una pagina (macro finestra) o l'intera pagina (macro di pagina) con i dati di progetto che utilizzano come macro o come variante di una macro in un file di libreria delle macro
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Salva il progetto come modello nella cartella dei modelli, con i relativi parametri, formule e condizioni di pagina; un modello dell'utente con il nome di uno incluso ne prende il posto
 Saves the project to its file or to a new path	Salva il progetto nel suo file o in un nuovo percorso
 Scale drawings down that do not fit on the page (default: true)	Riduci i disegni che non entrano nella pagina (predefinito: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Nome utente 
 Values of the parameters (name: value); the others keep their default	Valori dei parametri (nome: valore); gli altri mantengono il valore predefinito
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Valori dei parametri del modello (nome: valore, ad es. POWER_KW: 7.5); gli altri mantengono il valore predefinito
 Values to set (name: value; an empty value removes a property)	Valori da impostare (nome: valore; un valore vuoto rimuove una proprietà)
+Variant (default A): another variant of a macro of this name	Variante (predefinito A): un'altra variante di una macro con questo nome
 Vault user name (signs in)	Nome utente Vault (esegue l'accesso)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
 Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0

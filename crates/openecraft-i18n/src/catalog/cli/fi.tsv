@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Tuo esisuunnittelun segmentit ja suunnitellut laitteet CSV- tai Excel-tiedostosta (sarakkeet Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Lisää makron makrokirjastotiedostosta: ikkunamakron sivulle makrolaatikkona, sivumakron uutena sivuna sen jälkeen
 Inserts an edited subproject: its pages replace the pages taken out	Liittää muokatun aliprojektin takaisin: sen sivut korvaavat irrotetut sivut
 Invalid form: {}	Virheellinen lomake: {}
 Keep the file checked out after the check-in	Pidä tiedosto uloskirjattuna sisäänkirjauksen jälkeen
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Luettelee kotelojärjestelmät vakiokokoineen, seinämänpaksuuksineen ja sokkeleineen sekä sen, voiko ne rivittää
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Luettelee esimerkkiprojektit ensimmäisestä piiristä kokonaiseen laitokseen ja niiden näyttämät toiminnot
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Luettelee Vault-kansion kansiot ja tiedostot tai hakee tiedostojen ominaisuuksista sen alta (tai koko Vaultista)
+Lists the macros of a macro library file with their kind, variants and placeholders	Luettelee makrokirjastotiedoston makrot niiden lajin, muunnelmien ja paikkamerkkien kanssa
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Luettelee projektimallit (mukana tulevat ja mallikansion mallit: --templates / OPENECRAFT_TEMPLATES) parametreineen, kaavoineen ja sivuineen, jotka ehto jättää pois
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Luettelee laitetunnusten kirjaintunnusten järjestelmät (IEC 81346-2 ja laajennusten omat) sekä projektin järjestelmän; scheme-parametrilla valitsee sen, jonka uudet laitteet saavat ja johon tarkistus vertaa tunnuksia
 Lists the users of the parts server (administrators only)	Luettelee osapalvelimen käyttäjät (vain järjestelmänvalvojat)
@@ -126,6 +128,9 @@ Local file to put into the vault	Vaultiin tallennettava paikallinen tiedosto
 Local groups of the user, separated by commas	Käyttäjän paikalliset ryhmät pilkuilla erotettuina
 Location (+) of the generated pages	Luotujen sivujen sijainti (+)
 Macro library file (JSON, exported by the editor)	Makrokirjastotiedosto (JSON, editorin viemä)
+Macro library file (JSON; created if missing)	Makrokirjastotiedosto (JSON; luodaan, jos puuttuu)
+Macro {} is a page macro	Makro {} on sivumakro
+Macro {} is a window macro	Makro {} on ikkunamakro
 Manufacturer (wildcards); default * (everything)	Valmistaja (yleismerkit); oletus * (kaikki)
 Manufacturer whose parts a manufacturer user maintains	Valmistaja, jonka osia valmistajakäyttäjä ylläpitää
 Maximum number of hits (default 50)	Osumien enimmäismäärä (oletus 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mit�
 Only the pages of this report block; default all report pages	Vain tämän raporttilohkon sivut; oletuksena kaikki raporttisivut
 Only the projects that match these search terms	Vain näitä hakuehtoja vastaavat projektit
 Only this block	Vain tämä lohko
+Only this further variant (default: the whole macro)	Vain tämä lisämuunnelma (oletus: koko makro)
 Open (true) or close (false) the registration	Avaa (true) tai sulje (false) rekisteröityminen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Avaa itse malli muuttaaksesi sitä: paikkamerkit, parametrit ja sivuehdot säilyvät (save_project_template tallentaa sen)
 Opens a project file or archive (files of older versions are converted)	Avaa projektitiedoston tai arkiston (vanhempien versioiden tiedostot muunnetaan)
@@ -200,6 +206,7 @@ Redoes the last undone change	Tekee uudelleen viimeksi kumotun muutoksen
 Remove the grants of the user or group (only of this role and scope, if given)	Poista käyttäjän tai ryhmän myönnöt (vain tämän roolin ja laajuuden, jos annettu)
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Removes a file from a part on the parts server	Poistaa tiedoston osasta osapalvelimella
+Removes a macro, or one of its further variants, from a macro library file	Poistaa makron tai yhden sen lisämuunnelmista makrokirjastotiedostosta
 Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Replace a template of the same name	Korvaa samanniminen malli
 Replace the file at path if it exists	Korvaa path-tiedosto, jos se on olemassa
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Roolin nimi
 Role of requests without sign-in; none: sign-in needed for reading	Pyyntöjen rooli ilman kirjautumista; none: lukeminen vaatii kirjautumisen
 Role: reader, manufacturer, editor, admin or a defined role	Rooli: reader, manufacturer, editor, admin tai määritetty rooli
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Tallentaa sivun kohteet (ikkunamakro) tai koko sivun (sivumakro) niiden käyttämine projektitietoineen makrona tai makron muunnelmana makrokirjastotiedostoon
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Tallentaa projektin mallina mallikansioon parametreineen, kaavoineen ja sivuehtoineen; käyttäjän malli, jolla on mukana tulevan mallin nimi, korvaa sen
 Saves the project to its file or to a new path	Tallentaa projektin sen tiedostoon tai uuteen polkuun
 Scale drawings down that do not fit on the page (default: true)	Pienennä piirustukset, jotka eivät mahdu sivulle (oletus: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Käyttäjän
 Values of the parameters (name: value); the others keep their default	Parametrien arvot (nimi: arvo); muut säilyttävät oletusarvonsa
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Mallin parametrien arvot (nimi: arvo, esim. POWER_KW: 7.5); muut säilyttävät oletusarvonsa
 Values to set (name: value; an empty value removes a property)	Asetettavat arvot (nimi: arvo; tyhjä arvo poistaa ominaisuuden)
+Variant (default A): another variant of a macro of this name	Muunnelma (oletus A): toinen muunnelma samannimisestä makrosta
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0

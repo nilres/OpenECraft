@@ -852,6 +852,7 @@ Machine (example identifiers)	机器（示例标识符）
 Machine frame	机器框架
 Machine number	机器编号
 Macro	宏
+Macro {} has no variant {}	宏 {} 没有变体 {}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -1725,6 +1726,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	无法删除最后一页
 The letter code scheme needs a name	字母代码方案需要名称
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多层端子的层：编号相同的端子已按顺序放到各层
+The library holds {} macros; name one	库中有 {} 个宏；请指定一个
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
@@ -1874,6 +1876,7 @@ Valve function	阀门功能
 Valve terminal	阀岛
 Valve, solenoid valve	阀、电磁阀
 Var-hour meter	无功电能表
+Variant {} is the macro itself; delete the macro instead	变体 {} 就是宏本身；请改为删除该宏
 Varistor	压敏电阻
 Varmeter	无功功率表
 Vector group	联结组别

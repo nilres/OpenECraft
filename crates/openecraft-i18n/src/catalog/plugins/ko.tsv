@@ -392,6 +392,7 @@ Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
 Inner width in mm (0 = no limit)	내부 폭(mm, 0 = 제한 없음)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D 매크로를 어셈블리로 삽입합니다: 앵커가 있는 항목은 제자리에, 나머지는 면의 x / y를 기준으로
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	고유 형식 매크로를 심볼 정의와 함께 삽입합니다. 창 매크로는 페이지에 매크로 박스로, 페이지 매크로는 그 뒤의 새 페이지로 삽입합니다
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	설치 평면도: 표시할 장치 태그의 측면, 쉼표로 구분(assignment, function, installation, location, other, product 또는 ==, =, ++, +, #, -). all: 전체 태그
 Installation site aspect (++) of the page; the devices on the page move along	페이지의 설치 장소 측면(++). 페이지의 장치가 함께 이동합니다
 Installation site filter (++)	설치 장소 필터(++)
@@ -514,7 +515,6 @@ Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두�
 Machine of the copper bars	동바의 기계
 Machine of the sheet metal faces	판금 면의 기계
 Machine {} is in use	기계 {}이(가) 사용 중입니다
-Macro name	매크로 이름
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
 Manufacturer to prefer	선호 제조업체
@@ -567,6 +567,7 @@ Name placed by hand: Y offset from the insertion point in mm	수동으로 배치
 Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	이름: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
+Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 New device tag	새 장치 태그
 New identifier	새 식별자
 New page name	새 페이지 이름
@@ -588,10 +589,7 @@ No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
 No freestanding PV array {}	지상형 태양광 어레이 {}이(가) 없습니다
 No hose {}	호스 {} 없음
 No identifier {} in the project	프로젝트에 식별자 {}이(가) 없습니다
-No item with id {}	ID가 {}인 항목 없음
 No item {}	항목 {} 없음
-No items to save in {}	{}에 저장할 항목이 없습니다
-No macro named {}	이름이 {}인 매크로 없음
 No page template named {}	이름이 {}인 페이지 템플릿 없음
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
 No planned device {}	계획된 장치 {}이(가) 없습니다
@@ -831,6 +829,7 @@ Report name as shown by list_reports	list_reports에 표시되는 보고서 이�
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
 Reserves space over the mounting plate: kept free of routes, or for one class only	장착 플레이트 위에 공간을 예약합니다: 경로가 지나지 않도록 비워 두거나 한 클래스 전용
 Rest (mm)	잔량(mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	페이지의 항목(창 매크로) 또는 페이지 전체(페이지 매크로)로 만든 고유 형식 매크로를 사용하는 심볼 정의, 장치, 케이블 및 부품과 함께 반환합니다
 Reuse failed searches during one routing calculation	하나의 배선 경로 계산 내에서 실패한 검색 결과 재사용
 Review the project	프로젝트 검토
 Right side bayed (no side panel)	오른쪽 측면 결합(측면 패널 없음)

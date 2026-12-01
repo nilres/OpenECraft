@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Hiçbir şeyi içe aktarmaz: içe aktarmadan önce bilinmesi gerekenleri (ör. kaç sayfanın çizim alanına sığmadığını) ve içe aktarıcının hangi parametreleri olduğunu söyler
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Ön planlama segmentlerini ve planlanmış cihazları CSV veya Excel'den içe aktarır (Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro sütunları)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Bir incelemecinin projenin PDF dışa aktarımına eklediği yorumları (notlar, metin kutuları, vurgular, şekiller, yanıtlar) inceleme katmanına içe aktarır; daha önce içe aktarılmış yorumlar atlanır
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Bir makro kütüphanesi dosyasındaki makroyu ekler: pencere makrosunu bir sayfaya makro kutusu olarak, sayfa makrosunu ondan sonra yeni bir sayfa olarak
 Inserts an edited subproject: its pages replace the pages taken out	Düzenlenmiş bir alt projeyi ekler: sayfaları dışarı alınan sayfaların yerini alır
 Invalid form: {}	Geçersiz form: {}
 Keep the file checked out after the check-in	İadeden sonra dosyayı kullanımda tut
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Pano sistemlerini standart boyutları, duvar kalınlığı, kaidesi ve yan yana bağlanıp bağlanamadıklarıyla listeler
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	İlk devreden tüm tesise kadar örnek projeleri, her birinin gösterdiği özelliklerle listeler
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Bir Vault klasörünün klasörlerini ve dosyalarını listeler veya altındaki dosya özelliklerinde (ya da tüm kasada) arama yapar
+Lists the macros of a macro library file with their kind, variants and placeholders	Bir makro kütüphanesi dosyasındaki makroları türleri, varyantları ve yer tutucularıyla birlikte listeler
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Proje şablonlarını (birlikte gelenler ve şablon klasöründekiler: --templates / OPENECRAFT_TEMPLATES) parametreleri, formülleri ve bir koşulun dışarıda bıraktığı sayfalarla birlikte listeler
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Cihaz tanımlayıcıları için harf kodu düzenlerini (IEC 81346-2 ve eklentilerinkileri) ve projeninkini listeler; scheme ile yeni cihazların aldığı ve denetimin tanımlayıcıları karşılaştırdığı düzeni seçer
 Lists the users of the parts server (administrators only)	Parça sunucusunun kullanıcılarını listeler (yalnızca yöneticiler)
@@ -126,6 +128,9 @@ Local file to put into the vault	Kasaya konacak yerel dosya
 Local groups of the user, separated by commas	Kullanıcının yerel grupları, virgülle ayrılmış
 Location (+) of the generated pages	Oluşturulan sayfaların konumu (+)
 Macro library file (JSON, exported by the editor)	Makro kütüphanesi dosyası (JSON, düzenleyici tarafından dışa aktarılmış)
+Macro library file (JSON; created if missing)	Makro kütüphanesi dosyası (JSON; yoksa oluşturulur)
+Macro {} is a page macro	{} makrosu bir sayfa makrosudur
+Macro {} is a window macro	{} makrosu bir pencere makrosudur
 Manufacturer (wildcards); default * (everything)	Üretici (joker karakterler); varsayılan * (tümü)
 Manufacturer whose parts a manufacturer user maintains	Üretici kullanıcısının parçalarını yönettiği üretici
 Maximum number of hits (default 50)	En fazla isabet sayısı (varsayılan 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Yalnızca değişiklikleri göster, hiçbir
 Only the pages of this report block; default all report pages	Yalnızca bu rapor bloğunun sayfaları; varsayılan tüm rapor sayfaları
 Only the projects that match these search terms	Yalnızca bu arama terimleriyle eşleşen projeler
 Only this block	Yalnızca bu blok
+Only this further variant (default: the whole macro)	Yalnızca bu ek varyant (varsayılan: makronun tamamı)
 Open (true) or close (false) the registration	Kaydı aç (true) veya kapat (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Değiştirmek için şablonun kendisini açın: yer tutucular, parametreler ve sayfa koşulları korunur (save_project_template onu kaydeder)
 Opens a project file or archive (files of older versions are converted)	Bir proje dosyasını veya arşivini açar (eski sürümlerin dosyaları dönüştürülür)
@@ -200,6 +206,7 @@ Redoes the last undone change	Son geri alınan değişikliği yineler
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
+Removes a macro, or one of its further variants, from a macro library file	Bir makroyu veya ek varyantlarından birini bir makro kütüphanesi dosyasından kaldırır
 Rename the devices whose letters do not fit the scheme	Harfleri düzene uymayan cihazları yeniden adlandır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rol adı
 Role of requests without sign-in; none: sign-in needed for reading	Oturum açılmadan yapılan isteklerin rolü; none: okumak için oturum açmak gerekir
 Role: reader, manufacturer, editor, admin or a defined role	Rol: reader, manufacturer, editor, admin veya tanımlanmış bir rol
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Bir sayfanın öğelerini (pencere makrosu) veya sayfanın tamamını (sayfa makrosu), kullandıkları proje verileriyle birlikte bir makro kütüphanesi dosyasına makro veya bir makronun varyantı olarak kaydeder
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Projeyi parametreleri, formülleri ve sayfa koşullarıyla birlikte şablon klasörüne şablon olarak kaydeder; birlikte gelen bir şablonla aynı ada sahip kullanıcı şablonu onun yerini alır
 Saves the project to its file or to a new path	Projeyi kendi dosyasına veya yeni bir yola kaydeder
 Scale drawings down that do not fit on the page (default: true)	Sayfaya sığmayan çizimleri küçült (varsayılan: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Kullanıcı 
 Values of the parameters (name: value); the others keep their default	Parametrelerin değerleri (ad: değer); diğerleri varsayılan değerlerini korur
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Şablon parametrelerinin değerleri (ad: değer, ör. POWER_KW: 7.5); diğerleri varsayılan değerlerini korur
 Values to set (name: value; an empty value removes a property)	Ayarlanacak değerler (ad: değer; boş değer bir özelliği kaldırır)
+Variant (default A): another variant of a macro of this name	Varyant (varsayılan A): bu ada sahip bir makronun başka bir varyantı
 Vault user name (signs in)	Vault kullanıcı adı (oturum açar)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır

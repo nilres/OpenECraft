@@ -872,6 +872,7 @@ Machine (example identifiers)	Mașină (identificatori exemplu)
 Machine frame	Cadrul mașinii
 Machine number	Număr mașină
 Macro	Macro
+Macro {} has no variant {}	Macro-ul {} nu are varianta {}
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
+The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
 The macro box has no items left	Caseta macro nu mai are elemente
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
@@ -1915,6 +1917,7 @@ Valve function	Funcție de supapă
 Valve terminal	Insulă de ventile
 Valve, solenoid valve	Ventil, electrovalvă
 Var-hour meter	Contor de energie reactivă
+Variant {} is the macro itself; delete the macro instead	Varianta {} este macro-ul însuși; ștergeți în schimb macro-ul
 Varistor	Varistor
 Varmeter	Varmetru
 Vector group	Grupă de conexiuni

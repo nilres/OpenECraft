@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Importerar ingenting: säger vad man bör veta före importen (t.ex. hur många blad som inte får plats på sin sida) och vilka parametrar importören har
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importerar förplaneringssegment och planerade apparater från CSV eller Excel (kolumnerna Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importerar de kommentarer som en granskare gjort i en PDF-export av projektet (anteckningar, textrutor, markeringar, former, svar) till granskningslagret; kommentarer som importerats tidigare hoppas över
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Infogar ett makro från en makrobiblioteksfil: ett fönstermakro på en sida som makroruta, ett sidmakro som en ny sida efter den
 Inserts an edited subproject: its pages replace the pages taken out	Infogar ett redigerat delprojekt: dess sidor ersätter de utlyfta sidorna
 Invalid form: {}	Ogiltigt formulär: {}
 Keep the file checked out after the check-in	Behåll filen utcheckad efter incheckningen
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Listar kapslingssystemen med deras standardstorlekar, väggtjocklek, sockel och om de kan byggas samman
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Listar exempelprojekten, från en första krets till en hel anläggning, med de funktioner vart och ett visar
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listar mapparna och filerna i en Vault-mapp, eller söker i filegenskaperna under den (eller i hela valvet)
+Lists the macros of a macro library file with their kind, variants and placeholders	Listar makrona i en makrobiblioteksfil med deras typ, varianter och platshållare
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listar projektmallarna (de medföljande och de i mallmappen: --templates / OPENECRAFT_TEMPLATES) med deras parametrar, formler och de sidor som ett villkor utelämnar
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listar scheman för bokstavskoder i apparatbeteckningar (IEC 81346-2 och insticksprogrammens) och projektets; med scheme väljs det som nya apparater får och som kontrollen jämför beteckningarna med
 Lists the users of the parts server (administrators only)	Listar användarna på artikelservern (endast administratörer)
@@ -126,6 +128,9 @@ Local file to put into the vault	Lokal fil som ska läggas i valvet
 Local groups of the user, separated by commas	Användarens lokala grupper, åtskilda med kommatecken
 Location (+) of the generated pages	Placering (+) för de genererade sidorna
 Macro library file (JSON, exported by the editor)	Makrobiblioteksfil (JSON, exporterad av redigeraren)
+Macro library file (JSON; created if missing)	Makrobiblioteksfil (JSON; skapas om den saknas)
+Macro {} is a page macro	Makro {} är ett sidmakro
+Macro {} is a window macro	Makro {} är ett fönstermakro
 Manufacturer (wildcards); default * (everything)	Tillverkare (jokertecken); standard * (allt)
 Manufacturer whose parts a manufacturer user maintains	Tillverkare vars artiklar en tillverkaranvändare underhåller
 Maximum number of hits (default 50)	Maximalt antal träffar (standard 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Visa bara ändringarna, skriv ingenting
 Only the pages of this report block; default all report pages	Endast sidorna i det här rapportblocket; standard alla rapportsidor
 Only the projects that match these search terms	Endast de projekt som matchar de här söktermerna
 Only this block	Endast det här blocket
+Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Open (true) or close (false) the registration	Öppna (true) eller stäng (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
 Opens a project file or archive (files of older versions are converted)	Öppnar en projektfil eller ett arkiv (filer från äldre versioner konverteras)
@@ -200,6 +206,7 @@ Redoes the last undone change	Gör om den senast ångrade ändringen
 Remove the grants of the user or group (only of this role and scope, if given)	Ta bort användarens eller gruppens tilldelningar (endast för den här rollen och det här omfånget, om de anges)
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
+Removes a macro, or one of its further variants, from a macro library file	Tar bort ett makro, eller en av dess ytterligare varianter, från en makrobiblioteksfil
 Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Replace a template of the same name	Ersätt en mall med samma namn
 Replace the file at path if it exists	Ersätt filen på path om den finns
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rollnamn
 Role of requests without sign-in; none: sign-in needed for reading	Roll för begäranden utan inloggning; none: inloggning krävs för läsning
 Role: reader, manufacturer, editor, admin or a defined role	Roll: reader, manufacturer, editor, admin eller en definierad roll
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Sparar objekt på en sida (fönstermakro) eller hela sidan (sidmakro) med de projektdata de använder som ett makro eller en variant av ett makro i en makrobiblioteksfil
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Sparar projektet som en mall i mallmappen, med dess parametrar, formler och sidvillkor; en av användarens mallar med samma namn som en medföljande mall ersätter denna
 Saves the project to its file or to a new path	Sparar projektet i dess fil eller till en ny sökväg
 Scale drawings down that do not fit on the page (default: true)	Skala ned ritningar som inte får plats på sidan (standard: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Användar- e
 Values of the parameters (name: value); the others keep their default	Parametrarnas värden (namn: värde); de övriga behåller sitt standardvärde
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Värden för mallens parametrar (namn: värde, t.ex. POWER_KW: 7.5); de övriga behåller sitt standardvärde
 Values to set (name: value; an empty value removes a property)	Värden som ska anges (namn: värde; ett tomt värde tar bort en egenskap)
+Variant (default A): another variant of a macro of this name	Variant (standard A): ytterligare en variant av ett makro med detta namn
 Vault user name (signs in)	Vault-användarnamn (loggar in)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0

@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Vloží 3D makro jako sestavu: ukotvené prvky na své místo, ostatní relativně k x / y na ploše
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Vloží nativní makro s jeho definicemi symbolů: makro okna na stránku jako rámeček makra, makro stránky jako novou stránku za ní
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Instalační plán: zobrazené aspekty označení přístrojů, oddělené čárkami (assignment, function, installation, location, other, product nebo ==, =, ++, +, #, -); all: celé označení
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt místa instalace (++) stránky; přístroje na stránce se přesunou s ním
 Installation site filter (++)	Filtr místa instalace (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Stroj této plochy (prázdné: s
 Machine of the copper bars	Stroj pro měděné přípojnice
 Machine of the sheet metal faces	Stroj pro plechové plochy
 Machine {} is in use	Stroj {} se používá
-Macro name	Název makra
 Makes pages or page items content of a project option	Udělá ze stránek nebo prvků stránek obsah projektové volby
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Udělá z vodičů na pinech konektoru žíly plochého kabelu: pin n dostane žílu n, jako u konektorů IDC
 Manufacturer to prefer	Preferovaný výrobce
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Název umístěný 
 Name, e.g. the location +M1	Název, např. umístění +M1
 Name, parameters, formulas and page conditions of a project template	Název, parametry, vzorce a podmínky stránek šablony projektu
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Název: otočení ve stupních proti směru hodinových ručiček (90 se čte zdola nahoru); bez posunů 90 nebo 270 na svislém bodě uloží text podél vodiče, jiný úhel jej otočí kolem kotvy
+Native macro JSON, or a macro library (JSON) with the macro given by name	Nativní makro ve formátu JSON nebo knihovna maker (JSON) s makrem zadaným názvem
 New device tag	Nové označení přístroje
 New identifier	Nový identifikátor
 New page name	Nový název stránky
@@ -594,10 +595,7 @@ No entry for {} and {}	Žádná položka pro {} a {}
 No freestanding PV array {}	Žádné pozemní FV pole {}
 No hose {}	Žádná hadice {}
 No identifier {} in the project	V projektu není identifikátor {}
-No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
-No items to save in {}	Žádné prvky k uložení v {}
-No macro named {}	Žádné makro s názvem {}
 No page template named {}	Žádná šablona stránky s názvem {}
 No panel item with id {}	Žádný prvek rozváděče s ID {}
 No planned device {}	Žádný plánovaný přístroj {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_repo
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervuje prostor nad montážní deskou: bez tras, nebo jen pro jednu třídu
 Rest (mm)	Zbytek (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Vrátí nativní makro složené z prvků stránky (makro okna) nebo z celé stránky (makro stránky) s definicemi symbolů, přístroji, kabely a artikly, které používá
 Reuse failed searches during one routing calculation	Znovu použít neúspěšná hledání během jednoho výpočtu tras
 Review the project	Zkontrolovat projekt
 Right side bayed (no side panel)	Pravá strana spojená do řady (bez boční stěny)

@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Нічого не імпортує: повідомляє, що треба знати перед імпортом (наприклад, скільки аркушів не вміщується на свою сторінку) і які параметри має імпортер
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Імпортує сегменти попереднього планування та заплановані пристрої з CSV або Excel (стовпці Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Імпортує коментарі, які рецензент зробив в експорті проєкту у PDF (нотатки, текстові поля, виділення, фігури, відповіді), у шар рецензування; раніше імпортовані коментарі пропускаються
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Вставляє макрос із файлу бібліотеки макросів: макрос вікна — на сторінку як рамку макросу, макрос сторінки — як нову сторінку після неї
 Inserts an edited subproject: its pages replace the pages taken out	Вставляє відредагований підпроєкт: його сторінки замінюють винесені сторінки
 Invalid form: {}	Недійсна форма: {}
 Keep the file checked out after the check-in	Залишити файл отриманим для редагування після повернення
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Перелічує системи корпусів зі стандартними розмірами, товщиною стінок, цоколем і можливістю з’єднання в ряд
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Виводить приклади проєктів від першого кола до цілої установки з функціями, які показує кожен
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Перелічує папки й файли папки Vault або шукає у властивостях файлів під нею (або в усьому сховищі)
+Lists the macros of a macro library file with their kind, variants and placeholders	Перелічує макроси файлу бібліотеки макросів із їхнім видом, варіантами й заповнювачами
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Виводить шаблони проєктів (вбудовані та з папки шаблонів: --templates / OPENECRAFT_TEMPLATES) з їхніми параметрами, формулами та сторінками, які виключає умова
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Виводить системи літерних кодів для позначень пристроїв (IEC 81346-2 і з плагінів) та систему проєкту; із scheme вибирає ту, яку отримують нові пристрої і з якою перевірка порівнює позначення
 Lists the users of the parts server (administrators only)	Перелічує користувачів сервера виробів (лише адміністратори)
@@ -126,6 +128,9 @@ Local file to put into the vault	Локальний файл для поміще
 Local groups of the user, separated by commas	Локальні групи користувача через кому
 Location (+) of the generated pages	Розташування (+) згенерованих сторінок
 Macro library file (JSON, exported by the editor)	Файл бібліотеки макросів (JSON, експортований редактором)
+Macro library file (JSON; created if missing)	Файл бібліотеки макросів (JSON; створюється, якщо відсутній)
+Macro {} is a page macro	Макрос {} — макрос сторінки
+Macro {} is a window macro	Макрос {} — макрос вікна
 Manufacturer (wildcards); default * (everything)	Виробник (символи узагальнення); за замовчуванням * (усе)
 Manufacturer whose parts a manufacturer user maintains	Виробник, вироби якого веде користувач-виробник
 Maximum number of hits (default 50)	Максимальна кількість результатів (за замовчуванням 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Лише показати зміни, ні�
 Only the pages of this report block; default all report pages	Лише сторінки цього блоку звітів; за замовчуванням всі сторінки звітів
 Only the projects that match these search terms	Лише проєкти, що відповідають цим умовам пошуку
 Only this block	Лише цей блок
+Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
 Opens a project file or archive (files of older versions are converted)	Відкриває файл або архів проєкту (файли старіших версій перетворюються)
@@ -200,6 +206,7 @@ Redoes the last undone change	Повторює останню скасовану
 Remove the grants of the user or group (only of this role and scope, if given)	Вилучити призначення користувача або групи (лише для цієї ролі та області, якщо їх задано)
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Removes a file from a part on the parts server	Вилучає файл виробу на сервері виробів
+Removes a macro, or one of its further variants, from a macro library file	Видаляє макрос або один із його додаткових варіантів із файлу бібліотеки макросів
 Rename the devices whose letters do not fit the scheme	Перейменувати пристрої, літери яких не відповідають системі
 Replace a template of the same name	Замінити шаблон із тією самою назвою
 Replace the file at path if it exists	Замінити файл path, якщо він існує
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Назва ролі
 Role of requests without sign-in; none: sign-in needed for reading	Роль запитів без входу; none: для читання потрібен вхід
 Role: reader, manufacturer, editor, admin or a defined role	Роль: reader, manufacturer, editor, admin або визначена роль
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Зберігає елементи сторінки (макрос вікна) або всю сторінку (макрос сторінки) разом із даними проєкту, які вони використовують, як макрос або варіант макросу у файлі бібліотеки макросів
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Зберігає проєкт як шаблон у папці шаблонів разом з його параметрами, формулами та умовами сторінок; шаблон користувача з назвою вбудованого займає його місце
 Saves the project to its file or to a new path	Зберігає проєкт у його файл або за новим шляхом
 Scale drawings down that do not fit on the page (default: true)	Зменшувати креслення, які не вміщуються на сторінці (за замовчуванням: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Ім’я к
 Values of the parameters (name: value); the others keep their default	Значення параметрів (назва: значення); решта зберігають значення за замовчуванням
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Значення параметрів шаблону (назва: значення, наприклад POWER_KW: 7.5); решта зберігають значення за замовчуванням
 Values to set (name: value; an empty value removes a property)	Значення для встановлення (назва: значення; порожнє значення вилучає властивість)
+Variant (default A): another variant of a macro of this name	Варіант (за замовчуванням A): ще один варіант макросу з цією назвою
 Vault user name (signs in)	Ім’я користувача Vault (для входу)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Що записується: oec (файл проєкту), oecp (розділений проєкт у власній папці) або oecz (архів); типово: за розширенням вихідного файлу
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0

@@ -57,6 +57,7 @@ Cannot write {}: {}	{0}을(를) 쓸 수 없음: {1}
 Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
+Category, e.g. Motors	범주, 예: 모터
 Centred	가운데
 Certificates	인증서
 Change	변경
@@ -132,6 +133,7 @@ Deny	거부
 Depth	깊이
 Descending	내림차순
 Description	설명
+Description (page macros: default the page description)	설명(페이지 매크로: 기본값은 페이지 설명)
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
@@ -261,6 +263,7 @@ Internal (bottom)	내부(아래)
 Interruption point	중단점
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	이 이름들의 소유자와 제휴하지 않았으며 그들의 승인이나 후원을 받지 않았습니다.
 Italic	기울임꼴
+Item ids (default: the whole page as a page macro)	항목 ID(기본값: 페이지 전체를 페이지 매크로로)
 Its MPP tracker (input), from 1	해당 MPP 트래커 (입력), 1부터
 Job	작업
 Join the Discord server	Discord 서버 참여
@@ -303,6 +306,8 @@ Logo	로고
 Loop impedance Zs (Ω)	루프 임피던스 Zs (Ω)
 MTTFd (years)	MTTFd(년)
 Machine	기계
+Macro name	매크로 이름
+Macro of the library (default: its only macro)	라이브러리의 매크로(기본값: 유일한 매크로)
 Main	주
 Main earthing busbar (device) it is connected to; empty: none	연결된 주 접지 부스바 (장치); 비어 있음: 없음
 Main earthing terminal	주 접지 단자
@@ -357,8 +362,11 @@ No circuits found	회로를 찾을 수 없음
 No connection point {}	연결 지점 {} 없음
 No device {}	장치 {} 없음
 No enclosure {}	외함 {} 없음
+No item with id {}	ID가 {}인 항목 없음
+No items to save in {}	{}에 저장할 항목이 없습니다
 No labeling scheme named {}	이름이 {}인 라벨링 스키마가 없습니다
 No machine {}	기계 {}이(가) 없습니다
+No macro named {}	이름이 {}인 매크로 없음
 No page named {}	이름이 {}인 페이지 없음
 No page {}	{} 페이지가 없습니다
 No part {}	부품 {} 없음
@@ -663,6 +671,7 @@ Texts	텍스트
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
+The macro needs a name	매크로에 이름이 필요합니다
 The page is released	페이지가 릴리스되었습니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
@@ -710,6 +719,7 @@ User name	사용자 이름
 Users	사용자
 VAT ID	부가가치세 번호
 Value	값
+Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전
 Viewer	뷰어
 Visual inspection	외관 검사
@@ -731,6 +741,8 @@ Wire numbering	전선 번호 지정
 Wired	배선 완료
 Wires	전선
 Wiring	배선 작업
+X position in mm (window macros)	X 위치(mm, 창 매크로)
+Y position in mm, downwards (window macros)	Y 위치(mm, 아래쪽 방향, 창 매크로)
 Yes	예
 Zs max (Ω)	Zs 최대 (Ω)
 access denied	액세스가 거부되었습니다

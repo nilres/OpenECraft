@@ -872,6 +872,7 @@ Machine (example identifiers)	Máquina (identificadores de exemplo)
 Machine frame	Estrutura da máquina
 Machine number	Número da máquina
 Macro	Macro
+Macro {} has no variant {}	A macro {} não tem a variante {}
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
 Main bonding	Equipotencialização principal
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	A última página não pode ser excluída
 The letter code scheme needs a name	O esquema de códigos de letras precisa de um nome
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Os níveis dos bornes de vários níveis: os bornes com o mesmo número foram colocados em níveis na sua ordem
+The library holds {} macros; name one	A biblioteca contém {} macros; indique uma
 The macro box has no items left	A caixa de macro não tem mais itens
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
@@ -1915,6 +1917,7 @@ Valve function	Função da válvula
 Valve terminal	Terminal de válvulas
 Valve, solenoid valve	Válvula, válvula solenoide
 Var-hour meter	Medidor de var-hora
+Variant {} is the macro itself; delete the macro instead	A variante {} é a própria macro; exclua a macro em vez disso
 Varistor	Varistor
 Varmeter	Varímetro
 Vector group	Grupo de ligação

@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Внутрішня висота в мм (0 = �
 Inner radius as a multiple of the thickness	Внутрішній радіус як кратне товщини
 Inner width in mm (0 = no limit)	Внутрішня ширина в мм (0 = без обмежень)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляє 3D-макрос як збірку: прив’язані елементи – на їхнє місце, інші – відносно x / y на грані
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Вставляє нативний макрос із його визначеннями символів: макрос вікна — на сторінку як рамку макросу, макрос сторінки — як нову сторінку після неї
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План електроустановки: показувані аспекти позначень пристроїв через кому (assignment, function, installation, location, other, product або ==, =, ++, +, #, -); all: повне позначення
 Installation site aspect (++) of the page; the devices on the page move along	Аспект місця встановлення (++) сторінки; пристрої сторінки переміщуються разом із нею
 Installation site filter (++)	Фільтр місця встановлення (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Верстат для цієї �
 Machine of the copper bars	Верстат для мідних шин
 Machine of the sheet metal faces	Верстат для граней з листового металу
 Machine {} is in use	Верстат {} використовується
-Macro name	Назва макросу
 Makes pages or page items content of a project option	Робить сторінки або елементи сторінок вмістом опції проєкту
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Робить проводи на контактах роз'єму жилами плоского кабелю (шлейфу): контакт n отримує жилу n, як у роз'ємів IDC
 Manufacturer to prefer	Бажаний виробник
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Ім'я розмі�
 Name, e.g. the location +M1	Назва, напр. розташування +M1
 Name, parameters, formulas and page conditions of a project template	Назва, параметри, формули та умови сторінок шаблону проєкту
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ім'я: поворот у градусах проти годинникової стрілки (90 читається знизу вгору); без зсувів 90 або 270 біля вертикальної точки розміщує текст уздовж провідника, інший кут повертає його навколо якоря
+Native macro JSON, or a macro library (JSON) with the macro given by name	Нативний макрос у JSON або бібліотека макросів (JSON) із макросом, указаним за назвою
 New device tag	Нове позначення пристрою
 New identifier	Нове позначення
 New page name	Нова назва сторінки
@@ -594,10 +595,7 @@ No entry for {} and {}	Немає запису для {} і {}
 No freestanding PV array {}	Немає наземного фотоелектричного поля {}
 No hose {}	Немає шланга {}
 No identifier {} in the project	У проєкті немає позначення {}
-No item with id {}	Немає елемента з ідентифікатором {}
 No item {}	Немає елемента {}
-No items to save in {}	Немає елементів для збереження в {}
-No macro named {}	Немає макросу з назвою {}
 No page template named {}	Немає шаблону сторінки з назвою {}
 No panel item with id {}	Немає елемента компонування з ідентифікатором {}
 No planned device {}	Немає запланованого пристрою {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Назва звіту, як її показ
 Report scheme: its filter, sort order and columns	Схема звіту: її фільтр, порядок сортування та стовпці
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервує простір над монтажною панеллю: вільний від трас або лише для одного класу
 Rest (mm)	Залишок (мм)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Повертає нативний макрос з елементів сторінки (макрос вікна) або всієї сторінки (макрос сторінки) з визначеннями символів, пристроями, кабелями й виробами, які він використовує
 Reuse failed searches during one routing calculation	Повторно використовувати невдалі пошуки в межах одного розрахунку трас
 Review the project	Перевірити проєкт
 Right side bayed (no side panel)	Права сторона приєднана (без бічної стінки)

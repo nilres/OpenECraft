@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Semmit sem importál: megmondja, mit kell tudni az importálás előtt (pl. hány lap nem fér el az oldalán), és milyen paraméterei vannak az importálónak
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Előtervezési szegmenseket és tervezett készülékeket importál CSV-ből vagy Excelből (Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro oszlopok)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	A véleményezési rétegbe importálja azokat a megjegyzéseket, amelyeket egy véleményező a projekt PDF-exportjában készített (jegyzetek, szövegdobozok, kiemelések, alakzatok, válaszok); a korábban importált megjegyzéseket kihagyja
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Makrót szúr be egy makrókönyvtár-fájlból: ablakmakrót egy oldalra makródobozként, oldalmakrót új oldalként utána
 Inserts an edited subproject: its pages replace the pages taken out	Beilleszt egy szerkesztett alprojektet: oldalai felváltják a kiemelt oldalakat
 Invalid form: {}	Érvénytelen űrlap: {}
 Keep the file checked out after the check-in	A fájl a beadás után is kivett állapotban marad
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Felsorolja a szekrényrendszereket a szabványos méreteikkel, falvastagságukkal, lábazatukkal, és azzal, hogy sorolhatók-e
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Felsorolja a mintaprojekteket az első áramkörtől a teljes létesítményig, az általuk bemutatott funkciókkal
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Felsorolja egy Vault-mappa mappáit és fájljait, vagy keres az alatta lévő (vagy a teljes vaultban lévő) fájltulajdonságokban
+Lists the macros of a macro library file with their kind, variants and placeholders	Felsorolja egy makrókönyvtár-fájl makróit a típusukkal, változataikkal és helyőrzőikkel
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Felsorolja a projektsablonokat (a mellékelteket és a sablonmappában lévőket: --templates / OPENECRAFT_TEMPLATES) a paramétereikkel, képleteikkel és azokkal az oldalakkal, amelyeket egy feltétel kihagy
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Kilistázza a készülékazonosítók betűkód-sémáit (IEC 81346-2 és a bővítményekéi) és a projekt sémáját; scheme megadásával kiválasztja azt, amelyet az új készülékek kapnak, és amellyel az ellenőrzés összeveti az azonosítókat
 Lists the users of the parts server (administrators only)	Felsorolja az alkatrészszerver felhasználóit (csak rendszergazdák)
@@ -126,6 +128,9 @@ Local file to put into the vault	A vaultba helyezendő helyi fájl
 Local groups of the user, separated by commas	A felhasználó helyi csoportjai, vesszővel elválasztva
 Location (+) of the generated pages	A generált oldalak szerelési helye (+)
 Macro library file (JSON, exported by the editor)	Makrókönyvtár-fájl (JSON, a szerkesztő exportálta)
+Macro library file (JSON; created if missing)	Makrókönyvtár-fájl (JSON; létrejön, ha hiányzik)
+Macro {} is a page macro	A(z) {} makró oldalmakró
+Macro {} is a window macro	A(z) {} makró ablakmakró
 Manufacturer (wildcards); default * (everything)	Gyártó (helyettesítő karakterek); alapértelmezés: * (minden)
 Manufacturer whose parts a manufacturer user maintains	Gyártó, amelynek alkatrészeit egy gyártói felhasználó kezeli
 Maximum number of hits (default 50)	Találatok maximális száma (alapértelmezés: 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Csak a változások megjelenítése, semmi 
 Only the pages of this report block; default all report pages	Csak ennek a kimutatásblokknak az oldalai; alapértelmezés: az összes kimutatásoldal
 Only the projects that match these search terms	Csak az ezeknek a keresési kifejezéseknek megfelelő projektek
 Only this block	Csak ez a blokk
+Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
 Open (true) or close (false) the registration	A regisztráció megnyitása (true) vagy lezárása (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
 Opens a project file or archive (files of older versions are converted)	Megnyit egy projektfájlt vagy archívumot (a régebbi verziók fájljai átalakításra kerülnek)
@@ -200,6 +206,7 @@ Redoes the last undone change	Újra végrehajtja az utoljára visszavont módos�
 Remove the grants of the user or group (only of this role and scope, if given)	A felhasználó vagy csoport hozzárendeléseinek eltávolítása (ha meg van adva, csak ennek a szerepkörnek és hatókörnek a hozzárendeléseié)
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása
 Removes a file from a part on the parts server	Eltávolít egy fájlt egy alkatrészből az alkatrészszerveren
+Removes a macro, or one of its further variants, from a macro library file	Eltávolít egy makrót vagy annak egyik további változatát egy makrókönyvtár-fájlból
 Rename the devices whose letters do not fit the scheme	A sémához nem illeszkedő betűjelű készülékek átnevezése
 Replace a template of the same name	Azonos nevű sablon cseréje
 Replace the file at path if it exists	A path helyén lévő fájl cseréje, ha létezik
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Szerepkör neve
 Role of requests without sign-in; none: sign-in needed for reading	A bejelentkezés nélküli kérések szerepköre; none: az olvasáshoz bejelentkezés szükséges
 Role: reader, manufacturer, editor, admin or a defined role	Szerepkör: reader, manufacturer, editor, admin vagy egy definiált szerepkör
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Egy oldal elemeit (ablakmakró) vagy a teljes oldalt (oldalmakró) az általuk használt projektadatokkal együtt makróként vagy egy makró változataként menti egy makrókönyvtár-fájlba
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Sablonként menti a projektet a sablonmappába a paramétereivel, képleteivel és oldalfeltételeivel; a felhasználó egy mellékelt sablon nevét viselő sablonja annak helyébe lép
 Saves the project to its file or to a new path	A projektet a saját fájljába vagy új elérési útra menti
 Scale drawings down that do not fit on the page (default: true)	Az oldalra el nem férő rajzok kicsinyítése (alapértelmezés: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Felhasznál�
 Values of the parameters (name: value); the others keep their default	A paraméterek értékei (név: érték); a többi megtartja alapértelmezett értékét
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	A sablon paramétereinek értékei (név: érték, pl. POWER_KW: 7.5); a többi megtartja alapértelmezett értékét
 Values to set (name: value; an empty value removes a property)	Beállítandó értékek (név: érték; az üres érték eltávolítja a tulajdonságot)
+Variant (default A): another variant of a macro of this name	Változat (alapértelmezés A): egy ilyen nevű makró további változata
 Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie

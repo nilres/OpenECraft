@@ -512,6 +512,14 @@ unknown placeholders stay literal. Invalid non-string values fail before any edi
 Omitting the parameter preserves existing unresolved template text. This option is
 available through the shared registry in every frontend.
 
+`macro` may also be a macro library (the editor's JSON export): `name` picks the
+macro, which may be left out when the library holds only one, and `variant` one of its
+variants (default the first). A window macro is pasted at `x` / `y` and recorded as a
+macro box (the answer's `macro_box`), as when placing it in the editor; a page macro is
+inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
+macro of items of a page (`ids`) or of the whole page with the symbol definitions,
+devices, cables and parts it uses, without changing the project.
+
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running
 host as well as any separate verification CLI before accepting circuits containing

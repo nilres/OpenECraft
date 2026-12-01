@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Insere uma macro 3D como conjunto: itens ancorados em seu lugar, os demais em relação a x / y na face
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Insere uma macro nativa com suas definições de símbolos: uma macro de janela em uma página como caixa de macro, uma macro de página como nova página após ela
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plano de instalação: os aspectos exibidos dos identificadores de dispositivo, separados por vírgula (assignment, function, installation, location, other, product ou ==, =, ++, +, #, -); all: o identificador completo
 Installation site aspect (++) of the page; the devices on the page move along	Aspecto de local de instalação (++) da página; os dispositivos da página acompanham
 Installation site filter (++)	Filtro de local de instalação (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Máquina dessa face (vazio: a m�
 Machine of the copper bars	Máquina das barras de cobre
 Machine of the sheet metal faces	Máquina das faces de chapa
 Machine {} is in use	A máquina {} está em uso
-Macro name	Nome da macro
 Makes pages or page items content of a project option	Torna páginas ou itens de página conteúdo de uma opção de projeto
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Torna os fios nos pinos de um conector condutores de um cabo plano (flat): o pino n recebe o condutor n, como nos conectores IDC
 Manufacturer to prefer	Fabricante preferido
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Nome posicionado ma
 Name, e.g. the location +M1	Nome, por exemplo, a localização +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parâmetros, fórmulas e condições de página de um modelo de projeto
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
+Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome
 New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
 New page name	Novo nome de página
@@ -594,10 +595,7 @@ No entry for {} and {}	Nenhuma entrada para {} e {}
 No freestanding PV array {}	Nenhum arranjo FV no solo {}
 No hose {}	Nenhuma mangueira {}
 No identifier {} in the project	Nenhum identificador {} no projeto
-No item with id {}	Nenhum item com o ID {}
 No item {}	Nenhum item {}
-No items to save in {}	Nenhum item a salvar em {}
-No macro named {}	Nenhuma macro chamada {}
 No page template named {}	Nenhum modelo de página chamado {}
 No panel item with id {}	Nenhum item do painel com o ID {}
 No planned device {}	Nenhum dispositivo planejado {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Nome do relatório conforme mostrado por li
 Report scheme: its filter, sort order and columns	Esquema de relatório: seu filtro, ordem de classificação e colunas
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserva espaço sobre a placa de montagem: mantido livre de rotas ou apenas para uma classe
 Rest (mm)	Sobra (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Retorna uma macro nativa feita de itens de uma página (macro de janela) ou da página inteira (macro de página), com as definições de símbolos, dispositivos, cabos e peças que ela usa
 Reuse failed searches during one routing calculation	Reutilizar pesquisas sem sucesso durante o mesmo cálculo de encaminhamento
 Review the project	Revisar o projeto
 Right side bayed (no side panel)	Lado direito acoplado (sem painel lateral)

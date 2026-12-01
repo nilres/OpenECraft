@@ -59,6 +59,7 @@ Cannot write {}: {}	Det går inte att skriva {}: {}
 Catalog	Katalog
 Catalog id	Katalog-ID
 Category	Kategori
+Category, e.g. Motors	Kategori, t.ex. Motorer
 Centred	Centrerad
 Certificates	Certifikat
 Change	Ändring
@@ -134,6 +135,7 @@ Deny	Neka
 Depth	Djup
 Descending	Fallande
 Description	Beskrivning
+Description (page macros: default the page description)	Beskrivning (sidmakron: standard är sidbeskrivningen)
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
@@ -264,6 +266,7 @@ Internal (bottom)	Intern (nedan)
 Interruption point	Avbrottspunkt
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det är inte anslutet till, godkänt av eller sponsrat av ägarna till dessa namn.
 Italic	Kursiv
+Item ids (default: the whole page as a page macro)	Objekt-ID:n (standard: hela sidan som sidmakro)
 Its MPP tracker (input), from 1	Dess MPP-spårare (ingång), från 1
 Job	Order
 Join the Discord server	Gå med i Discord-servern
@@ -306,6 +309,8 @@ Logo	Logotyp
 Loop impedance Zs (Ω)	Slingimpedans Zs (Ω)
 MTTFd (years)	MTTFd (år)
 Machine	Maskin
+Macro name	Makronamn
+Macro of the library (default: its only macro)	Bibliotekets makro (standard: dess enda makro)
 Main	Huvud
 Main earthing busbar (device) it is connected to; empty: none	Huvudjordningsskena (apparat) som det är anslutet till; tom: ingen
 Main earthing terminal	Huvudjordningsskena
@@ -360,8 +365,11 @@ No circuits found	Inga kretsar hittades
 No connection point {}	Ingen anslutningspunkt {}
 No device {}	Ingen apparat {}
 No enclosure {}	Ingen kapsling {}
+No item with id {}	Inget objekt med ID {}
+No items to save in {}	Inga objekt att spara i {}
 No labeling scheme named {}	Inget märkningsschema med namnet {}
 No machine {}	Ingen maskin {}
+No macro named {}	Inget makro med namnet {}
 No page named {}	Ingen sida med namnet {}
 No page {}	Ingen sida {}
 No part {}	Ingen artikel {}
@@ -667,6 +675,7 @@ Texts	Texter
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The identifier must not be empty	Beteckningen får inte vara tom
 The long side of the modules along the rows	Modulernas långsida längs raderna
+The macro needs a name	Makrot behöver ett namn
 The page is released	Sidan är frisläppt
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The template has no parameter {}	Mallen har ingen parameter {}
@@ -714,6 +723,7 @@ User name	Användarnamn
 Users	Användare
 VAT ID	Momsregistreringsnummer
 Value	Värde
+Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version
 Viewer	Visare
 Visual inspection	Okulär besiktning
@@ -735,6 +745,8 @@ Wire numbering	Ledningsnumrering
 Wired	Inkopplad
 Wires	Ledningar
 Wiring	Inkoppling
+X position in mm (window macros)	X-position i mm (fönstermakron)
+Y position in mm, downwards (window macros)	Y-position i mm, nedåt (fönstermakron)
 Yes	Ja
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad

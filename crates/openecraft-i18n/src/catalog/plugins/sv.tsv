@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Inre höjd i mm (0 = obegränsad)
 Inner radius as a multiple of the thickness	Innerradie som en multipel av tjockleken
 Inner width in mm (0 = no limit)	Inre bredd i mm (0 = obegränsad)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Infogar ett 3D-makro som en byggrupp: förankrade objekt på sin plats, de övriga relativt x / y på ytan
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Infogar ett nativt makro med dess symboldefinitioner: ett fönstermakro på en sida som makroruta, ett sidmakro som en ny sida efter den
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsritning: de visade aspekterna av apparatbeteckningarna, kommaavgränsade (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hela beteckningen
 Installation site aspect (++) of the page; the devices on the page move along	Sidans uppställningsplatsaspekt (++); apparaterna på sidan följer med
 Installation site filter (++)	Filter för uppställningsplats (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Maskin för den ytan (tomt: plå
 Machine of the copper bars	Maskin för kopparskenorna
 Machine of the sheet metal faces	Maskin för plåtytorna
 Machine {} is in use	Maskinen {} används
-Macro name	Makronamn
 Makes pages or page items content of a project option	Gör sidor eller sidobjekt till innehåll i ett projektalternativ
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gör ledarna vid en kontakts stift till ledare i en flatkabel: stift n får ledare n, som på IDC-kontakter
 Manufacturer to prefer	Föredragen tillverkare
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Namn placerat manue
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
+Native macro JSON, or a macro library (JSON) with the macro given by name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn
 New device tag	Ny apparatbeteckning
 New identifier	Ny beteckning
 New page name	Nytt sidnamn
@@ -594,10 +595,7 @@ No entry for {} and {}	Ingen post för {} och {}
 No freestanding PV array {}	Inget markmonterat solcellsfält {}
 No hose {}	Ingen slang {}
 No identifier {} in the project	Ingen beteckning {} i projektet
-No item with id {}	Inget objekt med ID {}
 No item {}	Inget objekt {}
-No items to save in {}	Inga objekt att spara i {}
-No macro named {}	Inget makro med namnet {}
 No page template named {}	Ingen sidmall med namnet {}
 No panel item with id {}	Inget layoutobjekt med ID {}
 No planned device {}	Ingen planerad apparat {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserverar utrymme över monteringsplåten: hålls fritt från dragningar, eller endast för en klass
 Rest (mm)	Rest (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnerar ett nativt makro av objekt på en sida (fönstermakro) eller av hela sidan (sidmakro), med de symboldefinitioner, apparater, kablar och artiklar det använder
 Reuse failed searches during one routing calculation	Återanvänd misslyckade sökningar inom samma ruttberäkning
 Review the project	Granska projektet
 Right side bayed (no side panel)	Höger sida sammanbyggd (ingen sidovägg)

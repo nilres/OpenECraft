@@ -872,6 +872,7 @@ Machine (example identifiers)	Maskine (eksempelbetegnelser)
 Machine frame	Maskinramme
 Machine number	Maskinnummer
 Macro	Makro
+Macro {} has no variant {}	Makroen {} har ingen variant {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
+The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
@@ -1914,6 +1916,7 @@ Valve function	Ventilfunktion
 Valve terminal	Ventilø
 Valve, solenoid valve	Ventil, magnetventil
 Var-hour meter	Reaktiv energimåler
+Variant {} is the macro itself; delete the macro instead	Variant {} er selve makroen; slet makroen i stedet
 Varistor	Varistor
 Varmeter	Varmeter
 Vector group	Koblingsgruppe

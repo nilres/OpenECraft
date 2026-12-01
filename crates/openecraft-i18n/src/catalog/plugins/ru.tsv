@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Внутренняя высота в мм (0 =
 Inner radius as a multiple of the thickness	Внутренний радиус как кратное толщины
 Inner width in mm (0 = no limit)	Внутренняя ширина в мм (0 = без ограничения)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляет 3D-макрос как сборку: привязанные элементы – на своё место, остальные – относительно x / y на поверхности
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Вставляет нативный макрос с его определениями символов: макрос окна — на лист как рамку макроса, макрос листа — как новый лист после него
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План электроустановки: показываемые аспекты обозначений устройств через запятую (assignment, function, installation, location, other, product или ==, =, ++, +, #, -); all: полное обозначение
 Installation site aspect (++) of the page; the devices on the page move along	Аспект объекта установки (++) листа; устройства на листе перемещаются вместе с ним
 Installation site filter (++)	Фильтр объекта установки (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Станок этой повер
 Machine of the copper bars	Станок для медных шин
 Machine of the sheet metal faces	Станок для листовых поверхностей
 Machine {} is in use	Станок {} используется
-Macro name	Имя макроса
 Makes pages or page items content of a project option	Делает листы или элементы листов содержимым опции проекта
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Делает провода на контактах разъёма жилами плоского кабеля (шлейфа): контакт n получает жилу n, как у разъёмов IDC
 Manufacturer to prefer	Предпочитаемый производитель
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Имя размещ
 Name, e.g. the location +M1	Имя, например место установки +M1
 Name, parameters, formulas and page conditions of a project template	Имя, параметры, формулы и условия листов шаблона проекта
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Имя: поворот в градусах против часовой стрелки (90 читается снизу вверх); без смещений 90 или 270 у вертикальной точки размещает текст вдоль проводника, другой угол поворачивает его вокруг якоря
+Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
 New device tag	Новое обозначение устройства
 New identifier	Новый идентификатор
 New page name	Новое имя листа
@@ -594,10 +595,7 @@ No entry for {} and {}	Нет записи для {} и {}
 No freestanding PV array {}	Нет наземного фотоэлектрического поля {}
 No hose {}	Нет шланга {}
 No identifier {} in the project	В проекте нет идентификатора {}
-No item with id {}	Нет элемента с ID {}
 No item {}	Нет элемента {}
-No items to save in {}	Нет элементов для сохранения в {}
-No macro named {}	Нет макроса с именем {}
 No page template named {}	Нет шаблона листа с именем {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
 No planned device {}	Нет запланированного устройства {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Имя отчёта, как показыв�
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервирует пространство над монтажной панелью: свободное от трасс или только для одного класса
 Rest (mm)	Остаток (мм)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа (макрос окна) или из всего листа (макрос листа) с используемыми им определениями символов, устройствами, кабелями и изделиями
 Reuse failed searches during one routing calculation	Повторно использовать неудачные поиски в рамках одного расчёта трасс
 Review the project	Проверить проект
 Right side bayed (no side panel)	Правая сторона пристыкована (без боковой стенки)

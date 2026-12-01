@@ -16,7 +16,8 @@ use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, render, routing};
+use openecraft_core::{cabledef, conndef, macro_boxes, render, routing};
+use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -63,15 +64,29 @@ pub static COMMANDS: &[Spec] = &[
     },
     Spec {
         name: "insert_macro",
-        help: tr_const!("Inserts a native macro with its symbol definitions on a page"),
+        help: tr_const!("Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it"),
         params: &[
             PAGE,
-            param("macro", Kind::Str, tr_const!("Native macro JSON")),
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+            optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("values", Kind::Object, tr_const!("Macro placeholder values by name")),
-            param("x", Kind::Num, tr_const!("X position in mm")),
-            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
+            optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
         ],
         run: insert_macro,
+    },
+    Spec {
+        name: "make_macro",
+        help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
+        params: &[
+            PAGE,
+            optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
+            optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
+        ],
+        run: make_macro,
     },
     Spec {
         name: "import_ema",
@@ -806,16 +821,38 @@ fn import_ema(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({"added":added,"variants":variants,"macros":windows}))
 }
 
-fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let page = editable(prj, a.req("page"))?;
-    let m: openecraft_core::macros::Macro = serde_json::from_str(a.req("macro")).map_err(|e| e.to_string())?;
-    let values=match a.value("values") {
+pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let m = lib.pick(a.str("name"), a.str("variant").unwrap_or_default())?;
+    let values: std::collections::BTreeMap<String, String> = match a.value("values") {
         Some(values)=>serde_json::from_value(values.clone()).map_err(|error|error.to_string())?,
         None=>std::collections::BTreeMap::new(),
     };
-    let clip=m.resolve(&values);
-    let ids = ops::paste(prj, page, &clip, p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()));
-    Ok(json!({ "ids": ids, "symbol_definitions": m.clip.symbol_defs.len() }))
+    let definitions = m.clip.symbol_defs.len();
+    if m.kind == MacroKind::Page {
+        let after = page_index(prj, a.req("page"))?;
+        let at = macros::insert_page(prj, after, &m, &values);
+        return Ok(json!({ "page": prj.pages[at].name, "variant": m.main_variant(), "symbol_definitions": definitions }));
+    }
+    let page = editable(prj, a.req("page"))?;
+    let ids = ops::paste(prj, page, &m.resolve(&values), p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()));
+    let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
+    Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions }))
+}
+
+fn make_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = page_index(prj, a.req("page"))?;
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    let name = a.req("name").trim();
+    if name.is_empty() {
+        return Err(tr("The macro needs a name").into());
+    }
+    let mut m = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), name)?;
+    m.category = a.str("category").unwrap_or_default().trim().to_string();
+    if let Some(d) = a.str("description") {
+        m.description = d.to_string();
+    }
+    Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {

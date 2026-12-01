@@ -59,6 +59,7 @@ Cannot write {}: {}	Не вдалося записати {}: {}
 Catalog	Каталог
 Catalog id	Ідентифікатор каталогу
 Category	Категорія
+Category, e.g. Motors	Категорія, напр. Двигуни
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
@@ -134,6 +135,7 @@ Deny	Заборонити
 Depth	Глибина
 Descending	За спаданням
 Description	Опис
+Description (page macros: default the page description)	Опис (макроси сторінок: за замовчуванням опис сторінки)
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
@@ -264,6 +266,7 @@ Internal (bottom)	Внутрішній (знизу)
 Interruption point	Точка розриву
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
+Item ids (default: the whole page as a page macro)	Ідентифікатори елементів (за замовчуванням: уся сторінка як макрос сторінки)
 Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
@@ -306,6 +309,8 @@ Logo	Логотип
 Loop impedance Zs (Ω)	Опір петлі Zs (Ом)
 MTTFd (years)	MTTFd (роки)
 Machine	Машина
+Macro name	Назва макросу
+Macro of the library (default: its only macro)	Макрос бібліотеки (за замовчуванням: її єдиний макрос)
 Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
@@ -360,8 +365,11 @@ No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
+No item with id {}	Немає елемента з ідентифікатором {}
+No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
 No machine {}	Немає верстата {}
+No macro named {}	Немає макросу з назвою {}
 No page named {}	Немає сторінки з назвою {}
 No page {}	Немає сторінки {}
 No part {}	Немає виробу {}
@@ -667,6 +675,7 @@ Texts	Тексти
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The identifier must not be empty	Позначення не може бути порожнім
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
+The macro needs a name	Макросу потрібна назва
 The page is released	Сторінку затверджено
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The template has no parameter {}	Шаблон не має параметра {}
@@ -714,6 +723,7 @@ User name	Ім’я користувача
 Users	Користувачі
 VAT ID	Номер платника ПДВ
 Value	Значення
+Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія
 Viewer	Переглядач
 Visual inspection	Візуальний огляд
@@ -735,6 +745,8 @@ Wire numbering	Нумерація проводів
 Wired	Змонтовано
 Wires	Проводи
 Wiring	Монтаж проводів
+X position in mm (window macros)	Положення X у мм (макроси вікон)
+Y position in mm, downwards (window macros)	Положення Y у мм, донизу (макроси вікон)
 Yes	Так
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ заборонено

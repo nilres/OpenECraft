@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Nic neimportuje: říká, co je třeba vědět před importem (např. kolik listů se nevejde na svou stránku) a jaké parametry importér má
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importuje segmenty předběžného plánování a plánované přístroje z CSV nebo Excelu (sloupce Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentáře, které kontrolor vytvořil v exportu PDF projektu (poznámky, textová pole, zvýraznění, tvary, odpovědi), do vrstvy komentářů; dříve importované komentáře se přeskočí
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Vloží makro ze souboru knihovny maker: makro okna na stránku jako rámeček makra, makro stránky jako novou stránku za ní
 Inserts an edited subproject: its pages replace the pages taken out	Vloží upravený podprojekt: jeho stránky nahradí vyčleněné stránky
 Invalid form: {}	Neplatný formulář: {}
 Keep the file checked out after the check-in	Ponechat soubor po vrácení se změnami rezervovaný
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Vypíše systémy skříní se standardními velikostmi, tloušťkou stěny, soklem a informací, zda je lze spojovat do řad
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Vypíše ukázkové projekty od prvního obvodu po celé zařízení s funkcemi, které každý ukazuje
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vypíše složky a soubory složky Vault nebo prohledá vlastnosti souborů pod ní (nebo v celém trezoru)
+Lists the macros of a macro library file with their kind, variants and placeholders	Vypíše makra souboru knihovny maker s jejich druhem, variantami a zástupnými symboly
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Vypíše šablony projektů (dodávané a ty ze složky šablon: --templates / OPENECRAFT_TEMPLATES) s jejich parametry, vzorci a stránkami, které podmínka vynechá
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Vypíše systémy písmenných kódů pro označení přístrojů (IEC 81346-2 a ty z pluginů) a systém projektu; se scheme zvolí ten, který dostanou nové přístroje a se kterým kontrola porovnává označení
 Lists the users of the parts server (administrators only)	Vypíše uživatele serveru artiklů (pouze správci)
@@ -126,6 +128,9 @@ Local file to put into the vault	Místní soubor k uložení do trezoru Vault
 Local groups of the user, separated by commas	Místní skupiny uživatele, oddělené čárkami
 Location (+) of the generated pages	Umístění (+) vytvořených stránek
 Macro library file (JSON, exported by the editor)	Soubor knihovny maker (JSON, exportovaný editorem)
+Macro library file (JSON; created if missing)	Soubor knihovny maker (JSON; vytvoří se, pokud chybí)
+Macro {} is a page macro	Makro {} je makro stránky
+Macro {} is a window macro	Makro {} je makro okna
 Manufacturer (wildcards); default * (everything)	Výrobce (zástupné znaky); výchozí * (vše)
 Manufacturer whose parts a manufacturer user maintains	Výrobce, jehož artikly spravuje uživatel s rolí výrobce
 Maximum number of hits (default 50)	Maximální počet výsledků (výchozí 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Pouze zobrazit změny, nic nezapisovat
 Only the pages of this report block; default all report pages	Jen stránky tohoto bloku výkazů; výchozí všechny stránky výkazů
 Only the projects that match these search terms	Pouze projekty odpovídající těmto hledaným výrazům
 Only this block	Jen tento blok
+Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
 Open (true) or close (false) the registration	Otevřít (true) nebo uzavřít (false) registraci
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
 Opens a project file or archive (files of older versions are converted)	Otevře projektový soubor nebo archiv (soubory starších verzí se převedou)
@@ -200,6 +206,7 @@ Redoes the last undone change	Znovu provede poslední vrácenou změnu
 Remove the grants of the user or group (only of this role and scope, if given)	Odebrat přidělení uživatele nebo skupiny (pouze této role a rozsahu, jsou-li zadány)
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
+Removes a macro, or one of its further variants, from a macro library file	Odstraní makro nebo jednu z jeho dalších variant ze souboru knihovny maker
 Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Replace a template of the same name	Nahradit šablonu stejného názvu
 Replace the file at path if it exists	Nahradit soubor v path, pokud existuje
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Název role
 Role of requests without sign-in; none: sign-in needed for reading	Role požadavků bez přihlášení; none: pro čtení je nutné přihlášení
 Role: reader, manufacturer, editor, admin or a defined role	Role: reader, manufacturer, editor, admin nebo definovaná role
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Uloží prvky stránky (makro okna) nebo celou stránku (makro stránky) s daty projektu, která používají, jako makro nebo variantu makra do souboru knihovny maker
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Uloží projekt jako šablonu do složky šablon, s jeho parametry, vzorci a podmínkami stránek; šablona uživatele s názvem dodávané šablony nastoupí na její místo
 Saves the project to its file or to a new path	Uloží projekt do jeho souboru nebo do nové cesty
 Scale drawings down that do not fit on the page (default: true)	Zmenšit výkresy, které se nevejdou na stránku (výchozí: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Název uživ
 Values of the parameters (name: value); the others keep their default	Hodnoty parametrů (název: hodnota); ostatní si ponechají výchozí hodnotu
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Hodnoty parametrů šablony (název: hodnota, např. POWER_KW: 7.5); ostatní si ponechají výchozí hodnotu
 Values to set (name: value; an empty value removes a property)	Hodnoty k nastavení (název: hodnota; prázdná hodnota odebere vlastnost)
+Variant (default A): another variant of a macro of this name	Varianta (výchozí A): další varianta makra s tímto názvem
 Vault user name (signs in)	Uživatelské jméno Vault (přihlásí se)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 Width and height must be greater than 0	Šířka a výška musí být větší než 0

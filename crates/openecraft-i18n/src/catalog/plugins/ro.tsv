@@ -394,6 +394,7 @@ Inner height in mm (0 = no limit)	Înălțime interioară în mm (0 = fără lim
 Inner radius as a multiple of the thickness	Raza interioară ca multiplu al grosimii
 Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserează un macro 3D ca ansamblu: elementele ancorate la locul lor, celelalte relativ la x / y pe față
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Inserează un macro nativ cu definițiile sale de simboluri: un macro de fereastră pe o pagină ca casetă macro, un macro de pagină ca pagină nouă după aceasta
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan de instalare: aspectele afișate ale identificatorilor de dispozitiv, separate prin virgulă (assignment, function, installation, location, other, product sau ==, =, ++, +, #, -); all: identificatorul complet
 Installation site aspect (++) of the page; the devices on the page move along	Aspectul de amplasament (++) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Installation site filter (++)	Filtru de amplasament (++)
@@ -520,7 +521,6 @@ Machine of that face (empty: the sheet machine)	Mașina acelei fețe (gol: mași
 Machine of the copper bars	Mașina pentru barele de cupru
 Machine of the sheet metal faces	Mașina pentru fețele din tablă
 Machine {} is in use	Mașina {} este în uz
-Macro name	Nume macro
 Makes pages or page items content of a project option	Face din pagini sau elemente de pagină conținutul unei opțiuni de proiect
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Face din firele de la pinii unui conector conductorii unui cablu plat (panglică): pinul n primește conductorul n, ca la conectorii IDC
 Manufacturer to prefer	Producător preferat
@@ -573,6 +573,7 @@ Name placed by hand: Y offset from the insertion point in mm	Nume plasat manual:
 Name, e.g. the location +M1	Nume, de ex. locul de montare +M1
 Name, parameters, formulas and page conditions of a project template	Numele, parametrii, formulele și condițiile de pagină ale unui șablon de proiect
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nume: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
+Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume
 New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
 New page name	Nume de pagină nou
@@ -594,10 +595,7 @@ No entry for {} and {}	Nicio intrare pentru {} și {}
 No freestanding PV array {}	Niciun câmp PV la sol {}
 No hose {}	Niciun furtun {}
 No identifier {} in the project	Niciun identificator {} în proiect
-No item with id {}	Niciun element cu ID-ul {}
 No item {}	Niciun element {}
-No items to save in {}	Niciun element de salvat în {}
-No macro named {}	Niciun macro cu numele {}
 No page template named {}	Niciun șablon de pagină cu numele {}
 No panel item with id {}	Niciun element de tablou cu ID-ul {}
 No planned device {}	Nu există dispozitivul planificat {}
@@ -838,6 +836,7 @@ Report name as shown by list_reports	Numele raportului, așa cum este afișat de
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervă spațiu deasupra plăcii de montaj: păstrat liber de trasee sau doar pentru o clasă
 Rest (mm)	Rest (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnează un macro nativ format din elemente ale unei pagini (macro de fereastră) sau din întreaga pagină (macro de pagină), cu definițiile de simboluri, dispozitivele, cablurile și articolele pe care le folosește
 Reuse failed searches during one routing calculation	Reutilizează căutările nereușite în cadrul aceluiași calcul de traseu
 Review the project	Revizuiește proiectul
 Right side bayed (no side panel)	Partea dreaptă alăturată (fără perete lateral)

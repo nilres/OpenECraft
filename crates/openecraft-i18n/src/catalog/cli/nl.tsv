@@ -104,6 +104,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Importeert niets: zegt wat u vóór het importeren moet weten (bijv. hoeveel bladen niet op hun pagina passen) en welke parameters de importeerder heeft
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Importeert segmenten en geplande apparaten van de voorplanning uit CSV of Excel (kolommen Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importeert de opmerkingen die een reviewer in een PDF-export van het project heeft gemaakt (notities, tekstvakken, markeringen, vormen, antwoorden) in de reviewlaag; eerder geïmporteerde opmerkingen worden overgeslagen
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Voegt een macro uit een macrobibliotheekbestand in: een venstermacro op een pagina als macrokader, een paginamacro als nieuwe pagina erna
 Inserts an edited subproject: its pages replace the pages taken out	Voegt een bewerkt deelproject in: de pagina's ervan vervangen de afgesplitste pagina's
 Invalid form: {}	Ongeldig formulier: {}
 Keep the file checked out after the check-in	Het bestand na het inchecken uitgecheckt laten
@@ -118,6 +119,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Geeft een lijst van de behuizingssystemen met hun standaardformaten, wanddikte, sokkel en of ze kunnen worden gekoppeld
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Toont de voorbeeldprojecten, van een eerste stroomkring tot een hele installatie, met de functies die elk laat zien
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Toont de mappen en bestanden van een Vault-map, of doorzoekt de bestandseigenschappen daaronder (of in de hele vault)
+Lists the macros of a macro library file with their kind, variants and placeholders	Toont de macro's van een macrobibliotheekbestand met hun soort, varianten en tijdelijke aanduidingen
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Toont de projectsjablonen (de meegeleverde en die van de sjablonenmap: --templates / OPENECRAFT_TEMPLATES) met hun parameters, formules en de pagina's die een voorwaarde weglaat
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Toont de schema's van lettercodes voor apparaataanduidingen (IEC 81346-2 en die van plug-ins) en dat van het project; met scheme kiest het het schema dat nieuwe apparaten krijgen en waarmee de controle de aanduidingen vergelijkt
 Lists the users of the parts server (administrators only)	Toont de gebruikers van de artikelserver (alleen beheerders)
@@ -126,6 +128,9 @@ Local file to put into the vault	Lokaal bestand dat in de vault wordt geplaatst
 Local groups of the user, separated by commas	Lokale groepen van de gebruiker, gescheiden door komma's
 Location (+) of the generated pages	Locatie (+) van de gegenereerde pagina's
 Macro library file (JSON, exported by the editor)	Macrobibliotheekbestand (JSON, geëxporteerd door de editor)
+Macro library file (JSON; created if missing)	Macrobibliotheekbestand (JSON; wordt aangemaakt als het ontbreekt)
+Macro {} is a page macro	Macro {} is een paginamacro
+Macro {} is a window macro	Macro {} is een venstermacro
 Manufacturer (wildcards); default * (everything)	Fabrikant (jokertekens); standaard * (alles)
 Manufacturer whose parts a manufacturer user maintains	Fabrikant waarvan een fabrikantgebruiker de artikelen onderhoudt
 Maximum number of hits (default 50)	Maximaal aantal resultaten (standaard 50)
@@ -156,6 +161,7 @@ Only show the changes, write nothing	Alleen de wijzigingen tonen, niets schrijve
 Only the pages of this report block; default all report pages	Alleen de pagina's van dit rapportblok; standaard alle rapportpagina's
 Only the projects that match these search terms	Alleen de projecten die aan deze zoektermen voldoen
 Only this block	Alleen dit blok
+Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
 Opens a project file or archive (files of older versions are converted)	Opent een projectbestand of archief (bestanden van oudere versies worden geconverteerd)
@@ -200,6 +206,7 @@ Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieu
 Remove the grants of the user or group (only of this role and scope, if given)	De toekenningen van de gebruiker of groep verwijderen (alleen van deze rol en dit bereik, indien opgegeven)
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Removes a file from a part on the parts server	Verwijdert een bestand van een artikel op de artikelserver
+Removes a macro, or one of its further variants, from a macro library file	Verwijdert een macro, of een van zijn verdere varianten, uit een macrobibliotheekbestand
 Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Replace a template of the same name	Een sjabloon met dezelfde naam vervangen
 Replace the file at path if it exists	Het bestand op path vervangen als het bestaat
@@ -216,6 +223,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rolnaam
 Role of requests without sign-in; none: sign-in needed for reading	Rol van aanvragen zonder aanmelding; none: aanmelden vereist om te lezen
 Role: reader, manufacturer, editor, admin or a defined role	Rol: reader, manufacturer, editor, admin of een gedefinieerde rol
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Slaat elementen van een pagina (venstermacro) of de hele pagina (paginamacro) met de projectgegevens die ze gebruiken op als macro of als variant van een macro in een macrobibliotheekbestand
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Slaat het project op als sjabloon in de sjablonenmap, met de parameters, formules en paginavoorwaarden; een sjabloon van de gebruiker met de naam van een meegeleverde neemt de plaats daarvan in
 Saves the project to its file or to a new path	Slaat het project op in zijn bestand of op een nieuw pad
 Scale drawings down that do not fit on the page (default: true)	Tekeningen die niet op de pagina passen verkleinen (standaard: true)
@@ -277,6 +285,7 @@ User or group name (wildcards; directory groups as directory:group)	Gebruikers- 
 Values of the parameters (name: value); the others keep their default	Waarden van de parameters (naam: waarde); de overige behouden hun standaardwaarde
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	Waarden van de parameters van de sjabloon (naam: waarde, bijv. POWER_KW: 7.5); de overige behouden hun standaardwaarde
 Values to set (name: value; an empty value removes a property)	In te stellen waarden (naam: waarde; een lege waarde verwijdert een eigenschap)
+Variant (default A): another variant of a macro of this name	Variant (standaard A): een andere variant van een macro met deze naam
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0

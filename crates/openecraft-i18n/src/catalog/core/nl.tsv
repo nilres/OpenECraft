@@ -872,6 +872,7 @@ Machine (example identifiers)	Machine (voorbeeldaanduidingen)
 Machine frame	Machineframe
 Machine number	Machinenummer
 Macro	Macro
+Macro {} has no variant {}	Macro {} heeft geen variant {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
 Main bonding	Hoofdpotentiaalvereffening
@@ -1762,6 +1763,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
+The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
@@ -1916,6 +1918,7 @@ Valve function	Ventielfunctie
 Valve terminal	Ventieleiland
 Valve, solenoid valve	Ventiel, magneetventiel
 Var-hour meter	kvarh-meter
+Variant {} is the macro itself; delete the macro instead	Variant {} is de macro zelf; verwijder in plaats daarvan de macro
 Varistor	Varistor
 Varmeter	Blindvermogensmeter
 Vector group	Schakelgroep

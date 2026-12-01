@@ -872,6 +872,7 @@ Machine (example identifiers)	Stroj (ukázkové identifikátory)
 Machine frame	Rám stroje
 Machine number	Číslo stroje
 Macro	Makro
+Macro {} has no variant {}	Makro {} nemá variantu {}
 Magnetic sensor	Magnetický senzor
 Magnetic trip current	Magnetický vybavovací proud
 Main bonding	Hlavní ochranné pospojování
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Poslední stránku nelze odstranit
 The letter code scheme needs a name	Systém písmenných kódů potřebuje název
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Patra vícepatrových svorek: svorky se stejným číslem byly umístěny do pater v jejich pořadí
+The library holds {} macros; name one	Počet maker v knihovně: {}; zadejte název jednoho z nich
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
@@ -1915,6 +1917,7 @@ Valve function	Funkce ventilu
 Valve terminal	Ventilový terminál
 Valve, solenoid valve	Ventil, elektromagnetický ventil
 Var-hour meter	Elektroměr jalové energie
+Variant {} is the macro itself; delete the macro instead	Varianta {} je samotné makro; odstraňte místo toho makro
 Varistor	Varistor
 Varmeter	Varmetr
 Vector group	Hodinový úhel

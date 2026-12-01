@@ -872,6 +872,7 @@ Machine (example identifiers)	Kone (esimerkkitunnukset)
 Machine frame	Koneen runko
 Machine number	Koneen numero
 Macro	Makro
+Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
+The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
@@ -1915,6 +1917,7 @@ Valve function	Venttiilitoiminto
 Valve terminal	Venttiiliterminaali
 Valve, solenoid valve	Venttiili, magneettiventtiili
 Var-hour meter	Loisenergiamittari
+Variant {} is the macro itself; delete the macro instead	Muunnelma {} on itse makro; poista sen sijaan makro
 Varistor	Varistori
 Varmeter	Loistehomittari
 Vector group	Kytkentäryhmä

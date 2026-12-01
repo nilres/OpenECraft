@@ -1,11 +1,13 @@
-//! Configurator tools: options, rules and generating pages from a macro library file.
+//! Configurator tools: options, rules, macro library files (saving, listing and removing
+//! macros) and generating pages from them.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{common, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::config::{self};
 use openecraft_core::preplanning;
-use openecraft_core::macros::MacroLibrary;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary, FIRST_VARIANT};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
+use std::collections::BTreeSet;
 use serde_json::{json, Value};
 
 pub static TOOLS: &[Tool] = &[
@@ -50,6 +52,54 @@ pub static TOOLS: &[Tool] = &[
         params: &[param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)"))],
         needs_project: true,
         run: update_macro_boxes,
+    },
+    Tool {
+        name: "save_macro",
+        help: tr_const!("Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file"),
+        params: &[
+            param("macros", Kind::Str, tr_const!("Macro library file (JSON; created if missing)")),
+            param("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("variant", Kind::Str, tr_const!("Variant (default A): another variant of a macro of this name")),
+            optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
+            optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
+        ],
+        needs_project: true,
+        run: save_macro,
+    },
+    Tool {
+        name: "list_macros",
+        help: tr_const!("Lists the macros of a macro library file with their kind, variants and placeholders"),
+        params: &[param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)"))],
+        needs_project: false,
+        run: list_macros,
+    },
+    Tool {
+        name: "delete_macro",
+        help: tr_const!("Removes a macro, or one of its further variants, from a macro library file"),
+        params: &[
+            param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("variant", Kind::Str, tr_const!("Only this further variant (default: the whole macro)")),
+        ],
+        needs_project: false,
+        run: delete_macro,
+    },
+    Tool {
+        name: "insert_library_macro",
+        help: tr_const!("Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it"),
+        params: &[
+            param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
+            param("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+            optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
+            optional("values", Kind::Object, tr_const!("Macro placeholder values by name")),
+            optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
+            optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
+        ],
+        needs_project: true,
+        run: insert_library_macro,
     },
     Tool {
         name: "import_preplanning",
@@ -99,10 +149,91 @@ fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
-    let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let lib = MacroLibrary::from_json(&text).map_err(|e| tr_fmt!("Not a macro file: {}", e))?;
+    let lib = read_library(path)?;
     let r = openecraft_core::macro_boxes::update(s.project_mut()?, &lib);
     Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing }))
+}
+
+fn read_library(path: &str) -> Result<MacroLibrary, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    MacroLibrary::from_json(&text).map_err(|e| tr_fmt!("Not a macro file: {}", e))
+}
+
+fn write_library(path: &str, lib: &MacroLibrary) -> Result<(), String> {
+    let json = serde_json::to_string_pretty(lib).unwrap_or_default();
+    std::fs::write(path, json).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))
+}
+
+fn kind_name(m: &Macro) -> &'static str {
+    if m.kind == MacroKind::Page { "page" } else { "window" }
+}
+
+fn save_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("macros");
+    let mut lib = if std::path::Path::new(path).exists() { read_library(path)? } else { MacroLibrary::default() };
+    let name = a.req("name").trim();
+    if name.is_empty() {
+        return Err(tr("The macro needs a name").into());
+    }
+    let prj = s.project()?;
+    let i = common::page_index(prj, a.req("page"))?;
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    let mut m = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), name)?;
+    m.category = a.str("category").unwrap_or_default().trim().to_string();
+    if let Some(d) = a.str("description") {
+        m.description = d.to_string();
+    }
+    if let Some(old) = lib.get(name).filter(|old| old.kind != m.kind) {
+        return Err(if old.kind == MacroKind::Page { tr_fmt!("Macro {} is a page macro", name) } else { tr_fmt!("Macro {} is a window macro", name) });
+    }
+    let variant = a.str("variant").unwrap_or_default().trim().to_string();
+    let (kind, placeholders) = (kind_name(&m), m.placeholders());
+    let existed = lib.get(name).is_some();
+    let replaced = lib.upsert_variant(m, &variant);
+    write_library(path, &lib)?;
+    let variant = if variant.is_empty() { FIRST_VARIANT.to_string() } else { variant };
+    Ok(json!({ "macro": name, "variant": variant, "kind": kind, "new_macro": !existed, "replaced": replaced, "placeholders": placeholders }))
+}
+
+fn list_macros(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let lib = read_library(a.req("macros"))?;
+    let list: Vec<Value> = lib
+        .macros
+        .iter()
+        .map(|m| {
+            json!({
+                "name": m.name,
+                "category": m.category,
+                "description": m.description,
+                "kind": kind_name(m),
+                "variants": m.variant_names(),
+                "placeholders": m.placeholders(),
+                "value_sets": m.value_sets.iter().map(|v| v.name.as_str()).collect::<Vec<_>>(),
+                "symbols": m.clip.symbols.len(),
+                "wires": m.clip.wires.len(),
+            })
+        })
+        .collect();
+    Ok(json!({ "macros": list }))
+}
+
+fn delete_macro(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("macros");
+    let mut lib = read_library(path)?;
+    let name = a.req("name");
+    lib.remove(name, a.str("variant").unwrap_or_default())?;
+    write_library(path, &lib)?;
+    Ok(json!({ "deleted": name, "variant": a.str("variant").map(str::trim).filter(|v| !v.is_empty()), "macros": lib.macros.len() }))
+}
+
+/// The macro by the library file: the command `insert_macro` takes its content.
+fn insert_library_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("macros");
+    let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    let mut args = a.0.clone();
+    args.remove("macros");
+    args.insert("macro".into(), json!(text));
+    openecraft_api::builtin::drawing::insert_macro(s.project_mut()?, &Args(&args))
 }
 
 fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -119,8 +250,7 @@ fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
-    let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let lib = MacroLibrary::from_json(&text).map_err(|e| tr_fmt!("Not a macro file: {}", e))?;
+    let lib = read_library(path)?;
     let prj = s.project_mut()?;
     let roots: Vec<u64> = match a.str("segment") {
         Some(p) => {
@@ -140,8 +270,7 @@ fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String
 
 fn generate_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
-    let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let lib = MacroLibrary::from_json(&text).map_err(|e| tr_fmt!("Not a macro file: {}", e))?;
+    let lib = read_library(path)?;
     let g = config::generate(s.project_mut()?, &lib)?;
     Ok(json!({ "removed": g.removed, "pages": g.pages }))
 }

@@ -872,6 +872,7 @@ Machine (example identifiers)	Gép (példaazonosítók)
 Machine frame	Gépváz
 Machine number	Gépszám
 Macro	Makró
+Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Az utolsó oldal nem törölhető
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
+The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
 The macro box has no items left	A makródoboznak nem maradt eleme
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
@@ -1915,6 +1917,7 @@ Valve function	Szelepfunkció
 Valve terminal	Szelepsziget
 Valve, solenoid valve	Szelep, mágnesszelep
 Var-hour meter	Meddőenergia-mérő
+Variant {} is the macro itself; delete the macro instead	A(z) {} változat maga a makró; inkább a makrót törölje
 Varistor	Varisztor
 Varmeter	Meddőteljesítmény-mérő
 Vector group	Kapcsolási csoport

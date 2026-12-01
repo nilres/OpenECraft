@@ -59,6 +59,7 @@ Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
+Category, e.g. Motors	Kategoria, np. Silniki
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
@@ -134,6 +135,7 @@ Deny	Odmów
 Depth	Głębokość
 Descending	Malejąco
 Description	Opis
+Description (page macros: default the page description)	Opis (makra stron: domyślnie opis strony)
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
@@ -264,6 +266,7 @@ Internal (bottom)	Wewnętrzny (dół)
 Interruption point	Punkt przerwania
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
+Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
 Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
 Join the Discord server	Dołącz do serwera Discord
@@ -306,6 +309,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Impedancja pętli zwarcia Zs (Ω)
 MTTFd (years)	MTTFd (lata)
 Machine	Maszyna
+Macro name	Nazwa makra
+Macro of the library (default: its only macro)	Makro z biblioteki (domyślnie: jej jedyne makro)
 Main	Główny
 Main earthing busbar (device) it is connected to; empty: none	Główna szyna uziemiająca (urządzenie), do której jest podłączony; puste: brak
 Main earthing terminal	Główna szyna uziemiająca
@@ -360,8 +365,11 @@ No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No device {}	Brak urządzenia {}
 No enclosure {}	Brak obudowy {}
+No item with id {}	Brak elementu o identyfikatorze {}
+No items to save in {}	Brak elementów do zapisania w {}
 No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
 No machine {}	Brak maszyny {}
+No macro named {}	Brak makra o nazwie {}
 No page named {}	Brak strony o nazwie {}
 No page {}	Brak strony {}
 No part {}	Brak artykułu {}
@@ -667,6 +675,7 @@ Texts	Teksty
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
+The macro needs a name	Makro wymaga nazwy
 The page is released	Strona jest wydana
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
 The template has no parameter {}	Szablon nie ma parametru {}
@@ -714,6 +723,7 @@ User name	Nazwa użytkownika
 Users	Użytkownicy
 VAT ID	NIP UE
 Value	Wartość
+Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
 Viewer	Przeglądający
 Visual inspection	Oględziny
@@ -735,6 +745,8 @@ Wire numbering	Numeracja przewodów
 Wired	Podłączone
 Wires	Przewody
 Wiring	Okablowanie
+X position in mm (window macros)	Położenie X w mm (makra okien)
+Y position in mm, downwards (window macros)	Położenie Y w mm, w dół (makra okien)
 Yes	Tak
 Zs max (Ω)	Zs maks. (Ω)
 access denied	odmowa dostępu

@@ -59,6 +59,7 @@ Cannot write {}: {}	{} yazılamıyor: {}
 Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
+Category, e.g. Motors	Kategori, ör. Motorlar
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
@@ -134,6 +135,7 @@ Deny	Reddet
 Depth	Derinlik
 Descending	Azalan
 Description	Açıklama
+Description (page macros: default the page description)	Açıklama (sayfa makroları: varsayılan sayfa açıklaması)
 Designation	Tanım
 Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
@@ -264,6 +266,7 @@ Internal (bottom)	Dahili (alt)
 Interruption point	Kesinti noktası
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
+Item ids (default: the whole page as a page macro)	Öğe kimlikleri (varsayılan: sayfa makrosu olarak sayfanın tamamı)
 Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
@@ -306,6 +309,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Çevrim empedansı Zs (Ω)
 MTTFd (years)	MTTFd (yıl)
 Machine	Makine
+Macro name	Makro adı
+Macro of the library (default: its only macro)	Kütüphanenin makrosu (varsayılan: tek makrosu)
 Main	Ana
 Main earthing busbar (device) it is connected to; empty: none	Bağlı olduğu ana topraklama barası (cihaz); boş: yok
 Main earthing terminal	Ana topraklama barası
@@ -360,8 +365,11 @@ No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
 No device {}	{} cihazı yok
 No enclosure {}	{} panosu yok
+No item with id {}	{} kimlikli öğe yok
+No items to save in {}	{} içinde kaydedilecek öğe yok
 No labeling scheme named {}	{} adlı etiketleme şeması yok
 No machine {}	{} makinesi yok
+No macro named {}	{} adlı makro yok
 No page named {}	{} adlı sayfa yok
 No page {}	{} sayfası yok
 No part {}	{} parçası yok
@@ -667,6 +675,7 @@ Texts	Metinler
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The identifier must not be empty	Tanımlayıcı boş olamaz
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
+The macro needs a name	Makronun bir ada ihtiyacı var
 The page is released	Sayfa yayımlanmış
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The template has no parameter {}	Şablonda {} parametresi yok
@@ -714,6 +723,7 @@ User name	Kullanıcı adı
 Users	Kullanıcılar
 VAT ID	KDV numarası
 Value	Değer
+Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm
 Viewer	Görüntüleyici
 Visual inspection	Gözle muayene
@@ -735,6 +745,8 @@ Wire numbering	Tel numaralandırma
 Wired	Kablolandı
 Wires	Teller
 Wiring	Kablolama
+X position in mm (window macros)	mm cinsinden X konumu (pencere makroları)
+Y position in mm, downwards (window macros)	mm cinsinden Y konumu, aşağı doğru (pencere makroları)
 Yes	Evet
 Zs max (Ω)	Zs maks. (Ω)
 access denied	erişim reddedildi

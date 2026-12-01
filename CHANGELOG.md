@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Macros from the command line and MCP** (#360): `save_macro` saves items of a page
+  or a whole page as a macro, or a further variant of one, in a macro library file with
+  the project data it uses, as the editor does; `list_macros` and `delete_macro` show
+  and remove the macros and variants of the file; `insert_library_macro` inserts one of
+  its macros in a variant. `insert_macro` takes a library too, with the macro's name and
+  variant; both place a window macro as a macro box, as the editor does, and insert a
+  page macro as a new page. `make_macro` returns a macro as JSON.
 - **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
   which page they lead to (`targets` of the answer to `report`), so a table of contents
   built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps

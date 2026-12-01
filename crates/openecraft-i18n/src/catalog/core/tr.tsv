@@ -872,6 +872,7 @@ Machine (example identifiers)	Makine (örnek tanımlayıcılar)
 Machine frame	Makine şasisi
 Machine number	Makine numarası
 Macro	Makro
+Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
@@ -1760,6 +1761,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
+The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
@@ -1914,6 +1916,7 @@ Valve function	Valf fonksiyonu
 Valve terminal	Valf adası
 Valve, solenoid valve	Valf, solenoid valf
 Var-hour meter	Reaktif enerji sayacı
+Variant {} is the macro itself; delete the macro instead	{} varyantı makronun kendisidir; bunun yerine makroyu silin
 Varistor	Varistör
 Varmeter	Varmetre
 Vector group	Bağlantı grubu

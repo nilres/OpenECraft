@@ -59,6 +59,7 @@ Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
+Category, e.g. Motors	Kategória, pl. Motorok
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -134,6 +135,7 @@ Deny	Megtagadás
 Depth	Mélység
 Descending	Csökkenő
 Description	Leírás
+Description (page macros: default the page description)	Leírás (oldalmakrók: alapértelmezés az oldalleírás)
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
@@ -264,6 +266,7 @@ Internal (bottom)	Belső (alul)
 Interruption point	Megszakítási pont
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
+Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
 Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
@@ -306,6 +309,8 @@ Logo	Logó
 Loop impedance Zs (Ω)	Hurokimpedancia Zs (Ω)
 MTTFd (years)	MTTFd (év)
 Machine	Gép
+Macro name	Makrónév
+Macro of the library (default: its only macro)	A könyvtár makrója (alapértelmezés: egyetlen makrója)
 Main	Fő
 Main earthing busbar (device) it is connected to; empty: none	Fő földelősín (eszköz), amelyhez csatlakozik; üres: nincs
 Main earthing terminal	Fő földelősín
@@ -360,8 +365,11 @@ No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
+No item with id {}	Nincs {} azonosítójú elem
+No items to save in {}	Nincs menthető elem itt: {}
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
 No machine {}	Nincs ilyen gép: {}
+No macro named {}	Nincs {} nevű makró
 No page named {}	Nincs {} nevű oldal
 No page {}	Nincs ilyen oldal: {}
 No part {}	Nincs {} alkatrész
@@ -667,6 +675,7 @@ Texts	Szövegek
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
+The macro needs a name	A makrónak névre van szüksége
 The page is released	Az oldal kiadva
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The template has no parameter {}	A sablonnak nincs {} paramétere
@@ -714,6 +723,7 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
 Viewer	Megtekintő
 Visual inspection	Szemrevételezés
@@ -735,6 +745,8 @@ Wire numbering	Vezetékszámozás
 Wired	Bekötve
 Wires	Vezetékek
 Wiring	Huzalozás
+X position in mm (window macros)	X pozíció mm-ben (ablakmakrók)
+Y position in mm, downwards (window macros)	Y pozíció mm-ben, lefelé (ablakmakrók)
 Yes	Igen
 Zs max (Ω)	Zs max. (Ω)
 access denied	hozzáférés megtagadva

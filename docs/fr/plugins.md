@@ -570,6 +570,15 @@ qui ne sont pas des chaînes échouent avant toute modification. Omettre le para
 préserve le texte de modèle non résolu existant. Cette option est disponible par le
 registre commun dans chaque interface.
 
+`macro` peut aussi être une bibliothèque de macros (l'export JSON de l'éditeur) : `name`
+choisit la macro, qui peut être omise quand la bibliothèque n'en contient qu'une, et
+`variant` l'une de ses variantes (par défaut la première). Une macro de fenêtre est
+collée en `x` / `y` et enregistrée comme boîte de macro (`macro_box` de la réponse),
+comme lors de son placement dans l'éditeur ; une macro de page est insérée comme nouvelle
+page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
+page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
+articles qu'elle utilise, sans modifier le projet.
+
 La fonctionnalité d'hôte `parallel_cable_cores` confirme que les consommateurs de
 connexions physiques conservent des chemins d'âmes parallèles distincts tels qu'ils ont été
 dessinés. Les importateurs doivent vérifier l'hôte en cours d'exécution ainsi que toute CLI

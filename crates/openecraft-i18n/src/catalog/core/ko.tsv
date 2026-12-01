@@ -855,6 +855,7 @@ Machine (example identifiers)	기계(예제 식별자)
 Machine frame	기계 프레임
 Machine number	기계 번호
 Macro	매크로
+Macro {} has no variant {}	매크로 {}에 변형 {}이(가) 없습니다
 Magnetic sensor	자기 센서
 Magnetic trip current	순시 트립 전류
 Main bonding	주 등전위 본딩
@@ -1728,6 +1729,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니다
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	다단 단자의 단: 번호가 같은 단자를 순서대로 단에 배치했습니다
+The library holds {} macros; name one	라이브러리에 매크로가 {}개 있습니다. 하나를 지정하세요
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The option needs a name	옵션에는 이름이 필요합니다
@@ -1877,6 +1879,7 @@ Valve function	밸브 기능
 Valve terminal	밸브 터미널
 Valve, solenoid valve	밸브, 솔레노이드 밸브
 Var-hour meter	무효 전력량계
+Variant {} is the macro itself; delete the macro instead	변형 {}은(는) 매크로 자체입니다. 대신 매크로를 삭제하세요
 Varistor	배리스터
 Varmeter	무효 전력계
 Vector group	벡터 그룹

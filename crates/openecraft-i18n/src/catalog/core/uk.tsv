@@ -872,6 +872,7 @@ Machine (example identifiers)	Машина (приклади позначень)
 Machine frame	Рама машини
 Machine number	Номер машини
 Macro	Макрос
+Macro {} has no variant {}	Макрос {} не має варіанта {}
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
 Main bonding	Основне вирівнювання потенціалів
@@ -1761,6 +1762,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
+The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
 The macro box has no items left	У рамці макросу не залишилося елементів
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
@@ -1915,6 +1917,7 @@ Valve function	Функція клапана
 Valve terminal	Клапанний острів
 Valve, solenoid valve	Клапан, електромагнітний клапан
 Var-hour meter	Лічильник реактивної енергії
+Variant {} is the macro itself; delete the macro instead	Варіант {} — це сам макрос; натомість видаліть макрос
 Varistor	Варистор
 Varmeter	Варметр
 Vector group	Група з’єднань обмоток

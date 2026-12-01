@@ -100,6 +100,7 @@ Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into 
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	아무것도 가져오지 않습니다: 가져오기 전에 알아야 할 내용(예: 페이지에 맞지 않는 시트 수)과 가져오기 도구의 매개 변수를 알려 줍니다
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	CSV 또는 Excel에서 사전 계획 세그먼트와 계획된 장치를 가져옵니다(열 Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	검토자가 프로젝트의 PDF 내보내기에 작성한 주석(메모, 텍스트 상자, 강조 표시, 도형, 회신)을 검토 레이어로 가져옵니다. 이전에 가져온 주석은 건너뜁니다
+Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	매크로 라이브러리 파일의 매크로를 삽입합니다. 창 매크로는 페이지에 매크로 박스로, 페이지 매크로는 그 뒤의 새 페이지로 삽입합니다
 Inserts an edited subproject: its pages replace the pages taken out	편집된 하위 프로젝트를 삽입합니다. 해당 페이지가 반출된 페이지를 대체합니다
 Invalid form: {}	잘못된 양식: {}
 Keep the file checked out after the check-in	체크 인 후에도 파일을 체크 아웃 상태로 유지
@@ -114,6 +115,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	표준 크기, 벽 두께, 받침대 및 결합 가능 여부와 함께 외함 시스템을 나열합니다
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	첫 회로부터 전체 플랜트까지의 예제 프로젝트를 각각 보여주는 기능과 함께 나열합니다
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault 폴더의 폴더와 파일을 나열하거나 그 아래(또는 Vault 전체)의 파일 속성을 검색합니다
+Lists the macros of a macro library file with their kind, variants and placeholders	매크로 라이브러리 파일의 매크로를 종류, 변형 및 자리 표시자와 함께 나열합니다
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	프로젝트 템플릿(기본 제공 템플릿과 템플릿 폴더의 템플릿: --templates / OPENECRAFT_TEMPLATES)을 매개 변수, 수식 및 조건으로 제외되는 페이지와 함께 나열합니다
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	장치 태그의 문자 코드 체계(IEC 81346-2 및 플러그인의 체계)와 프로젝트의 체계를 나열합니다. scheme을 지정하면 새 장치가 받고 검사가 태그와 비교하는 체계를 선택합니다
 Lists the users of the parts server (administrators only)	부품 서버의 사용자를 나열합니다(관리자 전용)
@@ -122,6 +124,9 @@ Local file to put into the vault	Vault에 넣을 로컬 파일
 Local groups of the user, separated by commas	사용자의 로컬 그룹(쉼표로 구분)
 Location (+) of the generated pages	생성된 페이지의 위치(+)
 Macro library file (JSON, exported by the editor)	매크로 라이브러리 파일(JSON, 편집기에서 내보냄)
+Macro library file (JSON; created if missing)	매크로 라이브러리 파일(JSON, 없으면 생성됨)
+Macro {} is a page macro	매크로 {}은(는) 페이지 매크로입니다
+Macro {} is a window macro	매크로 {}은(는) 창 매크로입니다
 Manufacturer (wildcards); default * (everything)	제조업체(와일드카드). 기본값 *(모두)
 Manufacturer whose parts a manufacturer user maintains	제조업체 사용자가 관리하는 부품의 제조업체
 Maximum number of hits (default 50)	최대 결과 수(기본값 50)
@@ -151,6 +156,7 @@ Only show the changes, write nothing	변경 내용만 표시하고 아무것도 
 Only the pages of this report block; default all report pages	이 보고서 블록의 페이지만. 기본값은 모든 보고서 페이지
 Only the projects that match these search terms	이 검색어와 일치하는 프로젝트만
 Only this block	이 블록만
+Only this further variant (default: the whole macro)	이 추가 변형만(기본값: 매크로 전체)
 Open (true) or close (false) the registration	가입 열기(true) 또는 닫기(false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	템플릿 자체를 열어 변경합니다: 자리 표시자, 매개 변수 및 페이지 조건이 유지됩니다(save_project_template로 저장)
 Opens a project file or archive (files of older versions are converted)	프로젝트 파일 또는 아카이브를 엽니다(이전 버전의 파일은 변환됨)
@@ -193,6 +199,7 @@ Redoes the last undone change	마지막으로 실행 취소한 변경을 다시 
 Remove the grants of the user or group (only of this role and scope, if given)	사용자 또는 그룹의 권한 부여 제거(지정한 경우 이 역할 및 범위만)
 Remove the parts assigned so far	지금까지 지정된 부품 제거
 Removes a file from a part on the parts server	부품 서버의 부품에서 파일을 제거합니다
+Removes a macro, or one of its further variants, from a macro library file	매크로 라이브러리 파일에서 매크로 또는 그 추가 변형 중 하나를 제거합니다
 Rename the devices whose letters do not fit the scheme	문자가 스키마에 맞지 않는 장치 이름 바꾸기
 Replace a template of the same name	같은 이름의 템플릿 교체
 Replace the file at path if it exists	path에 파일이 있으면 바꾸기
@@ -209,6 +216,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	역할 이름
 Role of requests without sign-in; none: sign-in needed for reading	로그인하지 않은 요청의 역할. none: 읽으려면 로그인 필요
 Role: reader, manufacturer, editor, admin or a defined role	역할: reader, manufacturer, editor, admin 또는 정의된 역할
+Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	페이지의 항목(창 매크로) 또는 페이지 전체(페이지 매크로)를 사용하는 프로젝트 데이터와 함께 매크로 또는 매크로의 변형으로 매크로 라이브러리 파일에 저장합니다
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	프로젝트를 매개 변수, 수식 및 페이지 조건과 함께 템플릿 폴더에 템플릿으로 저장합니다. 기본 제공 템플릿과 이름이 같은 사용자 템플릿은 그 템플릿을 대신합니다
 Saves the project to its file or to a new path	프로젝트를 해당 파일 또는 새 경로에 저장합니다
 Scale drawings down that do not fit on the page (default: true)	페이지에 맞지 않는 도면 축소(기본값: true)
@@ -270,6 +278,7 @@ User or group name (wildcards; directory groups as directory:group)	사용자 �
 Values of the parameters (name: value); the others keep their default	매개 변수 값(이름: 값). 나머지는 기본값을 유지합니다
 Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the others keep their default	템플릿의 매개 변수 값(이름: 값, 예: POWER_KW: 7.5). 나머지는 기본값을 유지합니다
 Values to set (name: value; an empty value removes a property)	설정할 값(이름: 값, 값이 비어 있으면 속성 제거)
+Variant (default A): another variant of a macro of this name	변형(기본값 A): 이 이름을 가진 매크로의 다른 변형
 Vault user name (signs in)	Vault 사용자 이름(로그인)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다

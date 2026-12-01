@@ -59,6 +59,7 @@ Cannot write {}: {}	{} kan ikke skrives: {}
 Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
+Category, e.g. Motors	Kategori, f.eks. Motorer
 Centred	Centreret
 Certificates	Certifikater
 Change	Ændring
@@ -134,6 +135,7 @@ Deny	Afvis
 Depth	Dybde
 Descending	Faldende
 Description	Beskrivelse
+Description (page macros: default the page description)	Beskrivelse (sidemakroer: standard er sidebeskrivelsen)
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
@@ -264,6 +266,7 @@ Internal (bottom)	Intern (nederst)
 Interruption point	Afbrydelsespunkt
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
+Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
 Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
@@ -306,6 +309,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Sløjfeimpedans Zs (Ω)
 MTTFd (years)	MTTFd (år)
 Machine	Maskine
+Macro name	Makronavn
+Macro of the library (default: its only macro)	Bibliotekets makro (standard: dets eneste makro)
 Main	Hoved
 Main earthing busbar (device) it is connected to; empty: none	Hovedjordskinne (apparat), som den er tilsluttet; tom: ingen
 Main earthing terminal	Hovedjordskinne
@@ -360,8 +365,11 @@ No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
 No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
+No item with id {}	Intet element med id {}
+No items to save in {}	Ingen elementer at gemme i {}
 No labeling scheme named {}	Intet mærkningsskema med navnet {}
 No machine {}	Ingen maskine {}
+No macro named {}	Ingen makro med navnet {}
 No page named {}	Ingen side med navnet {}
 No page {}	Ingen side {}
 No part {}	Ingen artikel {}
@@ -667,6 +675,7 @@ Texts	Tekster
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
+The macro needs a name	Makroen skal have et navn
 The page is released	Siden er frigivet
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The template has no parameter {}	Skabelonen har ingen parameter {}
@@ -713,6 +722,7 @@ User name	Brugernavn
 Users	Brugere
 VAT ID	Momsnummer
 Value	Værdi
+Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version
 Viewer	Fremviser
 Visual inspection	Visuel kontrol
@@ -734,6 +744,8 @@ Wire numbering	Ledningsnummerering
 Wired	Trukket
 Wires	Ledninger
 Wiring	Ledningsføring
+X position in mm (window macros)	X-position i mm (vinduesmakroer)
+Y position in mm, downwards (window macros)	Y-position i mm, nedad (vinduesmakroer)
 Yes	Ja
 Zs max (Ω)	Zs maks. (Ω)
 access denied	adgang nægtet
