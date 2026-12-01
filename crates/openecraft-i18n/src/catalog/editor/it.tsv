@@ -40,6 +40,7 @@
 1 project on the server	1 progetto sul server
 1 rail	1 guida
 1 window	1 finestra
+1. File › New creates a project (or open the demo from File › Start).	1. File › Nuovo crea un progetto (oppure apri la demo da File › Inizio).
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserita
 3D macro {} saved	Macro 3D {} salvata
@@ -52,6 +53,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Un pressacavo per ogni cavo che esce da un armadio e non trova un pressacavo libero che lo accolga
 A cable of the bus type for every connection without cable	Un cavo del tipo di bus per ogni collegamento senza cavo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Un nastro trasportatore: avviamento diretto di un motore con circuito di comando e ingressi e uscite PLC.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Un'apertura delle stesse dimensioni nello stesso punto della parete laterale del vicino: insieme formano un passaggio cavi
 A drag to the side turns the 3D view the other way round	Trascinare di lato ruota la vista 3D nel senso opposto
 A drag up or down tilts the 3D view the other way round	Trascinare in alto o in basso inclina la vista 3D nel senso opposto
@@ -350,7 +352,6 @@ Choices (separated by commas)	Scelte (separate da virgole)
 Choose	Scegli
 Choose a baseline, a revision or a project file to compare the project with.	Scegli una baseline, una revisione o un file di progetto con cui confrontare il progetto.
 Choose a model of the service	Scegli un modello del servizio
-Choose a project on every start: local files and projects of the project server	Scegli un progetto a ogni avvio: file locali e progetti del server dei progetti
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
 Choose another project	Scegli un altro progetto
 Choose file…	Scegli file…
@@ -422,7 +423,6 @@ Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
-Close the start page	Chiudi la pagina iniziale
 Closed / filled	Chiuso / pieno
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
@@ -604,6 +604,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Eliminato 
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Eliminato completamente: {} elementi del layout, {} funzioni sulle pagine; {} funzioni restano su pagine non modificabili
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Elimina i dispositivi selezionati dall'intero progetto: le loro funzioni su tutte le pagine, le loro posizioni nel layout del quadro e nella vista 3D, i loro dati dispositivo; un morsetto selezionato viene eliminato da solo
 Deletes this copy of your changes for good	Elimina definitivamente questa copia delle tue modifiche
+Demo and example projects	Progetti dimostrativi e di esempio
 Depth / mounted at	Profondità / montato a
 Depth below the ground	Profondità sotto il terreno
 Depth from / to	Profondità da / a
@@ -852,6 +853,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Nome file
 File of another system (connector)	File di un altro sistema (connettore)
 File {}	File {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	File › Inizio a ogni avvio: progetti recenti, i progetti dimostrativi e di esempio e i progetti del server dei progetti
+File › Start: new, recent, demo and example projects and the tutorial	File › Inizio: progetti nuovi, recenti, dimostrativi e di esempio e il tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Filled	Pieno
@@ -1442,6 +1445,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Nessuna disposizione dei pin nei dati tecnici dell'articolo: i pin sono mostrati in una fila (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Nessun connettore: posiziona prima i pin dei connettori (gruppo di simboli Connettori) in uno schema.
 No problems found	Nessun problema rilevato
+No project is open: open or create one	Nessun progetto è aperto: aprine o creane uno
 No projects. Add a folder with project files.	Nessun progetto. Aggiungi una cartella con file di progetto.
 No report pages to output	Nessuna pagina di report da emettere
 No revision yet. Changes are tracked from the first revision on.	Ancora nessuna revisione. Le modifiche vengono tracciate a partire dalla prima revisione.
@@ -2151,7 +2155,6 @@ Show in schematic	Mostra nello schema
 Show in the schematic	Mostra nello schema
 Show on the pages	Mostra sulle pagine
 Show or hide panes; drag a tab to dock it elsewhere	Mostra o nascondi riquadri; trascina una scheda per agganciarla altrove
-Show project manager	Mostra il gestore dei progetti
 Show the button of the Discord server	Mostra il pulsante del server Discord
 Show the details, the buttons and the note	Mostra i dettagli, i pulsanti e la nota
 Show the enclosures bayed to this one as well	Mostra anche gli armadi affiancati a questo
@@ -2165,6 +2168,7 @@ Show the pane below its tabs	Mostra il riquadro sotto le sue schede
 Show the pane beside its tabs	Mostra il riquadro accanto alle sue schede
 Show the pane in a window of its own, to move to another monitor and maximize	Mostra il riquadro in una finestra propria, da spostare su un altro monitor e ingrandire
 Show the ribbon	Mostra la barra multifunzione
+Show the start page	Mostra la pagina iniziale
 Show this wire	Mostra questo conduttore
 Show who may use the project	Mostra chi può usare il progetto
 Shown	Mostrato

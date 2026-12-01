@@ -296,9 +296,9 @@ pub enum Cmd {
     TabletMode,
 }
 
-/// Commands that need no open project: after File › Close project only they run (the
-/// start page is shown instead of the pages and the layout); the others wait for a
-/// project.
+/// Commands that need no open project: after File › Close project and at the start only
+/// they run (File › Start is shown instead of the pages and the layout, panes open as
+/// windows over it); the others wait for a project.
 const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::Backstage,
     Cmd::StartPage,
@@ -480,7 +480,7 @@ use Icon as I;
 pub static ALL: &[Def] = &[
     // ---------------------------------------------------------------- file
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
-    d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tool(ToolPane::Start),
+    d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tip(tr_const!("File › Start: new, recent, demo and example projects and the tutorial")),
     d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
     d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
         .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),

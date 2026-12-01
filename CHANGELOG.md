@@ -51,6 +51,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   draw a circuit and suggest parts
   ([user interface](docs/user-interface.md#ai-assistant),
   [command line](docs/command-line.md)).
+- **The editor starts on File › Start** (#260): the start page became the first page of
+  the File tab and the title screen of the editor. Every start shows it without opening
+  the last project (unsaved work of the last session stays open behind it; *Settings ›
+  On startup › Reopen last project* brings the old behaviour back), and so does *File ›
+  Close project*. The projects opened last are listed beside the demo and the example
+  projects. While no project is open, the tools that need none (parts management, data
+  portal, project management, project server, Vault, plugins, help) open as windows over
+  it, also when they are docked in the workspace; before, they did not show.
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`);

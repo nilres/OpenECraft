@@ -151,11 +151,22 @@ fn arrangements_saved_before_tools_were_panes_are_read() {
 }
 
 #[test]
+fn the_start_page_of_earlier_versions_is_dropped_from_arrangements() {
+    let mut tree = default_tree();
+    show(&mut tree, Pane::Tool(ToolPane::Start));
+    assert!(find(&tree, Pane::Tool(ToolPane::Start)).is_some());
+    let read = from_json(&to_json(&tree)).expect("the arrangement is kept");
+    assert!(find(&read, Pane::Tool(ToolPane::Start)).is_none(), "File › Start took its place");
+    assert!(find(&read, Pane::Page).is_some());
+    assert!(menu_groups().iter().all(|(_, panes)| !panes.contains(&Pane::Tool(ToolPane::Start))));
+}
+
+#[test]
 fn tools_float_until_the_user_docks_them() {
     let mut placement = Placement::default();
     assert!(placement.floats(Pane::Tool(ToolPane::Reports)));
     assert!(placement.floats(Pane::Tool(ToolPane::Plugins)));
-    for p in [Pane::Page, Pane::Library, Pane::Properties, Pane::Navigator(LeftTab::Devices), Pane::Tool(ToolPane::Start), Pane::Tool(ToolPane::Find)] {
+    for p in [Pane::Page, Pane::Library, Pane::Properties, Pane::Navigator(LeftTab::Devices), Pane::Tool(ToolPane::Find)] {
         assert!(!placement.floats(p), "{p:?} opens docked");
     }
 
@@ -195,11 +206,11 @@ fn reports_open_large_enough_for_their_tables() {
 #[test]
 fn the_document_worked_in_follows_the_tab_shown() {
     let mut tree = default_tree();
-    let start = Pane::Tool(ToolPane::Start);
-    show(&mut tree, start);
-    assert_eq!(shown_document(&tree, start), start);
+    let reports = Pane::Tool(ToolPane::Reports);
+    show(&mut tree, reports);
+    assert_eq!(shown_document(&tree, reports), reports);
     show(&mut tree, Pane::Page);
-    assert_eq!(shown_document(&tree, start), Pane::Page, "the start page tab is behind the page now");
+    assert_eq!(shown_document(&tree, reports), Pane::Page, "the reports tab is behind the page now");
     assert_eq!(shown_document(&tree, Pane::Page), Pane::Page);
 }
 

@@ -40,6 +40,7 @@
 1 project on the server	1 проект на сервере
 1 rail	1 рейка
 1 window	1 окно
+1. File › New creates a project (or open the demo from File › Start).	1. Файл › Создать создаёт проект (или откройте демо в Файл › Начало).
 3D macro	3D-макрос
 3D macro {} inserted	3D-макрос {} вставлен
 3D macro {} saved	3D-макрос {} сохранён
@@ -52,6 +53,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход
 A drag to the side turns the 3D view the other way round	Перетаскивание в сторону вращает 3D-вид в обратную сторону
 A drag up or down tilts the 3D view the other way round	Перетаскивание вверх или вниз наклоняет 3D-вид в обратную сторону
@@ -350,7 +352,6 @@ Choices (separated by commas)	Варианты выбора (через запя
 Choose	Выбрать
 Choose a baseline, a revision or a project file to compare the project with.	Выберите базовую версию, ревизию или файл проекта для сравнения с проектом.
 Choose a model of the service	Выберите модель службы
-Choose a project on every start: local files and projects of the project server	Выбирать проект при каждом запуске: локальные файлы и проекты сервера проектов
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
 Choose another project	Выбрать другой проект
 Choose file…	Выбрать файл…
@@ -422,7 +423,6 @@ Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
-Close the start page	Закрыть начальную страницу
 Closed / filled	Замкнутый / с заливкой
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
@@ -603,6 +603,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Удале
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Удалено полностью: {} элементов компоновки, {} функций на страницах; {} функций остаются на страницах, которые нельзя редактировать
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Удаляет выбранные устройства из всего проекта: их функции на всех страницах, их места в компоновке шкафа и в 3D-виде, их данные устройства; выбранная клемма удаляется отдельно
 Deletes this copy of your changes for good	Окончательно удаляет эту копию ваших изменений
+Demo and example projects	Демонстрационный проект и примеры проектов
 Depth / mounted at	Глубина / монтаж на
 Depth below the ground	Глубина под землёй
 Depth from / to	Глубина от / до
@@ -851,6 +852,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Имя файла
 File of another system (connector)	Файл другой системы (коннектор)
 File {}	Файл {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Файл › Начало при каждом запуске: последние проекты, демонстрационный проект и примеры и проекты сервера проектов
+File › Start: new, recent, demo and example projects and the tutorial	Файл › Начало: новые, последние, демонстрационные и примеры проектов и учебник
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
 Filled	С заливкой
@@ -1441,6 +1444,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Нет штекеров: сначала разместите на схеме контакты штекеров (группа символов «Штекеры»).
 No problems found	Проблем не найдено
+No project is open: open or create one	Нет открытого проекта: откройте или создайте проект
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
 No report pages to output	Нет листов отчётов для вывода
 No revision yet. Changes are tracked from the first revision on.	Ревизий пока нет. Изменения отслеживаются начиная с первой ревизии.
@@ -2150,7 +2154,6 @@ Show in schematic	Показать на схеме
 Show in the schematic	Показать на схеме
 Show on the pages	Показывать на листах
 Show or hide panes; drag a tab to dock it elsewhere	Показать или скрыть панели; перетащите вкладку, чтобы закрепить её в другом месте
-Show project manager	Показать менеджер проектов
 Show the button of the Discord server	Показывать кнопку сервера Discord
 Show the details, the buttons and the note	Показать подробности, кнопки и заметку
 Show the enclosures bayed to this one as well	Показать также шкафы, пристыкованные к этому
@@ -2164,6 +2167,7 @@ Show the pane below its tabs	Показать панель под её вкла�
 Show the pane beside its tabs	Показать панель рядом с её вкладками
 Show the pane in a window of its own, to move to another monitor and maximize	Показать панель в отдельном окне, которое можно перенести на другой монитор и развернуть
 Show the ribbon	Показать ленту
+Show the start page	Показать начальную страницу
 Show this wire	Показать этот провод
 Show who may use the project	Показать, кто может использовать проект
 Shown	Показывается

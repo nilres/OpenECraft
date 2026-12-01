@@ -40,6 +40,7 @@
 1 project on the server	サーバー上のプロジェクト: 1 件
 1 rail	レール 1
 1 window	ウインドウ 1
+1. File › New creates a project (or open the demo from File › Start).	1. ファイル › 新規でプロジェクトを作成します（またはファイル › 開始からデモを開きます）。
 3D macro	3D マクロ
 3D macro {} inserted	3D マクロ {} を挿入しました
 3D macro {} saved	3D マクロ {} を保存しました
@@ -51,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	コンベヤー：制御回路と PLC の入出力を持つモーターの直入れ始動。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります
 A drag to the side turns the 3D view the other way round	横にドラッグすると 3D ビューが逆向きに回転します
 A drag up or down tilts the 3D view the other way round	上下にドラッグすると 3D ビューが逆向きに傾きます
@@ -345,7 +347,6 @@ Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a baseline, a revision or a project file to compare the project with.	プロジェクトの比較対象として、ベースライン、リビジョン、またはプロジェクトファイルを選択してください。
 Choose a model of the service	サービスのモデルを選択
-Choose a project on every start: local files and projects of the project server	起動のたびにプロジェクトを選択：ローカルファイルとプロジェクトサーバーのプロジェクト
 Choose a room first: floor-standing parts go on its floor.	まず部屋を選択してください: 床置き部品はその床に設置します。
 Choose another project	別のプロジェクトを選択
 Choose file…	ファイルを選択…
@@ -417,7 +418,6 @@ Close door	扉を閉じる
 Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
-Close the start page	スタートページを閉じる
 Closed / filled	閉じた図形 / 塗りつぶし
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
@@ -595,6 +595,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	完全に�
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	完全に削除しました：レイアウトの要素 {} 個、ページ上の機能 {} 個。{} 個の機能は編集できないページに残ります
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	選択したデバイスをプロジェクト全体から削除します：すべてのページ上の機能、盤レイアウトと3Dビューでの位置、デバイスデータ。選択した端子はそれだけが削除されます
 Deletes this copy of your changes for good	この変更のコピーを完全に削除します
+Demo and example projects	デモとサンプルのプロジェクト
 Depth / mounted at	奥行き / 取付位置
 Depth below the ground	地表からの深さ
 Depth from / to	奥行き 開始 / 終了
@@ -841,6 +842,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	ファイル名
 File of another system (connector)	他のシステムのファイル (コネクター)
 File {}	ファイル {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	起動のたびにファイル › 開始：最近のプロジェクト、デモとサンプルのプロジェクト、プロジェクトサーバーのプロジェクト
+File › Start: new, recent, demo and example projects and the tutorial	ファイル › 開始：新規、最近、デモ、サンプルのプロジェクトとチュートリアル
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファイル (CSV、JSON, KiCad, FreeCAD)
 Fill	入力
 Filled	塗りつぶし
@@ -1418,6 +1421,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	部品の技術データにピン配置がありません：ピンは一列に表示されます (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	プラグがありません: 最初に回路図にプラグピン (シンボルグループ「プラグ」) を配置してください。
 No problems found	問題は見つかりませんでした
+No project is open: open or create one	開いているプロジェクトはありません：プロジェクトを開くか作成してください
 No projects. Add a folder with project files.	プロジェクトがありません。プロジェクトファイルのあるフォルダーを追加してください。
 No report pages to output	出力するレポートページがありません
 No revision yet. Changes are tracked from the first revision on.	リビジョンはまだありません。変更は最初のリビジョンから追跡されます。
@@ -2116,7 +2120,6 @@ Show in schematic	回路図で表示
 Show in the schematic	回路図で表示
 Show on the pages	ページに表示
 Show or hide panes; drag a tab to dock it elsewhere	ペインの表示と非表示。タブをドラッグすると別の場所にドッキングします
-Show project manager	プロジェクトマネージャーを表示
 Show the button of the Discord server	Discord サーバーのボタンを表示
 Show the details, the buttons and the note	詳細、ボタン、メモを表示
 Show the enclosures bayed to this one as well	このエンクロージャーに連結されたエンクロージャーも表示
@@ -2130,6 +2133,7 @@ Show the pane below its tabs	ペインをタブの下に表示
 Show the pane beside its tabs	ペインをタブの横に表示
 Show the pane in a window of its own, to move to another monitor and maximize	ペインを独立したウィンドウで表示し、別のモニターに移して最大化できます
 Show the ribbon	リボンを表示
+Show the start page	スタートページを表示
 Show this wire	この電線を表示
 Show who may use the project	プロジェクトを使用できるユーザーを表示
 Shown	表示

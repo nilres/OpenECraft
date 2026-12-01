@@ -235,18 +235,10 @@ impl App {
         let page = self.session.page;
         match cmd {
             // ------------------------------------------------------------ file
-            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Home) },
-            Cmd::StartPage => {}
+            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Start) },
+            Cmd::StartPage => self.backstage = Some(crate::ribbon::Page::Start),
             Cmd::NewProject => self.replace_project(self.new_project(), None),
-            Cmd::CloseProject => {
-                // No project stays open: the start page takes the place of the pages, the
-                // layout and the tools of the project (an empty project, saved nowhere,
-                // stays behind it until a project is opened).
-                self.replace_project(self.new_project(), None);
-                self.closed = true;
-                self.floating.retain(|p| !commands::pane_needs_project(*p));
-                self.remote.list();
-            }
+            Cmd::CloseProject => self.close_project(),
             Cmd::ProjectWizard => {
                 self.backstage = None;
                 self.wizard_ui.open(self.session.prj.grid.profiles.clone());
@@ -258,11 +250,8 @@ impl App {
                     self.replace_project(prj, None);
                     self.example = Some(key);
                 }
-                // Without a chosen example: the start page lists them.
-                None => {
-                    self.backstage = None;
-                    self.show_pane(Pane::Tool(ToolPane::Start));
-                }
+                // Without a chosen example: File › Start lists them.
+                None => self.backstage = Some(crate::ribbon::Page::Start),
             },
             Cmd::Open => self.io.open(ctx, Purpose::Project),
             Cmd::ImportProject => self.io.open(ctx, Purpose::ImportProject),

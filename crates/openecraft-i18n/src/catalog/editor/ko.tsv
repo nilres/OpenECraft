@@ -40,6 +40,7 @@
 1 project on the server	서버에 프로젝트 1개
 1 rail	레일 1개
 1 window	창 1개
+1. File › New creates a project (or open the demo from File › Start).	1. 파일 › 새로 만들기로 프로젝트를 만듭니다(또는 파일 › 시작에서 데모를 엽니다).
 3D macro	3D 매크로
 3D macro {} inserted	3D 매크로 {} 삽입됨
 3D macro {} saved	3D 매크로 {} 저장됨
@@ -51,6 +52,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	인접 외함 측벽의 같은 위치에 있는 같은 크기의 컷아웃: 함께 케이블 통로를 이룹니다
 A drag to the side turns the 3D view the other way round	옆으로 끌면 3D 보기가 반대 방향으로 회전합니다
 A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D 보기가 반대 방향으로 기울어집니다
@@ -344,7 +346,6 @@ Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a baseline, a revision or a project file to compare the project with.	프로젝트와 비교할 기준선, 개정 또는 프로젝트 파일을 선택하세요.
 Choose a model of the service	서비스의 모델 선택
-Choose a project on every start: local files and projects of the project server	시작할 때마다 프로젝트 선택: 로컬 파일과 프로젝트 서버의 프로젝트
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
 Choose another project	다른 프로젝트 선택
 Choose file…	파일 선택…
@@ -415,7 +416,6 @@ Close door	도어 닫기
 Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
-Close the start page	시작 페이지 닫기
 Closed / filled	닫힘 / 채움
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
@@ -594,6 +594,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	완전히 
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	완전히 삭제됨: 레이아웃 요소 {}개, 페이지의 기능 {}개. 기능 {}개는 편집할 수 없는 페이지에 남습니다
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	선택한 장치를 전체 프로젝트에서 삭제합니다: 모든 페이지의 기능, 패널 레이아웃과 3D 뷰의 위치, 장치 데이터. 선택한 단자는 그것만 삭제됩니다
 Deletes this copy of your changes for good	이 변경 내용의 사본을 영구히 삭제합니다
+Demo and example projects	데모 및 예제 프로젝트
 Depth / mounted at	깊이 / 장착 위치
 Depth below the ground	지면 아래 깊이
 Depth from / to	깊이 시작 / 끝
@@ -839,6 +840,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	파일 이름
 File of another system (connector)	다른 시스템의 파일(커넥터)
 File {}	파일 {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	시작할 때마다 파일 › 시작: 최근 프로젝트, 데모 및 예제 프로젝트와 프로젝트 서버의 프로젝트
+File › Start: new, recent, demo and example projects and the tutorial	파일 › 시작: 새 프로젝트, 최근 프로젝트, 데모 및 예제 프로젝트와 튜토리얼
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CSV, JSON, KiCad, FreeCAD)
 Fill	채우기
 Filled	채움
@@ -1416,6 +1419,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	부품의 기술 데이터에 핀 배치가 없습니다: 핀이 한 줄로 표시됩니다 (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	플러그 없음: 먼저 회로도에 플러그 핀(심볼 그룹 플러그)을 배치하세요.
 No problems found	문제가 없습니다
+No project is open: open or create one	열린 프로젝트가 없습니다: 프로젝트를 열거나 만드세요
 No projects. Add a folder with project files.	프로젝트가 없습니다. 프로젝트 파일이 있는 폴더를 추가하세요.
 No report pages to output	출력할 보고서 페이지가 없습니다
 No revision yet. Changes are tracked from the first revision on.	아직 개정이 없습니다. 변경 내용은 첫 번째 개정부터 추적됩니다.
@@ -2113,7 +2117,6 @@ Show in schematic	회로도에서 표시
 Show in the schematic	회로도에서 표시
 Show on the pages	페이지에 표시
 Show or hide panes; drag a tab to dock it elsewhere	창 표시 또는 숨기기. 탭을 끌어 다른 곳에 도킹합니다
-Show project manager	프로젝트 관리자 표시
 Show the button of the Discord server	Discord 서버 버튼 표시
 Show the details, the buttons and the note	세부 정보, 버튼 및 메모 표시
 Show the enclosures bayed to this one as well	이 외함에 결합된 외함도 표시
@@ -2127,6 +2130,7 @@ Show the pane below its tabs	탭 아래에 창 표시
 Show the pane beside its tabs	탭 옆에 창 표시
 Show the pane in a window of its own, to move to another monitor and maximize	창을 별도 창에 표시하여 다른 모니터로 옮기고 최대화할 수 있습니다
 Show the ribbon	리본 표시
+Show the start page	시작 페이지 표시
 Show this wire	이 전선 표시
 Show who may use the project	프로젝트를 사용할 수 있는 사람 표시
 Shown	표시

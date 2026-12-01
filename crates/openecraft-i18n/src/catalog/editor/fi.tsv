@@ -40,6 +40,7 @@
 1 project on the server	1 projekti palvelimella
 1 rail	1 kisko
 1 window	1 ikkuna
+1. File › New creates a project (or open the demo from File › Start).	1. Tiedosto › Uusi luo projektin (tai avaa esittely kohdasta Tiedosto › Aloitus).
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -52,6 +53,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Samankokoinen aukko samassa kohdassa naapurin sivuseinässä: yhdessä ne muodostavat kaapelin läpivientiaukon
 A drag to the side turns the 3D view the other way round	Sivulle vetäminen kääntää 3D-näkymää toiseen suuntaan
 A drag up or down tilts the 3D view the other way round	Ylös tai alas vetäminen kallistaa 3D-näkymää toiseen suuntaan
@@ -350,7 +352,6 @@ Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a baseline, a revision or a project file to compare the project with.	Valitse lähtötaso, revisio tai projektitiedosto, johon projektia verrataan.
 Choose a model of the service	Valitse palvelun malli
-Choose a project on every start: local files and projects of the project server	Valitse projekti joka käynnistyksessä: paikalliset tiedostot ja projektipalvelimen projektit
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
@@ -422,7 +423,6 @@ Close door	Sulje ovi
 Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
-Close the start page	Sulje aloitussivu
 Closed / filled	Suljettu / täytetty
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
@@ -604,6 +604,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Poistettu 
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Poistettu kokonaan: asettelun {} kohdetta, sivujen {} toimintoa; {} toimintoa jää sivuille, joita ei voi muokata
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Poistaa valitut laitteet koko projektista: niiden toiminnot kaikilla sivuilla, niiden paikat keskuksen asettelussa ja 3D-näkymässä, niiden laitetiedot; valittu liitin poistetaan yksinään
 Deletes this copy of your changes for good	Poistaa tämän muutostesi kopion pysyvästi
+Demo and example projects	Esittely- ja esimerkkiprojektit
 Depth / mounted at	Syvyys / asennettu kohtaan
 Depth below the ground	Syvyys maanpinnan alla
 Depth from / to	Syvyys mistä / mihin
@@ -852,6 +853,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Tiedostonimi
 File of another system (connector)	Toisen järjestelmän tiedosto (konnektori)
 File {}	Tiedosto {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Tiedosto › Aloitus joka käynnistyksessä: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä projektipalvelimen projektit
+File › Start: new, recent, demo and example projects and the tutorial	Tiedosto › Aloitus: uudet, viimeisimmät, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
@@ -1442,6 +1445,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Osan teknisissä tiedoissa ei ole nastajärjestystä: nastat näytetään rivissä (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ei pistoliittimiä: sijoita ensin pistoliittimen nastoja (symboliryhmä Pistoliittimet) piirikaavioon.
 No problems found	Ongelmia ei löytynyt
+No project is open: open or create one	Yhtään projektia ei ole auki: avaa tai luo projekti
 No projects. Add a folder with project files.	Ei projekteja. Lisää projektitiedostoja sisältävä kansio.
 No report pages to output	Ei tulostettavia raporttisivuja
 No revision yet. Changes are tracked from the first revision on.	Ei vielä revisiota. Muutoksia seurataan ensimmäisestä revisiosta alkaen.
@@ -2151,7 +2155,6 @@ Show in schematic	Näytä piirikaaviossa
 Show in the schematic	Näytä piirikaaviossa
 Show on the pages	Näytä sivuilla
 Show or hide panes; drag a tab to dock it elsewhere	Näytä tai piilota ruutuja; vedä välilehteä telakoidaksesi sen muualle
-Show project manager	Näytä projektienhallinta
 Show the button of the Discord server	Näytä Discord-palvelimen painike
 Show the details, the buttons and the note	Näytä tiedot, painikkeet ja huomautus
 Show the enclosures bayed to this one as well	Näytä myös tähän rivitetyt kotelot
@@ -2165,6 +2168,7 @@ Show the pane below its tabs	Näytä ruutu välilehtiensä alla
 Show the pane beside its tabs	Näytä ruutu välilehtiensä vieressä
 Show the pane in a window of its own, to move to another monitor and maximize	Näytä ruutu omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Show the ribbon	Näytä valintanauha
+Show the start page	Näytä aloitussivu
 Show this wire	Näytä tämä johto
 Show who may use the project	Näytä, kuka saa käyttää projektia
 Shown	Näytetään

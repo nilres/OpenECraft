@@ -40,6 +40,7 @@
 1 project on the server	1 project op de server
 1 rail	1 rail
 1 window	1 raam
+1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -52,6 +53,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Een kabelwartel voor elke kabel die een kast verlaat en geen vrije wartel vindt die hem opneemt
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Een uitsparing van dezelfde grootte op dezelfde plaats in de zijwand van de buur: samen vormen ze een kabeldoorvoer
 A drag to the side turns the 3D view the other way round	Slepen opzij draait de 3D-weergave de andere kant op
 A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag kantelt de 3D-weergave de andere kant op
@@ -350,7 +352,6 @@ Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
 Choose a model of the service	Kies een model van de dienst
-Choose a project on every start: local files and projects of the project server	Bij elke start een project kiezen: lokale bestanden en projecten van de projectserver
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
@@ -422,7 +423,6 @@ Close door	Deur sluiten
 Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
-Close the start page	De startpagina sluiten
 Closed / filled	Gesloten / gevuld
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
@@ -604,6 +604,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Volledig v
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's; {} functies blijven op pagina's die niet bewerkt kunnen worden
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
+Demo and example projects	Demo- en voorbeeldprojecten
 Depth / mounted at	Diepte / gemonteerd op
 Depth below the ground	Diepte onder maaiveld
 Depth from / to	Diepte van / tot
@@ -852,6 +853,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Bestandsnaam
 File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Bestand › Begin bij elke start: recente projecten, de demo- en voorbeeldprojecten en de projecten van de projectserver
+File › Start: new, recent, demo and example projects and the tutorial	Bestand › Begin: nieuwe, recente, demo- en voorbeeldprojecten en de tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
@@ -1442,6 +1445,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Geen pinindeling in de technische gegevens van het artikel: de pinnen worden in een rij getoond (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Geen stekkers: plaats eerst stekkerpennen (symboolgroep Stekkers) in een schema.
 No problems found	Geen problemen gevonden
+No project is open: open or create one	Er is geen project geopend: open of maak er een
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
 No report pages to output	Geen rapportpagina's om uit te voeren
 No revision yet. Changes are tracked from the first revision on.	Nog geen revisie. Wijzigingen worden vanaf de eerste revisie bijgehouden.
@@ -2151,7 +2155,6 @@ Show in schematic	Weergeven in het schema
 Show in the schematic	Weergeven in het schema
 Show on the pages	Weergeven op de pagina's
 Show or hide panes; drag a tab to dock it elsewhere	Panelen tonen of verbergen; sleep een tabblad om het elders vast te zetten
-Show project manager	Projectbeheer tonen
 Show the button of the Discord server	Knop van de Discord-server tonen
 Show the details, the buttons and the note	De details, de knoppen en de notitie tonen
 Show the enclosures bayed to this one as well	Ook de behuizingen weergeven die aan deze zijn gekoppeld
@@ -2165,6 +2168,7 @@ Show the pane below its tabs	Het deelvenster onder zijn tabbladen tonen
 Show the pane beside its tabs	Het deelvenster naast zijn tabbladen tonen
 Show the pane in a window of its own, to move to another monitor and maximize	Het deelvenster in een eigen venster tonen, om naar een andere monitor te verplaatsen en te maximaliseren
 Show the ribbon	Het lint tonen
+Show the start page	De startpagina tonen
 Show this wire	Deze draad weergeven
 Show who may use the project	Weergeven wie het project mag gebruiken
 Shown	Getoond

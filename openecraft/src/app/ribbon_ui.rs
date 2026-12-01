@@ -560,7 +560,7 @@ impl App {
         match tips {
             Tips::Tabs => {
                 if letter == 'F' {
-                    self.backstage = Some(crate::ribbon::Page::Home);
+                    self.backstage = Some(crate::ribbon::Page::Start);
                     self.ribbon.tips = None;
                 } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && self.tab_visible(t.id)) {
                     self.ribbon.tab = t.id;
