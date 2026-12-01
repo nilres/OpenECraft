@@ -52,6 +52,7 @@ pub mod issue;
 pub mod keywords;
 pub mod kbl;
 pub mod kicad;
+pub mod letter_codes;
 pub mod loads;
 pub mod macros;
 pub mod macro_boxes;
