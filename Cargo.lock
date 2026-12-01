@@ -3584,7 +3584,6 @@ version = "0.1.4"
 dependencies = [
  "eframe",
  "egui",
- "image",
  "log",
  "openecraft-core",
  "openecraft-edz",

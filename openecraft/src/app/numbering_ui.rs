@@ -53,10 +53,10 @@ impl App {
                 });
                 ui.end_row();
                 ui.label(tr("Start at"));
-                ui.add(egui::DragValue::new(&mut st.devices.start).range(0..=100_000));
+                ui.add(egui::DragValue::new(&mut st.devices.start).range(0..=100_000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Step"));
-                ui.add(egui::DragValue::new(&mut st.devices.step).range(1..=1000));
+                ui.add(egui::DragValue::new(&mut st.devices.step).range(1..=1000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Identifying letters"));
                 ui.add(egui::TextEdit::singleline(&mut st.letters).desired_width(120.0).hint_text(tr("all, or e.g. K, Q")));
@@ -107,10 +107,10 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("pagenum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Start at"));
-                ui.add(egui::DragValue::new(&mut st.pages.start).range(0..=100_000));
+                ui.add(egui::DragValue::new(&mut st.pages.start).range(0..=100_000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Step"));
-                ui.add(egui::DragValue::new(&mut st.pages.step).range(1..=1000));
+                ui.add(egui::DragValue::new(&mut st.pages.step).range(1..=1000).clamp_existing_to_range(false));
                 ui.end_row();
             });
             ui.checkbox(&mut st.pages.per_structure, tr("Start again when the page structure changes"));

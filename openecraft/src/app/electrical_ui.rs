@@ -79,7 +79,7 @@ fn limit_num(ui: &mut egui::Ui, label: &str, v: &mut Option<f32>, default: f32, 
     ui.checkbox(&mut on, label);
     match (on, v.as_mut()) {
         (true, Some(x)) => {
-            ui.add(egui::DragValue::new(x).speed(speed).range(0.0..=100000.0).suffix(suffix));
+            ui.add(egui::DragValue::new(x).speed(speed).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(suffix));
         }
         (true, None) => *v = Some(default),
         (false, _) => {
@@ -156,10 +156,10 @@ impl App {
         egui::Grid::new("el_supply").num_columns(2).show(ui, |ui| {
             let s = &mut el.supply;
             ui.label(tr("Voltage (line to line)"));
-            ui.add(egui::DragValue::new(&mut s.voltage).speed(1.0).range(1.0..=1000.0).suffix(" V"));
+            ui.add(egui::DragValue::new(&mut s.voltage).speed(1.0).range(1.0..=1000.0).clamp_existing_to_range(false).suffix(" V"));
             ui.end_row();
             ui.label(tr("Frequency"));
-            ui.add(egui::DragValue::new(&mut s.frequency).speed(1.0).range(0.0..=400.0).suffix(" Hz"));
+            ui.add(egui::DragValue::new(&mut s.frequency).speed(1.0).range(0.0..=400.0).clamp_existing_to_range(false).suffix(" Hz"));
             ui.end_row();
             ui.label(tr("Earthing system"));
             combo(ui, "el_earthing", &mut s.earthing, &Earthing::ALL, |e| e.title().into());
@@ -182,27 +182,27 @@ impl App {
             match &mut s.transformer {
                 Some(t) => {
                     ui.label(tr("Rated power"));
-                    ui.add(egui::DragValue::new(&mut t.power).speed(10.0).range(1.0..=10000.0).suffix(" kVA"));
+                    ui.add(egui::DragValue::new(&mut t.power).speed(10.0).range(1.0..=10000.0).clamp_existing_to_range(false).suffix(" kVA"));
                     ui.end_row();
                     ui.label(tr("Short-circuit voltage"));
-                    ui.add(egui::DragValue::new(&mut t.uk).speed(0.1).range(0.5..=20.0).suffix(" %"));
+                    ui.add(egui::DragValue::new(&mut t.uk).speed(0.1).range(0.5..=20.0).clamp_existing_to_range(false).suffix(" %"));
                     ui.end_row();
                     ui.label(tr("Load losses"));
-                    ui.add(egui::DragValue::new(&mut t.losses).speed(10.0).range(0.0..=200000.0).suffix(" W")).on_hover_text(tr("0 = typical value of the rated power"));
+                    ui.add(egui::DragValue::new(&mut t.losses).speed(10.0).range(0.0..=200000.0).clamp_existing_to_range(false).suffix(" W")).on_hover_text(tr("0 = typical value of the rated power"));
                     ui.end_row();
                     ui.label(tr("Short-circuit power of the network"));
-                    ui.add(egui::DragValue::new(&mut t.network).speed(10.0).range(0.0..=100000.0).suffix(" MVA")).on_hover_text(tr("0 = infinite"));
+                    ui.add(egui::DragValue::new(&mut t.network).speed(10.0).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" MVA")).on_hover_text(tr("0 = infinite"));
                     ui.end_row();
                 }
                 None => {
                     ui.label(tr("Highest short-circuit current"));
-                    ui.add(egui::DragValue::new(&mut s.ik_max).speed(0.1).range(0.1..=200.0).suffix(" kA")).on_hover_text(tr("Three-phase short-circuit current at the supply point"));
+                    ui.add(egui::DragValue::new(&mut s.ik_max).speed(0.1).range(0.1..=200.0).clamp_existing_to_range(false).suffix(" kA")).on_hover_text(tr("Three-phase short-circuit current at the supply point"));
                     ui.end_row();
                     ui.label(tr("Lowest fault current"));
-                    ui.add(egui::DragValue::new(&mut s.ik_min).speed(0.01).range(0.0..=200.0).suffix(" kA")).on_hover_text(tr("Line to PE at the supply point; 0 = from the highest short-circuit current"));
+                    ui.add(egui::DragValue::new(&mut s.ik_min).speed(0.01).range(0.0..=200.0).clamp_existing_to_range(false).suffix(" kA")).on_hover_text(tr("Line to PE at the supply point; 0 = from the highest short-circuit current"));
                     ui.end_row();
                     ui.label(tr("R/X of the supply"));
-                    ui.add(egui::DragValue::new(&mut s.rx).speed(0.01).range(0.0..=10.0));
+                    ui.add(egui::DragValue::new(&mut s.rx).speed(0.01).range(0.0..=10.0).clamp_existing_to_range(false));
                     ui.end_row();
                 }
             }
@@ -210,7 +210,7 @@ impl App {
             ui.checkbox(&mut s.motors, tr("Motors feed the short circuit")).on_hover_text(tr("Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)"));
             ui.end_row();
             ui.label(tr("Rated current of the supply"));
-            ui.add(egui::DragValue::new(&mut s.rated_current).speed(1.0).range(0.0..=10000.0).suffix(" A")).on_hover_text(tr("0 = not limited"));
+            ui.add(egui::DragValue::new(&mut s.rated_current).speed(1.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" A")).on_hover_text(tr("0 = not limited"));
             ui.end_row();
         });
         let src = Source::of(&el.supply);
@@ -220,10 +220,10 @@ impl App {
         egui::Grid::new("el_conditions").num_columns(2).show(ui, |ui| {
             let c = &mut el.conditions;
             ui.label(tr("Ambient temperature"));
-            ui.add(egui::DragValue::new(&mut c.ambient).speed(1.0).range(-40.0..=85.0).suffix(" °C"));
+            ui.add(egui::DragValue::new(&mut c.ambient).speed(1.0).range(-40.0..=85.0).clamp_existing_to_range(false).suffix(" °C"));
             ui.end_row();
             ui.label(tr("Loaded circuits bunched together"));
-            ui.add(egui::DragValue::new(&mut c.grouped).speed(0.1).range(1..=50));
+            ui.add(egui::DragValue::new(&mut c.grouped).speed(0.1).range(1..=50).clamp_existing_to_range(false));
             ui.end_row();
             ui.label(tr("Conductor material"));
             combo(ui, "el_material", &mut c.material, &Material::ALL, |m| m.title().into());
@@ -232,7 +232,7 @@ impl App {
             combo(ui, "el_insulation", &mut c.insulation, &Insulation::ALL, |m| m.title().into());
             ui.end_row();
             ui.label(tr("Diversity factor"));
-            ui.add(egui::DragValue::new(&mut el.diversity).speed(0.01).range(0.0..=1.0)).on_hover_text(tr("0 = rated diversity factor of IEC 61439-1, table 101"));
+            ui.add(egui::DragValue::new(&mut el.diversity).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = rated diversity factor of IEC 61439-1, table 101"));
             ui.end_row();
         });
         ui.weak(tr_fmt!("Current-carrying capacity: {} × IEC 60204-1, table 6", format!("{:.2}", el.conditions.factor())));
@@ -296,8 +296,8 @@ impl App {
             for (i, c) in table.iter_mut().enumerate() {
                 ui.add(egui::TextEdit::singleline(&mut c.upstream).desired_width(150.0));
                 ui.add(egui::TextEdit::singleline(&mut c.downstream).desired_width(150.0));
-                ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0)).on_hover_text(tr("0 = not given"));
-                ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0)).on_hover_text(tr("0 = not given"));
+                ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
+                ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                     remove = Some(i);
                 }
@@ -371,9 +371,9 @@ impl App {
                         }
                     }
                     combo(ui, ("sf_cat", fi, si), &mut s.category, &Category::ALL, |c| c.title().into());
-                    ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
-                    ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8));
-                    ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0)).on_hover_text(tr("0 = from the devices"));
+                    ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
+                    ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8).clamp_existing_to_range(false));
+                    ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = from the devices"));
                     ui.checkbox(&mut s.ccf, "").on_hover_text(tr("Measures against common cause failure (at least 65 points)"));
                     let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", safety::pl_text(r.pl))).unwrap_or_else(|| safety::pl_text(r.pl));
                     let label = ui.label(RichText::new(text).color(result_color(r.problems.is_empty() && r.pl.is_some())));

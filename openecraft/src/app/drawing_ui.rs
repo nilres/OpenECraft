@@ -79,7 +79,7 @@ fn layer_combo(ui: &mut egui::Ui, salt: &str, layer: &mut String, names: &[Strin
 /// changed; the outline length of the others is shown.
 fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
     use openecraft_core::geom::{p, R};
-    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1_000_000.0).speed(0.5 * scale).suffix(" mm")).changed();
+    let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1_000_000.0).clamp_existing_to_range(false).speed(0.5 * scale).suffix(" mm")).changed();
     let (extent, length) = graphics::shape_size(s);
     match s.kind {
         ShapeKind::Rect | ShapeKind::Ellipse => {
@@ -129,7 +129,7 @@ fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
 /// The angle an item is turned by, counter-clockwise.
 fn angle_row(ui: &mut egui::Ui, angle: &mut f32) {
     ui.label(tr("Rotation"));
-    if ui.add(egui::DragValue::new(angle).range(-360.0..=360.0).speed(1.0).suffix(" °")).changed() {
+    if ui.add(egui::DragValue::new(angle).range(-360.0..=360.0).clamp_existing_to_range(false).speed(1.0).suffix(" °")).changed() {
         *angle = openecraft_core::grips::normal_angle(*angle);
     }
     ui.end_row();
@@ -229,12 +229,12 @@ impl App {
             ui.end_row();
             let (mut w, mut h) = (b.b.x - b.a.x, b.b.y - b.a.y);
             ui.label(tr("Width"));
-            if ui.add(egui::DragValue::new(&mut w).range(4.0..=2000.0).speed(1.0).suffix(" mm")).changed() {
+            if ui.add(egui::DragValue::new(&mut w).range(4.0..=2000.0).clamp_existing_to_range(false).speed(1.0).suffix(" mm")).changed() {
                 b.b.x = b.a.x + w;
             }
             ui.end_row();
             ui.label(tr("Height"));
-            if ui.add(egui::DragValue::new(&mut h).range(4.0..=2000.0).speed(1.0).suffix(" mm")).changed() {
+            if ui.add(egui::DragValue::new(&mut h).range(4.0..=2000.0).clamp_existing_to_range(false).speed(1.0).suffix(" mm")).changed() {
                 b.b.y = b.a.y + h;
             }
             ui.end_row();
@@ -284,11 +284,11 @@ fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
         .on_hover_text(tr("Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn"));
     egui::Grid::new("txtprops").num_columns(2).show(ui, |ui| {
         ui.label(tr("Height (mm)"));
-        ui.add(egui::DragValue::new(&mut t.size).range(1.0..=50.0).speed(0.1));
+        ui.add(egui::DragValue::new(&mut t.size).range(1.0..=50.0).clamp_existing_to_range(false).speed(0.1));
         ui.end_row();
         ui.label(tr("Angle"));
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut t.angle).range(0.0..=359.9).speed(1.0).suffix(" °"));
+            ui.add(egui::DragValue::new(&mut t.angle).range(0.0..=359.9).clamp_existing_to_range(false).speed(1.0).suffix(" °"));
             for a in [0.0, 90.0, 180.0, 270.0] {
                 ui.selectable_value(&mut t.angle, a, format!("{a:.0}°"));
             }
@@ -309,10 +309,10 @@ fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
         });
         ui.end_row();
         ui.label(tr("Wrap width (mm)"));
-        ui.add(egui::DragValue::new(&mut t.width).range(0.0..=400.0).speed(1.0)).on_hover_text(tr("0: no wrapping"));
+        ui.add(egui::DragValue::new(&mut t.width).range(0.0..=400.0).clamp_existing_to_range(false).speed(1.0)).on_hover_text(tr("0: no wrapping"));
         ui.end_row();
         ui.label(tr("Width factor"));
-        ui.add(egui::DragValue::new(&mut t.width_factor).range(openecraft_core::model::WIDTH_FACTOR).speed(0.01).max_decimals(2))
+        ui.add(egui::DragValue::new(&mut t.width_factor).range(openecraft_core::model::WIDTH_FACTOR).clamp_existing_to_range(false).speed(0.01).max_decimals(2))
             .on_hover_text(tr("Width of the letters to their usual width (0.8: narrow lettering)"));
         ui.end_row();
         ui.label(tr("Style"));
@@ -395,7 +395,7 @@ impl App {
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Line width"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::DragValue::new(&mut s.width).range(0.0..=5.0).speed(0.05).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut s.width).range(0.0..=5.0).clamp_existing_to_range(false).speed(0.05).suffix(" mm"));
                     if s.width == 0.0 {
                         ui.weak(tr("normal"));
                     }
@@ -411,7 +411,7 @@ impl App {
                 }
                 if s.kind == ShapeKind::Arc {
                     ui.label(tr("Angle"));
-                    ui.add(egui::DragValue::new(&mut s.sweep).range(-360.0..=360.0).suffix(" °"));
+                    ui.add(egui::DragValue::new(&mut s.sweep).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
                     ui.end_row();
                 }
                 shape_size_rows(ui, s, scale);
@@ -442,10 +442,10 @@ impl App {
                 ui.label(format!("{:.2} mm", graphics::dim_length(d).abs()));
                 ui.end_row();
                 ui.label(tr("Scale"));
-                ui.add(egui::DragValue::new(&mut d.scale).range(0.001..=10000.0).speed(0.1).prefix("× ")).on_hover_text(tr("Real length per millimetre on the page, e.g. 10 for a 1:10 drawing"));
+                ui.add(egui::DragValue::new(&mut d.scale).range(0.001..=10000.0).clamp_existing_to_range(false).speed(0.1).prefix("× ")).on_hover_text(tr("Real length per millimetre on the page, e.g. 10 for a 1:10 drawing"));
                 ui.end_row();
                 ui.label(tr("Decimals"));
-                ui.add(egui::DragValue::new(&mut d.decimals).range(0..=4));
+                ui.add(egui::DragValue::new(&mut d.decimals).range(0..=4).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Unit"));
                 ui.add(egui::TextEdit::singleline(&mut d.unit).hint_text("mm").desired_width(60.0));
@@ -471,10 +471,10 @@ impl App {
             let (mut w, mut h) = (img.b.x - img.a.x, img.b.y - img.a.y);
             egui::Grid::new("imgprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Width"));
-                let cw = ui.add(egui::DragValue::new(&mut w).range(2.0..=1000.0).speed(0.5).suffix(" mm")).changed();
+                let cw = ui.add(egui::DragValue::new(&mut w).range(2.0..=1000.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm")).changed();
                 ui.end_row();
                 ui.label(tr("Height"));
-                let ch = ui.add(egui::DragValue::new(&mut h).range(2.0..=1000.0).speed(0.5).suffix(" mm")).changed();
+                let ch = ui.add(egui::DragValue::new(&mut h).range(2.0..=1000.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm")).changed();
                 ui.end_row();
                 if cw {
                     h = graphics::image_size(img.px, w).y;
@@ -721,7 +721,7 @@ impl App {
                 ui.text_edit_singleline(&mut c.cross_section);
                 ui.end_row();
                 ui.label(tr("Length"));
-                ui.add(egui::DragValue::new(&mut c.length).range(0.0..=10000.0).speed(0.1).suffix(" m"));
+                ui.add(egui::DragValue::new(&mut c.length).range(0.0..=10000.0).clamp_existing_to_range(false).speed(0.1).suffix(" m"));
                 ui.end_row();
             });
             ui.horizontal_wrapped(|ui| {
@@ -865,7 +865,7 @@ impl App {
                 for (i, pp) in s.props.iter_mut().enumerate() {
                     ui.label(&titles[i]).on_hover_text(&pp.key);
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut pp.size).range(1.0..=10.0).speed(0.1).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut pp.size).range(1.0..=10.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
                         super::properties_ui::anchor_combo(ui, ("ppanchor", i), &mut pp.anchor);
                         ui.checkbox(&mut pp.name, "").on_hover_text(tr("Shown as \"Name: value\""));
                     });

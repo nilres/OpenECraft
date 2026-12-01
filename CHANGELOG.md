@@ -116,6 +116,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   only, because the outer poles of the wide symbol were taken to face sideways. The
   connection points on the top and bottom edge of a symbol now face up and down
   however wide it is, so every pole is connected.
+- **The editor keeps the values it shows** (#365): a number field with limits put a
+  value outside them back into the limits as soon as it was shown. Selecting an element
+  of a title block moved it into the 400 × 32 mm area, so a cover page built as a title
+  block reaching above its area lost its pictures (an image got a height of 0); opening
+  an imported plot frame with a wider margin or more columns than the fields offer
+  changed the frame. Positions in forms are no longer limited to the area, and no field
+  of the editor, the panel layout or the part editor changes a value until it is edited;
+  the limits apply to what is typed or dragged.
+- **Large pictures no longer end the program:** a logo, a page image or a part picture
+  larger than the graphics card takes as a texture (8192 or even 4096 pixels on old
+  drivers) ended the editor, also on every start while the last project was reopened.
+  Such pictures are now shrunk for the screen; prints and exports keep the file.
 - **A wire from a connection point is not joined to a wire running across it** (#317):
   where terminals are staggered by one grid step, the wire from the side of one terminal
   runs across a connection point of the next. A wire drawn from that point used to

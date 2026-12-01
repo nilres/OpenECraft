@@ -84,7 +84,7 @@ impl FloorPlanUi {
                 ui.horizontal(|ui| {
                     ui.label(name.as_str());
                     let mut page = self.page + 1;
-                    ui.add(egui::DragValue::new(&mut page).range(1..=n).prefix(format!("{} ", tr("Page"))));
+                    ui.add(egui::DragValue::new(&mut page).range(1..=n).clamp_existing_to_range(true).prefix(format!("{} ", tr("Page"))));
                     self.page = page - 1;
                     ui.weak(tr_fmt!("of {}", n));
                     if ui.button(tr("Put under the level")).clicked() {
@@ -125,7 +125,7 @@ impl FloorPlanUi {
             ui.end_row();
             ui.label(tr("Scale"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut plan.scale).range(1.0..=10_000.0).speed(1.0).prefix("1 : "));
+                ui.add(egui::DragValue::new(&mut plan.scale).range(1.0..=10_000.0).clamp_existing_to_range(false).speed(1.0).prefix("1 : "));
                 let measuring = self.pick == Pick::Calibrate;
                 if ui.selectable_label(measuring, tr("Measure")).on_hover_text(tr("Click two points of a known distance in the site plan below, then give the distance")).clicked() {
                     self.pick = if measuring { Pick::None } else { Pick::Calibrate };
@@ -136,7 +136,7 @@ impl FloorPlanUi {
             ui.end_row();
             ui.label(tr("Resolution"));
             let mut dpi = 25.4 / plan.paper;
-            if ui.add(egui::DragValue::new(&mut dpi).range(10.0..=2400.0).speed(1.0).suffix(" dpi")).changed() {
+            if ui.add(egui::DragValue::new(&mut dpi).range(10.0..=2400.0).clamp_existing_to_range(false).speed(1.0).suffix(" dpi")).changed() {
                 plan.paper = floorplan::paper_of_dpi(dpi);
             }
             ui.end_row();
@@ -175,7 +175,7 @@ impl FloorPlanUi {
             ui.end_row();
             ui.label(tr("Smallest room"));
             let mut least = plan.min_room.unwrap_or(floorplan::MIN_ROOM);
-            if ui.add(egui::DragValue::new(&mut least).range(0.1..=100.0).speed(0.05).max_decimals(2).suffix(" m²")).on_hover_text(tr("Rooms found smaller than this are left out (a WC or a closet may be smaller than 1 m²)")).changed() {
+            if ui.add(egui::DragValue::new(&mut least).range(0.1..=100.0).clamp_existing_to_range(false).speed(0.05).max_decimals(2).suffix(" m²")).on_hover_text(tr("Rooms found smaller than this are left out (a WC or a closet may be smaller than 1 m²)")).changed() {
                 plan.min_room = Some(least);
             }
             ui.end_row();
@@ -183,7 +183,7 @@ impl FloorPlanUi {
         if self.pick == Pick::Calibrate && self.points.len() == 2 {
             ui.horizontal(|ui| {
                 ui.label(tr("Distance of the two points"));
-                ui.add(egui::DragValue::new(&mut self.distance).range(0.0..=1_000_000.0).speed(10.0).suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut self.distance).range(0.0..=1_000_000.0).clamp_existing_to_range(false).speed(10.0).suffix(" mm"));
                 if ui.button(tr("Set scale")).clicked() {
                     match floorplan::calibrated(&plan, self.points[0], self.points[1], self.distance) {
                         Ok(scale) => {
