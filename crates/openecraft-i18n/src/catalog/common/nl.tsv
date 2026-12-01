@@ -38,6 +38,7 @@ Bill of materials	Stuklijst
 Bold	Vet
 Bottom	Bodem
 Bottom with removable gland plate	Bodem met afneembare wartelplaat
+Brake	Rem
 Breaking capacity	Uitschakelvermogen
 Breaking capacity of {} below the fault current at the origin	Uitschakelvermogen van {} lager dan de foutstroom bij de oorsprong
 Bridge	Brug
@@ -69,6 +70,7 @@ Characteristic	Karakteristiek
 Check settings	Controle-instellingen
 Checks	Controles
 Circuit	Stroomkring
+Circuit breaker	Installatieautomaat
 Circuits	Stroomkringen
 Class	Klasse
 Classes	Klassen
@@ -99,6 +101,7 @@ Connections	Verbindingen
 Connector	Connector
 Contact voltage UB (V)	Aanraakspanning UB (V)
 Contactor	Magneetschakelaar
+Content	Inhoud
 Control	Besturing
 Control voltage	Stuurspanning
 Controller	Controller
@@ -109,6 +112,7 @@ Cores	Aders
 Corner	Hoek
 Cost of running closer than the segregation distance	Kosten van een verloop dichter dan de scheidingsafstand
 Count	Aantal
+Cover sheet	Voorblad
 Created by	Gemaakt door
 Cross references	Kruisverwijzingen
 Cross-section	Doorsnede
@@ -144,10 +148,13 @@ Device {}	Apparaat {}
 Devices	Apparaten
 Diameter (mm)	Diameter (mm)
 Dimensions	Afmetingen
+Diode	Diode
 Direction	Richting
 Discard	Verwerpen
 Discard changes	Wijzigingen verwerpen
+Disconnector, main switch	Scheidingsschakelaar, hoofdschakelaar
 Display	Weergave
+Document	Document
 Documentation	Documentatie
 Documents	Documenten
 Done	Gereed
@@ -211,6 +218,7 @@ Function test	Functietest
 Function text	Functietekst
 Functional safety	Functionele veiligheid
 Functions	Functies
+Fuse	Zekering
 General	Algemeen
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
@@ -282,6 +290,7 @@ Light	Licht
 Limit (%)	Grenswaarde (%)
 Limits	Grenswaarden
 Line	Lijn
+Linear motor	Lineaire motor
 Link	Koppeling
 Linked	Gekoppeld
 Load	Belasting
@@ -316,6 +325,7 @@ Module	Module
 Modules	Modules
 Modules in series	Modules in serie
 Modules side by side in a row	Modules naast elkaar in een rij
+Motor	Motor
 Motor protection switch	Motorbeveiligingsschakelaar
 Mounted	Gemonteerd
 Mounting	Montage
@@ -394,6 +404,7 @@ Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Other	Overig
+Other aspect	Ander aspect
 Outer diameter	Buitendiameter
 Output	Uitgang
 Output voltage (V)	Uitgangsspanning (V)
@@ -453,6 +464,7 @@ Polarity	Polariteit
 Poles	Polen
 Ports	Poorten
 Position	Positie
+Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Potential	Potentiaal
 Potential name	Potentiaalnaam
 Potential overview	Potentiaaloverzicht
@@ -469,6 +481,7 @@ Price unit	Prijseenheid
 Privacy	Privacy
 Problems	Problemen
 Process engineering	Procestechniek
+Product	Product
 Product group	Productgroep
 Product subgroup	Productsubgroep
 Product top group	Producthoofdgroep
@@ -489,6 +502,7 @@ Protective conductor (Ω)	Beschermingsleiding (Ω)
 Protective device	Beveiligingsapparaat
 Protective measure	Beschermingsmaatregel
 Pump	Pomp
+Push button, switch	Drukknop, schakelaar
 Quantity	Hoeveelheid
 Quantity (default 1)	Aantal (standaard 1)
 Quantity unit	Hoeveelheidseenheid
@@ -513,6 +527,7 @@ Register entry	Inschrijving in het register
 Reject	Afwijzen
 Relative humidity	Relatieve luchtvochtigheid
 Relay	Relais
+Relay, time relay, counter	Relais, tijdrelais, teller
 Released	Vrijgegeven
 Released pages cannot be moved	Vrijgegeven pagina's kunnen niet worden verplaatst
 Remark	Opmerking
@@ -530,6 +545,7 @@ Reports	Rapporten
 Represented by	Vertegenwoordigd door
 Required	Vereist
 Reserve	Reserve
+Resistor	Weerstand
 Resolution	Resolutie
 Responsible for the content	Verantwoordelijk voor de inhoud
 Result	Resultaat
@@ -583,6 +599,7 @@ Side	Zijde
 Sign in	Aanmelden
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
+Signal lamp	Signaallamp
 Signed	Ondertekend
 Signed by {} on {}	Ondertekend door {} op {}
 Signed in as {}	Aangemeld als {}
@@ -621,6 +638,7 @@ Symbolic address	Symbolisch adres
 Symbols	Symbolen
 System	Systeem
 T-junction	T-stuk
+Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
 Technical characteristics	Technische kenmerken

@@ -8,6 +8,7 @@
 (empty)	(puste)
 (included)	(w zestawie)
 (no cable highlighted)	(nie wyróżniono kabla)
+(no part)	(brak artykułu)
 (none)	(brak)
 (project default)	(domyślne projektu)
 (repairable)	(do naprawienia)
@@ -134,6 +135,7 @@ All	Wszystkie
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Wszystkie urządzenia między tymi wysokościami (11.2.1); 0 … 0 wyłącza kontrolę
+All devices fit	Wszystkie urządzenia pasują
 All devices with mounting data are placed.	Wszystkie urządzenia z danymi montażowymi są umieszczone.
 All enclosures	Wszystkie obudowy
 All groups	Wszystkie grupy
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Łączy
 Connects to the project server and shows its projects, without the project of the last session	Łączy się z serwerem projektów i pokazuje jego projekty, bez projektu z ostatniej sesji
 Consecutive addresses from the start byte, in schematic order	Kolejne adresy od bajtu początkowego, w kolejności schematu
 Contact image below coils	Obraz styków pod cewkami
-Content	Zawartość
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Zawartość nieaktywnej opcji jest ukryta: nie jest rysowana, oceniana, raportowana ani eksportowana.
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
 Control point {} of {} moved: routing again…	Przesunięto punkt pośredni {} elementu {}: ponowne prowadzenie…
@@ -634,6 +635,8 @@ Divider	Przegroda
 Do not look for updates	Nie szukaj aktualizacji
 Do the gesture…	Wykonaj gest…
 Dock	Zadokuj
+Document kind (IEC 61355)	Rodzaj dokumentu (IEC 61355)
+Document kinds of the pages (IEC 61355)	Rodzaje dokumentów stron (IEC 61355)
 Document {} embedded ({})	Osadzono dokument {} ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nie instaluje pobranej aktualizacji przy tym zamknięciu OpenECraft; zostanie ponownie zaproponowana przy następnym uruchomieniu
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nie proponuje już tej wersji OpenECraft; nowsza jest proponowana jak dotąd
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Każde polecenie edytora i wtyczek według nazwy
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Każda strona otrzymuje w pełnej nazwie rodzaj dokumentu odpowiadający jej typowi: =A1+CAB1&EFS/3 dla schematu elektrycznego
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Każdy przewód między dwoma punktami połączenia otrzymuje własny numer, np. dla przewodów przyciętych wstępnie: połączenie z A przez B do C otrzymuje dwa.
 Example projects	Projekty przykładowe
@@ -901,6 +905,7 @@ Generator junction box	Skrzynka przyłączeniowa generatora
 Generic	Ogólne
 German zones (DIN 18015-3)	Strefy niemieckie (DIN 18015-3)
 Getting started	Pierwsze kroki
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Nadaje urządzeniom, których litery nie pasują, kod ich klasy (wszystkim ich funkcjom); zajęte oznaczenie otrzymuje kolejny numer
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Lista zmiennych globalnych z adresami bezpośrednimi dla CODESYS, TwinCAT i innych
 Go on working locally; Save saves to a local file	Pracuj dalej lokalnie; Zapisz zapisuje do pliku lokalnego
 Go to page	Przejdź do strony
@@ -917,6 +922,7 @@ Grid {} mm	Siatka {} mm
 Group as assembly	Grupuj jako zespół
 Group column	Kolumna grupowania
 Group in the symbol list, e.g. your company	Grupa na liście symboli, np. Twoja firma
+Group the devices by their type (%, the type number of their part)	Grupuj urządzenia według typu (%, numer typu ich artykułu)
 Groups shown	Wyświetlane grupy
 HEATER=yes	GRZALKA=tak
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
@@ -942,6 +948,7 @@ Hide PV modules	Ukryj moduły PV
 Hide the Discord button (shown again in Settings › Appearance)	Ukryj przycisk Discord (ponownie pokażesz go w Ustawienia › Wygląd)
 Hide the details, the buttons and the note	Ukryj szczegóły, przyciski i notatkę
 Hide the groups you do not need and put the commands you use most into own groups.	Ukryj grupy, których nie potrzebujesz, a najczęściej używane polecenia umieść we własnych grupach.
+Hide the levels below	Ukryj niższe poziomy
 Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
@@ -1125,6 +1132,8 @@ Length of a shield pigtail where there is no shield clamp	Długość pigtailu ek
 Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
 Length {} mm	Długość {} mm
+Letter codes	Kody literowe
+Letters of the symbols (not checked)	Litery symboli (bez kontroli)
 Letters, digits, space, - _ . (up to 64 characters)	Litery, cyfry, spacja, - _ . (do 64 znaków)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Piętro zacisku wielopiętrowego: wyższe piętra znajdują się na bloku poprzedniego zacisku, albo na bloku swojego oznaczenia, jeśli jeden z jego zacisków ma piętro na symbolu
 Level of this kind of message	Poziom tego rodzaju komunikatu
@@ -1293,6 +1302,7 @@ New building	Nowy budynek
 New cable	Nowy kabel
 New change request	Nowy wniosek o zmianę
 New cover sheet	Nowa strona tytułowa
+New devices get the letters of the scheme; the check compares the tags with it	Nowe urządzenia otrzymują litery systemu; kontrola porównuje z nim oznaczenia
 New document page…	Nowa strona dokumentu…
 New empty	Nowy, pusty
 New enclosure	Nowa obudowa
@@ -1583,6 +1593,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	O wartości parametrów program pyta przy rozpoczynaniu projektu z szablonu; formuły obliczają dalsze wartości. Jedne i drugie wypełniają {NAME} w tekstach projektu. Strona z warunkiem (REPORTS=yes) jest pomijana, gdy warunek nie jest spełniony.
 Parent section	Sekcja nadrzędna
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Część pełnej nazwy strony (=A1+CAB1&EFS/3), nie oznaczeń urządzeń; EFS to schemat elektryczny
 Part of the profile: generic types or parts from the parts store	Artykuł profilu: typy ogólne lub artykuły z bazy artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
 Part selection – {}	Wybór artykułu – {}
@@ -1803,10 +1814,12 @@ Removes the definitions no page or device uses	Usuwa definicje, których nie uż
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
+Rename devices	Zmień nazwy urządzeń
 Rename device…	Zmień nazwę urządzenia…
 Rename in the whole project	Zmień nazwę w całym projekcie
 Rename property	Zmień nazwę właściwości
 Renames the devices (all their functions, also on other pages)	Zmienia nazwy urządzeń (wszystkich ich funkcji, także na innych stronach)
+Renames the identifier and the levels below it on all pages and in all device tags	Zmienia nazwę identyfikatora i poziomów poniżej niego na wszystkich stronach i we wszystkich oznaczeniach urządzeń
 Renames the identifier on all pages and in all device tags	Zmienia nazwę identyfikatora na wszystkich stronach i we wszystkich oznaczeniach urządzeń
 Rename…	Zmień nazwę…
 Renumber 1 … n	Przenumeruj 1 … n
@@ -2078,6 +2091,7 @@ Show project manager	Pokaż menedżera projektów
 Show the button of the Discord server	Pokaż przycisk serwera Discord
 Show the details, the buttons and the note	Pokaż szczegóły, przyciski i notatkę
 Show the enclosures bayed to this one as well	Pokaż także obudowy szeregowane z tą obudową
+Show the levels below	Pokaż niższe poziomy
 Show the messages accepted as checked	Pokaż komunikaty zaakceptowane jako sprawdzone
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Pokaż moduły pól PV jako przezroczyste w widoku 3D: widać okablowanie modułów między sobą pod nimi
 Show the other wires	Pokaż pozostałe przewody
@@ -2389,6 +2403,7 @@ Upload to {}	Przekaż do {}
 Upstream part	Artykuł nadrzędny
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
+Use the document kind of the page's kind	Użyj rodzaju dokumentu odpowiadającego typowi strony
 Use the title bar of the system	Używaj paska tytułu systemu
 Used	Użyte
 Used by {} pages	Używana przez strony: {}
@@ -2551,6 +2566,8 @@ e.g. CAB1, FIELD	np. CAB1, FIELD
 e.g. HALL1, PLANT2	np. HALL1, PLANT2
 e.g. Motors	np. Silniki
 e.g. NAME=Pump; POWER={POWER}	np. NAME=Pompa; POWER={POWER}
+e.g. PRD, UTIL	np. PRD, UTIL
+e.g. S1, OPT2	np. S1, OPT2
 e.g. STARTER=DOL	np. STARTER=DOL
 e.g. U1, U1-A2	np. U1, U1-A2
 e.g. W	np. W
@@ -2692,6 +2709,7 @@ x y	x y
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}
 {} devices added	Dodane urządzenia: {}
+{} devices do not fit	Niepasujące urządzenia: {}
 {} devices get a new tag	Urządzenia, które otrzymają nowe oznaczenie: {}
 {} devices placed, {} wires routed ({} m)	Umieszczone urządzenia: {}, poprowadzone przewody: {} ({} m)
 {} devices renamed	Zmieniono nazwy urządzeń: {}

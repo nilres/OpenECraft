@@ -5,6 +5,26 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Letter codes of the device tags (IEC 81346-2):** *Structure management › Letter
+  codes* chooses how the letters of the tags are written: IEC 81346-2:2009 with one
+  letter (`-Q1` contactor) or two (`-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or the
+  older DIN 40719-2 (`-H1` signal lamp). New devices and cables get the code of their
+  class, the check *Letter codes of the device tags* reports tags that do not fit, and
+  *Rename devices* renames them with all their functions. Plugins add schemes of their
+  own (`Registry::letter_scheme`, `letter_schemes` of external plugins). Command `letter_schemes`. The symbols give the letters of the
+  edition of 2009 instead of the older ones (diode `-R`, solenoid `-M`, valve coil
+  `-QM`, brake and thyristor `-Q`, inductor `-R`, optocoupler and transistor `-K`); the
+  contactor of the pump station example is `-Q2`
+  ([schematic](docs/features/schematic.md#structure-identifiers-iec-81346)).
+- **More aspects, levels and document kinds:** pages, structure boxes and tags carry a
+  functional assignment (`==`) and another aspect (`#`) too. Identifiers with levels
+  (`=A1.P2`) are a tree in the structure management and in the navigator, and renaming
+  a level renames the levels below. Pages can carry the document kind of IEC 61355 in
+  their full name (`=A1+CAB1&EFS/3`, *Document kinds of the pages*,
+  `set_document_kinds`), and the device navigator groups the devices by their type
+  (`%`, the type aspect of IEC 81346-1:2022; `list_type_designations`). New structure
+  templates for a manufacturing line, a power supply system and a building. The website
+  explains reference designations and the letters of the edition of 2019.
 - **Auto-connect wires every pole** (#338): placing or moving a multi-pole symbol
   such as a 3- or 4-pole main contact under another one drew a wire for the middle pole
   only, because the outer poles of the wide symbol were taken to face sideways. The

@@ -78,6 +78,35 @@ from. Boxes are copied, pasted and saved in macros with their devices; the check
 devices inside a box whose tag has another value for an aspect the box sets.
 Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspects and levels.** Besides function and location, pages and structure boxes can
+carry a functional assignment (`==`), an installation site (`++`), another aspect
+(`#`) and a higher-level product (`-`), in the order of a tag
+`==PRD=A1++HALL1+CAB1#S1-U1-K1`; *Structure management* chooses which of them the
+pages use. An identifier can have levels separated by a full stop (`=A1.P2`): the
+structure management lists the identifiers as a tree, and the navigator groups pages
+and devices by the levels (*Group the pages by structure*). Renaming a level renames
+the levels below it too. Templates start the structure of a machine, a process plant,
+a manufacturing line, a power supply system or a building with example identifiers.
+
+**Letter codes.** *Structure management › Letter codes* chooses how the letters of
+the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
+contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
+the older DIN 40719-2 (`-H1` signal lamp). New devices get the code of their class
+(relay, contactor, fuse, motor …, from the symbol of the main function; a relay with
+main contacts is a contactor), the check *Letter codes of the device tags* reports
+tags that do not fit, and *Rename devices* renames them with all their functions (a
+tag that is taken gets the next number). Without a choice the devices get the letters
+of their symbols and nothing is checked. Plugins add schemes of their own. Command
+line: `letter_schemes`.
+
+**Document kinds and types.** *Document kinds of the pages (IEC 61355)* gives every
+page the document kind of its kind in its full name, `=A1+CAB1&EFS/3` (`&EFS` circuit
+diagram, `&EMA` connection and terminal diagrams, `&EMB` cable diagrams, `&EPB` parts
+list, `&ELU` mounting layout); the page properties change it. The type aspect of IEC
+81346-1:2022 (`%`) is the type number of the part of a device: the device navigator
+groups the devices by it, the property *Type designation (%)* shows it. Commands
+`set_document_kinds`, `list_type_designations`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a

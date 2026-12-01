@@ -47,10 +47,13 @@ pub static COMMANDS: &[Spec] = &[
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); empty = the project default")),
             optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
             optional("scale", Kind::Num, tr_const!("Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)")),
+            optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page; the devices on the page move along")),
             optional("function", Kind::Str, tr_const!("Function aspect (=) of the page; the devices on the page move along")),
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),
             optional("location", Kind::Str, tr_const!("Location aspect (+) of the page; the devices on the page move along")),
+            optional("other", Kind::Str, tr_const!("Other aspect (#) of the page; the devices on the page move along")),
             optional("product", Kind::Str, tr_const!("Higher-level product aspect (-) of the page; the devices on the page move along")),
+            optional("document_kind", Kind::Str, tr_const!("Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none")),
             optional("section", Kind::Str, tr_const!("Moves the page into this section (list_sections; empty = top level); its name gets the section number")),
             optional("before", Kind::Str, tr_const!("Moves the page before this page of its section (or of the section given)")),
             optional("condition", Kind::Str, tr_const!("On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always")),
@@ -67,7 +70,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("symbol_scale", Kind::Num, tr_const!("Installation plan: size of the device symbols in % (100: the usual size)")),
             optional("cabinet_scale", Kind::Num, tr_const!("Installation plan: size of the cabinet symbols in % (100: their footprint)")),
             optional("rooms", Kind::Str, tr_const!("Installation plan: the rooms the page is about, comma separated (the rest of the level is cut off at the edge); empty: the whole level")),
-            optional("tag_parts", Kind::Str, tr_const!("Installation plan: the aspects of the device tags shown, comma separated (function, installation, location, product or =, ++, +, -); all: the full tag")),
+            optional("tag_parts", Kind::Str, tr_const!("Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag")),
         ],
         run: set_page,
     },
@@ -311,7 +314,7 @@ fn set_plan(prj: &mut Project, i: usize, a: &Args) -> Result<(), String> {
     }
     if let Some(t) = a.str("tag_parts") {
         let t = t.trim();
-        let mut parts = openecraft_core::model::TagParts { function: false, installation: false, location: false, product: false };
+        let mut parts = openecraft_core::model::TagParts::NONE;
         if t.is_empty() || t.eq_ignore_ascii_case("all") {
             parts = openecraft_core::model::TagParts::default();
         } else {
@@ -368,6 +371,9 @@ fn set_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(s) = num_in(a, "scale", 0.001, 100_000.0)? {
         prj.pages[i].scale = s;
+    }
+    if let Some(d) = a.str("document_kind") {
+        prj.pages[i].document_kind = openecraft_core::structure::check_document_kind(d)?;
     }
     set_plan(prj, i, a)?;
     if Aspect::ALL.iter().any(|asp| a.str(asp.key()).is_some()) {

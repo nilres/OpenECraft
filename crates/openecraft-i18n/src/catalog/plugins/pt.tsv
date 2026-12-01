@@ -60,6 +60,7 @@ An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoragem ao longo do eixo: free, start:<mm>, center:<mm>, end:<mm> ou stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
 Aspects separated by commas, e.g. function,location	Aspectos separados por vírgulas, por exemplo, function,location
+Assign (default: true) or remove	Atribuir (padrão: true) ou remover
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribui uma definição de função a um símbolo posicionado (as designações e o esquema são aplicados)
 Asynchronous motors add to the short-circuit current	Motores assíncronos contribuem para a corrente de curto-circuito
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configuração automática de hardware: estações para CPUs e acopladores de barramento, sistemas de barramento, cartões para estações, slots, endereços iniciais, endereços dos pontos, endereços IP e uma topologia em linha
@@ -242,6 +243,7 @@ Distance of the border from the paper edge in mm	Distância da moldura até a bo
 Distribute vertically (default horizontally)	Distribuir verticalmente (padrão: horizontalmente)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribui símbolos, textos e gráficos uniformemente entre o primeiro e o último
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fator de simultaneidade das cargas (0: IEC 61439-1, tabela 101)
+Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	Tipo de documento da página segundo a IEC 61355 (EFS para um esquema elétrico), exibido como &EFS em seu nome completo; vazio = nenhum
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Portas e janelas: left_in (padrão, dobradiças à esquerda vistas de dentro, abre para o ambiente), right_in, left_out, right_out, slide_left ou slide_right
 Draw the contact image below coils (default true)	Desenhar o espelho de contatos abaixo das bobinas (padrão true)
 Draw the junction as a connection dot; its routing stays	Desenhar a peça em T como ponto de conexão; o seu encaminhamento permanece
@@ -313,6 +315,9 @@ Function (= without the sign; empty: the parent's)	Função (= sem o sinal; vazi
 Function aspect (=) of the page; the devices on the page move along	Aspecto de função (=) da página; os dispositivos da página acompanham
 Function definition key	Chave da definição de função
 Function filter (= A1, A*; empty = any)	Filtro de função (= A1, A*; vazio = qualquer)
+Functional assignment (==) the box sets; empty = inherited	Atribuição funcional (==) definida pela caixa; vazio = herdada
+Functional assignment aspect (==) of the page; the devices on the page move along	Aspecto de atribuição funcional (==) da página; os dispositivos da página acompanham
+Functional assignment filter (==)	Filtro de atribuição funcional (==)
 Further device tags of the loop, separated by commas or blanks	Outros identificadores de dispositivo da malha, separados por vírgulas ou espaços
 Fuse overview	Visão geral dos fusíveis
 Gap between devices side by side	Espaço entre dispositivos lado a lado
@@ -323,6 +328,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Gera o programa da máquina de processamento de barramentos: cortes, furos puncionados e dobras
 Give a device tag or a part number	Informe uma identificação de dispositivo ou um número de peça
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá a um edifício um SPDA ou altera-o: a sua classe, o número de descidas e a peça dos condutores; condutores de captação nas cumeeiras e espigões (uma malha em telhados planos), descidas com conexões de medição até os eletrodos de aterramento; ou remove-o
+Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	Dá a cada página o tipo de documento correspondente ao seu tipo (&EFS para esquemas elétricos, IEC 61355) ou remove os tipos de documento
 Greatest distance of the conductor holders, mm (default 1000)	Maior distância dos suportes de condutor, mm (padrão 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Maior distância dos ganchos de telhado ao longo de um trilho (no solo: das estacas ao longo de uma mesa) em mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Agrupa itens em um conjunto que é selecionado e movido junto; sem nome, os itens saem de seus conjuntos
@@ -368,6 +374,7 @@ Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Insere uma macro 3D como conjunto: itens ancorados em seu lugar, os demais em relação a x / y na face
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plano de instalação: os aspectos exibidos dos identificadores de dispositivo, separados por vírgula (assignment, function, installation, location, other, product ou ==, =, ++, +, #, -); all: o identificador completo
 Installation site aspect (++) of the page; the devices on the page move along	Aspecto de local de instalação (++) da página; os dispositivos da página acompanham
 Installation site filter (++)	Filtro de local de instalação (++)
 Integration profiles and status	Perfis e status de integração
@@ -430,6 +437,7 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Lista os acessórios que servem numa peça ou nas peças de um dispositivo e as peças em que um acessório serve (peças do projeto, catálogos integrados e incluídos)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Lista as barras de cobre planificadas: comprimento, dobras em sua ordem, furos, problemas e o corte a partir dos comprimentos em estoque
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Lista as descrições de dispositivo do hardware de CLP: as importadas, as das peças do projeto e as genéricas integradas
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part	Lista os dispositivos por tipo (%, o aspecto de tipo da IEC 81346-1): o número do tipo da sua peça
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Lista os dispositivos do diagrama unifilar e os dispositivos de potência do esquema elétrico com seu status: planejado, projetado, fora do diagrama unifilar ou sem correspondência
 Lists the devices with cross references and assigned parts	Lista os dispositivos com referências cruzadas e peças atribuídas
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Lista os gabinetes com seu sistema, componentes (conjunto), itens por face e conjuntos
@@ -633,6 +641,9 @@ Operations	Operações
 Option name	Nome da opção
 Option name, e.g. STARTER	Nome da opção, por exemplo, STARTER
 Options and rules of the configurator	Opções e regras do configurador
+Other aspect (#) of the page; the devices on the page move along	Outro aspecto (#) da página; os dispositivos da página acompanham
+Other aspect (#) the box sets; empty = inherited	Outro aspecto (#) definido pela caixa; vazio = herdado
+Other aspect filter (#)	Filtro de outro aspecto (#)
 Other end of the wire, e.g. -X1:3: only this wire	Outra ponta do fio, p. ex. -X1:3: só este fio
 Other end, e.g. -X1:3	Outra extremidade, por exemplo, -X1:3
 Outer diameter in mm, 0 = estimated	Diâmetro externo em mm, 0 = estimado
@@ -894,7 +905,7 @@ Stock bar	Barra em estoque
 Stock length of rails, ducts and busbars	Comprimento em estoque de trilhos, canaletas e barramentos
 Stock length of the bars	Comprimento em estoque das barras
 Stores the calibrated factors	Armazena os fatores calibrados
-Structure identifiers, aspects and work areas	Identificadores de estrutura, aspectos e áreas de trabalho
+Structure identifiers, aspects, work areas and letter codes	Identificadores de estrutura, aspectos, áreas de trabalho e códigos de letras
 Structure of the target page: different (default), always or never	Estrutura da página de destino: different (padrão), always ou never
 Subprojects, model options and the project data check	Subprojetos, opções de modelo e a verificação dos dados do projeto
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentação (tensão, esquema de aterramento, correntes de curto-circuito) e condições de instalação dos condutores; altera os valores informados
@@ -1084,6 +1095,7 @@ Y position in mm (downwards)	Posição Y em mm (para baixo)
 Z of the point in mm from the rear wall of the enclosure	Z do ponto em mm a partir da parede traseira do gabinete
 along needs the side auto	along exige o lado auto
 any, wires, cables or tubes	any, wires, cables ou tubes
+assignment (==), function (=), installation (++), location (+), other (#) or product (-)	assignment (==), function (=), installation (++), location (+), other (#) ou product (-)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left ou right; descarta os textos posicionados manualmente
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip ou adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle ou auto (conforme a configuração de terminais tubulares do layout)
@@ -1097,7 +1109,6 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)
 foundation, ring or rod	foundation, ring ou rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted ou middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) ou product (-)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker ou other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (um suporte de haste no telhado) ou concrete_base (em telhados planos)
 hose, tube or pipe	hose, tube ou pipe

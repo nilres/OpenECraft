@@ -15,19 +15,51 @@ pub struct Structures {
     pub entries: Vec<Entry>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub work_areas: Vec<WorkArea>,
+    /// Letter codes of the device tags (`crate::letter_codes`): new devices get them and
+    /// the check compares the tags with them; none = the letters of the symbols.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub letters: Option<LetterScheme>,
+    /// New pages get the document kind of their kind (`&EFS`, IEC 61355).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub document_kinds: bool,
 }
 
 /// Aspect of a structure identifier.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Aspect {
+    /// `==` the functional assignment, a grouping above the functions.
+    Assignment,
     /// `=` what the system does.
     Function,
     /// `++` the plant, building or area.
     Installation,
     /// `+` where it is mounted (enclosure, field).
     Location,
+    /// `#` any other aspect the project defines.
+    Other,
     /// `-` the higher-level product (assembly) the device belongs to.
     Product,
+}
+
+/// Letter codes of device tags after a classification such as IEC 81346-2: the code of
+/// every object class (`crate::letter_codes::CLASSES`). A built-in scheme is stored by
+/// its name alone, one of a plugin with its codes.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LetterScheme {
+    /// snake_case, unique among the schemes.
+    pub name: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub title: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// Code of each class (`contactor` → `QA`); further codes it accepts follow after
+    /// `|` (`QA|FC`).
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub codes: std::collections::BTreeMap<String, String>,
+    /// A device of no class keeps only the first letter of its symbol's letters.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub one_letter: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -111,11 +143,15 @@ fn is_dash_dot(l: &BoxLine) -> bool {
 #[serde(default)]
 pub struct Dt {
     #[serde(skip_serializing_if = "String::is_empty")]
+    pub assignment: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub function: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub installation: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub location: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub other: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub product: String,
     #[serde(skip_serializing_if = "String::is_empty")]

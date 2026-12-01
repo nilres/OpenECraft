@@ -38,6 +38,7 @@ Bill of materials	Stykliste
 Bold	Fed
 Bottom	Bund
 Bottom with removable gland plate	Bund med aftagelig flangeplade
+Brake	Bremse
 Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
@@ -69,6 +70,7 @@ Characteristic	Karakteristik
 Check settings	Kontrolindstillinger
 Checks	Kontroller
 Circuit	Kreds
+Circuit breaker	Automatsikring
 Circuits	Kredse
 Class	Klasse
 Classes	Klasser
@@ -99,6 +101,7 @@ Connections	Forbindelser
 Connector	Stikforbinder
 Contact voltage UB (V)	Berøringsspænding UB (V)
 Contactor	Kontaktor
+Content	Indhold
 Control	Styring
 Control voltage	Styrespænding
 Controller	Controller
@@ -109,6 +112,7 @@ Cores	Ledere
 Corner	Hjørne
 Cost of running closer than the segregation distance	Omkostning ved at løbe tættere end adskillelsesafstanden
 Count	Antal
+Cover sheet	Forside
 Created by	Oprettet af
 Cross references	Krydsreferencer
 Cross-section	Tværsnit
@@ -144,10 +148,13 @@ Device {}	Enhed {}
 Devices	Enheder
 Diameter (mm)	Diameter (mm)
 Dimensions	Dimensioner
+Diode	Diode
 Direction	Retning
 Discard	Kassér
 Discard changes	Kassér ændringerne
+Disconnector, main switch	Adskiller, hovedafbryder
 Display	Visning
+Document	Dokument
 Documentation	Dokumentation
 Documents	Dokumenter
 Done	Udført
@@ -211,6 +218,7 @@ Function test	Funktionsafprøvning
 Function text	Funktionstekst
 Functional safety	Funktionel sikkerhed
 Functions	Funktioner
+Fuse	Sikring
 General	Generelt
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
@@ -282,6 +290,7 @@ Light	Lys
 Limit (%)	Grænse (%)
 Limits	Grænser
 Line	Linje
+Linear motor	Lineærmotor
 Link	Link
 Linked	Tilknyttet
 Load	Belastning
@@ -316,6 +325,7 @@ Module	Modul
 Modules	Moduler
 Modules in series	Moduler i serie
 Modules side by side in a row	Moduler side om side i en række
+Motor	Motor
 Motor protection switch	Motorværn
 Mounted	Monteret
 Mounting	Montering
@@ -394,6 +404,7 @@ Operating pressure	Driftstryk
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Other	Andet
+Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
 Output	Udgang
 Output voltage (V)	Udgangsspænding (V)
@@ -453,6 +464,7 @@ Polarity	Polaritet
 Poles	Poler
 Ports	Porte
 Position	Position
+Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Potential	Potentiale
 Potential name	Potentialenavn
 Potential overview	Potentialeoversigt
@@ -469,6 +481,7 @@ Price unit	Prisenhed
 Privacy	Privatliv
 Problems	Problemer
 Process engineering	Procesteknik
+Product	Produkt
 Product group	Produktgruppe
 Product subgroup	Produktundergruppe
 Product top group	Produkthovedgruppe
@@ -489,6 +502,7 @@ Protective conductor (Ω)	Beskyttelsesleder (Ω)
 Protective device	Beskyttelsesenhed
 Protective measure	Beskyttelsesforanstaltning
 Pump	Pumpe
+Push button, switch	Trykknap, afbryder
 Quantity	Mængde
 Quantity (default 1)	Antal (standard 1)
 Quantity unit	Mængdeenhed
@@ -513,6 +527,7 @@ Register entry	Registrering
 Reject	Afvis
 Relative humidity	Relativ luftfugtighed
 Relay	Relæ
+Relay, time relay, counter	Relæ, tidsrelæ, tæller
 Released	Frigivet
 Released pages cannot be moved	Frigivne sider kan ikke flyttes
 Remark	Bemærkning
@@ -530,6 +545,7 @@ Reports	Rapporter
 Represented by	Repræsenteret ved
 Required	Påkrævet
 Reserve	Reserve
+Resistor	Modstand
 Resolution	Opløsning
 Responsible for the content	Ansvarlig for indholdet
 Result	Resultat
@@ -583,6 +599,7 @@ Side	Side
 Sign in	Log på
 Sign out	Log af
 Sign the report	Underskriv rapporten
+Signal lamp	Signallampe
 Signed	Underskrevet
 Signed by {} on {}	Underskrevet af {} den {}
 Signed in as {}	Logget på som {}
@@ -621,6 +638,7 @@ Symbolic address	Symbolsk adresse
 Symbols	Symboler
 System	System
 T-junction	T-stykke
+Table of contents	Indholdsfortegnelse
 Tables	Tabeller
 Tag	Betegnelse
 Technical characteristics	Tekniske karakteristika

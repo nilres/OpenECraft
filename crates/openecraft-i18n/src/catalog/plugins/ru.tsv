@@ -60,6 +60,7 @@ An outline needs {} points at least	Для контура требуется н�
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Привязка вдоль оси: free, start:<mm>, center:<mm>, end:<mm> или stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Угол в градусах, против часовой стрелки
 Aspects separated by commas, e.g. function,location	Аспекты через запятую, например function,location
+Assign (default: true) or remove	Назначить (по умолчанию: true) или удалить
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Назначает определение функции размещённому символу (обозначения и схема принимаются)
 Asynchronous motors add to the short-circuit current	Асинхронные двигатели увеличивают ток короткого замыкания
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Автоматическая аппаратная конфигурация: станции для CPU и шинных соединителей, шинные системы, назначение плат станциям, слоты, начальные адреса, адреса точек, IP-адреса и линейная топология
@@ -242,6 +243,7 @@ Distance of the border from the paper edge in mm	Расстояние от ра�
 Distribute vertically (default horizontally)	Распределить по вертикали (по умолчанию по горизонтали)
 Distributes symbols, texts and graphics evenly between the first and the last one	Равномерно распределяет символы, тексты и графику между первым и последним
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коэффициент одновременности нагрузок (0: IEC 61439-1, таблица 101)
+Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	Вид документа листа по IEC 61355 (EFS для принципиальной схемы), показывается как &EFS в его полном имени; пусто = нет
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двери и окна: left_in (по умолчанию, петли слева при виде изнутри, открывается внутрь помещения), right_in, left_out, right_out, slide_left или slide_right
 Draw the contact image below coils (default true)	Рисовать зеркало контактов под катушками (по умолчанию true)
 Draw the junction as a connection dot; its routing stays	Рисовать узел как точку соединения; его маршрут сохраняется
@@ -313,6 +315,9 @@ Function (= without the sign; empty: the parent's)	Функциональное 
 Function aspect (=) of the page; the devices on the page move along	Аспект функционального назначения (=) листа; устройства на листе перемещаются вместе с ним
 Function definition key	Ключ определения функции
 Function filter (= A1, A*; empty = any)	Фильтр функционального назначения (= A1, A*; пусто = любой)
+Functional assignment (==) the box sets; empty = inherited	Функциональная принадлежность (==), задаваемая рамкой; пусто = наследуется
+Functional assignment aspect (==) of the page; the devices on the page move along	Аспект функциональной принадлежности (==) листа; устройства на листе перемещаются вместе с ним
+Functional assignment filter (==)	Фильтр функциональной принадлежности (==)
 Further device tags of the loop, separated by commas or blanks	Другие обозначения устройств контура через запятую или пробел
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
@@ -323,6 +328,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
+Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	Назначает каждому листу вид документа по его типу (&EFS для схем, IEC 61355) или удаляет виды документов
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
@@ -368,6 +374,7 @@ Inner height in mm (0 = no limit)	Внутренняя высота в мм (0 =
 Inner radius as a multiple of the thickness	Внутренний радиус как кратное толщины
 Inner width in mm (0 = no limit)	Внутренняя ширина в мм (0 = без ограничения)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляет 3D-макрос как сборку: привязанные элементы – на своё место, остальные – относительно x / y на поверхности
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План электроустановки: показываемые аспекты обозначений устройств через запятую (assignment, function, installation, location, other, product или ==, =, ++, +, #, -); all: полное обозначение
 Installation site aspect (++) of the page; the devices on the page move along	Аспект объекта установки (++) листа; устройства на листе перемещаются вместе с ним
 Installation site filter (++)	Фильтр объекта установки (++)
 Integration profiles and status	Профили и состояние интеграции
@@ -430,6 +437,7 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Выводит принадлежности, подходящие к изделию или изделиям устройства, и изделия, к которым подходит принадлежность (изделия проекта, встроенные и поставляемые каталоги)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Выводит список медных шин в развертке: длина, гибы по порядку, отверстия, проблемы и раскрой из складских длин
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Выводит список описаний устройств аппаратуры ПЛК: импортированных, из изделий проекта и встроенных типовых
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part	Выводит устройства по типу (%, аспект типа по IEC 81346-1): номер типа их изделия
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Выводит список устройств однолинейной схемы и силовых устройств схемы с их статусом: запланировано, спроектировано, нет на однолинейной схеме или не соответствует
 Lists the devices with cross references and assigned parts	Выводит список устройств с перекрёстными ссылками и назначенными изделиями
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Выводит список корпусов с их системой, компонентами (сборкой), элементами на каждой поверхности и сборками
@@ -633,6 +641,9 @@ Operations	Операции
 Option name	Имя параметра
 Option name, e.g. STARTER	Имя параметра, например STARTER
 Options and rules of the configurator	Параметры и правила конфигуратора
+Other aspect (#) of the page; the devices on the page move along	Прочий аспект (#) листа; устройства на листе перемещаются вместе с ним
+Other aspect (#) the box sets; empty = inherited	Прочий аспект (#), задаваемый рамкой; пусто = наследуется
+Other aspect filter (#)	Фильтр прочего аспекта (#)
 Other end of the wire, e.g. -X1:3: only this wire	Другой конец провода, напр. -X1:3: только этот провод
 Other end, e.g. -X1:3	Другой конец, например -X1:3
 Outer diameter in mm, 0 = estimated	Наружный диаметр в мм, 0 = оценивается
@@ -894,7 +905,7 @@ Stock bar	Складская заготовка
 Stock length of rails, ducts and busbars	Складская длина реек, каналов и сборных шин
 Stock length of the bars	Складская длина шин
 Stores the calibrated factors	Сохраняет откалиброванные коэффициенты
-Structure identifiers, aspects and work areas	Обозначения структуры, аспекты и рабочие области
+Structure identifiers, aspects, work areas and letter codes	Идентификаторы структуры, аспекты, рабочие области и буквенные коды
 Structure of the target page: different (default), always or never	Структура целевого листа: different (по умолчанию), always или never
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
@@ -1084,6 +1095,7 @@ Y position in mm (downwards)	Положение по Y в мм (вниз)
 Z of the point in mm from the rear wall of the enclosure	Z точки в мм от задней стенки корпуса
 along needs the side auto	along требует сторону auto
 any, wires, cables or tubes	any, wires, cables или tubes
+assignment (==), function (=), installation (++), location (+), other (#) or product (-)	assignment (==), function (=), installation (++), location (+), other (#) или product (-)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left или right; отбрасывает тексты, размещённые вручную
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip или adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle или auto (по настройке наконечников компоновки)
@@ -1097,7 +1109,6 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
 foundation, ring or rod	foundation, ring или rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted или middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=), installation (++), location (+) или product (-)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker или other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (держатель стержня на крыше) или concrete_base (на плоских крышах)
 hose, tube or pipe	hose, tube или pipe

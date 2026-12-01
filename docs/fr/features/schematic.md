@@ -89,6 +89,40 @@ chevauchent sans que l'un soit à l'intérieur de l'autre, et les appareils à l
 d'un cadre dont le repère a une autre valeur pour un aspect que le cadre fixe.
 Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de
+structure peuvent porter une affectation fonctionnelle (`==`), un lieu d'installation
+(`++`), un autre aspect (`#`) et un produit de niveau supérieur (`-`), dans l'ordre
+d'un repère `==PRD=A1++HALL1+CAB1#S1-U1-K1` ; la *Gestion des identificateurs de
+structure* choisit ceux que les pages utilisent. Un identifiant peut avoir des niveaux
+séparés par un point (`=A1.P2`) : la gestion des identificateurs les montre en arbre,
+et le navigateur regroupe les pages et les appareils par niveaux (*Grouper les pages
+par structure*). Renommer un niveau renomme aussi les niveaux en dessous. Des modèles
+commencent la structure d'une machine, d'une installation de procédé, d'une ligne de
+fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
+identifiants d'exemple.
+
+**Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
+comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
+lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
+81346-2:2019 (`-SJ1` bouton-poussoir) ou l'ancienne DIN 40719-2 (`-H1` témoin
+d'avertissement). Les nouveaux appareils reçoivent le code de leur classe (relais,
+contacteur, fusible, moteur …, d'après le symbole de la fonction principale ; un relais
+avec des contacts principaux est un contacteur), la vérification *Codes lettres des
+repères d'appareil* signale les repères qui ne conviennent pas, et *Renommer les
+appareils* les renomme avec toutes leurs fonctions (un repère déjà pris reçoit le
+numéro suivant). Sans choix, les appareils reçoivent les lettres de leurs symboles et
+rien n'est vérifié. Les plugins ajoutent leurs propres schémas. Ligne de commande :
+`letter_schemes`.
+
+**Types de documents et types.** *Types de documents des pages (IEC 61355)* donne à
+chaque page le type de document de sa sorte dans son nom complet, `=A1+CAB1&EFS/3`
+(`&EFS` schéma des circuits, `&EMA` schémas de raccordement et de bornes, `&EMB`
+schémas de câbles, `&EPB` nomenclature, `&ELU` plan d'implantation) ; les propriétés de
+la page le modifient. L'aspect type de l'IEC 81346-1:2022 (`%`) est la référence de
+type de l'article d'un appareil : le navigateur d'appareils regroupe les appareils
+d'après lui, la propriété *Désignation de type (%)* le montre. Commandes
+`set_document_kinds`, `list_type_designations`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une

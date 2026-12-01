@@ -58,6 +58,7 @@ An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
 Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
+Assign (default: true) or remove	割り当て (既定: true) または解除
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
 Asynchronous motors add to the short-circuit current	誘導電動機が短絡電流に寄与する
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	自動ハードウェア構成: CPU とバスカプラーのステーション、バスシステム、カードのステーションへの割り当て、スロット、開始アドレス、ポイントアドレス、IP アドレス、ライントポロジー
@@ -240,6 +241,7 @@ Distance of the border from the paper edge in mm	用紙の端から枠までの�
 Distribute vertically (default horizontally)	垂直方向に均等配置 (既定は水平方向)
 Distributes symbols, texts and graphics evenly between the first and the last one	シンボル、テキスト、グラフィックを最初と最後の間に均等に配置します
 Diversity factor of the loads (0: IEC 61439-1, table 101)	負荷の分散率 (0: IEC 61439-1、表 101)
+Document kind of the page after IEC 61355 (EFS for a circuit diagram), shown as &EFS in its full name; empty = none	IEC 61355 によるページの文書種別 (回路図は EFS)。完全な名前に &EFS として表示されます。空 = なし
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	ドアと窓：left_in（既定、内側から見て左吊り元、室内側へ開く）、right_in、left_out、right_out、slide_left または slide_right
 Draw the contact image below coils (default true)	コイルの下に接点イメージを描画 (既定 true)
 Draw the junction as a connection dot; its routing stays	分岐を接続点として描きます。経路は保たれます
@@ -311,6 +313,9 @@ Function (= without the sign; empty: the parent's)	機能 (= 記号なし。空�
 Function aspect (=) of the page; the devices on the page move along	ページの機能アスペクト (=)。ページ上のデバイスも一緒に移動します
 Function definition key	機能定義のキー
 Function filter (= A1, A*; empty = any)	機能フィルター (= A1、A*。空 = すべて)
+Functional assignment (==) the box sets; empty = inherited	ボックスが設定する機能割り当て (==)。空 = 継承
+Functional assignment aspect (==) of the page; the devices on the page move along	ページの機能割り当てアスペクト (==)。ページ上のデバイスも一緒に移動します
+Functional assignment filter (==)	機能割り当てフィルター (==)
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
@@ -321,6 +326,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	ブスバー加工機のプログラム (切断、パンチ穴、曲げ) を生成します
 Give a device tag or a part number	機器記号または部品番号を指定してください
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
+Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds	各ページにページタイプに応じた文書種別 (回路図は &EFS、IEC 61355) を付けるか、文書種別を削除します
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
@@ -366,6 +372,7 @@ Inner height in mm (0 = no limit)	内高 (mm) (0 = 制限なし)
 Inner radius as a multiple of the thickness	板厚に対する内側半径の倍率
 Inner width in mm (0 = no limit)	内幅 (mm) (0 = 制限なし)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D マクロをアセンブリとして挿入します: アンカー付きのアイテムは所定の位置に、その他は面上の x / y を基準に配置
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	設置図: 表示するデバイスタグのアスペクト (カンマ区切り: assignment、function、installation、location、other、product または ==、=、++、+、#、-)。all: 完全なタグ
 Installation site aspect (++) of the page; the devices on the page move along	ページの設置場所アスペクト (++)。ページ上のデバイスも一緒に移動します
 Installation site filter (++)	設置場所フィルター (++)
 Integration profiles and status	統合プロファイルとステータス
@@ -424,6 +431,7 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	部品または機器の部品に適合するアクセサリと、アクセサリが適合する部品を一覧表示します（プロジェクト部品、内蔵および同梱カタログ）
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part	デバイスをタイプ別に一覧表示します (%、IEC 81346-1 のタイプアスペクト): 部品の型番
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	単線結線図のデバイスと回路図の動力デバイスを状態 (計画済み、設計済み、単線結線図にない、一致しない) とともに一覧表示します
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
 Lists the enclosures with their system, components (assembly), items per face and assemblies	エンクロージャーを、システム、構成部品 (アセンブリ)、面ごとのアイテム、アセンブリと共に一覧表示します
@@ -627,6 +635,9 @@ Operations	工程
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
 Options and rules of the configurator	コンフィギュレーターのオプションとルール
+Other aspect (#) of the page; the devices on the page move along	ページのその他のアスペクト (#)。ページ上のデバイスも一緒に移動します
+Other aspect (#) the box sets; empty = inherited	ボックスが設定するその他のアスペクト (#)。空 = 継承
+Other aspect filter (#)	その他のアスペクトフィルター (#)
 Other end of the wire, e.g. -X1:3: only this wire	電線のもう一方の端（例：-X1:3）：この電線のみ
 Other end, e.g. -X1:3	もう一方の端 (例: -X1:3)
 Outer diameter in mm, 0 = estimated	外径 (mm、0 = 推定)
@@ -888,7 +899,7 @@ Stock bar	定尺バー
 Stock length of rails, ducts and busbars	レール、ダクト、ブスバーの定尺長
 Stock length of the bars	バーの定尺長
 Stores the calibrated factors	補正係数を保存
-Structure identifiers, aspects and work areas	構造識別子、アスペクト、作業領域
+Structure identifiers, aspects, work areas and letter codes	構造識別子、アスペクト、作業領域、英字コード
 Structure of the target page: different (default), always or never	参照先ページの構造: different (既定)、always または never
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	電源供給 (電圧、系統接地方式、短絡電流) と導体の布設条件。指定された値を変更します
@@ -1078,6 +1089,7 @@ Y position in mm (downwards)	Y 位置 (mm、下向き)
 Z of the point in mm from the rear wall of the enclosure	エンクロージャー背面壁からの点の Z (mm)
 along needs the side auto	along には側 auto が必要です
 any, wires, cables or tubes	any、wires、cables、または tubes
+assignment (==), function (=), installation (++), location (+), other (#) or product (-)	機能割り当て (==)、機能 (=)、設置場所 (++)、取付場所 (+)、その他 (#) または製品 (-)
 auto, above, below, left or right; drops the texts placed by hand	auto、above、below、left または right。手動で配置したテキストを破棄します
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip、または adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle、または auto（レイアウトのフェルール設定に従う）
@@ -1091,7 +1103,6 @@ error, warning, info, off, or default to take the change back	error、warning、
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing、wall_mounted、end_free_standing、end_wall_mounted、middle_free_standing、middle_wall_mounted、または middle_wall_mounted_covered
-function (=), installation (++), location (+) or product (-)	function (=)、installation (++)、location (+)、または product (-)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland、emc_gland、connector、strain_relief、shield_clamp、protective_hose、end_sleeve、marker または other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 hose, tube or pipe	hose、tube、または pipe

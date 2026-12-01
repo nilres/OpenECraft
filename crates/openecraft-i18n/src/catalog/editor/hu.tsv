@@ -8,6 +8,7 @@
 (empty)	(üres)
 (included)	(tartalmazza)
 (no cable highlighted)	(nincs kiemelt kábel)
+(no part)	(nincs alkatrész)
 (none)	(nincs)
 (project default)	(projekt alapértelmezése)
 (repairable)	(javítható)
@@ -134,6 +135,7 @@ All	Összes
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
+All devices fit	Minden készülék illeszkedik
 All devices with mounting data are placed.	Minden szerelési adattal rendelkező készülék el van helyezve.
 All enclosures	Összes szekrény
 All groups	Összes csoport
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Összek
 Connects to the project server and shows its projects, without the project of the last session	Csatlakozik a projektkiszolgálóhoz és megjeleníti a projektjeit, az utolsó munkamenet projektje nélkül
 Consecutive addresses from the start byte, in schematic order	Egymást követő címek a kezdőbájttól, a kapcsolási rajz sorrendjében
 Contact image below coils	Érintkezőtükör a tekercsek alatt
-Content	Tartalom
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Az inaktív opció tartalma rejtve van: nem kerül megrajzolásra, kiértékelésre, kimutatásba vagy exportálásra.
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
 Control point {} of {} moved: routing again…	{}. támpont ({}) áthelyezve: újrafektetés…
@@ -634,6 +635,8 @@ Divider	Elválasztó
 Do not look for updates	Ne keressen frissítéseket
 Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
+Document kind (IEC 61355)	Dokumentumfajta (IEC 61355)
+Document kinds of the pages (IEC 61355)	Az oldalak dokumentumfajtái (IEC 61355)
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Minden oldal a teljes nevében megkapja a fajtájának megfelelő dokumentumfajtát: =A1+CAB1&EFS/3 kapcsolási rajz esetén
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Example projects	Mintaprojektek
@@ -901,6 +905,7 @@ Generator junction box	Generátor csatlakozódoboz
 Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globális változólista közvetlen címekkel a CODESYS, a TwinCAT és más rendszerek számára
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
@@ -917,6 +922,7 @@ Grid {} mm	Rács {} mm
 Group as assembly	Csoportosítás szerelvényként
 Group column	Csoportosító oszlop
 Group in the symbol list, e.g. your company	Csoport a szimbólumlistában, pl. az Ön cége
+Group the devices by their type (%, the type number of their part)	Készülékek csoportosítása típus szerint (%, az alkatrészük típusszáma)
 Groups shown	Megjelenített csoportok
 HEATER=yes	FUTES=igen
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
@@ -941,6 +947,7 @@ Hide PV modules	PV modulok elrejtése
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
 Hide the groups you do not need and put the commands you use most into own groups.	Rejtse el a szükségtelen csoportokat, a leggyakrabban használt parancsokat pedig tegye saját csoportokba.
+Hide the levels below	Az alsóbb szintek elrejtése
 Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
@@ -1124,6 +1131,8 @@ Length of a shield pigtail where there is no shield clamp	Az árnyékolás-pigta
 Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {} mm	Hossz: {} mm
+Letter codes	Betűkódok
+Letters of the symbols (not checked)	A szimbólumok betűi (nincs ellenőrzés)
 Letters, digits, space, - _ . (up to 64 characters)	Betűk, számjegyek, szóköz, - _ . (legfeljebb 64 karakter)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Emeletes sorkapocs szintje: a felső szintek az előző sorkapocs blokkján ülnek, vagy a jelölésük blokkján, ha annak egy sorkapcsa a szimbólumon kapta a szintjét
 Level of this kind of message	Ennek az üzenettípusnak a szintje
@@ -1292,6 +1301,7 @@ New building	Új épület
 New cable	Új kábel
 New change request	Új módosítási kérelem
 New cover sheet	Új fedlap
+New devices get the letters of the scheme; the check compares the tags with it	Az új készülékek a séma betűit kapják; az ellenőrzés ezzel veti össze az azonosítókat
 New document page…	Új dokumentumoldal…
 New empty	Új, üres
 New enclosure	Új szekrény
@@ -1582,6 +1592,7 @@ Parameter	Paraméter
 Parameters	Paraméterek
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	A paramétereket a program akkor kérdezi le, amikor a sablonból projekt indul; a képletek további értékeket számítanak ki. Mindkettő kitölti a {NAME} helyőrzőt a projekt szövegeiben. A feltétellel (REPORTS=yes) rendelkező oldal kimarad, ha a feltétel nem teljesül.
 Parent section	Szülőszakasz
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	A teljes oldalnév része (=A1+CAB1&EFS/3), nem a készülékazonosítóké; az EFS kapcsolási rajz
 Part of the profile: generic types or parts from the parts store	A profil alkatrésze: általános típusok vagy alkatrészek az alkatrész-törzsadatbázisból
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
 Part selection – {}	Alkatrész kiválasztása – {}
@@ -1802,10 +1813,12 @@ Removes the definitions no page or device uses	Eltávolítja azokat a definíci�
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
 Rename	Átnevezés
 Rename device	Készülék átnevezése
+Rename devices	Készülékek átnevezése
 Rename device…	Készülék átnevezése…
 Rename in the whole project	Átnevezés a teljes projektben
 Rename property	Tulajdonság átnevezése
 Renames the devices (all their functions, also on other pages)	Átnevezi a készülékeket (az összes funkciójukat, más oldalakon is)
+Renames the identifier and the levels below it on all pages and in all device tags	Átnevezi az azonosítót és az alatta lévő szinteket az összes oldalon és az összes készülékazonosítóban
 Renames the identifier on all pages and in all device tags	Átnevezi az azonosítót az összes oldalon és az összes készülékazonosítóban
 Rename…	Átnevezés…
 Renumber 1 … n	Újraszámozás 1 … n
@@ -2077,6 +2090,7 @@ Show project manager	Projektkezelő megjelenítése
 Show the button of the Discord server	A Discord-szerver gombjának megjelenítése
 Show the details, the buttons and the note	A részletek, a gombok és a megjegyzés megjelenítése
 Show the enclosures bayed to this one as well	Az ehhez sorolt szekrények megjelenítése is
+Show the levels below	Az alsóbb szintek megjelenítése
 Show the messages accepted as checked	Az ellenőrzöttként elfogadott üzenetek megjelenítése
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	A PV mezők moduljainak átlátszó megjelenítése a 3D nézetben: látszik alattuk a modulok egymás közötti huzalozása
 Show the other wires	A többi vezeték megjelenítése
@@ -2387,6 +2401,7 @@ Upload to {}	Feltöltés ide: {}
 Upstream part	Előtét alkatrész
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
+Use the document kind of the page's kind	Az oldal fajtája szerinti dokumentumfajta használata
 Use the title bar of the system	A rendszer címsorának használata
 Used	Használatban
 Used by {} pages	{} oldal használja
@@ -2549,6 +2564,8 @@ e.g. CAB1, FIELD	pl. CAB1, FIELD
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. Motors	pl. Motorok
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
+e.g. PRD, UTIL	pl. PRD, UTIL
+e.g. S1, OPT2	pl. S1, OPT2
 e.g. STARTER=DOL	pl. STARTER=DOL
 e.g. U1, U1-A2	pl. U1, U1-A2
 e.g. W	pl. W
@@ -2690,6 +2707,7 @@ x y	x y
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
 {} devices added	{} készülék hozzáadva
+{} devices do not fit	{} készülék nem illeszkedik
 {} devices get a new tag	{} készülék kap új azonosítót
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve

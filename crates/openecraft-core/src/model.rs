@@ -703,15 +703,23 @@ pub struct Page {
     /// section's number.
     #[serde(skip_serializing_if = "is_zero")]
     pub section: u64,
-    /// Structure of the page (IEC 81346) without prefix signs: function (`=`),
-    /// installation site (`++`), location (`+`) and higher-level product (`-`).
-    /// Devices placed on the page inherit it.
+    /// Structure of the page (IEC 81346) without prefix signs: functional assignment
+    /// (`==`), function (`=`), installation site (`++`), location (`+`), other aspect
+    /// (`#`) and higher-level product (`-`). Devices placed on the page inherit it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub assignment: String,
     pub function: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub installation: String,
     pub location: String,
     #[serde(skip_serializing_if = "String::is_empty")]
+    pub other: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub product: String,
+    /// Document kind (IEC 61355, `EFS`) without its `&`: part of the full page name, not
+    /// of the device tags.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub document_kind: String,
     /// Released page: no changes until it is unlocked.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub locked: bool,
@@ -872,21 +880,26 @@ impl LegendAt {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TagParts {
+    pub assignment: bool,
     pub function: bool,
     pub installation: bool,
     pub location: bool,
+    pub other: bool,
     pub product: bool,
 }
 
 impl Default for TagParts {
     fn default() -> Self {
-        TagParts { function: true, installation: true, location: true, product: true }
+        TagParts { assignment: true, function: true, installation: true, location: true, other: true, product: true }
     }
 }
 
 impl TagParts {
+    /// Only the device name (no aspect shown).
+    pub const NONE: TagParts = TagParts { assignment: false, function: false, installation: false, location: false, other: false, product: false };
+
     const fn of(function: bool, installation: bool, location: bool, product: bool) -> TagParts {
-        TagParts { function, installation, location, product }
+        TagParts { assignment: function, function, installation, location, other: installation, product }
     }
 
     /// The usual choices: the full tag, location and device, function and device, the
@@ -913,9 +926,11 @@ impl TagParts {
 
     pub fn get_mut(&mut self, a: structure::Aspect) -> &mut bool {
         match a {
+            structure::Aspect::Assignment => &mut self.assignment,
             structure::Aspect::Function => &mut self.function,
             structure::Aspect::Installation => &mut self.installation,
             structure::Aspect::Location => &mut self.location,
+            structure::Aspect::Other => &mut self.other,
             structure::Aspect::Product => &mut self.product,
         }
     }
@@ -951,10 +966,13 @@ impl Page {
             name: name.into(),
             description: description.into(),
             section: 0,
+            assignment: String::new(),
             function: String::new(),
             installation: String::new(),
             location: String::new(),
+            other: String::new(),
             product: String::new(),
+            document_kind: String::new(),
             locked: false,
             generated: false,
             condition: String::new(),

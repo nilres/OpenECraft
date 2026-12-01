@@ -1,5 +1,6 @@
 //! Structure commands (IEC 81346): structure management with the defined identifiers,
-//! project-wide renaming, templates, work areas and structure boxes.
+//! project-wide renaming, templates, work areas, structure boxes, document kinds and
+//! type designations; the built-in letter code schemes of device tags.
 
 use crate::builtin::common::{editable, page_index, xy, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
@@ -8,7 +9,7 @@ use super::{add_commands, info, Spec};
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::Project;
 use openecraft_core::structure::{self, Aspect, BoxCorner, BoxLine, Dt, StructureBox, WorkArea};
-use openecraft_core::structure_boxes;
+use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -16,10 +17,13 @@ pub struct Structure;
 
 impl Plugin for Structure {
     fn info(&self) -> Info {
-        info("structure", tr_const!("Structure"), tr_const!("Structure identifiers, aspects and work areas"))
+        info("structure", tr_const!("Structure"), tr_const!("Structure identifiers, aspects, work areas and letter codes"))
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for s in letter_codes::builtin() {
+            reg.letter_scheme(s);
+        }
         add_commands(reg, COMMANDS)
     }
 }
@@ -74,12 +78,26 @@ pub static COMMANDS: &[Spec] = &[
         help: tr_const!("Creates or changes a work area: only the pages and devices of its structure are shown"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the work area")),
+            optional("assignment", Kind::Str, tr_const!("Functional assignment filter (==)")),
             optional("function", Kind::Str, tr_const!("Function filter (= A1, A*; empty = any)")),
             optional("installation", Kind::Str, tr_const!("Installation site filter (++)")),
             optional("location", Kind::Str, tr_const!("Location filter (+)")),
+            optional("other", Kind::Str, tr_const!("Other aspect filter (#)")),
             optional("product", Kind::Str, tr_const!("Product filter (-)")),
         ],
         run: set_work_area,
+    },
+    Spec {
+        name: "set_document_kinds",
+        help: tr_const!("Gives every page the document kind of its kind (&EFS for schematics, IEC 61355) or removes the document kinds"),
+        params: &[optional("on", Kind::Bool, tr_const!("Assign (default: true) or remove"))],
+        run: set_document_kinds,
+    },
+    Spec {
+        name: "list_type_designations",
+        help: tr_const!("Lists the devices by their type (%, the type aspect of IEC 81346-1): the type number of their part"),
+        params: &[],
+        run: list_type_designations,
     },
     Spec {
         name: "delete_work_area",
@@ -102,9 +120,11 @@ pub static COMMANDS: &[Spec] = &[
             param("y1", Kind::Num, tr_const!("Y of one corner in mm (downwards)")),
             param("x2", Kind::Num, tr_const!("X of the opposite corner in mm")),
             param("y2", Kind::Num, tr_const!("Y of the opposite corner in mm")),
+            BOX_ASSIGNMENT,
             BOX_FUNCTION,
             BOX_INSTALLATION,
             BOX_LOCATION,
+            BOX_OTHER,
             BOX_PRODUCT,
             optional("description", Kind::Str, tr_const!("Description")),
             BOX_LABEL,
@@ -122,9 +142,11 @@ pub static COMMANDS: &[Spec] = &[
             optional("y1", Kind::Num, tr_const!("Y of one corner in mm (downwards)")),
             optional("x2", Kind::Num, tr_const!("X of the opposite corner in mm")),
             optional("y2", Kind::Num, tr_const!("Y of the opposite corner in mm")),
+            BOX_ASSIGNMENT,
             BOX_FUNCTION,
             BOX_INSTALLATION,
             BOX_LOCATION,
+            BOX_OTHER,
             BOX_PRODUCT,
             optional("description", Kind::Str, tr_const!("Description")),
             BOX_LABEL,
@@ -134,14 +156,16 @@ pub static COMMANDS: &[Spec] = &[
     },
 ];
 
+const BOX_ASSIGNMENT: Param = optional("assignment", Kind::Str, tr_const!("Functional assignment (==) the box sets; empty = inherited"));
 const BOX_FUNCTION: Param = optional("function", Kind::Str, tr_const!("Function (=) the box sets; empty = inherited"));
 const BOX_INSTALLATION: Param = optional("installation", Kind::Str, tr_const!("Installation site (++) the box sets; empty = inherited"));
 const BOX_LOCATION: Param = optional("location", Kind::Str, tr_const!("Location (+) the box sets; empty = inherited"));
+const BOX_OTHER: Param = optional("other", Kind::Str, tr_const!("Other aspect (#) the box sets; empty = inherited"));
 const BOX_PRODUCT: Param = optional("product", Kind::Str, tr_const!("Product (-) the box sets; empty = inherited"));
 const BOX_LABEL: Param = optional("label", Kind::Str, tr_const!("Corner of the identifiers: top_left, top_right, bottom_left or bottom_right"));
 const BOX_LINE: Param = optional("line", Kind::Str, tr_const!("Outline: dash_dot, dashed or solid"));
 
-const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("function (=), installation (++), location (+) or product (-)"));
+const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#) or product (-)"));
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
     let s = a.req("aspect");
@@ -160,6 +184,7 @@ fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
                 "aspect": u.aspect.key(),
                 "id": u.id,
                 "identifier": u.aspect.format(&u.id),
+                "level": structure::levels(u.aspect, &u.id).len(),
                 "description": u.description,
                 "defined": u.defined,
                 "pages": u.pages,
@@ -168,11 +193,27 @@ fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
         })
         .collect();
     let aspects: Vec<&str> = prj.structures.page_aspects().into_iter().map(Aspect::key).collect();
+    let letters = letter_codes::scheme(prj).map(|s| json!({ "name": s.name, "title": letter_codes::title(&s) }));
     Ok(json!({
         "aspects": aspects,
         "identifiers": rows,
         "work_areas": prj.structures.work_areas.iter().map(work_area_json).collect::<Vec<_>>(),
+        "letter_codes": letters,
+        "document_kinds": prj.structures.document_kinds,
     }))
+}
+
+fn set_document_kinds(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let on = a.value("on").and_then(Value::as_bool).unwrap_or(true);
+    let changed = structure::set_document_kinds(prj, on);
+    let pages: Vec<Value> = prj.pages.iter().map(|pg| json!({ "page": pg.name, "full_name": structure::page_full_name(pg) })).collect();
+    Ok(json!({ "changed": changed, "pages": pages }))
+}
+
+fn list_type_designations(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    let tags: Vec<String> = structure::device_tags(prj).into_iter().collect();
+    let groups: Vec<Value> = structure::type_groups(prj, &tags).into_iter().map(|(ty, tags)| json!({ "type": ty, "devices": tags })).collect();
+    Ok(Value::Array(groups))
 }
 
 fn define_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {

@@ -92,6 +92,38 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine
+funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspekt
+(`#`) und ein übergeordnetes Produkt (`-`) tragen, in der Reihenfolge eines
+Kennzeichens `==PRD=A1++HALL1+CAB1#S1-U1-K1`; die *Strukturkennzeichenverwaltung*
+legt fest, welche davon die Seiten verwenden. Ein Kennzeichen kann Ebenen haben, durch
+einen Punkt getrennt (`=A1.P2`): Die Strukturkennzeichenverwaltung zeigt die
+Kennzeichen als Baum, und der Navigator gruppiert Seiten und Betriebsmittel nach den
+Ebenen (*Seiten nach Struktur gruppieren*). Das Umbenennen einer Ebene benennt auch die
+Ebenen darunter um. Vorlagen beginnen die Struktur einer Maschine, einer
+verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
+oder eines Gebäudes mit Beispielkennzeichen.
+
+**Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
+Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
+Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
+81346-2:2019 (`-SJ1` Taster) oder die ältere DIN 40719-2 (`-H1` Meldeleuchte). Neue
+Betriebsmittel erhalten den Code ihrer Klasse (Relais, Schütz, Sicherung, Motor …, aus
+dem Symbol der Hauptfunktion; ein Relais mit Hauptkontakten ist ein Schütz), die
+Prüfung *Kennbuchstaben der Betriebsmittelkennzeichen* meldet Kennzeichen, die nicht
+passen, und *Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein
+Kennzeichen, das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die
+Betriebsmittel die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen
+eigene Schemata hinzu. Kommandozeile: `letter_schemes`.
+
+**Dokumentenarten und Typen.** *Dokumentenarten der Seiten (IEC 61355)* gibt jeder Seite
+die Dokumentenart ihrer Art in ihrem vollständigen Namen, `=A1+CAB1&EFS/3` (`&EFS`
+Stromlaufplan, `&EMA` Anschluss- und Klemmenpläne, `&EMB` Kabelpläne, `&EPB`
+Stückliste, `&ELU` Aufbauplan); die Seiteneigenschaften ändern sie. Der Typaspekt der
+IEC 81346-1:2022 (`%`) ist die Typnummer des Artikels eines Betriebsmittels: Der
+Betriebsmittelnavigator gruppiert die Betriebsmittel danach, die Eigenschaft
+*Typkennzeichen (%)* zeigt ihn. Befehle `set_document_kinds`, `list_type_designations`.
+
 ## Mitlaufende Querverweise
 
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen

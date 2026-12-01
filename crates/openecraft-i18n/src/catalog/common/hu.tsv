@@ -38,6 +38,7 @@ Bill of materials	Anyagjegyzék
 Bold	Félkövér
 Bottom	Fenék
 Bottom with removable gland plate	Fenék levehető kábelbevezető lemezzel
+Brake	Fék
 Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
@@ -69,6 +70,7 @@ Characteristic	Jelleggörbe
 Check settings	Ellenőrzési beállítások
 Checks	Ellenőrzések
 Circuit	Áramkör
+Circuit breaker	Kismegszakító
 Circuits	Áramkörök
 Class	Osztály
 Classes	Osztályok
@@ -99,6 +101,7 @@ Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
+Content	Tartalom
 Control	Vezérlés
 Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
@@ -109,6 +112,7 @@ Cores	Erek
 Corner	Sarok
 Cost of running closer than the segregation distance	Az elkülönítési távolságnál közelebbi vezetés költsége
 Count	Darabszám
+Cover sheet	Fedlap
 Created by	Létrehozta
 Cross references	Kereszthivatkozások
 Cross-section	Keresztmetszet
@@ -144,10 +148,13 @@ Device {}	{} készülék
 Devices	Készülékek
 Diameter (mm)	Átmérő (mm)
 Dimensions	Méretek
+Diode	Dióda
 Direction	Irány
 Discard	Elvetés
 Discard changes	Módosítások elvetése
+Disconnector, main switch	Szakaszoló, főkapcsoló
 Display	Megjelenítés
+Document	Dokumentum
 Documentation	Dokumentáció
 Documents	Dokumentumok
 Done	Kész
@@ -211,6 +218,7 @@ Function test	Működéspróba
 Function text	Funkciószöveg
 Functional safety	Funkcionális biztonság
 Functions	Funkciók
+Fuse	Biztosító
 General	Általános
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
@@ -282,6 +290,7 @@ Light	Világos
 Limit (%)	Határérték (%)
 Limits	Határértékek
 Line	Vonal
+Linear motor	Lineáris motor
 Link	Hivatkozás
 Linked	Kapcsolva
 Load	Fogyasztó
@@ -316,6 +325,7 @@ Module	Modul
 Modules	Modulok
 Modules in series	Sorba kötött modulok
 Modules side by side in a row	Modulok egymás mellett egy sorban
+Motor	Motor
 Motor protection switch	Motorvédő kapcsoló
 Mounted	Felszerelve
 Mounting	Szerelés
@@ -394,6 +404,7 @@ Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Other	Egyéb
+Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
 Output	Kimenet
 Output voltage (V)	Kimeneti feszültség (V)
@@ -453,6 +464,7 @@ Polarity	Polaritás
 Poles	Pólusok
 Ports	Portok
 Position	Pozíció
+Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
 Potential	Potenciál
 Potential name	Potenciálnév
 Potential overview	Potenciál-áttekintés
@@ -469,6 +481,7 @@ Price unit	Áregység
 Privacy	Adatvédelem
 Problems	Problémák
 Process engineering	Folyamattechnika
+Product	Termék
 Product group	Termékcsoport
 Product subgroup	Termék-alcsoport
 Product top group	Termék-főcsoport
@@ -489,6 +502,7 @@ Protective conductor (Ω)	Védővezető (Ω)
 Protective device	Védőkészülék
 Protective measure	Védelmi intézkedés
 Pump	Szivattyú
+Push button, switch	Nyomógomb, kapcsoló
 Quantity	Mennyiség
 Quantity (default 1)	Mennyiség (alapértelmezés: 1)
 Quantity unit	Mennyiségi egység
@@ -513,6 +527,7 @@ Register entry	Cégjegyzékszám
 Reject	Elutasítás
 Relative humidity	Relatív páratartalom
 Relay	Relé
+Relay, time relay, counter	Relé, időrelé, számláló
 Released	Kiadva
 Released pages cannot be moved	A kiadott oldalak nem helyezhetők át
 Remark	Megjegyzés
@@ -530,6 +545,7 @@ Reports	Kimutatások
 Represented by	Képviseli
 Required	Előírt
 Reserve	Tartalék
+Resistor	Ellenállás
 Resolution	Felbontás
 Responsible for the content	A tartalomért felelős
 Result	Eredmény
@@ -583,6 +599,7 @@ Side	Oldal
 Sign in	Bejelentkezés
 Sign out	Kijelentkezés
 Sign the report	Jegyzőkönyv aláírása
+Signal lamp	Jelzőlámpa
 Signed	Aláírva
 Signed by {} on {}	Aláírta: {}, {}
 Signed in as {}	Bejelentkezve mint {}
@@ -621,6 +638,7 @@ Symbolic address	Szimbolikus cím
 Symbols	Szimbólumok
 System	Rendszer
 T-junction	T-elem
+Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
 Technical characteristics	Műszaki jellemzők
@@ -648,6 +666,7 @@ The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
+Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
 Time	Idő
 Title block	Szövegmező
 To	Cél

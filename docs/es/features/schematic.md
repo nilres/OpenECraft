@@ -91,6 +91,39 @@ que uno esté dentro del otro, y los dispositivos dentro de un recuadro cuyo
 identificador tiene otro valor para un aspecto que el recuadro fija.
 Comandos `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de
+estructura pueden llevar una asignación funcional (`==`), un lugar de instalación
+(`++`), otro aspecto (`#`) y un producto de nivel superior (`-`), en el orden de un
+identificador `==PRD=A1++HALL1+CAB1#S1-U1-K1`; la *Gestión de identificadores de
+estructura* elige cuáles usan las páginas. Un identificador puede tener niveles
+separados por un punto (`=A1.P2`): la gestión de identificadores los muestra como un
+árbol, y el navegador agrupa las páginas y los dispositivos por niveles (*Agrupar las
+páginas por estructura*). Renombrar un nivel renombra también los niveles que tiene
+debajo. Las plantillas empiezan la estructura de una máquina, una planta de proceso,
+una línea de fabricación, un sistema de suministro eléctrico o un edificio con
+identificadores de ejemplo.
+
+**Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
+elige cómo se escriben las letras de los identificadores de dispositivo: IEC
+81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),
+IEC 81346-2:2019 (`-SJ1` pulsador) o la antigua DIN 40719-2 (`-H1` luz de aviso). Los
+dispositivos nuevos reciben el código de su clase (relé, contactor, fusible, motor …,
+según el símbolo de la función principal; un relé con contactos principales es un
+contactor), la comprobación *Códigos de letras de los identificadores de dispositivo*
+notifica los identificadores que no encajan, y *Renombrar dispositivos* los renombra
+con todas sus funciones (un identificador ya ocupado recibe el número siguiente). Sin
+elección, los dispositivos reciben las letras de sus símbolos y no se comprueba nada.
+Los plugins añaden esquemas propios. Línea de comandos: `letter_schemes`.
+
+**Tipos de documento y tipos.** *Tipos de documento de las páginas (IEC 61355)* da a
+cada página el tipo de documento de su clase en su nombre completo, `=A1+CAB1&EFS/3`
+(`&EFS` esquema de circuitos, `&EMA` esquemas de conexiones y de bornes, `&EMB`
+esquemas de cables, `&EPB` lista de piezas, `&ELU` plano de montaje); las propiedades
+de la página lo cambian. El aspecto tipo de la IEC 81346-1:2022 (`%`) es el número de
+tipo de la pieza de un dispositivo: el navegador de dispositivos agrupa los
+dispositivos por él, la propiedad *Designación de tipo (%)* lo muestra. Comandos
+`set_document_kinds`, `list_type_designations`.
+
 ## Referencias cruzadas en vivo
 
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una

@@ -8,6 +8,7 @@
 (empty)	(prázdné)
 (included)	(obsaženo)
 (no cable highlighted)	(žádný kabel není zvýrazněn)
+(no part)	(bez artiklu)
 (none)	(žádný)
 (project default)	(výchozí nastavení projektu)
 (repairable)	(opravitelné)
@@ -134,6 +135,7 @@ All	Vše
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
+All devices fit	Všechny přístroje odpovídají
 All devices with mounting data are placed.	Všechny přístroje s montážními daty jsou umístěny.
 All enclosures	Všechny skříně
 All groups	Všechny skupiny
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Propoj�
 Connects to the project server and shows its projects, without the project of the last session	Připojí se k serveru projektů a zobrazí jeho projekty, bez projektu z poslední relace
 Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí adresy od počátečního bajtu, v pořadí ve schématu
 Contact image below coils	Zrcadlo kontaktů pod cívkami
-Content	Obsah
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Obsah neaktivní volby je skrytý: nekreslí se, nevyhodnocuje, nevykazuje ani neexportuje.
 Control point {} added to {}: routing again…	Průchozí bod {} přidán k {}: nové vedení…
 Control point {} of {} moved: routing again…	Průchozí bod {} prvku {} přesunut: nové vedení…
@@ -634,6 +635,8 @@ Divider	Přepážka
 Do not look for updates	Nehledat aktualizace
 Do the gesture…	Proveďte gesto…
 Dock	Ukotvit
+Document kind (IEC 61355)	Druh dokumentu (IEC 61355)
+Document kinds of the pages (IEC 61355)	Druhy dokumentů stránek (IEC 61355)
 Document {} embedded ({})	Dokument {} vložen ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Při tomto zavření OpenECraft nenainstaluje staženou aktualizaci; při příštím spuštění bude nabídnuta znovu
 Does not offer this release of OpenECraft again; a newer one is offered as before	Tuto verzi OpenECraft už nenabízí; novější se nabízí jako dosud
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Každá stránka dostane v úplném názvu druh dokumentu podle svého typu: =A1+CAB1&EFS/3 pro schéma zapojení
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Example projects	Ukázkové projekty
@@ -901,6 +905,7 @@ Generator junction box	Generátorová přípojková skříň
 Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Seznam globálních proměnných s přímými adresami pro CODESYS, TwinCAT a další
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
 Go to page	Přejít na stránku
@@ -917,6 +922,7 @@ Grid {} mm	Rastr {} mm
 Group as assembly	Seskupit jako sestavu
 Group column	Sloupec seskupení
 Group in the symbol list, e.g. your company	Skupina v seznamu symbolů, např. vaše firma
+Group the devices by their type (%, the type number of their part)	Seskupit přístroje podle typu (%, typové číslo jejich artiklu)
 Groups shown	Zobrazené skupiny
 HEATER=yes	TOPENI=ano
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
@@ -941,6 +947,7 @@ Hide PV modules	Skrýt FV moduly
 Hide the Discord button (shown again in Settings › Appearance)	Skrýt tlačítko Discordu (znovu zobrazíte v Nastavení › Vzhled)
 Hide the details, the buttons and the note	Skrýt podrobnosti, tlačítka a poznámku
 Hide the groups you do not need and put the commands you use most into own groups.	Skryjte skupiny, které nepotřebujete, a nejpoužívanější příkazy dejte do vlastních skupin.
+Hide the levels below	Skrýt nižší úrovně
 Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
@@ -1124,6 +1131,8 @@ Length of a shield pigtail where there is no shield clamp	Délka pigtailu stín�
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
 Length {} mm	Délka {} mm
+Letter codes	Písmenné kódy
+Letters of the symbols (not checked)	Písmena symbolů (nekontroluje se)
 Letters, digits, space, - _ . (up to 64 characters)	Písmena, číslice, mezera, - _ . (až 64 znaků)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Patro vícepatrové svorky: horní patra sedí na bloku předchozí svorky, nebo na bloku svého označení, pokud některá jeho svorka má patro na symbolu
 Level of this kind of message	Úroveň tohoto druhu hlášení
@@ -1292,6 +1301,7 @@ New building	Nová budova
 New cable	Nový kabel
 New change request	Nový požadavek na změnu
 New cover sheet	Nový titulní list
+New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
 New document page…	Nová stránka dokumentu…
 New empty	Nový, prázdný
 New enclosure	Nová skříň
@@ -1582,6 +1592,7 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Součást úplného názvu stránky (=A1+CAB1&EFS/3), nikoli označení přístrojů; EFS je schéma zapojení
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
 Part selection – {}	Výběr artiklu – {}
@@ -1802,10 +1813,12 @@ Removes the definitions no page or device uses	Odebere definice, které nepouž�
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
+Rename devices	Přejmenovat přístroje
 Rename device…	Přejmenovat přístroj…
 Rename in the whole project	Přejmenovat v celém projektu
 Rename property	Přejmenovat vlastnost
 Renames the devices (all their functions, also on other pages)	Přejmenuje přístroje (všechny jejich funkce, i na jiných stránkách)
+Renames the identifier and the levels below it on all pages and in all device tags	Přejmenuje identifikátor a úrovně pod ním na všech stránkách a ve všech označeních přístrojů
 Renames the identifier on all pages and in all device tags	Přejmenuje identifikátor na všech stránkách a ve všech označeních přístrojů
 Rename…	Přejmenovat…
 Renumber 1 … n	Přečíslovat 1 … n
@@ -2077,6 +2090,7 @@ Show project manager	Zobrazit správce projektů
 Show the button of the Discord server	Zobrazit tlačítko serveru Discord
 Show the details, the buttons and the note	Zobrazit podrobnosti, tlačítka a poznámku
 Show the enclosures bayed to this one as well	Zobrazit i skříně připojené do řady k této
+Show the levels below	Zobrazit nižší úrovně
 Show the messages accepted as checked	Zobrazit hlášení přijatá jako zkontrolovaná
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Zobrazit moduly FV polí ve 3D pohledu průhledně: je vidět propojení modulů pod nimi
 Show the other wires	Zobrazit ostatní vodiče
@@ -2387,6 +2401,7 @@ Upload to {}	Nahrát do {}
 Upstream part	Předřazený artikl
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
+Use the document kind of the page's kind	Použít druh dokumentu podle typu stránky
 Use the title bar of the system	Použít záhlaví systému
 Used	Použito
 Used by {} pages	Používá stránek: {}
@@ -2549,6 +2564,8 @@ e.g. CAB1, FIELD	např. CAB1, FIELD
 e.g. HALL1, PLANT2	např. HALL1, PLANT2
 e.g. Motors	např. Motory
 e.g. NAME=Pump; POWER={POWER}	např. NAME=Čerpadlo; POWER={POWER}
+e.g. PRD, UTIL	např. PRD, UTIL
+e.g. S1, OPT2	např. S1, OPT2
 e.g. STARTER=DOL	např. STARTER=DOL
 e.g. U1, U1-A2	např. U1, U1-A2
 e.g. W	např. W
@@ -2690,6 +2707,7 @@ x y	x y
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
 {} devices added	Přidáno {} přístrojů
+{} devices do not fit	Neodpovídající přístroje: {}
 {} devices get a new tag	Nové označení dostane {} přístrojů
 {} devices placed, {} wires routed ({} m)	Umístěno přístrojů: {}, vedeno vodičů: {} ({} m)
 {} devices renamed	Přejmenováno {} přístrojů

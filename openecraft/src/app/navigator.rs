@@ -32,15 +32,10 @@ impl App {
                         .filter(|&i| i == self.session.page || area.as_ref().is_none_or(|w| w.shows_page(&self.session.prj.pages[i])))
                         .collect();
                     if self.page_tree {
-                        // Groups by structure, in the order they first occur.
-                        for (st, pages) in openecraft_view::structure_groups(&self.session.prj, &shown) {
-                            let title = if st.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::structure_title(&self.session.prj, &st) };
-                            egui::CollapsingHeader::new(title).id_salt(("ptree", st.as_str())).default_open(true).show(ui, |ui| {
-                                for i in pages {
-                                    action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, &mut probe));
-                                }
-                            });
-                        }
+                        // A tree of the levels of the structures, in the order they first occur.
+                        let groups = openecraft_view::structure_groups(&self.session.prj, &shown);
+                        let tree = openecraft_view::structure_tree(&self.session.prj, groups);
+                        self.page_nodes(ui, &tree, &mut probe, &mut action);
                     } else if !self.session.prj.sections.is_empty() {
                         action = self.section_tree(ui, &shown, &mut probe);
                         // While dragging: the row for the top level, after the sections.
@@ -94,14 +89,21 @@ impl App {
                 });
             }
             LeftTab::Devices => {
-                ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter devices…")));
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter devices…")));
+                    let by_type = self.devices_by_type;
+                    if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), by_type).clicked() {
+                        self.devices_by_type = !by_type;
+                    }
+                });
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     let mut jump = None;
                     let f = self.device_filter.to_lowercase();
-                    // Devices grouped by structure (=function+location).
-                    let tags = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t)));
-                    let groups = openecraft_view::device_groups(tags.filter(|t| f.is_empty() || t.to_lowercase().contains(&f)));
-                    let structured = groups.iter().any(|g| !g.0.is_empty());
+                    // Devices as a tree of their structure (=function+location and its levels), or by type.
+                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || t.to_lowercase().contains(&f)).collect();
+                    let by_type = self.devices_by_type;
+                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups(tags.iter().copied()) };
+                    let structured = !by_type && groups.iter().any(|g| !g.0.is_empty());
                     let prj = &self.session.prj;
                     let placing = self.editor.place_tag.clone();
                     let selected = self.selected_tag();
@@ -132,18 +134,21 @@ impl App {
                             }
                         });
                     };
-                    for (st, tags) in &groups {
-                        if structured {
-                            let title = if st.is_empty() { "(no structure)" } else { st.as_str() };
-                            egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("structure", st)).default_open(true).show(ui, |ui| {
+                    if by_type {
+                        for (ty, tags) in &groups {
+                            let title = if ty.is_empty() { tr("(no part)") } else { ty.as_str() };
+                            egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("type", ty)).default_open(true).show(ui, |ui| {
                                 for tag in tags {
                                     device(ui, tag);
                                 }
                             });
-                        } else {
-                            for tag in tags {
-                                device(ui, tag);
-                            }
+                        }
+                    } else if structured {
+                        let tree = openecraft_view::structure_tree(prj, groups);
+                        device_nodes(ui, &tree, &mut device);
+                    } else {
+                        for tag in groups.iter().flat_map(|g| &g.1) {
+                            device(ui, tag);
                         }
                     }
                     if idx.devices.is_empty() {
@@ -228,7 +233,33 @@ impl PageAction {
     }
 }
 
+/// The devices of the levels of the structure tree, each with the levels below it.
+fn device_nodes(ui: &mut egui::Ui, nodes: &[openecraft_view::Node<&String>], device: &mut dyn FnMut(&mut egui::Ui, &String)) {
+    for node in nodes {
+        let title = if node.structure.is_empty() { tr("(no structure)").to_string() } else { node.title.clone() };
+        egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("structure", node.structure.as_str())).default_open(true).show(ui, |ui| {
+            for tag in &node.items {
+                device(ui, tag);
+            }
+            device_nodes(ui, &node.children, device);
+        });
+    }
+}
+
 impl App {
+    /// The pages of the levels of the structure tree, each with the levels below it.
+    fn page_nodes(&self, ui: &mut egui::Ui, nodes: &[openecraft_view::Node<usize>], probe: &mut page_dnd::Probe, action: &mut PageAction) {
+        for node in nodes {
+            let title = if node.structure.is_empty() { tr("(no structure)").to_string() } else { node.title.clone() };
+            egui::CollapsingHeader::new(title).id_salt(("ptree", node.structure.as_str())).default_open(true).show(ui, |ui| {
+                for &i in &node.items {
+                    *action = std::mem::replace(action, PageAction::None).or(self.page_row(ui, i, probe));
+                }
+                self.page_nodes(ui, &node.children, probe, action);
+            });
+        }
+    }
+
     /// One page of the page list; it is dragged to move it between pages or onto a
     /// section.
     pub(super) fn page_row(&self, ui: &mut egui::Ui, i: usize, probe: &mut page_dnd::Probe) -> PageAction {
@@ -238,7 +269,11 @@ impl App {
         let dragged = probe.dragged == Some(page_dnd::Dragged::Page(i));
         let color = if dragged { ui.visuals().weak_text_color() } else { ui.visuals().text_color() };
         let style = egui::TextFormat { color, ..Default::default() };
-        let name = if self.page_tree { pg.name.clone() } else { structure::page_full_name(pg) };
+        let name = match (self.page_tree, pg.document_kind.as_str()) {
+            (true, "") => pg.name.clone(),
+            (true, kind) => format!("&{kind}/{}", pg.name),
+            (false, _) => structure::page_full_name(pg),
+        };
         text.append(&format!("{icon} {name}   {}", pg.description), 0.0, style.clone());
         if let Some((mark, color)) = self.page_lock_mark(pg.id) {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });

@@ -8,6 +8,7 @@
 (empty)	(비어 있음)
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
+(no part)	(부품 없음)
 (none)	(없음)
 (project default)	(프로젝트 기본값)
 (repairable)	(복구 가능)
@@ -133,6 +134,7 @@ All	모두
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	모든 장치가 이 높이 사이에 있어야 함(11.2.1). 0 … 0이면 검사 안 함
+All devices fit	모든 장치가 맞습니다
 All devices with mounting data are placed.	장착 데이터가 있는 모든 장치가 배치되었습니다.
 All enclosures	모든 외함
 All groups	모든 그룹
@@ -439,7 +441,6 @@ Connects free connection points of the selected symbols with facing ones	선택�
 Connects to the project server and shows its projects, without the project of the last session	프로젝트 서버에 연결하여 프로젝트를 표시합니다. 마지막 세션의 프로젝트는 열지 않습니다
 Consecutive addresses from the start byte, in schematic order	시작 바이트부터 회로도 순서대로 연속된 주소
 Contact image below coils	코일 아래 접점 이미지
-Content	내용
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	비활성 옵션의 내용은 숨겨집니다. 그려지지 않고, 평가, 보고 또는 내보내기에서 제외됩니다.
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
 Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다시 배선하는 중…
@@ -625,6 +626,8 @@ Divider	구분판
 Do not look for updates	업데이트 확인 안 함
 Do the gesture…	제스처를 하세요…
 Dock	도킹
+Document kind (IEC 61355)	문서 종류(IEC 61355)
+Document kinds of the pages (IEC 61355)	페이지의 문서 종류(IEC 61355)
 Document {} embedded ({})	문서 {} 포함됨({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
@@ -746,6 +749,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	모든 페이지는 페이지 유형에 맞는 문서 종류를 전체 이름에 가집니다. 회로도는 =A1+CAB1&EFS/3
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
 Example projects	예제 프로젝트
@@ -888,6 +892,7 @@ Generator junction box	접속함
 Generic	일반
 German zones (DIN 18015-3)	독일 구역 (DIN 18015-3)
 Getting started	시작하기
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	문자가 맞지 않는 장치에 해당 클래스의 코드를 지정합니다(모든 기능). 이미 사용 중인 태그는 다음 번호를 받습니다
 Global variable list with direct addresses for CODESYS, TwinCAT and others	CODESYS, TwinCAT 등을 위한 직접 주소가 포함된 전역 변수 목록
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
 Go to page	페이지로 이동
@@ -904,6 +909,7 @@ Grid {} mm	그리드 {} mm
 Group as assembly	어셈블리로 그룹화
 Group column	그룹 열
 Group in the symbol list, e.g. your company	심볼 목록의 그룹(예: 회사 이름)
+Group the devices by their type (%, the type number of their part)	유형별로 장치 그룹화(%, 부품의 형식 번호)
 Groups shown	표시되는 그룹
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
@@ -928,6 +934,7 @@ Hide PV modules	태양광 모듈 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
 Hide the groups you do not need and put the commands you use most into own groups.	필요 없는 그룹은 숨기고 자주 쓰는 명령은 자체 그룹에 넣습니다.
+Hide the levels below	하위 레벨 숨기기
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
@@ -1105,6 +1112,8 @@ Length of a shield pigtail where there is no shield clamp	차폐 클램프가 �
 Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {} mm	길이 {} mm
+Letter codes	문자 코드
+Letters of the symbols (not checked)	기호의 문자(검사 안 함)
 Letters, digits, space, - _ . (up to 64 characters)	문자, 숫자, 공백, - _ .(최대 64자)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	다단 단자의 단: 위쪽 단은 앞 단자의 블록 위에 놓입니다. 기호에 단이 있는 단자의 이름은 그 이름의 블록 위에 놓입니다
 Level of this kind of message	이 메시지 종류의 수준
@@ -1269,6 +1278,7 @@ New block	새 블록
 New cable	새 케이블
 New change request	새 변경 요청
 New cover sheet	새 표지
+New devices get the letters of the scheme; the check compares the tags with it	새 장치는 스키마의 문자를 받고, 검사는 태그를 스키마와 비교합니다
 New document page…	새 문서 페이지…
 New empty	새로 만들기(빈 항목)
 New enclosure	새 외함
@@ -1558,6 +1568,7 @@ Parameter	매개 변수
 Parameters	매개 변수
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	매개 변수는 템플릿에서 프로젝트를 시작할 때 입력을 요청하고, 수식은 추가 값을 계산합니다. 둘 다 프로젝트 텍스트의 {NAME}을 채웁니다. 조건(REPORTS=yes)이 있는 페이지는 조건이 맞지 않으면 제외됩니다.
 Parent section	상위 구역
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	장치 태그가 아니라 전체 페이지 이름(=A1+CAB1&EFS/3)의 일부입니다. EFS는 회로도입니다
 Part of the profile: generic types or parts from the parts store	프로필의 부품: 일반 유형 또는 부품 저장소의 부품
 Part selection from the parts database	부품 데이터베이스에서 부품 선택
 Part selection – {}	부품 선택 – {}
@@ -1772,10 +1783,12 @@ Removes the definitions no page or device uses	어떤 페이지나 장치도 사
 Removes the option; its content stays in the project	옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
 Rename	이름 바꾸기
 Rename device	장치 이름 바꾸기
+Rename devices	장치 이름 바꾸기
 Rename device…	장치 이름 바꾸기…
 Rename in the whole project	전체 프로젝트에서 이름 바꾸기
 Rename property	속성 이름 바꾸기
 Renames the devices (all their functions, also on other pages)	장치의 이름을 변경합니다(다른 페이지를 포함한 모든 기능)
+Renames the identifier and the levels below it on all pages and in all device tags	모든 페이지와 모든 장치 태그에서 식별자와 그 하위 레벨의 이름을 바꿉니다
 Renames the identifier on all pages and in all device tags	모든 페이지와 모든 장치 태그에서 식별자의 이름을 바꿉니다
 Rename…	이름 바꾸기…
 Renumber 1 … n	1 … n으로 번호 다시 지정
@@ -2043,6 +2056,7 @@ Show project manager	프로젝트 관리자 표시
 Show the button of the Discord server	Discord 서버 버튼 표시
 Show the details, the buttons and the note	세부 정보, 버튼 및 메모 표시
 Show the enclosures bayed to this one as well	이 외함에 결합된 외함도 표시
+Show the levels below	하위 레벨 표시
 Show the messages accepted as checked	확인됨으로 승인된 메시지 표시
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	3D 보기에서 태양광 어레이의 모듈을 투명하게 표시합니다: 그 아래 모듈 간 배선이 보입니다
 Show the other wires	다른 전선 표시
@@ -2350,6 +2364,7 @@ Upload to {}	{}에 업로드
 Upstream part	상위 부품
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
+Use the document kind of the page's kind	페이지 유형에 맞는 문서 종류 사용
 Use the title bar of the system	시스템 제목 표시줄 사용
 Used	사용됨
 Used by {} pages	페이지 {}개에서 사용
@@ -2512,6 +2527,8 @@ e.g. CAB1, FIELD	예: CAB1, FIELD
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
 e.g. Motors	예: 모터
 e.g. NAME=Pump; POWER={POWER}	예: NAME=펌프; POWER={POWER}
+e.g. PRD, UTIL	예: PRD, UTIL
+e.g. S1, OPT2	예: S1, OPT2
 e.g. STARTER=DOL	예: STARTER=DOL
 e.g. U1, U1-A2	예: U1, U1-A2
 e.g. W	예: W
@@ -2648,6 +2665,7 @@ x y	x y
 {} device descriptions imported	장치 설명 {}개 가져옴
 {} devices	장치 {}개
 {} devices added	장치 {}개를 추가했습니다
+{} devices do not fit	장치 {}개가 맞지 않습니다
 {} devices get a new tag	장치 {}개에 새 태그가 지정됩니다
 {} devices placed, {} wires routed ({} m)	장치 {}개 배치됨, 전선 {}개 배선됨({} m)
 {} devices renamed	장치 {}개의 이름을 바꿨습니다

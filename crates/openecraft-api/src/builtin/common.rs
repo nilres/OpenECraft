@@ -187,6 +187,11 @@ pub fn page_json(pg: &Page) -> Value {
         "scale": pg.scale,
         "document": pg.document.as_ref().map(|d| d.name.clone()),
     });
+    for (key, value) in [("assignment", &pg.assignment), ("other", &pg.other), ("document_kind", &pg.document_kind)] {
+        if !value.is_empty() {
+            v[key] = value.clone().into();
+        }
+    }
     if !pg.condition.is_empty() {
         v["condition"] = pg.condition.clone().into();
     }

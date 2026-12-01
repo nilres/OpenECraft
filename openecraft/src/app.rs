@@ -419,6 +419,8 @@ pub struct App {
     find_ui: find_ui::FindUi,
     /// Pages tab grouped by structure.
     page_tree: bool,
+    /// Devices tab grouped by type (%) instead of by structure.
+    devices_by_type: bool,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
     /// Macros, terminal strips, PLC overview, revisions.
@@ -717,6 +719,7 @@ impl App {
             show_xref: false,
             find_ui: Default::default(),
             page_tree: false,
+            devices_by_type: false,
             page_drag: Default::default(),
             eng: Default::default(),
             macro_lib: macro_lib.unwrap_or_default(),

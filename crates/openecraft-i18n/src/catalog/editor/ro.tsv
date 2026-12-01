@@ -8,6 +8,7 @@
 (empty)	(gol)
 (included)	(inclus)
 (no cable highlighted)	(niciun cablu evidențiat)
+(no part)	(fără articol)
 (none)	(niciunul)
 (project default)	(implicit proiect)
 (repairable)	(reparabil)
@@ -134,6 +135,7 @@ All	Toate
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Toate dispozitivele între aceste înălțimi (11.2.1); 0 … 0 dezactivează verificarea
+All devices fit	Toate dispozitivele corespund
 All devices with mounting data are placed.	Toate dispozitivele cu date de montaj sunt plasate.
 All enclosures	Toate carcasele
 All groups	Toate grupele
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Conecte
 Connects to the project server and shows its projects, without the project of the last session	Se conectează la serverul de proiecte și îi afișează proiectele, fără proiectul ultimei sesiuni
 Consecutive addresses from the start byte, in schematic order	Adrese consecutive de la octetul de start, în ordinea din schemă
 Contact image below coils	Imaginea contactelor sub bobine
-Content	Conținut
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
 Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fost mutat: se pozează din nou…
@@ -634,6 +635,8 @@ Divider	Separator
 Do not look for updates	Nu căuta actualizări
 Do the gesture…	Faceți gestul…
 Dock	Andocare
+Document kind (IEC 61355)	Tip de document (IEC 61355)
+Document kinds of the pages (IEC 61355)	Tipurile de documente ale paginilor (IEC 61355)
 Document {} embedded ({})	Documentul {} a fost încorporat ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nu instalează actualizarea descărcată când închideți OpenECraft de data aceasta; este oferită din nou la următoarea pornire
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nu mai oferă această versiune OpenECraft; una mai nouă este oferită ca înainte
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Fiecare pagină primește în numele complet tipul de document corespunzător tipului ei: =A1+CAB1&EFS/3 pentru o schemă de circuit
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Example projects	Proiecte exemplu
@@ -901,6 +905,7 @@ Generator junction box	Cutie de joncțiune a generatorului
 Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Listă de variabile globale cu adrese directe pentru CODESYS, TwinCAT și altele
 Go on working locally; Save saves to a local file	Continuă lucrul local; Salvează salvează într-un fișier local
 Go to page	Salt la pagină
@@ -917,6 +922,7 @@ Grid {} mm	Grilă {} mm
 Group as assembly	Grupare ca ansamblu
 Group column	Coloană de grupare
 Group in the symbol list, e.g. your company	Grup în lista de simboluri, de ex. compania dvs.
+Group the devices by their type (%, the type number of their part)	Gruparea dispozitivelor după tip (%, numărul de tip al articolului lor)
 Groups shown	Grupuri afișate
 HEATER=yes	ÎNCĂLZIRE=da
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
@@ -941,6 +947,7 @@ Hide PV modules	Ascunde modulele PV
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
 Hide the groups you do not need and put the commands you use most into own groups.	Ascundeți grupurile de care nu aveți nevoie și puneți comenzile cele mai folosite în grupuri proprii.
+Hide the levels below	Ascunde nivelurile inferioare
 Highest phase unbalance	Cel mai mare dezechilibru de fază
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensiunea cea mai mare (în gol la temperatura cea mai scăzută), tensiunea medie și cea mai mică (la putere maximă la temperatura medie și cea mai ridicată), curentul la putere maximă, puterea de vârf
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
@@ -1124,6 +1131,8 @@ Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail 
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {} mm	Lungime {} mm
+Letter codes	Coduri de litere
+Letters of the symbols (not checked)	Literele simbolurilor (neverificate)
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol
 Level of this kind of message	Nivelul acestui tip de mesaj
@@ -1292,6 +1301,7 @@ New building	Clădire nouă
 New cable	Cablu nou
 New change request	Cerere de modificare nouă
 New cover sheet	Pagină de copertă nouă
+New devices get the letters of the scheme; the check compares the tags with it	Dispozitivele noi primesc literele schemei; verificarea compară identificatorii cu ea
 New document page…	Pagină de document nouă…
 New empty	Nou, gol
 New enclosure	Carcasă nouă
@@ -1582,6 +1592,7 @@ Parameter	Parametru
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrii sunt ceruți la pornirea unui proiect din șablon; formulele calculează alte valori. Ambele completează {NAME} în textele proiectului. O pagină cu o condiție (REPORTS=yes) este omisă când aceasta nu este îndeplinită.
 Parent section	Secțiune părinte
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Parte a numelui complet al paginii (=A1+CAB1&EFS/3), nu a identificatorilor de dispozitiv; EFS este o schemă de circuit
 Part of the profile: generic types or parts from the parts store	Articolul profilului: tipuri generice sau articole din catalogul de articole
 Part selection from the parts database	Selecție articol din baza de date de articole
 Part selection – {}	Selecție articol – {}
@@ -1802,10 +1813,12 @@ Removes the definitions no page or device uses	Elimină definițiile pe care nu 
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
+Rename devices	Redenumire dispozitive
 Rename device…	Redenumire dispozitiv…
 Rename in the whole project	Redenumire în tot proiectul
 Rename property	Redenumire proprietate
 Renames the devices (all their functions, also on other pages)	Redenumește dispozitivele (toate funcțiile lor, inclusiv pe alte pagini)
+Renames the identifier and the levels below it on all pages and in all device tags	Redenumește identificatorul și nivelurile de sub el pe toate paginile și în toți identificatorii de dispozitiv
 Renames the identifier on all pages and in all device tags	Redenumește identificatorul pe toate paginile și în toți identificatorii de dispozitiv
 Rename…	Redenumire…
 Renumber 1 … n	Renumerotare 1 … n
@@ -2077,6 +2090,7 @@ Show project manager	Afișează managerul de proiecte
 Show the button of the Discord server	Afișează butonul serverului Discord
 Show the details, the buttons and the note	Afișează detaliile, butoanele și nota
 Show the enclosures bayed to this one as well	Afișare și a carcaselor alăturate acesteia
+Show the levels below	Afișează nivelurile inferioare
 Show the messages accepted as checked	Afișare mesaje acceptate ca verificate
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Afișează transparent modulele câmpurilor PV în vizualizarea 3D: se vede cablarea modulelor între ele sub ele
 Show the other wires	Afișare celelalte conductoare
@@ -2387,6 +2401,7 @@ Upload to {}	Încărcare în {}
 Upstream part	Articol din amonte
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
+Use the document kind of the page's kind	Folosește tipul de document corespunzător tipului paginii
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used	Utilizat
 Used by {} pages	Utilizat de {} pagini
@@ -2549,6 +2564,8 @@ e.g. CAB1, FIELD	de ex. CAB1, FIELD
 e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
 e.g. Motors	de ex. Motoare
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
+e.g. PRD, UTIL	de ex. PRD, UTIL
+e.g. S1, OPT2	de ex. S1, OPT2
 e.g. STARTER=DOL	de ex. STARTER=DOL
 e.g. U1, U1-A2	de ex. U1, U1-A2
 e.g. W	de ex. W
@@ -2690,6 +2707,7 @@ x y	x y
 {} device descriptions imported	{} descrieri de dispozitiv importate
 {} devices	{} aparate
 {} devices added	{} dispozitive adăugate
+{} devices do not fit	{} dispozitive nu corespund
 {} devices get a new tag	{} dispozitive primesc un identificator nou
 {} devices placed, {} wires routed ({} m)	{} dispozitive plasate, {} conductoare pozate ({} m)
 {} devices renamed	{} dispozitive redenumite

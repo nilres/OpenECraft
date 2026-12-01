@@ -596,6 +596,7 @@ impl App {
                 }
                 ui.separator();
                 apply_structure = page_structure_ui(ui, pg, pi, &page_aspects, &structure_entries);
+                document_kind_ui(ui, pg);
             });
         } else {
             open = false;
@@ -657,9 +658,11 @@ fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[As
         for a in Aspect::ALL.into_iter().filter(|a| page_aspects.contains(a) || !current.get(*a).is_empty()) {
             ui.label(format!("{}  {}", a.title(), a.prefix()));
             let hint = match a {
+                Aspect::Assignment => tr("e.g. PRD, UTIL"),
                 Aspect::Function => tr("e.g. A1, PUMP.2"),
                 Aspect::Installation => tr("e.g. HALL1, PLANT2"),
                 Aspect::Location => tr("e.g. CAB1, FIELD"),
+                Aspect::Other => tr("e.g. S1, OPT2"),
                 Aspect::Product => tr("e.g. U1, U1-A2"),
             };
             ui.add(egui::TextEdit::singleline(dt.get_mut(a)).hint_text(hint).desired_width(140.0));
@@ -693,6 +696,26 @@ fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[As
     ui.weak(tr("Devices placed on the page get its structure; their tags are shown without it."));
     ui.data_mut(|d| d.insert_temp(key, (dt, move_devices)));
     apply
+}
+
+/// The document kind of a page (IEC 61355, `&EFS`), with the one of its kind as hint.
+fn document_kind_ui(ui: &mut egui::Ui, pg: &mut Page) {
+    ui.horizontal(|ui| {
+        ui.label(tr("Document kind (IEC 61355)"));
+        ui.label("&");
+        let mut text = pg.document_kind.clone();
+        let suggested = openecraft_core::structure::default_document_kind(pg.kind);
+        let r = ui.add(egui::TextEdit::singleline(&mut text).hint_text(suggested).desired_width(80.0));
+        if r.changed() {
+            if let Ok(k) = openecraft_core::structure::check_document_kind(&text) {
+                pg.document_kind = k;
+            }
+        }
+        r.on_hover_text(tr("Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram"));
+        if !suggested.is_empty() && pg.document_kind != suggested && icons::button(ui, Icon::Undo, tr("Use the document kind of the page's kind")).clicked() {
+            pg.document_kind = suggested.to_string();
+        }
+    });
 }
 
 /// The options of an installation plan page: scale, rooms, what is shown and the parts

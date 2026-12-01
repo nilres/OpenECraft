@@ -59,3 +59,23 @@ fn the_view_has_every_page_section_and_device() {
     let json = serde_json::to_string(&view).unwrap();
     assert_eq!(serde_json::from_str::<ProjectView>(&json).unwrap(), view);
 }
+
+#[test]
+fn structures_form_a_tree_of_their_levels() {
+    let mut prj = Project::default();
+    prj.structures.define(Aspect::Function, "A1", "Plant");
+    let tags = ["=A1.P2+CAB1-K1", "=A1.P2+CAB1-K2", "=A1+CAB1-F1", "-X1", "=A1.P3-M1"].map(String::from);
+    let tree = structure_tree(&prj, device_groups(&tags));
+    let outline = |n: &Node<&String>| (n.label.clone(), n.items.iter().map(|t| t.to_string()).collect::<Vec<String>>(), n.children.len());
+    assert_eq!(tree.len(), 2);
+    assert_eq!(outline(&tree[0]), (String::new(), vec!["-X1".to_string()], 0), "no structure");
+    let a1 = &tree[1];
+    assert_eq!((a1.title.as_str(), a1.children.len()), ("=A1  Plant", 3));
+    let labels: Vec<&str> = a1.children.iter().map(|n| n.label.as_str()).collect();
+    assert_eq!(labels, ["+CAB1", ".P2", ".P3"]);
+    assert_eq!(outline(&a1.children[0]), ("+CAB1".into(), vec!["=A1+CAB1-F1".to_string()], 0));
+    let p2 = &a1.children[1];
+    assert_eq!((p2.structure.as_str(), p2.items.len()), ("=A1.P2", 0));
+    assert_eq!(outline(&p2.children[0]), ("+CAB1".into(), vec!["=A1.P2+CAB1-K1".to_string(), "=A1.P2+CAB1-K2".to_string()], 0));
+    assert_eq!(outline(&a1.children[2]), (".P3".into(), vec!["=A1.P3-M1".to_string()], 0));
+}

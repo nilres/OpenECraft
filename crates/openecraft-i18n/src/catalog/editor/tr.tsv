@@ -8,6 +8,7 @@
 (empty)	(boş)
 (included)	(dahil)
 (no cable highlighted)	(vurgulanan kablo yok)
+(no part)	(parça yok)
 (none)	(yok)
 (project default)	(proje varsayılanı)
 (repairable)	(onarılabilir)
@@ -134,6 +135,7 @@ All	Tümü
 All connections take the values of their connection definition points	Tüm bağlantılar, bağlantı tanım noktalarının değerlerini alır
 All devices are numbered already.	Tüm cihazlar zaten numaralandırılmış.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tüm cihazlar bu yükseklikler arasında (11.2.1); 0 … 0 kontrolü kapatır
+All devices fit	Tüm cihazlar uyuyor
 All devices with mounting data are placed.	Montaj verisi olan tüm cihazlar yerleştirildi.
 All enclosures	Tüm panolar
 All groups	Tüm gruplar
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Seçili
 Connects to the project server and shows its projects, without the project of the last session	Proje sunucusuna bağlanır ve projelerini gösterir, son oturumun projesi olmadan
 Consecutive addresses from the start byte, in schematic order	Başlangıç baytından itibaren şema sırasına göre ardışık adresler
 Contact image below coils	Bobinlerin altında kontak görüntüsü
-Content	İçerik
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Etkin olmayan bir seçeneğin içeriği gizlidir: çizilmez, değerlendirilmez, raporlanmaz veya dışa aktarılmaz.
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
 Control point {} of {} moved: routing again…	Ara nokta {} ({}) taşındı: yeniden döşeniyor…
@@ -634,6 +635,8 @@ Divider	Ayırıcı
 Do not look for updates	Güncelleme arama
 Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
+Document kind (IEC 61355)	Belge türü (IEC 61355)
+Document kinds of the pages (IEC 61355)	Sayfaların belge türleri (IEC 61355)
 Document {} embedded ({})	{} belgesi gömüldü ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
 Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Düzenleyicinin ve eklentilerin her komutu adıyla
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Her sayfa tam adında kendi tipine uygun belge türünü alır: devre şeması için =A1+CAB1&EFS/3
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Example projects	Örnek projeler
@@ -901,6 +905,7 @@ Generator junction box	Jeneratör bağlantı kutusu
 Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Harfleri uymayan cihazlara sınıflarının kodunu verir (tüm fonksiyonlarına); kullanılmış bir etiket bir sonraki numarayı alır
 Global variable list with direct addresses for CODESYS, TwinCAT and others	CODESYS, TwinCAT ve diğerleri için doğrudan adresli genel değişken listesi
 Go on working locally; Save saves to a local file	Yerel olarak çalışmaya devam et; Kaydet yerel bir dosyaya kaydeder
 Go to page	Sayfaya git
@@ -917,6 +922,7 @@ Grid {} mm	Izgara {} mm
 Group as assembly	Montaj grubu olarak grupla
 Group column	Gruplama sütunu
 Group in the symbol list, e.g. your company	Sembol listesindeki grup, ör. şirketiniz
+Group the devices by their type (%, the type number of their part)	Cihazları tiplerine göre grupla (%, parçalarının tip numarası)
 Groups shown	Gösterilen gruplar
 HEATER=yes	ISITICI=evet
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
@@ -941,6 +947,7 @@ Hide PV modules	PV modüllerini gizle
 Hide the Discord button (shown again in Settings › Appearance)	Discord düğmesini gizle (Ayarlar › Görünüş altında yeniden gösterilir)
 Hide the details, the buttons and the note	Ayrıntıları, düğmeleri ve notu gizle
 Hide the groups you do not need and put the commands you use most into own groups.	İhtiyacınız olmayan grupları gizleyin, en çok kullandığınız komutları kendi gruplarınıza koyun.
+Hide the levels below	Alt seviyeleri gizle
 Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
@@ -1124,6 +1131,8 @@ Length of a shield pigtail where there is no shield clamp	Ekran kelepçesi olmay
 Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {} mm	Uzunluk {} mm
+Letter codes	Harf kodları
+Letters of the symbols (not checked)	Sembollerin harfleri (kontrol edilmez)
 Letters, digits, space, - _ . (up to 64 characters)	Harfler, rakamlar, boşluk, - _ . (en fazla 64 karakter)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Katlı klemensin katı: üst katlar önceki klemensin bloğu üzerinde durur, ya da bir klemensinin katı sembolde verilmişse kendi tanımının bloğu üzerinde
 Level of this kind of message	Bu mesaj türünün seviyesi
@@ -1292,6 +1301,7 @@ New building	Yeni bina
 New cable	Yeni kablo
 New change request	Yeni değişiklik talebi
 New cover sheet	Yeni kapak sayfası
+New devices get the letters of the scheme; the check compares the tags with it	Yeni cihazlar düzenin harflerini alır; kontrol etiketleri onunla karşılaştırır
 New document page…	Yeni belge sayfası…
 New empty	Yeni, boş
 New enclosure	Yeni pano
@@ -1582,6 +1592,7 @@ Parameter	Parametre
 Parameters	Parametreler
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Şablondan bir proje başlatılırken parametreler sorulur; formüller başka değerleri hesaplar. Her ikisi de projenin metinlerindeki {NAME} yer tutucularını doldurur. Koşulu olan bir sayfa (REPORTS=yes), koşul sağlanmadığında dışarıda bırakılır.
 Parent section	Üst bölüm
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Tam sayfa adının (=A1+CAB1&EFS/3) parçası, cihaz etiketlerinin değil; EFS bir devre şemasıdır
 Part of the profile: generic types or parts from the parts store	Profilin parçası: genel tipler veya parça deposundaki parçalar
 Part selection from the parts database	Parça veritabanından parça seçimi
 Part selection – {}	Parça seçimi – {}
@@ -1802,10 +1813,12 @@ Removes the definitions no page or device uses	Hiçbir sayfanın veya cihazın k
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
+Rename devices	Cihazları yeniden adlandır
 Rename device…	Cihazı yeniden adlandır…
 Rename in the whole project	Tüm projede yeniden adlandır
 Rename property	Özelliği yeniden adlandır
 Renames the devices (all their functions, also on other pages)	Cihazları yeniden adlandırır (tüm fonksiyonları, diğer sayfalarda da)
+Renames the identifier and the levels below it on all pages and in all device tags	Tanımlayıcıyı ve altındaki seviyeleri tüm sayfalarda ve tüm cihaz etiketlerinde yeniden adlandırır
 Renames the identifier on all pages and in all device tags	Tanımlayıcıyı tüm sayfalarda ve tüm cihaz etiketlerinde yeniden adlandırır
 Rename…	Yeniden adlandır…
 Renumber 1 … n	Yeniden numaralandır 1 … n
@@ -2077,6 +2090,7 @@ Show project manager	Proje yöneticisini göster
 Show the button of the Discord server	Discord sunucusunun düğmesini göster
 Show the details, the buttons and the note	Ayrıntıları, düğmeleri ve notu göster
 Show the enclosures bayed to this one as well	Buna yan yana bağlı panoları da göster
+Show the levels below	Alt seviyeleri göster
 Show the messages accepted as checked	Kontrol edildi olarak kabul edilen mesajları göster
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	3D görünümde PV dizilerinin modüllerini saydam göster: altlarındaki modüller arası kablolama görünür
 Show the other wires	Diğer telleri göster
@@ -2387,6 +2401,7 @@ Upload to {}	{} konumuna yükle
 Upstream part	Üst taraftaki parça
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
+Use the document kind of the page's kind	Sayfa tipinin belge türünü kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used	Kullanılan
 Used by {} pages	{} sayfa tarafından kullanılıyor
@@ -2549,6 +2564,8 @@ e.g. CAB1, FIELD	ör. CAB1, FIELD
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
 e.g. Motors	ör. Motorlar
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
+e.g. PRD, UTIL	ör. PRD, UTIL
+e.g. S1, OPT2	ör. S1, OPT2
 e.g. STARTER=DOL	ör. STARTER=DOL
 e.g. U1, U1-A2	ör. U1, U1-A2
 e.g. W	ör. W
@@ -2690,6 +2707,7 @@ x y	x y
 {} device descriptions imported	{} cihaz tanımı içe aktarıldı
 {} devices	{} cihaz
 {} devices added	{} cihaz eklendi
+{} devices do not fit	{} cihaz uymuyor
 {} devices get a new tag	{} cihaz yeni etiket alıyor
 {} devices placed, {} wires routed ({} m)	{} cihaz yerleştirildi, {} tel yönlendirildi ({} m)
 {} devices renamed	{} cihaz yeniden adlandırıldı

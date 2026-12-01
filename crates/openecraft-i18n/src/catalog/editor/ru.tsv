@@ -8,6 +8,7 @@
 (empty)	(пусто)
 (included)	(входит в состав)
 (no cable highlighted)	(кабель не выделен)
+(no part)	(без изделия)
 (none)	(нет)
 (project default)	(по умолчанию для проекта)
 (repairable)	(исправимо)
@@ -134,6 +135,7 @@ All	Все
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All devices are numbered already.	Все устройства уже пронумерованы.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Все устройства между этими высотами (11.2.1); 0 … 0 отключает проверку
+All devices fit	Все устройства соответствуют
 All devices with mounting data are placed.	Все устройства с монтажными данными размещены.
 All enclosures	Все корпуса
 All groups	Все группы
@@ -444,7 +446,6 @@ Connects free connection points of the selected symbols with facing ones	Сое�
 Connects to the project server and shows its projects, without the project of the last session	Подключается к серверу проектов и показывает его проекты, без проекта последнего сеанса
 Consecutive addresses from the start byte, in schematic order	Последовательные адреса от начального байта, в порядке схемы
 Contact image below coils	Зеркало контактов под катушками
-Content	Содержимое
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Содержимое неактивной опции скрыто: оно не отображается, не обрабатывается, не включается в отчёты и не экспортируется.
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
 Control point {} of {} moved: routing again…	Опорная точка {} для {} перемещена: повторная прокладка…
@@ -633,6 +634,8 @@ Divider	Перегородка
 Do not look for updates	Не искать обновления
 Do the gesture…	Выполните жест…
 Dock	Закрепить
+Document kind (IEC 61355)	Вид документа (IEC 61355)
+Document kinds of the pages (IEC 61355)	Виды документов листов (IEC 61355)
 Document {} embedded ({})	Документ {} встроен ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не устанавливает загруженное обновление при этом закрытии OpenECraft; оно будет снова предложено при следующем запуске
 Does not offer this release of OpenECraft again; a newer one is offered as before	Больше не предлагает эту версию OpenECraft; более новая предлагается как прежде
@@ -755,6 +758,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Любая команда редактора и плагинов по имени
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Каждый лист получает в полном имени вид документа по своему типу: =A1+CAB1&EFS/3 для принципиальной схемы
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Example projects	Примеры проектов
@@ -900,6 +904,7 @@ Generator junction box	Генераторная соединительная к�
 Generic	Универсальный
 German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Список глобальных переменных с прямыми адресами для CODESYS, TwinCAT и других
 Go on working locally; Save saves to a local file	Продолжить работу локально; «Сохранить» сохраняет в локальный файл
 Go to page	Перейти к листу
@@ -916,6 +921,7 @@ Grid {} mm	Сетка {} мм
 Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
 Group in the symbol list, e.g. your company	Группа в списке символов, например ваша организация
+Group the devices by their type (%, the type number of their part)	Группировать устройства по типу (%, номер типа их изделия)
 Groups shown	Показанные группы
 HEATER=yes	НАГРЕВАТЕЛЬ=да
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
@@ -940,6 +946,7 @@ Hide PV modules	Скрыть модули ФЭ
 Hide the Discord button (shown again in Settings › Appearance)	Скрыть кнопку Discord (вернуть: Настройки › Оформление)
 Hide the details, the buttons and the note	Скрыть подробности, кнопки и заметку
 Hide the groups you do not need and put the commands you use most into own groups.	Скройте ненужные группы и поместите самые используемые команды в собственные группы.
+Hide the levels below	Скрыть нижние уровни
 Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
@@ -1123,6 +1130,8 @@ Length of a shield pigtail where there is no shield clamp	Длина косич�
 Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
 Length {} mm	Длина {} мм
+Letter codes	Буквенные коды
+Letters of the symbols (not checked)	Буквы символов (без проверки)
 Letters, digits, space, - _ . (up to 64 characters)	Буквы, цифры, пробел, - _ . (до 64 символов)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Ярус многоярусной клеммы: верхние ярусы находятся на блоке предыдущей клеммы, или на блоке своего обозначения, если у одной из его клемм ярус задан на символе
 Level of this kind of message	Уровень этого вида сообщений
@@ -1291,6 +1300,7 @@ New building	Новое здание
 New cable	Новый кабель
 New change request	Новый запрос на изменение
 New cover sheet	Новый титульный лист
+New devices get the letters of the scheme; the check compares the tags with it	Новые устройства получают буквы системы; проверка сравнивает с ней обозначения
 New document page…	Новый лист документа…
 New empty	Новая, пустая
 New enclosure	Новый корпус
@@ -1581,6 +1591,7 @@ Parameter	Параметр
 Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Часть полного имени листа (=A1+CAB1&EFS/3), а не обозначений устройств; EFS – принципиальная схема
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
@@ -1801,10 +1812,12 @@ Removes the definitions no page or device uses	Удаляет определен
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Rename	Переименовать
 Rename device	Переименовать устройство
+Rename devices	Переименовать устройства
 Rename device…	Переименовать устройство…
 Rename in the whole project	Переименовать во всём проекте
 Rename property	Переименовать свойство
 Renames the devices (all their functions, also on other pages)	Переименовывает устройства (все их функции, в том числе на других листах)
+Renames the identifier and the levels below it on all pages and in all device tags	Переименовывает идентификатор и уровни под ним на всех листах и во всех обозначениях устройств
 Renames the identifier on all pages and in all device tags	Переименовывает идентификатор на всех листах и во всех обозначениях устройств
 Rename…	Переименовать…
 Renumber 1 … n	Перенумеровать 1 … n
@@ -2076,6 +2089,7 @@ Show project manager	Показать менеджер проектов
 Show the button of the Discord server	Показывать кнопку сервера Discord
 Show the details, the buttons and the note	Показать подробности, кнопки и заметку
 Show the enclosures bayed to this one as well	Показать также шкафы, пристыкованные к этому
+Show the levels below	Показать нижние уровни
 Show the messages accepted as checked	Показать сообщения, принятые как проверенные
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Показывать модули фотоэлектрических полей прозрачными в 3D-виде: видна разводка модулей между собой под ними
 Show the other wires	Показать остальные провода
@@ -2386,6 +2400,7 @@ Upload to {}	Выгрузить в {}
 Upstream part	Вышестоящее изделие
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
+Use the document kind of the page's kind	Использовать вид документа по типу листа
 Use the title bar of the system	Использовать заголовок окна системы
 Used	Используется
 Used by {} pages	Используется листами: {}
@@ -2548,6 +2563,8 @@ e.g. CAB1, FIELD	например, CAB1, FIELD
 e.g. HALL1, PLANT2	например, HALL1, PLANT2
 e.g. Motors	например, Двигатели
 e.g. NAME=Pump; POWER={POWER}	например, NAME=Насос; POWER={POWER}
+e.g. PRD, UTIL	например PRD, UTIL
+e.g. S1, OPT2	например S1, OPT2
 e.g. STARTER=DOL	например, STARTER=DOL
 e.g. U1, U1-A2	например, U1, U1-A2
 e.g. W	например, W
@@ -2689,6 +2706,7 @@ x y	x y
 {} device descriptions imported	Импортировано описаний устройств: {}
 {} devices	Устройства: {}
 {} devices added	Добавлено устройств: {}
+{} devices do not fit	Несоответствующих устройств: {}
 {} devices get a new tag	Устройств с новым обозначением: {}
 {} devices placed, {} wires routed ({} m)	Размещено устройств: {}, проложено проводов: {} ({} м)
 {} devices renamed	Переименовано устройств: {}

@@ -8,6 +8,7 @@
 (empty)	(leeg)
 (included)	(inbegrepen)
 (no cable highlighted)	(geen kabel gemarkeerd)
+(no part)	(geen artikel)
 (none)	(geen)
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
@@ -134,6 +135,7 @@ All	Alle
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
 All devices are numbered already.	Alle apparaten zijn al genummerd.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle apparaten tussen deze hoogten (11.2.1); 0 … 0 schakelt de controle uit
+All devices fit	Alle apparaten passen
 All devices with mounting data are placed.	Alle apparaten met montagegegevens zijn geplaatst.
 All enclosures	Alle behuizingen
 All groups	Alle groepen
@@ -445,7 +447,6 @@ Connects free connection points of the selected symbols with facing ones	Verbind
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
 Contact image below coils	Contactspiegel onder spoelen
-Content	Inhoud
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
 Control point {} of {} moved: routing again…	Steunpunt {} van {} verplaatst: opnieuw routeren…
@@ -634,6 +635,8 @@ Divider	Scheidingsschot
 Do not look for updates	Niet naar updates zoeken
 Do the gesture…	Maak het gebaar…
 Dock	Vastzetten
+Document kind (IEC 61355)	Documentsoort (IEC 61355)
+Document kinds of the pages (IEC 61355)	Documentsoorten van de pagina's (IEC 61355)
 Document {} embedded ({})	Document {} ingesloten ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installeert de gedownloade update niet wanneer u OpenECraft deze keer sluit; die wordt bij de volgende start opnieuw aangeboden
 Does not offer this release of OpenECraft again; a newer one is offered as before	Biedt deze versie van OpenECraft niet meer aan; een nieuwere wordt zoals voorheen aangeboden
@@ -756,6 +759,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
+Every page gets the document kind of its kind in its full name: =A1+CAB1&EFS/3 for a circuit diagram	Elke pagina krijgt de documentsoort van haar paginatype in haar volledige naam: =A1+CAB1&EFS/3 voor een stroomschema
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Example projects	Voorbeeldprojecten
@@ -901,6 +905,7 @@ Generator junction box	Generatoraansluitkast
 Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globale variabelenlijst met directe adressen voor CODESYS, TwinCAT en andere
 Go on working locally; Save saves to a local file	Lokaal verder werken; Opslaan slaat op in een lokaal bestand
 Go to page	Naar pagina
@@ -917,6 +922,7 @@ Grid {} mm	Raster {} mm
 Group as assembly	Groeperen als samenstel
 Group column	Groeperingskolom
 Group in the symbol list, e.g. your company	Groep in de symboollijst, bijvoorbeeld je bedrijf
+Group the devices by their type (%, the type number of their part)	De apparaten groeperen op type (%, het typenummer van hun artikel)
 Groups shown	Getoonde groepen
 HEATER=yes	VERWARMING=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
@@ -941,6 +947,7 @@ Hide PV modules	PV-modules verbergen
 Hide the Discord button (shown again in Settings › Appearance)	Discord-knop verbergen (weer tonen via Instellingen › Weergave)
 Hide the details, the buttons and the note	De details, de knoppen en de notitie verbergen
 Hide the groups you do not need and put the commands you use most into own groups.	Verberg de groepen die u niet nodig hebt en zet de meest gebruikte opdrachten in eigen groepen.
+Hide the levels below	De onderliggende niveaus verbergen
 Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
@@ -1124,6 +1131,8 @@ Length of a shield pigtail where there is no shield clamp	Lengte van een afscher
 Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {} mm	Lengte {} mm
+Letter codes	Lettercodes
+Letters of the symbols (not checked)	Letters van de symbolen (niet gecontroleerd)
 Letters, digits, space, - _ . (up to 64 characters)	Letters, cijfers, spatie, - _ . (maximaal 64 tekens)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage van een etageklem: hogere etages zitten op het blok van de voorgaande klem, of op het blok van hun aanduiding als een klem daarvan zijn etage op het symbool heeft
 Level of this kind of message	Niveau van deze soort melding
@@ -1292,6 +1301,7 @@ New building	Nieuw gebouw
 New cable	Nieuwe kabel
 New change request	Nieuw wijzigingsverzoek
 New cover sheet	Nieuw voorblad
+New devices get the letters of the scheme; the check compares the tags with it	Nieuwe apparaten krijgen de letters van het schema; de controle vergelijkt de aanduidingen ermee
 New document page…	Nieuwe documentpagina…
 New empty	Nieuw, leeg
 New enclosure	Nieuwe behuizing
@@ -1582,6 +1592,7 @@ Parameter	Parameter
 Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
+Part of the full page name (=A1+CAB1&EFS/3), not of the device tags; EFS is a circuit diagram	Deel van de volledige paginanaam (=A1+CAB1&EFS/3), niet van de apparaataanduidingen; EFS is een stroomschema
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
 Part selection – {}	Artikelselectie – {}
@@ -1802,10 +1813,12 @@ Removes the definitions no page or device uses	Verwijdert de definities die door
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
+Rename devices	Apparaten hernoemen
 Rename device…	Apparaat hernoemen…
 Rename in the whole project	Hernoemen in het hele project
 Rename property	Eigenschap hernoemen
 Renames the devices (all their functions, also on other pages)	Hernoemt de apparaten (al hun functies, ook op andere pagina's)
+Renames the identifier and the levels below it on all pages and in all device tags	Hernoemt de aanduiding en de onderliggende niveaus op alle pagina's en in alle apparaataanduidingen
 Renames the identifier on all pages and in all device tags	Hernoemt de aanduiding op alle pagina's en in alle apparaataanduidingen
 Rename…	Naam wijzigen…
 Renumber 1 … n	Opnieuw nummeren 1 … n
@@ -2077,6 +2090,7 @@ Show project manager	Projectbeheer tonen
 Show the button of the Discord server	Knop van de Discord-server tonen
 Show the details, the buttons and the note	De details, de knoppen en de notitie tonen
 Show the enclosures bayed to this one as well	Ook de behuizingen weergeven die aan deze zijn gekoppeld
+Show the levels below	De onderliggende niveaus weergeven
 Show the messages accepted as checked	De als gecontroleerd geaccepteerde meldingen weergeven
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	De modules van de PV-velden doorzichtig tonen in de 3D-weergave: de bedrading van de modules onderling eronder wordt zichtbaar
 Show the other wires	De andere draden weergeven
@@ -2387,6 +2401,7 @@ Upload to {}	Uploaden naar {}
 Upstream part	Voorgeschakeld artikel
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
+Use the document kind of the page's kind	De documentsoort van het paginatype gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used	Gebruikt
 Used by {} pages	Gebruikt door {} pagina's
@@ -2549,6 +2564,8 @@ e.g. CAB1, FIELD	bijv. CAB1, FIELD
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. Motors	bijv. Motoren
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
+e.g. PRD, UTIL	bijv. PRD, UTIL
+e.g. S1, OPT2	bijv. S1, OPT2
 e.g. STARTER=DOL	bijv. STARTER=DOL
 e.g. U1, U1-A2	bijv. U1, U1-A2
 e.g. W	bijv. W
@@ -2690,6 +2707,7 @@ x y	x y
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten
 {} devices added	{} apparaten toegevoegd
+{} devices do not fit	{} apparaten passen niet
 {} devices get a new tag	{} apparaten krijgen een nieuwe aanduiding
 {} devices placed, {} wires routed ({} m)	{} apparaten geplaatst, {} draden gerouteerd ({} m)
 {} devices renamed	{} apparaten hernoemd
