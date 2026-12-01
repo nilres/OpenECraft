@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
+Hinge	Scharnier
 Holder distance	Houderafstand
 Holders on the roof	Houders op het dak
 Holders on the walls	Houders aan de muren
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
+Left / top edge	Linker- / bovenrand
 Left button	Linkerknop
 Left edges	Linkerranden
 Left leaf	Linkervleugel
@@ -1240,6 +1242,7 @@ Mounted on	Gemonteerd op
 Mounting assistant: the panel items in mounting order with their place and part	Montageassistent: de elementen van de kastlay-out in montagevolgorde met hun plaats en artikel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Montageafstand naast elkaar; artikelen voegen hun eigen afstand toe (Clearance left / right)
 Mounting height: {}	Montagehoogte: {}
+Mounting planes	Montagevlakken
 Mounting plate: {} holes, {} cutouts	Montageplaat: {} boringen, {} uitsparingen
 Mounting system	Montagesysteem
 Mouse	Muis
@@ -1309,6 +1312,8 @@ New page after the current one	Nieuwe pagina na de huidige
 New page from template	Nieuwe pagina uit sjabloon
 New page in this section	Nieuwe pagina in deze sectie
 New pages for every group (strip, plug, cable, device …)	Nieuwe pagina's voor elke groep (klemmenstrook, stekker, kabel, apparaat …)
+New partition	Nieuwe scheidingswand
+New plate on stand-offs	Nieuwe plaat op afstandsbouten
 New potential	Nieuwe potentiaal
 New project	Nieuw project
 New project from template	Nieuw project uit sjabloon
@@ -1329,6 +1334,7 @@ New shaft	Nieuwe schacht
 New stair	Nieuwe trap
 New sub-page	Nieuwe subpagina
 New subsection	Nieuwe subsectie
+New swing frame	Nieuw zwenkframe
 New tag for {}	Nieuwe aanduiding voor {}
 New zone	Nieuwe zone
 New, empty placement scheme	Nieuw, leeg plaatsingsschema
@@ -1578,6 +1584,7 @@ Pane menu	Paneelmenu
 Panel wiring report	Rapport kastbedrading
 Panes	Panelen
 Paper	Papier
+Parallel to	Evenwijdig aan
 Parameter	Parameter
 Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verw
 Remove unused	Ongebruikte verwijderen
 Remove unused entries	Ongebruikte items verwijderen
 Remove unused project parts	Ongebruikte projectartikelen verwijderen
+Remove {}	{} verwijderen
 Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC-functieteksten bijgewerkt
 {} Vault items found for the project parts	{} Vault-items gevonden voor de projectartikelen
 {} Vault items found: review the changes in the integration window	{} Vault-items gevonden: beoordeel de wijzigingen in het integratievenster
+{} added	{} toegevoegd
 {} added to building {}	{} toegevoegd aan gebouw {}
 {} added to device {}	{} toegevoegd aan apparaat {}
 {} addresses changed	{} adressen gewijzigd
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} eigenschapsdefinities met {} waarden, inclusief de geïndexeerde
 {} rails	{} rails
 {} records, {} changes, {} conflicts, {} not found in the project	{} records, {} wijzigingen, {} conflicten, {} niet gevonden in het project
+{} removed	{} verwijderd
 {} renamed: {} pages and devices	{} hernoemd: {} pagina's en apparaten
 {} report pages output to {}	{} rapportpagina's uitgevoerd naar {}
 {} routes frozen	{} routes bevroren

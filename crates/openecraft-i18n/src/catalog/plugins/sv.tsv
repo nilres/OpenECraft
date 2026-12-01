@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Ändstöd o
 End holes from the bar end as a multiple of the width	Ändhål från skenänden som en multipel av bredden
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Yta: plate, door, left, right, rear, roof eller bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Yta: plate, door, left, right, rear, roof eller bottom; door_left och door_right för bladen på en dubbeldörr
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Fältplan: noder, avsnitt, konturer, kabelvägar, potentialutjämning och tillbehör
 Figure	Nyckeltal
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Söker efter och ersätter text i en kolumn för alla (filtrerade) rader; utan söktext fylls kolumnen med ersättningen
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem eller open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på takkrokar), tilted (lutat) eller east_west (öst-väst, platta tak); markmonterat: ground (på stolpar)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
 plug_in, saddle or wire	plug_in, saddle eller wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp eller canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc eller cable

@@ -5,6 +5,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Mounting planes in the cabinet** (#297): beside its mounting plate, its door and its
+  walls a cabinet takes plates on stand-offs, partitions and swing frames
+  (*Layout space › View › Mounting planes*, `add_mounting_plane`). Both sides of such a
+  plane carry devices, mounting rails, cable ducts and cutouts in views of their own;
+  the sheet is in the 3D view, the 3D exports, the drilling pattern and the NC data, the
+  stand-offs in the bill of materials. Wires and cables to a device on a plane are
+  routed in 3D round its sheet or through a cutout in it and through the cable ducts of
+  the plane, so their lengths are those of the real way; cable ducts on the walls of a
+  cabinet are ways of the 3D routing too. A swing frame is checked for the room it needs
+  to swing out, and what leaves it is led past its hinge with a loop. 19-inch parts are
+  mounted from the rear of a rack on its rear rails (`mount_in_rack` with `side`
+  `rear`, or *Insert › 19-inch part* with the rear wall shown). The new example
+  *Cabinet with a plate on stand-offs* shows it. A project that uses mounting planes
+  cannot be opened by older versions
+  ([panel layout](docs/features/panel-layout.md#mounting-planes)).
 - **Auto-connect wires every pole** (#338): placing or moving a multi-pole symbol
   such as a 3- or 4-pole main contact under another one drew a wire for the middle pole
   only, because the outer poles of the wide symbol were taken to face sideways. The

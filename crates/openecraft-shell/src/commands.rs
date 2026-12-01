@@ -259,6 +259,7 @@ pub enum Cmd {
     LayoutDoor,
     LayoutDoorInside,
     LayoutWalls,
+    LayoutPlanes,
     Layout3d,
     LayoutWires,
     LayoutDuctFill,
@@ -866,6 +867,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutWalls, "layout_walls", tr_const!("Walls"), I::Wall)
         .menu()
         .tip(tr_const!("Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts")),
+    d(C::LayoutPlanes, "layout_planes", tr_const!("Mounting planes"), I::Planes)
+        .menu()
+        .tip(tr_const!("Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one")),
     d(C::Layout3d, "layout_3d", tr_const!("3D view"), I::Cube).toggle(),
     d(C::LayoutWires, "layout_wires", tr_const!("Wires"), I::Wire).toggle(),
     d(C::LayoutDuctFill, "layout_duct_fill", tr_const!("Duct fill"), I::Duct).toggle().tip(tr_const!("Colour the cable ducts by their fill level")),

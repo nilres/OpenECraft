@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Кінце�
 End holes from the bar end as a multiple of the width	Кінцеві отвори від кінця шини як кратне ширини
 End: device tag and connection point, e.g. -S1:14	Кінець: позначення пристрою та точка підключення, напр. -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Грань: plate, door, left, right, rear, roof або bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Грань: plate, door, left, right, rear, roof або bottom; door_left і door_right для стулок двостулкових дверей
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Польовий план: вузли, ділянки, контури, траси, вирівнювання потенціалів і аксесуари
 Figure	Показник
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Знаходить і замінює текст у стовпці всіх (відфільтрованих) рядків; без тексту пошуку стовпець заповнюється заміною
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem або open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond або accessory
 numbers or letters	numbers або letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на покрівельних гаках), tilted (з нахилом) або east_west (схід-захід, пласкі дахи); наземне поле: ground (на стійках)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof або bottom
 plug_in, saddle or wire	plug_in, saddle або wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp або canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc або cable

@@ -1379,7 +1379,7 @@ impl PanelUi {
                             let side = wall_side(&mut s, Face::Bottom, bx, false, false);
                             add_box(&mut s, 0, side, None, min, max, color, None, None, false);
                         }
-                        Role::MountingPlate | Role::Body | Role::RackRails => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
+                        Role::MountingPlate | Role::Body | Role::RackRails | Role::Plane(_) | Role::Standoffs(_) => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
                         Role::Plinth | Role::BayingKit => add_box(&mut s, 0, None, None, min, max, color, None, None, false),
                     }
                 }

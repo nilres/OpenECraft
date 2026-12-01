@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Batentes fi
 End holes from the bar end as a multiple of the width	Furos de extremidade a partir do fim da barra como múltiplo da largura
 End: device tag and connection point, e.g. -S1:14	Fim: identificador de dispositivo e ponto de conexão, por exemplo, -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Face: plate, door, left, right, rear, roof ou bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Face: plate, door, left, right, rear, roof ou bottom; door_left e door_right para as folhas de uma porta dupla
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Plano de campo: nós, trechos, contornos, rotas, equipotencializações e acessórios
 Figure	Indicador
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Localiza e substitui texto em uma coluna de todas as linhas (filtradas); sem texto a localizar, a coluna é preenchida com a substituição
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem ou open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof ou bottom
 plug_in, saddle or wire	plug_in, saddle ou wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp ou canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc ou cable

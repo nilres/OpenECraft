@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
+Hinge	Zsanér
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	A helyiségek m
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	A 3D nézetben elhagyja az összes kábelcsatorna fedelét: a bennük lévő vezetékek láthatók
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
 Leave repeated values of the first column blank	Az első oszlop ismétlődő értékeinek üresen hagyása
+Left / top edge	Bal / felső él
 Left button	Bal gomb
 Left edges	Bal élek
 Left leaf	Bal szárny
@@ -1240,6 +1242,7 @@ Mounted on	Szerelve erre
 Mounting assistant: the panel items in mounting order with their place and part	Szerelési asszisztens: az elrendezési elemek szerelési sorrendben, helyükkel és alkatrészükkel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Szerelési szabad tér egymás mellett; az alkatrészek hozzáadják a sajátjukat (Clearance left / right)
 Mounting height: {}	Szerelési magasság: {}
+Mounting planes	Szerelősíkok
 Mounting plate: {} holes, {} cutouts	Szerelőlap: {} furat, {} kivágás
 Mounting system	Szerelőrendszer
 Mouse	Egér
@@ -1309,6 +1312,8 @@ New page after the current one	Új oldal az aktuális után
 New page from template	Új oldal sablonból
 New page in this section	Új oldal ebben a szakaszban
 New pages for every group (strip, plug, cable, device …)	Új oldalak minden csoporthoz (léc, csatlakozódugó, kábel, készülék …)
+New partition	Új válaszfal
+New plate on stand-offs	Új lap távtartókon
 New potential	Új potenciál
 New project	Új projekt
 New project from template	Új projekt sablonból
@@ -1329,6 +1334,7 @@ New shaft	Új akna
 New stair	Új lépcső
 New sub-page	Új aloldal
 New subsection	Új alszakasz
+New swing frame	Új lengőkeret
 New tag for {}	Új azonosító ehhez: {}
 New zone	Új zóna
 New, empty placement scheme	Új, üres elhelyezési séma
@@ -1578,6 +1584,7 @@ Pane menu	Panelmenü
 Panel wiring report	Szekrényhuzalozási kimutatás
 Panes	Panelek
 Paper	Papír
+Parallel to	Párhuzamos ezzel
 Parameter	Paraméter
 Parameters	Paraméterek
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	A paramétereket a program akkor kérdezi le, amikor a sablonból projekt indul; a képletek további értékeket számítanak ki. Mindkettő kitölti a {NAME} helyőrzőt a projekt szövegeiben. A feltétellel (REPORTS=yes) rendelkező oldal kimarad, ha a feltétel nem teljesül.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltáv
 Remove unused	Nem használtak eltávolítása
 Remove unused entries	Nem használt bejegyzések eltávolítása
 Remove unused project parts	Nem használt projektalkatrészek eltávolítása
+Remove {}	{} eltávolítása
 Remove {} old marks	{} régi jelölés eltávolítása
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC-funkciószöveg frissítve
 {} Vault items found for the project parts	{} Vault-elem található a projektalkatrészekhez
 {} Vault items found: review the changes in the integration window	{} Vault-elem található: tekintse át a változásokat az integrációs ablakban
+{} added	{} hozzáadva
 {} added to building {}	{} hozzáadva a(z) {} épülethez
 {} added to device {}	{} hozzáadva a(z) {} eszközhöz
 {} addresses changed	{} cím módosítva
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} tulajdonságdefiníció {} értékkel, az indexelteket is beleértve
 {} rails	{} sín
 {} records, {} changes, {} conflicts, {} not found in the project	{} rekord, {} változás, {} ütközés, {} nem található a projektben
+{} removed	{} eltávolítva
 {} renamed: {} pages and devices	{} átnevezve: {} oldal és készülék
 {} report pages output to {}	{0} kimutatásoldal kiadva ide: {1}
 {} routes frozen	{} nyomvonal rögzítve

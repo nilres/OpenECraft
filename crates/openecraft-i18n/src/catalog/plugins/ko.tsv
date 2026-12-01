@@ -279,7 +279,6 @@ End brackets and end plates from the tech data of the terminal parts	단자 부�
 End holes from the bar end as a multiple of the width	바 끝에서 끝 구멍까지의 거리(폭의 배수)
 End: device tag and connection point, e.g. -S1:14	끝: 장치 태그 및 연결 지점(예: -S1:14)
 Face: plate, door, left, right, rear, roof or bottom	면: plate, door, left, right, rear, roof 또는 bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	면: plate, door, left, right, rear, roof 또는 bottom; 양문형 도어의 날개는 door_left 및 door_right
 Field plan: nodes, segments, outlines, routes, bonds and accessories	필드 계획: 노드, 구간, 외곽선, 경로, 본딩 및 부속품
 Figure	지표
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	모든 (필터링된) 행의 열에서 텍스트를 찾아 바꿉니다. 찾을 텍스트가 없으면 열을 바꿀 텍스트로 채웁니다
@@ -1106,7 +1105,6 @@ mounted, problem or open	mounted, problem 또는 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
 plug_in, saddle or wire	plug_in, saddle 또는 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp 또는 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 또는 cable

@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
+Hinge	Menteşe
 Holder distance	Tutucu aralığı
 Holders on the roof	Çatıdaki tutucular
 Holders on the walls	Duvarlardaki tutucular
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
+Left / top edge	Sol / üst kenar
 Left button	Sol düğme
 Left edges	Sol kenarlar
 Left leaf	Sol kanat
@@ -1240,6 +1242,7 @@ Mounted on	Montaj yeri
 Mounting assistant: the panel items in mounting order with their place and part	Montaj yardımcısı: montaj sırasına göre pano öğeleri, yerleri ve parçalarıyla
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Yan yana montaj mesafesi; parçalar kendi mesafelerini ekler (Clearance left / right)
 Mounting height: {}	Montaj yüksekliği: {}
+Mounting planes	Montaj düzlemleri
 Mounting plate: {} holes, {} cutouts	Montaj plakası: {} delik, {} kesim
 Mounting system	Montaj sistemi
 Mouse	Fare
@@ -1309,6 +1312,8 @@ New page after the current one	Geçerli sayfadan sonra yeni sayfa
 New page from template	Şablondan yeni sayfa
 New page in this section	Bu bölümde yeni sayfa
 New pages for every group (strip, plug, cable, device …)	Her grup (şerit, fiş, kablo, cihaz …) için yeni sayfalar
+New partition	Yeni bölme
+New plate on stand-offs	Mesafe parçalı yeni plaka
 New potential	Yeni potansiyel
 New project	Yeni proje
 New project from template	Şablondan yeni proje
@@ -1329,6 +1334,7 @@ New shaft	Yeni şaft
 New stair	Yeni merdiven
 New sub-page	Yeni alt sayfa
 New subsection	Yeni alt bölüm
+New swing frame	Yeni döner çerçeve
 New tag for {}	{} için yeni etiket
 New zone	Yeni bölge
 New, empty placement scheme	Yeni, boş yerleştirme şeması
@@ -1578,6 +1584,7 @@ Pane menu	Panel menüsü
 Panel wiring report	Pano kablolama raporu
 Panes	Paneller
 Paper	Kâğıt
+Parallel to	Şuna paralel
 Parameter	Parametre
 Parameters	Parametreler
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Şablondan bir proje başlatılırken parametreler sorulur; formüller başka değerleri hesaplar. Her ikisi de projenin metinlerindeki {NAME} yer tutucularını doldurur. Koşulu olan bir sayfa (REPORTS=yes), koşul sağlanmadığında dışarıda bırakılır.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldı
 Remove unused	Kullanılmayanları kaldır
 Remove unused entries	Kullanılmayan girdileri kaldır
 Remove unused project parts	Kullanılmayan proje parçalarını kaldır
+Remove {}	{} kaldır
 Remove {} old marks	{} eski işareti kaldır
 Removes the definitions no page or device uses	Hiçbir sayfanın veya cihazın kullanmadığı tanımları kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC fonksiyon metni güncellendi
 {} Vault items found for the project parts	Proje parçaları için {} Vault öğesi bulundu
 {} Vault items found: review the changes in the integration window	{} Vault öğesi bulundu: değişiklikleri entegrasyon penceresinde inceleyin
+{} added	{} eklendi
 {} added to building {}	{1} binasına {0} eklendi
 {} added to device {}	{} cihaza eklendi: {}
 {} addresses changed	{} adres değiştirildi
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} özellik tanımı, indeksliler dahil {} değer
 {} rails	{} ray
 {} records, {} changes, {} conflicts, {} not found in the project	{} kayıt, {} değişiklik, {} çakışma, {} tanesi projede bulunamadı
+{} removed	{} kaldırıldı
 {} renamed: {} pages and devices	{} yeniden adlandırıldı: {} sayfa ve cihaz
 {} report pages output to {}	{} rapor sayfası {} hedefine çıktı olarak verildi
 {} routes frozen	{} güzergâh donduruldu

@@ -28,6 +28,7 @@ mod grips_ui;
 mod nav3d;
 mod new_enclosure;
 mod plan;
+mod planes_ui;
 mod routing_ui;
 mod scene3d;
 pub mod site_plan;
@@ -1855,10 +1856,12 @@ impl PanelUi {
                     ui.end_row();
                     ui.label(tr("Mounted on"));
                     let before = it.face;
-                    let faces = part.as_ref().filter(|_| it.kind == ItemKind::Accessory).map(panel::allowed_faces).unwrap_or(Face::ALL.to_vec());
-                    egui::ComboBox::from_id_salt("itemface").selected_text(it.face.title()).show_ui(ui, |ui| {
+                    // Every face of the cabinet with the sides of its mounting planes; an
+                    // accessory only where its part allows it.
+                    let faces = part.as_ref().filter(|_| it.kind == ItemKind::Accessory).map(panel::allowed_faces).unwrap_or_else(|| Face::ALL.into_iter().chain(panel::plane_faces(e)).collect());
+                    egui::ComboBox::from_id_salt("itemface").selected_text(e.face_title(it.face)).show_ui(ui, |ui| {
                         for f in faces {
-                            ui.selectable_value(&mut it.face, f, f.title());
+                            ui.selectable_value(&mut it.face, f, e.face_title(f));
                         }
                     });
                     if it.face != before {
@@ -2243,6 +2246,7 @@ impl PanelUi {
                 }
             });
         });
+        self.planes_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         ui.horizontal(|ui| {
@@ -2339,19 +2343,21 @@ impl PanelUi {
                 }
             });
         }
-        if self.face.is_wall() {
-            let face = self.face;
-            let n = openecraft_core::production::holes_on(e, &prj.parts, face).len();
-            ui.label(tr_fmt!("{}: {} holes, {} cutouts", face.title(), n, openecraft_core::production::openings(e, &prj.parts, face).len()));
+        if self.face.is_wall() || matches!(self.face, Face::Plane(..)) {
+            // The sheet of the face shown: a wall, or a mounting plane with what is on
+            // both of its sides.
+            let sheet = panel::Sheet::from(self.face);
+            let n = openecraft_core::production::sheet_holes(e, &prj.parts, sheet).len();
+            ui.label(tr_fmt!("{}: {} holes, {} cutouts", sheet.title(e), n, openecraft_core::production::sheet_openings(e, &prj.parts, sheet).len()));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("NC data of this face (DXF)")).clicked() {
-                    self.export = Some((ei, face.into(), NcFormat::Dxf));
+                    self.export = Some((ei, sheet, NcFormat::Dxf));
                 }
                 if icons::text_button(ui, Icon::Download, tr("NC data of this face (DWG)")).clicked() {
-                    self.export = Some((ei, face.into(), NcFormat::Dwg));
+                    self.export = Some((ei, sheet, NcFormat::Dwg));
                 }
                 if icons::text_button(ui, Icon::Download, tr("Drilling list of this face (CSV)")).clicked() {
-                    self.export = Some((ei, face.into(), NcFormat::Csv));
+                    self.export = Some((ei, sheet, NcFormat::Csv));
                 }
             });
         }
@@ -4109,9 +4115,11 @@ impl PanelUi {
                     if db.get(&p.number).is_some() {
                         parts::ensure_in_project(prj, db, &p.number);
                     }
-                    match panel::mount_in_rack(prj, ei, &p.number, None) {
+                    // From the side of the rack that is shown: its rear, otherwise its front.
+                    let face = if self.face == Face::Rear && self.view == View::Front { Face::Rear } else { Face::Plate };
+                    match panel::mount_in_rack_on(prj, ei, &p.number, None, face) {
                         Ok(id) => {
-                            self.front_face(Face::Plate, false);
+                            self.front_face(face, false);
                             self.select_item(id);
                             self.status = tr_fmt!("{} mounted in the rack", p.number);
                         }
@@ -4319,6 +4327,11 @@ impl PanelUi {
                             let (z, d) = match self.face {
                                 Face::Plate => (-PLATE_THICKNESS, PLATE_THICKNESS),
                                 Face::Door => (0.0, 2.0),
+                                // Through the sheet of a mounting plane.
+                                f @ Face::Plane(..) => {
+                                    let sheet = panel::plane_of(&prj.layout.enclosures[ei], f).map_or(PLATE_THICKNESS, |pl| pl.thickness);
+                                    (-sheet, sheet)
+                                }
                                 _ => (-t, t),
                             };
                             prj.layout.enclosures[ei].items.push(PanelItem { id, kind: ItemKind::Cutout, x, y, w, h, z, d, face: self.face, ..Default::default() });

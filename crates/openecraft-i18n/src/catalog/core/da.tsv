@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hovedtavle for lavspænding i en industrivirksomhed
 15 · Plant with buildings, levels and a shaft	15 · Anlæg med bygninger, etager og et skakt
 16 · Office building with roof, stair and installation	16 · Kontorbygning med tag, trappe og installation
+18 · Cabinet with a plate on stand-offs	18 · Skab med en plade på afstandsbolte
 2 · Relay with self-holding contact	2 · Relæ med selvhold
 3 · Star-delta motor starter	3 · Stjerne-trekant-start
 3/2 directional valve	3/2-retningsventil
@@ -942,6 +943,7 @@ Mounting diameter	Monteringsdiameter
 Mounting layout	Monteringslayout
 Mounting layout pages	Sider med monteringslayout
 Mounting marks	Monteringsmarkeringer
+Mounting plane	Monteringsplan
 Mounting position	Monteringsposition
 Mounting rails go on the walls and the ceiling	Monteringsskinner sidder på væggene og loftet
 Mounting site	Monteringssted
@@ -1173,6 +1175,8 @@ Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
+Partition	Skillevæg
+Partition {}	Skillevæg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikler kræver data for effekttab til verifikation af temperaturstigning (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
@@ -1208,6 +1212,8 @@ Plant number	Anlægsnummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Anlægsstruktur efter IEC 81346 (funktioner og placeringer), sideafsnit, enstregsdiagram, en pumpe med direkte start og en med frekvensomformer, PLC-kort med digitale og analoge kanaler, et sensorstik og PLC-tildelingen.
 Plastic	Plast
 Plastic enclosure	Plastkapsling
+Plate on stand-offs	Plade på afstandsbolte
+Plate {}	Plade {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -1614,6 +1620,8 @@ Surge protection type	Type af overspændingsbeskyttelse
 Surge protection where required	Overspændingsbeskyttelse, hvor det kræves
 Surge protective device	Overspændingsbeskyttelse
 Surge suppressor	Overspændingsafleder
+Swing frame	Svingramme
+Swing frame {}	Svingramme {}
 Switch, 1-pole (installation)	Afbryder, 1-polet (installation)
 Switch-disconnector (single-line)	Lastadskiller (enstreget)
 Switch-disconnector 1-pole	Lastadskiller 1-polet
@@ -1949,6 +1957,7 @@ equals	er lig med
 exhaust	udluftning
 file format version added	filformatversion tilføjet
 filter fan {} m³/h	filterventilator {} m³/h
+free on the rear	ledigt bagtil
 frozen	fastlåst
 gold	guld
 green	grøn
@@ -2022,6 +2031,7 @@ white	hvid
 working	arbejds
 yellow	gul
 {} (multi-line)	{} (flerstreget)
+{} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
@@ -2032,6 +2042,12 @@ yellow	gul
 {} differences taken over	{} forskelle overtaget
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
 {} fits none of the parts of {}	{} passer ikke til nogen artikel i {}
+{} from above	{} ovenfra
+{} from behind	{} bagfra
+{} from below	{} nedefra
+{} from the front	{} forfra
+{} from the left	{} fra venstre
+{} from the right	{} fra højre
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dør eller vindue {}

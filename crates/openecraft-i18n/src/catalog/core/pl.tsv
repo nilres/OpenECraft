@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Główna rozdzielnica niskiego napięcia zakładu przemysłowego
 15 · Plant with buildings, levels and a shaft	15 · Instalacja z budynkami, kondygnacjami i szybem
 16 · Office building with roof, stair and installation	16 · Budynek biurowy z dachem, schodami i instalacją
+18 · Cabinet with a plate on stand-offs	18 · Szafa z płytą na kołkach dystansowych
 2 · Relay with self-holding contact	2 · Przekaźnik z podtrzymaniem
 3 · Star-delta motor starter	3 · Rozrusznik gwiazda-trójkąt
 3/2 directional valve	Zawór rozdzielający 3/2
@@ -942,6 +943,7 @@ Mounting diameter	Średnica montażowa
 Mounting layout	Plan montażu
 Mounting layout pages	Strony planu montażowego
 Mounting marks	Znaczniki montażu
+Mounting plane	Płaszczyzna montażowa
 Mounting position	Położenie montażowe
 Mounting rails go on the walls and the ceiling	Szyny montażowe montuje się na ścianach i suficie
 Mounting site	Miejsce zamocowania
@@ -1173,6 +1175,8 @@ Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa
+Partition	Przegroda
+Partition {}	Przegroda {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artykuły wymagają danych o stratach mocy do weryfikacji przyrostu temperatury (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
 Passing NO contact, on actuation	Styk zwierny przelotowy, przy zadziałaniu
@@ -1208,6 +1212,8 @@ Plant number	Numer instalacji
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struktura instalacji według IEC 81346 (funkcje i lokalizacje), sekcje stron, schemat jednokreskowy, pompa z rozruchem bezpośrednim i pompa z przemiennikiem częstotliwości, karty PLC z kanałami cyfrowymi i analogowymi, wtyk czujnika i przydział PLC.
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
+Plate on stand-offs	Płyta na kołkach dystansowych
+Plate {}	Płyta {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -1616,6 +1622,8 @@ Surge protection type	Typ ochrony przeciwprzepięciowej
 Surge protection where required	Ochrona przeciwprzepięciowa tam, gdzie jest wymagana
 Surge protective device	Ogranicznik przepięć
 Surge suppressor	Ogranicznik przepięć
+Swing frame	Rama uchylna
+Swing frame {}	Rama uchylna {}
 Switch, 1-pole (installation)	Łącznik jednobiegunowy (instalacyjny)
 Switch-disconnector (single-line)	Rozłącznik (jednokreskowy)
 Switch-disconnector 1-pole	Rozłącznik 1-biegunowy
@@ -1951,6 +1959,7 @@ equals	jest równe
 exhaust	odpowietrzenie
 file format version added	dodano wersję formatu pliku
 filter fan {} m³/h	wentylator z filtrem {} m³/h
+free on the rear	wolne z tyłu
 frozen	zamrożony
 gold	złoty
 green	zielony
@@ -2024,6 +2033,7 @@ white	biały
 working	robocze
 yellow	żółty
 {} (multi-line)	{} (wielokreskowy)
+{} (rear)	{} (tył)
 {} (routed)	{} (poprowadzony)
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nie jest przyłączone do połączeń wyrównawczych
@@ -2034,6 +2044,12 @@ yellow	żółty
 {} differences taken over	Przejęte różnice: {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
 {} fits none of the parts of {}	{} nie pasuje do żadnej części {}
+{} from above	{} – widok z góry
+{} from behind	{} – widok z tyłu
+{} from below	{} – widok z dołu
+{} from the front	{} – widok z przodu
+{} from the left	{} – widok z lewej
+{} from the right	{} – widok z prawej
 {} frozen routes changed their length	Zamrożone trasy, które zmieniły długość: {}
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nie ma drzwi ani okna {}

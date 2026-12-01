@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Quadro generale di bassa tensione di uno stabilimento industriale
 15 · Plant with buildings, levels and a shaft	15 · Impianto con edifici, piani e un cavedio
 16 · Office building with roof, stair and installation	16 · Edificio per uffici con tetto, scala e impianto
+18 · Cabinet with a plate on stand-offs	18 · Armadio con una piastra su distanziali
 2 · Relay with self-holding contact	2 · Relè con autoritenuta
 3 · Star-delta motor starter	3 · Avviamento stella-triangolo
 3/2 directional valve	Valvola distributrice 3/2
@@ -942,6 +943,7 @@ Mounting diameter	Diametro di montaggio
 Mounting layout	Layout di montaggio
 Mounting layout pages	Pagine del layout di montaggio
 Mounting marks	Contrassegni di montaggio
+Mounting plane	Piano di montaggio
 Mounting position	Posizione di montaggio
 Mounting rails go on the walls and the ceiling	Le guide di montaggio vanno sulle pareti e sul soffitto
 Mounting site	Sito di montaggio
@@ -1173,6 +1175,8 @@ Part note	Nota articolo
 Part numbers	Codici articolo
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
+Partition	Parete divisoria
+Partition {}	Divisorio {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Gli articoli richiedono dati di potenza dissipata per la verifica della sovratemperatura (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzioni
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
@@ -1208,6 +1212,8 @@ Plant number	Numero impianto
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struttura dell'impianto secondo IEC 81346 (funzioni e ubicazioni), sezioni di pagine, schema unifilare, una pompa ad avviamento diretto e una con inverter, schede PLC con canali digitali e analogici, un connettore del sensore e l'assegnazione del PLC.
 Plastic	Plastica
 Plastic enclosure	Custodia in plastica
+Plate on stand-offs	Piastra su distanziali
+Plate {}	Piastra {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
@@ -1614,6 +1620,8 @@ Surge protection type	Tipo di protezione da sovratensioni
 Surge protection where required	Protezione contro le sovratensioni dove richiesta
 Surge protective device	Limitatore di sovratensione
 Surge suppressor	Limitatore di sovratensione
+Swing frame	Telaio girevole
+Swing frame {}	Telaio girevole {}
 Switch, 1-pole (installation)	Interruttore unipolare (installazione)
 Switch-disconnector (single-line)	Interruttore di manovra-sezionatore (unifilare)
 Switch-disconnector 1-pole	Interruttore di manovra-sezionatore unipolare
@@ -1949,6 +1957,7 @@ equals	è uguale a
 exhaust	scarico
 file format version added	versione del formato di file aggiunta
 filter fan {} m³/h	ventilatore con filtro {} m³/h
+free on the rear	libero sul retro
 frozen	congelato
 gold	oro
 green	verde
@@ -2022,6 +2031,7 @@ white	bianco
 working	lavoro
 yellow	giallo
 {} (multi-line)	{} (multifilare)
+{} (rear)	{} (retro)
 {} (routed)	{} (instradato)
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
@@ -2032,6 +2042,12 @@ yellow	giallo
 {} differences taken over	{} differenze acquisite
 {} duplicate ids renumbered	{} ID duplicati rinumerati
 {} fits none of the parts of {}	{} non è compatibile con nessun articolo di {}
+{} from above	{} visto dall'alto
+{} from behind	{} visto da dietro
+{} from below	{} visto dal basso
+{} from the front	{} visto da davanti
+{} from the left	{} visto da sinistra
+{} from the right	{} visto da destra
 {} frozen routes changed their length	{} percorsi congelati hanno cambiato lunghezza
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
 {} has no door or window {}	{} non ha porta né finestra {}

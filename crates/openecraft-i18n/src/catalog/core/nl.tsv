@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hoofdverdeler laagspanning van een industriebedrijf
 15 · Plant with buildings, levels and a shaft	15 · Installatie met gebouwen, verdiepingen en een schacht
 16 · Office building with roof, stair and installation	16 · Kantoorgebouw met dak, trap en installatie
+18 · Cabinet with a plate on stand-offs	18 · Kast met een plaat op afstandsbouten
 2 · Relay with self-holding contact	2 · Relais met zelfhouding
 3 · Star-delta motor starter	3 · Ster-driehoekstarter
 3/2 directional valve	3/2-wegventiel
@@ -942,6 +943,7 @@ Mounting diameter	Inbouwdiameter
 Mounting layout	Montageplan
 Mounting layout pages	Pagina's van de montagelay-out
 Mounting marks	Montagemarkeringen
+Mounting plane	Montagevlak
 Mounting position	Inbouwpositie
 Mounting rails go on the walls and the ceiling	Montagerails horen op de wanden en het plafond
 Mounting site	Montageplaats
@@ -1175,6 +1177,8 @@ Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
+Partition	Scheidingswand
+Partition {}	Scheidingswand {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikelen hebben gegevens over vermogensverlies nodig voor de verificatie van de temperatuurstijging (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
 Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
@@ -1210,6 +1214,8 @@ Plant number	Installatienummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Installatiestructuur volgens IEC 81346 (functies en locaties), paginasecties, eenlijnschema, een pomp met directe start en een met frequentieregelaar, PLC-kaarten met digitale en analoge kanalen, een sensorstekker en de PLC-toewijzing.
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
+Plate on stand-offs	Plaat op afstandsbouten
+Plate {}	Plaat {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
@@ -1616,6 +1622,8 @@ Surge protection type	Type overspanningsbeveiliging
 Surge protection where required	Overspanningsbeveiliging waar vereist
 Surge protective device	Overspanningsbeveiliging
 Surge suppressor	Overspanningsbegrenzer
+Swing frame	Zwenkframe
+Swing frame {}	Zwenkframe {}
 Switch, 1-pole (installation)	Schakelaar, enkelpolig (installatie)
 Switch-disconnector (single-line)	Lastscheider (eenlijnig)
 Switch-disconnector 1-pole	Lastscheider 1-polig
@@ -1951,6 +1959,7 @@ equals	is gelijk aan
 exhaust	ontluchting
 file format version added	versie van de bestandsindeling toegevoegd
 filter fan {} m³/h	filterventilator {} m³/h
+free on the rear	vrij aan de achterzijde
 frozen	bevroren
 gold	goud
 green	groen
@@ -2024,6 +2033,7 @@ white	wit
 working	werk
 yellow	geel
 {} (multi-line)	{} (meerlijnig)
+{} (rear)	{} (achter)
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
@@ -2034,6 +2044,12 @@ yellow	geel
 {} differences taken over	{} verschillen overgenomen
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
+{} from above	{} van boven
+{} from behind	{} van achteren
+{} from below	{} van onderen
+{} from the front	{} van voren
+{} from the left	{} van links
+{} from the right	{} van rechts
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no door or window {}	{} heeft geen deur of raam {}

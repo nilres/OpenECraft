@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Koncové dr
 End holes from the bar end as a multiple of the width	Koncové otvory od konce přípojnice jako násobek šířky
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Plocha: plate, door, left, right, rear, roof nebo bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Plocha: plate, door, left, right, rear, roof nebo bottom; door_left a door_right pro křídla dvoukřídlých dveří
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Plán pole: uzly, úseky, obrysy, trasy, pospojování a příslušenství
 Figure	Ukazatel
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Najde a nahradí text ve sloupci všech (filtrovaných) řádků; bez hledaného textu se sloupec vyplní náhradou
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem nebo open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond nebo accessory
 numbers or letters	numbers nebo letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na střešních hácích), tilted (skloněně) nebo east_west (východ-západ, ploché střechy); pozemní pole: ground (na sloupcích)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof nebo bottom
 plug_in, saddle or wire	plug_in, saddle nebo wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp nebo canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc nebo cable

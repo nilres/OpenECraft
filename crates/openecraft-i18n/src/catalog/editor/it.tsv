@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
+Hinge	Cerniera
 Holder distance	Distanza dei supporti
 Holders on the roof	Supporti sul tetto
 Holders on the walls	Supporti sui muri
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Ometti i soffit
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Nella vista 3D omette i coperchi di tutte le canaline: i fili al loro interno sono visibili
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
 Leave repeated values of the first column blank	Lascia vuoti i valori ripetuti della prima colonna
+Left / top edge	Bordo sinistro / superiore
 Left button	Tasto sinistro
 Left edges	Bordi sinistri
 Left leaf	Anta sinistra
@@ -1240,6 +1242,7 @@ Mounted on	Montato su
 Mounting assistant: the panel items in mounting order with their place and part	Assistente di montaggio: gli elementi del layout nell'ordine di montaggio con posizione e articolo
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Distanza di montaggio affiancata; gli articoli aggiungono la propria (Clearance left / right)
 Mounting height: {}	Altezza di montaggio: {}
+Mounting planes	Piani di montaggio
 Mounting plate: {} holes, {} cutouts	Piastra di montaggio: {} fori, {} aperture
 Mounting system	Sistema di montaggio
 Mouse	Mouse
@@ -1309,6 +1312,8 @@ New page after the current one	Nuova pagina dopo quella corrente
 New page from template	Nuova pagina da modello
 New page in this section	Nuova pagina in questa sezione
 New pages for every group (strip, plug, cable, device …)	Nuove pagine per ogni gruppo (morsettiera, connettore, cavo, dispositivo …)
+New partition	Nuovo divisorio
+New plate on stand-offs	Nuova piastra su distanziali
 New potential	Nuovo potenziale
 New project	Nuovo progetto
 New project from template	Nuovo progetto da modello
@@ -1329,6 +1334,7 @@ New shaft	Nuovo cavedio
 New stair	Nuova scala
 New sub-page	Nuova sottopagina
 New subsection	Nuova sottosezione
+New swing frame	Nuovo telaio girevole
 New tag for {}	Nuova sigla per {}
 New zone	Nuova zona
 New, empty placement scheme	Nuovo schema di posizionamento vuoto
@@ -1578,6 +1584,7 @@ Pane menu	Menu del riquadro
 Panel wiring report	Report cablatura quadro
 Panes	Riquadri
 Paper	Carta
+Parallel to	Parallelo a
 Parameter	Parametro
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	I parametri vengono richiesti quando si avvia un progetto dal modello; le formule calcolano altri valori. Entrambi compilano {NAME} nei testi del progetto. Una pagina con una condizione (REPORTS=yes) viene esclusa quando la condizione non è soddisfatta.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Rimuovi i {} messaggi non più segnala
 Remove unused	Rimuovi non utilizzati
 Remove unused entries	Rimuovi voci non utilizzate
 Remove unused project parts	Rimuovi articoli del progetto non utilizzati
+Remove {}	Rimuovi {}
 Remove {} old marks	Rimuovi {} contrassegni obsoleti
 Removes the definitions no page or device uses	Rimuove le definizioni che nessuna pagina o dispositivo utilizza
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} testi funzione PLC aggiornati
 {} Vault items found for the project parts	{} elementi di Vault trovati per gli articoli del progetto
 {} Vault items found: review the changes in the integration window	{} elementi di Vault trovati: esamina le modifiche nella finestra di integrazione
+{} added	{} aggiunto
 {} added to building {}	{} aggiunto all'edificio {}
 {} added to device {}	{} aggiunto all'apparecchio {}
 {} addresses changed	{} indirizzi modificati
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definizioni delle proprietà con {} valori, inclusi quelli indicizzati
 {} rails	{} guide
 {} records, {} changes, {} conflicts, {} not found in the project	{} record, {} modifiche, {} conflitti, {} non trovati nel progetto
+{} removed	{} rimosso
 {} renamed: {} pages and devices	{} rinominato: {} pagine e dispositivi
 {} report pages output to {}	{} pagine di report emesse in {}
 {} routes frozen	{} percorsi congelati

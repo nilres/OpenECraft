@@ -279,7 +279,6 @@ End brackets and end plates from the tech data of the terminal parts	端子部�
 End holes from the bar end as a multiple of the width	バー端からの端部穴位置 (幅に対する倍率)
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
 Face: plate, door, left, right, rear, roof or bottom	面: plate、door、left、right、rear、roof または bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	面: plate、door、left、right、rear、roof または bottom。両開き扉の扉には door_left と door_right
 Field plan: nodes, segments, outlines, routes, bonds and accessories	フィールド計画: ノード、区間、輪郭、ルート、ボンディング、付属品
 Figure	指標
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	すべての (フィルター処理された) 行の列内のテキストを検索して置換します。検索テキストがない場合、列は置換テキストで埋められます
@@ -1106,7 +1105,6 @@ mounted, problem or open	mounted、problem または open
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)
-plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof、または bottom
 plug_in, saddle or wire	plug_in、saddle または wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp、または canopen
 project, page, device, function, terminal, plc or cable	project、page、device、function、terminal、plc または cable

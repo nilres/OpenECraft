@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Tablou general de joasă tensiune al unei fabrici
 15 · Plant with buildings, levels and a shaft	15 · Instalație cu clădiri, niveluri și un puț
 16 · Office building with roof, stair and installation	16 · Clădire de birouri cu acoperiș, scară și instalație
+18 · Cabinet with a plate on stand-offs	18 · Dulap cu o placă pe distanțiere
 2 · Relay with self-holding contact	2 · Releu cu automenținere
 3 · Star-delta motor starter	3 · Pornire stea-triunghi
 3/2 directional valve	Distribuitor 3/2
@@ -942,6 +943,7 @@ Mounting diameter	Diametru de montare
 Mounting layout	Plan de montaj
 Mounting layout pages	Pagini ale planului de montaj
 Mounting marks	Marcaje de montaj
+Mounting plane	Plan de montaj
 Mounting position	Poziție de montare
 Mounting rails go on the walls and the ceiling	Șinele de montaj se pun pe pereți și pe tavan
 Mounting site	Locul montării
@@ -1173,6 +1175,8 @@ Part note	Notă articol
 Part numbers	Numere de articol
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
+Partition	Perete despărțitor
+Partition {}	Perete despărțitor {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Articolele necesită date de putere disipată pentru verificarea încălzirii (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
@@ -1208,6 +1212,8 @@ Plant number	Număr instalație
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Structura instalației conform IEC 81346 (funcții și amplasamente), secțiuni de pagini, schemă monofilară, o pompă cu pornire directă și una cu convertizor de frecvență, carduri PLC cu canale digitale și analogice, un conector de senzor și alocarea PLC.
 Plastic	Plastic
 Plastic enclosure	Carcasă din plastic
+Plate on stand-offs	Placă pe distanțiere
+Plate {}	Placă {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
@@ -1614,6 +1620,8 @@ Surge protection type	Tip de protecție la supratensiune
 Surge protection where required	Protecție la supratensiuni unde este cerută
 Surge protective device	Dispozitiv de protecție la supratensiune
 Surge suppressor	Limitator de supratensiune
+Swing frame	Cadru rabatabil
+Swing frame {}	Cadru rabatabil {}
 Switch, 1-pole (installation)	Întrerupător, monopolar (instalații)
 Switch-disconnector (single-line)	Separator de sarcină (monofilar)
 Switch-disconnector 1-pole	Separator de sarcină monopolar
@@ -1949,6 +1957,7 @@ equals	este egal cu
 exhaust	evacuare
 file format version added	versiune a formatului de fișier adăugată
 filter fan {} m³/h	ventilator cu filtru {} m³/h
+free on the rear	liber în spate
 frozen	fixat
 gold	auriu
 green	verde
@@ -2022,6 +2031,7 @@ white	alb
 working	lucru
 yellow	galben
 {} (multi-line)	{} (multifilar)
+{} (rear)	{} (spate)
 {} (routed)	{} (pozat)
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
@@ -2032,6 +2042,12 @@ yellow	galben
 {} differences taken over	{} diferențe preluate
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
 {} fits none of the parts of {}	{} nu se potrivește cu niciun articol al {}
+{} from above	{} văzut de sus
+{} from behind	{} văzut din spate
+{} from below	{} văzut de jos
+{} from the front	{} văzut din față
+{} from the left	{} văzut din stânga
+{} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no door or window {}	{} nu are ușa sau fereastra {}

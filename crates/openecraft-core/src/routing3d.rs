@@ -558,6 +558,33 @@ pub fn wire_in_3d(layout: &Layout, w: &RoutedWire) -> bool {
     (layout.routing.wires_3d || between_points(layout, w) || has_controls(layout, w)) && w.door == (None, None)
 }
 
+/// Where a route with these ends crosses the hinge of a swing frame: one of its ends
+/// is on the frame and the other is not (on the mounting plate, a wall, another plane
+/// or outside the cabinet). The enclosure of the frame, the point beside its hinge edge
+/// at the height of the end on it (layout coordinates, `pos`: [`panel::positions`]) and
+/// the name of the frame.
+fn swing_crossing(prj: &Project, pos: &[V3], ends: &[End; 2]) -> Option<(usize, V3, String)> {
+    let frame = |end: &End| -> Option<(usize, u64)> {
+        let k = end.enclosure?;
+        let e = prj.layout.enclosures.get(k)?;
+        let pl = panel::plane_of(e, e.item(end.item?)?.face)?;
+        (pl.kind == panel::PlaneKind::SwingFrame).then_some((k, pl.id))
+    };
+    let (a, b) = (frame(&ends[0]), frame(&ends[1]));
+    if a == b {
+        return None;
+    }
+    let (on, (k, id)) = match (a, b) {
+        (Some(f), _) => (&ends[0], f),
+        (None, Some(f)) => (&ends[1], f),
+        (None, None) => return None,
+    };
+    let e = &prj.layout.enclosures[k];
+    let pl = panel::plane(e, id)?;
+    let y = on.point.map_or(e.height / 2.0, |q| q[1] - pos[k][1]);
+    Some((k, add(panel::planes::hinge_point(e, pl, y), pos[k]), pl.name.clone()))
+}
+
 /// The wire has control points: it is routed in 3D through them from connection point
 /// to connection point.
 pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
@@ -571,7 +598,16 @@ pub fn has_controls(layout: &Layout, w: &RoutedWire) -> bool {
 /// them in, wires laid along the plate would run through the devices and each other.
 pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
     let open = |k: usize| layout.enclosures.get(k).is_some_and(|e| e.is_room() || !e.items.iter().any(|i| i.kind == ItemKind::Duct && i.face == Face::Plate));
-    open(w.enclosure) || open(w.last_enclosure())
+    open(w.enclosure) || open(w.last_enclosure()) || on_plane(layout, w)
+}
+
+/// An end of the wire is on a mounting plane: the wire runs through the space from the
+/// plane to its other end (over the edge of the sheet or through a cutout in it, in the
+/// cable ducts of the plane and of the mounting plate), not along the mounting plate
+/// only.
+pub fn on_plane(layout: &Layout, w: &RoutedWire) -> bool {
+    let plane = |id: u64| layout.enclosures.iter().filter(|e| !e.planes.is_empty()).any(|e| e.item(id).is_some_and(|i| matches!(i.face, Face::Plane(..))));
+    layout.enclosures.iter().any(|e| !e.planes.is_empty()) && (plane(w.items.0) || plane(w.items.1))
 }
 
 /// Wires and cables run freely through the enclosure: it has no cable duct to lay
@@ -580,7 +616,7 @@ pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
 /// bundles where they run the same way, and in a cabinet they keep to its back and its
 /// sides ([`grid::Space::mark_loose`]).
 pub fn runs_freely(e: &panel::Enclosure) -> bool {
-    let duct = |i: &PanelItem| i.kind == ItemKind::Duct && (i.face == Face::Plate || e.is_room());
+    let duct = |i: &PanelItem| i.kind == ItemKind::Duct && e.routes_in_ducts_of(i.face);
     let path = |p: &RoutingPath| p.kind.accepts(RouteKind::Wire) || p.kind.accepts(RouteKind::Cable);
     !e.items.iter().any(duct) && !e.paths.iter().any(path) && !panel::is_rack(e)
 }
@@ -1364,8 +1400,12 @@ fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netli
         _ => f32::INFINITY,
     };
     // Flush-mounted or on the surface in rooms: as set for it, otherwise as the rules say.
+    // A route from a swing frame to the cabinet gets a loop at the hinge of the frame.
     for j in &mut jobs {
         j.laying = prj.layout.laying.get(&j.key).copied().unwrap_or(prj.layout.routing.laying);
+        if j.fixed.is_none() && swing_crossing(prj, &pos, &j.ends).is_some() {
+            j.extra += panel::planes::SWING_LOOP;
+        }
     }
     jobs.sort_by(|a, b| a.class.cmp(&b.class).then(order(a.kind).cmp(&order(b.kind))).then(b.diameter.total_cmp(&a.diameter)).then(span(a).total_cmp(&span(b))).then(a.key.cmp(&b.key)));
     jobs
@@ -1502,10 +1542,20 @@ fn route(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut glands: G
         .map(|(key, points)| (key, points.into_iter().enumerate().map(|(n, (lu, q))| (n, lu, q)).collect()))
         .collect();
     let controlled = |job: &Job| job.fixed.is_none() && controls.contains_key(job.key.as_str());
-    // The control points of a job on a leg (in the line-up or room of the leg).
+    // Where the routes between a swing frame and the cabinet cross at its hinge.
+    let hinges: HashMap<&str, (usize, V3, String)> = jobs
+        .iter()
+        .filter(|job| job.fixed.is_none())
+        .filter_map(|job| {
+            let (k, at, frame) = swing_crossing(prj, &pos, &job.ends)?;
+            Some((job.key.as_str(), (lineup_of(k)?, at, frame)))
+        })
+        .collect();
+    // The control points of a job on a leg (in the line-up or room of the leg); a route
+    // without any from a swing frame is led over the hinge of the frame.
     let vias = |job: &Job, leg: &room::LegPlan| -> Vec<(usize, V3)> {
         if !controlled(job) {
-            return Vec::new();
+            return hinges.get(job.key.as_str()).filter(|h| h.0 == leg.lineup).map(|h| vec![(usize::MAX, h.1)]).unwrap_or_default();
         }
         controls[job.key.as_str()].iter().filter(|c| c.1 == leg.lineup).map(|c| (c.0, c.2)).collect()
     };
@@ -1763,6 +1813,13 @@ fn route(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut glands: G
                     Ok((w, at)) => {
                         passed.extend(vias.iter().map(|v| v.0).zip(at));
                         Some(w)
+                    }
+                    // No way over the hinge of its swing frame: the shortest way.
+                    Err(_) if !controlled(job) => {
+                        let frame = hinges.get(job.key.as_str()).map(|h| h.2.as_str()).unwrap_or_default();
+                        let message = tr_fmt!("{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.", job.kind.title(), job.label, frame);
+                        problems.push(Problem { level: Level::Warning, message, target: job.target });
+                        None
                     }
                     Err(f) => {
                         let message = controls::message(f, job.kind, &job.label, radius);
@@ -2036,7 +2093,7 @@ pub(crate) fn duct_runs(e: &panel::Enclosure, pts: &[V3]) -> Vec<panel::DuctRun>
     for s in pts.windows(2) {
         let (a, b) = (s[0], s[1]);
         let dir = sub(b, a);
-        for d in e.items.iter().filter(|i| i.kind == ItemKind::Duct && (i.face == Face::Plate || e.is_room())) {
+        for d in e.items.iter().filter(|i| i.kind == ItemKind::Duct && e.routes_in_ducts_of(i.face)) {
             let (lo, hi) = panel::item_box(e, d);
             let (mut t0, mut t1) = (0.0f32, 1.0f32);
             for i in 0..3 {

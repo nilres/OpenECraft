@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hlavní rozvaděč nízkého napětí průmyslového závodu
 15 · Plant with buildings, levels and a shaft	15 · Zařízení s budovami, podlažími a šachtou
 16 · Office building with roof, stair and installation	16 · Kancelářská budova se střechou, schodištěm a instalací
+18 · Cabinet with a plate on stand-offs	18 · Rozváděč s deskou na distančních sloupcích
 2 · Relay with self-holding contact	2 · Relé s přídržným kontaktem
 3 · Star-delta motor starter	3 · Spouštění hvězda-trojúhelník
 3/2 directional valve	Rozváděcí ventil 3/2
@@ -942,6 +943,7 @@ Mounting diameter	Montážní průměr
 Mounting layout	Montážní plán
 Mounting layout pages	Stránky montážního plánu
 Mounting marks	Značky montáže
+Mounting plane	Montážní rovina
 Mounting position	Montážní poloha
 Mounting rails go on the walls and the ceiling	Montážní lišty patří na stěny a strop
 Mounting site	Místo montáže
@@ -1173,6 +1175,8 @@ Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
+Partition	Přepážka
+Partition {}	Přepážka {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikly potřebují údaje o ztrátovém výkonu pro ověření oteplení (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrech
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
@@ -1208,6 +1212,8 @@ Plant number	Číslo zařízení
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struktura zařízení podle IEC 81346 (funkce a umístění), oddíly stránek, jednopólové schéma, čerpadlo s přímým spouštěním a čerpadlo s frekvenčním měničem, karty PLC s digitálními a analogovými kanály, konektor snímače a přiřazení PLC.
 Plastic	Plast
 Plastic enclosure	Plastová skříň
+Plate on stand-offs	Deska na distančních sloupcích
+Plate {}	Deska {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Konektory s jejich díly: senzor na M12 a ventil na M8, ventilátor a jeho termostat na leteckých konektorech GX16 a GX12, bzučák na D-sub 9 a ovládací panel na plochém kabelu mezi dvěma konektory IDC; okno konektorů ukazuje zapojení každého konektoru na jeho čelních stranách s barvami vodičů a žil.
 Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
@@ -1614,6 +1620,8 @@ Surge protection type	Typ přepěťové ochrany
 Surge protection where required	Přepěťová ochrana, kde je požadována
 Surge protective device	Přepěťová ochrana
 Surge suppressor	Omezovač přepětí
+Swing frame	Výklopný rám
+Swing frame {}	Výklopný rám {}
 Switch, 1-pole (installation)	Vypínač, jednopólový (instalace)
 Switch-disconnector (single-line)	Odpínač (jednopólový)
 Switch-disconnector 1-pole	Odpínač 1pólový
@@ -1949,6 +1957,7 @@ equals	rovná se
 exhaust	odfuk
 file format version added	doplněna verze formátu souboru
 filter fan {} m³/h	filtrační ventilátor {} m³/h
+free on the rear	volné vzadu
 frozen	zmrazeno
 gold	zlatá
 green	zelená
@@ -2022,6 +2031,7 @@ white	bílá
 working	pracovní
 yellow	žlutá
 {} (multi-line)	{} (vícepólové)
+{} (rear)	{} (vzadu)
 {} (routed)	{} (vedeno)
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
@@ -2032,6 +2042,12 @@ yellow	žlutá
 {} differences taken over	Převzato rozdílů: {}
 {} duplicate ids renumbered	Přečíslováno {} duplicitních ID
 {} fits none of the parts of {}	{} se nehodí k žádnému dílu {}
+{} from above	{} – pohled shora
+{} from behind	{} – pohled zezadu
+{} from below	{} – pohled zdola
+{} from the front	{} – pohled zepředu
+{} from the left	{} – pohled zleva
+{} from the right	{} – pohled zprava
 {} frozen routes changed their length	Zmrazené trasy se změněnou délkou: {}
 {} has no MTTFd, B10d, PL or PFHd	{} nemá MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nemá dveře ani okno {}

@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Végbakok �
 End holes from the bar end as a multiple of the width	Végfuratok a sín végétől a szélesség többszöröseként
 End: device tag and connection point, e.g. -S1:14	Vég: készülékazonosító és csatlakozási pont, pl. -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Felület: plate, door, left, right, rear, roof vagy bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Felület: plate, door, left, right, rear, roof vagy bottom; door_left és door_right a kétszárnyú ajtó szárnyaihoz
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Terepi terv: csomópontok, szakaszok, körvonalak, nyomvonalak, potenciálkiegyenlítés és tartozékok
 Figure	Mutató
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Szöveget keres és cserél az összes (szűrt) sor egy oszlopában; keresőszöveg nélkül az oszlop a cserével töltődik ki
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem vagy open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof vagy bottom
 plug_in, saddle or wire	plug_in, saddle vagy wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp vagy canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc vagy cable

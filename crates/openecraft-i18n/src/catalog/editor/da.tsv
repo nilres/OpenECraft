@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Højeste faseubalance
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Højeste spænding (tomgang ved laveste temperatur), middel- og laveste spænding (ved maksimal effekt ved middel- og højeste temperatur), strøm ved maksimal effekt, spidseffekt
 Highest: the lowest voltage	Højeste: den laveste spænding
+Hinge	Hængsel
 Holder distance	Holderafstand
 Holders on the roof	Holdere på taget
 Holders on the walls	Holdere på væggene
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Udelad rummenes
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Udelad lågene på alle kabelkanaler i 3D-visningen: lederne i dem bliver synlige
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
 Leave repeated values of the first column blank	Lad gentagne værdier i den første kolonne være tomme
+Left / top edge	Venstre / øverste kant
 Left button	Venstre knap
 Left edges	Venstre kanter
 Left leaf	Venstre fløj
@@ -1240,6 +1242,7 @@ Mounted on	Monteret på
 Mounting assistant: the panel items in mounting order with their place and part	Monteringsassistent: layoutelementerne i monteringsrækkefølge med deres plads og artikel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Monteringsafstand side om side; artikler tilføjer deres egen (Clearance left / right)
 Mounting height: {}	Monteringshøjde: {}
+Mounting planes	Monteringsplaner
 Mounting plate: {} holes, {} cutouts	Monteringsplade: {} huller, {} udskæringer
 Mounting system	Monteringssystem
 Mouse	Mus
@@ -1309,6 +1312,8 @@ New page after the current one	Ny side efter den aktuelle
 New page from template	Ny side fra skabelon
 New page in this section	Ny side i dette afsnit
 New pages for every group (strip, plug, cable, device …)	Nye sider for hver gruppe (klemrække, stik, kabel, enhed …)
+New partition	Ny skillevæg
+New plate on stand-offs	Ny plade på afstandsbolte
 New potential	Nyt potentiale
 New project	Nyt projekt
 New project from template	Nyt projekt fra skabelon
@@ -1329,6 +1334,7 @@ New shaft	Nyt skakt
 New stair	Ny trappe
 New sub-page	Ny underside
 New subsection	Nyt underafsnit
+New swing frame	Ny svingramme
 New tag for {}	Ny mærkning for {}
 New zone	Ny zone
 New, empty placement scheme	Nyt, tomt placeringsskema
@@ -1578,6 +1584,7 @@ Pane menu	Panelmenu
 Panel wiring report	Rapport over tavleledningsføring
 Panes	Paneler
 Paper	Papir
+Parallel to	Parallel med
 Parameter	Parameter
 Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Fjern de {} meddelelser, der ikke læn
 Remove unused	Fjern ubrugte
 Remove unused entries	Fjern ubrugte poster
 Remove unused project parts	Fjern ubrugte projektartikler
+Remove {}	Fjern {}
 Remove {} old marks	Fjern {} gamle markeringer
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC-funktionstekster opdateret
 {} Vault items found for the project parts	{} Vault-elementer fundet for projektartiklerne
 {} Vault items found: review the changes in the integration window	{} Vault-elementer fundet: gennemgå ændringerne i integrationsvinduet
+{} added	{} tilføjet
 {} added to building {}	{} tilføjet til bygning {}
 {} added to device {}	{} tilføjet til enhed {}
 {} addresses changed	{} adresser ændret
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} egenskabsdefinitioner med {} værdier inklusive de indekserede
 {} rails	{} skinner
 {} records, {} changes, {} conflicts, {} not found in the project	{} poster, {} ændringer, {} konflikter, {} ikke fundet i projektet
+{} removed	{} fjernet
 {} renamed: {} pages and devices	{} omdøbt: {} sider og enheder
 {} report pages output to {}	{} rapportsider udskrevet til {}
 {} routes frozen	{} føringer fastlåst

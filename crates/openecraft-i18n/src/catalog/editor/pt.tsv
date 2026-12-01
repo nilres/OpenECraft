@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
+Hinge	Dobradiça
 Holder distance	Distância dos suportes
 Holders on the roof	Suportes no telhado
 Holders on the walls	Suportes nas paredes
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
+Left / top edge	Borda esquerda / superior
 Left button	Botão esquerdo
 Left edges	Bordas esquerdas
 Left leaf	Folha esquerda
@@ -1240,6 +1242,7 @@ Mounted on	Montado em
 Mounting assistant: the panel items in mounting order with their place and part	Assistente de montagem: os itens do painel na ordem de montagem com seu local e peça
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Distância de montagem lado a lado; as peças acrescentam a sua (Clearance left / right)
 Mounting height: {}	Altura de montagem: {}
+Mounting planes	Planos de montagem
 Mounting plate: {} holes, {} cutouts	Placa de montagem: {} furos, {} recortes
 Mounting system	Sistema de montagem
 Mouse	Mouse
@@ -1309,6 +1312,8 @@ New page after the current one	Nova página após a atual
 New page from template	Nova página a partir de modelo
 New page in this section	Nova página nesta seção
 New pages for every group (strip, plug, cable, device …)	Novas páginas para cada grupo (régua, plugue, cabo, dispositivo …)
+New partition	Nova divisória
+New plate on stand-offs	Nova placa sobre espaçadores
 New potential	Novo potencial
 New project	Novo projeto
 New project from template	Novo projeto a partir de modelo
@@ -1329,6 +1334,7 @@ New shaft	Novo shaft
 New stair	Nova escada
 New sub-page	Nova subpágina
 New subsection	Nova subseção
+New swing frame	Novo quadro basculante
 New tag for {}	Novo identificador para {}
 New zone	Nova zona
 New, empty placement scheme	Novo esquema de posicionamento vazio
@@ -1578,6 +1584,7 @@ Pane menu	Menu do painel
 Panel wiring report	Relatório de fiação do painel
 Panes	Painéis
 Paper	Papel
+Parallel to	Paralelo a
 Parameter	Parâmetro
 Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Remover as {} mensagens que não são 
 Remove unused	Remover não usados
 Remove unused entries	Remover entradas não usadas
 Remove unused project parts	Remover peças do projeto não usadas
+Remove {}	Remover {}
 Remove {} old marks	Remover {} marcas antigas
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} textos de função de CLP atualizados
 {} Vault items found for the project parts	{} itens do Vault encontrados para as peças do projeto
 {} Vault items found: review the changes in the integration window	{} itens do Vault encontrados: revise as alterações na janela de integração
+{} added	{} adicionado
 {} added to building {}	{} adicionado ao edifício {}
 {} added to device {}	{} adicionado ao dispositivo {}
 {} addresses changed	{} endereços alterados
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definições de propriedade com {} valores, incluindo os indexados
 {} rails	{} trilhos
 {} records, {} changes, {} conflicts, {} not found in the project	{} registros, {} alterações, {} conflitos, {} não encontrados no projeto
+{} removed	{} removido
 {} renamed: {} pages and devices	{} renomeado: {} páginas e dispositivos
 {} report pages output to {}	{} páginas de relatório emitidas para {}
 {} routes frozen	{} rotas congeladas

@@ -2611,6 +2611,7 @@ impl Project {
             max = max.max(e.id);
             max = e.items.iter().map(|i| i.id).fold(max, u64::max);
             max = e.inner_walls.iter().map(|w| w.id).chain(e.paths.iter().map(|p| p.id)).fold(max, u64::max);
+            max = e.planes.iter().map(|p| p.id).fold(max, u64::max);
         }
         for b in &self.layout.buildings {
             max = [b.id].into_iter().chain(b.levels.iter().map(|l| l.id)).chain(b.shafts.iter().map(|s| s.id)).fold(max, u64::max);

@@ -3029,3 +3029,38 @@ fn the_view_bar_switches_the_settings_of_the_show_group() {
     let old: Prefs3d = serde_json::from_str(r#"{"door_angle":120.0}"#).unwrap();
     assert!(old.view_bar, "kept settings of before get the row");
 }
+
+#[test]
+fn mounting_planes_are_added_shown_and_removed_in_the_layout() {
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let mut ui = PanelUi::default();
+    // A plate parallel to the face shown, its front shown at once.
+    let plate = ui.add_plane(&mut prj, panel::PlaneKind::Plate).unwrap();
+    assert_eq!((ui.face, ui.view), (Face::Plane(plate, 0), View::Front));
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], plate).unwrap().base, Face::Plate);
+    // Every tool of the mounting plate works on a plane; routes are drawn on it.
+    assert!([Tool::Rail, Tool::Duct, Tool::Busbar, Tool::Cutout].iter().all(|t| ui.tool_allowed(t)));
+    assert!(ui.routes_on_face(&prj, 0));
+    // A partition parallel to the wall shown, otherwise to the left side.
+    let middle = ui.add_plane(&mut prj, panel::PlaneKind::Partition).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], middle).unwrap().base, Face::Left);
+    ui.front_face(Face::Roof, false);
+    let shelf = ui.add_plane(&mut prj, panel::PlaneKind::Partition).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], shelf).unwrap().base, Face::Roof);
+    ui.front_face(Face::Left, false);
+    let frame = ui.add_plane(&mut prj, panel::PlaneKind::SwingFrame).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], frame).unwrap().base, Face::Plate);
+    // What is on a removed plane goes with it; the mounting plate is shown again.
+    let id = prj.new_id();
+    prj.layout.enclosures[0].items.push(PanelItem { id, face: Face::Plane(frame, 1), w: 40.0, h: 40.0, d: 20.0, ..Default::default() });
+    ui.select_item(id);
+    ui.remove_plane(&mut prj, frame);
+    assert_eq!(ui.face, Face::Plate);
+    assert!(ui.selection.is_empty() && prj.layout.enclosures[0].items.is_empty());
+    assert_eq!(prj.layout.enclosures[0].planes.len(), 3);
+    // A room has no planes: nothing is added.
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    ui.enclosure = room;
+    assert!(ui.add_plane(&mut prj, panel::PlaneKind::Plate).is_none());
+}

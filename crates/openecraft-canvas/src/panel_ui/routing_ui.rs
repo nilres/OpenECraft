@@ -549,7 +549,7 @@ impl PanelUi {
     /// The front view shows the routed cables and tubes on its face: over the mounting
     /// plate of a cabinet, on every face of a room (seen as from the face).
     pub(super) fn routes_on_face(&self, prj: &Project, ei: usize) -> bool {
-        self.face == Face::Plate || prj.layout.enclosures.get(ei).is_some_and(|e| e.is_room())
+        matches!(self.face, Face::Plate | Face::Plane(..)) || prj.layout.enclosures.get(ei).is_some_and(|e| e.is_room())
     }
 
     /// The routed cables and tubes of enclosure `ei` seen on the face shown (on the faces

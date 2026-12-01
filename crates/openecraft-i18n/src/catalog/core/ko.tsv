@@ -1147,6 +1147,7 @@ Part note	부품 메모
 Part numbers	부품 번호
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
+Partition	격벽
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	온도 상승 검증을 위해 부품에 전력 손실 데이터가 필요합니다(IEC 61439-1, 10.10)
 Passing NO contact, both directions	순간 a접점, 양방향
 Passing NO contact, on actuation	순간 a접점, 작동 시

@@ -281,7 +281,6 @@ End brackets and end plates from the tech data of the terminal parts	Päätytuet
 End holes from the bar end as a multiple of the width	Päätyreiät kiskon päästä leveyden monikertana
 End: device tag and connection point, e.g. -S1:14	Loppu: laitetunnus ja liitäntäpiste, esim. -S1:14
 Face: plate, door, left, right, rear, roof or bottom	Pinta: plate, door, left, right, rear, roof tai bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Pinta: plate, door, left, right, rear, roof tai bottom; door_left ja door_right kaksilehtisen oven lehdille
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Kenttäsuunnitelma: solmut, osuudet, ääriviivat, reitit, potentiaalintasaukset ja tarvikkeet
 Figure	Tunnusluku
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Etsii ja korvaa tekstiä kaikkien (suodatettujen) rivien sarakkeessa; ilman hakutekstiä sarake täytetään korvaavalla tekstillä
@@ -1112,7 +1111,6 @@ mounted, problem or open	mounted, problem tai open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond tai accessory
 numbers or letters	numbers tai letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (kattokoukuilla), tilted (kallistettuna) tai east_west (itä-länsi, tasakatot); maa-asennus: ground (paaluilla)
-plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof tai bottom
 plug_in, saddle or wire	plug_in, saddle tai wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp tai canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc tai cable

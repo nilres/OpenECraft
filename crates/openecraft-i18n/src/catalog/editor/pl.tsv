@@ -945,6 +945,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
+Hinge	Zawias
 Holder distance	Odstęp uchwytów
 Holders on the roof	Uchwyty na dachu
 Holders on the walls	Uchwyty na ścianach
@@ -1115,6 +1116,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Pomiń sufity p
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	W widoku 3D pomija pokrywy wszystkich korytek kablowych: przewody w nich są widoczne
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
 Leave repeated values of the first column blank	Pozostaw puste powtarzające się wartości pierwszej kolumny
+Left / top edge	Lewa / górna krawędź
 Left button	Lewy przycisk
 Left edges	Lewe krawędzie
 Left leaf	Lewe skrzydło
@@ -1241,6 +1243,7 @@ Mounted on	Zamontowany na
 Mounting assistant: the panel items in mounting order with their place and part	Asystent montażu: elementy zabudowy w kolejności montażu z miejscem i artykułem
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Odstęp montażowy obok siebie; artykuły dodają własny (Clearance left / right)
 Mounting height: {}	Wysokość montażu: {}
+Mounting planes	Płaszczyzny montażowe
 Mounting plate: {} holes, {} cutouts	Płyta montażowa: otwory: {}, wycięcia: {}
 Mounting system	System montażowy
 Mouse	Mysz
@@ -1310,6 +1313,8 @@ New page after the current one	Nowa strona po bieżącej
 New page from template	Nowa strona z szablonu
 New page in this section	Nowa strona w tej sekcji
 New pages for every group (strip, plug, cable, device …)	Nowe strony dla każdej grupy (listwa, wtyk, kabel, urządzenie …)
+New partition	Nowa przegroda
+New plate on stand-offs	Nowa płyta na kołkach dystansowych
 New potential	Nowy potencjał
 New project	Nowy projekt
 New project from template	Nowy projekt z szablonu
@@ -1330,6 +1335,7 @@ New shaft	Nowy szyb
 New stair	Nowe schody
 New sub-page	Nowa podstrona
 New subsection	Nowa podsekcja
+New swing frame	Nowa rama uchylna
 New tag for {}	Nowe oznaczenie dla {}
 New zone	Nowa strefa
 New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
@@ -1579,6 +1585,7 @@ Pane menu	Menu panelu
 Panel wiring report	Raport okablowania szafy
 Panes	Panele
 Paper	Papier
+Parallel to	Równolegle do
 Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	O wartości parametrów program pyta przy rozpoczynaniu projektu z szablonu; formuły obliczają dalsze wartości. Jedne i drugie wypełniają {NAME} w tekstach projektu. Strona z warunkiem (REPORTS=yes) jest pomijana, gdy warunek nie jest spełniony.
@@ -1798,6 +1805,7 @@ Remove the {} messages no longer reported	Usuń komunikaty, które nie są już 
 Remove unused	Usuń nieużywane
 Remove unused entries	Usuń nieużywane wpisy
 Remove unused project parts	Usuń nieużywane artykuły projektu
+Remove {}	Usuń: {}
 Remove {} old marks	Usuń stare znaczniki ({})
 Removes the definitions no page or device uses	Usuwa definicje, których nie używa żadna strona ani urządzenie
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
@@ -2649,6 +2657,7 @@ x y	x y
 {} PLC function texts updated	Zaktualizowano teksty funkcji PLC: {}
 {} Vault items found for the project parts	Znalezione elementy Vault dla artykułów projektu: {}
 {} Vault items found: review the changes in the integration window	Znalezione elementy Vault: {}; przejrzyj zmiany w oknie integracji
+{} added	Dodano: {}
 {} added to building {}	{} dodano do budynku {}
 {} added to device {}	{} dodano do urządzenia {}
 {} addresses changed	Zmienione adresy: {}
@@ -2786,6 +2795,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definicji właściwości z {} wartościami, łącznie z indeksowanymi
 {} rails	Szyny: {}
 {} records, {} changes, {} conflicts, {} not found in the project	Rekordy: {}, zmiany: {}, konflikty: {}, nieznalezione w projekcie: {}
+{} removed	Usunięto: {}
 {} renamed: {} pages and devices	Zmieniono nazwę {}: strony i urządzenia: {}
 {} report pages output to {}	Wyprowadzono strony raportów ({}) do {}
 {} routes frozen	Zamrożone trasy: {}

@@ -8,6 +8,7 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Ipari üzem kisfeszültségű főelosztója
 15 · Plant with buildings, levels and a shaft	15 · Létesítmény épületekkel, szintekkel és aknával
 16 · Office building with roof, stair and installation	16 · Irodaépület tetővel, lépcsővel és szereléssel
+18 · Cabinet with a plate on stand-offs	18 · Szekrény távtartókon álló lappal
 2 · Relay with self-holding contact	2 · Öntartó relé
 3 · Star-delta motor starter	3 · Csillag-delta indító
 3/2 directional valve	3/2-es útszelep
@@ -942,6 +943,7 @@ Mounting diameter	Beépítési átmérő
 Mounting layout	Szerelési terv
 Mounting layout pages	Szerelési terv oldalai
 Mounting marks	Szerelési jelölések
+Mounting plane	Szerelősík
 Mounting position	Beépítési helyzet
 Mounting rails go on the walls and the ceiling	A szerelősínek a falakra és a mennyezetre kerülnek
 Mounting site	Beépítés helye
@@ -1173,6 +1175,8 @@ Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
+Partition	Válaszfal
+Partition {}	Válaszfal {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	A melegedés igazolásához az alkatrészeknek veszteségi teljesítmény adatokra van szükségük (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulzus-záróérintkező, mindkét irányban
 Passing NO contact, on actuation	Impulzus-záróérintkező, működtetéskor
@@ -1208,6 +1212,8 @@ Plant number	Létesítményszám
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Létesítményszerkezet az IEC 81346 szerint (funkciók és helyek), oldalszakaszok, egyvonalas rajz, egy közvetlen indítású és egy frekvenciaváltós szivattyú, PLC-kártyák digitális és analóg csatornákkal, egy érzékelőcsatlakozó és a PLC-kiosztás.
 Plastic	Műanyag
 Plastic enclosure	Műanyag szekrény
+Plate on stand-offs	Lap távtartókon
+Plate {}	Lap {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Csatlakozók az alkatrészeikkel: egy érzékelő M12-n és egy szelep M8-on, egy ventilátor és termosztátja GX16 és GX12 csatlakozókon, egy berregő D-sub 9-en és egy kezelőpanel szalagkábelen két IDC aljzat között; a csatlakozók ablaka minden csatlakozó lábkiosztását mutatja a csatlakozó felületein a vezetékek és erek színeivel.
 Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
@@ -1614,6 +1620,8 @@ Surge protection type	Túlfeszültség-védelem típusa
 Surge protection where required	Túlfeszültség-védelem, ahol előírt
 Surge protective device	Túlfeszültség-védelmi eszköz
 Surge suppressor	Túlfeszültség-korlátozó
+Swing frame	Lengőkeret
+Swing frame {}	Lengőkeret {}
 Switch, 1-pole (installation)	Kapcsoló, egypólusú (installációs)
 Switch-disconnector (single-line)	Terheléskapcsoló (egyvonalas)
 Switch-disconnector 1-pole	Terheléskapcsoló, 1 pólusú
@@ -1949,6 +1957,7 @@ equals	egyenlő
 exhaust	kipufogó
 file format version added	fájlformátum-verzió hozzáadva
 filter fan {} m³/h	szűrős ventilátor {} m³/h
+free on the rear	szabad hátul
 frozen	rögzítve
 gold	arany
 green	zöld
@@ -2022,6 +2031,7 @@ white	fehér
 working	munka
 yellow	sárga
 {} (multi-line)	{} (többvonalas)
+{} (rear)	{} (hátul)
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
@@ -2032,6 +2042,12 @@ yellow	sárga
 {} differences taken over	{} különbség átvéve
 {} duplicate ids renumbered	{} ismétlődő azonosító újraszámozva
 {} fits none of the parts of {}	{0} nem illeszkedik a(z) {1} egyik cikkéhez sem
+{} from above	{} felülről
+{} from behind	{} hátulról
+{} from below	{} alulról
+{} from the front	{} elölről
+{} from the left	{} balról
+{} from the right	{} jobbról
 {} frozen routes changed their length	{} rögzített nyomvonal hossza megváltozott
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot

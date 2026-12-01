@@ -943,6 +943,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
+Hinge	Петля
 Holder distance	Шаг держателей
 Holders on the roof	Держатели на крыше
 Holders on the walls	Держатели на стенах
@@ -1113,6 +1114,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть п
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
+Left / top edge	Левый / верхний край
 Left button	Левая кнопка
 Left edges	По левому краю
 Left leaf	Левая створка
@@ -1239,6 +1241,7 @@ Mounted on	Установлено на
 Mounting assistant: the panel items in mounting order with their place and part	Помощник монтажа: элементы компоновки в порядке монтажа с местом и изделием
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Монтажный зазор при установке рядом; изделия добавляют свой (Clearance left / right)
 Mounting height: {}	Высота монтажа: {}
+Mounting planes	Монтажные плоскости
 Mounting plate: {} holes, {} cutouts	Монтажная панель: отверстий – {}, вырезов – {}
 Mounting system	Монтажная система
 Mouse	Мышь
@@ -1308,6 +1311,8 @@ New page after the current one	Новый лист после текущего
 New page from template	Новый лист из шаблона
 New page in this section	Новый лист в этом разделе
 New pages for every group (strip, plug, cable, device …)	Новые листы для каждой группы (колодка, штекер, кабель, устройство …)
+New partition	Новая перегородка
+New plate on stand-offs	Новая панель на стойках
 New potential	Новый потенциал
 New project	Новый проект
 New project from template	Новый проект из шаблона
@@ -1328,6 +1333,7 @@ New shaft	Новая шахта
 New stair	Новая лестница
 New sub-page	Новый подлист
 New subsection	Новый подраздел
+New swing frame	Новая поворотная рама
 New tag for {}	Новое обозначение для {}
 New zone	Новая зона
 New, empty placement scheme	Новая пустая схема размещения
@@ -1577,6 +1583,7 @@ Pane menu	Меню панели
 Panel wiring report	Отчёт о монтаже проводов шкафа
 Panes	Панели
 Paper	Бумага
+Parallel to	Параллельно
 Parameter	Параметр
 Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
@@ -1796,6 +1803,7 @@ Remove the {} messages no longer reported	Удалить сообщения, к�
 Remove unused	Удалить неиспользуемые
 Remove unused entries	Удалить неиспользуемые записи
 Remove unused project parts	Удалить неиспользуемые изделия проекта
+Remove {}	Удалить: {}
 Remove {} old marks	Удалить старые отметки ({})
 Removes the definitions no page or device uses	Удаляет определения, которые не используются ни одним листом или устройством
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
@@ -2646,6 +2654,7 @@ x y	x y
 {} PLC function texts updated	Обновлено текстов функций ПЛК: {}
 {} Vault items found for the project parts	Найдено элементов Vault для изделий проекта: {}
 {} Vault items found: review the changes in the integration window	Найдено элементов Vault: {}; проверьте изменения в окне интеграции
+{} added	Добавлено: {}
 {} added to building {}	{} добавлен к зданию {}
 {} added to device {}	{} добавлено к устройству {}
 {} addresses changed	Изменено адресов: {}
@@ -2783,6 +2792,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	Определений свойств: {}, значений (включая индексированные): {}
 {} rails	Рейки: {}
 {} records, {} changes, {} conflicts, {} not found in the project	Записей: {}, изменений: {}, конфликтов: {}, не найдено в проекте: {}
+{} removed	Удалено: {}
 {} renamed: {} pages and devices	{} переименован: листов и устройств – {}
 {} report pages output to {}	Выведено листов отчётов: {} в {}
 {} routes frozen	Зафиксировано трасс: {}

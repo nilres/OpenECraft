@@ -1080,6 +1080,59 @@ gespeist. Keiner von beiden hat Kabelkanäle: Jeder Leiter darin wird von der
 3D-Verlegung gelegt, so dass die hohen Ströme über die Schienen laufen und nur das ein
 Draht ist, was sich mit seinem Radius biegen lässt.
 
+## Montageebenen
+
+Neben Montageplatte, Tür und Wänden nimmt ein Schaltschrank **Montageebenen** auf:
+Bleche in seinem Inneren, die auf beiden Seiten Betriebsmittel, Tragschienen,
+Kabelkanäle, Sammelschienen und Ausschnitte tragen (*Layoutbereich › Ansicht ›
+Montageebenen*, der Abschnitt *Montageebenen* in den Eigenschaften des Gehäuses, die
+Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
+`list_mounting_planes`).
+
+- Eine **Platte auf Abstandsbolzen** steht vor der Fläche, zu der sie parallel liegt
+  (Montageplatte, eine Seite, Rückwand, Dach oder Boden), im Abstand ihrer
+  Abstandsbolzen. Sie stehen nahe ihren Ecken und entlang ihrer Kanten höchstens 500 mm
+  auseinander; mit einer Artikelnummer stehen sie in der Stückliste, und ihre
+  M6-Bohrungen stehen im Bohrbild der Fläche unter ihnen und in dem der Platte.
+- Eine **Trennwand** ist an den Wänden ringsum befestigt und unterteilt den Schrank: ein
+  Blech parallel zu einer Seite zwischen zwei Abteilen oder ein Boden parallel zum
+  Schrankboden.
+- Ein **Schwenkrahmen** liegt parallel zur Front und ist an seiner linken oder rechten
+  Kante angeschlagen. Die Prüfung meldet einen Rahmen, der nicht ausschwenken kann, weil
+  seine freie Kante oder ein Betriebsmittel auf seiner Rückseite an die Seite des
+  Schranks stoßen würde.
+- Jede Seite einer Ebene ist eine eigene Fläche mit ihrer Frontansicht, wie die
+  Montageplatte auf das Blech gesehen (*von vorn*, *von hinten*, *von links*, …); in der
+  Kommandozeile heißen die Seiten der ersten Ebene `plane1a` und `plane1b`. Alles, was
+  die Montageplatte aufnimmt, funktioniert dort: Betriebsmittel rasten auf Schienen ein,
+  die Werkzeuge zeichnen Schienen, Kanäle, Sammelschienen und Ausschnitte. Die Elemente
+  behalten ihren Platz auf dem Blech, wenn die Ebene verschoben oder in der Größe
+  geändert wird, und gehen mit ihr, wenn sie entfernt wird. Die Ansicht der Fläche, zu
+  der eine Ebene parallel liegt, zeigt ihren Umriss gestrichelt mit ihrem Namen.
+- Das Blech wird in der 3D-Ansicht gezeichnet und mit dem Schrank exportiert, seine
+  Ausschnitte als Öffnungen. Es ist ein Blech des Bohrbilds und der NC-Daten (`plane1`):
+  die Bohrungen und Ausschnitte beider Seiten, die der Rückseite gespiegelt.
+- Die Prüfung meldet eine Ebene, die aus dem Schrank herausragt, Ebenen, die sich
+  durchdringen, ein Element einer anderen Fläche, das in ein Blech hineinragt, ein
+  Betriebsmittel, das für den Raum vor seiner Seite zu tief ist oder zu nah am Rand des
+  Blechs sitzt, und eine Ebene im Serviceraum eines Betriebsmittels auf der
+  Montageplatte.
+- **Drähte und Kabel** zu einem Betriebsmittel auf einer Ebene werden in 3D von
+  Anschlusspunkt zu Anschlusspunkt verlegt: um die Kante des Blechs herum oder durch
+  einen Ausschnitt darin, nie durch das Blech oder einen Abstandsbolzen, und in den
+  Kabelkanälen der Ebene, der Montageplatte und der Wände. Ihre Längen sind die dieser
+  Wege. Ein Draht oder Kabel zwischen einem Schwenkrahmen und dem Schrank wird am
+  Scharnier des Rahmens vorbeigeführt und erhält dort eine Schlaufe von 150 mm; fehlt
+  der Platz neben dem Scharnier, meldet die Verlegung das. Drähte zwischen zwei
+  Betriebsmitteln auf der Montageplatte und Drähte zur Tür werden wie bisher verlegt.
+
+Ebenen liegen parallel zu einer Fläche des Schranks; Räume und offene Montageaufbauten
+haben keine. Die 3D-Ansicht zeigt einen Schwenkrahmen geschlossen. Ein Draht zwischen
+Tür und Ebene läuft an der Tür und der Montageplatte entlang, sein Weg hinauf zur Ebene
+wird geschätzt. Das Beispiel *Schaltschrank mit einer Platte auf Abstandsbolzen* zeigt
+ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
+Ebenen.
+
 ## 19-Zoll-Racks
 
 Das Gehäusesystem *19-Zoll-Rack* (`rack19`, *Layoutbereich › Neues Gehäuse*, Befehl
@@ -1103,6 +1156,15 @@ Schienen von unten nummeriert.
   brauchen einen Fachboden oder eine Montageplatte). Die Auswertung
   *19-Zoll-Rackbelegung* (und `list_racks`) listet die Teile jedes Racks von oben mit
   ihren Einheiten und Tiefen sowie die freien Einheiten auf.
+- **Von hinten:** Ist die Rückwand des Racks angezeigt (*Layoutbereich › Ansicht › Wände ›
+  Rückwand*), montiert *Einfügen › 19-Zoll-Teil* das Teil auf den hinteren Schienen
+  (Befehl `mount_in_rack` mit `side` `rear`): seine Frontplatte auf der Rückseite der
+  hinteren Schienen, sein Körper nach vorn. Die Ansicht der Rückwand zeigt die hinteren
+  Schienen mit den Höheneinheiten. Die Einheiten der beiden Seiten werden getrennt
+  belegt; Teile beider Seiten, die sich in der Tiefe des Racks treffen, sind
+  Kollisionen, und die Rackbelegung listet die Rückseite nach der Front auf.
+  Tragschienen und Kabelkanäle für die Rückseite kommen auf die Rückwand, die
+  Seitenwände oder eine Montageebene.
 - Racks lassen sich zu Anreihungen anreihen und stehen in Räumen wie andere Schränke.
 
 ## 3D-Verlegung

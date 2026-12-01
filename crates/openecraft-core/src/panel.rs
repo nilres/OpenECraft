@@ -37,6 +37,7 @@ pub mod fit;
 pub mod floorplan;
 pub mod lightning;
 pub mod order;
+pub mod planes;
 pub mod plot;
 mod points;
 pub mod rack;
@@ -56,8 +57,9 @@ pub use fill::{duct_capacity, duct_fill, duct_inside, duct_lanes, duct_lanes_in_
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+pub use planes::{swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
-pub use rack::{is_rack, mount_in_rack, rack_units, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
+pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
     room_of, room_place, rooms, set_outline, turned_place, set_room, stand_on_floor, at_mounting_height, stands_inside, wall_length_set, walls, Wall, MIN_WALL, ROOM_WALL,
@@ -111,6 +113,7 @@ impl Face {
             Face::Inner(..) => tr("Inner wall"),
             Face::Outside(_) => tr("Outside wall"),
             Face::RoofTop => tr("Roof top"),
+            Face::Plane(..) => tr("Mounting plane"),
         }
     }
 
@@ -129,6 +132,7 @@ impl Face {
             Face::Inner(..) => "inner",
             Face::Outside(_) => "outside",
             Face::RoofTop => "rooftop",
+            Face::Plane(..) => "plane",
         }
     }
 
@@ -144,13 +148,14 @@ impl Face {
             Face::Inner(_, s) => u16::MAX - 4 + s as u16,
             Face::Outside(n) => (u16::MAX / 2).saturating_add(n),
             Face::RoofTop => u16::MAX - 1,
+            Face::Plane(id, s) => Face::ALL.len() as u16 + ((id % 8192) as u16) * 2 + s as u16,
             f => Face::ALL.iter().position(|x| *x == f).unwrap_or(0) as u16,
         }
     }
 
-    /// Side, rear, roof or bottom wall.
+    /// Side, rear, roof or bottom wall (a mounting plane is none).
     pub fn is_wall(self) -> bool {
-        !matches!(self, Face::Plate | Face::Door)
+        !matches!(self, Face::Plate | Face::Door | Face::Plane(..))
     }
 
     /// Distance of the face's origin from the top left corner of the enclosure (front
@@ -390,6 +395,7 @@ impl Default for Enclosure {
             outline: Vec::new(),
             inner_walls: Vec::new(),
             level: 0,
+            planes: Vec::new(),
         }
     }
 }
@@ -401,33 +407,60 @@ impl Enclosure {
         self.kind == EnclosureKind::Room
     }
 
-    /// Faces items can be mounted on: all of a cabinet; the walls and the ceiling of a
-    /// room ([`room_faces`]).
+    /// Faces items can be mounted on: all of a cabinet and both sides of its mounting
+    /// planes ([`plane_faces`]); the walls and the ceiling of a room ([`room_faces`]).
     pub fn faces(&self) -> Vec<Face> {
         if self.is_assembly() {vec![Face::Plate]}
         else if self.is_room() {
             room_faces(self)
         } else {
-            Face::ALL.to_vec()
+            Face::ALL.into_iter().chain(plane_faces(self)).collect()
         }
     }
 
-    /// Title of a face (see [`room_face_title`] for rooms).
+    /// Title of a face (see [`room_face_title`] for rooms, [`plane_face_title`] for
+    /// mounting planes).
     pub fn face_title(&self, face: Face) -> String {
         if self.is_room() {
             room_face_title(self, face)
+        } else if matches!(face, Face::Plane(..)) {
+            plane_face_title(self, face)
         } else {
             face.title().to_string()
         }
     }
 
-    /// Key of a face on the command line (see [`room_face_key`] for rooms).
+    /// Key of a face on the command line (see [`room_face_key`] for rooms,
+    /// [`plane_face_key`] for mounting planes).
     pub fn face_key(&self, face: Face) -> String {
         if self.is_room() {
             room_face_key(self, face)
         } else {
-            face.key().to_string()
+            plane_face_key(self, face)
         }
+    }
+
+    /// A face from its key on the command line: a face of a room, a side of a mounting
+    /// plane (`plane1a`) or a face of a cabinet.
+    pub fn face_from_key(&self, key: &str) -> Option<Face> {
+        if self.is_room() {
+            room_face_from_key(self, key)
+        } else {
+            Face::from_key(key).or_else(|| plane_face_from_key(self, key))
+        }
+    }
+
+    /// The cable ducts of the face are channels of the 3D routing: on every face of a
+    /// room; in a cabinet on the mounting plate, the mounting planes and the walls (the
+    /// wires of the door run along the door to its hinge).
+    pub fn routes_in_ducts_of(&self, face: Face) -> bool {
+        self.is_room() || face != Face::Door
+    }
+
+    /// The face is one items can lie flat on like on the mounting plate: the mounting
+    /// plate or a side of a mounting plane.
+    pub fn is_plate_face(&self, face: Face) -> bool {
+        face == Face::Plate || matches!(face, Face::Plane(..))
     }
 
     pub fn plate_size(&self) -> (f32, f32) {
@@ -466,6 +499,7 @@ impl Enclosure {
         }
         match face {
             Face::Plate => self.plate_size(),
+            Face::Plane(..) => planes::face_size(self, face),
             Face::Door | Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => (self.width, self.height),
             Face::Left | Face::Right => (self.depth, self.height),
             Face::Roof | Face::Bottom | Face::RoofTop => (self.width, self.depth),
@@ -490,8 +524,11 @@ impl Enclosure {
         }
         match face {
             Face::Plate => self.depth - self.mounting_z() - PLATE_THICKNESS - self.door_clearance,
+            Face::Plane(..) => planes::face_room(self, face),
             Face::Door => self.depth - PLATE_Z,
             Face::Left | Face::Right => self.width - 2.0 * t,
+            // A rack has no mounting plate before its rear wall: up to its door.
+            Face::Rear if is_rack(self) => self.depth - 2.0 * t,
             Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => PLATE_Z - PLATE_THICKNESS - t,
             Face::Roof | Face::Bottom | Face::RoofTop => self.height - 2.0 * t,
         }
@@ -542,6 +579,7 @@ pub fn face_frame(e: &Enclosure, face: Face) -> [V3; 4] {
         Face::Roof | Face::RoofTop => [[0.0, t, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]],
         Face::Bottom => [[0.0, h - t, d], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, -1.0, 0.0]],
         Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => [[w, 0.0, t], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+        Face::Plane(..) => planes::frame(e, face),
     }
 }
 
@@ -1658,7 +1696,7 @@ pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
     if rack::snap_into_rack(e, item) {
         return;
     }
-    if item.kind != ItemKind::Device || (item.face != Face::Plate && !e.is_room()) {
+    if item.kind != ItemKind::Device || (!e.is_plate_face(item.face) && !e.is_room()) {
         return;
     }
     let distance=|rail:&PanelItem| {
@@ -1695,7 +1733,7 @@ pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
 /// device in the same row. Use the same result for the ghost, placement and drag.
 pub fn snap_device(e: &Enclosure, item: &mut PanelItem) {
     snap_to_rail(e, item);
-    if item.kind != ItemKind::Device || item.face != Face::Plate || is_rack(e) || e.is_room() || item.rail_vertical {
+    if item.kind != ItemKind::Device || !e.is_plate_face(item.face) || (is_rack(e) && item.face == Face::Plate) || e.is_room() || item.rail_vertical {
         return;
     }
     const REACH: f32 = 4.0;
@@ -1839,7 +1877,7 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
 /// within their flanges.
 pub fn mounting_area(e: &Enclosure, face: Face) -> R {
     let (w, h) = e.face_size(face);
-    let f = if face == Face::Plate { 0.0 } else { e.flange().min(w / 3.0).min(h / 3.0) };
+    let f = if e.is_plate_face(face) { 0.0 } else { e.flange().min(w / 3.0).min(h / 3.0) };
     R::from_points(p(f, f), p(w - f, h - f))
 }
 

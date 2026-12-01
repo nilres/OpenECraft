@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
+Hinge	Gångjärn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
 Holders on the walls	Hållare på väggarna
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
+Left / top edge	Vänster / övre kant
 Left button	Vänster knapp
 Left edges	Vänsterkanter
 Left leaf	Vänster blad
@@ -1240,6 +1242,7 @@ Mounted on	Monterad på
 Mounting assistant: the panel items in mounting order with their place and part	Monteringsassistent: skåplayoutens objekt i monteringsordning med deras plats och artikel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Monteringsavstånd sida vid sida; artiklar lägger till sitt eget (Clearance left / right)
 Mounting height: {}	Monteringshöjd: {}
+Mounting planes	Monteringsplan
 Mounting plate: {} holes, {} cutouts	Monteringsplåt: {} hål, {} urtag
 Mounting system	Monteringssystem
 Mouse	Mus
@@ -1309,6 +1312,8 @@ New page after the current one	Ny sida efter den aktuella
 New page from template	Ny sida från mall
 New page in this section	Ny sida i detta avsnitt
 New pages for every group (strip, plug, cable, device …)	Nya sidor för varje grupp (plintrad, kontaktdon, kabel, apparat …)
+New partition	Ny skiljevägg
+New plate on stand-offs	Ny plåt på distanser
 New potential	Ny potential
 New project	Nytt projekt
 New project from template	Nytt projekt från mall
@@ -1329,6 +1334,7 @@ New shaft	Nytt schakt
 New stair	Ny trappa
 New sub-page	Ny undersida
 New subsection	Nytt underavsnitt
+New swing frame	Ny svängram
 New tag for {}	Ny beteckning för {}
 New zone	Ny zon
 New, empty placement scheme	Nytt, tomt placeringsschema
@@ -1578,6 +1584,7 @@ Pane menu	Panelmeny
 Panel wiring report	Rapport skåpinkoppling
 Panes	Paneler
 Paper	Papper
+Parallel to	Parallell med
 Parameter	Parameter
 Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Ta bort de {} meddelanden som inte lä
 Remove unused	Ta bort oanvända
 Remove unused entries	Ta bort oanvända poster
 Remove unused project parts	Ta bort oanvända projektartiklar
+Remove {}	Ta bort {}
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC-funktionstexter uppdaterade
 {} Vault items found for the project parts	{} Vault-objekt hittades för projektartiklarna
 {} Vault items found: review the changes in the integration window	{} Vault-objekt hittades: granska ändringarna i integrationsfönstret
+{} added	{} tillagd
 {} added to building {}	{} tillagd i byggnad {}
 {} added to device {}	{} tillagd i enhet {}
 {} addresses changed	{} adresser ändrade
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} egenskapsdefinitioner med {} värden inklusive de indexerade
 {} rails	{} skenor
 {} records, {} changes, {} conflicts, {} not found in the project	{} poster, {} ändringar, {} konflikter, {} hittades inte i projektet
+{} removed	{} borttagen
 {} renamed: {} pages and devices	{} har bytt namn: {} sidor och apparater
 {} report pages output to {}	{} rapportsidor utmatade till {}
 {} routes frozen	{} dragningar frysta

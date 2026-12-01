@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
+Hinge	Závěs
 Holder distance	Vzdálenost podpěr
 Holders on the roof	Podpěry na střeše
 Holders on the walls	Podpěry na stěnách
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
+Left / top edge	Levý / horní okraj
 Left button	Levé tlačítko
 Left edges	Levé hrany
 Left leaf	Levé křídlo
@@ -1240,6 +1242,7 @@ Mounted on	Namontováno na
 Mounting assistant: the panel items in mounting order with their place and part	Asistent montáže: prvky rozváděče v pořadí montáže s místem a artiklem
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Montážní odstup vedle sebe; artikly přidávají svůj vlastní (Clearance left / right)
 Mounting height: {}	Montážní výška: {}
+Mounting planes	Montážní roviny
 Mounting plate: {} holes, {} cutouts	Montážní deska: {} otvorů, {} výřezů
 Mounting system	Montážní systém
 Mouse	Myš
@@ -1309,6 +1312,8 @@ New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
+New partition	Nová přepážka
+New plate on stand-offs	Nová deska na distančních sloupcích
 New potential	Nový potenciál
 New project	Nový projekt
 New project from template	Nový projekt ze šablony
@@ -1329,6 +1334,7 @@ New shaft	Nová šachta
 New stair	Nové schodiště
 New sub-page	Nová podstránka
 New subsection	Nový pododdíl
+New swing frame	Nový výklopný rám
 New tag for {}	Nové označení pro {}
 New zone	Nová zóna
 New, empty placement scheme	Nové prázdné schéma umístění
@@ -1578,6 +1584,7 @@ Pane menu	Nabídka panelu
 Panel wiring report	Výkaz zapojení rozváděče
 Panes	Panely
 Paper	Papír
+Parallel to	Rovnoběžně s
 Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Odebrat {} hlášení, která se již 
 Remove unused	Odebrat nepoužívané
 Remove unused entries	Odebrat nepoužívané položky
 Remove unused project parts	Odebrat nepoužité artikly projektu
+Remove {}	Odebrat: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	Aktualizováno textů funkcí PLC: {}
 {} Vault items found for the project parts	Nalezené položky Vault pro artikly projektu: {}
 {} Vault items found: review the changes in the integration window	Nalezené položky Vault: {}; zkontrolujte změny v okně integrace
+{} added	Přidáno: {}
 {} added to building {}	{} přidán k budově {}
 {} added to device {}	{} přidáno k přístroji {}
 {} addresses changed	Změněno adres: {}
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definic vlastností s {} hodnotami včetně indexovaných
 {} rails	Lišty: {}
 {} records, {} changes, {} conflicts, {} not found in the project	Záznamy: {}, změny: {}, konflikty: {}, nenalezeno v projektu: {}
+{} removed	Odebráno: {}
 {} renamed: {} pages and devices	{} přejmenováno: stránky a přístroje: {}
 {} report pages output to {}	Stránky výkazů ({}) vydány do {}
 {} routes frozen	Zmrazeno tras: {}

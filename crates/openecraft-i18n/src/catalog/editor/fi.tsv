@@ -944,6 +944,7 @@ Hide the groups you do not need and put the commands you use most into own group
 Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
+Hinge	Sarana
 Holder distance	Pidikeväli
 Holders on the roof	Pidikkeet katolla
 Holders on the walls	Pidikkeet seinillä
@@ -1114,6 +1115,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Jätä tilojen 
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Jätä kaikkien johtokanavien kannet pois 3D-näkymästä: niissä olevat johtimet näkyvät
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave repeated values of the first column blank	Jätä ensimmäisen sarakkeen toistuvat arvot tyhjiksi
+Left / top edge	Vasen / yläreuna
 Left button	Vasen painike
 Left edges	Vasemmat reunat
 Left leaf	Vasen lehti
@@ -1240,6 +1242,7 @@ Mounted on	Asennettu kohteeseen
 Mounting assistant: the panel items in mounting order with their place and part	Asennusavustaja: asennusosat asennusjärjestyksessä paikkoineen ja osineen
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Asennusetäisyys vierekkäin; osat lisäävät omansa (Clearance left / right)
 Mounting height: {}	Asennuskorkeus: {}
+Mounting planes	Asennustasot
 Mounting plate: {} holes, {} cutouts	Asennuslevy: {} reikää, {} aukkoa
 Mounting system	Kiinnitysjärjestelmä
 Mouse	Hiiri
@@ -1309,6 +1312,8 @@ New page after the current one	Uusi sivu nykyisen jälkeen
 New page from template	Uusi sivu mallista
 New page in this section	Uusi sivu tähän osioon
 New pages for every group (strip, plug, cable, device …)	Uudet sivut jokaiselle ryhmälle (rima, pistoliitin, kaapeli, laite …)
+New partition	Uusi väliseinä
+New plate on stand-offs	Uusi levy välitapeilla
 New potential	Uusi potentiaali
 New project	Uusi projekti
 New project from template	Uusi projekti mallista
@@ -1329,6 +1334,7 @@ New shaft	Uusi kuilu
 New stair	Uudet portaat
 New sub-page	Uusi alasivu
 New subsection	Uusi alaosio
+New swing frame	Uusi kääntökehys
 New tag for {}	Uusi tunnus kohteelle {}
 New zone	Uusi vyöhyke
 New, empty placement scheme	Uusi, tyhjä sijoitteluskeema
@@ -1578,6 +1584,7 @@ Pane menu	Ruudun valikko
 Panel wiring report	Kaapin johdotusraportti
 Panes	Ruudut
 Paper	Paperi
+Parallel to	Yhdensuuntainen
 Parameter	Parametri
 Parameters	Parametrit
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrit kysytään, kun projekti aloitetaan mallista; kaavat laskevat lisäarvoja. Molemmat täyttävät merkinnän {NAME} projektin teksteissä. Sivu, jolla on ehto (REPORTS=yes), jätetään pois, kun ehto ei täyty.
@@ -1797,6 +1804,7 @@ Remove the {} messages no longer reported	Poista {} ilmoitusta, joita ei enää 
 Remove unused	Poista käyttämättömät
 Remove unused entries	Poista käyttämättömät merkinnät
 Remove unused project parts	Poista käyttämättömät projektin osat
+Remove {}	Poista {}
 Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
@@ -2647,6 +2655,7 @@ x y	x y
 {} PLC function texts updated	{} PLC-toimintotekstiä päivitetty
 {} Vault items found for the project parts	Projektin osille löytyi {} Vault-nimikettä
 {} Vault items found: review the changes in the integration window	{} Vault-nimikettä löytyi: tarkista muutokset integraatioikkunassa
+{} added	{} lisätty
 {} added to building {}	{} lisätty rakennukseen {}
 {} added to device {}	{} lisätty laitteeseen {}
 {} addresses changed	{} osoitetta muutettu
@@ -2784,6 +2793,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} ominaisuusmäärittelyä ja {} arvoa indeksoidut mukaan lukien
 {} rails	{} kiskoa
 {} records, {} changes, {} conflicts, {} not found in the project	{} tietuetta, {} muutosta, {} ristiriitaa, {} ei löytynyt projektista
+{} removed	{} poistettu
 {} renamed: {} pages and devices	{} nimetty uudelleen: {} sivua ja laitetta
 {} report pages output to {}	{} raporttisivua tulostettu kohteeseen {}
 {} routes frozen	{} reittiä lukittu
