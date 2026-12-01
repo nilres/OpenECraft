@@ -568,6 +568,15 @@ keine Zeichenketten sind, schlagen vor jeder Bearbeitung fehl. Wird der Paramete
 ausgelassen, bleibt bestehender nicht aufgelöster Vorlagentext erhalten. Diese Option
 ist über die gemeinsame Registry in jedem Frontend verfügbar.
 
+`macro` kann auch eine Makrobibliothek sein (der JSON-Export des Editors): `name` wählt
+das Makro, das entfallen kann, wenn die Bibliothek nur eines enthält, und `variant` eine
+seiner Varianten (Standard die erste). Ein Fenstermakro wird bei `x` / `y` eingefügt und
+als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im Editor;
+ein Seitenmakro wird als neue Seite nach `page` eingefügt (`page` der Antwort).
+`make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
+den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
+ohne das Projekt zu ändern.
+
 Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
 Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den
 laufenden Host ebenso prüfen wie eine getrennte Prüf-CLI, bevor sie Stromkreise mit

@@ -1042,3 +1042,42 @@ fn a_bare_label_keeps_the_level_of_a_terminal_and_is_checked() {
     assert_eq!(s.project().unwrap(), &before);
     let _ = two;
 }
+
+#[test]
+fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap();
+    let before = s.project().unwrap().clone();
+    let made = run(&mut s, "make_macro", json!({"page": page.name, "ids": [motor.id], "name": "Motor", "category": "Motors"})).unwrap();
+    assert_eq!(*s.project().unwrap(), before);
+    assert_eq!((made["kind"].as_str(), made["macro"]["category"].as_str()), (Some("window"), Some("Motors")));
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "ids": [999_999], "name": "Motor"})).is_err());
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "name": " "})).is_err());
+    let mut lib = openecraft_core::macros::MacroLibrary::default();
+    lib.upsert_variant(serde_json::from_value(made["macro"].clone()).unwrap(), "");
+    let mut b: openecraft_core::macros::Macro = serde_json::from_value(made["macro"].clone()).unwrap();
+    b.clip.texts.push(TextItem { id: 1, text: "Variant B".into(), size: 3.0, ..Default::default() });
+    lib.upsert_variant(b, "B");
+    let paged = run(&mut s, "make_macro", json!({"page": page.name, "name": "Feeder", "description": "Motor feeder"})).unwrap();
+    assert_eq!((paged["kind"].as_str(), paged["macro"]["description"].as_str()), (Some("page"), Some("Motor feeder")));
+    lib.upsert(serde_json::from_value(paged["macro"].clone()).unwrap());
+    let lib = lib.to_json();
+
+    let placed = run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Motor", "variant": "B", "x": 300, "y": 200})).unwrap();
+    assert_eq!(placed["variant"], "B");
+    let prj = s.project().unwrap();
+    let i = prj.pages.iter().position(|p| p.id == page.id).unwrap();
+    let mb = prj.pages[i].macro_boxes.iter().find(|b| json!(b.id) == placed["macro_box"]).unwrap();
+    assert_eq!((mb.name.as_str(), mb.variant.as_str(), mb.items.len()), ("Motor", "B", 2));
+    assert!(prj.pages[i].texts.iter().any(|t| t.text == "Variant B"));
+    assert!(run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "x": 0, "y": 0})).unwrap_err().contains('2'));
+    assert!(run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Motor", "variant": "C"})).is_err());
+
+    let pages = s.project().unwrap().pages.len();
+    let inserted = run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Feeder"})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages.len(), pages + 1);
+    let new = prj.pages.iter().find(|p| json!(p.name) == inserted["page"]).unwrap();
+    assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
+}

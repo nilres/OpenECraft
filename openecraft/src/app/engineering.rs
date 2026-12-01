@@ -82,12 +82,12 @@ impl App {
     pub(super) fn save_as_macro(&mut self, whole_page: bool) {
         let items = self.editor.items(&self.session.prj, self.session.page);
         let page = &self.session.prj.pages[self.session.page];
-        let mut m = if whole_page {
-            macros::from_page(page, &page.description)
+        let m = if whole_page {
+            macros::capture(&self.session.prj, self.session.page, None, &page.description)
         } else {
-            macros::from_selection(page, &items, "")
+            macros::capture(&self.session.prj, self.session.page, Some(&items), "")
         };
-        m.clip.include_project_data(&self.session.prj);
+        let Ok(m) = m else { return };
         self.eng.saving = Some(m);
         self.eng.saving_variant.clear();
     }

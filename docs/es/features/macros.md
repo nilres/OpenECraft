@@ -31,6 +31,16 @@ contenido de las cajas cuya macro cambió en la biblioteca, y una caja editada e
 página se guarda de vuelta en la biblioteca (comando `list_macro_boxes`, herramienta
 `update_macro_boxes`).
 
+**Línea de comandos y MCP**: `save_macro` guarda elementos de una página (`ids`) o la
+página entera como macro u otra variante (`variant`) de una macro en un archivo de
+biblioteca de macros, con los datos de proyecto que usa, como el editor; `list_macros`
+y `delete_macro` muestran y eliminan macros y variantes del archivo.
+`insert_library_macro` inserta la macro `name` del archivo en su variante (`variant`)
+con los valores de los marcadores de posición (`values`): una macro de ventana se
+coloca en `x` / `y` como caja de macro, una macro de página se convierte en una página
+nueva tras `page`. Sin archivo, `make_macro` devuelve una macro en JSON e
+`insert_macro` la toma, o una biblioteca, como texto.
+
 ## Configurador
 
 **Configurador** (*Datos de proyecto › Configurador…*): opciones con sus elecciones

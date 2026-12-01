@@ -580,6 +580,15 @@ valores no válidos que no son cadenas fallan antes de cualquier edición.
 Omitir el parámetro conserva el texto de plantilla sin resolver existente. Esta opción está
 disponible mediante el registro compartido en todas las interfaces.
 
+`macro` también puede ser una biblioteca de macros (la exportación JSON del editor):
+`name` elige la macro, que puede omitirse cuando la biblioteca solo contiene una, y
+`variant` una de sus variantes (por defecto la primera). Una macro de ventana se pega en
+`x` / `y` y se registra como caja de macro (`macro_box` de la respuesta), como al
+colocarla en el editor; una macro de página se inserta como página nueva tras `page`
+(`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
+(`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
+artículos que usa, sin cambiar el proyecto.
+
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los
 importadores deben comprobar el anfitrión en ejecución además de cualquier CLI de

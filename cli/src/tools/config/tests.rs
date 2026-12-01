@@ -90,3 +90,42 @@ fn settings_schemes_are_written_and_read() {
     let r = run(&mut s, "import_settings", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!(r["taken"].as_array().unwrap().len(), 11);
 }
+
+#[test]
+fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("save-macro").join("macros.json");
+    let path = file.to_str().unwrap();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap().id;
+    let saved = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor], "name": "Motor", "category": "Motors" })).unwrap();
+    assert_eq!((saved["kind"].as_str(), saved["variant"].as_str(), saved["new_macro"].as_bool()), (Some("window"), Some("A"), Some(true)));
+    let b = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor, page.symbols[0].id], "name": "Motor", "variant": "B" })).unwrap();
+    assert_eq!((b["new_macro"].as_bool(), b["replaced"].as_bool()), (Some(false), Some(false)));
+    run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Feeder" })).unwrap();
+    assert!(run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Motor" })).unwrap_err().contains("Motor"));
+    assert!(run(&mut s, "save_macro", json!({ "macros": path, "page": "nope", "name": "X" })).is_err());
+
+    let list = run(&mut s, "list_macros", json!({ "macros": path })).unwrap();
+    let names: Vec<(&str, &str)> = list["macros"].as_array().unwrap().iter().map(|m| (m["name"].as_str().unwrap(), m["kind"].as_str().unwrap())).collect();
+    assert_eq!(names, [("Feeder", "page"), ("Motor", "window")]);
+    assert_eq!(list["macros"][1]["variants"], json!(["A", "B"]));
+
+    let placed = run(&mut s, "insert_library_macro", json!({ "macros": path, "page": page.name, "name": "Motor", "variant": "B", "x": 300, "y": 200 })).unwrap();
+    assert_eq!(placed["ids"].as_array().unwrap().len(), 2);
+    let i = s.project().unwrap().pages.iter().position(|p| p.id == page.id).unwrap();
+    assert_eq!(s.project().unwrap().pages[i].macro_boxes.len(), 1);
+    let pages = s.project().unwrap().pages.len();
+    let inserted = run(&mut s, "insert_library_macro", json!({ "macros": path, "page": page.name, "name": "Feeder" })).unwrap();
+    assert_eq!((s.project().unwrap().pages.len(), inserted["variant"].as_str()), (pages + 1, Some("A")));
+    assert!(run(&mut s, "insert_library_macro", json!({ "macros": path, "page": page.name })).is_err());
+
+    assert!(run(&mut s, "delete_macro", json!({ "macros": path, "name": "Motor", "variant": "A" })).is_err());
+    run(&mut s, "delete_macro", json!({ "macros": path, "name": "Motor", "variant": "B" })).unwrap();
+    let r = run(&mut s, "delete_macro", json!({ "macros": path, "name": "Feeder" })).unwrap();
+    assert_eq!(r["macros"], 1);
+    let lib = MacroLibrary::from_json(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    assert_eq!(lib.macros[0].variant_names(), ["A"]);
+    assert!(run(&mut s, "delete_macro", json!({ "macros": path, "name": "Feeder" })).is_err());
+}

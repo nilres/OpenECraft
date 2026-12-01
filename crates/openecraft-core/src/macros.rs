@@ -134,6 +134,32 @@ impl MacroLibrary {
         self.macros.iter().find(|m| m.name == name)
     }
 
+    /// The macro `name` as variant `variant` (empty: its own); without a name the only
+    /// macro of the library.
+    pub fn pick(&self, name: Option<&str>, variant: &str) -> Result<Macro, String> {
+        let m = match name.map(str::trim).filter(|n| !n.is_empty()) {
+            Some(name) => self.get(name).ok_or_else(|| tr_fmt!("No macro named {}", name))?,
+            None if self.macros.len() == 1 => &self.macros[0],
+            None => return Err(tr_fmt!("The library holds {} macros; name one", self.macros.len())),
+        };
+        m.with_variant(variant.trim()).ok_or_else(|| tr_fmt!("Macro {} has no variant {}", m.name, variant.trim()))
+    }
+
+    /// Removes the macro `name`, or only its further variant `variant`.
+    pub fn remove(&mut self, name: &str, variant: &str) -> Result<(), String> {
+        let i = self.macros.iter().position(|m| m.name == name).ok_or_else(|| tr_fmt!("No macro named {}", name))?;
+        let variant = variant.trim();
+        if variant.is_empty() {
+            self.macros.remove(i);
+            return Ok(());
+        }
+        let m = &mut self.macros[i];
+        if variant == m.main_variant() {
+            return Err(tr_fmt!("Variant {} is the macro itself; delete the macro instead", variant));
+        }
+        if m.remove_variant(variant) { Ok(()) } else { Err(tr_fmt!("Macro {} has no variant {}", name, variant)) }
+    }
+
     /// Adds the macros of another library (same names are replaced). Returns the count.
     pub fn merge(&mut self, other: MacroLibrary) -> usize {
         let n = other.macros.len();
@@ -341,6 +367,29 @@ pub fn from_page(page: &Page, name: &str) -> Macro {
         description: page.description.clone(),
         ..Default::default()
     }
+}
+
+/// A macro of page `page_i` with the project data it needs in another project (symbol
+/// definitions, device assignments, cables, parts), as the editor saves it: the items
+/// `items` (device boxes with their points) as a window macro, the whole page as a
+/// page macro (`None`).
+pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name: &str) -> Result<Macro, String> {
+    let page = &prj.pages[page_i];
+    let mut m = match items {
+        None => from_page(page, name),
+        Some(items) => {
+            if items.is_empty() {
+                return Err(tr_fmt!("No items to save in {}", page.name));
+            }
+            let all: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
+            if let Some(id) = items.iter().find(|id| !all.contains(id)) {
+                return Err(tr_fmt!("No item with id {}", id));
+            }
+            from_selection(page, &crate::device_boxes::with_points(prj, page_i, items), name)
+        }
+    };
+    m.clip.include_project_data(prj);
+    Ok(m)
 }
 
 /// Inserts a page macro as a new schematic page after page `after`, in the structure

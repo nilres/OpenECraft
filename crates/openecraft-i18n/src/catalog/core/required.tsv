@@ -1012,6 +1012,7 @@ Machine (example identifiers)	Maschine (Beispielkennzeichen)	Machine (identifica
 Machine frame	Maschinengestell	Bâti de machine	Bastidor de máquina
 Machine number	Maschinennummer	Numéro de machine	Número de máquina
 Macro	Makro	Macro	Macro
+Macro {} has no variant {}	Makro {} hat keine Variante {}	La macro {} n'a pas de variante {}	La macro {} no tiene variante {}
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal
@@ -2006,6 +2007,7 @@ The letter code scheme needs a name	Das Schema der Kennbuchstaben braucht einen 
 The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de plan	El nivel no tiene plano
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
+The library holds {} macros; name one	Die Bibliothek enthält {} Makros; nennen Sie eines	La bibliothèque contient {} macros ; nommez-en une	La biblioteca contiene {} macros; indique una
 The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
@@ -2191,6 +2193,7 @@ Valve function	Ventilfunktion	Fonction du distributeur	Función de la válvula
 Valve terminal	Ventilinsel	Terminal de distributeurs	Terminal de válvulas
 Valve, solenoid valve	Ventil, Magnetventil	Vanne, électrovanne	Válvula, electroválvula
 Var-hour meter	Blindenergiezähler	Compteur d'énergie réactive	Contador de energía reactiva
+Variant {} is the macro itself; delete the macro instead	Variante {} ist das Makro selbst; löschen Sie stattdessen das Makro	La variante {} est la macro elle-même ; supprimez plutôt la macro	La variante {} es la propia macro; elimine la macro en su lugar
 Varistor	Varistor	Varistance	Varistor
 Varmeter	Blindleistungsmesser	Varmètre	Varímetro
 Vector group	Schaltgruppe	Couplage	Grupo de conexión

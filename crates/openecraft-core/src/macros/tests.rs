@@ -215,3 +215,45 @@ fn the_stored_library_is_read_back() {
     assert_eq!(MacroLibrary::from_json(&lib.to_json()), Ok(lib));
     assert_eq!(MacroLibrary::from_json(&MacroLibrary::default().to_json()), Ok(MacroLibrary::default()));
 }
+
+#[test]
+fn captured_macros_carry_project_data_and_check_the_items() {
+    let mut prj = demo_project();
+    let motor = prj.pages[1].symbols.iter().find(|s| s.tag == "-M1").unwrap().clone();
+    prj.devices.entry(motor.tag.clone()).or_default().description = "Pump".into();
+    let m = capture(&prj, 1, Some(&[motor.id].into()), "Motor").unwrap();
+    assert_eq!((m.kind, m.clip.symbols.len()), (MacroKind::Window, 1));
+    assert_eq!(m.clip.devices["-M1"].description, "Pump");
+    let page = capture(&prj, 1, None, "Feeder").unwrap();
+    assert_eq!((page.kind, page.page_description.as_str()), (MacroKind::Page, prj.pages[1].description.as_str()));
+    assert_eq!(page.clip.symbols.len(), prj.pages[1].symbols.len());
+    assert!(capture(&prj, 1, Some(&BTreeSet::new()), "Empty").is_err());
+    assert!(capture(&prj, 1, Some(&[motor.id, 999_999].into()), "Unknown").unwrap_err().contains("999999"));
+}
+
+#[test]
+fn macros_are_picked_and_removed_by_name_and_variant() {
+    let prj = demo_project();
+    let mut lib = MacroLibrary::default();
+    lib.upsert_variant(motor_macro(&prj), "");
+    let mut sd = motor_macro(&prj);
+    sd.clip.symbols.pop();
+    lib.upsert_variant(sd.clone(), "B");
+    assert_eq!(lib.pick(None, "").unwrap().clip, motor_macro(&prj).clip);
+    let b = lib.pick(Some("DOL starter"), " B ").unwrap();
+    assert_eq!((b.variant.as_str(), &b.clip), ("B", &sd.clip));
+    assert!(lib.pick(Some("DOL starter"), "C").unwrap_err().contains('C'));
+    assert!(lib.pick(Some("Nope"), "").is_err());
+    lib.upsert(from_page(&prj.pages[2], "Control"));
+    assert!(lib.pick(None, "").is_err());
+    assert_eq!(lib.pick(Some("Control"), "").unwrap().kind, MacroKind::Page);
+
+    assert!(lib.remove("DOL starter", "A").is_err());
+    assert!(lib.remove("DOL starter", "C").is_err());
+    lib.remove("DOL starter", "B").unwrap();
+    assert_eq!(lib.get("DOL starter").unwrap().variant_names(), ["A"]);
+    lib.remove("DOL starter", "").unwrap();
+    assert!(lib.get("DOL starter").is_none());
+    assert!(lib.remove("DOL starter", "").is_err());
+    assert_eq!(lib.macros.len(), 1);
+}

@@ -24,6 +24,15 @@ variant, placeholder values and items (dashed frame on screen, *View › Macro b
 macro changed in the library, a box edited on the page is saved back into the
 library (command `list_macro_boxes`, tool `update_macro_boxes`).
 
+**Command line and MCP**: `save_macro` saves items of a page (`ids`) or the whole page
+as a macro or a further `variant` of one in a macro library file, with the project data
+it uses, as the editor does; `list_macros` and `delete_macro` show and remove macros
+and variants of the file. `insert_library_macro` inserts the macro `name` of the file
+in its `variant` with the placeholder `values`: a window macro is placed at `x` / `y`
+as a macro box, a page macro becomes a new page after `page`. Without a file,
+`make_macro` returns a macro as JSON and `insert_macro` takes it, or a library, as
+text.
+
 ## Configurator
 
 **Configurator** (*Project data › Configurator…*): options with their choices (e.g.

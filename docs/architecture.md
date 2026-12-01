@@ -141,7 +141,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    page builder of `sample`).
 
 Known upward edges (listed in `CORE_RULES`, to be removed): `structure`, `macros`,
-`page_templates` and `document` use `ops`; `field`, `document` and `review` draw with
+`page_templates` and `document` use `ops` (`macros` also `device_boxes`, for the points
+of a saved device box); `field`, `document` and `review` draw with
 `render` (and `field` with `svg`); `production` writes DXF; `panel` uses `analysis`
 (routed wiring), `plc_hw` uses `ops`; `model` and `symlib` refer to each other
 (`Project` carries the `symlib::SymbolCache` of its user symbols). `analysis` and `ext`

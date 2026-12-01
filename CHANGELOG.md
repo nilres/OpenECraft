@@ -12,6 +12,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   chosen before, and a project template passes it on to the projects created from it.
   Commands `list_letter_codes` and `set_letter_code`; `renumber_devices --letter_codes`
   first gives the devices whose letters do not fit the code of their class.
+- **Macros from the command line and MCP** (#360): `save_macro` saves items of a page
+  or a whole page as a macro, or a further variant of one, in a macro library file with
+  the project data it uses, as the editor does; `list_macros` and `delete_macro` show
+  and remove the macros and variants of the file; `insert_library_macro` inserts one of
+  its macros in a variant. `insert_macro` takes a library too, with the macro's name and
+  variant; both place a window macro as a macro box, as the editor does, and insert a
+  page macro as a new page. `make_macro` returns a macro as JSON.
 - **Macros keep their strip, plug and PLC data** (#361): a copied selection or window
   macro carries the order, jumpers and levels of its terminals, the pin order of its
   plugs and the PLC cards of its points with their stations. Inserted terminals and

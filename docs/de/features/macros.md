@@ -31,6 +31,16 @@ Makro sich in der Bibliothek geändert hat, ein auf der Seite bearbeiteter Kaste
 die
 Bibliothek zurückgespeichert (Befehl `list_macro_boxes`, Werkzeug `update_macro_boxes`).
 
+**Kommandozeile und MCP**: `save_macro` speichert Elemente einer Seite (`ids`) oder die
+ganze Seite als Makro oder weitere Variante (`variant`) eines Makros in einer
+Makrobibliotheksdatei, mit den Projektdaten, die es verwendet, wie der Editor;
+`list_macros` und `delete_macro` zeigen und entfernen Makros und Varianten der Datei.
+`insert_library_macro` fügt das Makro `name` der Datei in seiner Variante (`variant`)
+mit den Platzhalterwerten (`values`) ein: ein Fenstermakro wird bei `x` / `y` als
+Makrokasten platziert, ein Seitenmakro wird eine neue Seite nach `page`. Ohne Datei
+gibt `make_macro` ein Makro als JSON zurück, und `insert_macro` nimmt es oder eine
+Bibliothek als Text.
+
 ## Konfigurator
 
 **Konfigurator** (*Projektdaten › Konfigurator…*): Optionen mit ihren Auswahlwerten (z. B.

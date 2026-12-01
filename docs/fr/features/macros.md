@@ -30,6 +30,16 @@ boîtes dont la macro a changé dans la bibliothèque, une boîte modifiée sur 
 réenregistrée dans la bibliothèque (commande `list_macro_boxes`, outil
 `update_macro_boxes`).
 
+**Ligne de commande et MCP** : `save_macro` enregistre des éléments d'une page (`ids`)
+ou la page entière comme macro ou autre variante (`variant`) d'une macro dans un
+fichier de bibliothèque de macros, avec les données de projet qu'elle utilise, comme
+l'éditeur ; `list_macros` et `delete_macro` affichent et suppriment les macros et les
+variantes du fichier. `insert_library_macro` insère la macro `name` du fichier dans sa
+variante (`variant`) avec les valeurs des espaces réservés (`values`) : une macro de
+fenêtre est placée en `x` / `y` comme boîte de macro, une macro de page devient une
+nouvelle page après `page`. Sans fichier, `make_macro` renvoie une macro en JSON et
+`insert_macro` la prend, ou une bibliothèque, sous forme de texte.
+
 ## Configurateur
 
 **Configurateur** (*Données de projet › Configurateur…*) : des options avec leurs choix
