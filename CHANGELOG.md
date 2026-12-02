@@ -5,6 +5,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Order data in the device list** (#363): the device list and the panel legend show
+  the manufacturer, type number and order number of a device's parts (columns
+  *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;
+  in report forms and drawn forms as `{Manufacturer}` …). A device with several parts
+  has one row per part, its own values in the first row and its tag in every row; the
+  form option *Leave repeated values of the first column blank* shows the tag once.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the

@@ -15,6 +15,15 @@ normas que sigue, sin distinguir mayúsculas, espacios ni guiones: `VDE 0100 600
 `ISO 13849` las funciones de seguridad, `60909` el informe de cortocircuito
 (`list_reports` con `search` en la línea de comandos).
 
+La lista de dispositivos y la leyenda del armario muestran el fabricante, el número de
+tipo y el número de pedido de los artículos de un dispositivo (columnas *Fabricante*,
+*Número de tipo*, *Número de pedido*, mostradas cuando un artículo listado tiene un
+valor). Un dispositivo con varios artículos tiene una fila por artículo: sus propios
+valores en la primera fila, la identificación del dispositivo en cada fila, para que
+filtros y orden mantengan los artículos con su dispositivo; un formulario de informe con
+*Dejar en blanco los valores repetidos de la primera columna* muestra la identificación
+solo una vez.
+
 El cable vendido por metros necesita una longitud positiva para su cantidad de material.
 Una longitud que falta se muestra como `?`; si otros cables de ese artículo tienen
 longitudes, la fila muestra la cantidad conocida más `?`. Los precios y la suma del

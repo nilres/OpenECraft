@@ -489,6 +489,9 @@ fn device_list(prj: &Project, idx: &Index) -> Table {
         (tr_const!("Aux. functions"), 1.6),
         (tr_const!("Part number"), 1.6),
     ];
+    let listed = || idx.sorted_tags().into_iter().filter_map(|tag| prj.devices.get(tag)).flat_map(|d| &d.parts).filter_map(|r| crate::parts::find_part(prj, None, &r.number));
+    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(p).trim().is_empty())).collect();
+    cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     if typed {
         cols.push((tr_const!("Type designation (%)"), 1.6));
     }
@@ -513,33 +516,40 @@ fn device_list(prj: &Project, idx: &Index) -> Table {
             name
         };
         let data = prj.devices.get(tag).cloned().unwrap_or_default();
-        let desc = if data.description.is_empty() {
-            data.parts
-                .first()
-                .and_then(|r| prj.parts.iter().find(|p| p.number == r.number))
-                .map(|p| p.description.clone())
-                .unwrap_or_default()
-        } else {
-            data.description.clone()
-        };
-        let part_list = data
-            .parts
-            .iter()
-            .map(|r| if r.count > 1 { format!("{}× {}", r.count, r.number) } else { r.number.clone() })
-            .collect::<Vec<_>>()
-            .join(", ");
-        let mut row = vec![tag.clone(), name, ftext.replace('\n', " "), loc_str(prj, loc.page, loc.pos), dev.auxs.len().to_string(), part_list];
-        if typed {
-            row.push(crate::structure::type_designation(prj, tag).unwrap_or_default());
+        // One row per part: the device's own values in the first, the tag in every row
+        // (forms leave it blank in the further rows with `blank_repeats`).
+        let refs: Vec<Option<&crate::model::PartRef>> = if data.parts.is_empty() { vec![None] } else { data.parts.iter().map(Some).collect() };
+        for (i, r) in refs.into_iter().enumerate() {
+            let part = r.and_then(|r| crate::parts::find_part(prj, None, &r.number));
+            let number = r.map(|r| if r.count > 1 { format!("{}× {}", r.count, r.number) } else { r.number.clone() }).unwrap_or_default();
+            let part_desc = part.map(|p| p.description.clone()).unwrap_or_default();
+            let mut row = if i == 0 {
+                vec![tag.clone(), name.clone(), ftext.replace('\n', " "), loc_str(prj, loc.page, loc.pos), dev.auxs.len().to_string(), number]
+            } else {
+                vec![tag.clone(), String::new(), String::new(), String::new(), String::new(), number]
+            };
+            row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
+            if typed {
+                row.push(if i == 0 { crate::structure::type_designation(prj, tag).unwrap_or_default() } else { String::new() });
+            }
+            if further {
+                row.push(if i == 0 { crate::structure::further_designations(prj, tag).join(", ") } else { String::new() });
+            }
+            row.push(if i == 0 && !data.description.is_empty() { data.description.clone() } else { part_desc });
+            t.push(row, Some((loc.page, loc.sym_id)));
         }
-        if further {
-            row.push(crate::structure::further_designations(prj, tag).join(", "));
-        }
-        row.push(desc);
-        t.push(row, Some((loc.page, loc.sym_id)));
     }
     t
 }
+
+/// The columns of the device list and the panel legend taken from a device's part:
+/// header, relative width and value. Shown when a listed part has a value.
+type PartColumn = (&'static str, f32, fn(&crate::parts::Part) -> &str);
+pub(crate) const PART_COLUMNS: [PartColumn; 3] = [
+    (tr_const!("Manufacturer"), 1.2, |p| &p.manufacturer),
+    (tr_const!("Type number"), 1.4, |p| &p.type_number),
+    (tr_const!("Order number"), 1.4, |p| &p.order_number),
+];
 
 fn undrawn_panel_terminals(prj:&Project,tag:&str,number:&str,layout:&[crate::strips::Element])->usize {
     // A terminal placed by hand is named by its block, also one without a terminal on level 1.

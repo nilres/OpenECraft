@@ -15,6 +15,14 @@ normes qu'il suit, sans tenir compte de la casse, des espaces et des tirets :
 `ISO 13849` les fonctions de sécurité, `60909` le rapport de court-circuit
 (`list_reports` avec `search` sur la ligne de commande).
 
+La liste des appareils et la légende de l'armoire montrent le fabricant, le numéro de
+type et la référence de commande des articles d'un appareil (colonnes *Fabricant*,
+*Numéro de type*, *Référence de commande*, affichées quand un article listé a une
+valeur). Un appareil à plusieurs articles a une ligne par article : ses propres valeurs
+dans la première ligne, le repère de l'appareil dans chaque ligne, afin que filtres et
+tri gardent les articles avec leur appareil ; un formulaire de rapport avec
+*Laisser vides les valeurs répétées de la première colonne* ne montre le repère qu'une fois.
+
 Un câble vendu au mètre a besoin d'une longueur positive pour sa quantité de matériel.
 Une longueur manquante est montrée par `?` ; si d'autres câbles de cet article ont des
 longueurs, la ligne montre la quantité connue plus `?`. Les prix et la somme du rapport

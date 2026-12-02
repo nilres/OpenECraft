@@ -269,17 +269,13 @@ pub(super) fn strip_overview(prj: &Project, nl: &Netlist, open: &Netlist) -> Tab
 /// Legend of the panel layout: the devices of every enclosure numbered top to bottom,
 /// left to right, with description, part and position.
 pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Enclosure"), 0.7),
-        (tr_const!("Pos"), 0.4),
-        (tr_const!("Device tag"), 0.9),
-        (tr_const!("Description"), 2.0),
-        (tr_const!("Part number"), 1.4),
-        (tr_const!("Mounting"), 0.8),
-        (tr_const!("Position (mm)"), 0.9),
-        (tr_const!("Size (mm)"), 0.9),
-        (tr_const!("Length (mm)"), 0.7),
-    ]);
+    let find = |number: &str| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number);
+    let listed = || prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.kind == ItemKind::Device || i.kind.is_profile()).filter_map(|i| find(&i.part));
+    let part_cols: Vec<_> = super::PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(p).trim().is_empty())).collect();
+    let mut cols = vec![(tr_const!("Enclosure"), 0.7), (tr_const!("Pos"), 0.4), (tr_const!("Device tag"), 0.9), (tr_const!("Description"), 2.0), (tr_const!("Part number"), 1.4)];
+    cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
+    cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
+    let mut t = Table::with_widths(&cols);
     let order = |a: &&crate::panel::PanelItem, b: &&crate::panel::PanelItem| a.face.order().cmp(&b.face.order()).then(a.y.round().total_cmp(&b.y.round())).then(a.x.total_cmp(&b.x));
     for e in &prj.layout.enclosures {
         // The devices, then the rails, ducts and busbars to cut to length with their
@@ -289,7 +285,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
         let mut profiles: Vec<_> = e.items.iter().filter(|i| i.kind.is_profile()).collect();
         profiles.sort_by(|a, b| a.kind.layer().cmp(&b.kind.layer()).then(order(a, b)));
         for (n, it) in devices.into_iter().chain(profiles).enumerate() {
-            let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
+            let part = find(&it.part);
             let part_text = || part.map(|p| p.description.clone()).filter(|d| !d.is_empty());
             let (description, target, size, length) = if it.kind == ItemKind::Device {
                 let data = prj.devices.get(&it.tag);
@@ -299,20 +295,10 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
             } else {
                 (part_text().unwrap_or_else(|| it.kind.title().into()), None, it.profile_section(), crate::panel::mm_text(it.length()))
             };
-            t.push(
-                vec![
-                    e.name.clone(),
-                    (n + 1).to_string(),
-                    it.tag.clone(),
-                    description,
-                    it.part.clone(),
-                    it.face.title().into(),
-                    format!("{:.0} / {:.0}", it.x, it.y),
-                    size,
-                    length,
-                ],
-                target,
-            );
+            let mut row = vec![e.name.clone(), (n + 1).to_string(), it.tag.clone(), description, it.part.clone()];
+            row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
+            row.extend([it.face.title().into(), format!("{:.0} / {:.0}", it.x, it.y), size, length]);
+            t.push(row, target);
         }
     }
     t
