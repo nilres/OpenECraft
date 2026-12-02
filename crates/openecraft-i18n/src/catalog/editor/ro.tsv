@@ -283,6 +283,7 @@ Bus	Magistrală
 Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
+Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
 Byte order mark	Marcaj de ordine a octeților (BOM)
 CCF	CCF
 CSV or Excel	CSV sau Excel
@@ -2424,6 +2425,7 @@ The properties of the selection in a window beside the page	Proprietățile sele
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Între timp, proprietățile au fost modificate pe serverul de proiecte. Reîncărcarea le afișează; ce ați introdus este înlocuit.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Șina sau baza de montaj; accesoriile ei sunt cârligele, clemele și balastul
 The recalculation keeps frozen routes as long as they are still possible	Recalcularea păstrează traseele fixate atât timp cât sunt încă posibile
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raportul Totaluri canale și șine (bare) listează și barele sistemelor de bare colectoare
 The report as tables and report pages	Raportul ca tabele și pagini de raport
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Panglica cu fila Fișier înlocuiește meniurile; Ctrl+Shift+P găsește orice comandă.
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația

@@ -452,6 +452,7 @@ Line in the source language	Linje på kildesproget
 Line-to-line voltage in V	Spænding mellem faser i V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Tilknytter en fluidenhed til de elektriske enheder, der aktiverer eller overvåger den (erstatter tilknytningerne)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Tilknytter magnetventiler til spolen med samme nummer (-QM3 › -MB3) og kopierer funktionstekster mellem tilknyttede enheder
+List the busbar systems in the duct and rail totals too	Medtag også samleskinnesystemerne i summerne for kanaler og skinner
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Viser PLC-kanaler og funktioner for de tildelte artikler, der endnu ikke er placeret, med symbol, betegnelse, etiket og ben til place_symbol
 Lists and renames devices, adds accessories to their parts	Viser og omdøber enheder, tilføjer tilbehør til deres artikler
 Lists the 3D macros: the project's own and the built-in ones	Viser 3D-makroerne: projektets egne og de indbyggede

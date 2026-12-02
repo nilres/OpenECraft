@@ -283,6 +283,7 @@ Bus	Bus
 Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
+Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
 Byte order mark	Bayt sırası işareti
 CCF	CCF
 CSV or Excel	CSV veya Excel
@@ -2424,6 +2425,7 @@ The properties of the selection in a window beside the page	Seçimin özellikler
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Özellikler bu arada proje sunucusunda değiştirildi. Yeniden yükle bunları gösterir; girdikleriniz değiştirilir.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Ray veya montaj tabanı; aksesuarları kancalar, kelepçeler ve balasttır
 The recalculation keeps frozen routes as long as they are still possible	Yeniden hesaplama, mümkün olduğu sürece dondurulmuş güzergâhları korur
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Kanal ve ray toplamları (çubuklar) raporu bara sistemlerinin baralarını da listeler
 The report as tables and report pages	Rapor tablolar ve rapor sayfaları olarak
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Dosya sekmeli şerit menülerin yerini alır; Ctrl+Shift+P her komutu bulur.
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın

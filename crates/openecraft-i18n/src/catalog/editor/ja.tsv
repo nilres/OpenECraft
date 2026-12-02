@@ -280,6 +280,7 @@ Bus	バス
 Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
+Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
 Byte order mark	バイトオーダーマーク
 CCF	CCF
 CSV or Excel	CSV または Excel
@@ -2388,6 +2389,7 @@ The properties of the selection in a window beside the page	ページの横の�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	その間にプロジェクトサーバーでプロパティが変更されました。再読み込みすると表示されます。入力した内容は置き換えられます。
 The rail or mounting base; its accessories are the hooks, clamps and ballast	レールまたは架台。付属品はフック、クランプ、バラスト
 The recalculation keeps frozen routes as long as they are still possible	再計算では、可能な限り固定されたルートが維持されます
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	レポート ダクトとレールの合計 (定尺本数) にブスバーシステムのバーも記載します
 The report as tables and report pages	表とレポートページとしてのレポート
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体

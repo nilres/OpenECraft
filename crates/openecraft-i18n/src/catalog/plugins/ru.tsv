@@ -452,6 +452,7 @@ Line in the source language	Строка на исходном языке
 Line-to-line voltage in V	Линейное напряжение в V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Связывает устройство гидропневматики с электрическими устройствами, которые приводят его в действие или контролируют (заменяет связи)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций между связанными устройствами
+List the busbar systems in the duct and rail totals too	Также перечислять системы сборных шин в итогах по каналам и рейкам
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Выводит список ещё не размещённых каналов ПЛК и функций назначенных изделий с символом, обозначением, надписью и контактами для place_symbol
 Lists and renames devices, adds accessories to their parts	Выводит и переименовывает устройства, добавляет принадлежности к их изделиям
 Lists the 3D macros: the project's own and the built-in ones	Выводит список 3D-макросов: собственных макросов проекта и встроенных

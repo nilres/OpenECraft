@@ -283,6 +283,7 @@ Bus	Buss
 Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
+Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
 Byte order mark	Byteordningsmarkering (BOM)
 CCF	CCF
 CSV or Excel	CSV eller Excel
@@ -2424,6 +2425,7 @@ The properties of the selection in a window beside the page	Markeringens egenska
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summor för kabelkanaler och skenor (stänger) tar även med skenorna i samlingsskenesystemen
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen

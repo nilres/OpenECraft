@@ -778,6 +778,34 @@ fn the_contact_image_of_a_turned_coil_stays_clear_of_its_pins() {
 }
 
 #[test]
+fn the_contact_image_of_a_coil_keeps_wide_designations_clear_of_its_outgoing_wire() {
+    // Issue #378: "1 3 5" of a 3-pole main contact ran over the wire leaving A2.
+    let mut prj = Project::default();
+    let sym = |id: u64, key: &str, pos: P, pins: &[&str]| SymbolInst {
+        id,
+        sym: key.into(),
+        pos,
+        tag: "-K1".into(),
+        pins: pins.iter().map(|s| s.to_string()).collect(),
+        ..Default::default()
+    };
+    prj.pages[0].symbols.push(sym(1, "coil", p(152.0, 120.0), &["A1", "A2"]));
+    prj.pages[0].symbols.push(sym(2, "main3", p(40.0, 60.0), &["1", "3", "5", "2", "4", "6"]));
+    prj.pages[0].symbols.push(sym(3, "no", p(80.0, 60.0), &["13", "14"]));
+    let an = Analysis::with_builtin(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    let b = prj.symbol("coil").unwrap().world_bounds(p(152.0, 120.0), 0, false);
+    let axis = b.center().x;
+    let left: Vec<_> = d.texts.iter().filter(|t| t.0.y > b.max.y && t.3 == Anchor::Right && (t.1 == "1 3 5" || t.1 == "13")).collect();
+    assert_eq!(left.len(), 2, "{:?}", d.texts);
+    for t in left {
+        let start = t.0.x - t.1.chars().count() as f32 * t.2 * 0.6;
+        assert!(start > axis, "{t:?} starts left of the wire at {axis}");
+    }
+}
+
+#[test]
 fn black_wires_are_drawn_black_not_in_the_wire_ink() {
     let mut prj = Project { wire_colors: true, ..Default::default() };
     let black = crate::potentials::color_rgb("BK").unwrap();

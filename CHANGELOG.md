@@ -5,6 +5,25 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Order data in the device list** (#363): the device list and the panel legend show
+  the manufacturer, type number and order number of a device's parts (columns
+  *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;
+  in report forms and drawn forms as `{Manufacturer}` …). A device with several parts
+  has one row per part, its own values in the first row and its tag in every row; the
+  form option *Leave repeated values of the first column blank* shows the tag once.
+- **Structure overview, cable totals and duct and rail totals** (#354): three new
+  reports. *Structure overview* lists every structure identifier and page aspect code
+  (`=POWER`, `+CAB1`, `&EFS` …) with its description and the number of pages and
+  devices that use it, in the order of the page tree: the legend at the front of the
+  documentation. *Cable totals per type* sums the cable lengths per part, or per type,
+  cores and cross-section, for ordering from drums. *Duct and rail totals (stock bars)*
+  sums the cut lengths of the wiring ducts and mounting rails per part and gives the
+  bars to order: of the part's `Stock length`, of the length of a part sold by the piece
+  or of the panel rule *Stock length*; the panel rule *Busbar systems in the duct and
+  rail totals* (`panel_rules --busbars_in_totals`) lists the busbar systems in it too.
+  The check of profiles longer than the stock takes
+  the length of a part sold by the piece too. Report names `structure_overview`,
+  `cable_totals`, `ducts_rails_totals`.
 - **Copied PLC symbols stay analog** (#388): a copy of the PLC analog input or output
   made in the symbol editor kept its drawing but became a PLC digital input, with bit
   addresses (`I0.0`) instead of words (`IW64`). A PLC connection point now carries its
@@ -726,6 +745,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   answering "access denied", and `vault_download --version <id>` passes the version
   instead of showing the program's version. Before the command, `--token` and
   `--version` stay the options they were.
+- **Contact images of 3-pole main contacts:** below a coil, the contact image moves
+  right far enough for its widest designations, so that `1 3 5` of a main contact no
+  longer runs over the wire leaving the coil.
 
 ## [0.1.3] - 2026-11-23
 

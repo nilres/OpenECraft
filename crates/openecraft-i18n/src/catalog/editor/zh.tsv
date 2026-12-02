@@ -280,6 +280,7 @@ Bus	总线
 Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
+Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
 Byte order mark	字节顺序标记
 CCF	CCF
 CSV or Excel	CSV 或 Excel
@@ -2388,6 +2389,7 @@ The properties of the selection in a window beside the page	在页面旁的窗�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	属性已在项目服务器上被更改。重新加载会显示它们；您输入的内容将被替换。
 The rail or mounting base; its accessories are the hooks, clamps and ballast	导轨或安装底座；其附件为挂钩、压块和压载
 The recalculation keeps frozen routes as long as they are still possible	只要仍然可行，重新计算会保留冻结的布线
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	报表 线槽和导轨汇总 (定尺根数) 也列出母线系统的母线
 The report as tables and report pages	以表格和报表页显示报告
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施

@@ -452,6 +452,7 @@ Line in the source language	Riga nella lingua di origine
 Line-to-line voltage in V	Tensione concatenata in V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Collega un dispositivo fluidico ai dispositivi elettrici che lo azionano o monitorano (sostituisce i collegamenti)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Collega le elettrovalvole alla bobina con lo stesso numero (-QM3 › -MB3) e copia i testi funzione tra i dispositivi collegati
+List the busbar systems in the duct and rail totals too	Elenca anche i sistemi di sbarre nei totali di canaline e guide
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Elenca i canali PLC e le funzioni degli articoli assegnati non ancora posizionati, con simbolo, sigla, etichetta e pin per place_symbol
 Lists and renames devices, adds accessories to their parts	Elenca e rinomina i dispositivi, aggiunge accessori ai loro articoli
 Lists the 3D macros: the project's own and the built-in ones	Elenca le macro 3D: quelle del progetto e quelle integrate
