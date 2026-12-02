@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	E
 Remove the parts assigned so far	Eliminare articole atribuite până acum
 Removes a file from a part on the parts server	Elimină un fișier al unui articol de pe serverul de articole
 Removes a macro, or one of its further variants, from a macro library file	Elimină un macro sau una dintre variantele sale suplimentare dintr-un fișier de bibliotecă de macro-uri
-Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Replace a template of the same name	Înlocuiește un șablon cu același nume
 Replace the file at path if it exists	Înlocuiește fișierul din path dacă există
 Replace the project parts by their newer server versions	Înlocuirea articolelor proiectului cu versiunile lor mai noi de pe server

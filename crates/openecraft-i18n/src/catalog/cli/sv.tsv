@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	T
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
 Removes a macro, or one of its further variants, from a macro library file	Tar bort ett makro, eller en av dess ytterligare varianter, från en makrobiblioteksfil
-Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Replace a template of the same name	Ersätt en mall med samma namn
 Replace the file at path if it exists	Ersätt filen på path om den finns
 Replace the project parts by their newer server versions	Ersätt projektartiklarna med deras nyare serverversioner

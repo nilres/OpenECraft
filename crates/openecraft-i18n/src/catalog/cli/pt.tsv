@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	R
 Remove the parts assigned so far	Remover as peças atribuídas até agora
 Removes a file from a part on the parts server	Remove um arquivo de uma peça no servidor de peças
 Removes a macro, or one of its further variants, from a macro library file	Remove uma macro, ou uma de suas outras variantes, de um arquivo de biblioteca de macros
-Rename the devices whose letters do not fit the scheme	Renomear os dispositivos cujas letras não estão de acordo com o esquema
 Replace a template of the same name	Substituir um modelo com o mesmo nome
 Replace the file at path if it exists	Substituir o arquivo em path se existir
 Replace the project parts by their newer server versions	Substituir as peças do projeto por suas versões mais recentes do servidor

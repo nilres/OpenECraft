@@ -200,7 +200,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	지금까지 지정된 부품 제거
 Removes a file from a part on the parts server	부품 서버의 부품에서 파일을 제거합니다
 Removes a macro, or one of its further variants, from a macro library file	매크로 라이브러리 파일에서 매크로 또는 그 추가 변형 중 하나를 제거합니다
-Rename the devices whose letters do not fit the scheme	문자가 스키마에 맞지 않는 장치 이름 바꾸기
 Replace a template of the same name	같은 이름의 템플릿 교체
 Replace the file at path if it exists	path에 파일이 있으면 바꾸기
 Replace the project parts by their newer server versions	프로젝트 부품을 최신 서버 버전으로 대체

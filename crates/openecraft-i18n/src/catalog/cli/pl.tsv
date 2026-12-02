@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	U
 Remove the parts assigned so far	Usuń dotychczas przypisane artykuły
 Removes a file from a part on the parts server	Usuwa plik z artykułu na serwerze artykułów
 Removes a macro, or one of its further variants, from a macro library file	Usuwa makro lub jeden z jego kolejnych wariantów z pliku biblioteki makr
-Rename the devices whose letters do not fit the scheme	Zmień nazwy urządzeń, których litery nie pasują do systemu
 Replace a template of the same name	Zastąp szablon o tej samej nazwie
 Replace the file at path if it exists	Zastąp plik w path, jeśli istnieje
 Replace the project parts by their newer server versions	Zastąp artykuły projektu ich nowszymi wersjami z serwera

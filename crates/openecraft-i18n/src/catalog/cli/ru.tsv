@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	Удалить ранее назначенные изделия
 Removes a file from a part on the parts server	Удаляет файл изделия на сервере изделий
 Removes a macro, or one of its further variants, from a macro library file	Удаляет макрос или один из его дополнительных вариантов из файла библиотеки макросов
-Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
 Replace a template of the same name	Заменить шаблон с тем же именем
 Replace the file at path if it exists	Заменить файл path, если он существует
 Replace the project parts by their newer server versions	Заменить изделия проекта их более новыми версиями с сервера

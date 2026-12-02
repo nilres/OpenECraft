@@ -175,6 +175,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   appeared. A wire ending on the connection point of a device now belongs to that point
   only; a wire that runs across it is connected there only by a connection symbol. A
   wire end on a wire elsewhere still makes a T-connection.
+- **Every cable definition line gets its own cable** (#373): after a line was drawn,
+  the cable definition tool kept its cable, so the next lines across other wires were
+  tagged with the same `-W` number, found no free core and renaming one of them renamed
+  them all. The next line now continues the cable only while it has free cores (a cable
+  chosen with *Draw another line for this cable* that is not full yet); otherwise it
+  makes a new cable with the next free tag.
 - **A wire number for every wire:** for pre-cut wires the wire numbering can give
   every wire between two device connection points its own number instead of one
   number per connection (*One number per wire* in the wire numbering,
