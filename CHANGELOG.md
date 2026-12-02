@@ -581,9 +581,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   a PDM system gives a page belong to the page itself, no longer to its name, so pages
   of different structures with the same name (`=A1/1`, `=A2/1`) each keep their own and
   a page keeps its link when it is renamed or moved to another structure or document
-  kind. Exchange files name pages by their full name. Links of older files move to their
-  page when only one page has the name; the others are kept and the check names them.
-  Projects with such links are saved in file format 3.
+  kind. Report and configurator pages generated again keep the links of the pages they
+  replace. Exchange files name pages by their full name; an import also finds a page
+  renamed or moved since the export. A link of an older file belongs to the one page
+  with its name and moves to it when an import changes it; links no page or several
+  pages have are kept and the check names them. Projects with links by page are saved
+  in file format 3.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a

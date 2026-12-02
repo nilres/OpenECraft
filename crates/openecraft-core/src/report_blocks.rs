@@ -563,6 +563,8 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         r.scheme = b.scheme.clone();
         r.groups = if b.per_group { String::new() } else { b.groups.clone() };
     }
+    // Pages that went take their PDM links with them.
+    prj.integration.drop_deleted_pages(&prj.pages);
     Ok(want.len())
 }
 

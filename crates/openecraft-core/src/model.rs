@@ -2772,12 +2772,11 @@ impl Project {
         let classes = self.symbols.iter().any(|u| !u.class.is_empty());
         // Mounting planes too: versions before them cannot read the faces of their items.
         let planes = self.layout.enclosures.iter().any(|e| !e.planes.is_empty());
-        let links = !self.integration.page_links.is_empty();
+        let links = !self.integration.page_links.is_empty() && self.pages.iter().any(|p| self.integration.page_links.contains_key(&p.id));
         if pages || classes || planes || links || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {
-        self.integration.adopt_page_names(&self.pages);
         self.format = self.file_format();
         self.fix_next_id();
         // Make sure each symbol has a designation for each pin.

@@ -13,12 +13,12 @@ use crate::wiring::{self, Mark};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 mod connectors;
 
 pub use connectors::exchange;
-pub use crate::model::integration::{Direction, DocLink, Field, Integration, ItemLink, Profile, SyncEntry};
+pub use crate::model::integration::{Direction, DocLink, Field, Integration, ItemLink, Profile, SyncEntry, Unplaced};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum System {
@@ -687,21 +687,23 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
                 _ => return None,
             }
         }
-        Target::Document | Target::Project => {
-            let doc = if target == Target::Project {
-                prj.integration.project.clone()
-            } else {
-                let id = page_id(prj, key)?;
-                prj.integration.page_links.get(&id).cloned().unwrap_or_default()
-            };
-            match field {
-                Field::DocumentNumber => doc.number,
-                Field::Revision => doc.revision,
-                Field::State => doc.state,
-                _ => return None,
-            }
+        Target::Project => doc_field(Some(&prj.integration.project), field)?,
+        Target::Document => {
+            let i = crate::structure::find_page(prj, key).ok().flatten()?;
+            doc_field(prj.integration.page_link(&prj.pages[i], &prj.pages), field)?
         }
     })
+}
+
+/// A field of a document link (an empty one for a document without link).
+fn doc_field(link: Option<&DocLink>, field: Field) -> Option<String> {
+    let link = link.cloned().unwrap_or_default();
+    match field {
+        Field::DocumentNumber => Some(link.number),
+        Field::Revision => Some(link.revision),
+        Field::State => Some(link.state),
+        _ => None,
+    }
 }
 
 /// Keys of all objects a connector's imports can change (for the baseline).
@@ -715,10 +717,37 @@ fn keys(prj: &Project, an: &Analysis, target: Target) -> Vec<String> {
     }
 }
 
-/// The page a document key of an exchange file names (its full name, or a name only
-/// one page has); `None` for a name no page or several pages have.
-fn page_id(prj: &Project, key: &str) -> Option<u64> {
-    crate::structure::find_page(prj, key).ok().flatten().map(|i| prj.pages[i].id)
+/// The pages by the document keys of exchange files, built once per export or import
+/// (the rules of [`crate::structure::find_page`]: a name only one page has, otherwise
+/// the full name only one page has).
+struct PageIndex {
+    names: HashMap<String, Vec<usize>>,
+    full: HashMap<String, Vec<usize>>,
+}
+
+impl PageIndex {
+    fn new(prj: &Project) -> PageIndex {
+        let mut ix = PageIndex { names: HashMap::new(), full: HashMap::new() };
+        for (i, p) in prj.pages.iter().enumerate() {
+            ix.names.entry(p.name.clone()).or_default().push(i);
+            ix.full.entry(crate::structure::page_full_name(p)).or_default().push(i);
+        }
+        ix
+    }
+
+    fn find(&self, key: &str) -> Option<usize> {
+        let one = |m: &HashMap<String, Vec<usize>>| match m.get(key.trim()).map(Vec::as_slice) {
+            Some(&[i]) => Some(i),
+            _ => None,
+        };
+        one(&self.names).or_else(|| one(&self.full))
+    }
+}
+
+/// Baseline entry with the id of the page a document key named at the export, so an
+/// import finds a page that was renamed or moved since.
+fn page_id_key(key: &str) -> String {
+    format!("{:?}|{key}|page_id", Target::Document)
 }
 
 fn document_target(key: &str) -> Target {
@@ -760,19 +789,38 @@ pub fn bom(prj: &Project, an: &Analysis) -> Vec<BomLine> {
 /// Exports with a connector: the file content. Stores the exported values as the
 /// baseline for conflicts of later imports and logs the export.
 pub fn export(prj: &mut Project, an: &Analysis, c: &Connector, date: &str) -> String {
+    prj.integration.drop_deleted_pages(&prj.pages);
     let text = (c.export)(prj, an);
     let mut base = BTreeMap::new();
-    let ks = keys(prj, an, c.target);
-    for k in &ks {
-        let target = if c.target == Target::Document { document_target(k) } else { c.target };
-        for &f in c.accepts {
-            if let Some(v) = current(prj, an, target, k, f) {
-                base.insert(baseline_key(target, k, f), v);
+    let count = if c.target == Target::Document {
+        let links = prj.integration.links_of_pages(&prj.pages);
+        let pages = prj.pages.iter().zip(links).map(|(p, l)| (crate::structure::page_full_name(p), Some(p.id), l));
+        let docs: Vec<_> = std::iter::once((String::new(), None, Some(&prj.integration.project))).chain(pages).collect();
+        for (k, id, link) in &docs {
+            let target = document_target(k);
+            for &f in c.accepts {
+                if let Some(v) = doc_field(*link, f) {
+                    base.insert(baseline_key(target, k, f), v);
+                }
+            }
+            if let Some(id) = id {
+                base.insert(page_id_key(k), id.to_string());
             }
         }
-    }
+        docs.len()
+    } else {
+        let ks = keys(prj, an, c.target);
+        for k in &ks {
+            for &f in c.accepts {
+                if let Some(v) = current(prj, an, c.target, k, f) {
+                    base.insert(baseline_key(c.target, k, f), v);
+                }
+            }
+        }
+        ks.len()
+    };
     prj.integration.baseline.insert(c.id.to_string(), base);
-    prj.integration.record(SyncEntry { date: date.to_string(), connector: c.id.to_string(), direction: Direction::Export, count: ks.len(), conflicts: 0 });
+    prj.integration.record(SyncEntry { date: date.to_string(), connector: c.id.to_string(), direction: Direction::Export, count, conflicts: 0 });
     text
 }
 
@@ -864,17 +912,37 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
     columns.extend(mapping.iter().map(|(k, v)| (k.clone(), v.clone())));
     let recs = records(&decode(c, text.as_bytes())?, &columns)?;
     let base = prj.integration.baseline.get(c.id);
+    let documents = c.target == Target::Document;
+    let index = documents.then(|| PageIndex::new(prj));
+    let links = if documents { prj.integration.links_of_pages(&prj.pages) } else { Vec::new() };
     let mut out = Preview { records: recs.len(), ..Default::default() };
     for r in &recs {
         let Some(key) = record_key(prj, an, c.target, r) else { continue };
-        let target = if c.target == Target::Document { document_target(&key) } else { c.target };
+        let target = if documents { document_target(&key) } else { c.target };
+        // The page of a document: by name, otherwise the page the key named at the export.
+        let page = index.as_ref().filter(|_| target == Target::Document).and_then(|ix| {
+            ix.find(&key).or_else(|| {
+                let id: u64 = base?.get(&page_id_key(&key))?.parse().ok()?;
+                prj.pages.iter().position(|p| p.id == id)
+            })
+        });
+        let value = |f: Field| match (target, page) {
+            (Target::Document, Some(i)) => doc_field(links[i], f),
+            (Target::Document, None) => None,
+            _ => current(prj, an, target, &key, f),
+        };
+        // Changes name the page as it is called now.
+        let changed = match page {
+            Some(i) => crate::structure::page_full_name(&prj.pages[i]),
+            None => key.clone(),
+        };
         let mut matched = false;
         for &f in c.accepts {
             let Some(text) = r.get(&f) else {
-                matched |= current(prj, an, target, &key, f).is_some();
+                matched |= value(f).is_some();
                 continue;
             };
-            let Some(old) = current(prj, an, target, &key, f) else { continue };
+            let Some(old) = value(f) else { continue };
             matched = true;
             // Empty values of other systems do not clear data, except the wiring note.
             if text.trim().is_empty() && f != Field::Note {
@@ -890,7 +958,7 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
                 continue;
             }
             let conflict = exported.is_some_and(|b| *b != old);
-            out.changes.push(Change { target, key: key.clone(), field: f, old, new, conflict });
+            out.changes.push(Change { target, key: changed.clone(), field: f, old, new, conflict });
         }
         if !matched && !c.accepts.iter().all(|f| !r.contains_key(f)) {
             out.unmatched.push(key.replace('|', " – "));
@@ -985,8 +1053,8 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change) -> bool {
             let doc = if ch.target == Target::Project {
                 &mut prj.integration.project
             } else {
-                let Some(id) = page_id(prj, &ch.key) else { return false };
-                prj.integration.page_links.entry(id).or_default()
+                let Ok(Some(i)) = crate::structure::find_page(prj, &ch.key) else { return false };
+                prj.integration.page_link_mut(&prj.pages[i], &prj.pages)
             };
             match ch.field {
                 Field::DocumentNumber => doc.number = ch.new.clone(),
@@ -1037,13 +1105,13 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
         out.push(crate::issue!(Severity::Warning, None, "Part {} is {} in the PLM system (used by {})", number, link.lifecycle, devices.join(", ")));
     }
-    // Links of older files whose page name could not be moved to a page id.
-    for name in prj.integration.documents.keys() {
-        let full: Vec<String> = prj.pages.iter().filter(|p| &p.name == name).map(crate::structure::page_full_name).collect();
-        out.push(match full.len() {
-            0 => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names no page", name),
-            1 => crate::issue!(Severity::Warning, None, "Page {} has two PDM document links, the older one by its name is kept apart", full[0]),
-            _ => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names several pages: {}", name, full.join(", ")),
+    // Links of older files by page name that belong to no page.
+    for (name, _, why) in prj.integration.unplaced_links(&prj.pages) {
+        let full: Vec<String> = prj.pages.iter().filter(|p| p.name == name).map(crate::structure::page_full_name).collect();
+        out.push(match why {
+            Unplaced::NoPage => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names no page", name),
+            Unplaced::Replaced => crate::issue!(Severity::Warning, None, "Page {} has two PDM document links, the older one by its name is kept apart", full.join(", ")),
+            Unplaced::SeveralPages => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names several pages: {}", name, full.join(", ")),
         });
     }
     out

@@ -287,9 +287,16 @@ impl App {
                     ui.end_row();
                     let prj = &self.session.prj;
                     let project = (prj.info.name.clone(), &i.project);
-                    // Pages in project order, then the links of older files no page could take.
-                    let pages = prj.pages.iter().filter_map(|p| i.page_links.get(&p.id).map(|d| (openecraft_core::structure::page_full_name(p), d)));
-                    let unplaced = i.documents.iter().map(|(k, v)| (tr_fmt!("{} (no page)", k), v));
+                    // Pages in project order, then the links of older files that belong to no page.
+                    let pages = prj.pages.iter().zip(i.links_of_pages(&prj.pages)).filter_map(|(p, d)| d.map(|d| (openecraft_core::structure::page_full_name(p), d)));
+                    let unplaced = i.unplaced_links(&prj.pages).into_iter().map(|(k, v, why)| {
+                        let name = match why {
+                            integration::Unplaced::NoPage => tr_fmt!("{} (no page)", k),
+                            integration::Unplaced::SeveralPages => tr_fmt!("{} (several pages)", k),
+                            integration::Unplaced::Replaced => tr_fmt!("{} (older link)", k),
+                        };
+                        (name, v)
+                    });
                     for (name, d) in std::iter::once(project).chain(pages).chain(unplaced) {
                         if d.is_default() {
                             continue;
