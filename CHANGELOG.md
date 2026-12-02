@@ -451,6 +451,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   answering "access denied", and `vault_download --version <id>` passes the version
   instead of showing the program's version. Before the command, `--token` and
   `--version` stay the options they were.
+- **Contact images of 3-pole main contacts:** below a coil, the contact image moves
+  right far enough for its widest designations, so that `1 3 5` of a main contact no
+  longer runs over the wire leaving the coil.
 
 ## [0.1.3] - 2026-11-23
 
