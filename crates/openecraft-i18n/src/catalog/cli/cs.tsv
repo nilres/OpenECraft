@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	O
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
 Removes a macro, or one of its further variants, from a macro library file	Odstraní makro nebo jednu z jeho dalších variant ze souboru knihovny maker
-Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Replace a template of the same name	Nahradit šablonu stejného názvu
 Replace the file at path if it exists	Nahradit soubor v path, pokud existuje
 Replace the project parts by their newer server versions	Nahradit artikly projektu jejich novějšími verzemi ze serveru

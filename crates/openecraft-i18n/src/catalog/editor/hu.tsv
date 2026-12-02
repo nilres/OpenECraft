@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Kattints
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Kattintson az épületek helyszínrajzának megjelenítéséhez, vagy a teljes létesítményhez a 3D nézetben
 Click to show, right click for more	Kattintás: megjelenítés, jobb kattintás: továbbiak
 Click two corners	Kattintson két sarokra
+Click two corners of the area the picture of the device's part fills	Kattintson annak a területnek két sarkára, amelyet az eszköz alkatrészének képe kitölt
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Kattintson a struktúrakeret két sarkára, majd adja meg azonosítóit a tulajdonságokban · Esc vagy jobb kattintás a befejezéshez
 Click two nodes to connect them	Kattintson két csomópontra az összekötésükhöz
 Click two points to measure from one to the other · Esc: stop	Kattintson két pontra a mérésükhöz · Esc: befejezés
@@ -1025,6 +1026,7 @@ Identifiers	Azonosítók
 Identifiers in use that are not defined are reported by the check.	A használt, de nem definiált azonosítókat az ellenőrzés jelenti.
 Identifiers of the structure management	A struktúrakezelés azonosítói
 Identifying letters	Kódbetűk
+Image drawn when the part has no picture	Kép, amely akkor jelenik meg, ha az alkatrésznek nincs képe
 Images (PNG, JPEG)	Képek (PNG, JPEG)
 Image…	Kép…
 Import AutomationML…	AutomationML importálása…
@@ -1247,6 +1249,7 @@ Macros	Makrók
 Macros ({})	Makrók ({})
 Macro…	Makró…
 Main earthing busbar	Fő földelősín
+Main part of the device	Az eszköz fő alkatrésze
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
 Makes the current page content of the option	Az aktuális oldalt az opció tartalmává teszi
@@ -1659,8 +1662,10 @@ Parameter	Paraméter
 Parameters	Paraméterek
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	A paramétereket a program akkor kérdezi le, amikor a sablonból projekt indul; a képletek további értékeket számítanak ki. Mindkettő kitölti a {NAME} helyőrzőt a projekt szövegeiben. A feltétellel (REPORTS=yes) rendelkező oldal kimarad, ha a feltétel nem teljesül.
 Parent section	Szülőszakasz
+Part of the device by position	Az eszköz alkatrésze pozíció szerint
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Csak az oldaljelölés része (=A1+CAB1&EFS/3): a készülékek nem öröklik. Kikapcsolása eltávolítja a kódjait
 Part of the profile: generic types or parts from the parts store	A profil alkatrésze: általános típusok vagy alkatrészek az alkatrész-törzsadatbázisból
+Part of this function	Ennek a funkciónak az alkatrésze
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
 Part selection – {}	Alkatrész kiválasztása – {}
 Part selection…	Alkatrész kiválasztása…
@@ -1684,6 +1689,7 @@ Pattern	Minta
 Pattern…	Minta…
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
+Picture of	Kép forrása
 Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
@@ -1747,6 +1753,7 @@ Port A	A port
 Port B	B port
 Portrait	Álló
 Position X {} mm, Y {} mm	Pozíció: X {} mm, Y {} mm
+Position in the parts list	Pozíció az alkatrészlistában
 Position of the cursor	A kurzor helyzete
 Position of the device tag (instead of the tag block)	A készülékazonosító pozíciója (az azonosítóblokk helyett)
 Position of the label (terminal number, address …)	A felirat pozíciója (sorkapocsszám, cím …)
@@ -2621,6 +2628,7 @@ Withdraw	Visszavonás
 Without a reference point the plant is measured from its origin, north towards the rear.	Referenciapont nélkül a létesítményt az origójától mérik, észak hátrafelé.
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül
+Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
 Work area	Munkaterület
 Work area {}	{} munkaterület

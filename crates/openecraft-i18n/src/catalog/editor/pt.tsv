@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Clique p
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Clique para mostrar a planta de situação dos edifícios, ou toda a instalação na vista 3D
 Click to show, right click for more	Clique para mostrar, botão direito para mais
 Click two corners	Clique em dois cantos
+Click two corners of the area the picture of the device's part fills	Clique em dois cantos da área que a imagem da peça do equipamento preenche
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Clique em dois cantos da caixa de estrutura e depois defina seus identificadores nas propriedades · Esc ou clique direito para terminar
 Click two nodes to connect them	Clique em dois nós para conectá-los
 Click two points to measure from one to the other · Esc: stop	Clique em dois pontos para medir de um ao outro · Esc: parar
@@ -1025,6 +1026,7 @@ Identifiers	Identificadores
 Identifiers in use that are not defined are reported by the check.	Os identificadores em uso que não estão definidos são relatados pela verificação.
 Identifiers of the structure management	Identificadores do gerenciamento de estruturas
 Identifying letters	Letras de identificação
+Image drawn when the part has no picture	Imagem desenhada quando a peça não tem imagem
 Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Image…	Imagem…
 Import AutomationML…	Importar AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Macros
 Macros ({})	Macros ({})
 Macro…	Macro…
 Main earthing busbar	Barramento de equipotencialização principal
+Main part of the device	Peça principal do equipamento
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
 Makes the current page content of the option	Torna a página atual conteúdo da opção
@@ -1659,8 +1662,10 @@ Parameter	Parâmetro
 Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
 Parent section	Seção superior
+Part of the device by position	Peça do equipamento pela posição
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
+Part of this function	Peça desta função
 Part selection from the parts database	Seleção de peças do banco de dados de peças
 Part selection – {}	Seleção de peças – {}
 Part selection…	Seleção de peça…
@@ -1684,6 +1689,7 @@ Pattern	Padrão
 Pattern…	Padrão…
 Peak power	Potência de pico
 Pick a part in the list.	Escolha uma peça na lista.
+Picture of	Imagem de
 Pin-out	Pinagem
 Pipe run	Percurso de tubulação
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percurso de tubulação em uma parede, no teto ou no piso da sala, ao longo do qual mangueiras, tubos e tubulações são roteados: clique nos cantos, clique duplo ou Enter para concluir
@@ -1747,6 +1753,7 @@ Port A	Porta A
 Port B	Porta B
 Portrait	Retrato
 Position X {} mm, Y {} mm	Posição X {} mm, Y {} mm
+Position in the parts list	Posição na lista de peças
 Position of the cursor	Posição do cursor
 Position of the device tag (instead of the tag block)	Posição do identificador de dispositivo (em vez do bloco de identificador)
 Position of the label (terminal number, address …)	Posição do rótulo (número do borne, endereço …)
@@ -2621,6 +2628,7 @@ Withdraw	Retirar
 Without a reference point the plant is measured from its origin, north towards the rear.	Sem ponto de referência, a instalação é medida a partir da origem, com o norte para trás.
 Without approvers a new revision is released directly.	Sem aprovadores, uma nova revisão é liberada diretamente.
 Without bus system	Sem sistema de barramento
+Without picture	Sem imagem
 Without power loss data: {}	Sem dados de perda de potência: {}
 Work area	Área de trabalho
 Work area {}	Área de trabalho {}

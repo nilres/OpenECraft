@@ -442,14 +442,7 @@ impl App {
             },
             Purpose::Document => self.load_document(ctx, &loaded),
             Purpose::Image => self.load_image(ctx, &loaded),
-            Purpose::FormImage | Purpose::Logo => {
-                let name = crate::io::short_name(&loaded.name).to_string();
-                match openecraft_core::forms::picture(&name, &loaded.bytes) {
-                    Some(pic) if loaded.purpose == Purpose::Logo => self.session.prj.info.logo = Some(pic),
-                    Some(pic) => self.forms_ui.picture_loaded(pic),
-                    None => self.notify(ctx, tr_fmt!("{} is not a PNG or JPEG image", name)),
-                }
-            }
+            Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
                 Ok(lib) => {
                     let n = openecraft_core::page_templates::merge(&mut self.session.prj, lib);
@@ -509,6 +502,18 @@ impl App {
     /// The project file of another program replaces the open project: it is read by
     /// the importer for its file name and is not saved yet. An importer with
     /// parameters asks for them first.
+    /// A bitmap chosen for an image of a title block or report form, the project's logo
+    /// or the fallback image of a part picture of the symbol editor.
+    fn picture_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let name = crate::io::short_name(&loaded.name).to_string();
+        match openecraft_core::forms::picture(&name, &loaded.bytes) {
+            Some(pic) if loaded.purpose == Purpose::Logo => self.session.prj.info.logo = Some(pic),
+            Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(pic.file),
+            Some(pic) => self.forms_ui.picture_loaded(pic),
+            None => self.notify(ctx, tr_fmt!("{} is not a PNG or JPEG image", name)),
+        }
+    }
+
     pub(super) fn import_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let Some(importer) = self.plugins.importer_for(name).cloned() else {

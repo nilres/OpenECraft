@@ -191,6 +191,28 @@ fn queried_local_routes_return_native_wire_properties_and_reject_invalid_queries
 }
 
 #[test]
+fn part_pictures_of_symbols_are_listed() {
+    use openecraft_core::symbols::{PictureSource, Prim};
+    let mut s = new_session();
+    let corners = [p(0., 0.), p(20., 0.), p(20., 10.), p(0., 10.)];
+    s.project_mut().unwrap().symbols.push(openecraft_core::symlib::UserSymbol {
+        key: "user:picture".into(),
+        prims: vec![
+            Prim::PartPicture { source: PictureSource::Part(1), corners, name: String::new(), data: Default::default() },
+            Prim::PartPicture { source: PictureSource::Function, corners, name: "none.png".into(), data: "AA==".to_string().into() },
+        ],
+        ..Default::default()
+    });
+    let defs = run(&mut s, "list_symbols", json!({"query":"user:picture"})).unwrap();
+    let pictures = defs[0]["part_pictures"].as_array().unwrap();
+    assert_eq!(pictures[0]["source"], json!({"part": 1}));
+    assert_eq!(pictures[0]["fallback"], Value::Null);
+    assert_eq!(pictures[1]["source"], "function");
+    assert_eq!(pictures[1]["fallback"], "none.png");
+    assert_eq!(pictures[1]["corners"][2], json!({"x": 20.0, "y": 10.0}));
+}
+
+#[test]
 fn attribute_block_defaults_are_exposed_placed_and_editable_after_reopen() {
     use openecraft_core::symbols::{Anchor, BlockAlign, BlockRow, Prim, PropertyBlock};
     use openecraft_core::symlib::UserSymbol;

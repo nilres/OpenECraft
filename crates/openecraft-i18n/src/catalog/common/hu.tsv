@@ -452,6 +452,7 @@ Part	Alkatrész
 Part data	Alkatrészadatok
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
+Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

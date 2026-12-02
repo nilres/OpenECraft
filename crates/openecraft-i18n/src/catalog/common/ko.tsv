@@ -449,6 +449,7 @@ Part	부품
 Part data	부품 데이터
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
+Part picture	부품 이미지
 Part {}	부품 {}
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

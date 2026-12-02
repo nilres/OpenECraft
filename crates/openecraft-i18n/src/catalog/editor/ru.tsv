@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Щёлк
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Щёлкните, чтобы показать ситуационный план зданий или всю установку в 3D-виде
 Click to show, right click for more	Щелчок — показать, правая кнопка — ещё
 Click two corners	Щёлкните два угла
+Click two corners of the area the picture of the device's part fills	Щёлкните два угла области, которую заполняет изображение изделия устройства
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Щёлкните два угла рамки структуры, затем задайте её идентификаторы в свойствах · Esc или правый щелчок для завершения
 Click two nodes to connect them	Щёлкните два узла, чтобы соединить их
 Click two points to measure from one to the other · Esc: stop	Щёлкните две точки, чтобы измерить от одной до другой · Esc: стоп
@@ -1024,6 +1025,7 @@ Identifiers	Идентификаторы
 Identifiers in use that are not defined are reported by the check.	Используемые идентификаторы без определения выявляются проверкой.
 Identifiers of the structure management	Идентификаторы управления структурой
 Identifying letters	Буквенные коды
+Image drawn when the part has no picture	Изображение, рисуемое, если у изделия нет изображения
 Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Image…	Изображение…
 Import AutomationML…	Импортировать AutomationML…
@@ -1246,6 +1248,7 @@ Macros	Макросы
 Macros ({})	Макросы ({})
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
+Main part of the device	Основное изделие устройства
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
 Maker	Производитель
 Makes the current page content of the option	Делает текущий лист содержимым опции
@@ -1658,8 +1661,10 @@ Parameter	Параметр
 Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
+Part of the device by position	Изделие устройства по позиции
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
+Part of this function	Изделие этой функции
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
 Part selection…	Выбор изделия…
@@ -1683,6 +1688,7 @@ Pattern	Массив
 Pattern…	Массив…
 Peak power	Пиковая мощность
 Pick a part in the list.	Выберите изделие в списке.
+Picture of	Изображение из
 Pin-out	Распиновка
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
@@ -1746,6 +1752,7 @@ Port A	Порт A
 Port B	Порт B
 Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
+Position in the parts list	Позиция в перечне элементов
 Position of the cursor	Положение курсора
 Position of the device tag (instead of the tag block)	Положение обозначения устройства (вместо блока обозначения)
 Position of the label (terminal number, address …)	Положение надписи (номер клеммы, адрес …)
@@ -2620,6 +2627,7 @@ Withdraw	Отозвать
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорной точки установка измеряется от начала координат, север — назад.
 Without approvers a new revision is released directly.	Без утверждающих новая ревизия выпускается сразу.
 Without bus system	Без шинной системы
+Without picture	Без изображения
 Without power loss data: {}	Без данных о потерях мощности: {}
 Work area	Рабочая область
 Work area {}	Рабочая область {}

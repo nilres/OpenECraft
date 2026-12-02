@@ -56,6 +56,14 @@ corner points of lines and polylines, four points on a circle for its radius. It
 **turning handle** turns it in steps of 15° (1° with Alt held): graphics and images
 about their middle, texts, fields and attribute blocks about their position. Width and
 height of rectangles and images and the length of lines can be typed in its properties.
+A **part picture** (tool *Part picture*, two corners of its area) holds the place of the
+product picture of a part of the device, as a field holds that of a text: the picture of
+its main part, of the part at a position of its parts list or of the part of the
+function. The picture fills as much of the area as its aspect ratio allows, centred and
+upright, so that one symbol shows any part on an overview, network or bus page; a part
+without a picture shows the fallback image chosen for it, or nothing. It is drawn on the
+page and in the PDF and SVG exports (a DXF export has its frame) and follows a new
+picture of the part at once.
 A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn larger
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that

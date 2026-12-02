@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Клац
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Клацніть, щоб показати ситуаційний план будівель або всю установку в 3D-вигляді
 Click to show, right click for more	Клацніть, щоб показати, права кнопка — більше
 Click two corners	Клацніть два кути
+Click two corners of the area the picture of the device's part fills	Клацніть два кути області, яку заповнює зображення виробу пристрою
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Клацніть два кути рамки структури, потім задайте її позначення у властивостях · Esc або правий клік для завершення
 Click two nodes to connect them	Клацніть два вузли, щоб з’єднати їх
 Click two points to measure from one to the other · Esc: stop	Клацніть дві точки, щоб виміряти від однієї до іншої · Esc: стоп
@@ -1024,6 +1025,7 @@ Identifiers	Позначення
 Identifiers in use that are not defined are reported by the check.	Про використані, але не визначені позначення повідомляє перевірка.
 Identifiers of the structure management	Позначення керування структурою
 Identifying letters	Літерні коди
+Image drawn when the part has no picture	Зображення, що малюється, якщо виріб не має зображення
 Images (PNG, JPEG)	Зображення (PNG, JPEG)
 Image…	Зображення…
 Import AutomationML…	Імпортувати AutomationML…
@@ -1246,6 +1248,7 @@ Macros	Макроси
 Macros ({})	Макроси ({})
 Macro…	Макрос…
 Main earthing busbar	Головна заземлювальна шина
+Main part of the device	Основний виріб пристрою
 Make the selected elements of this project equal to the compared ones	Зробити вибрані елементи цього проєкту такими самими, як порівнювані
 Maker	Виробник
 Makes the current page content of the option	Робить поточну сторінку вмістом опції
@@ -1658,8 +1661,10 @@ Parameter	Параметр
 Parameters	Параметри
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметри запитуються під час створення проєкту із шаблону; формули обчислюють подальші значення. І ті, й інші заповнюють {NAME} у текстах проєкту. Сторінка з умовою (REPORTS=yes) виключається, якщо умова не виконується.
 Parent section	Батьківський розділ
+Part of the device by position	Виріб пристрою за позицією
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Лише частина позначення сторінки (=A1+CAB1&EFS/3): пристрої його не успадковують. Вимкнення видаляє його коди
 Part of the profile: generic types or parts from the parts store	Вироби профілю: загальні типи або вироби з довідника виробів
+Part of this function	Виріб цієї функції
 Part selection from the parts database	Вибір виробу з бази даних виробів
 Part selection – {}	Вибір виробу – {}
 Part selection…	Вибір виробу…
@@ -1683,6 +1688,7 @@ Pattern	Масив
 Pattern…	Масив…
 Peak power	Пікова потужність
 Pick a part in the list.	Виберіть виріб у списку.
+Picture of	Зображення з
 Pin-out	Розпіновка
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
@@ -1746,6 +1752,7 @@ Port A	Порт A
 Port B	Порт B
 Portrait	Книжкова
 Position X {} mm, Y {} mm	Позиція X {} мм, Y {} мм
+Position in the parts list	Позиція в переліку елементів
 Position of the cursor	Положення курсору
 Position of the device tag (instead of the tag block)	Положення позначення пристрою (замість блоку позначення)
 Position of the label (terminal number, address …)	Положення мітки (номер клеми, адреса …)
@@ -2620,6 +2627,7 @@ Withdraw	Відкликати
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорної точки установка вимірюється від початку координат, північ — назад.
 Without approvers a new revision is released directly.	Без погоджувачів нова ревізія затверджується одразу.
 Without bus system	Без шинної системи
+Without picture	Без зображення
 Without power loss data: {}	Без даних про втрати потужності: {}
 Work area	Робоча область
 Work area {}	Робоча область {}

@@ -319,10 +319,37 @@ pub enum SymbolDomain {
     Process,
 }
 
+/// The part whose picture a part picture placeholder shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PictureSource {
+    /// The n-th part of the device (1: its main part).
+    Part(usize),
+    /// The part assigned to the function of the symbol.
+    Function,
+}
+
+impl Default for PictureSource {
+    fn default() -> Self {
+        PictureSource::Part(1)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Prim {
     /// Embedded bitmap with local corners in texture order (top left clockwise).
     Image { name: String, data: openecraft_parts::Shared<String>, corners: [P; 4] },
+    /// Placeholder for the product picture of a part of the device, fitted into the
+    /// corners keeping its aspect ratio and drawn upright; `name` / `data` is the
+    /// bitmap drawn when the part has no picture (empty: nothing).
+    PartPicture {
+        source: PictureSource,
+        corners: [P; 4],
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        name: String,
+        #[serde(default, skip_serializing_if = "is_empty_data")]
+        data: openecraft_parts::Shared<String>,
+    },
     Line { a: P, b: P, dashed: bool },
     Poly { pts: Vec<P>, closed: bool, fill: bool },
     /// Vector path with an explicit stroke from a symbol library.
@@ -332,6 +359,10 @@ pub enum Prim {
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
     PropertyBlock(PropertyBlock),
+}
+
+fn is_empty_data(data: &openecraft_parts::Shared<String>) -> bool {
+    data.is_empty()
 }
 
 /// Function of a fluid port, independently of its printed connection designation.
@@ -704,7 +735,7 @@ pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
                 bounds.extend(*b);
             }
             Prim::Poly { pts, .. } | Prim::Path {pts,..} => pts.iter().for_each(|q| bounds.extend(*q)),
-            Prim::Image { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
+            Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
             Prim::Circle { c, r, .. } => {
                 bounds.extend(p(c.x - r, c.y - r));
                 bounds.extend(p(c.x + r, c.y + r));

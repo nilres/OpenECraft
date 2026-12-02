@@ -395,6 +395,7 @@ Click to show the building in the site plan; right-click for new levels	クリ�
 Click to show the site plan of the buildings, or all of the plant in the 3D view	クリックで建物の配置図を表示、3D ビューでは設備全体を表示
 Click to show, right click for more	クリックで表示、右クリックでその他
 Click two corners	2 つのコーナーをクリックします
+Click two corners of the area the picture of the device's part fills	機器の部品画像で埋める領域の 2 つの角をクリック
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	構造ボックスの 2 つの角をクリックし、プロパティで識別子を設定します · Esc または右クリックで終了
 Click two nodes to connect them	2 つのノードをクリックして接続します
 Click two points to measure from one to the other · Esc: stop	2点をクリックして一方から他方まで測定 · Esc：終了
@@ -1012,6 +1013,7 @@ Identifiers	識別子
 Identifiers in use that are not defined are reported by the check.	定義されていない使用中の識別子はチェックで報告されます。
 Identifiers of the structure management	構造管理の識別子
 Identifying letters	識別文字
+Image drawn when the part has no picture	部品に画像がないときに描く画像
 Images (PNG, JPEG)	画像 (PNG、JPEG)
 Image…	画像…
 Import AutomationML…	AutomationML をインポート…
@@ -1225,6 +1227,7 @@ Macros	マクロ
 Macros ({})	マクロ ({})
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
+Main part of the device	機器の主部品
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
 Makes the current page content of the option	現在のページをオプションの内容にします
@@ -1633,8 +1636,10 @@ Parameter	パラメーター
 Parameters	パラメーター
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	パラメーターはテンプレートからプロジェクトを開始するときに入力を求められ、数式はさらに値を計算します。どちらもプロジェクトのテキスト内の {NAME} を置き換えます。条件 (REPORTS=yes) のあるページは、条件が成り立たないときに除外されます。
 Parent section	親セクション
+Part of the device by position	位置で指定する機器の部品
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	ページ識別子の一部のみ (=A1+CAB1&EFS/3): デバイスには継承されません。オフにするとそのコードが削除されます
 Part of the profile: generic types or parts from the parts store	プロファイルの部品: 汎用タイプまたは部品ストアの部品
+Part of this function	この機能の部品
 Part selection from the parts database	部品データベースからの部品選択
 Part selection – {}	部品選択 – {}
 Part selection…	部品の選択…
@@ -1658,6 +1663,7 @@ Pattern	パターン
 Pattern…	パターン…
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
+Picture of	画像の元
 Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
@@ -1720,6 +1726,7 @@ Port A	ポート A
 Port B	ポート B
 Portrait	縦
 Position X {} mm, Y {} mm	位置 X {} mm、Y {} mm
+Position in the parts list	部品リスト内の位置
 Position of the cursor	カーソルの位置
 Position of the device tag (instead of the tag block)	デバイスタグの位置 (タグブロックの代わり)
 Position of the label (terminal number, address …)	ラベルの位置 (端子番号、アドレス …)
@@ -2583,6 +2590,7 @@ Withdraw	取り下げ
 Without a reference point the plant is measured from its origin, north towards the rear.	基準点がない場合、設備は原点から測定され、北は後方です。
 Without approvers a new revision is released directly.	承認者がいない場合、新しいリビジョンは直接リリースされます。
 Without bus system	バスシステムなし
+Without picture	画像がない場合
 Without power loss data: {}	損失電力データなし: {}
 Work area	作業領域
 Work area {}	作業領域 {}

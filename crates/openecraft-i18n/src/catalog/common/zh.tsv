@@ -449,6 +449,7 @@ Part	部件
 Part data	部件数据
 Part number	部件编号
 Part number already exists	部件编号已存在
+Part picture	部件图片
 Part {}	部件 {}
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

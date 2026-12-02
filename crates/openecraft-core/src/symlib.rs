@@ -65,6 +65,7 @@ pub fn scale_def(def: &SymbolDef, factor: f32, key: &str) -> SymbolDef {
         .iter()
         .map(|prim| match prim {
             Prim::Image { name, data, corners } => Prim::Image { name: name.clone(), data: data.clone(), corners: corners.map(q) },
+            Prim::PartPicture { source, name, data, corners } => Prim::PartPicture { source: *source, name: name.clone(), data: data.clone(), corners: corners.map(q) },
             Prim::Line { a, b, dashed } => Prim::Line { a: q(*a), b: q(*b), dashed: *dashed },
             Prim::Poly { pts, closed, fill } => Prim::Poly { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill },
             Prim::Path { pts, closed, fill, color, width, dashed } => {
@@ -184,6 +185,12 @@ fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
     match prim {
         Prim::Image { name, data, corners } => {
             for q in corners { hash_point(*q, h); }
+            name.hash(h);
+            data.as_str().hash(h);
+        }
+        Prim::PartPicture { source, name, data, corners } => {
+            for q in corners { hash_point(*q, h); }
+            source.hash(h);
             name.hash(h);
             data.as_str().hash(h);
         }
@@ -500,7 +507,7 @@ pub enum Hit {
 /// Distance from `q` to a graphic primitive.
 pub fn prim_distance(prim: &Prim, q: P) -> f32 {
     match prim {
-        Prim::Image { corners, .. } => {
+        Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => {
             if inside(corners, q) { 0.0 } else {
                 (0..4).map(|i| dist_to_segment(q, corners[i], corners[(i + 1) % 4])).fold(f32::INFINITY, f32::min)
             }
@@ -584,7 +591,7 @@ pub fn hit(u: &UserSymbol, q: P, tol: f32) -> Option<Hit> {
 /// Moves a primitive by `d`.
 pub fn translate(prim: &mut Prim, d: P) {
     match prim {
-        Prim::Image { corners, .. } => {
+        Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => {
             for q in corners { *q = *q + d; }
         }
         Prim::Line { a, b, .. } => {

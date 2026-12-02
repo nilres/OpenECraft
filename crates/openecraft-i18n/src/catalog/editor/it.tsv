@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Clic per
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Clic per mostrare la planimetria degli edifici, o l'intero impianto nella vista 3D
 Click to show, right click for more	Clic per mostrare, clic destro per altro
 Click two corners	Fai clic su due angoli
+Click two corners of the area the picture of the device's part fills	Fare clic su due angoli dell'area riempita dall'immagine dell'articolo del dispositivo
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Fai clic su due angoli del riquadro di struttura, poi imposta i suoi identificatori nelle proprietà · Esc o clic destro per terminare
 Click two nodes to connect them	Fai clic su due nodi per collegarli
 Click two points to measure from one to the other · Esc: stop	Clicca due punti per misurare dall'uno all'altro · Esc: termina
@@ -1025,6 +1026,7 @@ Identifiers	Identificatori
 Identifiers in use that are not defined are reported by the check.	Gli identificatori usati ma non definiti vengono segnalati dalla verifica.
 Identifiers of the structure management	Identificatori della gestione strutture
 Identifying letters	Lettere identificative
+Image drawn when the part has no picture	Immagine disegnata quando l'articolo non ha un'immagine
 Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Image…	Immagine…
 Import AutomationML…	Importa AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Macro
 Macros ({})	Macro ({})
 Macro…	Macro…
 Main earthing busbar	Collettore principale di terra
+Main part of the device	Articolo principale del dispositivo
 Make the selected elements of this project equal to the compared ones	Rendi gli elementi selezionati di questo progetto uguali a quelli confrontati
 Maker	Produttore
 Makes the current page content of the option	Rende la pagina corrente contenuto dell'opzione
@@ -1659,8 +1662,10 @@ Parameter	Parametro
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	I parametri vengono richiesti quando si avvia un progetto dal modello; le formule calcolano altri valori. Entrambi compilano {NAME} nei testi del progetto. Una pagina con una condizione (REPORTS=yes) viene esclusa quando la condizione non è soddisfatta.
 Parent section	Sezione superiore
+Part of the device by position	Articolo del dispositivo per posizione
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Solo parte della designazione della pagina (=A1+CAB1&EFS/3): i dispositivi non lo ereditano. Disattivarlo rimuove i suoi codici
 Part of the profile: generic types or parts from the parts store	Articolo del profilo: tipi generici o articoli dell'archivio articoli
+Part of this function	Articolo di questa funzione
 Part selection from the parts database	Selezione articoli dal database articoli
 Part selection – {}	Selezione articoli – {}
 Part selection…	Selezione articolo…
@@ -1684,6 +1689,7 @@ Pattern	Matrice
 Pattern…	Matrice…
 Peak power	Potenza di picco
 Pick a part in the list.	Scegliere un articolo dall'elenco.
+Picture of	Immagine di
 Pin-out	Piedinatura
 Pipe run	Percorso tubazioni
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percorso tubazioni su una parete, il soffitto o il pavimento del locale, lungo cui vengono instradati tubi flessibili, tubi e tubazioni: fai clic sugli angoli, doppio clic o Enter per terminare
@@ -1747,6 +1753,7 @@ Port A	Porta A
 Port B	Porta B
 Portrait	Verticale
 Position X {} mm, Y {} mm	Posizione X {} mm, Y {} mm
+Position in the parts list	Posizione nell'elenco componenti
 Position of the cursor	Posizione del cursore
 Position of the device tag (instead of the tag block)	Posizione della sigla dispositivo (al posto del blocco sigla)
 Position of the label (terminal number, address …)	Posizione dell'etichetta (numero morsetto, indirizzo …)
@@ -2621,6 +2628,7 @@ Withdraw	Ritira
 Without a reference point the plant is measured from its origin, north towards the rear.	Senza punto di riferimento l'impianto si misura dalla sua origine, nord verso il retro.
 Without approvers a new revision is released directly.	Senza approvatori una nuova revisione viene rilasciata direttamente.
 Without bus system	Senza sistema bus
+Without picture	Senza immagine
 Without power loss data: {}	Senza dati di potenza dissipata: {}
 Work area	Area di lavoro
 Work area {}	Area di lavoro {}

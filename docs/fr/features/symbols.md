@@ -68,6 +68,15 @@ pour son rayon. Sa **poignée de rotation** ronde le fait pivoter par pas de 15�
 Alt enfoncé) : les graphiques et images autour de leur milieu, les textes, champs et
 blocs d'attributs autour de leur position. La largeur et la hauteur des rectangles et
 des images et la longueur des lignes se saisissent dans ses propriétés.
+Une **image de l'article** (outil *Image de l'article*, deux coins de sa zone) réserve la
+place de la photo produit d'un article du matériel, comme un champ celle d'un texte :
+l'image de son article principal, de l'article à une position de sa liste d'articles ou
+de l'article de la fonction. L'image remplit autant de la zone que son rapport
+d'aspect le permet, centrée et droite, de sorte qu'un seul symbole montre n'importe quel
+article sur une page de vue d'ensemble, de réseau ou de bus ; un article sans image
+montre l'image de remplacement choisie, ou rien. Elle est dessinée sur la page et dans
+les exports PDF et SVG (un export DXF en contient le cadre) et suit aussitôt une
+nouvelle image de l'article.
 Un symbole placé de la bibliothèque (un symbole personnel ou un symbole EPLAN importé)
 peut être dessiné plus grand ou plus petit : **Échelle** dans ses propriétés (ou
 `update_symbol` avec `scale`, 0,1 à 10) met à l'échelle ses graphiques et ses points de

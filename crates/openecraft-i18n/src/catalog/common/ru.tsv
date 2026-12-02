@@ -452,6 +452,7 @@ Part	Изделие
 Part data	Данные изделия
 Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
+Part picture	Изображение изделия
 Part {}	Изделие {}
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

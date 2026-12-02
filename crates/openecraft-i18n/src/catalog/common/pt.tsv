@@ -452,6 +452,7 @@ Part	Peça
 Part data	Dados da peça
 Part number	Número da peça
 Part number already exists	O número da peça já existe
+Part picture	Imagem da peça
 Part {}	Peça {}
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

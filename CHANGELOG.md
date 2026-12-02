@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
+  placeholder for the product picture of a part of the device, as fields are for texts:
+  the picture of its main part, of the part at a position of its parts list or of the
+  part assigned to the function, fitted into the placeholder keeping its aspect ratio,
+  centred and upright. One symbol so shows the picture of any part on overview, network
+  or bus pages; a part without a picture shows a fallback image of the symbol, or
+  nothing. Drawn on the page and in PDF and SVG exports (DXF: its frame); a changed
+  picture of the part shows up at once.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a

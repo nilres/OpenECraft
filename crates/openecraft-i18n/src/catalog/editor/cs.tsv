@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Kliknut�
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Kliknutím zobrazíte situační plán budov, nebo celé zařízení ve 3D pohledu
 Click to show, right click for more	Klepnutím zobrazit, pravým tlačítkem další
 Click two corners	Klikněte na dva rohy
+Click two corners of the area the picture of the device's part fills	Klepněte na dva rohy oblasti, kterou vyplní obrázek artiklu zařízení
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Klikněte na dva rohy rámečku struktury a poté nastavte jeho identifikátory ve vlastnostech · Esc nebo pravé tlačítko ukončí
 Click two nodes to connect them	Klikněte na dva uzly, které chcete propojit
 Click two points to measure from one to the other · Esc: stop	Klikněte na dva body pro měření od jednoho k druhému · Esc: ukončit
@@ -1025,6 +1026,7 @@ Identifiers	Identifikátory
 Identifiers in use that are not defined are reported by the check.	Použité identifikátory bez definice hlásí kontrola.
 Identifiers of the structure management	Identifikátory správy struktury
 Identifying letters	Identifikační písmena
+Image drawn when the part has no picture	Obrázek vykreslený, když artikl nemá obrázek
 Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Image…	Obrázek…
 Import AutomationML…	Importovat AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Makra
 Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
+Main part of the device	Hlavní artikl zařízení
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
 Makes the current page content of the option	Udělá z aktuální stránky obsah volby
@@ -1659,8 +1662,10 @@ Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
+Part of the device by position	Artikl zařízení podle pozice
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
+Part of this function	Artikl této funkce
 Part selection from the parts database	Výběr artiklu z databáze artiklů
 Part selection – {}	Výběr artiklu – {}
 Part selection…	Výběr artiklu…
@@ -1684,6 +1689,7 @@ Pattern	Vzor
 Pattern…	Vzor…
 Peak power	Špičkový výkon
 Pick a part in the list.	Vyberte díl ze seznamu.
+Picture of	Obrázek z
 Pin-out	Zapojení pinů
 Pipe run	Potrubní trasa
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Potrubní trasa na stěně, stropu nebo podlaze místnosti, podél které se vedou hadice, trubky a potrubí: klikněte na rohy, poklikáním nebo Enter ukončíte
@@ -1747,6 +1753,7 @@ Port A	Port A
 Port B	Port B
 Portrait	Na výšku
 Position X {} mm, Y {} mm	Poloha X {} mm, Y {} mm
+Position in the parts list	Pozice v seznamu dílů
 Position of the cursor	Poloha kurzoru
 Position of the device tag (instead of the tag block)	Poloha označení přístroje (místo bloku označení)
 Position of the label (terminal number, address …)	Poloha popisku (číslo svorky, adresa …)
@@ -2621,6 +2628,7 @@ Withdraw	Stáhnout zpět
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
 Without approvers a new revision is released directly.	Bez schvalovatelů se nová revize uvolní přímo.
 Without bus system	Bez sběrnicového systému
+Without picture	Bez obrázku
 Without power loss data: {}	Bez údaje o ztrátovém výkonu: {}
 Work area	Pracovní oblast
 Work area {}	Pracovní oblast {}

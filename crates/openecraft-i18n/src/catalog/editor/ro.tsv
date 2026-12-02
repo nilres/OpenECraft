@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Clic pen
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Clic pentru a afișa planul de situație al clădirilor, sau toată instalația în vederea 3D
 Click to show, right click for more	Clic pentru afișare, clic dreapta pentru mai multe
 Click two corners	Faceți clic pe două colțuri
+Click two corners of the area the picture of the device's part fills	Faceți clic pe două colțuri ale zonei pe care o umple imaginea articolului echipamentului
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Faceți clic pe două colțuri ale casetei de structură, apoi stabiliți identificatorii ei în proprietăți · Esc sau clic dreapta pentru a termina
 Click two nodes to connect them	Faceți clic pe două noduri pentru a le conecta
 Click two points to measure from one to the other · Esc: stop	Faceți clic pe două puncte pentru a măsura de la unul la celălalt · Esc: oprire
@@ -1025,6 +1026,7 @@ Identifiers	Identificatori
 Identifiers in use that are not defined are reported by the check.	Identificatorii utilizați care nu sunt definiți sunt raportați de verificare.
 Identifiers of the structure management	Identificatori ai gestionării structurii
 Identifying letters	Litere de identificare
+Image drawn when the part has no picture	Imagine desenată când articolul nu are imagine
 Images (PNG, JPEG)	Imagini (PNG, JPEG)
 Image…	Imagine…
 Import AutomationML…	Import AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Macro-uri
 Macros ({})	Macro-uri ({})
 Macro…	Macro…
 Main earthing busbar	Bara principală de împământare
+Main part of the device	Articolul principal al echipamentului
 Make the selected elements of this project equal to the compared ones	Face elementele selectate ale acestui proiect egale cu cele comparate
 Maker	Producător
 Makes the current page content of the option	Face din pagina curentă conținut al opțiunii
@@ -1659,8 +1662,10 @@ Parameter	Parametru
 Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrii sunt ceruți la pornirea unui proiect din șablon; formulele calculează alte valori. Ambele completează {NAME} în textele proiectului. O pagină cu o condiție (REPORTS=yes) este omisă când aceasta nu este îndeplinită.
 Parent section	Secțiune părinte
+Part of the device by position	Articolul echipamentului după poziție
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Doar parte din denumirea paginii (=A1+CAB1&EFS/3): dispozitivele nu îl moștenesc. Dezactivarea lui îi elimină codurile
 Part of the profile: generic types or parts from the parts store	Articolul profilului: tipuri generice sau articole din catalogul de articole
+Part of this function	Articolul acestei funcții
 Part selection from the parts database	Selecție articol din baza de date de articole
 Part selection – {}	Selecție articol – {}
 Part selection…	Selecție articol…
@@ -1684,6 +1689,7 @@ Pattern	Model de repetare
 Pattern…	Model de repetare…
 Peak power	Putere de vârf
 Pick a part in the list.	Alegeți un articol din listă.
+Picture of	Imaginea din
 Pin-out	Configurația pinilor
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
@@ -1747,6 +1753,7 @@ Port A	Port A
 Port B	Port B
 Portrait	Portret
 Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
+Position in the parts list	Poziția în lista de piese
 Position of the cursor	Poziția cursorului
 Position of the device tag (instead of the tag block)	Poziția identificatorului de dispozitiv (în locul blocului de identificator)
 Position of the label (terminal number, address …)	Poziția etichetei (număr de bornă, adresă …)
@@ -2621,6 +2628,7 @@ Withdraw	Retragere
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
 Without approvers a new revision is released directly.	Fără avizatori, o revizie nouă este aprobată direct.
 Without bus system	Fără sistem de magistrală
+Without picture	Fără imagine
 Without power loss data: {}	Fără date de putere disipată: {}
 Work area	Zonă de lucru
 Work area {}	Zona de lucru {}

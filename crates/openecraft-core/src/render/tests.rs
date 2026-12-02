@@ -267,6 +267,7 @@ struct Rec {
     lines: Vec<Ink>,
     line_positions: Vec<(P,P)>,
     page_links: Vec<(P,P,usize)>,
+    images: Vec<(String, [P; 4])>,
 }
 
 impl Draw for Rec {
@@ -292,6 +293,92 @@ impl Draw for Rec {
         self.urls.push((min, max, url.into()));
     }
     fn link(&mut self, min:P, max:P, page:usize) { self.page_links.push((min,max,page)); }
+    fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
+        self.images.push((img.file.name.clone(), *corners));
+    }
+}
+
+/// The start of a PNG of `w` × `h` pixels (as far as its size goes) in base64.
+fn png(w: u32, h: u32) -> String {
+    let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+    bytes.extend(w.to_be_bytes());
+    bytes.extend(h.to_be_bytes());
+    bytes.extend([8, 2, 0, 0, 0]);
+    openecraft_parts::base64::encode(&bytes)
+}
+
+fn upright(min: P, max: P) -> [P; 4] {
+    [min, p(max.x, min.y), max, p(min.x, max.y)]
+}
+
+#[test]
+fn part_pictures_show_the_picture_of_the_chosen_part_fitted_into_their_area() {
+    use crate::symbols::PictureSource;
+    let mut prj = Project::default();
+    let area = upright(p(0., 0.), p(20., 10.));
+    for (key, source, fallback) in [("user:main", PictureSource::Part(1), false), ("user:second", PictureSource::Part(2), false),
+        ("user:function", PictureSource::Function, false), ("user:fallback", PictureSource::Part(1), true)] {
+        let (name, data) = if fallback { ("logo.png".to_string(), png(10, 10).into()) } else { (String::new(), Default::default()) };
+        prj.symbols.push(crate::symlib::UserSymbol { key: key.into(), show_tag: false,
+            prims: vec![Prim::PartPicture { source, corners: area, name, data }], ..Default::default() });
+    }
+    prj.parts.push(crate::model::Part { number: "WIDE".into(), picture: png(400, 100), ..Default::default() });
+    prj.parts.push(crate::model::Part { number: "TALL".into(), picture: png(100, 200), ..Default::default() });
+    prj.parts.push(crate::model::Part { number: "BARE".into(), ..Default::default() });
+    let part = |number: &str| crate::model::PartRef { number: number.into(), count: 1, total: false };
+    prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![part("WIDE"), part("TALL")], ..Default::default() });
+    prj.devices.insert("-K2".into(), crate::model::DeviceData { parts: vec![part("BARE")], ..Default::default() });
+    let place = |id, sym: &str, tag: &str, pos, rot| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos, rot, ..Default::default() };
+    let symbols = &mut prj.pages[0].symbols;
+    symbols.push(place(1, "user:main", "-K1", p(40., 40.), 0));
+    symbols.push(place(2, "user:second", "-K1", p(100., 40.), 0));
+    symbols.push(SymbolInst { values: [("function.part_number".into(), "TALL".into())].into_iter().collect(), ..place(3, "user:function", "-K1", p(40., 100.), 0) });
+    // Turned with the symbol, the picture stays upright in the area it covers.
+    symbols.push(place(4, "user:main", "-K1", p(160., 40.), 1));
+    // Without a picture of the part: the fallback image or nothing.
+    symbols.push(place(5, "user:main", "-K2", p(40., 160.), 0));
+    symbols.push(place(6, "user:fallback", "-K2", p(100., 160.), 0));
+    let prj = Project::from_json(&prj.to_json()).unwrap();
+    let an = Analysis::with_builtin(&prj);
+    let mut draw = Rec::default();
+    draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
+    let turned = R::from_points(p(160., 40.) + p(20., 10.).transform(1, false), p(160., 40.));
+    let mid = turned.center();
+    assert_eq!(draw.images, vec![
+        ("WIDE.png".to_string(), upright(p(40., 42.5), p(60., 47.5))),
+        ("TALL.png".to_string(), upright(p(107.5, 40.), p(112.5, 50.))),
+        ("TALL.png".to_string(), upright(p(47.5, 100.), p(52.5, 110.))),
+        ("WIDE.png".to_string(), upright(mid - p(5., 1.25), mid + p(5., 1.25))),
+        ("logo.png".to_string(), upright(p(105., 160.), p(115., 170.))),
+    ]);
+    // No frames of the placeholders on a page, only that of the page.
+    assert_eq!(draw.rects.len(), 1);
+    assert!(!draw.texts.iter().any(|(_, text, _, _)| text == "Part picture"));
+}
+
+#[test]
+fn part_pictures_show_their_frame_where_no_project_is_at_hand() {
+    use crate::symbols::PictureSource;
+    let prim = Prim::PartPicture { source: PictureSource::Function, corners: upright(p(0., 0.), p(20., 10.)), name: String::new(), data: Default::default() };
+    let mut draw = Rec::default();
+    draw_prims(&mut draw, std::slice::from_ref(&prim), &SymbolInst { pos: p(10., 10.), ..Default::default() }, Ink::Line);
+    assert_eq!(draw.rects, vec![(p(10., 10.), p(30., 20.))]);
+    assert!(draw.texts.iter().any(|(q, text, _, _)| text == "Part picture" && *q == p(20., 15.)));
+    assert!(draw.images.is_empty());
+    let saved = serde_json::to_string(&prim).unwrap();
+    assert!(!saved.contains("name") && !saved.contains("data"), "{saved}");
+    assert_eq!(serde_json::from_str::<Prim>(&saved).unwrap(), prim);
+}
+
+#[test]
+fn pictures_fill_as_much_of_their_area_as_their_aspect_ratio_allows() {
+    let area = R::from_points(p(0., 0.), p(40., 20.));
+    assert_eq!(part_picture::fit(area, Some([100, 100])), R::from_points(p(10., 0.), p(30., 20.)));
+    assert_eq!(part_picture::fit(area, Some([800, 100])), R::from_points(p(0., 7.5), p(40., 12.5)));
+    assert_eq!(part_picture::fit(area, None), area);
+    assert_eq!(part_picture::fit(area, Some([0, 10])), area);
+    assert_eq!(part_picture::pixels(&png(640, 480)), Some([640, 480]));
+    assert_eq!(part_picture::pixels("not a picture"), None);
 }
 
 #[test]

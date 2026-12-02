@@ -68,6 +68,15 @@ gira en pasos de 15° (1° manteniendo Alt): los gráficos y las imágenes alred
 centro, los textos, campos y bloques de atributos alrededor de su posición. El ancho y el
 alto de rectángulos e imágenes y la longitud de las líneas se escriben en sus
 propiedades.
+Una **imagen del artículo** (herramienta *Imagen del artículo*, dos esquinas de su área)
+reserva el sitio de la foto de producto de un artículo del equipo, como un campo el de un
+texto: la imagen de su artículo principal, del artículo en una posición de su lista de
+artículos o del artículo de la función. La imagen llena tanto del área como permite su
+relación de aspecto, centrada y derecha, de modo que un solo símbolo muestra cualquier
+artículo en una página de vista general, de red o de bus; un artículo sin imagen muestra
+la imagen de sustitución elegida, o nada. Se dibuja en la página y en las exportaciones
+PDF y SVG (una exportación DXF contiene su marco) y sigue al instante una nueva imagen
+del artículo.
 Un símbolo colocado de la biblioteca (uno propio o un símbolo de EPLAN importado) se
 puede dibujar más grande o más pequeño: **Escala** en sus propiedades (o `update_symbol`
 con `scale`, de 0,1 a 10) escala sus gráficos y sus puntos de conexión, mientras que sus

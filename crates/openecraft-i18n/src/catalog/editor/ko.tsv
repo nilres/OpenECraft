@@ -393,6 +393,7 @@ Click to show the building in the site plan; right-click for new levels	클릭�
 Click to show the site plan of the buildings, or all of the plant in the 3D view	클릭하면 건물의 배치도를, 3D 보기에서는 설비 전체를 표시합니다
 Click to show, right click for more	클릭하면 표시, 마우스 오른쪽 버튼은 추가 기능
 Click two corners	두 모서리를 클릭하세요
+Click two corners of the area the picture of the device's part fills	장치 부품 이미지가 채울 영역의 두 모서리를 클릭
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	구조 박스의 두 모서리를 클릭한 다음 속성에서 식별자를 설정합니다 · Esc 또는 오른쪽 클릭으로 종료
 Click two nodes to connect them	두 노드를 클릭하여 연결
 Click two points to measure from one to the other · Esc: stop	두 점을 클릭하여 한 점에서 다른 점까지 측정 · Esc: 중지
@@ -1010,6 +1011,7 @@ Identifiers	식별자
 Identifiers in use that are not defined are reported by the check.	정의되지 않은 사용 중인 식별자는 검사에서 보고됩니다.
 Identifiers of the structure management	구조 관리의 식별자
 Identifying letters	식별 문자
+Image drawn when the part has no picture	부품에 이미지가 없을 때 그리는 이미지
 Images (PNG, JPEG)	이미지(PNG, JPEG)
 Image…	이미지…
 Import AutomationML…	AutomationML 가져오기…
@@ -1223,6 +1225,7 @@ Macros	매크로
 Macros ({})	매크로 ({})
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
+Main part of the device	장치의 주 부품
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
 Maker	제조업체
 Makes the current page content of the option	현재 페이지를 옵션의 내용으로 지정합니다
@@ -1631,8 +1634,10 @@ Parameter	매개 변수
 Parameters	매개 변수
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	매개 변수는 템플릿에서 프로젝트를 시작할 때 입력을 요청하고, 수식은 추가 값을 계산합니다. 둘 다 프로젝트 텍스트의 {NAME}을 채웁니다. 조건(REPORTS=yes)이 있는 페이지는 조건이 맞지 않으면 제외됩니다.
 Parent section	상위 구역
+Part of the device by position	위치로 지정한 장치 부품
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	페이지 식별자의 일부일 뿐임(=A1+CAB1&EFS/3): 장치는 이를 상속하지 않습니다. 끄면 해당 코드가 제거됩니다
 Part of the profile: generic types or parts from the parts store	프로필의 부품: 일반 유형 또는 부품 저장소의 부품
+Part of this function	이 기능의 부품
 Part selection from the parts database	부품 데이터베이스에서 부품 선택
 Part selection – {}	부품 선택 – {}
 Part selection…	부품 선택…
@@ -1656,6 +1661,7 @@ Pattern	패턴
 Pattern…	패턴…
 Peak power	피크 전력
 Pick a part in the list.	목록에서 부품을 선택하세요.
+Picture of	이미지 출처
 Pin-out	핀 배치
 Pipe run	배관 경로
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	방의 벽, 천장 또는 바닥에 있는 배관 경로로, 호스, 튜브, 배관이 이를 따라 배선됩니다: 모서리를 클릭하고 두 번 클릭하거나 Enter로 완료
@@ -1717,6 +1723,7 @@ Port A	포트 A
 Port B	포트 B
 Portrait	세로
 Position X {} mm, Y {} mm	위치 X {} mm, Y {} mm
+Position in the parts list	부품 목록 내 위치
 Position of the cursor	커서 위치
 Position of the device tag (instead of the tag block)	장치 태그의 위치(태그 블록 대신)
 Position of the label (terminal number, address …)	레이블의 위치(단자 번호, 주소 …)
@@ -2579,6 +2586,7 @@ Withdraw	철회
 Without a reference point the plant is measured from its origin, north towards the rear.	기준점이 없으면 설비는 원점에서 측정되며 북쪽은 뒤쪽입니다.
 Without approvers a new revision is released directly.	승인자가 없으면 새 개정이 바로 릴리스됩니다.
 Without bus system	버스 시스템 없음
+Without picture	이미지가 없을 때
 Without power loss data: {}	전력 손실 데이터 없음: {}
 Work area	작업 영역
 Work area {}	작업 영역 {}

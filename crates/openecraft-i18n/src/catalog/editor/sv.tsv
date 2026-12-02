@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Klicka f
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Klicka för att visa situationsplanen för byggnaderna, eller hela anläggningen i 3D-vyn
 Click to show, right click for more	Klicka för att visa, högerklicka för mer
 Click two corners	Klicka på två hörn
+Click two corners of the area the picture of the device's part fills	Klicka på två hörn av området som bilden av enhetens artikel fyller
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Klicka på två hörn av strukturrutan och ange sedan dess beteckningar i egenskaperna · Esc eller högerklick avslutar
 Click two nodes to connect them	Klicka på två noder för att förbinda dem
 Click two points to measure from one to the other · Esc: stop	Klicka på två punkter för att mäta från den ena till den andra · Esc: sluta
@@ -1025,6 +1026,7 @@ Identifiers	Beteckningar
 Identifiers in use that are not defined are reported by the check.	Använda beteckningar som inte är definierade rapporteras av kontrollen.
 Identifiers of the structure management	Strukturhanteringens beteckningar
 Identifying letters	Kodbokstäver
+Image drawn when the part has no picture	Bild som ritas när artikeln saknar bild
 Images (PNG, JPEG)	Bilder (PNG, JPEG)
 Image…	Bild…
 Import AutomationML…	Importera AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Makron
 Macros ({})	Makron ({})
 Macro…	Makro…
 Main earthing busbar	Huvudjordningsskena
+Main part of the device	Enhetens huvudartikel
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
 Makes the current page content of the option	Gör den aktuella sidan till innehåll i alternativet
@@ -1659,8 +1662,10 @@ Parameter	Parameter
 Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
 Parent section	Överordnat avsnitt
+Part of the device by position	Enhetens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Endast en del av sidbeteckningen (=A1+CAB1&EFS/3): apparater ärver den inte. Att stänga av den tar bort dess koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiska typer eller artiklar från artikellagret
+Part of this function	Artikel för denna funktion
 Part selection from the parts database	Artikelval från artikeldatabasen
 Part selection – {}	Artikelval – {}
 Part selection…	Artikelval…
@@ -1684,6 +1689,7 @@ Pattern	Mönster
 Pattern…	Mönster…
 Peak power	Toppeffekt
 Pick a part in the list.	Välj en artikel i listan.
+Picture of	Bild av
 Pin-out	Stiftbeläggning
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
@@ -1747,6 +1753,7 @@ Port A	Port A
 Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
+Position in the parts list	Position i artikellistan
 Position of the cursor	Markörens position
 Position of the device tag (instead of the tag block)	Position för apparatbeteckningen (i stället för beteckningsblocket)
 Position of the label (terminal number, address …)	Position för etiketten (plintnummer, adress …)
@@ -2621,6 +2628,7 @@ Withdraw	Dra tillbaka
 Without a reference point the plant is measured from its origin, north towards the rear.	Utan referenspunkt mäts anläggningen från sitt origo, norr bakåt.
 Without approvers a new revision is released directly.	Utan godkännare frisläpps en ny revision direkt.
 Without bus system	Utan bussystem
+Without picture	Utan bild
 Without power loss data: {}	Utan data om effektförlust: {}
 Work area	Arbetsområde
 Work area {}	Arbetsområde {}

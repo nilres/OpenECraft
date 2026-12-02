@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Klik for
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Klik for at vise situationsplanen for bygningerne, eller hele anlægget i 3D-visningen
 Click to show, right click for more	Klik for at vise, højreklik for mere
 Click two corners	Klik på to hjørner
+Click two corners of the area the picture of the device's part fills	Klik på to hjørner af området, som billedet af enhedens artikel udfylder
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Klik på to hjørner af strukturboksen, og angiv derefter dens betegnelser i egenskaberne · Esc eller højreklik afslutter
 Click two nodes to connect them	Klik på to knuder for at forbinde dem
 Click two points to measure from one to the other · Esc: stop	Klik på to punkter for at måle fra det ene til det andet · Esc: stop
@@ -1025,6 +1026,7 @@ Identifiers	Betegnelser
 Identifiers in use that are not defined are reported by the check.	Betegnelser i brug, der ikke er defineret, rapporteres af kontrollen.
 Identifiers of the structure management	Betegnelser i strukturstyringen
 Identifying letters	Kendebogstaver
+Image drawn when the part has no picture	Billede, der tegnes, når artiklen ikke har et billede
 Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Image…	Billede…
 Import AutomationML…	Importér AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Makroer
 Macros ({})	Makroer ({})
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
+Main part of the device	Enhedens hovedartikel
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
@@ -1659,8 +1662,10 @@ Parameter	Parameter
 Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
 Parent section	Overordnet afsnit
+Part of the device by position	Enhedens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
+Part of this function	Artikel for denne funktion
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
 Part selection – {}	Artikelvalg – {}
 Part selection…	Artikelvalg…
@@ -1684,6 +1689,7 @@ Pattern	Mønster
 Pattern…	Mønster…
 Peak power	Spidseffekt
 Pick a part in the list.	Vælg en del på listen.
+Picture of	Billede af
 Pin-out	Benforbindelse
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
@@ -1747,6 +1753,7 @@ Port A	Port A
 Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
+Position in the parts list	Position i styklisten
 Position of the cursor	Markørens position
 Position of the device tag (instead of the tag block)	Position af enhedsmærkningen (i stedet for mærkningsblokken)
 Position of the label (terminal number, address …)	Position af etiketten (klemnummer, adresse …)
@@ -2621,6 +2628,7 @@ Withdraw	Træk tilbage
 Without a reference point the plant is measured from its origin, north towards the rear.	Uden referencepunkt måles anlægget fra sit origo, nord bagud.
 Without approvers a new revision is released directly.	Uden godkendere frigives en ny revision direkte.
 Without bus system	Uden bussystem
+Without picture	Uden billede
 Without power loss data: {}	Uden data for effekttab: {}
 Work area	Arbejdsområde
 Work area {}	Arbejdsområde {}

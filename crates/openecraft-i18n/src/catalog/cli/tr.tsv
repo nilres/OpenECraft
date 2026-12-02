@@ -207,7 +207,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	K
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
 Removes a macro, or one of its further variants, from a macro library file	Bir makroyu veya ek varyantlarından birini bir makro kütüphanesi dosyasından kaldırır
-Rename the devices whose letters do not fit the scheme	Harfleri düzene uymayan cihazları yeniden adlandır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
 Replace the project parts by their newer server versions	Proje parçalarını daha yeni sunucu sürümleriyle değiştir

@@ -745,6 +745,10 @@ fn list_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "default_values": defaults.get(d.key),
                 "plc_channels": d.plc_channels,
                 "property_blocks": d.prims.iter().filter_map(|p| if let symbols::Prim::PropertyBlock(block) = p { Some(block) } else { None }).collect::<Vec<_>>(),
+                "part_pictures": d.prims.iter().filter_map(|p| match p {
+                    symbols::Prim::PartPicture { source, corners, name, data } => Some(json!({ "source": source, "corners": corners, "fallback": (!data.is_empty()).then_some(name) })),
+                    _ => None,
+                }).collect::<Vec<_>>(),
                 "pins": pins,
                 "fluid_ports": d.fluid_ports,
                 "pin_directions": d.pin_directions,

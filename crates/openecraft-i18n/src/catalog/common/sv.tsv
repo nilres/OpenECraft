@@ -452,6 +452,7 @@ Part	Artikel
 Part data	Artikeldata
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
+Part picture	Artikelbild
 Part {}	Artikel {}
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

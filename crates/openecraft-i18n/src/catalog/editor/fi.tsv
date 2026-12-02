@@ -400,6 +400,7 @@ Click to show the building in the site plan; right-click for new levels	Napsauta
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Napsauta näyttääksesi rakennusten asemapiirroksen tai koko laitoksen 3D-näkymässä
 Click to show, right click for more	Näytä napsauttamalla, lisää hiiren oikealla painikkeella
 Click two corners	Napsauta kahta kulmaa
+Click two corners of the area the picture of the device's part fills	Napsauta kahta kulmaa alueesta, jonka laitteen osan kuva täyttää
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Napsauta rakennelaatikon kahta kulmaa ja aseta sen tunnukset ominaisuuksissa · Esc tai hiiren oikea painike lopettaa
 Click two nodes to connect them	Yhdistä kaksi solmua napsauttamalla niitä
 Click two points to measure from one to the other · Esc: stop	Napsauta kahta pistettä mitataksesi toisesta toiseen · Esc: lopeta
@@ -1025,6 +1026,7 @@ Identifiers	Tunnukset
 Identifiers in use that are not defined are reported by the check.	Tarkistus ilmoittaa käytössä olevista tunnuksista, joita ei ole määritetty.
 Identifiers of the structure management	Rakennetunnusten hallinnan tunnukset
 Identifying letters	Tunnuskirjaimet
+Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
 Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Import AutomationML…	Tuo AutomationML…
@@ -1247,6 +1249,7 @@ Macros	Makrot
 Macros ({})	Makrot ({})
 Macro…	Makro…
 Main earthing busbar	Päämaadoituskisko
+Main part of the device	Laitteen pääosa
 Make the selected elements of this project equal to the compared ones	Tee tämän projektin valituista elementeistä samanlaiset kuin vertailtavat
 Maker	Valmistaja
 Makes the current page content of the option	Tekee nykyisestä sivusta vaihtoehdon sisältöä
@@ -1659,8 +1662,10 @@ Parameter	Parametri
 Parameters	Parametrit
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrit kysytään, kun projekti aloitetaan mallista; kaavat laskevat lisäarvoja. Molemmat täyttävät merkinnän {NAME} projektin teksteissä. Sivu, jolla on ehto (REPORTS=yes), jätetään pois, kun ehto ei täyty.
 Parent section	Yläosio
+Part of the device by position	Laitteen osa sijainnin mukaan
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Vain osa sivun tunnusta (=A1+CAB1&EFS/3): laitteet eivät peri sitä. Poiskytkentä poistaa sen koodit
 Part of the profile: generic types or parts from the parts store	Profiilin osa: yleiset tyypit tai osarekisterin osat
+Part of this function	Tämän toiminnon osa
 Part selection from the parts database	Osan valinta osatietokannasta
 Part selection – {}	Osan valinta – {}
 Part selection…	Osan valinta…
@@ -1684,6 +1689,7 @@ Pattern	Kuvio
 Pattern…	Kuvio…
 Peak power	Huipputeho
 Pick a part in the list.	Valitse osa luettelosta.
+Picture of	Kuva kohteesta
 Pin-out	Nastajärjestys
 Pipe run	Putkireitti
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Putkireitti huoneen seinällä, katossa tai lattialla, jota pitkin letkut, putket ja putkistot reititetään: napsauta kulmat, lopeta kaksoisnapsautuksella tai Enterillä
@@ -1747,6 +1753,7 @@ Port A	Portti A
 Port B	Portti B
 Portrait	Pystysuunta
 Position X {} mm, Y {} mm	Sijainti X {} mm, Y {} mm
+Position in the parts list	Sijainti osaluettelossa
 Position of the cursor	Kohdistimen sijainti
 Position of the device tag (instead of the tag block)	Laitetunnuksen paikka (tunnuslohkon sijaan)
 Position of the label (terminal number, address …)	Merkinnän paikka (riviliittimen numero, osoite …)
@@ -2621,6 +2628,7 @@ Withdraw	Peru
 Without a reference point the plant is measured from its origin, north towards the rear.	Ilman vertailupistettä laitos mitataan origostaan, pohjoinen taaksepäin.
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää
+Without picture	Ilman kuvaa
 Without power loss data: {}	Ilman häviötehotietoja: {}
 Work area	Työalue
 Work area {}	Työalue {}
