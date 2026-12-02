@@ -13,7 +13,7 @@ use openecraft_core::model::SymbolInst;
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, ObjectClass};
 use openecraft_core::render::{self, Draw, Ink, VAnchor};
-use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, PictureSource, Prim, PropertyBlock};
+use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, PictureSource, PlcPoint, Prim, PropertyBlock};
 use openecraft_core::symlib::{self, Hit, SymbolLibrary, UserPin, UserSymbol, DRAW_SNAP};
 use crate::handles::{Handle, Handles, Turn};
 use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
@@ -311,6 +311,18 @@ fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
             }
         });
         ui.end_row();
+        if u.func == Func::Plc && u.plc_channel.is_none() && u.plc_channels.is_empty() {
+            ui.label(tr("Signal type"));
+            let shown = u.plc_point.unwrap_or(PlcPoint::DigitalInput);
+            egui::ComboBox::from_id_salt("symplcpoint").selected_text(shown.title()).width(200.0).show_ui(ui, |ui| {
+                for point in PlcPoint::ALL {
+                    if ui.selectable_label(shown == point, point.title()).clicked() {
+                        u.plc_point = Some(point);
+                    }
+                }
+            });
+            ui.end_row();
+        }
         ui.label(tr("Identifying letter"));
         ui.add(egui::TextEdit::singleline(&mut u.letter).desired_width(60.0).hint_text(tr("K, Q, MM …")));
         ui.end_row();

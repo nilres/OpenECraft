@@ -52,6 +52,9 @@ pub struct UserSymbol {
     pub class: String,
     pub func: Func,
     pub domain: SymbolDomain,
+    /// Direction and signal of a PLC connection point without channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plc_point: Option<crate::symbols::PlcPoint>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plc_channel: Option<crate::symbols::PlcChannel>,
     #[serde(skip_serializing_if = "Vec::is_empty")]

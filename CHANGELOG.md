@@ -5,6 +5,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Copied PLC symbols stay analog** (#388): a copy of the PLC analog input or output
+  made in the symbol editor kept its drawing but became a PLC digital input, with bit
+  addresses (`I0.0`) instead of words (`IW64`). A PLC connection point now carries its
+  signal type (digital or analog input or output), which a copy keeps and the symbol
+  editor sets for a symbol of the function *PLC connection point*. Copies made before
+  get theirs back there.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the

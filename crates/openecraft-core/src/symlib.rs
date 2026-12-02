@@ -87,6 +87,7 @@ impl Default for UserSymbol {
             key: String::new(),
             ema_revision: None,
             source_data: None,
+            plc_point: None,
             plc_channel: None,
             plc_channels: Vec::new(),
             name: "New symbol".into(),
@@ -159,6 +160,7 @@ pub(crate) fn to_def(u: &UserSymbol) -> SymbolDef {
         library: intern(&u.library),
         letter: intern(&u.letter),
         func: u.func,
+        plc_point: u.plc_point.filter(|_| u.func == Func::Plc),
         plc_channel: u.plc_channel.clone(),
         plc_channels: u.plc_channels.clone(),
         prims: u.prims.clone(),
@@ -268,6 +270,7 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
         if !u.default_function_text.is_empty() { ("default_function_text", &u.default_function_text).hash(&mut h); }
         if !u.default_values.is_empty() { ("default_values", &u.default_values).hash(&mut h); }
         if !u.plc_channels.is_empty() { ("plc_channels",&u.plc_channels).hash(&mut h); }
+        if let Some(point) = u.plc_point { ("plc_point", point).hash(&mut h); }
         format!("{:?}", u.func).hash(&mut h);
         std::mem::discriminant(&u.domain).hash(&mut h);
         if let Some(channel) = &u.plc_channel {
@@ -431,6 +434,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
             Category::Process => SymbolDomain::Process,
             _ => SymbolDomain::Electrical,
         },
+        plc_point: def.plc_point,
         plc_channel: def.plc_channel.clone(),
         plc_channels: def.plc_channels.clone(),
         default_label: def.default_label.into(),
