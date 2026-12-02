@@ -140,7 +140,9 @@ loop (more wires than its devices need, e.g. the sources of two T-junctions faci
 other across a wire).
 
 The symbol is a short diagonal from the source to the second target (the first target
-lies straight on); *Representation › Dot* draws the usual connection dot instead and
+lies straight on): the wire to the second target bends into the diagonal instead of
+starting at the junction's point, in its own colour, so the branch reads at a glance;
+*Representation › Dot* draws the usual connection dot instead and
 keeps the routing. The properties pane shows the four variants as previews with the
 targets numbered, the direction, and the wires of the connection. Rotating or mirroring
 the drawing turns the junction with its wires. Connection symbols follow their wires:

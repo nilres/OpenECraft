@@ -1081,3 +1081,55 @@ fn report_pages_without_their_report_say_so() {
     let svg = crate::svg::page_svg_with(&prj, &an, at);
     assert!(svg.contains("Frozen contents") && !svg.contains("is not available"));
 }
+
+/// Three wires leaving (100, 60) left, right and down, with a T-junction whose
+/// source is the stem (down), first target left and second target right.
+fn tee_page(dot: bool) -> Project {
+    let mut prj = Project::default();
+    let page = &mut prj.pages[0];
+    for (id, b) in [(1, p(60., 60.)), (2, p(140., 60.)), (3, p(100., 86.))] {
+        page.wires.push(Wire { id, a: p(100., 60.), b, ..Default::default() });
+    }
+    page.junctions.push(Junction { id: 4, pos: p(100., 60.), dir: TeeDir::Down, variant: 3, dot, ..Default::default() });
+    prj
+}
+
+fn drawn_lines(prj: &Project) -> Vec<(P, P)> {
+    let an = Analysis::with_builtin(prj);
+    let mut draw = Rec::default();
+    draw_page(&mut draw, prj, &an.index, &an, 0, &Opts::default());
+    draw.line_positions
+}
+
+#[test]
+fn the_wire_to_the_second_target_of_a_t_junction_bends_into_its_diagonal() {
+    let lines = drawn_lines(&tee_page(false));
+    let has = |a: P, b: P| lines.iter().filter(|(x, y)| x.same(a) && y.same(b)).count();
+    // The branch leaves the stem at an angle, drawn once (by the wire, in its colour).
+    assert_eq!(has(p(100., 62.), p(102., 60.)), 1);
+    assert_eq!(has(p(102., 60.), p(140., 60.)), 1);
+    assert_eq!(has(p(100., 60.), p(140., 60.)), 0);
+    // The first target lies straight on.
+    assert_eq!(has(p(100., 60.), p(60., 60.)), 1);
+    assert_eq!(has(p(100., 60.), p(100., 86.)), 1);
+}
+
+#[test]
+fn a_t_junction_drawn_as_a_dot_keeps_its_wires_straight() {
+    let lines = drawn_lines(&tee_page(true));
+    assert!(lines.iter().any(|(a, b)| a.same(p(100., 60.)) && b.same(p(140., 60.))));
+    assert!(!lines.iter().any(|(a, b)| a.same(p(100., 62.)) && b.same(p(102., 60.))));
+}
+
+#[test]
+fn a_wire_running_through_a_t_junction_bends_into_its_diagonal_too() {
+    let mut prj = tee_page(false);
+    let page = &mut prj.pages[0];
+    page.wires.retain(|w| w.id == 3);
+    page.wires.push(Wire { id: 5, a: p(60., 60.), b: p(140., 60.), ..Default::default() });
+    let lines = drawn_lines(&prj);
+    let has = |a: P, b: P| lines.iter().filter(|(x, y)| x.same(a) && y.same(b)).count();
+    assert_eq!(has(p(60., 60.), p(100., 60.)), 1);
+    assert_eq!(has(p(100., 62.), p(102., 60.)), 1);
+    assert_eq!(has(p(102., 60.), p(140., 60.)), 1);
+}

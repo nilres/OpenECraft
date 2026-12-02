@@ -196,7 +196,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         draw_structure_box(d, b, ink);
     }
     let dots = netlist::junctions(prj, page);
-    draw_sheet_wires(d, prj, an, page, opts, &dots);
+    let bent = draw_sheet_wires(d, prj, an, page, opts, &dots);
     let style = &prj.wire_settings;
     // A directed T-junction replaces the dot where it fits its wires.
     let directed: Vec<P> = page.junctions.iter().filter(|j| !j.dot && !j.is_corner() && netlist::junctions::fits(prj, page, j)).map(|j| j.pos).collect();
@@ -208,9 +208,11 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
             d.circle(j, r, 0.0, Ink::Wire, true);
         }
     }
-    for j in &page.junctions {
+    for (ji, j) in page.junctions.iter().enumerate() {
         let ink = if opts.selected.contains(&j.id) { Ink::Selected } else { Ink::Wire };
-        draw_junction(d, prj, page, j, ink);
+        // Diagonals the wires already bend into are drawn by them, in their colours.
+        let done: Vec<usize> = if ink == Ink::Selected { Vec::new() } else { bent.iter().filter(|b| b.0 == ji).map(|b| b.1).collect() };
+        draw_junction_except(d, prj, page, j, ink, &done);
     }
     draw_wire_labels(d, prj, an, page_i, labels);
     let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
@@ -413,16 +415,26 @@ pub fn draw_dimension(d: &mut dyn Draw, dm: &Dimension, ink: Ink) {
 /// does not fit its wires is drawn in the error colour with its arms. The selected one
 /// gets a ring.
 pub fn draw_junction(d: &mut dyn Draw, prj: &Project, page: &Page, j: &Junction, ink: Ink) {
+    draw_junction_except(d, prj, page, j, ink, &[]);
+}
+
+/// [`draw_junction`] without the diagonals of the links in `done` (indices into
+/// [`Junction::links`]), which the wires drew themselves.
+fn draw_junction_except(d: &mut dyn Draw, prj: &Project, page: &Page, j: &Junction, ink: Ink, done: &[usize]) {
     let fits = netlist::junctions::fits(prj, page, j);
     let mark = if fits { ink } else { Ink::Error };
     // The dot of a fitting one is the connection dot the wires get anyway.
-    junction_symbol(d, j, mark, !fits || !(j.dot || j.is_corner()), ink == Ink::Selected || !fits);
+    symbol_except(d, j, mark, !fits || !(j.dot || j.is_corner()), ink == Ink::Selected || !fits, done);
 }
 
 /// The symbol of a connection symbol at its position: the diagonal of a T-junction
 /// from its source to its second target, or a dot; the two short arms of a corner;
 /// with `ring` a circle around it.
 pub fn junction_symbol(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: bool) {
+    symbol_except(d, j, ink, symbol, ring, &[]);
+}
+
+fn symbol_except(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: bool, done: &[usize]) {
     if symbol && j.is_corner() {
         for a in j.arms() {
             d.line(j.pos, j.pos + a.vector() * JUNCTION_R, WIRE_W, ink, false);
@@ -431,8 +443,10 @@ pub fn junction_symbol(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, r
         d.circle(j.pos, 0.7, 0.0, ink, true);
     } else if symbol {
         // The first target lies straight on, the others get a diagonal.
-        for (a, b) in j.links().into_iter().skip(1) {
-            d.line(j.pos + a.vector() * JUNCTION_R, j.pos + b.vector() * JUNCTION_R, WIRE_W, ink, false);
+        for (i, (a, b)) in j.links().into_iter().enumerate().skip(1) {
+            if !done.contains(&i) {
+                d.line(j.pos + a.vector() * JUNCTION_R, j.pos + b.vector() * JUNCTION_R, WIRE_W, ink, false);
+            }
         }
     }
     if ring {
@@ -780,7 +794,11 @@ fn find_inst<'a>(prj: &'a Project, loc: &Loc) -> Option<&'a SymbolInst> {
 
 /// Distance of a wire number from the ends of its wire (mm).
 const END_CLEARANCE: f32 = 4.5;
-fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, opts: &Opts, dots: &[P]) {
+/// Draws the wires of a sheet. A wire that leaves a directed T-junction towards a
+/// target reached by its diagonal bends into that diagonal instead of starting at the
+/// junction's point, so that the branch reads at a glance; returns those links as
+/// (junction index, link index).
+fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, opts: &Opts, dots: &[P]) -> Vec<(usize, usize)> {
     let colors = if prj.wire_colors && page.kind == PageKind::Schematic {
         crate::potentials::wire_colors(prj, &an.netlist, &an.open)
     } else {
@@ -788,6 +806,8 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
     };
     let style = &prj.wire_settings;
     let jumps = jumps::jumps(page, dots, style.jump, style.jump_wire);
+    let branches = branches(prj, page);
+    let mut bent = Vec::new();
     for w in &page.wires {
         let ink = if opts.selected.contains(&w.id) {
             Ink::Selected
@@ -797,13 +817,17 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
             Ink::Wire
         };
         let parts = colors.get(&w.id).map(|c| crate::potentials::color_parts(c)).unwrap_or_default();
-        let strokes = jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump);
+        let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
+        for s in &mut strokes {
+            bend_into_branches(s, &branches, &mut bent);
+        }
         if w.bend.is_some() {
-            let path = &strokes[0];
             let color = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
-            d.poly(path, false, WIRE_W, color, false);
-            if let [_, second] = parts.as_slice() {
-                if ink == Ink::Wire { dashed_wire_path(d, path, Ink::Color(*second)); }
+            for path in &strokes {
+                d.poly(path, false, WIRE_W, color, false);
+                if let [_, second] = parts.as_slice() {
+                    if ink == Ink::Wire { dashed_wire_path(d, path, Ink::Color(*second)); }
+                }
             }
             continue;
         }
@@ -819,6 +843,93 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
                 _ => d.line(a, b, WIRE_W, ink, false),
             }
         }
+    }
+    bent
+}
+
+/// A diagonal of a directed T-junction that fits its wires: junction index, link
+/// index, the junction's point, the arm of the target and the start of the diagonal.
+struct Branch {
+    junction: usize,
+    link: usize,
+    pos: P,
+    arm: P,
+    from: P,
+}
+
+fn branches(prj: &Project, page: &Page) -> Vec<Branch> {
+    let mut out = Vec::new();
+    for (ji, j) in page.junctions.iter().enumerate() {
+        if j.dot || j.is_corner() || !netlist::junctions::fits(prj, page, j) {
+            continue;
+        }
+        for (li, (a, b)) in j.links().into_iter().enumerate().skip(1) {
+            out.push(Branch { junction: ji, link: li, pos: j.pos, arm: b.vector(), from: j.pos + a.vector() * JUNCTION_R });
+        }
+    }
+    out
+}
+
+/// Breaks the strokes of a wire running through a branch's point along its arm there,
+/// so that the part towards the target can bend into the diagonal.
+fn split_at_branches(strokes: Vec<Vec<P>>, branches: &[Branch]) -> Vec<Vec<P>> {
+    let mut out = Vec::new();
+    for s in strokes {
+        let mut cur: Vec<P> = Vec::new();
+        for &q in &s {
+            if let Some(&prev) = cur.last() {
+                let len = prev.dist(q);
+                if len > 0.0 {
+                    let dir = (q - prev) * (1.0 / len);
+                    // Distances along the segment of the branch points strictly inside it.
+                    let mut cuts: Vec<f32> = branches
+                        .iter()
+                        .filter(|b| (dir.x * b.arm.y - dir.y * b.arm.x).abs() < 0.01)
+                        .map(|b| ((b.pos - prev).x * dir.x + (b.pos - prev).y * dir.y, b.pos))
+                        .filter(|&(t, at)| t > 0.01 && t < len - 0.01 && at.dist(prev + dir * t) < 0.01)
+                        .map(|(t, _)| t)
+                        .collect();
+                    cuts.sort_by(f32::total_cmp);
+                    cuts.dedup_by(|a, b| (*a - *b).abs() < 0.01);
+                    for t in cuts {
+                        let at = prev + dir * t;
+                        cur.push(at);
+                        out.push(std::mem::take(&mut cur));
+                        cur.push(at);
+                    }
+                }
+            }
+            cur.push(q);
+        }
+        out.push(cur);
+    }
+    out
+}
+
+/// Replaces the end of a stroke that leaves a branch's point along its arm by the
+/// branch's diagonal (EPLAN style: the branch leaves the through wire at an angle).
+fn bend_into_branches(s: &mut Vec<P>, branches: &[Branch], bent: &mut Vec<(usize, usize)>) {
+    for first in [true, false] {
+        if s.len() < 2 {
+            return;
+        }
+        let (end, next) = if first { (s[0], s[1]) } else { (s[s.len() - 1], s[s.len() - 2]) };
+        let len = end.dist(next);
+        if len <= JUNCTION_R + 0.01 {
+            continue;
+        }
+        let dir = (next - end) * (1.0 / len);
+        let Some(b) = branches.iter().find(|b| b.pos.same(end) && (dir - b.arm).dist(p(0.0, 0.0)) < 0.01) else { continue };
+        let to = end + b.arm * JUNCTION_R;
+        if first {
+            s[0] = to;
+            s.insert(0, b.from);
+        } else {
+            let n = s.len();
+            s[n - 1] = to;
+            s.push(b.from);
+        }
+        bent.push((b.junction, b.link));
     }
 }
 

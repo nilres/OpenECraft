@@ -170,7 +170,9 @@ zweier T-Stücke, die sich über eine
 Leitung hinweg gegenüberstehen).
 
 Das Symbol ist eine kurze Diagonale von der Quelle zum zweiten Ziel (das erste Ziel
-liegt geradeaus); *Darstellung › Punkt* zeichnet stattdessen den üblichen
+liegt geradeaus): Die Leitung zum zweiten Ziel knickt in die Diagonale ab, statt am
+Punkt des Abzweigs zu beginnen, in ihrer eigenen Farbe, sodass der Abzweig auf einen
+Blick lesbar ist; *Darstellung › Punkt* zeichnet stattdessen den üblichen
 Verbindungspunkt und behält die Verlegung. Das Fenster Eigenschaften zeigt die vier
 Varianten als Vorschauen mit nummerierten Zielen, die Richtung und die Drähte der
 Verbindung. Das Drehen oder Spiegeln der Zeichnung dreht das T-Stück mit seinen
