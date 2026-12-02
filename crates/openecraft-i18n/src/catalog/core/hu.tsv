@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 A device tag must not be empty	Az eszközazonosító nem lehet üres
+A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Segédrelé tekercse R (JIS)
 B10d	B10d
 Ball valve	Golyóscsap
 Bare conductor	Csupaszított vezető
+Bars needed	Szükséges szálak
 Basis	Alap
 Battery	Akkumulátor
 Battery capacity	Akkumulátor-kapacitás
@@ -170,6 +172,7 @@ Cable route	Kábelnyomvonal
 Cable sizing	Kábelméretezés
 Cable sizing (voltage drop)	Kábelméretezés (feszültségesés)
 Cable ties	Kábelkötegelők
+Cable totals per type	Kábelösszesítő típusonként
 Cable tray	Kábeltálca
 Cable trench	Kábelárok
 Cable type	Kábeltípus
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: 
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
 Cores used	Felhasznált erek
+Cores × cross-section	Erek × keresztmetszet
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	A(z) {}. lapon lévő sarok nem illik a vezetékeihez: mindkét irányában egy vezeték kell, és nem lehet ott csatlakozási pont
 Counter contact NC	Számlálóérintkező, nyitó
 Counter contact NC, cam operated	Számlálóérintkező, nyitó, bütyökműködtetésű
@@ -459,6 +463,7 @@ Driven by	Meghajtja
 Driven machine	Hajtott gép
 Drives	Hajtások
 Drop-out time	Elengedési idő
+Duct and rail totals (stock bars)	Csatornák és sínek összesítője (szálak)
 Duct fill levels	Kábelcsatornák töltöttsége
 Duct frame with rails	Csatornakeret sínekkel
 Duty type	Üzemtípus
@@ -684,6 +689,7 @@ Hand	Kézi
 Hardware version	Hardververzió
 Harness nailboard drawing to scale (SVG)	Kábelköteg szögestábla-rajza méretarányosan (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	{} kábelköteg: a(z) {} – {} összeköttetés nem létezik a kapcsolási rajzon
+Harnesses in 3D (SolidCraft)	Kábelkötegek 3D-ben (SolidCraft)
 Hazardous area zone	Robbanásveszélyes zóna
 Heat exchanger	Hőcserélő
 Heater	Fűtőtest
@@ -838,6 +844,7 @@ Length (m)	Hossz (m)
 Length (mm)	Hossz (mm)
 Length known (not calculated)	Hossz ismert (nem számított)
 Letter codes of the device tags	A készülékazonosítók betűkódjai
+Letter codes of the project	A projekt betűkódjai
 Letter landscape	Letter fekvő
 Letters (A, B, C)	Betűk (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
@@ -874,6 +881,7 @@ Machine (example identifiers)	Gép (példaazonosítók)
 Machine frame	Gépváz
 Machine number	Gépszám
 Macro	Makró
+Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Nem KiCad NYÁK-fájl (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Nem KiCad hálózati lista (a KiCadben: File › Export › Netlist, KiCad formátum)
 Not a KiCad symbol library (.kicad_sym)	Nem KiCad szimbólumkönyvtár (.kicad_sym)
 Not a PDF file	Nem PDF-fájl
+Not a SolidCraft design (.sc)	Nem SolidCraft-terv (.sc)
 Not a change request file: the column \"Number\" is missing	Nem módosításikérelem-fájl: hiányzik a \"Number\" oszlop
 Not a change request file: {}	Nem módosításikérelem-fájl: {}
 Not a check scheme: {}	Nem ellenőrzési séma: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Szekrényelrendezés 3D-ben (IGES)
 Panel layout in 3D (JT)	Szekrényelrendezés 3D-ben (JT)
 Panel layout in 3D (Parasolid XT)	Szekrényelrendezés 3D-ben (Parasolid XT)
 Panel layout in 3D (STEP)	Szekrényelrendezés 3D-ben (STEP)
+Panel layout in 3D (SolidCraft)	Szekrényelrendezés 3D-ben (SolidCraft)
 Panel layout in 3D (glTF)	Szekrényelrendezés 3D-ben (glTF)
 Panel layout in 3D for FreeCAD (macro)	Szekrényelrendezés 3D-ben FreeCAD-hez (makró)
 Panel layout settings	Szekrényelrendezés beállításai
@@ -1583,7 +1593,6 @@ Signal and operating devices	Jelző- és kezelőkészülékek
 Signal devices	Jelzőkészülékek
 Signal name	Jelnév
 Signal range	Jeltartomány
-Signal type	Jeltípus
 Signed by	Aláírta
 Signed on	Aláírás dátuma
 Silencer	Hangtompító
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	{} állomás: a(z) {} buszrendszer nem 
 Steam	Gőz
 Steel, hot-dip galvanised	Tűzihorganyzott acél
 Stock	Készlet
+Stock length (mm)	Szálhossz (mm)
 Stop category	Leállítási kategória
 Storage temperature range	Tárolási hőmérséklet-tartomány
 Straight	Egyenes
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
 Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
 Structure identifiers	Struktúraazonosítók
+Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz imp
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
 The PDF has no pages that can be read	A PDF-ben nincsenek olvasható oldalak
+The SolidCraft design has no bodies	A SolidCraft-tervben nincsenek testek
+The SolidCraft design is damaged	A SolidCraft-terv sérült
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	A SolidCraft-tervet a modellje nélkül mentették: mentse a SolidCraftban a modell gyorsítótárával
 The answer is OK, Not OK or Not applicable, not {}	A válasz OK, Nem OK vagy Nem alkalmazható, nem {}
 The archive contains no project	Az archívum nem tartalmaz projektet
 The archive has no manifest	Az archívumnak nincs manifestje
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	A berendezés gyárt�
 The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az Edge.Cuts rétegen
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
+The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
 The coordinates of the reference point must be numbers	A referenciapont koordinátáinak számoknak kell lenniük
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Az utolsó oldal nem törölhető
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
+The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
 The macro box has no items left	A makródoboznak nem maradt eleme
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
 Total length (m)	Teljes hossz (m)
+Total length (mm)	Teljes hossz (mm)
 Total price	Összár
 Total weight	Össztömeg
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
@@ -1907,6 +1924,7 @@ Unknown cable {}	Ismeretlen kábel: {}
 Unknown device: {}	Ismeretlen készülék: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
 Unknown job {}	Ismeretlen megbízás: {}
+Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
@@ -1926,6 +1944,7 @@ Valve function	Szelepfunkció
 Valve terminal	Szelepsziget
 Valve, solenoid valve	Szelep, mágnesszelep
 Var-hour meter	Meddőenergia-mérő
+Variant {} is the macro itself; delete the macro instead	A(z) {} változat maga a makró; inkább a makrót törölje
 Varistor	Varisztor
 Varmeter	Meddőteljesítmény-mérő
 Vector group	Kapcsolási csoport

@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Maakt of wijzigt een werkgebied: alleen de pagina's en apparaten van de structuur ervan worden weergegeven
 Cross reference placed by hand: X offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: X-afstand tot het invoegpunt in mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: Y-afstand tot het invoegpunt in mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Kruisverwijzingstekst van onderbrekingspunten met tijdelijke aanduidingen: {ref} (standaard), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kruisverwijzing: draaiing in graden tegen de klok in (90 leest van onder naar boven); zonder verschuivingen legt 90 of 270 op een verticaal punt de tekst langs de geleider, een andere hoek draait hem om zijn anker
 Cross section, e.g. 0.75 mm²	Doorsnede, bijv. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Doorsnede, bijv. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfacto
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
 Draw a circuit	Stroomkring tekenen
-Draw the contact image below coils (default true)	De contactspiegel onder spoelen tekenen (standaard true)
+Draw the contact image of coils and overload relays (default true)	De contactspiegel van spoelen en thermische relais tekenen (standaard true)
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
 Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Eerste adres van het subnet, bijv.
 First byte of the inputs (and outputs)	Eerste byte van de ingangen (en uitgangen)
 First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgangen als die afwijkt; -1 verwijdert deze
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
 First page number (default 1)	Eerste paginanummer (standaard 1)
 First port as station:port, e.g. PLC1:X1 P2	Eerste poort als station:poort, bijv. PLC1:X1 P2
 First row with the column names	Eerste rij met de kolomnamen
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	Binnenhoogte in mm (0 = onbeperkt)
 Inner radius as a multiple of the thickness	Binnenradius als veelvoud van de dikte
 Inner width in mm (0 = no limit)	Binnenbreedte in mm (0 = onbeperkt)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Voegt een 3D-macro in als samenstel: verankerde elementen op hun plaats, de andere ten opzichte van x / y op het vlak
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Voegt een native macro met zijn symbooldefinities in: een venstermacro op een pagina als macrokader, een paginamacro als nieuwe pagina erna
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installatieplan: de getoonde aspecten van de apparaataanduidingen, gescheiden door komma's (assignment, function, installation, location, other, product of ==, =, ++, +, #, -); all: de volledige aanduiding
 Installation site aspect (++) of the page; the devices on the page move along	Aspect installatieplaats (++) van de pagina; de apparaten op de pagina gaan mee
 Installation site filter (++)	Filter installatieplaats (++)
@@ -448,6 +451,7 @@ Length in metres	Lengte in meter
 Length in metres (default from the node positions)	Lengte in meter (standaard uit de knooppuntposities)
 Length inside an enclosure per end in metres	Lengte in de behuizing per einde in meter
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
+Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Regel in de brontaal
 Line-to-line voltage in V	Spanning tussen de fasen in V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Koppelt een vloeistoftechnisch apparaat aan de elektrische apparaten die het bedienen of bewaken (vervangt de koppelingen)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten tussen gekoppelde apparaten
+List the busbar systems in the duct and rail totals too	Ook de stroomrailsystemen in de totalen van goten en rails opnemen
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Toont PLC-kanalen en functies van de toegewezen artikelen die nog niet zijn geplaatst, met het symbool, de aanduiding, het label en de pinnen voor place_symbol
 Lists and renames devices, adds accessories to their parts	Toont en hernoemt apparaten, voegt toebehoren toe aan hun artikelen
 Lists the 3D macros: the project's own and the built-in ones	Geeft een lijst van de 3D-macro's: die van het project en de ingebouwde
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Geeft een lijst van de slangen en buizen (verbindingen tussen fluïdumpoorten) met medium, nominale diameter, kleur en lengte
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Toont de elementen van de kastlay-out in montagevolgorde met plaats, afmeting, artikel en montagestatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Toont de markeringsschema's voor markeringsprogramma's (ingebouwd en van het project) en het geselecteerde schema
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Toont de lettercodeklassen met de letters van hun symbolen en hun code in het schema van het project
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Machine van dat vlak (leeg: de p
 Machine of the copper bars	Machine van de koperrails
 Machine of the sheet metal faces	Machine van de plaatvlakken
 Machine {} is in use	Machine {} is in gebruik
-Macro name	Macronaam
 Makes pages or page items content of a project option	Maakt pagina's of pagina-elementen tot inhoud van een projectoptie
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Maakt de draden aan de pinnen van een connector aders van een platte (lint)kabel: pin n krijgt ader n, zoals bij IDC-connectoren
 Manufacturer to prefer	Voorkeursfabrikant
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Naam handmatig gepl
 Name, e.g. the location +M1	Naam, bijv. de plaats +M1
 Name, parameters, formulas and page conditions of a project template	Naam, parameters, formules en paginavoorwaarden van een projectsjabloon
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Naam: draaiing in graden tegen de klok in (90 leest van onder naar boven); zonder verschuivingen legt 90 of 270 op een verticaal punt de tekst langs de geleider, een andere hoek draait hem om zijn anker
+Native macro JSON, or a macro library (JSON) with the macro given by name	Native macro als JSON, of een macrobibliotheek (JSON) met de macro opgegeven op naam
 New device tag	Nieuwe apparaataanduiding
 New identifier	Nieuwe aanduiding
 New page name	Nieuwe paginanaam
@@ -604,10 +610,7 @@ No entry for {} and {}	Geen item voor {} en {}
 No freestanding PV array {}	Geen vrijstaand PV-veld {}
 No hose {}	Geen slang {}
 No identifier {} in the project	Geen aanduiding {} in het project
-No item with id {}	Geen element met id {}
 No item {}	Geen element {}
-No items to save in {}	Geen elementen om op te slaan in {}
-No macro named {}	Geen macro met de naam {}
 No page template named {}	Geen paginasjabloon met de naam {}
 No panel item with id {}	Geen element met de ID {}
 No planned device {}	Geen gepland apparaat {}
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	Ander aspect (#) dat het kader 
 Other aspect filter (#)	Filter ander aspect (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ander uiteinde van de draad, bijv. -X1:3: alleen deze draad
 Other end, e.g. -X1:3	Ander uiteinde, bijv. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andere hoofdfuncties (motorbeveiligingsschakelaars, vermogensschakelaars …) tekenen ook een contactspiegel van hun hulpcontacten (standaard false)
 Outer diameter in mm, 0 = estimated	Buitendiameter in mm, 0 = geschat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Buitenmaten van de rechte segmenten, mm, bijv. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
+Placed by hand: X offset of its first contact from the insertion point in mm	Handmatig geplaatst: X-verschuiving van het eerste contact vanaf het invoegpunt in mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Handmatig geplaatst: Y-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Waarden van tijdelijke aanduidingen KEY=waarde; KEY2=waarde (mag {OPTION} gebruiken)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Plaatst een PLC-kaart (I/O-module) in een station: rack, slot, startadressen en apparaatbeschrijving; adresseert de punten ervan opnieuw
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Plaatst een brug waar vier draden samenkomen: de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende, dan de linker / bovenste, dan de rechter / onderste
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plaatst een behuizing (+CAB1), een apparaat (-M1) of een machineplaats (+M1) bij een knooppunt van het tracénetwerk
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plaatst een behuizingstoebehoren (ventilator, filter, kabelwartel, lamp, handgreep, PE-rail) op een vlak
 Places of the group (0 = not limited)	Plaatsen van de groep (0 = onbeperkt)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Plaatst de contactspiegel van een spoel, een thermisch relais of een andere hoofdfunctie onder het symbool, onder aan de pagina of handmatig; zonder plaats en verschuiving gaat hij terug naar zijn automatische plaats
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Plaatst de benaming van een aansluitpunt van een symbool links, rechts, boven of onder het punt en verschuift deze; zonder zijde en verschuiving wordt deze weer automatisch geplaatst
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Plaatst de kastrij van een behuizing in de ruimte (3D-weergave van alle behuizingen); zonder x en z wordt deze geplaatst volgens de installatielay-out of naast de andere kastrijen
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Plaatst de naam en de kruisverwijzing van onderbrekingspunten aan een kant van de pijl of handmatig op een afstand van het invoegpunt
@@ -850,6 +857,7 @@ Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_rep
 Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserveert ruimte boven de montageplaat: vrij van routes, of alleen voor één klasse
 Rest (mm)	Rest (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Geeft een native macro terug uit elementen van een pagina (venstermacro) of van de hele pagina (paginamacro), met de symbooldefinities, apparaten, kabels en artikelen die hij gebruikt
 Reuse failed searches during one routing calculation	Mislukte zoekacties binnen één routeringsberekening hergebruiken
 Review the project	Project beoordelen
 Right side bayed (no side panel)	Rechterzijde gekoppeld (geen zijwand)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een b
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Bepaalt hoe draadeinden zonder gekozen afwerking worden afgewerkt: met adereindhulzen of blank, en met dubbele adereindhulzen waar twee draden een aansluitpunt delen
 Sets property values of an object; an empty value removes it	Stelt eigenschapswaarden van een object in; een lege waarde verwijdert de waarde
 Sets the aspects the pages use	Stelt de aspecten in die de pagina's gebruiken
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Stelt de code in die nieuwe apparaten van een lettercodeklasse krijgen (bijv. relais KF, magneetschakelaar QA); het schema wordt het eigen schema van het project, uitgaande van de codes van het eerder gekozen schema, en een projectsjabloon geeft het door
 Sets the collision class of a panel item (empty: automatic)	Stelt de botsingsklasse van een montage-element in (leeg: automatisch)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Stelt de standaardwaarden in van slangen die geen eigen waarden hebben, en het voorvoegsel van de slangnummers
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Stelt de afstand tussen twee botsingsklassen in of laat ze overlappen; vervangt de regel van dezelfde klassen
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	Schake
 Symbol id	Symbool-ID
 Symbol ids	Symbool-ID's
 Symbol key from list_symbols	Symboolsleutel uit list_symbols
+Symbol {} draws no contact image	Symbool {} tekent geen contactspiegel
 Symbol {} has no connection point {}	Symbool {} heeft geen aansluitpunt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolen, draden, teksten, kabel- en verbindingsdefinities op schemapagina's
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
 The plugin program did not answer within {} s and was stopped	Het pluginprogramma heeft niet binnen {} s geantwoord en is gestopt
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
 The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	Verticale steek van het patroon in mm
 Voltage, e.g. 400 V AC	Spanning, bijv. 400 V AC
 What it is: motor, valve, sensor, …	Wat het is: motor, ventiel, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Wat de stroomkring moet doen, bijv. een motorstarter met overbelastingsrelais
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Waar contactspiegels worden getekend: symbol (onder het symbool, standaard) of bottom (onder aan de pagina)
 Which line the position is on: top (first), middle or bottom (last)	Op welke regel de positie ligt: top (eerste), middle of bottom (laatste)
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm va
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (plaats van het project), symbol (onder het symbool) of bottom (onder aan de pagina); laat de handmatige plaats vervallen
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left of right; verwerpt handmatig geplaatste teksten
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip of adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle of auto (zoals de layout adereindhulzen instelt)

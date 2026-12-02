@@ -5,7 +5,7 @@
 (no supplier)	(kein Lieferant)	(aucun fournisseur)	(sin proveedor)
 2D front view	2D-Frontansicht	Vue de face 2D	Vista frontal 2D
 2D front view (SVG)	2D-Frontansicht (SVG)	Vue de face 2D (SVG)	Vista frontal 2D (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D-Modell (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	Modèle 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	Modelo 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-Modell (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modèle 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modelo 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Ein eigenes Modell der Montageplatte (etwa die Datei CAD_MPL der CAD-Modelle von Rittal): Seine Breite und Höhe werden die Größe der Platte, mittig im Gehäuse	Un modèle distinct de la plaque de montage (comme le fichier CAD_MPL des modèles CAO de Rittal) : sa largeur et sa hauteur deviennent la taille de la plaque, centrée dans l'enveloppe	Un modelo aparte de la placa de montaje (como el archivo CAD_MPL de los modelos CAD de Rittal): su ancho y su alto pasan a ser el tamaño de la placa, centrada en la envolvente
 A short title for the problem (optional)	Ein kurzer Titel für das Problem (optional)	Un titre court pour le problème (facultatif)	Un título breve para el problema (opcional)
 Accessories of this part	Zubehör dieses Artikels	Accessoires de cet article	Accesorios de este artículo

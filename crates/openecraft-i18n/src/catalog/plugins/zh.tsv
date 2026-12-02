@@ -177,6 +177,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	创建或更改工作区：只显示其结构中的页和设备
 Cross reference placed by hand: X offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 X 偏移（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 Y 偏移（mm）
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	中断点的交叉引用文本, 占位符: {ref} (默认), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	交叉引用：逆时针旋转角度。90 表示自下而上阅读。无偏移时，垂直点上的 90 或 270 使其沿导线放置，其他角度则绕锚点旋转
 Cross section, e.g. 0.75 mm²	截面积，例如 0.75 mm²
 Cross section, e.g. 1.5 mm²	截面积，例如 1.5 mm²
@@ -256,7 +257,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数�
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	门和窗：left_in（默认，从内侧看左侧铰链，向房间内开）、right_in、left_out、right_out、slide_left 或 slide_right
 Draw a circuit	绘制回路
-Draw the contact image below coils (default true)	在线圈下方绘制触点映像（默认 true）
+Draw the contact image of coils and overload relays (default true)	绘制线圈和热过载继电器的触点映像（默认 true）
 Draw the junction as a connection dot; its routing stays	将节点绘制为连接点；其走向保持不变
 Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
@@ -314,6 +315,7 @@ First address of the subnet, e.g. 192.168.0.0	子网的第一个地址，例如 
 First byte of the inputs (and outputs)	输入（及输出）的第一个字节
 First byte of the outputs if it differs; -1 removes it	输出的第一个字节（如有不同）；-1 将其移除
 First counter value (default 1)	计数器起始值（默认 1）
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先将字母与项目字母代码不符的设备改为其类别的代码（-K3 改为 -QA3，连同其所有功能）
 First page number (default 1)	起始页号（默认 1）
 First port as station:port, e.g. PLC1:X1 P2	第一个端口，格式为 station:port，例如 PLC1:X1 P2
 First row with the column names	包含列名的第一行
@@ -398,6 +400,7 @@ Inner height in mm (0 = no limit)	内高，单位 mm（0 = 无限制）
 Inner radius as a multiple of the thickness	内半径为厚度的倍数
 Inner width in mm (0 = no limit)	内宽，单位 mm（0 = 无限制）
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	将 3D 宏作为组件插入：锚定元素放到其位置，其他元素相对于面上的 x / y 放置
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	插入原生宏及其符号定义：窗口宏作为宏边框插入到页上，页宏作为其后的新页插入
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	安装平面图：显示的设备标识符方面，以逗号分隔（assignment、function、installation、location、other、product 或 ==、=、++、+、#、-）；all：完整标识符
 Installation site aspect (++) of the page; the devices on the page move along	页的安装地点方面 (++)；页上的设备随之移动
 Installation site filter (++)	安装地点筛选 (++)
@@ -443,12 +446,14 @@ Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
+Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
 Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	将流体设备与驱动或监视它的电气设备关联（替换已有关联）
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3)，并在关联的设备之间复制功能文本
+List the busbar systems in the duct and rail totals too	在线槽和导轨汇总中也列出母线系统
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	列出已分配部件中尚未放置的 PLC 通道和功能，包括用于 place_symbol 的符号、标识符、标签和插针
 Lists and renames devices, adds accessories to their parts	列出并重命名设备，为其部件添加附件
 Lists the 3D macros: the project's own and the built-in ones	列出 3D 宏：项目自己的和内置的
@@ -473,6 +478,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	列出软管和管道（流体接口之间的连接）及其介质、公称尺寸、颜色和长度
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	列出字母代码类别及其符号的字母和在项目方案中的代码
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the pages of the project	列出项目的页
@@ -522,7 +528,6 @@ Machine of that face (empty: the sheet machine)	该面的机器（留空：钣�
 Machine of the copper bars	铜排的机器
 Machine of the sheet metal faces	钣金面的机器
 Machine {} is in use	机器 {} 正在使用中
-Macro name	宏名称
 Makes pages or page items content of a project option	将页或页元素设为项目选项的内容
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	将插头引脚上的导线设为扁平电缆（排线）的芯线：引脚 n 对应芯线 n，与 IDC 连接器相同
 Manufacturer to prefer	优先制造商
@@ -577,6 +582,7 @@ Name placed by hand: Y offset from the insertion point in mm	手动放置的名�
 Name, e.g. the location +M1	名称，例如位置 +M1
 Name, parameters, formulas and page conditions of a project template	项目模板的名称、参数、公式和页条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名称：逆时针旋转角度。90 表示自下而上阅读。无偏移时，垂直点上的 90 或 270 使其沿导线放置，其他角度则绕锚点旋转
+Native macro JSON, or a macro library (JSON) with the macro given by name	原生宏 JSON，或按名称指定宏的宏库（JSON）
 New device tag	新设备标识符
 New identifier	新标识符
 New page name	新页名
@@ -598,10 +604,7 @@ No entry for {} and {}	没有 {} 和 {} 的条目
 No freestanding PV array {}	没有地面光伏阵列 {}
 No hose {}	没有软管 {}
 No identifier {} in the project	项目中没有标识符 {}
-No item with id {}	没有 ID 为 {} 的元素
 No item {}	没有元素 {}
-No items to save in {}	{} 中没有要保存的元素
-No macro named {}	没有名为 {} 的宏
 No page template named {}	没有名为 {} 的页模板
 No panel item with id {}	不存在 ID 为 {} 的布局元件
 No planned device {}	已规划设备 {} 不存在
@@ -682,6 +685,7 @@ Other aspect (#) the box sets; empty = inherited	结构框设置的其他方面 
 Other aspect filter (#)	其他方面筛选 (#)
 Other end of the wire, e.g. -X1:3: only this wire	导线的另一端，如 -X1:3：仅此导线
 Other end, e.g. -X1:3	另一端，例如 -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	其他主功能（电动机保护开关、断路器 …）也绘制其辅助触点的触点映像（默认 false）
 Outer diameter in mm, 0 = estimated	外径 (mm)，0 = 估算
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直线段的外部长度，mm，例如 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
@@ -725,6 +729,8 @@ Part {} has no function with a symbol	部件 {} 没有带符号的功能
 Parts phased out or discontinued	即将停产或已停产的部件
 Pass ids or pages	请指定 ID 或页
 Path function text: function text of the functions in its column that have none	路径功能文本：其所在列中没有功能文本的功能所使用的功能文本
+Placed by hand: X offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 X 偏移（mm）
+Placed by hand: Y offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 Y 偏移（mm）
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	占位符值 KEY=值; KEY2=值（可使用 {OPTION}）
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	将 PLC 卡件（I/O 模块）插入站：机架、插槽、起始地址和设备描述；为其点重新分配地址
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	在四条连接线相交处放置桥接：连接从一侧进入并通往另外三侧，先到对侧，再到左 / 上侧，再到右 / 下侧
@@ -737,6 +743,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	将机柜 (+CAB1)、设备 (-M1) 或机器位置 (+M1) 放置在布线网络的节点上
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	在某个面上放置机柜附件（风扇、过滤器、电缆密封接头、照明灯、把手、PE 排）
 Places of the group (0 = not limited)	组的位置数（0 = 不限）
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	将线圈、热过载继电器或其他主功能的触点映像放在符号下方、页面底部或手动放置；不给位置和偏移时恢复到自动位置
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	将符号连接点的标识放在其左侧、右侧、上方或下方并进行偏移；不指定方位和偏移时重新自动放置
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	将机柜的柜排放置在房间中（所有机柜的 3D 视图）；未指定 x 和 z 时，根据工厂布局放置或放在其他柜排旁边
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	将中断点的名称和交叉引用放置在符号的一侧，或手动放置在相对于插入点的偏移处
@@ -843,6 +850,7 @@ Report name as shown by list_reports	list_reports 显示的报表名称
 Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
 Reserves space over the mounting plate: kept free of routes, or for one class only	在安装板上方预留空间：不允许布线或仅供一个类别使用
 Rest (mm)	剩余 (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	返回由页上元素（窗口宏）或整页（页宏）构成的原生宏，包含其使用的符号定义、设备、电缆和部件
 Reuse failed searches during one routing calculation	在同一次布线计算中复用失败的搜索结果
 Review the project	审查项目
 Right side bayed (no side panel)	右侧并柜（无侧板）
@@ -880,6 +888,7 @@ Sets how the terminals of a jumper are bridged	设置跳线的端子桥接方式
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	设置未选择端接方式的导线端如何处理：使用冷压端子或剥线，两根导线共用一个连接点时使用双线管型端子
 Sets property values of an object; an empty value removes it	设置对象的属性值；值为空时删除该值
 Sets the aspects the pages use	设置页使用的方面
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	设定字母代码类别的新设备所得的代码（例如继电器 KF、接触器 QA）；方案成为项目自己的方案，以之前所选方案的代码为起点，项目模板会将其传递下去
 Sets the collision class of a panel item (empty: automatic)	设置布局元件的碰撞类别（留空：自动）
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	设置未设定自身值的软管的默认值以及软管编号前缀
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	设置两个碰撞类别之间的距离或允许它们重叠；替换相同类别的规则
@@ -967,6 +976,7 @@ Switches the project options with a condition by the configurator options	根据
 Symbol id	符号 ID
 Symbol ids	符号 ID
 Symbol key from list_symbols	来自 list_symbols 的符号键
+Symbol {} draws no contact image	符号 {} 不绘制触点映像
 Symbol {} has no connection point {}	符号 {} 没有连接点 {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	原理图页上的符号、导线、文本、电缆定义和连接定义
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
@@ -1018,6 +1028,7 @@ The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
 The plugin program did not answer within {} s and was stopped	插件程序在 {} 秒内没有响应，已被停止
 The plugin program failed: {}	插件程序失败：{}
+The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
@@ -1128,6 +1139,7 @@ Vertical pitch of the pattern in mm	阵列的垂直间距 (mm)
 Voltage, e.g. 400 V AC	电压，例如 400 V AC
 What it is: motor, valve, sensor, …	设备类型：电机、阀、传感器 …
 What the circuit is to do, e.g. a motor starter with overload relay	回路的功能，例如带过载继电器的电动机启动器
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	触点映像的绘制位置：symbol（符号下方，默认）或 bottom（页面底部）
 Which line the position is on: top (first), middle or bottom (last)	位置所在的行：top（第一行）、middle 或 bottom（最后一行）
 Who accepted it	接受者
 Whole words only	仅全字匹配
@@ -1158,6 +1170,7 @@ Z of the point in mm from the rear wall of the enclosure	点的 Z，单位 mm，
 along needs the side auto	along 需要侧为 auto
 any, wires, cables or tubes	any、wires、cables 或 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-) 或 document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto（项目的位置）、symbol（符号下方）或 bottom（页面底部）；放弃手动放置
 auto, above, below, left or right; drops the texts placed by hand	auto、above、below、left 或 right；放弃手动放置的文本
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip 或 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle，或 auto（按布局的管型端子设置）

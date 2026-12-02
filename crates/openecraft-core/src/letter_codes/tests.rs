@@ -291,3 +291,53 @@ fn installation_items_take_the_letters_of_the_scheme() {
     let prj = with("iec_81346_2019");
     assert_eq!(code(&prj, Kind::Switch), "SJ");
 }
+
+#[test]
+fn codes_are_set_class_by_class_in_a_scheme_of_the_project() {
+    let mut prj = project();
+    assert_eq!(set_code(&mut prj, "relay", Some("qa")), Ok(Some("QA".into())));
+    assert_eq!(prj.structures.letters.as_ref().map(|l| (l.name.as_str(), l.codes.len())), Some((OWN, 1)));
+    assert_eq!(title(&scheme(&prj).unwrap()), "Letter codes of the project");
+    assert_eq!(letter(&prj, sym("coil").unwrap()), "QA");
+    assert_eq!(letter(&prj, sym("pb_no").unwrap()), "S", "a class without a code: the letters of the symbol");
+    set_code(&mut prj, "manual_switch", Some("SJ, SF")).unwrap();
+    assert_eq!(letter(&prj, sym("pb_no").unwrap()), "SJ");
+    assert_eq!(code_rows(&prj).iter().find(|r| r.class == "manual_switch").map(|r| (r.symbols.as_str(), r.code.as_deref())), Some(("S", Some("SJ|SF"))));
+    assert!(set_code(&mut prj, "teleporter", Some("TP")).unwrap_err().contains("Unknown letter-code class"));
+    assert!(set_code(&mut prj, "relay", Some("K1")).unwrap_err().contains("A to Z"));
+    set_code(&mut prj, "relay", Some("")).unwrap();
+    assert_eq!(letter(&prj, sym("coil").unwrap()), "K");
+    set_code(&mut prj, "manual_switch", None).unwrap();
+    assert_eq!(prj.structures.letters, None, "no code left: the letters of the symbols again");
+}
+
+#[test]
+fn a_changed_code_starts_from_the_scheme_chosen_before() {
+    let mut prj = with("iec_81346_2019");
+    set_code(&mut prj, "contactor", Some("QA")).unwrap();
+    assert_eq!(prj.structures.letters.as_ref().map(|l| l.name.as_str()), Some("iec_81346_2019"), "the same code changes nothing");
+    set_code(&mut prj, "relay", Some("QA")).unwrap();
+    let s = scheme(&prj).unwrap();
+    assert_eq!((s.name.as_str(), s.codes.len()), (OWN, CLASSES.len()));
+    assert_eq!((code(&s, "relay"), code(&s, "manual_switch"), code(&s, "power_supply")), (Some("QA"), Some("SJ"), Some("TC")));
+    let mut prj = with("iec_81346_2009");
+    set_code(&mut prj, "relay", Some("KF")).unwrap();
+    assert!(scheme(&prj).unwrap().one_letter, "a scheme of one letter stays one");
+}
+
+#[test]
+fn a_project_template_passes_its_codes_on() {
+    let mut prj = project();
+    for (class, code) in [("relay", "QA"), ("manual_switch", "SJ")] {
+        set_code(&mut prj, class, Some(code)).unwrap();
+    }
+    let template = crate::project_templates::save_as(&prj, "Company", "");
+    let (template, _) = crate::storage::join(&crate::storage::split(&template).unwrap()).unwrap();
+    let mut prj = crate::project_templates::from_template(&template, "Line 1", "2026-12-01");
+    let ctx = crate::ops::PlaceCtx::default();
+    let coil = crate::ops::new_symbol(&mut prj, 0, &ctx, sym("coil").unwrap(), p(40.0, 40.0), 0, false);
+    assert_eq!(coil.tag, "-QA1");
+    prj.pages[0].symbols.push(coil);
+    let pb = crate::ops::new_symbol(&mut prj, 0, &ctx, sym("pb_no").unwrap(), p(80.0, 40.0), 0, false);
+    assert_eq!(pb.tag, "-SJ1");
+}

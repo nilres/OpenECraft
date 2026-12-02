@@ -172,7 +172,7 @@ pub fn mime_type(ext: &str) -> &'static str {
         "igs" | "iges" => "model/iges",
         "x_t" => "model/vnd.parasolid.transmit.text",
         "x_b" => "model/vnd.parasolid.transmit.binary",
-        "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "odt" | "ods" | "png" | "jpg" | "jpeg" | "zip" | "jt" | "ifc" | "oecz" => "application/octet-stream",
+        "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "odt" | "ods" | "png" | "jpg" | "jpeg" | "zip" | "jt" | "ifc" | "oecz" | "sc" => "application/octet-stream",
         _ => "application/json",
     }
 }

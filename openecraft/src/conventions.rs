@@ -100,5 +100,73 @@ pub fn core_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
     out
 }
 
+/// The methods called on every `DragValue::new(…)` of a source text, with the line it
+/// starts on: `DragValue::new(&mut v).range(0..=9).suffix(" mm")` → `range`, `suffix`.
+pub fn drag_value_chains(text: &str) -> Vec<(usize, Vec<String>)> {
+    const NEEDLE: &str = "DragValue::new(";
+    let s = text.as_bytes();
+    // After the closing parenthesis of the one opened before `i`.
+    let closing = |mut i: usize| {
+        let mut depth = 1;
+        while depth > 0 && i < s.len() {
+            match s[i] {
+                b'"' => {
+                    i += 1;
+                    while i < s.len() && s[i] != b'"' {
+                        i += if s[i] == b'\\' { 2 } else { 1 };
+                    }
+                }
+                b'\'' if s.get(i + 2) == Some(&b'\'') => i += 2,
+                b'\'' if s.get(i + 1) == Some(&b'\\') && s.get(i + 3) == Some(&b'\'') => i += 3,
+                b'/' if s.get(i + 1) == Some(&b'/') => {
+                    while i < s.len() && s[i] != b'\n' {
+                        i += 1;
+                    }
+                }
+                b'(' => depth += 1,
+                b')' => depth -= 1,
+                _ => {}
+            }
+            i += 1;
+        }
+        i.min(s.len())
+    };
+    let mut out = Vec::new();
+    let mut at = 0;
+    while let Some(found) = text[at..].find(NEEDLE) {
+        let start = at + found;
+        let line_start = text[..start].rfind('\n').map_or(0, |n| n + 1);
+        at = start + NEEDLE.len();
+        if text[line_start..start].trim_start().starts_with("//") {
+            continue;
+        }
+        let mut i = closing(at);
+        let mut methods = Vec::new();
+        loop {
+            loop {
+                while i < s.len() && s[i].is_ascii_whitespace() {
+                    i += 1;
+                }
+                if !s[i..].starts_with(b"//") {
+                    break;
+                }
+                i += s[i..].iter().take_while(|c| **c != b'\n').count();
+            }
+            if s.get(i) != Some(&b'.') {
+                break;
+            }
+            let name_end = i + 1 + s[i + 1..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count();
+            if s.get(name_end) != Some(&b'(') {
+                break;
+            }
+            methods.push(text[i + 1..name_end].to_string());
+            i = closing(name_end + 1);
+        }
+        out.push((text[..start].matches('\n').count() + 1, methods));
+        at = i.max(at);
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests;

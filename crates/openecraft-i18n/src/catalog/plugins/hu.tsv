@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Munkaterületet hoz létre vagy módosít: csak a struktúrájához tartozó oldalak és készülékek jelennek meg
 Cross reference placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: X eltolás a beszúrási ponttól mm-ben
 Cross reference placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: Y eltolás a beszúrási ponttól mm-ben
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	A megszakítási pontok kereszthivatkozásának szövege helyőrzőkkel: {ref} (alapértelmezett), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kereszthivatkozás: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
 Cross section, e.g. 0.75 mm²	Keresztmetszet, pl. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Keresztmetszet, pl. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidej�
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ajtók és ablakok: left_in (alapértelmezés, zsanér balra belülről nézve, a helyiség felé nyílik), right_in, left_out, right_out, slide_left vagy slide_right
 Draw a circuit	Áramkör rajzolása
-Draw the contact image below coils (default true)	Érintkezőtükör rajzolása a tekercsek alá (alapértelmezés: true)
+Draw the contact image of coils and overload relays (default true)	Tekercsek és hőkioldók érintkezőtükrének rajzolása (alapértelmezés: true)
 Draw the junction as a connection dot; its routing stays	A T-elemet csatlakozási pontként rajzolja; az útvonala megmarad
 Draw wires in their colour	Vezetékek rajzolása a saját színükben
 Draw wires to the connection points facing its free arms	Vezetékek rajzolása a szabad karjaival szemközti csatlakozási pontokhoz
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Az alhálózat első címe, pl. 19
 First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
 First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja, ha eltér; a -1 eltávolítja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First port as station:port, e.g. PLC1:X1 P2	Első port állomás:port alakban, pl. PLC1:X1 P2
 First row with the column names	Első sor az oszlopnevekkel
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	Belső magasság mm-ben (0 = korlátlan)
 Inner radius as a multiple of the thickness	Belső sugár a vastagság többszöröseként
 Inner width in mm (0 = no limit)	Belső szélesség mm-ben (0 = korlátlan)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D-makrót szúr be szerelvényként: a horgonyzott elemeket a helyükre, a többit a felületen lévő x / y ponthoz képest
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Natív makrót szúr be a szimbólumdefinícióival: ablakmakrót egy oldalra makródobozként, oldalmakrót új oldalként utána
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installációs terv: a megjelenített készülékazonosító-aspektusok vesszővel elválasztva (assignment, function, installation, location, other, product vagy ==, =, ++, +, #, -); all: a teljes azonosító
 Installation site aspect (++) of the page; the devices on the page move along	Az oldal telepítésihely-aspektusa (++); az oldalon lévő készülékek vele mozognak
 Installation site filter (++)	Telepítésihely-szűrő (++)
@@ -448,6 +451,7 @@ Length in metres	Hossz méterben
 Length in metres (default from the node positions)	Hossz méterben (alapértelmezés: a csomópontok pozíciójából)
 Length inside an enclosure per end in metres	Hossz a szekrényen belül végenként, méterben
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
+Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Sor a forrásnyelven
 Line-to-line voltage in V	Vonali feszültség V-ban
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Fluidkészüléket kapcsol össze az azt működtető vagy felügyelő villamos készülékekkel (lecseréli a kapcsolatokat)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket a kapcsolt készülékek között
+List the busbar systems in the duct and rail totals too	A gyűjtősínrendszerek is szerepeljenek a csatornák és sínek összesítőjében
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Felsorolja a hozzárendelt alkatrészek még el nem helyezett PLC-csatornáit és funkcióit a szimbólummal, azonosítóval, felirattal és érintkezőtűkkel a place_symbol számára
 Lists and renames devices, adds accessories to their parts	Készülékek listázása és átnevezése, tartozékok hozzáadása a cikkeikhez
 Lists the 3D macros: the project's own and the built-in ones	Felsorolja a 3D-makrókat: a projekt sajátjait és a beépítetteket
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Felsorolja a tömlőket és csöveket (fluidcsatlakozások közötti összeköttetések) közeggel, névleges mérettel, színnel és hosszal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Felsorolja a szekrényelrendezés elemeit szerelési sorrendben, hellyel, mérettel, alkatrésszel és szerelési állapottal
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the pages of the project	Felsorolja a projekt oldalait
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Az adott felület gépe (üres: 
 Machine of the copper bars	A rézsínek gépe
 Machine of the sheet metal faces	A lemezfelületek gépe
 Machine {} is in use	A(z) {} gép használatban van
-Macro name	Makrónév
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	A csatlakozó lábain lévő vezetékeket szalagkábel ereivé teszi: az n. láb az n. eret kapja, mint az IDC csatlakozóknál
 Manufacturer to prefer	Előnyben részesített gyártó
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett
 Name, e.g. the location +M1	Név, pl. a +M1 szerelési hely
 Name, parameters, formulas and page conditions of a project template	Egy projektsablon neve, paraméterei, képletei és oldalfeltételei
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Név: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
+Native macro JSON, or a macro library (JSON) with the macro given by name	Natív makró JSON-ként, vagy makrókönyvtár (JSON) a névvel megadott makróval
 New device tag	Új készülékazonosító
 New identifier	Új azonosító
 New page name	Új oldalnév
@@ -604,10 +610,7 @@ No entry for {} and {}	Nincs bejegyzés ehhez: {} és {}
 No freestanding PV array {}	Nincs {} szabadföldi PV-mező
 No hose {}	Nincs {} tömlő
 No identifier {} in the project	A projektben nincs {} azonosító
-No item with id {}	Nincs {} azonosítójú elem
 No item {}	Nincs {} elem
-No items to save in {}	Nincs menthető elem itt: {}
-No macro named {}	Nincs {} nevű makró
 No page template named {}	Nincs {} nevű oldalsablon
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
 No planned device {}	Nincs ilyen tervezett készülék: {}
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	A keret által beállított egy
 Other aspect filter (#)	Egyébaspektus-szűrő (#)
 Other end of the wire, e.g. -X1:3: only this wire	A vezeték másik vége, pl. -X1:3: csak ez a vezeték
 Other end, e.g. -X1:3	A másik vég, pl. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Más fő funkciók (motorvédő kapcsolók, megszakítók …) is rajzolnak érintkezőtükröt segédérintkezőikről (alapértelmezés: false)
 Outer diameter in mm, 0 = estimated	Külső átmérő mm-ben, 0 = becsült
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Az egyenes szakaszok külső hossza, mm, pl. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	A(z) {} alkatrésznek nincs szimbólummal 
 Parts phased out or discontinued	Kifutó vagy megszűnt alkatrészek
 Pass ids or pages	Adjon meg azonosítókat vagy oldalakat
 Path function text: function text of the functions in its column that have none	Áramút-funkciószöveg: az oszlopában lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege
+Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
+Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	PLC-kártyát (I/O-modult) helyez egy állomásba: modultartó, slot, kezdőcímek és eszközleírás; újracímzi a pontjait
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Hidat helyez el, ahol négy vezeték találkozik: a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez, majd a balhoz / felsőhöz, majd a jobbhoz / alsóhoz
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Szekrényt (+CAB1), készüléket (-M1) vagy géphelyet (+M1) helyez el a terepi nyomvonalhálózat egy csomópontján
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Szekrénytartozékot (ventilátor, szűrő, kábeltömszelence, lámpa, fogantyú, PE-sín) helyez el egy felületen
 Places of the group (0 = not limited)	A csoport helyei (0 = korlátlan)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Elhelyezi egy tekercs, hőkioldó vagy más fő funkció érintkezőtükrét a szimbólum alatt, az oldal alján vagy kézzel; hely és eltolás nélkül visszakerül automatikus helyére
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Egy szimbólum csatlakozási pontjának megnevezését balra, jobbra, fölé vagy alá helyezi és eltolja; oldal és eltolás nélkül ismét automatikusan helyezi el
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Elhelyezi egy szekrény szekrénysorát a helyiségben (az összes szekrény 3D-nézete); x és z nélkül a létesítmény-elrendezés szerint vagy a többi szekrénysor mellé kerül
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Elhelyezi a megszakítási pontok nevét és kereszthivatkozását a nyíl egyik oldalán vagy kézzel a beszúrási ponttól mért eltolással
@@ -850,6 +857,7 @@ Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports meg
 Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Reserves space over the mounting plate: kept free of routes, or for one class only	Teret foglal a szerelőlap fölött: nyomvonalaktól mentesen tartva, vagy csak egy osztály számára
 Rest (mm)	Maradék (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Egy oldal elemeiből (ablakmakró) vagy a teljes oldalból (oldalmakró) álló natív makrót ad vissza az általa használt szimbólumdefiníciókkal, készülékekkel, kábelekkel és alkatrészekkel
 Reuse failed searches during one routing calculation	Sikertelen keresések újrafelhasználása egy útvonalszámításon belül
 Review the project	Projekt áttekintése
 Right side bayed (no side panel)	Jobb oldal sorolva (nincs oldalfal)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áth
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton
 Sets property values of an object; an empty value removes it	Beállítja egy objektum tulajdonságértékeit; az üres érték eltávolítja az értéket
 Sets the aspects the pages use	Beállítja az oldalak által használt aspektusokat
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Beállítja a kódot, amelyet egy betűkód-osztály új eszközei kapnak (pl. relé KF, kontaktor QA); a séma a projekt saját sémája lesz, a korábban választott kódjaiból kiindulva, és a projektsablon továbbadja
 Sets the collision class of a panel item (empty: automatic)	Beállítja egy elrendezési elem ütközési osztályát (üres: automatikus)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Beállítja a saját értékek nélküli tömlők alapértékeit és a tömlőszámok előtagját
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Beállítja két ütközési osztály közötti távolságot, vagy engedélyezi az átfedésüket; lecseréli az azonos osztályokra vonatkozó szabályt
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	A felt
 Symbol id	Szimbólumazonosító
 Symbol ids	Szimbólumazonosítók
 Symbol key from list_symbols	Szimbólumkulcs a list_symbols kimenetéből
+Symbol {} draws no contact image	A(z) {} szimbólum nem rajzol érintkezőtükröt
 Symbol {} has no connection point {}	A(z) {} szimbólumnak nincs {} csatlakozási pontja
 Symbols, wires, texts, cable and connection definitions on schematic pages	Szimbólumok, vezetékek, szövegek, kábel- és összeköttetés-definíciók a kapcsolási rajz oldalain
 T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plugin program did not answer within {} s and was stopped	A bővítményprogram nem válaszolt {} mp alatt, ezért leállt
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	A minta függőleges osztása mm-ben
 Voltage, e.g. 400 V AC	Feszültség, pl. 400 V AC
 What it is: motor, valve, sensor, …	Mi ez: motor, szelep, érzékelő, …
 What the circuit is to do, e.g. a motor starter with overload relay	Mit kell tennie az áramkörnek, pl. motorindító túlterhelésrelével
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hová kerülnek az érintkezőtükrök: symbol (a szimbólum alá, alapértelmezés) vagy bottom (az oldal aljára)
 Which line the position is on: top (first), middle or bottom (last)	Melyik sor van a pozíción: top (első), middle vagy bottom (utolsó)
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	A pont Z koordinátája
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) vagy document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (a projekt helye), symbol (a szimbólum alatt) vagy bottom (az oldal alján); elveti a kézi elhelyezést
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left vagy right; elveti a kézzel elhelyezett szövegeket
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip vagy adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle vagy auto (az elrendezés érvéghüvely-beállítása szerint)

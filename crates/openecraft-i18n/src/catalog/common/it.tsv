@@ -28,6 +28,7 @@ Apply	Applica
 Approve	Approva
 Approvers	Approvatori
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
+Aspect	Aspetto
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
@@ -59,6 +60,7 @@ Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
 Catalog id	ID catalogo
 Category	Categoria
+Category, e.g. Motors	Categoria, ad es. Motori
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
@@ -113,6 +115,7 @@ Cost of running closer than the segregation distance	Costo di un passaggio più 
 Count	Numero
 Cover sheet	Pagina di copertina
 Created by	Creato da
+Cross reference text	Testo del riferimento incrociato
 Cross references	Riferimenti incrociati
 Cross-section	Sezione
 Crossing	Incrocio
@@ -134,6 +137,7 @@ Deny	Nega
 Depth	Profondità
 Descending	Decrescente
 Description	Descrizione
+Description (page macros: default the page description)	Descrizione (macro di pagina: predefinita la descrizione della pagina)
 Designation	Designazione
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (generatore fotovoltaico) a cui appartengono i moduli; i suoi articoli li contano allora nella distinta base
@@ -264,6 +268,7 @@ Internal (bottom)	Interno (sotto)
 Interruption point	Punto di interruzione
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
+Item ids (default: the whole page as a page macro)	ID elementi (predefinito: l'intera pagina come macro di pagina)
 Its MPP tracker (input), from 1	Il suo inseguitore MPP (ingresso), da 1
 Job	Commessa
 Join the Discord server	Entra nel server Discord
@@ -286,6 +291,7 @@ Legal notice	Note legali
 Legal notice of the operator, disclaimer and privacy notice	Note legali del gestore, esclusione di responsabilità e informativa sulla privacy
 Length	Lunghezza
 Letter-code class	Classe del codice letterale
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
 Lifecycle	Ciclo di vita
 Light	Chiaro
@@ -306,6 +312,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Impedenza dell'anello di guasto Zs (Ω)
 MTTFd (years)	MTTFd (anni)
 Machine	Macchina
+Macro name	Nome macro
+Macro of the library (default: its only macro)	Macro della libreria (predefinito: la sua unica macro)
 Main	Princ.
 Main earthing busbar (device) it is connected to; empty: none	Collettore principale di terra (apparecchio) a cui è collegato; vuoto: nessuno
 Main earthing terminal	Collettore principale di terra
@@ -360,8 +368,11 @@ No circuits found	Nessun circuito trovato
 No connection point {}	Nessun punto di connessione {}
 No device {}	Nessun dispositivo {}
 No enclosure {}	Nessun armadio {}
+No item with id {}	Nessun elemento con ID {}
+No items to save in {}	Nessun elemento da salvare in {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
 No machine {}	Nessuna macchina {}
+No macro named {}	Nessuna macro denominata {}
 No page named {}	Nessuna pagina denominata {}
 No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
@@ -443,6 +454,7 @@ Part	Articolo
 Part data	Dati articolo
 Part number	Codice articolo
 Part number already exists	Il codice articolo esiste già
+Part picture	Immagine dell'articolo
 Part {}	Articolo {}
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -544,6 +556,7 @@ Remove the boundary	Rimuovi il confine
 Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
+Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Repair	Riparazione
 Report	Report
 Report blocks	Blocchi di report
@@ -608,6 +621,7 @@ Sign in	Accedi
 Sign out	Esci
 Sign the report	Firma il rapporto
 Signal lamp	Lampada di segnalazione
+Signal type	Tipo di segnale
 Signed	Firmato
 Signed by {} on {}	Firmato da {} il {}
 Signed in as {}	Accesso eseguito come {}
@@ -669,6 +683,7 @@ Texts	Testi
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
+The macro needs a name	La macro necessita di un nome
 The page is released	La pagina è rilasciata
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The template has no parameter {}	Il modello non ha il parametro {}
@@ -716,6 +731,7 @@ User name	Nome utente
 Users	Utenti
 VAT ID	Partita IVA
 Value	Valore
+Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
 Viewer	Visualizzatore
 Visual inspection	Esame a vista
@@ -737,6 +753,8 @@ Wire numbering	Numerazione conduttori
 Wired	Cablato
 Wires	Conduttori
 Wiring	Cablatura
+X position in mm (window macros)	Posizione X in mm (macro finestra)
+Y position in mm, downwards (window macros)	Posizione Y in mm, verso il basso (macro finestra)
 Yes	Sì
 Zs max (Ω)	Zs max (Ω)
 access denied	accesso negato

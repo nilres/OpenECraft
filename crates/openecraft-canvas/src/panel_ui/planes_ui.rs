@@ -134,22 +134,22 @@ impl PanelUi {
                         ui.end_row();
                         ui.label(tr("Left / top edge"));
                         ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut pl.x).speed(1.0).range(-50.0..=bw.max(10.0)).suffix(" mm"));
-                            ui.add(egui::DragValue::new(&mut pl.y).speed(1.0).range(-50.0..=bh.max(10.0)).suffix(" mm"));
+                            ui.add(egui::DragValue::new(&mut pl.x).speed(1.0).range(-50.0..=bw.max(10.0)).clamp_existing_to_range(false).suffix(" mm"));
+                            ui.add(egui::DragValue::new(&mut pl.y).speed(1.0).range(-50.0..=bh.max(10.0)).clamp_existing_to_range(false).suffix(" mm"));
                         });
                         ui.end_row();
                         ui.label(tr("Width × height"));
                         ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut pl.w).speed(1.0).range(10.0..=5000.0));
-                            ui.add(egui::DragValue::new(&mut pl.h).speed(1.0).range(10.0..=5000.0));
+                            ui.add(egui::DragValue::new(&mut pl.w).speed(1.0).range(10.0..=5000.0).clamp_existing_to_range(false));
+                            ui.add(egui::DragValue::new(&mut pl.h).speed(1.0).range(10.0..=5000.0).clamp_existing_to_range(false));
                         });
                         ui.end_row();
                         ui.label(tr("Distance"));
-                        ui.add(egui::DragValue::new(&mut pl.distance).speed(1.0).range(0.0..=(room + before.distance).max(10.0)).suffix(" mm"))
+                        ui.add(egui::DragValue::new(&mut pl.distance).speed(1.0).range(0.0..=(room + before.distance).max(10.0)).clamp_existing_to_range(false).suffix(" mm"))
                             .on_hover_text(tr("Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate"));
                         ui.end_row();
                         ui.label(tr("Thickness"));
-                        ui.add(egui::DragValue::new(&mut pl.thickness).speed(0.1).range(0.5..=50.0).suffix(" mm"));
+                        ui.add(egui::DragValue::new(&mut pl.thickness).speed(0.1).range(0.5..=50.0).clamp_existing_to_range(false).suffix(" mm"));
                         ui.end_row();
                         ui.label(tr("Part"));
                         ui.text_edit_singleline(&mut pl.part);

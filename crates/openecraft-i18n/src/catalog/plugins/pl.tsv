@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Tworzy lub zmienia obszar roboczy: wyświetlane są tylko strony i urządzenia jego struktury
 Cross reference placed by hand: X offset from the insertion point in mm	Odsyłacz umieszczony ręcznie: przesunięcie X od punktu wstawienia w mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Odsyłacz umieszczony ręcznie: przesunięcie Y od punktu wstawienia w mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Tekst odsyłacza punktów przerwania z symbolami zastępczymi: {ref} (domyślnie), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Odwołanie krzyżowe: obrót w stopniach przeciwnie do ruchu wskazówek zegara (90 czyta się od dołu do góry); bez przesunięć 90 lub 270 przy punkcie pionowym układa tekst wzdłuż przewodu, inny kąt obraca go wokół kotwicy
 Cross section, e.g. 0.75 mm²	Przekrój, np. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Przekrój, np. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Współczynnik jednocz
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Rodzaj dokumentu (&) strony, np. EFS (kody: list_structure); puste: brak
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Drzwi i okna: left_in (domyślnie, zawiasy z lewej patrząc od wewnątrz, otwiera się do pomieszczenia), right_in, left_out, right_out, slide_left lub slide_right
 Draw a circuit	Narysuj obwód
-Draw the contact image below coils (default true)	Rysuj obraz styków pod cewkami (domyślnie true)
+Draw the contact image of coils and overload relays (default true)	Rysuj obraz styków cewek i przekaźników termicznych (domyślnie true)
 Draw the junction as a connection dot; its routing stays	Rysować trójnik jako punkt połączenia; jego prowadzenie pozostaje
 Draw wires in their colour	Rysuj przewody w ich kolorze
 Draw wires to the connection points facing its free arms	Narysować przewody do punktów przyłączenia naprzeciw jego wolnych ramion
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Pierwszy adres podsieci, np. 192.1
 First byte of the inputs (and outputs)	Pierwszy bajt wejść (i wyjść)
 First byte of the outputs if it differs; -1 removes it	Pierwszy bajt wyjść, jeśli jest inny; -1 go usuwa
 First counter value (default 1)	Pierwsza wartość licznika (domyślnie 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Najpierw nadaj urządzeniom, których litery nie pasują do kodów literowych projektu, kod ich klasy (-K3 na -QA3, ze wszystkimi ich funkcjami)
 First page number (default 1)	Pierwszy numer strony (domyślnie 1)
 First port as station:port, e.g. PLC1:X1 P2	Pierwszy port jako stacja:port, np. PLC1:X1 P2
 First row with the column names	Pierwszy wiersz z nazwami kolumn
@@ -401,6 +403,7 @@ Inner height in mm (0 = no limit)	Wysokość wewnętrzna w mm (0 = bez ogranicze
 Inner radius as a multiple of the thickness	Promień wewnętrzny jako wielokrotność grubości
 Inner width in mm (0 = no limit)	Szerokość wewnętrzna w mm (0 = bez ograniczenia)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Wstawia makro 3D jako zespół: zakotwiczone elementy na swoje miejsce, pozostałe względem x / y na ścianie
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Wstawia natywne makro z jego definicjami symboli: makro okna na stronie jako ramkę makra, makro strony jako nową stronę po niej
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan instalacji: wyświetlane aspekty oznaczeń urządzeń, oddzielone przecinkami (assignment, function, installation, location, other, product lub ==, =, ++, +, #, -); all: pełne oznaczenie
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt miejsca instalacji (++) strony; urządzenia na stronie są przenoszone razem z nią
 Installation site filter (++)	Filtr miejsca instalacji (++)
@@ -449,6 +452,7 @@ Length in metres	Długość w metrach
 Length in metres (default from the node positions)	Długość w metrach (domyślnie z pozycji węzłów)
 Length inside an enclosure per end in metres	Długość wewnątrz obudowy na koniec w metrach
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
+Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
 Library id or customer rule set name to no longer verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego nie ma być już przeprowadzana weryfikacja
 Library id or customer rule set name to verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego ma być przeprowadzana weryfikacja
 Library the symbols are listed under (default: KiCad)	Biblioteka, pod którą wyświetlane są symbole (domyślnie: KiCad)
@@ -456,6 +460,7 @@ Line in the source language	Wiersz w języku źródłowym
 Line-to-line voltage in V	Napięcie międzyfazowe w V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Wiąże urządzenie płynowe z urządzeniami elektrycznymi, które je uruchamiają lub monitorują (zastępuje powiązania)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji między powiązanymi urządzeniami
+List the busbar systems in the duct and rail totals too	Uwzględnij też systemy szyn zbiorczych w sumach kanałów i szyn
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Wyświetla listę kanałów PLC i funkcji przypisanych artykułów, które nie zostały jeszcze umieszczone, z symbolem, oznaczeniem, etykietą i pinami dla place_symbol
 Lists and renames devices, adds accessories to their parts	Wyświetla i zmienia nazwy urządzeń, dodaje akcesoria do ich części
 Lists the 3D macros: the project's own and the built-in ones	Wyświetla listę makr 3D: własnych makr projektu i wbudowanych
@@ -480,6 +485,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Wyświetla listę węży i rur (połączeń między przyłączami płynowymi) z medium, średnicą nominalną, kolorem i długością
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Wyświetla listę elementów zabudowy szafy w kolejności montażu z miejscem, rozmiarem, artykułem i stanem montażu
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Wyświetla listę schematów oznaczania dla programów do oznaczania (wbudowanych i projektu) oraz wybrany schemat
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Wyświetla klasy kodów literowych z literami ich symboli i ich kodem w systemie projektu
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Wyświetla płaszczyzny montażowe szaf z ich powierzchniami, blachami i kołkami dystansowymi
 Lists the page templates (built-in and the project's own)	Wyświetla listę szablonów stron (wbudowanych i własnych projektu)
 Lists the pages of the project	Wyświetla listę stron projektu
@@ -529,7 +535,6 @@ Machine of that face (empty: the sheet machine)	Maszyna dla tej powierzchni (pus
 Machine of the copper bars	Maszyna dla szyn miedzianych
 Machine of the sheet metal faces	Maszyna dla powierzchni blaszanych
 Machine {} is in use	Maszyna {} jest w użyciu
-Macro name	Nazwa makra
 Makes pages or page items content of a project option	Dodaje strony lub elementy stron do zawartości opcji projektu
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Czyni przewody na pinach złącza żyłami kabla płaskiego (taśmy): pin n dostaje żyłę n, jak w złączach IDC
 Manufacturer to prefer	Preferowany producent
@@ -584,6 +589,7 @@ Name placed by hand: Y offset from the insertion point in mm	Nazwa umieszczona r
 Name, e.g. the location +M1	Nazwa, np. miejsce montażu +M1
 Name, parameters, formulas and page conditions of a project template	Nazwa, parametry, formuły i warunki stron szablonu projektu
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nazwa: obrót w stopniach przeciwnie do ruchu wskazówek zegara (90 czyta się od dołu do góry); bez przesunięć 90 lub 270 przy punkcie pionowym układa tekst wzdłuż przewodu, inny kąt obraca go wokół kotwicy
+Native macro JSON, or a macro library (JSON) with the macro given by name	Natywne makro w formacie JSON lub biblioteka makr (JSON) z makrem wskazanym nazwą
 New device tag	Nowe oznaczenie urządzenia
 New identifier	Nowy identyfikator
 New page name	Nowa nazwa strony
@@ -605,10 +611,7 @@ No entry for {} and {}	Brak wpisu dla {} i {}
 No freestanding PV array {}	Brak naziemnego pola PV {}
 No hose {}	Brak węża {}
 No identifier {} in the project	Brak identyfikatora {} w projekcie
-No item with id {}	Brak elementu o identyfikatorze {}
 No item {}	Brak elementu {}
-No items to save in {}	Brak elementów do zapisania w {}
-No macro named {}	Brak makra o nazwie {}
 No page template named {}	Brak szablonu strony o nazwie {}
 No panel item with id {}	Brak elementu zabudowy o identyfikatorze {}
 No planned device {}	Brak zaplanowanego urządzenia {}
@@ -689,6 +692,7 @@ Other aspect (#) the box sets; empty = inherited	Inny aspekt (#) ustawiany przez
 Other aspect filter (#)	Filtr innego aspektu (#)
 Other end of the wire, e.g. -X1:3: only this wire	Drugi koniec przewodu, np. -X1:3: tylko ten przewód
 Other end, e.g. -X1:3	Drugi koniec, np. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Inne funkcje główne (wyłączniki silnikowe, wyłączniki …) też rysują obraz swoich styków pomocniczych (domyślnie false)
 Outer diameter in mm, 0 = estimated	Średnica zewnętrzna w mm, 0 = szacowana
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Długości zewnętrzne prostych odcinków, mm, np. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
@@ -733,6 +737,8 @@ Part {} has no function with a symbol	Artykuł {} nie ma funkcji z symbolem
 Parts phased out or discontinued	Artykuły wycofywane lub wycofane
 Pass ids or pages	Podaj identyfikatory lub strony
 Path function text: function text of the functions in its column that have none	Tekst funkcji ścieżki: tekst funkcji dla funkcji w jego kolumnie, które nie mają własnego
+Placed by hand: X offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie X pierwszego styku od punktu wstawienia w mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie Y pierwszego styku od punktu wstawienia w mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Wartości symboli zastępczych KEY=wartość; KEY2=wartość (mogą zawierać {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Umieszcza kartę PLC (moduł we/wy) w stacji: kaseta, gniazdo, adresy początkowe i opis urządzenia; zmienia adresację jej punktów
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Umieszcza mostek tam, gdzie spotykają się cztery przewody: połączenie wchodzi z jednej strony i idzie do trzech pozostałych, najpierw do przeciwległej, potem do lewej / górnej, potem do prawej / dolnej
@@ -745,6 +751,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umieszcza obudowę (+CAB1), urządzenie (-M1) lub lokalizację maszyny (+M1) w węźle sieci tras
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umieszcza akcesorium obudowy (wentylator, filtr, dławik kablowy, oświetlenie, uchwyt, szynę PE) na ścianie
 Places of the group (0 = not limited)	Miejsca grupy (0 = bez ograniczenia)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Umieszcza obraz styków cewki, przekaźnika termicznego lub innej funkcji głównej pod symbolem, na dole strony lub ręcznie; bez miejsca i przesunięć wraca na automatyczne miejsce
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Umieszcza oznaczenie punktu połączenia symbolu po lewej, po prawej, powyżej lub poniżej niego i przesuwa je; bez strony i przesunięcia jest znów umieszczane automatycznie
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Umieszcza szereg szaf obudowy w pomieszczeniu (widok 3D wszystkich obudów); bez x i z jest on umieszczany według planu instalacji lub obok innych szeregów szaf
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Umieszcza nazwę i odsyłacz punktów przerwania po jednej stronie strzałki lub ręcznie z przesunięciem od punktu wstawienia
@@ -851,6 +858,7 @@ Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_repor
 Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezerwuje przestrzeń nad płytą montażową: wolną od tras lub tylko dla jednej klasy
 Rest (mm)	Reszta (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Zwraca natywne makro utworzone z elementów strony (makro okna) lub z całej strony (makro strony), z definicjami symboli, urządzeniami, kablami i artykułami, których używa
 Reuse failed searches during one routing calculation	Ponownie używaj nieudanych wyszukiwań w ramach jednego obliczania tras
 Review the project	Przejrzyj projekt
 Right side bayed (no side panel)	Prawa strona szeregowana (bez ściany bocznej)
@@ -888,6 +896,7 @@ Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zaci
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Określa zakończenie końców przewodów bez wybranego zakończenia: z tulejkami lub gołe, oraz z tulejkami podwójnymi tam, gdzie dwa przewody dzielą punkt połączenia
 Sets property values of an object; an empty value removes it	Ustawia wartości właściwości obiektu; pusta wartość ją usuwa
 Sets the aspects the pages use	Ustawia aspekty używane przez strony
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Ustawia kod, który otrzymują nowe urządzenia klasy kodu literowego (np. przekaźnik KF, stycznik QA); system staje się własnym systemem projektu, zaczynając od kodów wybranego wcześniej, a szablon projektu przekazuje go dalej
 Sets the collision class of a panel item (empty: automatic)	Ustawia klasę kolizji elementu zabudowy (puste: automatycznie)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Ustawia wartości domyślne węży, które nie mają własnych wartości, oraz prefiks numerów węży
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Ustawia odstęp między dwiema klasami kolizji lub pozwala im się nakładać; zastępuje regułę dla tych samych klas
@@ -975,6 +984,7 @@ Switches the project options with a condition by the configurator options	Przeł
 Symbol id	Identyfikator symbolu
 Symbol ids	Identyfikatory symboli
 Symbol key from list_symbols	Klucz symbolu z list_symbols
+Symbol {} draws no contact image	Symbol {} nie rysuje obrazu styków
 Symbol {} has no connection point {}	Symbol {} nie ma punktu połączenia {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbole, przewody, teksty, definicje kabli i połączeń na stronach schematów
 T-connections: dot, large_dot or none	Połączenia T: dot, large_dot lub none
@@ -1026,6 +1036,7 @@ The plinth height must not be negative	Wysokość cokołu nie może być ujemna
 The plot frame {} is in use	Ramka rysunku {} jest używana
 The plugin program did not answer within {} s and was stopped	Program wtyczki nie odpowiedział w ciągu {} s i został zatrzymany
 The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia prosta skrzyżowania: vertical lub horizontal (domyślnie vertical)
 The text height must be at least 0.5 mm	Wysokość tekstu musi wynosić co najmniej 0,5 mm
@@ -1138,6 +1149,7 @@ Vertical pitch of the pattern in mm	Rozstaw pionowy wzoru w mm
 Voltage, e.g. 400 V AC	Napięcie, np. 400 V AC
 What it is: motor, valve, sensor, …	Czym jest: silnik, zawór, czujnik, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co ma robić obwód, np. rozrusznik silnika z przekaźnikiem przeciążeniowym
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Gdzie rysowane są obrazy styków: symbol (pod symbolem, domyślnie) lub bottom (na dole strony)
 Which line the position is on: top (first), middle or bottom (last)	Wiersz, w którym znajduje się pozycja: top (pierwszy), middle lub bottom (ostatni)
 Who accepted it	Kto go zaakceptował
 Whole words only	Tylko całe wyrazy
@@ -1168,6 +1180,7 @@ Z of the point in mm from the rear wall of the enclosure	Z punktu w mm od tylnej
 along needs the side auto	along wymaga strony auto
 any, wires, cables or tubes	any, wires, cables lub tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) lub document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (miejsce projektu), symbol (pod symbolem) lub bottom (na dole strony); usuwa ręczne umieszczenie
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left lub right; odrzuca teksty umieszczone ręcznie
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip lub adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle lub auto (według ustawienia tulejek w układzie)

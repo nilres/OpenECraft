@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Tavler på række
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
+A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Hjælperelæspole R (JIS)
 B10d	B10d
 Ball valve	Kugleventil
 Bare conductor	Afisoleret leder
+Bars needed	Nødvendige stænger
 Basis	Grundlag
 Battery	Batteri
 Battery capacity	Batterikapacitet
@@ -170,6 +172,7 @@ Cable route	Kabelføring
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spændingsfald)
 Cable ties	Kabelbindere
+Cable totals per type	Kabelsummer pr. type
 Cable tray	Kabelbakke
 Cable trench	Kabelgrav
 Cable type	Kabeltype
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Kobberskinne {}: {} mm er for tykt til
 Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} bukninger
 Copper-bonded steel	Forkobret stål
 Cores used	Ledere i brug
+Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -459,6 +463,7 @@ Driven by	Drevet af
 Driven machine	Drevet maskine
 Drives	Drev
 Drop-out time	Frafaldstid
+Duct and rail totals (stock bars)	Summer for kabelkanaler og skinner (stænger)
 Duct fill levels	Fyldningsgrad for kabelkanaler
 Duct frame with rails	Kanalramme med skinner
 Duty type	Driftsart
@@ -684,6 +689,7 @@ Hand	Hånd
 Hardware version	Hardwareversion
 Harness nailboard drawing to scale (SVG)	Sømbrætstegning af ledningsnet i målestok (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}: Forbindelsen {} – {} findes ikke i diagrammet
+Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Varmeveksler
 Heater	Varmelegeme
@@ -838,6 +844,7 @@ Length (m)	Længde (m)
 Length (mm)	Længde (mm)
 Length known (not calculated)	Længde kendt (ikke beregnet)
 Letter codes of the device tags	Bogstavkoder for enhedsmærkningerne
+Letter codes of the project	Projektets bogstavkoder
 Letter landscape	Letter liggende
 Letters (A, B, C)	Bogstaver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bogstaver før IEC 81346: -K1 relæ og kontaktor, -H1 signallampe, -V1 diode, -Y1 magnetventil
@@ -874,6 +881,7 @@ Machine (example identifiers)	Maskine (eksempelbetegnelser)
 Machine frame	Maskinramme
 Machine number	Maskinnummer
 Macro	Makro
+Macro {} has no variant {}	Makroen {} har ingen variant {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Ikke en KiCad-printkortfil (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Ikke en KiCad-netliste (i KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	Ikke et KiCad-symbolbibliotek (.kicad_sym)
 Not a PDF file	Ikke en PDF-fil
+Not a SolidCraft design (.sc)	Ikke et SolidCraft-design (.sc)
 Not a change request file: the column \"Number\" is missing	Ikke en fil med ændringsanmodninger: Kolonnen \"Number\" mangler
 Not a change request file: {}	Ikke en fil med ændringsanmodninger: {}
 Not a check scheme: {}	Ikke et kontrolskema: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Tavlelayout i 3D (IGES)
 Panel layout in 3D (JT)	Tavlelayout i 3D (JT)
 Panel layout in 3D (Parasolid XT)	Tavlelayout i 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Tavlelayout i 3D (STEP)
+Panel layout in 3D (SolidCraft)	Tavlelayout i 3D (SolidCraft)
 Panel layout in 3D (glTF)	Tavlelayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Tavlelayout i 3D til FreeCAD (makro)
 Panel layout settings	Indstillinger for tavlelayout
@@ -1583,7 +1593,6 @@ Signal and operating devices	Signal- og betjeningsenheder
 Signal devices	Signalenheder
 Signal name	Signalnavn
 Signal range	Signalområde
-Signal type	Signaltype
 Signed by	Underskrevet af
 Signed on	Underskrevet den
 Silencer	Lyddæmper
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	Station {}: Bussystemet {} findes ikke
 Steam	Damp
 Steel, hot-dip galvanised	Varmforzinket stål
 Stock	Lager
+Stock length (mm)	Lagerlængde (mm)
 Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Straight	Lige
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturbetegnelsen {} er ikke defineret i strukturstyringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - & # / :
 Structure identifiers	Strukturbetegnelser
+Structure overview	Strukturoversigt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i udgaven fra 2009: -KF1 relæ, -QA1 kontaktor, -SF1 trykknap
 Subnet mask	Undernetmaske
 Subproject {} is already out	Delprojekt {} er allerede udtaget
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	DXF-filen indeholder intet, d
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
+The SolidCraft design has no bodies	SolidCraft-designet har ingen legemer
+The SolidCraft design is damaged	SolidCraft-designet er beskadiget
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-designet blev gemt uden sin model: gem det i SolidCraft med modelcachen
 The answer is OK, Not OK or Not applicable, not {}	Svaret er OK, Ikke OK eller Ikke relevant, ikke {}
 The archive contains no project	Arkivet indeholder intet projekt
 The archive has no manifest	Arkivet har intet manifest
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Tavlefabrikanten skal
 The board has no outline on the layer Edge.Cuts	Printkortet har intet omrids på laget Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Tavlerækken i sit rum: L-formet plan, indervæg, dør og vindue, tavlerækken på sin plads, en skinne med en stikkontakt på en væg, en vægmonteret nødbelysning og en kabelbakke under loftet.
 The cable of {} needs at least {} cores	Kablet til {} skal have mindst {} ledere
+The codes set class by class for this project; a project template passes them on	Koderne angivet klasse for klasse for dette projekt; en projektskabelon giver dem videre
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
+The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title blocks and report forms	Tegningshoveder og rapportformularer
 To order	Skal bestilles
 Total length (m)	Samlet længde (m)
+Total length (mm)	Samlet længde (mm)
 Total price	Samlet pris
 Total weight	Samlet vægt
 Touch sensor, 2-wire	Berøringssensor, 2-leder
@@ -1906,6 +1923,7 @@ Unknown cable {}	Ukendt kabel {}
 Unknown device: {}	Ukendt enhed: {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
 Unknown job {}	Ukendt ordre {}
+Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
@@ -1925,6 +1943,7 @@ Valve function	Ventilfunktion
 Valve terminal	Ventilø
 Valve, solenoid valve	Ventil, magnetventil
 Var-hour meter	Reaktiv energimåler
+Variant {} is the macro itself; delete the macro instead	Variant {} er selve makroen; slet makroen i stedet
 Varistor	Varistor
 Varmeter	Varmeter
 Vector group	Koblingsgruppe

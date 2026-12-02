@@ -9,7 +9,13 @@ biblioteca de macros (guardada con la aplicación, importación / exportación J
 macros de ventana se colocan con el ratón (vista previa fantasma, los dispositivos
 reciben identificadores nuevos), las macros de página insertan una página.
 Las macros copiadas llevan consigo las definiciones de símbolos personalizados, las
-asignaciones de dispositivos y los artículos de catálogo referenciados. Las vistas
+asignaciones de dispositivos y los artículos de catálogo referenciados, y para sus
+bornes, pines de conector y puntos PLC el orden, los puentes y los niveles de la regleta
+de bornes, el orden de los pines y la tarjeta PLC con su estación. Los bornes y pines
+insertados toman los siguientes números libres en ese orden, un conector que el
+proyecto ya tiene recibe un identificador nuevo, un punto PLC en una tarjeta del
+proyecto toma su siguiente dirección libre y una tarjeta que falta en el proyecto se
+añade. Las vistas
 previas resuelven esas definiciones incluidas antes de la inserción. Insertar en otro
 proyecto conserva las entradas de catálogo existentes y las ediciones locales de
 símbolos.
@@ -24,6 +30,16 @@ macro*); *Macros › Cajas de macro › Actualizar macros modificadas* sustituye
 contenido de las cajas cuya macro cambió en la biblioteca, y una caja editada en la
 página se guarda de vuelta en la biblioteca (comando `list_macro_boxes`, herramienta
 `update_macro_boxes`).
+
+**Línea de comandos y MCP**: `save_macro` guarda elementos de una página (`ids`) o la
+página entera como macro u otra variante (`variant`) de una macro en un archivo de
+biblioteca de macros, con los datos de proyecto que usa, como el editor; `list_macros`
+y `delete_macro` muestran y eliminan macros y variantes del archivo.
+`insert_library_macro` inserta la macro `name` del archivo en su variante (`variant`)
+con los valores de los marcadores de posición (`values`): una macro de ventana se
+coloca en `x` / `y` como caja de macro, una macro de página se convierte en una página
+nueva tras `page`. Sin archivo, `make_macro` devuelve una macro en JSON e
+`insert_macro` la toma, o una biblioteca, como texto.
 
 ## Configurador
 

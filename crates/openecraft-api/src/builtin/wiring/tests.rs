@@ -83,6 +83,11 @@ fn cross_reference_settings() {
     let x = s.project().unwrap().xref.clone();
     assert!(x.row && x.hide_contact_image);
     assert_eq!(x.page, openecraft_core::model::XrefPage::LocalInSection);
+    let x = run(&mut s, "set_cross_references", json!({ "contact_image_devices": true, "contact_image_place": "bottom" })).unwrap();
+    assert_eq!((x["contact_image_devices"].as_bool(), x["contact_image_place"].as_str()), (Some(true), Some("bottom")));
+    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_place": "top" })).is_err());
+    let x = s.project().unwrap().xref.clone();
+    assert_eq!((x.contact_image_devices, x.contact_image_place), (true, openecraft_core::model::ContactImagePlace::PageBottom));
 }
 
 #[test]

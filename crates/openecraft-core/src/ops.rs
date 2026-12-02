@@ -281,8 +281,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.tag = ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| prj.next_tag(&structure, letter));
                 let analog = def.analog_input();
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, analog.is_some());
-                let input = analog.or_else(|| def.digital_input()).unwrap_or(!def.default_label.starts_with('Q'));
-                s.label = crate::plc_hw::next_address(prj, &s.tag, input, analog.is_some());
+                s.label = next_plc_address(prj, def, &s.tag);
             }
         }
         Func::Connection => {
@@ -652,6 +651,10 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         device_part_additions: BTreeMap::new(),
         parts: Vec::new(),
         cables: Vec::new(),
+        strips: BTreeMap::new(),
+        plugs: BTreeMap::new(),
+        plc_cards: BTreeMap::new(),
+        plc_stations: Vec::new(),
         wires: page.wires.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         texts: page.texts.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         shapes: page.shapes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
@@ -715,6 +718,47 @@ impl Clip {
                     self.parts.push(part.clone());
                 }
             }
+        }
+        self.include_strip_plug_and_plc_data(project);
+    }
+
+    /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
+    /// a jumper keeps only its copied terminals and is left out with fewer than two.
+    fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
+        let labels = |tag: &str| -> BTreeSet<String> { self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.label.clone()).collect() };
+        let tags: BTreeSet<&str> = self.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+        let mut strips = BTreeMap::new();
+        let mut plugs = BTreeMap::new();
+        for &tag in &tags {
+            if let (Some(data), false) = (project.strips.get(tag), self.strips.contains_key(tag)) {
+                let own = labels(tag);
+                let mut jumpers: BTreeMap<String, u32> = data.jumpers.iter().filter(|(l, _)| own.contains(*l)).map(|(l, n)| (l.clone(), *n)).collect();
+                let count = |n: u32, jumpers: &BTreeMap<String, u32>| jumpers.values().filter(|m| **m == n).count();
+                let single: Vec<u32> = jumpers.values().copied().filter(|n| count(*n, &jumpers) < 2).collect();
+                jumpers.retain(|_, n| !single.contains(n));
+                strips.insert(tag.to_string(), StripData {
+                    order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect(),
+                    jumper_kinds: data.jumper_kinds.iter().filter(|(n, _)| jumpers.values().any(|m| m == *n)).map(|(n, k)| (*n, *k)).collect(),
+                    jumpers,
+                    levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
+                    ..data.clone()
+                });
+            }
+            if let (Some(data), false) = (project.plugs.get(tag), self.plugs.contains_key(tag)) {
+                let own = labels(tag);
+                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect() });
+            }
+        }
+        let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
+        self.strips.extend(strips);
+        self.plugs.extend(plugs);
+        for (tag, card) in cards {
+            if let Some(station) = project.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
+                if !self.plc_stations.iter().any(|s| s.name == station.name) {
+                    self.plc_stations.push(station.clone());
+                }
+            }
+            self.plc_cards.entry(tag).or_insert(card);
         }
     }
     /// An empty clip (to be filled with items to insert).
@@ -900,11 +944,125 @@ impl PastedTerminals {
     }
 }
 
+/// The tags and designations pasted terminals, plug pins and PLC points got, by their
+/// tag and designation in the clip (the first symbol of each).
+#[derive(Default)]
+struct Relabeled {
+    tags: HashMap<String, String>,
+    labels: HashMap<(String, String), String>,
+}
+
+impl Relabeled {
+    fn label(&self, tag: &str, label: &str) -> String {
+        self.labels.get(&(tag.to_string(), label.to_string())).cloned().unwrap_or_else(|| label.to_string())
+    }
+}
+
+/// Next free tag with the letters of `tag` (`-X10` → `-X11`), reserved for the paste.
+fn new_tag(prj: &Project, tag: &str, letter: &str, reserved: &mut BTreeSet<String>) -> String {
+    let dt = crate::structure::Dt::parse(tag);
+    let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
+    let n = prj.next_tag_reserved(&dt.structure(), &letter, reserved);
+    reserved.insert(n.clone());
+    n
+}
+
+/// Next free address of `card` for a new point of symbol `def`.
+fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
+    let analog = def.analog_input();
+    let input = analog.or_else(|| def.digital_input()).unwrap_or(!def.default_label.starts_with('Q'));
+    crate::plc_hw::next_address(prj, card, input, analog.is_some())
+}
+
+/// Designations of the symbols of `tag` that were there before the paste.
+fn labels_before(prj: &Project, tag: &str, pasted: &BTreeSet<u64>) -> Vec<String> {
+    let mut v: Vec<String> = symbols_with_tag(prj, tag).filter(|s| !pasted.contains(&s.id)).map(|s| s.label.clone()).collect();
+    v.sort_by(|a, b| natural_cmp(a, b));
+    v.dedup();
+    v
+}
+
+/// The order of a strip or plug with pasted items `added` (in their order) after the
+/// ones it had: its stored order, then the designations it did not list, sorted.
+fn merged_order(stored: &[String], before: Vec<String>, added: Vec<String>) -> Vec<String> {
+    let mut order = stored.to_vec();
+    order.extend(before.into_iter().filter(|l| !stored.contains(l)));
+    order.retain(|l| !added.contains(l));
+    order.extend(added);
+    order
+}
+
+/// Adds the data of a pasted strip: the order and levels of its terminals and its
+/// jumpers under new jumper numbers; spare terminals and accessories only to a new strip.
+fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool, pasted: &BTreeSet<u64>) {
+    let added: Vec<String> = data.order.iter().map(|l| label(l)).collect();
+    let before = labels_before(prj, tag, pasted);
+    let strip = prj.strips.entry(tag.to_string()).or_default();
+    if new {
+        strip.spares = data.spares;
+        strip.manual_accessories = data.manual_accessories;
+    }
+    if !added.is_empty() {
+        strip.order = merged_order(&strip.order, before, added);
+    }
+    let last = strip.jumpers.values().chain(strip.jumper_kinds.keys()).copied().max().unwrap_or(0);
+    let numbers: BTreeSet<u32> = data.jumpers.values().copied().collect();
+    let number = |n: u32| last + 1 + numbers.iter().position(|m| *m == n).unwrap_or(0) as u32;
+    for (l, n) in &data.jumpers {
+        strip.jumpers.insert(label(l), number(*n));
+    }
+    for (n, kind) in data.jumper_kinds.iter().filter(|(n, _)| numbers.contains(n)) {
+        strip.jumper_kinds.insert(number(*n), *kind);
+    }
+    for (l, level) in &data.levels {
+        strip.levels.insert(label(l), *level);
+    }
+    if *strip == StripData::default() {
+        prj.strips.remove(tag);
+    }
+}
+
+/// Adds the strip, plug and PLC card data of the clip for its pasted items; `mapped`
+/// gives the tag in the target of a clip tag no pasted symbol shows.
+fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabeled, mapped: impl Fn(&str) -> String,
+                                 existing: &BTreeSet<String>, new_ids: &BTreeSet<u64>) {
+    let to = |tag: &str| pasted.tags.get(tag).cloned().unwrap_or_else(|| mapped(tag));
+    for (tag, data) in &clip.strips {
+        let to = to(tag);
+        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to), new_ids);
+    }
+    for (tag, data) in &clip.plugs {
+        let added: Vec<String> = data.order.iter().map(|l| pasted.label(tag, l)).collect();
+        if !added.is_empty() {
+            let to = to(tag);
+            let before = labels_before(prj, &to, new_ids);
+            let plug = prj.plugs.entry(to).or_default();
+            plug.order = merged_order(&plug.order, before, added);
+        }
+    }
+    for (tag, card) in &clip.plc_cards {
+        let to = to(tag);
+        if existing.contains(&to) || prj.plc_cards.contains_key(&to) {
+            continue;
+        }
+        if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station && !s.name.is_empty()) {
+            if !prj.plc.stations.iter().any(|s| s.name == station.name) {
+                prj.plc.stations.push(station.clone());
+            }
+        }
+        prj.plc_cards.insert(to, card.clone());
+    }
+}
+
 /// Pastes the clip so that its top-left corner lands on `at`. Tags move into the
 /// structure of the target page, or of the structure box their main function lands
 /// in; device tags of main functions that already exist get new numbers
 /// (consistently for coil + contacts). Owned cables keep their core assignments
-/// under fresh tags; wire numbers are not copied.
+/// under fresh tags; wire numbers are not copied. Terminals and plug pins numbered
+/// with digits take the next free numbers, and the order, jumpers and levels of the
+/// clip's strips and plugs follow them; a plug the target has already gets a new tag.
+/// Points on a PLC card the target has take its next free addresses; a new card is
+/// added with its data and station.
 pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u64> {
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
@@ -944,7 +1102,12 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
     }
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
+    let placed: BTreeSet<String> = prj.all_tags().into_iter().collect();
+    // Tags and designations the clip's terminals, pins and PLC points got.
+    let mut pasted = Relabeled::default();
     for s in &clip.symbols {
+        let clip_tag = s.tag.clone();
+        let clip_label = s.label.clone();
         let mut s = s.clone();
         let (base, factor) = crate::symlib::scale_of(&s.sym);
         if let Some(key) = library_keys.get(base) {
@@ -977,10 +1140,26 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
                 Func::Terminal if s.label.chars().all(|c| c.is_ascii_digit()) => {
                     s.label = terminal_numbers.number(prj, &s);
                 }
-                Func::Plug(kind) if s.label.chars().all(|c| c.is_ascii_digit()) => {
-                    s.label = next_plug_pin(prj, &s.tag, kind);
+                Func::Plug(kind) => {
+                    // A plug is one device: a plug the target has already gets a new tag.
+                    if placed.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
+                        let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
+                        rename.insert(std::mem::replace(&mut s.tag, n.clone()), n);
+                    }
+                    if s.label.chars().all(|c| c.is_ascii_digit()) {
+                        s.label = next_plug_pin(prj, &s.tag, kind);
+                    }
+                }
+                // Points on a card the target has already take its next free addresses.
+                Func::Plc if existing.contains(&s.tag) && def.plc_channel.is_none() && def.plc_channels.is_empty()
+                    && (crate::plc_hw::parse_address(&s.label).is_some() || plc_hw::parse_word_address(&s.label).is_some()) => {
+                    s.label = next_plc_address(prj, &def, &s.tag);
                 }
                 _ => {}
+            }
+            if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Plc) && !clip_tag.is_empty() {
+                pasted.tags.entry(clip_tag.clone()).or_insert_with(|| s.tag.clone());
+                pasted.labels.entry((clip_tag, clip_label)).or_insert_with(|| s.label.clone());
             }
         }
         new_ids.insert(s.id);
@@ -989,7 +1168,16 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
         symbols_out.push(s.id);
     }
     paste_devices(prj,clip,&source,&target,&rename);
+    let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
+    paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids);
     into_structure_boxes(prj, page_i, &symbols_out);
+    paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
+    new_ids
+}
+
+/// Pastes the wires, texts, graphics and connection and cable definitions of the clip,
+/// moved by `d`, with the cable tags they got.
+fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cable_tags: &HashMap<String, String>, new_ids: &mut BTreeSet<u64>) {
     for w in &clip.wires {
         let mut w = w.clone();
         w.id = prj.new_id();
@@ -1059,7 +1247,6 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
         new_ids.insert(x.id);
         prj.pages[page_i].junctions.push(x);
     }
-    new_ids
 }
 
 /// Pasted devices whose main function lies in a structure box take the aspects the

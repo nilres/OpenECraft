@@ -65,6 +65,7 @@ pub fn scale_def(def: &SymbolDef, factor: f32, key: &str) -> SymbolDef {
         .iter()
         .map(|prim| match prim {
             Prim::Image { name, data, corners } => Prim::Image { name: name.clone(), data: data.clone(), corners: corners.map(q) },
+            Prim::PartPicture { source, name, data, corners } => Prim::PartPicture { source: *source, name: name.clone(), data: data.clone(), corners: corners.map(q) },
             Prim::Line { a, b, dashed } => Prim::Line { a: q(*a), b: q(*b), dashed: *dashed },
             Prim::Poly { pts, closed, fill } => Prim::Poly { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill },
             Prim::Path { pts, closed, fill, color, width, dashed } => {
@@ -86,6 +87,7 @@ impl Default for UserSymbol {
             key: String::new(),
             ema_revision: None,
             source_data: None,
+            plc_point: None,
             plc_channel: None,
             plc_channels: Vec::new(),
             name: "New symbol".into(),
@@ -158,6 +160,7 @@ pub(crate) fn to_def(u: &UserSymbol) -> SymbolDef {
         library: intern(&u.library),
         letter: intern(&u.letter),
         func: u.func,
+        plc_point: u.plc_point.filter(|_| u.func == Func::Plc),
         plc_channel: u.plc_channel.clone(),
         plc_channels: u.plc_channels.clone(),
         prims: u.prims.clone(),
@@ -184,6 +187,12 @@ fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
     match prim {
         Prim::Image { name, data, corners } => {
             for q in corners { hash_point(*q, h); }
+            name.hash(h);
+            data.as_str().hash(h);
+        }
+        Prim::PartPicture { source, name, data, corners } => {
+            for q in corners { hash_point(*q, h); }
+            source.hash(h);
             name.hash(h);
             data.as_str().hash(h);
         }
@@ -261,6 +270,7 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
         if !u.default_function_text.is_empty() { ("default_function_text", &u.default_function_text).hash(&mut h); }
         if !u.default_values.is_empty() { ("default_values", &u.default_values).hash(&mut h); }
         if !u.plc_channels.is_empty() { ("plc_channels",&u.plc_channels).hash(&mut h); }
+        if let Some(point) = u.plc_point { ("plc_point", point).hash(&mut h); }
         format!("{:?}", u.func).hash(&mut h);
         std::mem::discriminant(&u.domain).hash(&mut h);
         if let Some(channel) = &u.plc_channel {
@@ -424,6 +434,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
             Category::Process => SymbolDomain::Process,
             _ => SymbolDomain::Electrical,
         },
+        plc_point: def.plc_point,
         plc_channel: def.plc_channel.clone(),
         plc_channels: def.plc_channels.clone(),
         default_label: def.default_label.into(),
@@ -500,7 +511,7 @@ pub enum Hit {
 /// Distance from `q` to a graphic primitive.
 pub fn prim_distance(prim: &Prim, q: P) -> f32 {
     match prim {
-        Prim::Image { corners, .. } => {
+        Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => {
             if inside(corners, q) { 0.0 } else {
                 (0..4).map(|i| dist_to_segment(q, corners[i], corners[(i + 1) % 4])).fold(f32::INFINITY, f32::min)
             }
@@ -584,7 +595,7 @@ pub fn hit(u: &UserSymbol, q: P, tol: f32) -> Option<Hit> {
 /// Moves a primitive by `d`.
 pub fn translate(prim: &mut Prim, d: P) {
     match prim {
-        Prim::Image { corners, .. } => {
+        Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => {
             for q in corners { *q = *q + d; }
         }
         Prim::Line { a, b, .. } => {

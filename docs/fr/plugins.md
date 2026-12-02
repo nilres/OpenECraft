@@ -404,7 +404,7 @@ invalide ou non connectée n'a pas de chemin suivi.
 
 ### Voies complètes de modules d'automate
 
-La fonctionnalité de projet `multi_channel_plc` annonce `UserSymbol.plc_channels`, exposé aussi par `list_symbols`. Chaque définition de voie contient une `key` stable, un `index` directionnel à partir de zéro, une direction `input` facultative, `analog`, `data_type`, `designation`, des `pins` physiques à partir de zéro et une `signal_pin` facultative. Les métadonnées `plc_channel` existantes à une seule voie restent prises en charge.
+La fonctionnalité de projet `multi_channel_plc` annonce `UserSymbol.plc_channels`, exposé aussi par `list_symbols`. Chaque définition de voie contient une `key` stable, un `index` directionnel à partir de zéro, une direction `input` facultative, `analog`, `data_type`, `designation`, des `pins` physiques à partir de zéro et une `signal_pin` facultative. Les métadonnées `plc_channel` existantes à une seule voie restent prises en charge. Un point de connexion API seul sans voies (`plc_in`, `plc_out`, `plc_ai`, `plc_ao` et leurs copies) indique sa direction et son signal dans `UserSymbol.plc_point` : `digital_input`, `digital_output`, `analog_input` ou `analog_output`, exposé aussi par `list_symbols`.
 
 Les valeurs d'instance des voies utilisent les clés de propriété à partir de un `function.plc_address[1]`, `function.plc_symbol[1]`, `function.plc_comment[1]` et `function.plc_data_type[1]`. Les définitions de bibliothèque devraient laisser vides les adresses configurées et les noms de signaux. Les blocs de propriétés peuvent référencer ces clés pour afficher la configuration courante. `get_plc_points` renvoie une ligne par voie avec ses indices de broches physiques ; `set_plc_channel` modifie une voie à l'aide d'un identifiant de symbole et d'un indice de voie à partir de zéro. Les clés de ligne des tableaux d'automate utilisent `symbol_id:channel_index` pour les modules complets et conservent les identifiants de symbole numériques pour les anciens points uniques. Les voies vides et sans direction sont exclues des exports de variables d'automate.
 
@@ -571,6 +571,15 @@ avant le collage ; les espaces réservés inconnus restent littéraux. Des valeu
 qui ne sont pas des chaînes échouent avant toute modification. Omettre le paramètre
 préserve le texte de modèle non résolu existant. Cette option est disponible par le
 registre commun dans chaque interface.
+
+`macro` peut aussi être une bibliothèque de macros (l'export JSON de l'éditeur) : `name`
+choisit la macro, qui peut être omise quand la bibliothèque n'en contient qu'une, et
+`variant` l'une de ses variantes (par défaut la première). Une macro de fenêtre est
+collée en `x` / `y` et enregistrée comme boîte de macro (`macro_box` de la réponse),
+comme lors de son placement dans l'éditeur ; une macro de page est insérée comme nouvelle
+page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
+page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
+articles qu'elle utilise, sans modifier le projet.
 
 La fonctionnalité d'hôte `parallel_cable_cores` confirme que les consommateurs de
 connexions physiques conservent des chemins d'âmes parallèles distincts tels qu'ils ont été

@@ -28,6 +28,7 @@ Apply	Aplicare
 Approve	Avizare
 Approvers	Avizatori
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
+Aspect	Aspect
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
@@ -59,6 +60,7 @@ Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
+Category, e.g. Motors	Categorie, de ex. Motoare
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
@@ -113,6 +115,7 @@ Cost of running closer than the segregation distance	Costul trecerii mai aproape
 Count	Număr
 Cover sheet	Pagină de copertă
 Created by	Creat de
+Cross reference text	Textul referinței încrucișate
 Cross references	Referințe încrucișate
 Cross-section	Secțiune
 Crossing	Încrucișare
@@ -134,6 +137,7 @@ Deny	Refuzare
 Depth	Adâncime
 Descending	Descrescător
 Description	Descriere
+Description (page macros: default the page description)	Descriere (macro-uri de pagină: implicit descrierea paginii)
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
@@ -264,6 +268,7 @@ Internal (bottom)	Intern (jos)
 Interruption point	Punct de întrerupere
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
+Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
 Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
@@ -286,6 +291,7 @@ Legal notice	Informații legale
 Legal notice of the operator, disclaimer and privacy notice	Informații legale ale operatorului, declinarea răspunderii și notificarea de confidențialitate
 Length	Lungime
 Letter-code class	Clasa codului de litere
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
 Lifecycle	Ciclu de viață
 Light	Luminos
@@ -306,6 +312,8 @@ Logo	Siglă
 Loop impedance Zs (Ω)	Impedanța buclei Zs (Ω)
 MTTFd (years)	MTTFd (ani)
 Machine	Mașină
+Macro name	Nume macro
+Macro of the library (default: its only macro)	Macro-ul bibliotecii (implicit: singurul ei macro)
 Main	Principal
 Main earthing busbar (device) it is connected to; empty: none	Bara principală de împământare (aparat) la care este conectată; gol: niciuna
 Main earthing terminal	Bornă principală de împământare
@@ -360,8 +368,11 @@ No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
 No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
+No item with id {}	Niciun element cu ID-ul {}
+No items to save in {}	Niciun element de salvat în {}
 No labeling scheme named {}	Nicio schemă de marcare cu numele {}
 No machine {}	Nu există mașina {}
+No macro named {}	Niciun macro cu numele {}
 No page named {}	Nicio pagină cu numele {}
 No page {}	Nu există pagina {}
 No part {}	Niciun articol {}
@@ -443,6 +454,7 @@ Part	Articol
 Part data	Date articol
 Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
+Part picture	Imaginea articolului
 Part {}	Articolul {}
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)
@@ -544,6 +556,7 @@ Remove the boundary	Eliminați limita
 Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
+Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Repair	Reparație
 Report	Raport
 Report blocks	Blocuri de raport
@@ -608,6 +621,7 @@ Sign in	Conectare
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
+Signal type	Tip de semnal
 Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
@@ -669,6 +683,7 @@ Texts	Texte
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
+The macro needs a name	Macro-ul are nevoie de un nume
 The page is released	Pagina este aprobată
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The template has no parameter {}	Șablonul nu are parametrul {}
@@ -716,6 +731,7 @@ User name	Nume de utilizator
 Users	Utilizatori
 VAT ID	Cod de TVA
 Value	Valoare
+Variant of the macro (default: its first)	Varianta macro-ului (implicit: prima)
 Version	Versiune
 Viewer	Vizualizator
 Visual inspection	Examinare vizuală
@@ -737,6 +753,8 @@ Wire numbering	Numerotare conductoare
 Wired	Cablat
 Wires	Conductoare
 Wiring	Cablare
+X position in mm (window macros)	Poziția X în mm (macro-uri de fereastră)
+Y position in mm, downwards (window macros)	Poziția Y în mm, în jos (macro-uri de fereastră)
 Yes	Da
 Zs max (Ω)	Zs max (Ω)
 access denied	acces refuzat

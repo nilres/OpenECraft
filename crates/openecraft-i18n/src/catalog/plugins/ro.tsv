@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Creează sau modifică o zonă de lucru: se afișează doar paginile și dispozitivele structurii sale
 Cross reference placed by hand: X offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj X față de punctul de inserare în mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj Y față de punctul de inserare în mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Textul referinței încrucișate a punctelor de întrerupere cu substituenți: {ref} (implicit), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Trimitere încrucișată: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
 Cross section, e.g. 0.75 mm²	Secțiune, de ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Secțiune, de ex. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Factorul de simultanei
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipul de document (&) al paginii, de ex. EFS (coduri: list_structure); gol: niciunul
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Uși și ferestre: left_in (implicit, balamale în stânga văzute din interior, se deschide spre încăpere), right_in, left_out, right_out, slide_left sau slide_right
 Draw a circuit	Desenează un circuit
-Draw the contact image below coils (default true)	Desenarea imaginii contactelor sub bobine (implicit true)
+Draw the contact image of coils and overload relays (default true)	Desenarea imaginii contactelor bobinelor și releelor termice (implicit true)
 Draw the junction as a connection dot; its routing stays	Desenează piesa T ca punct de conexiune; traseul ei rămâne
 Draw wires in their colour	Desenare conductoare în culoarea lor
 Draw wires to the connection points facing its free arms	Desenează fire către punctele de conexiune aflate în fața brațelor sale libere
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Prima adresă a subrețelei, de ex
 First byte of the inputs (and outputs)	Primul octet al intrărilor (și ieșirilor)
 First byte of the outputs if it differs; -1 removes it	Primul octet al ieșirilor, dacă diferă; -1 îl elimină
 First counter value (default 1)	Prima valoare a contorului (implicit 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dă mai întâi dispozitivelor ale căror litere nu se potrivesc cu codurile de litere ale proiectului codul clasei lor (-K3 în -QA3, cu toate funcțiile lor)
 First page number (default 1)	Numărul primei pagini (implicit 1)
 First port as station:port, e.g. PLC1:X1 P2	Primul port ca stație:port, de ex. PLC1:X1 P2
 First row with the column names	Primul rând cu numele coloanelor
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	Înălțime interioară în mm (0 = fără lim
 Inner radius as a multiple of the thickness	Raza interioară ca multiplu al grosimii
 Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserează un macro 3D ca ansamblu: elementele ancorate la locul lor, celelalte relativ la x / y pe față
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Inserează un macro nativ cu definițiile sale de simboluri: un macro de fereastră pe o pagină ca casetă macro, un macro de pagină ca pagină nouă după aceasta
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan de instalare: aspectele afișate ale identificatorilor de dispozitiv, separate prin virgulă (assignment, function, installation, location, other, product sau ==, =, ++, +, #, -); all: identificatorul complet
 Installation site aspect (++) of the page; the devices on the page move along	Aspectul de amplasament (++) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Installation site filter (++)	Filtru de amplasament (++)
@@ -448,6 +451,7 @@ Length in metres	Lungime în metri
 Length in metres (default from the node positions)	Lungime în metri (implicit din pozițiile nodurilor)
 Length inside an enclosure per end in metres	Lungime în interiorul unei carcase pe capăt în metri
 Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
+Letter-code class (list_letter_codes), e.g. relay	Clasa codului de litere (list_letter_codes), de ex. relay
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Rând în limba sursă
 Line-to-line voltage in V	Tensiunea între faze în V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Leagă un dispozitiv de fluid de dispozitivele electrice care îl acționează sau îl monitorizează (înlocuiește legăturile)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție între dispozitivele legate
+List the busbar systems in the duct and rail totals too	Listează și sistemele de bare colectoare în totalurile canalelor și șinelor
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Listează canalele PLC și funcțiile articolelor atribuite care nu sunt încă plasate, cu simbolul, identificatorul, eticheta și pinii pentru place_symbol
 Lists and renames devices, adds accessories to their parts	Listează și redenumește aparatele, adaugă accesorii la articolele lor
 Lists the 3D macros: the project's own and the built-in ones	Listează macro-urile 3D: cele proprii ale proiectului și cele integrate
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Listează furtunurile și conductele (conexiuni între porturi de fluid) cu mediul, diametrul nominal, culoarea și lungimea
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listează elementele amplasării în tablou în ordinea de montaj, cu locul, dimensiunea, articolul și stadiul montajului
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listează schemele de marcare pentru programele de marcare (integrate și ale proiectului) și pe cea selectată
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listează clasele codurilor de litere cu literele simbolurilor lor și codul lor în schema proiectului
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listează planurile de montaj ale dulapurilor cu fețele, tablele și distanțierele lor
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the pages of the project	Listează paginile proiectului
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Mașina acelei fețe (gol: mași
 Machine of the copper bars	Mașina pentru barele de cupru
 Machine of the sheet metal faces	Mașina pentru fețele din tablă
 Machine {} is in use	Mașina {} este în uz
-Macro name	Nume macro
 Makes pages or page items content of a project option	Face din pagini sau elemente de pagină conținutul unei opțiuni de proiect
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Face din firele de la pinii unui conector conductorii unui cablu plat (panglică): pinul n primește conductorul n, ca la conectorii IDC
 Manufacturer to prefer	Producător preferat
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Nume plasat manual:
 Name, e.g. the location +M1	Nume, de ex. locul de montare +M1
 Name, parameters, formulas and page conditions of a project template	Numele, parametrii, formulele și condițiile de pagină ale unui șablon de proiect
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nume: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
+Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume
 New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
 New page name	Nume de pagină nou
@@ -604,10 +610,7 @@ No entry for {} and {}	Nicio intrare pentru {} și {}
 No freestanding PV array {}	Niciun câmp PV la sol {}
 No hose {}	Niciun furtun {}
 No identifier {} in the project	Niciun identificator {} în proiect
-No item with id {}	Niciun element cu ID-ul {}
 No item {}	Niciun element {}
-No items to save in {}	Niciun element de salvat în {}
-No macro named {}	Niciun macro cu numele {}
 No page template named {}	Niciun șablon de pagină cu numele {}
 No panel item with id {}	Niciun element de tablou cu ID-ul {}
 No planned device {}	Nu există dispozitivul planificat {}
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	Alt aspect (#) stabilit de case
 Other aspect filter (#)	Filtru de alt aspect (#)
 Other end of the wire, e.g. -X1:3: only this wire	Celălalt capăt al conductorului, de ex. -X1:3: doar acest conductor
 Other end, e.g. -X1:3	Celălalt capăt, de ex. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Alte funcții principale (întrerupătoare de protecție a motorului, întrerupătoare automate …) desenează și imaginea contactelor lor auxiliare (implicit false)
 Outer diameter in mm, 0 = estimated	Diametru exterior în mm, 0 = estimat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lungimile exterioare ale segmentelor drepte, mm, de ex. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simb
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul
+Placed by hand: X offset of its first contact from the insertion point in mm	Plasat manual: decalajul X al primului contact față de punctul de inserare în mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Plasat manual: decalajul Y al primului contact față de punctul de inserare în mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori de substituenți KEY=valoare; KEY2=valoare (poate folosi {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Plasează un card PLC (modul I/O) într-o stație: rack, slot, adrese de start și descriere de dispozitiv; readresează punctele sale
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Plasează o punte unde se întâlnesc patru fire: conexiunea intră pe o latură și merge spre celelalte trei, întâi spre cea opusă, apoi spre cea stângă / superioară, apoi spre cea dreaptă / inferioară
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plasează o carcasă (+CAB1), un dispozitiv (-M1) sau un loc al mașinii (+M1) la un nod al rețelei de trasee
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plasează un accesoriu de carcasă (ventilator, filtru, presetupă, lampă, mâner, bară PE) pe o față
 Places of the group (0 = not limited)	Locurile grupului (0 = nelimitat)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Plasează imaginea contactelor unei bobine, a unui releu termic sau a altei funcții principale sub simbol, în partea de jos a paginii sau manual; fără loc și decalaje revine la locul automat
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Plasează denumirea unui punct de conexiune al unui simbol la stânga, la dreapta, deasupra sau dedesubtul acestuia și o deplasează; fără latură și deplasare este plasată din nou automat
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Plasează rândul de carcase al unei carcase în încăpere (vedere 3D a tuturor carcaselor); fără x și z, este plasat conform planului de amplasare a instalației sau lângă celelalte rânduri de carcase
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Plasează numele și referința încrucișată ale punctelor de întrerupere pe o latură a săgeții sau manual, cu un decalaj față de punctul de inserare
@@ -850,6 +857,7 @@ Report name as shown by list_reports	Numele raportului, așa cum este afișat de
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervă spațiu deasupra plăcii de montaj: păstrat liber de trasee sau doar pentru o clasă
 Rest (mm)	Rest (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnează un macro nativ format din elemente ale unei pagini (macro de fereastră) sau din întreaga pagină (macro de pagină), cu definițiile de simboluri, dispozitivele, cablurile și articolele pe care le folosește
 Reuse failed searches during one routing calculation	Reutilizează căutările nereușite în cadrul aceluiași calcul de traseu
 Review the project	Revizuiește proiectul
 Right side bayed (no side panel)	Partea dreaptă alăturată (fără perete lateral)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Setează modul în care sunt punt
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Stabilește cum se termină capetele de conductor fără terminație aleasă: cu manșoane de capăt sau dezizolate, și cu manșoane duble unde două conductoare împart un punct de conexiune
 Sets property values of an object; an empty value removes it	Setează valorile proprietăților unui obiect; o valoare goală o elimină
 Sets the aspects the pages use	Setează aspectele pe care le folosesc paginile
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Stabilește codul pe care îl primesc dispozitivele noi ale unei clase a codului de litere (de ex. releu KF, contactor QA); schema devine cea proprie a proiectului, pornind de la codurile celei alese înainte, iar un șablon de proiect o transmite mai departe
 Sets the collision class of a panel item (empty: automatic)	Setează clasa de coliziune a unui element de tablou (gol: automat)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Setează valorile implicite ale furtunurilor care nu au valori proprii și prefixul numerelor de furtun
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Setează distanța dintre două clase de coliziune sau permite suprapunerea lor; înlocuiește regula acelorași clase
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	Comut�
 Symbol id	ID simbol
 Symbol ids	ID-uri simbol
 Symbol key from list_symbols	Cheie de simbol din list_symbols
+Symbol {} draws no contact image	Simbolul {} nu desenează imaginea contactelor
 Symbol {} has no connection point {}	Simbolul {} nu are punctul de conexiune {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboluri, conductoare, texte, definiții de cablu și de conexiune pe paginile de schemă
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	Înălțimea soclului nu trebuie să fie 
 The plot frame {} is in use	Chenarul {} este în uz
 The plugin program did not answer within {} s and was stopped	Programul pluginului nu a răspuns în {} s și a fost oprit
 The plugin program failed: {}	Programul pluginului a eșuat: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	Pasul vertical al modelului în mm
 Voltage, e.g. 400 V AC	Tensiune, de ex. 400 V AC
 What it is: motor, valve, sensor, …	Ce este: motor, supapă, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Ce trebuie să facă circuitul, de ex. un demaror de motor cu releu de suprasarcină
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Unde se desenează imaginile contactelor: symbol (sub simbol, implicit) sau bottom (în partea de jos a paginii)
 Which line the position is on: top (first), middle or bottom (last)	Rândul pe care se află poziția: top (primul), middle sau bottom (ultimul)
 Who accepted it	Cine l-a acceptat
 Whole words only	Numai cuvinte întregi
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	Z al punctului în mm d
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) sau document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (locul proiectului), symbol (sub simbol) sau bottom (în partea de jos a paginii); renunță la plasarea manuală
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left sau right; renunță la textele plasate manual
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip sau adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle sau auto (după setarea manșoanelor din amplasare)

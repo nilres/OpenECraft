@@ -400,7 +400,7 @@ Ein ungültiger oder nicht verbundener Endpunkt hat keinen verfolgten Weg.
 
 ### Vollständige SPS-Modulkanäle
 
-Das Projektmerkmal `multi_channel_plc` gibt `UserSymbol.plc_channels` bekannt, das auch `list_symbols` ausgibt. Jede Kanaldefinition enthält einen stabilen `key`, einen nullbasierten richtungsbezogenen `index`, eine optionale Richtung `input`, `analog`, `data_type`, `designation`, nullbasierte physische `pins` und einen optionalen `signal_pin`. Bestehende einkanalige Metadaten `plc_channel` werden weiter unterstützt.
+Das Projektmerkmal `multi_channel_plc` gibt `UserSymbol.plc_channels` bekannt, das auch `list_symbols` ausgibt. Jede Kanaldefinition enthält einen stabilen `key`, einen nullbasierten richtungsbezogenen `index`, eine optionale Richtung `input`, `analog`, `data_type`, `designation`, nullbasierte physische `pins` und einen optionalen `signal_pin`. Bestehende einkanalige Metadaten `plc_channel` werden weiter unterstützt. Ein einzelner SPS-Anschlusspunkt ohne Kanäle (`plc_in`, `plc_out`, `plc_ai`, `plc_ao` und ihre Kopien) gibt Richtung und Signal in `UserSymbol.plc_point` an: `digital_input`, `digital_output`, `analog_input` oder `analog_output`, das auch `list_symbols` ausgibt.
 
 Instanzwerte von Kanälen verwenden die einsbasierten Eigenschaftsschlüssel `function.plc_address[1]`, `function.plc_symbol[1]`, `function.plc_comment[1]` und `function.plc_data_type[1]`. Bibliotheksdefinitionen sollten konfigurierte Adressen und Signalnamen leer lassen. Eigenschaftsblöcke können auf diese Schlüssel verweisen, um die aktuelle Konfiguration zu zeigen. `get_plc_points` liefert eine Zeile je Kanal mit seinen physischen Anschlussindizes; `set_plc_channel` bearbeitet einen Kanal über eine Symbol-ID und einen nullbasierten Kanalindex. Zeilenschlüssel der SPS-Tabelle verwenden `symbol_id:channel_index` für vollständige Module und behalten numerische Symbol-IDs für einzelne Punkte alter Art. Leere und richtungslose Kanäle sind von SPS-Variablenexporten ausgenommen.
 
@@ -569,6 +569,15 @@ Einfügen zusammen auf; unbekannte Platzhalter bleiben wörtlich. Ungültige Wer
 keine Zeichenketten sind, schlagen vor jeder Bearbeitung fehl. Wird der Parameter
 ausgelassen, bleibt bestehender nicht aufgelöster Vorlagentext erhalten. Diese Option
 ist über die gemeinsame Registry in jedem Frontend verfügbar.
+
+`macro` kann auch eine Makrobibliothek sein (der JSON-Export des Editors): `name` wählt
+das Makro, das entfallen kann, wenn die Bibliothek nur eines enthält, und `variant` eine
+seiner Varianten (Standard die erste). Ein Fenstermakro wird bei `x` / `y` eingefügt und
+als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im Editor;
+ein Seitenmakro wird als neue Seite nach `page` eingefügt (`page` der Antwort).
+`make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
+den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
+ohne das Projekt zu ändern.
 
 Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
 Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den

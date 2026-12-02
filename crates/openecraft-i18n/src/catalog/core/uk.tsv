@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
 A device tag must not be empty	Позначення пристрою не може бути порожнім
+A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Котушка допоміжного реле R (J
 B10d	B10d
 Ball valve	Кульовий кран
 Bare conductor	Зачищена жила
+Bars needed	Потрібно хлистів
 Basis	Основа
 Battery	Батарея
 Battery capacity	Ємність батареї
@@ -170,6 +172,7 @@ Cable route	Траса кабелю
 Cable sizing	Вибір перерізу кабелів
 Cable sizing (voltage drop)	Розрахунок перерізу кабелів (спад напруги)
 Cable ties	Кабельні стяжки
+Cable totals per type	Підсумки кабелів за типами
 Cable tray	Кабельний лоток
 Cable trench	Кабельна траншея
 Cable type	Тип кабелю
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – н
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
 Copper-bonded steel	Обміднена сталь
 Cores used	Зайняті жили
+Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
 Counter contact NC	Контакт лічильника, розмикальний
 Counter contact NC, cam operated	Контакт лічильника, розмикальний, з кулачковим приводом
@@ -459,6 +463,7 @@ Driven by	Приводиться від
 Driven machine	Робочий механізм
 Drives	Приводи
 Drop-out time	Час відпускання
+Duct and rail totals (stock bars)	Підсумки каналів і рейок (хлисти)
 Duct fill levels	Ступінь заповнення кабельних каналів
 Duct frame with rails	Рама каналів із рейками
 Duty type	Режим роботи
@@ -684,6 +689,7 @@ Hand	Ручне
 Hardware version	Версія апаратного забезпечення
 Harness nailboard drawing to scale (SVG)	Креслення шаблону джгута в масштабі (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Джгут {}: з’єднання {} – {} не існує на схемі
+Harnesses in 3D (SolidCraft)	Джгути в 3D (SolidCraft)
 Hazardous area zone	Вибухонебезпечна зона
 Heat exchanger	Теплообмінник
 Heater	Нагрівач
@@ -838,6 +844,7 @@ Length (m)	Довжина (м)
 Length (mm)	Довжина (мм)
 Length known (not calculated)	Довжина відома (не розрахована)
 Letter codes of the device tags	Літерні коди позначень пристроїв
+Letter codes of the project	Літерні коди проєкту
 Letter landscape	Letter альбомна
 Letters (A, B, C)	Літери (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Літери до IEC 81346: -K1 реле і контактор, -H1 сигнальна лампа, -V1 діод, -Y1 електромагнітний клапан
@@ -874,6 +881,7 @@ Machine (example identifiers)	Машина (приклади позначень)
 Machine frame	Рама машини
 Machine number	Номер машини
 Macro	Макрос
+Macro {} has no variant {}	Макрос {} не має варіанта {}
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
 Main bonding	Основне вирівнювання потенціалів
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Не файл плати KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Не список з’єднань KiCad (у KiCad: File › Export › Netlist, формат KiCad)
 Not a KiCad symbol library (.kicad_sym)	Не бібліотека символів KiCad (.kicad_sym)
 Not a PDF file	Не є файлом PDF
+Not a SolidCraft design (.sc)	Не проєкт SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Не файл запитів на зміни: відсутній стовпець «Number»
 Not a change request file: {}	Не файл запитів на зміни: {}
 Not a check scheme: {}	Не є схемою перевірки: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Компонування шафи в 3D (IGES)
 Panel layout in 3D (JT)	Компонування шафи в 3D (JT)
 Panel layout in 3D (Parasolid XT)	Компонування шафи в 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Компонування шафи в 3D (STEP)
+Panel layout in 3D (SolidCraft)	Компонування шафи в 3D (SolidCraft)
 Panel layout in 3D (glTF)	Компонування шафи в 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Компонування шафи в 3D для FreeCAD (макрос)
 Panel layout settings	Параметри компонування шафи
@@ -1583,7 +1593,6 @@ Signal and operating devices	Сигнальні пристрої та прист
 Signal devices	Сигнальні пристрої
 Signal name	Назва сигналу
 Signal range	Діапазон сигналу
-Signal type	Тип сигналу
 Signed by	Підписав
 Signed on	Дата підпису
 Silencer	Глушник
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	Станція {}: шинна сист�
 Steam	Пара
 Steel, hot-dip galvanised	Сталь гарячеоцинкована
 Stock	Запас
+Stock length (mm)	Складська довжина (мм)
 Stop category	Категорія зупинки
 Storage temperature range	Діапазон температури зберігання
 Straight	Прямі
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
 Structure identifiers	Структурні позначення
+Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
 Subnet mask	Маска підмережі
 Subproject {} is already out	Підпроєкт {} уже винесено
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	Файл DXF не місти�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
 The PDF has no pages that can be read	PDF не містить сторінок, які можна прочитати
+The SolidCraft design has no bodies	У проєкті SolidCraft немає тіл
+The SolidCraft design is damaged	Проєкт SolidCraft пошкоджено
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Проєкт SolidCraft збережено без моделі: збережіть його в SolidCraft з кешем моделі
 The answer is OK, Not OK or Not applicable, not {}	Відповідь: OK, Не OK або Не застосовується, а не {}
 The archive contains no project	Архів не містить проєкту
 The archive has no manifest	Архів не має маніфесту
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Слід вказат
 The board has no outline on the layer Edge.Cuts	Плата не має контуру на шарі Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шаф у своєму приміщенні: Г-подібний план, внутрішня стіна, двері та вікно, ряд шаф на своєму місці, рейка з розеткою на стіні, настінний аварійний світильник і кабельний лоток під стелею.
 The cable of {} needs at least {} cores	Кабелю {} потрібно щонайменше {} жил
+The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
+The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
 The macro box has no items left	У рамці макросу не залишилося елементів
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Котушка реле часу, із затримк
 Title blocks and report forms	Основні написи та форми звітів
 To order	Замовити
 Total length (m)	Загальна довжина (м)
+Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
 Total weight	Загальна маса
 Touch sensor, 2-wire	Сенсорний датчик, 2-провідний
@@ -1907,6 +1924,7 @@ Unknown cable {}	Невідомий кабель {}
 Unknown device: {}	Невідомий пристрій: {}
 Unknown function {} in the formula	Невідома функція {} у формулі
 Unknown job {}	Невідоме завдання {}
+Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown macro	Невідомий макрос
 Unknown macro box	Невідома рамка макросу
 Unknown name {} in the formula	Невідома назва {} у формулі
@@ -1926,6 +1944,7 @@ Valve function	Функція клапана
 Valve terminal	Клапанний острів
 Valve, solenoid valve	Клапан, електромагнітний клапан
 Var-hour meter	Лічильник реактивної енергії
+Variant {} is the macro itself; delete the macro instead	Варіант {} — це сам макрос; натомість видаліть макрос
 Varistor	Варистор
 Varmeter	Варметр
 Vector group	Група з’єднань обмоток

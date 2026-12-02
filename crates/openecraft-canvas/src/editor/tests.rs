@@ -492,9 +492,9 @@ fn dimension_tool_takes_three_clicks() {
 }
 
 #[test]
-fn cable_definition_tool_makes_cores() {
+fn cable_definition_tool_makes_a_new_cable_for_every_line() {
     let mut prj = Project::default();
-    for (i, x) in [40.0, 48.0].into_iter().enumerate() {
+    for (i, x) in [40.0, 48.0, 80.0, 88.0, 96.0].into_iter().enumerate() {
         prj.pages[0].wires.push(Wire { id: 100 + i as u64, a: p(x, 40.0), b: p(x, 100.0), ..Default::default() });
     }
     prj.fix_next_id();
@@ -506,11 +506,44 @@ fn cable_definition_tool_makes_cores() {
     click(&mut ed, &ctx, &mut prj, 0, p(52.0, 60.0));
     assert_eq!(prj.cables.len(), 1);
     assert_eq!(prj.pages[0].cable_defs.len(), 1);
-    assert!(prj.pages[0].wires.iter().all(|w| w.cable == prj.cables[0].tag && !w.core.is_empty()));
-    // The tool stays for the next line, which extends the same cable.
+    assert!(prj.pages[0].wires[..2].iter().all(|w| w.cable == prj.cables[0].tag && !w.core.is_empty()));
+    // The new cable has no free core left, so the tool stays for a new cable (#373).
     assert_eq!(ed.tool, Tool::CableDef);
-    assert_eq!(ed.cable_target, prj.cables[0].tag);
-    assert!(ed.hint().contains(&prj.cables[0].tag), "{}", ed.hint());
+    assert_eq!(ed.cable_target, "");
+    click(&mut ed, &ctx, &mut prj, 0, p(76.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(100.0, 60.0));
+    assert_eq!(prj.cables.len(), 2);
+    assert_ne!(prj.cables[0].tag, prj.cables[1].tag);
+    let defs: Vec<&str> = prj.pages[0].cable_defs.iter().map(|d| d.cable.as_str()).collect();
+    assert_eq!(defs, [prj.cables[0].tag.as_str(), prj.cables[1].tag.as_str()]);
+    assert!(prj.pages[0].wires[2..].iter().all(|w| w.cable == prj.cables[1].tag && !w.core.is_empty()));
+    assert!(cabledef::problems(&prj).is_empty(), "{:?}", cabledef::problems(&prj));
+}
+
+#[test]
+fn cable_definition_tool_continues_a_cable_with_free_cores() {
+    let mut prj = Project::default();
+    for (i, x) in [40.0, 48.0, 80.0, 88.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: 100 + i as u64, a: p(x, 40.0), b: p(x, 100.0), ..Default::default() });
+    }
+    prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "1 2 3".into(), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::CableDef);
+    ed.cable_target = "-W1".into();
+    click(&mut ed, &ctx, &mut prj, 0, p(36.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(52.0, 60.0));
+    // Core 3 is free: the next line extends the same cable.
+    assert_eq!(ed.cable_target, "-W1");
+    assert!(ed.hint().contains("-W1"), "{}", ed.hint());
+    click(&mut ed, &ctx, &mut prj, 0, p(76.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(84.0, 60.0));
+    assert_eq!(prj.cables.len(), 1);
+    assert_eq!(prj.pages[0].wires[2].core, "3");
+    // All cores are used now: the line after it makes a new cable.
+    assert_eq!(ed.cable_target, "");
 }
 
 #[test]
@@ -553,6 +586,34 @@ fn tag_block_is_dragged_into_place() {
     assert_eq!(s.pos, p(100.0, 100.0), "the symbol stays");
     let o = s.tag_offset.expect("tag placed");
     let expect = block.min - s.pos + p(-20.0, 10.0);
+    assert!(o.dist(expect) < 0.6, "{o:?} {expect:?}");
+}
+
+#[test]
+fn contact_image_is_dragged_into_place() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "coil".into(), pos: p(100.0, 100.0), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 8, sym: "no".into(), pos: p(300.0, 60.0), tag: "-K1".into(), pins: vec!["13".into(), "14".into()], ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.selection.insert(7);
+    let def = prj.symbol("coil").unwrap();
+    let image = render::contact_image(&prj, &Index::build(&prj), 0, &def, &prj.pages[0].symbols[0]).unwrap();
+    let grab = image.row_at(0) + p(1.0, 0.0);
+    let (from, to) = (ed.w2s(SCREEN, grab), ed.w2s(SCREEN, grab + p(-40.0, 20.0)));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(from, true)]);
+    for i in 1..=5 {
+        let t = i as f32 / 5.0;
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from + (to - from) * t)]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.pos, s.tag_offset), (p(100.0, 100.0), None), "the symbol and its tag stay");
+    let o = s.contact_image_offset.expect("contact image placed");
+    let expect = image.origin - s.pos + p(-40.0, 20.0);
     assert!(o.dist(expect) < 0.6, "{o:?} {expect:?}");
 }
 

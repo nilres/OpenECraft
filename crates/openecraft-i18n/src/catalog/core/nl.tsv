@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
+A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
 B10d	B10d
 Ball valve	Kogelkraan
 Bare conductor	Blanke geleider
+Bars needed	Benodigde staven
 Basis	Grondslag
 Battery	Batterij
 Battery capacity	Batterijcapaciteit
@@ -170,6 +172,7 @@ Cable route	Kabelroute
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spanningsval)
 Cable ties	Kabelbinders
+Cable totals per type	Kabeltotalen per type
 Cable tray	Kabelbaan
 Cable trench	Kabelsleuf
 Cable type	Kabeltype
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
 Cores used	Gebruikte aders
+Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
 Counter contact NC	Tellercontact verbreekcontact
 Counter contact NC, cam operated	Tellercontact verbreekcontact, nokbediend
@@ -459,6 +463,7 @@ Driven by	Aangedreven door
 Driven machine	Aangedreven machine
 Drives	Aandrijvingen
 Drop-out time	Afvaltijd
+Duct and rail totals (stock bars)	Totalen kabelgoten en rails (staven)
 Duct fill levels	Vullingsgraad van kabelgoten
 Duct frame with rails	Gootframe met rails
 Duty type	Bedrijfsklasse
@@ -684,6 +689,7 @@ Hand	Hand
 Hardware version	Hardwareversie
 Harness nailboard drawing to scale (SVG)	Spijkerbordtekening van de kabelboom op schaal (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: verbinding {} – {} bestaat niet in het schema
+Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Warmtewisselaar
 Heater	Verwarmingselement
@@ -838,6 +844,7 @@ Length (m)	Lengte (m)
 Length (mm)	Lengte (mm)
 Length known (not calculated)	Lengte bekend (niet berekend)
 Letter codes of the device tags	Lettercodes van de apparaataanduidingen
+Letter codes of the project	Lettercodes van het project
 Letter landscape	Letter liggend
 Letters (A, B, C)	Letters (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Letters van vóór IEC 81346: -K1 relais en magneetschakelaar, -H1 signaallamp, -V1 diode, -Y1 magneetventiel
@@ -874,6 +881,7 @@ Machine (example identifiers)	Machine (voorbeeldaanduidingen)
 Machine frame	Machineframe
 Machine number	Machinenummer
 Macro	Macro
+Macro {} has no variant {}	Macro {} heeft geen variant {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
 Main bonding	Hoofdpotentiaalvereffening
@@ -1052,6 +1060,7 @@ Not a KiCad board file (.kicad_pcb)	Geen KiCad-printplaatbestand (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Geen KiCad-netlijst (in KiCad: File › Export › Netlist, formaat KiCad)
 Not a KiCad symbol library (.kicad_sym)	Geen KiCad-symboolbibliotheek (.kicad_sym)
 Not a PDF file	Geen PDF-bestand
+Not a SolidCraft design (.sc)	Geen SolidCraft-ontwerp (.sc)
 Not a change request file: the column \"Number\" is missing	Geen bestand met wijzigingsverzoeken: de kolom \"Number\" ontbreekt
 Not a change request file: {}	Geen bestand met wijzigingsverzoeken: {}
 Not a check scheme: {}	Geen controleschema: {}
@@ -1208,6 +1217,7 @@ Panel layout in 3D (IGES)	Kastlay-out in 3D (IGES)
 Panel layout in 3D (JT)	Kastlay-out in 3D (JT)
 Panel layout in 3D (Parasolid XT)	Kastlay-out in 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Kastlay-out in 3D (STEP)
+Panel layout in 3D (SolidCraft)	Kastlay-out in 3D (SolidCraft)
 Panel layout in 3D (glTF)	Kastlay-out in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kastlay-out in 3D voor FreeCAD (macro)
 Panel layout settings	Instellingen kastlay-out
@@ -1584,7 +1594,6 @@ Signal and operating devices	Meld- en bedieningsapparaten
 Signal devices	Meldapparaten
 Signal name	Signaalnaam
 Signal range	Signaalbereik
-Signal type	Signaaltype
 Signed by	Ondertekend door
 Signed on	Ondertekend op
 Silencer	Geluiddemper
@@ -1643,6 +1652,7 @@ Station {}: bus system {} does not exist	Station {}: bussysteem {} bestaat niet
 Steam	Stoom
 Steel, hot-dip galvanised	Staal, thermisch verzinkt
 Stock	Voorraad
+Stock length (mm)	Voorraadlengte (mm)
 Stop category	Stopcategorie
 Storage temperature range	Opslagtemperatuurbereik
 Straight	Recht
@@ -1659,6 +1669,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
 Structure identifiers	Structuuraanduidingen
+Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
@@ -1739,6 +1750,9 @@ The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets w
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
+The SolidCraft design has no bodies	Het SolidCraft-ontwerp bevat geen lichamen
+The SolidCraft design is damaged	Het SolidCraft-ontwerp is beschadigd
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Het SolidCraft-ontwerp is zonder zijn model opgeslagen: sla het in SolidCraft op met de modelcache
 The answer is OK, Not OK or Not applicable, not {}	Het antwoord is OK, Niet OK of Niet van toepassing, niet {}
 The archive contains no project	Het archief bevat geen project
 The archive has no manifest	Het archief heeft geen manifest
@@ -1749,6 +1763,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	De fabrikant van de v
 The board has no outline on the layer Edge.Cuts	De printplaat heeft geen contour op de laag Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	De kastenrij in haar ruimte: L-vormige plattegrond, binnenwand, deur en raam, de kastenrij op haar plaats, een montagerail met een wandcontactdoos, een op de wand gemonteerde noodverlichting en een kabelgoot onder het plafond.
 The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders nodig
+The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
@@ -1772,6 +1787,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
+The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
@@ -1847,6 +1863,7 @@ Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
 Total length (m)	Totale lengte (m)
+Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
 Total weight	Totaal gewicht
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
@@ -1908,6 +1925,7 @@ Unknown cable {}	Onbekende kabel {}
 Unknown device: {}	Onbekend apparaat: {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
+Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
 Unknown macro box	Onbekend macrokader
 Unknown name {} in the formula	Onbekende naam {} in de formule
@@ -1927,6 +1945,7 @@ Valve function	Ventielfunctie
 Valve terminal	Ventieleiland
 Valve, solenoid valve	Ventiel, magneetventiel
 Var-hour meter	kvarh-meter
+Variant {} is the macro itself; delete the macro instead	Variant {} is de macro zelf; verwijder in plaats daarvan de macro
 Varistor	Varistor
 Varmeter	Blindvermogensmeter
 Vector group	Schakelgroep

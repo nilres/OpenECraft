@@ -40,6 +40,7 @@
 1 project on the server	1 проект на сервере
 1 rail	1 рейка
 1 window	1 окно
+1. File › New creates a project (or open the demo from File › Start).	1. Файл › Создать создаёт проект (или откройте демо в Файл › Начало).
 3D macro	3D-макрос
 3D macro {} inserted	3D-макрос {} вставлен
 3D macro {} saved	3D-макрос {} сохранён
@@ -52,6 +53,8 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Изменённый код делает систему собственной системой проекта; шаблон проекта передаёт её дальше. Устройства сохраняют обозначения, пока их не переименуют.
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход
 A drag to the side turns the 3D view the other way round	Перетаскивание в сторону вращает 3D-вид в обратную сторону
 A drag up or down tilts the 3D view the other way round	Перетаскивание вверх или вниз наклоняет 3D-вид в обратную сторону
@@ -161,6 +164,7 @@ Allow in this chat	Разрешить в этом чате
 Allow until the editor closes	Разрешить до закрытия редактора
 Along:	Вместе с:
 Also copy revisions, baselines and review records	Копировать также ревизии, базовые версии и записи проверок
+Also for other devices with auxiliary contacts	Также для других устройств со вспомогательными контактами
 Also the groups that do not fit the function definition	Также группы, не соответствующие определению функции
 Altitude	Высота над уровнем моря
 Always	Всегда
@@ -169,6 +173,7 @@ Always allowed:	Всегда разрешено:
 An AI agent asks to change the project: see the AI assistant.	ИИ-агент просит изменить проект: см. ИИ-помощник.
 An AI agent connected over MCP wants to change the project: {}	ИИ-агент, подключённый через MCP, хочет изменить проект: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Архив (.oecz) – это ZIP-файл с проектом, манифестом и внедрёнными документами и изображениями в виде отдельных файлов.
+An interruption point can have its own in its property Cross reference text	Точка разрыва может иметь собственный текст в свойстве Текст перекрёстной ссылки
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Открытый электротехнический САПР-редактор в духе EPLAN Electric P8.
 Another gesture for the same function	Ещё один жест для той же функции
@@ -194,6 +199,7 @@ Archive project…	Архивировать проект…
 Arms	Плечи
 Array	Поле
 As defined by the check	Как задано проверкой
+As set for the project	Как задано для проекта
 As the rules say ({})	По правилам ({})
 Ask	Спросить
 Ask again before this change	Снова спрашивать перед этим изменением
@@ -215,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Назначен
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронные двигатели в сети увеличивают максимальный ток короткого замыкания (IEC 60909-0)
 At least, mm (0: any)	Не менее, мм (0: любое)
 At most, mm (0: any)	Не более, мм (0: любое)
+At the bottom of the page	Внизу страницы
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	При максимальной температуре окружающей среды; обогреватель поддерживает температуру выше точки росы. 0 = не учитывается
 At the origin	В начале координат
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	В точке питания: Ik3 max {} kA, Ik1 min {} kA
@@ -232,6 +239,7 @@ Automatic placement	Автоматическое размещение
 Automatic: {}	Автоматически: {}
 Avoid:	Избегать:
 Back	Назад
+Back to its automatic place	Вернуть на автоматическое место
 Back to main window	Вернуть в главное окно
 Back to the project (Esc)	Назад к проекту (Esc)
 Back-up up to (kA)	Резервная защита до (kA)
@@ -247,6 +255,7 @@ Bayed	В ряду
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Пристыкован к соседнему корпусу: без боковой стенки, вместо неё соединительный комплект
 Bayed to the right of	Пристыкован справа к
 Becomes section {}	Становится разделом {}
+Below the symbol	Под символом
 Bend radius	Радиус изгиба
 Bend radius cables	Радиус изгиба кабелей
 Bend radius in drag chains	Радиус изгиба в кабельных цепях
@@ -279,6 +288,7 @@ Bus	Шина
 Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
+Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
 Byte order mark	Метка порядка байтов (BOM)
 CCF	CCF
 CSV or Excel	CSV или Excel
@@ -351,7 +361,6 @@ Choose	Выбрать
 Choose a baseline, a revision or a project file to compare the project with.	Выберите базовую версию, ревизию или файл проекта для сравнения с проектом.
 Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
 Choose a model of the service	Выберите модель службы
-Choose a project on every start: local files and projects of the project server	Выбирать проект при каждом запуске: локальные файлы и проекты сервера проектов
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
 Choose another project	Выбрать другой проект
 Choose file…	Выбрать файл…
@@ -399,6 +408,7 @@ Click to show the building in the site plan; right-click for new levels	Щёлк
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Щёлкните, чтобы показать ситуационный план зданий или всю установку в 3D-виде
 Click to show, right click for more	Щелчок — показать, правая кнопка — ещё
 Click two corners	Щёлкните два угла
+Click two corners of the area the picture of the device's part fills	Щёлкните два угла области, которую заполняет изображение изделия устройства
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Щёлкните два угла рамки структуры, затем задайте её идентификаторы в свойствах · Esc или правый щелчок для завершения
 Click two nodes to connect them	Щёлкните два узла, чтобы соединить их
 Click two points to measure from one to the other · Esc: stop	Щёлкните две точки, чтобы измерить от одной до другой · Esc: стоп
@@ -423,11 +433,11 @@ Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
-Close the start page	Закрыть начальную страницу
 Closed / filled	Замкнутый / с заливкой
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
 Closes the project, asking to save unsaved changes, and shows the start page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
+Codes of the classes	Коды классов
 Codes of the structure management	Коды управления структурой
 Collaboration	Совместная работа
 Collect texts from the project	Собрать тексты из проекта
@@ -481,7 +491,9 @@ Connectors	Разъёмы
 Connects free connection points of the selected symbols with facing ones	Соединяет свободные точки подключения выбранных символов с обращёнными к ним
 Connects to the project server and shows its projects, without the project of the last session	Подключается к серверу проектов и показывает его проекты, без проекта последнего сеанса
 Consecutive addresses from the start byte, in schematic order	Последовательные адреса от начального байта, в порядке схемы
-Contact image below coils	Зеркало контактов под катушками
+Contact image	Зеркало контактов
+Contact image of coils and overload relays	Зеркало контактов катушек и тепловых реле
+Contact image placed by hand	Зеркало контактов размещено вручную
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Содержимое неактивной опции скрыто: оно не отображается, не обрабатывается, не включается в отчёты и не экспортируется.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
@@ -604,6 +616,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Удале
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Удалено полностью: {} элементов компоновки, {} функций на страницах; {} функций остаются на страницах, которые нельзя редактировать
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Удаляет выбранные устройства из всего проекта: их функции на всех страницах, их места в компоновке шкафа и в 3D-виде, их данные устройства; выбранная клемма удаляется отдельно
 Deletes this copy of your changes for good	Окончательно удаляет эту копию ваших изменений
+Demo and example projects	Демонстрационный проект и примеры проектов
 Depth / mounted at	Глубина / монтаж на
 Depth below the ground	Глубина под землёй
 Depth from / to	Глубина от / до
@@ -708,6 +721,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Перетащите обозначение точки подключения выбранного символа, чтобы разместить его.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Перетащите конец выбранного провода, чтобы переместить только этот конец. Перетаскивание с Alt меняет Сохранять соединения на противоположное.
 Drag an entry into the page, or click it and then click into the page.	Перетащите запись на лист или щёлкните её, а затем щёлкните на листе.
+Drag the contact image of a selected symbol to place it by hand.	Перетащите зеркало контактов выбранного символа, чтобы разместить его вручную.
+Drag the contact image of the selected symbol to place it.	Перетащите зеркало контактов выбранного символа, чтобы разместить его.
 Drag the core designation or the cable tag of the selected wire to place it.	Перетащите обозначение жилы или обозначение кабеля выбранного провода, чтобы разместить их.
 Drag the name or the cross reference of the selected point to place it.	Перетащите имя или перекрёстную ссылку выбранной точки, чтобы разместить их.
 Drag the tag of the selected symbol to place it.	Перетащите обозначение выбранного символа, чтобы разместить его.
@@ -854,6 +869,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Имя файла
 File of another system (connector)	Файл другой системы (коннектор)
 File {}	Файл {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Файл › Начало при каждом запуске: последние проекты, демонстрационный проект и примеры и проекты сервера проектов
+File › Start: new, recent, demo and example projects and the tutorial	Файл › Начало: новые, последние, демонстрационные и примеры проектов и учебник
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
 Filled	С заливкой
@@ -1023,6 +1040,7 @@ Identifiers	Идентификаторы
 Identifiers in use that are not defined are reported by the check.	Используемые идентификаторы без определения выявляются проверкой.
 Identifiers of the structure management	Идентификаторы управления структурой
 Identifying letters	Буквенные коды
+Image drawn when the part has no picture	Изображение, рисуемое, если у изделия нет изображения
 Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Image…	Изображение…
 Import AutomationML…	Импортировать AutomationML…
@@ -1182,6 +1200,7 @@ Length of wires that are not routed in the panel layout	Длина провод�
 Length {} mm	Длина {} мм
 Let AI agents use the open project	Разрешить ИИ-агентам использовать открытый проект
 Letter codes	Буквенные коды
+Letters of the symbols	Буквы символов
 Letters of the symbols (not checked)	Буквы символов (без проверки)
 Letters, digits, space, - _ . (up to 64 characters)	Буквы, цифры, пробел, - _ . (до 64 символов)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Ярус многоярусной клеммы: верхние ярусы находятся на блоке предыдущей клеммы, или на блоке своего обозначения, если у одной из его клемм ярус задан на символе
@@ -1245,6 +1264,7 @@ Macros	Макросы
 Macros ({})	Макросы ({})
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
+Main part of the device	Основное изделие устройства
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
 Maker	Производитель
 Makes the current page content of the option	Делает текущий лист содержимым опции
@@ -1297,6 +1317,7 @@ Modifier keys	Клавиши-модификаторы
 Module area	Площадь модулей
 Module part; its size comes from the part	Изделие модуля; его размер берётся из изделия
 Modules on top of each other on a table	Модули друг над другом на столе
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Автоматы защиты двигателя, автоматические выключатели и другие основные функции перечисляют свои вспомогательные контакты
 Motors feed the short circuit	Двигатели подпитывают короткое замыкание
 Mounted on	Установлено на
 Mounting assistant: the panel items in mounting order with their place and part	Помощник монтажа: элементы компоновки в порядке монтажа с местом и изделием
@@ -1450,6 +1471,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Нет штекеров: сначала разместите на схеме контакты штекеров (группа символов «Штекеры»).
 No problems found	Проблем не найдено
+No project is open: open or create one	Нет открытого проекта: откройте или создайте проект
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
 No report pages to output	Нет листов отчётов для вывода
 No revision yet. Changes are tracked from the first revision on.	Ревизий пока нет. Изменения отслеживаются начиная с первой ревизии.
@@ -1532,6 +1554,7 @@ Open in a new page tab	Открыть в новой вкладке листа
 Open in new window	Открыть в новом окне
 Open link	Открыть ссылку
 Open local recovery copy	Открыть локальную копию восстановления
+Open or create a project first	Сначала откройте или создайте проект
 Open project	Открыть проект
 Open project server	Открыть сервер проектов
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Открывать проекты и файлы из Autodesk Vault, помещать проект, экспорты и 3D-модели в хранилище
@@ -1661,8 +1684,10 @@ Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Артикул стоек для спецификации; пусто: стойка из каталога длиной, равной расстоянию
+Part of the device by position	Изделие устройства по позиции
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
+Part of this function	Изделие этой функции
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
 Part selection…	Выбор изделия…
@@ -1686,6 +1711,7 @@ Pattern	Массив
 Pattern…	Массив…
 Peak power	Пиковая мощность
 Pick a part in the list.	Выберите изделие в списке.
+Picture of	Изображение из
 Pin-out	Распиновка
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
@@ -1720,6 +1746,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Заполнит�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заполнители, например {MOTOR}, в обозначениях, текстах и текстах функций заполняются при вставке.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Заполнители: {letter} буквенный код, {n} счётчик, {page} лист, {column} / {row} место главной функции
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заполнители: {n} счётчик (отдельно для каждого значения остального текста), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} соединения с одинаковым текстом получают общий номер.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заполнители: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Схемы размещения
 Places	Места
 Placing symbols	Размещение символов
@@ -1750,6 +1777,7 @@ Port A	Порт A
 Port B	Порт B
 Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
+Position in the parts list	Позиция в перечне элементов
 Position of the cursor	Положение курсора
 Position of the device tag (instead of the tag block)	Положение обозначения устройства (вместо блока обозначения)
 Position of the label (terminal number, address …)	Положение надписи (номер клеммы, адрес …)
@@ -2165,7 +2193,6 @@ Show in schematic	Показать на схеме
 Show in the schematic	Показать на схеме
 Show on the pages	Показывать на листах
 Show or hide panes; drag a tab to dock it elsewhere	Показать или скрыть панели; перетащите вкладку, чтобы закрепить её в другом месте
-Show project manager	Показать менеджер проектов
 Show the button of the Discord server	Показывать кнопку сервера Discord
 Show the details, the buttons and the note	Показать подробности, кнопки и заметку
 Show the enclosures bayed to this one as well	Показать также шкафы, пристыкованные к этому
@@ -2179,6 +2206,7 @@ Show the pane below its tabs	Показать панель под её вкла�
 Show the pane beside its tabs	Показать панель рядом с её вкладками
 Show the pane in a window of its own, to move to another monitor and maximize	Показать панель в отдельном окне, которое можно перенести на другой монитор и развернуть
 Show the ribbon	Показать ленту
+Show the start page	Показать начальную страницу
 Show this wire	Показать этот провод
 Show who may use the project	Показать, кто может использовать проект
 Shown	Показывается
@@ -2424,6 +2452,7 @@ The properties of the selection in a window beside the page	Свойства в�
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тем временем свойства были изменены на сервере проектов. Перезагрузка покажет их; введённое вами будет заменено.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка или монтажное основание; его принадлежности — крюки, зажимы и балласт
 The recalculation keeps frozen routes as long as they are still possible	При пересчёте зафиксированные трассы сохраняются, пока это возможно
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Отчёт «Итоги по каналам и рейкам (хлысты)» также перечисляет шины систем сборных шин
 The report as tables and report pages	Протокол в виде таблиц и страниц отчётов
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Лента с вкладкой Файл заменяет меню; Ctrl+Shift+P находит любую команду.
 The rooms of the level side by side; click the level again for all of the plant	Помещения этажа рядом друг с другом; щёлкните этаж ещё раз, чтобы увидеть всю установку
@@ -2630,6 +2659,7 @@ Withdraw	Отозвать
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорной точки установка измеряется от начала координат, север — назад.
 Without approvers a new revision is released directly.	Без утверждающих новая ревизия выпускается сразу.
 Without bus system	Без шинной системы
+Without picture	Без изображения
 Without power loss data: {}	Без данных о потерях мощности: {}
 Work area	Рабочая область
 Work area {}	Рабочая область {}

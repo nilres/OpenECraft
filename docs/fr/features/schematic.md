@@ -116,7 +116,18 @@ conviennent pas et les classes que le projet ne connaît pas, et *Renommer les
 appareils* les renomme avec toutes leurs fonctions (un repère déjà pris reçoit le
 numéro suivant). Sans choix, les appareils reçoivent les lettres de leurs symboles et
 rien n'est vérifié. Les plugins ajoutent leurs propres schémas, aussi avec leurs
-propres classes. Ligne de commande : `letter_schemes`, `list_letter_classes`.
+propres classes.
+
+*Codes des classes* sous le choix liste chaque classe avec les lettres de ses symboles et
+son code, et les codes peuvent y être modifiés : le schéma devient alors celui du projet
+(*Codes lettres du projet*), en partant des codes du schéma choisi auparavant ; une
+classe sans code donne à ses appareils les lettres de leurs symboles. Un modèle de projet
+transmet les codes à chaque projet créé à partir de lui, ainsi une entreprise garde ses
+lettres (`-QA1` contacteur, `-KF1` relais, `-TB1` alimentation) dans son modèle. Les
+appareils déjà placés, et ceux copiés avec des pages ou des macros d'autres projets,
+gardent leur repère jusqu'à ce qu'ils soient renommés. Ligne de commande :
+`letter_schemes`, `list_letter_classes`, `list_letter_codes`, `set_letter_code`,
+`renumber_devices --letter_codes`.
 
 **Types.** L'aspect type de l'IEC 81346-1:2022 (`%`) est le type attribué dans la
 propriété *Désignation de type (%)* d'un appareil, sinon la référence de type de son
@@ -171,6 +182,17 @@ Il en va de même d'un renvoi dont le nom court est aussi le nom complet d'une a
 sous le réglage de la page est un réglage utilisateur : le nom de page des projets créés
 avec *Nouveau projet* (un modèle de projet apporte le sien).
 
+Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
+droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
+les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
+pour les autres appareils à contacts auxiliaires* en donne une aussi aux
+disjoncteurs-moteurs, aux disjoncteurs et aux autres fonctions principales, qui liste
+leurs contacts. *Sous le symbole* ou *En bas de la page* règle où elle se trouve ; un
+symbole peut avoir son propre emplacement dans *Placement des propriétés*, et faire
+glisser l'image de contacts d'un symbole sélectionné la place manuellement
+(*Réinitialiser* la remet en place). Commandes :
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
 renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant
 (flèche à gauche ou vers le haut) qu'aux points sortants de la page précédente : un `+24V`
@@ -178,6 +200,18 @@ sur de nombreuses pages montre la page suivante et la précédente au lieu d'une
 liste. Si le conducteur arrive en plusieurs points de la page suivante, le point sortant
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
+
+Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
+même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
+`{column}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que
+le conducteur atteint d'abord depuis la contrepartie (une borne, une broche de
+connecteur ou un point de raccordement d'un appareil sur sa page), `{device.short}` ce
+repère sans la structure égale à celle du point, `{pin}` son point de raccordement
+(`A1`, la borne `3@2`, avec son point de raccordement `1:a`).
+`{device.short}:{pin} {ref}` affiche `-XD1:1:a /3.2`. Un espace réservé sans valeur
+emporte le texte jusqu'au suivant, de sorte qu'un point dont le conducteur n'atteint
+aucun appareil n'affiche que `/3.2`. Un point d'interruption peut avoir son propre texte
+dans sa propriété *Texte du renvoi*. Commande : `set_cross_references --interruption_text`.
 
 Le nom et le renvoi d'un point d'interruption suivent la flèche : pour les points
 horizontaux, le nom au-dessus et le renvoi au-dessous du conducteur, se terminant au

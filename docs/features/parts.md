@@ -74,7 +74,11 @@ in the app storage (desktop) / local storage (browser).
   procedural faces filled from their boundary;
 - **IFC**: tessellated, faceted and extruded bodies of all products, placed and
   converted to mm;
-- **JT**: the tri-strip meshes of JT 8 files.
+- **JT**: the tri-strip meshes of JT 8 files;
+- **SolidCraft** (`.sc`): the bodies of the model SolidCraft keeps with a design, placed
+  by its components; planes and the NURBS form of curved faces tessellated exactly, mesh
+  bodies as they are. A design saved without its model cache is read only when it holds
+  mesh bodies alone.
 
 The model of an enclosure's mounting plate, a separate file such as the `CAD_MPL_…` file
 of Rittal's CAD models, is read with *Import its model…* under *Mounting plate*: its

@@ -93,7 +93,7 @@ impl AttachmentKind {
         match ext {
             "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" => AttachmentKind::Image,
             "svg" | "dxf" | "dwg" => AttachmentKind::Drawing,
-            "step" | "stp" | "iges" | "igs" | "x_t" | "x_b" | "xmt_txt" | "xmt_bin" | "stl" | "obj" | "jt" | "ifc" => AttachmentKind::Model3d,
+            "step" | "stp" | "iges" | "igs" | "x_t" | "x_b" | "xmt_txt" | "xmt_bin" | "stl" | "obj" | "jt" | "ifc" | "sc" => AttachmentKind::Model3d,
             "json" if lower.contains("macro") => AttachmentKind::Macro,
             "pdf" if lower.contains("manual") || lower.contains("handbuch") => AttachmentKind::Manual,
             "pdf" if lower.contains("cert") || lower.contains("zert") => AttachmentKind::Certificate,

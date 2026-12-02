@@ -2,7 +2,8 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{InterruptionMode, XrefPage, XrefStructure};
+use openecraft_core::model::{ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::references;
 use egui::RichText;
 
 pub fn structure_title(s: XrefStructure) -> &'static str {
@@ -26,6 +27,13 @@ pub fn interruption_title(m: InterruptionMode) -> &'static str {
         InterruptionMode::Star => tr("Star: the first point refers to all, the others to it"),
         InterruptionMode::Pairs => tr("Pairs in schematic order (1-2, 3-4 …)"),
         InterruptionMode::Chain => tr("Chain: outgoing points to the next page, incoming points to the previous one"),
+    }
+}
+
+pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {
+    match p {
+        ContactImagePlace::Symbol => tr("Below the symbol"),
+        ContactImagePlace::PageBottom => tr("At the bottom of the page"),
     }
 }
 
@@ -69,11 +77,42 @@ impl App {
             for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
                 ui.radio_value(&mut x.interruptions, m, interruption_title(m));
             }
+            ui.horizontal(|ui| {
+                ui.label(tr("Cross reference text"));
+                ui.add(egui::TextEdit::singleline(&mut x.interruption_text).desired_width(220.0))
+                    .on_hover_text(tr("An interruption point can have its own in its property Cross reference text"));
+            });
+            ui.label(RichText::new(tr("Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}")).small());
+            let reference = format!("{}3{}2", x.prefix, x.separator);
+            let sample = |name: &str| {
+                Some(match name {
+                    "ref" => format!("=DIS+C1{reference}"),
+                    "page" => "3".into(),
+                    "column" => "2".into(),
+                    "device" => "=SUP+C1-XD1".into(),
+                    "device.short" => "-XD1".into(),
+                    "pin" => "1".into(),
+                    "label" => "L+".into(),
+                    _ => return None,
+                })
+            };
+            let pattern = if x.interruption_text.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT } else { x.interruption_text.as_str() };
+            ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
             ui.separator();
             let mut image = !x.hide_contact_image;
-            if ui.checkbox(&mut image, tr("Contact image below coils")).changed() {
+            if ui.checkbox(&mut image, tr("Contact image of coils and overload relays")).changed() {
                 x.hide_contact_image = !image;
             }
+            ui.add_enabled_ui(image, |ui| {
+                ui.checkbox(&mut x.contact_image_devices, tr("Also for other devices with auxiliary contacts"))
+                    .on_hover_text(tr("Motor protection switches, circuit breakers and other main functions list their auxiliary contacts"));
+                ui.horizontal(|ui| {
+                    for p in ContactImagePlace::ALL {
+                        ui.radio_value(&mut x.contact_image_place, p, contact_image_place_title(p));
+                    }
+                });
+                ui.label(RichText::new(tr("Drag the contact image of a selected symbol to place it by hand.")).small());
+            });
         });
     }
 }

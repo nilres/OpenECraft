@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
+A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Bobina relè ausiliario R (JIS)
 B10d	B10d
 Ball valve	Valvola a sfera
 Bare conductor	Conduttore spelato
+Bars needed	Barre necessarie
 Basis	Base
 Battery	Batteria
 Battery capacity	Capacità della batteria
@@ -170,6 +172,7 @@ Cable route	Percorso cavo
 Cable sizing	Dimensionamento dei cavi
 Cable sizing (voltage drop)	Dimensionamento cavi (caduta di tensione)
 Cable ties	Fascette
+Cable totals per type	Totali cavi per tipo
 Cable tray	Passerella portacavi
 Cable trench	Trincea per cavi
 Cable type	Tipo di cavo
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo sp
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
 Copper-bonded steel	Acciaio ramato
 Cores used	Anime utilizzate
+Cores × cross-section	Anime × sezione
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	L'angolo a pagina {} non corrisponde ai suoi conduttori: serve un conduttore in ciascuna delle sue due direzioni e nessun punto di collegamento lì
 Counter contact NC	Contatto NC del contatore
 Counter contact NC, cam operated	Contatto NC del contatore, azionato a camma
@@ -459,6 +463,7 @@ Driven by	Azionato da
 Driven machine	Macchina azionata
 Drives	Azionamenti
 Drop-out time	Tempo di rilascio
+Duct and rail totals (stock bars)	Totali canaline e guide (barre)
 Duct fill levels	Livelli di riempimento delle canaline
 Duct frame with rails	Telaio canaline con guide
 Duty type	Tipo di servizio
@@ -684,6 +689,7 @@ Hand	Manuale
 Hardware version	Versione hardware
 Harness nailboard drawing to scale (SVG)	Disegno in scala della tavola chiodata del cablaggio (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Cablaggio {}: il collegamento {} – {} non esiste nello schema
+Harnesses in 3D (SolidCraft)	Cablaggi in 3D (SolidCraft)
 Hazardous area zone	Zona Ex
 Heat exchanger	Scambiatore di calore
 Heater	Riscaldatore
@@ -838,6 +844,7 @@ Length (m)	Lunghezza (m)
 Length (mm)	Lunghezza (mm)
 Length known (not calculated)	Lunghezza nota (non calcolata)
 Letter codes of the device tags	Codici letterali delle sigle dispositivo
+Letter codes of the project	Codici letterali del progetto
 Letter landscape	Letter orizzontale
 Letters (A, B, C)	Lettere (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Lettere precedenti alla IEC 81346: -K1 relè e contattore, -H1 lampada di segnalazione, -V1 diodo, -Y1 elettrovalvola
@@ -874,6 +881,7 @@ Machine (example identifiers)	Macchina (identificatori di esempio)
 Machine frame	Telaio della macchina
 Machine number	Numero macchina
 Macro	Macro
+Macro {} has no variant {}	La macro {} non ha la variante {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
 Main bonding	Collegamento equipotenziale principale
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Non è un file di scheda KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Non è una netlist KiCad (in KiCad: File › Export › Netlist, formato KiCad)
 Not a KiCad symbol library (.kicad_sym)	Non è una libreria di simboli KiCad (.kicad_sym)
 Not a PDF file	Non è un file PDF
+Not a SolidCraft design (.sc)	Non è un progetto SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Non è un file di richieste di modifica: manca la colonna \"Number\"
 Not a change request file: {}	Non è un file di richieste di modifica: {}
 Not a check scheme: {}	Non è uno schema di verifica: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Layout del quadro in 3D (IGES)
 Panel layout in 3D (JT)	Layout del quadro in 3D (JT)
 Panel layout in 3D (Parasolid XT)	Layout del quadro in 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Layout del quadro in 3D (STEP)
+Panel layout in 3D (SolidCraft)	Layout del quadro in 3D (SolidCraft)
 Panel layout in 3D (glTF)	Layout del quadro in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout del quadro in 3D per FreeCAD (macro)
 Panel layout settings	Impostazioni layout quadro
@@ -1583,7 +1593,6 @@ Signal and operating devices	Dispositivi di segnalazione e comando
 Signal devices	Dispositivi di segnalazione
 Signal name	Nome del segnale
 Signal range	Campo del segnale
-Signal type	Tipo di segnale
 Signed by	Firmato da
 Signed on	Firmato il
 Silencer	Silenziatore
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	Stazione {}: il sistema bus {} non esis
 Steam	Vapore
 Steel, hot-dip galvanised	Acciaio zincato a caldo
 Stock	Giacenza
+Stock length (mm)	Lunghezza di magazzino (mm)
 Stop category	Categoria di arresto
 Storage temperature range	Campo di temperatura di immagazzinamento
 Straight	Dritta
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	L'identificatore di struttura {} non è definito nella gestione strutture
 Structure identifier {} must not contain blanks or the signs = + - & # / :	L'identificatore di struttura {} non deve contenere spazi né i segni = + - & # / :
 Structure identifiers	Identificatori di struttura
+Structure overview	Panoramica strutture
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Sottoclassi dell'edizione 2009: -KF1 relè, -QA1 contattore, -SF1 pulsante
 Subnet mask	Subnet mask
 Subproject {} is already out	Il sottoprogetto {} è già estratto
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	Il file DXF non contiene null
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
+The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
+The SolidCraft design is damaged	Il progetto SolidCraft è danneggiato
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Il progetto SolidCraft è stato salvato senza il suo modello: salvarlo in SolidCraft con la cache del modello
 The answer is OK, Not OK or Not applicable, not {}	La risposta è OK, Non conforme o Non applicabile, non {}
 The archive contains no project	L'archivio non contiene alcun progetto
 The archive has no manifest	L'archivio non ha un manifest
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Il costruttore del qu
 The board has no outline on the layer Edge.Cuts	La scheda non ha un contorno sul livello Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Gli armadi affiancati nel loro locale: pianta a L, parete interna, porta e finestra, gli armadi al loro posto, una guida con una presa su una parete, una lampada di emergenza a parete e una passerella portacavi sotto il soffitto.
 The cable of {} needs at least {} cores	Il cavo di {} richiede almeno {} anime
+The codes set class by class for this project; a project template passes them on	I codici impostati classe per classe per questo progetto; un modello di progetto li trasmette
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
 The coordinates of the reference point must be numbers	Le coordinate del punto di riferimento devono essere numeri
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	L'ultima pagina non può essere eliminata
 The letter code scheme needs a name	Lo schema di codici letterali richiede un nome
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	I livelli dei morsetti a più livelli: i morsetti con lo stesso numero sono stati messi su livelli nel loro ordine
+The library holds {} macros; name one	La libreria contiene {} macro; indicarne una
 The macro box has no items left	Il riquadro macro non ha più elementi
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title blocks and report forms	Cartigli e moduli di report
 To order	Da ordinare
 Total length (m)	Lunghezza totale (m)
+Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
 Total weight	Peso totale
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili
@@ -1907,6 +1924,7 @@ Unknown cable {}	Cavo sconosciuto {}
 Unknown device: {}	Dispositivo sconosciuto: {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
 Unknown job {}	Commessa sconosciuta {}
+Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
 Unknown macro box	Riquadro macro sconosciuto
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
@@ -1926,6 +1944,7 @@ Valve function	Funzione della valvola
 Valve terminal	Isola di valvole
 Valve, solenoid valve	Valvola, elettrovalvola
 Var-hour meter	Contatore di energia reattiva
+Variant {} is the macro itself; delete the macro instead	La variante {} è la macro stessa; eliminare invece la macro
 Varistor	Varistore
 Varmeter	Varmetro
 Vector group	Gruppo vettoriale

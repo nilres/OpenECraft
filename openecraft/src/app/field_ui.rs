@@ -463,15 +463,15 @@ impl App {
                         }
                     });
                     ui.horizontal(|ui| {
-                        ui.add(egui::DragValue::new(&mut s.width).speed(5.0).range(0.0..=2000.0));
-                        ui.add(egui::DragValue::new(&mut s.height).speed(5.0).range(0.0..=500.0));
+                        ui.add(egui::DragValue::new(&mut s.width).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false));
+                        ui.add(egui::DragValue::new(&mut s.height).speed(5.0).range(0.0..=500.0).clamp_existing_to_range(false));
                     });
                     ui.menu_button(if s.classes == 0 { tr("all") } else { tr("some") }, |ui| classes_ui(ui, &mut s.classes));
                     ui.checkbox(&mut s.divider, "");
-                    ui.add(egui::DragValue::new(&mut s.reserve).speed(1.0).range(0.0..=90.0).suffix(" %"));
-                    ui.add(egui::DragValue::new(&mut s.length).speed(0.1).range(0.0..=10000.0).suffix(" m").custom_formatter(|v, _| if v == 0.0 { format!("{:.1} m", lengths[i]) } else { format!("{v:.1} m") }))
+                    ui.add(egui::DragValue::new(&mut s.reserve).speed(1.0).range(0.0..=90.0).clamp_existing_to_range(false).suffix(" %"));
+                    ui.add(egui::DragValue::new(&mut s.length).speed(0.1).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" m").custom_formatter(|v, _| if v == 0.0 { format!("{:.1} m", lengths[i]) } else { format!("{v:.1} m") }))
                         .on_hover_text(tr("0 = from the node positions"));
-                    ui.add(egui::DragValue::new(&mut s.bend_radius).speed(5.0).range(0.0..=2000.0).suffix(" mm"));
+                    ui.add(egui::DragValue::new(&mut s.bend_radius).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
                     ui.add(egui::TextEdit::singleline(&mut s.part).desired_width(90.0).hint_text(tr("part number")));
                     match fill(s.id) {
                         Some(u) => ui.label(match u.fill(s) {
@@ -499,7 +499,7 @@ impl App {
                 for (i, pl) in f.places.iter_mut().enumerate() {
                     ui.add(egui::TextEdit::singleline(&mut pl.tag).desired_width(110.0).font(egui::TextStyle::Monospace));
                     node_combo(ui, ("fp", i), &mut pl.node);
-                    ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
+                    ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -663,7 +663,7 @@ impl App {
                     }
                 });
                 ui.add(egui::TextEdit::singleline(&mut b.cross_section).desired_width(40.0).hint_text("mm²"));
-                ui.add(egui::DragValue::new(&mut b.length).speed(0.1).range(0.0..=1000.0).suffix(" m"));
+                ui.add(egui::DragValue::new(&mut b.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
                 ui.add(egui::TextEdit::singleline(&mut b.part).desired_width(90.0).hint_text(tr("part number")));
                 if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                     remove = Some(i);
@@ -729,7 +729,7 @@ impl App {
                         }
                     });
                     ui.add(egui::TextEdit::singleline(&mut a.part).desired_width(110.0).hint_text(tr("part number")));
-                    ui.add(egui::DragValue::new(&mut a.count).range(1..=999));
+                    ui.add(egui::DragValue::new(&mut a.count).range(1..=999).clamp_existing_to_range(false));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -749,19 +749,19 @@ impl App {
         let r = &mut self.session.prj.field.rules;
         egui::Grid::new("frules").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Reserve per cable end"));
-            ui.add(egui::DragValue::new(&mut r.reserve).speed(0.1).range(0.0..=20.0).suffix(" m"));
+            ui.add(egui::DragValue::new(&mut r.reserve).speed(0.1).range(0.0..=20.0).clamp_existing_to_range(false).suffix(" m"));
             ui.end_row();
             ui.label(tr("Length inside an enclosure"));
-            ui.add(egui::DragValue::new(&mut r.cabinet).speed(0.1).range(0.0..=20.0).suffix(" m"));
+            ui.add(egui::DragValue::new(&mut r.cabinet).speed(0.1).range(0.0..=20.0).clamp_existing_to_range(false).suffix(" m"));
             ui.end_row();
             ui.label(tr("Cut length step"));
-            ui.add(egui::DragValue::new(&mut r.cut).speed(0.1).range(0.0..=50.0).suffix(" m"));
+            ui.add(egui::DragValue::new(&mut r.cut).speed(0.1).range(0.0..=50.0).clamp_existing_to_range(false).suffix(" m"));
             ui.end_row();
             ui.label(tr("Maximum fill of a carrier"));
-            ui.add(egui::DragValue::new(&mut r.fill).speed(1.0).range(1.0..=100.0).suffix(" %"));
+            ui.add(egui::DragValue::new(&mut r.fill).speed(1.0).range(1.0..=100.0).clamp_existing_to_range(false).suffix(" %"));
             ui.end_row();
             ui.label(tr("Bend radius in drag chains"));
-            ui.add(egui::DragValue::new(&mut r.bend_factor).speed(0.5).range(1.0..=30.0).suffix(" × Ø"));
+            ui.add(egui::DragValue::new(&mut r.bend_factor).speed(0.5).range(1.0..=30.0).clamp_existing_to_range(false).suffix(" × Ø"));
             ui.end_row();
             ui.label(tr("Main earthing terminal"));
             ui.text_edit_singleline(&mut r.main_earth);

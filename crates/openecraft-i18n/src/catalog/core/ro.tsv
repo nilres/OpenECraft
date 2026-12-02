@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
+A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Bobină de releu auxiliar R (JIS)
 B10d	B10d
 Ball valve	Robinet cu bilă
 Bare conductor	Conductor dezizolat
+Bars needed	Bare necesare
 Basis	Bază
 Battery	Baterie
 Battery capacity	Capacitatea bateriei
@@ -170,6 +172,7 @@ Cable route	Traseu de cablu
 Cable sizing	Dimensionarea cablurilor
 Cable sizing (voltage drop)	Dimensionare cabluri (cădere de tensiune)
 Cable ties	Coliere de cablu
+Cable totals per type	Totaluri cabluri pe tip
 Cable tray	Jgheab de cabluri
 Cable trench	Șanț de cabluri
 Cable type	Tip de cablu
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Bara de cupru {}: {} mm este prea gros
 Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită {} îndoiri
 Copper-bonded steel	Oțel cuprat
 Cores used	Fire utilizate
+Cores × cross-section	Conductoare × secțiune
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Colțul de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în fiecare dintre cele două direcții și niciun punct de conexiune acolo
 Counter contact NC	Contact de contor NÎ
 Counter contact NC, cam operated	Contact de contor NÎ, acționat cu camă
@@ -459,6 +463,7 @@ Driven by	Antrenat de
 Driven machine	Mașină antrenată
 Drives	Acționări
 Drop-out time	Timp de revenire
+Duct and rail totals (stock bars)	Totaluri canale și șine (bare)
 Duct fill levels	Grade de umplere ale canalelor de cablu
 Duct frame with rails	Cadru de canale cu șine
 Duty type	Regim de funcționare
@@ -684,6 +689,7 @@ Hand	Manual
 Hardware version	Versiune hardware
 Harness nailboard drawing to scale (SVG)	Desen de planșetă a cablajului la scară (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Cablajul {}: conexiunea {} – {} nu există în schemă
+Harnesses in 3D (SolidCraft)	Cablaje în 3D (SolidCraft)
 Hazardous area zone	Zonă cu pericol de explozie
 Heat exchanger	Schimbător de căldură
 Heater	Încălzitor
@@ -838,6 +844,7 @@ Length (m)	Lungime (m)
 Length (mm)	Lungime (mm)
 Length known (not calculated)	Lungime cunoscută (necalculată)
 Letter codes of the device tags	Codurile de litere ale identificatorilor de dispozitiv
+Letter codes of the project	Codurile de litere ale proiectului
 Letter landscape	Letter vedere
 Letters (A, B, C)	Litere (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litere dinainte de IEC 81346: -K1 releu și contactor, -H1 lampă de semnalizare, -V1 diodă, -Y1 electrovalvă
@@ -874,6 +881,7 @@ Machine (example identifiers)	Mașină (identificatori exemplu)
 Machine frame	Cadrul mașinii
 Machine number	Număr mașină
 Macro	Macro
+Macro {} has no variant {}	Macro-ul {} nu are varianta {}
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Nu este un fișier de placă KiCad (.kicad_p
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Nu este o listă de conexiuni KiCad (în KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	Nu este o bibliotecă de simboluri KiCad (.kicad_sym)
 Not a PDF file	Nu este un fișier PDF
+Not a SolidCraft design (.sc)	Nu este un proiect SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Nu este un fișier de cereri de modificare: lipsește coloana \"Number\"
 Not a change request file: {}	Nu este un fișier de cereri de modificare: {}
 Not a check scheme: {}	Nu este o schemă de verificare: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Amplasare în tablou în 3D (IGES)
 Panel layout in 3D (JT)	Amplasare în tablou în 3D (JT)
 Panel layout in 3D (Parasolid XT)	Amplasare în tablou în 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Amplasare în tablou în 3D (STEP)
+Panel layout in 3D (SolidCraft)	Amplasare în tablou în 3D (SolidCraft)
 Panel layout in 3D (glTF)	Amplasare în tablou în 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Amplasare în tablou în 3D pentru FreeCAD (macro)
 Panel layout settings	Setări amplasare în tablou
@@ -1583,7 +1593,6 @@ Signal and operating devices	Dispozitive de semnalizare și comandă
 Signal devices	Dispozitive de semnalizare
 Signal name	Nume semnal
 Signal range	Domeniu de semnal
-Signal type	Tip de semnal
 Signed by	Semnat de
 Signed on	Semnat la
 Silencer	Amortizor de zgomot
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} 
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
 Stock	Stoc
+Stock length (mm)	Lungime de stoc (mm)
 Stop category	Categorie de oprire
 Storage temperature range	Domeniu de temperatură de depozitare
 Straight	Dreaptă
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
 Structure identifiers	Identificatori de structură
+Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
 Subnet mask	Mască de subrețea
 Subproject {} is already out	Subproiectul {} este deja extras
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	Fișierul DXF nu conține nim
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
+The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
+The SolidCraft design is damaged	Proiectul SolidCraft este deteriorat
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Proiectul SolidCraft a fost salvat fără modelul său: salvați-l în SolidCraft cu memoria cache a modelului
 The answer is OK, Not OK or Not applicable, not {}	Răspunsul este OK, Neconform sau Nu se aplică, nu {}
 The archive contains no project	Arhiva nu conține niciun proiect
 The archive has no manifest	Arhiva nu are manifest
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Producătorul ansambl
 The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
+The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
+The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
 The macro box has no items left	Caseta macro nu mai are elemente
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title blocks and report forms	Cartușe și formulare de raport
 To order	De comandat
 Total length (m)	Lungime totală (m)
+Total length (mm)	Lungime totală (mm)
 Total price	Preț total
 Total weight	Greutate totală
 Touch sensor, 2-wire	Senzor tactil, 2 fire
@@ -1907,6 +1924,7 @@ Unknown cable {}	Cablu necunoscut {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
 Unknown job {}	Comandă de lucru necunoscută {}
+Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown macro box	Casetă macro necunoscută
 Unknown name {} in the formula	Nume necunoscut {} în formulă
@@ -1926,6 +1944,7 @@ Valve function	Funcție de supapă
 Valve terminal	Insulă de ventile
 Valve, solenoid valve	Ventil, electrovalvă
 Var-hour meter	Contor de energie reactivă
+Variant {} is the macro itself; delete the macro instead	Varianta {} este macro-ul însuși; ștergeți în schimb macro-ul
 Varistor	Varistor
 Varmeter	Varmetru
 Vector group	Grupă de conexiuni

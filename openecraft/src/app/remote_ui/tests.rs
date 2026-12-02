@@ -515,7 +515,7 @@ fn a_link_opens_its_server_project_instead_of_the_one_of_the_last_session() {
     let linked = ServerProject { url: "http://127.0.0.1:9/?synthetic-link".into(), name: "1E62".into() };
     let app = |link: Option<ServerProject>| {
         let mut storage = MemoryStorage::default();
-        let shell = crate::app::ShellState { update_check: false, ..Default::default() };
+        let shell = crate::app::ShellState { update_check: false, startup: crate::startup::Startup::ReopenLast, startup_migrated: true, ..Default::default() };
         crate::stored::set(&mut storage, crate::app::UI_KEY, &shell);
         crate::stored::set(&mut storage, crate::app::SERVER_PROJECT_KEY, &Some(last.clone()));
         let mut creation = eframe::CreationContext::_new_kittest(egui::Context::default());

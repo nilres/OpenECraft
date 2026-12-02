@@ -319,10 +319,37 @@ pub enum SymbolDomain {
     Process,
 }
 
+/// The part whose picture a part picture placeholder shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PictureSource {
+    /// The n-th part of the device (1: its main part).
+    Part(usize),
+    /// The part assigned to the function of the symbol.
+    Function,
+}
+
+impl Default for PictureSource {
+    fn default() -> Self {
+        PictureSource::Part(1)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Prim {
     /// Embedded bitmap with local corners in texture order (top left clockwise).
     Image { name: String, data: openecraft_parts::Shared<String>, corners: [P; 4] },
+    /// Placeholder for the product picture of a part of the device, fitted into the
+    /// corners keeping its aspect ratio and drawn upright; `name` / `data` is the
+    /// bitmap drawn when the part has no picture (empty: nothing).
+    PartPicture {
+        source: PictureSource,
+        corners: [P; 4],
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        name: String,
+        #[serde(default, skip_serializing_if = "is_empty_data")]
+        data: openecraft_parts::Shared<String>,
+    },
     Line { a: P, b: P, dashed: bool },
     Poly { pts: Vec<P>, closed: bool, fill: bool },
     /// Vector path with an explicit stroke from a symbol library.
@@ -332,6 +359,10 @@ pub enum Prim {
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
     PropertyBlock(PropertyBlock),
+}
+
+fn is_empty_data(data: &openecraft_parts::Shared<String>) -> bool {
+    data.is_empty()
 }
 
 /// Function of a fluid port, independently of its printed connection designation.
@@ -379,6 +410,37 @@ impl PlcChannel {
     }
 }
 
+/// Direction and signal of a single PLC connection point (`Func::Plc` without channels).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PlcPoint {
+    DigitalInput,
+    DigitalOutput,
+    AnalogInput,
+    AnalogOutput,
+}
+
+impl PlcPoint {
+    pub const ALL: [PlcPoint; 4] = [PlcPoint::DigitalInput, PlcPoint::DigitalOutput, PlcPoint::AnalogInput, PlcPoint::AnalogOutput];
+
+    pub fn input(self) -> bool {
+        matches!(self, PlcPoint::DigitalInput | PlcPoint::AnalogInput)
+    }
+
+    pub fn analog(self) -> bool {
+        matches!(self, PlcPoint::AnalogInput | PlcPoint::AnalogOutput)
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            PlcPoint::DigitalInput => tr("PLC digital input"),
+            PlcPoint::DigitalOutput => tr("PLC digital output"),
+            PlcPoint::AnalogInput => tr("PLC analog input"),
+            PlcPoint::AnalogOutput => tr("PLC analog output"),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct AnalogSignal {
     /// Authored physical signal terminal, independent of the order of the pins.
@@ -410,6 +472,7 @@ pub struct SymbolDef {
     /// Default identifying letter (IEC 81346 style).
     pub letter: &'static str,
     pub func: Func,
+    pub plc_point: Option<PlcPoint>,
     pub plc_channel: Option<PlcChannel>,
     pub plc_channels: Vec<PlcChannelDef>,
     pub prims: Vec<Prim>,
@@ -443,19 +506,17 @@ impl SymbolDef {
     }
 
     pub fn digital_input(&self) -> Option<bool> {
-        match self.key {
-            "plc_in" => Some(true),
-            "plc_out" => Some(false),
-            _ => self.plc_channel.as_ref().filter(|c| c.analog.is_none()).map(|c| c.input),
+        match self.plc_point {
+            Some(point) => (!point.analog()).then_some(point.input()),
+            None => self.plc_channel.as_ref().filter(|c| c.analog.is_none()).map(|c| c.input),
         }
     }
 
     /// Direction of a single analog PLC point (word address such as `IW64`).
     pub fn analog_input(&self) -> Option<bool> {
-        match self.key {
-            "plc_ai" => Some(true),
-            "plc_ao" => Some(false),
-            _ => self.plc_channel.as_ref().filter(|c| c.analog.is_some()).map(|c| c.input),
+        match self.plc_point {
+            Some(point) => point.analog().then_some(point.input()),
+            None => self.plc_channel.as_ref().filter(|c| c.analog.is_some()).map(|c| c.input),
         }
     }
 
@@ -637,6 +698,7 @@ struct Def {
     category: Category,
     letter: &'static str,
     func: Func,
+    plc_point: Option<PlcPoint>,
     label: &'static str,
     auto_number: bool,
     show_tag: bool,
@@ -651,6 +713,7 @@ fn def(key: &'static str, name: &'static str, category: Category, letter: &'stat
         category,
         letter,
         func,
+        plc_point: None,
         label: "",
         auto_number: false,
         show_tag: func.has_tag(),
@@ -668,6 +731,10 @@ impl Def {
         self.auto_number = true;
         self
     }
+    fn plc(mut self, point: PlcPoint) -> Self {
+        self.plc_point = Some(point);
+        self
+    }
     fn build(self, b: &mut B) -> SymbolDef {
         let bounds = bounds_of(&b.prims, b.pins.iter().map(|x| x.pos));
         SymbolDef {
@@ -677,6 +744,7 @@ impl Def {
             library: "",
             letter: self.letter,
             func: self.func,
+            plc_point: self.plc_point,
             plc_channel: None,
             plc_channels: Vec::new(),
             prims: std::mem::take(&mut b.prims),
@@ -704,7 +772,7 @@ pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
                 bounds.extend(*b);
             }
             Prim::Poly { pts, .. } | Prim::Path {pts,..} => pts.iter().for_each(|q| bounds.extend(*q)),
-            Prim::Image { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
+            Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => corners.iter().for_each(|q| bounds.extend(*q)),
             Prim::Circle { c, r, .. } => {
                 bounds.extend(p(c.x - r, c.y - r));
                 bounds.extend(p(c.x + r, c.y + r));
@@ -1281,7 +1349,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.field(FieldKind::Label, 0.0, 3.2, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, 4.5, 1.8, Left);
     b.pin(0.0, -4.0, "");
-    let mut t = def("plc_in", "PLC digital input", C::Plc, "A", Func::Plc).label("I0.0");
+    let mut t = def("plc_in", "PLC digital input", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalInput).label("I0.0");
     t.show_tag = false;
     v.push(t.build(&mut b));
 
@@ -1289,7 +1357,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.field(FieldKind::Label, 0.0, -2.8, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, -4.5, 1.8, Left);
     b.pin(0.0, 4.0, "");
-    let mut t = def("plc_out", "PLC digital output", C::Plc, "A", Func::Plc).label("Q0.0");
+    let mut t = def("plc_out", "PLC digital output", C::Plc, "A", Func::Plc).plc(PlcPoint::DigitalOutput).label("Q0.0");
     t.show_tag = false;
     v.push(t.build(&mut b));
 
@@ -1302,7 +1370,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.field(FieldKind::Label, 0.0, 3.2, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, 4.5, 1.8, Left);
     b.pin(0.0, -4.0, "");
-    let mut t = def("plc_ai", "PLC analog input", C::Plc, "A", Func::Plc).label("IW64");
+    let mut t = def("plc_ai", "PLC analog input", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogInput).label("IW64");
     t.show_tag = false;
     v.push(t.build(&mut b));
 
@@ -1311,7 +1379,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.field(FieldKind::Label, 0.0, -2.8, 2.0, Center);
     b.field(FieldKind::Tag, 5.6, -4.5, 1.8, Left);
     b.pin(0.0, 4.0, "");
-    let mut t = def("plc_ao", "PLC analog output", C::Plc, "A", Func::Plc).label("QW64");
+    let mut t = def("plc_ao", "PLC analog output", C::Plc, "A", Func::Plc).plc(PlcPoint::AnalogOutput).label("QW64");
     t.show_tag = false;
     v.push(t.build(&mut b));
 

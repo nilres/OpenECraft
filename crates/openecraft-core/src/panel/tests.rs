@@ -250,6 +250,15 @@ fn cut_pieces_by_part_enclosure_and_length() {
 }
 
 #[test]
+fn bars_needed_first_fit_decreasing() {
+    assert_eq!(bars_needed(&[], 2000.0), 0);
+    assert_eq!(bars_needed(&[1200.0, 900.0, 700.0], 2000.0), 2);
+    assert_eq!(bars_needed(&[2000.0, 2000.0], 2000.0), 2, "pieces of the stock length");
+    assert_eq!(bars_needed(&[4500.0, 1500.0], 2000.0), 3, "two whole bars, the rest of 500 beside 1500");
+    assert_eq!(bars_needed(&[500.0], 0.0), 0);
+}
+
+#[test]
 fn labels_go_on_the_longest_free_stretch() {
     let mut e = Enclosure::default();
     let rail = PanelItem { id: 1, kind: ItemKind::Rail, x: 0.0, y: 100.0, w: 500.0, h: 35.0, d: 7.5, ..Default::default() };

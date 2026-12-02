@@ -18,8 +18,10 @@ panel layout. Most steps below can be tried on it.
 
 - *File › New › New project* starts an empty project with one schematic page; the
   templates below it start from a built-in template (IEC or NFPA style frames,
-  structure, potentials) and *From a template file…* from any saved project. The
-  start page shows the same choices and the projects opened last.
+  structure, potentials) and *From a template file…* from any saved project.
+  *File › Start*, where the editor opens, shows the same choices, the projects opened
+  last beside the demo and the example projects and the projects of the project server
+  (*File › Settings › On startup* reopens the last project instead).
 - *Project data › Project properties…* holds the project data shown in the title
   blocks (name, customer, creator) and the default plot frame and title block.
 - The project is saved as one `.oec` file (*File › Save*, Ctrl+S). In the browser the
@@ -28,7 +30,7 @@ panel layout. Most steps below can be tried on it.
   (*File › Save as split project…*): a folder with the index `<name>.oecp` and one
   small file per page, device and part, so a change touches only the files it concerns.
 - *File › Close project* (Ctrl+Shift+F4) closes the project, asks to save unsaved
-  changes and closes its schematic pages, panel layouts and tools: only the start page
+  changes and closes its schematic pages, panel layouts and tools: only *File › Start*
   is left until a project is opened or started.
 
 ## 2. Pages and structure
@@ -172,7 +174,7 @@ panel layout. Most steps below can be tried on it.
   mounting assistant (items in mounting order with place, size and part). *Wiring ›
   Tablet mode* enlarges texts and buttons for a touch screen.
 - Drilling patterns (*Layout space › NC data*), and the panel layout in 3D (STEP, glTF,
-  JT, IFC, *File › Export*) are exported for production.
+  JT, IFC, SolidCraft, *File › Export*) are exported for production.
 
 ## 11. Output
 

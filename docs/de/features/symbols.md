@@ -63,6 +63,15 @@ Radius. Sein runder **Drehgriff** dreht es in Schritten von 15° (1° mit gehalt
 Alt-Taste): Grafiken und Bilder um ihre Mitte, Texte, Felder und Attributblöcke um ihre
 Position. Breite und Höhe von Rechtecken und Bildern und die Länge von Linien lassen sich
 in seinen Eigenschaften eintippen.
+Ein **Artikelbild** (Werkzeug *Artikelbild*, zwei Ecken seines Bereichs) hält den Platz
+für das Produktbild eines Artikels des Betriebsmittels frei, wie ein Feld den eines
+Textes: das Bild seines Hauptartikels, des Artikels an einer Position seiner
+Artikelliste oder des Artikels der Funktion. Das Bild füllt so viel des Bereichs, wie
+sein Seitenverhältnis zulässt, mittig und aufrecht, sodass ein Symbol auf einer
+Übersichts-, Netzwerk- oder Busseite jeden Artikel zeigt; ein Artikel ohne Bild zeigt
+das dafür gewählte Ersatzbild oder nichts. Es wird auf der Seite und in den PDF- und
+SVG-Exporten gezeichnet (ein DXF-Export enthält seinen Rahmen) und folgt einem neuen
+Bild des Artikels sofort.
 Ein platziertes Symbol der Bibliothek (ein eigenes oder ein importiertes EPLAN-Symbol)
 lässt sich größer oder kleiner zeichnen: **Maßstab** in seinen Eigenschaften (oder
 `update_symbol` mit `scale`, 0,1 bis 10)

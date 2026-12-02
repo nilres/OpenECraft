@@ -290,10 +290,12 @@ impl App {
     /// Panes shown as windows, opening at the right of the editor; Dock puts them into
     /// the workspace (and they open docked from then on).
     pub(super) fn floating_panes(&mut self, ctx: &egui::Context) {
-        // A pane docked in the workspace switched to is shown there only.
-        self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none());
         if self.closed {
+            // Without a project the dock is not drawn: its panes float (`show_pane`).
             self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
+        } else {
+            // A pane docked in the workspace switched to is shown there only.
+            self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none());
         }
         let idx = std::mem::take(&mut self.session.index);
         let screen = ctx.content_rect();
@@ -318,15 +320,18 @@ impl App {
             }
             let max = egui::vec2(screen.width() * 0.95, screen.height() * 0.9);
             egui::Window::new(title).id(id).open(&mut open).default_size(size).max_size(max).constrain(true).default_pos(at).pivot(egui::Align2::RIGHT_TOP).show(ctx, |ui| {
-                ui.horizontal(|ui| {
-                    if icons::text_button(ui, Icon::Panes, tr("Dock")).on_hover_text(tr("Put the pane back into the workspace")).clicked() {
-                        dock_back = true;
-                    }
-                    if self.own_windows && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
-                        own_window = true;
-                    }
-                });
-                ui.separator();
+                // Without a project there is no workspace to dock into (File › Start).
+                if !self.closed {
+                    ui.horizontal(|ui| {
+                        if icons::text_button(ui, Icon::Panes, tr("Dock")).on_hover_text(tr("Put the pane back into the workspace")).clicked() {
+                            dock_back = true;
+                        }
+                        if self.own_windows && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
+                            own_window = true;
+                        }
+                    });
+                    ui.separator();
+                }
                 self.pane_ui(ui, pane, &idx);
             });
             if own_window {
@@ -386,7 +391,8 @@ impl App {
     fn tool_pane(&mut self, ui: &mut egui::Ui, t: ToolPane) {
         use ToolPane as T;
         match t {
-            T::Start => self.start_page(ui),
+            // Dropped from stored arrangements: File › Start took its place.
+            T::Start => {}
             T::Help => self.help_pane(ui),
             T::Reports => self.reports_pane(ui),
             T::Tables => self.tables_pane(ui),

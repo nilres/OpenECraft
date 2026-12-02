@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
+A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Yardımcı röle bobini R (JIS)
 B10d	B10d
 Ball valve	Küresel vana
 Bare conductor	Çıplak iletken
+Bars needed	Gereken çubuk
 Basis	Dayanak
 Battery	Batarya
 Battery capacity	Batarya kapasitesi
@@ -170,6 +172,7 @@ Cable route	Kablo güzergâhı
 Cable sizing	Kablo boyutlandırma
 Cable sizing (voltage drop)	Kablo boyutlandırma (gerilim düşümü)
 Cable ties	Kablo bağları
+Cable totals per type	Türe göre kablo toplamları
 Cable tray	Kablo tavası
 Cable trench	Kablo kanalı
 Cable type	Kablo tipi
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Bakır bara {}: {} mm, {} için çok k
 Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} büküm gerekli
 Copper-bonded steel	Bakır kaplı çelik
 Cores used	Kullanılan damarlar
+Cores × cross-section	Damar × kesit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sayfa {} üzerindeki köşe tellerine uymuyor: iki yönünün her birinde bir tel gerekir ve orada bağlantı noktası olmamalı
 Counter contact NC	Sayaç kontağı NK
 Counter contact NC, cam operated	Sayaç kontağı NK, kam tahrikli
@@ -459,6 +463,7 @@ Driven by	Tahrik eden
 Driven machine	Tahrik edilen makine
 Drives	Sürücüler
 Drop-out time	Bırakma süresi
+Duct and rail totals (stock bars)	Kanal ve ray toplamları (çubuklar)
 Duct fill levels	Kablo kanalı doluluk oranları
 Duct frame with rails	Raylı kanal çerçevesi
 Duty type	Çalışma türü
@@ -684,6 +689,7 @@ Hand	Manuel
 Hardware version	Donanım sürümü
 Harness nailboard drawing to scale (SVG)	Ölçekli kablo demeti çivili tahta çizimi (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kablo demeti {}: {} – {} bağlantısı şemada mevcut değil
+Harnesses in 3D (SolidCraft)	3D kablo demetleri (SolidCraft)
 Hazardous area zone	Tehlikeli bölge
 Heat exchanger	Isı eşanjörü
 Heater	Isıtıcı
@@ -838,6 +844,7 @@ Length (m)	Uzunluk (m)
 Length (mm)	Uzunluk (mm)
 Length known (not calculated)	Uzunluk biliniyor (hesaplanmadı)
 Letter codes of the device tags	Cihaz etiketlerinin harf kodları
+Letter codes of the project	Projenin harf kodları
 Letter landscape	Letter yatay
 Letters (A, B, C)	Harfler (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 öncesi harfler: -K1 röle ve kontaktör, -H1 sinyal lambası, -V1 diyot, -Y1 solenoid valf
@@ -874,6 +881,7 @@ Machine (example identifiers)	Makine (örnek tanımlayıcılar)
 Machine frame	Makine şasisi
 Machine number	Makine numarası
 Macro	Makro
+Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	KiCad kart dosyası değil (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	KiCad net listesi değil (KiCad'de: File › Export › Netlist, biçim KiCad)
 Not a KiCad symbol library (.kicad_sym)	KiCad sembol kütüphanesi değil (.kicad_sym)
 Not a PDF file	PDF dosyası değil
+Not a SolidCraft design (.sc)	SolidCraft tasarımı değil (.sc)
 Not a change request file: the column \"Number\" is missing	Değişiklik talebi dosyası değil: \"Number\" sütunu eksik
 Not a change request file: {}	Değişiklik talebi dosyası değil: {}
 Not a check scheme: {}	Kontrol şeması değil: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	3D pano yerleşimi (IGES)
 Panel layout in 3D (JT)	3D pano yerleşimi (JT)
 Panel layout in 3D (Parasolid XT)	3D pano yerleşimi (Parasolid XT)
 Panel layout in 3D (STEP)	3D pano yerleşimi (STEP)
+Panel layout in 3D (SolidCraft)	3D pano yerleşimi (SolidCraft)
 Panel layout in 3D (glTF)	3D pano yerleşimi (glTF)
 Panel layout in 3D for FreeCAD (macro)	FreeCAD için 3D pano yerleşimi (makro)
 Panel layout settings	Pano yerleşimi ayarları
@@ -1583,7 +1593,6 @@ Signal and operating devices	Sinyal ve kumanda cihazları
 Signal devices	Sinyal cihazları
 Signal name	Sinyal adı
 Signal range	Sinyal aralığı
-Signal type	Sinyal türü
 Signed by	İmzalayan
 Signed on	İmza tarihi
 Silencer	Susturucu
@@ -1641,6 +1650,7 @@ Station {}: bus system {} does not exist	İstasyon {}: {} bus sistemi mevcut de�
 Steam	Buhar
 Steel, hot-dip galvanised	Sıcak daldırma galvanizli çelik
 Stock	Stok
+Stock length (mm)	Stok uzunluğu (mm)
 Stop category	Durdurma kategorisi
 Storage temperature range	Depolama sıcaklığı aralığı
 Straight	Düz
@@ -1657,6 +1667,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Yapı tanımlayıcısı {} yapı yönetiminde tanımlı değil
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı tanımlayıcısı {} boşluk veya = + - & # / : işaretlerini içeremez
 Structure identifiers	Yapı tanımlayıcıları
+Structure overview	Yapı genel bakışı
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
 Subnet mask	Alt ağ maskesi
 Subproject {} is already out	{} alt projesi zaten dışarıda
@@ -1737,6 +1748,9 @@ The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabi
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
+The SolidCraft design has no bodies	SolidCraft tasarımında gövde yok
+The SolidCraft design is damaged	SolidCraft tasarımı hasarlı
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft tasarımı modeli olmadan kaydedilmiş: SolidCraft içinde model önbelleğiyle kaydedin
 The answer is OK, Not OK or Not applicable, not {}	Yanıt OK, Not OK veya Uygulanamaz olmalı, {} değil
 The archive contains no project	Arşiv proje içermiyor
 The archive has no manifest	Arşivin manifestosu yok
@@ -1747,6 +1761,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Düzen imalatçısı 
 The board has no outline on the layer Edge.Cuts	Kartın Edge.Cuts katmanında dış hattı yok
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Odasındaki yan yana panolar: L biçimli kat planı, iç duvar, kapı ve pencere, yerindeki pano dizisi, bir duvarda prizli bir ray, duvara monte acil durum aydınlatması ve tavan altında bir kablo tavası.
 The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
+The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
@@ -1770,6 +1785,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
+The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
@@ -1845,6 +1861,7 @@ Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
 Total length (m)	Toplam uzunluk (m)
+Total length (mm)	Toplam uzunluk (mm)
 Total price	Toplam fiyat
 Total weight	Toplam ağırlık
 Touch sensor, 2-wire	Dokunmatik sensör, 2 telli
@@ -1906,6 +1923,7 @@ Unknown cable {}	Bilinmeyen kablo {}
 Unknown device: {}	Bilinmeyen cihaz: {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
 Unknown job {}	Bilinmeyen iş emri {}
+Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
 Unknown macro box	Bilinmeyen makro kutusu
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
@@ -1925,6 +1943,7 @@ Valve function	Valf fonksiyonu
 Valve terminal	Valf adası
 Valve, solenoid valve	Valf, solenoid valf
 Var-hour meter	Reaktif enerji sayacı
+Variant {} is the macro itself; delete the macro instead	{} varyantı makronun kendisidir; bunun yerine makroyu silin
 Varistor	Varistör
 Varmeter	Varmetre
 Vector group	Bağlantı grubu

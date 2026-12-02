@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Vytvoří nebo změní pracovní oblast: zobrazí se jen stránky a přístroje její struktury
 Cross reference placed by hand: X offset from the insertion point in mm	Křížový odkaz umístěný ručně: posun X od bodu vložení v mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Křížový odkaz umístěný ručně: posun Y od bodu vložení v mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Text křížového odkazu bodů přerušení se zástupnými symboly: {ref} (výchozí), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Křížový odkaz: otočení ve stupních proti směru hodinových ručiček (90 se čte zdola nahoru); bez posunů 90 nebo 270 na svislém bodě uloží text podél vodiče, jiný úhel jej otočí kolem kotvy
 Cross section, e.g. 0.75 mm²	Průřez, např. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Průřez, např. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Součinitel soudobosti
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Druh dokumentu (&) stránky, např. EFS (kódy: list_structure); prázdné: žádný
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dveře a okna: left_in (výchozí, závěsy vlevo při pohledu zevnitř, otevírá se do místnosti), right_in, left_out, right_out, slide_left nebo slide_right
 Draw a circuit	Nakreslit obvod
-Draw the contact image below coils (default true)	Kreslit zrcadlo kontaktů pod cívkami (výchozí true)
+Draw the contact image of coils and overload relays (default true)	Kreslit zrcadlo kontaktů cívek a tepelných relé (výchozí true)
 Draw the junction as a connection dot; its routing stays	Kreslit T-kus jako spojovací bod; jeho vedení zůstává
 Draw wires in their colour	Kreslit vodiče v jejich barvě
 Draw wires to the connection points facing its free arms	Nakreslit vodiče k připojovacím bodům naproti jeho volným ramenům
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	První adresa podsítě, např. 19
 First byte of the inputs (and outputs)	První bajt vstupů (a výstupů)
 First byte of the outputs if it differs; -1 removes it	První bajt výstupů, pokud se liší; -1 jej odebere
 First counter value (default 1)	První hodnota čítače (výchozí 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Nejprve dát přístrojům, jejichž písmena neodpovídají písmenným kódům projektu, kód jejich třídy (-K3 na -QA3, se všemi jejich funkcemi)
 First page number (default 1)	Číslo první stránky (výchozí 1)
 First port as station:port, e.g. PLC1:X1 P2	První port jako stanice:port, např. PLC1:X1 P2
 First row with the column names	První řádek s názvy sloupců
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Vloží 3D makro jako sestavu: ukotvené prvky na své místo, ostatní relativně k x / y na ploše
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Vloží nativní makro s jeho definicemi symbolů: makro okna na stránku jako rámeček makra, makro stránky jako novou stránku za ní
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Instalační plán: zobrazené aspekty označení přístrojů, oddělené čárkami (assignment, function, installation, location, other, product nebo ==, =, ++, +, #, -); all: celé označení
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt místa instalace (++) stránky; přístroje na stránce se přesunou s ním
 Installation site filter (++)	Filtr místa instalace (++)
@@ -448,6 +451,7 @@ Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
 Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v metrech
 Length of a shield pigtail in mm	Délka pigtailu stínění v mm
+Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Řádek ve zdrojovém jazyce
 Line-to-line voltage in V	Sdružené napětí ve V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Propojí tekutinový přístroj s elektrickými přístroji, které jej ovládají nebo sledují (nahradí propojení)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Propojí elektromagnetické ventily s cívkou stejného čísla (-QM3 › -MB3) a zkopíruje texty funkcí mezi propojenými přístroji
+List the busbar systems in the duct and rail totals too	Uvést v součtech kanálů a lišt i přípojnicové systémy
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Vypíše kanály PLC a funkce přiřazených artiklů, které ještě nejsou umístěny, se symbolem, označením, popiskem a kolíky pro place_symbol
 Lists and renames devices, adds accessories to their parts	Vypisuje a přejmenovává přístroje, přidává příslušenství k jejich dílům
 Lists the 3D macros: the project's own and the built-in ones	Vypíše 3D makra: vlastní makra projektu a vestavěná
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Vypíše hadice a potrubí (spojení mezi přípoji tekutin) s médiem, jmenovitou světlostí, barvou a délkou
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Vypíše prvky rozvržení rozváděče v pořadí montáže s místem, velikostí, artiklem a stavem montáže
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Vypíše třídy písmenných kódů s písmeny jejich symbolů a jejich kódem v systému projektu
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the pages of the project	Vypíše stránky projektu
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Stroj této plochy (prázdné: s
 Machine of the copper bars	Stroj pro měděné přípojnice
 Machine of the sheet metal faces	Stroj pro plechové plochy
 Machine {} is in use	Stroj {} se používá
-Macro name	Název makra
 Makes pages or page items content of a project option	Udělá ze stránek nebo prvků stránek obsah projektové volby
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Udělá z vodičů na pinech konektoru žíly plochého kabelu: pin n dostane žílu n, jako u konektorů IDC
 Manufacturer to prefer	Preferovaný výrobce
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Název umístěný 
 Name, e.g. the location +M1	Název, např. umístění +M1
 Name, parameters, formulas and page conditions of a project template	Název, parametry, vzorce a podmínky stránek šablony projektu
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Název: otočení ve stupních proti směru hodinových ručiček (90 se čte zdola nahoru); bez posunů 90 nebo 270 na svislém bodě uloží text podél vodiče, jiný úhel jej otočí kolem kotvy
+Native macro JSON, or a macro library (JSON) with the macro given by name	Nativní makro ve formátu JSON nebo knihovna maker (JSON) s makrem zadaným názvem
 New device tag	Nové označení přístroje
 New identifier	Nový identifikátor
 New page name	Nový název stránky
@@ -604,10 +610,7 @@ No entry for {} and {}	Žádná položka pro {} a {}
 No freestanding PV array {}	Žádné pozemní FV pole {}
 No hose {}	Žádná hadice {}
 No identifier {} in the project	V projektu není identifikátor {}
-No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
-No items to save in {}	Žádné prvky k uložení v {}
-No macro named {}	Žádné makro s názvem {}
 No page template named {}	Žádná šablona stránky s názvem {}
 No panel item with id {}	Žádný prvek rozváděče s ID {}
 No planned device {}	Žádný plánovaný přístroj {}
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	Jiný aspekt (#), který ráme�
 Other aspect filter (#)	Filtr jiného aspektu (#)
 Other end of the wire, e.g. -X1:3: only this wire	Druhý konec vodiče, např. -X1:3: jen tento vodič
 Other end, e.g. -X1:3	Druhý konec, např. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Další hlavní funkce (motorové spouštěče, jističe …) také kreslí zrcadlo svých pomocných kontaktů (výchozí false)
 Outer diameter in mm, 0 = estimated	Vnější průměr v mm, 0 = odhadnuto
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Vnější délky rovných úseků, mm, např. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	Artikl {} nemá funkci se symbolem
 Parts phased out or discontinued	Dobíhající artikly nebo artikly s ukončenou výrobou
 Pass ids or pages	Zadejte ID nebo stránky
 Path function text: function text of the functions in its column that have none	Text funkce cesty: text funkce pro funkce v jeho sloupci, které žádný nemají
+Placed by hand: X offset of its first contact from the insertion point in mm	Umístěno ručně: posun X prvního kontaktu od vkládacího bodu v mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Umístěno ručně: posun Y prvního kontaktu od vkládacího bodu v mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Hodnoty zástupných symbolů KEY=hodnota; KEY2=hodnota (může používat {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Zasune kartu PLC (modul V/V) do stanice: nosný rám, slot, počáteční adresy a popis zařízení; přeadresuje její body
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Umístí most, kde se stýkají čtyři vodiče: spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé, pak k levé / horní, pak k pravé / dolní
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umístí skříň (+CAB1), přístroj (-M1) nebo umístění stroje (+M1) do uzlu sítě tras v poli
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umístí příslušenství skříně (ventilátor, filtr, kabelovou vývodku, svítidlo, rukojeť, přípojnici PE) na plochu
 Places of the group (0 = not limited)	Místa skupiny (0 = neomezeno)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Umístí zrcadlo kontaktů cívky, tepelného relé nebo jiné hlavní funkce pod symbol, dolů na stránku nebo ručně; bez místa a posunů se vrátí na automatické místo
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Umístí označení přípojného bodu symbolu vlevo, vpravo, nad nebo pod něj a posune je; bez strany a posunu se opět umístí automaticky
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Umístí řadu skříní v místnosti (3D zobrazení všech skříní); bez x a z se umístí podle dispozice zařízení nebo vedle ostatních řad skříní
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Umístí název a křížový odkaz bodů přerušení na stranu šipky nebo ručně s posunem od bodu vložení
@@ -850,6 +857,7 @@ Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_repo
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervuje prostor nad montážní deskou: bez tras, nebo jen pro jednu třídu
 Rest (mm)	Zbytek (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Vrátí nativní makro složené z prvků stránky (makro okna) nebo z celé stránky (makro stránky) s definicemi symbolů, přístroji, kabely a artikly, které používá
 Reuse failed searches during one routing calculation	Znovu použít neúspěšná hledání během jednoho výpočtu tras
 Review the project	Zkontrolovat projekt
 Right side bayed (no side panel)	Pravá strana spojená do řady (bez boční stěny)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky 
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod
 Sets property values of an object; an empty value removes it	Nastaví hodnoty vlastností objektu; prázdná hodnota ji odebere
 Sets the aspects the pages use	Nastaví aspekty, které stránky používají
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Nastaví kód, který dostanou nové přístroje třídy písmenného kódu (např. relé KF, stykač QA); systém se stane vlastním systémem projektu, počínaje kódy dříve zvoleného, a šablona projektu jej předává dál
 Sets the collision class of a panel item (empty: automatic)	Nastaví třídu kolize prvku rozváděče (prázdné: automaticky)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Nastaví výchozí hodnoty hadic, které nemají vlastní hodnoty, a předponu čísel hadic
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Nastaví vzdálenost mezi dvěma třídami kolizí nebo jim dovolí překrývat se; nahradí pravidlo stejných tříd
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	Přepn
 Symbol id	ID symbolu
 Symbol ids	ID symbolů
 Symbol key from list_symbols	Klíč symbolu z list_symbols
+Symbol {} draws no contact image	Symbol {} nekreslí zrcadlo kontaktů
 Symbol {} has no connection point {}	Symbol {} nemá přípojný bod {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboly, vodiče, texty, definice kabelů a spojení na stránkách schémat
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
 The plugin program did not answer within {} s and was stopped	Program pluginu neodpověděl do {} s a byl ukončen
 The plugin program failed: {}	Program pluginu selhal: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	Svislá rozteč vzoru v mm
 Voltage, e.g. 400 V AC	Napětí, např. 400 V AC
 What it is: motor, valve, sensor, …	Co to je: motor, ventil, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co má obvod dělat, např. spouštěč motoru s nadproudovým relé
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kde se kreslí zrcadla kontaktů: symbol (pod symbolem, výchozí) nebo bottom (dole na stránce)
 Which line the position is on: top (first), middle or bottom (last)	Na kterém řádku je poloha: top (první), middle nebo bottom (poslední)
 Who accepted it	Kdo jej přijal
 Whole words only	Pouze celá slova
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	Z bodu v mm od zadní s
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (místo projektu), symbol (pod symbolem) nebo bottom (dole na stránce); zruší ruční umístění
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left nebo right; zahodí ručně umístěné texty
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip nebo adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle nebo auto (podle nastavení dutinek v rozvržení)

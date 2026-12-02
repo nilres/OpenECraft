@@ -28,6 +28,7 @@ Apply	Применить
 Approve	Утвердить
 Approvers	Утверждающие
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
+Aspect	Аспект
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
@@ -59,6 +60,7 @@ Cannot write {}: {}	Не удаётся записать {}: {}
 Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
+Category, e.g. Motors	Категория, напр. Двигатели
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
@@ -113,6 +115,7 @@ Cost of running closer than the segregation distance	Штраф за прохо�
 Count	Количество
 Cover sheet	Титульный лист
 Created by	Создал
+Cross reference text	Текст перекрёстной ссылки
 Cross references	Перекрёстные ссылки
 Cross-section	Сечение
 Crossing	Пересечение
@@ -134,6 +137,7 @@ Deny	Запретить
 Depth	Глубина
 Descending	По убыванию
 Description	Описание
+Description (page macros: default the page description)	Описание (макросы листов: по умолчанию описание листа)
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
@@ -264,6 +268,7 @@ Internal (bottom)	Внутренняя (снизу)
 Interruption point	Точка разрыва
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
+Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
 Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
@@ -286,6 +291,7 @@ Legal notice	Выходные данные
 Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
 Length	Длина
 Letter-code class	Класс буквенного кода
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
 Lifecycle	Жизненный цикл
 Light	Светлая
@@ -306,6 +312,8 @@ Logo	Логотип
 Loop impedance Zs (Ω)	Сопротивление петли Zs (Ом)
 MTTFd (years)	MTTFd (лет)
 Machine	Машина
+Macro name	Имя макроса
+Macro of the library (default: its only macro)	Макрос библиотеки (по умолчанию: её единственный макрос)
 Main	Главн.
 Main earthing busbar (device) it is connected to; empty: none	Главная заземляющая шина (устройство), к которой он подключён; пусто: нет
 Main earthing terminal	Главная заземляющая шина
@@ -360,8 +368,11 @@ No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
 No device {}	Нет устройства {}
 No enclosure {}	Нет корпуса {}
+No item with id {}	Нет элемента с ID {}
+No items to save in {}	Нет элементов для сохранения в {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
 No machine {}	Нет станка {}
+No macro named {}	Нет макроса с именем {}
 No page named {}	Нет листа с именем {}
 No page {}	Нет листа {}
 No part {}	Нет изделия {}
@@ -443,6 +454,7 @@ Part	Изделие
 Part data	Данные изделия
 Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
+Part picture	Изображение изделия
 Part {}	Изделие {}
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -544,6 +556,7 @@ Remove the boundary	Удалить границу
 Remove the level	Удалить уровень
 Remove the lightning protection system	Удалить молниезащиту
 Remove the reference point	Удалить опорную точку
+Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
 Repair	Ремонт
 Report	Отчёт
 Report blocks	Блоки отчётов
@@ -608,6 +621,7 @@ Sign in	Войти
 Sign out	Выйти
 Sign the report	Подписать протокол
 Signal lamp	Сигнальная лампа
+Signal type	Тип сигнала
 Signed	Подписано
 Signed by {} on {}	Подписал {} {}
 Signed in as {}	Вход выполнен как {}
@@ -669,6 +683,7 @@ Texts	Тексты
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The identifier must not be empty	Идентификатор не может быть пустым
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
+The macro needs a name	Макросу нужно имя
 The page is released	Лист выпущен
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The template has no parameter {}	У шаблона нет параметра {}
@@ -716,6 +731,7 @@ User name	Имя пользователя
 Users	Пользователи
 VAT ID	Номер плательщика НДС
 Value	Значение
+Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
 Version	Версия
 Viewer	Наблюдатель
 Visual inspection	Визуальный осмотр
@@ -737,6 +753,8 @@ Wire numbering	Нумерация проводов
 Wired	Смонтирован
 Wires	Провода
 Wiring	Монтаж проводов
+X position in mm (window macros)	Положение по X в мм (макросы окон)
+Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
 Yes	Да
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён

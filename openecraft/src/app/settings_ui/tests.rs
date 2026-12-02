@@ -35,3 +35,21 @@ fn every_section_of_the_keys_and_gestures_fits_the_dialog() {
         }
     }
 }
+
+#[test]
+fn the_project_settings_wait_for_a_project() {
+    for n in Node::PROJECT {
+        assert_eq!(n.shown(true), n);
+        assert_eq!(n.shown(false), Node::Appearance, "{n:?} is greyed out without a project");
+    }
+    for n in Node::USER {
+        assert_eq!(n.shown(false), n, "{n:?} needs no project");
+    }
+    // Opened at a project page while no project is open: the appearance is shown.
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.closed = true;
+    app.settings.open_at(Node::WireNumbering);
+    ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    assert_eq!(app.settings.node, Node::Appearance);
+}

@@ -15,6 +15,33 @@ normas que sigue, sin distinguir mayúsculas, espacios ni guiones: `VDE 0100 600
 `ISO 13849` las funciones de seguridad, `60909` el informe de cortocircuito
 (`list_reports` con `search` en la línea de comandos).
 
+La lista de dispositivos y la leyenda del armario muestran el fabricante, el número de
+tipo y el número de pedido de los artículos de un dispositivo (columnas *Fabricante*,
+*Número de tipo*, *Número de pedido*, mostradas cuando un artículo listado tiene un
+valor). Un dispositivo con varios artículos tiene una fila por artículo: sus propios
+valores en la primera fila, la identificación del dispositivo en cada fila, para que
+filtros y orden mantengan los artículos con su dispositivo; un formulario de informe con
+*Dejar en blanco los valores repetidos de la primera columna* muestra la identificación
+solo una vez.
+
+**Identificadores de estructura, totales de cables y canaletas**: el *Resumen de
+identificadores de estructura* lista cada identificador de la gestión de identificadores
+de estructura y cada código de los aspectos de página (`=POWER`, `+CAB1`, `&EFS` …) con
+su descripción y el número de páginas y dispositivos que lo llevan, los niveles del árbol
+de páginas primero: la leyenda al principio de la documentación. *Totales de cables por
+tipo* suma las longitudes de cable por artículo (los cables sin artículo por tipo,
+núcleos y sección) con una fila de total; los cables sin longitud añaden `+ ?`.
+*Totales de canaletas y carriles (barras)* suma las longitudes de corte de las canaletas
+y los carriles de montaje de todas las envolventes por artículo y da las barras que hay
+que pedir: de la longitud en los datos del artículo `Stock length: 2000 mm`, si no de la
+longitud de un artículo vendido por piezas, si no de la regla de montaje *Longitud de
+stock*; las piezas se cortan de las barras de la más larga a la más corta, una pieza más
+larga que una barra ocupa barras enteras. Con la regla de montaje *Sistemas de pletinas
+en los totales de canaletas y carriles* (`panel_rules --busbars_in_totals true`) figuran
+también los sistemas de pletinas. Los formularios de informe los filtran por
+cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
+`ducts_rails_totals` en la línea de comandos).
+
 El cable vendido por metros necesita una longitud positiva para su cantidad de material.
 Una longitud que falta se muestra como `?`; si otros cables de ese artículo tienen
 longitudes, la fila muestra la cantidad conocida más `?`. Los precios y la suma del

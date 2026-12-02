@@ -427,9 +427,10 @@ fn page_name(prj: &Project, id: u64) -> Option<String> {
     prj.pages.iter().find(|p| p.id == id).map(crate::structure::page_full_name)
 }
 
-fn page_id(prj: &Project, name: &str) -> Option<u64> {
-    let name = name.trim();
-    prj.pages.iter().find(|p| crate::structure::page_full_name(p) == name || p.name == name).map(|p| p.id)
+/// The page a name or full name stands for: `Ok(None)` if no page has it, an error
+/// if several pages have it (see `structure::find_page`).
+fn page_id(prj: &Project, name: &str) -> Result<Option<u64>, String> {
+    Ok(crate::structure::find_page(prj, name)?.map(|i| prj.pages[i].id))
 }
 
 fn to_exchange(prj: &Project, r: &ChangeRequest) -> ExchangeRequest {
@@ -511,12 +512,22 @@ fn parse_requests(text: &str) -> Result<Vec<ExchangeRequest>, String> {
 }
 
 /// Reads change requests from CSV or JSON. Requests with a known number are
-/// updated, others added. Returns (added, updated).
+/// updated, others added. Returns (added, updated). A page name several pages have
+/// refuses the whole file before anything changes.
 pub fn import_requests(prj: &mut Project, text: &str) -> Result<(usize, usize), String> {
     let list = parse_requests(text)?;
+    let pages = list
+        .iter()
+        .map(|e| {
+            e.pages
+                .iter()
+                .filter_map(|n| page_id(prj, n).transpose())
+                .collect::<Result<Vec<u64>, String>>()
+                .map_err(|err| tr_fmt!("Change request {}: {}", e.number, err))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
     let (mut added, mut updated) = (0, 0);
-    for e in list {
-        let pages: Vec<u64> = e.pages.iter().filter_map(|n| page_id(prj, n)).collect();
+    for (e, pages) in list.into_iter().zip(pages) {
         let existing = prj.review.requests.iter().position(|r| !r.deleted && r.number == e.number);
         let id = match existing {
             Some(i) => prj.review.requests[i].id,

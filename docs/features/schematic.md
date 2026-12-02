@@ -99,8 +99,18 @@ the product group of its part. The check *Letter codes of the device tags* repor
 tags that do not fit and classes the project does not know, and *Rename devices*
 renames them with all their functions (a tag that is taken gets the next number).
 Without a choice the devices get the letters of their symbols and nothing is checked.
-Plugins add schemes of their own, also with classes of their own. Command line:
-`letter_schemes`, `list_letter_classes`.
+Plugins add schemes of their own, also with classes of their own.
+
+*Codes of the classes* below the choice lists every class with the letters of its
+symbols and its code, and the codes can be changed there: the scheme then becomes the
+project's own (*Letter codes of the project*), starting with the codes of the scheme
+chosen before; a class without a code gives its devices the letters of their symbols.
+A project template passes the codes on to every project created from it, so a company
+keeps its letters (`-QA1` contactor, `-KF1` relay, `-TB1` power supply unit) in its
+template. Devices already placed, and devices copied with pages or macros from other
+projects, keep their tags until they are renamed. Command line: `letter_schemes`,
+`list_letter_classes`, `list_letter_codes`, `set_letter_code`, `renumber_devices
+--letter_codes`.
 
 **Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type set in the property
 *Type designation (%)* of a device, else the type number of its part: the device
@@ -149,6 +159,15 @@ name of another page (a top-level page `19` beside `1.4.19`). *Default for new
 projects* below the page setting is a user setting: the page naming of the projects
 created with *New project* (a project template carries its own).
 
+Coils and thermal overload relays draw their contact image below the symbol, right of
+its connection points, so that it stays clear of the conductors of all poles. *Contact
+image of coils and overload relays* switches it off; *Also for other devices with
+auxiliary contacts* gives motor protection switches, circuit breakers and the other main
+functions one too, listing their contacts. *Below the symbol* or *At the bottom of the
+page* sets where it goes; a symbol can have its own place in *Property placement*, and
+dragging the contact image of a selected symbol places it by hand (*Reset* puts it back).
+Commands: `set_cross_references --contact_image_place`, `place_contact_image`.
+
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow
 left or up) only to the outgoing points of the previous such page, so that a `+24V`
@@ -156,6 +175,17 @@ running over many pages shows the next and the previous page instead of a long l
 When the conductor comes in at several points of the next page, the outgoing point
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
+
+The text of the cross reference is a pattern with placeholders, *Cross reference text*
+in the same dialog: `{ref}` the reference as above (the default), `{page}` and
+`{column}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
+conductor reaches first from the counterpart (a terminal, plug pin or connection point
+of a device on its page), `{device.short}` that tag without the structure equal to the
+point's, `{pin}` its connection point (`A1`, the terminal `3@2`, with its connection
+point `1:a`). `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without
+a value takes the text up to the next one along, so that a point whose conductor reaches
+no device shows only `/3.2`. An interruption point can have a text of its own in its
+property *Cross reference text*. Command: `set_cross_references --interruption_text`.
 
 The name and the cross reference of an interruption point follow the arrow: for
 horizontal points the name above and the cross reference below the conductor, ending at

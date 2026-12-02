@@ -19,6 +19,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
+A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
@@ -97,6 +98,7 @@ Auxiliary relay coil R (JIS)	補助リレーコイル R (JIS)
 B10d	B10d
 Ball valve	ボールバルブ
 Bare conductor	被覆除去した導体
+Bars needed	必要本数
 Basis	根拠
 Battery	バッテリー
 Battery capacity	バッテリー容量
@@ -163,6 +165,7 @@ Cable route	ケーブルルート
 Cable sizing	ケーブルサイジング
 Cable sizing (voltage drop)	ケーブルサイズ選定 (電圧降下)
 Cable ties	結束バンド
+Cable totals per type	種類別ケーブル合計
 Cable tray	ケーブルトレイ
 Cable type	ケーブルタイプ
 Cable weight	ケーブル重量
@@ -311,6 +314,7 @@ Copper bar {}: {} mm are too thick for {}	銅バー {}: {} mm は {} には厚�
 Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所の曲げが必要です
 Copper-bonded steel	銅覆鋼
 Cores used	使用心線
+Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
 Counter contact NC	カウンター接点 b接点
 Counter contact NC, cam operated	カウンター接点 b接点 (カム操作)
@@ -450,6 +454,7 @@ Driven by	駆動元
 Driven machine	被駆動機械
 Drives	駆動
 Drop-out time	復帰時間
+Duct and rail totals (stock bars)	ダクトとレールの合計 (定尺本数)
 Duct fill levels	ダクト充填率
 Duct frame with rails	レール付きダクトフレーム
 Duty type	使用種別
@@ -820,6 +825,7 @@ Length (m)	長さ (m)
 Length (mm)	長さ (mm)
 Length known (not calculated)	既知の長さ（計算しない）
 Letter codes of the device tags	デバイスタグの英字コード
+Letter codes of the project	プロジェクトの英字コード
 Letter landscape	Letter 横
 Letters (A, B, C)	文字 (A、B、C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 以前の文字: -K1 リレーと電磁接触器、-H1 表示灯、-V1 ダイオード、-Y1 電磁弁
@@ -856,6 +862,7 @@ Machine (example identifiers)	機械 (識別子の例)
 Machine frame	機械フレーム
 Machine number	機械番号
 Macro	マクロ
+Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
 Main bonding	主等電位ボンディング
@@ -1181,6 +1188,7 @@ Panel layout in 3D (IGES)	盤レイアウト 3D (IGES)
 Panel layout in 3D (JT)	盤レイアウト 3D (JT)
 Panel layout in 3D (Parasolid XT)	盤レイアウト 3D (Parasolid XT)
 Panel layout in 3D (STEP)	盤レイアウト 3D (STEP)
+Panel layout in 3D (SolidCraft)	盤レイアウト 3D (SolidCraft)
 Panel layout in 3D (glTF)	盤レイアウト 3D (glTF)
 Panel layout settings	盤レイアウトの設定
 Panel legend	盤凡例
@@ -1554,7 +1562,6 @@ Signal and operating devices	表示機器と操作機器
 Signal devices	表示機器
 Signal name	信号名
 Signal range	信号範囲
-Signal type	信号の種類
 Signed by	サイン者
 Signed on	サイン日
 Silencer	サイレンサー
@@ -1613,6 +1620,7 @@ Station {}: bus system {} does not exist	ステーション {}: バスシステ�
 Steam	蒸気
 Steel, hot-dip galvanised	溶融亜鉛めっき鋼
 Stock	在庫
+Stock length (mm)	定尺長 (mm)
 Stop category	停止カテゴリ
 Storage temperature range	保管温度範囲
 Straight	直進
@@ -1629,6 +1637,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifiers	構造識別子
+Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
 Subnet mask	サブネットマスク
 Subproject {} is already out	サブプロジェクト {} はすでに切り出されています
@@ -1716,6 +1725,7 @@ The archive was written by a newer version (archive version {})	このアーカ�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	アセンブリの製造者を明記する必要があります (IEC 61439-1、6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	部屋に設置した列盤：L 字形の平面図、内壁、扉とウィンドウ、所定の位置の列盤、壁のコンセント付きレール、壁付けの非常灯、天井下のケーブルラック。
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
+The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
@@ -1737,6 +1747,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	最後のページは削除できません
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
+The library holds {} macros; name one	ライブラリには {} 個のマクロがあります。1 つを指定してください
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
 The option needs a name	オプションには名前が必要です
@@ -1807,6 +1818,7 @@ Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title blocks and report forms	表題欄とレポートフォーム
 To order	発注数
 Total length (m)	全長 (m)
+Total length (mm)	全長 (mm)
 Total price	合計価格
 Total weight	総重量
 Touch sensor, 2-wire	タッチセンサー (2 線式)
@@ -1868,6 +1880,7 @@ Unknown cable {}	不明なケーブル {}
 Unknown device: {}	不明な機器: {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
 Unknown job {}	不明なジョブ {}
+Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
 Unknown macro box	不明なマクロボックス
 Unknown name {} in the formula	数式に不明な名前 {} があります
@@ -1887,6 +1900,7 @@ Valve function	バルブ機能
 Valve terminal	バルブターミナル
 Valve, solenoid valve	バルブ、電磁弁
 Var-hour meter	無効電力量計
+Variant {} is the macro itself; delete the macro instead	バリアント {} はマクロ自体です。代わりにマクロを削除してください
 Varistor	バリスター
 Varmeter	無効電力計
 Vector group	結線記号

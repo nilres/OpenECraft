@@ -28,6 +28,7 @@ Apply	Käytä
 Approve	Hyväksy
 Approvers	Hyväksyjät
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
+Aspect	Aspekti
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu
@@ -59,6 +60,7 @@ Cannot write {}: {}	Ei voi kirjoittaa kohdetta {}: {}
 Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
+Category, e.g. Motors	Luokka, esim. Moottorit
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
@@ -113,6 +115,7 @@ Cost of running closer than the segregation distance	Kustannus kulkemisesta erot
 Count	Lukumäärä
 Cover sheet	Kansilehti
 Created by	Luonut
+Cross reference text	Ristiviittauksen teksti
 Cross references	Ristiviittaukset
 Cross-section	Poikkipinta-ala
 Crossing	Risteys
@@ -134,6 +137,7 @@ Deny	Estä
 Depth	Syvyys
 Descending	Laskeva
 Description	Kuvaus
+Description (page macros: default the page description)	Kuvaus (sivumakrot: oletuksena sivun kuvaus)
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
@@ -264,6 +268,7 @@ Internal (bottom)	Sisäinen (alhaalla)
 Interruption point	Katkospiste
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
+Item ids (default: the whole page as a page macro)	Kohteiden tunnisteet (oletus: koko sivu sivumakrona)
 Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
@@ -286,6 +291,7 @@ Legal notice	Oikeudelliset tiedot
 Legal notice of the operator, disclaimer and privacy notice	Ylläpitäjän oikeudelliset tiedot, vastuuvapauslauseke ja tietosuojaseloste
 Length	Pituus
 Letter-code class	Kirjaintunnuksen luokka
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Kirjaimet A:sta Z:aan, muut hyväksytyt tunnukset |-merkin jälkeen (QA|FC); tyhjä: symbolien kirjaimet
 Level	Pinnankorkeus
 Lifecycle	Elinkaari
 Light	Vaalea
@@ -306,6 +312,8 @@ Logo	Logo
 Loop impedance Zs (Ω)	Silmukkaimpedanssi Zs (Ω)
 MTTFd (years)	MTTFd (vuotta)
 Machine	Kone
+Macro name	Makron nimi
+Macro of the library (default: its only macro)	Kirjaston makro (oletus: sen ainoa makro)
 Main	Pää
 Main earthing busbar (device) it is connected to; empty: none	Päämaadoituskisko (laite), johon se on liitetty; tyhjä: ei mitään
 Main earthing terminal	Päämaadoituskisko
@@ -360,8 +368,11 @@ No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
+No item with id {}	Ei kohdetta tunnisteella {}
+No items to save in {}	Ei tallennettavia kohteita kohteessa {}
 No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
 No machine {}	Konetta {} ei ole
+No macro named {}	Ei makroa nimeltä {}
 No page named {}	Ei sivua nimeltä {}
 No page {}	Sivua {} ei ole
 No part {}	Ei osaa {}
@@ -443,6 +454,7 @@ Part	Osa
 Part data	Osan tiedot
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
+Part picture	Osan kuva
 Part {}	Osa {}
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -544,6 +556,7 @@ Remove the boundary	Poista raja
 Remove the level	Poista taso
 Remove the lightning protection system	Poista ukkossuojaus
 Remove the reference point	Poista vertailupiste
+Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Repair	Korjaus
 Report	Raportti
 Report blocks	Raporttilohkot
@@ -608,6 +621,7 @@ Sign in	Kirjaudu sisään
 Sign out	Kirjaudu ulos
 Sign the report	Allekirjoita pöytäkirja
 Signal lamp	Merkkivalo
+Signal type	Signaalityyppi
 Signed	Allekirjoitettu
 Signed by {} on {}	Allekirjoittanut {} {}
 Signed in as {}	Kirjautunut käyttäjänä {}
@@ -669,6 +683,7 @@ Texts	Tekstit
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
+The macro needs a name	Makro tarvitsee nimen
 The page is released	Sivu on vapautettu
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The template has no parameter {}	Mallissa ei ole parametria {}
@@ -716,6 +731,7 @@ User name	Käyttäjänimi
 Users	Käyttäjät
 VAT ID	ALV-tunniste
 Value	Arvo
+Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Version	Versio
 Viewer	Katselija
 Visual inspection	Silmämääräinen tarkastus
@@ -737,6 +753,8 @@ Wire numbering	Johtojen numerointi
 Wired	Johdotettu
 Wires	Johdot
 Wiring	Johdotus
+X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
+Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
 Yes	Kyllä
 Zs max (Ω)	Zs maks. (Ω)
 access denied	pääsy estetty

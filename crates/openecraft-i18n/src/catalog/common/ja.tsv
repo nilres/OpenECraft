@@ -28,6 +28,7 @@ Apply	適用
 Approve	承認
 Approvers	承認者
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
+Aspect	アスペクト
 Automatic	自動
 Automation	自動化
 Aux	補助
@@ -57,6 +58,7 @@ Cannot write {}: {}	{} に書き込めません: {}
 Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
+Category, e.g. Motors	カテゴリ、例: モーター
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -111,6 +113,7 @@ Cost of running closer than the segregation distance	離隔距離より近くを
 Count	個数
 Cover sheet	表紙
 Created by	作成者
+Cross reference text	相互参照テキスト
 Cross references	相互参照
 Cross-section	断面積
 Crossing	交差
@@ -132,6 +135,7 @@ Deny	拒否
 Depth	奥行き
 Descending	降順
 Description	説明
+Description (page macros: default the page description)	説明 (ページマクロ: 既定はページの説明)
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
@@ -261,6 +265,7 @@ Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
+Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
 Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
@@ -283,6 +288,7 @@ Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
 Letter-code class	英字コードのクラス
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
 Lifecycle	ライフサイクル
 Light	ライト
@@ -303,6 +309,8 @@ Logo	ロゴ
 Loop impedance Zs (Ω)	ループインピーダンス Zs (Ω)
 MTTFd (years)	MTTFd (年)
 Machine	機械
+Macro name	マクロ名
+Macro of the library (default: its only macro)	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ)
 Main	メイン
 Main earthing busbar (device) it is connected to; empty: none	接続先の主接地ブスバー (デバイス)。空欄: なし
 Main earthing terminal	主接地端子
@@ -357,8 +365,11 @@ No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
+No item with id {}	ID {} のアイテムはありません
+No items to save in {}	{} に保存するアイテムがありません
 No labeling scheme named {}	{} という名前のラベリングスキームはありません
 No machine {}	機械 {} がありません
+No macro named {}	{} という名前のマクロはありません
 No page named {}	{} という名前のページはありません
 No page {}	ページ {} がありません
 No part {}	部品 {} がありません
@@ -440,6 +451,7 @@ Part	部品
 Part data	部品データ
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
+Part picture	部品画像
 Part {}	部品 {}
 Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
@@ -540,6 +552,7 @@ Remove the boundary	境界を削除
 Remove the level	レベルを削除
 Remove the lightning protection system	雷保護システムを削除
 Remove the reference point	基準点を削除
+Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Repair	修理
 Report	レポート
 Report blocks	レポートブロック
@@ -604,6 +617,7 @@ Sign in	サインイン
 Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
+Signal type	信号の種類
 Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
@@ -665,6 +679,7 @@ Texts	テキスト
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
+The macro needs a name	マクロには名前が必要です
 The page is released	ページはリリース済みです
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The template has no parameter {}	テンプレートにパラメーター {} はありません
@@ -712,6 +727,7 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
 Viewer	ビューアー
 Visual inspection	目視点検
@@ -732,6 +748,8 @@ Wire numbering	電線番号付け
 Wired	配線済み
 Wires	電線
 Wiring	配線作業
+X position in mm (window macros)	X 位置 (mm、ウィンドウマクロ)
+Y position in mm, downwards (window macros)	Y 位置 (mm、下向き、ウィンドウマクロ)
 Yes	はい
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました

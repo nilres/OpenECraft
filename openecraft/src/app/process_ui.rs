@@ -97,7 +97,7 @@ impl App {
             ui.add(egui::TextEdit::singleline(&mut c).hint_text(&defaults.color).desired_width(90.0));
             ui.end_row();
             ui.label(tr("Length"));
-            ui.add(egui::DragValue::new(&mut l).speed(0.05).range(0.0..=1000.0).suffix(" m"));
+            ui.add(egui::DragValue::new(&mut l).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
             ui.end_row();
             ui.label(tr("Part"));
             ui.add(egui::TextEdit::singleline(&mut cfg.part).desired_width(110.0)).on_hover_text(tr("Hose / tube / pipe, sold by the metre"));
@@ -109,10 +109,10 @@ impl App {
             ui.add(egui::TextEdit::singleline(&mut cfg.fitting_b).hint_text("QS-1/8-8").desired_width(110.0));
             ui.end_row();
             ui.label(tr("Max. pressure"));
-            ui.add(egui::DragValue::new(&mut cfg.pressure).speed(0.5).range(0.0..=1000.0).suffix(" bar"));
+            ui.add(egui::DragValue::new(&mut cfg.pressure).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" bar"));
             ui.end_row();
             ui.label(tr("Min. bend radius"));
-            ui.add(egui::DragValue::new(&mut cfg.bend_radius).speed(1.0).range(0.0..=5000.0).suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut cfg.bend_radius).speed(1.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
             ui.end_row();
         });
         ui.weak(tr_fmt!("Resulting: {} · {} · {} · {} m", medium.title(), size, color, format!("{length:.2}")));
@@ -183,9 +183,9 @@ impl App {
         });
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Operating pressure"));
-            ui.add(egui::DragValue::new(&mut f.pressure).speed(0.5).range(0.0..=1000.0).suffix(" bar")).on_hover_text(tr("Hoses rated below it are errors; 0 = not checked"));
+            ui.add(egui::DragValue::new(&mut f.pressure).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" bar")).on_hover_text(tr("Hoses rated below it are errors; 0 = not checked"));
             ui.label(tr("Cutting allowance per end"));
-            ui.add(egui::DragValue::new(&mut f.allowance).speed(1.0).range(-500.0..=500.0).suffix(" mm")).on_hover_text(tr("Added to both ends of the length for the cut length (insertion depth)"));
+            ui.add(egui::DragValue::new(&mut f.allowance).speed(1.0).range(-500.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Added to both ends of the length for the cut length (insertion depth)"));
         });
         ui.horizontal_wrapped(|ui| {
             for (k, label) in [
@@ -251,7 +251,7 @@ impl App {
                         }
                     });
                     ui.add(egui::TextEdit::singleline(&mut g.description).desired_width(160.0));
-                    ui.add(egui::DragValue::new(&mut g.slots).range(0..=128)).on_hover_text(tr("0 = not limited"));
+                    ui.add(egui::DragValue::new(&mut g.slots).range(0..=128).clamp_existing_to_range(false)).on_hover_text(tr("0 = not limited"));
                     tags_edit(ui, &mut g.members, "-QM1 -QM2", 200.0);
                     ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
                     if icons::button(ui, Icon::Delete, tr("Delete group")).clicked() {

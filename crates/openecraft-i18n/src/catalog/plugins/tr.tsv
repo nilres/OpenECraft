@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Bir çalışma alanı oluşturur veya değiştirir: yalnızca yapısına ait sayfalar ve cihazlar gösterilir
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
 Cross reference placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden Y uzaklığı
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Kesinti noktalarının çapraz referans metni, yer tutucularla: {ref} (varsayılan), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Çapraz başvuru: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
 Cross section, e.g. 0.75 mm²	Kesit, ör. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Kesit, ör. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlı
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Kapılar ve pencereler: left_in (varsayılan, içeriden bakıldığında menteşe solda, odaya açılır), right_in, left_out, right_out, slide_left veya slide_right
 Draw a circuit	Devre çiz
-Draw the contact image below coils (default true)	Kontak görüntüsünü bobinlerin altına çiz (varsayılan true)
+Draw the contact image of coils and overload relays (default true)	Bobinlerin ve termik rölelerin kontak görüntüsünü çiz (varsayılan true)
 Draw the junction as a connection dot; its routing stays	Parçayı bağlantı noktası olarak çiz; yönlendirmesi kalır
 Draw wires in their colour	Telleri kendi renklerinde çiz
 Draw wires to the connection points facing its free arms	Boş kollarına bakan bağlantı noktalarına tel çiz
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Alt ağın ilk adresi, ör. 192.16
 First byte of the inputs (and outputs)	Girişlerin (ve çıkışların) ilk baytı
 First byte of the outputs if it differs; -1 removes it	Farklıysa çıkışların ilk baytı; -1 kaldırır
 First counter value (default 1)	İlk sayaç değeri (varsayılan 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Önce harfleri projenin harf kodlarına uymayan cihazlara sınıflarının kodunu ver (-K3'ten -QA3'e, tüm işlevleriyle)
 First page number (default 1)	İlk sayfa numarası (varsayılan 1)
 First port as station:port, e.g. PLC1:X1 P2	istasyon:port biçiminde ilk port, ör. PLC1:X1 P2
 First row with the column names	Sütun adlarını içeren ilk satır
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	mm cinsinden iç yükseklik (0 = sınırsız)
 Inner radius as a multiple of the thickness	Kalınlığın katı olarak iç yarıçap
 Inner width in mm (0 = no limit)	mm cinsinden iç genişlik (0 = sınırsız)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Bir 3D makroyu montaj grubu olarak ekler: ankrajlı öğeler yerlerine, diğerleri yüzeydeki x / y konumuna göre
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Yerel bir makroyu sembol tanımlarıyla birlikte ekler: pencere makrosunu bir sayfaya makro kutusu olarak, sayfa makrosunu ondan sonra yeni bir sayfa olarak
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Tesisat planı: gösterilen cihaz etiketi yönleri, virgülle ayrılmış (assignment, function, installation, location, other, product veya ==, =, ++, +, #, -); all: etiketin tamamı
 Installation site aspect (++) of the page; the devices on the page move along	Sayfanın kurulum yeri yönü (++); sayfadaki cihazlar da birlikte taşınır
 Installation site filter (++)	Kurulum yeri filtresi (++)
@@ -448,6 +451,7 @@ Length in metres	Metre cinsinden uzunluk
 Length in metres (default from the node positions)	Metre cinsinden uzunluk (varsayılan: düğüm konumlarından)
 Length inside an enclosure per end in metres	Metre cinsinden uç başına pano içi uzunluk
 Length of a shield pigtail in mm	mm cinsinden ekran pigtail uzunluğu
+Letter-code class (list_letter_codes), e.g. relay	Harf kodu sınıfı (list_letter_codes), ör. relay
 Library id or customer rule set name to no longer verify against	Artık doğrulama yapılmayacak kütüphane kimliği veya müşteri kural seti adı
 Library id or customer rule set name to verify against	Doğrulama yapılacak kütüphane kimliği veya müşteri kural seti adı
 Library the symbols are listed under (default: KiCad)	Sembollerin altında listelendiği kütüphane (varsayılan: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Kaynak dildeki satır
 Line-to-line voltage in V	V cinsinden fazlar arası gerilim
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Bir akışkan cihazını, onu tahrik eden veya izleyen elektrik cihazlarıyla ilişkilendirir (ilişkileri değiştirir)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Solenoid valfleri aynı numaralı bobinle (-QM3 › -MB3) ilişkilendirir ve ilişkili cihazlar arasında fonksiyon metinlerini kopyalar
+List the busbar systems in the duct and rail totals too	Bara sistemlerini de kanal ve ray toplamlarında listele
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Atanmış parçaların henüz yerleştirilmemiş PLC kanallarını ve fonksiyonlarını place_symbol için sembol, etiket, yazı ve pinlerle birlikte listeler
 Lists and renames devices, adds accessories to their parts	Cihazları listeler ve yeniden adlandırır, parçalarına aksesuar ekler
 Lists the 3D macros: the project's own and the built-in ones	3D makroları listeler: projenin kendi makroları ve yerleşik olanlar
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Hortumları ve boruları (akışkan portları arasındaki bağlantılar) ortam, nominal çap, renk ve uzunlukla listeler
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Pano yerleşimindeki öğeleri montaj sırasına göre yer, boyut, parça ve montaj durumuyla birlikte listeler
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Bu yüzeyin makinesi (boş: sac 
 Machine of the copper bars	Bakır baraların makinesi
 Machine of the sheet metal faces	Sac yüzeylerin makinesi
 Machine {} is in use	{} makinesi kullanımda
-Macro name	Makro adı
 Makes pages or page items content of a project option	Sayfaları veya sayfa öğelerini bir proje seçeneğinin içeriği yapar
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Bir konnektörün pinlerindeki telleri yassı (şerit) kablonun damarları yapar: IDC konnektörlerdeki gibi pin n, damar n'yi alır
 Manufacturer to prefer	Tercih edilen üretici
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen
 Name, e.g. the location +M1	Ad, ör. +M1 konumu
 Name, parameters, formulas and page conditions of a project template	Bir proje şablonunun adı, parametreleri, formülleri ve sayfa koşulları
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ad: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
+Native macro JSON, or a macro library (JSON) with the macro given by name	JSON biçiminde yerel makro veya makronun adıyla belirtildiği bir makro kütüphanesi (JSON)
 New device tag	Yeni cihaz etiketi
 New identifier	Yeni tanımlayıcı
 New page name	Yeni sayfa adı
@@ -604,10 +610,7 @@ No entry for {} and {}	{} ve {} için giriş yok
 No freestanding PV array {}	Arazi tipi PV dizisi {} yok
 No hose {}	{} hortumu yok
 No identifier {} in the project	Projede {} tanımlayıcısı yok
-No item with id {}	{} kimlikli öğe yok
 No item {}	{} öğesi yok
-No items to save in {}	{} içinde kaydedilecek öğe yok
-No macro named {}	{} adlı makro yok
 No page template named {}	{} adlı sayfa şablonu yok
 No panel item with id {}	{} kimlikli pano öğesi yok
 No planned device {}	{} planlanmış cihazı yok
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	Kutunun belirlediği diğer yö
 Other aspect filter (#)	Diğer yön filtresi (#)
 Other end of the wire, e.g. -X1:3: only this wire	Telin diğer ucu, ör. -X1:3: yalnızca bu tel
 Other end, e.g. -X1:3	Diğer uç, ör. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Diğer ana işlevler (motor koruma şalterleri, devre kesiciler …) de yardımcı kontaklarının kontak görüntüsünü çizer (varsayılan false)
 Outer diameter in mm, 0 = estimated	mm cinsinden dış çap, 0 = tahmin edilir
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Düz segmentlerin dış uzunlukları, mm, ör. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	{} parçasının sembollü işlevi yok
 Parts phased out or discontinued	Üretimden kalkan veya üretimi durdurulan parçalar
 Pass ids or pages	Kimlikler veya sayfalar belirtin
 Path function text: function text of the functions in its column that have none	Yol fonksiyon metni: sütunundaki fonksiyon metni olmayan fonksiyonların fonksiyon metni
+Placed by hand: X offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından X kayması, mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından Y kayması, mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Yer tutucu değerleri KEY=değer; KEY2=değer ({OPTION} kullanılabilir)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Bir PLC kartını (I/O modülü) bir istasyona yerleştirir: raf, slot, başlangıç adresleri ve cihaz tanımı; noktalarını yeniden adresler
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Dört telin birleştiği yere bir köprü yerleştirir: bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa, sonra sol / üst, sonra sağ / alt tarafa
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Saha güzergâh ağının bir düğümüne bir pano (+CAB1), bir cihaz (-M1) veya bir makine konumu (+M1) yerleştirir
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Bir yüzeye pano aksesuarı (fan, filtre, kablo rakoru, lamba, kol, PE barası) yerleştirir
 Places of the group (0 = not limited)	Grubun yerleri (0 = sınırsız)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Bir bobinin, termik rölenin veya başka bir ana işlevin kontak görüntüsünü sembolün altına, sayfanın altına ya da elle yerleştirir; yer ve kaydırma verilmezse otomatik yerine döner
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Bir sembolün bağlantı noktası tanımını noktanın soluna, sağına, üstüne veya altına yerleştirir ve kaydırır; taraf ve kaydırma olmadan yeniden otomatik olarak yerleştirilir
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Bir panonun dizisini odaya yerleştirir (tüm panoların 3D görünümü); x ve z verilmezse tesis yerleşimine göre veya diğer dizilerin yanına yerleştirilir
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Kesinti noktalarının adını ve çapraz referansını okun bir tarafına veya elle ekleme noktasından bir uzaklıkla yerleştirir
@@ -850,6 +857,7 @@ Report name as shown by list_reports	list_reports tarafından gösterilen rapor 
 Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıralaması ve sütunları
 Reserves space over the mounting plate: kept free of routes, or for one class only	Montaj plakasının üzerinde alan ayırır: güzergâhlardan boş tutulur veya yalnızca bir sınıf için
 Rest (mm)	Kalan (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Bir sayfanın öğelerinden (pencere makrosu) veya sayfanın tamamından (sayfa makrosu) oluşan yerel bir makroyu, kullandığı sembol tanımları, cihazlar, kablolar ve parçalarla birlikte döndürür
 Reuse failed searches during one routing calculation	Aynı güzergâh hesaplamasında başarısız aramaları yeniden kullan
 Review the project	Projeyi incele
 Right side bayed (no side panel)	Sağ taraf yan yana bağlı (yan panel yok)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Bir köprünün klemenslerinin na
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Sonlandırması seçilmemiş tel uçlarının nasıl sonlandırılacağını belirler: yüksüklü veya çıplak, iki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksüklü
 Sets property values of an object; an empty value removes it	Bir nesnenin özellik değerlerini ayarlar; boş değer onu kaldırır
 Sets the aspects the pages use	Sayfaların kullandığı yönleri ayarlar
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Bir harf kodu sınıfının yeni cihazlarının aldığı kodu belirler (ör. röle KF, kontaktör QA); düzen, önceden seçilenin kodlarıyla başlayarak projenin kendi düzeni olur ve bir proje şablonu onu aktarır
 Sets the collision class of a panel item (empty: automatic)	Bir pano öğesinin çakışma sınıfını ayarlar (boş: otomatik)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Kendi değerlerini ayarlamayan hortumların varsayılanlarını ve hortum numarası önekini ayarlar
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	İki çakışma sınıfı arasındaki mesafeyi ayarlar veya üst üste binmelerine izin verir; aynı sınıfların kuralının yerini alır
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	Koşul
 Symbol id	Sembol kimliği
 Symbol ids	Sembol kimlikleri
 Symbol key from list_symbols	list_symbols listesinden sembol anahtarı
+Symbol {} draws no contact image	{} sembolü kontak görüntüsü çizmez
 Symbol {} has no connection point {}	{} sembolünün {} bağlantı noktası yok
 Symbols, wires, texts, cable and connection definitions on schematic pages	Şema sayfalarındaki semboller, teller, metinler, kablo ve bağlantı tanımları
 T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda
 The plugin program did not answer within {} s and was stopped	Eklenti programı {} sn içinde yanıt vermedi ve durduruldu
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The straight line of a crossing: vertical or horizontal (default vertical)	Bir kesişmenin düz çizgisi: vertical veya horizontal (varsayılan vertical)
 The text height must be at least 0.5 mm	Metin yüksekliği en az 0,5 mm olmalıdır
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	mm cinsinden desenin dikey aralığı
 Voltage, e.g. 400 V AC	Gerilim, ör. 400 V AC
 What it is: motor, valve, sensor, …	Ne olduğu: motor, valf, sensör, …
 What the circuit is to do, e.g. a motor starter with overload relay	Devrenin ne yapacağı, örn. aşırı yük röleli bir motor yol vericisi
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kontak görüntülerinin çizildiği yer: symbol (sembolün altında, varsayılan) veya bottom (sayfanın altında)
 Which line the position is on: top (first), middle or bottom (last)	Konumun hangi satırda olduğu: top (ilk), middle veya bottom (son)
 Who accepted it	Kabul eden kişi
 Whole words only	Yalnızca tam sözcükler
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	Noktanın panonun arka 
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) veya document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (projenin yeri), symbol (sembolün altında) veya bottom (sayfanın altında); elle yerleştirmeyi kaldırır
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left veya right; elle yerleştirilen metinleri bırakır
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip veya adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle veya auto (yerleşimin yüksük ayarına göre)

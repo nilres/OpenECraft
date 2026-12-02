@@ -62,12 +62,20 @@ pub struct DeviceEntry {
     pub boxes: Vec<Loc>,
 }
 
+/// Interruption point (symbol id) -> (symbol index, pin) of the connection point its
+/// conductor lands on, for one page.
+pub(crate) type Landings = HashMap<u64, (usize, usize)>;
+
 #[derive(Default)]
 pub struct Index {
     pub devices: BTreeMap<String, DeviceEntry>,
     pub interruptions: HashMap<String, Vec<Loc>>,
     /// Cable assignments across all pages: page, wire id, core designation.
     pub cable_cores: HashMap<String, Vec<(usize, u64, String)>>,
+    /// Where the conductors of the interruption points of a page land, filled when a
+    /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
+    /// (see [`crate::references::landing`]).
+    pub(crate) landings: std::sync::Mutex<HashMap<usize, Landings>>,
 }
 
 impl Index {

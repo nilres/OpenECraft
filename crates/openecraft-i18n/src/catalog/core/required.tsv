@@ -35,6 +35,7 @@ A device box needs a width and a height of at least one grid step (4 mm)	Eine Ge
 A device tag must not be empty	Ein Betriebsmittelkennzeichen darf nicht leer sein	Un repère d'appareil ne doit pas être vide	Una designación de dispositivo no debe estar vacía
 A fax image of the PDF file cannot be read	Ein Faxbild der PDF-Datei kann nicht gelesen werden	Une image fax du fichier PDF ne peut pas être lue	No se puede leer una imagen de fax del archivo PDF
 A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	Una capa necesita un nombre
+A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
 A link joins building entries of two different rooms	Eine Verbindung verbindet Gebäudeeinführungen zweier verschiedener Räume	Une liaison relie les entrées de bâtiment de deux pièces différentes	Un enlace une entradas de edificio de dos salas distintas
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
@@ -130,6 +131,7 @@ Auxiliary relay coil R (JIS)	Spule Hilfsrelais R (JIS)	Bobine de relais auxiliai
 B10d	B10d	B10d	B10d
 Ball valve	Kugelhahn	Vanne à boisseau sphérique	Válvula de bola
 Bare conductor	Blanker Leiter	Conducteur dénudé	Conductor desnudo
+Bars needed	Benötigte Stangen	Barres nécessaires	Barras necesarias
 Basis	Grundlage	Base	Base
 Battery	Batterie	Batterie	Batería
 Battery (single-line)	Batterie (einpolig)	Batterie (unifilaire)	Batería (unifilar)
@@ -215,6 +217,7 @@ Cable sizing	Kabeldimensionierung	Dimensionnement des câbles	Dimensionado de ca
 Cable sizing (voltage drop)	Kabelbemessung (Spannungsfall)	Dimensionnement des câbles (chute de tension)	Dimensionado de cables (caída de tensión)
 Cable tie	Kabelbinder	Collier de serrage	Brida
 Cable ties	Kabelbinder	Colliers de serrage	Bridas
+Cable totals per type	Kabelsummen je Typ	Totaux des câbles par type	Totales de cables por tipo
 Cable tray	Kabelpritsche	Chemin de câbles	Bandeja portacables
 Cable trench	Kabelgraben	Tranchée de câbles	Zanja de cables
 Cable type	Kabeltyp	Type de câble	Tipo de cable
@@ -246,6 +249,7 @@ Cellar sockets	Steckdosen Keller	Prises de la cave	Enchufes del sótano
 Centre horizontally	Horizontal zentrieren	Centrer horizontalement	Centrar horizontalmente
 Centre vertically	Vertikal zentrieren	Centrer verticalement	Centrar verticalmente
 Centrifugal pump	Kreiselpumpe	Pompe centrifuge	Bomba centrífuga
+Change request {}: {}	Änderungsantrag {}: {}	Demande de modification {} : {}	Solicitud de cambio {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Im Projektordner von einem anderen Programm und auch im geöffneten Projekt geändert: {}{}. Speichern Sie das Projekt unter einem anderen Namen, oder öffnen Sie es erneut und wiederholen Sie die Änderungen	Modifié dans le dossier du projet par un autre programme et aussi dans le projet ouvert : {}{}. Enregistrez le projet sous un autre nom, ou ouvrez-le à nouveau et répétez les modifications	Modificado en la carpeta del proyecto por otro programa y también en el proyecto abierto: {}{}. Guarde el proyecto con otro nombre, o ábralo de nuevo y repita los cambios
 Changed since mounted	Seit Montage geändert	Modifié depuis le montage	Modificado desde el montaje
 Changed since wired	Seit dem Verdrahten geändert	Modifié depuis le câblage	Modificado desde el cableado
@@ -379,6 +383,7 @@ Copper bar {}: {} mm are too thick for {}	Kupferschiene {}: {} mm sind zu dick f
 Copper bar {}: {} segments need {} bends	Kupferschiene {}: {} Abschnitte brauchen {} Biegungen	Barre de cuivre {} : {} segments nécessitent {} pliages	Pletina de cobre {}: {} tramos necesitan {} dobleces
 Copper-bonded steel	Verkupferter Stahl	Acier cuivré	Acero cobreado
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
+Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
 Counter contact NC	Zählerkontakt Öffner	Contact NF de compteur	Contacto NC de contador
@@ -528,6 +533,7 @@ Driven by	Angetrieben von	Entraîné par	Accionado por
 Driven machine	Angetriebene Maschine	Machine entraînée	Máquina accionada
 Drives	Antriebe	Entraînements	Accionamientos
 Drop-out time	Abfallzeit	Temps de retombée	Tiempo de desconexión
+Duct and rail totals (stock bars)	Summen Kabelkanäle und Tragschienen (Stangen)	Totaux des goulottes et rails (barres)	Totales de canaletas y carriles (barras)
 Duct fill levels	Füllgrade der Kabelkanäle	Taux de remplissage des goulottes	Grados de llenado de las canaletas
 Duct frame with rails	Kanalrahmen mit Schienen	Cadre de goulottes avec rails	Marco de canaletas con carriles
 Duty type	Betriebsart	Service type	Tipo de servicio
@@ -786,6 +792,7 @@ Harness {}: the location of {} is outside the segment (0 … 1)	Kabelbaum {}: di
 Harness {}: wire {} ({} – {}) has no way through the segments	Kabelbaum {}: Leitung {} ({} – {}) hat keinen Weg durch die Segmente	Faisceau {} : le fil {} ({} – {}) n'a aucun chemin à travers les segments	Mazo {}: el cable {} ({} – {}) no tiene camino por los segmentos
 Harness {}: {} lies on segment {}, which does not exist	Kabelbaum {}: {} liegt auf Segment {}, das nicht existiert	Faisceau {} : {} se trouve sur le segment {}, qui n'existe pas	Mazo {}: {} está en el segmento {}, que no existe
 Harnesses in 3D (JT)	Kabelbäume in 3D (JT)	Faisceaux en 3D (JT)	Mazos en 3D (JT)
+Harnesses in 3D (SolidCraft)	Kabelbäume in 3D (SolidCraft)	Faisceaux en 3D (SolidCraft)	Mazos en 3D (SolidCraft)
 Harnesses in 3D (glTF)	Kabelbäume in 3D (glTF)	Faisceaux en 3D (glTF)	Mazos en 3D (glTF)
 Hazardous area zone	Ex-Zone	Zone à risque d'explosion	Zona de atmósfera explosiva
 Heat exchanger	Wärmeübertrager	Échangeur de chaleur	Intercambiador de calor
@@ -962,6 +969,7 @@ Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length (mm)	Länge (mm)	Longueur (mm)	Longitud (mm)
 Length known (not calculated)	Länge bekannt (nicht berechnet)	Longueur connue (non calculée)	Longitud conocida (no calculada)
 Letter codes of the device tags	Kennbuchstaben der Betriebsmittelkennzeichen	Codes lettres des repères d'appareil	Códigos de letras de los identificadores de dispositivo
+Letter codes of the project	Kennbuchstaben des Projekts	Codes lettres du projet	Códigos de letras del proyecto
 Letter landscape	Letter quer	Letter paysage	Letter horizontal
 Letters (A, B, C)	Buchstaben (A, B, C)	Lettres (A, B, C)	Letras (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Buchstaben vor IEC 81346: -K1 Relais und Schütz, -H1 Meldeleuchte, -V1 Diode, -Y1 Magnetventil	Lettres d'avant l'IEC 81346 : -K1 relais et contacteur, -H1 témoin d'avertissement, -V1 diode, -Y1 électrovanne	Letras anteriores a la IEC 81346: -K1 relé y contactor, -H1 luz de aviso, -V1 diodo, -Y1 electroválvula
@@ -1011,6 +1019,7 @@ Machine (example identifiers)	Maschine (Beispielkennzeichen)	Machine (identifica
 Machine frame	Maschinengestell	Bâti de machine	Bastidor de máquina
 Machine number	Maschinennummer	Numéro de machine	Número de máquina
 Macro	Makro	Macro	Macro
+Macro {} has no variant {}	Makro {} hat keine Variante {}	La macro {} n'a pas de variante {}	La macro {} no tiene variante {}
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal
@@ -1218,6 +1227,7 @@ Not a KiCad board file (.kicad_pcb)	Keine KiCad-Platinendatei (.kicad_pcb)	Ce n'
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Keine KiCad-Netzliste (in KiCad: Datei › Exportieren › Netzliste, Format KiCad)	Ce n'est pas une liste d'équipotentielles KiCad (dans KiCad : Fichier › Exporter › Netliste, format KiCad)	No es una lista de redes de KiCad (en KiCad: Archivo › Exportar › Lista de redes, formato KiCad)
 Not a KiCad symbol library (.kicad_sym)	Keine KiCad-Symbolbibliothek (.kicad_sym)	Ce n'est pas une bibliothèque de symboles KiCad (.kicad_sym)	No es una biblioteca de símbolos de KiCad (.kicad_sym)
 Not a PDF file	Keine PDF-Datei	Ce n'est pas un fichier PDF	No es un archivo PDF
+Not a SolidCraft design (.sc)	Kein SolidCraft-Design (.sc)	Ce n'est pas une conception SolidCraft (.sc)	No es un diseño de SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Keine Änderungsantragsdatei: die Spalte \"Number\" fehlt	Pas un fichier de demandes de modification : la colonne \"Number\" manque	No es un archivo de solicitudes de cambio: falta la columna \"Number\"
 Not a change request file: {}	Keine Änderungsantragsdatei: {}	Pas un fichier de demandes de modification : {}	No es un archivo de solicitudes de cambio: {}
 Not a check scheme: {}	Kein Prüfschema: {}	Ce n'est pas un schéma de vérification : {}	No es un esquema de comprobación: {}
@@ -1393,6 +1403,7 @@ Panel layout in 3D (IGES)	Schaltschrankaufbau in 3D (IGES)	Implantation d'armoir
 Panel layout in 3D (JT)	Schaltschrankaufbau in 3D (JT)	Implantation d'armoire en 3D (JT)	Diseño de armario en 3D (JT)
 Panel layout in 3D (Parasolid XT)	Schaltschrankaufbau in 3D (Parasolid XT)	Implantation d'armoire en 3D (Parasolid XT)	Diseño de armario en 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Schaltschrankaufbau in 3D (STEP)	Implantation d'armoire en 3D (STEP)	Diseño de armario en 3D (STEP)
+Panel layout in 3D (SolidCraft)	Schaltschrankaufbau in 3D (SolidCraft)	Implantation d'armoire en 3D (SolidCraft)	Diseño de armario en 3D (SolidCraft)
 Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoire en 3D (glTF)	Diseño de armario en 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
@@ -1792,7 +1803,6 @@ Signal and operating devices	Melde- und Bediengeräte	Appareils de signalisation
 Signal devices	Meldegeräte	Appareils de signalisation	Aparatos de señalización
 Signal name	Signalname	Nom du signal	Nombre de la señal
 Signal range	Signalbereich	Plage du signal	Rango de la señal
-Signal type	Signalart	Type de signal	Tipo de señal
 Signed by	Unterschrieben von	Signé par	Firmado por
 Signed on	Unterschrieben am	Signé le	Firmado el
 Silencer	Schalldämpfer	Silencieux	Silenciador
@@ -1863,6 +1873,7 @@ Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nich
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias
+Stock length (mm)	Lagerlänge (mm)	Longueur de stock (mm)	Longitud de stock (mm)
 Stop category	Stoppkategorie	Catégorie d'arrêt	Categoría de parada
 Storage temperature range	Lagertemperaturbereich	Plage de température de stockage	Rango de temperatura de almacenamiento
 Straight	Gerade	Droit	Recta
@@ -1879,6 +1890,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturkennzeichen {} ist in der Strukturkennzeichenverwaltung nicht definiert	L'identificateur de structure {} n'est pas défini dans la gestion de structure	El identificador de estructura {} no está definido en la gestión de estructura
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturkennzeichen {} darf keine Leerzeichen und keines der Zeichen = + - & # / : enthalten	L'identificateur de structure {} ne doit contenir ni espaces ni les signes = + - & # / :	El identificador de estructura {} no debe contener espacios ni los signos = + - & # / :
 Structure identifiers	Strukturkennzeichen	Identifiants de structure	Identificadores de estructura
+Structure overview	Strukturkennzeichenübersicht	Vue d'ensemble des identifiants de structure	Resumen de identificadores de estructura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Unterklassen der Ausgabe von 2009: -KF1 Relais, -QA1 Schütz, -SF1 Taster	Sous-classes de l'édition de 2009 : -KF1 relais, -QA1 contacteur, -SF1 bouton-poussoir	Subclases de la edición de 2009: -KF1 relé, -QA1 contactor, -SF1 pulsador
 Subnet mask	Subnetzmaske	Masque de sous-réseau	Máscara de subred
 Subproject {} is already out	Teilprojekt {} ist bereits ausgelagert	Le sous-projet {} est déjà extrait	El subproyecto {} ya está extraído
@@ -1967,6 +1979,9 @@ The KiCad symbol library has no symbols	Die KiCad-Symbolbibliothek enthält kein
 The PDF file has no pages	Die PDF-Datei hat keine Seiten	Le fichier PDF n'a pas de pages	El archivo PDF no tiene páginas
 The PDF file has nothing to show	Die PDF-Datei enthält nichts Darstellbares	Le fichier PDF n'a rien à afficher	El archivo PDF no tiene nada que mostrar
 The PDF has no pages that can be read	Das PDF hat keine lesbaren Seiten	Le PDF n'a aucune page lisible	El PDF no tiene páginas legibles
+The SolidCraft design has no bodies	Das SolidCraft-Design enthält keine Körper	La conception SolidCraft ne contient aucun corps	El diseño de SolidCraft no tiene cuerpos
+The SolidCraft design is damaged	Das SolidCraft-Design ist beschädigt	La conception SolidCraft est endommagée	El diseño de SolidCraft está dañado
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Das SolidCraft-Design wurde ohne sein Modell gespeichert: in SolidCraft mit dem Modell-Cache speichern	La conception SolidCraft a été enregistrée sans son modèle : enregistrez-la dans SolidCraft avec le cache du modèle	El diseño de SolidCraft se guardó sin su modelo: guárdelo en SolidCraft con la caché del modelo
 The answer is OK, Not OK or Not applicable, not {}	Die Antwort ist OK, Nicht OK oder Entfällt, nicht {}	La réponse est OK, Non conforme ou Sans objet, pas {}	La respuesta es OK, No conforme o No aplicable, no {}
 The archive contains no project	Das Archiv enthält kein Projekt	L'archive ne contient aucun projet	El archivo comprimido no contiene ningún proyecto
 The archive has no manifest	Das Archiv hat kein Manifest	L'archive n'a pas de manifeste	El archivo comprimido no tiene manifiesto
@@ -1978,6 +1993,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Der Hersteller der Sc
 The board has no outline on the layer Edge.Cuts	Die Platine hat keinen Umriss auf der Lage Edge.Cuts	La carte n'a pas de contour sur la couche Edge.Cuts	La placa no tiene contorno en la capa Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Die Schrankanreihung in ihrem Raum: L-förmiger Grundriss, Innenwand, Tür und Fenster, die Anreihung an ihrem Platz, eine Tragschiene mit Steckdose an einer Wand, eine wandmontierte Notleuchte und eine Kabelrinne unter der Decke.	Les armoires juxtaposées dans leur local : plan en L, cloison, porte et fenêtre, les armoires à leur place, un rail avec une prise murale, un éclairage de secours fixé au mur et un chemin de câbles sous le plafond.	La batería de armarios en su sala: planta en L, tabique, puerta y ventana, la batería en su lugar, un carril con una toma de corriente en una pared, una luz de emergencia montada en la pared y una bandeja de cables bajo el techo.
 The cable of {} needs at least {} cores	Das Kabel von {} braucht mindestens {} Adern	Le câble de {} doit avoir au moins {} conducteurs	El cable de {} necesita al menos {} conductores
+The codes set class by class for this project; a project template passes them on	Die für dieses Projekt Klasse für Klasse festgelegten Kennbuchstaben; eine Projektvorlage gibt sie weiter	Les codes définis classe par classe pour ce projet ; un modèle de projet les transmet	Los códigos definidos clase por clase para este proyecto; una plantilla de proyecto los transmite
 The configuration is not a JSON object	Die Konfiguration ist kein JSON-Objekt	La configuration n'est pas un objet JSON	La configuración no es un objeto JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Das Förderband nach der ersten Freigabe: eine freigegebene und gesperrte Revision, seitdem markierte Änderungen, Prüfkommentare mit Redlining, ein Änderungsantrag, Revision B im Freigabeprozess und ein Basisstand zum Vergleichen.	Le convoyeur après sa première diffusion : une révision diffusée et verrouillée, les modifications marquées depuis, des commentaires de revue avec annotations en rouge, une demande de modification, la révision B dans le circuit d'approbation et une référence pour comparer.	El transportador tras su primera liberación: una revisión liberada y bloqueada, los cambios marcados desde entonces, comentarios de revisión con marcas en rojo, una solicitud de cambio, la revisión B en el flujo de aprobación y una línea base para comparar.
 The coordinates of the reference point must be numbers	Die Koordinaten des Bezugspunkts müssen Zahlen sein	Les coordonnées du point de référence doivent être des nombres	Las coordenadas del punto de referencia deben ser números
@@ -2012,6 +2028,7 @@ The letter code scheme needs a name	Das Schema der Kennbuchstaben braucht einen 
 The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de plan	El nivel no tiene plano
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
+The library holds {} macros; name one	Die Bibliothek enthält {} Makros; nennen Sie eines	La bibliothèque contient {} macros ; nommez-en une	La biblioteca contiene {} macros; indique una
 The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
@@ -2105,6 +2122,7 @@ Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais t
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
 To order	Zu bestellen	À commander	A pedir
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
+Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total price	Gesamtpreis	Prix total	Precio total
 Total weight	Gesamtgewicht	Poids total	Peso total
 Touch sensor, 2-wire	Berührungssensor, 2-Leiter	Capteur tactile, 2 fils	Sensor táctil, 2 hilos
@@ -2173,6 +2191,7 @@ Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
 Unknown device: {}	Unbekanntes Gerät: {}	Appareil inconnu : {}	Equipo desconocido: {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
+Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida
 Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
@@ -2197,6 +2216,7 @@ Valve function	Ventilfunktion	Fonction du distributeur	Función de la válvula
 Valve terminal	Ventilinsel	Terminal de distributeurs	Terminal de válvulas
 Valve, solenoid valve	Ventil, Magnetventil	Vanne, électrovanne	Válvula, electroválvula
 Var-hour meter	Blindenergiezähler	Compteur d'énergie réactive	Contador de energía reactiva
+Variant {} is the macro itself; delete the macro instead	Variante {} ist das Makro selbst; löschen Sie stattdessen das Makro	La variante {} est la macro elle-même ; supprimez plutôt la macro	La variante {} es la propia macro; elimine la macro en su lugar
 Varistor	Varistor	Varistance	Varistor
 Varmeter	Blindleistungsmesser	Varmètre	Varímetro
 Vector group	Schaltgruppe	Couplage	Grupo de conexión

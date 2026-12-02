@@ -60,3 +60,16 @@ fn part_selection_keeps_its_size() {
     // It grew by its rows above and below the list every frame, up to the screen.
     assert!(heights[39] < 700. && heights[39] == heights[20], "{heights:?}");
 }
+
+#[test]
+fn project_parts_wait_for_a_project() {
+    let ctx = egui::Context::default();
+    let mut prj = demo_project();
+    let mut db = PartsDb::default();
+    let mut ui = PartsUi { source: Source::Project, no_project: true, ..Default::default() };
+    ctx.run_ui(egui::RawInput::default(), |root| {
+        ui.manager(root, &mut db, &mut prj);
+    })
+    .drop_without_applying_deltas();
+    assert!(ui.source == Source::Database, "the project parts tab is greyed out");
+}

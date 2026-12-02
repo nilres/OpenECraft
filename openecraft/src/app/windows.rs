@@ -411,8 +411,8 @@ impl App {
                             .response
                             .on_hover_text(tr("From the top left corner of the drawing area"));
                             ui.horizontal(|ui| {
-                                ui.add(egui::DragValue::new(&mut c.width).speed(0.5).range(1.0..=2000.0).prefix("↔ ").suffix(" mm"));
-                                ui.add(egui::DragValue::new(&mut c.height).speed(0.5).range(1.0..=2000.0).prefix("↕ ").suffix(" mm"));
+                                ui.add(egui::DragValue::new(&mut c.width).speed(0.5).range(1.0..=2000.0).clamp_existing_to_range(false).prefix("↔ ").suffix(" mm"));
+                                ui.add(egui::DragValue::new(&mut c.height).speed(0.5).range(1.0..=2000.0).clamp_existing_to_range(false).prefix("↕ ").suffix(" mm"));
                             })
                             .response
                             .on_hover_text(tr("The logo is fitted into this area keeping its aspect ratio"));
@@ -470,6 +470,7 @@ impl App {
     /// The parts management (database and project parts) as a pane.
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
+        self.parts_ui.no_project = self.closed;
         let actions = self.parts_ui.manager(ui, &mut self.parts_db, &mut self.session.prj);
         self.parts_actions(&ctx, actions);
     }
@@ -564,7 +565,7 @@ impl App {
                                 ui.selectable_value(&mut pg.scale, s, openecraft_core::graphics::scale_text(s));
                             }
                         });
-                        ui.add(egui::DragValue::new(&mut pg.scale).range(0.001..=100_000.0).speed(0.5).prefix("1 : "))
+                        ui.add(egui::DragValue::new(&mut pg.scale).range(0.001..=100_000.0).clamp_existing_to_range(false).speed(0.5).prefix("1 : "))
                             .on_hover_text(tr("Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it"));
                     });
                 }
@@ -765,7 +766,7 @@ fn plan_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Page, l
         // Asked after the choice: a fitted page has no scale to type (its 1 : 1 would be
         // clamped to the least scale and the choice lost).
         if pg.scale > 1.0 {
-            ui.add(egui::DragValue::new(&mut pg.scale).range(2.0..=100_000.0).speed(0.5).prefix("1 : "));
+            ui.add(egui::DragValue::new(&mut pg.scale).range(2.0..=100_000.0).clamp_existing_to_range(false).speed(0.5).prefix("1 : "));
         }
     });
     ui.horizontal(|ui| {
@@ -818,14 +819,14 @@ fn plan_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Page, l
         ui.label(tr("Font sizes"));
         for (label, v) in [(tr("Device tags"), &mut pg.plan.tag_size), (tr("Rooms"), &mut pg.plan.room_size), (tr("Legend"), &mut pg.plan.legend_size)] {
             ui.label(label);
-            ui.add(egui::DragValue::new(v).range(2.0..=72.0).speed(0.1).max_decimals(1).suffix(" pt"));
+            ui.add(egui::DragValue::new(v).range(2.0..=72.0).clamp_existing_to_range(false).speed(0.1).max_decimals(1).suffix(" pt"));
         }
     });
     ui.horizontal_wrapped(|ui| {
         ui.label(tr("Symbol sizes"));
         for (label, v) in [(tr("Devices"), &mut pg.plan.symbol_scale), (tr("Cabinets"), &mut pg.plan.cabinet_scale)] {
             ui.label(label);
-            ui.add(egui::DragValue::new(v).range(10.0..=1000.0).speed(1.0).max_decimals(0).suffix(" %"));
+            ui.add(egui::DragValue::new(v).range(10.0..=1000.0).clamp_existing_to_range(false).speed(1.0).max_decimals(0).suffix(" %"));
         }
     });
     // A tag of the level as the example of the choice.

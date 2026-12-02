@@ -15,6 +15,33 @@ normes qu'il suit, sans tenir compte de la casse, des espaces et des tirets :
 `ISO 13849` les fonctions de sécurité, `60909` le rapport de court-circuit
 (`list_reports` avec `search` sur la ligne de commande).
 
+La liste des appareils et la légende de l'armoire montrent le fabricant, le numéro de
+type et la référence de commande des articles d'un appareil (colonnes *Fabricant*,
+*Numéro de type*, *Référence de commande*, affichées quand un article listé a une
+valeur). Un appareil à plusieurs articles a une ligne par article : ses propres valeurs
+dans la première ligne, le repère de l'appareil dans chaque ligne, afin que filtres et
+tri gardent les articles avec leur appareil ; un formulaire de rapport avec
+*Laisser vides les valeurs répétées de la première colonne* ne montre le repère qu'une fois.
+
+**Identifiants de structure, totaux des câbles et des goulottes** : la *Vue d'ensemble
+des identifiants de structure* liste chaque identifiant de la gestion des identificateurs
+de structure et chaque code des aspects de page (`=POWER`, `+CAB1`, `&EFS` …) avec sa
+description et le nombre de pages et d'appareils qui le portent, les niveaux de
+l'arborescence des pages d'abord : la légende en tête de la documentation. *Totaux des
+câbles par type* additionne les longueurs de câble par article (les câbles sans article
+par type, âmes et section) avec une ligne de total ; les câbles sans longueur ajoutent
+`+ ?`. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
+goulottes et des rails de montage de toutes les enveloppes par article et donne les
+barres à commander : de la longueur dans les données de l'article
+`Stock length: 2000 mm`, sinon de la longueur d'un article vendu à la pièce, sinon de la
+règle d'implantation *Longueur de stock* ; les morceaux sont coupés dans les barres les
+plus longs d'abord, un morceau plus long qu'une barre prend des barres entières. Avec la
+règle d'implantation *Systèmes de barres dans les totaux des goulottes et rails*
+(`panel_rules --busbars_in_totals true`), les systèmes de barres y figurent aussi. Les
+formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un aspect
+(`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
+de commande).
+
 Un câble vendu au mètre a besoin d'une longueur positive pour sa quantité de matériel.
 Une longueur manquante est montrée par `?` ; si d'autres câbles de cet article ont des
 longueurs, la ligne montre la quantité connue plus `?`. Les prix et la somme du rapport

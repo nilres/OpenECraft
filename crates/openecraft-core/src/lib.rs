@@ -105,6 +105,7 @@ pub mod page_tree;
 pub mod sexpr;
 pub mod share;
 pub mod sample;
+pub mod solidcraft;
 pub mod shortcircuit;
 pub mod singleline;
 pub mod sizing;

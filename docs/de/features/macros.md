@@ -9,7 +9,12 @@ Makrobibliothek speichern (mit der Anwendung gespeichert, JSON-Import / -Export)
 Fenstermakros werden mit der Maus platziert (Geistervorschau, Betriebsmittel erhalten
 neue Kennzeichen), Seitenmakros fügen eine Seite ein.
 Kopierte Makros führen eigene Symboldefinitionen, Betriebsmittelzuordnungen und
-referenzierte Katalogartikel mit. Vorschauen lösen diese mitgeführten Definitionen vor
+referenzierte Katalogartikel mit, für ihre Klemmen, Steckerstifte und SPS-Punkte
+auch die Reihenfolge, Brücken und Ebenen der Klemmenleiste, die Reihenfolge der Stifte
+und die SPS-Karte mit ihrer Station. Eingefügte Klemmen und Stifte erhalten die
+nächsten freien Nummern in dieser Reihenfolge, ein Stecker, den das Projekt schon hat,
+ein neues Kennzeichen, ein SPS-Punkt auf einer Karte des Projekts deren nächste freie
+Adresse, eine Karte, die dem Projekt fehlt, wird angelegt. Vorschauen lösen diese mitgeführten Definitionen vor
 dem Einfügen auf. Das Einfügen
 in ein anderes Projekt erhält vorhandene Katalogeinträge und lokale Symboländerungen.
 Platzhalter wie `{MOTOR}` in Kennzeichen, Texten, Funktionstexten und Bezeichnungen
@@ -25,6 +30,16 @@ deren
 Makro sich in der Bibliothek geändert hat, ein auf der Seite bearbeiteter Kasten wird in
 die
 Bibliothek zurückgespeichert (Befehl `list_macro_boxes`, Werkzeug `update_macro_boxes`).
+
+**Kommandozeile und MCP**: `save_macro` speichert Elemente einer Seite (`ids`) oder die
+ganze Seite als Makro oder weitere Variante (`variant`) eines Makros in einer
+Makrobibliotheksdatei, mit den Projektdaten, die es verwendet, wie der Editor;
+`list_macros` und `delete_macro` zeigen und entfernen Makros und Varianten der Datei.
+`insert_library_macro` fügt das Makro `name` der Datei in seiner Variante (`variant`)
+mit den Platzhalterwerten (`values`) ein: ein Fenstermakro wird bei `x` / `y` als
+Makrokasten platziert, ein Seitenmakro wird eine neue Seite nach `page`. Ohne Datei
+gibt `make_macro` ein Makro als JSON zurück, und `insert_macro` nimmt es oder eine
+Bibliothek als Text.
 
 ## Konfigurator
 

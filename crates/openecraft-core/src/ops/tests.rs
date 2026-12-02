@@ -887,3 +887,117 @@ fn two_copied_terminals_on_one_level_keep_their_own_numbers() {
     let keys: Vec<String> = prj.pages[0].symbols.iter().map(|s| s.terminal_key()).collect();
     assert_eq!(keys, ["1", "2"]);
 }
+
+/// Copies everything on the first page with the project data it uses.
+fn copy_all(prj: &Project) -> Clip {
+    let ids: BTreeSet<u64> = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let mut clip = copy(&prj.pages[0], &ids);
+    clip.include_project_data(prj);
+    clip
+}
+
+fn place(prj: &mut Project, id: u64, sym: &str, tag: &str, label: &str, level: Option<u8>) {
+    let pos = p(20. * id as f32, 20.);
+    prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos, tag: tag.into(), label: label.into(), level, ..Default::default() });
+}
+
+fn labels_of(prj: &Project, tag: &str) -> Vec<String> {
+    prj.pages[0].symbols.iter().filter(|s| s.tag == tag).map(|s| s.terminal_key()).collect()
+}
+
+#[test]
+fn a_pasted_strip_keeps_the_order_jumpers_and_spares_of_its_terminals() {
+    let mut src = Project::default();
+    for (id, label, level) in [(1, "1", None), (2, "2", None), (3, "3", Some(2))] {
+        place(&mut src, id, "term", "-X1", label, level);
+    }
+    src.strips.insert("-X1".into(), StripData {
+        order: vec!["3".into(), "1".into(), "2".into(), "9".into()],
+        // Jumper 2 also bridges terminal 9, which is not copied: it is left out.
+        jumpers: BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("3".into(), 2), ("9".into(), 2)]),
+        jumper_kinds: BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Wire)]),
+        spares: 1,
+        ..Default::default()
+    });
+    let clip = copy_all(&src);
+    assert_eq!(clip.strips["-X1"].order, ["3", "1", "2"]);
+    assert_eq!(clip.strips["-X1"].jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1)]));
+    assert_eq!(clip.strips["-X1"].jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle)]));
+    let clip = Clip::from_text(&clip.to_text()).unwrap();
+
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2"]);
+    assert_eq!(prj.strips["-X1"], clip.strips["-X1"]);
+    // A second insert continues the strip: next numbers, the same order after the
+    // terminals there, its jumper under a new number, no further spare terminal.
+    paste(&mut prj, 0, &clip, p(20., 80.));
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2", "4", "5", "6@2"]);
+    let strip = &prj.strips["-X1"];
+    assert_eq!(strip.order, ["3", "1", "2", "6", "4", "5"]);
+    assert_eq!(strip.jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("4".into(), 2), ("5".into(), 2)]));
+    assert_eq!(strip.jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Saddle)]));
+    assert_eq!(strip.spares, 1);
+}
+
+#[test]
+fn a_pasted_strip_without_a_stored_order_keeps_the_terminals_before_it_first() {
+    let mut src = Project::default();
+    place(&mut src, 1, "term", "-X1", "1", None);
+    place(&mut src, 2, "term", "-X1", "2", None);
+    src.strips.insert("-X1".into(), StripData { order: vec!["2".into(), "1".into()], ..Default::default() });
+    // Ids the paste does not hand out again.
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    for id in 1..=3 {
+        place(&mut prj, id, "term", "-X1", &id.to_string(), None);
+    }
+    paste(&mut prj, 0, &copy_all(&src), p(20., 80.));
+    assert_eq!(prj.strips["-X1"].order, ["1", "2", "3", "5", "4"]);
+    assert_eq!(prj.strips["-X1"].spares, 0);
+}
+
+#[test]
+fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
+    let mut src = Project::default();
+    place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
+    place(&mut src, 2, "plc_in", "-A1", "I4.1", None);
+    let card = PlcCard { start_byte: 4, rack: "0".into(), slot: "1".into(), station: "ST1".into(), ..Default::default() };
+    src.plc_cards.insert("-A1".into(), card.clone());
+    src.plc.stations.push(crate::model::plc_hw::Station { name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
+    src.plc.stations.push(crate::model::plc_hw::Station { name: "ST2".into(), ..Default::default() });
+    let clip = copy_all(&src);
+    assert_eq!(clip.plc_stations.len(), 1);
+
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    assert_eq!(prj.plc_cards["-A1"], card);
+    assert_eq!(prj.plc.stations, clip.plc_stations);
+    assert_eq!(labels_of(&prj, "-A1"), ["I4.0", "I4.1"]);
+    // The card is there now: the second insert takes its next free addresses.
+    prj.plc_cards.get_mut("-A1").unwrap().description = "Local".into();
+    paste(&mut prj, 0, &clip, p(20., 80.));
+    assert_eq!(labels_of(&prj, "-A1"), ["I4.0", "I4.1", "I4.2", "I4.3"]);
+    assert_eq!(prj.plc_cards["-A1"].description, "Local");
+    assert_eq!(prj.plc.stations.len(), 1);
+}
+
+#[test]
+fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() {
+    let mut src = Project::default();
+    for id in 1..=3 {
+        place(&mut src, id, "plug_pair", "-X10", &id.to_string(), None);
+    }
+    src.plugs.insert("-X10".into(), crate::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()] });
+    src.devices.insert("-X10".into(), DeviceData { description: "Motor connector".into(), ..Default::default() });
+    let clip = copy_all(&src);
+
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    assert_eq!(labels_of(&prj, "-X10"), ["1", "2", "3"]);
+    assert_eq!(prj.plugs["-X10"].order, ["3", "1", "2"]);
+    paste(&mut prj, 0, &clip, p(20., 80.));
+    assert_eq!(labels_of(&prj, "-X10"), ["1", "2", "3"]);
+    assert_eq!(labels_of(&prj, "-X11"), ["1", "2", "3"]);
+    assert_eq!(prj.plugs["-X11"].order, ["3", "1", "2"]);
+    assert_eq!(prj.devices["-X11"].description, "Motor connector");
+}

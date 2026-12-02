@@ -16,7 +16,8 @@ use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, render, routing};
+use openecraft_core::{cabledef, conndef, macro_boxes, render, routing};
+use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -63,15 +64,29 @@ pub static COMMANDS: &[Spec] = &[
     },
     Spec {
         name: "insert_macro",
-        help: tr_const!("Inserts a native macro with its symbol definitions on a page"),
+        help: tr_const!("Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it"),
         params: &[
             PAGE,
-            param("macro", Kind::Str, tr_const!("Native macro JSON")),
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+            optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("values", Kind::Object, tr_const!("Macro placeholder values by name")),
-            param("x", Kind::Num, tr_const!("X position in mm")),
-            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
+            optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
         ],
         run: insert_macro,
+    },
+    Spec {
+        name: "make_macro",
+        help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
+        params: &[
+            PAGE,
+            optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
+            optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
+        ],
+        run: make_macro,
     },
     Spec {
         name: "import_ema",
@@ -150,6 +165,18 @@ pub static COMMANDS: &[Spec] = &[
             optional("dy", Kind::Num, tr_const!("Shift downwards in mm")),
         ],
         run: place_pin_label,
+    },
+    Spec {
+        name: "place_contact_image",
+        help: tr_const!("Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Item id")),
+            optional("place", Kind::Str, tr_const!("auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand")),
+            optional("x", Kind::Num, tr_const!("Placed by hand: X offset of its first contact from the insertion point in mm")),
+            optional("y", Kind::Num, tr_const!("Placed by hand: Y offset of its first contact from the insertion point in mm")),
+        ],
+        run: place_contact_image,
     },
     Spec {
         name: "add_wire",
@@ -728,8 +755,13 @@ fn list_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "default_label": d.default_label,
                 "default_function_text": function_texts.get(d.key).copied().unwrap_or_default(),
                 "default_values": defaults.get(d.key),
+                "plc_point": d.plc_point,
                 "plc_channels": d.plc_channels,
                 "property_blocks": d.prims.iter().filter_map(|p| if let symbols::Prim::PropertyBlock(block) = p { Some(block) } else { None }).collect::<Vec<_>>(),
+                "part_pictures": d.prims.iter().filter_map(|p| match p {
+                    symbols::Prim::PartPicture { source, corners, name, data } => Some(json!({ "source": source, "corners": corners, "fallback": (!data.is_empty()).then_some(name) })),
+                    _ => None,
+                }).collect::<Vec<_>>(),
                 "pins": pins,
                 "fluid_ports": d.fluid_ports,
                 "pin_directions": d.pin_directions,
@@ -806,16 +838,38 @@ fn import_ema(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({"added":added,"variants":variants,"macros":windows}))
 }
 
-fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let page = editable(prj, a.req("page"))?;
-    let m: openecraft_core::macros::Macro = serde_json::from_str(a.req("macro")).map_err(|e| e.to_string())?;
-    let values=match a.value("values") {
+pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let m = lib.pick(a.str("name"), a.str("variant").unwrap_or_default())?;
+    let values: std::collections::BTreeMap<String, String> = match a.value("values") {
         Some(values)=>serde_json::from_value(values.clone()).map_err(|error|error.to_string())?,
         None=>std::collections::BTreeMap::new(),
     };
-    let clip=m.resolve(&values);
-    let ids = ops::paste(prj, page, &clip, p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()));
-    Ok(json!({ "ids": ids, "symbol_definitions": m.clip.symbol_defs.len() }))
+    let definitions = m.clip.symbol_defs.len();
+    if m.kind == MacroKind::Page {
+        let after = page_index(prj, a.req("page"))?;
+        let at = macros::insert_page(prj, after, &m, &values);
+        return Ok(json!({ "page": prj.pages[at].name, "variant": m.main_variant(), "symbol_definitions": definitions }));
+    }
+    let page = editable(prj, a.req("page"))?;
+    let ids = ops::paste(prj, page, &m.resolve(&values), p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()));
+    let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
+    Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions }))
+}
+
+fn make_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = page_index(prj, a.req("page"))?;
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    let name = a.req("name").trim();
+    if name.is_empty() {
+        return Err(tr("The macro needs a name").into());
+    }
+    let mut m = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), name)?;
+    m.category = a.str("category").unwrap_or_default().trim().to_string();
+    if let Some(d) = a.str("description") {
+        m.description = d.to_string();
+    }
+    Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -960,6 +1014,32 @@ fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "x": place.as_ref().map(|l| l.pos.x),
         "y": place.as_ref().map(|l| l.pos.y),
     }))
+}
+
+fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let si = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    let def = symbols.get(&prj.pages[i].symbols[si].sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", prj.pages[i].symbols[si].sym))?;
+    let image = |prj: &Project| render::contact_image(prj, &openecraft_core::index::Index::build(prj), i, &def, &prj.pages[i].symbols[si]);
+    let now = image(prj).ok_or_else(|| tr_fmt!("Symbol {} draws no contact image", id))?;
+    let place = match a.str("place").map(str::trim) {
+        None => None,
+        Some("auto") => Some(None),
+        Some(code) => Some(Some(ContactImagePlace::from_code(code).ok_or_else(|| tr_fmt!("Unknown setting: {}", code))?)),
+    };
+    let (x, y) = (num_in(a, "x", -500.0, 500.0)?, num_in(a, "y", -500.0, 500.0)?);
+    let s = &mut prj.pages[i].symbols[si];
+    if let Some(place) = place {
+        s.contact_image_place = place;
+    }
+    let at = now.origin - s.pos;
+    s.contact_image_offset = (x.is_some() || y.is_some()).then(|| p(x.unwrap_or(at.x), y.unwrap_or(at.y)));
+    let s = &prj.pages[i].symbols[si];
+    let (place, by_hand) = (s.contact_image_place.map_or("auto", ContactImagePlace::code), s.contact_image_offset.is_some());
+    let image = image(prj).ok_or_else(|| tr_fmt!("Symbol {} draws no contact image", id))?;
+    Ok(json!({ "id": id, "place": place, "by_hand": by_hand, "x": image.origin.x, "y": image.origin.y, "rows": image.rows.len() }))
 }
 
 fn set_pin_connection_directions(prj:&mut Project,a:&Args)->Result<Value,String> {

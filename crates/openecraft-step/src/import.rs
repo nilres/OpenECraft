@@ -285,7 +285,7 @@ fn shell_size<C, S>(shell: &CompressedShell<Point3, C, S>) -> f64 {
     bdd.diameter()
 }
 
-fn tessellate<C, S>(shells: &[(CompressedShell<Point3, C, S>, Matrix4)], relative: f64, unit: f64) -> Result<Mesh3d, String>
+fn tessellate<C, S>(shells: &[(CompressedShell<Point3, C, S>, Matrix4)], relative: f64, unit: f64, extra: &[[[f32; 3]; 3]]) -> Result<Mesh3d, String>
 where
     CompressedShell<Point3, C, S>: RobustMeshableShape,
     <CompressedShell<Point3, C, S> as RobustMeshableShape>::MeshedShape: MeshedShape,
@@ -308,6 +308,9 @@ where
             }
         }
     }
+    for t in extra {
+        b.triangle(t[0], t[1], t[2])?;
+    }
     b.finish()
 }
 
@@ -318,9 +321,18 @@ where
     CompressedShell<Point3, C, S>: RobustMeshableShape,
     <CompressedShell<Point3, C, S> as RobustMeshableShape>::MeshedShape: MeshedShape,
 {
+    mesh_shells_with(shells, unit, &[])
+}
+
+/// Like [`mesh_shells`], with triangles (mm) that are already tessellated.
+pub(crate) fn mesh_shells_with<C, S>(shells: &[(CompressedShell<Point3, C, S>, Matrix4)], unit: f64, extra: &[[[f32; 3]; 3]]) -> Result<Mesh3d, String>
+where
+    CompressedShell<Point3, C, S>: RobustMeshableShape,
+    <CompressedShell<Point3, C, S> as RobustMeshableShape>::MeshedShape: MeshedShape,
+{
     let mut last = String::new();
     for relative in TOLERANCES {
-        match tessellate(shells, relative, unit) {
+        match tessellate(shells, relative, unit, extra) {
             Ok(mesh) => return Ok(mesh),
             Err(e) if e.contains(&MAX_TRIANGLES.to_string()) => last = e,
             Err(e) => return Err(e),

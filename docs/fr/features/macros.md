@@ -9,7 +9,12 @@ une bibliothèque de macros (enregistrée avec l'application, import / export JS
 macros de fenêtre se placent à la souris (aperçu fantôme, les appareils reçoivent de
 nouveaux repères), les macros de page insèrent une page.
 Les macros copiées emportent les définitions de symboles personnalisés, les affectations
-d'appareils et les articles de catalogue référencés. Les aperçus résolvent ces
+d'appareils et les articles de catalogue référencés, et pour leurs bornes, broches de
+connecteur et points API l'ordre, les ponts et les niveaux du bornier, l'ordre des
+broches et la carte API avec sa station. Les bornes et broches insérées prennent les
+prochains numéros libres dans cet ordre, un connecteur que le projet a déjà reçoit un
+nouveau repère, un point API sur une carte du projet prend sa prochaine adresse libre,
+et une carte absente du projet y est ajoutée. Les aperçus résolvent ces
 définitions embarquées avant l'insertion. L'insertion dans un autre projet préserve les
 entrées de catalogue existantes et les modifications locales de symboles.
 Les espaces réservés tels que `{MOTOR}` dans les repères, les textes, les textes de
@@ -24,6 +29,16 @@ retiennent leur macro, leur variante, les valeurs des espaces réservés et leur
 boîtes dont la macro a changé dans la bibliothèque, une boîte modifiée sur la page est
 réenregistrée dans la bibliothèque (commande `list_macro_boxes`, outil
 `update_macro_boxes`).
+
+**Ligne de commande et MCP** : `save_macro` enregistre des éléments d'une page (`ids`)
+ou la page entière comme macro ou autre variante (`variant`) d'une macro dans un
+fichier de bibliothèque de macros, avec les données de projet qu'elle utilise, comme
+l'éditeur ; `list_macros` et `delete_macro` affichent et suppriment les macros et les
+variantes du fichier. `insert_library_macro` insère la macro `name` du fichier dans sa
+variante (`variant`) avec les valeurs des espaces réservés (`values`) : une macro de
+fenêtre est placée en `x` / `y` comme boîte de macro, une macro de page devient une
+nouvelle page après `page`. Sans fichier, `make_macro` renvoie une macro en JSON et
+`insert_macro` la prend, ou une bibliothèque, sous forme de texte.
 
 ## Configurateur
 

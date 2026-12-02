@@ -5,6 +5,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::index::Index;
+use openecraft_core::letter_codes;
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering};
 use openecraft_core::ops;
@@ -105,6 +106,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("letters", Kind::Str, tr_const!("Only these identifying letters (separated by commas, e.g. K,Q)")),
             optional("terminals", Kind::Bool, tr_const!("Also renumber terminal strips, plugs and PLC cards")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
+            optional("letter_codes", Kind::Bool, tr_const!("First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)")),
         ],
         run: renumber_devices,
     },
@@ -197,8 +199,21 @@ fn renumber_devices(prj: &mut Project, a: &Args) -> Result<Value, String> {
         letters: crate::builtin::common::words(a.str("letters").unwrap_or_default()).into_iter().map(String::from).collect(),
         skip_terminals: !a.flag("terminals"),
     };
-    let renamed = if a.flag("dry_run") { numbering::plan_devices(prj, &opts) } else { numbering::renumber_devices(prj, &opts) };
-    Ok(json!({ "renamed": renamed.iter().map(|(old, new)| json!({ "old": old, "new": new })).collect::<Vec<_>>() }))
+    let (dry, retag) = (a.flag("dry_run"), a.flag("letter_codes"));
+    let mut copy = None;
+    let prj = if dry && retag { copy.insert(prj.clone()) } else { prj };
+    let retagged = match retag.then(|| letter_codes::scheme(prj)) {
+        Some(Some(s)) => letter_codes::convert(prj, &s)?,
+        Some(None) => return Err(tr("The project has no letter codes: choose a scheme or set the codes of the classes").into()),
+        None => Vec::new(),
+    };
+    let renamed = if dry && !retag { numbering::plan_devices(prj, &opts) } else { numbering::renumber_devices(prj, &opts) };
+    let pairs = |v: &[(String, String)]| v.iter().map(|(old, new)| json!({ "old": old, "new": new })).collect::<Vec<_>>();
+    let mut v = json!({ "renamed": pairs(&renamed) });
+    if retag {
+        v["letter_codes"] = pairs(&retagged).into();
+    }
+    Ok(v)
 }
 
 fn list_devices(prj: &mut Project, _: &Args) -> Result<Value, String> {

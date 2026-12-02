@@ -409,7 +409,7 @@ seguido.
 
 ### Canales completos de los módulos de PLC
 
-La característica de proyecto `multi_channel_plc` anuncia `UserSymbol.plc_channels`, expuesto también por `list_symbols`. Cada definición de canal contiene una `key` estable, un `index` direccional basado en cero, una dirección `input` opcional, `analog`, `data_type`, `designation`, los `pins` físicos basados en cero y un `signal_pin` opcional. Los metadatos existentes `plc_channel` de un solo canal siguen admitiéndose.
+La característica de proyecto `multi_channel_plc` anuncia `UserSymbol.plc_channels`, expuesto también por `list_symbols`. Cada definición de canal contiene una `key` estable, un `index` direccional basado en cero, una dirección `input` opcional, `analog`, `data_type`, `designation`, los `pins` físicos basados en cero y un `signal_pin` opcional. Los metadatos existentes `plc_channel` de un solo canal siguen admitiéndose. Un punto de conexión PLC suelto sin canales (`plc_in`, `plc_out`, `plc_ai`, `plc_ao` y sus copias) indica su dirección y su señal en `UserSymbol.plc_point`: `digital_input`, `digital_output`, `analog_input` o `analog_output`, expuesto también por `list_symbols`.
 
 Los valores de instancia de los canales usan las claves de propiedad basadas en uno `function.plc_address[1]`, `function.plc_symbol[1]`, `function.plc_comment[1]` y `function.plc_data_type[1]`. Las definiciones de biblioteca deben dejar vacíos las direcciones configuradas y los nombres de señal. Los bloques de propiedades pueden referirse a estas claves para mostrar la configuración actual. `get_plc_points` devuelve una fila por canal con sus índices de pin físicos; `set_plc_channel` edita un canal mediante un identificador de símbolo y un índice de canal basado en cero. Las claves de fila de la tabla de PLC usan `symbol_id:channel_index` para los módulos completos y conservan los identificadores numéricos de símbolo para los puntos individuales heredados. Los canales en blanco y sin dirección se excluyen de las exportaciones de variables de PLC.
 
@@ -581,6 +581,15 @@ portables antes de pegar; los marcadores de posición desconocidos quedan litera
 valores no válidos que no son cadenas fallan antes de cualquier edición.
 Omitir el parámetro conserva el texto de plantilla sin resolver existente. Esta opción está
 disponible mediante el registro compartido en todas las interfaces.
+
+`macro` también puede ser una biblioteca de macros (la exportación JSON del editor):
+`name` elige la macro, que puede omitirse cuando la biblioteca solo contiene una, y
+`variant` una de sus variantes (por defecto la primera). Una macro de ventana se pega en
+`x` / `y` y se registra como caja de macro (`macro_box` de la respuesta), como al
+colocarla en el editor; una macro de página se inserta como página nueva tras `page`
+(`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
+(`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
+artículos que usa, sin cambiar el proyecto.
 
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los

@@ -14,6 +14,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
 openecraft-core ─► openecraft-view (read-only project views) ─► editor, project-server
+openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
@@ -126,7 +127,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic).
 7. Output and exchange formats: `render`, `svg`, `pdf`, `dxf`, `dxf_import`, `dwg`,
-   `export3d`, `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
+   `export3d`, `solidcraft` (designs of the CAD SolidCraft: read, the meshes of `export3d`
+   written), `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
    `harness_export` (harness interface: JSON, wire processing list, 3D bundle), `kicad`
    (netlists, boards as devices and symbol libraries of KiCad), `freecad` (the panel
    layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
@@ -141,7 +143,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    page builder of `sample`).
 
 Known upward edges (listed in `CORE_RULES`, to be removed): `structure`, `macros`,
-`page_templates` and `document` use `ops`; `field`, `document` and `review` draw with
+`page_templates` and `document` use `ops` (`macros` also `device_boxes`, for the points
+of a saved device box); `field`, `document` and `review` draw with
 `render` (and `field` with `svg`); `production` writes DXF; `panel` uses `analysis`
 (routed wiring), `plc_hw` uses `ops`; `model` and `symlib` refer to each other
 (`Project` carries the `symlib::SymbolCache` of its user symbols). `analysis` and `ext`

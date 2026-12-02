@@ -179,6 +179,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Skapar eller ändrar ett arbetsområde: endast sidorna och apparaterna i dess struktur visas
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Korsreferenstext för avbrottspunkter med platshållare: {ref} (standard), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Korsreferens: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
 Cross section, e.g. 0.75 mm²	Tvärsnitt, t.ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Tvärsnitt, t.ex. 1.5 mm²
@@ -258,7 +259,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Lasternas sammanlagrin
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dörrar och fönster: left_in (standard, gångjärn till vänster sett inifrån, öppnas in i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Rita en krets
-Draw the contact image below coils (default true)	Rita kontaktavbildningen under spolar (standard true)
+Draw the contact image of coils and overload relays (default true)	Rita kontaktavbildningen för spolar och termiska reläer (standard true)
 Draw the junction as a connection dot; its routing stays	Rita T-stycket som en förbindelsepunkt; dess dragning behålls
 Draw wires in their colour	Rita ledningar i deras färg
 Draw wires to the connection points facing its free arms	Rita ledare till anslutningspunkterna som är vända mot dess fria armar
@@ -316,6 +317,7 @@ First address of the subnet, e.g. 192.168.0.0	Första adressen i subnätet, t.ex
 First byte of the inputs (and outputs)	Första byte för ingångarna (och utgångarna)
 First byte of the outputs if it differs; -1 removes it	Första byte för utgångarna om den avviker; -1 tar bort den
 First counter value (default 1)	Första räknarvärde (standard 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
 First page number (default 1)	Första sidnummer (standard 1)
 First port as station:port, e.g. PLC1:X1 P2	Första port som station:port, t.ex. PLC1:X1 P2
 First row with the column names	Första raden med kolumnnamnen
@@ -400,6 +402,7 @@ Inner height in mm (0 = no limit)	Inre höjd i mm (0 = obegränsad)
 Inner radius as a multiple of the thickness	Innerradie som en multipel av tjockleken
 Inner width in mm (0 = no limit)	Inre bredd i mm (0 = obegränsad)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Infogar ett 3D-makro som en byggrupp: förankrade objekt på sin plats, de övriga relativt x / y på ytan
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Infogar ett nativt makro med dess symboldefinitioner: ett fönstermakro på en sida som makroruta, ett sidmakro som en ny sida efter den
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsritning: de visade aspekterna av apparatbeteckningarna, kommaavgränsade (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hela beteckningen
 Installation site aspect (++) of the page; the devices on the page move along	Sidans uppställningsplatsaspekt (++); apparaterna på sidan följer med
 Installation site filter (++)	Filter för uppställningsplats (++)
@@ -448,6 +451,7 @@ Length in metres	Längd i meter
 Length in metres (default from the node positions)	Längd i meter (standard från nodpositionerna)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
+Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
 Library id or customer rule set name to no longer verify against	Biblioteks-ID eller namn på kundregelverk att inte längre kontrollera mot
 Library id or customer rule set name to verify against	Biblioteks-ID eller namn på kundregelverk att kontrollera mot
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
@@ -455,6 +459,7 @@ Line in the source language	Rad på källspråket
 Line-to-line voltage in V	Huvudspänning i V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Länkar en fluidapparat med de elektriska apparater som manövrerar eller övervakar den (ersätter länkarna)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter mellan länkade apparater
+List the busbar systems in the duct and rail totals too	Ta även med samlingsskenesystemen i summorna för kanaler och skenor
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Listar PLC-kanaler och funktioner för de tilldelade artiklarna som ännu inte har placerats, med symbol, beteckning, etikett och stift för place_symbol
 Lists and renames devices, adds accessories to their parts	Listar och byter namn på enheter, lägger till tillbehör till deras artiklar
 Lists the 3D macros: the project's own and the built-in ones	Listar 3D-makrona: projektets egna och de inbyggda
@@ -479,6 +484,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Listar slangarna och rören (förbindelser mellan fluidportar) med medium, nominell storlek, färg och längd
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listar skåplayoutens objekt i monteringsordning med plats, storlek, artikel och monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listar bokstavskodsklasserna med symbolernas bokstäver och deras kod i projektets schema
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the pages of the project	Listar projektets sidor
@@ -528,7 +534,6 @@ Machine of that face (empty: the sheet machine)	Maskin för den ytan (tomt: plå
 Machine of the copper bars	Maskin för kopparskenorna
 Machine of the sheet metal faces	Maskin för plåtytorna
 Machine {} is in use	Maskinen {} används
-Macro name	Makronamn
 Makes pages or page items content of a project option	Gör sidor eller sidobjekt till innehåll i ett projektalternativ
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gör ledarna vid en kontakts stift till ledare i en flatkabel: stift n får ledare n, som på IDC-kontakter
 Manufacturer to prefer	Föredragen tillverkare
@@ -583,6 +588,7 @@ Name placed by hand: Y offset from the insertion point in mm	Namn placerat manue
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
+Native macro JSON, or a macro library (JSON) with the macro given by name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn
 New device tag	Ny apparatbeteckning
 New identifier	Ny beteckning
 New page name	Nytt sidnamn
@@ -604,10 +610,7 @@ No entry for {} and {}	Ingen post för {} och {}
 No freestanding PV array {}	Inget markmonterat solcellsfält {}
 No hose {}	Ingen slang {}
 No identifier {} in the project	Ingen beteckning {} i projektet
-No item with id {}	Inget objekt med ID {}
 No item {}	Inget objekt {}
-No items to save in {}	Inga objekt att spara i {}
-No macro named {}	Inget makro med namnet {}
 No page template named {}	Ingen sidmall med namnet {}
 No panel item with id {}	Inget layoutobjekt med ID {}
 No planned device {}	Ingen planerad apparat {}
@@ -688,6 +691,7 @@ Other aspect (#) the box sets; empty = inherited	Annan aspekt (#) som rutan ange
 Other aspect filter (#)	Filter för annan aspekt (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ledarens andra ände, t.ex. -X1:3: bara denna ledare
 Other end, e.g. -X1:3	Andra änden, t.ex. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andra huvudfunktioner (motorskyddsbrytare, effektbrytare …) ritar också en kontaktavbildning av sina hjälpkontakter (standard false)
 Outer diameter in mm, 0 = estimated	Ytterdiameter i mm, 0 = uppskattad
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Yttermått för de raka avsnitten, mm, t.ex. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
@@ -732,6 +736,8 @@ Part {} has no function with a symbol	Artikeln {} har ingen funktion med symbol
 Parts phased out or discontinued	Artiklar som fasas ut eller har utgått
 Pass ids or pages	Ange ID:n eller sidor
 Path function text: function text of the functions in its column that have none	Strömvägens funktionstext: funktionstext för de funktioner i dess kolumn som saknar egen
+Placed by hand: X offset of its first contact from the insertion point in mm	Placerad manuellt: X-förskjutning för den första kontakten från insättningspunkten i mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Placerad manuellt: Y-förskjutning för den första kontakten från insättningspunkten i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Platshållarvärden KEY=värde; KEY2=värde (får använda {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Placerar ett PLC-kort (I/O-modul) i en station: rack, kortplats, startadresser och enhetsbeskrivning; adresserar om dess punkter
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerar en brygga där fyra ledare möts: förbindelsen kommer in på en sida och går till de tre andra, den motsatta först, sedan vänster / övre, sedan höger / nedre
@@ -744,6 +750,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Placerar en kapsling (+CAB1), en apparat (-M1) eller en maskinplacering (+M1) vid en nod i kabelvägsnätet
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Placerar ett kapslingstillbehör (fläkt, filter, kabelförskruvning, belysning, handtag, PE-skena) på en yta
 Places of the group (0 = not limited)	Gruppens platser (0 = obegränsat)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Placerar kontaktavbildningen för en spole, ett termiskt relä eller en annan huvudfunktion under symbolen, längst ned på sidan eller manuellt; utan plats och förskjutningar går den tillbaka till sin automatiska plats
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Placerar beteckningen för en anslutningspunkt på en symbol till vänster, till höger, ovanför eller nedanför den och förskjuter den; utan sida och förskjutning placeras den automatiskt igen
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Placerar skåpsraden för en kapsling i rummet (3D-vy av alla kapslingar); utan x och z placeras den enligt anläggningslayouten eller bredvid de andra skåpsraderna
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Placerar namnet och korsreferensen för avbrottspunkter på en sida av pilen eller manuellt med en förskjutning från insättningspunkten
@@ -850,6 +857,7 @@ Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserverar utrymme över monteringsplåten: hålls fritt från dragningar, eller endast för en klass
 Rest (mm)	Rest (mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnerar ett nativt makro av objekt på en sida (fönstermakro) eller av hela sidan (sidmakro), med de symboldefinitioner, apparater, kablar och artiklar det använder
 Reuse failed searches during one routing calculation	Återanvänd misslyckade sökningar inom samma ruttberäkning
 Review the project	Granska projektet
 Right side bayed (no side panel)	Höger sida sammanbyggd (ingen sidovägg)
@@ -887,6 +895,7 @@ Sets how the terminals of a jumper are bridged	Anger hur plintarna i en bygel by
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Anger hur ledningsändar utan vald avslutning avslutas: med ändhylsor eller avskalade, och med dubbla ändhylsor där två ledare delar en anslutningspunkt
 Sets property values of an object; an empty value removes it	Anger egenskapsvärden för ett objekt; ett tomt värde tar bort det
 Sets the aspects the pages use	Anger de aspekter som sidorna använder
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Anger koden som nya komponenter i en bokstavskodsklass får (t.ex. relä KF, kontaktor QA); schemat blir projektets eget, med koderna från det tidigare valda som utgångspunkt, och en projektmall för det vidare
 Sets the collision class of a panel item (empty: automatic)	Anger kollisionsklassen för ett layoutobjekt (tomt: automatisk)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	Anger standardvärdena för slangar som inte har egna värden, och prefixet för slangnummer
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	Anger avståndet mellan två kollisionsklasser eller låter dem överlappa; ersätter regeln för samma klasser
@@ -974,6 +983,7 @@ Switches the project options with a condition by the configurator options	Koppla
 Symbol id	Symbol-ID
 Symbol ids	Symbol-ID:n
 Symbol key from list_symbols	Symbolnyckel från list_symbols
+Symbol {} draws no contact image	Symbolen {} ritar ingen kontaktavbildning
 Symbol {} has no connection point {}	Symbolen {} har ingen anslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, ledningar, texter, kabel- och förbindelsedefinitioner på schemasidor
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
@@ -1025,6 +1035,7 @@ The plinth height must not be negative	Sockelhöjden får inte vara negativ
 The plot frame {} is in use	Ritningsramen {} används
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarade inte inom {} s och stoppades
 The plugin program failed: {}	Plugin-programmet misslyckades: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Texthöjden måste vara minst 0,5 mm
@@ -1135,6 +1146,7 @@ Vertical pitch of the pattern in mm	Mönstrets vertikala delning i mm
 Voltage, e.g. 400 V AC	Spänning, t.ex. 400 V AC
 What it is: motor, valve, sensor, …	Vad det är: motor, ventil, givare, …
 What the circuit is to do, e.g. a motor starter with overload relay	Vad kretsen ska göra, t.ex. en motorstartare med överlastrelä
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Var kontaktavbildningar ritas: symbol (under symbolen, standard) eller bottom (längst ned på sidan)
 Which line the position is on: top (first), middle or bottom (last)	Vilken rad positionen gäller: top (första), middle eller bottom (sista)
 Who accepted it	Vem som godkände det
 Whole words only	Endast hela ord
@@ -1165,6 +1177,7 @@ Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från k
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (projektets plats), symbol (under symbolen) eller bottom (längst ned på sidan); tar bort den manuella placeringen
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left eller right; kasserar manuellt placerade texter
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle eller auto (enligt layoutens inställning för ändhylsor)

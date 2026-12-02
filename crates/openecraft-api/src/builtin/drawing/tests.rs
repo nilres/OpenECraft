@@ -191,6 +191,28 @@ fn queried_local_routes_return_native_wire_properties_and_reject_invalid_queries
 }
 
 #[test]
+fn part_pictures_of_symbols_are_listed() {
+    use openecraft_core::symbols::{PictureSource, Prim};
+    let mut s = new_session();
+    let corners = [p(0., 0.), p(20., 0.), p(20., 10.), p(0., 10.)];
+    s.project_mut().unwrap().symbols.push(openecraft_core::symlib::UserSymbol {
+        key: "user:picture".into(),
+        prims: vec![
+            Prim::PartPicture { source: PictureSource::Part(1), corners, name: String::new(), data: Default::default() },
+            Prim::PartPicture { source: PictureSource::Function, corners, name: "none.png".into(), data: "AA==".to_string().into() },
+        ],
+        ..Default::default()
+    });
+    let defs = run(&mut s, "list_symbols", json!({"query":"user:picture"})).unwrap();
+    let pictures = defs[0]["part_pictures"].as_array().unwrap();
+    assert_eq!(pictures[0]["source"], json!({"part": 1}));
+    assert_eq!(pictures[0]["fallback"], Value::Null);
+    assert_eq!(pictures[1]["source"], "function");
+    assert_eq!(pictures[1]["fallback"], "none.png");
+    assert_eq!(pictures[1]["corners"][2], json!({"x": 20.0, "y": 10.0}));
+}
+
+#[test]
 fn attribute_block_defaults_are_exposed_placed_and_editable_after_reopen() {
     use openecraft_core::symbols::{Anchor, BlockAlign, BlockRow, Prim, PropertyBlock};
     use openecraft_core::symlib::UserSymbol;
@@ -753,6 +775,28 @@ fn connection_point_designations_are_placed_and_reset() {
 }
 
 #[test]
+fn contact_images_are_placed_at_the_bottom_or_by_hand_and_reset() {
+    let mut s = new_session();
+    let relay = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "ol3", "x": 100, "y": 100, "tag": "-F1" })).unwrap();
+    let id = relay["id"].clone();
+    assert!(run(&mut s, "place_contact_image", json!({ "page": "1", "id": id })).unwrap_err().contains("no contact image"));
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "nc", "x": 300, "y": 60, "tag": "-F1" })).unwrap();
+    let auto = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id })).unwrap();
+    assert_eq!((auto["place"].as_str(), auto["by_hand"].as_bool(), auto["rows"].as_u64()), (Some("auto"), Some(false), Some(1)), "{auto}");
+    let bottom = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "bottom" })).unwrap();
+    assert_eq!(bottom["place"].as_str(), Some("bottom"));
+    assert!(bottom["y"].as_f64().unwrap() > auto["y"].as_f64().unwrap() + 100.0, "{bottom}");
+    let placed = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "x": -20, "y": 30 })).unwrap();
+    assert_eq!((placed["by_hand"].as_bool(), placed["x"].as_f64(), placed["y"].as_f64()), (Some(true), Some(80.0), Some(130.0)), "{placed}");
+    // Kept in the saved project.
+    let prj = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].contact_image_offset, Some(p(-20.0, 30.0)));
+    let reset = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "auto" })).unwrap();
+    assert_eq!(reset, auto);
+    assert!(run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "top" })).is_err());
+}
+
+#[test]
 fn interruption_texts_are_placed_on_a_side_or_by_hand() {
     let mut s = new_session();
     let a = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 80, "rotation": 270, "label": "L1_OUT" })).unwrap()["id"].as_u64().unwrap();
@@ -1041,4 +1085,43 @@ fn a_bare_label_keeps_the_level_of_a_terminal_and_is_checked() {
     assert!(run(&mut s, "update_symbol", json!({ "page": page, "id": three.id, "label": "2" })).is_err());
     assert_eq!(s.project().unwrap(), &before);
     let _ = two;
+}
+
+#[test]
+fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap();
+    let before = s.project().unwrap().clone();
+    let made = run(&mut s, "make_macro", json!({"page": page.name, "ids": [motor.id], "name": "Motor", "category": "Motors"})).unwrap();
+    assert_eq!(*s.project().unwrap(), before);
+    assert_eq!((made["kind"].as_str(), made["macro"]["category"].as_str()), (Some("window"), Some("Motors")));
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "ids": [999_999], "name": "Motor"})).is_err());
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "name": " "})).is_err());
+    let mut lib = openecraft_core::macros::MacroLibrary::default();
+    lib.upsert_variant(serde_json::from_value(made["macro"].clone()).unwrap(), "");
+    let mut b: openecraft_core::macros::Macro = serde_json::from_value(made["macro"].clone()).unwrap();
+    b.clip.texts.push(TextItem { id: 1, text: "Variant B".into(), size: 3.0, ..Default::default() });
+    lib.upsert_variant(b, "B");
+    let paged = run(&mut s, "make_macro", json!({"page": page.name, "name": "Feeder", "description": "Motor feeder"})).unwrap();
+    assert_eq!((paged["kind"].as_str(), paged["macro"]["description"].as_str()), (Some("page"), Some("Motor feeder")));
+    lib.upsert(serde_json::from_value(paged["macro"].clone()).unwrap());
+    let lib = lib.to_json();
+
+    let placed = run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Motor", "variant": "B", "x": 300, "y": 200})).unwrap();
+    assert_eq!(placed["variant"], "B");
+    let prj = s.project().unwrap();
+    let i = prj.pages.iter().position(|p| p.id == page.id).unwrap();
+    let mb = prj.pages[i].macro_boxes.iter().find(|b| json!(b.id) == placed["macro_box"]).unwrap();
+    assert_eq!((mb.name.as_str(), mb.variant.as_str(), mb.items.len()), ("Motor", "B", 2));
+    assert!(prj.pages[i].texts.iter().any(|t| t.text == "Variant B"));
+    assert!(run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "x": 0, "y": 0})).unwrap_err().contains('2'));
+    assert!(run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Motor", "variant": "C"})).is_err());
+
+    let pages = s.project().unwrap().pages.len();
+    let inserted = run(&mut s, "insert_macro", json!({"page": page.name, "macro": lib, "name": "Feeder"})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages.len(), pages + 1);
+    let new = prj.pages.iter().find(|p| json!(p.name) == inserted["page"]).unwrap();
+    assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
 }

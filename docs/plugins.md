@@ -340,7 +340,7 @@ The drawing plugin accepts PXF window macro XML with `import_ema` (parameter `xm
 
 `function_part_selection` advertises function-specific assigned-part references. The `function.part_index` property selects a one-based position in the device parts and records its part number in `SymbolInst.values["function.part_number"]`. Removing earlier parts does not change this reference. A removed selected part yields an empty selection, position zero, and a project issue; setting an existing position repairs it, while clearing the position resets automatic first-part selection. `part.*` properties on a function read only its selected part; device properties retain their aggregate behavior. `function.manufacturer` supports an explicit editable override with selected-part fallback, and `function.selection_text` retains authored selection text independently of catalog type numbers. The registered `list_function_parts` command returns every function’s selected part and editable attribute values for batch inspection.
 
-`property_blocks` advertises `Prim::PropertyBlock` with ordered `Property(key)`, `Field(FieldKind)` and `Text(value)` rows, local `pos` and `step` vectors, font `size`, horizontal `anchor`, text `angle`, `align` (`Start`, `Middle`, `End`) and optional RGB `color`. The shared canvas/export renderer resolves properties on the original full-tagged function, skips empty values, and flows every line before applying symbol transforms. User-symbol `default_values` initializes editable instance properties during shared placement; `list_symbols` exposes defaults and blocks. The symbol editor supports creation and editing of blocks and default properties.
+`part_pictures` lists the placeholders of part pictures (`Prim::PartPicture`): their `source` (`{"part": n}`, the n-th part of the device, 1 its main part, or `"function"`, the part of the function), their local `corners` and the file name of the `fallback` image drawn when the part has no picture (null: nothing). The renderer fits the part's picture into them keeping its aspect ratio, upright. `property_blocks` advertises `Prim::PropertyBlock` with ordered `Property(key)`, `Field(FieldKind)` and `Text(value)` rows, local `pos` and `step` vectors, font `size`, horizontal `anchor`, text `angle`, `align` (`Start`, `Middle`, `End`) and optional RGB `color`. The shared canvas/export renderer resolves properties on the original full-tagged function, skips empty values, and flows every line before applying symbol transforms. User-symbol `default_values` initializes editable instance properties during shared placement; `list_symbols` exposes defaults and blocks. The symbol editor supports creation and editing of blocks and default properties.
 
 The `wire_type` project feature preserves conductor construction on `Wire.wire_type`.
 `update_wire` accepts `wire_type`; `list_connections` returns it for each physical
@@ -364,7 +364,7 @@ valid path through a named net. An invalid or disconnected endpoint has no trace
 
 ### Complete PLC module channels
 
-The `multi_channel_plc` project feature advertises `UserSymbol.plc_channels`, also exposed by `list_symbols`. Each channel definition contains a stable `key`, zero-based directional `index`, optional `input` direction, `analog`, `data_type`, `designation`, zero-based physical `pins`, and an optional `signal_pin`. Existing single-channel `plc_channel` metadata remains supported.
+The `multi_channel_plc` project feature advertises `UserSymbol.plc_channels`, also exposed by `list_symbols`. Each channel definition contains a stable `key`, zero-based directional `index`, optional `input` direction, `analog`, `data_type`, `designation`, zero-based physical `pins`, and an optional `signal_pin`. Existing single-channel `plc_channel` metadata remains supported. A single PLC connection point without channels (`plc_in`, `plc_out`, `plc_ai`, `plc_ao` and their copies) states its direction and signal in `UserSymbol.plc_point`: `digital_input`, `digital_output`, `analog_input` or `analog_output`, also exposed by `list_symbols`.
 
 Channel instance values use one-based property keys `function.plc_address[1]`, `function.plc_symbol[1]`, `function.plc_comment[1]`, and `function.plc_data_type[1]`. Library definitions should leave configured addresses and signal names empty. Property blocks can reference these keys to display current configuration. `get_plc_points` returns a row per channel with its physical pin indices; `set_plc_channel` edits one channel using a symbol ID and a zero-based channel index. PLC table row keys use `symbol_id:channel_index` for complete modules and retain numeric symbol IDs for legacy single points. Blank and directionless channels are excluded from PLC tag exports.
 
@@ -513,6 +513,14 @@ strings. It resolves instance and portable definition fields together before pas
 unknown placeholders stay literal. Invalid non-string values fail before any edit.
 Omitting the parameter preserves existing unresolved template text. This option is
 available through the shared registry in every frontend.
+
+`macro` may also be a macro library (the editor's JSON export): `name` picks the
+macro, which may be left out when the library holds only one, and `variant` one of its
+variants (default the first). A window macro is pasted at `x` / `y` and recorded as a
+macro box (the answer's `macro_box`), as when placing it in the editor; a page macro is
+inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
+macro of items of a page (`ids`) or of the whole page with the symbol definitions,
+devices, cables and parts it uses, without changing the project.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running

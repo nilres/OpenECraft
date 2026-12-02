@@ -54,6 +54,8 @@ pub enum Purpose {
     Image,
     /// A bitmap for the selected image element of a title block or report form.
     FormImage,
+    /// The fallback image of the part picture selected in the symbol editor.
+    SymbolPicture,
     /// The logo of the project.
     Logo,
     /// Page templates (JSON) to add to the project.
@@ -106,7 +108,7 @@ impl FileKind for Purpose {
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),
-            Purpose::Image | Purpose::FormImage | Purpose::Logo => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
+            Purpose::Image | Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
             Purpose::Document => (tr("Documents"), &["pdf", "docx", "doc", "xlsx", "xls", "pptx", "odt", "ods", "png", "jpg", "jpeg", "txt", "*"]),
             Purpose::Table(_) => (tr("CSV or Excel"), &["csv", "txt", "xlsx"]),
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),

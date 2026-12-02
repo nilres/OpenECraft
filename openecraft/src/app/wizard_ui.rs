@@ -134,7 +134,7 @@ fn location(ui: &mut egui::Ui, w: &mut Wizard, new_operator: &mut String) {
         ui.end_row();
         ui.label(tr("Service fuse"));
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut w.service_fuse).range(25.0..=400.0).speed(1.0));
+            ui.add(egui::DragValue::new(&mut w.service_fuse).range(25.0..=400.0).clamp_existing_to_range(false).speed(1.0));
             ui.label("A");
         });
         ui.end_row();
@@ -193,7 +193,7 @@ pub fn grid_connection(ui: &mut egui::Ui, g: &mut openecraft_core::grid::Grid) {
             ui.end_row();
             ui.label(tr("Module spaces to keep free"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut g.reserve).range(0.0..=60.0));
+                ui.add(egui::DragValue::new(&mut g.reserve).range(0.0..=60.0).clamp_existing_to_range(false));
                 ui.label("%");
             });
             ui.end_row();
@@ -240,12 +240,12 @@ fn building(ui: &mut egui::Ui, w: &mut Wizard) {
         }
         ui.end_row();
         ui.label(if w.building == Building::Commercial { tr("Commercial units") } else { tr("Dwelling units") });
-        ui.add(egui::DragValue::new(&mut w.units).range(1..=24));
+        ui.add(egui::DragValue::new(&mut w.units).range(1..=24).clamp_existing_to_range(false));
         ui.end_row();
         if w.building == Building::Commercial {
             ui.label(tr("Load of the commercial unit"));
             ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut w.commercial_kw).range(1.0..=500.0));
+                ui.add(egui::DragValue::new(&mut w.commercial_kw).range(1.0..=500.0).clamp_existing_to_range(false));
                 ui.label("kW");
             });
             ui.end_row();
@@ -258,7 +258,7 @@ fn building(ui: &mut egui::Ui, w: &mut Wizard) {
         ui.horizontal(|ui| {
             combo(ui, "wizard_heat_pump", &mut w.heat_pump, &meterings);
             if w.heat_pump != Metering::None {
-                ui.add(egui::DragValue::new(&mut w.heat_pump_kw).range(1.0..=40.0));
+                ui.add(egui::DragValue::new(&mut w.heat_pump_kw).range(1.0..=40.0).clamp_existing_to_range(false));
                 ui.label("kW");
             }
         });
@@ -267,7 +267,7 @@ fn building(ui: &mut egui::Ui, w: &mut Wizard) {
         ui.horizontal(|ui| {
             combo(ui, "wizard_charging", &mut w.charging, &meterings);
             if w.charging != Metering::None {
-                ui.add(egui::DragValue::new(&mut w.charging_points).range(1..=10));
+                ui.add(egui::DragValue::new(&mut w.charging_points).range(1..=10).clamp_existing_to_range(false));
                 ui.label("x");
                 let powers = [(11.0, "11 kW".to_string()), (22.0, "22 kW".to_string())];
                 let mut kw = if w.charging_kw > 11.5 { 22.0 } else { 11.0 };
@@ -282,7 +282,7 @@ fn building(ui: &mut egui::Ui, w: &mut Wizard) {
         ui.end_row();
         ui.label(tr("Photovoltaics"));
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut w.pv_kwp).range(0.0..=100.0).speed(0.1));
+            ui.add(egui::DragValue::new(&mut w.pv_kwp).range(0.0..=100.0).clamp_existing_to_range(false).speed(0.1));
             ui.label(tr("kWp"));
             if w.pv_kwp > 0.0 {
                 ui.checkbox(&mut w.pv_full_feed_in, tr("Full feed-in over a meter of its own"));
@@ -375,11 +375,11 @@ fn front(ui: &mut egui::Ui, plan: &Plan, parts: &[Part]) {
 fn circuits(ui: &mut egui::Ui, w: &mut Wizard, plan: &Plan) {
     egui::Grid::new("wizard_circuits").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
         ui.label(tr("Single-phase circuits of a unit"));
-        ui.add(egui::DragValue::new(&mut w.circuits).range(4..=30));
+        ui.add(egui::DragValue::new(&mut w.circuits).range(4..=30).clamp_existing_to_range(false));
         ui.end_row();
         ui.label(tr("Module spaces to keep free"));
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut w.reserve).range(0.0..=60.0));
+            ui.add(egui::DragValue::new(&mut w.reserve).range(0.0..=60.0).clamp_existing_to_range(false));
             ui.label("%");
         });
         ui.end_row();

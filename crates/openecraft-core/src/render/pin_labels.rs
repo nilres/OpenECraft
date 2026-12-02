@@ -120,7 +120,7 @@ impl Obstacles {
                 }
                 Prim::Circle { c, r, fill, .. } => o.circles.push((w(*c), *r, *fill)),
                 Prim::Text { pos, text, size, .. } => o.boxes.push(text_box(w(*pos), text, *size, Anchor::Center, VAnchor::Middle)),
-                Prim::Image { corners, .. } => {
+                Prim::Image { corners, .. } | Prim::PartPicture { corners, .. } => {
                     let mut r = R::nothing();
                     corners.iter().for_each(|c| r.extend(w(*c)));
                     o.boxes.push(r);

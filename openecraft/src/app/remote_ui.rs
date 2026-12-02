@@ -381,7 +381,7 @@ impl App {
             .on_hover_text(tr("Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once."));
         ui.horizontal(|ui| {
             ui.label(tr("Interval"));
-            ui.add_enabled(s.enabled, egui::DragValue::new(&mut s.secs).range(MIN_SECS..=MAX_SECS).suffix(" s"))
+            ui.add_enabled(s.enabled, egui::DragValue::new(&mut s.secs).range(MIN_SECS..=MAX_SECS).clamp_existing_to_range(false).suffix(" s"))
                 .on_hover_text(tr("Seconds from a change to its automatic save (10 to 600)"));
         });
     }

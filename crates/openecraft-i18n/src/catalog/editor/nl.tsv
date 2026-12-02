@@ -40,6 +40,7 @@
 1 project on the server	1 project op de server
 1 rail	1 rail
 1 window	1 raam
+1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -52,6 +53,8 @@ A bug report takes along what the import knows about the file; the file itself i
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Een kabelwartel voor elke kabel die een kast verlaat en geen vrije wartel vindt die hem opneemt
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
+A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
+A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Een uitsparing van dezelfde grootte op dezelfde plaats in de zijwand van de buur: samen vormen ze een kabeldoorvoer
 A drag to the side turns the 3D view the other way round	Slepen opzij draait de 3D-weergave de andere kant op
 A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag kantelt de 3D-weergave de andere kant op
@@ -161,6 +164,7 @@ Allow in this chat	Toestaan in deze chat
 Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
 Also copy revisions, baselines and review records	Ook revisies, baselines en reviewgegevens kopiëren
+Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Altitude	Opstellingshoogte
 Always	Altijd
@@ -169,6 +173,7 @@ Always allowed:	Altijd toegestaan:
 An AI agent asks to change the project: see the AI assistant.	Een AI-agent vraagt om het project te wijzigen: zie de AI-assistent.
 An AI agent connected over MCP wants to change the project: {}	Een via MCP verbonden AI-agent wil het project wijzigen: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Een archief (.oecz) is een ZIP-bestand met het project, een manifest en de ingesloten documenten en afbeeldingen als afzonderlijke bestanden.
+An interruption point can have its own in its property Cross reference text	Een onderbrekingspunt kan een eigen tekst hebben in zijn eigenschap Kruisverwijzingstekst
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Een oude tekening als grafiek op een nieuwe schemapagina (lijnen, bogen, teksten, blokken)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
 Another gesture for the same function	Nog een gebaar voor dezelfde functie
@@ -194,6 +199,7 @@ Archive project…	Project archiveren…
 Arms	Armen
 Array	Veld
 As defined by the check	Zoals gedefinieerd door de controle
+As set for the project	Zoals ingesteld voor het project
 As the rules say ({})	Volgens de regels ({})
 Ask	Vragen
 Ask again before this change	Vóór deze wijziging opnieuw vragen
@@ -215,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Draden toewijzen
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchrone motoren aan het net verhogen de hoogste kortsluitstroom (IEC 60909-0)
 At least, mm (0: any)	Minstens, mm (0: willekeurig)
 At most, mm (0: any)	Hoogstens, mm (0: willekeurig)
+At the bottom of the page	Onder aan de pagina
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Bij de hoogste omgevingstemperatuur; de verwarming houdt het dauwpunt aan. 0 = niet meegenomen
 At the origin	In de oorsprong
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Op het voedingspunt: Ik3 max {} kA, Ik1 min {} kA
@@ -232,6 +239,7 @@ Automatic placement	Automatische plaatsing
 Automatic: {}	Automatisch: {}
 Avoid:	Vermijden:
 Back	Terug
+Back to its automatic place	Terug naar de automatische plaats
 Back to main window	Terug naar het hoofdvenster
 Back to the project (Esc)	Terug naar het project (Esc)
 Back-up up to (kA)	Back-up tot (kA)
@@ -247,6 +255,7 @@ Bayed	Gekoppeld
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Gekoppeld aan de naastgelegen behuizing: geen zijwand, in plaats daarvan een koppelset
 Bayed to the right of	Rechts gekoppeld aan
 Becomes section {}	Wordt sectie {}
+Below the symbol	Onder het symbool
 Bend radius	Buigradius
 Bend radius cables	Buigradius kabels
 Bend radius in drag chains	Buigradius in sleepkettingen
@@ -279,6 +288,7 @@ Bus	Bus
 Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
+Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
 Byte order mark	Bytevolgordemarkering (BOM)
 CCF	CCF
 CSV or Excel	CSV of Excel
@@ -351,7 +361,6 @@ Choose	Kiezen
 Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a model of the service	Kies een model van de dienst
-Choose a project on every start: local files and projects of the project server	Bij elke start een project kiezen: lokale bestanden en projecten van de projectserver
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
@@ -399,6 +408,7 @@ Click to show the building in the site plan; right-click for new levels	Klik om 
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Klik om de situatietekening van de gebouwen te tonen, of de hele installatie in de 3D-weergave
 Click to show, right click for more	Klik om te tonen, rechtsklik voor meer
 Click two corners	Klik op twee hoeken
+Click two corners of the area the picture of the device's part fills	Klik op twee hoeken van het gebied dat de afbeelding van het artikel van het apparaat vult
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Klik op twee hoeken van het structuurkader en stel daarna de aanduidingen in bij de eigenschappen · Esc of rechtsklik om te beëindigen
 Click two nodes to connect them	Klik op twee knooppunten om ze te verbinden
 Click two points to measure from one to the other · Esc: stop	Klik op twee punten om van het ene naar het andere te meten · Esc: stoppen
@@ -423,11 +433,11 @@ Close door	Deur sluiten
 Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
-Close the start page	De startpagina sluiten
 Closed / filled	Gesloten / gevuld
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
+Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
@@ -482,7 +492,9 @@ Connectors	Connectoren
 Connects free connection points of the selected symbols with facing ones	Verbindt vrije aansluitpunten van de geselecteerde symbolen met tegenover elkaar liggende
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
-Contact image below coils	Contactspiegel onder spoelen
+Contact image	Contactspiegel
+Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
+Contact image placed by hand	Contactspiegel handmatig geplaatst
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
 Context	Context
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
@@ -605,6 +617,7 @@ Deleted completely: {} items of the layout, {} functions on the pages	Volledig v
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's; {} functies blijven op pagina's die niet bewerkt kunnen worden
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
+Demo and example projects	Demo- en voorbeeldprojecten
 Depth / mounted at	Diepte / gemonteerd op
 Depth below the ground	Diepte onder maaiveld
 Depth from / to	Diepte van / tot
@@ -709,6 +722,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Sleep een aansluitbenaming van het geselecteerde symbool om deze te plaatsen.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Sleep een uiteinde van een geselecteerde draad om alleen dat uiteinde te verplaatsen. Slepen met Alt keert Verbindingen behouden om.
 Drag an entry into the page, or click it and then click into the page.	Sleep een item naar de pagina, of klik erop en klik daarna in de pagina.
+Drag the contact image of a selected symbol to place it by hand.	Sleep de contactspiegel van een geselecteerd symbool om deze handmatig te plaatsen.
+Drag the contact image of the selected symbol to place it.	Sleep de contactspiegel van het geselecteerde symbool om deze te plaatsen.
 Drag the core designation or the cable tag of the selected wire to place it.	Sleep de aderaanduiding of de kabelaanduiding van de geselecteerde draad om deze te plaatsen.
 Drag the name or the cross reference of the selected point to place it.	Sleep de naam of de kruisverwijzing van het geselecteerde punt om deze te plaatsen.
 Drag the tag of the selected symbol to place it.	Sleep de aanduiding van het geselecteerde symbool om deze te plaatsen.
@@ -855,6 +870,8 @@ File format version {}. Files of older versions are converted when they are open
 File name	Bestandsnaam
 File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
+File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Bestand › Begin bij elke start: recente projecten, de demo- en voorbeeldprojecten en de projecten van de projectserver
+File › Start: new, recent, demo and example projects and the tutorial	Bestand › Begin: nieuwe, recente, demo- en voorbeeldprojecten en de tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
@@ -1024,6 +1041,7 @@ Identifiers	Aanduidingen
 Identifiers in use that are not defined are reported by the check.	Gebruikte aanduidingen die niet zijn gedefinieerd, worden door de controle gemeld.
 Identifiers of the structure management	Aanduidingen van het structuurbeheer
 Identifying letters	Kenletters
+Image drawn when the part has no picture	Afbeelding die getekend wordt als het artikel geen afbeelding heeft
 Images (PNG, JPEG)	Afbeeldingen (PNG, JPEG)
 Image…	Afbeelding…
 Import AutomationML…	AutomationML importeren…
@@ -1183,6 +1201,7 @@ Length of wires that are not routed in the panel layout	Lengte van draden die ni
 Length {} mm	Lengte {} mm
 Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Letter codes	Lettercodes
+Letters of the symbols	Letters van de symbolen
 Letters of the symbols (not checked)	Letters van de symbolen (niet gecontroleerd)
 Letters, digits, space, - _ . (up to 64 characters)	Letters, cijfers, spatie, - _ . (maximaal 64 tekens)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage van een etageklem: hogere etages zitten op het blok van de voorgaande klem, of op het blok van hun aanduiding als een klem daarvan zijn etage op het symbool heeft
@@ -1246,6 +1265,7 @@ Macros	Macro's
 Macros ({})	Macro's ({})
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
+Main part of the device	Hoofdartikel van het apparaat
 Make the selected elements of this project equal to the compared ones	De geselecteerde elementen van dit project gelijkmaken aan de vergeleken elementen
 Maker	Fabrikant
 Makes the current page content of the option	Maakt de huidige pagina tot inhoud van de optie
@@ -1298,6 +1318,7 @@ Modifier keys	Combinatietoetsen
 Module area	Moduleoppervlak
 Module part; its size comes from the part	Moduleartikel; de grootte komt van het artikel
 Modules on top of each other on a table	Modules boven elkaar op een tafel
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorbeveiligingsschakelaars, vermogensschakelaars en andere hoofdfuncties tonen hun hulpcontacten
 Motors feed the short circuit	Motoren voeden de kortsluiting
 Mounted on	Gemonteerd op
 Mounting assistant: the panel items in mounting order with their place and part	Montageassistent: de elementen van de kastlay-out in montagevolgorde met hun plaats en artikel
@@ -1451,6 +1472,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Geen pinindeling in de technische gegevens van het artikel: de pinnen worden in een rij getoond (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Geen stekkers: plaats eerst stekkerpennen (symboolgroep Stekkers) in een schema.
 No problems found	Geen problemen gevonden
+No project is open: open or create one	Er is geen project geopend: open of maak er een
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
 No report pages to output	Geen rapportpagina's om uit te voeren
 No revision yet. Changes are tracked from the first revision on.	Nog geen revisie. Wijzigingen worden vanaf de eerste revisie bijgehouden.
@@ -1533,6 +1555,7 @@ Open in a new page tab	In een nieuw paginatabblad openen
 Open in new window	Openen in nieuw venster
 Open link	Koppeling openen
 Open local recovery copy	Lokale herstelkopie openen
+Open or create a project first	Open of maak eerst een project
 Open project	Project openen
 Open project server	Projectserver openen
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projecten en bestanden openen vanuit Autodesk Vault, het project, exports en 3D-modellen in de vault plaatsen
@@ -1662,8 +1685,10 @@ Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer van de afstandsbouten voor de stuklijst; leeg: de afstandsbout uit de catalogus met de lengte van de afstand
+Part of the device by position	Artikel van het apparaat op positie
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Alleen deel van de pagina-aanduiding (=A1+CAB1&EFS/3): apparaten erven het niet. Uitschakelen verwijdert de codes ervan
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
+Part of this function	Artikel van deze functie
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
 Part selection – {}	Artikelselectie – {}
 Part selection…	Artikelkeuze…
@@ -1687,6 +1712,7 @@ Pattern	Patroon
 Pattern…	Patroon…
 Peak power	Piekvermogen
 Pick a part in the list.	Kies een artikel in de lijst.
+Picture of	Afbeelding van
 Pin-out	Pinbezetting
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
@@ -1721,6 +1747,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders wor
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Tijdelijke aanduidingen: {letter} kenletter, {n} teller, {page} pagina, {column} / {row} positie van de hoofdfunctie
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Plaatsingsschema's
 Places	Plaatsen
 Placing symbols	Symbolen plaatsen
@@ -1751,6 +1778,7 @@ Port A	Poort A
 Port B	Poort B
 Portrait	Staand
 Position X {} mm, Y {} mm	Positie X {} mm, Y {} mm
+Position in the parts list	Positie in de onderdelenlijst
 Position of the cursor	Positie van de cursor
 Position of the device tag (instead of the tag block)	Positie van de apparaataanduiding (in plaats van het aanduidingsblok)
 Position of the label (terminal number, address …)	Positie van het label (klemnummer, adres …)
@@ -2166,7 +2194,6 @@ Show in schematic	Weergeven in het schema
 Show in the schematic	Weergeven in het schema
 Show on the pages	Weergeven op de pagina's
 Show or hide panes; drag a tab to dock it elsewhere	Panelen tonen of verbergen; sleep een tabblad om het elders vast te zetten
-Show project manager	Projectbeheer tonen
 Show the button of the Discord server	Knop van de Discord-server tonen
 Show the details, the buttons and the note	De details, de knoppen en de notitie tonen
 Show the enclosures bayed to this one as well	Ook de behuizingen weergeven die aan deze zijn gekoppeld
@@ -2180,6 +2207,7 @@ Show the pane below its tabs	Het deelvenster onder zijn tabbladen tonen
 Show the pane beside its tabs	Het deelvenster naast zijn tabbladen tonen
 Show the pane in a window of its own, to move to another monitor and maximize	Het deelvenster in een eigen venster tonen, om naar een andere monitor te verplaatsen en te maximaliseren
 Show the ribbon	Het lint tonen
+Show the start page	De startpagina tonen
 Show this wire	Deze draad weergeven
 Show who may use the project	Weergeven wie het project mag gebruiken
 Shown	Getoond
@@ -2425,6 +2453,7 @@ The properties of the selection in a window beside the page	De eigenschappen van
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	De eigenschappen zijn intussen op de projectserver gewijzigd. Opnieuw laden toont ze; je invoer wordt vervangen.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	De rail of montagevoet; zijn toebehoren zijn de haken, klemmen en ballast
 The recalculation keeps frozen routes as long as they are still possible	De herberekening behoudt bevroren routes zolang deze nog mogelijk zijn
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Het rapport Totalen kabelgoten en rails (staven) vermeldt ook de rails van de stroomrailsystemen
 The report as tables and report pages	Het rapport als tabellen en rapportpagina's
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Het lint met het tabblad Bestand vervangt de menu's; Ctrl+Shift+P vindt elke opdracht.
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
@@ -2631,6 +2660,7 @@ Withdraw	Intrekken
 Without a reference point the plant is measured from its origin, north towards the rear.	Zonder referentiepunt wordt de installatie vanuit haar oorsprong gemeten, noorden naar achteren.
 Without approvers a new revision is released directly.	Zonder goedkeurders wordt een nieuwe revisie direct vrijgegeven.
 Without bus system	Zonder bussysteem
+Without picture	Zonder afbeelding
 Without power loss data: {}	Zonder gegevens over vermogensverlies: {}
 Work area	Werkgebied
 Work area {}	Werkgebied {}

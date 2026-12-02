@@ -32,6 +32,32 @@ fn symbol_bitmap_preserves_affine_corners_in_svg() {
     assert!(svg.contains("data:image/png;base64,AA=="));
 }
 
+/// The placeholder of a symbol exports the picture of the device's part and follows
+/// a new picture of the part.
+#[test]
+fn part_pictures_are_exported_and_follow_the_part() {
+    let picture = |w: u32| {
+        let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        bytes.extend(w.to_be_bytes());
+        bytes.extend(100u32.to_be_bytes());
+        openecraft_parts::base64::encode(&bytes)
+    };
+    let mut prj = Project::default();
+    let corners = [p(0., 0.), p(20., 0.), p(20., 10.), p(0., 10.)];
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:picture".into(), show_tag: false,
+        prims: vec![crate::symbols::Prim::PartPicture { source: Default::default(), corners, name: String::new(), data: Default::default() }], ..Default::default() });
+    prj.parts.push(Part { number: "P1".into(), picture: picture(400), ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:picture".into(), tag: "-K1".into(), pos: p(40., 40.), ..Default::default() });
+    let svg = page_svg(&prj, 0);
+    assert!(svg.contains(&format!("data:image/png;base64,{}", picture(400))), "{svg}");
+    assert!(svg.contains("matrix(20.000000 0.000000 0.000000 5.000000 40.000000 42.500000)"), "{svg}");
+    prj.parts[0].picture = picture(200);
+    let svg = page_svg(&prj, 0);
+    assert!(svg.contains(&format!("data:image/png;base64,{}", picture(200))));
+    assert!(svg.contains("matrix(20.000000 0.000000 0.000000 10.000000 40.000000 40.000000)"), "{svg}");
+}
+
 #[test]
 fn styled_texts_special_texts_and_hyperlinks() {
     let mut prj = Project::default();

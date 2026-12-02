@@ -4,7 +4,7 @@
 (no supplier)	(без поставщика)
 2D front view	Вид спереди 2D
 2D front view (SVG)	Вид спереди 2D (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D-модель (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-модель (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Отдельная модель монтажной панели (например, файл CAD_MPL CAD-моделей Rittal): её ширина и высота становятся размером панели, по центру корпуса
 A short title for the problem (optional)	Короткий заголовок проблемы (необязательно)
 Accessories of this part	Принадлежности этого изделия

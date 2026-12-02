@@ -276,3 +276,23 @@ fn only_vertical_points_can_be_turned() {
         assert!(!overlap(&a, &b), "the two texts are one line, not on each other");
     }
 }
+
+#[test]
+fn the_drawn_cross_reference_follows_the_text_of_the_project_and_of_the_point() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    for page in [0, 1] {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, ..point(0, false) });
+    }
+    prj.pages[1].symbols.push(SymbolInst { id: 50, sym: "term".into(), pos: p(100.0, 104.0), tag: "-X3".into(), label: "7".into(), ..Default::default() });
+    let def = prj.symbol("intr").unwrap();
+    let xref = |prj: &Project| interruption_xref(prj, &Index::build(prj), 0, &def, &prj.pages[0].symbols[0]).unwrap();
+    let (reference, ink, page) = xref(&prj);
+    assert_eq!((ink, page), (Ink::CrossRef, Some(1)));
+    prj.xref.interruption_text = "{device}:{pin} {ref}".into();
+    assert_eq!(xref(&prj).0, format!("-X3:7 {reference}"));
+    prj.pages[0].symbols[0].values.insert(crate::references::TEXT_PROPERTY.into(), "{label}".into());
+    assert_eq!(xref(&prj), ("L1_OUT".to_string(), Ink::CrossRef, Some(1)));
+}

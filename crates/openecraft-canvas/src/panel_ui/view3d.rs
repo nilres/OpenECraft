@@ -28,7 +28,7 @@ impl PanelUi {
             self.door_open = !self.door_open;
         }
         if self.door_open {
-            let r = ui.add(egui::DragValue::new(&mut self.prefs_3d.door_angle).speed(1.0).range(DOOR_ANGLES).suffix(" °"));
+            let r = ui.add(egui::DragValue::new(&mut self.prefs_3d.door_angle).speed(1.0).range(DOOR_ANGLES).clamp_existing_to_range(false).suffix(" °"));
             r.on_hover_text(tr("Opening angle of the door in the 3D view"));
         }
     }

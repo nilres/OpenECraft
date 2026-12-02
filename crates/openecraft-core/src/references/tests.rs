@@ -40,3 +40,80 @@ fn computed_property_cannot_be_frozen_by_stored_values_or_written() {
     assert_eq!(crate::properties::get(&prj, &object, PROPERTY), property(&prj, 1, &prj.pages[1].symbols[0]));
     assert!(crate::properties::set(&mut prj, &object, PROPERTY, "stale").is_err());
 }
+
+#[test]
+fn placeholders_without_value_take_their_separator_along() {
+    let value = |name: &str| match name {
+        "a" => Some("A".to_string()),
+        "b" | "c" => Some(String::new()),
+        _ => None,
+    };
+    assert_eq!(fill("{a}:{b} {a}", value), "A:A");
+    assert_eq!(fill("{b}:{a}", value), "A");
+    assert_eq!(fill("{a}:{b}", value), "A");
+    assert_eq!(fill("{b}:{c}", value), "");
+    assert_eq!(fill("({a}) {x} {a", value), "(A) {x} {a");
+    assert_eq!(fill("{{a}}", value), "{A}");
+}
+
+/// Interruption points `L+` on page 1 (`=SUP+C1`) and page 3 (`=DIS+C1`), where the
+/// conductor runs to terminal `1` (connection point `a`) of `=SUP+C1-XD1`.
+fn interrupted() -> Project {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "3", "", crate::model::PageKind::Schematic));
+    for (page, function) in [(0, "SUP"), (1, "DIS")] {
+        prj.pages[page].function = function.into();
+        prj.pages[page].location = "C1".into();
+        prj.pages[page].symbols.push(SymbolInst { id: page as u64 + 1, sym: "intr".into(), pos: p(20., 100.), label: "L+".into(), ..Default::default() });
+    }
+    prj.pages[1].symbols.push(SymbolInst { id: 3, sym: "term".into(), pos: p(60., 104.), tag: "=SUP+C1-XD1".into(), label: "1".into(), pins: vec!["a".into(), String::new()], ..Default::default() });
+    prj.pages[1].wires.push(crate::model::Wire { id: 4, a: p(20., 100.), b: p(60., 100.), ..Default::default() });
+    prj
+}
+
+fn shown(prj: &Project) -> String {
+    let def = prj.symbol("intr").unwrap();
+    text(&of_symbol(prj, &Index::build(prj), 0, &def, &prj.pages[0].symbols[0]))
+}
+
+#[test]
+fn interruption_points_name_the_device_their_conductor_lands_on() {
+    let mut prj = interrupted();
+    let idx = Index::build(&prj);
+    let reference = idx.interruptions["L+"].iter().find(|l| l.page == 1).unwrap().reference_from(&prj, 0);
+    assert!(reference.starts_with("=DIS+C1/3."), "{reference}");
+    assert_eq!(shown(&prj), reference);
+    prj.xref.interruption_text = "{device}:{pin} {ref}".into();
+    assert_eq!(shown(&prj), format!("=SUP+C1-XD1:1:a {reference}"));
+    prj.xref.interruption_text = "{device.short}:{pin}".into();
+    assert_eq!(shown(&prj), "-XD1:1:a");
+    let column = crate::frame::of_page(&prj, 1).column_of(p(20., 100.));
+    prj.pages[0].symbols[0].values.insert(TEXT_PROPERTY.into(), "{label} {page}.{column}".into());
+    assert_eq!(shown(&prj), format!("L+ 3.{column}"));
+    prj.pages[0].symbols[0].values.clear();
+    // A tag entered on the page of the device gets that page's structure.
+    prj.pages[1].symbols[1].tag = "-XD1".into();
+    prj.pages[1].symbols[1].level = Some(2);
+    prj.pages[1].symbols[1].pins[0].clear();
+    prj.xref.interruption_text = "{device}:{pin}".into();
+    assert_eq!(shown(&prj), "=DIS+C1-XD1:1@2");
+    prj.xref.interruption_text = "{device.short}:{pin}".into();
+    assert_eq!(shown(&prj), "=DIS-XD1:1@2");
+    // Without a device the reference stands alone.
+    prj.pages[1].wires.clear();
+    prj.xref.interruption_text = "{device}:{pin} {ref}".into();
+    assert_eq!(shown(&prj), reference);
+    prj.xref.interruption_text = "{device.short}:{pin}".into();
+    assert_eq!(shown(&prj), reference);
+}
+
+#[test]
+fn the_text_of_interruption_points_is_saved_only_when_it_differs() {
+    let mut prj = interrupted();
+    assert!(!prj.to_json().contains("interruption_text"));
+    prj.xref.interruption_text = "{device.short}:{pin} {ref}".into();
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.xref.interruption_text, "{device.short}:{pin} {ref}");
+    assert_eq!(Project::from_json(&interrupted().to_json()).unwrap().xref.interruption_text, crate::model::DEFAULT_INTERRUPTION_TEXT);
+}

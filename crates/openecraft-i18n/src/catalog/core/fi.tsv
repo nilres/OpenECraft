@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
+A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 B10d	B10d
 Ball valve	Palloventtiili
 Bare conductor	Kuorittu johdin
+Bars needed	Tarvittavat tangot
 Basis	Peruste
 Battery	Akku
 Battery capacity	Akun kapasiteetti
@@ -170,6 +172,7 @@ Cable route	Kaapelireitti
 Cable sizing	Kaapelien mitoitus
 Cable sizing (voltage drop)	Kaapelien mitoitus (jännitteenalenema)
 Cable ties	Nippusiteet
+Cable totals per type	Kaapelien summat tyypeittäin
 Cable tray	Kaapelihylly
 Cable trench	Kaapelioja
 Cable type	Kaapelityyppi
@@ -320,6 +323,7 @@ Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu k
 Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {} taivutusta
 Copper-bonded steel	Kuparipinnoitettu teräs
 Cores used	Käytetyt johtimet
+Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
 Counter contact NC	Laskurin kosketin, avautuva
 Counter contact NC, cam operated	Laskurin kosketin, avautuva, nokkaohjattu
@@ -459,6 +463,7 @@ Driven by	Käyttävä laite
 Driven machine	Käytettävä kone
 Drives	Käytöt
 Drop-out time	Päästöaika
+Duct and rail totals (stock bars)	Kourujen ja kiskojen summat (tangot)
 Duct fill levels	Johtokourujen täyttöasteet
 Duct frame with rails	Kourukehys kiskoineen
 Duty type	Käyttölaji
@@ -684,6 +689,7 @@ Hand	Käsi
 Hardware version	Laitteistoversio
 Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittakaavassa (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
+Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin
 Heater	Lämmitin
@@ -838,6 +844,7 @@ Length (m)	Pituus (m)
 Length (mm)	Pituus (mm)
 Length known (not calculated)	Pituus tunnettu (ei laskettu)
 Letter codes of the device tags	Laitetunnusten kirjaintunnukset
+Letter codes of the project	Projektin kirjaintunnukset
 Letter landscape	Letter vaaka
 Letters (A, B, C)	Kirjaimet (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Kirjaimet ennen IEC 81346:ta: -K1 rele ja kontaktori, -H1 merkkivalo, -V1 diodi, -Y1 magneettiventtiili
@@ -874,6 +881,7 @@ Machine (example identifiers)	Kone (esimerkkitunnukset)
 Machine frame	Koneen runko
 Machine number	Koneen numero
 Macro	Makro
+Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -1053,6 +1061,7 @@ Not a KiCad board file (.kicad_pcb)	Ei KiCad-piirilevytiedosto (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Ei KiCad-netlista (KiCadissa: File › Export › Netlist, muoto KiCad)
 Not a KiCad symbol library (.kicad_sym)	Ei KiCad-symbolikirjasto (.kicad_sym)
 Not a PDF file	Ei PDF-tiedosto
+Not a SolidCraft design (.sc)	Ei SolidCraft-mallia (.sc)
 Not a change request file: the column \"Number\" is missing	Ei muutospyyntötiedosto: sarake \"Number\" puuttuu
 Not a change request file: {}	Ei muutospyyntötiedosto: {}
 Not a check scheme: {}	Ei tarkistusskeema: {}
@@ -1207,6 +1216,7 @@ Panel layout in 3D (IGES)	Kaappiasennus 3D-muodossa (IGES)
 Panel layout in 3D (JT)	Kaappiasennus 3D-muodossa (JT)
 Panel layout in 3D (Parasolid XT)	Kaappiasennus 3D-muodossa (Parasolid XT)
 Panel layout in 3D (STEP)	Kaappiasennus 3D-muodossa (STEP)
+Panel layout in 3D (SolidCraft)	Kaappiasennus 3D-muodossa (SolidCraft)
 Panel layout in 3D (glTF)	Kaappiasennus 3D-muodossa (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kaappiasennus 3D-muodossa FreeCADille (makro)
 Panel layout settings	Kaappiasennuksen asetukset
@@ -1583,7 +1593,6 @@ Signal and operating devices	Merkinanto- ja ohjauslaitteet
 Signal devices	Merkinantolaitteet
 Signal name	Signaalin nimi
 Signal range	Signaalialue
-Signal type	Signaalityyppi
 Signed by	Allekirjoittaja
 Signed on	Allekirjoituspäivä
 Silencer	Äänenvaimennin
@@ -1642,6 +1651,7 @@ Station {}: bus system {} does not exist	Asema {}: väyläjärjestelmää {} ei 
 Steam	Höyry
 Steel, hot-dip galvanised	Kuumasinkitty teräs
 Stock	Varasto
+Stock length (mm)	Varastopituus (mm)
 Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Straight	Suorat
@@ -1658,6 +1668,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Rakennetunnusta {} ei ole määritetty rakennetunnusten hallinnassa
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Rakennetunnus {} ei saa sisältää välilyöntejä eikä merkkejä = + - & # / :
 Structure identifiers	Rakennetunnukset
+Structure overview	Rakennetunnusten yleiskatsaus
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
 Subnet mask	Aliverkon peite
 Subproject {} is already out	Aliprojekti {} on jo irrotettu
@@ -1738,6 +1749,9 @@ The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mit
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
 The PDF has no pages that can be read	PDF-tiedostossa ei ole luettavia sivuja
+The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
+The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
 The answer is OK, Not OK or Not applicable, not {}	Vastaus on OK, Ei OK tai Ei sovellu, ei {}
 The archive contains no project	Arkisto ei sisällä projektia
 The archive has no manifest	Arkistossa ei ole manifestia
@@ -1748,6 +1762,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Kojeiston valmistaja 
 The board has no outline on the layer Edge.Cuts	Piirilevyllä ei ole ääriviivaa tasolla Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Kaappirivi tilassaan: L-muotoinen pohjapiirros, väliseinä, ovi ja ikkuna, kaappirivi paikallaan, seinällä kisko ja pistorasia, seinään asennettu turvavalaisin ja kaapelihylly katon alla.
 The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintään {} johdinta
+The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
@@ -1771,6 +1786,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
+The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
@@ -1846,6 +1862,7 @@ Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
 To order	Tilattava
 Total length (m)	Kokonaispituus (m)
+Total length (mm)	Kokonaispituus (mm)
 Total price	Kokonaishinta
 Total weight	Kokonaispaino
 Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen
@@ -1907,6 +1924,7 @@ Unknown cable {}	Tuntematon kaapeli {}
 Unknown device: {}	Tuntematon laite: {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
 Unknown job {}	Tuntematon työ {}
+Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
@@ -1926,6 +1944,7 @@ Valve function	Venttiilitoiminto
 Valve terminal	Venttiiliterminaali
 Valve, solenoid valve	Venttiili, magneettiventtiili
 Var-hour meter	Loisenergiamittari
+Variant {} is the macro itself; delete the macro instead	Muunnelma {} on itse makro; poista sen sijaan makro
 Varistor	Varistori
 Varmeter	Loistehomittari
 Vector group	Kytkentäryhmä

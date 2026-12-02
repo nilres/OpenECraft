@@ -8,7 +8,11 @@ Save a selection (window macro) or a whole page (page macro) into a macro
 library (stored with the application, JSON import / export). Window macros are placed
 with the mouse (ghost preview, devices get new tags), page macros insert a page.
 Copied macros carry custom symbol definitions, device assignments and referenced
-catalog parts. Previews resolve those bundled definitions before insertion. Inserting
+catalog parts, and for their terminals, plug pins and PLC points the strip order,
+jumpers and levels, the pin order and the PLC card with its station. Inserted
+terminals and pins take the next free numbers in that order, a plug the project has
+already gets a new tag, a PLC point on a card the project has takes its next free
+address, and a card the project lacks is added. Previews resolve those bundled definitions before insertion. Inserting
 into another project preserves existing catalog entries and local symbol edits.
 Placeholders such as `{MOTOR}` in tags, texts, function texts and designations are
 filled from **value sets** when inserting. **Variants**: a macro can hold the same
@@ -19,6 +23,15 @@ variant, placeholder values and items (dashed frame on screen, *View › Macro b
 *Macros › Macro boxes › Update changed macros* replaces the content of boxes whose
 macro changed in the library, a box edited on the page is saved back into the
 library (command `list_macro_boxes`, tool `update_macro_boxes`).
+
+**Command line and MCP**: `save_macro` saves items of a page (`ids`) or the whole page
+as a macro or a further `variant` of one in a macro library file, with the project data
+it uses, as the editor does; `list_macros` and `delete_macro` show and remove macros
+and variants of the file. `insert_library_macro` inserts the macro `name` of the file
+in its `variant` with the placeholder `values`: a window macro is placed at `x` / `y`
+as a macro box, a page macro becomes a new page after `page`. Without a file,
+`make_macro` returns a macro as JSON and `insert_macro` takes it, or a library, as
+text.
 
 ## Configurator
 

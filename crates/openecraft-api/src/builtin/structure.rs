@@ -116,6 +116,22 @@ pub static COMMANDS: &[Spec] = &[
         run: list_letter_classes,
     },
     Spec {
+        name: "list_letter_codes",
+        help: tr_const!("Lists the letter-code classes with the letters of their symbols and their code in the project's scheme"),
+        params: &[],
+        run: list_letter_codes,
+    },
+    Spec {
+        name: "set_letter_code",
+        help: tr_const!("Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on"),
+        params: &[
+            param("class", Kind::Str, tr_const!("Letter-code class (list_letter_codes), e.g. relay")),
+            optional("code", Kind::Str, tr_const!("Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols")),
+            optional("convert", Kind::Bool, tr_const!("Rename the devices whose letters do not fit the scheme")),
+        ],
+        run: set_letter_code,
+    },
+    Spec {
         name: "delete_work_area",
         help: tr_const!("Deletes a work area"),
         params: &[param("name", Kind::Str, tr_const!("Name of the work area"))],
@@ -261,6 +277,26 @@ fn list_letter_classes(prj: &mut Project, _: &Args) -> Result<Value, String> {
         })
         .collect();
     Ok(json!({ "scheme": scheme.map(|s| s.name), "devices": devices }))
+}
+
+fn letter_scheme_json(prj: &Project) -> Value {
+    letter_codes::scheme(prj).map_or(Value::Null, |s| json!({ "name": s.name, "title": letter_codes::title(&s) }))
+}
+
+fn list_letter_codes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    let rows: Vec<Value> = letter_codes::code_rows(prj).into_iter().map(|r| json!({ "class": r.class, "title": r.title, "symbols": r.symbols, "code": r.code })).collect();
+    Ok(json!({ "scheme": letter_scheme_json(prj), "classes": rows }))
+}
+
+fn set_letter_code(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let class = a.req("class").trim();
+    let code = letter_codes::set_code(prj, class, a.str("code"))?;
+    let renamed = match letter_codes::scheme(prj).filter(|_| a.flag("convert")) {
+        Some(s) => letter_codes::convert(prj, &s)?,
+        None => Vec::new(),
+    };
+    let renamed: Vec<Value> = renamed.into_iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
+    Ok(json!({ "class": class, "code": code, "scheme": letter_scheme_json(prj), "renamed": renamed, "not_fitting": letter_codes::problems(prj).len() }))
 }
 
 fn define_structure(prj: &mut Project, a: &Args) -> Result<Value, String> {

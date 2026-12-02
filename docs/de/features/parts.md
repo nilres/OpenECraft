@@ -83,7 +83,11 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   prozedurale Flächen aus ihrer Berandung gefüllt;
 - **IFC**: tessellierte, facettierte und extrudierte Körper aller Produkte, platziert und
   in mm umgerechnet;
-- **JT**: die Tri-Strip-Netze von JT-8-Dateien.
+- **JT**: die Tri-Strip-Netze von JT-8-Dateien;
+- **SolidCraft** (`.sc`): die Körper des Modells, das SolidCraft mit einer Konstruktion
+  speichert, platziert durch ihre Komponenten; Ebenen und die NURBS-Form gekrümmter
+  Flächen exakt trianguliert, Netzkörper unverändert. Eine ohne Modell-Cache gespeicherte
+  Konstruktion wird nur gelesen, wenn sie allein Netzkörper enthält.
 
 Das Modell der Montageplatte eines Gehäuses, eine eigene Datei wie die Datei `CAD_MPL_…`
 der CAD-Modelle von Rittal, wird mit *Ihr Modell importieren…* unter *Montageplatte*

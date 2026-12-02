@@ -133,6 +133,35 @@ fn ui_texts_are_translated() {
     );
 }
 
+/// A `DragValue` with a range clamps the value it shows into the range by default, also
+/// when nobody edits it: a stored value outside the range (an imported form, a value set
+/// by the command line) is changed by looking at it (#365). Every ranged one says how it
+/// treats existing values: `clamp_existing_to_range(false)` for data, `(true)` only for
+/// UI state that must stay in the range (e.g. an index).
+#[test]
+fn drag_values_keep_the_values_they_show() {
+    let mut violations = Vec::new();
+    for path in all_rust_files().into_iter().filter(|p| !is_test_file(p)) {
+        let text = std::fs::read_to_string(&path).unwrap();
+        for (line, methods) in drag_value_chains(&text) {
+            if methods.iter().any(|m| m == "range") && !methods.iter().any(|m| m == "clamp_existing_to_range") {
+                violations.push(format!("{}:{line}", display(&path)));
+            }
+        }
+    }
+    assert!(violations.is_empty(), "a DragValue with a range changes the value it shows: add `.clamp_existing_to_range(false)`:\n{}", violations.join("\n"));
+}
+
+#[test]
+fn drag_value_chains_are_read_across_lines() {
+    let text = "let a = ui.add(egui::DragValue::new(&mut v.x).speed(0.5));\n\
+        // ui.add(egui::DragValue::new(&mut old).range(0..=1));\n\
+        ui.add(egui::DragValue::new(&mut f(\"(\", ')'))\n    .range(lo..=hi.min(9))\n    // the unit\n    .suffix(\" mm)\"))\n\
+        .on_hover_text(tr(\"x\"));\n";
+    let chains = drag_value_chains(text);
+    assert_eq!(chains, vec![(1, vec!["speed".to_string()]), (3, vec!["range".to_string(), "suffix".to_string()])]);
+}
+
 /// Dependency rules inside `openecraft-core` (see `docs/architecture.md`): a module may
 /// refer only to the modules listed for it, which pins the current graph so that no new
 /// edge appears unnoticed. Remove an entry from a list when you take a dependency away;
@@ -197,7 +226,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     ("fluid", &["issue", "model", "netlist", "panel", "symbols", "wirenum"]),
-    ("references", &["index", "model", "structure", "symbols"]),
+    ("references", &["frame", "index", "model", "netlist", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
     ("plc", &["frame", "model", "netlist", "plc_hw", "symbols", "symlib", "text"]),
@@ -227,7 +256,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("review", &["geom", "model", "render", "structure", "symbols"]),
     ("compare", &["model", "panel", "revision", "structure"]),
     ("config", &["macros", "model"]),
-    ("macros", &["model", "ops", "symbols", "symlib"]),
+    ("macros", &["device_boxes", "model", "ops", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "options", "structure", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
@@ -258,12 +287,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("importers", &["epr", "ext", "params"]),
     ("dwg", &["analysis", "dxf", "dxf_import", "model", "panel", "production"]),
-    ("export3d", &["document", "model", "panel", "parts"]),
+    ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
     ("aml", &["devdesc", "model", "netlist", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
+    ("solidcraft", &["zip"]),
     ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),

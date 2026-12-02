@@ -117,7 +117,19 @@ Kennzeichen, die nicht passen, und Klassen, die das Projekt nicht kennt, und
 *Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein Kennzeichen,
 das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die Betriebsmittel
 die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen eigene Schemata
-hinzu, auch mit eigenen Klassen. Kommandozeile: `letter_schemes`, `list_letter_classes`.
+hinzu, auch mit eigenen Klassen.
+
+*Kennbuchstaben der Klassen* unter der Auswahl listet jede Klasse mit den Buchstaben
+ihrer Symbole und ihrem Kennbuchstaben, und dort lassen sich die Kennbuchstaben ändern:
+Das Schema wird dann das eigene des Projekts (*Kennbuchstaben des Projekts*), ausgehend
+von den Kennbuchstaben des zuvor gewählten Schemas; eine Klasse ohne Kennbuchstaben gibt
+ihren Betriebsmitteln die Buchstaben ihrer Symbole. Eine Projektvorlage gibt die
+Kennbuchstaben an jedes daraus erstellte Projekt weiter, so behält ein Unternehmen seine
+Buchstaben (`-QA1` Schütz, `-KF1` Relais, `-TB1` Netzteil) in seiner Vorlage. Bereits
+platzierte Betriebsmittel und mit Seiten oder Makros aus anderen Projekten kopierte
+Betriebsmittel behalten ihre Kennzeichen, bis sie umbenannt werden. Kommandozeile:
+`letter_schemes`, `list_letter_classes`, `list_letter_codes`, `set_letter_code`,
+`renumber_devices --letter_codes`.
 
 **Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist der in der Eigenschaft
 *Typkennzeichen (%)* eines Betriebsmittels gesetzte Typ, sonst die Typnummer seines
@@ -171,6 +183,16 @@ neue Projekte* unter der Seiteneinstellung ist eine Benutzereinstellung: die
 Seitennennung der Projekte, die mit *Neues Projekt* angelegt werden (eine Projektvorlage
 bringt ihre eigene mit).
 
+Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
+seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
+Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit
+Hilfskontakten* gibt Motorschutzschaltern, Leistungsschaltern und den anderen
+Hauptfunktionen auch einen, der ihre Kontakte auflistet. *Unter dem Symbol* oder *Unten
+auf der Seite* legt fest, wo er steht; ein Symbol kann in der *Eigenschaftsplatzierung*
+einen eigenen Platz haben, und Ziehen am Kontaktspiegel eines markierten Symbols
+platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). Befehle:
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
 ankommender Punkt (Pfeil nach links oder oben) nur auf die abgehenden Punkte der vorigen
@@ -178,6 +200,18 @@ solchen Seite: ein `+24V` über viele Seiten zeigt die nächste und die vorige S
 einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten an, nennt
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
+
+Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
+selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}` und `{column}` des
+Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das
+der Leiter vom Gegenstück aus zuerst erreicht (eine Klemme, ein Steckerpin oder ein
+Anschluss eines Betriebsmittels auf dessen Seite), `{device.short}` dieses Kennzeichen
+ohne die Struktur, die der des Punkts gleicht, `{pin}` sein Anschluss (`A1`, die Klemme
+`3@2`, mit ihrem Anschluss `1:a`). `{device.short}:{pin} {ref}` zeigt
+`-XD1:1:a /3.2`. Ein Platzhalter ohne Wert nimmt den Text bis zum nächsten mit, sodass
+ein Punkt, dessen Leiter kein Betriebsmittel erreicht, nur `/3.2` zeigt. Ein
+Unterbrechungspunkt kann in seiner Eigenschaft *Querverweistext* einen eigenen Text
+haben. Befehl: `set_cross_references --interruption_text`.
 
 Der Name und der Querverweis eines Unterbrechungspunkts folgen dem Pfeil: bei
 waagerechten Punkten der Name über und der Querverweis unter dem Leiter, am

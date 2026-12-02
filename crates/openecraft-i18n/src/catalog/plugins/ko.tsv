@@ -177,6 +177,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	작업 영역을 만들거나 변경합니다: 해당 구조의 페이지와 장치만 표시됩니다
 Cross reference placed by hand: X offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 X 오프셋(mm)
 Cross reference placed by hand: Y offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 Y 오프셋(mm)
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	중단점의 상호 참조 텍스트, 자리 표시자: {ref} (기본값), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	상호 참조: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
 Cross section, e.g. 0.75 mm²	단면적(예: 0.75 mm²)
 Cross section, e.g. 1.5 mm²	단면적(예: 1.5 mm²)
@@ -256,7 +257,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0:
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
 Draw a circuit	회로 그리기
-Draw the contact image below coils (default true)	코일 아래에 접점 이미지 그리기(기본값 true)
+Draw the contact image of coils and overload relays (default true)	코일과 열동형 과부하 계전기의 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
 Draw wires in their colour	전선을 해당 색상으로 그리기
 Draw wires to the connection points facing its free arms	비어 있는 가지를 마주하는 접속점까지 연결선을 그립니다
@@ -314,6 +315,7 @@ First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예
 First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이트
 First byte of the outputs if it differs; -1 removes it	출력의 첫 번째 바이트(다른 경우). -1이면 제거
 First counter value (default 1)	첫 카운터 값(기본값 1)
+First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	먼저 문자가 프로젝트의 문자 코드에 맞지 않는 장치에 해당 클래스의 코드를 부여합니다(-K3에서 -QA3로, 모든 기능과 함께)
 First page number (default 1)	첫 페이지 번호(기본값 1)
 First port as station:port, e.g. PLC1:X1 P2	station:port 형식의 첫 번째 포트(예: PLC1:X1 P2)
 First row with the column names	열 이름이 있는 첫 행
@@ -398,6 +400,7 @@ Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
 Inner width in mm (0 = no limit)	내부 폭(mm, 0 = 제한 없음)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D 매크로를 어셈블리로 삽입합니다: 앵커가 있는 항목은 제자리에, 나머지는 면의 x / y를 기준으로
+Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	고유 형식 매크로를 심볼 정의와 함께 삽입합니다. 창 매크로는 페이지에 매크로 박스로, 페이지 매크로는 그 뒤의 새 페이지로 삽입합니다
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	설치 평면도: 표시할 장치 태그의 측면, 쉼표로 구분(assignment, function, installation, location, other, product 또는 ==, =, ++, +, #, -). all: 전체 태그
 Installation site aspect (++) of the page; the devices on the page move along	페이지의 설치 장소 측면(++). 페이지의 장치가 함께 이동합니다
 Installation site filter (++)	설치 장소 필터(++)
@@ -443,12 +446,14 @@ Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
+Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
 Library id or customer rule set name to no longer verify against	더 이상 검증 기준으로 사용하지 않을 라이브러리 ID 또는 고객 규칙 세트 이름
 Library id or customer rule set name to verify against	검증 기준으로 사용할 라이브러리 ID 또는 고객 규칙 세트 이름
 Line in the source language	원본 언어의 줄
 Line-to-line voltage in V	선간 전압(V)
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	유체 장치를 이를 작동하거나 감시하는 전기 장치와 연결합니다(연결을 교체)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 연결된 장치 간에 기능 텍스트를 복사합니다
+List the busbar systems in the duct and rail totals too	덕트 및 레일 합계에 부스바 시스템도 나열
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	아직 배치되지 않은 할당된 부품의 PLC 채널 및 기능을 place_symbol용 심볼, 태그, 레이블 및 핀과 함께 나열합니다
 Lists and renames devices, adds accessories to their parts	장치를 나열하고 이름을 바꾸며 부품에 액세서리를 추가합니다
 Lists the 3D macros: the project's own and the built-in ones	3D 매크로를 나열합니다: 프로젝트 고유 매크로와 기본 제공 매크로
@@ -473,6 +478,7 @@ Lists the function definitions with category, function template kind, letter, de
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	매체, 호칭경, 색상 및 길이와 함께 호스와 배관(유체 포트 간 연결)을 나열합니다
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
+Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	문자 코드 클래스를 기호의 문자 및 프로젝트 스키마의 코드와 함께 나열합니다
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
@@ -522,7 +528,6 @@ Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두�
 Machine of the copper bars	동바의 기계
 Machine of the sheet metal faces	판금 면의 기계
 Machine {} is in use	기계 {}이(가) 사용 중입니다
-Macro name	매크로 이름
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
 Manufacturer to prefer	선호 제조업체
@@ -577,6 +582,7 @@ Name placed by hand: Y offset from the insertion point in mm	수동으로 배치
 Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	이름: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
+Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 New device tag	새 장치 태그
 New identifier	새 식별자
 New page name	새 페이지 이름
@@ -598,10 +604,7 @@ No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
 No freestanding PV array {}	지상형 태양광 어레이 {}이(가) 없습니다
 No hose {}	호스 {} 없음
 No identifier {} in the project	프로젝트에 식별자 {}이(가) 없습니다
-No item with id {}	ID가 {}인 항목 없음
 No item {}	항목 {} 없음
-No items to save in {}	{}에 저장할 항목이 없습니다
-No macro named {}	이름이 {}인 매크로 없음
 No page template named {}	이름이 {}인 페이지 템플릿 없음
 No panel item with id {}	ID가 {}인 패널 항목이 없습니다
 No planned device {}	계획된 장치 {}이(가) 없습니다
@@ -682,6 +685,7 @@ Other aspect (#) the box sets; empty = inherited	박스가 설정하는 기타 �
 Other aspect filter (#)	기타 측면 필터(#)
 Other end of the wire, e.g. -X1:3: only this wire	전선의 다른 끝(예: -X1:3): 이 전선만
 Other end, e.g. -X1:3	다른 쪽 끝(예: -X1:3)
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	다른 주 기능(모터 보호 스위치, 차단기 …)도 보조 접점의 접점 이미지 그리기(기본값 false)
 Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	직선 구간의 외부 길이(mm, 예: 200, 150, 300)
 Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
@@ -725,6 +729,8 @@ Part {} has no function with a symbol	부품 {}에는 기호가 있는 기능이
 Parts phased out or discontinued	단종 예정 또는 단종된 부품
 Pass ids or pages	ID 또는 페이지를 지정하세요
 Path function text: function text of the functions in its column that have none	경로 기능 텍스트: 해당 열에서 기능 텍스트가 없는 기능의 기능 텍스트
+Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
+Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	스테이션에 PLC 카드(I/O 모듈)를 장착합니다: 랙, 슬롯, 시작 주소 및 장치 설명. 해당 점의 주소를 다시 지정합니다
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	네 연결선이 만나는 지점에 브리지를 배치합니다. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽, 다음 왼쪽 / 위쪽, 다음 오른쪽 / 아래쪽으로 갑니다
@@ -737,6 +743,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	필드 경로 네트워크의 노드에 외함(+CAB1), 장치(-M1) 또는 기계 위치(+M1)를 배치합니다
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	면에 외함 부속품(팬, 필터, 케이블 글랜드, 조명, 손잡이, PE 바)을 배치합니다
 Places of the group (0 = not limited)	그룹의 자리(0 = 제한 없음)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	코일, 열동형 과부하 계전기 또는 다른 주 기능의 접점 이미지를 심볼 아래, 페이지 아래쪽 또는 수동으로 배치합니다. 위치와 오프셋이 없으면 자동 위치로 돌아갑니다
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	심볼 연결 지점의 명칭을 왼쪽, 오른쪽, 위 또는 아래에 배치하고 이동합니다. 위치와 이동을 지정하지 않으면 다시 자동으로 배치합니다
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	외함의 열 배치를 공간에 배치합니다(모든 외함의 3D 보기). x와 z가 없으면 플랜트 레이아웃에 따라 또는 다른 열 배치 옆에 배치됩니다
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	중단점의 이름과 상호 참조를 화살표의 한쪽에 또는 삽입점으로부터의 오프셋으로 수동 배치합니다
@@ -843,6 +850,7 @@ Report name as shown by list_reports	list_reports에 표시되는 보고서 이�
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
 Reserves space over the mounting plate: kept free of routes, or for one class only	장착 플레이트 위에 공간을 예약합니다: 경로가 지나지 않도록 비워 두거나 한 클래스 전용
 Rest (mm)	잔량(mm)
+Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	페이지의 항목(창 매크로) 또는 페이지 전체(페이지 매크로)로 만든 고유 형식 매크로를 사용하는 심볼 정의, 장치, 케이블 및 부품과 함께 반환합니다
 Reuse failed searches during one routing calculation	하나의 배선 경로 계산 내에서 실패한 검색 결과 재사용
 Review the project	프로젝트 검토
 Right side bayed (no side panel)	오른쪽 측면 결합(측면 패널 없음)
@@ -880,6 +888,7 @@ Sets how the terminals of a jumper are bridged	점퍼의 단자를 연결하는 
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	마감을 선택하지 않은 전선 끝의 처리를 설정합니다: 페룰 또는 피복만 벗김, 두 전선이 연결 지점을 공유하는 곳에는 이중 페룰
 Sets property values of an object; an empty value removes it	개체의 속성 값을 설정합니다. 값이 비어 있으면 제거됩니다
 Sets the aspects the pages use	페이지에 사용할 측면을 설정합니다
+Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	문자 코드 클래스의 새 장치가 받는 코드를 설정합니다(예: 릴레이 KF, 접촉기 QA). 스키마는 이전에 선택한 스키마의 코드에서 시작하는 프로젝트 고유의 스키마가 되며, 프로젝트 템플릿이 이를 전달합니다
 Sets the collision class of a panel item (empty: automatic)	패널 항목의 충돌 클래스를 설정합니다(비워 두면 자동)
 Sets the defaults of hoses that do not set their own values, and the hose number prefix	고유 값을 설정하지 않은 호스의 기본값과 호스 번호 접두사를 설정합니다
 Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes	두 충돌 클래스 간 거리를 설정하거나 겹침을 허용합니다. 같은 클래스의 규칙을 대체합니다
@@ -967,6 +976,7 @@ Switches the project options with a condition by the configurator options	조건
 Symbol id	심볼 ID
 Symbol ids	심볼 ID
 Symbol key from list_symbols	list_symbols의 심볼 키
+Symbol {} draws no contact image	심볼 {}은(는) 접점 이미지를 그리지 않습니다
 Symbol {} has no connection point {}	심볼 {}에 연결 지점 {}이(가) 없습니다
 Symbols, wires, texts, cable and connection definitions on schematic pages	회로도 페이지의 심볼, 전선, 텍스트, 케이블 및 연결 정의
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
@@ -1018,6 +1028,7 @@ The plinth height must not be negative	받침대 높이는 음수일 수 없습�
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
 The plugin program did not answer within {} s and was stopped	플러그인 프로그램이 {}초 안에 응답하지 않아 중지되었습니다
 The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {}
+The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어야 합니다
@@ -1128,6 +1139,7 @@ Vertical pitch of the pattern in mm	패턴의 세로 간격(mm)
 Voltage, e.g. 400 V AC	전압(예: 400 V AC)
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
 What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	접점 이미지를 그리는 위치: symbol(심볼 아래, 기본값) 또는 bottom(페이지 아래쪽)
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
@@ -1158,6 +1170,7 @@ Z of the point in mm from the rear wall of the enclosure	외함 후면 벽부터
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto(프로젝트 위치), symbol(심볼 아래) 또는 bottom(페이지 아래쪽). 수동 배치를 취소합니다
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left 또는 right. 수동으로 배치된 텍스트를 버립니다
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip 또는 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle 또는 auto(레이아웃의 페룰 설정을 따름)

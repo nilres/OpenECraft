@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
+A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
@@ -101,6 +102,7 @@ Auxiliary relay coil R (JIS)	Cewka przekaźnika pomocniczego R (JIS)
 B10d	B10d
 Ball valve	Zawór kulowy
 Bare conductor	Goły przewód
+Bars needed	Potrzebne sztangi
 Basis	Podstawa
 Battery	Akumulator
 Battery capacity	Pojemność akumulatora
@@ -170,6 +172,7 @@ Cable route	Trasa kabla
 Cable sizing	Dobór kabli
 Cable sizing (voltage drop)	Dobór kabli (spadek napięcia)
 Cable ties	Opaski kablowe
+Cable totals per type	Sumy kabli według typu
 Cable tray	Korytko kablowe
 Cable trench	Rów kablowy
 Cable type	Typ kabla
@@ -200,6 +203,7 @@ Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury o
 Centre horizontally	Wyśrodkuj w poziomie
 Centre vertically	Wyśrodkuj w pionie
 Centrifugal pump	Pompa odśrodkowa
+Change request {}: {}	Wniosek o zmianę {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Zmienione w folderze projektu przez inny program, a także w otwartym projekcie: {}{}. Zapisz projekt pod inną nazwą albo otwórz go ponownie i powtórz zmiany
 Changed since mounted	Zmienione od montażu
 Changed since wired	Zmienione od podłączenia
@@ -320,6 +324,7 @@ Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duż
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
 Cores used	Użyte żyły
+Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
 Counter contact NC	Styk licznika, rozwierny
 Counter contact NC, cam operated	Styk licznika, rozwierny, sterowany krzywką
@@ -459,6 +464,7 @@ Driven by	Napędzany przez
 Driven machine	Maszyna napędzana
 Drives	Napędy
 Drop-out time	Czas odpadania
+Duct and rail totals (stock bars)	Sumy kanałów i szyn (sztangi)
 Duct fill levels	Stopnie wypełnienia kanałów kablowych
 Duct frame with rails	Rama kanałów z szynami
 Duty type	Rodzaj pracy
@@ -684,6 +690,7 @@ Hand	Ręcznie
 Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
+Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
 Heat exchanger	Wymiennik ciepła
 Heater	Grzałka
@@ -838,6 +845,7 @@ Length (m)	Długość (m)
 Length (mm)	Długość (mm)
 Length known (not calculated)	Długość znana (nie obliczona)
 Letter codes of the device tags	Kody literowe oznaczeń urządzeń
+Letter codes of the project	Kody literowe projektu
 Letter landscape	Letter poziomo
 Letters (A, B, C)	Litery (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litery sprzed IEC 81346: -K1 przekaźnik i stycznik, -H1 lampka sygnalizacyjna, -V1 dioda, -Y1 zawór elektromagnetyczny
@@ -874,6 +882,7 @@ Machine (example identifiers)	Maszyna (przykładowe identyfikatory)
 Machine frame	Rama maszyny
 Machine number	Numer maszyny
 Macro	Makro
+Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
 Main bonding	Połączenia wyrównawcze ochronne główne
@@ -1053,6 +1062,7 @@ Not a KiCad board file (.kicad_pcb)	To nie jest plik płytki KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	To nie jest lista połączeń KiCad (w KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	To nie jest biblioteka symboli KiCad (.kicad_sym)
 Not a PDF file	To nie jest plik PDF
+Not a SolidCraft design (.sc)	To nie jest projekt SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	To nie jest plik wniosków o zmianę: brak kolumny \"Number\"
 Not a change request file: {}	To nie jest plik wniosków o zmianę: {}
 Not a check scheme: {}	To nie jest schemat kontroli: {}
@@ -1207,6 +1217,7 @@ Panel layout in 3D (IGES)	Zabudowa szafy w 3D (IGES)
 Panel layout in 3D (JT)	Zabudowa szafy w 3D (JT)
 Panel layout in 3D (Parasolid XT)	Zabudowa szafy w 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Zabudowa szafy w 3D (STEP)
+Panel layout in 3D (SolidCraft)	Zabudowa szafy w 3D (SolidCraft)
 Panel layout in 3D (glTF)	Zabudowa szafy w 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Zabudowa szafy w 3D dla FreeCAD (makro)
 Panel layout settings	Ustawienia zabudowy szafy
@@ -1585,7 +1596,6 @@ Signal and operating devices	Aparatura sygnalizacyjna i sterownicza
 Signal devices	Aparatura sygnalizacyjna
 Signal name	Nazwa sygnału
 Signal range	Zakres sygnału
-Signal type	Rodzaj sygnału
 Signed by	Podpisał
 Signed on	Data podpisu
 Silencer	Tłumik
@@ -1644,6 +1654,7 @@ Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie ist
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
 Stock	Stan magazynowy
+Stock length (mm)	Długość handlowa (mm)
 Stop category	Kategoria zatrzymania
 Storage temperature range	Zakres temperatury składowania
 Straight	Proste
@@ -1660,6 +1671,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
 Structure identifiers	Identyfikatory struktury
+Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
@@ -1740,6 +1752,9 @@ The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego,
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
+The SolidCraft design has no bodies	Projekt SolidCraft nie zawiera brył
+The SolidCraft design is damaged	Projekt SolidCraft jest uszkodzony
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Projekt SolidCraft zapisano bez modelu: zapisz go w SolidCraft z pamięcią podręczną modelu
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu
@@ -1750,6 +1765,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Należy podać produc
 The board has no outline on the layer Edge.Cuts	Płytka nie ma obrysu na warstwie Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Szereg szaf w swoim pomieszczeniu: rzut w kształcie litery L, ściana wewnętrzna, drzwi i okno, szereg szaf na swoim miejscu, szyna z gniazdem na ścianie, oprawa awaryjna montowana na ścianie i korytko kablowe pod sufitem.
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
+The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
@@ -1773,6 +1789,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Nie można usunąć ostatniej strony
 The letter code scheme needs a name	System kodów literowych musi mieć nazwę
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Poziomy zacisków wielopoziomowych: zaciski o tym samym numerze umieszczono na poziomach w ich kolejności
+The library holds {} macros; name one	Liczba makr w bibliotece: {}; podaj nazwę jednego z nich
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
@@ -1848,6 +1865,7 @@ Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałani
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
 Total length (m)	Długość całkowita (m)
+Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
 Total weight	Masa całkowita
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
@@ -1909,6 +1927,7 @@ Unknown cable {}	Nieznany kabel {}
 Unknown device: {}	Nieznane urządzenie: {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
+Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
 Unknown macro box	Nieznana ramka makra
 Unknown name {} in the formula	Nieznana nazwa {} w formule
@@ -1928,6 +1947,7 @@ Valve function	Funkcja zaworu
 Valve terminal	Wyspa zaworowa
 Valve, solenoid valve	Zawór, zawór elektromagnetyczny
 Var-hour meter	Licznik energii biernej
+Variant {} is the macro itself; delete the macro instead	Wariant {} jest samym makrem; zamiast tego usuń makro
 Varistor	Warystor
 Varmeter	Waromierz
 Vector group	Grupa połączeń

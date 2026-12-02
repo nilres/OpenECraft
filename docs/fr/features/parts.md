@@ -87,7 +87,11 @@ Vue de face 2D (SVG) et modèle 3D par article :
   congés et autres faces procédurales remplis à partir de leur contour ;
 - **IFC** : corps tessellés, à facettes et extrudés de tous les produits, placés et
   convertis en mm ;
-- **JT** : les maillages en bandes de triangles des fichiers JT 8.
+- **JT** : les maillages en bandes de triangles des fichiers JT 8 ;
+- **SolidCraft** (`.sc`) : les corps du modèle que SolidCraft enregistre avec une
+  conception, placés par ses composants ; plans et forme NURBS des faces courbes
+  triangulés exactement, corps maillés tels quels. Une conception enregistrée sans le
+  cache du modèle ne se lit que si elle ne contient que des corps maillés.
 
 Le modèle de la plaque de montage d'un coffret, un fichier distinct comme le fichier
 `CAD_MPL_…` des modèles CAO de Rittal, se lit avec *Importer son modèle…* sous *Plaque de

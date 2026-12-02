@@ -235,6 +235,21 @@ fn analog_points_are_words_and_continue_their_prefix() {
 }
 
 #[test]
+fn copies_of_the_builtin_points_keep_their_signal() {
+    for (key, function, label, io) in [("plc_in", "fn.plc_di", "I0.0", "DI"), ("plc_out", "fn.plc_do", "Q0.0", "DO"), ("plc_ai", "fn.plc_ai", "IW0", "AI"), ("plc_ao", "fn.plc_ao", "QW0", "AO")] {
+        let mut prj = Project::default();
+        let copy = crate::symlib::from_def(&prj.symbol(key).unwrap(), &prj.symbols);
+        assert_ne!(copy.key, key);
+        let copy: crate::symlib::UserSymbol = serde_json::from_str(&serde_json::to_string(&copy).unwrap()).unwrap();
+        prj.symbols.push(copy.clone());
+        let s = place(&mut prj, &copy.key, None);
+        assert_eq!(crate::functions::of_symbol(&prj, &s).unwrap().key, function, "{key}");
+        assert_eq!(s.label, label, "{key}");
+        assert_eq!(points(&prj, &nl(&prj))[0].io_kind(), io, "{key}");
+    }
+}
+
+#[test]
 fn new_cards_start_after_the_bytes_of_the_others() {
     let mut prj = Project::default();
     let a = place(&mut prj, "plc_in", None).tag;

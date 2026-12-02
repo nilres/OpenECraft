@@ -4,7 +4,7 @@
 (no supplier)	(nessun fornitore)
 2D front view	Vista frontale 2D
 2D front view (SVG)	Vista frontale 2D (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	Modello 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modello 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Un modello separato della piastra di montaggio (come il file CAD_MPL dei modelli CAD di Rittal): la sua larghezza e altezza diventano la dimensione della piastra, centrata nell'armadio
 A short title for the problem (optional)	Un titolo breve per il problema (facoltativo)
 Accessories of this part	Accessori di questo articolo

@@ -5,6 +5,88 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
+  (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
+  model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
+  keeps with the design, placed by its components, B-rep faces tessellated from their
+  exact NURBS form, mesh bodies as they are. The panel layout and the harnesses are
+  exported as designs (*Panel layout in 3D (SolidCraft)*, *Harnesses in 3D
+  (SolidCraft)*; exports `solidcraft` and `harness_solidcraft`): a component per
+  enclosure or harness with a coloured mesh body per item, z up. The data portal files
+  `.sc` files as 3D models.
+- **Contact images that can be placed** (#386): the contact image of a thermal overload
+  relay no longer lies on the conductor of its third pole: coils and overload relays draw
+  it right of all their connection points. Dragging the contact image of a selected
+  symbol places it by hand, *Reset* in *Property placement* puts it back.
+  *Connections › Cross references…* draws contact images below the symbol or at the
+  bottom of the page (a symbol can have its own place), and *Also for other devices with
+  auxiliary contacts* gives motor protection switches, circuit breakers and the other
+  main functions a contact image of their contacts too. Commands `place_contact_image`,
+  `set_cross_references --contact_image_place --contact_image_devices`.
+- **Order data in the device list** (#363): the device list and the panel legend show
+  the manufacturer, type number and order number of a device's parts (columns
+  *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;
+  in report forms and drawn forms as `{Manufacturer}` …). A device with several parts
+  has one row per part, its own values in the first row and its tag in every row; the
+  form option *Leave repeated values of the first column blank* shows the tag once.
+- **Structure overview, cable totals and duct and rail totals** (#354): three new
+  reports. *Structure overview* lists every structure identifier and page aspect code
+  (`=POWER`, `+CAB1`, `&EFS` …) with its description and the number of pages and
+  devices that use it, in the order of the page tree: the legend at the front of the
+  documentation. *Cable totals per type* sums the cable lengths per part, or per type,
+  cores and cross-section, for ordering from drums. *Duct and rail totals (stock bars)*
+  sums the cut lengths of the wiring ducts and mounting rails per part and gives the
+  bars to order: of the part's `Stock length`, of the length of a part sold by the piece
+  or of the panel rule *Stock length*; the panel rule *Busbar systems in the duct and
+  rail totals* (`panel_rules --busbars_in_totals`) lists the busbar systems in it too.
+  The check of profiles longer than the stock takes
+  the length of a part sold by the piece too. Report names `structure_overview`,
+  `cable_totals`, `ducts_rails_totals`.
+- **Copied PLC symbols stay analog** (#388): a copy of the PLC analog input or output
+  made in the symbol editor kept its drawing but became a PLC digital input, with bit
+  addresses (`I0.0`) instead of words (`IW64`). A PLC connection point now carries its
+  signal type (digital or analog input or output), which a copy keeps and the symbol
+  editor sets for a symbol of the function *PLC connection point*. Copies made before
+  get theirs back there.
+- **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
+  placeholder for the product picture of a part of the device, as fields are for texts:
+  the picture of its main part, of the part at a position of its parts list or of the
+  part assigned to the function, fitted into the placeholder keeping its aspect ratio,
+  centred and upright. One symbol so shows the picture of any part on overview, network
+  or bus pages; a part without a picture shows a fallback image of the symbol, or
+  nothing. Drawn on the page and in PDF and SVG exports (DXF: its frame); a changed
+  picture of the part shows up at once.
+- **Cross references of interruption points with the device they land on** (#364):
+  *Connections › Cross references…* sets the text of the cross reference of
+  interruption points as a pattern with placeholders: `{ref}` (the reference as before,
+  the default), `{page}`, `{column}`, `{label}`, `{device}` and `{device.short}` (the
+  device the conductor reaches first from the counterpart: a terminal, plug pin or
+  device connection point) and `{pin}` (its connection point, `1:a`, `3@2`), so that
+  `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without value drops
+  its separator; a point can have its own text in its property *Cross reference text*.
+  Command `set_cross_references --interruption_text`.
+- **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
+  Codes of the classes* lists every letter-code class with the letters of its symbols
+  and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a
+  push button): the scheme becomes the project's own, starting with the codes of the one
+  chosen before, and a project template passes it on to the projects created from it.
+  Commands `list_letter_codes` and `set_letter_code`; `renumber_devices --letter_codes`
+  first gives the devices whose letters do not fit the code of their class.
+- **Macros from the command line and MCP** (#360): `save_macro` saves items of a page
+  or a whole page as a macro, or a further variant of one, in a macro library file with
+  the project data it uses, as the editor does; `list_macros` and `delete_macro` show
+  and remove the macros and variants of the file; `insert_library_macro` inserts one of
+  its macros in a variant. `insert_macro` takes a library too, with the macro's name and
+  variant; both place a window macro as a macro box, as the editor does, and insert a
+  page macro as a new page. `make_macro` returns a macro as JSON.
+- **Macros keep their strip, plug and PLC data** (#361): a copied selection or window
+  macro carries the order, jumpers and levels of its terminals, the pin order of its
+  plugs and the PLC cards of its points with their stations. Inserted terminals and
+  pins take the next free numbers in that order, with the jumpers under new numbers and
+  the spare terminals on a new strip; a jumper to a terminal outside the macro is left
+  out. A plug the project has already gets a new tag, like a device, instead of growing
+  past the pins of its part; PLC points on a card the project has take its next free
+  addresses, and a card the project lacks is added with its station.
 - **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
   which page they lead to (`targets` of the answer to `report`), so a table of contents
   built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps
@@ -58,6 +140,17 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   draw a circuit and suggest parts
   ([user interface](docs/user-interface.md#ai-assistant),
   [command line](docs/command-line.md)).
+- **The editor starts on File › Start** (#260): the start page became the first page of
+  the File tab and the title screen of the editor. Every start shows it without opening
+  the last project (unsaved work of the last session stays open behind it; *Settings ›
+  On startup › Reopen last project* brings the old behaviour back), and so does *File ›
+  Close project*. The projects opened last are listed beside the demo and the example
+  projects. While no project is open, the tools that need none (parts management, data
+  portal, project management, project server, Vault, plugins, help) open as windows over
+  it, also when they are docked in the workspace; before, they did not show. What needs
+  a project is greyed out until one is open: besides the ribbon also the commands of the
+  plugins (Plugins tab, *Find a command*), the project pages of *Settings* and the
+  project parts of *Parts management*.
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`);
@@ -147,6 +240,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   only, because the outer poles of the wide symbol were taken to face sideways. The
   connection points on the top and bottom edge of a symbol now face up and down
   however wide it is, so every pole is connected.
+- **The editor keeps the values it shows** (#365): a number field with limits put a
+  value outside them back into the limits as soon as it was shown. Selecting an element
+  of a title block moved it into the 400 × 32 mm area, so a cover page built as a title
+  block reaching above its area lost its pictures (an image got a height of 0); opening
+  an imported plot frame with a wider margin or more columns than the fields offer
+  changed the frame. Positions in forms are no longer limited to the area, and no field
+  of the editor, the panel layout or the part editor changes a value until it is edited;
+  the limits apply to what is typed or dragged.
+- **Large pictures no longer end the program:** a logo, a page image or a part picture
+  larger than the graphics card takes as a texture (8192 or even 4096 pixels on old
+  drivers) ended the editor, also on every start while the last project was reopened.
+  Such pictures are now shrunk for the screen; prints and exports keep the file.
 - **A wire from a connection point is not joined to a wire running across it** (#317):
   where terminals are staggered by one grid step, the wire from the side of one terminal
   runs across a connection point of the next. A wire drawn from that point used to
@@ -154,6 +259,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   appeared. A wire ending on the connection point of a device now belongs to that point
   only; a wire that runs across it is connected there only by a connection symbol. A
   wire end on a wire elsewhere still makes a T-connection.
+- **Every cable definition line gets its own cable** (#373): after a line was drawn,
+  the cable definition tool kept its cable, so the next lines across other wires were
+  tagged with the same `-W` number, found no free core and renaming one of them renamed
+  them all. The next line now continues the cable only while it has free cores (a cable
+  chosen with *Draw another line for this cable* that is not full yet); otherwise it
+  makes a new cable with the next free tag.
 - **A wire number for every wire:** for pre-cut wires the wire numbering can give
   every wire between two device connection points its own number instead of one
   number per connection (*One number per wire* in the wire numbering,
@@ -166,7 +277,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (`page:1`) or a subproject that is given such a name refuses it and lists the full
   names, instead of taking the first of the pages; a full name several pages have (merged
   projects) is refused too. The full name of a page names it as before, and commands such
-  as `set_page` now take full names too.
+  as `set_page` now take full names too. An import of change requests (CSV or JSON) that
+  gives such a name in *Pages* is refused before it changes anything.
 - **Title bar of the system:** *Settings › Appearance › Use the title bar of the system*
   gives the main window on Windows and Linux the title bar of the system back. Some
   graphics drivers draw a window without it shifted, with a black edge at the top and
@@ -675,6 +787,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   answering "access denied", and `vault_download --version <id>` passes the version
   instead of showing the program's version. Before the command, `--token` and
   `--version` stay the options they were.
+- **Contact images of 3-pole main contacts:** below a coil, the contact image moves
+  right far enough for its widest designations, so that `1 3 5` of a main contact no
+  longer runs over the wire leaving the coil.
 
 ## [0.1.3] - 2026-11-23
 

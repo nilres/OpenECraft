@@ -116,8 +116,18 @@ identificadores de dispositivo* notifica los identificadores que no encajan y la
 clases que el proyecto no conoce, y *Renombrar dispositivos* los renombra con todas sus
 funciones (un identificador ya ocupado recibe el número siguiente). Sin elección, los
 dispositivos reciben las letras de sus símbolos y no se comprueba nada. Los plugins
-añaden esquemas propios, también con clases propias. Línea de comandos:
-`letter_schemes`, `list_letter_classes`.
+añaden esquemas propios, también con clases propias.
+
+*Códigos de las clases* bajo la elección lista cada clase con las letras de sus símbolos
+y su código, y allí se pueden cambiar los códigos: el esquema pasa entonces a ser el
+propio del proyecto (*Códigos de letras del proyecto*), partiendo de los códigos del
+esquema elegido antes; una clase sin código da a sus dispositivos las letras de sus
+símbolos. Una plantilla de proyecto transmite los códigos a cada proyecto creado a partir
+de ella, así una empresa conserva sus letras (`-QA1` contactor, `-KF1` relé, `-TB1`
+fuente de alimentación) en su plantilla. Los dispositivos ya colocados, y los copiados
+con páginas o macros de otros proyectos, conservan su identificador hasta que se
+renombran. Línea de comandos: `letter_schemes`, `list_letter_classes`,
+`list_letter_codes`, `set_letter_code`, `renumber_devices --letter_codes`.
 
 **Tipos.** El aspecto tipo de la IEC 81346-1:2022 (`%`) es el tipo asignado en la
 propiedad *Designación de tipo (%)* de un dispositivo, si no, el número de tipo de su
@@ -174,6 +184,16 @@ junto a `1.4.19`). *Predeterminado para proyectos nuevos* bajo el ajuste de la p
 un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo proyecto*
 (una plantilla de proyecto trae el suyo).
 
+Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
+derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
+polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
+otros dispositivos con contactos auxiliares* da una también a los guardamotores, los
+interruptores automáticos y las demás funciones principales, con sus contactos. *Debajo
+del símbolo* o *En la parte inferior de la página* fija dónde va; un símbolo puede tener
+su propia posición en *Colocación de propiedades*, y arrastrar la imagen de contactos de
+un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). Comandos:
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
 un punto entrante (flecha a la izquierda o hacia arriba) solo a los puntos salientes de
@@ -182,6 +202,18 @@ anterior en lugar de una larga lista. Si el conductor entra por varios puntos de
 página siguiente, el punto saliente los nombra todos y cada uno remite a él. La primera
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
+
+El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
+cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`
+y `{column}` de la contraparte, `{label}` su nombre, `{device}` la designación del
+dispositivo al que el conductor llega primero desde la contraparte (un borne, un pin de
+conector o un punto de conexión de un dispositivo en su página), `{device.short}` esa
+designación sin la estructura igual a la del punto, `{pin}` su punto de conexión (`A1`,
+el borne `3@2`, con su punto de conexión `1:a`). `{device.short}:{pin} {ref}` muestra
+`-XD1:1:a /3.2`. Un marcador sin valor se lleva el texto hasta el siguiente, de modo que
+un punto cuyo conductor no llega a ningún dispositivo solo muestra `/3.2`. Un punto de
+interrupción puede tener un texto propio en su propiedad *Texto de la referencia
+cruzada*. Comando: `set_cross_references --interruption_text`.
 
 El nombre y la referencia cruzada de un punto de interrupción siguen a la flecha: en los
 puntos horizontales, el nombre encima y la referencia cruzada debajo del conductor,

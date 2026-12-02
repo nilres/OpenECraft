@@ -20,7 +20,10 @@ ci-dessous peuvent y être essayées.
 - *Fichier › Nouveau › Nouveau projet* démarre un projet vide avec une page de schéma ;
   les modèles en dessous partent d'un modèle intégré (cadres de style IEC ou NFPA,
   structure, potentiels) et *À partir d'un fichier modèle…* de n'importe quel projet
-  enregistré. La page d'accueil montre les mêmes choix et les projets ouverts en dernier.
+  enregistré. *Fichier › Départ*, sur lequel l'éditeur
+  s'ouvre, montre les mêmes choix, les projets ouverts en dernier à côté des projets de
+  démonstration et d'exemple et les projets du serveur de projets (*Fichier › Paramètres
+  › Au démarrage* rouvre plutôt le dernier projet).
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
@@ -32,7 +35,7 @@ ci-dessous peuvent y être essayées.
   modification ne touche que les fichiers qu'elle concerne.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
-  d'armoire et outils : seule la page d'accueil reste jusqu'à ce qu'un projet soit
+  d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit
   ouvert ou commencé.
 
 ## 2. Pages et structure
@@ -198,7 +201,7 @@ ci-dessous peuvent y être essayées.
   position, taille et article). *Câblage › Mode tablette* agrandit les textes et les
   boutons pour un écran tactile.
 - Les plans de perçage (*Espace de montage › Données CN*) et l'implantation d'armoire en
-  3D (STEP, glTF, JT, IFC, *Fichier › Export*) sont exportés pour la fabrication.
+  3D (STEP, glTF, JT, IFC, SolidCraft, *Fichier › Export*) sont exportés pour la fabrication.
 
 ## 11. Sortie
 

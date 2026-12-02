@@ -28,11 +28,13 @@ données CN des plaques de montage, l'**implantation d'armoire en 3D** en **glTF
 **IGES 5.3** (MCAD ; solides B-rep à faces planes, coques ouvertes pour les maillages
 non fermés, couleurs et noms), **IFC4** (BIM ; un tableau de distribution par armoire
 avec ses composants sous forme d'éléments triangulés), **JT** (visionneuses PLM ;
-maillages en bandes de triangles par élément, structure JT 8.1) et
+maillages en bandes de triangles par élément, structure JT 8.1),
 **Parasolid XT** (MCAD tels que SolidWorks, NX, Solid Edge, Onshape ; texte de
 transmission du schéma V13 en mètres, chaque pièce fermée étant un corps solide
 facetté dont les triangles coplanaires sont fusionnés en faces planes, les maillages
-ouverts un corps surfacique) –
+ouverts un corps surfacique) et **SolidCraft** (`.sc`, les conceptions de la CAO
+paramétrique SolidCraft ; un composant par armoire avec un corps maillé par élément,
+couleurs, millimètres, z vers le haut) –
 parois, porte, plaque de montage, rails, goulottes, jeux de barres et appareils avec
 les modèles 3D de leurs articles.
 **Import DXF / DWG** (*Fichier › Import › Importer un DXF / DWG comme page…*) : les anciens dessins comme graphiques
@@ -217,12 +219,12 @@ des fichiers.
   les dossiers et recherchez dans les propriétés de fichier sous le dossier affiché.
 - **Import** : un fichier sélectionné est ouvert comme projet (`.oec`, `.oecz`), importé dans
   la base d'articles (CSV, JSON, BMEcat, EPLAN XML, EDZ, paquets d'armoires en ZIP), affecté comme modèle 2D / 3D d'un
-  article (SVG, STEP, IGES, Parasolid, JT, IFC, STL, OBJ – p. ex. des modèles de la conception mécanique conservés
+  article (SVG, STEP, IGES, Parasolid, JT, SolidCraft, IFC, STL, OBJ – p. ex. des modèles de la conception mécanique conservés
   dans le coffre-fort), inséré comme page (DXF, DWG) ou comme page de document (PDF,
   fichiers Office, images), lu avec un connecteur de la couche d'intégration
   d'entreprise, ou enregistré comme fichier local. Le nom du fichier suggère l'usage.
 - **Export** : le fichier de projet, chaque export de *Fichier › Export* (PDF,
-  DXF / DWG, l'implantation d'armoire en 3D en STEP, IGES, Parasolid, JT, glTF ou IFC, rapports, tables API, exports de
+  DXF / DWG, l'implantation d'armoire en 3D en STEP, IGES, Parasolid, JT, SolidCraft, glTF ou IFC, rapports, tables API, exports de
   plugins) et les exports des connecteurs vont dans le dossier affiché. Un fichier du
   même nom qui s'y trouve reçoit une nouvelle version (extrait, téléversé par
   morceaux, archivé avec le commentaire ; l'extraction est annulée en cas d'échec),

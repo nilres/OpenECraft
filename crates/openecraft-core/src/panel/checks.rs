@@ -32,6 +32,7 @@ impl Default for PanelRules {
             cutout_web: 5.0,
             min_profile: 50.0,
             stock_length: 2000.0,
+            busbars_in_totals: false,
             classes: vec![ClassRule::distance("drive", "signal", 100.0)],
         }
     }

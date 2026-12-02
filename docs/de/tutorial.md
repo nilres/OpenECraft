@@ -21,8 +21,10 @@ sich daran ausprobieren.
 - *Datei › Neu › Neues Projekt* beginnt ein leeres Projekt mit einer Schaltplanseite; die
   Vorlagen darunter beginnen mit einer mitgelieferten Vorlage (Rahmen im IEC- oder
   NFPA-Stil, Struktur, Potenziale) und *Aus einer Vorlagendatei…* mit einem beliebigen
-  gespeicherten Projekt. Die Startseite zeigt dieselbe Auswahl und die zuletzt
-  geöffneten Projekte.
+  gespeicherten Projekt. *Datei › Start*, mit dem der Editor
+  startet, zeigt dieselbe Auswahl, die zuletzt geöffneten Projekte neben dem Demo- und
+  den Beispielprojekten und die Projekte des Projektservers (*Datei › Einstellungen ›
+  Beim Start* öffnet stattdessen das letzte Projekt wieder).
 - *Projektdaten › Projekteigenschaften…* enthält die Projektdaten, die in den
   Schriftfeldern stehen (Name, Kunde, Ersteller), sowie den Standard-Plotrahmen und das
   Standard-Schriftfeld.
@@ -35,7 +37,7 @@ sich daran ausprobieren.
   betrifft.
 - *Datei › Projekt schließen* (Strg+Umschalt+F4) schließt das Projekt, fragt bei
   ungespeicherten Änderungen nach dem Speichern und schließt seine Schaltplanseiten,
-  Aufbaupläne und Werkzeuge: nur die Startseite bleibt, bis ein Projekt geöffnet oder
+  Aufbaupläne und Werkzeuge: nur *Datei › Start* bleibt, bis ein Projekt geöffnet oder
   begonnen wird.
 
 ## 2. Seiten und Struktur
@@ -200,7 +202,7 @@ sich daran ausprobieren.
   Platz, Größe und Artikel). *Verdrahtung › Tablet-Modus* vergrößert Texte und
   Schaltflächen für einen Touchscreen.
 - Bohrbilder (*Layoutbereich › NC-Daten*) und der Schaltschrankaufbau in 3D (STEP, glTF,
-  JT, IFC, *Datei › Export*) werden für die Fertigung exportiert.
+  JT, IFC, SolidCraft, *Datei › Export*) werden für die Fertigung exportiert.
 
 ## 11. Ausgabe
 

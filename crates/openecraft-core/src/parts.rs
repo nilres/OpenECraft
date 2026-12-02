@@ -339,7 +339,7 @@ pub fn purge_unused(prj: &mut Project) -> usize {
 // ---------------------------------------------------------------------- accessories
 
 /// A part from the project, the database or the built-in catalog.
-fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
+pub(crate) fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 
@@ -493,8 +493,8 @@ pub fn placed_kinds(prj: &Project) -> std::collections::HashMap<&str, Vec<FnKind
 fn placed_kind(prj: &Project, key: &str) -> Option<FnKind> {
     kind_of_symbol(key).or_else(|| {
         let def = prj.symbol(key)?;
-        if let Some(c) = def.plc_channel.as_ref().filter(|c| c.analog.is_some()) {
-            return Some(if c.input { FnKind::PlcAnalogInput } else { FnKind::PlcAnalogOutput });
+        if let Some(input) = def.analog_input() {
+            return Some(if input { FnKind::PlcAnalogInput } else { FnKind::PlcAnalogOutput });
         }
         let input = def.digital_input()?;
         Some(if input { FnKind::PlcInput } else { FnKind::PlcOutput })

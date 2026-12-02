@@ -335,6 +335,7 @@ pub fn stored(s: &LetterScheme) -> LetterScheme {
 pub fn title(s: &LetterScheme) -> String {
     match BUILTIN.iter().find(|b| b.0 == s.name) {
         Some(b) => tr(b.1).to_string(),
+        None if s.title.is_empty() && s.name == OWN => tr("Letter codes of the project").to_string(),
         None if s.title.is_empty() => s.name.clone(),
         None => s.title.clone(),
     }
@@ -344,8 +345,88 @@ pub fn title(s: &LetterScheme) -> String {
 pub fn description(s: &LetterScheme) -> String {
     match BUILTIN.iter().find(|b| b.0 == s.name) {
         Some(b) => tr(b.2).to_string(),
+        None if s.description.is_empty() && s.name == OWN => tr("The codes set class by class for this project; a project template passes them on").to_string(),
         None => s.description.clone(),
     }
+}
+
+/// Name of the scheme a project has of its own, its codes set class by class ([`set_code`]).
+pub const OWN: &str = "project";
+
+/// A code as a scheme keeps it: letters A to Z, further accepted codes after `|` (a comma
+/// is read as `|` too); empty for none.
+pub fn check_code(code: &str) -> Result<String, String> {
+    let codes: Vec<String> = code.split(['|', ',']).map(|c| c.trim().to_ascii_uppercase()).filter(|c| !c.is_empty()).collect();
+    if let Some(bad) = codes.iter().find(|c| !c.chars().all(|ch| ch.is_ascii_uppercase())) {
+        return Err(tr_fmt!("A letter code has the letters A to Z only: {}", bad));
+    }
+    Ok(codes.join("|"))
+}
+
+/// Sets the code of a class in the project's scheme, or clears it (`None` or empty: its
+/// devices get the letters of their symbols). The scheme becomes the project's own
+/// ([`OWN`]), starting with the codes of the one chosen before; without a code left the
+/// project has no scheme. Devices keep their tags ([`convert`] renames them). Returns
+/// the code set.
+pub fn set_code(prj: &mut Project, class: &str, code: Option<&str>) -> Result<Option<String>, String> {
+    let class = class.trim();
+    if !classes(prj).iter().any(|c| c.0 == class) {
+        return Err(tr_fmt!("Unknown letter-code class: {}", class));
+    }
+    let code = code.map(check_code).transpose()?.filter(|c| !c.is_empty());
+    let current = scheme(prj);
+    if current.as_ref().and_then(|s| s.codes.get(class)) == code.as_ref() {
+        return Ok(code);
+    }
+    let mut s = match current {
+        Some(s) if s.name == OWN => s,
+        Some(s) => LetterScheme { name: OWN.into(), codes: s.codes, classes: s.classes, one_letter: s.one_letter, ..Default::default() },
+        None => LetterScheme { name: OWN.into(), ..Default::default() },
+    };
+    match &code {
+        Some(c) => s.codes.insert(class.to_string(), c.clone()),
+        None => s.codes.remove(class),
+    };
+    prj.structures.letters = (!s.codes.is_empty() || !s.classes.is_empty()).then_some(s);
+    Ok(code)
+}
+
+/// A class with the letters its built-in symbols have and its code in the project's scheme.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CodeRow {
+    pub class: String,
+    pub title: String,
+    /// Letters of the built-in symbols of the class, separated by `|`.
+    pub symbols: String,
+    /// Code in the project's scheme, further accepted ones after `|`.
+    pub code: Option<String>,
+}
+
+/// The classes of the project with the letters of their symbols and their codes.
+pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
+    static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
+    let letters = LETTERS.get_or_init(|| {
+        SYMBOLS
+            .iter()
+            .map(|(class, keys)| {
+                let mut v: Vec<&str> = Vec::new();
+                for d in keys.iter().filter_map(|k| crate::symbols::builtin(k)) {
+                    if !v.contains(&d.letter) {
+                        v.push(d.letter);
+                    }
+                }
+                (*class, v.join("|"))
+            })
+            .collect()
+    });
+    let s = scheme(prj);
+    classes(prj)
+        .into_iter()
+        .map(|(class, title)| {
+            let code = s.as_ref().and_then(|s| s.codes.get(&class)).cloned();
+            CodeRow { symbols: letters.get(class.as_str()).cloned().unwrap_or_default(), code, class, title }
+        })
+        .collect()
 }
 
 /// The first code of a class in a scheme, the one new devices get.
