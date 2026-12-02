@@ -172,6 +172,7 @@ Always allowed:	Alltid tillåtet:
 An AI agent asks to change the project: see the AI assistant.	En AI-agent ber om att få ändra projektet: se AI-assistenten.
 An AI agent connected over MCP wants to change the project: {}	En AI-agent ansluten via MCP vill ändra projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ett arkiv (.oecz) är en ZIP-fil med projektet, ett manifest och de inbäddade dokumenten och bilderna som egna filer.
+An interruption point can have its own in its property Cross reference text	En avbrottspunkt kan ha en egen i egenskapen Korsreferenstext
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En öppen el-CAE-redigerare i EPLAN Electric P8:s anda.
 Another gesture for the same function	En till gest för samma funktion
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fyl
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Platshållare: {letter} kodbokstav, {n} räknare, {page} sida, {column} / {row} där huvudfunktionen står
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Platshållare: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Placeringsscheman
 Places	Platser
 Placing symbols	Placera symboler

@@ -172,6 +172,7 @@ Always allowed:	Vždy povoleno:
 An AI agent asks to change the project: see the AI assistant.	Agent AI žádá o změnu projektu: viz asistent AI.
 An AI agent connected over MCP wants to change the project: {}	Agent AI připojený přes MCP chce změnit projekt: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Archiv (.oecz) je soubor ZIP s projektem, manifestem a vloženými dokumenty a obrázky jako samostatnými soubory.
+An interruption point can have its own in its property Cross reference text	Bod přerušení může mít vlastní ve své vlastnosti Text křížového odkazu
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Starý výkres jako grafika na nové stránce schématu (čáry, oblouky, texty, bloky)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Otevřený elektrotechnický CAE editor v duchu EPLAN Electric P8.
 Another gesture for the same function	Další gesto pro stejnou funkci
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Zástupné symbol
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Zástupné symboly jako {MOTOR} v označeních, textech a textech funkcí se vyplní při vkládání.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Zástupné symboly: {letter} identifikační písmeno, {n} čítač, {page} stránka, {column} / {row} umístění hlavní funkce
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Zástupné symboly: {n} čítač (počítá se pro každou hodnotu zbytku), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Bez {n} sdílejí spojení se stejným textem stejné číslo.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Zástupné symboly: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Schémata umístění
 Places	Místa
 Placing symbols	Umístění symbolů

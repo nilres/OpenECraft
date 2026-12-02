@@ -167,6 +167,17 @@ When the conductor comes in at several points of the next page, the outgoing poi
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
 
+The text of the cross reference is a pattern with placeholders, *Cross reference text*
+in the same dialog: `{ref}` the reference as above (the default), `{page}` and
+`{column}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
+conductor reaches first from the counterpart (a terminal, plug pin or connection point
+of a device on its page), `{device.short}` that tag without the structure equal to the
+point's, `{pin}` its connection point (`A1`, the terminal `3@2`, with its connection
+point `1:a`). `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without
+a value takes the text up to the next one along, so that a point whose conductor reaches
+no device shows only `/3.2`. An interruption point can have a text of its own in its
+property *Cross reference text*. Command: `set_cross_references --interruption_text`.
+
 The name and the cross reference of an interruption point follow the arrow: for
 horizontal points the name above and the cross reference below the conductor, ending at
 the connection point, so that they stay inside the page at its edge; for vertical points

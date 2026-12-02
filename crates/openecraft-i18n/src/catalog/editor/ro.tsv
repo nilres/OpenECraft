@@ -172,6 +172,7 @@ Always allowed:	Permis întotdeauna:
 An AI agent asks to change the project: see the AI assistant.	Un agent IA cere să modifice proiectul: vedeți asistentul IA.
 An AI agent connected over MCP wants to change the project: {}	Un agent IA conectat prin MCP vrea să modifice proiectul: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	O arhivă (.oecz) este un fișier ZIP cu proiectul, un manifest și documentele și imaginile încorporate ca fișiere separate.
+An interruption point can have its own in its property Cross reference text	Un punct de întrerupere poate avea propriul text în proprietatea Textul referinței încrucișate
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un desen vechi ca grafică pe o pagină de schemă nouă (linii, arce, texte, blocuri)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE electric deschis, în spiritul EPLAN Electric P8.
 Another gesture for the same function	Încă un gest pentru aceeași funcție
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Substituenții su
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Substituenții precum {MOTOR} din identificatori, texte și texte de funcție se completează la inserare.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Substituenți: {letter} literă de identificare, {n} contor, {page} pagină, {column} / {row} locul funcției principale
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Substituenți: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Scheme de plasare
 Places	Locuri
 Placing symbols	Plasarea simbolurilor

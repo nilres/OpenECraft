@@ -200,7 +200,6 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
 Removes a macro, or one of its further variants, from a macro library file	从宏库文件中删除宏或其某个附加变体
-Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
 Replace a template of the same name	替换同名模板
 Replace the file at path if it exists	如果 path 处的文件已存在则替换
 Replace the project parts by their newer server versions	用服务器上的更新版本替换项目部件

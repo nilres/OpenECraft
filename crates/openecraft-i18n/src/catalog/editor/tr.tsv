@@ -172,6 +172,7 @@ Always allowed:	Her zaman izinli:
 An AI agent asks to change the project: see the AI assistant.	Bir yapay zeka ajanı projeyi değiştirmek istiyor: yapay zeka asistanına bakın.
 An AI agent connected over MCP wants to change the project: {}	MCP üzerinden bağlı bir yapay zeka ajanı projeyi değiştirmek istiyor: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arşiv (.oecz); projeyi, bir manifestoyu ve gömülü belgeleri ve görüntüleri ayrı dosyalar olarak içeren bir ZIP dosyasıdır.
+An interruption point can have its own in its property Cross reference text	Bir kesinti noktası, Çapraz referans metni özelliğinde kendi metnine sahip olabilir
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 anlayışında açık bir elektrik CAE düzenleyicisi.
 Another gesture for the same function	Aynı işlev için başka bir hareket
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Yer tutucular dol
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Etiketlerdeki, metinlerdeki ve fonksiyon metinlerindeki {MOTOR} gibi yer tutucular ekleme sırasında doldurulur.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Yer tutucular: {letter} tanıtıcı harf, {n} sayaç, {page} sayfa, {column} / {row} ana fonksiyonun bulunduğu yer
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Yer tutucular: {n} sayaç (metnin geri kalanının her değeri için ayrı sayılır), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} olmadan aynı metne sahip bağlantılar aynı numarayı paylaşır.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Yer tutucular: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Yerleştirme şemaları
 Places	Yerler
 Placing symbols	Sembolleri yerleştirme

@@ -1841,6 +1841,11 @@ pub struct CrossRefs {
     pub page: XrefPage,
     #[serde(skip_serializing_if = "is_zero")]
     pub interruptions: InterruptionMode,
+    /// Text of the cross references of interruption points, with placeholders
+    /// (`{ref}`, `{device}:{pin}`, see [`crate::references::interruption_text`]);
+    /// a point may have its own ([`crate::references::TEXT_PROPERTY`]).
+    #[serde(skip_serializing_if = "is_default_interruption_text")]
+    pub interruption_text: String,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
@@ -1848,8 +1853,15 @@ pub struct CrossRefs {
 
 impl Default for CrossRefs {
     fn default() -> Self {
-        CrossRefs { prefix: "/".into(), separator: ".".into(), row: false, structure: XrefStructure::Different, page: XrefPage::Full, interruptions: InterruptionMode::All, hide_contact_image: false }
+        CrossRefs { prefix: "/".into(), separator: ".".into(), row: false, structure: XrefStructure::Different, page: XrefPage::Full, interruptions: InterruptionMode::All, interruption_text: DEFAULT_INTERRUPTION_TEXT.into(), hide_contact_image: false }
     }
+}
+
+/// The cross reference text of interruption points unless the project sets another.
+pub const DEFAULT_INTERRUPTION_TEXT: &str = "{ref}";
+
+fn is_default_interruption_text(text: &String) -> bool {
+    text == DEFAULT_INTERRUPTION_TEXT
 }
 
 impl CrossRefs {

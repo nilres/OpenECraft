@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Cross references of interruption points with the device they land on** (#364):
+  *Connections › Cross references…* sets the text of the cross reference of
+  interruption points as a pattern with placeholders: `{ref}` (the reference as before,
+  the default), `{page}`, `{column}`, `{label}`, `{device}` and `{device.short}` (the
+  device the conductor reaches first from the counterpart: a terminal, plug pin or
+  device connection point) and `{pin}` (its connection point, `1:a`, `3@2`), so that
+  `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without value drops
+  its separator; a point can have its own text in its property *Cross reference text*.
+  Command `set_cross_references --interruption_text`.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a

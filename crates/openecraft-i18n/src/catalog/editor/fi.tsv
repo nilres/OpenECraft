@@ -172,6 +172,7 @@ Always allowed:	Aina sallittu:
 An AI agent asks to change the project: see the AI assistant.	Tekoälyagentti pyytää lupaa muuttaa projektia: katso tekoälyavustaja.
 An AI agent connected over MCP wants to change the project: {}	MCP:n kautta yhdistetty tekoälyagentti haluaa muuttaa projektia: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arkisto (.oecz) on ZIP-tiedosto, joka sisältää projektin, manifestin sekä upotetut asiakirjat ja kuvat omina tiedostoinaan.
+An interruption point can have its own in its property Cross reference text	Katkospisteellä voi olla oma ominaisuudessa Ristiviittauksen teksti
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Vanha piirustus grafiikkana uudella piirikaaviosivulla (viivat, kaaret, tekstit, lohkot)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Avoin sähkösuunnittelun CAE-editori EPLAN Electric P8:n hengessä.
 Another gesture for the same function	Toinen ele samalle toiminnolle
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Paikkamerkit täy
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Paikkamerkit, kuten {MOTOR}, tunnuksissa, teksteissä ja toimintoteksteissä täytetään lisättäessä.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Paikkamerkit: {letter} tunnuskirjain, {n} laskuri, {page} sivu, {column} / {row} päätoiminnon sijainti
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Paikkamerkit: {n} laskuri (lasketaan muun tekstin kunkin arvon mukaan), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Ilman merkkiä {n} saman tekstin yhteydet jakavat saman numeron.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Paikkamerkit: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Sijoitteluskeemat
 Places	Paikat
 Placing symbols	Symbolien sijoittaminen

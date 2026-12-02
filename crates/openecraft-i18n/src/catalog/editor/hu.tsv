@@ -172,6 +172,7 @@ Always allowed:	Mindig engedélyezett:
 An AI agent asks to change the project: see the AI assistant.	Egy MI-ügynök a projekt módosítását kéri: lásd az MI-asszisztenst.
 An AI agent connected over MCP wants to change the project: {}	Egy MCP-n keresztül kapcsolódó MI-ügynök módosítani szeretné a projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Az archívum (.oecz) egy ZIP-fájl, amely a projektet, egy manifestet, valamint a beágyazott dokumentumokat és képeket külön fájlokként tartalmazza.
+An interruption point can have its own in its property Cross reference text	Egy megszakítási pontnak saját is lehet a Kereszthivatkozás szövege tulajdonságában
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Régi rajz grafikaként egy új kapcsolásirajz-oldalon (vonalak, ívek, szövegek, blokkok)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Nyílt elektrotechnikai CAE-szerkesztő az EPLAN Electric P8 szellemében.
 Another gesture for the same function	Újabb kézmozdulat ugyanahhoz a funkcióhoz
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	A helyőrzők kit
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Az azonosítókban, szövegekben és funkciószövegekben lévő helyőrzők, például {MOTOR}, beszúráskor töltődnek ki.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Helyőrzők: {letter} kódbetű, {n} számláló, {page} oldal, {column} / {row} a főfunkció helye
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Helyőrzők: {n} számláló (a szöveg többi részének értékenként számolva), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} nélkül az azonos szövegű összeköttetések ugyanazt a számot kapják.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Helyőrzők: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Elhelyezési sémák
 Places	Helyek
 Placing symbols	Szimbólumok elhelyezése

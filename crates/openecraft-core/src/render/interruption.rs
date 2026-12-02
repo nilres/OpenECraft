@@ -147,7 +147,7 @@ pub fn interruption_xref(prj: &Project, idx: &Index, page_i: usize, def: &Symbol
     if others.is_empty() {
         return Some(("?".to_string(), Ink::Error, None));
     }
-    let txt = others.iter().map(|l| l.reference_from(prj, page_i)).collect::<Vec<_>>().join(" ");
+    let txt = others.iter().map(|l| references::interruption_text(prj, idx, page_i, s, l)).collect::<Vec<_>>().join(" ");
     Some((txt, Ink::CrossRef, others.first().map(|l| l.page)))
 }
 

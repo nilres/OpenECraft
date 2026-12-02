@@ -170,6 +170,7 @@ Always allowed:	항상 허용됨:
 An AI agent asks to change the project: see the AI assistant.	AI 에이전트가 프로젝트 변경을 요청합니다: AI 어시스턴트를 확인하십시오.
 An AI agent connected over MCP wants to change the project: {}	MCP로 연결된 AI 에이전트가 프로젝트를 변경하려고 합니다: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	아카이브(.oecz)는 프로젝트, 매니페스트, 포함된 문서와 이미지를 개별 파일로 담은 ZIP 파일입니다.
+An interruption point can have its own in its property Cross reference text	중단점은 속성 상호 참조 텍스트에서 자체 텍스트를 가질 수 있습니다
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	새 회로도 페이지에 그래픽으로 넣는 기존 도면(선, 호, 텍스트, 블록)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8의 방식을 따르는 개방형 전기 CAE 편집기입니다.
 Another gesture for the same function	같은 기능의 다른 제스처
@@ -1688,6 +1689,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	자리 표시자: {letter} 식별 문자, {n} 카운터, {page} 페이지, {column} / {row} 주 기능의 위치
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	배치 스키마
 Places	자리
 Placing symbols	심볼 배치

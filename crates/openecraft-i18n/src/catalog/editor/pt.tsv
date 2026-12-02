@@ -172,6 +172,7 @@ Always allowed:	Sempre permitido:
 An AI agent asks to change the project: see the AI assistant.	Um agente de IA pede para alterar o projeto: veja o assistente de IA.
 An AI agent connected over MCP wants to change the project: {}	Um agente de IA conectado via MCP quer alterar o projeto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Um arquivo compactado (.oecz) é um arquivo ZIP com o projeto, um manifesto e os documentos e imagens incorporados como arquivos próprios.
+An interruption point can have its own in its property Cross reference text	Um ponto de interrupção pode ter o seu próprio na propriedade Texto da referência cruzada
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Um desenho antigo como gráficos em uma nova página de esquema elétrico (linhas, arcos, textos, blocos)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Um editor CAE elétrico aberto no espírito do EPLAN Electric P8.
 Another gesture for the same function	Outro gesto para a mesma função
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Os marcadores sã
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Espaços reservados como {MOTOR} em identificadores, textos e textos de função são preenchidos ao inserir.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Espaços reservados: {letter} letra de identificação, {n} contador, {page} página, {column} / {row} onde está a função principal
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Espaços reservados: {n} contador (contado por valor do restante), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Sem {n}, conexões com o mesmo texto compartilham o número.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Espaços reservados: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Esquemas de posicionamento
 Places	Posições
 Placing symbols	Posicionar símbolos

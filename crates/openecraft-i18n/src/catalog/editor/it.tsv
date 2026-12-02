@@ -172,6 +172,7 @@ Always allowed:	Sempre consentito:
 An AI agent asks to change the project: see the AI assistant.	Un agente IA chiede di modificare il progetto: vedi l'assistente IA.
 An AI agent connected over MCP wants to change the project: {}	Un agente IA connesso tramite MCP vuole modificare il progetto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Un archivio (.oecz) è un file ZIP con il progetto, un manifest e i documenti e le immagini incorporati come file separati.
+An interruption point can have its own in its property Cross reference text	Un punto di interruzione può avere il proprio nella proprietà Testo del riferimento incrociato
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un vecchio disegno come grafica su una nuova pagina di schema (linee, archi, testi, blocchi)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE elettrico aperto nello spirito di EPLAN Electric P8.
 Another gesture for the same function	Un altro gesto per la stessa funzione
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	I segnaposto veng
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	I segnaposto come {MOTOR} in sigle, testi e testi funzione vengono compilati durante l'inserimento.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Segnaposto: {letter} lettera identificativa, {n} contatore, {page} pagina, {column} / {row} posizione della funzione principale
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Segnaposto: {n} contatore (conteggiato per ogni valore del resto), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Senza {n} i collegamenti con lo stesso testo condividono il numero.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Segnaposto: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Schemi di posizionamento
 Places	Posti
 Placing symbols	Posizionare simboli

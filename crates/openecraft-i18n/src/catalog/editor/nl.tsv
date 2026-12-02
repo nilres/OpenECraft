@@ -172,6 +172,7 @@ Always allowed:	Altijd toegestaan:
 An AI agent asks to change the project: see the AI assistant.	Een AI-agent vraagt om het project te wijzigen: zie de AI-assistent.
 An AI agent connected over MCP wants to change the project: {}	Een via MCP verbonden AI-agent wil het project wijzigen: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Een archief (.oecz) is een ZIP-bestand met het project, een manifest en de ingesloten documenten en afbeeldingen als afzonderlijke bestanden.
+An interruption point can have its own in its property Cross reference text	Een onderbrekingspunt kan een eigen tekst hebben in zijn eigenschap Kruisverwijzingstekst
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Een oude tekening als grafiek op een nieuwe schemapagina (lijnen, bogen, teksten, blokken)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
 Another gesture for the same function	Nog een gebaar voor dezelfde functie
@@ -1718,6 +1719,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders wor
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
 Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Tijdelijke aanduidingen: {letter} kenletter, {n} teller, {page} pagina, {column} / {row} positie van de hoofdfunctie
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
+Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Plaatsingsschema's
 Places	Plaatsen
 Placing symbols	Symbolen plaatsen

@@ -456,6 +456,7 @@ pub(super) const ROWS: &[Row] = &[
     r("function.mounting_site", tr_const!("Mounting site"), Function, General, Text, ""),
     r("function.signal", tr_const!("Signal name"), Function, General, Text, ""),
     r("function.connection_scope", tr_const!("Connection scope"), Function, Electrical, Text, ""),
+    r("function.cross_reference_text", tr_const!("Cross reference text"), Function, General, Text, ""),
     r("function.pin_descriptions", tr_const!("Connection point descriptions"), Function, General, Text, ""),
     r("function.unused_pins", tr_const!("Unused connection points"), Function, Electrical, Text, ""),
     r("function.supplementary", tr_const!("Supplementary field"), Function, Supplementary, Text, "").idx(50),

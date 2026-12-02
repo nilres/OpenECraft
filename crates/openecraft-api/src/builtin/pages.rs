@@ -90,6 +90,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("structure", Kind::Str, tr_const!("Structure of the target page: different (default), always or never")),
             optional("page", Kind::Str, tr_const!("Page of the target: full (default) or local (number within the section if both pages are in the same section)")),
             optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star, pairs or chain")),
+            optional("interruption_text", Kind::Str, tr_const!("Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}")),
             optional("contact_image", Kind::Bool, tr_const!("Draw the contact image below coils (default true)")),
         ],
         run: set_cross_references,
@@ -468,6 +469,9 @@ fn set_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
             other => return Err(tr_fmt!("Unknown setting: {}", other)),
         };
     }
+    if let Some(v) = a.str("interruption_text") {
+        x.interruption_text = if v.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT.to_string() } else { v.to_string() };
+    }
     let structure = match x.structure {
         XrefStructure::Different => "different",
         XrefStructure::Always => "always",
@@ -483,7 +487,7 @@ fn set_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
         InterruptionMode::Pairs => "pairs",
         InterruptionMode::Chain => "chain",
     };
-    Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "contact_image": !x.hide_contact_image }))
+    Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image }))
 }
 
 fn list_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
