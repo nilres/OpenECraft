@@ -15,6 +15,13 @@ mod national;
 pub use iec::kind as iec_kind;
 pub use national::iec_equivalent;
 
+/// A hand-operated switch that stays in its position until it is operated again
+/// (detent, turning or a key to reset it); a push button returns when it is let go.
+pub fn latching(key: &str) -> bool {
+    let key = iec_equivalent(key).unwrap_or(key);
+    matches!(key, "estop" | "sel" | "sel_nc" | "key_no" | "disc3" | "co_man" | "co_inter") || iec::latching(key)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ContactKind {
     No,

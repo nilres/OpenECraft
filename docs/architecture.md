@@ -118,7 +118,11 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
-   `report_blocks`, `revision`, `review`, `compare`, …
+   `report_blocks`, `revision`, `review`, `compare`, `simulation` (the circuits of the
+   project simulated: `Circuit` with the nets as nodes and the paths through the symbols
+   as branches, `Run` with the states of the devices, the time, and the voltages and
+   currents of the present switching state; `simulation::devices` tells what a symbol
+   is, `simulation::ratings` reads the data of the devices), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
