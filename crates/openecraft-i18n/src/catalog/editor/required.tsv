@@ -218,6 +218,7 @@ Allow in this chat	In diesem Chat erlauben	Autoriser dans cette discussion	Permi
 Allow until the editor closes	Erlauben, bis der Editor schließt	Autoriser jusqu'à la fermeture de l'éditeur	Permitir hasta que se cierre el editor
 Along:	Dazu:	Avec :	Con:
 Also copy revisions, baselines and review records	Auch Revisionen, Baselines und Prüfvermerke kopieren	Copier aussi les révisions, les références et les notes de révision	Copiar también revisiones, líneas base y notas de revisión
+Also for other devices with auxiliary contacts	Auch für andere Geräte mit Hilfskontakten	Aussi pour les autres appareils à contacts auxiliaires	También para otros dispositivos con contactos auxiliares
 Also the groups that do not fit the function definition	Auch die Gruppen, die nicht zur Funktionsdefinition passen	Aussi les groupes qui ne correspondent pas à la définition de fonction	También los grupos que no corresponden a la definición de función
 Altitude	Aufstellungshöhe	Altitude	Altitud
 Always	Immer	Toujours	Siempre
@@ -253,6 +254,7 @@ Area	Bereich	Zone	Zona
 Arms	Arme	Bras	Brazos
 Array	Feld	Champ	Campo
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
+As set for the project	Wie im Projekt eingestellt	Comme défini pour le projet	Según el proyecto
 As the grid operator expects	Wie der Netzbetreiber erwartet	Comme le gestionnaire de réseau l'attend	Como espera la distribuidora
 As the grid operator prefers	Wie der Netzbetreiber bevorzugt	Comme le gestionnaire de réseau le préfère	Como prefiere la distribuidora
 As the rules say ({})	Wie die Regeln sagen ({})	Selon les règles ({})	Según las reglas ({})
@@ -278,6 +280,7 @@ Assume Windows trackpad (default) pans unknown point-based or fractional-line sc
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronmotoren am Netz erhöhen den größten Kurzschlussstrom (IEC 60909-0)	Les moteurs asynchrones sur le réseau augmentent le courant de court-circuit maximal (CEI 60909-0)	Los motores asíncronos de la red aumentan la corriente de cortocircuito máxima (IEC 60909-0)
 At least, mm (0: any)	Mindestens, mm (0: beliebig)	Au moins, mm (0 : quelconque)	Como mínimo, mm (0: cualquiera)
 At most, mm (0: any)	Höchstens, mm (0: beliebig)	Au plus, mm (0 : quelconque)	Como máximo, mm (0: cualquiera)
+At the bottom of the page	Unten auf der Seite	En bas de la page	En la parte inferior de la página
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Bei der höchsten Umgebungstemperatur; die Heizung hält den Taupunkt. 0 = nicht berücksichtigt	À la température ambiante maximale ; le chauffage maintient le point de rosée. 0 = non pris en compte	A la temperatura ambiente máxima; la calefacción mantiene el punto de rocío. 0 = no se considera
 At the origin	Im Ursprung	À l'origine	En el origen
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Am Einspeisepunkt: Ik3 max {} kA, Ik1 min {} kA	Au point d'alimentation : Ik3 max {} kA, Ik1 min {} kA	En el punto de alimentación: Ik3 máx {} kA, Ik1 mín {} kA
@@ -298,6 +301,7 @@ Automatic: {}	Automatisch: {}	Automatique : {}	Automático: {}
 Avoid:	Meiden:	Éviter :	Evitar:
 Back	Zurück	Retour	Atrás
 Back to a rectangle of the room's width and depth	Zurück zu einem Rechteck aus Breite und Tiefe des Raums	Revenir à un rectangle de la largeur et de la profondeur de la salle	Volver a un rectángulo del ancho y la profundidad de la sala
+Back to its automatic place	Zurück an seinen automatischen Platz	Retour à son emplacement automatique	Volver a su posición automática
 Back to main window	Zurück ins Hauptfenster	Retour dans la fenêtre principale	Volver a la ventana principal
 Back to the project (Esc)	Zurück zum Projekt (Esc)	Retour au projet (Échap)	Volver al proyecto (Esc)
 Back-up up to (kA)	Back-up bis (kA)	Accompagnement jusqu'à (kA)	Respaldo hasta (kA)
@@ -315,6 +319,7 @@ Bayed to the right of	Rechts angereiht an	Juxtaposée à droite de	Alineado a la
 Becomes section {}	Wird Abschnitt {}	Devient la section {}	Pasa a ser la sección {}
 Belongs to device	Gehört zum Betriebsmittel	Appartient à l'appareil	Pertenece al dispositivo
 Below / right of the definition line	Unterhalb / rechts der Definitionslinie	Au-dessous / à droite de la ligne de définition	Debajo / a la derecha de la línea de definición
+Below the symbol	Unter dem Symbol	Sous le symbole	Debajo del símbolo
 Bend radius	Biegeradius	Rayon de courbure	Radio de curvatura
 Bend radius cables	Biegeradius Kabel	Rayon de courbure câbles	Radio de curvatura mangueras
 Bend radius in drag chains	Biegeradius in Energieketten	Rayon de courbure dans les chaînes porte-câbles	Radio de curvatura en cadenas portacables
@@ -616,7 +621,9 @@ Connectors	Stecker	Connecteurs	Conectores
 Connects free connection points of the selected symbols with facing ones	Verbindet freie Anschlüsse der ausgewählten Symbole mit gegenüberliegenden	Relie les connexions libres des symboles sélectionnés à celles en vis-à-vis	Conecta los puntos de conexión libres de los símbolos seleccionados con los enfrentados
 Connects to the project server and shows its projects, without the project of the last session	Verbindet mit dem Projektserver und zeigt seine Projekte, ohne das Projekt der letzten Sitzung	Se connecte au serveur de projets et affiche ses projets, sans le projet de la dernière session	Se conecta al servidor de proyectos y muestra sus proyectos, sin el proyecto de la última sesión
 Consecutive addresses from the start byte, in schematic order	Aufeinanderfolgende Adressen ab dem Startbyte, in Schaltplan-Reihenfolge	Adresses consécutives à partir de l'octet de départ, dans l'ordre du schéma	Direcciones consecutivas desde el byte inicial, en el orden del esquema
-Contact image below coils	Kontaktspiegel unter Spulen	Image de contacts sous les bobines	Imagen de contactos bajo las bobinas
+Contact image	Kontaktspiegel	Image de contacts	Imagen de contactos
+Contact image of coils and overload relays	Kontaktspiegel von Spulen und Motorschutzrelais	Image de contacts des bobines et des relais thermiques	Imagen de contactos de bobinas y relés térmicos
+Contact image placed by hand	Kontaktspiegel von Hand platziert	Image de contacts placée manuellement	Imagen de contactos colocada a mano
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhalt einer inaktiven Option ist ausgeblendet: Er wird nicht gezeichnet, ausgewertet, berichtet oder exportiert.	Le contenu d'une option inactive est masqué : il n'est ni dessiné, ni évalué, ni listé dans les rapports, ni exporté.	El contenido de una opción inactiva está oculto: no se dibuja, evalúa, informa ni exporta.
 Context	Kontext	Contexte	Contexto
 Control point {} added to {}: routing again…	Stützpunkt {} zu {} hinzugefügt: wird neu verlegt…	Point de passage {} ajouté à {} : nouveau routage…	Punto de paso {} añadido a {}: tendiendo de nuevo…
@@ -876,6 +883,8 @@ Drag a wall or a corner of the room to move it, drag a cabinet to its place (R t
 Drag a wire to bend it on the sheet	Eine Leitung durch Ziehen auf dem Blatt biegen	Faire glisser un conducteur pour le courber sur la feuille	Arrastrar un conductor para curvarlo en la hoja
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Das Ende einer ausgewählten Verbindung ziehen, um nur dieses Ende zu verschieben. Ziehen mit gedrückter Alt-Taste kehrt Verbindungen halten um.	Faites glisser une extrémité d'un fil sélectionné pour ne déplacer que celle-ci. Glisser avec Alt inverse Conserver les connexions.	Arrastre un extremo de un cable seleccionado para mover solo ese extremo. Arrastrar con Alt invierte Mantener conexiones.
 Drag an entry into the page, or click it and then click into the page.	Einen Eintrag in die Seite ziehen, oder anklicken und dann in die Seite klicken.	Faites glisser une entrée dans la page, ou cliquez dessus puis dans la page.	Arrastre una entrada a la página, o haga clic en ella y luego en la página.
+Drag the contact image of a selected symbol to place it by hand.	Kontaktspiegel eines markierten Symbols ziehen, um ihn von Hand zu platzieren.	Glisser l'image de contacts d'un symbole sélectionné pour la placer manuellement.	Arrastre la imagen de contactos de un símbolo seleccionado para colocarla a mano.
+Drag the contact image of the selected symbol to place it.	Kontaktspiegel des markierten Symbols ziehen, um ihn zu platzieren.	Glisser l'image de contacts du symbole sélectionné pour la placer.	Arrastre la imagen de contactos del símbolo seleccionado para colocarla.
 Drag the core designation or the cable tag of the selected wire to place it.	Aderbezeichnung oder Kabelkennzeichen der markierten Leitung ziehen, um sie zu platzieren.	Glisser la désignation d'âme ou le repère du câble du fil sélectionné pour les placer.	Arrastre la designación del conductor o la identificación del cable del hilo seleccionado para colocarlas.
 Drag the designation of the selected point to place it	Die Bezeichnung des markierten Punkts ziehen, um sie zu platzieren	Faire glisser la désignation du point sélectionné pour la placer	Arrastre la designación del punto seleccionado para colocarla
 Drag the name or the cross reference of the selected point to place it.	Namen oder Querverweis des markierten Punkts ziehen, um ihn zu platzieren.	Glisser le nom ou le renvoi du point sélectionné pour le placer.	Arrastre el nombre o la referencia cruzada del punto seleccionado para colocarlo.
@@ -1557,6 +1566,7 @@ Module part; its size comes from the part	Modulartikel; seine Größe kommt vom 
 Module spaces to keep free	Frei zu haltende Teilungseinheiten	Modules à garder libres	Módulos que deben quedar libres
 Modules on top of each other on a table	Module übereinander auf einem Modultisch	Modules superposés sur une table	Módulos uno encima de otro en una mesa
 Most places of the postcode's region are served by {}	Die meisten Orte im Postleitbereich versorgt {}	La plupart des localités de la zone postale sont desservies par {}	La mayoría de las localidades de la zona postal las abastece {}
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorschutzschalter, Leistungsschalter und andere Hauptfunktionen listen ihre Hilfskontakte auf	Les disjoncteurs-moteurs, disjoncteurs et autres fonctions principales listent leurs contacts auxiliaires	Los guardamotores, interruptores automáticos y otras funciones principales listan sus contactos auxiliares
 Motors feed the short circuit	Motoren speisen den Kurzschluss	Les moteurs alimentent le court-circuit	Los motores alimentan el cortocircuito
 Mounted on	Montiert auf	Monté sur	Montado en
 Mounting assistant: the panel items in mounting order with their place and part	Montageassistent: die Teile des Schaltschranks in Montagereihenfolge mit Platz und Artikel	Assistant de montage : les éléments de l'armoire dans l'ordre de montage avec leur position et leur article	Asistente de montaje: los elementos del armario en orden de montaje con su posición y artículo

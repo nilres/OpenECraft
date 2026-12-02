@@ -255,7 +255,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Belastningernes samtid
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidens dokumenttype (&), f.eks. EFS (koder: list_structure); tom: ingen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Døre og vinduer: left_in (standard, hængsler til venstre set indefra, åbner ind i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Tegn en kreds
-Draw the contact image below coils (default true)	Tegn kontaktspejlet under spoler (standard true)
+Draw the contact image of coils and overload relays (default true)	Tegn kontaktspejlet for spoler og termorelæer (standard true)
 Draw the junction as a connection dot; its routing stays	Tegn T-stykket som et forbindelsespunkt; dets føring bevares
 Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
@@ -681,6 +681,7 @@ Other aspect (#) the box sets; empty = inherited	Andet aspekt (#), som boksen an
 Other aspect filter (#)	Filter for andet aspekt (#)
 Other end of the wire, e.g. -X1:3: only this wire	Lederens anden ende, f.eks. -X1:3: kun denne leder
 Other end, e.g. -X1:3	Den anden ende, f.eks. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andre hovedfunktioner (motorværn, afbrydere …) tegner også et kontaktspejl af deres hjælpekontakter (standard false)
 Outer diameter in mm, 0 = estimated	Udvendig diameter i mm, 0 = anslået
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Udvendige længder af de lige afsnit, mm, f.eks. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
@@ -724,6 +725,8 @@ Part {} has no function with a symbol	Artiklen {} har ingen funktion med symbol
 Parts phased out or discontinued	Artikler, der udfases eller er udgået
 Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
+Placed by hand: X offset of its first contact from the insertion point in mm	Placeret manuelt: X-forskydning af den første kontakt fra indsætningspunktet i mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Placeret manuelt: Y-forskydning af den første kontakt fra indsætningspunktet i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Pladsholderværdier KEY=værdi; KEY2=værdi (kan bruge {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Placerer et PLC-kort (I/O-modul) i en station: rack, slot, startadresser og enhedsbeskrivelse; genadresserer dets punkter
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerer en bro, hvor fire ledere mødes: forbindelsen kommer ind på én side og går til de tre andre, den modsatte først, derefter venstre / øverste, derefter højre / nederste
@@ -736,6 +739,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Placerer en kapsling (+CAB1), en enhed (-M1) eller en maskinplacering (+M1) ved en knude i føringsnettet
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Placerer kapslingstilbehør (ventilator, filter, kabelforskruning, lys, greb, PE-skinne) på en flade
 Places of the group (0 = not limited)	Gruppens pladser (0 = ubegrænset)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Placerer kontaktspejlet for en spole, et termorelæ eller en anden hovedfunktion under symbolet, nederst på siden eller manuelt; uden placering og forskydning går det tilbage til den automatiske placering
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Placerer betegnelsen for et tilslutningspunkt på et symbol til venstre, til højre, over eller under det og forskyder den; uden side og forskydning placeres den automatisk igen
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Placerer en kapslings sammenbygning i rummet (3D-visning af alle kapslinger); uden x og z placeres den ud fra anlægslayoutet eller ved siden af de andre sammenbygninger
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Placerer navnet og krydshenvisningen for afbrydelsespunkter på en side af pilen eller manuelt med en forskydning fra indsætningspunktet
@@ -966,6 +970,7 @@ Switches the project options with a condition by the configurator options	Skifte
 Symbol id	Symbol-id
 Symbol ids	Symbol-id'er
 Symbol key from list_symbols	Symbolnøgle fra list_symbols
+Symbol {} draws no contact image	Symbol {} tegner intet kontaktspejl
 Symbol {} has no connection point {}	Symbolet {} har intet tilslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, forbindelser, tekster, kabel- og forbindelsesdefinitioner på diagramsider
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
@@ -1125,6 +1130,7 @@ Vertical pitch of the pattern in mm	Mønstrets lodrette afstand i mm
 Voltage, e.g. 400 V AC	Spænding, f.eks. 400 V AC
 What it is: motor, valve, sensor, …	Hvad det er: motor, ventil, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Hvad kredsen skal gøre, f.eks. en motorstarter med overbelastningsrelæ
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hvor kontaktspejle tegnes: symbol (under symbolet, standard) eller bottom (nederst på siden)
 Which line the position is on: top (first), middle or bottom (last)	Hvilken linje positionen er på: top (første), middle eller bottom (sidste)
 Who accepted it	Hvem der har accepteret den
 Whole words only	Kun hele ord
@@ -1155,6 +1161,7 @@ Z of the point in mm from the rear wall of the enclosure	Punktets Z i mm fra kap
 along needs the side auto	along kræver siden auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (projektets placering), symbol (under symbolet) eller bottom (nederst på siden); fjerner den manuelle placering
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left eller right; kasserer manuelt placerede tekster
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle eller auto (efter layoutets indstilling for terminalrør)

@@ -777,6 +777,68 @@ fn the_contact_image_of_a_turned_coil_stays_clear_of_its_pins() {
     assert!(image.iter().all(|t| t.0.y > b.max.y), "{image:?} {b:?}");
 }
 
+/// An overload relay F1 at (100, 100) with an auxiliary contact 95-96 on page 1.
+fn overload_relay() -> Project {
+    let mut prj = Project::default();
+    let sym = |id: u64, key: &str, pos: P, pins: &[&str]| SymbolInst { id, sym: key.into(), pos, tag: "-F1".into(), pins: pins.iter().map(|s| s.to_string()).collect(), ..Default::default() };
+    prj.pages[0].symbols.push(sym(1, "ol3", p(100.0, 100.0), &["1", "2", "3", "4", "5", "6"]));
+    prj.pages[0].symbols.push(sym(2, "nc", p(300.0, 60.0), &["95", "96"]));
+    prj
+}
+
+fn image_of(prj: &Project, id: u64) -> Option<ContactImage> {
+    let an = Analysis::with_builtin(prj);
+    let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+    contact_image(prj, &an.index, 0, &prj.symbol(&s.sym).unwrap(), s)
+}
+
+#[test]
+fn the_contact_image_of_an_overload_relay_stays_clear_of_its_conductors() {
+    let prj = overload_relay();
+    let image = image_of(&prj, 1).unwrap();
+    assert_eq!(image.rows.len(), 1);
+    // The third pole runs down at x = 116; the image with its designations lies right of it.
+    assert!(image.bounds().min.x > 117.0, "{:?}", image.bounds());
+    assert!(image.origin.y > 104.0);
+}
+
+#[test]
+fn a_contact_image_placed_by_hand_is_drawn_there() {
+    let mut prj = overload_relay();
+    prj.pages[0].symbols[0].contact_image_offset = Some(p(-30.0, 20.0));
+    let image = image_of(&prj, 1).unwrap();
+    assert_eq!(image.origin, p(70.0, 120.0));
+    let an = Analysis::with_builtin(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    assert!(d.texts.iter().any(|t| t.1 == "95" && t.0 == p(70.0 - 3.6, 120.0)), "{:?}", d.texts);
+    assert!(image.bounds().contains(p(70.0, 120.0)));
+}
+
+#[test]
+fn contact_images_can_be_drawn_at_the_bottom_of_the_page() {
+    let mut prj = overload_relay();
+    let bottom = crate::frame::of_page(&prj, 0).area().max.y;
+    prj.xref.contact_image_place = ContactImagePlace::PageBottom;
+    let image = image_of(&prj, 1).unwrap();
+    assert!(image.bounds().max.y < bottom && image.bounds().max.y > bottom - 5.0, "{:?} {bottom}", image.bounds());
+    // A symbol keeps its own place.
+    prj.pages[0].symbols[0].contact_image_place = Some(ContactImagePlace::Symbol);
+    assert!(image_of(&prj, 1).unwrap().origin.y < 120.0);
+}
+
+#[test]
+fn other_main_functions_draw_a_contact_image_of_their_contacts_if_the_project_says_so() {
+    let mut prj = overload_relay();
+    prj.pages[0].symbols[0].sym = "mps3".into();
+    assert!(image_of(&prj, 1).is_none());
+    prj.xref.contact_image_devices = true;
+    let image = image_of(&prj, 1).unwrap();
+    assert_eq!((image.rows.len(), image.rows[0].left.as_str(), image.rows[0].kind), (1, "95", ContactKind::Nc));
+    prj.xref.hide_contact_image = true;
+    assert!(image_of(&prj, 1).is_none());
+}
+
 #[test]
 fn the_contact_image_of_a_coil_keeps_wide_designations_clear_of_its_outgoing_wire() {
     // Issue #378: "1 3 5" of a 3-pole main contact ran over the wire leaving A2.

@@ -162,6 +162,7 @@ Allow in this chat	在此对话中允许
 Allow until the editor closes	允许直到编辑器关闭
 Along:	附带：
 Also copy revisions, baselines and review records	同时复制修订、基线和审阅记录
+Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
 Also the groups that do not fit the function definition	包括不符合功能定义的组
 Altitude	海拔
 Always	始终
@@ -196,6 +197,7 @@ Archive project…	归档项目…
 Arms	分支
 Array	阵列
 As defined by the check	按检查的定义
+As set for the project	按项目设置
 As the rules say ({})	按规则（{}）
 Ask	提问
 Ask again before this change	在此更改前再次询问
@@ -217,6 +219,7 @@ Assign wires: select them in the schematic › Assign to cable.	分配导线：�
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	电网上的异步电机会增大最大短路电流 (IEC 60909-0)
 At least, mm (0: any)	最小值，mm（0：任意）
 At most, mm (0: any)	最大值，mm（0：任意）
+At the bottom of the page	页面底部
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	在最高环境温度下；加热器保持在露点以上。0 = 不考虑
 At the origin	在原点
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	在供电点：Ik3 max {} kA，Ik1 min {} kA
@@ -234,6 +237,7 @@ Automatic placement	自动放置
 Automatic: {}	自动：{}
 Avoid:	避开：
 Back	返回
+Back to its automatic place	恢复到自动位置
 Back to main window	返回主窗口
 Back to the project (Esc)	返回项目 (Esc)
 Back-up up to (kA)	后备保护至 (kA)
@@ -248,6 +252,7 @@ Bayed	并柜
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	与相邻机柜并柜：无侧板，改用并柜连接件
 Bayed to the right of	并柜于其右侧
 Becomes section {}	成为分节 {}
+Below the symbol	符号下方
 Bend radius	弯曲半径
 Bend radius cables	电缆弯曲半径
 Bend radius in drag chains	拖链中的弯曲半径
@@ -481,7 +486,9 @@ Connectors	连接器
 Connects free connection points of the selected symbols with facing ones	将所选符号的空闲连接点与相对的连接点连接
 Connects to the project server and shows its projects, without the project of the last session	连接项目服务器并显示其项目，不打开上次会话的项目
 Consecutive addresses from the start byte, in schematic order	从起始字节开始的连续地址，按原理图顺序
-Contact image below coils	线圈下方的触点映像
+Contact image	触点映像
+Contact image of coils and overload relays	线圈和热过载继电器的触点映像
+Contact image placed by hand	手动放置的触点映像
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	未激活选项的内容将被隐藏：不会被绘制、评估、生成报表或导出。
 Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
@@ -704,6 +711,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	拖动所选符号的连接点标识以放置它。
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	拖动所选导线的一端可仅移动该端。按住 Alt 拖动会反转保持连接。
 Drag an entry into the page, or click it and then click into the page.	将条目拖到页中，或单击条目后在页中单击。
+Drag the contact image of a selected symbol to place it by hand.	拖动所选符号的触点映像以手动放置它。
+Drag the contact image of the selected symbol to place it.	拖动所选符号的触点映像以放置它。
 Drag the core designation or the cable tag of the selected wire to place it.	拖动所选导线的芯线标识或电缆标识符以放置它。
 Drag the name or the cross reference of the selected point to place it.	拖动所选点的名称或交叉引用以放置它。
 Drag the tag of the selected symbol to place it.	拖动所选符号的标识符以放置它。
@@ -1283,6 +1292,7 @@ Modifier keys	组合键
 Module area	组件面积
 Module part; its size comes from the part	组件部件；尺寸来自部件
 Modules on top of each other on a table	一个支架上上下叠放的组件
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	电动机保护开关、断路器和其他主功能列出其辅助触点
 Motors feed the short circuit	电机馈入短路
 Mounted on	安装在
 Mounting assistant: the panel items in mounting order with their place and part	安装助手：按安装顺序列出布局元件及其位置和部件

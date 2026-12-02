@@ -164,6 +164,7 @@ Allow in this chat	Tillad i denne chat
 Allow until the editor closes	Tillad, indtil editoren lukkes
 Along:	Med:
 Also copy revisions, baselines and review records	Kopiér også revisioner, baselines og reviewposter
+Also for other devices with auxiliary contacts	Også for andre enheder med hjælpekontakter
 Also the groups that do not fit the function definition	Også de grupper, der ikke passer til funktionsdefinitionen
 Altitude	Opstillingshøjde
 Always	Altid
@@ -198,6 +199,7 @@ Archive project…	Arkivér projekt…
 Arms	Arme
 Array	Felt
 As defined by the check	Som defineret af kontrollen
+As set for the project	Som angivet for projektet
 As the rules say ({})	Efter reglerne ({})
 Ask	Spørg
 Ask again before this change	Spørg igen før denne ændring
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Tildel ledninger
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nettet øger den største kortslutningsstrøm (IEC 60909-0)
 At least, mm (0: any)	Mindst, mm (0: vilkårligt)
 At most, mm (0: any)	Højst, mm (0: vilkårligt)
+At the bottom of the page	Nederst på siden
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Ved den højeste omgivelsestemperatur; varmeren holder dugpunktet. 0 = tages ikke i betragtning
 At the origin	I origo
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Ved forsyningspunktet: Ik3 maks. {} kA, Ik1 min. {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automatisk placering
 Automatic: {}	Automatisk: {}
 Avoid:	Undgå:
 Back	Tilbage
+Back to its automatic place	Tilbage til den automatiske placering
 Back to main window	Tilbage til hovedvinduet
 Back to the project (Esc)	Tilbage til projektet (Esc)
 Back-up up to (kA)	Backup op til (kA)
@@ -251,6 +255,7 @@ Bayed	Sammenbygget
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Sammenbygget med nabokapslingen: ingen sideplade, i stedet et sammenbygningssæt
 Bayed to the right of	Sammenbygget til højre for
 Becomes section {}	Bliver afsnit {}
+Below the symbol	Under symbolet
 Bend radius	Bøjningsradius
 Bend radius cables	Bøjningsradius kabler
 Bend radius in drag chains	Bøjningsradius i slæbekæder
@@ -486,7 +491,9 @@ Connectors	Stik
 Connects free connection points of the selected symbols with facing ones	Forbinder ledige tilslutningspunkter på de markerede symboler med modstående
 Connects to the project server and shows its projects, without the project of the last session	Forbinder til projektserveren og viser dens projekter, uden projektet fra sidste session
 Consecutive addresses from the start byte, in schematic order	Fortløbende adresser fra startbyten i diagramrækkefølge
-Contact image below coils	Kontaktspejl under spoler
+Contact image	Kontaktspejl
+Contact image of coils and overload relays	Kontaktspejl for spoler og termorelæer
+Contact image placed by hand	Kontaktspejl placeret manuelt
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Indhold i en inaktiv option er skjult: det tegnes, evalueres, rapporteres og eksporteres ikke.
 Context	Kontekst
 Control point {} added to {}: routing again…	Støttepunkt {} tilføjet til {}: føres igen…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Træk en tilslutningsbetegnelse for det markerede symbol for at placere den.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Træk i en ende af en markeret ledning for kun at flytte den ende. Trækning med Alt vender Bevar forbindelser om.
 Drag an entry into the page, or click it and then click into the page.	Træk en post ind på siden, eller klik på den, og klik derefter på siden.
+Drag the contact image of a selected symbol to place it by hand.	Træk kontaktspejlet for et markeret symbol for at placere det manuelt.
+Drag the contact image of the selected symbol to place it.	Træk kontaktspejlet for det markerede symbol for at placere det.
 Drag the core designation or the cable tag of the selected wire to place it.	Træk lederbetegnelsen eller kabelmærkningen for den markerede leder for at placere den.
 Drag the name or the cross reference of the selected point to place it.	Træk navnet eller krydshenvisningen for det markerede punkt for at placere det.
 Drag the tag of the selected symbol to place it.	Træk mærkningen for det markerede symbol for at placere den.
@@ -1304,6 +1313,7 @@ Modifier keys	Modifikatortaster
 Module area	Modulareal
 Module part; its size comes from the part	Moduldel; dens størrelse kommer fra delen
 Modules on top of each other on a table	Moduler over hinanden på et bord
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorværn, afbrydere og andre hovedfunktioner viser deres hjælpekontakter
 Motors feed the short circuit	Motorer føder kortslutningen
 Mounted on	Monteret på
 Mounting assistant: the panel items in mounting order with their place and part	Monteringsassistent: layoutelementerne i monteringsrækkefølge med deres plads og artikel

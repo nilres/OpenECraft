@@ -1073,6 +1073,14 @@ pub struct SymbolInst {
     /// Tag block placed by hand: position of its top-left corner relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tag_offset: Option<P>,
+    /// Place of the contact image of a coil or another main function; None: the one
+    /// of the project ([`CrossRefs::contact_image_place`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact_image_place: Option<ContactImagePlace>,
+    /// Contact image placed by hand: middle of the contact of its first row relative
+    /// to `pos`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact_image_offset: Option<P>,
     /// Connection point designations placed by hand, one per symbol pin (missing or
     /// default ones are placed automatically).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1273,6 +1281,8 @@ impl Default for SymbolInst {
             function_text: String::new(),
             pins: Vec::new(),
             tag_offset: None,
+            contact_image_place: None,
+            contact_image_offset: None,
             pin_placements: Vec::new(),
             text_side: TextSide::Auto,
             label_place: None,
@@ -1864,11 +1874,56 @@ pub struct CrossRefs {
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
+    /// Main functions without a contact image of their own (motor protection switches,
+    /// circuit breakers …) draw one too, listing their auxiliary contacts.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub contact_image_devices: bool,
+    /// Where contact images are drawn unless a symbol has its own place.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub contact_image_place: ContactImagePlace,
 }
 
 impl Default for CrossRefs {
     fn default() -> Self {
-        CrossRefs { prefix: "/".into(), separator: ".".into(), row: false, structure: XrefStructure::Different, page: XrefPage::Full, interruptions: InterruptionMode::All, interruption_text: DEFAULT_INTERRUPTION_TEXT.into(), hide_contact_image: false }
+        CrossRefs {
+            prefix: "/".into(),
+            separator: ".".into(),
+            row: false,
+            structure: XrefStructure::Different,
+            page: XrefPage::Full,
+            interruptions: InterruptionMode::All,
+            interruption_text: DEFAULT_INTERRUPTION_TEXT.into(),
+            hide_contact_image: false,
+            contact_image_devices: false,
+            contact_image_place: ContactImagePlace::Symbol,
+        }
+    }
+}
+
+/// Where the contact image of a coil or another main function is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ContactImagePlace {
+    /// Below the symbol, right of its connection points.
+    #[default]
+    Symbol,
+    /// At the bottom of the page, above the title block, in the column of the symbol.
+    PageBottom,
+}
+
+impl ContactImagePlace {
+    pub const ALL: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
+
+    /// Name in the command line and MCP.
+    pub fn code(self) -> &'static str {
+        match self {
+            ContactImagePlace::Symbol => "symbol",
+            ContactImagePlace::PageBottom => "bottom",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<ContactImagePlace> {
+        Self::ALL.into_iter().find(|p| p.code() == code)
     }
 }
 

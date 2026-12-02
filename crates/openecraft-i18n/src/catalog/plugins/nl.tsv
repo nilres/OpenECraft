@@ -255,7 +255,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfacto
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
 Draw a circuit	Stroomkring tekenen
-Draw the contact image below coils (default true)	De contactspiegel onder spoelen tekenen (standaard true)
+Draw the contact image of coils and overload relays (default true)	De contactspiegel van spoelen en thermische relais tekenen (standaard true)
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
 Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
@@ -681,6 +681,7 @@ Other aspect (#) the box sets; empty = inherited	Ander aspect (#) dat het kader 
 Other aspect filter (#)	Filter ander aspect (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ander uiteinde van de draad, bijv. -X1:3: alleen deze draad
 Other end, e.g. -X1:3	Ander uiteinde, bijv. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andere hoofdfuncties (motorbeveiligingsschakelaars, vermogensschakelaars …) tekenen ook een contactspiegel van hun hulpcontacten (standaard false)
 Outer diameter in mm, 0 = estimated	Buitendiameter in mm, 0 = geschat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Buitenmaten van de rechte segmenten, mm, bijv. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
@@ -724,6 +725,8 @@ Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
+Placed by hand: X offset of its first contact from the insertion point in mm	Handmatig geplaatst: X-verschuiving van het eerste contact vanaf het invoegpunt in mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Handmatig geplaatst: Y-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Waarden van tijdelijke aanduidingen KEY=waarde; KEY2=waarde (mag {OPTION} gebruiken)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Plaatst een PLC-kaart (I/O-module) in een station: rack, slot, startadressen en apparaatbeschrijving; adresseert de punten ervan opnieuw
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Plaatst een brug waar vier draden samenkomen: de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende, dan de linker / bovenste, dan de rechter / onderste
@@ -736,6 +739,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plaatst een behuizing (+CAB1), een apparaat (-M1) of een machineplaats (+M1) bij een knooppunt van het tracénetwerk
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plaatst een behuizingstoebehoren (ventilator, filter, kabelwartel, lamp, handgreep, PE-rail) op een vlak
 Places of the group (0 = not limited)	Plaatsen van de groep (0 = onbeperkt)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Plaatst de contactspiegel van een spoel, een thermisch relais of een andere hoofdfunctie onder het symbool, onder aan de pagina of handmatig; zonder plaats en verschuiving gaat hij terug naar zijn automatische plaats
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Plaatst de benaming van een aansluitpunt van een symbool links, rechts, boven of onder het punt en verschuift deze; zonder zijde en verschuiving wordt deze weer automatisch geplaatst
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Plaatst de kastrij van een behuizing in de ruimte (3D-weergave van alle behuizingen); zonder x en z wordt deze geplaatst volgens de installatielay-out of naast de andere kastrijen
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Plaatst de naam en de kruisverwijzing van onderbrekingspunten aan een kant van de pijl of handmatig op een afstand van het invoegpunt
@@ -966,6 +970,7 @@ Switches the project options with a condition by the configurator options	Schake
 Symbol id	Symbool-ID
 Symbol ids	Symbool-ID's
 Symbol key from list_symbols	Symboolsleutel uit list_symbols
+Symbol {} draws no contact image	Symbool {} tekent geen contactspiegel
 Symbol {} has no connection point {}	Symbool {} heeft geen aansluitpunt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolen, draden, teksten, kabel- en verbindingsdefinities op schemapagina's
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
@@ -1125,6 +1130,7 @@ Vertical pitch of the pattern in mm	Verticale steek van het patroon in mm
 Voltage, e.g. 400 V AC	Spanning, bijv. 400 V AC
 What it is: motor, valve, sensor, …	Wat het is: motor, ventiel, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Wat de stroomkring moet doen, bijv. een motorstarter met overbelastingsrelais
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Waar contactspiegels worden getekend: symbol (onder het symbool, standaard) of bottom (onder aan de pagina)
 Which line the position is on: top (first), middle or bottom (last)	Op welke regel de positie ligt: top (eerste), middle of bottom (laatste)
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
@@ -1155,6 +1161,7 @@ Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm va
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (plaats van het project), symbol (onder het symbool) of bottom (onder aan de pagina); laat de handmatige plaats vervallen
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left of right; verwerpt handmatig geplaatste teksten
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip of adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle of auto (zoals de layout adereindhulzen instelt)

@@ -162,6 +162,7 @@ Allow in this chat	이 채팅에서 허용
 Allow until the editor closes	편집기를 닫을 때까지 허용
 Along:	함께 보냄:
 Also copy revisions, baselines and review records	개정, 기준선 및 검토 기록도 복사
+Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
 Altitude	고도
 Always	항상
@@ -196,6 +197,7 @@ Archive project…	프로젝트 아카이브…
 Arms	가지
 Array	어레이
 As defined by the check	검사에서 정의한 대로
+As set for the project	프로젝트 설정대로
 As the rules say ({})	규칙에 따름 ({})
 Ask	질문
 Ask again before this change	이 변경 전에 다시 묻기
@@ -217,6 +219,7 @@ Assign wires: select them in the schematic › Assign to cable.	전선 지정: �
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	전원에 연결된 비동기 모터가 최대 단락 전류를 증가시킵니다(IEC 60909-0)
 At least, mm (0: any)	최소, mm (0: 제한 없음)
 At most, mm (0: any)	최대, mm (0: 제한 없음)
+At the bottom of the page	페이지 아래쪽
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	최고 주위 온도 기준. 히터가 이슬점을 유지합니다. 0 = 고려 안 함
 At the origin	원점에
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	전원 공급점: Ik3 max {} kA, Ik1 min {} kA
@@ -234,6 +237,7 @@ Automatic placement	자동 배치
 Automatic: {}	자동: {}
 Avoid:	회피:
 Back	뒤로
+Back to its automatic place	자동 위치로 되돌리기
 Back to main window	기본 창으로 되돌리기
 Back to the project (Esc)	프로젝트로 돌아가기 (Esc)
 Back-up up to (kA)	백업 한계(kA)
@@ -248,6 +252,7 @@ Bayed	결합됨
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	인접 외함에 결합: 측면 패널 대신 결합 키트 사용
 Bayed to the right of	오른쪽에 결합 대상
 Becomes section {}	구역 {}이(가) 됩니다
+Below the symbol	심볼 아래
 Bend radius	굽힘 반경
 Bend radius cables	케이블 굽힘 반경
 Bend radius in drag chains	케이블 체인 내 굽힘 반경
@@ -479,7 +484,9 @@ Connectors	커넥터
 Connects free connection points of the selected symbols with facing ones	선택한 심볼의 빈 연결 지점을 마주 보는 연결 지점과 연결합니다
 Connects to the project server and shows its projects, without the project of the last session	프로젝트 서버에 연결하여 프로젝트를 표시합니다. 마지막 세션의 프로젝트는 열지 않습니다
 Consecutive addresses from the start byte, in schematic order	시작 바이트부터 회로도 순서대로 연속된 주소
-Contact image below coils	코일 아래 접점 이미지
+Contact image	접점 이미지
+Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
+Contact image placed by hand	수동으로 배치된 접점 이미지
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	비활성 옵션의 내용은 숨겨집니다. 그려지지 않고, 평가, 보고 또는 내보내기에서 제외됩니다.
 Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
@@ -702,6 +709,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	선택한 심볼의 연결 지점 명칭을 끌어서 배치하세요.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	선택한 전선의 끝을 드래그하면 그 끝만 이동합니다. Alt를 누른 채 드래그하면 연결 유지가 반대로 됩니다.
 Drag an entry into the page, or click it and then click into the page.	항목을 페이지로 끌어 놓거나, 항목을 클릭한 다음 페이지를 클릭하세요.
+Drag the contact image of a selected symbol to place it by hand.	선택한 심볼의 접점 이미지를 끌어서 수동으로 배치하세요.
+Drag the contact image of the selected symbol to place it.	선택한 심볼의 접점 이미지를 끌어서 배치하세요.
 Drag the core designation or the cable tag of the selected wire to place it.	선택한 전선의 심선 표시 또는 케이블 태그를 끌어서 배치하세요.
 Drag the name or the cross reference of the selected point to place it.	선택한 점의 이름 또는 상호 참조를 끌어서 배치하세요.
 Drag the tag of the selected symbol to place it.	선택한 심볼의 태그를 끌어서 배치하세요.
@@ -1280,6 +1289,7 @@ Modifier keys	보조키
 Module area	모듈 면적
 Module part; its size comes from the part	모듈 부품; 크기는 부품에서 가져옴
 Modules on top of each other on a table	가대 하나에 위아래로 놓이는 모듈
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	모터 보호 스위치, 차단기 및 기타 주 기능이 보조 접점을 나열합니다
 Motors feed the short circuit	모터가 단락 전류를 공급함
 Mounted on	장착 대상
 Mounting assistant: the panel items in mounting order with their place and part	장착 도우미: 장착 순서에 따른 패널 항목과 위치 및 부품

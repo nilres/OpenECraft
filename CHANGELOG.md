@@ -14,6 +14,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (SolidCraft)*; exports `solidcraft` and `harness_solidcraft`): a component per
   enclosure or harness with a coloured mesh body per item, z up. The data portal files
   `.sc` files as 3D models.
+- **Contact images that can be placed** (#386): the contact image of a thermal overload
+  relay no longer lies on the conductor of its third pole: coils and overload relays draw
+  it right of all their connection points. Dragging the contact image of a selected
+  symbol places it by hand, *Reset* in *Property placement* puts it back.
+  *Connections › Cross references…* draws contact images below the symbol or at the
+  bottom of the page (a symbol can have its own place), and *Also for other devices with
+  auxiliary contacts* gives motor protection switches, circuit breakers and the other
+  main functions a contact image of their contacts too. Commands `place_contact_image`,
+  `set_cross_references --contact_image_place --contact_image_devices`.
 - **Order data in the device list** (#363): the device list and the panel legend show
   the manufacturer, type number and order number of a device's parts (columns
   *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;

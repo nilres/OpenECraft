@@ -167,6 +167,18 @@ pub static COMMANDS: &[Spec] = &[
         run: place_pin_label,
     },
     Spec {
+        name: "place_contact_image",
+        help: tr_const!("Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Item id")),
+            optional("place", Kind::Str, tr_const!("auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand")),
+            optional("x", Kind::Num, tr_const!("Placed by hand: X offset of its first contact from the insertion point in mm")),
+            optional("y", Kind::Num, tr_const!("Placed by hand: Y offset of its first contact from the insertion point in mm")),
+        ],
+        run: place_contact_image,
+    },
+    Spec {
         name: "add_wire",
         help: tr_const!("Draws a wire through two or more points"),
         params: &[PAGE, param("points", Kind::Points, tr_const!("Points in mm: [[x, y], …]")),JUNCTION_POLICY],
@@ -1002,6 +1014,32 @@ fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "x": place.as_ref().map(|l| l.pos.x),
         "y": place.as_ref().map(|l| l.pos.y),
     }))
+}
+
+fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let si = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    let def = symbols.get(&prj.pages[i].symbols[si].sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", prj.pages[i].symbols[si].sym))?;
+    let image = |prj: &Project| render::contact_image(prj, &openecraft_core::index::Index::build(prj), i, &def, &prj.pages[i].symbols[si]);
+    let now = image(prj).ok_or_else(|| tr_fmt!("Symbol {} draws no contact image", id))?;
+    let place = match a.str("place").map(str::trim) {
+        None => None,
+        Some("auto") => Some(None),
+        Some(code) => Some(Some(ContactImagePlace::from_code(code).ok_or_else(|| tr_fmt!("Unknown setting: {}", code))?)),
+    };
+    let (x, y) = (num_in(a, "x", -500.0, 500.0)?, num_in(a, "y", -500.0, 500.0)?);
+    let s = &mut prj.pages[i].symbols[si];
+    if let Some(place) = place {
+        s.contact_image_place = place;
+    }
+    let at = now.origin - s.pos;
+    s.contact_image_offset = (x.is_some() || y.is_some()).then(|| p(x.unwrap_or(at.x), y.unwrap_or(at.y)));
+    let s = &prj.pages[i].symbols[si];
+    let (place, by_hand) = (s.contact_image_place.map_or("auto", ContactImagePlace::code), s.contact_image_offset.is_some());
+    let image = image(prj).ok_or_else(|| tr_fmt!("Symbol {} draws no contact image", id))?;
+    Ok(json!({ "id": id, "place": place, "by_hand": by_hand, "x": image.origin.x, "y": image.origin.y, "rows": image.rows.len() }))
 }
 
 fn set_pin_connection_directions(prj:&mut Project,a:&Args)->Result<Value,String> {

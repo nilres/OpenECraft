@@ -164,6 +164,7 @@ Allow in this chat	Tillåt i den här chatten
 Allow until the editor closes	Tillåt tills redigeraren stängs
 Along:	Med:
 Also copy revisions, baselines and review records	Kopiera även revisioner, baslinjer och granskningsposter
+Also for other devices with auxiliary contacts	Även för andra enheter med hjälpkontakter
 Also the groups that do not fit the function definition	Även de grupper som inte passar funktionsdefinitionen
 Altitude	Höjd över havet
 Always	Alltid
@@ -198,6 +199,7 @@ Archive project…	Arkivera projekt…
 Arms	Armar
 Array	Fält
 As defined by the check	Som kontrollen definierar
+As set for the project	Enligt projektets inställning
 As the rules say ({})	Enligt reglerna ({})
 Ask	Fråga
 Ask again before this change	Fråga igen före den här ändringen
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Tilldela ledning
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nätet ökar den högsta kortslutningsströmmen (IEC 60909-0)
 At least, mm (0: any)	Minst, mm (0: valfritt)
 At most, mm (0: any)	Högst, mm (0: valfritt)
+At the bottom of the page	Längst ned på sidan
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Vid den högsta omgivningstemperaturen; värmaren håller daggpunkten. 0 = beaktas inte
 At the origin	I origo
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Vid matningspunkten: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automatisk placering
 Automatic: {}	Automatiskt: {}
 Avoid:	Undvik:
 Back	Tillbaka
+Back to its automatic place	Tillbaka till den automatiska platsen
 Back to main window	Tillbaka till huvudfönstret
 Back to the project (Esc)	Tillbaka till projektet (Esc)
 Back-up up to (kA)	Back-up upp till (kA)
@@ -251,6 +255,7 @@ Bayed	Sammanbyggd
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Sammanbyggd med grannkapslingen: ingen sidovägg, i stället en sammanbyggnadssats
 Bayed to the right of	Sammanbyggd till höger om
 Becomes section {}	Blir avsnitt {}
+Below the symbol	Under symbolen
 Bend radius	Böjradie
 Bend radius cables	Böjradie kablar
 Bend radius in drag chains	Böjradie i släpkedjor
@@ -486,7 +491,9 @@ Connectors	Kontaktdon
 Connects free connection points of the selected symbols with facing ones	Ansluter lediga anslutningspunkter för de markerade symbolerna med motstående
 Connects to the project server and shows its projects, without the project of the last session	Ansluter till projektservern och visar dess projekt, utan projektet från senaste sessionen
 Consecutive addresses from the start byte, in schematic order	Löpande adresser från startbyten, i schemaordning
-Contact image below coils	Kontaktavbildning under spolar
+Contact image	Kontaktavbildning
+Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
+Contact image placed by hand	Kontaktavbildning placerad manuellt
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Dra en anslutningspunktsbeteckning för den markerade symbolen för att placera den.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Dra en ände av en markerad ledning för att bara flytta den änden. Dragning med Alt vänder på Behåll anslutningar.
 Drag an entry into the page, or click it and then click into the page.	Dra en post till sidan, eller klicka på den och klicka sedan på sidan.
+Drag the contact image of a selected symbol to place it by hand.	Dra kontaktavbildningen för en markerad symbol för att placera den manuellt.
+Drag the contact image of the selected symbol to place it.	Dra kontaktavbildningen för den markerade symbolen för att placera den.
 Drag the core designation or the cable tag of the selected wire to place it.	Dra ledarbeteckningen eller kabelbeteckningen för den markerade ledningen för att placera den.
 Drag the name or the cross reference of the selected point to place it.	Dra namnet eller korsreferensen för den markerade punkten för att placera den.
 Drag the tag of the selected symbol to place it.	Dra beteckningen för den markerade symbolen för att placera den.
@@ -1304,6 +1313,7 @@ Modifier keys	Modifieringstangenter
 Module area	Modulyta
 Module part; its size comes from the part	Modulartikel; dess storlek kommer från artikeln
 Modules on top of each other on a table	Moduler ovanpå varandra på ett bord
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorskyddsbrytare, effektbrytare och andra huvudfunktioner listar sina hjälpkontakter
 Motors feed the short circuit	Motorer matar kortslutningen
 Mounted on	Monterad på
 Mounting assistant: the panel items in mounting order with their place and part	Monteringsassistent: skåplayoutens objekt i monteringsordning med deras plats och artikel

@@ -164,6 +164,7 @@ Allow in this chat	Salli tässä keskustelussa
 Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
 Also copy revisions, baselines and review records	Kopioi myös revisiot, lähtötasot ja katselmointimerkinnät
+Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Altitude	Korkeus merenpinnasta
 Always	Aina
@@ -198,6 +199,7 @@ Archive project…	Arkistoi projekti…
 Arms	Haarat
 Array	Kenttä
 As defined by the check	Tarkistuksen määrittämä
+As set for the project	Projektin asetuksen mukaan
 As the rules say ({})	Sääntöjen mukaan ({})
 Ask	Kysy
 Ask again before this change	Kysy uudelleen ennen tätä muutosta
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Määritä johdo
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Verkkoon liitetyt epätahtimoottorit lisäävät suurinta oikosulkuvirtaa (IEC 60909-0)
 At least, mm (0: any)	Vähintään, mm (0: mikä tahansa)
 At most, mm (0: any)	Enintään, mm (0: mikä tahansa)
+At the bottom of the page	Sivun alareunassa
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Korkeimmassa ympäristön lämpötilassa; lämmitin pitää kastepisteen. 0 = ei huomioida
 At the origin	Origossa
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Syöttöpisteessä: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automaattinen sijoittelu
 Automatic: {}	Automaattinen: {}
 Avoid:	Vältä:
 Back	Takaisin
+Back to its automatic place	Takaisin automaattiseen paikkaan
 Back to main window	Takaisin pääikkunaan
 Back to the project (Esc)	Takaisin projektiin (Esc)
 Back-up up to (kA)	Varasuojaus asti (kA)
@@ -251,6 +255,7 @@ Bayed	Rivitetty
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Rivitetty viereiseen koteloon: ei sivuseinää, vaan rivitysliitin
 Bayed to the right of	Rivitetty oikealle kohteesta
 Becomes section {}	Muuttuu osioksi {}
+Below the symbol	Symbolin alla
 Bend radius	Taivutussäde
 Bend radius cables	Taivutussäde kaapelit
 Bend radius in drag chains	Taivutussäde kaapelinvetoketjuissa
@@ -486,7 +491,9 @@ Connectors	Liittimet
 Connects free connection points of the selected symbols with facing ones	Yhdistää valittujen symbolien vapaat liitäntäpisteet vastakkaisiin
 Connects to the project server and shows its projects, without the project of the last session	Yhdistää projektipalvelimeen ja näyttää sen projektit ilman viime istunnon projektia
 Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoitteet aloitustavusta alkaen piirikaavion järjestyksessä
-Contact image below coils	Kosketinkuvio kelojen alla
+Contact image	Kosketinkuvio
+Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
+Contact image placed by hand	Kosketinkuvio sijoitettu käsin
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Ei-aktiivisen vaihtoehdon sisältö on piilotettu: sitä ei piirretä, arvioida, raportoida eikä viedä.
 Context	Konteksti
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Vedä valitun symbolin liitäntäpisteen merkintää sijoittaaksesi sen.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Vedä valitun johdon päätä siirtääksesi vain sen pään. Vetäminen Alt pohjassa kääntää Säilytä liitännät -asetuksen.
 Drag an entry into the page, or click it and then click into the page.	Vedä merkintä sivulle tai napsauta sitä ja sitten sivua.
+Drag the contact image of a selected symbol to place it by hand.	Vedä valitun symbolin kosketinkuviota sijoittaaksesi sen käsin.
+Drag the contact image of the selected symbol to place it.	Vedä valitun symbolin kosketinkuviota sijoittaaksesi sen.
 Drag the core designation or the cable tag of the selected wire to place it.	Vedä valitun johtimen johdinmerkintää tai kaapelin tunnusta sijoittaaksesi sen.
 Drag the name or the cross reference of the selected point to place it.	Vedä valitun pisteen nimeä tai ristiviittausta sijoittaaksesi sen.
 Drag the tag of the selected symbol to place it.	Vedä valitun symbolin tunnusta sijoittaaksesi sen.
@@ -1304,6 +1313,7 @@ Modifier keys	Muokkausnäppäimet
 Module area	Moduulien pinta-ala
 Module part; its size comes from the part	Moduulin osa; sen koko tulee osasta
 Modules on top of each other on a table	Moduulit päällekkäin pöydällä
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Moottorinsuojakytkimet, katkaisijat ja muut päätoiminnot luettelevat apukoskettimensa
 Motors feed the short circuit	Moottorit syöttävät oikosulkua
 Mounted on	Asennettu kohteeseen
 Mounting assistant: the panel items in mounting order with their place and part	Asennusavustaja: asennusosat asennusjärjestyksessä paikkoineen ja osineen

@@ -183,6 +183,16 @@ neue Projekte* unter der Seiteneinstellung ist eine Benutzereinstellung: die
 Seitennennung der Projekte, die mit *Neues Projekt* angelegt werden (eine Projektvorlage
 bringt ihre eigene mit).
 
+Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
+seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
+Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit
+Hilfskontakten* gibt Motorschutzschaltern, Leistungsschaltern und den anderen
+Hauptfunktionen auch einen, der ihre Kontakte auflistet. *Unter dem Symbol* oder *Unten
+auf der Seite* legt fest, wo er steht; ein Symbol kann in der *Eigenschaftsplatzierung*
+einen eigenen Platz haben, und Ziehen am Kontaktspiegel eines markierten Symbols
+platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). Befehle:
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
 ankommender Punkt (Pfeil nach links oder oben) nur auf die abgehenden Punkte der vorigen

@@ -117,6 +117,8 @@ enum Handle {
     OnlyPin,
     /// Name and cross reference of an interruption point.
     Intr(render::IntrText),
+    /// The contact image of a coil or another main function.
+    ContactImage,
 }
 
 /// Text that can be dragged on its own: the tag block, a placed property, a
@@ -1179,6 +1181,9 @@ impl Editor {
             if let Some((t, _)) = render::interruption_text_bounds(prj, idx, page_i, &def, s).into_iter().find(|(_, r)| r.expand(0.3).contains(q)) {
                 return Some(PropHandle::Symbol(s.id, Handle::Intr(t)));
             }
+            if render::contact_image(prj, idx, page_i, &def, s).is_some_and(|c| c.bounds().expand(0.3).contains(q)) {
+                return Some(PropHandle::Symbol(s.id, Handle::ContactImage));
+            }
         }
         None
     }
@@ -1569,6 +1574,7 @@ impl Editor {
                 if let Some(def) = prj.symbol(&s.sym) {
                     boxes.extend(render::tag_block_bounds(prj, idx, page_i, &def, s));
                     boxes.extend(render::pin_label_places(prj, idx, page_i, &def, s).into_iter().map(|l| l.bounds));
+                    boxes.extend(render::contact_image(prj, idx, page_i, &def, s).map(|c| c.bounds()));
                 }
             }
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
@@ -2443,6 +2449,7 @@ impl Editor {
                         (Some(s), Handle::Pin(i)) => pin_place(prj, idx, page_i, s, i).map(|l| l.shift).unwrap_or_default(),
                         (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos).unwrap_or_default(),
                         (Some(s), Handle::Intr(t)) => prj.symbol(&s.sym).map(|def| intr_place(&def, s, t).offset).unwrap_or_default(),
+                        (Some(s), Handle::ContactImage) => prj.symbol(&s.sym).and_then(|def| render::contact_image(prj, idx, page_i, &def, s)).map(|c| c.origin - s.pos).unwrap_or_default(),
                         _ => P::default(),
                     },
                     PropHandle::Wire(id, which) => self.core_labels.iter().find(|l| l.wire == id && l.which == which).map(|l| l.offset).unwrap_or_default(),
@@ -2614,6 +2621,7 @@ impl Editor {
                     match part {
                         Handle::Prop(i) => s.props[i].offset = to,
                         Handle::Tag => s.tag_offset = Some(to),
+                        Handle::ContactImage => s.contact_image_offset = Some(to),
                         Handle::Pin(i) => {
                             let offset = orig + delta.untransform(s.rot, s.mirror);
                             s.set_pin_placement(i, PinPlacement { side, offset });

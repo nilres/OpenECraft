@@ -164,6 +164,7 @@ Allow in this chat	Povolit v tomto chatu
 Allow until the editor closes	Povolit do zavření editoru
 Along:	Spolu s:
 Also copy revisions, baselines and review records	Kopírovat také revize, základní verze a záznamy z revizí
+Also for other devices with auxiliary contacts	Také pro další zařízení s pomocnými kontakty
 Also the groups that do not fit the function definition	I skupiny, které neodpovídají definici funkce
 Altitude	Nadmořská výška
 Always	Vždy
@@ -198,6 +199,7 @@ Archive project…	Archivovat projekt…
 Arms	Ramena
 Array	Pole
 As defined by the check	Podle definice kontroly
+As set for the project	Podle nastavení projektu
 As the rules say ({})	Podle pravidel ({})
 Ask	Ptát se
 Ask again before this change	Před touto změnou se znovu zeptat
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Přiřazení vod
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronní motory na síti zvyšují nejvyšší zkratový proud (IEC 60909-0)
 At least, mm (0: any)	Nejméně, mm (0: libovolně)
 At most, mm (0: any)	Nejvýše, mm (0: libovolně)
+At the bottom of the page	Dole na stránce
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Při nejvyšší okolní teplotě; topení udržuje rosný bod. 0 = nezohledňuje se
 At the origin	V počátku
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	V místě napájení: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automatické umístění
 Automatic: {}	Automaticky: {}
 Avoid:	Vyhnout se:
 Back	Zpět
+Back to its automatic place	Zpět na automatické místo
 Back to main window	Zpět do hlavního okna
 Back to the project (Esc)	Zpět k projektu (Esc)
 Back-up up to (kA)	Záložní do (kA)
@@ -251,6 +255,7 @@ Bayed	Spojeno do řady
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Spojeno do řady se sousední skříní: bez boční stěny, místo ní spojovací sada
 Bayed to the right of	Připojeno do řady vpravo od
 Becomes section {}	Stane se oddílem {}
+Below the symbol	Pod symbolem
 Bend radius	Poloměr ohybu
 Bend radius cables	Poloměr ohybu kabelů
 Bend radius in drag chains	Poloměr ohybu v energetických řetězech
@@ -486,7 +491,9 @@ Connectors	Konektory
 Connects free connection points of the selected symbols with facing ones	Propojí volné přípojné body vybraných symbolů s protilehlými
 Connects to the project server and shows its projects, without the project of the last session	Připojí se k serveru projektů a zobrazí jeho projekty, bez projektu z poslední relace
 Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí adresy od počátečního bajtu, v pořadí ve schématu
-Contact image below coils	Zrcadlo kontaktů pod cívkami
+Contact image	Zrcadlo kontaktů
+Contact image of coils and overload relays	Zrcadlo kontaktů cívek a tepelných relé
+Contact image placed by hand	Zrcadlo kontaktů umístěno ručně
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Obsah neaktivní volby je skrytý: nekreslí se, nevyhodnocuje, nevykazuje ani neexportuje.
 Context	Kontext
 Control point {} added to {}: routing again…	Průchozí bod {} přidán k {}: nové vedení…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Přetažením označení přípojného bodu vybraného symbolu jej umístíte.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Táhněte konec vybraného vodiče, chcete-li přesunout jen tento konec. Tažení s Alt obrátí Zachovat propojení.
 Drag an entry into the page, or click it and then click into the page.	Přetáhněte položku do stránky nebo na ni klikněte a potom klikněte do stránky.
+Drag the contact image of a selected symbol to place it by hand.	Přetažením zrcadla kontaktů vybraného symbolu jej umístíte ručně.
+Drag the contact image of the selected symbol to place it.	Přetažením zrcadla kontaktů vybraného symbolu jej umístíte.
 Drag the core designation or the cable tag of the selected wire to place it.	Přetažením označení žíly nebo označení kabelu vybraného vodiče je umístíte.
 Drag the name or the cross reference of the selected point to place it.	Přetažením názvu nebo křížového odkazu vybraného bodu jej umístíte.
 Drag the tag of the selected symbol to place it.	Přetažením označení vybraného symbolu jej umístíte.
@@ -1304,6 +1313,7 @@ Modifier keys	Modifikační klávesy
 Module area	Plocha modulů
 Module part; its size comes from the part	Díl modulu; jeho velikost pochází z dílu
 Modules on top of each other on a table	Moduly nad sebou na stole
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorové spouštěče, jističe a další hlavní funkce vypisují své pomocné kontakty
 Motors feed the short circuit	Motory napájejí zkrat
 Mounted on	Namontováno na
 Mounting assistant: the panel items in mounting order with their place and part	Asistent montáže: prvky rozváděče v pořadí montáže s místem a artiklem

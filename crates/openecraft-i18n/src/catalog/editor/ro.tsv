@@ -164,6 +164,7 @@ Allow in this chat	Permite în acest chat
 Allow until the editor closes	Permite până la închiderea editorului
 Along:	Împreună cu:
 Also copy revisions, baselines and review records	Copiază și reviziile, versiunile de referință și înregistrările de revizuire
+Also for other devices with auxiliary contacts	Și pentru alte dispozitive cu contacte auxiliare
 Also the groups that do not fit the function definition	Inclusiv grupele care nu corespund definiției de funcție
 Altitude	Altitudine
 Always	Întotdeauna
@@ -198,6 +199,7 @@ Archive project…	Arhivare proiect…
 Arms	Brațe
 Array	Câmp
 As defined by the check	Așa cum este definit de verificare
+As set for the project	Conform setării proiectului
 As the rules say ({})	Conform regulilor ({})
 Ask	Întreabă
 Ask again before this change	Întreabă din nou înaintea acestei modificări
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Atribuire conduc
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Motoarele asincrone conectate la rețea măresc cel mai mare curent de scurtcircuit (IEC 60909-0)
 At least, mm (0: any)	Cel puțin, mm (0: oricât)
 At most, mm (0: any)	Cel mult, mm (0: oricât)
+At the bottom of the page	În partea de jos a paginii
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	La cea mai ridicată temperatură ambiantă; încălzitorul menține punctul de rouă. 0 = neluat în considerare
 At the origin	În origine
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	La punctul de alimentare: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Plasare automată
 Automatic: {}	Automat: {}
 Avoid:	Evitare:
 Back	Înapoi
+Back to its automatic place	Înapoi la locul automat
 Back to main window	Înapoi în fereastra principală
 Back to the project (Esc)	Înapoi la proiect (Esc)
 Back-up up to (kA)	Protecție de rezervă până la (kA)
@@ -251,6 +255,7 @@ Bayed	Alăturat
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Alăturat carcasei vecine: fără perete lateral, în schimb un set de alăturare
 Bayed to the right of	Alăturat în dreapta lui
 Becomes section {}	Devine secțiunea {}
+Below the symbol	Sub simbol
 Bend radius	Rază de curbură
 Bend radius cables	Rază de curbură cabluri
 Bend radius in drag chains	Raza de curbură în lanțurile portcablu
@@ -486,7 +491,9 @@ Connectors	Conectori
 Connects free connection points of the selected symbols with facing ones	Conectează punctele de conexiune libere ale simbolurilor selectate cu cele aflate față în față
 Connects to the project server and shows its projects, without the project of the last session	Se conectează la serverul de proiecte și îi afișează proiectele, fără proiectul ultimei sesiuni
 Consecutive addresses from the start byte, in schematic order	Adrese consecutive de la octetul de start, în ordinea din schemă
-Contact image below coils	Imaginea contactelor sub bobine
+Contact image	Imaginea contactelor
+Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
+Contact image placed by hand	Imaginea contactelor plasată manual
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
 Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Glisați o denumire de punct de conexiune a simbolului selectat pentru a o plasa.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Trageți un capăt al unui conductor selectat pentru a muta doar acel capăt. Tragerea cu Alt inversează Păstrează conexiunile.
 Drag an entry into the page, or click it and then click into the page.	Trageți o intrare în pagină sau faceți clic pe ea și apoi faceți clic în pagină.
+Drag the contact image of a selected symbol to place it by hand.	Glisați imaginea contactelor unui simbol selectat pentru a o plasa manual.
+Drag the contact image of the selected symbol to place it.	Glisați imaginea contactelor simbolului selectat pentru a o plasa.
 Drag the core designation or the cable tag of the selected wire to place it.	Glisați denumirea firului sau identificatorul cablului firului selectat pentru a le plasa.
 Drag the name or the cross reference of the selected point to place it.	Glisați numele sau referința încrucișată a punctului selectat pentru a-l plasa.
 Drag the tag of the selected symbol to place it.	Glisați identificatorul simbolului selectat pentru a-l plasa.
@@ -1304,6 +1313,7 @@ Modifier keys	Taste modificatoare
 Module area	Suprafața modulelor
 Module part; its size comes from the part	Piesa modulului; dimensiunea ei vine din piesă
 Modules on top of each other on a table	Module unul peste altul pe o masă
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Întrerupătoarele de protecție a motorului, întrerupătoarele automate și alte funcții principale își listează contactele auxiliare
 Motors feed the short circuit	Motoarele alimentează scurtcircuitul
 Mounted on	Montat pe
 Mounting assistant: the panel items in mounting order with their place and part	Asistent de montaj: elementele de tablou în ordinea de montaj, cu locul și articolul lor

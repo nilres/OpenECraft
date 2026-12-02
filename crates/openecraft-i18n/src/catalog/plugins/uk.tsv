@@ -255,7 +255,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Коефіцієнт �
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) сторінки, напр. EFS (коди: list_structure); порожньо: немає
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двері та вікна: left_in (типово, петлі зліва при погляді зсередини, відчиняється всередину приміщення), right_in, left_out, right_out, slide_left або slide_right
 Draw a circuit	Намалювати коло
-Draw the contact image below coils (default true)	Відображати контакти під котушками (за замовчуванням true)
+Draw the contact image of coils and overload relays (default true)	Відображати контакти котушок і теплових реле (за замовчуванням true)
 Draw the junction as a connection dot; its routing stays	Малювати вузол як точку з'єднання; його маршрут зберігається
 Draw wires in their colour	Малювати проводи їхнім кольором
 Draw wires to the connection points facing its free arms	Провести проводи до точок підключення навпроти його вільних плечей
@@ -681,6 +681,7 @@ Other aspect (#) the box sets; empty = inherited	Інший аспект (#), я
 Other aspect filter (#)	Фільтр іншого аспекту (#)
 Other end of the wire, e.g. -X1:3: only this wire	Інший кінець проводу, напр. -X1:3: лише цей провід
 Other end, e.g. -X1:3	Інший кінець, напр. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Інші основні функції (автомати захисту двигуна, автоматичні вимикачі …) теж відображають свої допоміжні контакти (за замовчуванням false)
 Outer diameter in mm, 0 = estimated	Зовнішній діаметр у мм, 0 = оцінюється
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Зовнішні довжини прямих ділянок, мм, напр. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
@@ -724,6 +725,8 @@ Part {} has no function with a symbol	Виріб {} не має функції �
 Parts phased out or discontinued	Вироби, що знімаються або зняті з виробництва
 Pass ids or pages	Укажіть ідентифікатори або сторінки
 Path function text: function text of the functions in its column that have none	Текст функції шляху: текст функції для функцій у його стовпці, які не мають власного
+Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
+Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значення заповнювачів KEY=значення; KEY2=значення (можна використовувати {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Встановлює плату ПЛК (модуль вводу/виводу) у станцію: монтажний каркас, слот, початкові адреси та опис пристрою; переадресовує її точки
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставить міст, де сходяться чотири проводи: з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного, потім до лівого / верхнього, потім до правого / нижнього
@@ -736,6 +739,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Розміщує шафу (+CAB1), пристрій (-M1) або місце на машині (+M1) у вузлі мережі трас
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Розміщує аксесуар корпусу (вентилятор, фільтр, кабельний ввід, світильник, ручку, шину PE) на грані
 Places of the group (0 = not limited)	Місця групи (0 = без обмеження)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Розміщує відображення контактів котушки, теплового реле чи іншої основної функції під символом, унизу сторінки або вручну; без місця і зміщень воно повертається на автоматичне місце
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Розміщує позначення точки підключення символу ліворуч, праворуч, зверху або знизу від неї та зсуває його; без сторони та зсуву воно знову розміщується автоматично
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Розміщує ряд корпусу в приміщенні (3D-вигляд усіх корпусів); без x і z ряд розміщується за планом установки або поруч з іншими рядами
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Розміщує ім'я та перехресне посилання точок розриву з одного боку стрілки або вручну зі зміщенням від точки вставки
@@ -966,6 +970,7 @@ Switches the project options with a condition by the configurator options	Пер
 Symbol id	Ідентифікатор символу
 Symbol ids	Ідентифікатори символів
 Symbol key from list_symbols	Ключ символу з list_symbols
+Symbol {} draws no contact image	Символ {} не відображає контакти
 Symbol {} has no connection point {}	Символ {} не має точки підключення {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Символи, проводи, тексти, визначення кабелів і з’єднань на сторінках схем
 T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або none
@@ -1125,6 +1130,7 @@ Vertical pitch of the pattern in mm	Вертикальний крок масив
 Voltage, e.g. 400 V AC	Напруга, напр. 400 V AC
 What it is: motor, valve, sensor, …	Що це: двигун, клапан, датчик, …
 What the circuit is to do, e.g. a motor starter with overload relay	Що має робити коло, наприклад пускач двигуна з реле перевантаження
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Де відображаються контакти: symbol (під символом, за замовчуванням) або bottom (унизу сторінки)
 Which line the position is on: top (first), middle or bottom (last)	На якому рядку розташована позиція: top (перший), middle або bottom (останній)
 Who accepted it	Хто його прийняв
 Whole words only	Лише цілі слова
@@ -1155,6 +1161,7 @@ Z of the point in mm from the rear wall of the enclosure	Z точки в мм в
 along needs the side auto	along потребує сторони auto
 any, wires, cables or tubes	any, wires, cables або tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) або document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (місце проєкту), symbol (під символом) або bottom (унизу сторінки); скасовує розміщення вручну
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left або right; відкидає тексти, розміщені вручну
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip або adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle або auto (за налаштуванням наконечників компонування)

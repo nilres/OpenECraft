@@ -164,6 +164,7 @@ Allow in this chat	Bu sohbette izin ver
 Allow until the editor closes	Düzenleyici kapanana kadar izin ver
 Along:	Birlikte:
 Also copy revisions, baselines and review records	Revizyonları, referans sürümleri ve inceleme kayıtlarını da kopyala
+Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
 Altitude	Rakım
 Always	Her zaman
@@ -198,6 +199,7 @@ Archive project…	Projeyi arşivle…
 Arms	Kollar
 Array	Dizi
 As defined by the check	Kontrolün tanımladığı gibi
+As set for the project	Projede ayarlandığı gibi
 As the rules say ({})	Kurallara göre ({})
 Ask	Sor
 Ask again before this change	Bu değişiklikten önce yeniden sor
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Telleri ata: bun
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Şebekedeki asenkron motorlar en yüksek kısa devre akımını artırır (IEC 60909-0)
 At least, mm (0: any)	En az, mm (0: herhangi)
 At most, mm (0: any)	En çok, mm (0: herhangi)
+At the bottom of the page	Sayfanın altında
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	En yüksek ortam sıcaklığında; ısıtıcı çiğ noktasını korur. 0 = dikkate alınmaz
 At the origin	Orijinde
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Besleme noktasında: Ik3 maks {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Otomatik yerleştirme
 Automatic: {}	Otomatik: {}
 Avoid:	Kaçın:
 Back	Geri
+Back to its automatic place	Otomatik yerine geri al
 Back to main window	Ana pencereye geri al
 Back to the project (Esc)	Projeye dön (Esc)
 Back-up up to (kA)	Yedek koruma sınırı (kA)
@@ -251,6 +255,7 @@ Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
 Bayed to the right of	Şunun sağına yan yana bağlı
 Becomes section {}	{} bölümü olur
+Below the symbol	Sembolün altında
 Bend radius	Bükülme yarıçapı
 Bend radius cables	Bükme yarıçapı kablolar
 Bend radius in drag chains	Enerji zincirlerinde bükülme yarıçapı
@@ -486,7 +491,9 @@ Connectors	Konnektörler
 Connects free connection points of the selected symbols with facing ones	Seçili sembollerin boş bağlantı noktalarını karşılarındakilerle bağlar
 Connects to the project server and shows its projects, without the project of the last session	Proje sunucusuna bağlanır ve projelerini gösterir, son oturumun projesi olmadan
 Consecutive addresses from the start byte, in schematic order	Başlangıç baytından itibaren şema sırasına göre ardışık adresler
-Contact image below coils	Bobinlerin altında kontak görüntüsü
+Contact image	Kontak görüntüsü
+Contact image of coils and overload relays	Bobinlerin ve termik rölelerin kontak görüntüsü
+Contact image placed by hand	Kontak görüntüsü elle yerleştirildi
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Etkin olmayan bir seçeneğin içeriği gizlidir: çizilmez, değerlendirilmez, raporlanmaz veya dışa aktarılmaz.
 Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Yerleştirmek için seçili sembolün bir bağlantı noktası tanımını sürükleyin.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Yalnızca o ucu taşımak için seçili bir telin ucunu sürükleyin. Alt ile sürüklemek Bağlantıları koru ayarını tersine çevirir.
 Drag an entry into the page, or click it and then click into the page.	Bir girişi sayfaya sürükleyin veya tıklayıp ardından sayfaya tıklayın.
+Drag the contact image of a selected symbol to place it by hand.	Elle yerleştirmek için seçili bir sembolün kontak görüntüsünü sürükleyin.
+Drag the contact image of the selected symbol to place it.	Yerleştirmek için seçili sembolün kontak görüntüsünü sürükleyin.
 Drag the core designation or the cable tag of the selected wire to place it.	Yerleştirmek için seçili telin damar tanımını veya kablo etiketini sürükleyin.
 Drag the name or the cross reference of the selected point to place it.	Yerleştirmek için seçili noktanın adını veya çapraz referansını sürükleyin.
 Drag the tag of the selected symbol to place it.	Yerleştirmek için seçili sembolün etiketini sürükleyin.
@@ -1304,6 +1313,7 @@ Modifier keys	Değiştirici tuşlar
 Module area	Modül alanı
 Module part; its size comes from the part	Modül parçası; boyutu parçadan gelir
 Modules on top of each other on a table	Bir masada üst üste modüller
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motor koruma şalterleri, devre kesiciler ve diğer ana işlevler yardımcı kontaklarını listeler
 Motors feed the short circuit	Motorlar kısa devreyi besler
 Mounted on	Montaj yeri
 Mounting assistant: the panel items in mounting order with their place and part	Montaj yardımcısı: montaj sırasına göre pano öğeleri, yerleri ve parçalarıyla

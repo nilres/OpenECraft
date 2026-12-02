@@ -159,6 +159,15 @@ name of another page (a top-level page `19` beside `1.4.19`). *Default for new
 projects* below the page setting is a user setting: the page naming of the projects
 created with *New project* (a project template carries its own).
 
+Coils and thermal overload relays draw their contact image below the symbol, right of
+its connection points, so that it stays clear of the conductors of all poles. *Contact
+image of coils and overload relays* switches it off; *Also for other devices with
+auxiliary contacts* gives motor protection switches, circuit breakers and the other main
+functions one too, listing their contacts. *Below the symbol* or *At the bottom of the
+page* sets where it goes; a symbol can have its own place in *Property placement*, and
+dragging the contact image of a selected symbol places it by hand (*Reset* puts it back).
+Commands: `set_cross_references --contact_image_place`, `place_contact_image`.
+
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow
 left or up) only to the outgoing points of the previous such page, so that a `+24V`

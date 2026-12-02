@@ -184,6 +184,16 @@ junto a `1.4.19`). *Predeterminado para proyectos nuevos* bajo el ajuste de la p
 un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo proyecto*
 (una plantilla de proyecto trae el suyo).
 
+Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
+derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
+polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
+otros dispositivos con contactos auxiliares* da una también a los guardamotores, los
+interruptores automáticos y las demás funciones principales, con sus contactos. *Debajo
+del símbolo* o *En la parte inferior de la página* fija dónde va; un símbolo puede tener
+su propia posición en *Colocación de propiedades*, y arrastrar la imagen de contactos de
+un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). Comandos:
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
 un punto entrante (flecha a la izquierda o hacia arriba) solo a los puntos salientes de

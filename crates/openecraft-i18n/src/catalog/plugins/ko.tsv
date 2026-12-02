@@ -253,7 +253,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0:
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
 Draw a circuit	회로 그리기
-Draw the contact image below coils (default true)	코일 아래에 접점 이미지 그리기(기본값 true)
+Draw the contact image of coils and overload relays (default true)	코일과 열동형 과부하 계전기의 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
 Draw wires in their colour	전선을 해당 색상으로 그리기
 Draw wires to the connection points facing its free arms	비어 있는 가지를 마주하는 접속점까지 연결선을 그립니다
@@ -675,6 +675,7 @@ Other aspect (#) the box sets; empty = inherited	박스가 설정하는 기타 �
 Other aspect filter (#)	기타 측면 필터(#)
 Other end of the wire, e.g. -X1:3: only this wire	전선의 다른 끝(예: -X1:3): 이 전선만
 Other end, e.g. -X1:3	다른 쪽 끝(예: -X1:3)
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	다른 주 기능(모터 보호 스위치, 차단기 …)도 보조 접점의 접점 이미지 그리기(기본값 false)
 Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	직선 구간의 외부 길이(mm, 예: 200, 150, 300)
 Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
@@ -717,6 +718,8 @@ Part {} has no function with a symbol	부품 {}에는 기호가 있는 기능이
 Parts phased out or discontinued	단종 예정 또는 단종된 부품
 Pass ids or pages	ID 또는 페이지를 지정하세요
 Path function text: function text of the functions in its column that have none	경로 기능 텍스트: 해당 열에서 기능 텍스트가 없는 기능의 기능 텍스트
+Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
+Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	스테이션에 PLC 카드(I/O 모듈)를 장착합니다: 랙, 슬롯, 시작 주소 및 장치 설명. 해당 점의 주소를 다시 지정합니다
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	네 연결선이 만나는 지점에 브리지를 배치합니다. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽, 다음 왼쪽 / 위쪽, 다음 오른쪽 / 아래쪽으로 갑니다
@@ -729,6 +732,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	필드 경로 네트워크의 노드에 외함(+CAB1), 장치(-M1) 또는 기계 위치(+M1)를 배치합니다
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	면에 외함 부속품(팬, 필터, 케이블 글랜드, 조명, 손잡이, PE 바)을 배치합니다
 Places of the group (0 = not limited)	그룹의 자리(0 = 제한 없음)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	코일, 열동형 과부하 계전기 또는 다른 주 기능의 접점 이미지를 심볼 아래, 페이지 아래쪽 또는 수동으로 배치합니다. 위치와 오프셋이 없으면 자동 위치로 돌아갑니다
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	심볼 연결 지점의 명칭을 왼쪽, 오른쪽, 위 또는 아래에 배치하고 이동합니다. 위치와 이동을 지정하지 않으면 다시 자동으로 배치합니다
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	외함의 열 배치를 공간에 배치합니다(모든 외함의 3D 보기). x와 z가 없으면 플랜트 레이아웃에 따라 또는 다른 열 배치 옆에 배치됩니다
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	중단점의 이름과 상호 참조를 화살표의 한쪽에 또는 삽입점으로부터의 오프셋으로 수동 배치합니다
@@ -959,6 +963,7 @@ Switches the project options with a condition by the configurator options	조건
 Symbol id	심볼 ID
 Symbol ids	심볼 ID
 Symbol key from list_symbols	list_symbols의 심볼 키
+Symbol {} draws no contact image	심볼 {}은(는) 접점 이미지를 그리지 않습니다
 Symbol {} has no connection point {}	심볼 {}에 연결 지점 {}이(가) 없습니다
 Symbols, wires, texts, cable and connection definitions on schematic pages	회로도 페이지의 심볼, 전선, 텍스트, 케이블 및 연결 정의
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
@@ -1118,6 +1123,7 @@ Vertical pitch of the pattern in mm	패턴의 세로 간격(mm)
 Voltage, e.g. 400 V AC	전압(예: 400 V AC)
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
 What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	접점 이미지를 그리는 위치: symbol(심볼 아래, 기본값) 또는 bottom(페이지 아래쪽)
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
@@ -1148,6 +1154,7 @@ Z of the point in mm from the rear wall of the enclosure	외함 후면 벽부터
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto(프로젝트 위치), symbol(심볼 아래) 또는 bottom(페이지 아래쪽). 수동 배치를 취소합니다
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left 또는 right. 수동으로 배치된 텍스트를 버립니다
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip 또는 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle 또는 auto(레이아웃의 페룰 설정을 따름)

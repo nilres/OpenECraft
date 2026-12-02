@@ -164,6 +164,7 @@ Allow in this chat	Toestaan in deze chat
 Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
 Also copy revisions, baselines and review records	Ook revisies, baselines en reviewgegevens kopiëren
+Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Altitude	Opstellingshoogte
 Always	Altijd
@@ -198,6 +199,7 @@ Archive project…	Project archiveren…
 Arms	Armen
 Array	Veld
 As defined by the check	Zoals gedefinieerd door de controle
+As set for the project	Zoals ingesteld voor het project
 As the rules say ({})	Volgens de regels ({})
 Ask	Vragen
 Ask again before this change	Vóór deze wijziging opnieuw vragen
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Draden toewijzen
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchrone motoren aan het net verhogen de hoogste kortsluitstroom (IEC 60909-0)
 At least, mm (0: any)	Minstens, mm (0: willekeurig)
 At most, mm (0: any)	Hoogstens, mm (0: willekeurig)
+At the bottom of the page	Onder aan de pagina
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Bij de hoogste omgevingstemperatuur; de verwarming houdt het dauwpunt aan. 0 = niet meegenomen
 At the origin	In de oorsprong
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Op het voedingspunt: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automatische plaatsing
 Automatic: {}	Automatisch: {}
 Avoid:	Vermijden:
 Back	Terug
+Back to its automatic place	Terug naar de automatische plaats
 Back to main window	Terug naar het hoofdvenster
 Back to the project (Esc)	Terug naar het project (Esc)
 Back-up up to (kA)	Back-up tot (kA)
@@ -251,6 +255,7 @@ Bayed	Gekoppeld
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Gekoppeld aan de naastgelegen behuizing: geen zijwand, in plaats daarvan een koppelset
 Bayed to the right of	Rechts gekoppeld aan
 Becomes section {}	Wordt sectie {}
+Below the symbol	Onder het symbool
 Bend radius	Buigradius
 Bend radius cables	Buigradius kabels
 Bend radius in drag chains	Buigradius in sleepkettingen
@@ -486,7 +491,9 @@ Connectors	Connectoren
 Connects free connection points of the selected symbols with facing ones	Verbindt vrije aansluitpunten van de geselecteerde symbolen met tegenover elkaar liggende
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
-Contact image below coils	Contactspiegel onder spoelen
+Contact image	Contactspiegel
+Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
+Contact image placed by hand	Contactspiegel handmatig geplaatst
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
 Context	Context
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Sleep een aansluitbenaming van het geselecteerde symbool om deze te plaatsen.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Sleep een uiteinde van een geselecteerde draad om alleen dat uiteinde te verplaatsen. Slepen met Alt keert Verbindingen behouden om.
 Drag an entry into the page, or click it and then click into the page.	Sleep een item naar de pagina, of klik erop en klik daarna in de pagina.
+Drag the contact image of a selected symbol to place it by hand.	Sleep de contactspiegel van een geselecteerd symbool om deze handmatig te plaatsen.
+Drag the contact image of the selected symbol to place it.	Sleep de contactspiegel van het geselecteerde symbool om deze te plaatsen.
 Drag the core designation or the cable tag of the selected wire to place it.	Sleep de aderaanduiding of de kabelaanduiding van de geselecteerde draad om deze te plaatsen.
 Drag the name or the cross reference of the selected point to place it.	Sleep de naam of de kruisverwijzing van het geselecteerde punt om deze te plaatsen.
 Drag the tag of the selected symbol to place it.	Sleep de aanduiding van het geselecteerde symbool om deze te plaatsen.
@@ -1304,6 +1313,7 @@ Modifier keys	Combinatietoetsen
 Module area	Moduleoppervlak
 Module part; its size comes from the part	Moduleartikel; de grootte komt van het artikel
 Modules on top of each other on a table	Modules boven elkaar op een tafel
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorbeveiligingsschakelaars, vermogensschakelaars en andere hoofdfuncties tonen hun hulpcontacten
 Motors feed the short circuit	Motoren voeden de kortsluiting
 Mounted on	Gemonteerd op
 Mounting assistant: the panel items in mounting order with their place and part	Montageassistent: de elementen van de kastlay-out in montagevolgorde met hun plaats en artikel

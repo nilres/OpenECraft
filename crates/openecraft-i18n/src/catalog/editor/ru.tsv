@@ -164,6 +164,7 @@ Allow in this chat	Разрешить в этом чате
 Allow until the editor closes	Разрешить до закрытия редактора
 Along:	Вместе с:
 Also copy revisions, baselines and review records	Копировать также ревизии, базовые версии и записи проверок
+Also for other devices with auxiliary contacts	Также для других устройств со вспомогательными контактами
 Also the groups that do not fit the function definition	Также группы, не соответствующие определению функции
 Altitude	Высота над уровнем моря
 Always	Всегда
@@ -198,6 +199,7 @@ Archive project…	Архивировать проект…
 Arms	Плечи
 Array	Поле
 As defined by the check	Как задано проверкой
+As set for the project	Как задано для проекта
 As the rules say ({})	По правилам ({})
 Ask	Спросить
 Ask again before this change	Снова спрашивать перед этим изменением
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Назначен
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронные двигатели в сети увеличивают максимальный ток короткого замыкания (IEC 60909-0)
 At least, mm (0: any)	Не менее, мм (0: любое)
 At most, mm (0: any)	Не более, мм (0: любое)
+At the bottom of the page	Внизу страницы
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	При максимальной температуре окружающей среды; обогреватель поддерживает температуру выше точки росы. 0 = не учитывается
 At the origin	В начале координат
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	В точке питания: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Автоматическое размещение
 Automatic: {}	Автоматически: {}
 Avoid:	Избегать:
 Back	Назад
+Back to its automatic place	Вернуть на автоматическое место
 Back to main window	Вернуть в главное окно
 Back to the project (Esc)	Назад к проекту (Esc)
 Back-up up to (kA)	Резервная защита до (kA)
@@ -251,6 +255,7 @@ Bayed	В ряду
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Пристыкован к соседнему корпусу: без боковой стенки, вместо неё соединительный комплект
 Bayed to the right of	Пристыкован справа к
 Becomes section {}	Становится разделом {}
+Below the symbol	Под символом
 Bend radius	Радиус изгиба
 Bend radius cables	Радиус изгиба кабелей
 Bend radius in drag chains	Радиус изгиба в кабельных цепях
@@ -485,7 +490,9 @@ Connectors	Разъёмы
 Connects free connection points of the selected symbols with facing ones	Соединяет свободные точки подключения выбранных символов с обращёнными к ним
 Connects to the project server and shows its projects, without the project of the last session	Подключается к серверу проектов и показывает его проекты, без проекта последнего сеанса
 Consecutive addresses from the start byte, in schematic order	Последовательные адреса от начального байта, в порядке схемы
-Contact image below coils	Зеркало контактов под катушками
+Contact image	Зеркало контактов
+Contact image of coils and overload relays	Зеркало контактов катушек и тепловых реле
+Contact image placed by hand	Зеркало контактов размещено вручную
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Содержимое неактивной опции скрыто: оно не отображается, не обрабатывается, не включается в отчёты и не экспортируется.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
@@ -712,6 +719,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Перетащите обозначение точки подключения выбранного символа, чтобы разместить его.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Перетащите конец выбранного провода, чтобы переместить только этот конец. Перетаскивание с Alt меняет Сохранять соединения на противоположное.
 Drag an entry into the page, or click it and then click into the page.	Перетащите запись на лист или щёлкните её, а затем щёлкните на листе.
+Drag the contact image of a selected symbol to place it by hand.	Перетащите зеркало контактов выбранного символа, чтобы разместить его вручную.
+Drag the contact image of the selected symbol to place it.	Перетащите зеркало контактов выбранного символа, чтобы разместить его.
 Drag the core designation or the cable tag of the selected wire to place it.	Перетащите обозначение жилы или обозначение кабеля выбранного провода, чтобы разместить их.
 Drag the name or the cross reference of the selected point to place it.	Перетащите имя или перекрёстную ссылку выбранной точки, чтобы разместить их.
 Drag the tag of the selected symbol to place it.	Перетащите обозначение выбранного символа, чтобы разместить его.
@@ -1303,6 +1312,7 @@ Modifier keys	Клавиши-модификаторы
 Module area	Площадь модулей
 Module part; its size comes from the part	Изделие модуля; его размер берётся из изделия
 Modules on top of each other on a table	Модули друг над другом на столе
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Автоматы защиты двигателя, автоматические выключатели и другие основные функции перечисляют свои вспомогательные контакты
 Motors feed the short circuit	Двигатели подпитывают короткое замыкание
 Mounted on	Установлено на
 Mounting assistant: the panel items in mounting order with their place and part	Помощник монтажа: элементы компоновки в порядке монтажа с местом и изделием

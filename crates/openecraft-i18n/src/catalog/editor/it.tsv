@@ -164,6 +164,7 @@ Allow in this chat	Consenti in questa chat
 Allow until the editor closes	Consenti fino alla chiusura dell'editor
 Along:	Con:
 Also copy revisions, baselines and review records	Copia anche revisioni, baseline e note di revisione
+Also for other devices with auxiliary contacts	Anche per altri dispositivi con contatti ausiliari
 Also the groups that do not fit the function definition	Anche i gruppi che non corrispondono alla definizione di funzione
 Altitude	Altitudine
 Always	Sempre
@@ -198,6 +199,7 @@ Archive project…	Archivia progetto…
 Arms	Bracci
 Array	Campo
 As defined by the check	Come definito dalla verifica
+As set for the project	Come impostato per il progetto
 As the rules say ({})	Secondo le regole ({})
 Ask	Chiedi
 Ask again before this change	Chiedi di nuovo prima di questa modifica
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Assegna condutto
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	I motori asincroni sulla rete aumentano la corrente di cortocircuito massima (IEC 60909-0)
 At least, mm (0: any)	Almeno, mm (0: qualsiasi)
 At most, mm (0: any)	Al massimo, mm (0: qualsiasi)
+At the bottom of the page	In fondo alla pagina
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	Alla temperatura ambiente massima; il riscaldatore mantiene il punto di rugiada. 0 = non considerato
 At the origin	Nell'origine
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Al punto di alimentazione: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Posizionamento automatico
 Automatic: {}	Automatico: {}
 Avoid:	Evita:
 Back	Indietro
+Back to its automatic place	Torna alla posizione automatica
 Back to main window	Torna alla finestra principale
 Back to the project (Esc)	Torna al progetto (Esc)
 Back-up up to (kA)	Back-up fino a (kA)
@@ -251,6 +255,7 @@ Bayed	Affiancato
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Affiancato all'armadio vicino: nessuna parete laterale, al suo posto un kit di affiancamento
 Bayed to the right of	Affiancato a destra di
 Becomes section {}	Diventa la sezione {}
+Below the symbol	Sotto il simbolo
 Bend radius	Raggio di curvatura
 Bend radius cables	Raggio di curvatura cavi
 Bend radius in drag chains	Raggio di curvatura nelle catene portacavi
@@ -486,7 +491,9 @@ Connectors	Connettori
 Connects free connection points of the selected symbols with facing ones	Collega i punti di connessione liberi dei simboli selezionati con quelli affacciati
 Connects to the project server and shows its projects, without the project of the last session	Si collega al server dei progetti e mostra i suoi progetti, senza il progetto dell'ultima sessione
 Consecutive addresses from the start byte, in schematic order	Indirizzi consecutivi a partire dal byte iniziale, nell'ordine dello schema
-Contact image below coils	Immagine dei contatti sotto le bobine
+Contact image	Immagine dei contatti
+Contact image of coils and overload relays	Immagine dei contatti di bobine e relè termici
+Contact image placed by hand	Immagine dei contatti posizionata manualmente
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Il contenuto di un'opzione non attiva è nascosto: non viene disegnato, valutato, incluso nei report o esportato.
 Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Trascina una designazione di connessione del simbolo selezionato per posizionarla.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Trascina un'estremità di un conduttore selezionato per spostare solo quell'estremità. Trascinare con Alt inverte Mantieni collegamenti.
 Drag an entry into the page, or click it and then click into the page.	Trascina una voce nella pagina, oppure fai clic su di essa e poi nella pagina.
+Drag the contact image of a selected symbol to place it by hand.	Trascina l'immagine dei contatti di un simbolo selezionato per posizionarla manualmente.
+Drag the contact image of the selected symbol to place it.	Trascina l'immagine dei contatti del simbolo selezionato per posizionarla.
 Drag the core designation or the cable tag of the selected wire to place it.	Trascina la designazione dell'anima o la sigla del cavo del filo selezionato per posizionarle.
 Drag the name or the cross reference of the selected point to place it.	Trascina il nome o il riferimento incrociato del punto selezionato per posizionarlo.
 Drag the tag of the selected symbol to place it.	Trascina la sigla del simbolo selezionato per posizionarla.
@@ -1304,6 +1313,7 @@ Modifier keys	Tasti modificatori
 Module area	Superficie dei moduli
 Module part; its size comes from the part	Articolo del modulo; la sua dimensione viene dall'articolo
 Modules on top of each other on a table	Moduli uno sopra l'altro su un tavolo
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Salvamotori, interruttori automatici e altre funzioni principali elencano i loro contatti ausiliari
 Motors feed the short circuit	I motori alimentano il cortocircuito
 Mounted on	Montato su
 Mounting assistant: the panel items in mounting order with their place and part	Assistente di montaggio: gli elementi del layout nell'ordine di montaggio con posizione e articolo

@@ -162,6 +162,7 @@ Allow in this chat	このチャットで許可
 Allow until the editor closes	エディターを閉じるまで許可
 Along:	添付:
 Also copy revisions, baselines and review records	リビジョン、ベースライン、レビュー記録もコピー
+Also for other devices with auxiliary contacts	補助接点を持つほかの機器にも
 Also the groups that do not fit the function definition	機能定義に適合しないグループも含める
 Altitude	標高
 Always	常に
@@ -196,6 +197,7 @@ Archive project…	プロジェクトをアーカイブ…
 Arms	側
 Array	アレイ
 As defined by the check	チェックの定義どおり
+As set for the project	プロジェクトの設定どおり
 As the rules say ({})	規則に従う ({})
 Ask	質問
 Ask again before this change	この変更の前に再度確認
@@ -217,6 +219,7 @@ Assign wires: select them in the schematic › Assign to cable.	電線の割り�
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	系統に接続された誘導電動機が最大短絡電流を増加させます (IEC 60909-0)
 At least, mm (0: any)	最小、mm（0：任意）
 At most, mm (0: any)	最大、mm（0：任意）
+At the bottom of the page	ページの下部
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	最高周囲温度時。ヒーターが露点を維持します。0 = 考慮しない
 At the origin	原点に
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	受電点: Ik3 max {} kA、Ik1 min {} kA
@@ -234,6 +237,7 @@ Automatic placement	自動配置
 Automatic: {}	自動: {}
 Avoid:	回避:
 Back	戻る
+Back to its automatic place	自動の位置に戻す
 Back to main window	メインウィンドウに戻す
 Back to the project (Esc)	プロジェクトに戻る (Esc)
 Back-up up to (kA)	バックアップの上限 (kA)
@@ -248,6 +252,7 @@ Bayed	連結
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	隣のエンクロージャーと連結: 側板なし、代わりに連結キット
 Bayed to the right of	右側に連結する相手
 Becomes section {}	セクション {} になります
+Below the symbol	シンボルの下
 Bend radius	曲げ半径
 Bend radius cables	ケーブルの曲げ半径
 Bend radius in drag chains	ケーブルキャリア内の曲げ半径
@@ -481,7 +486,9 @@ Connectors	コネクター
 Connects free connection points of the selected symbols with facing ones	選択したシンボルの空き接続ポイントを、向かい合う接続ポイントと接続します
 Connects to the project server and shows its projects, without the project of the last session	プロジェクトサーバーに接続してプロジェクトを表示します。前回のセッションのプロジェクトは開きません
 Consecutive addresses from the start byte, in schematic order	開始バイトからの連続アドレス (回路図の順序)
-Contact image below coils	コイルの下に接点イメージ
+Contact image	接点イメージ
+Contact image of coils and overload relays	コイルと熱動形過負荷継電器の接点イメージ
+Contact image placed by hand	手動で配置した接点イメージ
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	無効なオプションの内容は非表示になり、描画、評価、レポート、エクスポートの対象外になります。
 Context	コンテキスト
 Control point {} added to {}: routing again…	経由点 {}（{}）を追加しました: 再配線中…
@@ -703,6 +710,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	選択したシンボルの接続ポイントの名称をドラッグして配置します。
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	選択した電線の端をドラッグすると、その端だけを移動します。Alt を押しながらドラッグすると「接続を保持」が逆になります。
 Drag an entry into the page, or click it and then click into the page.	エントリをページにドラッグするか、クリックしてからページ内をクリックします。
+Drag the contact image of a selected symbol to place it by hand.	選択したシンボルの接点イメージをドラッグして手動で配置します。
+Drag the contact image of the selected symbol to place it.	選択したシンボルの接点イメージをドラッグして配置します。
 Drag the core designation or the cable tag of the selected wire to place it.	選択した電線の心線記号またはケーブルタグをドラッグして配置します。
 Drag the name or the cross reference of the selected point to place it.	選択したポイントの名前または相互参照をドラッグして配置します。
 Drag the tag of the selected symbol to place it.	選択したシンボルのタグをドラッグして配置します。
@@ -1282,6 +1291,7 @@ Modifier keys	モディファイアキー
 Module area	モジュール面積
 Module part; its size comes from the part	モジュール部品。サイズは部品から取得
 Modules on top of each other on a table	1 つの架台に上下に並ぶモジュール
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	モータ保護スイッチ、遮断器などの主機能が補助接点を一覧表示します
 Motors feed the short circuit	モーターが短絡電流を供給
 Mounted on	取付先
 Mounting assistant: the panel items in mounting order with their place and part	取付アシスタント: 盤アイテムを取付順に位置と部品とともに表示

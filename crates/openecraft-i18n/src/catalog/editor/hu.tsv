@@ -164,6 +164,7 @@ Allow in this chat	Engedélyezés ebben a csevegésben
 Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
 Also copy revisions, baselines and review records	A revíziók, alapállapotok és felülvizsgálati bejegyzések másolása is
+Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
 Altitude	Tengerszint feletti magasság
 Always	Mindig
@@ -198,6 +199,7 @@ Archive project…	Projekt archiválása…
 Arms	Karok
 Array	Mező
 As defined by the check	Ahogy az ellenőrzés meghatározza
+As set for the project	A projekt beállítása szerint
 As the rules say ({})	A szabályok szerint ({})
 Ask	Kérdezés
 Ask again before this change	Újbóli kérdés e módosítás előtt
@@ -219,6 +221,7 @@ Assign wires: select them in the schematic › Assign to cable.	Vezetékek hozz�
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	A hálózatra kapcsolt aszinkronmotorok növelik a legnagyobb zárlati áramot (IEC 60909-0)
 At least, mm (0: any)	Legalább, mm (0: bármennyi)
 At most, mm (0: any)	Legfeljebb, mm (0: bármennyi)
+At the bottom of the page	Az oldal alján
 At the highest ambient temperature; the heater keeps the dew point. 0 = not considered	A legmagasabb környezeti hőmérsékleten; a fűtés tartja a harmatpontot. 0 = nincs figyelembe véve
 At the origin	Az origóban
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	A betáplálási pontban: Ik3 max {} kA, Ik1 min {} kA
@@ -236,6 +239,7 @@ Automatic placement	Automatikus elhelyezés
 Automatic: {}	Automatikus: {}
 Avoid:	Kerülendő:
 Back	Vissza
+Back to its automatic place	Vissza az automatikus helyére
 Back to main window	Vissza a főablakba
 Back to the project (Esc)	Vissza a projekthez (Esc)
 Back-up up to (kA)	Tartalékvédelem eddig (kA)
@@ -251,6 +255,7 @@ Bayed	Sorolt
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	A szomszédos szekrényhez sorolva: oldalfal helyett sorolókészlet
 Bayed to the right of	Jobbra sorolva ehhez:
 Becomes section {}	{} szakasz lesz belőle
+Below the symbol	A szimbólum alatt
 Bend radius	Hajlítási sugár
 Bend radius cables	Hajlítási sugár, kábelek
 Bend radius in drag chains	Hajlítási sugár energialáncokban
@@ -486,7 +491,9 @@ Connectors	Csatlakozók
 Connects free connection points of the selected symbols with facing ones	Összeköti a kijelölt szimbólumok szabad csatlakozási pontjait a szemköztiekkel
 Connects to the project server and shows its projects, without the project of the last session	Csatlakozik a projektkiszolgálóhoz és megjeleníti a projektjeit, az utolsó munkamenet projektje nélkül
 Consecutive addresses from the start byte, in schematic order	Egymást követő címek a kezdőbájttól, a kapcsolási rajz sorrendjében
-Contact image below coils	Érintkezőtükör a tekercsek alatt
+Contact image	Érintkezőtükör
+Contact image of coils and overload relays	Tekercsek és hőkioldók érintkezőtükre
+Contact image placed by hand	Kézzel elhelyezett érintkezőtükör
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Az inaktív opció tartalma rejtve van: nem kerül megrajzolásra, kiértékelésre, kimutatásba vagy exportálásra.
 Context	Kontextus
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
@@ -713,6 +720,8 @@ Drag a building to move it · R: turn the building under the pointer by 90° · 
 Drag a connection point designation of the selected symbol to place it.	Húzza a kijelölt szimbólum egy csatlakozásmegnevezését az elhelyezéséhez.
 Drag an end of a selected wire to move only that end. Alt-drag reverses Keep connections.	Egy kijelölt vezeték végét húzva csak azt a véget mozgatja. Az Alt lenyomásával végzett húzás megfordítja a Kapcsolatok megtartása beállítást.
 Drag an entry into the page, or click it and then click into the page.	Húzzon egy bejegyzést az oldalra, vagy kattintson rá, majd az oldalra.
+Drag the contact image of a selected symbol to place it by hand.	Húzza egy kijelölt szimbólum érintkezőtükrét a kézi elhelyezéshez.
+Drag the contact image of the selected symbol to place it.	Húzza a kijelölt szimbólum érintkezőtükrét az elhelyezéséhez.
 Drag the core designation or the cable tag of the selected wire to place it.	Húzza a kijelölt vezeték érjelölését vagy kábelazonosítóját az elhelyezéséhez.
 Drag the name or the cross reference of the selected point to place it.	Húzza a kijelölt pont nevét vagy kereszthivatkozását az elhelyezéséhez.
 Drag the tag of the selected symbol to place it.	Húzza a kijelölt szimbólum azonosítóját az elhelyezéséhez.
@@ -1304,6 +1313,7 @@ Modifier keys	Módosítóbillentyűk
 Module area	Modulfelület
 Module part; its size comes from the part	Modul alkatrész; mérete az alkatrészből származik
 Modules on top of each other on a table	Egymás fölötti modulok egy asztalon
+Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	A motorvédő kapcsolók, megszakítók és más fő funkciók felsorolják segédérintkezőiket
 Motors feed the short circuit	A motorok táplálják a zárlatot
 Mounted on	Szerelve erre
 Mounting assistant: the panel items in mounting order with their place and part	Szerelési asszisztens: az elrendezési elemek szerelési sorrendben, helyükkel és alkatrészükkel

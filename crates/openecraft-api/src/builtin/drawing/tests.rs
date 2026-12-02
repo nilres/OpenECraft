@@ -775,6 +775,28 @@ fn connection_point_designations_are_placed_and_reset() {
 }
 
 #[test]
+fn contact_images_are_placed_at_the_bottom_or_by_hand_and_reset() {
+    let mut s = new_session();
+    let relay = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "ol3", "x": 100, "y": 100, "tag": "-F1" })).unwrap();
+    let id = relay["id"].clone();
+    assert!(run(&mut s, "place_contact_image", json!({ "page": "1", "id": id })).unwrap_err().contains("no contact image"));
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "nc", "x": 300, "y": 60, "tag": "-F1" })).unwrap();
+    let auto = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id })).unwrap();
+    assert_eq!((auto["place"].as_str(), auto["by_hand"].as_bool(), auto["rows"].as_u64()), (Some("auto"), Some(false), Some(1)), "{auto}");
+    let bottom = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "bottom" })).unwrap();
+    assert_eq!(bottom["place"].as_str(), Some("bottom"));
+    assert!(bottom["y"].as_f64().unwrap() > auto["y"].as_f64().unwrap() + 100.0, "{bottom}");
+    let placed = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "x": -20, "y": 30 })).unwrap();
+    assert_eq!((placed["by_hand"].as_bool(), placed["x"].as_f64(), placed["y"].as_f64()), (Some(true), Some(80.0), Some(130.0)), "{placed}");
+    // Kept in the saved project.
+    let prj = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].contact_image_offset, Some(p(-20.0, 30.0)));
+    let reset = run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "auto" })).unwrap();
+    assert_eq!(reset, auto);
+    assert!(run(&mut s, "place_contact_image", json!({ "page": "1", "id": id, "place": "top" })).is_err());
+}
+
+#[test]
 fn interruption_texts_are_placed_on_a_side_or_by_hand() {
     let mut s = new_session();
     let a = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 80, "rotation": 270, "label": "L1_OUT" })).unwrap()["id"].as_u64().unwrap();

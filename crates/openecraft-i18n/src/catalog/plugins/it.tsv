@@ -255,7 +255,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Fattore di contemporan
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Porte e finestre: left_in (predefinito, cerniere a sinistra viste dall'interno, apre nel locale), right_in, left_out, right_out, slide_left o slide_right
 Draw a circuit	Disegna un circuito
-Draw the contact image below coils (default true)	Disegna l'immagine dei contatti sotto le bobine (predefinito true)
+Draw the contact image of coils and overload relays (default true)	Disegna l'immagine dei contatti di bobine e relè termici (predefinito true)
 Draw the junction as a connection dot; its routing stays	Disegnare il pezzo a T come punto di collegamento; il suo instradamento resta
 Draw wires in their colour	Disegna i conduttori nel loro colore
 Draw wires to the connection points facing its free arms	Disegnare conduttori verso i punti di collegamento rivolti ai suoi bracci liberi
@@ -681,6 +681,7 @@ Other aspect (#) the box sets; empty = inherited	Altro aspetto (#) impostato dal
 Other aspect filter (#)	Filtro altro aspetto (#)
 Other end of the wire, e.g. -X1:3: only this wire	Altra estremità del filo, ad es. -X1:3: solo questo filo
 Other end, e.g. -X1:3	Altra estremità, ad es. -X1:3
+Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Anche altre funzioni principali (salvamotori, interruttori automatici …) disegnano un'immagine dei loro contatti ausiliari (predefinito false)
 Outer diameter in mm, 0 = estimated	Diametro esterno in mm, 0 = stimato
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lunghezze esterne dei tratti dritti, mm, ad es. 200, 150, 300
 Overlap of nibbling hits (0 … 0.9)	Sovrapposizione dei colpi di roditura (0 … 0.9)
@@ -724,6 +725,8 @@ Part {} has no function with a symbol	L'articolo {} non ha funzioni con simbolo
 Parts phased out or discontinued	Articoli in dismissione o fuori produzione
 Pass ids or pages	Indica ID o pagine
 Path function text: function text of the functions in its column that have none	Testo di funzione del percorso: testo di funzione delle funzioni nella sua colonna che non ne hanno uno
+Placed by hand: X offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento X del primo contatto dal punto di inserimento in mm
+Placed by hand: Y offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento Y del primo contatto dal punto di inserimento in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnaposto KEY=valore; KEY2=valore (può usare {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Inserisce una scheda PLC (modulo I/O) in una stazione: rack, slot, indirizzi iniziali e descrizione dispositivo; reindirizza i suoi punti
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Colloca un ponte dove si incontrano quattro conduttori: il collegamento entra da un lato e va agli altri tre, prima all'opposto, poi al sinistro / superiore, poi al destro / inferiore
@@ -736,6 +739,7 @@ Places a symbol on a page. Without a tag the next free one is used; auxiliary co
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Posiziona un armadio (+CAB1), un dispositivo (-M1) o un luogo macchina (+M1) su un nodo della rete dei percorsi cavi
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Posiziona un accessorio dell'armadio (ventilatore, filtro, pressacavo, lampada, maniglia, barra PE) su una faccia
 Places of the group (0 = not limited)	Posti del gruppo (0 = illimitato)
+Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place	Posiziona l'immagine dei contatti di una bobina, di un relè termico o di un'altra funzione principale sotto il simbolo, in fondo alla pagina o manualmente; senza posizione e spostamenti torna alla posizione automatica
 Places the designation of a connection point of a symbol on a side and shifts it; without side and shift it is placed automatically again	Posiziona la designazione di un punto di connessione di un simbolo a sinistra, a destra, sopra o sotto di esso e la sposta; senza lato né spostamento viene di nuovo posizionata automaticamente
 Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups	Posiziona la fila di armadi di un armadio nella stanza (vista 3D di tutti gli armadi); senza x e z viene posizionata in base al layout dell'impianto o accanto alle altre file di armadi
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Posiziona il nome e il riferimento incrociato dei punti di interruzione su un lato della freccia o manualmente con uno scostamento dal punto di inserimento
@@ -966,6 +970,7 @@ Switches the project options with a condition by the configurator options	Commut
 Symbol id	ID simbolo
 Symbol ids	ID simboli
 Symbol key from list_symbols	Chiave del simbolo da list_symbols
+Symbol {} draws no contact image	Il simbolo {} non disegna un'immagine dei contatti
 Symbol {} has no connection point {}	Il simbolo {} non ha il punto di connessione {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboli, conduttori, testi, definizioni di cavo e di collegamento sulle pagine di schema
 T-connections: dot, large_dot or none	Giunzioni a T: dot, large_dot o none
@@ -1125,6 +1130,7 @@ Vertical pitch of the pattern in mm	Passo verticale della matrice in mm
 Voltage, e.g. 400 V AC	Tensione, ad es. 400 V AC
 What it is: motor, valve, sensor, …	Che cos'è: motore, valvola, sensore, …
 What the circuit is to do, e.g. a motor starter with overload relay	Cosa deve fare il circuito, ad es. un avviatore motore con relè di sovraccarico
+Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Dove vengono disegnate le immagini dei contatti: symbol (sotto il simbolo, predefinito) o bottom (in fondo alla pagina)
 Which line the position is on: top (first), middle or bottom (last)	Riga su cui si trova la posizione: top (prima), middle o bottom (ultima)
 Who accepted it	Chi lo ha accettato
 Whole words only	Solo parole intere
@@ -1155,6 +1161,7 @@ Z of the point in mm from the rear wall of the enclosure	Z del punto in mm dalla
 along needs the side auto	along richiede il lato auto
 any, wires, cables or tubes	any, wires, cables o tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) o document (&)
+auto (the place of the project), symbol (below the symbol) or bottom (at the bottom of the page); drops the place by hand	auto (posizione del progetto), symbol (sotto il simbolo) o bottom (in fondo alla pagina); elimina la posizione manuale
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left o right; scarta i testi posizionati manualmente
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip o adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle o auto (secondo l'impostazione dei puntalini del layout)
