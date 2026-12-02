@@ -201,7 +201,7 @@ ci-dessous peuvent y être essayées.
   position, taille et article). *Câblage › Mode tablette* agrandit les textes et les
   boutons pour un écran tactile.
 - Les plans de perçage (*Espace de montage › Données CN*) et l'implantation d'armoire en
-  3D (STEP, glTF, JT, IFC, *Fichier › Export*) sont exportés pour la fabrication.
+  3D (STEP, glTF, JT, IFC, SolidCraft, *Fichier › Export*) sont exportés pour la fabrication.
 
 ## 11. Sortie
 

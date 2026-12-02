@@ -234,7 +234,7 @@ fn export_icon(e: &openecraft_api::Exporter) -> Icon {
         "pdf" | "html" => Icon::Print,
         "svg" => Icon::Image,
         "dxf" | "dwg" => Icon::Line,
-        "gltf" | "stp" | "igs" | "ifc" | "jt" | "x_t" => Icon::Cube,
+        "gltf" | "stp" | "igs" | "ifc" | "jt" | "x_t" | "sc" => Icon::Cube,
         "csv" | "xlsx" => Icon::Table,
         _ => Icon::Upload,
     }

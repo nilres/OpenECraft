@@ -31,7 +31,7 @@ impl FileKind for Purpose {
             Purpose::Logo => (tr("Images (PNG, JPEG, GIF, WebP, SVG)"), &["png", "jpg", "jpeg", "gif", "webp", "svg"]),
             Purpose::Attachment => (
                 tr("Part files (documents, images, models, macros)"),
-                &["pdf", "png", "jpg", "jpeg", "gif", "webp", "svg", "dxf", "dwg", "step", "stp", "igs", "iges", "x_t", "x_b", "stl", "obj", "jt", "ifc", "json", "xml", "txt", "csv", "zip"],
+                &["pdf", "png", "jpg", "jpeg", "gif", "webp", "svg", "dxf", "dwg", "step", "stp", "igs", "iges", "x_t", "x_b", "stl", "obj", "jt", "ifc", "sc", "json", "xml", "txt", "csv", "zip"],
             ),
         }
     }

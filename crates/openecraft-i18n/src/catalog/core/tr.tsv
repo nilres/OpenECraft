@@ -687,6 +687,7 @@ Hand	Manuel
 Hardware version	Donanım sürümü
 Harness nailboard drawing to scale (SVG)	Ölçekli kablo demeti çivili tahta çizimi (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kablo demeti {}: {} – {} bağlantısı şemada mevcut değil
+Harnesses in 3D (SolidCraft)	3D kablo demetleri (SolidCraft)
 Hazardous area zone	Tehlikeli bölge
 Heat exchanger	Isı eşanjörü
 Heater	Isıtıcı
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	KiCad kart dosyası değil (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	KiCad net listesi değil (KiCad'de: File › Export › Netlist, biçim KiCad)
 Not a KiCad symbol library (.kicad_sym)	KiCad sembol kütüphanesi değil (.kicad_sym)
 Not a PDF file	PDF dosyası değil
+Not a SolidCraft design (.sc)	SolidCraft tasarımı değil (.sc)
 Not a change request file: the column \"Number\" is missing	Değişiklik talebi dosyası değil: \"Number\" sütunu eksik
 Not a change request file: {}	Değişiklik talebi dosyası değil: {}
 Not a check scheme: {}	Kontrol şeması değil: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	3D pano yerleşimi (IGES)
 Panel layout in 3D (JT)	3D pano yerleşimi (JT)
 Panel layout in 3D (Parasolid XT)	3D pano yerleşimi (Parasolid XT)
 Panel layout in 3D (STEP)	3D pano yerleşimi (STEP)
+Panel layout in 3D (SolidCraft)	3D pano yerleşimi (SolidCraft)
 Panel layout in 3D (glTF)	3D pano yerleşimi (glTF)
 Panel layout in 3D for FreeCAD (macro)	FreeCAD için 3D pano yerleşimi (makro)
 Panel layout settings	Pano yerleşimi ayarları
@@ -1736,6 +1739,9 @@ The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabi
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
+The SolidCraft design has no bodies	SolidCraft tasarımında gövde yok
+The SolidCraft design is damaged	SolidCraft tasarımı hasarlı
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft tasarımı modeli olmadan kaydedilmiş: SolidCraft içinde model önbelleğiyle kaydedin
 The answer is OK, Not OK or Not applicable, not {}	Yanıt OK, Not OK veya Uygulanamaz olmalı, {} değil
 The archive contains no project	Arşiv proje içermiyor
 The archive has no manifest	Arşivin manifestosu yok

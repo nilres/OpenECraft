@@ -687,6 +687,7 @@ Hand	Käsi
 Hardware version	Laitteistoversio
 Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittakaavassa (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
+Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin
 Heater	Lämmitin
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Ei KiCad-piirilevytiedosto (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Ei KiCad-netlista (KiCadissa: File › Export › Netlist, muoto KiCad)
 Not a KiCad symbol library (.kicad_sym)	Ei KiCad-symbolikirjasto (.kicad_sym)
 Not a PDF file	Ei PDF-tiedosto
+Not a SolidCraft design (.sc)	Ei SolidCraft-mallia (.sc)
 Not a change request file: the column \"Number\" is missing	Ei muutospyyntötiedosto: sarake \"Number\" puuttuu
 Not a change request file: {}	Ei muutospyyntötiedosto: {}
 Not a check scheme: {}	Ei tarkistusskeema: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Kaappiasennus 3D-muodossa (IGES)
 Panel layout in 3D (JT)	Kaappiasennus 3D-muodossa (JT)
 Panel layout in 3D (Parasolid XT)	Kaappiasennus 3D-muodossa (Parasolid XT)
 Panel layout in 3D (STEP)	Kaappiasennus 3D-muodossa (STEP)
+Panel layout in 3D (SolidCraft)	Kaappiasennus 3D-muodossa (SolidCraft)
 Panel layout in 3D (glTF)	Kaappiasennus 3D-muodossa (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kaappiasennus 3D-muodossa FreeCADille (makro)
 Panel layout settings	Kaappiasennuksen asetukset
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mit
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
 The PDF has no pages that can be read	PDF-tiedostossa ei ole luettavia sivuja
+The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
+The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
 The answer is OK, Not OK or Not applicable, not {}	Vastaus on OK, Ei OK tai Ei sovellu, ei {}
 The archive contains no project	Arkisto ei sisällä projektia
 The archive has no manifest	Arkistossa ei ole manifestia

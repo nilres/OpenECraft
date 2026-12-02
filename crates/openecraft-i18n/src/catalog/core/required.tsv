@@ -790,6 +790,7 @@ Harness {}: the location of {} is outside the segment (0 … 1)	Kabelbaum {}: di
 Harness {}: wire {} ({} – {}) has no way through the segments	Kabelbaum {}: Leitung {} ({} – {}) hat keinen Weg durch die Segmente	Faisceau {} : le fil {} ({} – {}) n'a aucun chemin à travers les segments	Mazo {}: el cable {} ({} – {}) no tiene camino por los segmentos
 Harness {}: {} lies on segment {}, which does not exist	Kabelbaum {}: {} liegt auf Segment {}, das nicht existiert	Faisceau {} : {} se trouve sur le segment {}, qui n'existe pas	Mazo {}: {} está en el segmento {}, que no existe
 Harnesses in 3D (JT)	Kabelbäume in 3D (JT)	Faisceaux en 3D (JT)	Mazos en 3D (JT)
+Harnesses in 3D (SolidCraft)	Kabelbäume in 3D (SolidCraft)	Faisceaux en 3D (SolidCraft)	Mazos en 3D (SolidCraft)
 Harnesses in 3D (glTF)	Kabelbäume in 3D (glTF)	Faisceaux en 3D (glTF)	Mazos en 3D (glTF)
 Hazardous area zone	Ex-Zone	Zone à risque d'explosion	Zona de atmósfera explosiva
 Heat exchanger	Wärmeübertrager	Échangeur de chaleur	Intercambiador de calor
@@ -1223,6 +1224,7 @@ Not a KiCad board file (.kicad_pcb)	Keine KiCad-Platinendatei (.kicad_pcb)	Ce n'
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Keine KiCad-Netzliste (in KiCad: Datei › Exportieren › Netzliste, Format KiCad)	Ce n'est pas une liste d'équipotentielles KiCad (dans KiCad : Fichier › Exporter › Netliste, format KiCad)	No es una lista de redes de KiCad (en KiCad: Archivo › Exportar › Lista de redes, formato KiCad)
 Not a KiCad symbol library (.kicad_sym)	Keine KiCad-Symbolbibliothek (.kicad_sym)	Ce n'est pas une bibliothèque de symboles KiCad (.kicad_sym)	No es una biblioteca de símbolos de KiCad (.kicad_sym)
 Not a PDF file	Keine PDF-Datei	Ce n'est pas un fichier PDF	No es un archivo PDF
+Not a SolidCraft design (.sc)	Kein SolidCraft-Design (.sc)	Ce n'est pas une conception SolidCraft (.sc)	No es un diseño de SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Keine Änderungsantragsdatei: die Spalte \"Number\" fehlt	Pas un fichier de demandes de modification : la colonne \"Number\" manque	No es un archivo de solicitudes de cambio: falta la columna \"Number\"
 Not a change request file: {}	Keine Änderungsantragsdatei: {}	Pas un fichier de demandes de modification : {}	No es un archivo de solicitudes de cambio: {}
 Not a check scheme: {}	Kein Prüfschema: {}	Ce n'est pas un schéma de vérification : {}	No es un esquema de comprobación: {}
@@ -1398,6 +1400,7 @@ Panel layout in 3D (IGES)	Schaltschrankaufbau in 3D (IGES)	Implantation d'armoir
 Panel layout in 3D (JT)	Schaltschrankaufbau in 3D (JT)	Implantation d'armoire en 3D (JT)	Diseño de armario en 3D (JT)
 Panel layout in 3D (Parasolid XT)	Schaltschrankaufbau in 3D (Parasolid XT)	Implantation d'armoire en 3D (Parasolid XT)	Diseño de armario en 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Schaltschrankaufbau in 3D (STEP)	Implantation d'armoire en 3D (STEP)	Diseño de armario en 3D (STEP)
+Panel layout in 3D (SolidCraft)	Schaltschrankaufbau in 3D (SolidCraft)	Implantation d'armoire en 3D (SolidCraft)	Diseño de armario en 3D (SolidCraft)
 Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoire en 3D (glTF)	Diseño de armario en 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
@@ -1967,6 +1970,9 @@ The KiCad symbol library has no symbols	Die KiCad-Symbolbibliothek enthält kein
 The PDF file has no pages	Die PDF-Datei hat keine Seiten	Le fichier PDF n'a pas de pages	El archivo PDF no tiene páginas
 The PDF file has nothing to show	Die PDF-Datei enthält nichts Darstellbares	Le fichier PDF n'a rien à afficher	El archivo PDF no tiene nada que mostrar
 The PDF has no pages that can be read	Das PDF hat keine lesbaren Seiten	Le PDF n'a aucune page lisible	El PDF no tiene páginas legibles
+The SolidCraft design has no bodies	Das SolidCraft-Design enthält keine Körper	La conception SolidCraft ne contient aucun corps	El diseño de SolidCraft no tiene cuerpos
+The SolidCraft design is damaged	Das SolidCraft-Design ist beschädigt	La conception SolidCraft est endommagée	El diseño de SolidCraft está dañado
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Das SolidCraft-Design wurde ohne sein Modell gespeichert: in SolidCraft mit dem Modell-Cache speichern	La conception SolidCraft a été enregistrée sans son modèle : enregistrez-la dans SolidCraft avec le cache du modèle	El diseño de SolidCraft se guardó sin su modelo: guárdelo en SolidCraft con la caché del modelo
 The answer is OK, Not OK or Not applicable, not {}	Die Antwort ist OK, Nicht OK oder Entfällt, nicht {}	La réponse est OK, Non conforme ou Sans objet, pas {}	La respuesta es OK, No conforme o No aplicable, no {}
 The archive contains no project	Das Archiv enthält kein Projekt	L'archive ne contient aucun projet	El archivo comprimido no contiene ningún proyecto
 The archive has no manifest	Das Archiv hat kein Manifest	L'archive n'a pas de manifeste	El archivo comprimido no tiene manifiesto

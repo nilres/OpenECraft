@@ -1256,5 +1256,5 @@ connections, panel wiring, 3D routing with the route it is at, duct fill, checks
 shows the project once it is ready.
 
 The routed panel is the input of the [wiring and mounting assistants](workshop.md) and of
-the 3D exports (glTF, STEP, IGES, IFC, JT, Parasolid; see
+the 3D exports (glTF, STEP, IGES, IFC, JT, Parasolid, SolidCraft; see
 [output and data exchange](data-exchange.md)).

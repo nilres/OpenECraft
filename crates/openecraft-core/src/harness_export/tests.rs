@@ -67,6 +67,7 @@ fn the_bundle_in_3d() {
     assert!(g.contains("\"version\":\"2.0\"") && g.contains("\"-WH1\""));
     assert!(serde_json::from_str::<Value>(&g).is_ok());
     assert!(!jt(&prj, &an, Some("-WH1")).unwrap().is_empty());
+    assert!(!crate::solidcraft::read(&solidcraft(&prj, &an, Some("-WH1")).unwrap()).unwrap().bodies.is_empty());
 }
 
 #[test]

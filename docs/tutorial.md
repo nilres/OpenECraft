@@ -174,7 +174,7 @@ panel layout. Most steps below can be tried on it.
   mounting assistant (items in mounting order with place, size and part). *Wiring ›
   Tablet mode* enlarges texts and buttons for a touch screen.
 - Drilling patterns (*Layout space › NC data*), and the panel layout in 3D (STEP, glTF,
-  JT, IFC, *File › Export*) are exported for production.
+  JT, IFC, SolidCraft, *File › Export*) are exported for production.
 
 ## 11. Output
 

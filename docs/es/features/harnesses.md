@@ -23,7 +23,7 @@ de control); cada hilo se tiende por los segmentos, cada segmento tiene su diám
 haz; cinta, tubos, tubos corrugados, fundas y termorretráctil sobre (partes de)
 segmentos, clips, bridas, pasacables y soportes en posiciones concretas; la comprobación
 notifica las topologías rotas y los radios de curvatura demasiado pequeños; exportación
-del haz en 3D (glTF, JT).
+del haz en 3D (glTF, JT, SolidCraft).
 
 ## KBL
 

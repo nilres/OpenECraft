@@ -25,10 +25,12 @@ facettierte Volumenkörper mit Farben, Millimeter, z nach oben), **IGES 5.3** (M
 B-Rep-Volumenkörper mit ebenen Flächen, offene Schalen für nicht geschlossene Netze,
 Farben und Namen), **IFC4** (BIM; ein Verteiler je Gehäuse mit seinen Komponenten als
 triangulierte Elemente), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
-JT 8.1) und **Parasolid XT** (MCAD wie SolidWorks, NX, Solid Edge, Onshape;
+JT 8.1), **Parasolid XT** (MCAD wie SolidWorks, NX, Solid Edge, Onshape;
 Transmit-Text des Schemas V13 in Metern, jedes geschlossene Teil ein facettierter
 Volumenkörper, dessen koplanare Dreiecke zu ebenen Flächen zusammengefasst sind, offene
-Netze ein Flächenkörper) –
+Netze ein Flächenkörper) und **SolidCraft** (`.sc`, die Konstruktionen des parametrischen
+CAD SolidCraft; eine Komponente je Gehäuse mit einem Netzkörper je Element, Farben,
+Millimeter, z nach oben) –
 Wände, Tür, Montageplatte, Schienen, Kanäle, Sammelschienen und Betriebsmittel mit den
 3D-Modellen ihrer Artikel.
 **DXF- / DWG-Import** (*Datei › Import › DXF / DWG als Seite importieren…*): alte Zeichnungen als Grafik
@@ -209,12 +211,12 @@ ausgetauscht werden.
   Dateieigenschaften unterhalb des angezeigten Ordners durchsuchen.
 - **Import**: Eine ausgewählte Datei wird als Projekt geöffnet (`.oec`, `.oecz`), in
   die Artikeldatenbank importiert (CSV, JSON, BMEcat, EPLAN XML, EDZ, Gehäusepakete als ZIP), als 2D- / 3D-Modell eines
-  Artikels zugewiesen (SVG, STEP, IGES, Parasolid, JT, IFC, STL, OBJ – z. B. Modelle der mechanischen Konstruktion, die
+  Artikels zugewiesen (SVG, STEP, IGES, Parasolid, JT, SolidCraft, IFC, STL, OBJ – z. B. Modelle der mechanischen Konstruktion, die
   im Tresor liegen), als Seite (DXF, DWG) oder als Dokumentseite (PDF, Office-Dateien,
   Bilder) eingefügt, mit einem Konnektor der Integrationsschicht gelesen oder als
   lokale Datei gespeichert. Der Dateiname schlägt die Verwendung vor.
 - **Export**: Die Projektdatei, jeder Export von *Datei › Export* (PDF, DXF / DWG, der
-  Schaltschrankaufbau in 3D als STEP, IGES, Parasolid, JT, glTF oder IFC, Auswertungen, SPS-Tabellen, Exporte von
+  Schaltschrankaufbau in 3D als STEP, IGES, Parasolid, JT, SolidCraft, glTF oder IFC, Auswertungen, SPS-Tabellen, Exporte von
   Plugins) und die Konnektor-Exporte kommen in den angezeigten Ordner. Eine Datei
   gleichen Namens dort erhält eine neue Version (ausgecheckt, in Teilen hochgeladen,
   mit dem Kommentar eingecheckt; das Auschecken wird rückgängig gemacht, wenn etwas

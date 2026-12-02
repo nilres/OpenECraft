@@ -215,8 +215,11 @@ pub fn scene_items(prj: &Project) -> Vec<(EnclosureScene, Vec<Option<u64>>)> {
 /// The triangles of a solid in exchange coordinates: view (x right, y up, z to the
 /// door) to z up – (x, -z, y) – plus the enclosure offset.
 fn z_up(es: &EnclosureScene, solid: &Solid) -> Vec<Tri> {
-    let tf = |v: [f32; 3]| [v[0] + es.offset[0], -(v[2] + es.offset[2]), v[1] + es.offset[1]];
-    solid.triangles.iter().map(|t| t.map(tf)).collect()
+    solid.triangles.iter().map(|t| t.map(|v| z_up_point(es, v))).collect()
+}
+
+fn z_up_point(es: &EnclosureScene, v: [f32; 3]) -> [f32; 3] {
+    [v[0] + es.offset[0], -(v[2] + es.offset[2]), v[1] + es.offset[1]]
 }
 
 /// Unit normal of a triangle; `None` if it is degenerate.
@@ -242,6 +245,36 @@ pub fn jt_of(title: &str, scenes: &[EnclosureScene]) -> Vec<u8> {
         })
         .collect();
     openecraft_jt::write_jt(title, &groups)
+}
+
+/// The scene as a SolidCraft design (`.sc`): a component per enclosure with a mesh
+/// body per solid (per colour of a painted solid), z up.
+pub fn solidcraft(prj: &Project) -> Vec<u8> {
+    solidcraft_of(if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name }, &scene(prj))
+}
+
+/// Scenes as a SolidCraft design: a component per scene with a mesh body per solid.
+pub fn solidcraft_of(title: &str, scenes: &[EnclosureScene]) -> Vec<u8> {
+    // Per scene: each solid once per colour, with those triangles.
+    type Part<'a> = (&'a Solid, [u8; 3], Vec<Tri>);
+    let parts: Vec<Vec<Part>> = scenes
+        .iter()
+        .map(|es| {
+            es.solids
+                .iter()
+                .flat_map(|s| s.by_color().into_iter().map(move |(color, tris)| (s, color, tris.iter().map(|t| t.map(|v| z_up_point(es, v))).collect())))
+                .collect()
+        })
+        .collect();
+    let groups: Vec<crate::solidcraft::Group> = scenes
+        .iter()
+        .zip(&parts)
+        .map(|(es, parts)| crate::solidcraft::Group {
+            name: &es.name,
+            bodies: parts.iter().map(|(s, color, tris)| crate::solidcraft::MeshBody { name: &s.name, color: *color, transparent: s.transparent, triangles: tris }).collect(),
+        })
+        .collect();
+    crate::solidcraft::write(title, &groups)
 }
 
 /// The scene as Parasolid XT text (`.x_t`): every closed part of a solid a faceted

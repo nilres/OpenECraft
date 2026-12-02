@@ -687,6 +687,7 @@ Hand	Ruční
 Hardware version	Verze hardwaru
 Harness nailboard drawing to scale (SVG)	Výkres formovací desky kabelového svazku v měřítku (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelový svazek {}: spojení {} – {} ve schématu neexistuje
+Harnesses in 3D (SolidCraft)	Svazky vodičů ve 3D (SolidCraft)
 Hazardous area zone	Zóna s nebezpečím výbuchu
 Heat exchanger	Výměník tepla
 Heater	Topné těleso
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Není soubor desky KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Není seznam sítí KiCad (v KiCadu: File › Export › Netlist, formát KiCad)
 Not a KiCad symbol library (.kicad_sym)	Není knihovna symbolů KiCad (.kicad_sym)
 Not a PDF file	Není soubor PDF
+Not a SolidCraft design (.sc)	Není návrh SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Nejde o soubor požadavků na změnu: chybí sloupec \"Number\"
 Not a change request file: {}	Nejde o soubor požadavků na změnu: {}
 Not a check scheme: {}	Není schéma kontroly: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Rozvržení rozváděče ve 3D (IGES)
 Panel layout in 3D (JT)	Rozvržení rozváděče ve 3D (JT)
 Panel layout in 3D (Parasolid XT)	Rozvržení rozváděče ve 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Rozvržení rozváděče ve 3D (STEP)
+Panel layout in 3D (SolidCraft)	Rozvržení rozváděče ve 3D (SolidCraft)
 Panel layout in 3D (glTF)	Rozvržení rozváděče ve 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Rozvržení rozváděče ve 3D pro FreeCAD (makro)
 Panel layout settings	Nastavení rozvržení rozváděče
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
 The PDF has no pages that can be read	PDF nemá žádné čitelné stránky
+The SolidCraft design has no bodies	Návrh SolidCraft neobsahuje žádná tělesa
+The SolidCraft design is damaged	Návrh SolidCraft je poškozený
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Návrh SolidCraft byl uložen bez svého modelu: uložte ho v SolidCraft s mezipamětí modelu
 The answer is OK, Not OK or Not applicable, not {}	Odpověď je OK, Nevyhovuje nebo Nehodí se, ne {}
 The archive contains no project	Archiv neobsahuje žádný projekt
 The archive has no manifest	Archiv nemá manifest

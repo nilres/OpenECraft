@@ -21,7 +21,7 @@ edited (positions, bend radii, formboard lengths, control points); every wire is
 through the segments, each segment has its bundle diameter; tape, tubes, corrugated
 tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, grommets and
 brackets at locations; the check reports broken topologies and too small bend radii;
-export of the bundle in 3D (glTF, JT).
+export of the bundle in 3D (glTF, JT, SolidCraft).
 
 ## KBL
 

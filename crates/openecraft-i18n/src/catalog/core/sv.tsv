@@ -687,6 +687,7 @@ Hand	Hand
 Hardware version	Hårdvaruversion
 Harness nailboard drawing to scale (SVG)	Spikbräderitning för kabelstam i skala (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: förbindelse {} – {} finns inte i schemat
+Harnesses in 3D (SolidCraft)	Kabelstammar i 3D (SolidCraft)
 Hazardous area zone	Ex-zon
 Heat exchanger	Värmeväxlare
 Heater	Värmare
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Inte en KiCad-kretskortsfil (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Inte en KiCad-nätlista (i KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	Inte ett KiCad-symbolbibliotek (.kicad_sym)
 Not a PDF file	Inte en PDF-fil
+Not a SolidCraft design (.sc)	Inte en SolidCraft-design (.sc)
 Not a change request file: the column \"Number\" is missing	Inte en fil med ändringsbegäranden: kolumnen \"Number\" saknas
 Not a change request file: {}	Inte en fil med ändringsbegäranden: {}
 Not a check scheme: {}	Inte ett kontrollschema: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Skåplayout i 3D (IGES)
 Panel layout in 3D (JT)	Skåplayout i 3D (JT)
 Panel layout in 3D (Parasolid XT)	Skåplayout i 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Skåplayout i 3D (STEP)
+Panel layout in 3D (SolidCraft)	Skåplayout i 3D (SolidCraft)
 Panel layout in 3D (glTF)	Skåplayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Skåplayout i 3D för FreeCAD (makro)
 Panel layout settings	Inställningar för skåplayout
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	DXF-filen innehåller inget s
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
+The SolidCraft design has no bodies	SolidCraft-designen har inga kroppar
+The SolidCraft design is damaged	SolidCraft-designen är skadad
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-designen sparades utan sin modell: spara den i SolidCraft med modellcachen
 The answer is OK, Not OK or Not applicable, not {}	Svaret är OK, Inte OK eller Ej tillämplig, inte {}
 The archive contains no project	Arkivet innehåller inget projekt
 The archive has no manifest	Arkivet har inget manifest

@@ -4,7 +4,7 @@
 (no supplier)	(공급업체 없음)
 2D front view	2D 정면도
 2D front view (SVG)	2D 정면도(SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D 모델(STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D 모델(STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	장착 플레이트의 별도 모델(Rittal CAD 모델의 CAD_MPL 파일 등): 그 폭과 높이가 플레이트 크기가 되며 외함 중앙에 배치됨
 A short title for the problem (optional)	문제의 짧은 제목(선택 사항)
 Accessories of this part	이 부품의 액세서리

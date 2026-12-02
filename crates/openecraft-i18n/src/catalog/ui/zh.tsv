@@ -4,7 +4,7 @@
 (no supplier)	（无供应商）
 2D front view	2D 正视图
 2D front view (SVG)	2D 正视图 (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D 模型 (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D 模型 (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	安装板的单独模型（例如 Rittal CAD 模型中的 CAD_MPL 文件）：其宽度和高度成为安装板的尺寸，在机柜中居中
 A short title for the problem (optional)	问题的简短标题（可选）
 Accessories of this part	此部件的附件

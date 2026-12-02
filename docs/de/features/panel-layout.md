@@ -1423,5 +1423,5 @@ Projekt, sobald es fertig ist.
 
 Der verlegte Schaltschrank ist die Eingabe der
 [Verdrahtungs- und Montageassistenten](workshop.md) und der 3D-Exporte (glTF, STEP,
-IGES, IFC, JT, Parasolid; siehe [Ausgabe und Datenaustausch](data-exchange.md)).
+IGES, IFC, JT, Parasolid, SolidCraft; siehe [Ausgabe und Datenaustausch](data-exchange.md)).
 

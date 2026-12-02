@@ -2,11 +2,13 @@
 name = "openecraft-step"
 version.workspace = true
 edition = "2021"
-description = "STEP / IGES import of OpenECraft: B-rep models of STEP (ISO 10303-21), IGES 5.3 and Parasolid XT files tessellated into part meshes"
+description = "STEP / IGES import of OpenECraft: B-rep models of STEP (ISO 10303-21), IGES 5.3, Parasolid XT files and SolidCraft designs tessellated into part meshes"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
 openecraft-parts = { path = "../openecraft-parts" }
+# Reading SolidCraft designs (`openecraft_core::solidcraft`).
+openecraft-core = { path = "../openecraft-core" }
 # STEP is read through the `cadmpeg` backend, not monstertruck's own `step` reader.
 monstertruck-io = { version = "0.4", default-features = false, features = ["iges"] }
 cadmpeg-codec-iges = "0.4"
@@ -17,5 +19,4 @@ monstertruck-modeling = "0.4"
 parasolid-core = "0.3.7"
 
 [dev-dependencies]
-openecraft-core = { path = "../openecraft-core" }
 openecraft-xt = { path = "../openecraft-xt" }

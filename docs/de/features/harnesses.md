@@ -23,7 +23,7 @@ Nagelbrettlängen, Stützpunkte); jede Leitung wird durch die Segmente geführt,
 Segment hat seinen Bündeldurchmesser; Band, Schläuche, Wellrohre, Geflechtschläuche und
 Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Halter an
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
-Export des Bündels in 3D (glTF, JT).
+Export des Bündels in 3D (glTF, JT, SolidCraft).
 
 ## KBL
 

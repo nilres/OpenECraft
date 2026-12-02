@@ -43,7 +43,7 @@ pub fn drag_row(ui: &mut egui::Ui, drag: bool, number: &str, add: impl FnOnce(&m
 pub enum ModelKind {
     /// 2D front view (SVG).
     Front2d,
-    /// 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT).
+    /// 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft).
     Mesh3d,
     /// 3D model of the mounting plate of an enclosure: the size of its plate.
     MountingPlate,
@@ -53,7 +53,7 @@ impl FileKind for ModelKind {
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
             ModelKind::Front2d => (tr("2D front view (SVG)"), &["svg"]),
-            ModelKind::Mesh3d | ModelKind::MountingPlate => (tr("3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)"), &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt"]),
+            ModelKind::Mesh3d | ModelKind::MountingPlate => (tr("3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)"), &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]),
         }
     }
 }
@@ -67,6 +67,7 @@ pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
         "igs" | "iges" => openecraft_step::parse_iges(bytes),
         "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid(bytes),
         "jt" => openecraft_jt::parse_jt(bytes),
+        "sc" => openecraft_step::parse_solidcraft(bytes),
         _ => parse_mesh(file, bytes),
     }
 }

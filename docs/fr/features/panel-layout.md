@@ -1470,5 +1470,5 @@ cours, remplissage des goulottes, contrôles) et montre le projet une fois qu'il
 prêt.
 
 L'armoire routée est l'entrée des [assistants de câblage et de montage](workshop.md)
-et des exports 3D (glTF, STEP, IGES, IFC, JT, Parasolid ; voir
+et des exports 3D (glTF, STEP, IGES, IFC, JT, Parasolid, SolidCraft ; voir
 [sorties et échange de données](data-exchange.md)).

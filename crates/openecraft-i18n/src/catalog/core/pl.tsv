@@ -688,6 +688,7 @@ Hand	Ręcznie
 Hardware version	Wersja sprzętu
 Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w skali (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
+Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
 Heat exchanger	Wymiennik ciepła
 Heater	Grzałka
@@ -1058,6 +1059,7 @@ Not a KiCad board file (.kicad_pcb)	To nie jest plik płytki KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	To nie jest lista połączeń KiCad (w KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	To nie jest biblioteka symboli KiCad (.kicad_sym)
 Not a PDF file	To nie jest plik PDF
+Not a SolidCraft design (.sc)	To nie jest projekt SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	To nie jest plik wniosków o zmianę: brak kolumny \"Number\"
 Not a change request file: {}	To nie jest plik wniosków o zmianę: {}
 Not a check scheme: {}	To nie jest schemat kontroli: {}
@@ -1212,6 +1214,7 @@ Panel layout in 3D (IGES)	Zabudowa szafy w 3D (IGES)
 Panel layout in 3D (JT)	Zabudowa szafy w 3D (JT)
 Panel layout in 3D (Parasolid XT)	Zabudowa szafy w 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Zabudowa szafy w 3D (STEP)
+Panel layout in 3D (SolidCraft)	Zabudowa szafy w 3D (SolidCraft)
 Panel layout in 3D (glTF)	Zabudowa szafy w 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Zabudowa szafy w 3D dla FreeCAD (makro)
 Panel layout settings	Ustawienia zabudowy szafy
@@ -1740,6 +1743,9 @@ The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego,
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
+The SolidCraft design has no bodies	Projekt SolidCraft nie zawiera brył
+The SolidCraft design is damaged	Projekt SolidCraft jest uszkodzony
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Projekt SolidCraft zapisano bez modelu: zapisz go w SolidCraft z pamięcią podręczną modelu
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu

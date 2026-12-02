@@ -116,7 +116,7 @@ fn expanded(knots: &[f64], multiplicities: &[u16]) -> Vec<f64> {
 }
 
 /// Index of the knot span of `t` and the non-zero basis functions there.
-fn basis(knots: &[f64], degree: usize, count: usize, t: f64) -> (usize, Vec<f64>) {
+pub(crate) fn basis(knots: &[f64], degree: usize, count: usize, t: f64) -> (usize, Vec<f64>) {
     let mut span = degree;
     while span + 1 < count && t >= knots[span + 1] {
         span += 1;
@@ -145,10 +145,10 @@ fn homogeneous(v: &[f64]) -> [f64; 4] {
     [v.first().copied().unwrap_or(0.0), v.get(1).copied().unwrap_or(0.0), v.get(2).copied().unwrap_or(0.0), if v.len() >= 4 { v[3] } else { 1.0 }]
 }
 
-struct Spline {
-    degree: usize,
-    knots: Vec<f64>,
-    poles: Vec<[f64; 4]>,
+pub(crate) struct Spline {
+    pub(crate) degree: usize,
+    pub(crate) knots: Vec<f64>,
+    pub(crate) poles: Vec<[f64; 4]>,
 }
 
 impl Spline {
@@ -157,10 +157,10 @@ impl Spline {
         let poles: Vec<[f64; 4]> = c.control_vertices.iter().map(|v| homogeneous(v)).collect();
         (knots.len() == poles.len() + c.degree as usize + 1 && !poles.is_empty()).then_some(Spline { degree: c.degree as usize, knots, poles })
     }
-    fn range(&self) -> (f64, f64) {
+    pub(crate) fn range(&self) -> (f64, f64) {
         (self.knots[self.degree], self.knots[self.knots.len() - 1 - self.degree])
     }
-    fn at(&self, t: f64) -> V3 {
+    pub(crate) fn at(&self, t: f64) -> V3 {
         let (span, n) = basis(&self.knots, self.degree, self.poles.len(), t);
         let mut h = [0.0; 4];
         for (k, b) in n.iter().enumerate() {
@@ -823,7 +823,7 @@ fn newell(ring: &[V3]) -> V3 {
 
 /// Ear-clips rings (the largest is the outer one, the others holes) into triangles
 /// wound like the outer ring.
-fn triangulate(mut rings: Vec<Vec<V3>>) -> Vec<[V3; 3]> {
+pub(crate) fn triangulate(mut rings: Vec<Vec<V3>>) -> Vec<[V3; 3]> {
     if rings.is_empty() {
         return Vec::new();
     }

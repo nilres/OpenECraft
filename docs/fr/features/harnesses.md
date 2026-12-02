@@ -23,7 +23,7 @@ courbure, longueurs sur planche, points de contrôle) ; chaque fil est routé à
 les segments, chaque segment a son diamètre de toron ; ruban, tubes, gaines annelées,
 gaines et gaines thermorétractables sur (des parties de) segments, clips, colliers,
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
-rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT).
+rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
 
 ## KBL
 

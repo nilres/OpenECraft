@@ -687,6 +687,7 @@ Hand	Kézi
 Hardware version	Hardververzió
 Harness nailboard drawing to scale (SVG)	Kábelköteg szögestábla-rajza méretarányosan (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	{} kábelköteg: a(z) {} – {} összeköttetés nem létezik a kapcsolási rajzon
+Harnesses in 3D (SolidCraft)	Kábelkötegek 3D-ben (SolidCraft)
 Hazardous area zone	Robbanásveszélyes zóna
 Heat exchanger	Hőcserélő
 Heater	Fűtőtest
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Nem KiCad NYÁK-fájl (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Nem KiCad hálózati lista (a KiCadben: File › Export › Netlist, KiCad formátum)
 Not a KiCad symbol library (.kicad_sym)	Nem KiCad szimbólumkönyvtár (.kicad_sym)
 Not a PDF file	Nem PDF-fájl
+Not a SolidCraft design (.sc)	Nem SolidCraft-terv (.sc)
 Not a change request file: the column \"Number\" is missing	Nem módosításikérelem-fájl: hiányzik a \"Number\" oszlop
 Not a change request file: {}	Nem módosításikérelem-fájl: {}
 Not a check scheme: {}	Nem ellenőrzési séma: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Szekrényelrendezés 3D-ben (IGES)
 Panel layout in 3D (JT)	Szekrényelrendezés 3D-ben (JT)
 Panel layout in 3D (Parasolid XT)	Szekrényelrendezés 3D-ben (Parasolid XT)
 Panel layout in 3D (STEP)	Szekrényelrendezés 3D-ben (STEP)
+Panel layout in 3D (SolidCraft)	Szekrényelrendezés 3D-ben (SolidCraft)
 Panel layout in 3D (glTF)	Szekrényelrendezés 3D-ben (glTF)
 Panel layout in 3D for FreeCAD (macro)	Szekrényelrendezés 3D-ben FreeCAD-hez (makró)
 Panel layout settings	Szekrényelrendezés beállításai
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz imp
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
 The PDF has no pages that can be read	A PDF-ben nincsenek olvasható oldalak
+The SolidCraft design has no bodies	A SolidCraft-tervben nincsenek testek
+The SolidCraft design is damaged	A SolidCraft-terv sérült
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	A SolidCraft-tervet a modellje nélkül mentették: mentse a SolidCraftban a modell gyorsítótárával
 The answer is OK, Not OK or Not applicable, not {}	A válasz OK, Nem OK vagy Nem alkalmazható, nem {}
 The archive contains no project	Az archívum nem tartalmaz projektet
 The archive has no manifest	Az archívumnak nincs manifestje

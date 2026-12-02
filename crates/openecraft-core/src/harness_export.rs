@@ -324,5 +324,10 @@ pub fn jt(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, St
     Ok(crate::export3d::jt_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
 }
 
+/// The harnesses in 3D as a SolidCraft design.
+pub fn solidcraft(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, String> {
+    Ok(crate::export3d::solidcraft_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
+}
+
 #[cfg(test)]
 mod tests;

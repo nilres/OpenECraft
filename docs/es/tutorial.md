@@ -199,7 +199,7 @@ pasos siguientes se pueden probar en él.
   lugar, tamaño y artículo). *Cableado › Modo tableta* amplía los textos y los botones
   para una pantalla táctil.
 - Los patrones de taladrado (*Espacio de montaje › Datos CN*) y el diseño del armario en
-  3D (STEP, glTF, JT, IFC, *Archivo › Exportación*) se exportan para la producción.
+  3D (STEP, glTF, JT, IFC, SolidCraft, *Archivo › Exportación*) se exportan para la producción.
 
 ## 11. Salida
 

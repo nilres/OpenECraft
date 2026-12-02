@@ -4,7 +4,7 @@
 (no supplier)	(tedarikçi yok)
 2D front view	2D ön görünüm
 2D front view (SVG)	2D ön görünüm (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Montaj plakasının ayrı bir modeli (Rittal CAD modellerindeki CAD_MPL dosyası gibi): genişliği ve yüksekliği plakanın boyutu olur, panoda ortalanır
 A short title for the problem (optional)	Sorun için kısa bir başlık (isteğe bağlı)
 Accessories of this part	Bu parçanın aksesuarları

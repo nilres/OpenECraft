@@ -687,6 +687,7 @@ Hand	Hånd
 Hardware version	Hardwareversion
 Harness nailboard drawing to scale (SVG)	Sømbrætstegning af ledningsnet i målestok (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}: Forbindelsen {} – {} findes ikke i diagrammet
+Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Varmeveksler
 Heater	Varmelegeme
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Ikke en KiCad-printkortfil (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Ikke en KiCad-netliste (i KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	Ikke et KiCad-symbolbibliotek (.kicad_sym)
 Not a PDF file	Ikke en PDF-fil
+Not a SolidCraft design (.sc)	Ikke et SolidCraft-design (.sc)
 Not a change request file: the column \"Number\" is missing	Ikke en fil med ændringsanmodninger: Kolonnen \"Number\" mangler
 Not a change request file: {}	Ikke en fil med ændringsanmodninger: {}
 Not a check scheme: {}	Ikke et kontrolskema: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Tavlelayout i 3D (IGES)
 Panel layout in 3D (JT)	Tavlelayout i 3D (JT)
 Panel layout in 3D (Parasolid XT)	Tavlelayout i 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Tavlelayout i 3D (STEP)
+Panel layout in 3D (SolidCraft)	Tavlelayout i 3D (SolidCraft)
 Panel layout in 3D (glTF)	Tavlelayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Tavlelayout i 3D til FreeCAD (makro)
 Panel layout settings	Indstillinger for tavlelayout
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	DXF-filen indeholder intet, d
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
+The SolidCraft design has no bodies	SolidCraft-designet har ingen legemer
+The SolidCraft design is damaged	SolidCraft-designet er beskadiget
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-designet blev gemt uden sin model: gem det i SolidCraft med modelcachen
 The answer is OK, Not OK or Not applicable, not {}	Svaret er OK, Ikke OK eller Ikke relevant, ikke {}
 The archive contains no project	Arkivet indeholder intet projekt
 The archive has no manifest	Arkivet har intet manifest

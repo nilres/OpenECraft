@@ -687,6 +687,7 @@ Hand	Manual
 Hardware version	Versiune hardware
 Harness nailboard drawing to scale (SVG)	Desen de planșetă a cablajului la scară (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Cablajul {}: conexiunea {} – {} nu există în schemă
+Harnesses in 3D (SolidCraft)	Cablaje în 3D (SolidCraft)
 Hazardous area zone	Zonă cu pericol de explozie
 Heat exchanger	Schimbător de căldură
 Heater	Încălzitor
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Nu este un fișier de placă KiCad (.kicad_p
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Nu este o listă de conexiuni KiCad (în KiCad: File › Export › Netlist, format KiCad)
 Not a KiCad symbol library (.kicad_sym)	Nu este o bibliotecă de simboluri KiCad (.kicad_sym)
 Not a PDF file	Nu este un fișier PDF
+Not a SolidCraft design (.sc)	Nu este un proiect SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Nu este un fișier de cereri de modificare: lipsește coloana \"Number\"
 Not a change request file: {}	Nu este un fișier de cereri de modificare: {}
 Not a check scheme: {}	Nu este o schemă de verificare: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Amplasare în tablou în 3D (IGES)
 Panel layout in 3D (JT)	Amplasare în tablou în 3D (JT)
 Panel layout in 3D (Parasolid XT)	Amplasare în tablou în 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Amplasare în tablou în 3D (STEP)
+Panel layout in 3D (SolidCraft)	Amplasare în tablou în 3D (SolidCraft)
 Panel layout in 3D (glTF)	Amplasare în tablou în 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Amplasare în tablou în 3D pentru FreeCAD (macro)
 Panel layout settings	Setări amplasare în tablou
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	Fișierul DXF nu conține nim
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
+The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
+The SolidCraft design is damaged	Proiectul SolidCraft este deteriorat
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Proiectul SolidCraft a fost salvat fără modelul său: salvați-l în SolidCraft cu memoria cache a modelului
 The answer is OK, Not OK or Not applicable, not {}	Răspunsul este OK, Neconform sau Nu se aplică, nu {}
 The archive contains no project	Arhiva nu conține niciun proiect
 The archive has no manifest	Arhiva nu are manifest

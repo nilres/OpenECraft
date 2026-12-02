@@ -23,10 +23,12 @@ PLM; metres, one node per enclosure and item, colours), **STEP AP214** (MCAD;
 faceted solids with colours, millimetres, z up), **IGES 5.3** (MCAD; B-rep solids
 with planar faces, open shells for non-closed meshes, colours and names), **IFC4**
 (BIM; a distribution board per enclosure with its components as triangulated
-elements), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout) and
+elements), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
 **Parasolid XT** (MCAD such as SolidWorks, NX, Solid Edge, Onshape; transmit text of
 schema V13 in metres, every closed part a faceted solid body whose coplanar
-triangles are merged into planar faces, open meshes a sheet body) –
+triangles are merged into planar faces, open meshes a sheet body) and **SolidCraft**
+(`.sc`, the designs of the parametric CAD SolidCraft; a component per enclosure with
+a mesh body per item, colours, millimetres, z up) –
 walls, door, mounting plate, rails, ducts, busbars and devices with the 3D models of
 their parts.
 **DXF / DWG import** (*File › Import › Import DXF / DWG as page…*): old drawings as graphics
@@ -195,12 +197,12 @@ models are exchanged with the PDM system directly instead of through files.
   folder shown.
 - **Import**: a selected file is opened as the project (`.oec`, `.oecz`), imported into
   the parts database (CSV, JSON, BMEcat, EPLAN XML, EDZ, enclosure packages as ZIP), assigned as 2D / 3D model of a
-  part (SVG, STEP, IGES, Parasolid, JT, IFC, STL, OBJ – e.g. models of the mechanical design kept
+  part (SVG, STEP, IGES, Parasolid, JT, SolidCraft, IFC, STL, OBJ – e.g. models of the mechanical design kept
   in the vault), inserted as a page (DXF, DWG) or as a document page (PDF, Office files,
   images), read with a connector of the enterprise integration layer, or saved as a
   local file. The file name suggests the use.
 - **Export**: the project file, every export of *File › Export* (PDF, DXF / DWG, the
-  panel layout in 3D as STEP, IGES, Parasolid, JT, glTF or IFC, reports, PLC tables, exports of
+  panel layout in 3D as STEP, IGES, Parasolid, JT, SolidCraft, glTF or IFC, reports, PLC tables, exports of
   plugins) and the connector exports go into the folder shown. A file of the same name
   there gets a new version (checked out, uploaded in parts, checked in with the
   comment; the checkout is undone when something fails), otherwise the file is added.

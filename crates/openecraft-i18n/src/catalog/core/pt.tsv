@@ -687,6 +687,7 @@ Hand	Manual
 Hardware version	Versão de hardware
 Harness nailboard drawing to scale (SVG)	Desenho do gabarito de montagem do chicote em escala (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Chicote {}: a conexão {} – {} não existe no esquema elétrico
+Harnesses in 3D (SolidCraft)	Chicotes em 3D (SolidCraft)
 Hazardous area zone	Zona de área classificada
 Heat exchanger	Trocador de calor
 Heater	Aquecedor
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Não é um arquivo de placa do KiCad (.kicad
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Não é uma netlist do KiCad (no KiCad: File › Export › Netlist, formato KiCad)
 Not a KiCad symbol library (.kicad_sym)	Não é uma biblioteca de símbolos do KiCad (.kicad_sym)
 Not a PDF file	Não é um arquivo PDF
+Not a SolidCraft design (.sc)	Não é um projeto do SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Não é um arquivo de solicitações de alteração: a coluna \"Number\" está ausente
 Not a change request file: {}	Não é um arquivo de solicitações de alteração: {}
 Not a check scheme: {}	Não é um esquema de verificação: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Layout do painel em 3D (IGES)
 Panel layout in 3D (JT)	Layout do painel em 3D (JT)
 Panel layout in 3D (Parasolid XT)	Layout do painel em 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Layout do painel em 3D (STEP)
+Panel layout in 3D (SolidCraft)	Layout do painel em 3D (SolidCraft)
 Panel layout in 3D (glTF)	Layout do painel em 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout do painel em 3D para FreeCAD (macro)
 Panel layout settings	Configurações do layout do painel
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	O arquivo DXF não contém na
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
 The PDF has no pages that can be read	O PDF não tem páginas que possam ser lidas
+The SolidCraft design has no bodies	O projeto do SolidCraft não tem corpos
+The SolidCraft design is damaged	O projeto do SolidCraft está danificado
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	O projeto do SolidCraft foi salvo sem o seu modelo: salve-o no SolidCraft com o cache do modelo
 The answer is OK, Not OK or Not applicable, not {}	A resposta é OK, Não OK ou Não aplicável, não {}
 The archive contains no project	O arquivo compactado não contém nenhum projeto
 The archive has no manifest	O arquivo compactado não tem manifesto

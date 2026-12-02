@@ -87,7 +87,11 @@ Vista frontal 2D (SVG) y modelo 3D por artículo:
   redondeos y otras caras procedurales rellenados desde su contorno;
 - **IFC**: cuerpos teselados, facetados y extruidos de todos los productos, colocados y
   convertidos a mm;
-- **JT**: las mallas de tiras de triángulos de los archivos JT 8.
+- **JT**: las mallas de tiras de triángulos de los archivos JT 8;
+- **SolidCraft** (`.sc`): los cuerpos del modelo que SolidCraft guarda con un diseño,
+  colocados por sus componentes; planos y la forma NURBS de las caras curvas teselados
+  exactamente, cuerpos de malla tal cual. Un diseño guardado sin la caché del modelo solo
+  se lee si contiene únicamente cuerpos de malla.
 
 El modelo de la placa de montaje de una envolvente, un archivo aparte como el archivo
 `CAD_MPL_…` de los modelos CAD de Rittal, se lee con *Importar su modelo…* en *Placa de

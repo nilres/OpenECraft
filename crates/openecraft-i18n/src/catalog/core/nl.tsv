@@ -687,6 +687,7 @@ Hand	Hand
 Hardware version	Hardwareversie
 Harness nailboard drawing to scale (SVG)	Spijkerbordtekening van de kabelboom op schaal (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: verbinding {} – {} bestaat niet in het schema
+Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Warmtewisselaar
 Heater	Verwarmingselement
@@ -1056,6 +1057,7 @@ Not a KiCad board file (.kicad_pcb)	Geen KiCad-printplaatbestand (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Geen KiCad-netlijst (in KiCad: File › Export › Netlist, formaat KiCad)
 Not a KiCad symbol library (.kicad_sym)	Geen KiCad-symboolbibliotheek (.kicad_sym)
 Not a PDF file	Geen PDF-bestand
+Not a SolidCraft design (.sc)	Geen SolidCraft-ontwerp (.sc)
 Not a change request file: the column \"Number\" is missing	Geen bestand met wijzigingsverzoeken: de kolom \"Number\" ontbreekt
 Not a change request file: {}	Geen bestand met wijzigingsverzoeken: {}
 Not a check scheme: {}	Geen controleschema: {}
@@ -1212,6 +1214,7 @@ Panel layout in 3D (IGES)	Kastlay-out in 3D (IGES)
 Panel layout in 3D (JT)	Kastlay-out in 3D (JT)
 Panel layout in 3D (Parasolid XT)	Kastlay-out in 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Kastlay-out in 3D (STEP)
+Panel layout in 3D (SolidCraft)	Kastlay-out in 3D (SolidCraft)
 Panel layout in 3D (glTF)	Kastlay-out in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kastlay-out in 3D voor FreeCAD (macro)
 Panel layout settings	Instellingen kastlay-out
@@ -1738,6 +1741,9 @@ The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets w
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
+The SolidCraft design has no bodies	Het SolidCraft-ontwerp bevat geen lichamen
+The SolidCraft design is damaged	Het SolidCraft-ontwerp is beschadigd
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Het SolidCraft-ontwerp is zonder zijn model opgeslagen: sla het in SolidCraft op met de modelcache
 The answer is OK, Not OK or Not applicable, not {}	Het antwoord is OK, Niet OK of Niet van toepassing, niet {}
 The archive contains no project	Het archief bevat geen project
 The archive has no manifest	Het archief heeft geen manifest

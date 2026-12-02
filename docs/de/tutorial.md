@@ -202,7 +202,7 @@ sich daran ausprobieren.
   Platz, Größe und Artikel). *Verdrahtung › Tablet-Modus* vergrößert Texte und
   Schaltflächen für einen Touchscreen.
 - Bohrbilder (*Layoutbereich › NC-Daten*) und der Schaltschrankaufbau in 3D (STEP, glTF,
-  JT, IFC, *Datei › Export*) werden für die Fertigung exportiert.
+  JT, IFC, SolidCraft, *Datei › Export*) werden für die Fertigung exportiert.
 
 ## 11. Ausgabe
 

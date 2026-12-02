@@ -1431,5 +1431,5 @@ recorrido en curso, llenado de canaletas, comprobaciones) y muestra el proyecto 
 listo.
 
 El armario tendido es la entrada de los [asistentes de cableado y montaje](workshop.md) y
-de las exportaciones 3D (glTF, STEP, IGES, IFC, JT, Parasolid; véase
+de las exportaciones 3D (glTF, STEP, IGES, IFC, JT, Parasolid, SolidCraft; véase
 [salida e intercambio de datos](data-exchange.md)).

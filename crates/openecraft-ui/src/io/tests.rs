@@ -10,6 +10,7 @@ fn short_names_and_mime_types() {
     assert_eq!(mime_type("igs"), "model/iges");
     assert_eq!(mime_type("x_t"), "model/vnd.parasolid.transmit.text");
     assert_eq!(mime_type("jt"), "application/octet-stream");
+    assert_eq!(mime_type("sc"), "application/octet-stream");
 }
 
 #[test]

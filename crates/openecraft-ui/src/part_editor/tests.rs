@@ -55,13 +55,13 @@ fn models_are_assigned_to_the_part() {
 #[test]
 fn model_file_filters() {
     assert_eq!(ModelKind::Front2d.filter().1, &["svg"]);
-    assert_eq!(ModelKind::Mesh3d.filter().1, &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt"]);
+    assert_eq!(ModelKind::Mesh3d.filter().1, &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]);
 }
 
 #[test]
 fn files_go_to_the_reader_of_their_format() {
     let mut part = Part::default();
-    for (name, format) in [("Model.STEP", "STEP"), ("model.stp", "STEP"), ("model.IGS", "IGES"), ("model.iges", "IGES"), ("model.x_t", "Parasolid"), ("model.X_B", "Parasolid"), ("model.ifc", "IFC"), ("model.jt", "JT")] {
+    for (name, format) in [("Model.STEP", "STEP"), ("model.stp", "STEP"), ("model.IGS", "IGES"), ("model.iges", "IGES"), ("model.x_t", "Parasolid"), ("model.X_B", "Parasolid"), ("model.ifc", "IFC"), ("model.jt", "JT"), ("model.sc", "SolidCraft")] {
         let err = apply_model(&mut part, ModelKind::Mesh3d, name, b"garbage").unwrap_err();
         assert!(err.contains(format), "{name}: {err}");
     }
@@ -78,6 +78,10 @@ fn jt_and_ifc_models_are_assigned() {
     let ifc = "ISO-10303-21;\nHEADER;\nFILE_SCHEMA(('IFC4'));\nENDSEC;\nDATA;\n#1=IFCCARTESIANPOINT((0.,0.,0.));\n#2=IFCAXIS2PLACEMENT3D(#1,$,$);\n#3=IFCBLOCK(#2,5.,6.,7.);\n#4=IFCSHAPEREPRESENTATION($,'Body','CSG',(#3));\n#5=IFCPRODUCTDEFINITIONSHAPE($,$,(#4));\n#6=IFCBUILDINGELEMENTPROXY('x',$,$,$,$,$,#5,$,$);\nENDSEC;\nEND-ISO-10303-21;\n";
     apply_model(&mut part, ModelKind::Mesh3d, "part.ifc", ifc.as_bytes()).unwrap();
     assert_eq!(part.model_3d.as_ref().unwrap().size(), [5.0, 6.0, 7.0]);
+    let design = r#"{"format": "solidcraft/76", "features": [{"id": 1, "type": "mesh_import", "meshes": [{"name": "m",
+        "positions": [0, 0, 0, 4, 0, 0, 0, 9, 0, 0, 0, 2], "triangles": [0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]}]}]}"#;
+    apply_model(&mut part, ModelKind::Mesh3d, "part.sc", design.as_bytes()).unwrap();
+    assert_eq!(part.model_3d.as_ref().unwrap().size(), [4.0, 9.0, 2.0]);
 }
 
 #[test]

@@ -687,6 +687,7 @@ Hand	Manuale
 Hardware version	Versione hardware
 Harness nailboard drawing to scale (SVG)	Disegno in scala della tavola chiodata del cablaggio (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Cablaggio {}: il collegamento {} – {} non esiste nello schema
+Harnesses in 3D (SolidCraft)	Cablaggi in 3D (SolidCraft)
 Hazardous area zone	Zona Ex
 Heat exchanger	Scambiatore di calore
 Heater	Riscaldatore
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Non è un file di scheda KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Non è una netlist KiCad (in KiCad: File › Export › Netlist, formato KiCad)
 Not a KiCad symbol library (.kicad_sym)	Non è una libreria di simboli KiCad (.kicad_sym)
 Not a PDF file	Non è un file PDF
+Not a SolidCraft design (.sc)	Non è un progetto SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Non è un file di richieste di modifica: manca la colonna \"Number\"
 Not a change request file: {}	Non è un file di richieste di modifica: {}
 Not a check scheme: {}	Non è uno schema di verifica: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Layout del quadro in 3D (IGES)
 Panel layout in 3D (JT)	Layout del quadro in 3D (JT)
 Panel layout in 3D (Parasolid XT)	Layout del quadro in 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Layout del quadro in 3D (STEP)
+Panel layout in 3D (SolidCraft)	Layout del quadro in 3D (SolidCraft)
 Panel layout in 3D (glTF)	Layout del quadro in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout del quadro in 3D per FreeCAD (macro)
 Panel layout settings	Impostazioni layout quadro
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	Il file DXF non contiene null
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
+The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
+The SolidCraft design is damaged	Il progetto SolidCraft è danneggiato
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Il progetto SolidCraft è stato salvato senza il suo modello: salvarlo in SolidCraft con la cache del modello
 The answer is OK, Not OK or Not applicable, not {}	La risposta è OK, Non conforme o Non applicabile, non {}
 The archive contains no project	L'archivio non contiene alcun progetto
 The archive has no manifest	L'archivio non ha un manifest

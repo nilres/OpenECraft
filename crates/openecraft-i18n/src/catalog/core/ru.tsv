@@ -687,6 +687,7 @@ Hand	Ручное
 Hardware version	Версия аппаратного обеспечения
 Harness nailboard drawing to scale (SVG)	Чертёж плаза жгута в масштабе (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Жгут {}: соединение {} – {} отсутствует на схеме
+Harnesses in 3D (SolidCraft)	Жгуты в 3D (SolidCraft)
 Hazardous area zone	Взрывоопасная зона
 Heat exchanger	Теплообменник
 Heater	Нагреватель
@@ -1057,6 +1058,7 @@ Not a KiCad board file (.kicad_pcb)	Не файл платы KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Не список цепей KiCad (в KiCad: File › Export › Netlist, формат KiCad)
 Not a KiCad symbol library (.kicad_sym)	Не библиотека символов KiCad (.kicad_sym)
 Not a PDF file	Не файл PDF
+Not a SolidCraft design (.sc)	Не проект SolidCraft (.sc)
 Not a change request file: the column \"Number\" is missing	Не файл запросов на изменение: отсутствует столбец \"Number\"
 Not a change request file: {}	Не файл запросов на изменение: {}
 Not a check scheme: {}	Не схема проверки: {}
@@ -1211,6 +1213,7 @@ Panel layout in 3D (IGES)	Компоновка шкафа в 3D (IGES)
 Panel layout in 3D (JT)	Компоновка шкафа в 3D (JT)
 Panel layout in 3D (Parasolid XT)	Компоновка шкафа в 3D (Parasolid XT)
 Panel layout in 3D (STEP)	Компоновка шкафа в 3D (STEP)
+Panel layout in 3D (SolidCraft)	Компоновка шкафа в 3D (SolidCraft)
 Panel layout in 3D (glTF)	Компоновка шкафа в 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Компоновка шкафа в 3D для FreeCAD (макрос)
 Panel layout settings	Настройки компоновки шкафа
@@ -1737,6 +1740,9 @@ The DXF file contains nothing that can be imported	Файл DXF не содер�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
 The PDF has no pages that can be read	В PDF нет листов, которые можно прочитать
+The SolidCraft design has no bodies	В проекте SolidCraft нет тел
+The SolidCraft design is damaged	Проект SolidCraft повреждён
+The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Проект SolidCraft сохранён без модели: сохраните его в SolidCraft с кэшем модели
 The answer is OK, Not OK or Not applicable, not {}	Ответ: OK, Не OK или Не применимо, а не {}
 The archive contains no project	Архив не содержит проекта
 The archive has no manifest	В архиве нет манифеста

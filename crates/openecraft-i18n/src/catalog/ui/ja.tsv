@@ -4,7 +4,7 @@
 (no supplier)	(仕入先なし)
 2D front view	2D 正面図
 2D front view (SVG)	2D 正面図 (SVG)
-3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT)	3D モデル (STL、OBJ、STEP、IGES、Parasolid、IFC、JT)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D モデル (STL、OBJ、STEP、IGES、Parasolid、IFC、JT、SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	取付板の個別モデル (Rittal の CAD モデルの CAD_MPL ファイルなど): その幅と高さが板のサイズになり、エンクロージャーの中央に配置されます
 A short title for the problem (optional)	問題の短いタイトル（任意）
 Accessories of this part	この部品のアクセサリ

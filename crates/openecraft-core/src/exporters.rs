@@ -1,7 +1,7 @@
 //! The built-in exports as registry entries ([`Exporter`]): drawings of the pages
 //! (SVG, HTML, PDF, DXF, DWG), production and PLC lists, exchange files (AutomationML,
 //! KBL, the harness interface), the panel layout and the harnesses in 3D (glTF, STEP,
-//! IGES, IFC, JT, Parasolid XT), the exchange with KiCad and FreeCAD and the translation
+//! IGES, IFC, JT, Parasolid XT, SolidCraft), the exchange with KiCad and FreeCAD and the translation
 //! dictionary. The front ends offer them next to the exports of plugins; the language
 //! of the texts is the host's business (`translation::with_language`).
 
@@ -111,6 +111,10 @@ pub fn builtin() -> Vec<Exporter> {
         with_harnesses(prj)?;
         crate::harness_export::jt(prj, an, a.str("harness")).map(Export::Binary)
     })
+    .exporter_with("harness_solidcraft", tr_const!("Harnesses in 3D (SolidCraft)"), "sc", true, vec![HARNESSES], |prj, an, a| {
+        with_harnesses(prj)?;
+        crate::harness_export::solidcraft(prj, an, a.str("harness")).map(Export::Binary)
+    })
     .exporter_with("nailboard", tr_const!("Harness nailboard drawing to scale (SVG)"), "svg", false, vec![HARNESS], text(|prj, an, a| {
         let tag = a.req("harness");
         crate::nailboard::layout(prj, an, tag).map(|nb| crate::nailboard::svg(&nb)).ok_or_else(|| tr_fmt!("Harness {} has no wires", tag))
@@ -154,6 +158,10 @@ pub fn builtin() -> Vec<Exporter> {
         with_layout(prj)?;
         Ok(crate::export3d::parasolid(prj))
     }))
+    .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![], |prj, _, _| {
+        with_layout(prj)?;
+        Ok(Export::Binary(crate::export3d::solidcraft(prj)))
+    })
     .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(crate::kicad::net::export(prj, an))))
     .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(crate::kicad::sym::export_project(prj, a.flag("all")))))
     .exporter_with("freecad", tr_const!("Panel layout in 3D for FreeCAD (macro)"), "FCMacro", false, vec![], text(|prj, _, _| {
