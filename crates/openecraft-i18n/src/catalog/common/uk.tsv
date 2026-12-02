@@ -411,6 +411,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Off	Вимк.
 Only rows containing this text	Лише рядки з цим текстом
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.

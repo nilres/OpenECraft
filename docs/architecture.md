@@ -121,8 +121,12 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `report_blocks`, `revision`, `review`, `compare`, `simulation` (the circuits of the
    project simulated: `Circuit` with the nets as nodes and the paths through the symbols
    as branches, `Run` with the states of the devices, the time, and the voltages and
-   currents of the present switching state; `simulation::devices` tells what a symbol
-   is, `simulation::ratings` reads the data of the devices), …
+   currents of the present switching state; `simulation::models` are the device models
+   that tell what a symbol is, the built-in ones of `simulation::devices` and those of
+   plugins, `simulation::ratings` reads the data of the devices, `simulation::scenario`
+   plays the scenarios stored in the project (`model::simulation`: steps that operate
+   devices, let time pass and say what is expected) and `simulation::reports` makes the
+   tables and the issues of the project check of them), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`

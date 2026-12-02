@@ -56,6 +56,7 @@ pub mod panel;
 pub mod ops;
 pub mod functions;
 pub mod safety;
+pub mod simulation;
 pub mod rules;
 pub mod electrofluid;
 pub mod frame;
@@ -228,6 +229,9 @@ pub struct Project {
     /// Links to ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines.
     #[serde(skip_serializing_if = "integration::Integration::is_empty")]
     pub integration: integration::Integration,
+    /// Scenarios of the simulation (`crate::simulation`).
+    #[serde(skip_serializing_if = "simulation::Simulation::is_empty")]
+    pub simulation: simulation::Simulation,
     pub next_id: u64,
     /// First id this working copy of a split project gives to a new object (not
     /// stored, never compared; 0: none): see [`Project::scatter_ids`].
@@ -289,6 +293,7 @@ impl Default for Project {
             check_settings: Default::default(),
             xref: Default::default(),
             integration: Default::default(),
+            simulation: Default::default(),
             next_id: 1,
             id_floor: IdFloor::default(),
             symbol_cache: Default::default(),

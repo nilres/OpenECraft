@@ -5,6 +5,20 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Circuit simulation** (#263): the circuits of a project are simulated. Push buttons,
+  switches and protective devices are operated, relays pick up and drop out after their
+  times, on- and off-delay contacts follow, lamps light, motors run, power supplies and
+  transformers feed their circuits; every potential has its voltage and every device its
+  current and power (direct, single- and three-phase circuits). Values the project has no
+  data for are assumed and listed (report *Simulation: assumed values*). A project keeps
+  **scenarios**: steps that operate devices, let time pass and say what is expected
+  (`press -S1; wait 0.2; release -S1; expect -K1 on; expect -P1 current > 0.05`); the
+  check *Simulation scenarios* plays them and reports what they did not expect, the
+  reports *Simulation: voltages and currents* and *Simulation: scenarios* list the
+  results. Command line and MCP: `simulate`, `list_simulation_devices`,
+  `set_simulation_scenario`, `list_simulation_scenarios`, `delete_simulation_scenario`
+  and, step by step, `simulation_step`, `get_simulation_state`, `stop_simulation`. Plugins add **device models** that tell the simulation what a symbol
+  is in the circuit (`Registry::device_model`, `device_models` of external plugins).
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

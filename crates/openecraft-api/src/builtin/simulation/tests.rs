@@ -1,0 +1,120 @@
+use super::*;
+use crate::builtin::testing::*;
+use crate::{DeclaredDeviceModel, Origin, Text};
+use openecraft_core::analysis::Analysis;
+use openecraft_core::sample;
+
+fn relay() -> Session {
+    with_project(sample::example("self_holding_relay").unwrap())
+}
+
+fn device(list: &Value, tag: &str) -> Value {
+    list.as_array().unwrap().iter().find(|d| d["tag"].as_str().unwrap().ends_with(tag)).unwrap_or_else(|| panic!("no device {tag}")).clone()
+}
+
+#[test]
+fn scenarios_are_set_listed_renamed_and_deleted() {
+    let mut s = relay();
+    let v = run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.2; expect -K1 on" })).unwrap();
+    assert_eq!(v["steps"], json!(["set -S2 on", "wait 0.2", "expect -K1 on"]));
+    assert!(run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "jump" })).unwrap_err().contains("Cannot read the simulation step"));
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Stop", "description": "Stops the motor" })).unwrap();
+    assert!(run(&mut s, "set_simulation_scenario", json!({ "name": "Stop", "new_name": "Start" })).unwrap_err().contains("already exists"));
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Stop", "new_name": "Halt" })).unwrap();
+    let list = run(&mut s, "list_simulation_scenarios", json!({})).unwrap();
+    let names: Vec<&str> = list["scenarios"].as_array().unwrap().iter().map(|x| x["name"].as_str().unwrap()).collect();
+    assert_eq!(names, ["Start", "Halt"]);
+    assert_eq!(list["scenarios"][1]["description"], "Stops the motor");
+    // The scenarios are part of the project file.
+    let prj = s.project().unwrap();
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().simulation, prj.simulation);
+    run(&mut s, "delete_simulation_scenario", json!({ "name": "Halt" })).unwrap();
+    assert!(run(&mut s, "delete_simulation_scenario", json!({ "name": "Halt" })).unwrap_err().contains("No scenario named Halt"));
+}
+
+#[test]
+fn simulate_plays_steps_and_returns_the_state() {
+    let mut s = relay();
+    let v = run(&mut s, "simulate", json!({ "steps": "press -S2; wait 0.2; release -S2; wait 0.5; expect -K1 on; expect -P2 works; expect -K1 current > 100; press -X9" })).unwrap();
+    assert_eq!(v["passed"], false);
+    let passed: Vec<bool> = v["steps"].as_array().unwrap().iter().map(|x| x["passed"].as_bool().unwrap()).collect();
+    assert_eq!(passed, [true, true, true, true, true, false, false, false]);
+    assert_eq!(v["steps"][4], json!({ "step": "expect -K1 on", "time": 0.7, "passed": true }));
+    assert!(v["steps"][6]["found"].as_f64().unwrap() > 0.0);
+    assert_eq!(v["steps"][7]["error"], "unknown_device");
+    let k1 = device(&v["state"]["devices"], "-K1");
+    assert_eq!(k1["on"], true);
+    assert!(k1["current"].as_f64().unwrap() > 0.0 && k1["power"].as_f64().unwrap() > 0.0);
+    assert_eq!(v["state"]["time"], 0.7);
+    let events = v["state"]["events"].as_array().unwrap();
+    assert!(events.iter().any(|e| e["device"].as_str().unwrap().ends_with("-K1") && e["on"] == true));
+    assert!(v["state"]["potentials"].as_array().unwrap().iter().any(|p| p["fed"] == true && p["voltage"].as_f64().unwrap() > 0.0));
+    // Without steps: the circuit at rest.
+    let rest = run(&mut s, "simulate", json!({})).unwrap();
+    assert_eq!((rest["passed"].clone(), rest["state"]["time"].clone()), (json!(true), json!(0.0)));
+    assert_eq!(device(&rest["state"]["devices"], "-K1")["on"], false);
+    // A scenario of the project.
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.2; expect -K1 on" })).unwrap();
+    assert_eq!(run(&mut s, "simulate", json!({ "scenario": "Start" })).unwrap()["passed"], true);
+    assert!(run(&mut s, "simulate", json!({ "scenario": "Nope" })).unwrap_err().contains("No scenario named Nope"));
+}
+
+#[test]
+fn the_devices_of_the_circuit_are_listed() {
+    let mut s = relay();
+    let v = run(&mut s, "list_simulation_devices", json!({})).unwrap();
+    let (start, k1) = (device(&v["devices"], "-S2"), device(&v["devices"], "-K1"));
+    assert_eq!((start["drive"].as_str(), start["operable"].as_bool(), start["latching"].as_bool()), (Some("hand"), Some(true), Some(false)));
+    assert_eq!((k1["drive"].as_str(), k1["operable"].as_bool()), (Some("coil"), Some(false)));
+    assert!(k1["functions"].as_array().unwrap().contains(&json!("Coil")));
+    assert!(v["assumptions"].is_array());
+}
+
+#[test]
+fn the_check_plays_the_scenarios_and_the_reports_show_them() {
+    let mut s = relay();
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "expect -K1 on" })).unwrap();
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let found = s.plugins.check(prj, &an);
+    assert!(found.iter().any(|i| i.check == "simulation_scenarios" && i.message().ends_with("-K1 is off, expected on")));
+    for (name, rows) in [("simulation_operating_point", true), ("simulation_assumptions", false), ("simulation_scenarios", true)] {
+        let table = (s.plugins.report(name).unwrap().run)(prj, &an).unwrap();
+        assert!(!rows || !table.rows.is_empty(), "{name}");
+    }
+}
+
+/// A plugin whose model makes the start button of the example a normally closed one.
+struct Opener(String);
+
+impl Plugin for Opener {
+    fn info(&self) -> Info {
+        Info { id: "opener".into(), name: Text::Owned("Opener".into()), version: "1".into(), description: Text::Owned(String::new()) }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let model: DeclaredDeviceModel = serde_json::from_value(json!({ "name": "opener", "symbols": [self.0], "kind": "PushbuttonNc", "drive": "hand", "paths": [{ "type": "pole", "a": 0, "b": 1, "closes": false }] })).map_err(|e| e.to_string())?;
+        reg.device_model(model.model()?);
+        Ok(())
+    }
+}
+
+#[test]
+fn the_device_models_of_other_plugins_reach_the_simulation() {
+    let mut s = relay();
+    let k1_at_rest = |s: &mut Session| device(&run(s, "simulate", json!({})).unwrap()["state"]["devices"], "-K1")["on"].clone();
+    assert_eq!(k1_at_rest(&mut s), false);
+    let start = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.tag.ends_with("-S2")).unwrap().sym.clone();
+    s.plugins.add(&Opener(start), Origin::External("opener".into())).unwrap();
+    assert!(s.plugins.device_models().any(|m| m.name == "opener") && s.plugins.device_models().next().unwrap().name == "contacts");
+    assert_eq!(k1_at_rest(&mut s), true, "the start button is closed at rest");
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Rest", "steps": "expect -K1 off" })).unwrap();
+    let issues = |s: &Session| {
+        let prj = s.project().unwrap();
+        s.plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == "simulation_scenarios").count()
+    };
+    assert_eq!(issues(&s), 1);
+    s.plugins.set_enabled("opener", false);
+    assert_eq!(issues(&s), 0);
+    assert_eq!(k1_at_rest(&mut s), false);
+}

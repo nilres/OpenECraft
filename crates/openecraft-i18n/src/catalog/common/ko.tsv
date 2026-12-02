@@ -408,6 +408,7 @@ Number of down conductors (0: as many as the class needs for the walls)	인하 �
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	구조 및 식별 문자별로 회로도 순서(페이지, 열, 위에서 아래)에 따라 장치 태그에 번호를 매깁니다
 OK	OK
+Off	끄기
 Only rows containing this text	이 텍스트가 포함된 행만
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft는 보증 없이 제공됩니다. 계산과 검사는 설계를 지원하는 것이며, 자격을 갖춘 사람이 적용되는 표준과 규정에 따라 결과를 확인해야 합니다.

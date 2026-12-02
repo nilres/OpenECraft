@@ -1,0 +1,244 @@
+//! Scenarios: steps written as text, played on a circuit, and what they found.
+//!
+//! A step per line or separated by `;`:
+//!
+//! ```text
+//! press -S1                  set -S1 on
+//! release -S1                set -S1 off
+//! wait 0.5                   seconds; also `wait 500 ms`
+//! expect -K1 on              on, off, works (lit, running, energised) or idle
+//! expect -M1 current > 1.5   voltage in V, current in A or power in W, `>` or `<`
+//! ```
+
+use super::circuit::Circuit;
+use super::run::Run;
+use crate::issue::{Issue, Severity};
+use crate::model::simulation::{Expected, Quantity, Step};
+use openecraft_i18n::tr_fmt;
+
+/// Why a step failed.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Failure {
+    /// No device of the circuit has the tag.
+    Unknown,
+    /// Only its coil moves the device.
+    Fixed,
+    /// The device is not in the expected state.
+    State,
+    /// The value found instead of the expected one.
+    Value(f64),
+}
+
+/// A step that was played.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Played {
+    /// The time after the step, s.
+    pub time: f64,
+    pub failure: Option<Failure>,
+}
+
+pub struct Outcome {
+    /// Per step.
+    pub steps: Vec<Played>,
+    /// The circuit after the last step.
+    pub run: Run,
+}
+
+impl Outcome {
+    pub fn passed(&self) -> bool {
+        self.steps.iter().all(|s| s.failure.is_none())
+    }
+}
+
+/// What is measured at a device.
+pub fn measured(run: &Run, device: usize, quantity: Quantity) -> f64 {
+    match quantity {
+        Quantity::Voltage => run.device_voltage(device),
+        Quantity::Current => run.device_current(device),
+        Quantity::Power => run.device_power(device),
+    }
+}
+
+fn expect(run: &Run, device: usize, state: Expected) -> Option<Failure> {
+    let met = match state {
+        Expected::On => run.is_on(device),
+        Expected::Off => !run.is_on(device),
+        Expected::Works => run.device_works(device),
+        Expected::Idle => !run.device_works(device),
+        Expected::Above(q, limit) => {
+            let found = measured(run, device, q);
+            return (found <= limit).then_some(Failure::Value(found));
+        }
+        Expected::Below(q, limit) => {
+            let found = measured(run, device, q);
+            return (found >= limit).then_some(Failure::Value(found));
+        }
+    };
+    (!met).then_some(Failure::State)
+}
+
+/// Plays one step on a running simulation.
+pub fn apply(run: &mut Run, step: &Step) -> Option<Failure> {
+    match step {
+        Step::Wait(seconds) => {
+            run.advance(*seconds);
+            None
+        }
+        Step::Set { device, on } => match run.circuit().find_device(device) {
+            Some(d) => (!run.operate(d, *on)).then_some(Failure::Fixed),
+            None => Some(Failure::Unknown),
+        },
+        Step::Expect { device, state } => match run.circuit().find_device(device) {
+            Some(d) => expect(run, d, *state),
+            None => Some(Failure::Unknown),
+        },
+    }
+}
+
+/// Plays the steps on the circuit at rest.
+pub fn play(circuit: Circuit, steps: &[Step]) -> Outcome {
+    let mut run = Run::new(circuit);
+    let steps = steps
+        .iter()
+        .map(|s| {
+            let failure = apply(&mut run, s);
+            Played { time: run.time(), failure }
+        })
+        .collect();
+    Outcome { steps, run }
+}
+
+const QUANTITIES: [(&str, Quantity); 3] = [("voltage", Quantity::Voltage), ("current", Quantity::Current), ("power", Quantity::Power)];
+
+fn quantity_name(q: Quantity) -> &'static str {
+    QUANTITIES.iter().find(|(_, x)| *x == q).map_or("", |(name, _)| name)
+}
+
+/// A step as text.
+pub fn step_text(step: &Step) -> String {
+    match step {
+        Step::Set { device, on } => format!("set {device} {}", if *on { "on" } else { "off" }),
+        Step::Wait(seconds) => format!("wait {seconds}"),
+        Step::Expect { device, state } => match state {
+            Expected::On => format!("expect {device} on"),
+            Expected::Off => format!("expect {device} off"),
+            Expected::Works => format!("expect {device} works"),
+            Expected::Idle => format!("expect {device} idle"),
+            Expected::Above(q, v) => format!("expect {device} {} > {v}", quantity_name(*q)),
+            Expected::Below(q, v) => format!("expect {device} {} < {v}", quantity_name(*q)),
+        },
+    }
+}
+
+/// The steps as text, one per line.
+pub fn format(steps: &[Step]) -> String {
+    steps.iter().map(step_text).collect::<Vec<_>>().join("\n")
+}
+
+fn number(text: &str) -> Option<f64> {
+    text.replace(',', ".").parse().ok().filter(|v: &f64| v.is_finite())
+}
+
+/// A time in seconds: `0.5`, `0.5s`, `500ms`.
+fn seconds(text: &str) -> Option<f64> {
+    let (value, per_second) = match text.strip_suffix("ms") {
+        Some(v) => (v, 1000.0),
+        None => (text.strip_suffix('s').unwrap_or(text), 1.0),
+    };
+    number(value).filter(|v| *v >= 0.0).map(|v| v / per_second)
+}
+
+fn expected(words: &[&str]) -> Option<Expected> {
+    Some(match words {
+        ["on"] => Expected::On,
+        ["off"] => Expected::Off,
+        ["works"] => Expected::Works,
+        ["idle"] => Expected::Idle,
+        [quantity, op, value] => {
+            let q = QUANTITIES.iter().find(|(name, _)| name == quantity)?.1;
+            let v = number(value)?;
+            match *op {
+                ">" | ">=" => Expected::Above(q, v),
+                "<" | "<=" => Expected::Below(q, v),
+                _ => return None,
+            }
+        }
+        _ => return None,
+    })
+}
+
+fn parse_step(line: &str) -> Option<Step> {
+    let lower = line.to_lowercase();
+    let words: Vec<&str> = line.split_whitespace().collect();
+    // The words of the language in lower case, the tags as written.
+    let keys: Vec<&str> = lower.split_whitespace().collect();
+    let device = || words.get(1).map(|w| w.to_string());
+    Some(match keys[..] {
+        ["press", _] => Step::Set { device: device()?, on: true },
+        ["release", _] => Step::Set { device: device()?, on: false },
+        ["set", _, "on"] => Step::Set { device: device()?, on: true },
+        ["set", _, "off"] => Step::Set { device: device()?, on: false },
+        ["wait", time] => Step::Wait(seconds(time)?),
+        ["wait", value, unit @ ("s" | "ms")] => Step::Wait(seconds(&format!("{value}{unit}"))?),
+        ["expect", _, ..] => Step::Expect { device: device()?, state: expected(&keys[2..])? },
+        _ => return None,
+    })
+}
+
+/// The steps of a text: one per line or separated by `;`; lines starting with `#`
+/// are comments.
+pub fn parse(text: &str) -> Result<Vec<Step>, String> {
+    text.split([';', '\n']).map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(|l| parse_step(l).ok_or_else(|| tr_fmt!("Cannot read the simulation step: {}", l))).collect()
+}
+
+/// A number with three significant digits.
+pub fn rounded(v: f64) -> String {
+    let digits = match v.abs() {
+        a if a >= 100.0 => 0,
+        a if a >= 10.0 => 1,
+        a if a >= 1.0 => 2,
+        _ => 3,
+    };
+    let text = format!("{v:.digits$}");
+    if text.contains('.') { text.trim_end_matches('0').trim_end_matches('.').to_string() } else { text }
+}
+
+/// The device a step names.
+pub fn device_of(step: &Step) -> Option<&str> {
+    match step {
+        Step::Set { device, .. } | Step::Expect { device, .. } => Some(device),
+        Step::Wait(_) => None,
+    }
+}
+
+/// The failure of a step of the scenario `name` as an issue of the project check;
+/// `n` counts the steps from one.
+pub fn failure_issue(name: &str, n: usize, step: &Step, failure: Failure, target: Option<(usize, u64)>) -> Issue {
+    let w = Severity::Warning;
+    let device = device_of(step).unwrap_or_default();
+    let state = match step {
+        Step::Expect { state, .. } => Some(*state),
+        _ => None,
+    };
+    let found = match failure {
+        Failure::Value(v) => rounded(v),
+        _ => String::new(),
+    };
+    match (failure, state) {
+        (Failure::Unknown, _) => crate::issue!(w, target, "Simulation {}, step {}: {} is not a device of the circuit", name, n, device),
+        (Failure::Fixed, _) | (_, None) => crate::issue!(w, target, "Simulation {}, step {}: {} cannot be operated by hand", name, n, device),
+        (_, Some(Expected::On)) => crate::issue!(w, target, "Simulation {}, step {}: {} is off, expected on", name, n, device),
+        (_, Some(Expected::Off)) => crate::issue!(w, target, "Simulation {}, step {}: {} is on, expected off", name, n, device),
+        (_, Some(Expected::Works)) => crate::issue!(w, target, "Simulation {}, step {}: {} does not work, expected to work", name, n, device),
+        (_, Some(Expected::Idle)) => crate::issue!(w, target, "Simulation {}, step {}: {} works, expected not to work", name, n, device),
+        (_, Some(Expected::Above(Quantity::Voltage, v))) => crate::issue!(w, target, "Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Below(Quantity::Voltage, v))) => crate::issue!(w, target, "Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Above(Quantity::Current, v))) => crate::issue!(w, target, "Simulation {}, step {}: the current of {} is {} A, expected more than {} A", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Below(Quantity::Current, v))) => crate::issue!(w, target, "Simulation {}, step {}: the current of {} is {} A, expected less than {} A", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Above(Quantity::Power, v))) => crate::issue!(w, target, "Simulation {}, step {}: the power of {} is {} W, expected more than {} W", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Below(Quantity::Power, v))) => crate::issue!(w, target, "Simulation {}, step {}: the power of {} is {} W, expected less than {} W", name, n, device, found, rounded(v)),
+    }
+}
+
+#[cfg(test)]
+mod tests;

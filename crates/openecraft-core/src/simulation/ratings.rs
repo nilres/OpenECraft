@@ -7,6 +7,7 @@ use crate::model::Project;
 use crate::parts::{FnKind, Part};
 use crate::properties::{stored, Object};
 use crate::sizing::{device_parts, parse_current, parse_voltage};
+use openecraft_i18n::tr;
 
 /// Power of a load.
 pub(super) struct Rating {
@@ -30,6 +31,35 @@ pub enum Assumed {
     Time,
     /// Secondary voltage of a transformer, V.
     Secondary,
+}
+
+impl Assumed {
+    pub fn title(self) -> &'static str {
+        match self {
+            Assumed::Power => tr("Power"),
+            Assumed::Voltage => tr("Voltage"),
+            Assumed::Time => tr("Time setting"),
+            Assumed::Secondary => tr("Secondary voltage"),
+        }
+    }
+
+    /// The name in machine readable output.
+    pub fn name(self) -> &'static str {
+        match self {
+            Assumed::Power => "power",
+            Assumed::Voltage => "voltage",
+            Assumed::Time => "time_setting",
+            Assumed::Secondary => "secondary_voltage",
+        }
+    }
+
+    pub fn unit(self) -> &'static str {
+        match self {
+            Assumed::Power => "W",
+            Assumed::Voltage | Assumed::Secondary => "V",
+            Assumed::Time => "s",
+        }
+    }
 }
 
 /// A value of the simulation that no data of the project gives.

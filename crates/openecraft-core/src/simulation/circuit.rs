@@ -2,7 +2,8 @@
 //! branches, its devices with what moves them. Built once from the project and its
 //! netlist; a [`super::Run`] holds the states.
 
-use super::devices::{self, Drive, Follow, Path};
+use super::devices::{Drive, Follow, Path};
+use super::models::{self, Model};
 use super::phasor::Phasor;
 use super::ratings::{self, Assumed, Assumption};
 use super::Uf;
@@ -22,6 +23,8 @@ use std::ops::Range;
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Node {
     pub name: String,
+    /// The name is one of a potential.
+    pub named: bool,
     /// Index into the nets of the netlist.
     pub net: Option<usize>,
     /// The voltage is given: earth, a potential fed from outside, the reference of a
@@ -65,6 +68,8 @@ pub struct Element {
     pub tag: String,
     pub kind: FnKind,
     pub device: usize,
+    /// What its function says moves the device.
+    pub drive: Drive,
     pub follow: Follow,
     pub branches: Range<usize>,
 }
@@ -131,7 +136,13 @@ impl Circuit {
     /// The circuit of the schematic pages; `nl` is the netlist with the terminals
     /// bridged.
     pub fn build(prj: &Project, nl: &Netlist) -> Circuit {
-        let mut b = Builder { prj, nl, c: Circuit::default(), pins: HashMap::new(), notes: Vec::new(), loads: Vec::new() };
+        Circuit::build_with(prj, nl, &models::builtin())
+    }
+
+    /// Like [`Circuit::build`], with the device models of a host: the built-in ones
+    /// and those of its plugins.
+    pub fn build_with(prj: &Project, nl: &Netlist, models: &[Model]) -> Circuit {
+        let mut b = Builder { prj, nl, models, c: Circuit::default(), pins: HashMap::new(), notes: Vec::new(), loads: Vec::new() };
         b.nodes();
         for (pi, page) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
             for s in &page.symbols {
@@ -147,6 +158,17 @@ impl Circuit {
 
     pub fn device(&self, tag: &str) -> Option<usize> {
         self.by_tag.get(tag).copied()
+    }
+
+    /// The device with this tag, otherwise the only one whose tag ends with it
+    /// (`-K1` for `=A1+S1-K1`).
+    pub fn find_device(&self, name: &str) -> Option<usize> {
+        if let Some(d) = self.device(name) {
+            return Some(d);
+        }
+        let mut found = self.devices.iter().enumerate().filter(|(_, d)| !name.is_empty() && d.tag.ends_with(name)).map(|(i, _)| i);
+        let first = found.next()?;
+        found.next().is_none().then_some(first)
     }
 
     /// The element of a placed symbol.
@@ -168,6 +190,9 @@ struct Note {
     /// Timer coil: on-delay (`true`) or off-delay.
     timer: Option<bool>,
     contact: bool,
+    /// Power and voltage its model gives for a device without data.
+    power: Option<f64>,
+    voltage: Option<f64>,
 }
 
 /// How the loads of an element share its power.
@@ -180,6 +205,7 @@ enum Loads {
 struct Builder<'a> {
     prj: &'a Project,
     nl: &'a Netlist,
+    models: &'a [Model],
     c: Circuit,
     pins: HashMap<(u64, usize), usize>,
     notes: Vec<Note>,
@@ -213,7 +239,7 @@ impl Builder<'_> {
     fn nodes(&mut self) {
         self.c.nodes.push(Node { name: "PE".into(), fixed: Some(Phasor::ZERO), ..Default::default() });
         for (i, net) in self.nl.nets.iter().enumerate() {
-            self.c.nodes.push(Node { name: net.name.clone(), net: Some(i), ..Default::default() });
+            self.c.nodes.push(Node { name: net.name.clone(), named: net.named && !net.fluid, net: Some(i), ..Default::default() });
         }
     }
 
@@ -250,14 +276,14 @@ impl Builder<'_> {
 
     fn symbol(&mut self, page: usize, s: &SymbolInst) {
         let Some(def) = self.prj.symbol(&s.sym) else { return };
-        let Some(shape) = devices::shape(self.prj, s, &def) else { return };
+        let Some(shape) = models::shape(self.models, self.prj, s, &def) else { return };
         let element = self.c.elements.len();
         let device = self.device_of(s, element);
         let start = self.c.branches.len();
         let mut loads = 0;
         for path in &shape.paths {
             loads += usize::from(matches!(path, Path::Load { .. }));
-            self.path(element, s, path);
+            self.path(element, s, path, shape.voltage);
         }
         if shape.paths.iter().any(|p| matches!(p, Path::Star(_))) {
             self.loads.push((element, Loads::Star));
@@ -271,9 +297,9 @@ impl Builder<'_> {
             _ => None,
         };
         let contact = matches!(shape.kind, FnKind::No | FnKind::Nc | FnKind::Changeover) && shape.drive == Drive::None;
-        self.notes.push(Note { drive: shape.drive, latching: shape.latching, trip: shape.trip, timer, contact });
+        self.notes.push(Note { drive: shape.drive, latching: shape.latching, trip: shape.trip, timer, contact, power: shape.power, voltage: shape.voltage });
         self.c.by_symbol.insert(s.id, element);
-        self.c.elements.push(Element { page, id: s.id, tag: s.tag.clone(), kind: shape.kind, device, follow: shape.follow, branches: start..self.c.branches.len() });
+        self.c.elements.push(Element { page, id: s.id, tag: s.tag.clone(), kind: shape.kind, device, drive: shape.drive, follow: shape.follow, branches: start..self.c.branches.len() });
     }
 
     fn branch(&mut self, element: usize, a: usize, b: usize, pins: (usize, Option<usize>), kind: Kind) -> usize {
@@ -281,7 +307,8 @@ impl Builder<'_> {
         self.c.branches.len() - 1
     }
 
-    fn path(&mut self, element: usize, s: &SymbolInst, path: &Path) {
+    /// `given` is the voltage the model gives a source without data.
+    fn path(&mut self, element: usize, s: &SymbolInst, path: &Path, given: Option<f64>) {
         let unrated = Kind::Load { z: Phasor::real(1.0), rated: 0.0 };
         match path {
             Path::Pole { a, b, closes } => {
@@ -305,7 +332,7 @@ impl Builder<'_> {
             }
             Path::Source { plus, minus } => {
                 let (na, nb) = (self.node(s, *plus), self.node(s, *minus));
-                let u = ratings::source_voltage(self.prj, &s.tag, FnKind::Battery).unwrap_or_else(|| self.assume(&s.tag, Assumed::Voltage, 24.0));
+                let u = ratings::source_voltage(self.prj, &s.tag, FnKind::Battery).or(given).unwrap_or_else(|| self.assume(&s.tag, Assumed::Voltage, 24.0));
                 self.branch(element, na, nb, (*plus, Some(*minus)), Kind::Source { e: Phasor::real(u), r: 0.05, ac: false });
             }
             Path::Converter { input, output } => self.converter(element, s, *input, *output),
@@ -478,7 +505,12 @@ impl Builder<'_> {
             _ => ends.iter().filter_map(|&(a, b)| design.between(a, b)).fold(None, |m: Option<f64>, u| Some(m.map_or(u, |m| m.max(u)))),
         };
         let three_phase = !matches!(loads, Loads::Single);
-        let rating = ratings::of_load(self.prj, &e.tag, e.kind, drawn.unwrap_or(fallback), three_phase);
+        let mut rating = ratings::of_load(self.prj, &e.tag, e.kind, drawn.unwrap_or(fallback), three_phase);
+        let note = &self.notes[element];
+        if let (true, Some(power)) = (rating.assumed, note.power) {
+            (rating.power, rating.cos, rating.assumed) = (power.max(1e-6), 1.0, false);
+        }
+        rating.voltage = rating.voltage.or(note.voltage);
         let machine = matches!(e.kind, FnKind::Motor1 | FnKind::Motor3);
         let u = match (rating.voltage, drawn) {
             (Some(u), None) => u,

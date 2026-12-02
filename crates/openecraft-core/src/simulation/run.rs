@@ -6,7 +6,6 @@ use super::devices::{Drive, Follow};
 use super::phasor::Phasor;
 use super::solve::System;
 use super::Uf;
-use crate::parts::FnKind;
 
 /// A coil picks up at this part of its rated voltage and holds down to the other.
 const PICK_UP: f64 = 0.8;
@@ -55,8 +54,9 @@ pub struct Run {
 }
 
 impl Run {
-    /// The circuit at rest: protective devices and disconnectors closed, nothing
-    /// operated, no time passed (relays fed at once pick up with the first step).
+    /// The circuit at rest, as if it had been on for long: protective devices and
+    /// disconnectors closed, nothing operated, the relays that are fed picked up and
+    /// their delayed contacts followed.
     pub fn new(circuit: Circuit) -> Run {
         let on: Vec<bool> = circuit.devices.iter().map(|d| d.drive == Drive::Protection).collect();
         let (devices, nodes, branches) = (circuit.devices.len(), circuit.nodes.len(), circuit.branches.len());
@@ -76,7 +76,24 @@ impl Run {
             circuit,
         };
         run.settle();
+        run.rest();
         run
+    }
+
+    /// Lets the relays move that the circuit at rest feeds; no time passes. A circuit
+    /// that never comes to rest (a relay that interrupts itself) goes on in time.
+    fn rest(&mut self) {
+        for _ in 0..100 {
+            let moving: Vec<usize> = (0..self.due.len()).filter(|&d| self.due[d].is_some()).collect();
+            if moving.is_empty() {
+                break;
+            }
+            for d in moving {
+                self.due[d] = None;
+                self.on[d] = !self.on[d];
+            }
+            self.settle();
+        }
     }
 
     pub fn circuit(&self) -> &Circuit {
@@ -205,7 +222,7 @@ impl Run {
     fn energised(&self, device: usize) -> bool {
         let limit = if self.on[device] { DROP_OUT } else { PICK_UP };
         let c = &self.circuit;
-        c.devices[device].elements.iter().filter(|&&e| matches!(c.elements[e].kind, FnKind::Coil | FnKind::Valve | FnKind::Brake)).flat_map(|&e| c.elements[e].branches.clone()).any(|i| match c.branches[i].kind {
+        c.devices[device].elements.iter().filter(|&&e| c.elements[e].drive == Drive::Coil).flat_map(|&e| c.elements[e].branches.clone()).any(|i| match c.branches[i].kind {
             Kind::Load { rated, .. } => rated > 0.0 && self.across(i).abs() >= limit * rated,
             _ => false,
         })
@@ -285,6 +302,39 @@ impl Run {
     /// The largest current through the branches of an element, A.
     pub fn element_current(&self, element: usize) -> f64 {
         self.circuit.elements[element].branches.clone().map(|i| self.amps[i].abs()).fold(0.0, f64::max)
+    }
+
+    /// The largest voltage across the branches of an element, V.
+    pub fn element_voltage(&self, element: usize) -> f64 {
+        self.circuit.elements[element].branches.clone().map(|i| self.across(i).abs()).fold(0.0, f64::max)
+    }
+
+    /// The largest voltage across the loads of a device, V; of a device without
+    /// loads, across its contacts.
+    pub fn device_voltage(&self, device: usize) -> f64 {
+        let c = &self.circuit;
+        let branches = || c.devices[device].elements.iter().flat_map(|&e| c.elements[e].branches.clone());
+        let mut loads = branches().filter(|&i| matches!(c.branches[i].kind, Kind::Load { .. } | Kind::Input { .. })).peekable();
+        if loads.peek().is_some() {
+            loads.map(|i| self.across(i).abs()).fold(0.0, f64::max)
+        } else {
+            branches().map(|i| self.across(i).abs()).fold(0.0, f64::max)
+        }
+    }
+
+    /// The largest current through a device, A.
+    pub fn device_current(&self, device: usize) -> f64 {
+        self.circuit.devices[device].elements.iter().map(|&e| self.element_current(e)).fold(0.0, f64::max)
+    }
+
+    /// Active power taken by the loads of a device, W.
+    pub fn device_power(&self, device: usize) -> f64 {
+        self.circuit.devices[device].elements.iter().map(|&e| self.power(e)).sum()
+    }
+
+    /// A load of the device has the voltage to work.
+    pub fn device_works(&self, device: usize) -> bool {
+        self.circuit.devices[device].elements.iter().any(|&e| self.works(e))
     }
 
     fn solve(&mut self) {

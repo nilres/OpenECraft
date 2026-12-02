@@ -1,14 +1,18 @@
 //! What a placed symbol is for the simulation: the paths between its connection
-//! points (switching poles, loads, sources) and what moves its device.
+//! points (switching poles, loads, sources) and what moves its device. The functions
+//! of this module are the built-in device models ([`super::models::builtin`]).
 
 use crate::model::{Project, SymbolInst};
 use crate::parts::{kind_of_symbol, FnKind};
 use crate::symbols::{self, ContactKind, Func, SymbolDef};
+use serde::{Deserialize, Serialize};
 
 /// What sets the state of a device.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Drive {
     /// Nothing: a load, a source, contacts without their coil.
+    #[default]
     None,
     /// Operated by hand: push buttons, selector and key switches.
     Hand,
@@ -37,7 +41,7 @@ pub enum Follow {
 
 /// A path between connection points of a symbol (pin indices).
 #[derive(Clone, Debug, PartialEq)]
-pub(super) enum Path {
+pub enum Path {
     /// Closed while the function is actuated (`closes`) or while it is not.
     Pole { a: usize, b: usize, closes: bool },
     /// Always conducting.
@@ -51,7 +55,9 @@ pub(super) enum Path {
     Transformer { primary: (usize, usize), secondary: (usize, usize) },
 }
 
-pub(super) struct Shape {
+/// What a device model makes of a placed symbol.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shape {
     pub kind: FnKind,
     pub paths: Vec<Path>,
     pub follow: Follow,
@@ -60,6 +66,22 @@ pub(super) struct Shape {
     pub latching: bool,
     /// Contact of a protective device that signals its tripping.
     pub trip: bool,
+    /// Power of its loads in W and voltage of its loads or its source in V, taken
+    /// where the project has no data of the device.
+    pub power: Option<f64>,
+    pub voltage: Option<f64>,
+}
+
+impl Shape {
+    /// A function that follows its device directly and stays where it was put.
+    pub fn new(kind: FnKind, paths: Vec<Path>, drive: Drive) -> Shape {
+        Shape { kind, paths, follow: Follow::Direct, drive, latching: true, trip: false, power: None, voltage: None }
+    }
+
+    /// `None` for a symbol without paths: it takes no part.
+    fn usable(self) -> Option<Shape> {
+        (!self.paths.is_empty()).then_some(self)
+    }
 }
 
 fn contact_fn(kind: ContactKind) -> FnKind {
@@ -83,6 +105,11 @@ pub(super) fn kind_of(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<
         Func::Aux(k) => Some(contact_fn(k)),
         _ => None,
     })
+}
+
+/// The kind of a symbol that is a device of its own, not a contact of another one.
+fn main_kind(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<FnKind> {
+    matches!(def.func, Func::Main { .. } | Func::Auxiliary).then(|| kind_of(prj, s, def)).flatten()
 }
 
 /// Designation of a connection point: of the placed symbol, otherwise of its definition.
@@ -152,14 +179,14 @@ fn switch(s: &SymbolInst, def: &SymbolDef, nc: bool) -> Vec<Path> {
 }
 
 /// The connection points of a load that carry current: not the protective conductor.
-fn conductors(s: &SymbolInst, def: &SymbolDef) -> Vec<usize> {
+fn live(s: &SymbolInst, def: &SymbolDef) -> Vec<usize> {
     (0..def.pins.len()).filter(|&i| !is_pe(designation(s, def, i))).collect()
 }
 
 /// A load between two connection points, between three phases (star) or of three
 /// windings with both ends brought out.
 fn load(s: &SymbolInst, def: &SymbolDef) -> Vec<Path> {
-    let pins = conductors(s, def);
+    let pins = live(s, def);
     if let [a, b] = pins[..] {
         return vec![Path::Load { a, b }];
     }
@@ -180,7 +207,7 @@ const MINUS: [&str; 6] = ["M", "-", "V-", "0V", "L-", "DC-"];
 fn converter(s: &SymbolInst, def: &SymbolDef) -> Vec<Path> {
     let find = |names: &[&str]| (0..def.pins.len()).find(|&i| names.contains(&designation(s, def, i)));
     let (Some(plus), Some(minus)) = (find(&PLUS), find(&MINUS)) else { return Vec::new() };
-    let input: Vec<usize> = conductors(s, def).into_iter().filter(|&i| i != plus && i != minus).collect();
+    let input: Vec<usize> = live(s, def).into_iter().filter(|&i| i != plus && i != minus).collect();
     let direct = input.iter().any(|&i| designation(s, def, i).ends_with(['+', '-']));
     match input[..] {
         [a, b] | [a, b, _] if !direct => vec![Path::Converter { input: (a, b), output: (plus, minus) }],
@@ -194,48 +221,86 @@ fn links(def: &SymbolDef) -> Vec<Path> {
 
 fn hand(s: &SymbolInst, def: &SymbolDef, kind: FnKind, nc: bool) -> Shape {
     let stays = matches!(kind, FnKind::SwitchNo | FnKind::SwitchNc | FnKind::Changeover) || symbols::latching(&s.sym);
-    Shape { kind, paths: switch(s, def, nc), follow: Follow::Direct, drive: Drive::Hand, latching: stays, trip: false }
+    Shape { latching: stays, ..Shape::new(kind, switch(s, def, nc), Drive::Hand) }
 }
 
-fn main_function(s: &SymbolInst, def: &SymbolDef, kind: FnKind) -> Option<Shape> {
+/// Contacts of relays, contactors, timers and protective devices: they follow the
+/// device of their tag.
+pub fn contacts(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    let Func::Aux(k) = def.func else { return None };
+    let follow = match k.delay() {
+        Some(true) => Follow::OnDelay,
+        Some(false) => Follow::OffDelay,
+        None => Follow::Direct,
+    };
+    let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
+    let kind = kind_of(prj, s, def).unwrap_or(contact_fn(k));
+    Shape { follow, trip: key == "ol_nc", ..Shape::new(kind, contact(def, k), Drive::None) }.usable()
+}
+
+/// Push buttons, switches and sensors.
+pub fn switches(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
     use FnKind as K;
-    let shape = |paths: Vec<Path>, drive: Drive| Shape { kind, paths, follow: Follow::Direct, drive, latching: true, trip: false };
-    Some(match kind {
+    let kind = main_kind(prj, s, def)?;
+    match kind {
         K::PushbuttonNo | K::SwitchNo | K::Changeover => hand(s, def, kind, false),
         K::PushbuttonNc | K::SwitchNc => hand(s, def, kind, true),
-        K::Sensor => shape(switch(s, def, false), Drive::Sensor),
-        K::SensorNc => shape(switch(s, def, true), Drive::Sensor),
-        K::Disconnector3 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => shape(poles(def, true), Drive::Protection),
-        K::Overload => shape(links(def), Drive::Overload),
-        K::FrequencyConverter | K::SoftStarter => shape(links(def), Drive::None),
-        K::CurrentTransformer if def.pins.len() >= 2 => shape(vec![Path::Link { a: 0, b: 1 }], Drive::None),
-        K::Meter if s.sym.starts_with("ammeter") => shape(vec![Path::Link { a: 0, b: 1 }], Drive::None),
-        K::Meter if s.sym == "kwh3" => shape(links(def), Drive::None),
-        K::Coil | K::Valve | K::Brake if def.pins.len() >= 2 => shape(vec![Path::Load { a: 0, b: 1 }], Drive::Coil),
-        K::Signal | K::Heater | K::Motor1 | K::MotorDc | K::Motor3 => shape(load(s, def), Drive::None),
-        K::PowerSupply => shape(converter(s, def), Drive::None),
-        K::Transformer if def.pins.len() == 4 => shape(vec![Path::Transformer { primary: (0, 1), secondary: (2, 3) }], Drive::None),
-        K::Battery | K::PvGenerator if def.pins.len() >= 2 => shape(vec![Path::Source { plus: 0, minus: 1 }], Drive::None),
+        K::Sensor => Shape::new(kind, switch(s, def, false), Drive::Sensor),
+        K::SensorNc => Shape::new(kind, switch(s, def, true), Drive::Sensor),
         _ => return None,
-    })
+    }
+    .usable()
 }
 
-/// The paths and the drive of a placed symbol; `None` for symbols that take no part
-/// (terminals and plugs are joined by the netlist, graphics have no connections).
-pub(super) fn shape(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
-    let kind = kind_of(prj, s, def);
-    let shape = match def.func {
-        Func::Aux(k) => {
-            let follow = match k.delay() {
-                Some(true) => Follow::OnDelay,
-                Some(false) => Follow::OffDelay,
-                None => Follow::Direct,
-            };
-            let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
-            Shape { kind: kind.unwrap_or(contact_fn(k)), paths: contact(def, k), follow, drive: Drive::None, latching: true, trip: key == "ol_nc" }
-        }
-        Func::Main { .. } | Func::Auxiliary => main_function(s, def, kind?)?,
+/// Circuit breakers, fuses, motor protection switches, disconnectors and overload
+/// relays.
+pub fn protection(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    use FnKind as K;
+    let kind = main_kind(prj, s, def)?;
+    match kind {
+        K::Disconnector3 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => Shape::new(kind, poles(def, true), Drive::Protection),
+        K::Overload => Shape::new(kind, links(def), Drive::Overload),
         _ => return None,
-    };
-    (!shape.paths.is_empty()).then_some(shape)
+    }
+    .usable()
+}
+
+/// Coils, valves and brakes (they move their device), lamps, heaters and motors.
+pub fn loads(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    use FnKind as K;
+    let kind = main_kind(prj, s, def)?;
+    match kind {
+        K::Coil | K::Valve | K::Brake if def.pins.len() >= 2 => Shape::new(kind, vec![Path::Load { a: 0, b: 1 }], Drive::Coil),
+        K::Signal | K::Heater | K::Motor1 | K::MotorDc | K::Motor3 => Shape::new(kind, load(s, def), Drive::None),
+        _ => return None,
+    }
+    .usable()
+}
+
+/// Power supplies, transformers, batteries and generators.
+pub fn sources(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    use FnKind as K;
+    let kind = main_kind(prj, s, def)?;
+    match kind {
+        K::PowerSupply => Shape::new(kind, converter(s, def), Drive::None),
+        K::Transformer if def.pins.len() == 4 => Shape::new(kind, vec![Path::Transformer { primary: (0, 1), secondary: (2, 3) }], Drive::None),
+        K::Battery | K::PvGenerator if def.pins.len() >= 2 => Shape::new(kind, vec![Path::Source { plus: 0, minus: 1 }], Drive::None),
+        _ => return None,
+    }
+    .usable()
+}
+
+/// Devices the current only passes: frequency converters and soft starters in their
+/// main circuit, current transformers and meters.
+pub fn passing(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    use FnKind as K;
+    let kind = main_kind(prj, s, def)?;
+    match kind {
+        K::FrequencyConverter | K::SoftStarter => Shape::new(kind, links(def), Drive::None),
+        K::CurrentTransformer if def.pins.len() >= 2 => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
+        K::Meter if s.sym.starts_with("ammeter") => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
+        K::Meter if s.sym == "kwh3" => Shape::new(kind, links(def), Drive::None),
+        _ => return None,
+    }
+    .usable()
 }

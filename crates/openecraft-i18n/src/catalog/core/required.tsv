@@ -64,6 +64,7 @@ Accuracy	Genauigkeit	Précision	Precisión
 Accuracy class	Genauigkeitsklasse	Classe de précision	Clase de precisión
 Activate option {} first: it hides content of these pages	Aktivieren Sie zuerst die Option {}: Sie blendet Inhalt dieser Seiten aus	Activez d'abord l'option {} : elle masque du contenu de ces pages	Active primero la opción {}: oculta contenido de estas páginas
 Activate option {} in the subproject first	Aktivieren Sie zuerst die Option {} im Teilprojekt	Activez d'abord l'option {} dans le sous-projet	Active primero la opción {} en el subproyecto
+Actuated	Betätigt	Actionné	Accionado
 Actuated by	Betätigt durch	Actionné par	Accionado por
 Actuation	Betätigung	Actionnement	Accionamiento
 Actuator type	Betätigerart	Type d'actionneur	Tipo de actuador
@@ -110,6 +111,8 @@ Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
 Assigned part position {} does not exist on this device	Die Position {} des zugeordneten Artikels ist an diesem Gerät nicht vorhanden	La position {} de pièce affectée n’existe pas sur cet appareil	La posición {} de pieza asignada no existe en este dispositivo
+Assumed	Angenommen	Supposé	Supuesto
+At rest	In Ruhe	Au repos	En reposo
 Author of the last revision	Autor der letzten Revision	Auteur de la dernière révision	Autor de la última revisión
 Autotransformer 1-phase	Spartransformator 1-phasig	Autotransformateur monophasé	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Spartransformator 1-phasig, einstellbar	Autotransformateur monophasé, réglable	Autotransformador monofásico, regulable
@@ -237,6 +240,7 @@ Cam switch NC	Nockenschalter Öffner	Interrupteur à came NF	Interruptor de leva
 Cam switch NO	Nockenschalter Schließer	Interrupteur à came NO	Interruptor de leva NA
 Cannot delete {}: {}	{} kann nicht gelöscht werden: {}	Impossible de supprimer {} : {}	No se puede borrar {}: {}
 Cannot read the DWG file: {}	Die DWG-Datei kann nicht gelesen werden: {}	Impossible de lire le fichier DWG : {}	No se puede leer el archivo DWG: {}
+Cannot read the simulation step: {}	Simulationsschritt nicht lesbar: {}	Impossible de lire l'étape de simulation : {}	No se puede leer el paso de simulación: {}
 Capacitive sensor, 2-wire	Kapazitiver Sensor, 2-Leiter	Capteur capacitif, 2 fils	Sensor capacitivo, 2 hilos
 Capacitive sensor, 3-wire	Kapazitiver Sensor, 3-Leiter	Capteur capacitif, 3 fils	Sensor capacitivo, 3 hilos
 Capacitor	Kondensator	Condensateur	Condensador
@@ -284,6 +288,7 @@ Circuit breaker 3-pole QF (GOST)	Leistungsschalter 3-polig QF (GOST)	Disjoncteur
 Circuit breaker 3-pole, thermal-magnetic	Leistungsschalter 3-polig, thermisch-magnetisch	Disjoncteur 3 pôles, magnétothermique	Interruptor automático 3 polos, magnetotérmico
 Circuit breaker 4-pole	Leistungsschalter 4-polig	Disjoncteur 4 pôles	Interruptor automático 4 polos
 Circuit breaker {}P {} A	Leitungsschutzschalter {}-polig {} A	Disjoncteur {}P {} A	Interruptor automático {}P {} A
+Circuit breakers, fuses, disconnectors and overload relays	Leitungsschutzschalter, Sicherungen, Trennschalter und Überlastrelais	Disjoncteurs, fusibles, sectionneurs et relais de surcharge	Interruptores automáticos, fusibles, seccionadores y relés de sobrecarga
 Circuit diagrams	Stromlaufpläne	Schémas des circuits	Esquemas de circuitos
 Circuit {}: protective device {} is in no distribution board of the layout	Stromkreis {}: Schutzorgan {} ist in keinem Verteiler des Aufbaus	Circuit {} : le dispositif de protection {} n'est dans aucun tableau de l'implantation	Circuito {}: el dispositivo de protección {} no está en ningún cuadro de la disposición
 Circuit {}: voltage drop {} % over the limit of {} % ({} m)	Stromkreis {}: Spannungsfall {} % über der Grenze von {} % ({} m)	Circuit {} : chute de tension de {} % au-dessus de la limite de {} % ({} m)	Circuito {}: caída de tensión de {} % por encima del límite de {} % ({} m)
@@ -301,6 +306,7 @@ Clutch (electromagnetic)	Kupplung (elektromagnetisch)	Embrayage (électromagnét
 Coil and timing	Spule und Zeitverhalten	Bobine et temporisation	Bobina y temporización
 Coil voltage type	Spulenspannungsart	Type de tension de bobine	Tipo de tensión de bobina
 Coils / Relays	Spulen / Relais	Bobines / Relais	Bobinas / Relés
+Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
@@ -346,6 +352,7 @@ Contactor main contacts KM (GB)	Hauptkontakte Schütz KM (GB)	Contacts principau
 Contactor main contacts KM (GOST)	Hauptkontakte Schütz KM (GOST)	Contacts principaux de contacteur KM (GOST)	Contactos principales de contactor KM (GOST)
 Contactor main contacts MC (JIS)	Hauptkontakte Schütz MC (JIS)	Contacts principaux de contacteur MC (JIS)	Contactos principales de contactor MC (JIS)
 Contacts	Kontakte	Contacts	Contactos
+Contacts of relays, contactors and timers	Kontakte von Relais, Schützen und Zeitrelais	Contacts de relais, contacteurs et relais temporisés	Contactos de relés, contactores y temporizadores
 Contents	Inhalt	Contenu	Contenido
 Continued on the next page	Fortsetzung auf der nächsten Seite	Suite à la page suivante	Continúa en la página siguiente
 Contour milling	Konturfräsen	Fraisage de contour	Fresado de contorno
@@ -464,6 +471,7 @@ Device group {}: {} is not a valve	Gerätegruppe {}: {} ist kein Ventil	Groupe d
 Device group {}: {} is not in the schematic	Gerätegruppe {}: {} ist nicht im Schaltplan	Groupe d'appareils {} : {} n'est pas dans le schéma	Grupo de dispositivos {}: {} no está en el esquema
 Device list	Betriebsmittelliste	Liste des appareils	Lista de dispositivos
 Device marker	Betriebsmittelschild	Repère d'appareil	Marcador de equipo
+Device model {}: the symbols or the paths are missing	Gerätemodell {}: Die Symbole oder die Pfade fehlen	Modèle d'appareil {} : les symboles ou les chemins manquent	Modelo de dispositivo {}: faltan los símbolos o las rutas
 Device only	Nur Gerät	Appareil seul	Solo el equipo
 Device tag {} must not contain blanks or the separators ; | ,	Betriebsmittelkennzeichen {} darf keine Leerzeichen und keine Trennzeichen ; | , enthalten	Le repère {} ne doit contenir ni espaces ni les séparateurs ; | ,	La designación {} no debe contener espacios ni los separadores ; | ,
 Device tag {} must start with -, = or +	Betriebsmittelkennzeichen {} muss mit -, = oder + beginnen	Le repère {} doit commencer par -, = ou +	La designación {} debe empezar por -, = o +
@@ -1083,6 +1091,7 @@ Message levels	Meldungsstufen	Niveaux des messages	Niveles de mensajes
 Metal cable carrier	Metallischer Kabelträger	Support de câbles métallique	Soporte de cables metálico
 Meter	Messgerät	Appareil de mesure	Instrumento de medida
 Meter cabinet	Zählerschrank	Armoire de comptage	Armario de contadores
+Meters, current transformers and drives in the main circuit	Messgeräte, Stromwandler und Antriebe im Hauptstromkreis	Appareils de mesure, transformateurs de courant et variateurs dans le circuit principal	Medidores, transformadores de corriente y accionamientos en el circuito principal
 Minimum ambient temperature	Minimale Umgebungstemperatur	Température ambiante minimale	Temperatura ambiente mínima
 Minimum bending radius	Minimaler Biegeradius	Rayon de courbure minimal	Radio de curvatura mínimo
 Minimum clearance	Mindestabstand	Distance minimale	Distancia mínima
@@ -1244,6 +1253,7 @@ Not a valid grid operator profile file: {}	Keine gültige Netzbetreiberprofil-Da
 Not a valid project file: {}	Keine gültige Projektdatei: {}	Fichier de projet non valide : {}	No es un archivo de proyecto válido: {}
 Not a valid property library: {}	Keine gültige Eigenschaftsbibliothek: {}	Bibliothèque de propriétés invalide : {}	No es una biblioteca de propiedades válida: {}
 Not a voltage in V: {}	Keine Spannung in V: {}	Pas une tension en V : {}	No es una tensión en V: {}
+Not actuated	Nicht betätigt	Non actionné	No accionado
 Not an Excel workbook (.xlsx)	Keine Excel-Arbeitsmappe (.xlsx)	Pas un classeur Excel (.xlsx)	No es un libro de Excel (.xlsx)
 Not an image	Kein Bild	Pas une image	No es una imagen
 Not connected	Nicht aufgelegt	Non raccordé	No conectado
@@ -1267,6 +1277,7 @@ Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
 Oil resistant	Ölbeständig	Résistant à l'huile	Resistente al aceite
+On	Ein	Activé	Activado
 On the household meter	Am Haushaltszähler	Sur le compteur du logement	En el contador de la vivienda
 One number per connection (shared by its wires)	Eine Nummer je Verbindung (für alle ihre Leitungen)	Un numéro par liaison (commun à ses fils)	Un número por conexión (común a sus hilos)
 One number per wire (between two connection points)	Eine Nummer je Leitung (zwischen zwei Anschlüssen)	Un numéro par fil (entre deux points de raccordement)	Un número por hilo (entre dos puntos de conexión)
@@ -1503,6 +1514,7 @@ Power factor meter	Leistungsfaktormesser	Phasemètre (cos φ)	Medidor de factor 
 Power loss (W)	Verlustleistung (W)	Puissance dissipée (W)	Potencia disipada (W)
 Power module	Powermodul	Module d'alimentation	Módulo de potencia
 Power supplies, transformers	Netzteile, Transformatoren	Alimentations, transformateurs	Fuentes de alimentación, transformadores
+Power supplies, transformers and batteries	Netzteile, Transformatoren und Batterien	Alimentations, transformateurs et batteries	Fuentes de alimentación, transformadores y baterías
 Power supply	Einspeisung	Alimentation	Alimentación
 Power supply AC/DC	Netzteil AC/DC	Alimentation AC/DC	Fuente de alimentación AC/DC
 Power supply and transformers	Stromversorgung und Transformatoren	Alimentation et transformateurs	Alimentación y transformadores
@@ -1588,6 +1600,7 @@ Push button NO SB (GOST)	Taster Schließer SB (GOST)	Bouton-poussoir NO SB (GOST
 Push button NO, latching	Taster Schließer, rastend	Bouton-poussoir NO, à accrochage	Pulsador NA, con enclavamiento
 Push button with key NC, latching	Taster mit Schlüssel Öffner, rastend	Bouton-poussoir à clé NF, à accrochage	Pulsador con llave NC, con enclavamiento
 Push button with key NO, latching	Taster mit Schlüssel Schließer, rastend	Bouton-poussoir à clé NO, à accrochage	Pulsador con llave NA, con enclavamiento
+Push buttons, switches and sensors	Taster, Schalter und Sensoren	Boutons-poussoirs, interrupteurs et capteurs	Pulsadores, interruptores y sensores
 Pushbutton NC	Taster Öffner	Bouton-poussoir NF	Pulsador NC
 Pushbutton NO	Taster Schließer	Bouton-poussoir NO	Pulsador NA
 Pyramid roof	Zeltdach	Toit en pavillon	Cubierta piramidal
@@ -1717,6 +1730,8 @@ Scale {}	Maßstab {}	Échelle {}	Escala {}
 Scale {} (fitted)	Maßstab {} (eingepasst)	Échelle {} (ajustée)	Escala {} (ajustada)
 Scaling maximum	Skalierung Maximum	Mise à l'échelle maximum	Escalado máximo
 Scaling minimum	Skalierung Minimum	Mise à l'échelle minimum	Escalado mínimo
+Scenario	Szenario	Scénario	Escenario
+Scenario step	Schritt des Szenarios	Étape du scénario	Paso del escenario
 Schematic (multi-line)	Schaltplan (mehrpolig)	Schéma (multifilaire)	Esquema (multifilar)
 Schematic A4 portrait	Schaltplan A4 hoch	Schéma A4 portrait	Esquema A4 vertical
 Second end only	Nur zweites Ende	Seconde extrémité seulement	Solo el segundo extremo
@@ -1799,6 +1814,18 @@ Signal range	Signalbereich	Plage du signal	Rango de la señal
 Signed by	Unterschrieben von	Signé par	Firmado por
 Signed on	Unterschrieben am	Signé le	Firmado el
 Silencer	Schalldämpfer	Silencieux	Silenciador
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulation {}, Schritt {}: Der Strom von {} beträgt {} A, erwartet waren weniger als {} A	Simulation {}, étape {} : le courant de {} est de {} A, moins de {} A attendus	Simulación {}, paso {}: la corriente de {} es de {} A, se esperaban menos de {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulation {}, Schritt {}: Der Strom von {} beträgt {} A, erwartet waren mehr als {} A	Simulation {}, étape {} : le courant de {} est de {} A, plus de {} A attendus	Simulación {}, paso {}: la corriente de {} es de {} A, se esperaban más de {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulation {}, Schritt {}: Die Leistung von {} beträgt {} W, erwartet waren weniger als {} W	Simulation {}, étape {} : la puissance de {} est de {} W, moins de {} W attendus	Simulación {}, paso {}: la potencia de {} es de {} W, se esperaban menos de {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulation {}, Schritt {}: Die Leistung von {} beträgt {} W, erwartet waren mehr als {} W	Simulation {}, étape {} : la puissance de {} est de {} W, plus de {} W attendus	Simulación {}, paso {}: la potencia de {} es de {} W, se esperaban más de {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulation {}, Schritt {}: Die Spannung von {} beträgt {} V, erwartet waren weniger als {} V	Simulation {}, étape {} : la tension de {} est de {} V, moins de {} V attendus	Simulación {}, paso {}: la tensión de {} es de {} V, se esperaban menos de {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulation {}, Schritt {}: Die Spannung von {} beträgt {} V, erwartet waren mehr als {} V	Simulation {}, étape {} : la tension de {} est de {} V, plus de {} V attendus	Simulación {}, paso {}: la tensión de {} es de {} V, se esperaban más de {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulation {}, Schritt {}: {} lässt sich nicht von Hand betätigen	Simulation {}, étape {} : {} ne peut pas être actionné à la main	Simulación {}, paso {}: {} no se puede accionar a mano
+Simulation {}, step {}: {} does not work, expected to work	Simulation {}, Schritt {}: {} arbeitet nicht, obwohl es arbeiten soll	Simulation {}, étape {} : {} ne fonctionne pas alors qu'il devrait fonctionner	Simulación {}, paso {}: {} no funciona, aunque debería funcionar
+Simulation {}, step {}: {} is not a device of the circuit	Simulation {}, Schritt {}: {} ist kein Betriebsmittel der Schaltung	Simulation {}, étape {} : {} n'est pas un appareil du circuit	Simulación {}, paso {}: {} no es un dispositivo del circuito
+Simulation {}, step {}: {} is off, expected on	Simulation {}, Schritt {}: {} ist aus, erwartet war ein	Simulation {}, étape {} : {} est désactivé, activé attendu	Simulación {}, paso {}: {} está desactivado, se esperaba activado
+Simulation {}, step {}: {} is on, expected off	Simulation {}, Schritt {}: {} ist ein, erwartet war aus	Simulation {}, étape {} : {} est activé, désactivé attendu	Simulación {}, paso {}: {} está activado, se esperaba desactivado
+Simulation {}, step {}: {} works, expected not to work	Simulation {}, Schritt {}: {} arbeitet, obwohl es nicht arbeiten soll	Simulation {}, étape {} : {} fonctionne alors qu'il ne devrait pas fonctionner	Simulación {}, paso {}: {} funciona, aunque no debería funcionar
 Single, free-standing	Einzeln, freistehend	Seule, autoportante	Individual, autoportante
 Single, wall mounted	Einzeln, Wandmontage	Seule, montage mural	Individual, montaje mural
 Single-family house	Einfamilienhaus	Maison individuelle	Vivienda unifamiliar

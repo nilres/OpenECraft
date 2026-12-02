@@ -14,16 +14,25 @@
 //!
 //! Values without data in the project (the power of a lamp without a part) are
 //! typical ones, listed in [`Circuit::assumptions`].
+//!
+//! What a placed symbol is in the circuit say the device models ([`models`]): the
+//! built-in ones and those of plugins. A scenario ([`scenario`]) is a sequence of
+//! steps that operate devices, let time pass and say what is expected; [`reports`]
+//! makes tables and the issues of the project check of them.
 
 mod circuit;
 mod devices;
+pub mod models;
 mod phasor;
 mod ratings;
+pub mod reports;
 mod run;
+pub mod scenario;
 mod solve;
 
 pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Node, Transformer, EARTH};
-pub use devices::{Drive, Follow};
+pub use devices::{Drive, Follow, Path, Shape};
+pub use models::{Declared, Model};
 pub use phasor::Phasor;
 pub use ratings::{Assumed, Assumption};
 pub use run::{Event, Run};
