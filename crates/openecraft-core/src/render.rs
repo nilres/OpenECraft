@@ -1334,20 +1334,22 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     }
     let origin = match s.contact_image_offset {
         Some(o) => s.pos + o,
-        None => contact_image_origin(prj, page_i, def, s, rows.len()),
+        None => contact_image_origin(prj, page_i, def, s, &rows),
     };
     Some(ContactImage { origin, rows })
 }
 
 /// Where the first row of the contact image of a symbol is drawn when it is not placed
-/// by hand. Right of the connection points of an upright symbol, so that it overlaps
-/// neither its wires nor the conductors of the other poles; below a turned one, clear
-/// of its wires and connection point designations on both sides.
-pub fn contact_image_origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolInst, rows: usize) -> P {
+/// by hand. Right of the connection points of an upright symbol, so that neither the
+/// contacts nor the widest left designation ("1 3 5") overlap its wires or the
+/// conductors of the other poles; below a turned one, clear of its wires and connection
+/// point designations on both sides.
+pub fn contact_image_origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolInst, rows: &[ContactRow]) -> P {
     let bounds = s.bounds(def);
     let x = if s.rot.is_multiple_of(2) {
         let right = (0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror).x).fold(bounds.center().x, f32::max);
-        right + 7.5
+        let widest_left = rows.iter().map(|r| row_text_width(&r.left)).fold(0.0, f32::max);
+        right + 7.5_f32.max(3.6 + widest_left + 0.6)
     } else {
         bounds.center().x
     };
@@ -1355,7 +1357,7 @@ pub fn contact_image_origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &S
         ContactImagePlace::Symbol => p(x, bounds.max.y + 3.0),
         ContactImagePlace::PageBottom => {
             let bottom = crate::frame::of_page(prj, page_i).area().max.y;
-            p(x, bottom - 2.5 - rows.saturating_sub(1) as f32 * CONTACT_ROW)
+            p(x, bottom - 2.5 - rows.len().saturating_sub(1) as f32 * CONTACT_ROW)
         }
     }
 }

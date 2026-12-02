@@ -96,6 +96,7 @@ Auxiliary relay coil R (JIS)	보조 릴레이 코일 R(JIS)
 B10d	B10d
 Ball valve	볼 밸브
 Bare conductor	피복 벗긴 도체
+Bars needed	필요 수량
 Basis	근거
 Battery	배터리
 Battery capacity	배터리 용량
@@ -162,6 +163,7 @@ Cable route	케이블 경로
 Cable sizing	케이블 사이징
 Cable sizing (voltage drop)	케이블 선정(전압 강하)
 Cable ties	케이블 타이
+Cable totals per type	유형별 케이블 합계
 Cable tray	케이블 트레이
 Cable type	케이블 유형
 Cable weight	케이블 무게
@@ -310,6 +312,7 @@ Copper bar {}: {} mm are too thick for {}	동바 {}: {} mm는 {}에 비해 너�
 Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}개가 필요합니다
 Copper-bonded steel	동피복강
 Cores used	사용된 심선
+Cores × cross-section	심선 × 단면적
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	페이지 {}의 모서리가 연결선과 맞지 않습니다: 두 방향에 각각 하나의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Counter contact NC	카운터 접점 b접점
 Counter contact NC, cam operated	카운터 접점 b접점, 캠 작동
@@ -449,6 +452,7 @@ Driven by	구동 장치
 Driven machine	피구동 기계
 Drives	드라이브
 Drop-out time	복귀 시간
+Duct and rail totals (stock bars)	덕트 및 레일 합계 (바 수량)
 Duct fill levels	덕트 충전율
 Duct frame with rails	레일이 있는 덕트 프레임
 Duty type	운전 방식
@@ -1610,6 +1614,7 @@ Station {}: bus system {} does not exist	스테이션 {0}: 버스 시스템 {1}�
 Steam	증기
 Steel, hot-dip galvanised	용융 아연 도금강
 Stock	재고
+Stock length (mm)	재고 길이(mm)
 Stop category	정지 범주
 Storage temperature range	보관 온도 범위
 Straight	직선
@@ -1626,6 +1631,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
 Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
 Structure identifiers	구조 식별자
+Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼
 Subnet mask	서브넷 마스크
 Subproject {} is already out	하위 프로젝트 {}은(는) 이미 반출되었습니다
@@ -1802,6 +1808,7 @@ Timer relay coil, on-delay	타이머 릴레이 코일, 온 딜레이
 Title blocks and report forms	표제란 및 보고서 양식
 To order	주문 필요
 Total length (m)	총 길이(m)
+Total length (mm)	총 길이(mm)
 Total price	총 가격
 Total weight	총 중량
 Touch sensor, 2-wire	터치 센서, 2선식

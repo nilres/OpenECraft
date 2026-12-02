@@ -452,6 +452,7 @@ Line in the source language	Rivi lähdekielellä
 Line-to-line voltage in V	Pääjännite volteissa
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Linkittää fluidilaitteen sähkölaitteisiin, jotka ohjaavat tai valvovat sitä (korvaa linkit)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit linkitettyjen laitteiden välillä
+List the busbar systems in the duct and rail totals too	Luettele myös kokoojakiskojärjestelmät kourujen ja kiskojen summissa
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Luettelee määritettyjen osien PLC-kanavat ja toiminnot, joita ei ole vielä sijoitettu, sekä symbolin, tunnuksen, merkinnän ja nastat komentoa place_symbol varten
 Lists and renames devices, adds accessories to their parts	Luettelee ja nimeää laitteet uudelleen, lisää lisävarusteita niiden osiin
 Lists the 3D macros: the project's own and the built-in ones	Luettelee 3D-makrot: projektin omat ja sisäiset

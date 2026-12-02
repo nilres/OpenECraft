@@ -95,6 +95,7 @@ Auxiliary relay coil R (JIS)	辅助继电器线圈 R (JIS)
 B10d	B10d
 Ball valve	球阀
 Bare conductor	剥线导线
+Bars needed	所需根数
 Basis	依据
 Battery	电池
 Battery capacity	电池容量
@@ -161,6 +162,7 @@ Cable route	电缆路径
 Cable sizing	电缆选型
 Cable sizing (voltage drop)	电缆选型（电压降）
 Cable ties	扎带
+Cable totals per type	按类型电缆汇总
 Cable tray	电缆托盘
 Cable type	电缆类型
 Cable weight	电缆重量
@@ -308,6 +310,7 @@ Copper bar {}: {} mm are too thick for {}	铜排 {}：{} mm 对于 {} 来说太�
 Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折弯
 Copper-bonded steel	铜包钢
 Cores used	已用芯线
+Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
 Counter contact NC	计数器触点，常闭
 Counter contact NC, cam operated	计数器触点，常闭，凸轮操作
@@ -447,6 +450,7 @@ Driven by	驱动设备
 Driven machine	被驱动机器
 Drives	驱动
 Drop-out time	释放时间
+Duct and rail totals (stock bars)	线槽和导轨汇总 (定尺根数)
 Duct fill levels	线槽填充率
 Duct frame with rails	带导轨的线槽框架
 Duty type	工作制
@@ -1607,6 +1611,7 @@ Station {}: bus system {} does not exist	站 {}：总线系统 {} 不存在
 Steam	蒸汽
 Steel, hot-dip galvanised	热镀锌钢
 Stock	库存
+Stock length (mm)	库存长度 (mm)
 Stop category	停止类别
 Storage temperature range	存储温度范围
 Straight	直跑
@@ -1623,6 +1628,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
 Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
 Structure identifiers	结构标识符
+Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
 Subnet mask	子网掩码
 Subproject {} is already out	子项目 {} 已移出
@@ -1799,6 +1805,7 @@ Timer relay coil, on-delay	时间继电器线圈，通电延时
 Title blocks and report forms	标题栏和报表表单
 To order	待订购
 Total length (m)	总长度 (m)
+Total length (mm)	总长度 (mm)
 Total price	总价
 Total weight	总重量
 Touch sensor, 2-wire	触摸传感器，2 线制

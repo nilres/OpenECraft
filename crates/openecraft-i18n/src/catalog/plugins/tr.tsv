@@ -452,6 +452,7 @@ Line in the source language	Kaynak dildeki satır
 Line-to-line voltage in V	V cinsinden fazlar arası gerilim
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Bir akışkan cihazını, onu tahrik eden veya izleyen elektrik cihazlarıyla ilişkilendirir (ilişkileri değiştirir)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Solenoid valfleri aynı numaralı bobinle (-QM3 › -MB3) ilişkilendirir ve ilişkili cihazlar arasında fonksiyon metinlerini kopyalar
+List the busbar systems in the duct and rail totals too	Bara sistemlerini de kanal ve ray toplamlarında listele
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Atanmış parçaların henüz yerleştirilmemiş PLC kanallarını ve fonksiyonlarını place_symbol için sembol, etiket, yazı ve pinlerle birlikte listeler
 Lists and renames devices, adds accessories to their parts	Cihazları listeler ve yeniden adlandırır, parçalarına aksesuar ekler
 Lists the 3D macros: the project's own and the built-in ones	3D makroları listeler: projenin kendi makroları ve yerleşik olanlar

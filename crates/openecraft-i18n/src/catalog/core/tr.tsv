@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Yardımcı röle bobini R (JIS)
 B10d	B10d
 Ball valve	Küresel vana
 Bare conductor	Çıplak iletken
+Bars needed	Gereken çubuk
 Basis	Dayanak
 Battery	Batarya
 Battery capacity	Batarya kapasitesi
@@ -169,6 +170,7 @@ Cable route	Kablo güzergâhı
 Cable sizing	Kablo boyutlandırma
 Cable sizing (voltage drop)	Kablo boyutlandırma (gerilim düşümü)
 Cable ties	Kablo bağları
+Cable totals per type	Türe göre kablo toplamları
 Cable tray	Kablo tavası
 Cable trench	Kablo kanalı
 Cable type	Kablo tipi
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Bakır bara {}: {} mm, {} için çok k
 Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} büküm gerekli
 Copper-bonded steel	Bakır kaplı çelik
 Cores used	Kullanılan damarlar
+Cores × cross-section	Damar × kesit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sayfa {} üzerindeki köşe tellerine uymuyor: iki yönünün her birinde bir tel gerekir ve orada bağlantı noktası olmamalı
 Counter contact NC	Sayaç kontağı NK
 Counter contact NC, cam operated	Sayaç kontağı NK, kam tahrikli
@@ -458,6 +461,7 @@ Driven by	Tahrik eden
 Driven machine	Tahrik edilen makine
 Drives	Sürücüler
 Drop-out time	Bırakma süresi
+Duct and rail totals (stock bars)	Kanal ve ray toplamları (çubuklar)
 Duct fill levels	Kablo kanalı doluluk oranları
 Duct frame with rails	Raylı kanal çerçevesi
 Duty type	Çalışma türü
@@ -1637,6 +1641,7 @@ Station {}: bus system {} does not exist	İstasyon {}: {} bus sistemi mevcut de�
 Steam	Buhar
 Steel, hot-dip galvanised	Sıcak daldırma galvanizli çelik
 Stock	Stok
+Stock length (mm)	Stok uzunluğu (mm)
 Stop category	Durdurma kategorisi
 Storage temperature range	Depolama sıcaklığı aralığı
 Straight	Düz
@@ -1653,6 +1658,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Yapı tanımlayıcısı {} yapı yönetiminde tanımlı değil
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı tanımlayıcısı {} boşluk veya = + - & # / : işaretlerini içeremez
 Structure identifiers	Yapı tanımlayıcıları
+Structure overview	Yapı genel bakışı
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
 Subnet mask	Alt ağ maskesi
 Subproject {} is already out	{} alt projesi zaten dışarıda
@@ -1839,6 +1845,7 @@ Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
 Total length (m)	Toplam uzunluk (m)
+Total length (mm)	Toplam uzunluk (mm)
 Total price	Toplam fiyat
 Total weight	Toplam ağırlık
 Touch sensor, 2-wire	Dokunmatik sensör, 2 telli

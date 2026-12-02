@@ -33,6 +33,46 @@ fn the_device_list_shows_own_types_and_further_designations() {
 }
 
 #[test]
+fn the_device_list_shows_the_order_data_of_every_part_of_a_device() {
+    use crate::parts::{Part, PartRef};
+    let mut prj = demo_project();
+    for p in &mut prj.parts {
+        (p.manufacturer, p.type_number, p.order_number) = (String::new(), String::new(), String::new());
+    }
+    let plain = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+    assert!(plain.column("Manufacturer").is_none() && plain.column("Order number").is_none(), "no column without values");
+    let tag = plain.rows[0][0].clone();
+    prj.parts.push(Part { number: "ACME.1".into(), manufacturer: "ACME".into(), type_number: "A-1".into(), order_number: "100-1".into(), description: "Main part".into(), ..Default::default() });
+    prj.parts.push(Part { number: "ACME.2".into(), manufacturer: "ACME".into(), order_number: "100-2".into(), description: "Auxiliary block".into(), ..Default::default() });
+    let data = prj.devices.entry(tag.clone()).or_default();
+    data.description.clear();
+    data.parts = vec![PartRef { number: "ACME.1".into(), count: 1, total: false }, PartRef { number: "ACME.2".into(), count: 2, total: false }];
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+    let col = |h: &str| t.column(h).unwrap();
+    assert_eq!(t.header_texts()[5..9], ["Part number", "Manufacturer", "Type number", "Order number"]);
+    let rows: Vec<&Vec<String>> = t.rows.iter().filter(|r| r[0] == tag).collect();
+    assert_eq!(rows.len(), 2, "one row per part");
+    let cells = |r: &Vec<String>, hs: &[&str]| hs.iter().map(|h| r[col(h)].clone()).collect::<Vec<_>>();
+    let order = ["Part number", "Manufacturer", "Type number", "Order number", "Description"];
+    assert_eq!(cells(rows[0], &order), ["ACME.1", "ACME", "A-1", "100-1", "Main part"]);
+    assert_eq!(cells(rows[1], &order), ["2× ACME.2", "ACME", "", "100-2", "Auxiliary block"]);
+    assert!(!rows[0][col("Location")].is_empty() && rows[1][col("Location")].is_empty(), "the device's own values only in its first row");
+    assert_eq!(t.targets.len(), t.rows.len());
+}
+
+#[test]
+fn the_panel_legend_shows_the_order_data_of_the_parts() {
+    let mut prj = demo_project();
+    let item = prj.layout.enclosures[0].items.iter().find(|i| i.kind == crate::panel::ItemKind::Device).unwrap().clone();
+    let part = prj.parts.iter_mut().find(|p| p.number == item.part).expect("project part of a placed device");
+    (part.manufacturer, part.order_number) = ("ACME".into(), "100-1".into());
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::PanelLegend);
+    assert_eq!(t.header_texts()[4], "Part number");
+    let row = t.rows.iter().find(|r| r[2] == item.tag && r[4] == item.part).unwrap();
+    assert_eq!((row[t.column("Manufacturer").unwrap()].as_str(), row[t.column("Order number").unwrap()].as_str()), ("ACME", "100-1"));
+}
+
+#[test]
 fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
     use crate::parts::Part;
     let mut prj=Project::default();

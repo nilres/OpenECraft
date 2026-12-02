@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Катушка вспомогательного р�
 B10d	B10d
 Ball valve	Шаровой кран
 Bare conductor	Зачищенная жила
+Bars needed	Требуется хлыстов
 Basis	Основание
 Battery	Батарея
 Battery capacity	Ёмкость батареи
@@ -169,6 +170,7 @@ Cable route	Кабельная трасса
 Cable sizing	Выбор сечения кабелей
 Cable sizing (voltage drop)	Расчёт сечения кабелей (падение напряжения)
 Cable ties	Кабельные стяжки
+Cable totals per type	Итоги по кабелям по типам
 Cable tray	Кабельный лоток
 Cable trench	Кабельная траншея
 Cable type	Тип кабеля
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Медная шина {}: толщин
 Copper bar {}: {} segments need {} bends	Медная шина {}: для участков ({}) требуется гибов: {}
 Copper-bonded steel	Омеднённая сталь
 Cores used	Занято жил
+Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там
 Counter contact NC	Контакт счётчика, размыкающий
 Counter contact NC, cam operated	Контакт счётчика, размыкающий, с кулачковым приводом
@@ -458,6 +461,7 @@ Driven by	Приводится от
 Driven machine	Приводимый механизм
 Drives	Приводы
 Drop-out time	Время отпускания
+Duct and rail totals (stock bars)	Итоги по каналам и рейкам (хлысты)
 Duct fill levels	Степень заполнения кабельных каналов
 Duct frame with rails	Рама каналов с рейками
 Duty type	Режим работы
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Станция {}: шинная сис�
 Steam	Пар
 Steel, hot-dip galvanised	Сталь горячеоцинкованная
 Stock	Складской запас
+Stock length (mm)	Складская длина (мм)
 Stop category	Категория останова
 Storage temperature range	Диапазон температуры хранения
 Straight	Прямая
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
 Structure identifiers	Идентификаторы структуры
+Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Катушка реле времени, с задер
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
 Total length (m)	Общая длина (м)
+Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
 Total weight	Общая масса
 Touch sensor, 2-wire	Датчик касания, 2-проводный

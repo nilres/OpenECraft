@@ -452,6 +452,7 @@ Line in the source language	Rând în limba sursă
 Line-to-line voltage in V	Tensiunea între faze în V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Leagă un dispozitiv de fluid de dispozitivele electrice care îl acționează sau îl monitorizează (înlocuiește legăturile)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție între dispozitivele legate
+List the busbar systems in the duct and rail totals too	Listează și sistemele de bare colectoare în totalurile canalelor și șinelor
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Listează canalele PLC și funcțiile articolelor atribuite care nu sunt încă plasate, cu simbolul, identificatorul, eticheta și pinii pentru place_symbol
 Lists and renames devices, adds accessories to their parts	Listează și redenumește aparatele, adaugă accesorii la articolele lor
 Lists the 3D macros: the project's own and the built-in ones	Listează macro-urile 3D: cele proprii ale proiectului și cele integrate

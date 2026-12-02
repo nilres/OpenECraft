@@ -14,6 +14,25 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   auxiliary contacts* gives motor protection switches, circuit breakers and the other
   main functions a contact image of their contacts too. Commands `place_contact_image`,
   `set_cross_references --contact_image_place --contact_image_devices`.
+- **Order data in the device list** (#363): the device list and the panel legend show
+  the manufacturer, type number and order number of a device's parts (columns
+  *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;
+  in report forms and drawn forms as `{Manufacturer}` …). A device with several parts
+  has one row per part, its own values in the first row and its tag in every row; the
+  form option *Leave repeated values of the first column blank* shows the tag once.
+- **Structure overview, cable totals and duct and rail totals** (#354): three new
+  reports. *Structure overview* lists every structure identifier and page aspect code
+  (`=POWER`, `+CAB1`, `&EFS` …) with its description and the number of pages and
+  devices that use it, in the order of the page tree: the legend at the front of the
+  documentation. *Cable totals per type* sums the cable lengths per part, or per type,
+  cores and cross-section, for ordering from drums. *Duct and rail totals (stock bars)*
+  sums the cut lengths of the wiring ducts and mounting rails per part and gives the
+  bars to order: of the part's `Stock length`, of the length of a part sold by the piece
+  or of the panel rule *Stock length*; the panel rule *Busbar systems in the duct and
+  rail totals* (`panel_rules --busbars_in_totals`) lists the busbar systems in it too.
+  The check of profiles longer than the stock takes
+  the length of a part sold by the piece too. Report names `structure_overview`,
+  `cable_totals`, `ducts_rails_totals`.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the
@@ -729,6 +748,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   answering "access denied", and `vault_download --version <id>` passes the version
   instead of showing the program's version. Before the command, `--token` and
   `--version` stay the options they were.
+- **Contact images of 3-pole main contacts:** below a coil, the contact image moves
+  right far enough for its widest designations, so that `1 3 5` of a main contact no
+  longer runs over the wire leaving the coil.
 
 ## [0.1.3] - 2026-11-23
 

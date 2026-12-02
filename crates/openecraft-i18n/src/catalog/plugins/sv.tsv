@@ -452,6 +452,7 @@ Line in the source language	Rad på källspråket
 Line-to-line voltage in V	Huvudspänning i V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Länkar en fluidapparat med de elektriska apparater som manövrerar eller övervakar den (ersätter länkarna)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter mellan länkade apparater
+List the busbar systems in the duct and rail totals too	Ta även med samlingsskenesystemen i summorna för kanaler och skenor
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Listar PLC-kanaler och funktioner för de tilldelade artiklarna som ännu inte har placerats, med symbol, beteckning, etikett och stift för place_symbol
 Lists and renames devices, adds accessories to their parts	Listar och byter namn på enheter, lägger till tillbehör till deras artiklar
 Lists the 3D macros: the project's own and the built-in ones	Listar 3D-makrona: projektets egna och de inbyggda

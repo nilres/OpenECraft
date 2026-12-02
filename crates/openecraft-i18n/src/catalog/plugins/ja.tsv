@@ -446,6 +446,7 @@ Line in the source language	ソース言語の行
 Line-to-line voltage in V	線間電圧 (V)
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	流体デバイスを、それを操作または監視する電気デバイスとリンクします (リンクを置き換えます)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	電磁弁を同じ番号のコイル (-QM3 › -MB3) とリンクし、リンクされたデバイス間で機能テキストをコピーします
+List the busbar systems in the duct and rail totals too	ダクトとレールの合計にブスバーシステムも記載する
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	割り当てられた部品の PLC チャンネルと機能のうち、まだ配置されていないものを、place_symbol 用のシンボル、タグ、ラベル、ピンとともに一覧表示します
 Lists and renames devices, adds accessories to their parts	機器の一覧表示と名前変更、部品へのアクセサリ追加
 Lists the 3D macros: the project's own and the built-in ones	3D マクロを一覧表示します: プロジェクト独自のものと組み込みのもの

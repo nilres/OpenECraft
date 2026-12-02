@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
 B10d	B10d
 Ball valve	Kogelkraan
 Bare conductor	Blanke geleider
+Bars needed	Benodigde staven
 Basis	Grondslag
 Battery	Batterij
 Battery capacity	Batterijcapaciteit
@@ -169,6 +170,7 @@ Cable route	Kabelroute
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spanningsval)
 Cable ties	Kabelbinders
+Cable totals per type	Kabeltotalen per type
 Cable tray	Kabelbaan
 Cable trench	Kabelsleuf
 Cable type	Kabeltype
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
 Cores used	Gebruikte aders
+Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
 Counter contact NC	Tellercontact verbreekcontact
 Counter contact NC, cam operated	Tellercontact verbreekcontact, nokbediend
@@ -458,6 +461,7 @@ Driven by	Aangedreven door
 Driven machine	Aangedreven machine
 Drives	Aandrijvingen
 Drop-out time	Afvaltijd
+Duct and rail totals (stock bars)	Totalen kabelgoten en rails (staven)
 Duct fill levels	Vullingsgraad van kabelgoten
 Duct frame with rails	Gootframe met rails
 Duty type	Bedrijfsklasse
@@ -1639,6 +1643,7 @@ Station {}: bus system {} does not exist	Station {}: bussysteem {} bestaat niet
 Steam	Stoom
 Steel, hot-dip galvanised	Staal, thermisch verzinkt
 Stock	Voorraad
+Stock length (mm)	Voorraadlengte (mm)
 Stop category	Stopcategorie
 Storage temperature range	Opslagtemperatuurbereik
 Straight	Recht
@@ -1655,6 +1660,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
 Structure identifiers	Structuuraanduidingen
+Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
@@ -1841,6 +1847,7 @@ Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
 Total length (m)	Totale lengte (m)
+Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
 Total weight	Totaal gewicht
 Touch sensor, 2-wire	Aanraaksensor, 2-draads

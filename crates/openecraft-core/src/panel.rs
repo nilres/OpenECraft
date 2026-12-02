@@ -2594,6 +2594,44 @@ pub fn cut_pieces(prj: &Project) -> Vec<(String, String, f32, usize)> {
     out
 }
 
+/// Length of the bars a rail, duct or busbar part comes in, mm: its data `Stock length`,
+/// else the length of a part counted by piece (`Cable duct …, 2 m`), else the stock
+/// length of the panel rules.
+pub fn stock_length(prj: &Project, part: &str) -> f32 {
+    let pd = part_by_number(prj, part);
+    pd.and_then(|p| data_number(p, "Stock length"))
+        .or_else(|| pd.filter(|p| p.quantity_unit != "m" && p.width > 0.0).map(|p| p.width))
+        .unwrap_or(prj.layout.checks.stock_length)
+}
+
+/// Bars of `stock` mm needed for pieces of these lengths (first fit decreasing, no
+/// kerf); a piece longer than the stock takes whole bars and its rest is cut like the
+/// other pieces.
+pub fn bars_needed(pieces: &[f32], stock: f32) -> usize {
+    if stock <= 0.0 {
+        return 0;
+    }
+    let mut whole = 0;
+    let mut rests: Vec<f32> = Vec::new();
+    for &len in pieces {
+        let full = (len / stock + 1e-4).floor();
+        whole += full as usize;
+        let rest = len - full * stock;
+        if rest > 0.01 {
+            rests.push(rest);
+        }
+    }
+    rests.sort_by(|a, b| b.total_cmp(a));
+    let mut bars: Vec<f32> = Vec::new();
+    for len in rests {
+        match bars.iter_mut().find(|free| **free + 1e-3 >= len) {
+            Some(free) => *free -= len,
+            None => bars.push(stock - len),
+        }
+    }
+    whole + bars.len()
+}
+
 /// Material for the BOM: (part number, quantity, where used) of the enclosures and
 /// their components, rails, ducts, busbars, accessories and fastening hardware. Rails /
 /// ducts are counted by cut length.

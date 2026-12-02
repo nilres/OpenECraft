@@ -15,6 +15,29 @@ standards it follows, ignoring case, spaces and dashes: `VDE 0100 600`, `0100-60
 functions, `60909` the short circuit report (`list_reports` with `search` on the
 command line).
 
+The device list and the panel legend show the manufacturer, type number and order
+number of the parts assigned to a device (columns *Manufacturer*, *Type number*,
+*Order number*, shown when a listed part has a value). A device with several parts
+has one row per part: its own values in the first row, the device tag in every row,
+so that filters and sorting keep the parts with their device; a report form with
+*Leave repeated values of the first column blank* shows the tag only once.
+
+**Structure overview, cable and duct totals**: *Structure overview* lists every
+identifier of the structure management and every code of the page aspects (`=POWER`,
+`+CAB1`, `&EFS` …) with its description and the number of pages and devices using it,
+the levels of the page tree first: the legend at the front of the documentation.
+*Cable totals per type* sums the cable lengths per part (cables without a part per
+type, cores and cross-section) with a total row; cables without a length add `+ ?`.
+*Duct and rail totals (stock bars)* sums the cut lengths of the wiring ducts and
+mounting rails of all enclosures per part and gives the bars to order: of the length
+in the part's data `Stock length: 2000 mm`, else of the length of a part sold by the
+piece, else of the panel rule *Stock length*; the pieces are cut from the bars longest
+first, a piece longer than a bar takes whole bars. The busbar systems are listed too
+with the panel rule *Busbar systems in the duct and rail totals*
+(`panel_rules --busbars_in_totals true`). Report forms filter them by any
+column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
+`ducts_rails_totals` on the command line).
+
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row
 shows the known quantity plus `?`. Prices and the report sum also indicate the

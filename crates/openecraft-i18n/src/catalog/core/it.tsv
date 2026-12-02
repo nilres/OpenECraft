@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Bobina relè ausiliario R (JIS)
 B10d	B10d
 Ball valve	Valvola a sfera
 Bare conductor	Conduttore spelato
+Bars needed	Barre necessarie
 Basis	Base
 Battery	Batteria
 Battery capacity	Capacità della batteria
@@ -169,6 +170,7 @@ Cable route	Percorso cavo
 Cable sizing	Dimensionamento dei cavi
 Cable sizing (voltage drop)	Dimensionamento cavi (caduta di tensione)
 Cable ties	Fascette
+Cable totals per type	Totali cavi per tipo
 Cable tray	Passerella portacavi
 Cable trench	Trincea per cavi
 Cable type	Tipo di cavo
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo sp
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
 Copper-bonded steel	Acciaio ramato
 Cores used	Anime utilizzate
+Cores × cross-section	Anime × sezione
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	L'angolo a pagina {} non corrisponde ai suoi conduttori: serve un conduttore in ciascuna delle sue due direzioni e nessun punto di collegamento lì
 Counter contact NC	Contatto NC del contatore
 Counter contact NC, cam operated	Contatto NC del contatore, azionato a camma
@@ -458,6 +461,7 @@ Driven by	Azionato da
 Driven machine	Macchina azionata
 Drives	Azionamenti
 Drop-out time	Tempo di rilascio
+Duct and rail totals (stock bars)	Totali canaline e guide (barre)
 Duct fill levels	Livelli di riempimento delle canaline
 Duct frame with rails	Telaio canaline con guide
 Duty type	Tipo di servizio
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Stazione {}: il sistema bus {} non esis
 Steam	Vapore
 Steel, hot-dip galvanised	Acciaio zincato a caldo
 Stock	Giacenza
+Stock length (mm)	Lunghezza di magazzino (mm)
 Stop category	Categoria di arresto
 Storage temperature range	Campo di temperatura di immagazzinamento
 Straight	Dritta
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	L'identificatore di struttura {} non è definito nella gestione strutture
 Structure identifier {} must not contain blanks or the signs = + - & # / :	L'identificatore di struttura {} non deve contenere spazi né i segni = + - & # / :
 Structure identifiers	Identificatori di struttura
+Structure overview	Panoramica strutture
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Sottoclassi dell'edizione 2009: -KF1 relè, -QA1 contattore, -SF1 pulsante
 Subnet mask	Subnet mask
 Subproject {} is already out	Il sottoprogetto {} è già estratto
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title blocks and report forms	Cartigli e moduli di report
 To order	Da ordinare
 Total length (m)	Lunghezza totale (m)
+Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
 Total weight	Peso totale
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili

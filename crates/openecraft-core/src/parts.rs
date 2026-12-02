@@ -339,7 +339,7 @@ pub fn purge_unused(prj: &mut Project) -> usize {
 // ---------------------------------------------------------------------- accessories
 
 /// A part from the project, the database or the built-in catalog.
-fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
+pub(crate) fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 

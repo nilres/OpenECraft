@@ -180,7 +180,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
         if rules.min_profile > 0.0 && len < rules.min_profile - 0.01 {
             push(m, Severity::Warning, vec![it.id], tr_fmt!("{}: {} of {} mm is shorter than {} mm and hard to cut", e.name, it.kind.title(), mm(len), mm(rules.min_profile)));
         }
-        let stock = part_by_number(prj, &it.part).and_then(|p| data_number(p, "Stock length")).unwrap_or(rules.stock_length);
+        let stock = super::stock_length(prj, &it.part);
         if stock > 0.0 && len > stock + 0.01 {
             push(
                 m,

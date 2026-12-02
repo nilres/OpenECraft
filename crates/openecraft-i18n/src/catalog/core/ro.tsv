@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Bobină de releu auxiliar R (JIS)
 B10d	B10d
 Ball valve	Robinet cu bilă
 Bare conductor	Conductor dezizolat
+Bars needed	Bare necesare
 Basis	Bază
 Battery	Baterie
 Battery capacity	Capacitatea bateriei
@@ -169,6 +170,7 @@ Cable route	Traseu de cablu
 Cable sizing	Dimensionarea cablurilor
 Cable sizing (voltage drop)	Dimensionare cabluri (cădere de tensiune)
 Cable ties	Coliere de cablu
+Cable totals per type	Totaluri cabluri pe tip
 Cable tray	Jgheab de cabluri
 Cable trench	Șanț de cabluri
 Cable type	Tip de cablu
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Bara de cupru {}: {} mm este prea gros
 Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită {} îndoiri
 Copper-bonded steel	Oțel cuprat
 Cores used	Fire utilizate
+Cores × cross-section	Conductoare × secțiune
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Colțul de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în fiecare dintre cele două direcții și niciun punct de conexiune acolo
 Counter contact NC	Contact de contor NÎ
 Counter contact NC, cam operated	Contact de contor NÎ, acționat cu camă
@@ -458,6 +461,7 @@ Driven by	Antrenat de
 Driven machine	Mașină antrenată
 Drives	Acționări
 Drop-out time	Timp de revenire
+Duct and rail totals (stock bars)	Totaluri canale și șine (bare)
 Duct fill levels	Grade de umplere ale canalelor de cablu
 Duct frame with rails	Cadru de canale cu șine
 Duty type	Regim de funcționare
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} 
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
 Stock	Stoc
+Stock length (mm)	Lungime de stoc (mm)
 Stop category	Categorie de oprire
 Storage temperature range	Domeniu de temperatură de depozitare
 Straight	Dreaptă
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
 Structure identifiers	Identificatori de structură
+Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
 Subnet mask	Mască de subrețea
 Subproject {} is already out	Subproiectul {} este deja extras
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title blocks and report forms	Cartușe și formulare de raport
 To order	De comandat
 Total length (m)	Lungime totală (m)
+Total length (mm)	Lungime totală (mm)
 Total price	Preț total
 Total weight	Greutate totală
 Touch sensor, 2-wire	Senzor tactil, 2 fire

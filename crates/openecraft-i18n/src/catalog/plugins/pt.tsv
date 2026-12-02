@@ -452,6 +452,7 @@ Line in the source language	Linha no idioma de origem
 Line-to-line voltage in V	Tensão entre fases em V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Vincula um dispositivo de fluido aos dispositivos elétricos que o acionam ou monitoram (substitui os vínculos)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Vincula as válvulas solenoides à bobina de mesmo número (-QM3 › -MB3) e copia os textos de função entre dispositivos vinculados
+List the busbar systems in the duct and rail totals too	Listar também os sistemas de barramentos nos totais de canaletas e trilhos
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Lista canais de CLP e funções das peças atribuídas que ainda não foram posicionados, com o símbolo, o identificador, o rótulo e os pinos para place_symbol
 Lists and renames devices, adds accessories to their parts	Lista e renomeia dispositivos, adiciona acessórios às suas peças
 Lists the 3D macros: the project's own and the built-in ones	Lista as macros 3D: as próprias do projeto e as integradas
