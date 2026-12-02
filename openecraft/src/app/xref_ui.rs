@@ -2,7 +2,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::model::{ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
 use openecraft_core::references;
 use egui::RichText;
 
@@ -27,6 +27,13 @@ pub fn interruption_title(m: InterruptionMode) -> &'static str {
         InterruptionMode::Star => tr("Star: the first point refers to all, the others to it"),
         InterruptionMode::Pairs => tr("Pairs in schematic order (1-2, 3-4 …)"),
         InterruptionMode::Chain => tr("Chain: outgoing points to the next page, incoming points to the previous one"),
+    }
+}
+
+pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {
+    match p {
+        ContactImagePlace::Symbol => tr("Below the symbol"),
+        ContactImagePlace::PageBottom => tr("At the bottom of the page"),
     }
 }
 
@@ -93,9 +100,19 @@ impl App {
             ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
             ui.separator();
             let mut image = !x.hide_contact_image;
-            if ui.checkbox(&mut image, tr("Contact image below coils")).changed() {
+            if ui.checkbox(&mut image, tr("Contact image of coils and overload relays")).changed() {
                 x.hide_contact_image = !image;
             }
+            ui.add_enabled_ui(image, |ui| {
+                ui.checkbox(&mut x.contact_image_devices, tr("Also for other devices with auxiliary contacts"))
+                    .on_hover_text(tr("Motor protection switches, circuit breakers and other main functions list their auxiliary contacts"));
+                ui.horizontal(|ui| {
+                    for p in ContactImagePlace::ALL {
+                        ui.radio_value(&mut x.contact_image_place, p, contact_image_place_title(p));
+                    }
+                });
+                ui.label(RichText::new(tr("Drag the contact image of a selected symbol to place it by hand.")).small());
+            });
         });
     }
 }

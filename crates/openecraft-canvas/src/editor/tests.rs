@@ -590,6 +590,34 @@ fn tag_block_is_dragged_into_place() {
 }
 
 #[test]
+fn contact_image_is_dragged_into_place() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "coil".into(), pos: p(100.0, 100.0), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 8, sym: "no".into(), pos: p(300.0, 60.0), tag: "-K1".into(), pins: vec!["13".into(), "14".into()], ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.selection.insert(7);
+    let def = prj.symbol("coil").unwrap();
+    let image = render::contact_image(&prj, &Index::build(&prj), 0, &def, &prj.pages[0].symbols[0]).unwrap();
+    let grab = image.row_at(0) + p(1.0, 0.0);
+    let (from, to) = (ed.w2s(SCREEN, grab), ed.w2s(SCREEN, grab + p(-40.0, 20.0)));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(from, true)]);
+    for i in 1..=5 {
+        let t = i as f32 / 5.0;
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from + (to - from) * t)]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.pos, s.tag_offset), (p(100.0, 100.0), None), "the symbol and its tag stay");
+    let o = s.contact_image_offset.expect("contact image placed");
+    let expect = image.origin - s.pos + p(-40.0, 20.0);
+    assert!(o.dist(expect) < 0.6, "{o:?} {expect:?}");
+}
+
+#[test]
 fn connection_point_designation_is_dragged_into_place() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "coil".into(), pos: p(100.0, 100.0), rot: 1, tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });

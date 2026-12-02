@@ -182,6 +182,17 @@ Il en va de même d'un renvoi dont le nom court est aussi le nom complet d'une a
 sous le réglage de la page est un réglage utilisateur : le nom de page des projets créés
 avec *Nouveau projet* (un modèle de projet apporte le sien).
 
+Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
+droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
+les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
+pour les autres appareils à contacts auxiliaires* en donne une aussi aux
+disjoncteurs-moteurs, aux disjoncteurs et aux autres fonctions principales, qui liste
+leurs contacts. *Sous le symbole* ou *En bas de la page* règle où elle se trouve ; un
+symbole peut avoir son propre emplacement dans *Placement des propriétés*, et faire
+glisser l'image de contacts d'un symbole sélectionné la place manuellement
+(*Réinitialiser* la remet en place). Commandes :
+`set_cross_references --contact_image_place`, `place_contact_image`.
+
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
 renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant
 (flèche à gauche ou vers le haut) qu'aux points sortants de la page précédente : un `+24V`

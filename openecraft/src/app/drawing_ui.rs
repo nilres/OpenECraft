@@ -840,7 +840,8 @@ impl App {
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
         let pins = symbols.get(&s.sym).filter(|d| d.show_pin_labels).map_or(0, |d| d.pins.len().min(s.pins.len()));
-        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty();
+        let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
+        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some();
         egui::CollapsingHeader::new(tr("Property placement")).id_salt("placement").default_open(open).show(ui, |ui| {
             let added = super::properties_ui::key_picker(ui, &self.session.prj, &classes, false, tr("➕ Place property"));
             let mut save_scheme = None;
@@ -856,6 +857,9 @@ impl App {
                     ui.weak(tr("Drag the tag of the selected symbol to place it."));
                 }
             });
+            if contact_image {
+                contact_image_placement(ui, s);
+            }
             // A single connection point is placed freely (device connection points).
             if pins > 1 {
                 pin_label_placement(ui, s, pins);
@@ -1290,6 +1294,36 @@ fn side_title(side: Option<LabelSide>) -> &'static str {
 
 /// Side of each connection point designation of a symbol (as seen on the page) and
 /// the reset to automatic placement.
+/// Place of the contact image of a coil or another main function.
+fn contact_image_placement(ui: &mut egui::Ui, s: &mut SymbolInst) {
+    use super::xref_ui::contact_image_place_title;
+    ui.horizontal(|ui| {
+        ui.label(tr("Contact image"));
+        let title = s.contact_image_place.map_or(tr("As set for the project"), contact_image_place_title);
+        egui::ComboBox::from_id_salt("contact_image_place").selected_text(title).show_ui(ui, |ui| {
+            let mut place = s.contact_image_place;
+            ui.selectable_value(&mut place, None, tr("As set for the project"));
+            for p in ContactImagePlace::ALL {
+                ui.selectable_value(&mut place, Some(p), contact_image_place_title(p));
+            }
+            if place != s.contact_image_place {
+                s.contact_image_place = place;
+                s.contact_image_offset = None;
+            }
+        });
+    });
+    ui.horizontal(|ui| {
+        if s.contact_image_offset.is_some() {
+            ui.weak(tr("Contact image placed by hand"));
+            if ui.small_button(tr("Reset")).on_hover_text(tr("Back to its automatic place")).clicked() {
+                s.contact_image_offset = None;
+            }
+        } else {
+            ui.weak(tr("Drag the contact image of the selected symbol to place it."));
+        }
+    });
+}
+
 fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, pins: usize) {
     ui.label(tr("Connection point designations"));
     ui.weak(tr("Drag a connection point designation of the selected symbol to place it."));
