@@ -16,6 +16,14 @@ und Bindestriche: `VDE 0100 600`, `0100-600` oder
 `60909` den Kurzschlussbericht (`list_reports` mit `search` auf der
 Befehlszeile).
 
+Betriebsmittelliste und Schaltschranklegende zeigen Hersteller, Typnummer und
+Bestellnummer der Artikel eines Betriebsmittels (Spalten *Hersteller*, *Typnummer*,
+*Bestellnummer*, gezeigt, wenn ein aufgeführter Artikel einen Wert hat). Ein
+Betriebsmittel mit mehreren Artikeln hat eine Zeile je Artikel: seine eigenen Werte in
+der ersten Zeile, das Betriebsmittelkennzeichen in jeder Zeile, damit Filter und
+Sortierung die Artikel bei ihrem Betriebsmittel halten; ein Berichtsformular mit
+*Wiederholte Werte der ersten Spalte leer lassen* zeigt das Kennzeichen nur einmal.
+
 **Strukturkennzeichenübersicht, Kabel- und Kanalsummen**: die
 *Strukturkennzeichenübersicht* listet jedes Kennzeichen der
 Strukturkennzeichenverwaltung und jeden Code der Seitenaspekte (`=POWER`, `+CAB1`,

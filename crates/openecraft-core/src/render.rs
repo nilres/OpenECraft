@@ -1301,24 +1301,33 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, page_i: usize, tag: &str,
     if rows.is_empty() {
         return;
     }
-    // Placed right of the outgoing wire so it does not overlap it; below a turned coil,
-    // clear of its wires and connection point designations on both sides.
-    let (cx, mut y) = if vertical { (bounds.center().x + 7.5, bounds.max.y + 3.0) } else { (bounds.center().x, bounds.max.y + 3.0) };
-    for (kind, pins, reference) in rows {
+    let rows: Vec<_> = rows
+        .into_iter()
+        .map(|(kind, pins, reference)| {
+            let (left, right) = if kind == ContactKind::MainNo && pins.len() > 3 {
+                // 3-pole main contacts: "1 3 5" / "2 4 6"
+                let half = pins.len() / 2;
+                (pins[..half].join(" "), pins[half..].join(" "))
+            } else if kind == ContactKind::Changeover {
+                // Common pin is listed first for changeover contacts.
+                (pins.first().cloned().unwrap_or_default(), pins.get(1..).map(|r| r.join(" ")).unwrap_or_default())
+            } else {
+                (pins.first().cloned().unwrap_or_default(), pins.get(1).cloned().unwrap_or_default())
+            };
+            (kind, left, right, reference)
+        })
+        .collect();
+    // Placed right of the outgoing wire so that the widest left designation ("1 3 5")
+    // stays clear of it; below a turned coil, clear of its wires and connection point
+    // designations on both sides.
+    let widest_left = rows.iter().map(|r| r.1.chars().count()).max().unwrap_or(0) as f32;
+    let offset = 7.5_f32.max(3.6 + widest_left * SMALL_SIZE * 0.6 + 0.6);
+    let (cx, mut y) = if vertical { (bounds.center().x + offset, bounds.max.y + 3.0) } else { (bounds.center().x, bounds.max.y + 3.0) };
+    for (kind, left, right, reference) in rows {
         let (text_ink, line_ink) = match (&reference, ink) {
             (None, Ink::Text) => (Ink::FrameText, Ink::Frame),
             (_, Ink::Text) => (Ink::Text, Ink::Line),
             _ => (ink, ink),
-        };
-        let (left, right) = if kind == ContactKind::MainNo && pins.len() > 3 {
-            // 3-pole main contacts: "1 3 5" / "2 4 6"
-            let half = pins.len() / 2;
-            (pins[..half].join(" "), pins[half..].join(" "))
-        } else if kind == ContactKind::Changeover {
-            // Common pin is listed first for changeover contacts.
-            (pins.first().cloned().unwrap_or_default(), pins.get(1..).map(|r| r.join(" ")).unwrap_or_default())
-        } else {
-            (pins.first().cloned().unwrap_or_default(), pins.get(1).cloned().unwrap_or_default())
         };
         mirror_glyph(d, p(cx, y), kind, line_ink);
         d.text(p(cx - 3.6, y), &left, SMALL_SIZE, Anchor::Right, VAnchor::Middle, text_ink);

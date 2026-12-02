@@ -5,6 +5,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Order data in the device list** (#363): the device list and the panel legend show
+  the manufacturer, type number and order number of a device's parts (columns
+  *Manufacturer*, *Type number*, *Order number*, shown when a listed part has a value;
+  in report forms and drawn forms as `{Manufacturer}` …). A device with several parts
+  has one row per part, its own values in the first row and its tag in every row; the
+  form option *Leave repeated values of the first column blank* shows the tag once.
 - **Structure overview, cable totals and duct and rail totals** (#354): three new
   reports. *Structure overview* lists every structure identifier and page aspect code
   (`=POWER`, `+CAB1`, `&EFS` …) with its description and the number of pages and
@@ -733,6 +739,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   answering "access denied", and `vault_download --version <id>` passes the version
   instead of showing the program's version. Before the command, `--token` and
   `--version` stay the options they were.
+- **Contact images of 3-pole main contacts:** below a coil, the contact image moves
+  right far enough for its widest designations, so that `1 3 5` of a main contact no
+  longer runs over the wire leaving the coil.
 
 ## [0.1.3] - 2026-11-23
 
