@@ -452,6 +452,7 @@ Line in the source language	Řádek ve zdrojovém jazyce
 Line-to-line voltage in V	Sdružené napětí ve V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Propojí tekutinový přístroj s elektrickými přístroji, které jej ovládají nebo sledují (nahradí propojení)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Propojí elektromagnetické ventily s cívkou stejného čísla (-QM3 › -MB3) a zkopíruje texty funkcí mezi propojenými přístroji
+List the busbar systems in the duct and rail totals too	Uvést v součtech kanálů a lišt i přípojnicové systémy
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Vypíše kanály PLC a funkce přiřazených artiklů, které ještě nejsou umístěny, se symbolem, označením, popiskem a kolíky pro place_symbol
 Lists and renames devices, adds accessories to their parts	Vypisuje a přejmenovává přístroje, přidává příslušenství k jejich dílům
 Lists the 3D macros: the project's own and the built-in ones	Vypíše 3D makra: vlastní makra projektu a vestavěná

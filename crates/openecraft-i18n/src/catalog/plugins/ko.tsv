@@ -446,6 +446,7 @@ Line in the source language	원본 언어의 줄
 Line-to-line voltage in V	선간 전압(V)
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	유체 장치를 이를 작동하거나 감시하는 전기 장치와 연결합니다(연결을 교체)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 연결된 장치 간에 기능 텍스트를 복사합니다
+List the busbar systems in the duct and rail totals too	덕트 및 레일 합계에 부스바 시스템도 나열
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	아직 배치되지 않은 할당된 부품의 PLC 채널 및 기능을 place_symbol용 심볼, 태그, 레이블 및 핀과 함께 나열합니다
 Lists and renames devices, adds accessories to their parts	장치를 나열하고 이름을 바꾸며 부품에 액세서리를 추가합니다
 Lists the 3D macros: the project's own and the built-in ones	3D 매크로를 나열합니다: 프로젝트 고유 매크로와 기본 제공 매크로

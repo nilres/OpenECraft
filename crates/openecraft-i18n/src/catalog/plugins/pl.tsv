@@ -453,6 +453,7 @@ Line in the source language	Wiersz w języku źródłowym
 Line-to-line voltage in V	Napięcie międzyfazowe w V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Wiąże urządzenie płynowe z urządzeniami elektrycznymi, które je uruchamiają lub monitorują (zastępuje powiązania)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji między powiązanymi urządzeniami
+List the busbar systems in the duct and rail totals too	Uwzględnij też systemy szyn zbiorczych w sumach kanałów i szyn
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Wyświetla listę kanałów PLC i funkcji przypisanych artykułów, które nie zostały jeszcze umieszczone, z symbolem, oznaczeniem, etykietą i pinami dla place_symbol
 Lists and renames devices, adds accessories to their parts	Wyświetla i zmienia nazwy urządzeń, dodaje akcesoria do ich części
 Lists the 3D macros: the project's own and the built-in ones	Wyświetla listę makr 3D: własnych makr projektu i wbudowanych

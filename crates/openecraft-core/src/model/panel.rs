@@ -1360,6 +1360,8 @@ pub struct PanelRules {
     pub min_profile: f32,
     /// Stock length of rails, ducts and busbars whose parts give none, mm.
     pub stock_length: f32,
+    /// The bars of the busbar systems are listed in the duct and rail totals too.
+    pub busbars_in_totals: bool,
     /// Distances between collision classes, and classes that may overlap.
     pub classes: Vec<ClassRule>,
 }

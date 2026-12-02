@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Котушка допоміжного реле R (J
 B10d	B10d
 Ball valve	Кульовий кран
 Bare conductor	Зачищена жила
+Bars needed	Потрібно хлистів
 Basis	Основа
 Battery	Батарея
 Battery capacity	Ємність батареї
@@ -169,6 +170,7 @@ Cable route	Траса кабелю
 Cable sizing	Вибір перерізу кабелів
 Cable sizing (voltage drop)	Розрахунок перерізу кабелів (спад напруги)
 Cable ties	Кабельні стяжки
+Cable totals per type	Підсумки кабелів за типами
 Cable tray	Кабельний лоток
 Cable trench	Кабельна траншея
 Cable type	Тип кабелю
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – н
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
 Copper-bonded steel	Обміднена сталь
 Cores used	Зайняті жили
+Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
 Counter contact NC	Контакт лічильника, розмикальний
 Counter contact NC, cam operated	Контакт лічильника, розмикальний, з кулачковим приводом
@@ -458,6 +461,7 @@ Driven by	Приводиться від
 Driven machine	Робочий механізм
 Drives	Приводи
 Drop-out time	Час відпускання
+Duct and rail totals (stock bars)	Підсумки каналів і рейок (хлисти)
 Duct fill levels	Ступінь заповнення кабельних каналів
 Duct frame with rails	Рама каналів із рейками
 Duty type	Режим роботи
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Станція {}: шинна сист�
 Steam	Пара
 Steel, hot-dip galvanised	Сталь гарячеоцинкована
 Stock	Запас
+Stock length (mm)	Складська довжина (мм)
 Stop category	Категорія зупинки
 Storage temperature range	Діапазон температури зберігання
 Straight	Прямі
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
 Structure identifiers	Структурні позначення
+Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
 Subnet mask	Маска підмережі
 Subproject {} is already out	Підпроєкт {} уже винесено
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Котушка реле часу, із затримк
 Title blocks and report forms	Основні написи та форми звітів
 To order	Замовити
 Total length (m)	Загальна довжина (м)
+Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
 Total weight	Загальна маса
 Touch sensor, 2-wire	Сенсорний датчик, 2-провідний

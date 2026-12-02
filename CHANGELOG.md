@@ -5,6 +5,19 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Structure overview, cable totals and duct and rail totals** (#354): three new
+  reports. *Structure overview* lists every structure identifier and page aspect code
+  (`=POWER`, `+CAB1`, `&EFS` …) with its description and the number of pages and
+  devices that use it, in the order of the page tree: the legend at the front of the
+  documentation. *Cable totals per type* sums the cable lengths per part, or per type,
+  cores and cross-section, for ordering from drums. *Duct and rail totals (stock bars)*
+  sums the cut lengths of the wiring ducts and mounting rails per part and gives the
+  bars to order: of the part's `Stock length`, of the length of a part sold by the piece
+  or of the panel rule *Stock length*; the panel rule *Busbar systems in the duct and
+  rail totals* (`panel_rules --busbars_in_totals`) lists the busbar systems in it too.
+  The check of profiles longer than the stock takes
+  the length of a part sold by the piece too. Report names `structure_overview`,
+  `cable_totals`, `ducts_rails_totals`.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the

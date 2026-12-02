@@ -283,6 +283,7 @@ Bus	Magistrala
 Bus system	System magistrali
 Bus systems	Systemy magistral
 Bus topology	Topologia magistrali
+Busbar systems in the duct and rail totals	Systemy szyn zbiorczych w sumach kanałów i szyn
 Byte order mark	Znacznik kolejności bajtów (BOM)
 CCF	CCF
 CSV or Excel	CSV lub Excel
@@ -2425,6 +2426,7 @@ The properties of the selection in a window beside the page	Właściwości zazna
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	W międzyczasie właściwości zostały zmienione na serwerze projektów. Wczytaj ponownie pokazuje je; Twoje wpisy zostaną zastąpione.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Szyna lub podstawa montażowa; jej akcesoria to haki, zaciski i balast
 The recalculation keeps frozen routes as long as they are still possible	Ponowne obliczanie zachowuje zamrożone trasy, dopóki są one możliwe
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raport Sumy kanałów i szyn (sztangi) wymienia też szyny systemów szyn zbiorczych
 The report as tables and report pages	Protokół jako tabele i strony raportów
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Wstążka z kartą Plik zastępuje menu; Ctrl+Shift+P znajduje dowolne polecenie.
 The rooms of the level side by side; click the level again for all of the plant	Pomieszczenia kondygnacji obok siebie; kliknij kondygnację ponownie, aby zobaczyć całą instalację

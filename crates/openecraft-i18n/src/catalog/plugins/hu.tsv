@@ -452,6 +452,7 @@ Line in the source language	Sor a forrásnyelven
 Line-to-line voltage in V	Vonali feszültség V-ban
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Fluidkészüléket kapcsol össze az azt működtető vagy felügyelő villamos készülékekkel (lecseréli a kapcsolatokat)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket a kapcsolt készülékek között
+List the busbar systems in the duct and rail totals too	A gyűjtősínrendszerek is szerepeljenek a csatornák és sínek összesítőjében
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Felsorolja a hozzárendelt alkatrészek még el nem helyezett PLC-csatornáit és funkcióit a szimbólummal, azonosítóval, felirattal és érintkezőtűkkel a place_symbol számára
 Lists and renames devices, adds accessories to their parts	Készülékek listázása és átnevezése, tartozékok hozzáadása a cikkeikhez
 Lists the 3D macros: the project's own and the built-in ones	Felsorolja a 3D-makrókat: a projekt sajátjait és a beépítetteket

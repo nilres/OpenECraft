@@ -358,6 +358,9 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
             row(ui, tr("Web at cutouts"), &mut r.cutout_web, 100.0, " mm", "");
             row(ui, tr("Shortest profile"), &mut r.min_profile, 500.0, " mm", tr("Rails, ducts and busbars shorter than this are hard to cut"));
             row(ui, tr("Stock length"), &mut r.stock_length, 10000.0, " mm", tr("For parts without Stock length; longer profiles have to be joined"));
+            ui.label("");
+            ui.checkbox(&mut r.busbars_in_totals, tr("Busbar systems in the duct and rail totals")).on_hover_text(tr("The report Duct and rail totals (stock bars) lists the bars of the busbar systems too"));
+            ui.end_row();
         });
         ui.label(RichText::new(tr("Collision classes")).strong()).on_hover_text(tr("Distances between classes of items, or classes that may overlap"));
         let mut remove = None;

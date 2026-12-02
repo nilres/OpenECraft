@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 B10d	B10d
 Ball valve	Palloventtiili
 Bare conductor	Kuorittu johdin
+Bars needed	Tarvittavat tangot
 Basis	Peruste
 Battery	Akku
 Battery capacity	Akun kapasiteetti
@@ -169,6 +170,7 @@ Cable route	Kaapelireitti
 Cable sizing	Kaapelien mitoitus
 Cable sizing (voltage drop)	Kaapelien mitoitus (jännitteenalenema)
 Cable ties	Nippusiteet
+Cable totals per type	Kaapelien summat tyypeittäin
 Cable tray	Kaapelihylly
 Cable trench	Kaapelioja
 Cable type	Kaapelityyppi
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu k
 Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {} taivutusta
 Copper-bonded steel	Kuparipinnoitettu teräs
 Cores used	Käytetyt johtimet
+Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
 Counter contact NC	Laskurin kosketin, avautuva
 Counter contact NC, cam operated	Laskurin kosketin, avautuva, nokkaohjattu
@@ -458,6 +461,7 @@ Driven by	Käyttävä laite
 Driven machine	Käytettävä kone
 Drives	Käytöt
 Drop-out time	Päästöaika
+Duct and rail totals (stock bars)	Kourujen ja kiskojen summat (tangot)
 Duct fill levels	Johtokourujen täyttöasteet
 Duct frame with rails	Kourukehys kiskoineen
 Duty type	Käyttölaji
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Asema {}: väyläjärjestelmää {} ei 
 Steam	Höyry
 Steel, hot-dip galvanised	Kuumasinkitty teräs
 Stock	Varasto
+Stock length (mm)	Varastopituus (mm)
 Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Straight	Suorat
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Rakennetunnusta {} ei ole määritetty rakennetunnusten hallinnassa
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Rakennetunnus {} ei saa sisältää välilyöntejä eikä merkkejä = + - & # / :
 Structure identifiers	Rakennetunnukset
+Structure overview	Rakennetunnusten yleiskatsaus
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
 Subnet mask	Aliverkon peite
 Subproject {} is already out	Aliprojekti {} on jo irrotettu
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
 To order	Tilattava
 Total length (m)	Kokonaispituus (m)
+Total length (mm)	Kokonaispituus (mm)
 Total price	Kokonaishinta
 Total weight	Kokonaispaino
 Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen

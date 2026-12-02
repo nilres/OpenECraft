@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Hjälpreläspole R (JIS)
 B10d	B10d
 Ball valve	Kulventil
 Bare conductor	Avskalad ledare
+Bars needed	Behövda stänger
 Basis	Grund
 Battery	Batteri
 Battery capacity	Batterikapacitet
@@ -169,6 +170,7 @@ Cable route	Kabelväg
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spänningsfall)
 Cable ties	Buntband
+Cable totals per type	Kabelsummor per typ
 Cable tray	Kabelränna
 Cable trench	Kabelschakt i mark
 Cable type	Kabeltyp
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt 
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
 Cores used	Använda ledare
+Cores × cross-section	Ledare × tvärsnitt
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hörnet på sida {} passar inte sina ledare: det behöver en ledare i var och en av sina två riktningar och ingen anslutningspunkt där
 Counter contact NC	Räknarkontakt, brytande
 Counter contact NC, cam operated	Räknarkontakt, brytande, kammanövrerad
@@ -458,6 +461,7 @@ Driven by	Drivs av
 Driven machine	Driven maskin
 Drives	Drivsystem
 Drop-out time	Frånslagstid
+Duct and rail totals (stock bars)	Summor för kabelkanaler och skenor (stänger)
 Duct fill levels	Fyllnadsgrad för kabelkanaler
 Duct frame with rails	Kanalram med skenor
 Duty type	Driftart
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Station {}: bussystemet {} finns inte
 Steam	Ånga
 Steel, hot-dip galvanised	Varmförzinkat stål
 Stock	Lager
+Stock length (mm)	Lagerlängd (mm)
 Stop category	Stoppkategori
 Storage temperature range	Lagringstemperaturområde
 Straight	Rak
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
 Structure identifiers	Strukturbeteckningar
+Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
 Subnet mask	Nätmask
 Subproject {} is already out	Delprojekt {} är redan utlyft
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title blocks and report forms	Namnrutor och rapportformulär
 To order	Att beställa
 Total length (m)	Total längd (m)
+Total length (mm)	Total längd (mm)
 Total price	Totalpris
 Total weight	Total vikt
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds

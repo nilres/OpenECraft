@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Cívka pomocného relé R (JIS)
 B10d	B10d
 Ball valve	Kulový kohout
 Bare conductor	Odizolovaný vodič
+Bars needed	Potřebné tyče
 Basis	Základ
 Battery	Baterie
 Battery capacity	Kapacita baterie
@@ -169,6 +170,7 @@ Cable route	Trasa kabelu
 Cable sizing	Dimenzování kabelů
 Cable sizing (voltage drop)	Dimenzování kabelů (úbytek napětí)
 Cable ties	Stahovací pásky
+Cable totals per type	Součty kabelů podle typu
 Cable tray	Kabelový žlab
 Cable trench	Kabelový výkop
 Cable type	Typ kabelu
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je p�
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
 Copper-bonded steel	Poměděná ocel
 Cores used	Použité žíly
+Cores × cross-section	Žíly × průřez
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Roh na straně {} neodpovídá svým vodičům: potřebuje jeden vodič v každém ze svých dvou směrů a žádný připojovací bod v místě
 Counter contact NC	Kontakt čítače, rozpínací
 Counter contact NC, cam operated	Kontakt čítače, rozpínací, ovládaný vačkou
@@ -458,6 +461,7 @@ Driven by	Poháněno
 Driven machine	Poháněný stroj
 Drives	Pohony
 Drop-out time	Doba odpadu
+Duct and rail totals (stock bars)	Součty kanálů a lišt (tyče)
 Duct fill levels	Zaplnění kabelových kanálů
 Duct frame with rails	Rám kanálů s lištami
 Duty type	Druh zatížení
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Stanice {}: sběrnicový systém {} nee
 Steam	Pára
 Steel, hot-dip galvanised	Ocel žárově zinkovaná
 Stock	Zásoba
+Stock length (mm)	Skladová délka (mm)
 Stop category	Kategorie zastavení
 Storage temperature range	Rozsah skladovací teploty
 Straight	Přímé
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identifikátor struktury {} není definován ve správě struktury
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - & # / :
 Structure identifiers	Identifikátory struktury
+Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko
 Subnet mask	Maska podsítě
 Subproject {} is already out	Podprojekt {} je již vyčleněn
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Cívka časového relé, zpožděný přítah
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 To order	K objednání
 Total length (m)	Celková délka (m)
+Total length (mm)	Celková délka (mm)
 Total price	Celková cena
 Total weight	Celková hmotnost
 Touch sensor, 2-wire	Dotykový senzor, 2vodičový

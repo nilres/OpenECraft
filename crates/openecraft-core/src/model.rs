@@ -454,11 +454,18 @@ pub enum ReportKind {
     RackElevation,
     PvStrings,
     InstallationCircuits,
+    /// The identifiers and codes of the structure with their descriptions.
+    StructureOverview,
+    /// Cable lengths summed per cable type.
+    CableTotals,
+    /// Wiring ducts and mounting rails summed per part, with the stock bars needed.
+    DuctsRailsTotals,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 48] = [
+    pub const ALL: [ReportKind; 51] = [
         ReportKind::TableOfContents,
+        ReportKind::StructureOverview,
         ReportKind::DeviceList,
         ReportKind::BillOfMaterials,
         ReportKind::TerminalDiagram,
@@ -473,12 +480,14 @@ impl ReportKind {
         ReportKind::PotentialList,
         ReportKind::PanelWiring,
         ReportKind::CableOverview,
+        ReportKind::CableTotals,
         ReportKind::CableDiagram,
         ReportKind::CableConnections,
         ReportKind::CableSizing,
         ReportKind::RevisionOverview,
         ReportKind::HarnessData,
         ReportKind::DuctFill,
+        ReportKind::DuctsRailsTotals,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
         ReportKind::Climate,
@@ -559,6 +568,9 @@ impl ReportKind {
             ReportKind::RackElevation => tr_const!("19-inch rack elevation"),
             ReportKind::PvStrings => tr_const!("PV strings"),
             ReportKind::InstallationCircuits => tr_const!("Installation circuits (cable lengths, voltage drop)"),
+            ReportKind::StructureOverview => tr_const!("Structure overview"),
+            ReportKind::CableTotals => tr_const!("Cable totals per type"),
+            ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
         }
     }
 
@@ -618,6 +630,9 @@ impl ReportKind {
             ReportKind::RackElevation => "rack_elevation",
             ReportKind::PvStrings => "pv_strings",
             ReportKind::InstallationCircuits => "installation_circuits",
+            ReportKind::StructureOverview => "structure_overview",
+            ReportKind::CableTotals => "cable_totals",
+            ReportKind::DuctsRailsTotals => "ducts_rails_totals",
         }
     }
 

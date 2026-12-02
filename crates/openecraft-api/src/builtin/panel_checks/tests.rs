@@ -43,6 +43,9 @@ fn rules_classes_and_heights() {
     let r = run(&p, &mut prj, "panel_rules", json!({ "device_gap": 30, "stratification": 2 })).unwrap();
     assert_eq!((r["device_gap"].as_f64(), r["stratification"].as_f64()), (Some(30.0), Some(2.0)));
     assert!(findings(&p, &mut prj).iter().any(|f| f["check"] == "mounting"));
+    let r = run(&p, &mut prj, "panel_rules", json!({ "busbars_in_totals": true })).unwrap();
+    assert_eq!(r["busbars_in_totals"], true);
+    assert!(prj.layout.checks.busbars_in_totals);
     run(&p, &mut prj, "panel_rules", json!({ "reset": true })).unwrap();
     assert!(prj.layout.checks.is_default());
     // Contactor and PLC close together: a power / control rule of 50 mm.

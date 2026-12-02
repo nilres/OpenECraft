@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Bobina de relé auxiliar R (JIS)
 B10d	B10d
 Ball valve	Válvula de esfera
 Bare conductor	Condutor desencapado
+Bars needed	Barras necessárias
 Basis	Base
 Battery	Bateria
 Battery capacity	Capacidade da bateria
@@ -169,6 +170,7 @@ Cable route	Rota do cabo
 Cable sizing	Dimensionamento de cabos
 Cable sizing (voltage drop)	Dimensionamento de cabos (queda de tensão)
 Cable ties	Abraçadeiras
+Cable totals per type	Totais de cabos por tipo
 Cable tray	Bandeja de cabos
 Cable trench	Vala de cabos
 Cable type	Tipo de cabo
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Barra de cobre {}: {} mm é espesso de
 Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam de {} dobras
 Copper-bonded steel	Aço cobreado
 Cores used	Veias usadas
+Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
 Counter contact NC	Contato NF do contador
 Counter contact NC, cam operated	Contato NF do contador, acionado por came
@@ -458,6 +461,7 @@ Driven by	Acionado por
 Driven machine	Máquina acionada
 Drives	Acionamentos
 Drop-out time	Tempo de desligamento
+Duct and rail totals (stock bars)	Totais de canaletas e trilhos (barras)
 Duct fill levels	Graus de ocupação das canaletas
 Duct frame with rails	Quadro de canaletas com trilhos
 Duty type	Regime de serviço
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Estação {}: o sistema de barramento {
 Steam	Vapor
 Steel, hot-dip galvanised	Aço galvanizado a quente
 Stock	Estoque
+Stock length (mm)	Comprimento em estoque (mm)
 Stop category	Categoria de parada
 Storage temperature range	Faixa de temperatura de armazenamento
 Straight	Reta
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	O identificador de estrutura {} não está definido no gerenciamento de estruturas
 Structure identifier {} must not contain blanks or the signs = + - & # / :	O identificador de estrutura {} não pode conter espaços nem os sinais = + - & # / :
 Structure identifiers	Identificadores de estrutura
+Structure overview	Visão geral da estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energizaçã
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
 Total length (m)	Comprimento total (m)
+Total length (mm)	Comprimento total (mm)
 Total price	Preço total
 Total weight	Peso total
 Touch sensor, 2-wire	Sensor de toque, 2 fios

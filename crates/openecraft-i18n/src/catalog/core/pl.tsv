@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Cewka przekaźnika pomocniczego R (JIS)
 B10d	B10d
 Ball valve	Zawór kulowy
 Bare conductor	Goły przewód
+Bars needed	Potrzebne sztangi
 Basis	Podstawa
 Battery	Akumulator
 Battery capacity	Pojemność akumulatora
@@ -169,6 +170,7 @@ Cable route	Trasa kabla
 Cable sizing	Dobór kabli
 Cable sizing (voltage drop)	Dobór kabli (spadek napięcia)
 Cable ties	Opaski kablowe
+Cable totals per type	Sumy kabli według typu
 Cable tray	Korytko kablowe
 Cable trench	Rów kablowy
 Cable type	Typ kabla
@@ -320,6 +322,7 @@ Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duż
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
 Cores used	Użyte żyły
+Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
 Counter contact NC	Styk licznika, rozwierny
 Counter contact NC, cam operated	Styk licznika, rozwierny, sterowany krzywką
@@ -459,6 +462,7 @@ Driven by	Napędzany przez
 Driven machine	Maszyna napędzana
 Drives	Napędy
 Drop-out time	Czas odpadania
+Duct and rail totals (stock bars)	Sumy kanałów i szyn (sztangi)
 Duct fill levels	Stopnie wypełnienia kanałów kablowych
 Duct frame with rails	Rama kanałów z szynami
 Duty type	Rodzaj pracy
@@ -1641,6 +1645,7 @@ Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie ist
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
 Stock	Stan magazynowy
+Stock length (mm)	Długość handlowa (mm)
 Stop category	Kategoria zatrzymania
 Storage temperature range	Zakres temperatury składowania
 Straight	Proste
@@ -1657,6 +1662,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
 Structure identifiers	Identyfikatory struktury
+Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
@@ -1843,6 +1849,7 @@ Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałani
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
 Total length (m)	Długość całkowita (m)
+Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
 Total weight	Masa całkowita
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy

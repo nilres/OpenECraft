@@ -283,6 +283,7 @@ Bus	Шина
 Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
+Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
 Byte order mark	Мітка порядку байтів (BOM)
 CCF	CCF
 CSV or Excel	CSV або Excel
@@ -2423,6 +2424,7 @@ The properties of the selection in a window beside the page	Властивост
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тим часом властивості було змінено на сервері проєктів. Перезавантаження покаже їх; введене вами буде замінено.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка або монтажна основа; її приладдя — гаки, затискачі та баласт
 The recalculation keeps frozen routes as long as they are still possible	Під час перерахунку зафіксовані траси зберігаються, доки це можливо
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Звіт «Підсумки каналів і рейок (хлисти)» також наводить шини систем збірних шин
 The report as tables and report pages	Протокол у вигляді таблиць і сторінок звітів
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Стрічка з вкладкою Файл замінює меню; Ctrl+Shift+P знаходить будь-яку команду.
 The rooms of the level side by side; click the level again for all of the plant	Приміщення поверху поруч; клацніть поверх ще раз, щоб побачити всю установку

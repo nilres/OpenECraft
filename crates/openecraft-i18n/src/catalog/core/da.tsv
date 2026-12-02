@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Hjælperelæspole R (JIS)
 B10d	B10d
 Ball valve	Kugleventil
 Bare conductor	Afisoleret leder
+Bars needed	Nødvendige stænger
 Basis	Grundlag
 Battery	Batteri
 Battery capacity	Batterikapacitet
@@ -169,6 +170,7 @@ Cable route	Kabelføring
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spændingsfald)
 Cable ties	Kabelbindere
+Cable totals per type	Kabelsummer pr. type
 Cable tray	Kabelbakke
 Cable trench	Kabelgrav
 Cable type	Kabeltype
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	Kobberskinne {}: {} mm er for tykt til
 Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} bukninger
 Copper-bonded steel	Forkobret stål
 Cores used	Ledere i brug
+Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -458,6 +461,7 @@ Driven by	Drevet af
 Driven machine	Drevet maskine
 Drives	Drev
 Drop-out time	Frafaldstid
+Duct and rail totals (stock bars)	Summer for kabelkanaler og skinner (stænger)
 Duct fill levels	Fyldningsgrad for kabelkanaler
 Duct frame with rails	Kanalramme med skinner
 Duty type	Driftsart
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	Station {}: Bussystemet {} findes ikke
 Steam	Damp
 Steel, hot-dip galvanised	Varmforzinket stål
 Stock	Lager
+Stock length (mm)	Lagerlængde (mm)
 Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Straight	Lige
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturbetegnelsen {} er ikke defineret i strukturstyringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - & # / :
 Structure identifiers	Strukturbetegnelser
+Structure overview	Strukturoversigt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i udgaven fra 2009: -KF1 relæ, -QA1 kontaktor, -SF1 trykknap
 Subnet mask	Undernetmaske
 Subproject {} is already out	Delprojekt {} er allerede udtaget
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title blocks and report forms	Tegningshoveder og rapportformularer
 To order	Skal bestilles
 Total length (m)	Samlet længde (m)
+Total length (mm)	Samlet længde (mm)
 Total price	Samlet pris
 Total weight	Samlet vægt
 Touch sensor, 2-wire	Berøringssensor, 2-leder

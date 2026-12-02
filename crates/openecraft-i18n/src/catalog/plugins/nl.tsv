@@ -452,6 +452,7 @@ Line in the source language	Regel in de brontaal
 Line-to-line voltage in V	Spanning tussen de fasen in V
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	Koppelt een vloeistoftechnisch apparaat aan de elektrische apparaten die het bedienen of bewaken (vervangt de koppelingen)
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten tussen gekoppelde apparaten
+List the busbar systems in the duct and rail totals too	Ook de stroomrailsystemen in de totalen van goten en rails opnemen
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	Toont PLC-kanalen en functies van de toegewezen artikelen die nog niet zijn geplaatst, met het symbool, de aanduiding, het label en de pinnen voor place_symbol
 Lists and renames devices, adds accessories to their parts	Toont en hernoemt apparaten, voegt toebehoren toe aan hun artikelen
 Lists the 3D macros: the project's own and the built-in ones	Geeft een lijst van de 3D-macro's: die van het project en de ingebouwde

@@ -283,6 +283,7 @@ Bus	Bus
 Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
+Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
 Byte order mark	Byte order mark
 CCF	CCF
 CSV or Excel	CSV o Excel
@@ -2424,6 +2425,7 @@ The properties of the selection in a window beside the page	Le proprietà della 
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Nel frattempo le proprietà sono state modificate sul server di progetto. Ricarica le mostra; i tuoi inserimenti vengono sostituiti.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	La guida o la base di montaggio; i suoi accessori sono ganci, morsetti e zavorra
 The recalculation keeps frozen routes as long as they are still possible	Il ricalcolo mantiene i percorsi congelati finché sono ancora possibili
+The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Il report Totali canaline e guide (barre) elenca anche le sbarre dei sistemi di sbarre
 The report as tables and report pages	Il rapporto come tabelle e pagine di report
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	La barra multifunzione con la scheda File sostituisce i menu; Ctrl+Shift+P trova qualsiasi comando.
 The rooms of the level side by side; click the level again for all of the plant	I locali del piano affiancati; clicca di nuovo sul piano per tutto l'impianto

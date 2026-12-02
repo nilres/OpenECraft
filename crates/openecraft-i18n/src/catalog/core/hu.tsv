@@ -100,6 +100,7 @@ Auxiliary relay coil R (JIS)	Segédrelé tekercse R (JIS)
 B10d	B10d
 Ball valve	Golyóscsap
 Bare conductor	Csupaszított vezető
+Bars needed	Szükséges szálak
 Basis	Alap
 Battery	Akkumulátor
 Battery capacity	Akkumulátor-kapacitás
@@ -169,6 +170,7 @@ Cable route	Kábelnyomvonal
 Cable sizing	Kábelméretezés
 Cable sizing (voltage drop)	Kábelméretezés (feszültségesés)
 Cable ties	Kábelkötegelők
+Cable totals per type	Kábelösszesítő típusonként
 Cable tray	Kábeltálca
 Cable trench	Kábelárok
 Cable type	Kábeltípus
@@ -319,6 +321,7 @@ Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: 
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
 Cores used	Felhasznált erek
+Cores × cross-section	Erek × keresztmetszet
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	A(z) {}. lapon lévő sarok nem illik a vezetékeihez: mindkét irányában egy vezeték kell, és nem lehet ott csatlakozási pont
 Counter contact NC	Számlálóérintkező, nyitó
 Counter contact NC, cam operated	Számlálóérintkező, nyitó, bütyökműködtetésű
@@ -458,6 +461,7 @@ Driven by	Meghajtja
 Driven machine	Hajtott gép
 Drives	Hajtások
 Drop-out time	Elengedési idő
+Duct and rail totals (stock bars)	Csatornák és sínek összesítője (szálak)
 Duct fill levels	Kábelcsatornák töltöttsége
 Duct frame with rails	Csatornakeret sínekkel
 Duty type	Üzemtípus
@@ -1638,6 +1642,7 @@ Station {}: bus system {} does not exist	{} állomás: a(z) {} buszrendszer nem 
 Steam	Gőz
 Steel, hot-dip galvanised	Tűzihorganyzott acél
 Stock	Készlet
+Stock length (mm)	Szálhossz (mm)
 Stop category	Leállítási kategória
 Storage temperature range	Tárolási hőmérséklet-tartomány
 Straight	Egyenes
@@ -1654,6 +1659,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
 Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
 Structure identifiers	Struktúraazonosítók
+Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
@@ -1840,6 +1846,7 @@ Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
 Total length (m)	Teljes hossz (m)
+Total length (mm)	Teljes hossz (mm)
 Total price	Összár
 Total weight	Össztömeg
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes

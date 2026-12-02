@@ -16,6 +16,8 @@ use std::sync::Arc;
 mod diagrams;
 mod electrical_reports;
 mod fluid_reports;
+mod structure_overview;
+mod totals;
 
 pub use crate::analysis::Analysis;
 pub use crate::issue::{Issue, Severity};
@@ -92,6 +94,9 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::RackElevation => rack_elevation(prj),
         ReportKind::PvStrings => pv_strings(prj),
         ReportKind::InstallationCircuits => installation_circuits(prj, an),
+        ReportKind::StructureOverview => structure_overview::structure_overview(prj),
+        ReportKind::CableTotals => totals::cable_totals(prj),
+        ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
     }
 }
 
@@ -132,6 +137,9 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::Verification => &["IEC 60204-1", "IEC 61439-1", "UL 508A", "NFPA 79", "ISO 13849-1"],
         K::BillOfMaterials => &["BOM", "Parts list"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
+        K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
+        K::CableTotals => &["Cable drums", "Kabeltrommel"],
+        K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
         _ => &[],
     }
 }

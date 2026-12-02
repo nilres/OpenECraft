@@ -16,6 +16,24 @@ und Bindestriche: `VDE 0100 600`, `0100-600` oder
 `60909` den Kurzschlussbericht (`list_reports` mit `search` auf der
 Befehlszeile).
 
+**Strukturkennzeichenübersicht, Kabel- und Kanalsummen**: die
+*Strukturkennzeichenübersicht* listet jedes Kennzeichen der
+Strukturkennzeichenverwaltung und jeden Code der Seitenaspekte (`=POWER`, `+CAB1`,
+`&EFS` …) mit seiner Beschreibung und der Zahl der Seiten und Betriebsmittel, die es
+tragen, die Ebenen des Seitenbaums zuerst: die Legende vorne in der Dokumentation.
+*Kabelsummen je Typ* summiert die Kabellängen je Artikel (Kabel ohne Artikel je Typ,
+Adern und Querschnitt) mit einer Summenzeile; Kabel ohne Länge ergänzen `+ ?`.
+*Summen Kabelkanäle und Tragschienen (Stangen)* summiert die Zuschnittlängen der
+Kabelkanäle und Tragschienen aller Gehäuse je Artikel und nennt die zu bestellenden
+Stangen: von der Länge in den Daten des Artikels `Stock length: 2000 mm`, sonst von der
+Länge eines Artikels, der stückweise verkauft wird, sonst von der Aufbauregel
+*Lagerlänge*; die Stücke werden die längsten zuerst aus den Stangen geschnitten, ein
+Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbauregel
+*Sammelschienensysteme in den Summen der Kanäle und Schienen*
+(`panel_rules --busbars_in_totals true`) stehen auch die Sammelschienensysteme darin. Berichtsformulare filtern
+sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
+`cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
+
 Kabel, das als Meterware verkauft wird, braucht für seine Materialmenge eine positive
 Länge. Eine fehlende
 Länge wird als `?` gezeigt; haben andere Kabel dieses Artikels Längen, zeigt die Zeile

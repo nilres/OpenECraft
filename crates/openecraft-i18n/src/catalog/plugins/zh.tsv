@@ -446,6 +446,7 @@ Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
 Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)	将流体设备与驱动或监视它的电气设备关联（替换已有关联）
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3)，并在关联的设备之间复制功能文本
+List the busbar systems in the duct and rail totals too	在线槽和导轨汇总中也列出母线系统
 Lists PLC channels and functions of the assigned parts that are not placed yet, with the symbol, tag, label and pins for place_symbol	列出已分配部件中尚未放置的 PLC 通道和功能，包括用于 place_symbol 的符号、标识符、标签和插针
 Lists and renames devices, adds accessories to their parts	列出并重命名设备，为其部件添加附件
 Lists the 3D macros: the project's own and the built-in ones	列出 3D 宏：项目自己的和内置的

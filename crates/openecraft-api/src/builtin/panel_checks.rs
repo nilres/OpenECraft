@@ -64,6 +64,7 @@ impl Plugin for PanelChecks {
                 optional("cutout_web", Kind::Num, tr_const!("Smallest web at cutouts")),
                 optional("min_profile", Kind::Num, tr_const!("Shortest rail, duct or busbar")),
                 optional("stock_length", Kind::Num, tr_const!("Stock length of rails, ducts and busbars")),
+                optional("busbars_in_totals", Kind::Bool, tr_const!("List the busbar systems in the duct and rail totals too")),
                 optional("reset", Kind::Bool, tr_const!("Back to the default rules first")),
             ],
             panel_rules,
@@ -127,6 +128,7 @@ fn rules_json(r: &PanelRules) -> Value {
         "cutout_web": r.cutout_web,
         "min_profile": r.min_profile,
         "stock_length": r.stock_length,
+        "busbars_in_totals": r.busbars_in_totals,
         "classes": r.classes.iter().map(|c| json!({ "a": c.a, "b": c.b, "distance": c.distance, "ignore": c.ignore })).collect::<Vec<_>>(),
     })
 }
@@ -197,6 +199,9 @@ fn panel_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(v) = num_in(a, "stratification", 1.0, 2.0)? {
         r.stratification = v;
+    }
+    if let Some(v) = a.value("busbars_in_totals").and_then(Value::as_bool) {
+        r.busbars_in_totals = v;
     }
     Ok(rules_json(r))
 }
