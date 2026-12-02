@@ -2910,6 +2910,7 @@ x y	x y
 {} (first column)	{} (pierwsza kolumna)
 {} (in development)	{} (w przygotowaniu)
 {} (locked by {})	{} (zablokowane przez {})
+{} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)
 {} (project server, revision {})	{} (serwer projektów, rewizja {})

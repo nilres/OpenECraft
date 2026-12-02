@@ -119,7 +119,7 @@ fn plm_lifecycle_and_obsolete_parts_warning() {
 fn pdm_documents_and_project() {
     let (mut prj, an) = setup();
     let c = connector("pdm").unwrap();
-    let page = prj.pages[0].name.clone();
+    let page = prj.pages[0].id;
     let mut v: Value = serde_json::from_str(&(c.export)(&prj, &an)).unwrap();
     v["project"]["document_number"] = "DOC-100".into();
     v["documents"][0]["state"] = "Released".into();
@@ -127,7 +127,70 @@ fn pdm_documents_and_project() {
     assert_eq!(p.changes.len(), 2, "{:?}", p.changes);
     apply(&mut prj, &an, c, &p.changes, false, "");
     assert_eq!(prj.integration.project.number, "DOC-100");
-    assert_eq!(prj.integration.documents[&page].state, "Released");
+    assert_eq!(prj.integration.page_links[&page].state, "Released");
+}
+
+/// Pages `=A1/1` and `=A2/1` and a page `5` without structure.
+fn shared_names() -> Project {
+    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    for (function, name) in [("A1", "1"), ("A2", "1"), ("", "5")] {
+        let id = prj.new_id();
+        let mut pg = crate::model::Page::new(id, name, "", crate::model::PageKind::Schematic);
+        pg.function = function.into();
+        prj.pages.push(pg);
+    }
+    prj
+}
+
+#[test]
+fn pdm_links_belong_to_the_page_id() {
+    let mut prj = shared_names();
+    let an = Analysis::checked(&prj);
+    let c = connector("pdm").unwrap();
+    let mut v: Value = serde_json::from_str(&(c.export)(&prj, &an)).unwrap();
+    let names: Vec<&str> = v["documents"].as_array().unwrap().iter().map(|d| d["document"].as_str().unwrap()).collect();
+    assert_eq!(names, ["=A1/1", "=A2/1", "5"], "the exchange file names pages by their full name");
+    v["documents"][1]["document_number"] = "DOC-A2".into();
+    let p = import(&prj, &an, c, &v.to_string(), &BTreeMap::new()).unwrap();
+    assert_eq!(p.changes.len(), 1, "{:?}", p.changes);
+    apply(&mut prj, &an, c, &p.changes, false, "");
+    let a2 = prj.pages[1].id;
+    assert_eq!((prj.integration.page_links.len(), prj.integration.page_links[&a2].number.as_str()), (1, "DOC-A2"));
+    // The link stays with the page when its structure changes.
+    prj.pages[1].function = "A3".into();
+    let again: Value = serde_json::from_str(&(c.export)(&prj, &Analysis::checked(&prj))).unwrap();
+    assert_eq!(again["documents"][1]["document"], "=A3/1");
+    assert_eq!(again["documents"][1]["document_number"], "DOC-A2");
+    // A bare name two pages share matches no page.
+    let shared = r#"{"documents": [{"document": "1", "document_number": "DOC-X"}]}"#;
+    let p = import(&prj, &an, c, shared, &BTreeMap::new()).unwrap();
+    assert!(p.changes.is_empty() && p.unmatched == ["1"], "{p:?}");
+    assert_eq!(prj.file_format(), crate::model::FORMAT, "older versions would lose the links");
+}
+
+#[test]
+fn links_of_older_files_move_to_the_page_id() {
+    let mut v: Value = serde_json::from_str(&shared_names().to_json()).unwrap();
+    v["integration"]["documents"] = serde_json::json!({
+        "5": {"number": "DOC-5"},
+        "1": {"number": "DOC-1"},
+        "9": {"number": "DOC-9"}
+    });
+    let mut prj = Project::from_json(&v.to_string()).unwrap();
+    // The one page named 5 takes its link; 1 (two pages) and 9 (no page) stay by name.
+    assert_eq!(prj.integration.page_links[&prj.pages[2].id].number, "DOC-5");
+    assert_eq!(prj.integration.documents.keys().map(String::as_str).collect::<Vec<_>>(), ["1", "9"]);
+    let messages: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
+    assert!(messages.iter().any(|m| m.contains("names several pages: =A1/1, =A2/1")), "{messages:?}");
+    assert!(messages.iter().any(|m| m.contains("of page 9 names no page")), "{messages:?}");
+    // A page with a link by id keeps it; the older link by name stays apart.
+    prj.integration.documents.insert("5".into(), crate::model::integration::DocLink { number: "OLD".into(), ..Default::default() });
+    assert_eq!(prj.integration.adopt_page_names(&prj.pages), 0);
+    assert_eq!(prj.integration.page_links[&prj.pages[2].id].number, "DOC-5");
+    assert!(problems(&prj).iter().any(|i| i.message().contains("Page 5 has two PDM document links")));
+    // Saved and read again, nothing moves twice.
+    let again = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!((again.integration.page_links, again.integration.documents), (prj.integration.page_links.clone(), prj.integration.documents.clone()));
 }
 
 #[test]

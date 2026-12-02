@@ -691,8 +691,8 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
             let doc = if target == Target::Project {
                 prj.integration.project.clone()
             } else {
-                prj.pages.iter().find(|p| p.name == key)?;
-                prj.integration.documents.get(key).cloned().unwrap_or_default()
+                let id = page_id(prj, key)?;
+                prj.integration.page_links.get(&id).cloned().unwrap_or_default()
             };
             match field {
                 Field::DocumentNumber => doc.number,
@@ -711,8 +711,14 @@ fn keys(prj: &Project, an: &Analysis, target: Target) -> Vec<String> {
         Target::Device => prj.devices.keys().cloned().collect(),
         Target::Placement => prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.kind == crate::panel::ItemKind::Device && !i.tag.is_empty()).map(|i| i.tag.clone()).collect(),
         Target::Wire => an.wiring.iter().map(wire_key).collect(),
-        Target::Document | Target::Project => std::iter::once(String::new()).chain(prj.pages.iter().map(|p| p.name.clone())).collect(),
+        Target::Document | Target::Project => std::iter::once(String::new()).chain(prj.pages.iter().map(crate::structure::page_full_name)).collect(),
     }
+}
+
+/// The page a document key of an exchange file names (its full name, or a name only
+/// one page has); `None` for a name no page or several pages have.
+fn page_id(prj: &Project, key: &str) -> Option<u64> {
+    crate::structure::find_page(prj, key).ok().flatten().map(|i| prj.pages[i].id)
 }
 
 fn document_target(key: &str) -> Target {
@@ -976,7 +982,12 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change) -> bool {
             true
         }
         Target::Document | Target::Project => {
-            let doc = if ch.target == Target::Project { &mut prj.integration.project } else { prj.integration.documents.entry(ch.key.clone()).or_default() };
+            let doc = if ch.target == Target::Project {
+                &mut prj.integration.project
+            } else {
+                let Some(id) = page_id(prj, &ch.key) else { return false };
+                prj.integration.page_links.entry(id).or_default()
+            };
             match ch.field {
                 Field::DocumentNumber => doc.number = ch.new.clone(),
                 Field::Revision => doc.revision = ch.new.clone(),
@@ -1025,6 +1036,15 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             continue;
         }
         out.push(crate::issue!(Severity::Warning, None, "Part {} is {} in the PLM system (used by {})", number, link.lifecycle, devices.join(", ")));
+    }
+    // Links of older files whose page name could not be moved to a page id.
+    for name in prj.integration.documents.keys() {
+        let full: Vec<String> = prj.pages.iter().filter(|p| &p.name == name).map(crate::structure::page_full_name).collect();
+        out.push(match full.len() {
+            0 => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names no page", name),
+            1 => crate::issue!(Severity::Warning, None, "Page {} has two PDM document links, the older one by its name is kept apart", full[0]),
+            _ => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names several pages: {}", name, full.join(", ")),
+        });
     }
     out
 }

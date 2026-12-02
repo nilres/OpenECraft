@@ -1273,6 +1273,7 @@ Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
+Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
@@ -1856,6 +1857,8 @@ The PLC has no input or output {}	PLC nie ma wejścia ani wyjścia {}
 The SolidCraft design has no bodies	Projekt SolidCraft nie zawiera brył
 The SolidCraft design is damaged	Projekt SolidCraft jest uszkodzony
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Projekt SolidCraft zapisano bez modelu: zapisz go w SolidCraft z pamięcią podręczną modelu
+The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
+The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu

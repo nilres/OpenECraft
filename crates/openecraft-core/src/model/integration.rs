@@ -12,7 +12,13 @@ pub struct Integration {
     /// Links of the parts, by part number.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub items: BTreeMap<String, ItemLink>,
-    /// Links of the pages, by page name.
+    /// Links of the pages, by page id: they stay with a page that is renamed or moved
+    /// to another structure or document kind.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub page_links: BTreeMap<u64, DocLink>,
+    /// Links of the pages by page name, as files before 0.1.5 keep them.
+    /// [`Integration::adopt_page_names`] moves a link whose name only one page has to
+    /// `page_links`; the others stay here and the integration check reports them.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub documents: BTreeMap<String, DocLink>,
     #[serde(skip_serializing_if = "DocLink::is_default")]
@@ -22,6 +28,28 @@ pub struct Integration {
     pub baseline: BTreeMap<String, BTreeMap<String, String>>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub log: Vec<SyncEntry>,
+}
+
+impl Integration {
+    /// Moves the page links of older files, keyed by page name, to the id of the one
+    /// page with that name. A name no page or several pages have keeps its link where
+    /// it is, as does one whose page has a link by id already. Returns the number moved.
+    pub fn adopt_page_names(&mut self, pages: &[super::Page]) -> usize {
+        let mut moved = 0;
+        for (name, link) in std::mem::take(&mut self.documents) {
+            let mut named = pages.iter().filter(|p| p.name == name);
+            match (named.next(), named.next()) {
+                (Some(p), None) if !self.page_links.contains_key(&p.id) => {
+                    self.page_links.insert(p.id, link);
+                    moved += 1;
+                }
+                _ => {
+                    self.documents.insert(name, link);
+                }
+            }
+        }
+        moved
+    }
 }
 
 /// One exchange with another system.

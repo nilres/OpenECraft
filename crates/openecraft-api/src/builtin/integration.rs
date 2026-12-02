@@ -99,9 +99,16 @@ fn set_profile(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn status(prj: &mut Project, _: &Args) -> Result<Value, String> {
     let i = &prj.integration;
+    // By full page name; links of older files no page could take stay apart.
+    let documents: serde_json::Map<String, Value> = prj
+        .pages
+        .iter()
+        .filter_map(|p| i.page_links.get(&p.id).map(|d| (openecraft_core::structure::page_full_name(p), json!(d))))
+        .collect();
     Ok(json!({
         "items": i.items,
-        "documents": i.documents,
+        "documents": documents,
+        "unplaced_documents": i.documents,
         "project": i.project,
         "profiles": i.profiles,
         "log": i.log,

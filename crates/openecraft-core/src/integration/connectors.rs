@@ -211,9 +211,9 @@ fn documents(prj: &Project) -> Vec<Row> {
     prj.pages
         .iter()
         .map(|p| {
-            let link = prj.integration.documents.get(&p.name).cloned().unwrap_or_default();
+            let link = prj.integration.page_links.get(&p.id).cloned().unwrap_or_default();
             vec![
-                (Field::Document, p.name.clone()),
+                (Field::Document, crate::structure::page_full_name(p)),
                 (Field::Description, p.description.clone()),
                 (Field::State, link.state),
                 (Field::DocumentNumber, link.number),

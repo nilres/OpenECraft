@@ -577,6 +577,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without value drops
   its separator; a point can have its own text in its property *Cross reference text*.
   Command `set_cross_references --interruption_text`.
+- **PDM document links stay with their page:** the document number, revision and state
+  a PDM system gives a page belong to the page itself, no longer to its name, so pages
+  of different structures with the same name (`=A1/1`, `=A2/1`) each keep their own and
+  a page keeps its link when it is renamed or moved to another structure or document
+  kind. Exchange files name pages by their full name. Links of older files move to their
+  page when only one page has the name; the others are kept and the check names them.
+  Projects with such links are saved in file format 3.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a
