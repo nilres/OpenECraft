@@ -267,7 +267,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
-    ("archive", &["document", "model", "pdf", "storage", "zip"]),
+    ("archive", &["analysis", "document", "ext", "model", "pdf", "reports", "storage", "zip"]),
     ("storage", &["archive", "document", "model", "parallel"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "verify"]),
     ("share", &["archive", "model", "parts"]),

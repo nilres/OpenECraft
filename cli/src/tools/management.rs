@@ -227,7 +227,7 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf"), compact: a.flag("compact") };
-    let bytes = archive::archive(s.project()?, &opts);
+    let bytes = archive::archive_with(s.project()?, &opts, s.plugins.reports().cloned().collect());
     let path = Path::new(a.req("path"));
     write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;

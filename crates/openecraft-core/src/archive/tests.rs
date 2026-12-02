@@ -231,3 +231,22 @@ fn a_project_with_mounting_planes_is_written_in_the_newest_format() {
     assert_eq!(back.layout.enclosures[0].planes.len(), 1);
     assert!(conv.message().is_none());
 }
+
+#[test]
+fn the_pdf_of_an_archive_has_the_reports_of_the_host() {
+    let mut prj = crate::model::Project::new_default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "Contents", PageKind::Report(crate::model::ReportId::new("plugin_contents"))));
+    let mut reg = crate::ext::Registry::default();
+    reg.report("plugin_contents", "Contents", |_, _| {
+        let mut t = crate::table::Table::new(["Page"]);
+        t.push(vec!["Pump station".into()], Some((0, 0)));
+        Ok(t)
+    });
+    let opts = ArchiveOptions { pdf: true, ..Default::default() };
+    let pdf = |bytes: Vec<u8>| String::from_utf8(read_zip(&bytes).unwrap().into_iter().find(|f| f.0 == PDF_FILE).unwrap().1).unwrap();
+    let with = pdf(archive_with(&prj, &opts, crate::reports::builtin().into_iter().chain(reg.reports).collect()));
+    assert!(with.contains("(Pump station) Tj") && with.contains("/Subtype /Link"));
+    // Without the plugin the page says that its report is missing.
+    assert!(pdf(archive(&prj, &opts)).contains("is not available"));
+}

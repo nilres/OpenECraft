@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
+  which page they lead to (`targets` of the answer to `report`), so a table of contents
+  built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps
+  where its rows lead (`links`, page ids). The PDF of a project archive now has the
+  report pages of the loaded plugins too; a report page whose plugin is not loaded and
+  that has no frozen table says so instead of staying empty. Every request to an
+  external plugin names the language the texts are generated in (`lang`).
 - **Meter cabinet wizard and the rules of the grid operators** (#265): *File › New ›
   Meter cabinet wizard…* plans a meter cabinet and its distribution from a few answers
   (site and grid operator, building, units, general supply, heat pump, charging points,
@@ -166,7 +173,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   left and clicks that land below the mouse pointer
   ([#339](https://github.com/nilres/OpenECraft/issues/339)). Started with
   `--system-title-bar`, the editor opens with the title bar of the system and turns the
-  setting on, for a window whose clicks miss.
+  setting on, for a window whose clicks miss. With an Intel graphics driver up to build
+  20.19 (HD Graphics 4400, 4600 and the other chips of 2013 to 2015) the main window keeps
+  the title bar of the system without asking, as these drivers are known to draw it
+  shifted otherwise.
 - **Updates when you want them:** *Settings › Updates* chooses between *Install updates
   automatically* (as before), *Tell me of new releases, install them when I say so* (the
   status bar offers *Install update*) and *Do not look for updates* (only *File › Help ›
@@ -181,6 +191,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   for a tablet in the workshop (`#wiring&server=/projects&open=1E62`). The address is a
   path of the editor's own site, never another server. If the project does not open,
   the dialog offers to try again, and asks for a user name when the browser has none yet.
+- **Copyright notice of the symbol drawings:** the picture data of the page of a
+  symbol names the copyright of its drawing (`copyrightNotice`, the line of
+  `LICENSE-MIT`) beside its license; Google Search Console reported the field as
+  missing ([website](docs/website.md#search-engines-and-link-previews)).
 
 ## [0.1.4] - 2026-11-29
 

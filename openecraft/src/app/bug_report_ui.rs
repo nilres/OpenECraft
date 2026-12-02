@@ -96,7 +96,7 @@ impl App {
             ("Tool", tool),
             ("UI scale", format!("{:.2}", self.shell.ui_scale)),
             ("Graphics", self.graphics.clone().unwrap_or_else(|| "unknown".into())),
-            ("Title bar", if self.own_title_bar() { "app" } else if self.title_bar_choice() { "system (setting)" } else { "system" }.to_string()),
+            ("Title bar", if self.own_title_bar() { "app" } else if self.driver_frame { "system (graphics driver)" } else if self.title_bar_choice() { "system (setting)" } else { "system" }.to_string()),
         ];
         let plugins: Vec<String> = self
             .plugins

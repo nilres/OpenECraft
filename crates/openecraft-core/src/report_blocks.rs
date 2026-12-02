@@ -124,7 +124,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let page = prj.pages.get(page_i)?;
     let PageKind::Report(kind) = page.kind else { return None };
     let part = page.report.clone().unwrap_or_default();
-    if let Some(frozen) = part.frozen {
+    if let Some(mut frozen) = part.frozen {
+        frozen.targets = frozen.links.iter().map(|l| l.and_then(|[page, item]| Some((prj.pages.iter().position(|p| p.id == page)?, item)))).collect();
         return Some(frozen);
     }
     let form = forms::report_form(prj, kind, &part.scheme);
@@ -170,6 +171,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         widths: cols.iter().map(|&c| width(c)).collect(),
         rows: out_rows,
         targets: shown.iter().map(|&i| table.targets[i]).collect(),
+        links: Vec::new(),
         per_page,
         text_size: form.map(|f| f.text_size).unwrap_or(0.0),
         more,
@@ -345,7 +347,9 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
     for &pi in pages {
         let Some(mut table) = page_table(src, an, pi) else { continue };
         table.source = source.clone();
+        // The rows of another project lead nowhere here.
         table.targets.clear();
+        table.links.clear();
         table.continued = table.continued || table.more > 0;
         let sp = &src.pages[pi];
         let name = names.pop_front().unwrap_or_else(|| crate::ops::next_page_name(target, at + n));

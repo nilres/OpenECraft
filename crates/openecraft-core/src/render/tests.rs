@@ -890,3 +890,17 @@ fn turned_interruption_texts_are_drawn_upright_with_an_upright_link() {
     draw_page(&mut d, &prj, &an.index, &an, 1, &Opts::default());
     assert!(d.styled.iter().all(|t| t.1 != "L1_OUT"));
 }
+
+#[test]
+fn report_pages_without_their_report_say_so() {
+    let mut prj = crate::sample::demo_project();
+    let at = prj.pages.len();
+    crate::ops::add_page(&mut prj, PageKind::Report(ReportId::new("plugin_contents")), at);
+    let an = Analysis::with_builtin(&prj);
+    let svg = crate::svg::page_svg_with(&prj, &an, at);
+    assert!(svg.contains("Report plugin_contents is not available: the plugin that provides it is not loaded"));
+    // A frozen table stands in for the report.
+    prj.pages[at].report = Some(crate::report_blocks::ReportPart { frozen: Some(crate::report_blocks::PageTable { title: "Frozen contents".into(), headers: vec!["Page".into()], ..Default::default() }), ..Default::default() });
+    let svg = crate::svg::page_svg_with(&prj, &an, at);
+    assert!(svg.contains("Frozen contents") && !svg.contains("is not available"));
+}

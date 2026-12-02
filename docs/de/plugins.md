@@ -165,7 +165,7 @@ Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), sch
 JSON-Objekt auf dessen stdin und liest ein JSON-Objekt von dessen stdout, beide in UTF-8
 (Python wird mit `PYTHONUTF8=1` und `PYTHONIOENCODING=utf-8` gestartet; wo `python3`
 nicht installiert ist, wie unter Windows, wird stattdessen `python` gestartet). Jede
-Anfrage hat `"api": 1` und eine `method`. Eine Antwort `{"error": "message"}` (oder ein
+Anfrage hat `"api": 1`, eine `method` und `lang`, den Code der Sprache, in der der Host seine Texte schreibt (`en`, `de`, `fr`, …), für Texte, die ein Plugin in der Sprache des Benutzers schreibt. Eine Antwort `{"error": "message"}` (oder ein
 Exit-Code ungleich null, mit der Meldung auf stderr) ist ein Fehler. `project` ist das
 Projekt wie in einer `.oec`-Datei. Ein Programm, das nach 5 Minuten nicht geantwortet
 hat, wird beendet und die Anfrage schlägt fehl. Plugins laufen mit den Rechten des
@@ -184,7 +184,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts |
-| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
+| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (Text; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` ist der Inhalt der Datei, base64-kodiert; `left_out` (optional) sagt in Sätzen, was die Datei enthält und das Projekt nicht |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – nur bei einem Importer, der mit `"notes": true` beschrieben ist: was über die Datei zu wissen ist, bevor sie importiert wird, in Sätzen; auf einen Satz können Zeilen mit Einzelheiten folgen (nach `\n`), die der Editor darunter auflistet |
@@ -202,6 +202,14 @@ zeigt: `{"Report": "terminal_diagram"}` (eine Auswertung mit ihrem Namen in
 `list_reports`, auch die eines Plugins), `{"Mounting": 12}` und `{"Drilling": 12}` (die
 ID des Gehäuses). Ein Projekt, das OpenECraft nicht lesen kann, wird mit der Stelle des
 Fehlers abgelehnt (`pages[2].kind.Report: invalid type: unit variant, expected newtype variant`).
+
+Eine Auswertungsseite einer Auswertung eines Plugins wird berechnet, wann immer sie
+gezeichnet wird: im Editor und in jedem Export (PDF, SVG, DXF, DWG, das PDF eines
+Archivs) eines Hosts, der das Plugin geladen hat. Wo das Plugin nicht geladen ist, zeigt
+die Seite ihre eingefrorene Tabelle (`report.frozen` der Seite), wenn sie eine hat,
+sonst einen Hinweis, dass die Auswertung nicht verfügbar ist. Eine eingefrorene Tabelle
+behält in `links`, wohin ihre Zeilen führen: je Zeile `[<page id>, <item id>]` (Element
+0: die Seite) oder `null`.
 
 Ein Befehl, der eine Reihe von Seiten erstellt, füllt die Startseite eines neuen
 Projekts (seine einzige Seite, eine Schaltplanseite ohne Inhalt;

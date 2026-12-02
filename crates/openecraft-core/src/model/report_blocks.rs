@@ -33,8 +33,12 @@ pub struct PageTable {
     /// Relative column widths.
     pub widths: Vec<f32>,
     pub rows: Vec<Vec<String>>,
+    /// Page index and item each row leads to, made from `links` or the report.
     #[serde(skip)]
     pub targets: Vec<Option<(usize, u64)>>,
+    /// Kept with a frozen table: page id and item (0: the page) each row leads to.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<Option<[u64; 2]>>,
     /// Rows the row height is fitted to.
     pub per_page: usize,
     /// Text size of the rows (mm); 0: fitted.

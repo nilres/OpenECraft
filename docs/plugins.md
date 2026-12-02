@@ -155,7 +155,7 @@ For every request OpenECraft starts the program (`run`, in the plugin folder), w
 one JSON object to its stdin and reads one JSON object from its stdout, both in UTF-8
 (Python is started with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8`; where `python3` is
 not installed, as on Windows, `python` is started instead). Every request
-has `"api": 1` and a `method`. An answer `{"error": "message"}` (or a non-zero exit
+has `"api": 1`, a `method` and `lang`, the code of the language the host writes its texts in (`en`, `de`, `fr`, …), for texts a plugin writes in the language of the user. An answer `{"error": "message"}` (or a non-zero exit
 code, with the message on stderr) is an error. `project` is the project as in a
 `.oec` file. A program that has not answered after 5 minutes is stopped and the request
 fails. Plugins run with the rights of the user: load only plugin folders you trust.
@@ -172,7 +172,7 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing |
-| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
+| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (text; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
@@ -190,6 +190,13 @@ it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_report
 also one of a plugin), `{"Mounting": 12}` and `{"Drilling": 12}` (the id of the
 enclosure). A project OpenECraft cannot read is refused with the place of the mistake
 (`pages[2].kind.Report: invalid type: unit variant, expected newtype variant`).
+
+A report page of a plugin report is computed whenever it is drawn: in the editor and in
+every export (PDF, SVG, DXF, DWG, the PDF of an archive) of a host that has loaded the
+plugin. Where the plugin is not loaded, the page shows its frozen table (`report.frozen`
+of the page) if it has one, otherwise a note that the report is not available. A frozen
+table keeps where its rows lead in `links`: per row `[<page id>, <item id>]` (item 0:
+the page) or `null`.
 
 A command that builds a set of pages fills the start page of a new project (its only
 page, a schematic page without content; `openecraft_core::ops::blank_page` in Rust)
