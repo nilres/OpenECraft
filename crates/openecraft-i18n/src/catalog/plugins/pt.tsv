@@ -176,6 +176,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Cria ou altera uma área de trabalho: apenas as páginas e os dispositivos de sua estrutura são exibidos
 Cross reference placed by hand: X offset from the insertion point in mm	Referência cruzada posicionada manualmente: deslocamento X do ponto de inserção em mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Referência cruzada posicionada manualmente: deslocamento Y do ponto de inserção em mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Texto da referência cruzada dos pontos de interrupção com espaços reservados: {ref} (padrão), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Referência cruzada: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
 Cross section, e.g. 0.75 mm²	Seção transversal, por exemplo, 0.75 mm²
 Cross section, e.g. 1.5 mm²	Seção transversal, por exemplo, 1.5 mm²

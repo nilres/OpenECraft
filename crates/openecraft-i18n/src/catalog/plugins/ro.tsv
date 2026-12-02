@@ -176,6 +176,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Creează sau modifică o zonă de lucru: se afișează doar paginile și dispozitivele structurii sale
 Cross reference placed by hand: X offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj X față de punctul de inserare în mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj Y față de punctul de inserare în mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Textul referinței încrucișate a punctelor de întrerupere cu substituenți: {ref} (implicit), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Trimitere încrucișată: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
 Cross section, e.g. 0.75 mm²	Secțiune, de ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Secțiune, de ex. 1.5 mm²

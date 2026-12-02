@@ -2,7 +2,8 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{InterruptionMode, XrefPage, XrefStructure};
+use openecraft_core::model::{InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::references;
 use egui::RichText;
 
 pub fn structure_title(s: XrefStructure) -> &'static str {
@@ -69,6 +70,27 @@ impl App {
             for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
                 ui.radio_value(&mut x.interruptions, m, interruption_title(m));
             }
+            ui.horizontal(|ui| {
+                ui.label(tr("Cross reference text"));
+                ui.add(egui::TextEdit::singleline(&mut x.interruption_text).desired_width(220.0))
+                    .on_hover_text(tr("An interruption point can have its own in its property Cross reference text"));
+            });
+            ui.label(RichText::new(tr("Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}")).small());
+            let reference = format!("{}3{}2", x.prefix, x.separator);
+            let sample = |name: &str| {
+                Some(match name {
+                    "ref" => format!("=DIS+C1{reference}"),
+                    "page" => "3".into(),
+                    "column" => "2".into(),
+                    "device" => "=SUP+C1-XD1".into(),
+                    "device.short" => "-XD1".into(),
+                    "pin" => "1".into(),
+                    "label" => "L+".into(),
+                    _ => return None,
+                })
+            };
+            let pattern = if x.interruption_text.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT } else { x.interruption_text.as_str() };
+            ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
             ui.separator();
             let mut image = !x.hide_contact_image;
             if ui.checkbox(&mut image, tr("Contact image below coils")).changed() {

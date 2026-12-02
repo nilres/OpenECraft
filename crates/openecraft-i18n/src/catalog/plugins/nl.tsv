@@ -176,6 +176,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Maakt of wijzigt een werkgebied: alleen de pagina's en apparaten van de structuur ervan worden weergegeven
 Cross reference placed by hand: X offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: X-afstand tot het invoegpunt in mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: Y-afstand tot het invoegpunt in mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Kruisverwijzingstekst van onderbrekingspunten met tijdelijke aanduidingen: {ref} (standaard), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kruisverwijzing: draaiing in graden tegen de klok in (90 leest van onder naar boven); zonder verschuivingen legt 90 of 270 op een verticaal punt de tekst langs de geleider, een andere hoek draait hem om zijn anker
 Cross section, e.g. 0.75 mm²	Doorsnede, bijv. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Doorsnede, bijv. 1.5 mm²

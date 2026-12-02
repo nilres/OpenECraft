@@ -176,6 +176,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	Opretter eller ændrer et arbejdsområde: Kun siderne og enhederne i dets struktur vises
 Cross reference placed by hand: X offset from the insertion point in mm	Krydshenvisning placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Krydshenvisning placeret manuelt: Y-forskydning fra indsætningspunktet i mm
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Krydsreferencetekst for afbrydelsespunkter med pladsholdere: {ref} (standard), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Krydshenvisning: drejning i grader mod uret (90 læses nedefra og op); uden forskydninger lægger 90 eller 270 på et lodret punkt teksten langs lederen, en anden vinkel drejer den om dens anker
 Cross section, e.g. 0.75 mm²	Tværsnit, f.eks. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Tværsnit, f.eks. 1.5 mm²

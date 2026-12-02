@@ -174,6 +174,7 @@ Creates or changes a title block of the project (built-in ones are copied under 
 Creates or changes a work area: only the pages and devices of its structure are shown	作業領域を作成または変更します: その構造のページとデバイスのみが表示されます
 Cross reference placed by hand: X offset from the insertion point in mm	手動で配置した相互参照：挿入点からの X オフセット（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手動で配置した相互参照：挿入点からの Y オフセット（mm）
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	中断ポイントの相互参照テキスト, プレースホルダー: {ref} (既定), {page}, {column}, {device}, {device.short}, {pin}, {label}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	相互参照: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
 Cross section, e.g. 0.75 mm²	断面積 (例: 0.75 mm²)
 Cross section, e.g. 1.5 mm²	断面積 (例: 1.5 mm²)

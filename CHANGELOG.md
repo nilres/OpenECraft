@@ -13,6 +13,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   or bus pages; a part without a picture shows a fallback image of the symbol, or
   nothing. Drawn on the page and in PDF and SVG exports (DXF: its frame); a changed
   picture of the part shows up at once.
+- **Cross references of interruption points with the device they land on** (#364):
+  *Connections › Cross references…* sets the text of the cross reference of
+  interruption points as a pattern with placeholders: `{ref}` (the reference as before,
+  the default), `{page}`, `{column}`, `{label}`, `{device}` and `{device.short}` (the
+  device the conductor reaches first from the counterpart: a terminal, plug pin or
+  device connection point) and `{pin}` (its connection point, `1:a`, `3@2`), so that
+  `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without value drops
+  its separator; a point can have its own text in its property *Cross reference text*.
+  Command `set_cross_references --interruption_text`.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a
@@ -183,6 +192,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   appeared. A wire ending on the connection point of a device now belongs to that point
   only; a wire that runs across it is connected there only by a connection symbol. A
   wire end on a wire elsewhere still makes a T-connection.
+- **Every cable definition line gets its own cable** (#373): after a line was drawn,
+  the cable definition tool kept its cable, so the next lines across other wires were
+  tagged with the same `-W` number, found no free core and renaming one of them renamed
+  them all. The next line now continues the cable only while it has free cores (a cable
+  chosen with *Draw another line for this cable* that is not full yet); otherwise it
+  makes a new cable with the next free tag.
 - **A wire number for every wire:** for pre-cut wires the wire numbering can give
   every wire between two device connection points its own number instead of one
   number per connection (*One number per wire* in the wire numbering,

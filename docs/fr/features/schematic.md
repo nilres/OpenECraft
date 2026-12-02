@@ -190,6 +190,18 @@ liste. Si le conducteur arrive en plusieurs points de la page suivante, le point
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
 
+Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
+même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
+`{column}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que
+le conducteur atteint d'abord depuis la contrepartie (une borne, une broche de
+connecteur ou un point de raccordement d'un appareil sur sa page), `{device.short}` ce
+repère sans la structure égale à celle du point, `{pin}` son point de raccordement
+(`A1`, la borne `3@2`, avec son point de raccordement `1:a`).
+`{device.short}:{pin} {ref}` affiche `-XD1:1:a /3.2`. Un espace réservé sans valeur
+emporte le texte jusqu'au suivant, de sorte qu'un point dont le conducteur n'atteint
+aucun appareil n'affiche que `/3.2`. Un point d'interruption peut avoir son propre texte
+dans sa propriété *Texte du renvoi*. Commande : `set_cross_references --interruption_text`.
+
 Le nom et le renvoi d'un point d'interruption suivent la flèche : pour les points
 horizontaux, le nom au-dessus et le renvoi au-dessous du conducteur, se terminant au
 point de connexion, de sorte qu'ils restent à l'intérieur de la page à son bord ; pour

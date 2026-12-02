@@ -2040,7 +2040,9 @@ impl Editor {
                 if let Some(c) = prj.pages[page_i].cable_defs.iter().find(|c| c.id == id) {
                     let result = cabledef::plan(prj, page_i, c.a, c.b, &c.cable);
                     out.message = Some(result.summary());
-                    self.cable_target = c.cable.clone();
+                    // The next line continues the cable while it has free cores, else it makes a new cable.
+                    let free = prj.cable(&c.cable).is_some() && !result.free_cores.is_empty();
+                    self.cable_target = if free { c.cable.clone() } else { String::new() };
                 }
                 self.selection = BTreeSet::from([id]);
                 out.open_properties = true;

@@ -193,6 +193,18 @@ página siguiente, el punto saliente los nombra todos y cada uno remite a él. L
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
 
+El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
+cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`
+y `{column}` de la contraparte, `{label}` su nombre, `{device}` la designación del
+dispositivo al que el conductor llega primero desde la contraparte (un borne, un pin de
+conector o un punto de conexión de un dispositivo en su página), `{device.short}` esa
+designación sin la estructura igual a la del punto, `{pin}` su punto de conexión (`A1`,
+el borne `3@2`, con su punto de conexión `1:a`). `{device.short}:{pin} {ref}` muestra
+`-XD1:1:a /3.2`. Un marcador sin valor se lleva el texto hasta el siguiente, de modo que
+un punto cuyo conductor no llega a ningún dispositivo solo muestra `/3.2`. Un punto de
+interrupción puede tener un texto propio en su propiedad *Texto de la referencia
+cruzada*. Comando: `set_cross_references --interruption_text`.
+
 El nombre y la referencia cruzada de un punto de interrupción siguen a la flecha: en los
 puntos horizontales, el nombre encima y la referencia cruzada debajo del conductor,
 terminando en el punto de conexión, de modo que queden dentro de la página en su borde;

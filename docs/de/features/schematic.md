@@ -191,6 +191,18 @@ einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
 
+Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
+selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}` und `{column}` des
+Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das
+der Leiter vom Gegenstück aus zuerst erreicht (eine Klemme, ein Steckerpin oder ein
+Anschluss eines Betriebsmittels auf dessen Seite), `{device.short}` dieses Kennzeichen
+ohne die Struktur, die der des Punkts gleicht, `{pin}` sein Anschluss (`A1`, die Klemme
+`3@2`, mit ihrem Anschluss `1:a`). `{device.short}:{pin} {ref}` zeigt
+`-XD1:1:a /3.2`. Ein Platzhalter ohne Wert nimmt den Text bis zum nächsten mit, sodass
+ein Punkt, dessen Leiter kein Betriebsmittel erreicht, nur `/3.2` zeigt. Ein
+Unterbrechungspunkt kann in seiner Eigenschaft *Querverweistext* einen eigenen Text
+haben. Befehl: `set_cross_references --interruption_text`.
+
 Der Name und der Querverweis eines Unterbrechungspunkts folgen dem Pfeil: bei
 waagerechten Punkten der Name über und der Querverweis unter dem Leiter, am
 Anschlusspunkt endend, sodass sie am Seitenrand innerhalb der Seite bleiben; bei
