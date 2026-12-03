@@ -1735,8 +1735,8 @@ impl Editor {
                 let j = self.junction_at(page, sn, kind);
                 // The arms themselves where no wires are there yet.
                 if junctions::arms(page, sn).is_none_or(|a| a.is_empty()) {
-                    for a in j.arms() {
-                        g.line(sn, sn + a.vector() * (render::JUNCTION_R * 2.0), render::WIRE_W, Ink::Ghost, false);
+                    for (a, b) in render::junction_arms(&j, render::JUNCTION_R * 2.0) {
+                        g.line(a, b, render::WIRE_W, Ink::Ghost, false);
                     }
                 }
                 render::junction_symbol(g, &j, Ink::Ghost, !j.is_corner(), true);

@@ -18,7 +18,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   bends into the junction's diagonal instead of starting at its point, so the branch
   leaves the through wire at an angle and no longer looks like a small triangle. The
   diagonal takes the wire's colour (wire colours by potential, two-colour wires) and
-  its selection.
+  its selection; a wire between two T-junctions on neighbouring grid points bends at
+  both ends. The variants in the Properties pane and the T-junction tool show the same.
+  Crossings and bridges are drawn as before.
 - **Contact images that can be placed** (#386): the contact image of a thermal overload
   relay no longer lies on the conductor of its third pole: coils and overload relays draw
   it right of all their connection points. Dragging the contact image of a selected

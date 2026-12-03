@@ -43,13 +43,13 @@ fn junction_preview(ui: &mut egui::Ui, j: &Junction, selected: bool) -> egui::Re
     let color = stroke.color;
     let mut d = Painter(&painter, &at, color);
     let reach = render::JUNCTION_R * 4.0;
-    for a in j.arms() {
-        d.line(P::default(), a.vector() * reach, render::WIRE_W, Ink::Wire, false);
+    let flat = Junction { pos: p(0.0, 0.0), dot: false, ..j.clone() };
+    for (a, b) in render::junction_arms(&flat, reach) {
+        d.line(a, b, render::WIRE_W, Ink::Wire, false);
     }
     if j.is_corner() {
         return resp;
     }
-    let flat = Junction { pos: p(0.0, 0.0), dot: false, ..j.clone() };
     render::junction_symbol(&mut d, &flat, Ink::Wire, true, false);
     // The targets numbered: of a T-junction and a bridge from their source; a crossing
     // has none, every end is a source.
