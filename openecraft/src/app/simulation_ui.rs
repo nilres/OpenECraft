@@ -1,19 +1,26 @@
 //! The simulation in the editor: the running simulation follows the project and the
 //! clock, the page shows its state, reads the values under the pointer and operates
 //! the devices clicked, the Simulation pane lists the devices and the scenarios of
-//! the project and the timing diagram shows what happened. The rules are in
+//! the project, the timing diagram shows what happened and the PLC program pane holds
+//! the program of the PLC with its variables. The rules are in
 //! `openecraft_session::simulator` and `openecraft_core::simulation`.
 
 use super::*;
 use openecraft_core::model::simulation::Step;
 use openecraft_core::simulation::probe::Reading;
-use openecraft_core::simulation::{live, scenario, snapshot, trace};
+use openecraft_core::simulation::st::{Type, Value};
+use openecraft_core::simulation::{live, reports, scenario, snapshot, trace};
 use openecraft_session::simulator::{Operated, Simulator, SPEEDS};
 
 /// The time spans the timing diagram offers, s; 0: everything since the start.
 const SPANS: [f64; 4] = [0.0, 60.0, 10.0, 1.0];
 /// Points of the screen per millimetre of the timing diagram.
 const DIAGRAM_ZOOM: f32 = 4.0;
+
+/// Example shown in the empty program of the PLC.
+const PROGRAM_EXAMPLE: &str = "Lamp := Start AND NOT Stop;";
+/// Cycle time shown for a PLC that has none set, ms.
+const CYCLE_MS: u32 = 10;
 
 /// Example shown in the empty steps of a scenario.
 const STEPS_EXAMPLE: &str = "press -S1; wait 0.2; release -S1; expect -K1 on";
@@ -29,6 +36,19 @@ pub(super) struct SimulationUi {
     /// Index into `SPANS`.
     span: usize,
     edit: Option<Edit>,
+    program: ProgramEdit,
+}
+
+/// The program of the PLC in the editor of its pane.
+#[derive(Default)]
+struct ProgramEdit {
+    text: String,
+    cycle_ms: u32,
+    /// What the project had when the text was taken from it.
+    of: Option<(String, u32)>,
+    /// What is wrong with the program of the project, as the analysis `checked` has it.
+    problem: String,
+    checked: u64,
 }
 
 /// The scenario in the form of the pane.
@@ -152,8 +172,156 @@ impl App {
                 None => tr("Nothing is measured here"),
             };
             self.notify(ctx, message);
+        } else if let Some(point) = hit.and_then(|id| self.simulation.sim.point_at(&self.session.prj, id, at)) {
+            self.simulation_force(ctx, point);
         } else if let Some(device) = hit.and_then(|id| self.simulation.sim.device_of(id)) {
             self.simulation_operate(ctx, device, hold);
+        }
+    }
+
+    /// A click on an input or output of the PLC sets it by hand, the next one lets it
+    /// go again.
+    fn simulation_force(&mut self, ctx: &egui::Context, point: usize) {
+        let Some(p) = self.simulation.sim.run().map(|r| r.circuit().points[point].clone()) else { return };
+        let name = format!("{} {}", p.address, p.name).trim().to_string();
+        let message = if p.analog() {
+            tr_fmt!("{} takes a number: set it in the PLC program pane", name)
+        } else {
+            match self.simulation.sim.force_point(point) {
+                Some(value) if value.truth() => tr_fmt!("{} is set on by hand; the next click lets it go", name),
+                Some(_) => tr_fmt!("{} is set off by hand; the next click lets it go", name),
+                None => tr_fmt!("{} follows the PLC again", name),
+            }
+        };
+        self.notify(ctx, message);
+        ctx.request_repaint();
+    }
+
+    /// What is wrong with the program of the PLC in the project.
+    fn simulation_program_problem(&self) -> String {
+        let models: Vec<_> = self.plugins.device_models().cloned().collect();
+        reports::program_issues(&self.session.prj, &self.session.analysis.netlist, &models).first().map(|i| i.message()).unwrap_or_default()
+    }
+
+    /// Writes the program of the pane into the project; the simulation starts anew
+    /// with it.
+    pub(super) fn simulation_apply_program(&mut self, ctx: &egui::Context) {
+        let edit = &self.simulation.program;
+        let args = Map::from_iter([("program".to_string(), edit.text.clone().into()), ("cycle_ms".to_string(), edit.cycle_ms.max(1).into())]);
+        if let Err(e) = self.simulation_command("set_plc_program", &args) {
+            self.notify_error(ctx, e);
+        }
+    }
+
+    /// The program of the PLC (Structured Text) and, while the simulation runs, its
+    /// inputs, outputs and variables to watch and to set by hand.
+    pub(super) fn simulation_plc_pane(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        let stored = (self.session.prj.simulation.program.clone(), self.session.prj.simulation.cycle_ms);
+        let shown = (stored.0.clone(), if stored.1 == 0 { CYCLE_MS } else { stored.1 });
+        let taken = self.simulation.program.of.as_ref() == Some(&stored);
+        if !taken || self.simulation.program.checked != self.session.analysis.id {
+            let problem = self.simulation_program_problem();
+            let edit = &mut self.simulation.program;
+            if !taken {
+                (edit.text, edit.cycle_ms) = shown.clone();
+                edit.of = Some(stored);
+            }
+            edit.problem = problem;
+            edit.checked = self.session.analysis.id;
+        }
+        let (mut apply, mut discard, mut set) = (false, false, None);
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let edit = &mut self.simulation.program;
+            ui.weak(tr("Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR."));
+            ui.add(egui::TextEdit::multiline(&mut edit.text).code_editor().desired_rows(12).desired_width(f32::INFINITY).hint_text(PROGRAM_EXAMPLE));
+            ui.horizontal(|ui| {
+                ui.label(tr("Cycle time"));
+                ui.add(egui::DragValue::new(&mut edit.cycle_ms).range(1..=10_000).clamp_existing_to_range(false).suffix(" ms"));
+                let changed = (edit.text.as_str(), edit.cycle_ms) != (shown.0.as_str(), shown.1);
+                apply = ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("Writes the program into the project; a running simulation starts at rest with it")).clicked();
+                discard = ui.add_enabled(changed, egui::Button::new(tr("Discard"))).clicked();
+            });
+            let plc = self.simulation.sim.run().map(|r| r.plc());
+            match (plc, plc.and_then(|p| p.error())) {
+                (_, Some(e)) => {
+                    ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped in line {}: {}", e.line, e.message));
+                }
+                (Some(p), None) if p.running() => {
+                    ui.colored_label(crate::style::ok(), tr_fmt!("The PLC runs: {} cycles of {} ms", p.scans(), scenario::rounded(p.cycle() * 1000.0)));
+                }
+                (Some(_), None) => {
+                    ui.weak(tr("No program: the outputs are what is set by hand."));
+                }
+                (None, None) if !edit.problem.is_empty() => {
+                    ui.colored_label(crate::style::error(), &edit.problem);
+                }
+                (None, None) => {
+                    ui.weak(tr("Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand."));
+                }
+            }
+            let rows = self.simulation.sim.watch();
+            if rows.is_empty() {
+                return;
+            }
+            ui.separator();
+            egui::ScrollArea::horizontal().id_salt("simulation_watch_scroll").show(ui, |ui| {
+                egui::Grid::new("simulation_watch").striped(true).num_columns(5).spacing([10.0, 3.0]).show(ui, |ui| {
+                    for h in [tr("Variable"), tr("Address"), tr("Type"), tr("Value"), tr("Set by hand")] {
+                        ui.label(RichText::new(h).strong());
+                    }
+                    ui.end_row();
+                    for w in &rows {
+                        ui.label(&w.name).on_hover_text(match w.input {
+                            Some(true) => tr("Input of the PLC"),
+                            Some(false) => tr("Output of the PLC"),
+                            None => tr("Variable of the program"),
+                        });
+                        ui.label(&w.address);
+                        ui.weak(w.type_name);
+                        let value = if w.block.is_empty() { w.value.text() } else { w.block.clone() };
+                        if w.forced {
+                            ui.colored_label(rgb(live::ACTUATED), value).on_hover_text(tr("This value is set by hand"));
+                        } else if w.ty == Type::Bool && w.value.truth() {
+                            ui.colored_label(crate::style::ok(), value);
+                        } else {
+                            ui.label(value);
+                        }
+                        ui.horizontal(|ui| {
+                            // What a function block holds is its own.
+                            if !w.block.is_empty() {
+                                return;
+                            }
+                            if w.ty == Type::Bool {
+                                for value in [Value::Bool(true), Value::Bool(false)] {
+                                    if ui.selectable_label(w.forced && w.value == value, value.text()).clicked() {
+                                        set = Some((w.variable, Some(value)));
+                                    }
+                                }
+                            } else {
+                                let mut number = w.value.number();
+                                if ui.add(egui::DragValue::new(&mut number).speed(if w.ty == Type::Int { 1.0 } else { 0.1 })).changed() {
+                                    set = Some((w.variable, Some(Value::Real(number))));
+                                }
+                            }
+                            if w.forced && ui.small_button(tr("Let go")).on_hover_text(tr("The input reads its connection again, the output follows the program")).clicked() {
+                                set = Some((w.variable, None));
+                            }
+                        });
+                        ui.end_row();
+                    }
+                });
+            });
+            ui.weak(tr("An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once."));
+        });
+        if discard {
+            self.simulation.program.of = None;
+        } else if apply {
+            self.simulation_apply_program(&ctx);
+        }
+        if let Some((variable, value)) = set {
+            self.simulation.sim.set_variable(variable, value);
+            ctx.request_repaint();
         }
     }
 

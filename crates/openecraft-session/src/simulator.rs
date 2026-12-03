@@ -8,6 +8,8 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::simulation::live::{self, Live};
 use openecraft_core::simulation::models::Model;
+use openecraft_core::simulation::plc::{Variable, Watch};
+use openecraft_core::simulation::st::Value;
 use openecraft_core::simulation::probe::{self, Reading};
 use openecraft_core::simulation::scenario::{self, Played};
 use openecraft_core::simulation::trace::{Recorder, Signal};
@@ -242,6 +244,47 @@ impl Simulator {
         } else {
             Some(self.recorder.add(run, signal))
         }
+    }
+
+    /// The input or output of the PLC at a symbol: of a card with several the one
+    /// whose connection point is nearest to `at`.
+    pub fn point_at(&self, prj: &Project, symbol: u64, at: openecraft_core::geom::P) -> Option<usize> {
+        let c = self.run.as_ref()?.circuit();
+        let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == symbol)?;
+        let def = prj.symbol(&s.sym)?;
+        let far = |pin: usize| def.pins.get(pin).map_or(f32::MAX, |_| (def.pin_world(pin, s.pos, s.rot, s.mirror) - at).len());
+        (0..c.points.len()).filter(|&i| c.points[i].symbol == symbol).min_by(|&a, &b| far(c.points[a].pin).total_cmp(&far(c.points[b].pin)))
+    }
+
+    /// A click on an input or output of the PLC: forces the opposite of what it is,
+    /// or lets a forced one go. What it is forced to now.
+    pub fn force_point(&mut self, point: usize) -> Option<Value> {
+        let run = self.run.as_mut()?;
+        let forced = match run.plc().forced(point) {
+            Some(_) => None,
+            None => Some(Value::Bool(!run.point_value(point).truth())),
+        };
+        run.force(point, forced);
+        self.recorder.sample(run);
+        forced
+    }
+
+    /// The watch table of the PLC: its inputs and outputs, then the variables of its
+    /// program.
+    pub fn watch(&self) -> Vec<Watch> {
+        self.run.as_ref().map(Run::watch).unwrap_or_default()
+    }
+
+    /// Sets a variable of the PLC by hand (an input or output is forced), or lets a
+    /// forced one go.
+    pub fn set_variable(&mut self, variable: Variable, value: Option<Value>) {
+        let Some(run) = &mut self.run else { return };
+        match (variable, value) {
+            (_, Some(value)) => run.set_variable(variable, value),
+            (Variable::Point(point), None) => run.force(point, None),
+            (Variable::Slot(_), None) => {}
+        }
+        self.recorder.sample(run);
     }
 
     /// Takes a probe away.

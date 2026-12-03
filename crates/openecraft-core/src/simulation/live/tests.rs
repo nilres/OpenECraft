@@ -130,3 +130,21 @@ fn currents_are_marked_by_arrowheads_on_a_still_picture_and_by_running_beads() {
     assert_eq!(live.opts().wire_inks, live.wires);
     assert_eq!(live.opts().symbol_inks, live.symbols);
 }
+
+#[test]
+fn the_inputs_and_outputs_of_the_plc_that_are_on_are_shown_working() {
+    let prj = crate::sample::demo_project();
+    let nl = Netlist::build(&prj, true);
+    let mut run = Run::new(Circuit::build(&prj, &nl));
+    let point = |run: &Run, name: &str| run.circuit().points.iter().position(|p| p.name == name).unwrap();
+    let (input, output) = (point(&run, "Part_present"), point(&run, "Fault"));
+    let (card_in, card_out) = (run.circuit().points[input].symbol, run.circuit().points[output].symbol);
+    let page_of = |id: u64| prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.id == id)).unwrap();
+    assert_eq!(page(&run, &prj, &nl, page_of(card_in)).symbols.get(&card_in), None);
+    // Set by hand, without a voltage at the input.
+    run.force(input, Some(crate::simulation::st::Value::Bool(true)));
+    run.force(output, Some(crate::simulation::st::Value::Bool(true)));
+    run.advance(0.05);
+    assert_eq!(page(&run, &prj, &nl, page_of(card_in)).symbols.get(&card_in), Some(&Ink::Color(WORKING)));
+    assert_eq!(page(&run, &prj, &nl, page_of(card_out)).symbols.get(&card_out), Some(&Ink::Color(WORKING)));
+}

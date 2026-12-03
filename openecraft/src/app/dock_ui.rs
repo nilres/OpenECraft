@@ -434,6 +434,7 @@ impl App {
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),
+            T::PlcProgram => self.simulation_plc_pane(ui),
         }
     }
 

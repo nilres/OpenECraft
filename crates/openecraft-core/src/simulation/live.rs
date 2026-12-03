@@ -71,6 +71,8 @@ pub fn page(run: &Run, prj: &Project, nl: &Netlist, page_i: usize) -> Live {
         let Some(s) = page.symbols.iter().find(|s| s.id == e.id) else { continue };
         let Some(def) = prj.symbol(&s.sym) else { continue };
         let pin = |i: usize| def.pin_world(i, s.pos, s.rot, s.mirror);
+        // An input or output of the PLC that is on, also one set by hand.
+        let driven = c.points.iter().enumerate().any(|(p, point)| point.symbol == e.id && !point.analog() && run.point_value(p).truth());
         let (mut loads, mut poles) = (false, false);
         for b in e.branches.clone() {
             let branch = &c.branches[b];
@@ -85,7 +87,7 @@ pub fn page(run: &Run, prj: &Project, nl: &Netlist, page_i: usize) -> Live {
                 }
             }
         }
-        if loads && run.works(i) {
+        if driven || loads && run.works(i) {
             live.symbols.insert(e.id, Ink::Color(WORKING));
         } else if poles && run.actuated(i) {
             live.symbols.insert(e.id, Ink::Color(ACTUATED));

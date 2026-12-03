@@ -5,7 +5,9 @@
 use super::devices::{Drive, Follow, Path};
 use super::models::{self, Model};
 use super::phasor::Phasor;
+use super::plc::{self, Point};
 use super::ratings::{self, Assumed, Assumption};
+use super::st::Type;
 use super::Uf;
 use crate::electrical::net_kind;
 use crate::model::potentials::PotentialKind;
@@ -46,6 +48,8 @@ pub enum Kind {
     Source { e: Phasor, r: f64, ac: bool },
     /// Input of a power supply: takes what its output delivers.
     Input { rated: f64 },
+    /// Output of the PLC: a source from `b` to `a` while the run has it on.
+    Output { point: usize },
 }
 
 /// A path between two nodes.
@@ -122,6 +126,11 @@ pub struct Circuit {
     pub transformers: Vec<Transformer>,
     /// Values without data in the project.
     pub assumptions: Vec<Assumption>,
+    /// The inputs and outputs of the PLC.
+    pub points: Vec<Point>,
+    /// The program of the PLC and its cycle time in s (0: the usual one).
+    pub program: String,
+    pub cycle: f64,
     by_tag: HashMap<String, usize>,
     by_symbol: HashMap<u64, usize>,
 }
@@ -152,6 +161,7 @@ impl Circuit {
         b.devices();
         b.potentials();
         b.references();
+        b.plc();
         b.rate();
         b.c
     }
@@ -210,6 +220,16 @@ struct Builder<'a> {
     pins: HashMap<(u64, usize), usize>,
     notes: Vec<Note>,
     loads: Vec<(usize, Loads)>,
+}
+
+/// The connection point of the signal of a PLC point.
+fn signal_pin(def: &symbols::SymbolDef, p: &crate::plc::Point) -> Option<usize> {
+    if let Some(i) = p.channel_index {
+        let c = def.plc_channels.get(i)?;
+        return c.signal_pin.or_else(|| c.pins.first().copied());
+    }
+    let terminal = def.plc_channel.as_ref().and_then(|c| c.signal_terminal());
+    Some(terminal.and_then(|t| def.pins.iter().position(|pin| pin.label == t)).unwrap_or(0))
 }
 
 /// Voltage of a potential fed from outside and whether it alternates.
@@ -354,6 +374,54 @@ impl Builder<'_> {
         let input = self.branch(element, ia, ib, (input.0, Some(input.1)), Kind::Input { rated: data.input.unwrap_or(0.0) });
         let output = self.branch(element, oa, ob, (output.0, Some(output.1)), Kind::Source { e: Phasor::real(u), r, ac: false });
         self.c.converters.push(Converter { element, input, output, efficiency: data.efficiency });
+    }
+
+    /// The inputs and outputs of the PLC: an input is a small load from its
+    /// connection point to earth, an output a source the run switches. They come
+    /// after the references: a circuit does not get its reference through the PLC.
+    fn plc(&mut self) {
+        let (prj, rated) = (self.prj, self.control_voltage());
+        let mut by_symbol: Vec<(u64, Vec<(String, crate::plc::Point)>)> = Vec::new();
+        for (name, p) in crate::plc::tags(prj, self.nl) {
+            match by_symbol.iter_mut().find(|(id, _)| *id == p.id) {
+                Some((_, list)) => list.push((name, p)),
+                None => by_symbol.push((p.id, vec![(name, p)])),
+            }
+        }
+        for (id, list) in by_symbol {
+            let page = list[0].1.page;
+            let Some(s) = prj.pages.get(page).and_then(|pg| pg.symbols.get(list[0].1.sym)) else { continue };
+            let Some(def) = prj.symbol(&s.sym).filter(|_| !self.c.by_symbol.contains_key(&id)) else { continue };
+            let element = self.c.elements.len();
+            let device = self.device_of(s, element);
+            let start = self.c.branches.len();
+            let mut kind = FnKind::PlcInput;
+            for (name, p) in list {
+                let Some(pin) = signal_pin(&def, &p).filter(|pin| *pin < def.pins.len()) else { continue };
+                let node = self.node(s, pin);
+                let ty = plc::type_of(p.analog_type.as_deref());
+                let point = self.c.points.len();
+                let (path, volts) = match (p.input, ty == Type::Bool) {
+                    (true, true) => (Kind::Load { z: Phasor::real(rated * rated / plc::INPUT_POWER), rated }, rated),
+                    (true, false) => (Kind::Load { z: Phasor::real(plc::ANALOG_INPUT), rated: plc::VOLTS_FULL }, plc::VOLTS_FULL),
+                    (false, true) => (Kind::Output { point }, rated),
+                    (false, false) => (Kind::Output { point }, plc::VOLTS_FULL),
+                };
+                kind = match (p.input, ty == Type::Bool) {
+                    (true, true) => FnKind::PlcInput,
+                    (true, false) => FnKind::PlcAnalogInput,
+                    (false, true) => FnKind::PlcOutput,
+                    (false, false) => FnKind::PlcAnalogOutput,
+                };
+                let branch = self.branch(element, node, EARTH, (pin, None), path);
+                self.c.points.push(Point { name, address: p.address, card: p.card, input: p.input, ty, symbol: id, pin, node, branch, rated: volts });
+            }
+            self.notes.push(Note { drive: Drive::None, latching: false, trip: false, timer: None, contact: false, power: None, voltage: None });
+            self.c.by_symbol.insert(id, element);
+            self.c.elements.push(Element { page, id, tag: s.tag.clone(), kind, device, drive: Drive::None, follow: Follow::Direct, branches: start..self.c.branches.len() });
+        }
+        self.c.program = prj.simulation.program.clone();
+        self.c.cycle = f64::from(prj.simulation.cycle_ms) / 1000.0;
     }
 
     fn assume(&mut self, tag: &str, what: Assumed, value: f64) -> f64 {

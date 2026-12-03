@@ -4,7 +4,9 @@
 use super::circuit::{Circuit, Kind, CLOSED};
 use super::devices::{Drive, Follow};
 use super::phasor::Phasor;
+use super::plc::{self, Controller, Variable, Watch};
 use super::solve::System;
+use super::st::Value;
 use super::Uf;
 
 /// A coil picks up at this part of its rated voltage and holds down to the other.
@@ -53,6 +55,7 @@ pub struct Run {
     events: Vec<Event>,
     /// Counts the times the circuit was solved anew.
     changes: u64,
+    plc: Controller,
 }
 
 impl Run {
@@ -75,6 +78,7 @@ impl Run {
             ac: vec![false; nodes],
             events: Vec::new(),
             changes: 0,
+            plc: Controller::new(&circuit.points, &circuit.program, circuit.cycle),
             time: 0.0,
             circuit,
         };
@@ -152,19 +156,119 @@ impl Run {
     /// at the time of the change.
     pub fn advance_observed(&mut self, seconds: f64, seen: &mut dyn FnMut(&Run)) {
         let end = self.time + seconds.max(0.0);
-        for _ in 0..MAX_EVENTS {
-            let Some(next) = self.next_event().filter(|t| *t <= end + EPS) else { break };
+        let mut budget = MAX_EVENTS;
+        while budget > 0 {
+            let event = self.next_event().filter(|t| *t <= end + EPS);
+            let cycle = self.plc.next_scan().filter(|t| *t <= end + EPS);
+            let Some(next) = [event, cycle].into_iter().flatten().min_by(f64::total_cmp) else { break };
             self.time = next.max(self.time);
-            for d in 0..self.due.len() {
-                if self.due[d].is_some_and(|t| t <= self.time + EPS) {
-                    self.due[d] = None;
-                    self.switch(d, !self.on[d]);
+            let mut changed = event.is_some_and(|t| t <= self.time + EPS);
+            if changed {
+                budget -= 1;
+                for d in 0..self.due.len() {
+                    if self.due[d].is_some_and(|t| t <= self.time + EPS) {
+                        self.due[d] = None;
+                        self.switch(d, !self.on[d]);
+                    }
                 }
+                self.settle();
             }
-            self.settle();
-            seen(self);
+            // The PLC reads what the relays just did.
+            if cycle.is_some_and(|t| t <= self.time + EPS) && self.scan() {
+                self.settle();
+                changed = true;
+            }
+            if changed {
+                seen(self);
+            }
         }
         self.time = self.time.max(end);
+    }
+
+    /// The PLC of the circuit.
+    pub fn plc(&self) -> &Controller {
+        &self.plc
+    }
+
+    /// What an input of the PLC measures at its connection point.
+    fn measured(&self, point: usize) -> Value {
+        let p = &self.circuit.points[point];
+        p.reads(self.volts[p.node].abs(), self.fed[p.node])
+    }
+
+    /// One cycle of the PLC. True if an output changed.
+    fn scan(&mut self) -> bool {
+        let inputs: Vec<Value> = (0..self.circuit.points.len()).map(|i| self.measured(i)).collect();
+        self.plc.scan(&self.circuit.points, &inputs, self.time)
+    }
+
+    /// The value of an input or output of the PLC now.
+    pub fn point_value(&self, point: usize) -> Value {
+        if self.circuit.points[point].input {
+            self.plc.forced(point).unwrap_or_else(|| self.measured(point))
+        } else {
+            self.plc.value(point)
+        }
+    }
+
+    /// Forces an input or output of the PLC to a value, or lets it go.
+    pub fn force(&mut self, point: usize, value: Option<Value>) {
+        if self.plc.force(&self.circuit.points, point, value) {
+            self.settle();
+        }
+    }
+
+    /// The variable of the PLC with a name or an address.
+    pub fn variable(&self, name: &str) -> Option<Variable> {
+        self.plc.find(&self.circuit.points, name)
+    }
+
+    pub fn variable_value(&self, variable: Variable) -> Value {
+        match variable {
+            Variable::Point(i) => self.point_value(i),
+            Variable::Slot(slot) => self.plc.get(slot).unwrap_or(Value::Bool(false)),
+        }
+    }
+
+    /// Sets a variable by hand: an input or output is forced, a variable of the
+    /// program written.
+    pub fn set_variable(&mut self, variable: Variable, value: Value) {
+        match variable {
+            Variable::Point(i) => self.force(i, Some(value)),
+            Variable::Slot(slot) => self.plc.set(slot, value),
+        }
+    }
+
+    /// The watch table: the inputs and outputs, then the variables of the program.
+    pub fn watch(&self) -> Vec<Watch> {
+        let points = &self.circuit.points;
+        let point = |(i, p): (usize, &plc::Point)| Watch {
+            variable: Variable::Point(i),
+            name: p.name.clone(),
+            address: p.address.clone(),
+            ty: p.ty,
+            type_name: p.ty.name(),
+            value: self.point_value(i),
+            input: Some(p.input),
+            forced: self.plc.forced(i).is_some(),
+            block: String::new(),
+        };
+        let mut rows: Vec<Watch> = points.iter().enumerate().map(point).collect();
+        rows.extend(self.plc.variables(points.len()));
+        rows
+    }
+
+    /// The voltage a branch gives behind its resistance: a source, or an output of
+    /// the PLC that is on.
+    fn source(&self, branch: usize) -> Option<(Phasor, f64, bool)> {
+        match self.circuit.branches[branch].kind {
+            Kind::Source { e, r, ac } => Some((e, r, ac)),
+            Kind::Output { point } => {
+                let u = self.plc.drive(&self.circuit.points, point);
+                (u != 0.0).then_some((Phasor::real(u), plc::OUTPUT_R, false))
+            }
+            _ => None,
+        }
     }
 
     /// When the next relay moves or the next delayed contact follows.
@@ -204,6 +308,7 @@ impl Run {
                 let g = self.circuit.converters.iter().position(|c| c.input == branch).map_or(0.0, |c| self.input[c]);
                 (g > 0.0).then_some(Phasor::real(g))
             }
+            Kind::Output { .. } => self.source(branch).map(|(_, r, _)| Phasor::real(1.0 / r)),
         }
     }
 
@@ -389,7 +494,7 @@ impl Run {
                     ac[groups.group[m]] |= c.nodes[other].ac;
                 }
             }
-            if let Kind::Source { e, r, ac: alternating } = b.kind {
+            if let Some((e, r, alternating)) = self.source(i) {
                 groups.feed(b.a, e * (1.0 / r));
                 groups.feed(b.b, -(e * (1.0 / r)));
                 for m in [b.a, b.b].into_iter().filter(|&m| free[m]) {
@@ -422,9 +527,9 @@ impl Run {
         }
         self.fed = (0..n).map(|m| !free[m] || fed[groups.group[m]]).collect();
         self.ac = (0..n).map(|m| if free[m] { ac[groups.group[m]] } else { c.nodes[m].ac }).collect();
-        self.amps = c.branches.iter().enumerate().map(|(i, b)| match (y[i], b.kind) {
-            (Some(g), Kind::Source { e, .. }) => (volts[b.a] - volts[b.b] - e) * g,
-            (Some(g), _) => (volts[b.a] - volts[b.b]) * g,
+        self.amps = c.branches.iter().enumerate().map(|(i, b)| match (y[i], self.source(i)) {
+            (Some(g), Some((e, ..))) => (volts[b.a] - volts[b.b] - e) * g,
+            (Some(g), None) => (volts[b.a] - volts[b.b]) * g,
             (None, _) => Phasor::ZERO,
         }).collect();
         self.secondary = c.transformers.iter().map(|t| ((volts[t.primary.0] - volts[t.primary.1]) * t.ratio - (volts[t.secondary.0] - volts[t.secondary.1])) * (1.0 / t.r)).collect();

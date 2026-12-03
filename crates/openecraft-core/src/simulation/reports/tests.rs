@@ -62,3 +62,16 @@ fn assumed_values_are_listed_with_their_device() {
     assert_eq!(table.rows, [["-P1", "Power", "1 W"]]);
     assert_eq!(table.targets, [Some((0, p1))]);
 }
+
+#[test]
+fn a_program_that_cannot_be_read_is_an_issue_of_the_project_check() {
+    let mut prj = crate::sample::demo_project();
+    let nl = Netlist::build(&prj, true);
+    assert!(program_issues(&prj, &nl, &builtin()).is_empty());
+    prj.simulation.program = "Fault := Reset;".into();
+    assert!(program_issues(&prj, &nl, &builtin()).is_empty());
+    prj.simulation.program = "Fault := Reset;\nValve := Nothing;".into();
+    let issues = program_issues(&prj, &nl, &builtin());
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].severity == Severity::Error && issues[0].message().contains("2") && issues[0].message().contains("NOTHING"), "{}", issues[0].message());
+}

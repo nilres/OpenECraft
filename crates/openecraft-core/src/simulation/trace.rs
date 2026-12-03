@@ -19,12 +19,14 @@ pub enum Signal {
     Current(usize),
     /// Power taken by a device, W.
     Power(usize),
+    /// A digital input or output of the PLC is on.
+    Point(usize),
 }
 
 impl Signal {
     pub fn unit(self) -> &'static str {
         match self {
-            Signal::State(_) => "",
+            Signal::State(_) | Signal::Point(_) => "",
             Signal::Voltage(_) => "V",
             Signal::Current(_) => "A",
             Signal::Power(_) => "W",
@@ -33,7 +35,7 @@ impl Signal {
 
     /// On or off, drawn between two levels.
     pub fn digital(self) -> bool {
-        matches!(self, Signal::State(_))
+        matches!(self, Signal::State(_) | Signal::Point(_))
     }
 
     pub fn value(self, run: &Run) -> f64 {
@@ -45,6 +47,7 @@ impl Signal {
             Signal::Voltage(n) => run.voltage(n).abs(),
             Signal::Current(d) => run.device_current(d),
             Signal::Power(d) => run.device_power(d),
+            Signal::Point(i) => f64::from(u8::from(run.point_value(i).truth())),
         }
     }
 
@@ -57,6 +60,7 @@ impl Signal {
             Signal::Voltage(n) => format!("U {}", c.nodes[n].name),
             Signal::Current(d) => format!("I {}", c.devices[d].tag),
             Signal::Power(d) => format!("P {}", c.devices[d].tag),
+            Signal::Point(i) => format!("{} {}", c.points[i].address, c.points[i].name),
         }
     }
 }
@@ -90,12 +94,18 @@ pub struct Recorder {
 }
 
 impl Recorder {
-    /// The states of all devices with a tag.
+    /// The states of all devices with a tag and of the digital inputs and outputs
+    /// of the PLC.
     pub fn states(run: &Run) -> Recorder {
         let mut rec = Recorder::default();
         for (i, d) in run.circuit().devices.iter().enumerate() {
             if !d.tag.is_empty() {
                 rec.add(run, Signal::State(i));
+            }
+        }
+        for (i, p) in run.circuit().points.iter().enumerate() {
+            if !p.analog() {
+                rec.add(run, Signal::Point(i));
             }
         }
         rec

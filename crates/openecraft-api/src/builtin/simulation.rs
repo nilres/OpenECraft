@@ -1,7 +1,8 @@
 //! Simulation: the scenarios of the project, a simulation played from steps, the
 //! devices of the circuit, the check of the scenarios, the reports and the exports
-//! (pages with the live state, the timing diagram, the recorded values). The circuit
-//! is built with the device models of all plugins of the host.
+//! (pages with the live state, the timing diagram, the recorded values) and the
+//! program of the PLC. The circuit is built with the device models of all plugins of
+//! the host.
 
 use super::{add_commands, info, Spec};
 use crate::params::{optional, param, Args, Kind, Param};
@@ -38,7 +39,7 @@ fn current(models: &Models) -> Vec<Model> {
     if set.is_empty() { models::builtin() } else { set }
 }
 
-pub const STEPS: &str =tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>");
+pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>");
 
 const SIMULATE: &[Param] = &[optional("scenario", Kind::Str, tr_const!("Name of a scenario of the project to play")), optional("steps", Kind::Str, STEPS)];
 const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
@@ -67,6 +68,8 @@ impl Plugin for Simulation {
         });
         let m = self.models.clone();
         reg.check("simulation_scenarios", tr_const!("Simulation scenarios"), move |prj, an| Ok(reports::scenario_issues(prj, &an.netlist, &current(&m))));
+        let m = self.models.clone();
+        reg.check("simulation_program", tr_const!("PLC program of the simulation"), move |prj, an| Ok(reports::program_issues(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.report("simulation_operating_point", tr_const!("Simulation: voltages and currents"), move |prj, an| Ok(reports::operating_point(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
@@ -147,7 +150,47 @@ pub static COMMANDS: &[Spec] = &[
         run: set_scenario,
     },
     Spec { name: "delete_simulation_scenario", help: tr_const!("Deletes a simulation scenario"), params: &[param("name", Kind::Str, tr_const!("Name of the scenario"))], run: delete_scenario },
+    Spec {
+        name: "get_plc_program",
+        help: tr_const!("Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it"),
+        params: &[],
+        run: get_program,
+    },
+    Spec {
+        name: "set_plc_program",
+        help: tr_const!("Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it"),
+        params: &[optional("program", Kind::Str, tr_const!("The program as Structured Text")), optional("cycle_ms", Kind::Num, tr_const!("Cycle time in ms (default: 10)"))],
+        run: set_program,
+    },
 ];
+
+/// The program of the PLC with what it can name and what is wrong with it.
+fn program_json(prj: &Project) -> Value {
+    let run = Run::new(Circuit::build(prj, &Netlist::build(prj, true)));
+    let points: Vec<Value> = run.circuit().points.iter().map(|p| json!({ "name": p.name, "address": p.address, "type": p.ty.name(), "input": p.input, "card": p.card })).collect();
+    let mut v = json!({ "program": prj.simulation.program, "cycle_ms": round(run.plc().cycle() * 1000.0), "points": points, "ok": run.plc().error().is_none() });
+    if let Some(e) = run.plc().error() {
+        v["error"] = json!({ "line": e.line, "message": e.message });
+    }
+    v
+}
+
+fn get_program(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    Ok(program_json(prj))
+}
+
+fn set_program(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Some(program) = a.str("program") {
+        prj.simulation.program = program.replace("\r\n", "\n").trim_end().to_string();
+    }
+    if let Some(ms) = a.num("cycle_ms") {
+        if !(1.0..=10_000.0).contains(&ms) {
+            return Err(tr_fmt!("The cycle time has to be between 1 and 10000 ms"));
+        }
+        prj.simulation.cycle_ms = ms.round() as u32;
+    }
+    Ok(program_json(prj))
+}
 
 fn scenario_json(s: &Scenario) -> Value {
     json!({ "name": s.name, "description": s.description, "steps": s.steps.iter().map(scenario::step_text).collect::<Vec<_>>() })
@@ -276,7 +319,43 @@ pub fn state_json(run: &Run) -> Value {
         })
         .collect();
     let events: Vec<Value> = run.events().iter().map(|e| json!({ "time": round(e.time), "device": c.devices[e.device].tag, "on": e.on })).collect();
-    json!({ "time": round(run.time()), "devices": devices, "potentials": potentials, "events": events })
+    let mut state = json!({ "time": round(run.time()), "devices": devices, "potentials": potentials, "events": events });
+    if !c.points.is_empty() {
+        state["plc"] = plc_json(run);
+    }
+    state
+}
+
+/// The PLC of a running simulation: whether its program runs and its variables.
+fn plc_json(run: &Run) -> Value {
+    let variables: Vec<Value> = run
+        .watch()
+        .into_iter()
+        .map(|w| {
+            let value = match w.value {
+                openecraft_core::simulation::st::Value::Bool(b) => json!(b),
+                other => json!(round(other.number())),
+            };
+            let mut v = json!({ "name": w.name, "type": w.type_name, "value": value });
+            if !w.address.is_empty() {
+                v["address"] = w.address.into();
+            }
+            if let Some(input) = w.input {
+                v["io"] = if input { "input" } else { "output" }.into();
+                v["forced"] = w.forced.into();
+            }
+            if !w.block.is_empty() {
+                v["block"] = w.block.into();
+            }
+            v
+        })
+        .collect();
+    let plc = run.plc();
+    let mut v = json!({ "running": plc.running(), "cycles": plc.scans(), "variables": variables });
+    if let Some(e) = plc.error() {
+        v["error"] = json!({ "line": e.line, "message": e.message });
+    }
+    v
 }
 
 #[cfg(test)]

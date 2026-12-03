@@ -35,7 +35,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   a probe. Export saves the page or all pages in the simulated state (SVG, PDF), the
   timing diagram (SVG) and the recorded values (CSV); the same are the exports
   `simulation_svg`, `simulation_pdf`, `simulation_timing` and `simulation_traces` of
-  the command line, after a scenario or steps.
+  the command line, after a scenario or steps. The **PLC runs a program in Structured
+  Text** (IEC 61131-3: assignments, IF, CASE, FOR, WHILE, REPEAT, the timers TON, TOF
+  and TP, the counters CTU and CTD, the edges R_TRIG and F_TRIG, SR and RS) cycle by
+  cycle: its inputs read the voltages of the circuit, its outputs feed it. The pane
+  *PLC program* holds the program and its cycle time and lists the inputs, outputs and
+  variables to watch and to set by hand; a click on an input or output on the page
+  sets it too. Scenarios set and expect variables of the PLC (`set Reset on`,
+  `expect Count = 3`), the project check reports a program that cannot be read, and
+  the commands `get_plc_program` and `set_plc_program` read and write it from the
+  command line and for AI agents.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

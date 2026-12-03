@@ -2,15 +2,24 @@ use super::*;
 
 /// The editor with the self-holding relay open and analysed.
 fn app() -> (App, egui::Context) {
+    opened(openecraft_core::sample::example("self_holding_relay").expect("example"))
+}
+
+/// The editor with a project open and analysed.
+fn opened(prj: Project) -> (App, egui::Context) {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.replace_project(openecraft_core::sample::example("self_holding_relay").expect("example"), None);
+    app.replace_project(prj, None);
+    analysed(&mut app);
+    (app, ctx)
+}
+
+fn analysed(app: &mut App) {
     app.session.refresh(&app.plugins, false);
     while app.session.opening().is_some() {
         app.session.opening_shown();
         app.session.refresh(&app.plugins, false);
     }
-    (app, ctx)
 }
 
 fn symbol_at(app: &App, tag: &str) -> (usize, openecraft_core::geom::P) {
@@ -204,4 +213,48 @@ fn the_running_simulation_is_exported_and_its_currents_move() {
     let id = app.editor.hit(&app.session.prj, page, lamp).expect("the lamp");
     let reading = app.simulation.sim.reading(&app.session.prj, &app.session.analysis, page, id).expect("a reading");
     assert!(reading.name.ends_with("-P2") && reading.current.is_some_and(|i| i > 0.0) && reading.works == Some(true));
+}
+
+#[test]
+fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
+    let (mut app, ctx) = opened(openecraft_core::sample::demo_project());
+    assert!(app.cmd_enabled(Cmd::SimulationPlc));
+    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    assert!(texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
+    // Apply writes the program into the project; one that cannot be read says where.
+    app.simulation.program.text = "Fault := Nothing;".into();
+    app.simulation_apply_program(&ctx);
+    assert_eq!(app.session.prj.simulation.program, "Fault := Nothing;");
+    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    assert!(texts.iter().any(|t| t.contains("NOTHING")), "{texts:?}");
+    app.simulation.program.text = "Fault := Reset;".into();
+    app.simulation.program.cycle_ms = 20;
+    app.simulation_apply_program(&ctx);
+    assert_eq!((app.session.prj.simulation.program.as_str(), app.session.prj.simulation.cycle_ms), ("Fault := Reset;", 20));
+    analysed(&mut app);
+    // The running PLC lists its inputs, outputs and variables.
+    app.run(&ctx, Cmd::SimulationRun);
+    app.simulation.sim.tick(0.1);
+    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    for expected in ["Part_present", "Fault", "I0.1", "BOOL", "The PLC runs", "20 ms"] {
+        assert!(texts.iter().any(|t| t.contains(expected)), "{expected}: {texts:?}");
+    }
+    // A click on the output on the page sets it by hand and lights the lamp, the
+    // next one lets it go.
+    let c = app.simulation.sim.run().unwrap().circuit();
+    let fault = c.points.iter().position(|p| p.name == "Fault").unwrap();
+    let (symbol, pin) = (c.points[fault].symbol, c.points[fault].pin);
+    let prj = &app.session.prj;
+    let (page, s) = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.id == symbol).map(|s| (i, s))).expect("the symbol of the output");
+    let at = prj.symbol(&s.sym).expect("its definition").pin_world(pin, s.pos, s.rot, s.mirror);
+    let at = openecraft_core::geom::p(at.x + (s.pos.x - at.x) * 0.1, at.y + (s.pos.y - at.y) * 0.1);
+    assert!(!on(&app, "-P2"));
+    app.simulation_click(&ctx, page, at);
+    assert!(on(&app, "-P2") && app.simulation.sim.watch()[fault].forced);
+    app.simulation_click(&ctx, page, at);
+    assert!(!on(&app, "-P2") && !app.simulation.sim.watch()[fault].forced);
+    // The page shows an output that is on as working.
+    app.simulation.sim.set_variable(openecraft_core::simulation::plc::Variable::Point(fault), Some(Value::Bool(true)));
+    let live = app.simulation.sim.live(&app.session.prj, &app.session.analysis, page).expect("the live page");
+    assert_eq!(live.symbols.get(&symbol), Some(&openecraft_core::render::Ink::Color(live::WORKING)));
 }

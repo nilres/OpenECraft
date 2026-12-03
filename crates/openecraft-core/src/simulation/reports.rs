@@ -6,7 +6,7 @@ use super::circuit::{Circuit, Kind};
 use super::models::Model;
 use super::run::Run;
 use super::scenario::{self, rounded};
-use crate::issue::Issue;
+use crate::issue::{Issue, Severity};
 use crate::model::simulation::Step;
 use crate::model::Project;
 use crate::netlist::Netlist;
@@ -38,6 +38,15 @@ pub fn scenario_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Iss
         }
     }
     out
+}
+
+/// What is wrong with the program of the PLC: it cannot be read.
+pub fn program_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issue> {
+    if prj.simulation.program.trim().is_empty() {
+        return Vec::new();
+    }
+    let run = Run::new(Circuit::build_with(prj, nl, models));
+    run.plc().error().map(|e| crate::issue!(Severity::Error, None, "PLC program, line {}: {}", e.line, e.message)).into_iter().collect()
 }
 
 /// How an element stands: a load works or not, a contact is actuated or not.

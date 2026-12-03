@@ -26,6 +26,7 @@ pub mod flow;
 pub mod live;
 pub mod models;
 mod phasor;
+pub mod plc;
 pub mod probe;
 mod ratings;
 pub mod reports;
@@ -33,6 +34,7 @@ mod run;
 pub mod scenario;
 pub mod snapshot;
 mod solve;
+pub mod st;
 pub mod trace;
 
 pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Node, Transformer, EARTH};

@@ -144,3 +144,24 @@ fn the_device_models_of_other_plugins_reach_the_simulation() {
     assert_eq!(issues(&s), 0);
     assert_eq!(k1_at_rest(&mut s), false);
 }
+
+#[test]
+fn the_program_of_the_plc_is_set_and_runs_in_the_simulation() {
+    let mut s = with_project(sample::demo_project());
+    let empty = run(&mut s, "get_plc_program", json!({})).unwrap();
+    assert_eq!((empty["program"].clone(), empty["cycle_ms"].clone(), empty["ok"].clone()), (json!(""), json!(10.0), json!(true)));
+    let points: Vec<&str> = empty["points"].as_array().unwrap().iter().map(|p| p["name"].as_str().unwrap()).collect();
+    assert_eq!(points, ["Part_present", "Reset", "Motor_running", "Valve", "Fault"]);
+    let bad = run(&mut s, "set_plc_program", json!({ "program": "Fault := Nothing;" })).unwrap();
+    assert_eq!((bad["ok"].clone(), bad["error"]["line"].clone()), (json!(false), json!(1)));
+    assert!(run(&mut s, "set_plc_program", json!({ "cycle_ms": 0 })).is_err());
+    let set = run(&mut s, "set_plc_program", json!({ "program": "Fault := Reset;\r\n", "cycle_ms": 20 })).unwrap();
+    assert_eq!((set["ok"].clone(), set["program"].clone(), set["cycle_ms"].clone()), (json!(true), json!("Fault := Reset;"), json!(20.0)));
+    // The button -S4 at the input Reset lights the lamp at the output Fault.
+    let v = run(&mut s, "simulate", json!({ "steps": "press -S4; wait 0.1; expect -P2 works; expect Fault on; set Reset off; wait 0.1; expect -P2 idle; free Reset; wait 0.1; expect Fault = 1" })).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
+    let plc = &v["state"]["plc"];
+    assert_eq!(plc["running"], true);
+    let fault = plc["variables"].as_array().unwrap().iter().find(|x| x["name"] == "Fault").unwrap();
+    assert_eq!((fault["value"].clone(), fault["io"].clone(), fault["address"].clone(), fault["forced"].clone()), (json!(true), json!("output"), json!("Q0.1"), json!(false)));
+}

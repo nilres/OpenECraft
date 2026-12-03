@@ -221,6 +221,7 @@ pub enum Cmd {
     Assistant,
     SimulationPane,
     SimulationTiming,
+    SimulationPlc,
     Help,
     Tutorial,
     About,
@@ -791,6 +792,9 @@ pub static ALL: &[Def] = &[
     d(C::SimulationTiming, "simulation_timing", tr_const!("Timing diagram"), I::Timing)
         .tool(ToolPane::Timing)
         .tip(tr_const!("The states of the devices and the values at the probes over the time of the simulation")),
+    d(C::SimulationPlc, "simulation_plc", tr_const!("PLC program"), I::Plc)
+        .tool(ToolPane::PlcProgram)
+        .tip(tr_const!("The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand")),
     d(C::Help, "help", tr_const!("Help"), I::Help).tool(ToolPane::Help).keys("F1").tip(tr_const!("Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use")),
     d(C::Tutorial, "tutorial", tr_const!("Tutorial"), I::Book).tip(tr_const!("The tutorial in 13 chapters, from the first project to the automation")),
     d(C::About, "about", tr_const!("About OpenECraft"), I::Info).tip(tr_const!("Version and project page")),

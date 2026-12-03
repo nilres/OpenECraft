@@ -9,11 +9,21 @@ pub struct Simulation {
     /// Sequences to play and to check.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub scenarios: Vec<Scenario>,
+    /// The program of the PLC: Structured Text (`crate::simulation::st`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub program: String,
+    /// Cycle time of the PLC, ms; 0: the usual 10 ms.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cycle_ms: u32,
+}
+
+fn is_zero(v: &u32) -> bool {
+    *v == 0
 }
 
 impl Simulation {
     pub fn is_empty(&self) -> bool {
-        self.scenarios.is_empty()
+        self.scenarios.is_empty() && self.program.is_empty() && self.cycle_ms == 0
     }
 
     pub fn scenario(&self, name: &str) -> Option<&Scenario> {
@@ -39,6 +49,10 @@ pub enum Step {
     /// Lets the time pass, s.
     Wait(f64),
     Expect { device: String, state: Expected },
+    /// Forces a variable of the PLC to a number.
+    Value { variable: String, value: f64 },
+    /// Lets a forced input or output of the PLC go.
+    Free(String),
 }
 
 /// What a device is expected to do.
@@ -52,6 +66,10 @@ pub enum Expected {
     Idle,
     Above(Quantity, f64),
     Below(Quantity, f64),
+    /// A variable of the PLC has this value, more or less.
+    Is(f64),
+    More(f64),
+    Less(f64),
 }
 
 /// What is measured at a device: V, A or W.

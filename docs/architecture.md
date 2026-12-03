@@ -132,7 +132,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `simulation::probe` is what an instrument reads at a wire or a symbol,
    `simulation::trace` records states and values over the time and draws the timing
    diagram, `simulation::snapshot` makes pages in the simulated state and the timing
-   diagram as SVG and PDF), …
+   diagram as SVG and PDF; `simulation::st` reads and runs Structured Text and
+   `simulation::plc` is the PLC of a run: its inputs and outputs as points of the
+   circuit, the cycles of its program and the values set by hand), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
@@ -182,7 +184,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   saved. `openecraft/src/app/simulation_ui.rs` adds the Simulation workspace: the page
   shows `Simulator::live` through `Editor::live` and cannot be edited meanwhile, the
   pointer reads `Simulator::reading`, the pane *Timing diagram* draws the recorded
-  values.
+  values and the pane *PLC program* edits the program of the project
+  (`Project::simulation`, written by the command `set_plc_program`) and lists
+  `Simulator::watch`.
 - `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up

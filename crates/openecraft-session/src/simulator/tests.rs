@@ -192,3 +192,38 @@ fn the_devices_are_listed_with_their_state_and_values() {
     assert!(k1.on && k1.current > 0.0 && k1.voltage > 20.0, "{k1:?}");
     assert!(!row(&sim, "-P2").on && row(&sim, "-P1").on);
 }
+
+#[test]
+fn the_points_of_the_plc_are_forced_by_clicks_and_from_the_watch_table() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    s.refresh(&plugins, false);
+    while s.opening().is_some() {
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        s.refresh(&plugins, false);
+    }
+    let mut sim = Simulator::default();
+    assert!(sim.watch().is_empty());
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let names: Vec<String> = sim.watch().into_iter().map(|w| w.name).collect();
+    assert_eq!(names, ["Part_present", "Reset", "Motor_running", "Valve", "Fault"]);
+    let lamp = device(&sim, "-P2");
+    let fault = sim.run().unwrap().circuit().points.iter().position(|p| p.name == "Fault").unwrap();
+    let symbol = sim.run().unwrap().circuit().points[fault].symbol;
+    let at = s.prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == symbol).unwrap().pos;
+    assert_eq!(sim.point_at(&s.prj, symbol, at), Some(fault));
+    assert_eq!(sim.point_at(&s.prj, 0, at), None);
+    // A click forces the output on, the next one lets it go.
+    assert_eq!(sim.force_point(fault), Some(Value::Bool(true)));
+    assert!(sim.run().unwrap().device_works(lamp) && sim.watch()[fault].forced);
+    assert_eq!(sim.force_point(fault), None);
+    assert!(!sim.run().unwrap().device_works(lamp) && !sim.watch()[fault].forced);
+    sim.advance(0.1);
+    sim.set_variable(Variable::Point(fault), Some(Value::Bool(true)));
+    assert!(sim.run().unwrap().device_works(lamp));
+    sim.advance(0.1);
+    sim.set_variable(Variable::Point(fault), None);
+    assert!(!sim.run().unwrap().device_works(lamp));
+    // The forced output is a row of the timing diagram.
+    assert!(sim.diagram().traces.iter().any(|t| t.name.contains("Fault") && t.points.len() > 1));
+}

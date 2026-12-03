@@ -8,10 +8,17 @@
 //! wait 0.5                   seconds; also `wait 500 ms`
 //! expect -K1 on              on, off, works (lit, running, energised) or idle
 //! expect -M1 current > 1.5   voltage in V, current in A or power in W, `>` or `<`
+//! set Start on               a variable of the PLC, by name or address: forced
+//! set Level 13824            … to a number
+//! free Start                 lets a forced input or output go
+//! expect Motor on            a variable of the PLC: on, off
+//! expect Count = 3           … or its number, also `>` and `<`
 //! ```
 
 use super::circuit::Circuit;
+use super::plc::Variable;
 use super::run::Run;
+use super::st::Value;
 use crate::issue::{Issue, Severity};
 use crate::model::simulation::{Expected, Quantity, Step};
 use openecraft_i18n::tr_fmt;
@@ -73,8 +80,41 @@ fn expect(run: &Run, device: usize, state: Expected) -> Option<Failure> {
             let found = measured(run, device, q);
             return (found >= limit).then_some(Failure::Value(found));
         }
+        // As a number a device is 1 while it is on.
+        Expected::Is(_) | Expected::More(_) | Expected::Less(_) => return expect_number(f64::from(u8::from(run.is_on(device))), state),
     };
     (!met).then_some(Failure::State)
+}
+
+fn expect_number(found: f64, state: Expected) -> Option<Failure> {
+    let met = match state {
+        Expected::Is(wanted) => (found - wanted).abs() < 1e-6,
+        Expected::More(limit) | Expected::Above(_, limit) => found > limit,
+        Expected::Less(limit) | Expected::Below(_, limit) => found < limit,
+        _ => true,
+    };
+    (!met).then_some(Failure::Value(found))
+}
+
+/// What a variable of the PLC is expected to be.
+fn expect_variable(run: &Run, variable: Variable, state: Expected) -> Option<Failure> {
+    let value = run.variable_value(variable);
+    match state {
+        Expected::On | Expected::Works => (!value.truth()).then_some(Failure::State),
+        Expected::Off | Expected::Idle => value.truth().then_some(Failure::State),
+        _ => expect_number(value.number(), state),
+    }
+}
+
+/// Sets a variable of the PLC by hand.
+fn set_variable(run: &mut Run, name: &str, value: Value) -> Option<Failure> {
+    match run.variable(name) {
+        Some(v) => {
+            run.set_variable(v, value);
+            None
+        }
+        None => Some(Failure::Unknown),
+    }
 }
 
 /// Plays one step on a running simulation.
@@ -86,10 +126,20 @@ pub fn apply(run: &mut Run, step: &Step) -> Option<Failure> {
         }
         Step::Set { device, on } => match run.circuit().find_device(device) {
             Some(d) => (!run.operate(d, *on)).then_some(Failure::Fixed),
-            None => Some(Failure::Unknown),
+            None => set_variable(run, device, Value::Bool(*on)),
         },
-        Step::Expect { device, state } => match run.circuit().find_device(device) {
-            Some(d) => expect(run, d, *state),
+        Step::Expect { device, state } => match (run.circuit().find_device(device), run.variable(device)) {
+            (Some(d), _) => expect(run, d, *state),
+            (None, Some(v)) => expect_variable(run, v, *state),
+            (None, None) => Some(Failure::Unknown),
+        },
+        Step::Value { variable, value } => set_variable(run, variable, Value::Real(*value)),
+        Step::Free(variable) => match run.variable(variable) {
+            Some(Variable::Point(point)) => {
+                run.force(point, None);
+                None
+            }
+            Some(Variable::Slot(_)) => None,
             None => Some(Failure::Unknown),
         },
     }
@@ -138,7 +188,12 @@ pub fn step_text(step: &Step) -> String {
             Expected::Idle => format!("expect {device} idle"),
             Expected::Above(q, v) => format!("expect {device} {} > {v}", quantity_name(*q)),
             Expected::Below(q, v) => format!("expect {device} {} < {v}", quantity_name(*q)),
+            Expected::Is(v) => format!("expect {device} = {v}"),
+            Expected::More(v) => format!("expect {device} > {v}"),
+            Expected::Less(v) => format!("expect {device} < {v}"),
         },
+        Step::Value { variable, value } => format!("set {variable} {value}"),
+        Step::Free(variable) => format!("free {variable}"),
     }
 }
 
@@ -164,6 +219,9 @@ fn expected(words: &[&str]) -> Option<Expected> {
     Some(match words {
         ["on"] => Expected::On,
         ["off"] => Expected::Off,
+        ["=", value] => Expected::Is(number(value)?),
+        [">" | ">=", value] => Expected::More(number(value)?),
+        ["<" | "<=", value] => Expected::Less(number(value)?),
         ["works"] => Expected::Works,
         ["idle"] => Expected::Idle,
         [quantity, op, value] => {
@@ -190,6 +248,8 @@ fn parse_step(line: &str) -> Option<Step> {
         ["release", _] => Step::Set { device: device()?, on: false },
         ["set", _, "on"] => Step::Set { device: device()?, on: true },
         ["set", _, "off"] => Step::Set { device: device()?, on: false },
+        ["set", _, value] => Step::Value { variable: device()?, value: number(value)? },
+        ["free", _] => Step::Free(device()?),
         ["wait", time] => Step::Wait(seconds(time)?),
         ["wait", value, unit @ ("s" | "ms")] => Step::Wait(seconds(&format!("{value}{unit}"))?),
         ["expect", _, ..] => Step::Expect { device: device()?, state: expected(&keys[2..])? },
@@ -219,6 +279,7 @@ pub fn rounded(v: f64) -> String {
 pub fn device_of(step: &Step) -> Option<&str> {
     match step {
         Step::Set { device, .. } | Step::Expect { device, .. } => Some(device),
+        Step::Value { variable, .. } | Step::Free(variable) => Some(variable),
         Step::Wait(_) => None,
     }
 }
@@ -243,6 +304,9 @@ pub fn failure_issue(name: &str, n: usize, step: &Step, failure: Failure, target
         (_, Some(Expected::Off)) => crate::issue!(w, target, "Simulation {}, step {}: {} is on, expected off", name, n, device),
         (_, Some(Expected::Works)) => crate::issue!(w, target, "Simulation {}, step {}: {} does not work, expected to work", name, n, device),
         (_, Some(Expected::Idle)) => crate::issue!(w, target, "Simulation {}, step {}: {} works, expected not to work", name, n, device),
+        (_, Some(Expected::Is(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected {}", name, n, device, found, rounded(v)),
+        (_, Some(Expected::More(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected more than {}", name, n, device, found, rounded(v)),
+        (_, Some(Expected::Less(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected less than {}", name, n, device, found, rounded(v)),
         (_, Some(Expected::Above(Quantity::Voltage, v))) => crate::issue!(w, target, "Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V", name, n, device, found, rounded(v)),
         (_, Some(Expected::Below(Quantity::Voltage, v))) => crate::issue!(w, target, "Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V", name, n, device, found, rounded(v)),
         (_, Some(Expected::Above(Quantity::Current, v))) => crate::issue!(w, target, "Simulation {}, step {}: the current of {} is {} A, expected more than {} A", name, n, device, found, rounded(v)),
