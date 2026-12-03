@@ -68,12 +68,13 @@ pub struct Motion {
 
 impl Motion {
     /// Seconds until a position switch changes or the end of the way is reached,
-    /// moving in `direction` (1 forward, -1 back); `on` says which devices are on.
+    /// moving in `direction` (1 forward, -1 back); `on` says which of its switches
+    /// (by their place in `cams`) it actuates so far.
     pub fn next(&self, position: f64, direction: i8, on: impl Fn(usize) -> bool) -> Option<f64> {
         if direction == 0 {
             return None;
         }
-        let edges = self.cams.iter().flat_map(|c| c.edges(on(c.device))).chain([0.0, 1.0]).filter(|e| (0.0..=1.0).contains(e));
+        let edges = self.cams.iter().enumerate().flat_map(|(i, c)| c.edges(on(i))).chain([0.0, 1.0]).filter(|e| (0.0..=1.0).contains(e));
         let ahead = edges.map(|e| (e - position) * f64::from(direction)).filter(|d| *d > EPS).min_by(f64::total_cmp)?;
         Some(ahead * self.time)
     }

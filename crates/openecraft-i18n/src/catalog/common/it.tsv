@@ -7,13 +7,16 @@
 3D model	Modello 3D
 3D routing	Instradamento 3D
 3D view	Vista 3D
+A motion named {} already exists	Esiste già un movimento denominato {}
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti
+A scenario named {} already exists	Esiste già uno scenario denominato {}
 A section cannot be moved into itself	Una sezione non può essere spostata in se stessa
 Above	Sopra
 Above {} V: no SELV or PELV	Oltre {} V: né SELV né PELV
 Access token	Token di accesso
 Accessories	Accessori
 Accessory	Accessorio
+Actuated	Azionato
 Add	Aggiungi
 Add a PDF of all pages	Aggiungi un PDF di tutte le pagine
 Add an item	Aggiungi una voce
@@ -29,6 +32,7 @@ Approve	Approva
 Approvers	Approvatori
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
 Aspect	Aspetto
+At rest	A riposo
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
@@ -382,6 +386,7 @@ No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
+No scenario named {}	Nessuno scenario denominato {}
 No segment {}	Nessun segmento {}
 No station {}	Nessuna stazione {}
 No such PV array	Campo fotovoltaico inesistente
@@ -412,6 +417,7 @@ Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numera le sigle dispositivo per struttura e lettera identificativa nell'ordine dello schema (pagina, colonna, dall'alto verso il basso)
 OK	OK
 Off	Disattivato
+On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
@@ -485,6 +491,7 @@ Poles	Poli
 Ports	Porte
 Position	Posizione
 Position switch, proximity sensor	Interruttore di posizione, sensore di prossimità
+Position switches	Interruttori di posizione
 Potential	Potenziale
 Potential name	Nome potenziale
 Potential overview	Panoramica potenziali
@@ -596,6 +603,7 @@ Saved catalog {}	Catalogo {} salvato
 Saved user {}	Utente {} salvato
 Saved {}	{} salvato
 Scale	Scala
+Scenarios	Scenari
 Schematic	Schema
 Screw	Vite
 Search	Cerca
@@ -629,6 +637,7 @@ Signed in as {}	Accesso eseguito come {}
 Signed in as {} ({})	Accesso eseguito come {} ({})
 Signed out	Disconnesso
 Signing in…	Accesso in corso…
+Simulation	Simulazione
 Single-line / multi-line	Unifilare / multifilare
 Single-line diagram	Schema unifilare
 Site	Lotto
@@ -685,6 +694,7 @@ The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
 The page is released	La pagina è rilasciata
+The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
@@ -708,6 +718,7 @@ Unexpected argument: {}	Argomento imprevisto: {}
 Unit	Unità
 Unknown column: {}	Colonna sconosciuta: {}
 Unknown connector: {}	Connettore sconosciuto: {}
+Unknown device: {}	Dispositivo sconosciuto: {}
 Unknown enclosure system: {}	Sistema di armadi sconosciuto: {}
 Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
@@ -781,6 +792,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} ({})	{} ({})
+{} cannot be operated by hand	{} non può essere azionato a mano
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già

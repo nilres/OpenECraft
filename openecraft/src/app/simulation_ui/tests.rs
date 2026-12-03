@@ -331,10 +331,3 @@ fn the_pane_lists_the_motions_and_its_form_stores_one_in_the_project() {
     assert_eq!(app.session.prj.simulation.motions.len(), 1);
 }
 
-#[test]
-fn a_cylinder_shows_its_position_under_the_pointer() {
-    let ctx = egui::Context::default();
-    let reading = Reading { name: "-MM1".into(), position: Some(40.0), ..Default::default() };
-    let texts = drawn(&ctx, |ui| reading_ui(ui, &reading));
-    assert_eq!(texts, ["-MM1", "Position: 40 %"]);
-}

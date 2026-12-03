@@ -7,10 +7,10 @@
 
 use super::*;
 use openecraft_core::model::simulation::{Fault, Step};
-use openecraft_core::simulation::probe::Reading;
+use openecraft_canvas::simulation::{fault_title, reading_ui, rgb};
 use openecraft_core::simulation::st::{Type, Value};
 use openecraft_core::simulation::{live, motion, reports, scenario, snapshot, trace};
-use openecraft_session::simulator::{Operated, Simulator, SPEEDS};
+use openecraft_session::simulator::{Operated, Simulator, Target, SPEEDS};
 
 /// The time spans the timing diagram offers, s; 0: everything since the start.
 const SPANS: [f64; 4] = [0.0, 60.0, 10.0, 1.0];
@@ -101,19 +101,6 @@ enum Chosen {
     New,
 }
 
-/// What a fault is called.
-fn fault_title(fault: Fault) -> &'static str {
-    match fault {
-        Fault::Short => tr("Short circuit"),
-        Fault::Open => tr("Interruption"),
-        Fault::Earth => tr("Earth fault"),
-    }
-}
-
-fn rgb(c: [u8; 3]) -> egui::Color32 {
-    egui::Color32::from_rgb(c[0], c[1], c[2])
-}
-
 impl App {
     /// Once per frame: the simulation follows the project and the clock.
     pub(super) fn simulation_frame(&mut self, ctx: &egui::Context) {
@@ -195,13 +182,8 @@ impl App {
     /// What the page shows of the running simulation; while it runs the page cannot
     /// be edited.
     pub(super) fn simulation_on_page(&mut self, page: usize) {
-        self.editor.live = self.simulation.sim.live(&self.session.prj, &self.session.analysis, page);
-        self.editor.live_phase = Some(self.simulation.phase);
-        if self.editor.live.is_some() {
-            self.editor.selection.clear();
-            self.editor.read_only = true;
-            self.editor.read_only_reason = tr("Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed").to_string();
-        }
+        let live = self.simulation.sim.live(&self.session.prj, &self.session.analysis, page);
+        self.editor.show_live(live, self.simulation.phase);
     }
 
     /// A click on the page while the simulation runs operates the device there; with
@@ -217,10 +199,12 @@ impl App {
                 None => tr("Nothing is measured here"),
             };
             self.notify(ctx, message);
-        } else if let Some(point) = hit.and_then(|id| self.simulation.sim.point_at(&self.session.prj, id, at)) {
-            self.simulation_force(ctx, point);
-        } else if let Some(device) = hit.and_then(|id| self.simulation.sim.device_of(id)) {
-            self.simulation_operate(ctx, device, hold);
+        } else {
+            match hit.and_then(|id| self.simulation.sim.target(&self.session.prj, id, at)) {
+                Some(Target::Point(point)) => self.simulation_force(ctx, point),
+                Some(Target::Device(device)) => self.simulation_operate(ctx, device, hold),
+                None => {}
+            }
         }
     }
 
@@ -375,9 +359,14 @@ impl App {
         if !self.simulation.sim.running() || !resp.hovered() {
             return;
         }
-        let Some(id) = self.editor.hover.and_then(|at| self.editor.hit(&self.session.prj, page, at)) else { return };
+        let Some(id) = self.editor.hovered(&self.session.prj, page) else { return };
         if let Some(reading) = self.simulation.sim.reading(&self.session.prj, &self.session.analysis, page, id) {
-            resp.clone().on_hover_ui_at_pointer(|ui| reading_ui(ui, &reading));
+            resp.clone().on_hover_ui_at_pointer(|ui| {
+                reading_ui(ui, &reading);
+                if reading.position.is_none() {
+                    ui.weak(tr("Alt+click follows this value in the timing diagram"));
+                }
+            });
         }
     }
 
@@ -802,52 +791,6 @@ impl App {
             }
         }
     }
-}
-
-/// The reading of an instrument as lines of a tooltip.
-fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
-    if !r.name.is_empty() {
-        ui.strong(&r.name);
-    }
-    if let Some(position) = r.position {
-        ui.label(tr_fmt!("Position: {} %", scenario::rounded(position)));
-        return;
-    }
-    match r.voltage {
-        Some(v) if r.alternating => ui.label(tr_fmt!("Voltage: {} V AC", scenario::rounded(v))),
-        Some(v) => ui.label(tr_fmt!("Voltage: {} V DC", scenario::rounded(v))),
-        None => ui.label(tr("No voltage: no source reaches this wire")),
-    };
-    if let Some(i) = r.current {
-        ui.label(tr_fmt!("Current: {} A", scenario::rounded(i)));
-    }
-    if let Some(p) = r.power {
-        ui.label(tr_fmt!("Power: {} W", scenario::rounded(p)));
-    }
-    if let Some(forward) = r.forward {
-        ui.label(if forward { tr("Turns forward") } else { tr("Turns in reverse") });
-    }
-    if let Some(fault) = r.fault {
-        ui.colored_label(rgb(live::FAULT), fault_title(fault));
-    }
-    if let Some(heat) = r.heat.filter(|h| *h > 0.005) {
-        ui.label(tr_fmt!("Heated to {} % of what trips it", (heat * 100.0).round()));
-    }
-    if let Some(works) = r.works {
-        if works {
-            ui.colored_label(rgb(live::WORKING), tr("Working"));
-        } else {
-            ui.weak(tr("Not working"));
-        }
-    }
-    if let Some(actuated) = r.actuated {
-        if actuated {
-            ui.colored_label(rgb(live::ACTUATED), tr("Actuated"));
-        } else {
-            ui.weak(tr("At rest"));
-        }
-    }
-    ui.weak(tr("Alt+click follows this value in the timing diagram"));
 }
 
 /// What the colours on the page mean.

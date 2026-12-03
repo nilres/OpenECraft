@@ -65,6 +65,9 @@ pub struct Run {
     diodes: Vec<bool>,
     /// Per motion: where it is on its way, 0 to 1.
     position: Vec<f64>,
+    /// Per motion and position switch of it: the motion actuates the switch. A switch
+    /// follows when this changes, so one put by hand stays until the motion passes.
+    actuated: Vec<Vec<bool>>,
     /// Counts the times the circuit was solved anew.
     changes: u64,
     plc: Controller,
@@ -94,6 +97,7 @@ impl Run {
             trips: Vec::new(),
             diodes: vec![false; branches],
             position: vec![0.0; circuit.motions.len()],
+            actuated: circuit.motions.iter().map(|m| vec![false; m.cams.len()]).collect(),
             changes: 0,
             plc: Controller::new(&circuit.points, &circuit.program, circuit.cycle),
             time: 0.0,
@@ -248,7 +252,7 @@ impl Run {
 
     /// Seconds until a motion actuates a position switch or arrives.
     fn travel_time(&self, motion: usize) -> Option<f64> {
-        self.circuit.motions[motion].next(self.position[motion], self.direction(motion), |d| self.on[d])
+        self.circuit.motions[motion].next(self.position[motion], self.direction(motion), |c| self.actuated[motion][c])
     }
 
     fn travel(&mut self, seconds: f64) {
@@ -264,7 +268,11 @@ impl Run {
         for m in 0..self.position.len() {
             for c in 0..self.circuit.motions[m].cams.len() {
                 let cam = &self.circuit.motions[m].cams[c];
-                let (device, wanted) = (cam.device, cam.actuated(self.position[m], self.on[cam.device]));
+                let (device, wanted) = (cam.device, cam.actuated(self.position[m], self.actuated[m][c]));
+                if self.actuated[m][c] == wanted {
+                    continue;
+                }
+                self.actuated[m][c] = wanted;
                 if self.on[device] != wanted {
                     if noted {
                         self.switch(device, wanted);

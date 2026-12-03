@@ -152,6 +152,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   parts for a number it does not know.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
+- **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)
+  or a scenario of the project (`--scenario`) on the circuit at rest and answers with
+  what the expectations found and the state of the devices; `simulation_step` goes on
+  from where the call before ended ([circuit simulation](features/simulation.md)).
 
 The MCP server is `openecraft-cli` of the packages: on Windows the setup component
 *Command line and MCP server* (installation type *Full*, not part of *Editor*), in

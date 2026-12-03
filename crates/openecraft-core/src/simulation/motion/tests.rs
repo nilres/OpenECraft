@@ -14,7 +14,7 @@ fn cam(device: &str, from: f64, to: f64) -> model::Cam {
 #[test]
 fn a_motion_goes_to_the_next_switch_and_stops_at_the_ends() {
     let m = Motion { name: "Slide".into(), forward: vec![0], back: vec![], returns: true, time: 2.0, cams: vec![Cam { device: 3, from: 0.9, to: 1.0 }, Cam { device: 4, from: 0.0, to: 0.1 }], derived: false };
-    let (off, first, last) = (|_: usize| false, |d: usize| d == 4, |d: usize| d == 3);
+    let (off, first, last) = (|_: usize| false, |c: usize| c == 1, |c: usize| c == 0);
     assert_eq!(m.next(0.0, 0, first), None);
     // The switch at the start lets go one percent behind its place.
     assert!(near(m.next(0.0, 1, first).unwrap(), 0.11 * 2.0));

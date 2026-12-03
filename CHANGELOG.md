@@ -61,7 +61,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `delete_simulation_motion`) with the devices that move them, the time for the way
   and the part of the way each position switch is actuated on. The pane shows where a
   motion is and puts it there by hand, the timing diagram draws its way, and scenarios
-  put and expect it (`set -MM1 100`, `expect -MM1 on`, `expect Slide > 50`).
+  put and expect it (`set -MM1 100`, `expect -MM1 on`, `expect Slide > 50`). A position
+  switch put by hand stays until its motion passes it. The **demo project** (example
+  *4 · Conveyor with PLC and control cabinet*) has a PLC program, a part that travels
+  on the conveyor past the proximity switch and four scenarios; the **website** runs
+  the simulation live (*Simulate* in the schematic demo: click the push buttons on the
+  page, read voltages and currents under the pointer, play the scenarios). The
+  documentation has a chapter [Circuit simulation](docs/features/simulation.md), and
+  the texts of the simulation are translated into all 20 languages.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

@@ -179,6 +179,14 @@ fn a_wire_and_a_symbol_are_read_like_with_an_instrument() {
 
 #[test]
 fn the_devices_are_listed_with_their_state_and_values() {
+    // What works is told apart from what switches and what only takes part.
+    let (s, plugins) = example("conveyor");
+    let mut sim = Simulator::default();
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let rows = sim.devices();
+    let row = |tag: &str| rows.iter().find(|d| d.tag.ends_with(tag)).unwrap_or_else(|| panic!("no device {tag}"));
+    assert_eq!([row("-P1").load, row("-M1").load, row("-K1").load, row("-S3").load, row("-T1").load], [true, true, true, false, false]);
+    assert!(row("-S3").operable && !row("-P1").operable);
     let (s, plugins) = relay();
     let mut sim = Simulator::default();
     assert!(sim.devices().is_empty());
@@ -200,7 +208,10 @@ fn the_devices_are_listed_with_their_state_and_values() {
 #[test]
 fn the_points_of_the_plc_are_forced_by_clicks_and_from_the_watch_table() {
     let plugins = Plugins::new(Vec::<String>::new());
-    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    // Without the program of the demo: the outputs are what is set by hand.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.simulation.program.clear();
+    let mut s = Session::new(prj, None);
     s.refresh(&plugins, false);
     while s.opening().is_some() {
         std::thread::sleep(std::time::Duration::from_millis(5));
@@ -217,6 +228,11 @@ fn the_points_of_the_plc_are_forced_by_clicks_and_from_the_watch_table() {
     let at = s.prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == symbol).unwrap().pos;
     assert_eq!(sim.point_at(&s.prj, symbol, at), Some(fault));
     assert_eq!(sim.point_at(&s.prj, 0, at), None);
+    // A click on the card meets the output, one on the lamp the lamp.
+    assert_eq!(sim.target(&s.prj, symbol, at), Some(Target::Point(fault)));
+    let lamp_symbol = sim.devices().iter().find(|d| d.device == lamp).and_then(|d| d.place).unwrap().1;
+    assert_eq!(sim.target(&s.prj, lamp_symbol, at), Some(Target::Device(lamp)));
+    assert_eq!(sim.target(&s.prj, 0, at), None);
     // A click forces the output on, the next one lets it go.
     assert_eq!(sim.force_point(fault), Some(Value::Bool(true)));
     assert!(sim.run().unwrap().device_works(lamp) && sim.watch()[fault].forced);

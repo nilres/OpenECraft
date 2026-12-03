@@ -7,13 +7,16 @@
 3D model	3D-модель
 3D routing	3D-прокладка
 3D view	3D-вид
+A motion named {} already exists	Движение с именем {} уже существует
 A routing path needs {} points at least	Пути прокладки нужно не менее {} точек
+A scenario named {} already exists	Сценарий с именем {} уже существует
 A section cannot be moved into itself	Раздел нельзя переместить в самого себя
 Above	Сверху
 Above {} V: no SELV or PELV	Выше {} В: не БСНН и не ЗСНН
 Access token	Маркер доступа
 Accessories	Принадлежности
 Accessory	Принадлежность
+Actuated	Задействовано
 Add	Добавить
 Add a PDF of all pages	Добавить PDF всех листов
 Add an item	Добавить пункт
@@ -29,6 +32,7 @@ Approve	Утвердить
 Approvers	Утверждающие
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
+At rest	В покое
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
@@ -382,6 +386,7 @@ No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
+No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
 No station {}	Нет станции {}
 No such PV array	Нет такого фотоэлектрического поля
@@ -412,6 +417,7 @@ Number the sections 1, 2, 3 … on every level first	Сначала пронум
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
 OK	OK
 Off	Откл.
+On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
@@ -485,6 +491,7 @@ Poles	Полюсы
 Ports	Порты
 Position	Позиция
 Position switch, proximity sensor	Позиционный выключатель, бесконтактный датчик
+Position switches	Позиционные выключатели
 Potential	Потенциал
 Potential name	Имя потенциала
 Potential overview	Обзор потенциалов
@@ -596,6 +603,7 @@ Saved catalog {}	Каталог {} сохранён
 Saved user {}	Пользователь {} сохранён
 Saved {}	Сохранено: {}
 Scale	Масштаб
+Scenarios	Сценарии
 Schematic	Схема
 Screw	Винт
 Search	Поиск
@@ -629,6 +637,7 @@ Signed in as {}	Вход выполнен как {}
 Signed in as {} ({})	Вход выполнен как {} ({})
 Signed out	Выход выполнен
 Signing in…	Вход…
+Simulation	Симуляция
 Single-line / multi-line	Однолинейная / многолинейная
 Single-line diagram	Однолинейная схема
 Site	Участок
@@ -685,6 +694,7 @@ The identifier must not be empty	Идентификатор не может бы
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The page is released	Лист выпущен
+The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
@@ -708,6 +718,7 @@ Unexpected argument: {}	Непредвиденный аргумент: {}
 Unit	Единица
 Unknown column: {}	Неизвестный столбец: {}
 Unknown connector: {}	Неизвестный коннектор: {}
+Unknown device: {}	Неизвестное устройство: {}
 Unknown enclosure system: {}	Неизвестная система корпусов: {}
 Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
@@ -781,6 +792,7 @@ the file exists already	файл уже существует
 this is a folder	это папка
 yes	да
 {} ({})	{} ({})
+{} cannot be operated by hand	{} нельзя привести в действие вручную
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует

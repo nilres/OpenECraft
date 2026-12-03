@@ -195,6 +195,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up
   one; once the store works, it packs and writes on another thread.
+- `crates/openecraft-canvas/src/simulation.rs` is what the page editor shows of a running
+  simulation (the live page, the reading under the pointer); the simulation itself is
+  `openecraft_session::simulator`, so the editor and the website run the same one.
 - `crates/openecraft-canvas/src/jobs.rs` runs work that would hold up the window on another thread
   (exports with an analysis of their own from `Session::snapshot`, reading model and
   parts files); `App` applies the results when they are there. After an edit that

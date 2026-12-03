@@ -14,7 +14,7 @@ use openecraft_core::simulation::st::Value;
 use openecraft_core::simulation::probe::{self, Reading};
 use openecraft_core::simulation::scenario::{self, Played};
 use openecraft_core::simulation::trace::{Recorder, Signal};
-use openecraft_core::simulation::{Circuit, Drive, Run};
+use openecraft_core::simulation::{Circuit, Drive, Kind, Run};
 use std::collections::HashMap;
 
 /// How long a push button stays pressed after a click (s of the simulation): longer
@@ -24,6 +24,15 @@ pub const TAP: f64 = 0.2;
 pub const STEP: f64 = 0.01;
 /// The speeds offered: seconds of the simulation per second.
 pub const SPEEDS: [f64; 4] = [1.0, 0.5, 0.1, 0.01];
+
+/// What a click on the page meets while the simulation runs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Target {
+    /// An input or output of the PLC, to set by hand.
+    Point(usize),
+    /// A device, to operate.
+    Device(usize),
+}
 
 /// What a click on a device did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,6 +67,8 @@ pub struct DeviceRow {
     pub on: bool,
     /// A click operates it.
     pub operable: bool,
+    /// It has a load (a lamp, a motor, a coil): something that works or does not.
+    pub load: bool,
     /// Largest voltage (V), largest current (A) and power taken (W).
     pub voltage: f64,
     pub current: f64,
@@ -232,6 +243,7 @@ impl Simulator {
             tag: d.tag.clone(),
             on: if d.drive == Drive::None { run.device_works(i) } else { run.is_on(i) },
             operable: !matches!(d.drive, Drive::Coil | Drive::None),
+            load: d.elements.iter().any(|&e| c.elements[e].branches.clone().any(|b| matches!(c.branches[b].kind, Kind::Load { .. }))),
             voltage: run.device_voltage(i),
             current: run.device_current(i),
             power: run.device_power(i),
@@ -319,6 +331,12 @@ impl Simulator {
         let def = prj.symbol(&s.sym)?;
         let far = |pin: usize| def.pins.get(pin).map_or(f32::MAX, |_| (def.pin_world(pin, s.pos, s.rot, s.mirror) - at).len());
         (0..c.points.len()).filter(|&i| c.points[i].symbol == symbol).min_by(|&a, &b| far(c.points[a].pin).total_cmp(&far(c.points[b].pin)))
+    }
+
+    /// What a click on a symbol at `at` meets: an input or output of the PLC before
+    /// the device of the symbol.
+    pub fn target(&self, prj: &Project, symbol: u64, at: openecraft_core::geom::P) -> Option<Target> {
+        self.point_at(prj, symbol, at).map(Target::Point).or_else(|| self.device_of(symbol).map(Target::Device))
     }
 
     /// A click on an input or output of the PLC: forces the opposite of what it is,

@@ -60,6 +60,7 @@ Discard unsaved changes of the open project	Odrzuć niezapisane zmiany otwartego
 Downloads a file of a part from the parts server	Pobiera plik artykułu z serwera artykułów
 Downloads a file version from the vault	Pobiera wersję pliku z magazynu Vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Osadza plik (PDF, dokument Office, obraz …) jako stronę dokumentu; eksport PDF dołącza go do strony
+Ends the running simulation	Kończy działającą symulację
 Error: {}	Błąd: {}
 Export name as shown by list_exports, e.g. pdf or step	Nazwa eksportu wyświetlana przez list_exports, np. pdf lub step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Eksportuje wszystkie artykuły serwera artykułów jako CSV lub XML artykułów EPLAN
@@ -151,6 +152,7 @@ No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
 No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
 No profile named {}	Brak profilu o nazwie {}
 No role {} defined	Nie zdefiniowano roli {}
+No simulation is running: simulation_step starts one	Żadna symulacja nie działa: simulation_step ją uruchamia
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Brak folderu szablonów: podaj --templates <folder> lub ustaw OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	To nie jest prawidłowy katalog: {}
 Not a valid part: {}	To nie jest prawidłowy artykuł: {}
@@ -161,6 +163,7 @@ Only show the changes, write nothing	Tylko pokaż zmiany, niczego nie zapisuj
 Only the pages of this report block; default all report pages	Tylko strony tego bloku raportu; domyślnie wszystkie strony raportów
 Only the projects that match these search terms	Tylko projekty pasujące do tych terminów wyszukiwania
 Only this block	Tylko ten blok
+Only this device	Tylko to urządzenie
 Only this further variant (default: the whole macro)	Tylko ten kolejny wariant (domyślnie: całe makro)
 Open (true) or close (false) the registration	Otwórz (true) lub zamknij (false) rejestrację
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otwórz sam szablon, aby go zmienić: symbole zastępcze, parametry i warunki stron pozostają (save_project_template go zapisuje)
@@ -186,6 +189,7 @@ Password (needed for new users; empty keeps the current one)	Hasło (wymagane dl
 Password of the Vault user	Hasło użytkownika Vault
 Password of the user	Hasło użytkownika
 Path of the file in the project (%P of git): its name says how it is merged	Ścieżka pliku w projekcie (%P w git): jego nazwa określa sposób scalania
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Odtwarza kroki w symulacji otwartego projektu i zwraca ich wyniki oraz stan po nich. Pierwsze wywołanie uruchamia symulację w stanie spoczynku, każde kolejne kontynuuje od miejsca, w którym zakończyło się poprzednie; zmiany w projekcie są widoczne, gdy symulacja zostanie uruchomiona od nowa
 Product top group: Electrical, Fluid, Mechanics or Process	Główna grupa produktów: Electrical, Fluid, Mechanics lub Process
 Profile whose column mapping is used	Profil, którego mapowanie kolumn jest używane
 Project database file (JSON)	Plik bazy danych projektów (JSON)
@@ -239,6 +243,7 @@ Shows the manifest of a project archive	Wyświetla manifest archiwum projektu
 Shows the project properties, file, number of pages and devices and the check result	Wyświetla właściwości projektu, plik, liczbę stron i urządzeń oraz wynik kontroli
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Wyświetla role, przydziały i usługi katalogowe serwera artykułów, opcjonalnie ustawiając rolę żądań anonimowych (tylko administratorzy)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Pokazuje, czy użytkownicy mogą sami rejestrować się na serwerze artykułów (jako czytelnicy), opcjonalnie otwierając lub zamykając rejestrację (tylko administratorzy)
+Start anew at rest before the steps	Przed krokami uruchom od nowa w stanie spoczynku
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Rozpocznij od szablonu projektu (list_project_templates: dołączonych, takich jak Machine lub Motor starter direct on line, oraz z folderu szablonów) lub pliku szablonu
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Rozpocznij od szablonu projektu: wbudowanego (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) lub pliku projektu
 Start from an example project (names: list_examples)	Zacznij od projektu przykładowego (nazwy: list_examples)
@@ -264,6 +269,7 @@ The part number must not be empty	Numer artykułu nie może być pusty
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stan działającej symulacji: urządzenia z napięciem, prądem i mocą, potencjały oraz dotychczasowe zmiany stanu
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 Title block of the project (list_title_blocks)	Tabliczka rysunkowa projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Górna krawędź w mm od góry obszaru tabliczki
@@ -306,4 +312,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user lub group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} jest archiwum i pozostaje bez zmian: zapisz projekt jako plik projektu (save_project --path <file>.oec) lub przekonwertuj archiwum (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} jest archiwum: podaj ścieżkę, aby zapisać projekt jako plik projektu
+{} is not a device of the circuit	{} nie jest urządzeniem obwodu
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktów, zachowano wartości tej strony: {}

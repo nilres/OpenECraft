@@ -147,7 +147,11 @@ fn the_device_models_of_other_plugins_reach_the_simulation() {
 
 #[test]
 fn the_program_of_the_plc_is_set_and_runs_in_the_simulation() {
-    let mut s = with_project(sample::demo_project());
+    // The demo comes with a program.
+    let mut prj = sample::demo_project();
+    assert_eq!(run(&mut with_project(prj.clone()), "get_plc_program", json!({})).unwrap()["program"], sample::DEMO_PROGRAM);
+    prj.simulation.program.clear();
+    let mut s = with_project(prj);
     let empty = run(&mut s, "get_plc_program", json!({})).unwrap();
     assert_eq!((empty["program"].clone(), empty["cycle_ms"].clone(), empty["ok"].clone()), (json!(""), json!(10.0), json!(true)));
     let points: Vec<&str> = empty["points"].as_array().unwrap().iter().map(|p| p["name"].as_str().unwrap()).collect();
