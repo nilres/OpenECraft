@@ -1176,6 +1176,15 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
   lateral del armario. *Espacio de montaje › Mostrar › Bastidores pivotantes fuera*
   gira los bastidores hacia fuera del armario abierto en la vista 3D, con lo montado en
   ellos y sus hilos hasta la bisagra.
+- Las herramientas *Espacio de montaje › Dibujar › Placa sobre separadores*, *Pared de
+  separación* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
+  clic en la placa de montaje, una pared, el techo o el fondo del armario coloca el
+  plano delante de esa cara (su contorno sigue al puntero); en una vista frontal, un
+  clic lo coloca paralelo a la cara mostrada. Un clic en la chapa de un plano en la
+  vista 3D lo selecciona y muestra sus tiradores: el cuadrado de su centro lo mueve a lo
+  largo de la cara a la que es paralelo, el tirador de delante ajusta su distancia y los
+  tiradores de sus bordes su tamaño, en pasos de la rejilla de ajuste; *Supr* elimina el
+  plano con lo que lleva montado.
 - Cada lado de un plano es una cara propia con su vista frontal, vista sobre la chapa
   como la placa de montaje (*visto de frente*, *visto desde atrás*, *visto desde la
   izquierda*, …); en la línea de comandos los lados del primer plano son `plane1a` y

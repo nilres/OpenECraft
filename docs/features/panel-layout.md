@@ -1032,6 +1032,14 @@ planes* in the properties of the enclosure, commands `add_mounting_plane`,
   its back, would hit the side of the cabinet. *Layout space › Show › Swing frames out*
   swings the frames out of the open cabinet in the 3D view, with what is mounted on
   them and their wires up to the hinge.
+- The tools *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame*
+  place a plane with the mouse: in the 3D view a click on the mounting plate, a wall,
+  the roof or the bottom of the cabinet puts the plane in front of that face (its
+  outline follows the pointer), in a front view a click puts it parallel to the face
+  shown. A click on the sheet of a plane in the 3D view selects it and shows its
+  grips: the square in its middle moves it along the face it is parallel to, the grip
+  in front of it sets its distance and the grips on its edges its size, in steps of
+  the snap grid; *Del* removes the plane with what is mounted on it.
 - Each side of a plane is a face of its own with its front view, seen onto the sheet
   like the mounting plate (*from the front*, *from behind*, *from the left*, …); on the
   command line the sides of the first plane are `plane1a` and `plane1b`. Everything the

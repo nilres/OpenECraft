@@ -1230,7 +1230,6 @@ Part note	Observação da peça
 Part numbers	Números de peça
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
-Partition	Divisória
 Partition {}	Divisória {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	As peças precisam de dados de perda de potência para a verificação da elevação de temperatura (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contato de passagem NA, em ambos os sentidos
@@ -1267,7 +1266,6 @@ Plant number	Número da planta
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Estrutura da instalação conforme IEC 81346 (funções e locais), seções de páginas, diagrama unifilar, uma bomba com partida direta e outra com inversor de frequência, cartões de CLP com canais digitais e analógicos, um conector de sensor e a alocação do CLP.
 Plastic	Plástico
 Plastic enclosure	Caixa plástica
-Plate on stand-offs	Placa sobre espaçadores
 Plate {}	Placa {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectores com suas peças: um sensor em M12 e uma válvula em M8, um ventilador e seu termostato em conectores aviação GX16 e GX12, uma campainha em um D-sub 9 e um painel de operação em um cabo flat entre dois soquetes IDC; a janela de conectores mostra a pinagem de cada conector em suas faces de acoplamento com as cores dos fios e condutores.
 Plug data of {} without pins	Dados de plugue de {} sem pinos
@@ -1695,7 +1693,6 @@ Surge protection type	Tipo de proteção contra surtos
 Surge protection where required	Proteção contra surtos onde exigido
 Surge protective device	Dispositivo de proteção contra surtos
 Surge suppressor	Supressor de surtos
-Swing frame	Quadro basculante
 Swing frame {}	Quadro basculante {}
 Switch, 1-pole (installation)	Interruptor simples (instalação)
 Switch-disconnector (single-line)	Interruptor-seccionador (unifilar)

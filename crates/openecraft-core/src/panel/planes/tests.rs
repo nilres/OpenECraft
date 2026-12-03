@@ -330,3 +330,76 @@ fn the_view_of_a_side_shows_the_routes_at_that_side() {
     // A route elsewhere in the cabinet is not shown at all.
     assert!(route_on_side(e, Face::Plane(id, 0), &[[40.0, 600.0, 30.0], [500.0, 600.0, 30.0]]).is_empty());
 }
+
+#[test]
+fn the_grips_of_a_plane_move_it_set_its_distance_and_its_size() {
+    let (mut prj, _) = cabinet();
+    let id = plate(&mut prj);
+    let e = &prj.layout.enclosures[0];
+    let pl = plane(e, id).unwrap();
+    // The sheet: x 75 .. 375, y 125 .. 525, its front at z 73 of the enclosure.
+    let grips = plane_grips(e, pl);
+    assert_eq!(grips.len(), 6);
+    let at = |g: PlaneGrip| grips.iter().find(|x| x.0 == g).unwrap().1;
+    assert_eq!(at(PlaneGrip::Move), [225.0, 325.0, 73.0]);
+    assert_eq!(at(PlaneGrip::Distance), [225.0, 325.0, 133.0]);
+    assert_eq!((at(PlaneGrip::X0), at(PlaneGrip::X1)), ([75.0, 325.0, 73.0], [375.0, 325.0, 73.0]));
+    assert_eq!((at(PlaneGrip::Y0), at(PlaneGrip::Y1)), ([225.0, 125.0, 73.0], [225.0, 525.0, 73.0]));
+    // Dragged along the mounting plate, in steps of the snap grid; not along its normal.
+    let moved = drag_plane(e, pl, PlaneGrip::Move, [42.0, -18.0, 30.0]);
+    assert_eq!((moved.x, moved.y, moved.w, moved.h, moved.distance), (90.0, 80.0, 300.0, 400.0, 50.0));
+    // Towards the door and back to the plate, never behind it.
+    assert_eq!(drag_plane(e, pl, PlaneGrip::Distance, [10.0, 10.0, 33.0]).distance, 85.0);
+    assert_eq!(drag_plane(e, pl, PlaneGrip::Distance, [0.0, 0.0, -90.0]).distance, 0.0);
+    // The edges: the opposite one stays, the sheet keeps a size.
+    let left = drag_plane(e, pl, PlaneGrip::X0, [-30.0, 0.0, 0.0]);
+    assert_eq!((left.x, left.w), (20.0, 330.0));
+    let right = drag_plane(e, pl, PlaneGrip::X1, [52.0, 0.0, 0.0]);
+    assert_eq!((right.x, right.w), (50.0, 350.0));
+    let top = drag_plane(e, pl, PlaneGrip::Y0, [0.0, 500.0, 0.0]);
+    assert_eq!((top.y, top.h), (490.0, 10.0));
+    let bottom = drag_plane(e, pl, PlaneGrip::Y1, [0.0, -1000.0, 0.0]);
+    assert_eq!((bottom.y, bottom.h), (100.0, 10.0));
+    // A partition beside the left wall moves along that wall: with the depth and the
+    // height of the cabinet, and to the right with its distance.
+    let side = MountingPlane { kind: PlaneKind::Partition, base: Face::Left, x: 20.0, y: 30.0, w: 200.0, h: 700.0, distance: 280.0, thickness: 3.0, ..Default::default() };
+    let moved = drag_plane(e, &side, PlaneGrip::Move, [100.0, 20.0, 15.0]);
+    assert_eq!((moved.x, moved.y, moved.distance), (35.0, 50.0, 280.0));
+    assert_eq!(drag_plane(e, &side, PlaneGrip::Distance, [100.0, 20.0, 15.0]).distance, 380.0);
+    // The sheet stops at the walls (2 mm) and at the door of the cabinet 600 x 800 x 250.
+    let moved = drag_plane(e, pl, PlaneGrip::Move, [1000.0, -1000.0, 0.0]);
+    assert_eq!(sheet_box(e, &moved), ([298.0, 2.0, 70.0], [598.0, 402.0, 73.0]));
+    assert_eq!(sheet_box(e, &drag_plane(e, pl, PlaneGrip::Distance, [0.0, 0.0, 1000.0])).1[2], 248.0);
+    let wide = drag_plane(e, pl, PlaneGrip::X1, [1000.0, 0.0, 0.0]);
+    assert_eq!((wide.x, sheet_box(e, &wide).1[0]), (50.0, 598.0));
+    let high = drag_plane(e, pl, PlaneGrip::Y0, [0.0, -1000.0, 0.0]);
+    assert_eq!((sheet_box(e, &high).0[1], sheet_box(e, &high).1[1]), (2.0, 525.0));
+    // A sheet that is outside already is not held there.
+    let out = MountingPlane { x: 700.0, ..pl.clone() };
+    assert_eq!(drag_plane(e, &out, PlaneGrip::Move, [-20.0, 0.0, 0.0]).x, 680.0);
+}
+
+#[test]
+fn a_click_in_the_cabinet_finds_the_face_for_a_new_plane_and_the_sheet_of_one() {
+    let (mut prj, _) = cabinet();
+    let id = plate(&mut prj);
+    let e = &prj.layout.enclosures[0];
+    // On the surfaces: the mounting plate (z 20), the left wall (x 2), the roof (y 2),
+    // the bottom, the rear wall behind the plate's margin.
+    assert_eq!(base_at(e, [300.0, 400.0, 20.0]), Some(Face::Plate));
+    assert_eq!(base_at(e, [2.0, 400.0, 150.0]), Some(Face::Left));
+    assert_eq!(base_at(e, [598.0, 400.0, 150.0]), Some(Face::Right));
+    assert_eq!(base_at(e, [300.0, 2.0, 150.0]), Some(Face::Roof));
+    assert_eq!(base_at(e, [300.0, 798.0, 150.0]), Some(Face::Bottom));
+    assert_eq!(base_at(e, [10.0, 400.0, 2.0]), Some(Face::Rear));
+    // On a device in front of the plate: parallel to the plate; outside: nothing.
+    assert_eq!(base_at(e, [300.0, 400.0, 110.0]), Some(Face::Plate));
+    assert_eq!(base_at(e, [900.0, 400.0, 110.0]), None);
+    // The sheet of the plate: x 75 .. 375, y 125 .. 525, z 70 .. 73.
+    assert_eq!(plane_at(e, [200.0, 300.0, 73.0], 2.0), Some(id));
+    assert_eq!(plane_at(e, [200.0, 300.0, 80.0], 2.0), None);
+    assert_eq!(plane_at(e, [400.0, 300.0, 73.0], 2.0), None);
+    // A room has no faces for planes.
+    let room = Enclosure { kind: crate::panel::EnclosureKind::Room, ..Default::default() };
+    assert_eq!(base_at(&room, [100.0, 100.0, 100.0]), None);
+}

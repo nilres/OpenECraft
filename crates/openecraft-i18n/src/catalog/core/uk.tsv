@@ -1230,7 +1230,6 @@ Part note	Примітка до виробу
 Part numbers	Номери виробів
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
-Partition	Розділювальна пластина
 Partition {}	Перегородка {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Вироби потребують даних про втрати потужності для перевірки перевищення температури (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Імпульсний замикальний контакт, в обох напрямках
@@ -1267,7 +1266,6 @@ Plant number	Номер установки
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Структура установки за IEC 81346 (функції та місця встановлення), розділи сторінок, однолінійна схема, насос із прямим пуском і насос із перетворювачем частоти, модулі ПЛК з дискретними та аналоговими каналами, роз'єм датчика та розподіл ПЛК.
 Plastic	Пластик
 Plastic enclosure	Пластиковий корпус
-Plate on stand-offs	Панель на стійках
 Plate {}	Панель {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
@@ -1695,7 +1693,6 @@ Surge protection type	Тип захисту від перенапруги
 Surge protection where required	Захист від перенапруг, де потрібно
 Surge protective device	Пристрій захисту від перенапруг
 Surge suppressor	Обмежувач перенапруги
-Swing frame	Поворотна рама
 Swing frame {}	Поворотна рама {}
 Switch, 1-pole (installation)	Вимикач, однополюсний (електроустановка)
 Switch-disconnector (single-line)	Вимикач-роз’єднувач (однолінійне зображення)

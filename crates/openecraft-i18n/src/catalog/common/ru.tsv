@@ -456,6 +456,7 @@ Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Пройдено
@@ -471,6 +472,7 @@ Pin layout: {}	Расположение контактов: {}
 Pin side	Сторона штырей
 Place	Место
 Placement scheme	Схема размещения
+Plate on stand-offs	Панель на стойках
 Plate standoff	Стойка панели
 Plinth	Цоколь
 Plot	Участок
@@ -655,6 +657,7 @@ Summary	Краткое описание
 Supplier	Поставщик
 Supply	Снабжение
 Supply system	Питающая сеть
+Swing frame	Поворотная рама
 Symbol	Символ
 Symbol key	Ключ символа
 Symbolic address	Символьный адрес

@@ -1201,7 +1201,6 @@ Part note	部品の備考
 Part numbers	部品番号
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
-Partition	仕切り板
 Partition {}	仕切り板 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	温度上昇の検証には部品の損失電力データが必要です (IEC 61439-1、10.10)
 Passing NO contact, both directions	パッシング a接点 (両方向)
@@ -1238,7 +1237,6 @@ Plant number	プラント番号
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346 に基づくプラント構造（機能と場所）、ページセクション、単線結線図、直入れ始動のポンプとインバータ付きのポンプ、デジタルおよびアナログチャンネルを持つ PLC カード、センサプラグ、PLC 割り付け。
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
-Plate on stand-offs	スペーサー上の板
 Plate {}	板 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
@@ -1664,7 +1662,6 @@ Surge protection type	サージ保護タイプ
 Surge protection where required	必要な箇所のサージ保護
 Surge protective device	サージ防護デバイス
 Surge suppressor	サージサプレッサー
-Swing frame	スイングフレーム
 Swing frame {}	スイングフレーム {}
 Switch, 1-pole (installation)	片切スイッチ (屋内配線)
 Switch-disconnector (single-line)	負荷開閉器 (単線)

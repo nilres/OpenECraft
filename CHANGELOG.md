@@ -177,7 +177,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   then through the space to the plane. Cable ducts on the walls of a cabinet are ways
   of the 3D routing too. A swing frame is checked for the room it needs to swing out,
   what leaves it is led past its hinge with a loop, and *Layout space › Show › Swing
-  frames out* swings it out in the 3D view with what is mounted on it. 19-inch parts
+  frames out* swings it out in the 3D view with what is mounted on it. The tools
+  *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame* place a
+  plane with a click on a face of the cabinet in the 3D view; the plane selected there
+  is moved, set to its distance and resized by its grips. 19-inch parts
   are mounted from the rear of a rack on its rear rails (`mount_in_rack` with `side`
   `rear`, or *Insert › 19-inch part* with the rear wall shown). The new example
   *Cabinet with a plate on stand-offs* shows it. A project that uses mounting planes is

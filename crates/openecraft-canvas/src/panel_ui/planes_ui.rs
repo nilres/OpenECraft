@@ -2,11 +2,183 @@
 //! the menu that shows their sides and adds them (Layout space › View › Mounting
 //! planes) and their properties among those of the enclosure.
 
-use super::{PanelUi, View};
+use super::gpu3d::Camera;
+use super::routing_ui::PICK;
+use super::{PanelUi, Tool, View};
+use egui::{Color32, PointerButton, Pos2, Rect, Stroke};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, DoorHinge, Face, PlaneKind, PLANE_BASES};
+use openecraft_core::panel::{self, DoorHinge, Face, MountingPlane, PlaneGrip, PlaneKind, SitePose, PLANE_BASES};
+use openecraft_core::parts::vec3::sub;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+
+/// A grip of the selected plane dragged in the 3D view: the plane as it was when the
+/// grip was pressed, the grip, and where it was pressed (view point and depth).
+#[derive(Clone, Debug)]
+pub(super) struct PlaneDrag {
+    pub id: u64,
+    pub grip: PlaneGrip,
+    pub from: MountingPlane,
+    pub view: ([f32; 3], f32),
+}
+
+/// The cabinet whose planes the 3D view works on: where it is shown, the camera and
+/// the centre of the view on the screen.
+pub(super) struct Cabinet3d<'a> {
+    pub pose: SitePose,
+    pub height: f32,
+    pub camera: &'a Camera,
+    pub centre: Pos2,
+}
+
+impl Cabinet3d<'_> {
+    /// A point of the cabinet (enclosure coordinates, y down) in the view.
+    fn view(&self, q: [f32; 3]) -> [f32; 3] {
+        self.pose.apply([q[0], self.height - q[1], q[2]])
+    }
+
+    /// A point of the view in enclosure coordinates.
+    pub(super) fn enclosure(&self, v: [f32; 3]) -> [f32; 3] {
+        let l = self.pose.local(v);
+        [l[0], self.height - l[1], l[2]]
+    }
+
+    fn screen(&self, q: [f32; 3]) -> Option<(Pos2, f32)> {
+        self.camera.project(self.centre, self.view(q))
+    }
+
+    /// A step in the view as a step in enclosure coordinates.
+    fn step(&self, moved: [f32; 3]) -> [f32; 3] {
+        sub(self.enclosure(moved), self.enclosure([0.0; 3]))
+    }
+
+    /// The edges of a box of the cabinet on the screen (those in front of the eye).
+    fn edges(&self, (lo, hi): ([f32; 3], [f32; 3])) -> Vec<[Pos2; 2]> {
+        let c = |k: usize| [[lo[0], hi[0]][k & 1], [lo[1], hi[1]][k >> 1 & 1], [lo[2], hi[2]][k >> 2]];
+        [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]
+            .into_iter()
+            .filter_map(|(a, b)| Some([self.screen(c(a))?.0, self.screen(c(b))?.0]))
+            .collect()
+    }
+}
+
+/// Colour of the selected plane and its grips, and of a plane about to be placed.
+const PLANE_MARK: Color32 = Color32::from_rgb(255, 150, 40);
+
+impl PanelUi {
+    /// The tool that places a mounting plane, in the 3D view: the plane it would put
+    /// in front of the face under the pointer (`under`: the point of the view there) is
+    /// drawn as its outline; a click places it and selects it, ready to be moved by its
+    /// grips. True when the click was taken.
+    pub(super) fn place_plane_3d(&mut self, painter: &egui::Painter, prj: &mut Project, ei: usize, cab: &Cabinet3d, under: Option<[f32; 3]>, clicked: bool) -> bool {
+        let Tool::Plane(kind) = self.tool else { return false };
+        let e = &prj.layout.enclosures[ei];
+        let Some(base) = under.and_then(|v| panel::base_at(e, cab.enclosure(v))) else {
+            if clicked {
+                self.status = tr("Click on the mounting plate, a wall, the roof or the bottom of the cabinet").to_string();
+            }
+            return clicked;
+        };
+        let pl = panel::default_plane(e, kind, base);
+        for [a, b] in cab.edges(panel::sheet_box(e, &pl)) {
+            painter.line_segment([a, b], Stroke::new(2.0, PLANE_MARK));
+        }
+        if !clicked {
+            return false;
+        }
+        match panel::add_plane(prj, ei, pl) {
+            Ok(id) => {
+                self.deselect();
+                self.selected_plane = Some(id);
+                self.set_tool(Tool::Select);
+                self.status = tr_fmt!("{} added: drag its grips to move it", prj.layout.enclosures[ei].planes.last().map(|x| x.name.clone()).unwrap_or_default());
+            }
+            Err(msg) => self.status = msg,
+        }
+        true
+    }
+
+    /// Selects the plane whose sheet was clicked in the 3D view (`under`: the point of
+    /// the view under the pointer); none where no sheet was clicked.
+    pub(super) fn pick_plane_3d(&mut self, prj: &Project, ei: usize, cab: &Cabinet3d, under: Option<[f32; 3]>) {
+        let e = &prj.layout.enclosures[ei];
+        self.selected_plane = under.and_then(|v| panel::plane_at(e, cab.enclosure(v), 3.0));
+        if let Some(pl) = self.selected_plane.and_then(|id| panel::plane(e, id)) {
+            self.status = format!("{}  {:.0} × {:.0} mm", pl.name, pl.w, pl.h);
+        }
+    }
+
+    /// Starts dragging the grip of the selected plane that was drawn at `origin` in
+    /// the last frame. True when one was pressed.
+    pub(super) fn start_plane_drag(&mut self, prj: &Project, ei: usize, origin: Pos2) -> bool {
+        let near = self.plane_grips_3d.iter().filter(|g| g.0.distance(origin) <= PICK + 3.0).min_by(|a, b| a.0.distance(origin).total_cmp(&b.0.distance(origin))).copied();
+        let plane = self.selected_plane.and_then(|id| prj.layout.enclosures.get(ei).and_then(|e| panel::plane(e, id)));
+        match (near, plane) {
+            (Some((_, grip, v, z)), Some(pl)) => {
+                self.plane_drag = Some(PlaneDrag { id: pl.id, grip, from: pl.clone(), view: (v, z) });
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// The plane selected in the 3D view: the grip that is dragged follows the pointer
+    /// (at the depth it was pressed at), then its sheet is outlined and its grips are
+    /// drawn (in the middle: move; in front of the middle: distance; on the edges:
+    /// size). A swing frame that is swung out shows none.
+    pub(super) fn plane_3d(&mut self, ui: &egui::Ui, painter: &egui::Painter, prj: &mut Project, ei: usize, cab: &Cabinet3d) {
+        self.plane_grips_3d.clear();
+        if let Some(d) = self.plane_drag.clone() {
+            let (down, ptr) = ui.input(|i| (i.pointer.button_down(PointerButton::Primary), i.pointer.hover_pos()));
+            match (down, ptr) {
+                (true, Some(ptr)) => {
+                    let moved = sub(cab.camera.unproject(ptr - cab.centre, d.view.1), d.view.0);
+                    let e = &mut prj.layout.enclosures[ei];
+                    let pl = panel::drag_plane(e, &d.from, d.grip, cab.step(moved));
+                    self.status = format!("{}  X {:.0}  Y {:.0}  {:.0} × {:.0}  Z {:.0} mm", pl.name, pl.x, pl.y, pl.w, pl.h, pl.distance);
+                    if let Some(old) = e.planes.iter_mut().find(|x| x.id == d.id).filter(|old| **old != pl) {
+                        *old = pl;
+                        panel::apply_anchors(e);
+                    }
+                    ui.ctx().request_repaint();
+                }
+                (true, None) => {}
+                (false, _) => self.plane_drag = None,
+            }
+        }
+        let e = &prj.layout.enclosures[ei];
+        let Some(pl) = self.selected_plane.and_then(|id| panel::plane(e, id)) else {
+            self.selected_plane = None;
+            return;
+        };
+        if pl.kind == PlaneKind::SwingFrame && self.frame_angle.abs() > 1e-4 {
+            return;
+        }
+        for [a, b] in cab.edges(panel::sheet_box(e, pl)) {
+            painter.line_segment([a, b], Stroke::new(2.0, PLANE_MARK));
+        }
+        let grips = panel::plane_grips(e, pl);
+        let centre = grips.iter().find(|g| g.0 == PlaneGrip::Move).and_then(|g| cab.screen(g.1));
+        for (grip, at) in grips {
+            let Some((s, z)) = cab.screen(at) else { continue };
+            let dragged = self.plane_drag.as_ref().is_some_and(|d| d.grip == grip);
+            let fill = if dragged { PLANE_MARK } else { Color32::WHITE };
+            let stroke = Stroke::new(1.5, Color32::from_rgb(60, 60, 60));
+            match grip {
+                PlaneGrip::Move => painter.rect(Rect::from_center_size(s, egui::vec2(11.0, 11.0)), 2.0, fill, stroke, egui::StrokeKind::Outside),
+                PlaneGrip::Distance => {
+                    // On a stalk out of the middle of the sheet.
+                    if let Some((c, _)) = centre {
+                        painter.line_segment([c, s], Stroke::new(2.0, PLANE_MARK));
+                    }
+                    painter.circle(s, 6.0, fill, stroke)
+                }
+                _ => painter.circle(s, 4.5, fill, stroke),
+            };
+            self.plane_grips_3d.push((s, grip, cab.view(at), z));
+        }
+    }
+}
 
 /// Title of the button that adds a plane of a kind.
 fn new_title(kind: PlaneKind) -> &'static str {

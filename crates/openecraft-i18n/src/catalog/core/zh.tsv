@@ -1199,7 +1199,6 @@ Part note	部件备注
 Part numbers	部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
-Partition	隔板
 Partition {}	隔板 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	部件需要功率损耗数据以进行温升验证 (IEC 61439-1, 10.10)
 Passing NO contact, both directions	瞬时常开触点，双向
@@ -1236,7 +1235,6 @@ Plant number	工厂编号
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	按 IEC 81346 的工厂结构（功能和位置）、页面分节、单线图、一台直接启动的泵和一台带变频器的泵、带数字和模拟通道的 PLC 卡、一个传感器插头以及 PLC 分配。
 Plastic	塑料
 Plastic enclosure	塑料机柜
-Plate on stand-offs	支座上的板
 Plate {}	板 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	带部件的插接连接器：M12 上的传感器和 M8 上的阀，GX16 和 GX12 航空插头上的风扇及其温控器，D-sub 9 上的蜂鸣器，以及两个 IDC 插座之间排线上的操作面板；插头窗口在插合面上显示每个插头的引脚分配及导线和芯线颜色。
 Plug data of {} without pins	{} 的插头数据没有插针
@@ -1662,7 +1660,6 @@ Surge protection type	浪涌保护类型
 Surge protection where required	必要时的电涌保护
 Surge protective device	浪涌保护器
 Surge suppressor	浪涌抑制器
-Swing frame	旋转框架
 Swing frame {}	旋转框架 {}
 Switch, 1-pole (installation)	单极开关（建筑安装）
 Switch-disconnector (single-line)	负荷隔离开关（单线）

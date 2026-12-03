@@ -1230,7 +1230,6 @@ Part note	Nota articolo
 Part numbers	Codici articolo
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
-Partition	Parete divisoria
 Partition {}	Divisorio {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Gli articoli richiedono dati di potenza dissipata per la verifica della sovratemperatura (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzioni
@@ -1267,7 +1266,6 @@ Plant number	Numero impianto
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struttura dell'impianto secondo IEC 81346 (funzioni e ubicazioni), sezioni di pagine, schema unifilare, una pompa ad avviamento diretto e una con inverter, schede PLC con canali digitali e analogici, un connettore del sensore e l'assegnazione del PLC.
 Plastic	Plastica
 Plastic enclosure	Custodia in plastica
-Plate on stand-offs	Piastra su distanziali
 Plate {}	Piastra {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
@@ -1695,7 +1693,6 @@ Surge protection type	Tipo di protezione da sovratensioni
 Surge protection where required	Protezione contro le sovratensioni dove richiesta
 Surge protective device	Limitatore di sovratensione
 Surge suppressor	Limitatore di sovratensione
-Swing frame	Telaio girevole
 Swing frame {}	Telaio girevole {}
 Switch, 1-pole (installation)	Interruttore unipolare (installazione)
 Switch-disconnector (single-line)	Interruttore di manovra-sezionatore (unifilare)

@@ -242,6 +242,9 @@ pub enum Cmd {
     LayoutDuct,
     LayoutBusbar,
     LayoutCutout,
+    LayoutPlatePlane,
+    LayoutPartition,
+    LayoutSwingFrame,
     LayoutRoutingPath,
     LayoutReservation,
     LayoutAccessory,
@@ -809,6 +812,15 @@ pub static ALL: &[Def] = &[
     d(C::LayoutCutout, "layout_cutout", tr_const!("Cutout"), I::Cutout)
         .toggle()
         .tip(tr_const!("Opening in the mounting plate / door: click two corners (round: in the properties)")),
+    d(C::LayoutPlatePlane, "layout_plate_plane", tr_const!("Plate on stand-offs"), I::PlatePlane)
+        .toggle()
+        .tip(tr_const!("A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it")),
+    d(C::LayoutPartition, "layout_partition", tr_const!("Partition"), I::Partition)
+        .toggle()
+        .tip(tr_const!("A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
+    d(C::LayoutSwingFrame, "layout_swing_frame", tr_const!("Swing frame"), I::SwingFrame)
+        .toggle()
+        .tip(tr_const!("A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it")),
     d(C::LayoutRoutingPath, "layout_routing_path", tr_const!("Routing path"), I::RoutingPath)
         .toggle()
         .tip(tr_const!("Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish")),
@@ -949,6 +961,9 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutDuct
             | C::LayoutBusbar
             | C::LayoutCutout
+            | C::LayoutPlatePlane
+            | C::LayoutPartition
+            | C::LayoutSwingFrame
             | C::LayoutRoutingPath
             | C::LayoutReservation
             | C::LayoutFloorPlan

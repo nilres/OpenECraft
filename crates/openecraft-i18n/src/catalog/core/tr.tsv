@@ -1230,7 +1230,6 @@ Part note	Parça notu
 Part numbers	Parça numaraları
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
-Partition	Ayırma plakası
 Partition {}	Bölme {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Parçalar sıcaklık artışı doğrulaması için güç kaybı verisine ihtiyaç duyar (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
@@ -1267,7 +1266,6 @@ Plant number	Tesis numarası
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346'ya göre tesis yapısı (fonksiyonlar ve konumlar), sayfa bölümleri, tek hat şeması, direkt yol verilen bir pompa ve frekans çeviricili bir pompa, dijital ve analog kanallı PLC kartları, bir sensör konnektörü ve PLC ataması.
 Plastic	Plastik
 Plastic enclosure	Plastik pano
-Plate on stand-offs	Mesafe parçalı plaka
 Plate {}	Plaka {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
@@ -1694,7 +1692,6 @@ Surge protection type	Aşırı gerilim koruma tipi
 Surge protection where required	Gerekli yerlerde aşırı gerilim koruması
 Surge protective device	Aşırı gerilim koruma cihazı
 Surge suppressor	Aşırı gerilim sınırlayıcı
-Swing frame	Döner çerçeve
 Swing frame {}	Döner çerçeve {}
 Switch, 1-pole (installation)	Anahtar, tek kutuplu (tesisat)
 Switch-disconnector (single-line)	Yük ayırıcı (tek hatlı)

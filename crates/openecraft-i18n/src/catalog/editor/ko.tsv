@@ -59,10 +59,12 @@ A drag to the side turns the 3D view the other way round	옆으로 끌면 3D 보
 A drag up or down tilts the 3D view the other way round	위아래로 끌면 3D 보기가 반대 방향으로 기울어집니다
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	폴더에 같은 이름의 파일이 있으면 새 버전이 생성되고(체크 아웃 후 체크 인), 그렇지 않으면 파일이 추가됩니다
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다
 A local file or a project on the project server	로컬 파일 또는 프로젝트 서버의 프로젝트
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	스페이서 위의 장착면: 3D 보기에서 캐비닛의 장착 플레이트나 벽(또는 표시된 면)을 클릭하여 그 앞에 배치한 다음 그립을 끌어 이동하십시오
 A new enclosure of the same part, bayed at this frame	같은 부품의 새 외함을 이 프레임에 연결합니다
 A new enclosure standing in this room	이 방에 놓을 새 외함
 A new project	새 프로젝트
@@ -79,6 +81,7 @@ A reference point at the origin of the plant	설비 원점의 기준점
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	보고서 블록은 보고서의 페이지(예: 단자대별 단자 다이어그램 하나)를 생성하고 업데이트합니다.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	현재 페이지 다음의 회로도 페이지 3.1, 3.2, …(번호를 다시 매길 때 하위 페이지로 유지됨)
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	페이지 매크로가 있고 아직 회로도에 없는 계획된 장치마다 회로도 페이지 한 개(선택한 세그먼트, 없으면 모두)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	캐비닛을 나누는 판: 3D 보기에서 벽, 지붕 또는 바닥(또는 표시된 면)을 클릭하여 평행하게 배치한 다음 그립을 끌어 이동하십시오
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	분할 프로젝트(.oecp)는 페이지, 장치, 부품 및 포함된 파일마다 작은 파일이 하나 있는 폴더로, git과 같은 버전 관리용입니다: 파일 › 분할 프로젝트로 저장.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	분할 프로젝트는 파일이 들어 있는 폴더입니다. 브라우저에서는 열 수 없습니다. 먼저 프로젝트 파일(.oec) 또는 아카이브(.oecz)로 변환하세요.
 A template file to pass on; New › From a template file… starts projects from it	전달용 템플릿 파일. 새로 만들기 › 템플릿 파일에서…로 이 파일에서 프로젝트를 시작합니다
@@ -383,6 +386,8 @@ Click into the page to place {}	페이지를 클릭하여 {}을(를) 배치하�
 Click on a roof of building {}	건물 {}의 지붕을 클릭하세요
 Click on a wire to place the connection definition point	전선을 클릭하여 연결 정의점 배치
 Click on the 4 mm grid	4mm 그리드를 클릭하세요
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	캐비닛의 장착 플레이트, 벽, 지붕 또는 바닥을 클릭하십시오
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	장착 플레이트, 벽, 지붕 또는 바닥을 클릭: 그 앞에 장착면 배치 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
 Click on the wall: the part goes there at its mounting height	벽을 클릭하십시오: 부품이 설치 높이에 놓입니다
 Click or window: add to the selection or take out of it	클릭 또는 창: 선택에 추가하거나 선택에서 제거
 Click start and end point	시작점과 끝점을 클릭하세요
@@ -715,6 +720,7 @@ Drag the contact image of a selected symbol to place it by hand.	선택한 심�
 Drag the contact image of the selected symbol to place it.	선택한 심볼의 접점 이미지를 끌어서 배치하세요.
 Drag the core designation or the cable tag of the selected wire to place it.	선택한 전선의 심선 표시 또는 케이블 태그를 끌어서 배치하세요.
 Drag the name or the cross reference of the selected point to place it.	선택한 점의 이름 또는 상호 참조를 끌어서 배치하세요.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	사각형 끌기: 장착면 이동 · 앞쪽 그립: 거리 · 가장자리 그립: 크기 · Del: 삭제 · 다른 곳 클릭: 선택 해제
 Drag the tag of the selected symbol to place it.	선택한 심볼의 태그를 끌어서 배치하세요.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	끌기: 궤도 회전 · 오른쪽/가운데 버튼 또는 Shift 끌기: 이동 · 휠: 포인터 위치에서 확대/축소 · 두 번 클릭: 그곳 보기 · W A S D / 화살표, Q E: 이동 · 클릭: 선택
 Draw	그리기
@@ -2769,6 +2775,7 @@ x y	x y
 {} added	{} 추가됨
 {} added to building {}	{0}이(가) 건물 {1}에 추가되었습니다
 {} added to device {}	{0}을(를) 장치 {1}에 추가함
+{} added: drag its grips to move it	{} 추가됨: 그립을 끌어 이동하십시오
 {} addresses changed	주소 {}개 변경됨
 {} air-termination rods	피뢰침 {}개
 {} already exists on the project server.	{}이(가) 프로젝트 서버에 이미 있습니다.

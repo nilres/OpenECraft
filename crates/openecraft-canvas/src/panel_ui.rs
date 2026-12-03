@@ -73,6 +73,9 @@ pub enum Tool {
     InnerWalls,
     /// The copied items follow the pointer: a click places them.
     Paste,
+    /// A mounting plane of this kind: a click on a face of the cabinet (in the 3D view
+    /// or on the face shown) puts it in front of that face.
+    Plane(panel::PlaneKind),
 }
 
 impl Tool {
@@ -643,6 +646,13 @@ pub struct PanelUi {
     /// The control points of the selected cable or tube in the last frame of the 3D view:
     /// where on the screen, where in view coordinates and how deep.
     handles_3d: Vec<(Pos2, routing_ui::Handle, [f32; 3], f32)>,
+    /// The mounting plane selected in the 3D view (its id): it shows its grips there.
+    selected_plane: Option<u64>,
+    /// A grip of the selected plane dragged in the 3D view.
+    plane_drag: Option<planes_ui::PlaneDrag>,
+    /// Where the grips of the selected plane were drawn in the 3D view (on the screen,
+    /// the grip, its point of the view and its depth), for the next press.
+    plane_grips_3d: Vec<(Pos2, panel::PlaneGrip, [f32; 3], f32)>,
     /// Selected routing path or reservation (its id).
     selected_object: Option<u64>,
     /// The layout view is the document worked in: it takes the keys.
@@ -866,6 +876,9 @@ impl Default for PanelUi {
             route_menu: None,
             control_watch: None,
             handles_3d: Vec::new(),
+            selected_plane: None,
+            plane_drag: None,
+            plane_grips_3d: Vec::new(),
             selected_object: None,
             keys_active: true,
             wall_points: Vec::new(),
@@ -1040,11 +1053,12 @@ impl PanelUi {
 
     /// True while a gesture is in progress (no undo step yet).
     pub fn busy(&self) -> bool {
-        self.start.is_some() || self.drag.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some()
+        self.start.is_some() || self.drag.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some() || self.plane_drag.is_some()
     }
 
     fn select_item(&mut self, id: u64) {
         self.selection = [id].into_iter().collect();
+        self.selected_plane = None;
         self.selected_wire = None;
         self.selected_route = None;
         self.selected_array = None;
@@ -1286,6 +1300,8 @@ impl PanelUi {
     /// Clears the selection: items, the wire and the cable or tube.
     fn deselect(&mut self) {
         self.selection.clear();
+        self.selected_plane = None;
+        self.plane_drag = None;
         self.selected_wire = None;
         self.selected_route = None;
         self.control_drag = None;
@@ -1324,6 +1340,10 @@ impl PanelUi {
     fn tool_allowed(&self, t: &Tool) -> bool {
         if *t == Tool::PipeRun {
             return self.in_room;
+        }
+        // Mounting planes divide the inside of a cabinet.
+        if matches!(t, Tool::Plane(_)) {
+            return !self.in_room;
         }
         // Routing paths and reservations are drawn over the mounting plate.
         if matches!(t, Tool::RoutingPath | Tool::Reservation) {
@@ -3066,7 +3086,8 @@ impl PanelUi {
         }
     }
 
-    /// Chooses a tool (Layout space tab of the ribbon); drawing tools show the front view.
+    /// Chooses a tool (Layout space tab of the ribbon); drawing tools show the front view,
+    /// those of the mounting planes keep the 3D view.
     pub fn choose_tool(&mut self, tool: Tool) {
         if tool != Tool::Select {
             self.site = false;
@@ -3078,6 +3099,11 @@ impl PanelUi {
             // Placed in the floor plan or in the view of a wall.
             if self.view == View::ThreeD || (self.view == View::Front && !matches!(self.face, Face::Wall(_) | Face::Inner(..))) {
                 self.view = View::Plan;
+            }
+        } else if matches!(tool, Tool::Plane(_)) {
+            // A mounting plane is placed in the 3D view or on the face shown.
+            if self.view != View::ThreeD {
+                self.view = View::Front;
             }
         } else if tool != Tool::Select {
             self.view = View::Front;
@@ -4444,6 +4470,13 @@ impl PanelUi {
             Tool::Paste => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
                     self.place_clip(prj, db, ei, q);
+                }
+            }
+            // A click on the face shown: the plane in front of it.
+            Tool::Plane(kind) => {
+                if resp.clicked_by(PointerButton::Primary) {
+                    self.add_plane(prj, kind);
+                    self.set_tool(Tool::Select);
                 }
             }
             Tool::Opening(opening) => {

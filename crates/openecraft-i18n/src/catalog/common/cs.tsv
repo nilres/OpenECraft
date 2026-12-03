@@ -456,6 +456,7 @@ Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Vyhovuje
@@ -471,6 +472,7 @@ Pin layout: {}	Rozložení pinů: {}
 Pin side	Strana kolíků
 Place	Místo
 Placement scheme	Schéma umístění
+Plate on stand-offs	Deska na distančních sloupcích
 Plate standoff	Distanční sloupek desky
 Plinth	Sokl
 Plot	Pozemek
@@ -655,6 +657,7 @@ Summary	Shrnutí
 Supplier	Dodavatel
 Supply	Zásobování
 Supply system	Napájecí síť
+Swing frame	Výklopný rám
 Symbol	Symbol
 Symbol key	Klíč symbolu
 Symbolic address	Symbolická adresa

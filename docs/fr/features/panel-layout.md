@@ -1200,6 +1200,15 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
   de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
   charnière.
+- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation* et
+  *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
+  de montage, une paroi, le toit ou le fond de l'armoire place le plan devant cette face
+  (son contour suit le pointeur) ; dans une vue de face, un clic le place parallèlement
+  à la face affichée. Un clic sur la tôle d'un plan dans la vue 3D le sélectionne et
+  affiche ses poignées : le carré en son milieu le déplace le long de la face à laquelle
+  il est parallèle, la poignée devant lui règle sa distance et les poignées sur ses
+  bords sa taille, par pas de la grille d'accrochage ; *Suppr* supprime le plan avec ce
+  qui est monté dessus.
 - Chaque côté d'un plan est une face à part entière avec sa vue de face, vue sur la tôle
   comme la plaque de montage (*vu de face*, *vu de l'arrière*, *vu de la gauche*, …) ; en
   ligne de commande, les côtés du premier plan sont `plane1a` et `plane1b`. Tout ce que

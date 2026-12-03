@@ -1167,6 +1167,15 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
   Schranks stoßen würde. *Layoutbereich › Anzeigen › Schwenkrahmen ausgeschwenkt*
   schwenkt die Rahmen in der 3D-Ansicht aus dem offenen Schrank, mit allem, was auf
   ihnen montiert ist, und ihren Drähten bis zum Scharnier.
+- Die Werkzeuge *Layoutbereich › Zeichnen › Platte auf Abstandsbolzen*, *Trennwand* und
+  *Schwenkrahmen* setzen eine Ebene mit der Maus: In der 3D-Ansicht setzt ein Klick auf
+  die Montageplatte, eine Wand, das Dach oder den Boden des Schranks die Ebene vor
+  diese Fläche (ihr Umriss folgt dem Mauszeiger), in einer Frontansicht setzt ein Klick
+  sie parallel zur gezeigten Fläche. Ein Klick auf das Blech einer Ebene in der
+  3D-Ansicht wählt sie und zeigt ihre Griffe: Das Quadrat in ihrer Mitte verschiebt sie
+  entlang der Fläche, zu der sie parallel liegt, der Griff davor stellt ihren Abstand
+  ein und die Griffe an ihren Kanten ihre Größe, in Schritten des Fangrasters; *Entf*
+  entfernt die Ebene mit allem, was auf ihr montiert ist.
 - Jede Seite einer Ebene ist eine eigene Fläche mit ihrer Frontansicht, wie die
   Montageplatte auf das Blech gesehen (*von vorn*, *von hinten*, *von links*, …); in der
   Kommandozeile heißen die Seiten der ersten Ebene `plane1a` und `plane1b`. Alles, was

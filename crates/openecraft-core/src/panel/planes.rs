@@ -219,6 +219,126 @@ pub fn route_on_side(e: &Enclosure, face: Face, points: &[V3]) -> Vec<Vec<V3>> {
     out
 }
 
+/// A grip of a plane selected in the 3D view: what dragging it changes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PlaneGrip {
+    /// In the middle of the sheet: moves it along its base face.
+    Move,
+    /// In front of the middle of the sheet: its distance from its base face.
+    Distance,
+    /// The middles of its edges (in the coordinates of its base face: the edge at its
+    /// x, at x + w, at its y and at y + h): its size.
+    X0,
+    X1,
+    Y0,
+    Y1,
+}
+
+impl PlaneGrip {
+    pub const ALL: [PlaneGrip; 6] = [PlaneGrip::Move, PlaneGrip::Distance, PlaneGrip::X0, PlaneGrip::X1, PlaneGrip::Y0, PlaneGrip::Y1];
+}
+
+/// How far in front of its sheet the distance grip of a plane is, mm.
+pub const DISTANCE_GRIP: f32 = 60.0;
+
+/// The grips of a plane in enclosure coordinates, on the surface of its sheet that
+/// faces away from its base face.
+pub fn plane_grips(e: &Enclosure, pl: &MountingPlane) -> Vec<(PlaneGrip, V3)> {
+    let frame = face_frame(e, base_of(pl));
+    let z = pl.distance + pl.thickness;
+    let (cx, cy) = (pl.x + pl.w / 2.0, pl.y + pl.h / 2.0);
+    PlaneGrip::ALL
+        .into_iter()
+        .map(|g| {
+            let at = match g {
+                PlaneGrip::Move => [cx, cy, z],
+                PlaneGrip::Distance => [cx, cy, z + DISTANCE_GRIP],
+                PlaneGrip::X0 => [pl.x, cy, z],
+                PlaneGrip::X1 => [pl.x + pl.w, cy, z],
+                PlaneGrip::Y0 => [cx, pl.y, z],
+                PlaneGrip::Y1 => [cx, pl.y + pl.h, z],
+            };
+            (g, in_frame(&frame, at))
+        })
+        .collect()
+}
+
+/// Plane `from` after its grip was dragged by `delta` (enclosure coordinates): moved
+/// along its base face, nearer to it or further from it, or an edge moved; in steps of
+/// the snap grid and never smaller than a plane can be. A sheet inside the cabinet
+/// stops at its walls.
+pub fn drag_plane(e: &Enclosure, from: &MountingPlane, grip: PlaneGrip, delta: V3) -> MountingPlane {
+    let [_, u, v, n] = face_frame(e, base_of(from));
+    let along = |d: V3, a: V3| d[0] * a[0] + d[1] * a[1] + d[2] * a[2];
+    let (du, dv, dn) = (along(delta, u), along(delta, v), along(delta, n));
+    let snap = super::snap;
+    let mut pl = from.clone();
+    match grip {
+        PlaneGrip::Move => (pl.x, pl.y) = (snap(from.x + du), snap(from.y + dv)),
+        PlaneGrip::Distance => pl.distance = snap(from.distance + dn).max(0.0),
+        PlaneGrip::X0 => {
+            pl.x = snap(from.x + du).min(from.x + from.w - 10.0);
+            pl.w = from.x + from.w - pl.x;
+        }
+        PlaneGrip::X1 => pl.w = (snap(from.x + from.w + du) - from.x).max(10.0),
+        PlaneGrip::Y0 => {
+            pl.y = snap(from.y + dv).min(from.y + from.h - 10.0);
+            pl.h = from.y + from.h - pl.y;
+        }
+        PlaneGrip::Y1 => pl.h = (snap(from.y + from.h + dv) - from.y).max(10.0),
+    }
+    normalize_plane(&mut pl);
+    if let (None, Some(back)) = (back_inside(e, from), back_inside(e, &pl)) {
+        let (su, sv, sn) = (along(back, u), along(back, v), along(back, n));
+        match grip {
+            PlaneGrip::Move => (pl.x, pl.y) = (pl.x + su, pl.y + sv),
+            PlaneGrip::Distance => pl.distance += sn,
+            PlaneGrip::X0 => (pl.x, pl.w) = (pl.x + su, pl.w - su),
+            PlaneGrip::X1 => pl.w += su,
+            PlaneGrip::Y0 => (pl.y, pl.h) = (pl.y + sv, pl.h - sv),
+            PlaneGrip::Y1 => pl.h += sv,
+        }
+    }
+    pl
+}
+
+/// How far the sheet of a plane has to move to be inside the walls of the cabinet
+/// (enclosure coordinates); none for a sheet that is inside.
+fn back_inside(e: &Enclosure, pl: &MountingPlane) -> Option<V3> {
+    let (lo, hi) = sheet_box(e, pl);
+    let t = e.wall();
+    let max = [e.width - t, e.height - t, e.depth - t];
+    let back: V3 = std::array::from_fn(|k| if lo[k] < t - 0.01 { t - lo[k] } else if hi[k] > max[k] + 0.01 { max[k] - hi[k] } else { 0.0 });
+    back.iter().any(|b| *b != 0.0).then_some(back)
+}
+
+/// The face of a cabinet a new plane is parallel to for a point clicked in the 3D view
+/// (enclosure coordinates): the face whose surface the point is on (the mounting plate,
+/// a side, the rear wall, the roof or the bottom), the mounting plate for any other
+/// point inside the cabinet (a device on it, a duct); none outside the cabinet.
+pub fn base_at(e: &Enclosure, q: V3) -> Option<Face> {
+    if e.is_room() || e.is_assembly() {
+        return None;
+    }
+    let on = |face: Face| {
+        let [x, y, z] = super::point_on_face(e, face, q);
+        let (w, h) = e.face_size(face);
+        (z.abs() <= 3.0 && x >= -1.0 && y >= -1.0 && x <= w + 1.0 && y <= h + 1.0).then_some((z.abs(), face))
+    };
+    let nearest = PLANE_BASES.into_iter().filter_map(on).min_by(|a, b| a.0.total_cmp(&b.0)).map(|b| b.1);
+    let inside = q[0] >= -1.0 && q[1] >= -1.0 && q[2] >= -1.0 && q[0] <= e.width + 1.0 && q[1] <= e.height + 1.0 && q[2] <= e.depth + 1.0;
+    nearest.or(inside.then_some(Face::Plate))
+}
+
+/// The plane whose sheet a point of the cabinet (enclosure coordinates) is on, as far
+/// as `tolerance` from it: what a click on a sheet in the 3D view selects.
+pub fn plane_at(e: &Enclosure, q: V3, tolerance: f32) -> Option<u64> {
+    e.planes.iter().find(|pl| {
+        let (lo, hi) = sheet_box(e, pl);
+        (0..3).all(|k| q[k] >= lo[k] - tolerance && q[k] <= hi[k] + tolerance)
+    }).map(|pl| pl.id)
+}
+
 /// The directions of x and y of a surface facing `n`, seen onto it.
 fn seen_onto(n: V3) -> (V3, V3) {
     if n[2] > 0.5 {

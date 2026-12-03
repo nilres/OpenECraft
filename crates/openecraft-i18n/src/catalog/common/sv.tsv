@@ -456,6 +456,7 @@ Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part picture	Artikelbild
 Part {}	Artikel {}
+Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Godkänd
@@ -471,6 +472,7 @@ Pin layout: {}	Stiftlayout: {}
 Pin side	Stiftsida
 Place	Plats
 Placement scheme	Placeringsschema
+Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
 Plot	Tomt
@@ -655,6 +657,7 @@ Summary	Sammanfattning
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
+Swing frame	Svängram
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbolic address	Symbolisk adress

@@ -456,6 +456,7 @@ Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part picture	Parça resmi
 Part {}	Parça {}
+Partition	Ayırma plakası
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Geçti
@@ -471,6 +472,7 @@ Pin layout: {}	Pin düzeni: {}
 Pin side	Pin tarafı
 Place	Yer
 Placement scheme	Yerleştirme şeması
+Plate on stand-offs	Mesafe parçalı plaka
 Plate standoff	Plaka mesafe parçası
 Plinth	Kaide
 Plot	Arsa
@@ -655,6 +657,7 @@ Summary	Özet
 Supplier	Tedarikçi
 Supply	Besleme
 Supply system	Besleme şebekesi
+Swing frame	Döner çerçeve
 Symbol	Sembol
 Symbol key	Sembol anahtarı
 Symbolic address	Sembolik adres

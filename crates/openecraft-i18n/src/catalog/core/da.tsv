@@ -1230,7 +1230,6 @@ Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
-Partition	Skillevæg
 Partition {}	Skillevæg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikler kræver data for effekttab til verifikation af temperaturstigning (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulssluttekontakt, begge retninger
@@ -1267,7 +1266,6 @@ Plant number	Anlægsnummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Anlægsstruktur efter IEC 81346 (funktioner og placeringer), sideafsnit, enstregsdiagram, en pumpe med direkte start og en med frekvensomformer, PLC-kort med digitale og analoge kanaler, et sensorstik og PLC-tildelingen.
 Plastic	Plast
 Plastic enclosure	Plastkapsling
-Plate on stand-offs	Plade på afstandsbolte
 Plate {}	Plade {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
@@ -1695,7 +1693,6 @@ Surge protection type	Type af overspændingsbeskyttelse
 Surge protection where required	Overspændingsbeskyttelse, hvor det kræves
 Surge protective device	Overspændingsbeskyttelse
 Surge suppressor	Overspændingsafleder
-Swing frame	Svingramme
 Swing frame {}	Svingramme {}
 Switch, 1-pole (installation)	Afbryder, 1-polet (installation)
 Switch-disconnector (single-line)	Lastadskiller (enstreget)

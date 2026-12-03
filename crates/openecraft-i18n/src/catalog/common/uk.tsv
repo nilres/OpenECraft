@@ -456,6 +456,7 @@ Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Пройдено
@@ -471,6 +472,7 @@ Pin layout: {}	Розташування контактів: {}
 Pin side	Сторона штирів
 Place	Місце
 Placement scheme	Схема розміщення
+Plate on stand-offs	Панель на стійках
 Plate standoff	Стійка панелі
 Plinth	Цоколь
 Plot	Ділянка
@@ -655,6 +657,7 @@ Summary	Короткий опис
 Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
+Swing frame	Поворотна рама
 Symbol	Символ
 Symbol key	Ключ символу
 Symbolic address	Символьна адреса

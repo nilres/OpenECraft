@@ -1202,7 +1202,6 @@ Part note	부품 메모
 Part numbers	부품 번호
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
-Partition	격벽
 Partition {}	격벽 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	온도 상승 검증을 위해 부품에 전력 손실 데이터가 필요합니다(IEC 61439-1, 10.10)
 Passing NO contact, both directions	순간 a접점, 양방향
@@ -1239,7 +1238,6 @@ Plant number	플랜트 번호
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346에 따른 플랜트 구조(기능 및 위치), 페이지 구역, 단선도, 직입 기동 펌프와 주파수 변환기 펌프, 디지털 및 아날로그 채널이 있는 PLC 카드, 센서 플러그 및 PLC 할당.
 Plastic	플라스틱
 Plastic enclosure	플라스틱 외함
-Plate on stand-offs	스페이서 위의 판
 Plate {}	판 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	부품이 지정된 커넥터: M12의 센서와 M8의 밸브, GX16 및 GX12 항공 커넥터의 팬과 온도 스위치, D-sub 9의 부저, 두 IDC 소켓 사이 리본 케이블의 조작 패널; 플러그 창은 각 플러그의 핀 배치를 결합면에 전선과 심선 색상으로 표시합니다.
 Plug data of {} without pins	핀이 없는 {}의 플러그 데이터
@@ -1665,7 +1663,6 @@ Surge protection type	서지 보호 유형
 Surge protection where required	필요한 곳의 서지 보호
 Surge protective device	서지 보호 장치
 Surge suppressor	서지 억제기
-Swing frame	회전 프레임
 Swing frame {}	회전 프레임 {}
 Switch, 1-pole (installation)	스위치, 단극(옥내 배선)
 Switch-disconnector (single-line)	부하 개폐기(단선)

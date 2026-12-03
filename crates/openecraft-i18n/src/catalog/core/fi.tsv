@@ -1230,7 +1230,6 @@ Part note	Osan huomautus
 Part numbers	Osanumerot
 Part {} is {} in the PLM system (used by {})	Osa {} on PLM-järjestelmässä tilassa {} (käyttäjä: {})
 Partial	Osittainen
-Partition	Väliseinä
 Partition {}	Väliseinä {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Osat tarvitsevat häviötehotiedot lämpenemän todentamista varten (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Pyyhkäisevä sulkeutuva kosketin, molempiin suuntiin
@@ -1267,7 +1266,6 @@ Plant number	Laitoksen numero
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Laitosrakenne IEC 81346:n mukaan (toiminnot ja sijainnit), sivuosiot, yksiviivakaavio, suoraan käynnistetty pumppu ja taajuusmuuttajalla ohjattu pumppu, logiikan kortit digitaali- ja analogiakanavineen, anturin liitin ja logiikan osoitteistus.
 Plastic	Muovi
 Plastic enclosure	Muovikotelo
-Plate on stand-offs	Levy välitapeilla
 Plate {}	Levy {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Liittimet osineen: anturi M12-liittimessä ja venttiili M8-liittimessä, tuuletin ja sen termostaatti GX16- ja GX12-liittimissä, summeri D-sub 9 -liittimessä ja ohjauspaneeli lattakaapelissa kahden IDC-liittimen välissä; liitinikkuna näyttää kunkin liittimen nastajärjestyksen liitinpinnoilla johtimien väreineen.
 Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
@@ -1695,7 +1693,6 @@ Surge protection type	Ylijännitesuojan tyyppi
 Surge protection where required	Ylijännitesuojaus, missä vaaditaan
 Surge protective device	Ylijännitesuoja
 Surge suppressor	Ylijännitesuoja
-Swing frame	Kääntökehys
 Swing frame {}	Kääntökehys {}
 Switch, 1-pole (installation)	Kytkin, 1-napainen (asennus)
 Switch-disconnector (single-line)	Kuormanerotin (yksinapainen)

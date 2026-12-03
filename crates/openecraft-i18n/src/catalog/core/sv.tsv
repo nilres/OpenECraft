@@ -1230,7 +1230,6 @@ Part note	Artikelanmärkning
 Part numbers	Artikelnummer
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
-Partition	Skiljevägg
 Partition {}	Skiljevägg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artiklar behöver data om effektförlust för verifieringen av temperaturstegring (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
@@ -1267,7 +1266,6 @@ Plant number	Anläggningsnummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Anläggningsstruktur enligt IEC 81346 (funktioner och placeringar), sidavsnitt, enlinjeschema, en pump med direktstart och en med frekvensomriktare, PLC-kort med digitala och analoga kanaler, ett givardon och PLC-tilldelningen.
 Plastic	Plast
 Plastic enclosure	Plastkapsling
-Plate on stand-offs	Plåt på distanser
 Plate {}	Plåt {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
@@ -1695,7 +1693,6 @@ Surge protection type	Typ av överspänningsskydd
 Surge protection where required	Överspänningsskydd där det krävs
 Surge protective device	Överspänningsskydd
 Surge suppressor	Överspänningsbegränsare
-Swing frame	Svängram
 Swing frame {}	Svängram {}
 Switch, 1-pole (installation)	Strömställare, 1-polig (installation)
 Switch-disconnector (single-line)	Lastfrånskiljare (enlinje)

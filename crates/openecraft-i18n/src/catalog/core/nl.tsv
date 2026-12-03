@@ -1231,7 +1231,6 @@ Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
-Partition	Scheidingswand
 Partition {}	Scheidingswand {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikelen hebben gegevens over vermogensverlies nodig voor de verificatie van de temperatuurstijging (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
@@ -1268,7 +1267,6 @@ Plant number	Installatienummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Installatiestructuur volgens IEC 81346 (functies en locaties), paginasecties, eenlijnschema, een pomp met directe start en een met frequentieregelaar, PLC-kaarten met digitale en analoge kanalen, een sensorstekker en de PLC-toewijzing.
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
-Plate on stand-offs	Plaat op afstandsbouten
 Plate {}	Plaat {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
@@ -1696,7 +1694,6 @@ Surge protection type	Type overspanningsbeveiliging
 Surge protection where required	Overspanningsbeveiliging waar vereist
 Surge protective device	Overspanningsbeveiliging
 Surge suppressor	Overspanningsbegrenzer
-Swing frame	Zwenkframe
 Swing frame {}	Zwenkframe {}
 Switch, 1-pole (installation)	Schakelaar, enkelpolig (installatie)
 Switch-disconnector (single-line)	Lastscheider (eenlijnig)

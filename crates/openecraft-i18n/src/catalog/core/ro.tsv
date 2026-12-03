@@ -1230,7 +1230,6 @@ Part note	Notă articol
 Part numbers	Numere de articol
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
-Partition	Perete despărțitor
 Partition {}	Perete despărțitor {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Articolele necesită date de putere disipată pentru verificarea încălzirii (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
@@ -1267,7 +1266,6 @@ Plant number	Număr instalație
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Structura instalației conform IEC 81346 (funcții și amplasamente), secțiuni de pagini, schemă monofilară, o pompă cu pornire directă și una cu convertizor de frecvență, carduri PLC cu canale digitale și analogice, un conector de senzor și alocarea PLC.
 Plastic	Plastic
 Plastic enclosure	Carcasă din plastic
-Plate on stand-offs	Placă pe distanțiere
 Plate {}	Placă {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
@@ -1695,7 +1693,6 @@ Surge protection type	Tip de protecție la supratensiune
 Surge protection where required	Protecție la supratensiuni unde este cerută
 Surge protective device	Dispozitiv de protecție la supratensiune
 Surge suppressor	Limitator de supratensiune
-Swing frame	Cadru rabatabil
 Swing frame {}	Cadru rabatabil {}
 Switch, 1-pole (installation)	Întrerupător, monopolar (instalații)
 Switch-disconnector (single-line)	Separator de sarcină (monofilar)
