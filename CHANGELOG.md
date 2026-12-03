@@ -71,6 +71,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (SolidCraft)*; exports `solidcraft` and `harness_solidcraft`): a component per
   enclosure or harness with a coloured mesh body per item, z up. The data portal files
   `.sc` files as 3D models.
+- **Readable T-junctions**: the wire to the second target of a directed T-junction now
+  bends into the junction's diagonal instead of starting at its point, so the branch
+  leaves the through wire at an angle and no longer looks like a small triangle. The
+  diagonal takes the wire's colour (wire colours by potential, two-colour wires) and
+  its selection; a wire between two T-junctions on neighbouring grid points bends at
+  both ends. The variants in the Properties pane and the T-junction tool show the same.
+  Crossings and bridges are drawn as before.
 - **Contact images that can be placed** (#386): the contact image of a thermal overload
   relay no longer lies on the conductor of its third pole: coils and overload relays draw
   it right of all their connection points. Dragging the contact image of a selected

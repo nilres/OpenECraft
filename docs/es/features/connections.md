@@ -159,7 +159,9 @@ una conexión cuyos símbolos la cablean en bucle (más hilos de los que necesit
 dispositivos, p. ej. los orígenes de dos piezas en T enfrentados a través de un hilo).
 
 El símbolo es una diagonal corta del origen al segundo destino (el primer destino está
-en línea recta); *Representación › Punto* dibuja en su lugar el punto de conexión
+en línea recta): el hilo hacia el segundo destino se dobla hacia la diagonal en lugar de
+empezar en el punto de la pieza en T, en su propio color, de modo que la derivación se
+lee de un vistazo; *Representación › Punto* dibuja en su lugar el punto de conexión
 habitual y conserva el encaminamiento. El panel de propiedades muestra las cuatro
 variantes como vistas previas con los destinos numerados, la dirección y los hilos de la
 conexión. Girar o reflejar el dibujo gira la pieza con sus hilos. Los símbolos de

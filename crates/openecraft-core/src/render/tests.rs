@@ -1081,3 +1081,143 @@ fn report_pages_without_their_report_say_so() {
     let svg = crate::svg::page_svg_with(&prj, &an, at);
     assert!(svg.contains("Frozen contents") && !svg.contains("is not available"));
 }
+
+/// Three wires leaving (100, 60) left, right and down, with a T-junction whose
+/// source is the stem (down), first target left and second target right.
+fn tee_page(dot: bool) -> Project {
+    let mut prj = Project::default();
+    let page = &mut prj.pages[0];
+    for (id, b) in [(1, p(60., 60.)), (2, p(140., 60.)), (3, p(100., 86.))] {
+        page.wires.push(Wire { id, a: p(100., 60.), b, ..Default::default() });
+    }
+    page.junctions.push(Junction { id: 4, pos: p(100., 60.), dir: TeeDir::Down, variant: 3, dot, ..Default::default() });
+    prj
+}
+
+/// The lines of the first page with their ink, `selected` items selected.
+fn drawn(prj: &Project, selected: &[u64]) -> Vec<(P, P, Ink)> {
+    let an = Analysis::with_builtin(prj);
+    let mut draw = Rec::default();
+    let opts = Opts { selected: selected.iter().copied().collect(), ..Default::default() };
+    draw_page(&mut draw, prj, &an.index, &an, 0, &opts);
+    draw.line_positions.into_iter().zip(draw.lines).map(|((a, b), ink)| (a, b, ink)).collect()
+}
+
+/// The inks of the lines from `a` to `b` (either way round).
+fn inks(lines: &[(P, P, Ink)], a: P, b: P) -> Vec<Ink> {
+    lines.iter().filter(|(x, y, _)| (x.same(a) && y.same(b)) || (x.same(b) && y.same(a))).map(|l| l.2).collect()
+}
+
+#[test]
+fn the_wire_to_the_second_target_of_a_t_junction_bends_into_its_diagonal() {
+    let lines = drawn(&tee_page(false), &[]);
+    // The branch leaves the stem at an angle, drawn once: by the wire.
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Wire]);
+    assert_eq!(inks(&lines, p(102., 60.), p(140., 60.)), vec![Ink::Wire]);
+    assert!(inks(&lines, p(100., 60.), p(140., 60.)).is_empty());
+    // The first target lies straight on.
+    assert_eq!(inks(&lines, p(100., 60.), p(60., 60.)), vec![Ink::Wire]);
+    assert_eq!(inks(&lines, p(100., 60.), p(100., 86.)), vec![Ink::Wire]);
+}
+
+#[test]
+fn the_diagonal_takes_the_selection_of_its_wire_and_of_its_junction() {
+    // The selected wire draws its diagonal selected, the junction adds none.
+    let lines = drawn(&tee_page(false), &[2]);
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Selected]);
+    assert_eq!(inks(&lines, p(102., 60.), p(140., 60.)), vec![Ink::Selected]);
+    // A selected junction draws its diagonal on top of the wire's.
+    let lines = drawn(&tee_page(false), &[4]);
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Wire, Ink::Selected]);
+}
+
+#[test]
+fn the_diagonal_takes_the_colour_of_its_wire() {
+    let mut prj = tee_page(false);
+    prj.wire_colors = true;
+    prj.pages[0].wires[1].color = "GNYE".into();
+    let an = Analysis::with_builtin(&prj);
+    let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open);
+    let parts = crate::potentials::color_parts(&colors[&2]);
+    assert_eq!(parts.len(), 2);
+    // Both colours of the green-yellow wire, the second dashed over the first.
+    let lines = drawn(&prj, &[]);
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), parts.iter().map(|c| Ink::Color(*c)).collect::<Vec<_>>());
+}
+
+#[test]
+fn a_t_junction_drawn_as_a_dot_keeps_its_wires_straight() {
+    let lines = drawn(&tee_page(true), &[]);
+    assert_eq!(inks(&lines, p(100., 60.), p(140., 60.)), vec![Ink::Wire]);
+    assert!(inks(&lines, p(100., 62.), p(102., 60.)).is_empty());
+}
+
+#[test]
+fn a_wire_running_through_a_t_junction_bends_into_its_diagonal_too() {
+    let mut prj = tee_page(false);
+    let page = &mut prj.pages[0];
+    page.wires.retain(|w| w.id == 3);
+    page.wires.push(Wire { id: 5, a: p(60., 60.), b: p(140., 60.), ..Default::default() });
+    let lines = drawn(&prj, &[]);
+    assert_eq!(inks(&lines, p(60., 60.), p(100., 60.)), vec![Ink::Wire]);
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Wire]);
+    assert_eq!(inks(&lines, p(102., 60.), p(140., 60.)), vec![Ink::Wire]);
+}
+
+#[test]
+fn a_short_wire_between_two_t_junctions_bends_at_both_ends() {
+    // Two T-junctions on neighbouring grid points whose second targets face each
+    // other across a 4 mm wire, drawn either way round.
+    for (a, b) in [(p(100., 60.), p(104., 60.)), (p(104., 60.), p(100., 60.))] {
+        let mut prj = Project::default();
+        let page = &mut prj.pages[0];
+        for (id, (s, e)) in [(p(60., 60.), p(100., 60.)), (a, b), (p(104., 60.), p(140., 60.)), (p(100., 60.), p(100., 86.)), (p(104., 60.), p(104., 86.))].into_iter().enumerate() {
+            page.wires.push(Wire { id: id as u64 + 1, a: s, b: e, ..Default::default() });
+        }
+        page.junctions.push(Junction { id: 10, pos: p(100., 60.), dir: TeeDir::Down, variant: 3, ..Default::default() });
+        page.junctions.push(Junction { id: 11, pos: p(104., 60.), dir: TeeDir::Down, variant: 4, ..Default::default() });
+        let lines = drawn(&prj, &[]);
+        // Two diagonals that meet in the middle of the wire, each drawn once.
+        assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Wire]);
+        assert_eq!(inks(&lines, p(104., 62.), p(102., 60.)), vec![Ink::Wire]);
+        assert!(inks(&lines, p(100., 60.), p(104., 60.)).is_empty());
+    }
+}
+
+#[test]
+fn a_wire_too_short_to_bend_leaves_the_diagonal_to_the_junction_in_its_ink() {
+    let mut prj = tee_page(false);
+    prj.pages[0].wires[1].b = p(101., 60.);
+    let lines = drawn(&prj, &[2]);
+    assert_eq!(inks(&lines, p(100., 60.), p(101., 60.)), vec![Ink::Selected]);
+    assert_eq!(inks(&lines, p(100., 62.), p(102., 60.)), vec![Ink::Selected]);
+}
+
+#[test]
+fn crossings_and_bridges_keep_their_wires_straight() {
+    for kind in [JunctionKind::Crossing, JunctionKind::Bridge] {
+        let mut prj = Project::default();
+        let page = &mut prj.pages[0];
+        for (id, b) in [(1, p(60., 60.)), (2, p(140., 60.)), (3, p(100., 20.)), (4, p(100., 100.))] {
+            page.wires.push(Wire { id, a: p(100., 60.), b, ..Default::default() });
+        }
+        page.junctions.push(Junction { id: 5, ..Junction::new(kind, p(100., 60.)) });
+        let lines = drawn(&prj, &[]);
+        for b in [p(60., 60.), p(140., 60.), p(100., 20.), p(100., 100.)] {
+            assert_eq!(inks(&lines, p(100., 60.), b), vec![Ink::Wire], "{kind:?} to {b:?}");
+        }
+    }
+}
+
+#[test]
+fn the_arms_of_a_preview_start_where_the_wires_do() {
+    let j = Junction { pos: p(0., 0.), dir: TeeDir::Down, variant: 3, ..Default::default() };
+    let arms = junction_arms(&j, 8.);
+    assert!(arms.iter().any(|(a, b)| a.same(p(2., 0.)) && b.same(p(8., 0.))));
+    assert!(arms.iter().any(|(a, b)| a.same(p(0., 0.)) && b.same(p(-8., 0.))));
+    assert!(arms.iter().any(|(a, b)| a.same(p(0., 0.)) && b.same(p(0., 8.))));
+    // Corners, crossings and dots keep all arms at the point.
+    for j in [Junction { dot: true, ..j.clone() }, Junction::new(JunctionKind::Crossing, p(0., 0.)), Junction::new(JunctionKind::Corner, p(0., 0.))] {
+        assert!(junction_arms(&j, 8.).iter().all(|(a, _)| a.same(p(0., 0.))));
+    }
+}

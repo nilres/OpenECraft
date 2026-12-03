@@ -162,7 +162,9 @@ en boucle (plus de fils que ses appareils n'en demandent, par exemple les source
 pièces en T qui se font face de part et d'autre d'un fil).
 
 Le symbole est une courte diagonale de la source à la seconde cible (la première cible
-est tout droit) ; *Représentation › Point* dessine à la place le point de connexion
+est tout droit) : le fil vers la seconde cible s'infléchit dans la diagonale au lieu de
+partir du point de la pièce en T, dans sa propre couleur, de sorte que la dérivation se
+lit d'un coup d'œil ; *Représentation › Point* dessine à la place le point de connexion
 habituel et garde le cheminement. Le panneau des propriétés montre les quatre variantes
 sous forme d'aperçus avec les cibles numérotées, la direction, et les fils de la liaison.
 Faire pivoter ou refléter le dessin tourne la pièce avec ses fils. Les symboles de
