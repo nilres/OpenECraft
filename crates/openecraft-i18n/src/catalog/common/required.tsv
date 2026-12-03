@@ -9,12 +9,14 @@
 3D view	3D-Ansicht	Vue 3D	Vista 3D
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
+A scenario named {} already exists	Ein Szenario mit dem Namen {} existiert bereits	Un scénario nommé {} existe déjà	Ya existe un escenario llamado {}
 A section cannot be moved into itself	Ein Abschnitt kann nicht in sich selbst verschoben werden	Une section ne peut pas être déplacée dans elle-même	Una sección no puede moverse dentro de sí misma
 Above	Oberhalb	Au-dessus	Arriba
 Above {} V: no SELV or PELV	Über {} V: keine SELV oder PELV	Au-delà de {} V : ni TBTS ni TBTP	Por encima de {} V: ni MBTS ni MBTP
 Access token	Zugriffstoken	Jeton d'accès	Token de acceso
 Accessories	Zubehör	Accessoires	Accesorios
 Accessory	Zubehör	Accessoire	Accesorio
+Actuated	Betätigt	Actionné	Accionado
 Actuator	Stellantrieb	Actionneur	Actuador
 Add	Hinzufügen	Ajouter	Añadir
 Add a PDF of all pages	Ein PDF aller Seiten hinzufügen	Ajouter un PDF de toutes les pages	Añadir un PDF de todas las páginas
@@ -444,6 +446,7 @@ Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf j
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummeriert die Betriebsmittelkennzeichen je Struktur und Kennbuchstabe in Schaltplanreihenfolge (Seite, Spalte, von oben nach unten)	Numérote les repères d'appareils par structure et lettre repère dans l'ordre du schéma (page, colonne, de haut en bas)	Numera las identificaciones de dispositivos por estructura y letra de código en el orden del esquema (página, columna, de arriba abajo)
 OK	OK	OK	OK
 Off	Aus	Désactivé	Desactivado
+On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wird ohne Gewährleistung bereitgestellt. Seine Berechnungen und Prüfungen unterstützen die Planung; eine Fachkraft muss die Ergebnisse anhand der geltenden Normen und Vorschriften prüfen.	OpenECraft est fourni sans garantie. Ses calculs et ses contrôles assistent l'étude ; une personne qualifiée doit vérifier les résultats au regard des normes et des règlements applicables.	OpenECraft se ofrece sin garantía. Sus cálculos y comprobaciones ayudan en el diseño; una persona cualificada debe verificar los resultados conforme a las normas y los reglamentos aplicables.
@@ -664,6 +667,7 @@ Signed in as {}	Angemeldet als {}	Connecté en tant que {}	Sesión iniciada como
 Signed in as {} ({})	Angemeldet als {} ({})	Connecté en tant que {} ({})	Sesión iniciada como {} ({})
 Signed out	Abgemeldet	Déconnecté	Sesión cerrada
 Signing in…	Anmeldung…	Connexion…	Iniciando sesión…
+Simulation	Simulation	Simulation	Simulación
 Single-line / multi-line	Einpolig / allpolig	Unifilaire / multifilaire	Unifilar / multifilar
 Single-line diagram	Übersichtsschaltplan	Schéma unifilaire	Esquema unifilar
 Site	Grundstück	Terrain	Parcela

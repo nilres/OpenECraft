@@ -1,0 +1,134 @@
+use super::*;
+use crate::session::Session;
+use openecraft_core::model::simulation::Scenario;
+use openecraft_core::render::Ink;
+
+fn relay() -> (Session, Plugins) {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::sample::example("self_holding_relay").unwrap(), None);
+    s.refresh(&plugins, false);
+    // The analysis of an opened project is built in the background.
+    let start = std::time::Instant::now();
+    while s.opening().is_some() {
+        assert!(start.elapsed().as_secs() < 120, "the analysis is not ready");
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        s.refresh(&plugins, false);
+    }
+    (s, plugins)
+}
+
+fn device(sim: &Simulator, tag: &str) -> usize {
+    sim.run().unwrap().circuit().find_device(tag).unwrap()
+}
+
+#[test]
+fn a_clicked_push_button_is_released_by_itself() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    assert!(!sim.running() && sim.live(&s.prj, &s.analysis, s.page).is_none());
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let (start, k1) = (device(&sim, "-S2"), device(&sim, "-K1"));
+    assert_eq!(sim.operate(start, false), Operated::Tapped);
+    assert!(sim.run().unwrap().is_on(start));
+    sim.tick(0.1);
+    assert!(sim.run().unwrap().is_on(start) && sim.run().unwrap().is_on(k1));
+    sim.tick(0.5);
+    assert!(!sim.run().unwrap().is_on(start), "released after the tap");
+    assert!(sim.run().unwrap().is_on(k1), "the relay holds itself");
+    assert_eq!(sim.operate(k1, false), Operated::Fixed);
+}
+
+#[test]
+fn switches_and_held_buttons_stay_where_they_are_put() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let (breaker, start) = (device(&sim, "-F1"), device(&sim, "-S2"));
+    assert_eq!(sim.operate(breaker, false), Operated::Set(false));
+    assert_eq!(sim.operate(breaker, false), Operated::Set(true));
+    assert_eq!(sim.operate(start, true), Operated::Set(true));
+    sim.tick(2.0);
+    assert!(sim.run().unwrap().is_on(start));
+    assert_eq!(sim.operate(start, true), Operated::Set(false));
+}
+
+#[test]
+fn the_time_stands_still_while_paused_and_runs_slower_at_a_lower_speed() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    sim.tick(1.0);
+    sim.start(&s.prj, &s.analysis, &plugins);
+    sim.paused = true;
+    sim.tick(1.0);
+    assert_eq!(sim.run().unwrap().time(), 0.0);
+    sim.step();
+    assert!((sim.run().unwrap().time() - STEP).abs() < 1e-9);
+    sim.paused = false;
+    sim.set_speed(0.1);
+    assert_eq!(sim.speed(), 0.1);
+    sim.tick(1.0);
+    assert!((sim.run().unwrap().time() - STEP - 0.1).abs() < 1e-9);
+    sim.set_speed(3.0);
+    assert_eq!(sim.speed(), 1.0, "an unknown speed is the real one");
+    sim.stop();
+    assert!(!sim.running());
+}
+
+#[test]
+fn the_page_shows_the_state_and_a_changed_project_starts_at_rest_again() {
+    let (mut s, plugins) = relay();
+    let mut sim = Simulator::default();
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let before = sim.live(&s.prj, &s.analysis, s.page).unwrap();
+    assert!(!before.wires.is_empty());
+    let start = device(&sim, "-S2");
+    sim.operate(start, true);
+    sim.tick(0.5);
+    let after = sim.live(&s.prj, &s.analysis, s.page).unwrap();
+    assert_ne!(before, after);
+    assert!(after.symbols.values().any(|i| *i == Ink::Color(openecraft_core::simulation::live::WORKING)));
+    let symbol = s.prj.pages[s.page].symbols.iter().find(|x| x.tag.ends_with("-S2")).unwrap().id;
+    assert_eq!(sim.device_of(symbol), Some(start));
+    assert!(!sim.follow(&s.prj, &s.analysis, &plugins), "nothing changed");
+    s.prj.info.name = "Changed".into();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    assert!(sim.follow(&s.prj, &s.analysis, &plugins));
+    assert_eq!(sim.live(&s.prj, &s.analysis, s.page).unwrap(), before);
+}
+
+#[test]
+fn a_scenario_is_played_from_rest_and_its_end_stays_shown() {
+    let (mut s, plugins) = relay();
+    let steps = openecraft_core::simulation::scenario::parse("press -S2; wait 0.2; release -S2; wait 0.5; expect -K1 on; expect -P2 works").unwrap();
+    s.prj.simulation.scenarios.push(Scenario { name: "Start".into(), steps, ..Default::default() });
+    let mut sim = Simulator::default();
+    assert!(!sim.play(&s.prj, &s.analysis, &plugins, "Stop"));
+    assert!(sim.play(&s.prj, &s.analysis, &plugins, "Start"));
+    assert!(sim.running() && sim.paused);
+    let (name, played) = sim.played.clone().unwrap();
+    assert_eq!((name.as_str(), played.len()), ("Start", 6));
+    assert!(played[4].failure.is_none() && played[5].failure.is_some());
+    let k1 = device(&sim, "-K1");
+    assert!(sim.run().unwrap().is_on(k1));
+}
+
+#[test]
+fn the_devices_are_listed_with_their_state_and_values() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    assert!(sim.devices().is_empty());
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let row = |sim: &Simulator, tag: &str| sim.devices().into_iter().find(|d| d.tag.ends_with(tag)).unwrap();
+    let (k1, s2, p2) = (row(&sim, "-K1"), row(&sim, "-S2"), row(&sim, "-P2"));
+    assert!(!k1.on && !k1.operable && k1.voltage < 0.5, "the coil has no voltage: {k1:?}");
+    assert!(!s2.on && s2.operable);
+    assert!(p2.on && !p2.operable && p2.voltage > 20.0 && p2.power > 0.0, "{p2:?}");
+    let (page, id) = k1.place.unwrap();
+    assert!(s.prj.pages[page].symbols.iter().any(|x| x.id == id && x.tag.ends_with("-K1")));
+    sim.operate(s2.device, true);
+    sim.tick(0.5);
+    let k1 = row(&sim, "-K1");
+    assert!(k1.on && k1.current > 0.0 && k1.voltage > 20.0, "{k1:?}");
+    assert!(!row(&sim, "-P2").on && row(&sim, "-P1").on);
+}

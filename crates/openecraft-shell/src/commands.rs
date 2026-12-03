@@ -145,6 +145,7 @@ pub enum Cmd {
     WorkspaceMounting,
     WorkspaceReview,
     WorkspacePreplanning,
+    WorkspaceSimulation,
     SavedWorkspaces,
     SaveWorkspace,
     ResetLayout,
@@ -218,6 +219,7 @@ pub enum Cmd {
     ManagePlugins,
     PluginCommands,
     Assistant,
+    SimulationPane,
     Help,
     Tutorial,
     About,
@@ -294,6 +296,12 @@ pub enum Cmd {
     MountingMode,
     WiringExport,
     TabletMode,
+    // Simulation
+    SimulationRun,
+    SimulationPause,
+    SimulationStep,
+    SimulationReset,
+    SimulationSpeed,
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
@@ -657,6 +665,9 @@ pub static ALL: &[Def] = &[
     d(C::WorkspaceMounting, "workspace_mounting", tr_const!("Mounting"), I::Mounting).toggle(),
     d(C::WorkspaceReview, "workspace_review", tr_const!("Review"), I::Comment).toggle(),
     d(C::WorkspacePreplanning, "workspace_preplanning", tr_const!("Pre-planning"), I::Preplanning).toggle(),
+    d(C::WorkspaceSimulation, "workspace_simulation", tr_const!("Simulation"), I::Simulation)
+        .toggle()
+        .tip(tr_const!("Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays")),
     d(C::SavedWorkspaces, "saved_workspaces", tr_const!("Workspaces"), I::Workspace).menu(),
     d(C::SaveWorkspace, "save_workspace", tr_const!("Save workspace…"), I::Save)
         .tip(tr_const!("Saves the workspace, the arrangement of the panels and the open windows")),
@@ -772,6 +783,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")
         .tip(tr_const!("Chat with an AI model of your choice that reads the project and changes it with your approval")),
+    d(C::SimulationPane, "simulation_pane", tr_const!("Simulation control"), I::Simulation)
+        .tool(ToolPane::Simulation)
+        .tip(tr_const!("The devices of the simulation with their state, voltage and current, and the scenarios of the project")),
     d(C::Help, "help", tr_const!("Help"), I::Help).tool(ToolPane::Help).keys("F1").tip(tr_const!("Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use")),
     d(C::Tutorial, "tutorial", tr_const!("Tutorial"), I::Book).tip(tr_const!("The tutorial in 13 chapters, from the first project to the automation")),
     d(C::About, "about", tr_const!("About OpenECraft"), I::Info).tip(tr_const!("Version and project page")),
@@ -927,6 +941,17 @@ pub static ALL: &[Def] = &[
     d(C::MountingMode, "mounting_mode", tr_const!("Mounting"), I::Mounting).toggle(),
     d(C::WiringExport, "wiring_export", tr_const!("Export CSV"), I::Download),
     d(C::TabletMode, "tablet_mode", tr_const!("Tablet mode"), I::Tablet).toggle().tip(tr_const!("Larger texts and buttons for a touch screen at the workbench")),
+    // ---------------------------------------------------------------- simulation
+    d(C::SimulationRun, "simulation_run", tr_const!("Run"), I::Play)
+        .toggle()
+        .keys("F5")
+        .tip(tr_const!("Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited")),
+    d(C::SimulationPause, "simulation_pause", tr_const!("Pause"), I::Pause).toggle().tip(tr_const!("Holds the time of the simulation; devices can still be operated")),
+    d(C::SimulationStep, "simulation_step", tr_const!("Single step"), I::StepForward).tip(tr_const!("Lets 10 ms of the simulation pass while it is paused")),
+    d(C::SimulationReset, "simulation_reset", tr_const!("Reset"), I::Undo).tip(tr_const!("Puts every device of the simulation back to rest and its time to zero")),
+    d(C::SimulationSpeed, "simulation_speed", tr_const!("Simulation speed"), I::Clock)
+        .menu()
+        .tip(tr_const!("How fast the time of the simulation runs: slower to watch relays and timers")),
 ];
 
 /// Commands that change what the panel layout view shows or does: they bring it to the

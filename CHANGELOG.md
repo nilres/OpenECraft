@@ -17,8 +17,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   reports *Simulation: voltages and currents* and *Simulation: scenarios* list the
   results. Command line and MCP: `simulate`, `list_simulation_devices`,
   `set_simulation_scenario`, `list_simulation_scenarios`, `delete_simulation_scenario`
-  and, step by step, `simulation_step`, `get_simulation_state`, `stop_simulation`. Plugins add **device models** that tell the simulation what a symbol
-  is in the circuit (`Registry::device_model`, `device_models` of external plugins).
+  and, step by step, `simulation_step`, `get_simulation_state`, `stop_simulation`.
+  Plugins add **device models** that tell the simulation what a symbol is in the circuit
+  (`Registry::device_model`, `device_models` of external plugins). The editor has a
+  **Simulation workspace** (Tools › Simulation, F5 runs and ends it): the page shows the
+  running simulation, live wires red, the return path blue, dead wires grey, working
+  loads orange and actuated contacts green with the paths they close. A click on a push
+  button presses it for a moment (Shift+click keeps it pressed), a click on a switch, a
+  protective device or a sensor changes it over. The time can be paused, stepped by
+  10 ms, reset and slowed down to 1/100; the pane *Simulation control* lists the devices
+  with their state, voltage and current and the scenarios of the project, which are
+  written, played and checked there. While the simulation runs the pages cannot be
+  edited; a changed project starts at rest again.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

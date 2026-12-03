@@ -432,6 +432,7 @@ impl App {
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::Assistant => self.assistant_pane(ui),
+            T::Simulation => self.simulation_pane(ui),
         }
     }
 
@@ -482,6 +483,7 @@ impl App {
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
+        self.simulation_on_page(page);
         let out = self.editor.ui(ui, &mut self.session.prj, page, idx, &self.session.analysis);
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
@@ -528,7 +530,11 @@ impl App {
         if let Some(input) = out.review {
             self.review_input(input);
         } else if let Some(at) = out.clicked {
-            self.review_pick(at);
+            if self.simulation.sim.running() {
+                self.simulation_click(&ctx, page, at);
+            } else {
+                self.review_pick(at);
+            }
         }
     }
 

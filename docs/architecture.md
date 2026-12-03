@@ -125,8 +125,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    that tell what a symbol is, the built-in ones of `simulation::devices` and those of
    plugins, `simulation::ratings` reads the data of the devices, `simulation::scenario`
    plays the scenarios stored in the project (`model::simulation`: steps that operate
-   devices, let time pass and say what is expected) and `simulation::reports` makes the
-   tables and the issues of the project check of them), …
+   devices, let time pass and say what is expected), `simulation::reports` makes the
+   tables and the issues of the project check of them and `simulation::live` is what a
+   page shows of a run: the colours of its wires and symbols and the conducting paths,
+   drawn through `render::Draw`), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
@@ -168,6 +170,12 @@ refer to each other (the registry kinds take an `&Analysis`).
   (`netlist::Scans`, keyed by page id and a fingerprint of its wires and symbols), so
   a change scans only the changed pages again; the checks run on several threads where
   the platform has them (`analysis::par_map`, sequential in the browser).
+- `crates/openecraft-session/src/simulator.rs` holds the running simulation of the open
+  project (`Simulator`): built from the analysis with the device models of the plugins,
+  advanced with the clock, operated by clicks (a push button is released by itself) and
+  started anew when the project changes. It is not part of the project and not saved.
+  `openecraft/src/app/simulation_ui.rs` adds the Simulation workspace: the page shows
+  `Simulator::live` through `Editor::live` and cannot be edited meanwhile.
 - `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up

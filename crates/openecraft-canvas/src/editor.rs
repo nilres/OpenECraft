@@ -639,6 +639,10 @@ pub struct Editor {
     pub read_only: bool,
     /// Why the page is read only (shown on the page instead of the hint of generated pages).
     pub read_only_reason: String,
+    /// What the page shows of a running simulation (set by the application before
+    /// every frame): its colours replace the ones of the wires and symbols, the
+    /// conducting paths are drawn and nothing shows as selected.
+    pub live: Option<openecraft_core::simulation::live::Live>,
     /// Comments and markup are drawn.
     pub review_layer: bool,
     /// Selected comment or markup.
@@ -713,6 +717,7 @@ impl Default for Editor {
             page_links_of: None,
             place_tag: None,
             place_part: None,
+            live: None,
             read_only: false,
             read_only_reason: String::new(),
             review_layer: true,
@@ -1452,9 +1457,18 @@ impl Editor {
                 opts.highlight_wires = net.wires.iter().map(|w| w.1).collect::<HashSet<u64>>();
             }
         }
+        if let Some(live) = &self.live {
+            opts.selected.clear();
+            opts.highlight_wires.clear();
+            opts.wire_inks = live.wires.clone();
+            opts.symbol_inks = live.symbols.clone();
+        }
         let origin = rect.min + self.offset;
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
         render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
+        if let Some(live) = &self.live {
+            openecraft_core::simulation::live::draw(&mut d, live);
+        }
         self.page_links = std::mem::take(&mut d.links);
         self.page_links_of = Some(prj.pages[page_i].id);
         self.paint_plan_marks(&painter, rect, &pal);

@@ -121,6 +121,10 @@ pub const SMALL_SIZE: f32 = 1.8;
 pub struct Opts {
     pub selected: BTreeSet<u64>,
     pub highlight_wires: HashSet<u64>,
+    /// Colours that replace the ones of wires and of symbols (by id) unless they are
+    /// selected: the state of a running simulation.
+    pub wire_inks: std::collections::HashMap<u64, Ink>,
+    pub symbol_inks: std::collections::HashMap<u64, Ink>,
     pub show_pins: bool,
     /// Revision marks for changes since the last revision are drawn unless hidden.
     pub hide_revision_marks: bool,
@@ -216,7 +220,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
     let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        let ink = if opts.selected.contains(&s.id) { Ink::Selected } else { Ink::Line };
+        let ink = if opts.selected.contains(&s.id) { Ink::Selected } else { opts.symbol_inks.get(&s.id).copied().unwrap_or(Ink::Line) };
         draw_page_symbol(d, prj, idx, page_i, structured, &def, s, ink);
         if opts.show_pins {
             for i in 0..def.pins.len() {
@@ -794,7 +798,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
         } else if opts.highlight_wires.contains(&w.id) {
             Ink::Highlight
         } else {
-            Ink::Wire
+            opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
         let parts = colors.get(&w.id).map(|c| crate::potentials::color_parts(c)).unwrap_or_default();
         let strokes = jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump);
