@@ -464,6 +464,7 @@ Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Megfelelt
@@ -479,6 +480,8 @@ Pin layout: {}	Lábelrendezés: {}
 Pin side	Tűoldal
 Place	Hely
 Placement scheme	Elhelyezési séma
+Plate on stand-offs	Lap távtartókon
+Plate standoff	Laptávtartó
 Plinth	Lábazat
 Plot	Telek
 Plot frame	Rajzkeret
@@ -647,6 +650,7 @@ Socket side	Hüvelyoldal
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
 Source	Forrás
+Stand-offs	Távtartók
 Standard	Szabvány
 Start	Kezdés
 Start page	Kezdőlap
@@ -664,6 +668,7 @@ Summary	Összefoglalás
 Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
+Swing frame	Lengőkeret
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
 Symbolic address	Szimbolikus cím
@@ -792,6 +797,7 @@ the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
 yes	igen
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
