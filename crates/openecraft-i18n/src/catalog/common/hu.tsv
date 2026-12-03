@@ -449,6 +449,7 @@ Page {} is locked	A(z) {} oldal zárolva van
 Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
 Pages	Oldalak
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Oldalak: nevek és tartományok, pl. 1-3, 5 (alapértelmezés: minden oldal)
 Panel layout	Szekrényelrendezés
 Parameter {} has the wrong type	A(z) {} paraméter típusa hibás
 Part	Alkatrész

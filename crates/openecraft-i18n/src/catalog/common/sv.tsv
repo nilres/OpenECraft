@@ -449,6 +449,7 @@ Page {} is locked	Sida {} är låst
 Page {} of {}	Sida {} av {}
 Page {}: {}	Sida {}: {}
 Pages	Sidor
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sidor: namn och intervall, t.ex. 1-3, 5 (standard: alla sidor)
 Panel layout	Skåplayout
 Parameter {} has the wrong type	Parametern {} har fel typ
 Part	Artikel

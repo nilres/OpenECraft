@@ -1205,7 +1205,6 @@ Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexist
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Stránky: názvy a rozsahy, např. 1-3, 5 (výchozí: všechny stránky)
 Panel 1	Rozváděč 1
 Panel 2	Rozváděč 2
 Panel layout in 3D (IFC)	Rozvržení rozváděče ve 3D (IFC)

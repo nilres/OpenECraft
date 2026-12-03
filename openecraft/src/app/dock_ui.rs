@@ -433,6 +433,7 @@ impl App {
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
+            T::Timing => self.simulation_timing_pane(ui),
         }
     }
 
@@ -512,6 +513,9 @@ impl App {
         }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
+        }
+        if let Some(resp) = &out.response {
+            self.simulation_hover(resp, page);
         }
         if let Some(resp) = &out.response {
             // A right click while the menu is open closes it; the next frame opens it

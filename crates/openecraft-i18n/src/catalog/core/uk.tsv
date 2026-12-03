@@ -1205,7 +1205,6 @@ Page {}: its enclosure no longer exists	Сторінка {}: її корпус �
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Сторінки: назви та діапазони, напр. 1-3, 5 (за замовчуванням: усі сторінки)
 Panel 1	Шафа 1
 Panel 2	Шафа 2
 Panel layout in 3D (IFC)	Компонування шафи в 3D (IFC)

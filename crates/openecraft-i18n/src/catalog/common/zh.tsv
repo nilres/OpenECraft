@@ -446,6 +446,7 @@ Page {} is locked	页 {} 已锁定
 Page {} of {}	第 {} 页，共 {} 页
 Page {}: {}	页 {}：{}
 Pages	页
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	页：名称和范围，例如 1-3, 5（默认：所有页）
 Panel layout	安装板布局
 Parameter {} has the wrong type	参数 {} 的类型错误
 Part	部件

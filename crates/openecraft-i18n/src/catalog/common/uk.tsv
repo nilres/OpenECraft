@@ -449,6 +449,7 @@ Page {} is locked	Сторінку {} заблоковано
 Page {} of {}	Сторінка {} з {}
 Page {}: {}	Сторінка {}: {}
 Pages	Сторінки
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Сторінки: назви та діапазони, напр. 1-3, 5 (за замовчуванням: усі сторінки)
 Panel layout	Компонування шафи
 Parameter {} has the wrong type	Параметр {} має неправильний тип
 Part	Виріб

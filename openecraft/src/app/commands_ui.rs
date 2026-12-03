@@ -71,7 +71,7 @@ impl App {
             Cmd::LayoutCoversOff => openecraft_core::panel::fit::covers(&self.session.prj, None) != (0, 0),
             Cmd::LayoutDoorOpen => self.panel_ui.view == crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
             Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts => self.panel_ui.view == crate::panel_ui::View::ThreeD,
-            Cmd::SimulationPause | Cmd::SimulationReset => self.simulation.sim.running(),
+            Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
             _ => true,
         }
@@ -658,6 +658,7 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [
                     (tr("New schematic page"), PageKind::Schematic),

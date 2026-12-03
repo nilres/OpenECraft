@@ -1,16 +1,20 @@
 //! Simulation: the scenarios of the project, a simulation played from steps, the
-//! devices of the circuit, the check of the scenarios and the reports. The circuit is
-//! built with the device models of all plugins of the host.
+//! devices of the circuit, the check of the scenarios, the reports and the exports
+//! (pages with the live state, the timing diagram, the recorded values). The circuit
+//! is built with the device models of all plugins of the host.
 
 use super::{add_commands, info, Spec};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
+use openecraft_core::analysis::Analysis;
+use openecraft_core::ext::Export;
 use openecraft_core::model::simulation::{Scenario, Step};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::simulation::models::{self, Model};
 use openecraft_core::simulation::scenario::{self, Failure, Played};
-use openecraft_core::simulation::{reports, Circuit, Drive, Run};
+use openecraft_core::simulation::trace::Recorder;
+use openecraft_core::simulation::{reports, snapshot, Circuit, Drive, Run};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::sync::{Arc, RwLock};
@@ -37,6 +41,8 @@ fn current(models: &Models) -> Vec<Model> {
 pub const STEPS: &str =tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>");
 
 const SIMULATE: &[Param] = &[optional("scenario", Kind::Str, tr_const!("Name of a scenario of the project to play")), optional("steps", Kind::Str, STEPS)];
+const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
+const PAGES: Param = optional("pages", Kind::Str, tr_const!("Pages: names and ranges, e.g. 1-3, 5 (default: all pages)"));
 
 impl Plugin for Simulation {
     fn info(&self) -> Info {
@@ -67,8 +73,64 @@ impl Plugin for Simulation {
         reg.report("simulation_assumptions", tr_const!("Simulation: assumed values"), move |prj, an| Ok(reports::assumptions(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.report("simulation_scenarios", tr_const!("Simulation: scenarios"), move |prj, an| Ok(reports::scenarios(prj, &an.netlist, &current(&m))));
+        self.exporters(reg);
         Ok(())
     }
+}
+
+impl Simulation {
+    /// The exports show the circuit after a scenario or steps, at rest without.
+    fn exporters(&self, reg: &mut Registry) {
+        let with = |first: Param| [&[first][..], SIMULATE].concat();
+        let m = self.models.clone();
+        reg.exporter_with("simulation_svg", tr_const!("Simulation: page in the simulated state (SVG)"), "svg", false, with(PAGE), move |prj, an, a| {
+            let name = a.req("page");
+            let page = openecraft_core::page_select::find_page(prj, name)?.ok_or_else(|| tr_fmt!("No page named {}", name))?;
+            let (run, _) = recorded(prj, an, a, &current(&m))?;
+            Ok(Export::Text(snapshot::page_svg(&run, prj, an, page)))
+        });
+        let m = self.models.clone();
+        reg.exporter_with("simulation_pdf", tr_const!("Simulation: pages in the simulated state (PDF)"), "pdf", false, with(PAGES), move |prj, an, a| {
+            let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+            let (run, _) = recorded(prj, an, a, &current(&m))?;
+            Ok(Export::Text(snapshot::pages_pdf(&run, prj, an, &pages)))
+        });
+        let m = self.models.clone();
+        reg.exporter_with("simulation_timing", tr_const!("Simulation: timing diagram (SVG)"), "svg", false, SIMULATE.to_vec(), move |prj, an, a| {
+            let (run, rec) = recorded(prj, an, a, &current(&m))?;
+            Ok(Export::Text(snapshot::timing_svg(&changed(rec), run.time())))
+        });
+        let m = self.models.clone();
+        reg.exporter_with("simulation_traces", tr_const!("Simulation: recorded values (CSV)"), "csv", false, SIMULATE.to_vec(), move |prj, an, a| {
+            let (run, rec) = recorded(prj, an, a, &current(&m))?;
+            Ok(Export::Text(changed(rec).csv(run.time())))
+        });
+    }
+}
+
+/// The devices that changed their state: the rows worth showing.
+fn changed(rec: Recorder) -> Recorder {
+    Recorder { traces: rec.traces.into_iter().filter(|t| t.points.len() > 1).collect() }
+}
+
+/// The steps the parameters ask for: a scenario of the project or steps as text.
+fn steps_of(prj: &Project, a: &Args) -> Result<Vec<Step>, String> {
+    Ok(match (a.str("scenario"), a.str("steps")) {
+        (Some(name), _) => prj.simulation.scenario(name).ok_or_else(|| tr_fmt!("No scenario named {}", name))?.steps.clone(),
+        (None, Some(text)) => scenario::parse(text)?,
+        (None, None) => Vec::new(),
+    })
+}
+
+/// Plays what the parameters ask for and records the states of the devices.
+fn recorded(prj: &Project, an: &Analysis, a: &Args, models: &[Model]) -> Result<(Run, Recorder), String> {
+    let steps = steps_of(prj, a)?;
+    let mut rec: Option<Recorder> = None;
+    let outcome = scenario::play_with(Circuit::build_with(prj, &an.netlist, models), &steps, &mut |run| match rec.as_mut() {
+        Some(rec) => rec.sample(run),
+        None => rec = Some(Recorder::states(run)),
+    });
+    Ok((outcome.run, rec.unwrap_or_default()))
 }
 
 pub static COMMANDS: &[Spec] = &[
@@ -134,11 +196,7 @@ pub fn circuit(prj: &Project, models: &[Model]) -> Circuit {
 }
 
 fn simulate(prj: &mut Project, a: &Args, models: &[Model]) -> Result<Value, String> {
-    let steps = match (a.str("scenario"), a.str("steps")) {
-        (Some(name), _) => prj.simulation.scenario(name).ok_or_else(|| tr_fmt!("No scenario named {}", name))?.steps.clone(),
-        (None, Some(text)) => scenario::parse(text)?,
-        (None, None) => Vec::new(),
-    };
+    let steps = steps_of(prj, a)?;
     let outcome = scenario::play(circuit(prj, models), &steps);
     Ok(json!({ "passed": outcome.passed(), "steps": steps_json(&steps, &outcome.steps), "state": state_json(&outcome.run) }))
 }

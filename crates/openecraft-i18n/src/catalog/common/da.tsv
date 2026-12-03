@@ -449,6 +449,7 @@ Page {} is locked	Side {} er låst
 Page {} of {}	Side {} af {}
 Page {}: {}	Side {}: {}
 Pages	Sider
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sider: navne og intervaller, f.eks. 1-3, 5 (standard: alle sider)
 Panel layout	Tavlelayout
 Parameter {} has the wrong type	Parameteren {} har den forkerte type
 Part	Artikel

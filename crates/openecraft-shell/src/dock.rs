@@ -115,11 +115,13 @@ pub enum ToolPane {
     Assistant,
     /// The devices of the running simulation and the scenarios of the project.
     Simulation,
+    /// The timing diagram of the running simulation.
+    Timing,
 }
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 40] = [
+    pub const ALL: [ToolPane; 41] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -160,6 +162,7 @@ impl ToolPane {
         ToolPane::PluginCommands,
         ToolPane::Assistant,
         ToolPane::Simulation,
+        ToolPane::Timing,
     ];
 
     /// Narrow tools open beside the navigators and the properties; the others are wide
@@ -272,7 +275,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
             tr_const!("Project data"),
             tools(&[T::Reports, T::ReportBlocks, T::Tables, T::Revisions, T::Compare, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
-        (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
+        (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
         (tr_const!("Plugins"), tools(&[T::PluginCommands, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Help])),
@@ -405,8 +408,10 @@ pub fn default_tree_for(workspace: Workspace) -> Tree<Pane> {
         Workspace::Simulation => {
             let nav = tabs(&mut tiles, &[Pane::Navigator(LeftTab::Pages), Pane::Navigator(LeftTab::Devices)]);
             let page = tabs(&mut tiles, &[Pane::Page]);
+            let timing = tabs(&mut tiles, &[Pane::Tool(ToolPane::Timing)]);
+            let center = linear(&mut tiles, LinearDir::Vertical, &[(page, 3.0), (timing, 1.0)]);
             let control = tabs(&mut tiles, &[Pane::Tool(ToolPane::Simulation)]);
-            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 230.0), (page, 910.0), (control, 340.0)])
+            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 230.0), (center, 910.0), (control, 340.0)])
         }
     };
     Tree::new(egui::Id::unique(("dock", workspace.key())), root, tiles)

@@ -46,7 +46,7 @@ fn wires_show_whether_they_are_live_the_return_path_or_dead() {
     let live = live_of(&l, &[]);
     let inks: Vec<Ink> = l.wires.iter().map(|w| live.wires[w]).collect();
     assert_eq!(inks, [Ink::Color(LIVE), Ink::Color(DEAD), Ink::Color(RETURN), Ink::Color(RETURN)]);
-    assert!(live.symbols.is_empty() && live.paths.is_empty());
+    assert!(live.symbols.is_empty() && live.paths.is_empty() && live.flows.is_empty());
 }
 
 #[test]
@@ -78,14 +78,23 @@ fn a_page_without_simulated_symbols_or_an_unknown_page_shows_nothing() {
     assert_eq!(page(&run, &l.k.prj, &nl, 7), Live::default());
 }
 
-struct Lines(Vec<(P, P, f32, Ink)>);
+#[derive(Default)]
+struct Lines {
+    lines: Vec<(P, P, f32, Ink)>,
+    arrows: Vec<Vec<P>>,
+    beads: Vec<P>,
+}
 
 impl Draw for Lines {
     fn line(&mut self, a: P, b: P, width: f32, ink: Ink, _dashed: bool) {
-        self.0.push((a, b, width, ink));
+        self.lines.push((a, b, width, ink));
     }
-    fn poly(&mut self, _pts: &[P], _closed: bool, _width: f32, _ink: Ink, _fill: bool) {}
-    fn circle(&mut self, _c: P, _r: f32, _width: f32, _ink: Ink, _fill: bool) {}
+    fn poly(&mut self, pts: &[P], _closed: bool, _width: f32, _ink: Ink, _fill: bool) {
+        self.arrows.push(pts.to_vec());
+    }
+    fn circle(&mut self, c: P, _r: f32, _width: f32, _ink: Ink, _fill: bool) {
+        self.beads.push(c);
+    }
     fn text(&mut self, _pos: P, _text: &str, _size: f32, _h: Anchor, _v: VAnchor, _ink: Ink) {}
 }
 
@@ -93,8 +102,31 @@ impl Draw for Lines {
 fn the_conducting_paths_are_drawn_wider_than_the_wires() {
     let l = lamp_circuit();
     let live = live_of(&l, &["-S1", "-S2"]);
-    let mut d = Lines(Vec::new());
-    draw(&mut d, &live);
-    assert_eq!(d.0.len(), 2);
-    assert!(d.0.iter().all(|l| l.2 > WIRE_W && l.3 == Ink::Color(LIVE)));
+    let mut d = Lines::default();
+    draw(&mut d, &live, None);
+    assert_eq!(d.lines.len(), 2);
+    assert!(d.lines.iter().all(|l| l.2 > WIRE_W && l.3 == Ink::Color(LIVE)));
+}
+
+#[test]
+fn currents_are_marked_by_arrowheads_on_a_still_picture_and_by_running_beads() {
+    let l = lamp_circuit();
+    assert!(live_of(&l, &["-S1"]).flows.is_empty(), "no current while a button is open");
+    let live = live_of(&l, &["-S1", "-S2"]);
+    assert_eq!(live.flows.len(), 4);
+    let mut still = Lines::default();
+    draw(&mut still, &live, None);
+    assert!(still.beads.is_empty());
+    assert!(!still.arrows.is_empty() && still.arrows.len() <= 4);
+    // The current runs down the page from +24V: the tips point the way it flows.
+    let between = live.flows.iter().find(|f| f.wire == l.wires[1]).unwrap();
+    assert!(between.from.y < between.to.y);
+    let (mut early, mut late) = (Lines::default(), Lines::default());
+    draw(&mut early, &live, Some(0.1));
+    draw(&mut late, &live, Some(0.4));
+    assert!(early.arrows.is_empty() && !early.beads.is_empty());
+    let on = |d: &Lines| d.beads.iter().copied().filter(|q| (q.x - between.from.x).abs() < 0.01 && q.y > between.from.y && q.y < between.to.y).map(|q| q.y).fold(f32::MAX, f32::min);
+    assert!(on(&late) > on(&early), "the beads move the way the current flows");
+    assert_eq!(live.opts().wire_inks, live.wires);
+    assert_eq!(live.opts().symbol_inks, live.symbols);
 }

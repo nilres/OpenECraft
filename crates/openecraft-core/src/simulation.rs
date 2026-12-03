@@ -22,14 +22,18 @@
 
 mod circuit;
 mod devices;
+pub mod flow;
 pub mod live;
 pub mod models;
 mod phasor;
+pub mod probe;
 mod ratings;
 pub mod reports;
 mod run;
 pub mod scenario;
+pub mod snapshot;
 mod solve;
+pub mod trace;
 
 pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Node, Transformer, EARTH};
 pub use devices::{Drive, Follow, Path, Shape};

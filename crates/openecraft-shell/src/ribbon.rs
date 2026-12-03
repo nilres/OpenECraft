@@ -318,7 +318,8 @@ pub static TABS: &[Tab] = &[
         context: true,
         groups: &[
             g("run", tr_const!("Run"), &[L(C::SimulationRun), S(C::SimulationPause), S(C::SimulationStep), S(C::SimulationReset), S(C::SimulationSpeed)]),
-            g("panes", tr_const!("Panes"), &[S(C::SimulationPane)]),
+            g("panes", tr_const!("Panes"), &[S(C::SimulationPane), S(C::SimulationTiming)]),
+            g("output", tr_const!("Export"), &[L(C::SimulationExport)]),
         ],
     },
 ];

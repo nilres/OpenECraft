@@ -1206,7 +1206,6 @@ Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat ni
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagina's: namen en bereiken, bijv. 1-3, 5 (standaard: alle pagina's)
 Panel 1	Kast 1
 Panel 2	Kast 2
 Panel layout in 3D (IFC)	Kastlay-out in 3D (IFC)

@@ -25,7 +25,7 @@ pub const SYMBOLS: [(&str, &str); 6] = [("no", "no"), ("nc", "nc"), ("coil", "co
 
 /// The groups the page shows the exports in, each with the exporters it holds (the
 /// last one takes the rest).
-pub const EXPORT_GROUPS: [(&str, &[&str]); 8] = [
+pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Documents"), &["html", "pdf", "dictionary", "device_tags"]),
     (tr_const!("Drawings"), &["dxf", "dwg", "kicad_symbols"]),
     (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
@@ -33,6 +33,7 @@ pub const EXPORT_GROUPS: [(&str, &[&str]); 8] = [
     (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "copper_bar_program"]),
     (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx"]),
+    (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
     (tr_const!("Other"), &[]),
 ];
 

@@ -28,7 +28,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   10 ms, reset and slowed down to 1/100; the pane *Simulation control* lists the devices
   with their state, voltage and current and the scenarios of the project, which are
   written, played and checked there. While the simulation runs the pages cannot be
-  edited; a changed project starts at rest again.
+  edited; a changed project starts at rest again. The pointer over a wire or a symbol
+  reads **voltage, current and power** there, beads run along the wires in the
+  direction of the current, and the pane *Timing diagram* shows the states of the
+  devices over the time; Alt+click on a wire or a symbol adds its voltage or current as
+  a probe. Export saves the page or all pages in the simulated state (SVG, PDF), the
+  timing diagram (SVG) and the recorded values (CSV); the same are the exports
+  `simulation_svg`, `simulation_pdf`, `simulation_timing` and `simulation_traces` of
+  the command line, after a scenario or steps.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

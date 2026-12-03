@@ -133,4 +133,75 @@ fn a_project_just_opened_is_simulated_as_soon_as_its_analysis_is_there() {
     app.simulation_frame(&ctx);
     assert!(app.simulation.sim.running());
     assert!(on(&app, "-P2"), "the circuit is the one of the project");
+    // Another project opened in the workspace of the simulation is simulated too.
+    assert_eq!(app.workspace, Workspace::Simulation);
+    app.replace_project(openecraft_core::sample::example("lamp_circuit").expect("example"), None);
+    assert!(!app.simulation.sim.running() && app.cmd_checked(Cmd::SimulationRun) == Some(true));
+    app.session.refresh(&app.plugins, false);
+    while app.session.opening().is_some() {
+        app.session.opening_shown();
+        app.session.refresh(&app.plugins, false);
+    }
+    app.simulation_frame(&ctx);
+    assert!(app.simulation.sim.running() && !app.simulation.sim.devices().is_empty());
+    // In another workspace a project is opened without its simulation.
+    app.run(&ctx, Cmd::WorkspaceSchematic);
+    app.replace_project(openecraft_core::sample::example("self_holding_relay").expect("example"), None);
+    assert_eq!(app.cmd_checked(Cmd::SimulationRun), Some(false));
+}
+
+/// The texts a pane draws.
+fn drawn(ctx: &egui::Context, mut pane: impl FnMut(&mut egui::Ui)) -> Vec<String> {
+    let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(700.0, 500.0))), ..Default::default() }, |ui| pane(ui));
+    out.textures_delta.clear();
+    out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect()
+}
+
+#[test]
+fn an_alt_click_follows_a_value_in_the_timing_diagram() {
+    let (mut app, ctx) = app();
+    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    assert!(texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
+    app.run(&ctx, Cmd::SimulationRun);
+    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    assert!(texts.iter().any(|t| t.contains("Nothing has changed yet")), "{texts:?}");
+    // A click changes states, an Alt+click puts a probe at the lamp.
+    let (page, start) = symbol_at(&app, "-S2");
+    app.simulation_click(&ctx, page, start);
+    app.simulation.sim.tick(0.5);
+    let (_, lamp) = symbol_at(&app, "-P1");
+    ctx.input_mut(|i| i.modifiers.alt = true);
+    app.simulation_click(&ctx, page, lamp);
+    let rows = |app: &App| app.simulation.sim.diagram().traces.len();
+    let with_probe = rows(&app);
+    assert!(with_probe >= 3, "-S2, -K1 and the probe");
+    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    for expected in ["-S2", "-K1", "-P1"] {
+        assert!(texts.iter().any(|t| t.contains(expected)), "{expected}: {texts:?}");
+    }
+    // The same click takes the probe away, a click beside everything measures nothing.
+    app.simulation_click(&ctx, page, lamp);
+    assert_eq!(rows(&app), with_probe - 1);
+    app.simulation_click(&ctx, page, openecraft_core::geom::p(-500.0, -500.0));
+    assert_eq!(rows(&app), with_probe - 1);
+    ctx.input_mut(|i| i.modifiers.alt = false);
+}
+
+#[test]
+fn the_running_simulation_is_exported_and_its_currents_move() {
+    let (mut app, ctx) = app();
+    assert!(!app.cmd_enabled(Cmd::SimulationExport));
+    app.run(&ctx, Cmd::SimulationRun);
+    assert!(app.cmd_enabled(Cmd::SimulationExport));
+    let texts = drawn(&ctx, |ui| app.simulation_export_menu(ui));
+    for expected in ["SVG", "PDF", "CSV"] {
+        assert!(texts.iter().any(|t| t.contains(expected)), "{expected}: {texts:?}");
+    }
+    let page = app.session.page;
+    app.simulation_on_page(page);
+    assert!(app.editor.live_phase.is_some() && app.editor.live.as_ref().is_some_and(|l| !l.flows.is_empty()), "the lamp is lit at rest");
+    let (_, lamp) = symbol_at(&app, "-P2");
+    let id = app.editor.hit(&app.session.prj, page, lamp).expect("the lamp");
+    let reading = app.simulation.sim.reading(&app.session.prj, &app.session.analysis, page, id).expect("a reading");
+    assert!(reading.name.ends_with("-P2") && reading.current.is_some_and(|i| i > 0.0) && reading.works == Some(true));
 }

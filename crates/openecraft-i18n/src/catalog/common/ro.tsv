@@ -449,6 +449,7 @@ Page {} is locked	Pagina {} este blocată
 Page {} of {}	Pagina {} din {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagini
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagini: nume și intervale, de ex. 1-3, 5 (implicit: toate paginile)
 Panel layout	Amplasare în tablou
 Parameter {} has the wrong type	Parametrul {} are tipul greșit
 Part	Articol

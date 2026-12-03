@@ -97,15 +97,27 @@ pub fn apply(run: &mut Run, step: &Step) -> Option<Failure> {
 
 /// Plays the steps on the circuit at rest.
 pub fn play(circuit: Circuit, steps: &[Step]) -> Outcome {
+    play_with(circuit, steps, &mut |_| {})
+}
+
+/// Plays the steps and shows `seen` the circuit at rest, after every change while
+/// time passes and after every step: what a recorder needs.
+pub fn play_with(circuit: Circuit, steps: &[Step], seen: &mut dyn FnMut(&Run)) -> Outcome {
     let mut run = Run::new(circuit);
-    let steps = steps
-        .iter()
-        .map(|s| {
-            let failure = apply(&mut run, s);
-            Played { time: run.time(), failure }
-        })
-        .collect();
-    Outcome { steps, run }
+    seen(&run);
+    let mut played = Vec::new();
+    for step in steps {
+        let failure = match step {
+            Step::Wait(seconds) => {
+                run.advance_observed(*seconds, seen);
+                None
+            }
+            _ => apply(&mut run, step),
+        };
+        seen(&run);
+        played.push(Played { time: run.time(), failure });
+    }
+    Outcome { steps: played, run }
 }
 
 const QUANTITIES: [(&str, Quantity); 3] = [("voltage", Quantity::Voltage), ("current", Quantity::Current), ("power", Quantity::Power)];

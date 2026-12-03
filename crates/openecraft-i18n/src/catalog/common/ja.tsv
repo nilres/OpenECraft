@@ -446,6 +446,7 @@ Page {} is locked	ページ {} はロックされています
 Page {} of {}	{} / {} ページ
 Page {}: {}	ページ {}: {}
 Pages	ページ
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	ページ: 名前と範囲 (例: 1-3, 5) (既定: すべてのページ)
 Panel layout	盤レイアウト
 Parameter {} has the wrong type	パラメーター {} の型が正しくありません
 Part	部品

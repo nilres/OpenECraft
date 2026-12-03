@@ -8,8 +8,11 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::simulation::live::{self, Live};
 use openecraft_core::simulation::models::Model;
+use openecraft_core::simulation::probe::{self, Reading};
 use openecraft_core::simulation::scenario::{self, Played};
+use openecraft_core::simulation::trace::{Recorder, Signal};
 use openecraft_core::simulation::{Circuit, Drive, Run};
+use std::collections::HashMap;
 
 /// How long a push button stays pressed after a click (s of the simulation): longer
 /// than a relay needs to pick up.
@@ -60,6 +63,12 @@ pub struct Simulator {
     releases: Vec<(f64, usize)>,
     /// The scenario played last: its name and what each of its steps found.
     pub played: Option<(String, Vec<Played>)>,
+    /// What happened since the start: the states of the devices and the values at
+    /// the probes.
+    recorder: Recorder,
+    /// The live pages of the state `shown` (analysis, changes of the run).
+    pages: HashMap<usize, Live>,
+    shown: (u64, u64),
 }
 
 fn circuit(prj: &Project, an: &Analysis, plugins: &Plugins) -> Circuit {
@@ -92,9 +101,12 @@ impl Simulator {
     /// Builds the circuit of the project with the device models of the plugins and
     /// starts at rest; a running simulation starts anew.
     pub fn start(&mut self, prj: &Project, an: &Analysis, plugins: &Plugins) {
-        self.run = Some(Run::new(circuit(prj, an, plugins)));
+        let run = Run::new(circuit(prj, an, plugins));
+        self.recorder = Recorder::states(&run);
+        self.run = Some(run);
         self.analysis = an.id;
         self.releases.clear();
+        self.pages.clear();
         self.played = None;
         self.paused = false;
     }
@@ -118,15 +130,16 @@ impl Simulator {
     /// Lets seconds of the simulation pass; push buttons clicked before are released
     /// at their time.
     pub fn advance(&mut self, seconds: f64) {
-        let Some(run) = &mut self.run else { return };
+        let Simulator { run: Some(run), recorder, releases, .. } = self else { return };
         let end = run.time() + seconds.max(0.0);
-        self.releases.sort_by(|a, b| a.0.total_cmp(&b.0));
-        while self.releases.first().is_some_and(|r| r.0 <= end) {
-            let (at, device) = self.releases.remove(0);
-            run.advance(at - run.time());
+        releases.sort_by(|a, b| a.0.total_cmp(&b.0));
+        while releases.first().is_some_and(|r| r.0 <= end) {
+            let (at, device) = releases.remove(0);
+            run.advance_observed(at - run.time(), &mut |r| recorder.sample(r));
             run.operate(device, false);
+            recorder.sample(run);
         }
-        run.advance(end - run.time());
+        run.advance_observed(end - run.time(), &mut |r| recorder.sample(r));
     }
 
     /// Lets the time of a frame pass (seconds of the clock) unless paused.
@@ -158,7 +171,7 @@ impl Simulator {
         }
         let stays = d.latching || d.drive != Drive::Hand || hold;
         self.releases.retain(|r| r.1 != device);
-        if stays {
+        let done = if stays {
             let on = !run.is_on(device);
             run.operate(device, on);
             Operated::Set(on)
@@ -166,7 +179,9 @@ impl Simulator {
             run.operate(device, true);
             self.releases.push((run.time() + TAP, device));
             Operated::Tapped
-        }
+        };
+        self.recorder.sample(run);
+        done
     }
 
     /// The devices with a tag, in the order of the circuit.
@@ -187,16 +202,75 @@ impl Simulator {
     }
 
     /// What the page shows of the running simulation (nothing of a project that
-    /// changed since: `follow`).
-    pub fn live(&self, prj: &Project, an: &Analysis, page: usize) -> Option<Live> {
-        self.run.as_ref().filter(|_| self.analysis == an.id).map(|run| live::page(run, prj, &an.netlist, page))
+    /// changed since: `follow`). Kept until the circuit changes.
+    pub fn live(&mut self, prj: &Project, an: &Analysis, page: usize) -> Option<Live> {
+        let run = self.run.as_ref().filter(|_| self.analysis == an.id)?;
+        let state = (an.id, run.changes());
+        if self.shown != state {
+            self.pages.clear();
+            self.shown = state;
+        }
+        Some(self.pages.entry(page).or_insert_with(|| live::page(run, prj, &an.netlist, page)).clone())
+    }
+
+    /// What a measuring instrument shows at a wire or a symbol of a page.
+    pub fn reading(&mut self, prj: &Project, an: &Analysis, page: usize, id: u64) -> Option<Reading> {
+        let flows = self.live(prj, an, page)?.flows;
+        probe::at(self.run.as_ref()?, &an.netlist, &flows, id)
+    }
+
+    /// What was recorded since the start.
+    pub fn recorder(&self) -> &Recorder {
+        &self.recorder
+    }
+
+    /// The traces worth a row in the timing diagram: the devices that changed their
+    /// state and the probes.
+    pub fn diagram(&self) -> Recorder {
+        Recorder { traces: self.recorder.traces.iter().filter(|t| !t.signal.digital() || t.points.len() > 1).cloned().collect() }
+    }
+
+    /// Puts a probe at a wire (its voltage) or a symbol (the current through its
+    /// device), or takes the one there away. True when a probe was put, none where
+    /// nothing is measured.
+    pub fn probe(&mut self, an: &Analysis, id: u64) -> Option<bool> {
+        let run = self.run.as_ref().filter(|_| self.analysis == an.id)?;
+        let signal = probe::signal(run, &an.netlist, id)?;
+        if self.recorder.has(signal) {
+            self.recorder.remove(signal);
+            Some(false)
+        } else {
+            Some(self.recorder.add(run, signal))
+        }
+    }
+
+    /// Takes a probe away.
+    pub fn remove_probe(&mut self, signal: Signal) {
+        if !signal.digital() {
+            self.recorder.remove(signal);
+        }
     }
 
     /// Plays a scenario of the project from rest and stays in the state it ends in,
     /// paused. False for an unknown scenario.
     pub fn play(&mut self, prj: &Project, an: &Analysis, plugins: &Plugins, name: &str) -> bool {
         let Some(s) = prj.simulation.scenario(name) else { return false };
-        let outcome = scenario::play(circuit(prj, an, plugins), &s.steps);
+        // The probes stay where they are while the circuit is the same.
+        let kept = self.run.is_some() && self.analysis == an.id;
+        let probes: Vec<Signal> = self.recorder.traces.iter().map(|t| t.signal).filter(|s| kept && !s.digital()).collect();
+        let mut recorded: Option<Recorder> = None;
+        let outcome = scenario::play_with(circuit(prj, an, plugins), &s.steps, &mut |run| match recorded.as_mut() {
+            Some(rec) => rec.sample(run),
+            None => {
+                let mut rec = Recorder::states(run);
+                for signal in &probes {
+                    rec.add(run, *signal);
+                }
+                recorded = Some(rec);
+            }
+        });
+        self.recorder = recorded.unwrap_or_default();
+        self.pages.clear();
         self.run = Some(outcome.run);
         self.analysis = an.id;
         self.releases.clear();

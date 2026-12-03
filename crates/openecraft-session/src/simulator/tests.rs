@@ -114,6 +114,66 @@ fn a_scenario_is_played_from_rest_and_its_end_stays_shown() {
 }
 
 #[test]
+fn the_states_of_the_devices_are_recorded_at_the_time_they_change() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let (start, k1) = (device(&sim, "-S2"), device(&sim, "-K1"));
+    assert!(sim.recorder().has(Signal::State(k1)));
+    assert!(sim.diagram().traces.is_empty(), "nothing has changed yet");
+    sim.tick(1.0);
+    sim.operate(start, false);
+    sim.tick(1.0);
+    let points = |sim: &Simulator, d: usize| sim.recorder().traces.iter().find(|t| t.signal == Signal::State(d)).unwrap().points.clone();
+    let pressed = points(&sim, start);
+    assert_eq!(pressed.len(), 3, "pressed and released: {pressed:?}");
+    assert!((pressed[1].0 - 1.0).abs() < 1e-9 && (pressed[2].0 - 1.0 - TAP).abs() < 1e-9, "{pressed:?}");
+    let relay = points(&sim, k1);
+    assert!(relay.len() == 2 && relay[1].0 > 1.0 && relay[1].0 < 1.0 + TAP, "picked up while the button was pressed: {relay:?}");
+    let shown = sim.diagram();
+    assert!(shown.traces.iter().any(|t| t.signal == Signal::State(k1)) && shown.traces.len() < sim.recorder().traces.len());
+}
+
+#[test]
+fn probes_follow_voltages_and_currents_and_survive_a_scenario() {
+    let (mut s, plugins) = relay();
+    let steps = openecraft_core::simulation::scenario::parse("press -S2; wait 0.5; release -S2; wait 0.5").unwrap();
+    s.prj.simulation.scenarios.push(Scenario { name: "Start".into(), steps, ..Default::default() });
+    let mut sim = Simulator::default();
+    let coil = s.prj.pages[s.page].symbols.iter().find(|x| x.tag.ends_with("-K1")).unwrap().id;
+    assert_eq!(sim.probe(&s.analysis, coil), None, "not running");
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let k1 = device(&sim, "-K1");
+    assert_eq!(sim.probe(&s.analysis, coil), Some(true));
+    assert_eq!(sim.probe(&s.analysis, 987_654), None);
+    assert!(sim.diagram().traces.iter().any(|t| t.signal == Signal::Current(k1)), "a probe is shown before anything changes");
+    assert!(sim.play(&s.prj, &s.analysis, &plugins, "Start"));
+    let current = sim.recorder().traces.iter().find(|t| t.signal == Signal::Current(k1)).expect("the probe is still there").clone();
+    assert!(current.points.len() >= 2 && current.max() > 0.0, "{:?}", current.points);
+    let state = sim.recorder().traces.iter().find(|t| t.signal == Signal::State(k1)).unwrap();
+    assert!(state.points.len() == 2 && state.points[1].0 < 0.5, "recorded while the scenario waited: {:?}", state.points);
+    sim.remove_probe(Signal::State(k1));
+    assert!(sim.recorder().has(Signal::State(k1)), "the states of the devices are no probes");
+    assert_eq!(sim.probe(&s.analysis, coil), Some(false));
+    assert!(!sim.recorder().has(Signal::Current(k1)));
+}
+
+#[test]
+fn a_wire_and_a_symbol_are_read_like_with_an_instrument() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    let lamp = s.prj.pages[s.page].symbols.iter().find(|x| x.tag.ends_with("-P2")).unwrap().id;
+    assert!(sim.reading(&s.prj, &s.analysis, s.page, lamp).is_none());
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let reading = sim.reading(&s.prj, &s.analysis, s.page, lamp).unwrap();
+    assert!(reading.name.ends_with("-P2") && reading.works == Some(true) && reading.voltage.unwrap() > 20.0, "{reading:?}");
+    let live = sim.live(&s.prj, &s.analysis, s.page).unwrap();
+    let wire = live.flows.first().expect("the lamp is lit at rest: a current flows").wire;
+    let reading = sim.reading(&s.prj, &s.analysis, s.page, wire).unwrap();
+    assert!(reading.current.unwrap() > 0.0 && reading.power.is_none(), "{reading:?}");
+}
+
+#[test]
 fn the_devices_are_listed_with_their_state_and_values() {
     let (s, plugins) = relay();
     let mut sim = Simulator::default();

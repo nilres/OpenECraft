@@ -1,12 +1,19 @@
 //! The simulation in the editor: the running simulation follows the project and the
-//! clock, the page shows its state and operates the devices clicked, and the
-//! Simulation pane lists the devices and the scenarios of the project. The rules are
-//! in `openecraft_session::simulator` and `openecraft_core::simulation`.
+//! clock, the page shows its state, reads the values under the pointer and operates
+//! the devices clicked, the Simulation pane lists the devices and the scenarios of
+//! the project and the timing diagram shows what happened. The rules are in
+//! `openecraft_session::simulator` and `openecraft_core::simulation`.
 
 use super::*;
 use openecraft_core::model::simulation::Step;
-use openecraft_core::simulation::{live, scenario};
+use openecraft_core::simulation::probe::Reading;
+use openecraft_core::simulation::{live, scenario, snapshot, trace};
 use openecraft_session::simulator::{Operated, Simulator, SPEEDS};
+
+/// The time spans the timing diagram offers, s; 0: everything since the start.
+const SPANS: [f64; 4] = [0.0, 60.0, 10.0, 1.0];
+/// Points of the screen per millimetre of the timing diagram.
+const DIAGRAM_ZOOM: f32 = 4.0;
 
 /// Example shown in the empty steps of a scenario.
 const STEPS_EXAMPLE: &str = "press -S1; wait 0.2; release -S1; expect -K1 on";
@@ -16,6 +23,11 @@ pub(super) struct SimulationUi {
     pub sim: Simulator,
     /// To be started when the analysis of the project just opened is there.
     wanted: bool,
+    /// Where the beads that mark the currents are on their way; stands still while
+    /// the simulation is paused.
+    phase: f32,
+    /// Index into `SPANS`.
+    span: usize,
     edit: Option<Edit>,
 }
 
@@ -60,6 +72,7 @@ impl App {
         let sim = &mut self.simulation.sim;
         if !sim.paused {
             sim.tick(f64::from(ctx.input(|i| i.stable_dt).min(0.1)));
+            self.simulation.phase = ctx.input(|i| i.time).fract() as f32;
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
         }
     }
@@ -106,10 +119,19 @@ impl App {
         }
     }
 
+    /// Another project: the simulation of the one before ends, and in the workspace
+    /// of the simulation the new one is simulated from rest.
+    pub(super) fn simulation_follows_project(&mut self) {
+        self.simulation.sim.stop();
+        self.simulation.edit = None;
+        self.simulation.wanted = self.workspace == Workspace::Simulation;
+    }
+
     /// What the page shows of the running simulation; while it runs the page cannot
     /// be edited.
     pub(super) fn simulation_on_page(&mut self, page: usize) {
         self.editor.live = self.simulation.sim.live(&self.session.prj, &self.session.analysis, page);
+        self.editor.live_phase = Some(self.simulation.phase);
         if self.editor.live.is_some() {
             self.editor.selection.clear();
             self.editor.read_only = true;
@@ -117,13 +139,108 @@ impl App {
         }
     }
 
-    /// A click on the page while the simulation runs operates the device there.
+    /// A click on the page while the simulation runs operates the device there; with
+    /// Alt it puts a probe at the wire or the symbol, or takes it away.
     pub(super) fn simulation_click(&mut self, ctx: &egui::Context, page: usize, at: openecraft_core::geom::P) {
         self.editor.selection.clear();
-        let hold = ctx.input(|i| i.modifiers.shift);
-        let device = self.editor.hit(&self.session.prj, page, at).and_then(|id| self.simulation.sim.device_of(id));
-        if let Some(device) = device {
+        let (hold, probe) = ctx.input(|i| (i.modifiers.shift, i.modifiers.alt));
+        let hit = self.editor.hit(&self.session.prj, page, at);
+        if probe {
+            let message = match hit.and_then(|id| self.simulation.sim.probe(&self.session.analysis, id)) {
+                Some(true) => tr("The timing diagram follows this value now"),
+                Some(false) => tr("This value is no longer followed"),
+                None => tr("Nothing is measured here"),
+            };
+            self.notify(ctx, message);
+        } else if let Some(device) = hit.and_then(|id| self.simulation.sim.device_of(id)) {
             self.simulation_operate(ctx, device, hold);
+        }
+    }
+
+    /// What an instrument reads at the wire or the symbol under the pointer.
+    pub(super) fn simulation_hover(&mut self, resp: &egui::Response, page: usize) {
+        if !self.simulation.sim.running() || !resp.hovered() {
+            return;
+        }
+        let Some(id) = self.editor.hover.and_then(|at| self.editor.hit(&self.session.prj, page, at)) else { return };
+        if let Some(reading) = self.simulation.sim.reading(&self.session.prj, &self.session.analysis, page, id) {
+            resp.clone().on_hover_ui_at_pointer(|ui| reading_ui(ui, &reading));
+        }
+    }
+
+    /// The timing diagram: a row for every device that changed its state and for
+    /// every probe.
+    pub(super) fn simulation_timing_pane(&mut self, ui: &mut egui::Ui) {
+        let Some(now) = self.simulation.sim.run().map(|r| r.time()) else {
+            ui.weak(tr("Run the simulation to record its timing diagram."));
+            return;
+        };
+        ui.horizontal(|ui| {
+            ui.label(tr("Time span"));
+            let name = |span: f64| if span == 0.0 { tr("Everything").to_string() } else { tr_fmt!("Last {} s", span) };
+            egui::ComboBox::from_id_salt("simulation_span").selected_text(name(SPANS[self.simulation.span])).show_ui(ui, |ui| {
+                for (i, span) in SPANS.into_iter().enumerate() {
+                    ui.selectable_value(&mut self.simulation.span, i, name(span));
+                }
+            });
+            ui.label(tr_fmt!("Time: {} s", format!("{now:.2}")));
+        });
+        let rec = self.simulation.sim.diagram();
+        if rec.traces.is_empty() {
+            ui.weak(tr("Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current."));
+            return;
+        }
+        let span = SPANS[self.simulation.span];
+        let (from, to) = (if span > 0.0 { (now - span).max(0.0) } else { 0.0 }, now.max(1e-3));
+        let mut removed = None;
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let width = ui.available_width().max(200.0);
+            let size = egui::vec2(width, trace::height(rec.traces.len()) * DIAGRAM_ZOOM);
+            let (resp, painter) = ui.allocate_painter(size, egui::Sense::click());
+            let pal = crate::editor::Palette::new(ui.visuals().dark_mode);
+            let mut d = crate::editor::EguiDraw { painter: &painter, origin: resp.rect.min, zoom: DIAGRAM_ZOOM, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+            trace::draw(&mut d, &rec, from, to, width / DIAGRAM_ZOOM);
+            // The name of a probe takes it away.
+            let probe = resp.hover_pos().and_then(|pos| {
+                let (x, y) = ((pos.x - resp.rect.min.x) / DIAGRAM_ZOOM, (pos.y - resp.rect.min.y) / DIAGRAM_ZOOM);
+                rec.traces.get((y / trace::ROW) as usize).filter(|t| x < trace::NAMES && !t.signal.digital()).map(|t| t.signal)
+            });
+            if probe.is_some() && resp.clicked() {
+                removed = probe;
+            } else if probe.is_some() {
+                resp.on_hover_text(tr("Click to take this probe away"));
+            }
+        });
+        if let Some(signal) = removed {
+            self.simulation.sim.remove_probe(signal);
+        }
+    }
+
+    /// The entries of Export: the running simulation as pictures and values.
+    pub(super) fn simulation_export_menu(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        let (prj, an, page) = (&self.session.prj, &self.session.analysis, self.session.page);
+        let Some(run) = self.simulation.sim.run() else {
+            ui.weak(tr("Run the simulation first"));
+            return;
+        };
+        let mut file = None;
+        if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
+            file = Some(("simulation.svg", ("SVG", "svg"), snapshot::page_svg(run, prj, an, page)));
+        }
+        if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
+            let all: Vec<usize> = (0..prj.pages.len()).collect();
+            file = Some(("simulation.pdf", ("PDF", "pdf"), snapshot::pages_pdf(run, prj, an, &all)));
+        }
+        if ui.button(tr("Timing diagram (SVG)")).clicked() {
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), snapshot::timing_svg(&self.simulation.sim.diagram(), run.time())));
+        }
+        if ui.button(tr("Recorded values (CSV)")).clicked() {
+            file = Some(("simulation.csv", ("CSV", "csv"), self.simulation.sim.diagram().csv(run.time())));
+        }
+        if let Some((name, filter, content)) = file {
+            self.export(&ctx, name.into(), filter, content);
+            ui.close();
         }
     }
 
@@ -326,6 +443,39 @@ impl App {
             }
         }
     }
+}
+
+/// The reading of an instrument as lines of a tooltip.
+fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
+    if !r.name.is_empty() {
+        ui.strong(&r.name);
+    }
+    match r.voltage {
+        Some(v) if r.alternating => ui.label(tr_fmt!("Voltage: {} V AC", scenario::rounded(v))),
+        Some(v) => ui.label(tr_fmt!("Voltage: {} V DC", scenario::rounded(v))),
+        None => ui.label(tr("No voltage: no source reaches this wire")),
+    };
+    if let Some(i) = r.current {
+        ui.label(tr_fmt!("Current: {} A", scenario::rounded(i)));
+    }
+    if let Some(p) = r.power {
+        ui.label(tr_fmt!("Power: {} W", scenario::rounded(p)));
+    }
+    if let Some(works) = r.works {
+        if works {
+            ui.colored_label(rgb(live::WORKING), tr("Working"));
+        } else {
+            ui.weak(tr("Not working"));
+        }
+    }
+    if let Some(actuated) = r.actuated {
+        if actuated {
+            ui.colored_label(rgb(live::ACTUATED), tr("Actuated"));
+        } else {
+            ui.weak(tr("At rest"));
+        }
+    }
+    ui.weak(tr("Alt+click follows this value in the timing diagram"));
 }
 
 /// What the colours on the page mean.

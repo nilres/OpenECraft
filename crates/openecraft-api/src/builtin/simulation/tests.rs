@@ -100,6 +100,32 @@ impl Plugin for Opener {
 }
 
 #[test]
+fn a_simulation_is_exported_as_pictures_and_values() {
+    let mut s = relay();
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.5; release -S2; wait 0.5" })).unwrap();
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let export = |name: &str, args: Value| {
+        let e = s.plugins.exporter(name).unwrap_or_else(|| panic!("no export {name}"));
+        (e.run)(prj, &an, &Args(args.as_object().unwrap())).map(|x| x.text().unwrap())
+    };
+    let page = openecraft_core::structure::page_full_name(prj.pages.iter().find(|p| p.symbols.iter().any(|x| x.tag.ends_with("-K1"))).unwrap());
+    let rest = export("simulation_svg", json!({ "page": page })).unwrap();
+    let on = export("simulation_svg", json!({ "page": page, "scenario": "Start" })).unwrap();
+    assert!(rest.starts_with("<svg") && on.starts_with("<svg") && rest != on, "the scenario changes the picture");
+    assert!(export("simulation_svg", json!({ "page": "no such page" })).is_err());
+    assert!(export("simulation_svg", json!({ "page": page, "scenario": "Stop" })).unwrap_err().contains("Stop"));
+    assert!(export("simulation_pdf", json!({ "steps": "press -S2" })).unwrap().starts_with("%PDF"));
+    let csv = export("simulation_traces", json!({ "scenario": "Start" })).unwrap();
+    let head = csv.lines().next().unwrap();
+    assert!(head.starts_with("t [s];") && head.contains("-K1") && head.contains("-S2"), "{head}");
+    assert!(csv.lines().count() >= 4 && csv.lines().last().unwrap().starts_with("1.0000;"), "{csv}");
+    assert_eq!(export("simulation_traces", json!({})).unwrap(), "t [s]\n0.0000\n", "nothing changes at rest");
+    let timing = export("simulation_timing", json!({ "scenario": "Start" })).unwrap();
+    assert!(timing.starts_with("<svg") && timing.contains("-K1"));
+}
+
+#[test]
 fn the_device_models_of_other_plugins_reach_the_simulation() {
     let mut s = relay();
     let k1_at_rest = |s: &mut Session| device(&run(s, "simulate", json!({})).unwrap()["state"]["devices"], "-K1")["on"].clone();

@@ -220,6 +220,7 @@ pub enum Cmd {
     PluginCommands,
     Assistant,
     SimulationPane,
+    SimulationTiming,
     Help,
     Tutorial,
     About,
@@ -302,6 +303,7 @@ pub enum Cmd {
     SimulationStep,
     SimulationReset,
     SimulationSpeed,
+    SimulationExport,
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
@@ -786,6 +788,9 @@ pub static ALL: &[Def] = &[
     d(C::SimulationPane, "simulation_pane", tr_const!("Simulation control"), I::Simulation)
         .tool(ToolPane::Simulation)
         .tip(tr_const!("The devices of the simulation with their state, voltage and current, and the scenarios of the project")),
+    d(C::SimulationTiming, "simulation_timing", tr_const!("Timing diagram"), I::Timing)
+        .tool(ToolPane::Timing)
+        .tip(tr_const!("The states of the devices and the values at the probes over the time of the simulation")),
     d(C::Help, "help", tr_const!("Help"), I::Help).tool(ToolPane::Help).keys("F1").tip(tr_const!("Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use")),
     d(C::Tutorial, "tutorial", tr_const!("Tutorial"), I::Book).tip(tr_const!("The tutorial in 13 chapters, from the first project to the automation")),
     d(C::About, "about", tr_const!("About OpenECraft"), I::Info).tip(tr_const!("Version and project page")),
@@ -952,6 +957,9 @@ pub static ALL: &[Def] = &[
     d(C::SimulationSpeed, "simulation_speed", tr_const!("Simulation speed"), I::Clock)
         .menu()
         .tip(tr_const!("How fast the time of the simulation runs: slower to watch relays and timers")),
+    d(C::SimulationExport, "simulation_export", tr_const!("Export"), I::Download)
+        .menu()
+        .tip(tr_const!("Saves the pages in the simulated state, the timing diagram or the recorded values")),
 ];
 
 /// Commands that change what the panel layout view shows or does: they bring it to the

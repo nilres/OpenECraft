@@ -1074,6 +1074,7 @@ impl App {
         self.editor.fit_pending = true;
         self.page_tabs.clear();
         self.backstage = None;
+        self.simulation_follows_project();
     }
 
     /// In the browser the 3D routing of a project being opened, edited or shown in

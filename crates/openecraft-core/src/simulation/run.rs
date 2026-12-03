@@ -51,6 +51,8 @@ pub struct Run {
     fed: Vec<bool>,
     ac: Vec<bool>,
     events: Vec<Event>,
+    /// Counts the times the circuit was solved anew.
+    changes: u64,
 }
 
 impl Run {
@@ -72,6 +74,7 @@ impl Run {
             fed: vec![false; nodes],
             ac: vec![false; nodes],
             events: Vec::new(),
+            changes: 0,
             time: 0.0,
             circuit,
         };
@@ -110,6 +113,12 @@ impl Run {
         &self.events
     }
 
+    /// Counts up whenever the voltages and currents were solved anew: what was read
+    /// before stays true while it stands still.
+    pub fn changes(&self) -> u64 {
+        self.changes
+    }
+
     pub fn is_on(&self, device: usize) -> bool {
         self.on[device]
     }
@@ -136,6 +145,12 @@ impl Run {
 
     /// Lets the time pass: relays pick up and drop out, timers run down.
     pub fn advance(&mut self, seconds: f64) {
+        self.advance_observed(seconds, &mut |_| {});
+    }
+
+    /// Lets the time pass and shows `seen` the circuit after every change on the way,
+    /// at the time of the change.
+    pub fn advance_observed(&mut self, seconds: f64, seen: &mut dyn FnMut(&Run)) {
         let end = self.time + seconds.max(0.0);
         for _ in 0..MAX_EVENTS {
             let Some(next) = self.next_event().filter(|t| *t <= end + EPS) else { break };
@@ -147,6 +162,7 @@ impl Run {
                 }
             }
             self.settle();
+            seen(self);
         }
         self.time = self.time.max(end);
     }
@@ -198,6 +214,7 @@ impl Run {
     /// Solves until the power supplies agree with their inputs, then lets the coils
     /// note what their voltage asks for.
     fn settle(&mut self) {
+        self.changes += 1;
         for _ in 0..16 {
             self.solve();
             if !self.update_converters() {

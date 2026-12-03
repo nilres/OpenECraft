@@ -1205,7 +1205,6 @@ Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: unknown symbol {}	{} sayfası: bilinmeyen sembol {}
 Pages of subproject {} cannot be taken out again	{} alt projesinin sayfaları tekrar dışarı alınamaz
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sayfalar: adlar ve aralıklar, ör. 1-3, 5 (varsayılan: tüm sayfalar)
 Panel 1	Pano 1
 Panel 2	Pano 2
 Panel layout in 3D (IFC)	3D pano yerleşimi (IFC)

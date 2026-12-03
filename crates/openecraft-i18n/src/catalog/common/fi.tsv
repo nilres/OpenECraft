@@ -449,6 +449,7 @@ Page {} is locked	Sivu {} on lukittu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
 Pages	Sivut
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet, esim. 1-3, 5 (oletus: kaikki sivut)
 Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
 Part	Osa

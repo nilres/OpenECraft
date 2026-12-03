@@ -643,6 +643,9 @@ pub struct Editor {
     /// every frame): its colours replace the ones of the wires and symbols, the
     /// conducting paths are drawn and nothing shows as selected.
     pub live: Option<openecraft_core::simulation::live::Live>,
+    /// Where the beads that mark the currents are on their way (0 to 1, counted up
+    /// with the clock); none: a still picture with arrowheads.
+    pub live_phase: Option<f32>,
     /// Comments and markup are drawn.
     pub review_layer: bool,
     /// Selected comment or markup.
@@ -718,6 +721,7 @@ impl Default for Editor {
             place_tag: None,
             place_part: None,
             live: None,
+            live_phase: None,
             read_only: false,
             read_only_reason: String::new(),
             review_layer: true,
@@ -1467,7 +1471,7 @@ impl Editor {
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
         render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
         if let Some(live) = &self.live {
-            openecraft_core::simulation::live::draw(&mut d, live);
+            openecraft_core::simulation::live::draw(&mut d, live, self.live_phase);
         }
         self.page_links = std::mem::take(&mut d.links);
         self.page_links_of = Some(prj.pages[page_i].id);

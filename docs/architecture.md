@@ -127,8 +127,12 @@ Layers, bottom up (a module may use its own layer and the layers below):
    plays the scenarios stored in the project (`model::simulation`: steps that operate
    devices, let time pass and say what is expected), `simulation::reports` makes the
    tables and the issues of the project check of them and `simulation::live` is what a
-   page shows of a run: the colours of its wires and symbols and the conducting paths,
-   drawn through `render::Draw`), …
+   page shows of a run: the colours of its wires and symbols, the conducting paths and
+   the currents of its wires (`simulation::flow`), drawn through `render::Draw`;
+   `simulation::probe` is what an instrument reads at a wire or a symbol,
+   `simulation::trace` records states and values over the time and draws the timing
+   diagram, `simulation::snapshot` makes pages in the simulated state and the timing
+   diagram as SVG and PDF), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
@@ -173,9 +177,12 @@ refer to each other (the registry kinds take an `&Analysis`).
 - `crates/openecraft-session/src/simulator.rs` holds the running simulation of the open
   project (`Simulator`): built from the analysis with the device models of the plugins,
   advanced with the clock, operated by clicks (a push button is released by itself) and
-  started anew when the project changes. It is not part of the project and not saved.
-  `openecraft/src/app/simulation_ui.rs` adds the Simulation workspace: the page shows
-  `Simulator::live` through `Editor::live` and cannot be edited meanwhile.
+  started anew when the project changes; it records the states of the devices and the
+  values at the probes (`Simulator::diagram`). It is not part of the project and not
+  saved. `openecraft/src/app/simulation_ui.rs` adds the Simulation workspace: the page
+  shows `Simulator::live` through `Editor::live` and cannot be edited meanwhile, the
+  pointer reads `Simulator::reading`, the pane *Timing diagram* draws the recorded
+  values.
 - `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up

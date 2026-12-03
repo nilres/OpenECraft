@@ -446,6 +446,7 @@ Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} of {}	{}/{} 페이지
 Page {}: {}	{} 페이지: {}
 Pages	페이지
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	페이지: 이름 및 범위(예: 1-3, 5, 기본값: 모든 페이지)
 Panel layout	패널 레이아웃
 Parameter {} has the wrong type	매개 변수 {}의 형식이 잘못되었습니다
 Part	부품
