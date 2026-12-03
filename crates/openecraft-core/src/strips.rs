@@ -482,9 +482,8 @@ pub struct Row {
     pub function_text: String,
 }
 
-fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize)) -> String {
-    let Some(ni) = net else { return String::new() };
-    let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).map(|p| pin_designation(prj, *p)).collect();
+fn targets(prj: &Project, nl: &Netlist, nets: impl Iterator<Item = usize>, exclude: (usize, usize)) -> String {
+    let mut v: Vec<String> = nets.flat_map(|ni| &nl.nets[ni].pins).filter(|p| (p.page, p.sym) != exclude).map(|p| pin_designation(prj, *p)).collect();
     v.sort_by(|a, b| natural_cmp(a, b));
     v.dedup();
     v.join(", ")
@@ -498,13 +497,15 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
     let mut max = 0u32;
     for t in terminals(prj, strip) {
         let s = &prj.pages[t.page].symbols[t.sym];
+        let pin_net = |i| open.pin_net.get(&(s.id, i)).copied();
+        let pin_count = prj.symbol(&s.sym).map_or(0, |def| def.pins.len());
         max = max.max(t.label.parse().unwrap_or(0));
         out.push(Row {
             level: t.level,
             label: t.label.clone(),
             jumper: data.jumpers.get(&t.key).copied().unwrap_or(0),
-            external: targets(prj, open, open.pin_net.get(&(s.id, 0)).copied(), (t.page, t.sym)),
-            internal: targets(prj, open, open.pin_net.get(&(s.id, 1)).copied(), (t.page, t.sym)),
+            external: targets(prj, open, pin_net(0).into_iter(), (t.page, t.sym)),
+            internal: targets(prj, open, (1..pin_count).filter_map(pin_net), (t.page, t.sym)),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),

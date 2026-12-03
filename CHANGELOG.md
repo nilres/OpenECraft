@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Three-connection terminals from EPLAN**: standalone three-connection terminals
+  using the `GOST_symbol/1417/0` reference import as native terminals with all three
+  connection points. The terminal diagram includes the targets on both outgoing points.
+
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

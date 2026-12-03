@@ -2,7 +2,7 @@
 //! Embedded O5 drawings are definitions; O144/S144x5 objects instantiate them.
 use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
-use crate::symbols::{Anchor, Prim};
+use crate::symbols::{Anchor, FieldKind, Func, Prim};
 use openecraft_parts::xml::{self, Element};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -149,6 +149,7 @@ struct Reader<'a> {
     libraries: BTreeMap<&'a str, &'a str>,
     layers: BTreeMap<&'a str, &'a Element>,
     mappings: &'a [UserSymbol],
+    standalone_function: bool,
     split_devices: bool,
     result: Variant,
     budget: usize,
@@ -312,6 +313,13 @@ impl Reader<'_> {
             self.mapped_symbol(mapping, el, f);
             return;
         }
+        if self.standalone_function
+            && self.result.function_type == 1
+            && (lib, id, variant) == ("GOST_symbol", "1417", "0")
+            && self.three_connection_terminal(el, f)
+        {
+            return;
+        }
         if lib == "SPECIAL" && id == "5" && el.child("S90x5").is_some() {
             // EPLAN locates the shield connection at the insertion point. Keep its
             // cable identity separate from the enclosing device's terminals.
@@ -336,6 +344,47 @@ impl Reader<'_> {
             _ => "function master or pin layout unavailable",
         };
         self.unresolved(el, f, reason);
+    }
+
+    fn three_connection_terminal(&mut self, el: &Element, f: Frame) -> bool {
+        let labels = fields(el, "A185");
+        // Only the plain, common-potential terminal function is supported here.
+        if labels.len() != 3
+            || el.attribute("A1381") != Some("100")
+            || el.attribute("A1382") != Some("7")
+            || el.attribute("A1383") != Some("0")
+            || el.child("S61x183").is_some_and(|logic| logic.child("S16x1062").is_some())
+        {
+            return false;
+        }
+        // Draw a native terminal with one external and two internal connections.
+        // The macro refers to library geometry and does not contain its pin coordinates.
+        let at = |x, y: f32| f.at(p(x, -y));
+        let symbol = &mut self.result.symbol;
+        symbol.func = Func::Terminal;
+        symbol.letter = "X".into();
+        symbol.default_label = "1".into();
+        symbol.show_tag = false;
+        let pins = [(0., -4.), (-4., 4.), (4., 4.)];
+        for ((x, y), label) in pins.into_iter().zip(labels) {
+            symbol.pins.push(UserPin { pos: at(x, y), label, internal: false });
+        }
+        for ((x, y), (a, b)) in pins.into_iter().zip([(0., -1.), (-0.6, 0.8), (0.6, 0.8)]) {
+            symbol.prims.push(Prim::Line { a: at(x, y), b: at(a, b), dashed: false });
+        }
+        let outline = (0..32)
+            .map(|i| {
+                let (sin, cos) = (std::f32::consts::TAU * i as f32 / 32.).sin_cos();
+                at(cos, sin)
+            })
+            .collect();
+        symbol.prims.push(Prim::Poly { pts: outline, closed: true, fill: false });
+        let angle = Some((-f.x.y).atan2(f.x.x).to_degrees());
+        for (kind, x, anchor) in [(FieldKind::Tag, -2., Anchor::Right), (FieldKind::Label, 2., Anchor::Left)] {
+            symbol.prims.push(Prim::Field { kind, pos: at(x, 0.), size: 2., anchor, angle });
+        }
+        symbol.bridges.extend([(0, 1), (0, 2)]);
+        true
     }
 
     fn marker(&mut self, el: &Element, f: Frame, kind: &str) {
@@ -671,6 +720,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
             libraries: v.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect(),
             layers: v.all("O76").filter_map(|e| Some((e.attribute("A1426")?, e))).collect(),
             mappings,
+            standalone_function: functions.len() == 1,
             split_devices: tags.len() > 1,
             result: Variant {
                 function_type,

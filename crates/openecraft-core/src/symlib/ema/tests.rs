@@ -1,5 +1,64 @@
 use super::*;
 
+const THREE_CONNECTION_TERMINAL: &str = r#"<EplanPxfRoot Name="Terminal" Type="WindowMacro">
+    <MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+        <ESymLib ID="1" Name="GOST_symbol"/>
+        <O17 A1261="1" A1262="1417" A1263="0" A1381="100" A1382="7" A1383="0" A185=";;"/>
+    </MacroVariant>
+</EplanPxfRoot>"#;
+
+#[test]
+fn gost_three_connection_terminal_preserves_both_outgoing_connections() {
+    use crate::{model::{Project, Wire}, netlist::Netlist, ops, strips};
+
+    let variants = decode(THREE_CONNECTION_TERMINAL).unwrap();
+    assert!(variants[0].unresolved.is_empty());
+    let part = openecraft_parts::Part {
+        number: "EXAMPLE.TERMINAL".into(),
+        eplan_variants: vec![serde_json::json!(&variants[0]).into()],
+        ..Default::default()
+    };
+    let mut prj = Project::new_default();
+    let (key, _) = part_symbol(&mut prj, &part, None).unwrap();
+    let def = prj.symbol(key).unwrap();
+    assert_eq!(def.func, Func::Terminal);
+    assert_eq!(def.pins.len(), 3);
+    let terminal = ops::new_symbol(&mut prj, 0, &Default::default(), &def, p(40., 40.), 0, false);
+    let (id, tag) = (terminal.id, terminal.tag.clone());
+    let coil = prj.symbol("coil").unwrap();
+    for (pin, x) in [(1, 36.), (2, 44.)] {
+        let load = ops::new_symbol(&mut prj, 0, &Default::default(), &coil, p(x, 64.), 0, false);
+        let wire = Wire {
+            id: prj.new_id(),
+            a: def.pin_world(pin, terminal.pos, 0, false),
+            b: coil.pin_world(0, load.pos, 0, false),
+            ..Default::default()
+        };
+        prj.pages[0].symbols.push(load);
+        prj.pages[0].wires.push(wire);
+    }
+    prj.pages[0].symbols.push(terminal);
+    let closed = Netlist::build(&prj, true);
+    let open = Netlist::build(&prj, false);
+    assert_eq!(closed.pin_net[&(id, 0)], closed.pin_net[&(id, 2)]);
+    assert_ne!(open.pin_net[&(id, 1)], open.pin_net[&(id, 2)]);
+    let rows = strips::rows(&prj, &tag, &closed, &open);
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].internal, "-K1:A1, -K2:A1");
+}
+
+#[test]
+fn unresolved_terminal_topology_is_not_inferred_from_its_pin_count() {
+    for source in [
+        THREE_CONNECTION_TERMINAL.replace("1417", "1421").replace("A185=\";;\"", "A185=\";;;\""),
+        THREE_CONNECTION_TERMINAL.replace("A1382=\"7\"", "A1382=\"9\""),
+    ] {
+        let variants = decode(&source).unwrap();
+        assert!(variants[0].symbol.pins.is_empty());
+        assert_eq!(variants[0].unresolved.len(), 1);
+    }
+}
+
 #[test]
 fn vendor_neutral_part_assignment_uses_the_project_symbol() {
     let mut prj = crate::model::Project::default();
