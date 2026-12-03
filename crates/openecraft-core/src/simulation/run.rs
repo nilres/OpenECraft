@@ -1,7 +1,10 @@
 //! A running simulation: the states of the devices, the time, and the voltages and
 //! currents of the circuit in its present switching state.
 
-use super::circuit::{Circuit, Kind, CLOSED};
+use super::circuit::{Circuit, Kind, CLOSED, EARTH};
+use super::trip::{self, Trip};
+use crate::model::simulation::Fault;
+use crate::parts::FnKind;
 use super::devices::{Drive, Follow};
 use super::phasor::Phasor;
 use super::plc::{self, Controller, Variable, Watch};
@@ -53,6 +56,13 @@ pub struct Run {
     fed: Vec<bool>,
     ac: Vec<bool>,
     events: Vec<Event>,
+    /// Per device: what is wrong with it.
+    faults: Vec<Option<Fault>>,
+    /// Per protective device with data: what it has taken of the heat that trips it.
+    heat: Vec<f64>,
+    trips: Vec<Trip>,
+    /// Per branch: a diode conducts.
+    diodes: Vec<bool>,
     /// Counts the times the circuit was solved anew.
     changes: u64,
     plc: Controller,
@@ -77,6 +87,10 @@ impl Run {
             fed: vec![false; nodes],
             ac: vec![false; nodes],
             events: Vec::new(),
+            faults: vec![None; devices],
+            heat: vec![0.0; circuit.guards.len()],
+            trips: Vec::new(),
+            diodes: vec![false; branches],
             changes: 0,
             plc: Controller::new(&circuit.points, &circuit.program, circuit.cycle),
             time: 0.0,
@@ -141,6 +155,67 @@ impl Run {
         true
     }
 
+    /// What is wrong with a device.
+    pub fn fault(&self, device: usize) -> Option<Fault> {
+        self.faults[device]
+    }
+
+    /// Puts a fault into a device, or repairs it.
+    pub fn set_fault(&mut self, device: usize, fault: Option<Fault>) {
+        if self.faults[device] != fault {
+            self.faults[device] = fault;
+            self.settle();
+        }
+    }
+
+    /// The protective devices that have tripped so far, oldest first.
+    pub fn trips(&self) -> &[Trip] {
+        &self.trips
+    }
+
+    /// A protective device lets the current pass: a breaker is closed, an overload
+    /// relay has not tripped.
+    fn armed(&self, device: usize) -> bool {
+        self.on[device] == (self.circuit.devices[device].drive == Drive::Protection)
+    }
+
+    /// How long a protective device carries its present current, s.
+    fn trip_time(&self, guard: usize) -> Option<f64> {
+        let g = &self.circuit.guards[guard];
+        self.armed(g.device).then(|| trip::time(&g.protection, self.device_current(g.device))).flatten()
+    }
+
+    /// What a protective device has taken of the heat that trips it: 0 cold, 1 it
+    /// trips.
+    pub fn heat(&self, device: usize) -> Option<f64> {
+        self.circuit.guards.iter().position(|g| g.device == device).map(|g| self.heat[g])
+    }
+
+    /// Lets the protective devices carry their currents for `seconds`.
+    fn pass(&mut self, seconds: f64) {
+        if seconds <= 0.0 {
+            return;
+        }
+        for g in 0..self.heat.len() {
+            self.heat[g] = trip::heated(self.heat[g], self.trip_time(g), seconds);
+        }
+    }
+
+    /// Opens the protective devices that have taken all they carry. True if one did.
+    fn trip(&mut self) -> bool {
+        let mut tripped = false;
+        for g in 0..self.heat.len() {
+            let device = self.circuit.guards[g].device;
+            if self.heat[g] >= 1.0 - EPS && self.armed(device) {
+                self.trips.push(Trip { time: self.time, device, current: self.device_current(device) });
+                self.switch(device, !self.on[device]);
+                self.heat[g] = 0.0;
+                tripped = true;
+            }
+        }
+        tripped
+    }
+
     fn switch(&mut self, device: usize, on: bool) {
         self.on[device] = on;
         self.since[device] = self.time;
@@ -161,6 +236,7 @@ impl Run {
             let event = self.next_event().filter(|t| *t <= end + EPS);
             let cycle = self.plc.next_scan().filter(|t| *t <= end + EPS);
             let Some(next) = [event, cycle].into_iter().flatten().min_by(f64::total_cmp) else { break };
+            self.pass(next - self.time);
             self.time = next.max(self.time);
             let mut changed = event.is_some_and(|t| t <= self.time + EPS);
             if changed {
@@ -171,6 +247,7 @@ impl Run {
                         self.switch(d, !self.on[d]);
                     }
                 }
+                self.trip();
                 self.settle();
             }
             // The PLC reads what the relays just did.
@@ -182,6 +259,7 @@ impl Run {
                 seen(self);
             }
         }
+        self.pass(end - self.time);
         self.time = self.time.max(end);
     }
 
@@ -271,11 +349,38 @@ impl Run {
         }
     }
 
-    /// When the next relay moves or the next delayed contact follows.
+    /// When the next relay moves, the next delayed contact follows or the next
+    /// protective device trips.
     fn next_event(&self) -> Option<f64> {
         let relays = self.due.iter().flatten().copied();
         let timers = self.circuit.devices.iter().enumerate().filter(|(_, d)| d.delay > 0.0).map(|(i, d)| self.since[i] + d.delay).filter(|t| *t > self.time + EPS);
-        relays.chain(timers).min_by(f64::total_cmp)
+        let trips = (0..self.heat.len()).filter_map(|g| trip::remaining(self.heat[g], self.trip_time(g))).map(|t| self.time + t);
+        relays.chain(timers).chain(trips).min_by(f64::total_cmp)
+    }
+
+    /// The direction a motor turns in: forward (`true`) with the phases in their
+    /// order at its connections, or with the positive pole at its first one; none
+    /// while it stands.
+    pub fn rotation(&self, element: usize) -> Option<bool> {
+        let c = &self.circuit;
+        let e = &c.elements[element];
+        if !matches!(e.kind, FnKind::Motor3 | FnKind::MotorDc) || !self.works(element) {
+            return None;
+        }
+        let loads: Vec<usize> = e.branches.clone().filter(|&i| matches!(c.branches[i].kind, Kind::Load { .. })).collect();
+        match loads[..] {
+            [one] if e.kind == FnKind::MotorDc => Some(self.across(one).re >= 0.0),
+            [u, v, w] => {
+                let (u, v, w) = (self.across(u), self.across(v), self.across(w));
+                Some((u * v.conj() + v * w.conj() + w * u.conj()).im >= 0.0)
+            }
+            _ => None,
+        }
+    }
+
+    /// The direction the motor of a device turns in.
+    pub fn device_rotation(&self, device: usize) -> Option<bool> {
+        self.circuit.devices[device].elements.iter().find_map(|&e| self.rotation(e))
     }
 
     /// The function of an element is actuated: its contacts have left their rest
@@ -299,7 +404,13 @@ impl Run {
 
     fn admittance(&self, branch: usize) -> Option<Phasor> {
         let b = &self.circuit.branches[branch];
+        match (self.faults[self.circuit.elements[b.element].device], b.kind) {
+            (Some(Fault::Open), _) => return None,
+            (Some(Fault::Short), Kind::Pole { .. } | Kind::Load { .. } | Kind::Diode) => return Some(Phasor::real(CLOSED)),
+            _ => {}
+        }
         match b.kind {
+            Kind::Diode => self.diodes[branch].then_some(Phasor::real(CLOSED)),
             Kind::Pole { closes } => (self.actuated(b.element) == closes).then_some(Phasor::real(CLOSED)),
             Kind::Link => Some(Phasor::real(CLOSED)),
             Kind::Load { z, .. } => Some(z.recip()),
@@ -320,9 +431,10 @@ impl Run {
     /// note what their voltage asks for.
     fn settle(&mut self) {
         self.changes += 1;
-        for _ in 0..16 {
+        for _ in 0..32 {
             self.solve();
-            if !self.update_converters() {
+            let supplies = self.update_converters();
+            if !self.update_diodes() && !supplies {
                 break;
             }
         }
@@ -338,6 +450,27 @@ impl Run {
                 self.due[d] = Some(self.time + if wanted { dev.pickup } else { dev.dropout });
             }
         }
+    }
+
+    /// Lets the diodes conduct in their forward direction; in a circuit of
+    /// alternating voltage they conduct. True if one changed.
+    fn update_diodes(&mut self) -> bool {
+        let mut changed = false;
+        for (i, b) in self.circuit.branches.iter().enumerate() {
+            if !matches!(b.kind, Kind::Diode) {
+                continue;
+            }
+            let conducts = if self.ac[b.a] || self.ac[b.b] {
+                true
+            } else if self.diodes[i] {
+                self.amps[i].re >= -EPS
+            } else {
+                (self.volts[b.a] - self.volts[b.b]).re > EPS
+            };
+            changed |= conducts != self.diodes[i];
+            self.diodes[i] = conducts;
+        }
+        changed
     }
 
     /// The coil of a device has the voltage to pick up, or to hold once it is on.
@@ -410,6 +543,10 @@ impl Run {
     /// runs, the coil is energised.
     pub fn works(&self, element: usize) -> bool {
         let c = &self.circuit;
+        // An interrupted load has the voltage and does nothing with it.
+        if self.faults[c.elements[element].device] == Some(Fault::Open) {
+            return false;
+        }
         let mut loads = c.elements[element].branches.clone().filter_map(|i| match c.branches[i].kind {
             Kind::Load { rated, .. } => Some((i, rated)),
             _ => None,
@@ -463,7 +600,8 @@ impl Run {
         let c = &self.circuit;
         let n = c.nodes.len();
         let y: Vec<Option<Phasor>> = (0..c.branches.len()).map(|i| self.admittance(i)).collect();
-        let free: Vec<bool> = c.nodes.iter().map(|node| node.fixed.is_none()).collect();
+        // A voltage given behind a resistance is solved like the others.
+        let free: Vec<bool> = c.nodes.iter().map(|node| node.fixed.is_none() || node.r > 0.0).collect();
         let mut volts: Vec<Phasor> = c.nodes.iter().map(|node| node.fixed.unwrap_or(Phasor::ZERO)).collect();
         // Nodes that conduct to each other are solved together.
         let mut uf = Uf::new(n);
@@ -501,6 +639,23 @@ impl Run {
                     fed[groups.group[m]] = true;
                     ac[groups.group[m]] |= alternating;
                 }
+            }
+        }
+        for (m, node) in c.nodes.iter().enumerate() {
+            if let (Some(v), true) = (node.fixed, node.r > 0.0) {
+                let group = groups.group[m];
+                groups.systems[group].add(groups.local[m], groups.local[m], Phasor::real(1.0 / node.r));
+                groups.feed(m, v * (1.0 / node.r));
+                fed[group] = true;
+                ac[group] |= node.ac;
+            }
+        }
+        // An earth fault ties the first connection of its device to earth.
+        for (d, _) in self.faults.iter().enumerate().filter(|(_, f)| **f == Some(Fault::Earth)) {
+            let Some(node) = c.devices[d].elements.first().and_then(|&e| c.elements[e].branches.clone().next()).map(|i| c.branches[i].a) else { continue };
+            groups.conductance(&volts, node, EARTH, Phasor::real(CLOSED));
+            if free[node] {
+                fed[groups.group[node]] = true;
             }
         }
         for t in &c.transformers {

@@ -21,6 +21,8 @@ pub const DEAD: [u8; 3] = [150, 150, 150];
 pub const WORKING: [u8; 3] = [232, 150, 0];
 /// Contact or switch that left its rest position.
 pub const ACTUATED: [u8; 3] = [30, 150, 70];
+/// Device with a fault put into it.
+pub const FAULT: [u8; 3] = [190, 40, 200];
 
 /// Below this voltage a wire counts as the return path (V).
 const NO_VOLTAGE: f64 = 0.5;
@@ -87,7 +89,9 @@ pub fn page(run: &Run, prj: &Project, nl: &Netlist, page_i: usize) -> Live {
                 }
             }
         }
-        if driven || loads && run.works(i) {
+        if run.fault(e.device).is_some() {
+            live.symbols.insert(e.id, Ink::Color(FAULT));
+        } else if driven || loads && run.works(i) {
             live.symbols.insert(e.id, Ink::Color(WORKING));
         } else if poles && run.actuated(i) {
             live.symbols.insert(e.id, Ink::Color(ACTUATED));

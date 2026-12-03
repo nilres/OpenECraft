@@ -39,7 +39,7 @@ fn current(models: &Models) -> Vec<Model> {
     if set.is_empty() { models::builtin() } else { set }
 }
 
-pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>");
+pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse");
 
 const SIMULATE: &[Param] = &[optional("scenario", Kind::Str, tr_const!("Name of a scenario of the project to play")), optional("steps", Kind::Str, STEPS)];
 const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
@@ -298,14 +298,21 @@ pub fn state_json(run: &Run) -> Value {
         .enumerate()
         .filter(|(_, d)| !d.tag.is_empty())
         .map(|(i, d)| {
-            json!({
+            let mut device = json!({
                 "tag": d.tag,
                 "on": run.is_on(i),
                 "works": run.device_works(i),
                 "voltage": round(run.device_voltage(i)),
                 "current": round(run.device_current(i)),
                 "power": round(run.device_power(i)),
-            })
+            });
+            if let Some(fault) = run.fault(i) {
+                device["fault"] = json!(scenario::fault_name(fault));
+            }
+            if let Some(forward) = run.device_rotation(i) {
+                device["turns"] = json!(if forward { "forward" } else { "reverse" });
+            }
+            device
         })
         .collect();
     let potentials: Vec<Value> = c
@@ -322,6 +329,9 @@ pub fn state_json(run: &Run) -> Value {
     let mut state = json!({ "time": round(run.time()), "devices": devices, "potentials": potentials, "events": events });
     if !c.points.is_empty() {
         state["plc"] = plc_json(run);
+    }
+    if !run.trips().is_empty() {
+        state["trips"] = run.trips().iter().map(|t| json!({ "time": round(t.time), "device": c.devices[t.device].tag, "current": round(t.current) })).collect();
     }
     state
 }

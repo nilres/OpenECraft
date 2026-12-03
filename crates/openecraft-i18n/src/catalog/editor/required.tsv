@@ -952,6 +952,7 @@ Each request can still be taken back with one undo or Restore	Jede Anfrage läss
 Earlier in the order of the pages	Früher in der Reihenfolge der Seiten	Plus tôt dans l'ordre des pages	Antes en el orden de las páginas
 Earth electrodes	Erder	Prises de terre	Electrodos de tierra
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Erder eines Gebäudes (Fundament- und Ringerder, Tiefenerder per Klick in den Lageplan) und sein Blitzschutz mit den per Klick auf die Dächer gesetzten Fangstangen	Prises de terre d'un bâtiment (prises de terre de fondation et boucles, piquets placés par clic dans le plan de situation) et sa protection contre la foudre avec les tiges captrices placées par clic sur ses toits	Electrodos de tierra de un edificio (de cimentación y en anillo, picas colocadas con un clic en el plano de situación) y su protección contra el rayo con las puntas captadoras colocadas con un clic en sus tejados
+Earth fault	Erdschluss	Défaut à la terre	Defecto a tierra
 Earth rod placed at building {}; click for the next one · Esc: stop	Tiefenerder bei Gebäude {} gesetzt; für den nächsten klicken · Esc: beenden	Piquet de terre placé au bâtiment {} ; cliquer pour le suivant · Échap : arrêter	Pica de tierra colocada en el edificio {}; haga clic para la siguiente · Esc: terminar
 Earthing	Erdung	Mise à la terre	Puesta a tierra
 Earthing and lightning protection	Erdung und Blitzschutz	Mise à la terre et protection contre la foudre	Puesta a tierra y protección contra el rayo
@@ -1046,6 +1047,7 @@ FOR APPROVAL	ZUR FREIGABE	POUR APPROBATION	PARA APROBACIÓN
 Facing	Ausrichtung	Orientation	Orientación
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Lüfter, Filter, Kabelverschraubungen, Leuchten, Griffe: eins wählen, dann an die Einbaustelle klicken	Ventilateurs, filtres, presse-étoupes, éclairages, poignées : en choisir un, puis cliquer à son emplacement	Ventiladores, filtros, prensaestopas, luces, manetas: elija uno y haga clic donde va
 Fastening hardware in the bill of materials	Befestigungsmaterial in der Stückliste	Visserie de fixation dans la nomenclature	Tornillería de fijación en la lista de materiales
+Fault	Fehler	Défaut	Defecto
 Favorite	Favorit	Favori	Favorito
 Favorites (JSON)	Favoriten (JSON)	Favoris (JSON)	Favoritos (JSON)
 Ferrule colour code	Farbcode der Aderendhülsen	Code couleur des embouts	Código de colores de las punteras
@@ -1124,6 +1126,7 @@ Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Formula	Formel	Formule	Fórmula
 Formulas	Formeln	Formules	Fórmulas
 Form…	Formular…	Formulaire…	Formulario…
+Forward	Rechtslauf	Marche avant	Marcha directa
 Found: {} rooms, {} doors, {} windows	Erkannt: {} Räume, {} Türen, {} Fenster	Détecté : {} pièces, {} portes, {} fenêtres	Detectado: {} salas, {} puertas, {} ventanas
 Frame	Rahmen	Cadre	Marco
 Frame artwork: {} primitives	Rahmenzeichnung: {} Elemente	Dessin du cadre : {} primitives	Dibujo del marco: {} primitivas
@@ -1214,6 +1217,7 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarek
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
 Heat map	Wärmebild	Carte thermique	Mapa térmico
+Heated to {} % of what trips it	Zu {} % bis zur Auslösung erwärmt	Échauffé à {} % du déclenchement	Calentado al {} % del disparo
 Heating elements, heating circuit manifolds and control boxes	Heizelemente, Heizkreisverteiler und Regelboxen	Éléments chauffants, collecteurs de chauffage et boîtiers de régulation	Elementos calefactores, colectores de calefacción y cajas de regulación
 Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height above sea level	Höhe über dem Meeresspiegel	Altitude	Altura sobre el nivel del mar
@@ -1354,6 +1358,7 @@ Installed plugins	Installierte Plugins	Plugins installés	Plugins instalados
 Instead of user name and password	Statt Benutzername und Passwort	Au lieu du nom d'utilisateur et du mot de passe	En lugar de nombre de usuario y contraseña
 Instruments in the P&ID carry function letters and loop number in their label (TIC 101); their device tag links them with the schematic.	Instrumente im R&I-Fließschema tragen Kennbuchstaben und Stellennummer in ihrer Bezeichnung (TIC 101); ihr BMK verbindet sie mit dem Schaltplan.	Les instruments du P&ID portent les lettres de fonction et le numéro de boucle dans leur libellé (TIC 101) ; leur repère les relie au schéma.	Los instrumentos del P&ID llevan las letras de función y el número de lazo en su etiqueta (TIC 101); su identificador los vincula con el esquema.
 Internal bridge attachment	Interner Brückenanschluss	Point de pont interne	Punto de puente interno
+Interruption	Unterbrechung	Coupure	Interrupción
 Interruption points refer to	Unterbrechungspunkte verweisen auf	Les points d'interruption renvoient à	Los puntos de interrupción remiten a
 Interval	Intervall	Intervalle	Intervalo
 Introduction	Einführung	Introduction	Introducción
@@ -1726,6 +1731,7 @@ No document embedded	Kein Dokument eingebettet	Aucun document intégré	Ningún 
 No dot: plain T	Kein Punkt: einfaches T	Pas de point : T simple	Sin punto: T simple
 No earth electrode yet: a foundation earth electrode in the foundation slab, a ring earth electrode round the walls or earth rods.	Noch kein Erder: ein Fundamenterder in der Bodenplatte, ein Ringerder um die Wände oder Tiefenerder.	Pas encore de prise de terre : une prise de terre de fondation dans le radier, une boucle de terre autour des murs ou des piquets de terre.	Aún no hay electrodo de tierra: un electrodo de cimentación en la losa, un anillo de tierra alrededor de los muros o picas de tierra.
 No enclosure yet – create one with New enclosure, or a room for cabinets with New room.	Noch kein Gehäuse – mit Neues Gehäuse anlegen, oder mit Neuer Raum einen Raum für Schaltschränke.	Pas encore d'enveloppe – créez-en une avec Nouvelle enveloppe, ou une salle pour les armoires avec Nouvelle salle.	Aún no hay envolvente – cree una con Nueva envolvente, o una sala para armarios con Nueva sala.
+No fault	Kein Fehler	Aucun défaut	Sin defecto
 No feeder cables with lengths up to the board	Keine Zuleitungskabel mit Längen bis zum Verteiler	Aucun câble d'alimentation avec longueur jusqu'au tableau	No hay cables de alimentación con longitud hasta el cuadro
 No field cables: place the enclosures and field devices at nodes of the route network.	Keine Feldkabel: Schaltschränke und Feldgeräte an Knoten des Trassennetzes platzieren.	Aucun câble de terrain : placez les armoires et les appareils de terrain sur des nœuds du réseau.	No hay cables de campo: coloque los armarios y aparatos de campo en nodos de la red de recorridos.
 No filter fans: an air/air heat exchanger or a cooling unit	Keine Filterlüfter: ein Luft/Luft-Wärmetauscher oder ein Kühlgerät	Pas de ventilateurs à filtre : un échangeur thermique air/air ou un climatiseur	Sin ventiladores con filtro: un intercambiador de calor aire/aire o un equipo de refrigeración
@@ -2335,6 +2341,7 @@ Resulting: {} · {} · {} · {} m	Ergebnis: {} · {} · {} · {} m	Résultat : {
 Results of the project check	Ergebnisse der Projektprüfung	Résultats du contrôle du projet	Resultados de la revisión del proyecto
 Retry connection	Verbindung erneut versuchen	Réessayer la connexion	Reintentar la conexión
 Return path	Rückleiter	Conducteur de retour	Conductor de retorno
+Reverse	Linkslauf	Marche arrière	Marcha inversa
 Review	Kommentare	Révision	Comentarios
 Review ({})	Kommentare ({})	Révision ({})	Comentarios ({})
 Revision marks	Revisionsmarken	Repères de révision	Marcas de revisión
@@ -2569,6 +2576,7 @@ Shield pigtail	Schirm-Pigtail	Queue de cochon du blindage	Coleta de pantalla
 Shielded	Geschirmt	Blindé	Apantallado
 Shielded analogue cables	Geschirmte Analogleitungen	Câbles analogiques blindés	Cables analógicos apantallados
 Shielded drive cables	Geschirmte Antriebsleitungen	Câbles de variateur blindés	Cables de accionamiento apantallados
+Short circuit	Kurzschluss	Court-circuit	Cortocircuito
 Short circuit and selectivity	Kurzschluss und Selektivität	Court-circuit et sélectivité	Cortocircuito y selectividad
 Short circuit, selectivity, loads, EMC, functional safety and verification against rule sets	Kurzschluss, Selektivität, Lasten, EMV, funktionale Sicherheit und Prüfung gegen Regelwerke	Court-circuit, sélectivité, charges, CEM, sécurité fonctionnelle et vérification par rapport aux jeux de règles	Cortocircuito, selectividad, cargas, CEM, seguridad funcional y verificación frente a conjuntos de reglas
 Short-circuit currents	Kurzschlussströme	Courants de court-circuit	Corrientes de cortocircuito
@@ -2591,7 +2599,7 @@ Show in panel layout ({})	Im Schaltschrank-Layout anzeigen ({})	Afficher dans l'
 Show in parts management	In der Artikelverwaltung zeigen	Afficher dans la gestion des articles	Mostrar en la gestión de artículos
 Show in schematic	Im Schaltplan anzeigen	Afficher dans le schéma	Mostrar en el esquema
 Show in the schematic	Im Schaltplan zeigen	Afficher dans le schéma	Mostrar en el esquema
-Show on the page	Auf der Seite zeigen	Afficher sur la page	Mostrar en la página
+Show on the page; the right mouse button puts a fault into the device	Auf der Seite zeigen; mit der rechten Maustaste wird ein Fehler in das Betriebsmittel gelegt	Afficher sur la page ; le bouton droit de la souris place un défaut dans le matériel	Mostrar en la página; el botón derecho del ratón pone un defecto en el aparato
 Show on the pages	Auf den Seiten zeigen	Afficher sur les pages	Mostrar en las páginas
 Show or hide panes; drag a tab to dock it elsewhere	Fenster ein- oder ausblenden; eine Registerkarte ziehen, um sie woanders anzudocken	Afficher ou masquer des panneaux ; faire glisser un onglet pour l'ancrer ailleurs	Mostrar u ocultar paneles; arrastre una pestaña para acoplarla en otro lugar
 Show the button of the Discord server	Schaltfläche des Discord-Servers anzeigen	Afficher le bouton du serveur Discord	Mostrar el botón del servidor de Discord
@@ -3004,6 +3012,8 @@ Turn about the vertical, counter-clockwise seen from above (90 °: the fronts fa
 Turn along a vertical conductor	An senkrechtem Leiter entlang drehen	Tourner le long d'un conducteur vertical	Girar a lo largo de un conductor vertical
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Einschalten, wenn das Fenster einen schwarzen Rand hat und Klicks neben dem Mauszeiger landen: manche Grafiktreiber zeichnen ein Fenster ohne die Titelleiste des Systems verschoben	À activer si la fenêtre a un bord noir et que les clics tombent à côté du pointeur de la souris : certains pilotes graphiques dessinent décalée une fenêtre sans la barre de titre du système	Actívalo cuando la ventana tenga un borde negro y los clics caigan junto al puntero del ratón: algunos controladores gráficos dibujan desplazada una ventana sin la barra de título del sistema
 Turn the 3D view to the point	3D-Ansicht auf den Punkt ausrichten	Tourner la vue 3D vers le point	Girar la vista 3D hacia el punto
+Turns forward	Dreht im Rechtslauf	Tourne en marche avant	Gira en marcha directa
+Turns in reverse	Dreht im Linkslauf	Tourne en marche arrière	Gira en marcha inversa
 Tutorial: {}	Tutorial: {}	Tutoriel : {}	Tutorial: {}
 Twin ferrules where two wires share a connection point	Zwillingsaderendhülsen, wo zwei Leitungen einen Anschlusspunkt teilen	Embouts doubles là où deux fils partagent un point de connexion	Punteras dobles donde dos cables comparten un punto de conexión
 Two fingers	Zwei Finger	Deux doigts	Dos dedos
@@ -3422,6 +3432,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} generated pages in the project (changes on them are replaced)	{} erzeugte Seiten im Projekt (Änderungen darauf werden ersetzt)	{} pages générées dans le projet (leurs modifications sont remplacées)	{} páginas generadas en el proyecto (sus cambios se reemplazan)
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
 {} has no function with a symbol; assign it to a device in its properties	{} hat keine Funktion mit Symbol; einem Gerät in dessen Eigenschaften zuweisen	{} n'a pas de fonction avec symbole ; affectez-le à un appareil dans ses propriétés	{} no tiene ninguna función con símbolo; asígnelo a un dispositivo en sus propiedades
+{} has tripped at {} A	{} hat bei {} A ausgelöst	{} a déclenché à {} A	{} ha disparado a {} A
 {} has unsaved changes. Discard them?	{} hat ungespeicherte Änderungen. Verwerfen?	{} contient des modifications non enregistrées. Les abandonner ?	{} tiene cambios sin guardar. ¿Descartarlos?
 {} has {} pages: choose one in the Buildings pane	{} hat {} Seiten: eine im Bereich Gebäude wählen	{} a {} pages : choisissez-en une dans le panneau Bâtiments	{} tiene {} páginas: elija una en el panel Edificios
 {} imported into the parts database and added as enclosure {}	{} in die Artikeldatenbank importiert und als Gehäuse {} angelegt	{} importé dans la base de données des articles et ajouté comme enveloppe {}	{} importado en la base de datos de artículos y añadido como envolvente {}

@@ -227,3 +227,34 @@ fn the_points_of_the_plc_are_forced_by_clicks_and_from_the_watch_table() {
     // The forced output is a row of the timing diagram.
     assert!(sim.diagram().traces.iter().any(|t| t.name.contains("Fault") && t.points.len() > 1));
 }
+
+#[test]
+fn a_fault_is_put_into_a_device_and_the_trip_of_the_breaker_is_told_once() {
+    let (s, plugins) = relay();
+    let mut sim = Simulator::default();
+    sim.set_fault(0, Some(Fault::Short));
+    assert!(sim.tripped().is_empty(), "nothing runs");
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let row = |sim: &Simulator, tag: &str| sim.devices().into_iter().find(|d| d.tag.ends_with(tag)).unwrap();
+    let (f1, p2) = (row(&sim, "-F1"), row(&sim, "-K1"));
+    assert!(f1.on && p2.fault.is_none() && p2.forward.is_none());
+    sim.set_fault(p2.device, Some(Fault::Short));
+    assert_eq!(row(&sim, "-K1").fault, Some(Fault::Short));
+    let (page, id) = p2.place.unwrap();
+    assert_eq!(sim.live(&s.prj, &s.analysis, page).unwrap().symbols.get(&id), Some(&Ink::Color(openecraft_core::simulation::live::FAULT)));
+    assert_eq!(sim.reading(&s.prj, &s.analysis, page, id).unwrap().fault, Some(Fault::Short));
+    sim.tick(0.1);
+    assert!(!row(&sim, "-F1").on);
+    let trips = sim.tripped();
+    assert_eq!(trips.len(), 1);
+    assert!(trips[0].0.ends_with("-F1") && trips[0].2 > 60.0, "{trips:?}");
+    assert!(sim.tripped().is_empty(), "told once");
+    // The trip is in the timing diagram: the breaker went off.
+    let f1 = row(&sim, "-F1").device;
+    assert!(sim.recorder().traces.iter().any(|t| t.signal == Signal::State(f1) && t.points.last().is_some_and(|p| p.1 == 0.0)));
+    sim.set_fault(p2.device, None);
+    assert_eq!(row(&sim, "-K1").fault, None);
+    // From rest again nothing has tripped.
+    sim.start(&s.prj, &s.analysis, &plugins);
+    assert!(sim.tripped().is_empty() && row(&sim, "-F1").on);
+}

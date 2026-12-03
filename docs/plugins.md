@@ -212,9 +212,10 @@ the device), `latching` for a device operated by hand that stays where it was pu
 the `paths` between connection points, each given by its index or its designation:
 `{"type": "pole", "a": "13", "b": "14", "closes": true}` (a contact, closed while the
 device is on, with `"closes": false` while it is off), `{"type": "link", "a", "b"}`
-(always conducting), `{"type": "load", "a", "b"}` and `{"type": "source", "plus",
-"minus"}`. `power` (W) and `voltage` (V) are taken where the project has no data of the
-device. A symbol whose connection points the model does not find is left to the other
+(always conducting), `{"type": "load", "a", "b"}`, `{"type": "source", "plus",
+"minus"}` and `{"type": "diode", "anode", "cathode"}` (conducting from the anode to
+the cathode only). `power` (W) and `voltage` (V) are taken where the project has no
+data of the device. A symbol whose connection points the model does not find is left to the other
 models; no request follows.
 
 A command that answers with an error leaves the project unchanged, also in the editor

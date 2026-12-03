@@ -134,7 +134,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    diagram, `simulation::snapshot` makes pages in the simulated state and the timing
    diagram as SVG and PDF; `simulation::st` reads and runs Structured Text and
    `simulation::plc` is the PLC of a run: its inputs and outputs as points of the
-   circuit, the cycles of its program and the values set by hand), …
+   circuit, the cycles of its program and the values set by hand; `simulation::trip`
+   is how the protective devices of a run trip by their characteristics of
+   `protection`), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`

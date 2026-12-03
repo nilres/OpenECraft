@@ -4,6 +4,7 @@
 use super::flow::Flow;
 use super::trace::Signal;
 use super::Run;
+use crate::model::simulation::Fault;
 use crate::netlist::Netlist;
 
 /// The values at a wire or a symbol. A value that makes no sense there is none.
@@ -23,6 +24,13 @@ pub struct Reading {
     pub actuated: Option<bool>,
     /// A symbol with loads: they have the voltage to work.
     pub works: Option<bool>,
+    /// A motor that runs: it turns forward.
+    pub forward: Option<bool>,
+    /// What is wrong with the device of a symbol.
+    pub fault: Option<Fault>,
+    /// A protective device with data: what it has taken of the heat that trips it
+    /// (0 to 1).
+    pub heat: Option<f64>,
 }
 
 /// The reading at a wire: no voltage where no source reaches, the current where the
@@ -43,6 +51,9 @@ pub fn wire(run: &Run, nl: &Netlist, flows: &[Flow], wire: u64) -> Option<Readin
         power: None,
         actuated: None,
         works: None,
+        forward: None,
+        fault: None,
+        heat: None,
     })
 }
 
@@ -63,6 +74,9 @@ pub fn symbol(run: &Run, symbol: u64) -> Option<Reading> {
         power: loads.then(|| run.power(e)),
         actuated: poles.then(|| run.actuated(e)),
         works: loads.then(|| run.works(e)),
+        forward: run.rotation(e),
+        fault: run.fault(element.device),
+        heat: run.heat(element.device),
     })
 }
 

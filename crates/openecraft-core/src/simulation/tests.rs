@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::simulation::Fault;
 use crate::model::Project;
 use crate::netlist::Netlist;
 use crate::parts::FnKind;
@@ -473,5 +474,190 @@ fn every_example_can_be_simulated() {
             })
             .collect();
         assert!(heavy.is_empty(), "{}: {heavy:#?}", e.key);
+    }
+}
+
+/// +24V, a circuit breaker -F1 (C 6 A), a push button -S1 and a lamp -P1 to 0V.
+fn protected_lamp(power: &str) -> Kit {
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
+    let f1 = k.sym("cb1", 60.0, 40.0, "-F1", "");
+    let s1 = k.sym("pb_no", 60.0, 70.0, "-S1", "");
+    let p1 = k.sym("lamp", 60.0, 110.0, "-P1", "");
+    k.wire((plus, ""), (f1, "1"));
+    k.wire((f1, "2"), (s1, "13"));
+    k.wire((s1, "14"), (p1, "X1"));
+    k.wire((p1, "X2"), (minus, ""));
+    k.part("-F1", FnKind::Breaker1, "1 2", |p| {
+        p.current = "6 A".into();
+        p.tech_data = "Characteristic: C".into();
+    });
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| {
+        p.voltage = "24 V DC".into();
+        p.power = power.into();
+    });
+    k
+}
+
+#[test]
+fn a_short_circuit_trips_the_circuit_breaker_within_a_half_wave() {
+    let k = protected_lamp("2.4 W");
+    let mut run = run_of(&k.prj);
+    let (f1, s1, p1) = (dev(&run, "-F1"), dev(&run, "-S1"), dev(&run, "-P1"));
+    assert_eq!(run.circuit().guards.len(), 1);
+    run.operate(s1, true);
+    run.advance(1.0);
+    assert!(run.is_on(f1) && run.trips().is_empty());
+    assert_eq!(run.heat(f1), Some(0.0));
+    assert_eq!(run.heat(s1), None, "a button is no protective device");
+    run.set_fault(p1, Some(Fault::Short));
+    assert_eq!(run.fault(p1), Some(Fault::Short));
+    assert!(run.device_current(f1) > 100.0, "{}", run.device_current(f1));
+    run.advance(trip::MAGNETIC / 2.0);
+    assert!(run.is_on(f1), "not before its time");
+    run.advance(trip::MAGNETIC);
+    assert!(!run.is_on(f1));
+    let trips = run.trips().to_vec();
+    assert_eq!(trips.len(), 1);
+    assert!(trips[0].device == f1 && near(trips[0].time, 1.0 + trip::MAGNETIC) && trips[0].current > 100.0, "{trips:?}");
+    assert_eq!(run.device_current(f1), 0.0);
+    // Switched on again onto the fault it trips again; after the repair it stays.
+    run.operate(f1, true);
+    run.advance(0.1);
+    assert!(!run.is_on(f1));
+    assert_eq!(run.trips().len(), 2);
+    run.set_fault(p1, None);
+    run.operate(f1, true);
+    run.advance(1.0);
+    assert!(run.is_on(f1) && run.works(element(&run, "-P1")));
+    assert_eq!(run.trips().len(), 2);
+}
+
+#[test]
+fn an_overload_heats_the_circuit_breaker_until_it_trips() {
+    let k = protected_lamp("240 W");
+    let mut run = run_of(&k.prj);
+    let (f1, s1) = (dev(&run, "-F1"), dev(&run, "-S1"));
+    run.operate(s1, true);
+    let amps = run.device_current(f1);
+    assert!(amps > 9.0 && amps < 10.0, "{amps}");
+    let time = trip::time(&run.circuit().guards[0].protection, amps).unwrap();
+    assert!(time > 60.0 && time < 600.0, "{time}");
+    run.advance(time / 2.0);
+    assert!(run.is_on(f1));
+    assert!(near(run.heat(f1).unwrap(), 0.5), "{:?}", run.heat(f1));
+    // Without current it cools down.
+    run.operate(s1, false);
+    run.advance(trip::COOLING / 4.0);
+    assert!(near(run.heat(f1).unwrap(), 0.25), "{:?}", run.heat(f1));
+    run.operate(s1, true);
+    run.advance(time * 0.75 - 0.5);
+    assert!(run.is_on(f1), "{:?}", run.heat(f1));
+    run.advance(1.0);
+    assert!(!run.is_on(f1));
+    assert_eq!(run.trips().len(), 1);
+    assert!(near(run.trips()[0].current, amps), "{:?}", run.trips());
+}
+
+#[test]
+fn an_interruption_and_an_earth_fault_are_put_into_a_device_and_repaired() {
+    let k = protected_lamp("2.4 W");
+    let mut run = run_of(&k.prj);
+    let (f1, s1, p1) = (dev(&run, "-F1"), dev(&run, "-S1"), dev(&run, "-P1"));
+    let lamp = element(&run, "-P1");
+    run.operate(s1, true);
+    assert!(run.works(lamp));
+    run.set_fault(p1, Some(Fault::Open));
+    assert!(!run.works(lamp));
+    assert_eq!(run.device_current(p1), 0.0);
+    run.set_fault(p1, None);
+    assert!(run.works(lamp));
+    // A broken button does not close.
+    run.set_fault(s1, Some(Fault::Open));
+    assert!(!run.works(lamp));
+    run.set_fault(s1, None);
+    assert!(run.works(lamp));
+    // The earth fault of the lamp is a short circuit of the earthed supply.
+    run.set_fault(p1, Some(Fault::Earth));
+    assert!(run.device_current(f1) > 100.0, "{}", run.device_current(f1));
+    run.advance(0.1);
+    assert!(!run.is_on(f1));
+    assert_eq!(run.trips().len(), 1);
+}
+
+/// +24V, a push button -S1, a diode or LED -R1 and a lamp -P1 to 0V; turned: the
+/// cathode at the button.
+fn diode_circuit(key: &str, turned: bool) -> Kit {
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
+    let s1 = k.sym("pb_no", 60.0, 40.0, "-S1", "");
+    let r1 = k.sym(key, 60.0, 70.0, "-R1", "");
+    let p1 = k.sym("lamp", 60.0, 110.0, "-P1", "");
+    let (first, second) = if turned { ("K", "A") } else { ("A", "K") };
+    k.wire((plus, ""), (s1, "13"));
+    k.wire((s1, "14"), (r1, first));
+    k.wire((r1, second), (p1, "X1"));
+    k.wire((p1, "X2"), (minus, ""));
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| {
+        p.voltage = "24 V DC".into();
+        p.power = "2.4 W".into();
+    });
+    k
+}
+
+#[test]
+fn a_diode_lets_the_current_pass_in_one_direction_only() {
+    for (turned, lit) in [(false, true), (true, false)] {
+        let k = diode_circuit("diode", turned);
+        let mut run = run_of(&k.prj);
+        let (s1, r1, lamp) = (dev(&run, "-S1"), dev(&run, "-R1"), element(&run, "-P1"));
+        run.operate(s1, true);
+        assert_eq!(run.works(lamp), lit, "turned {turned}");
+        assert_eq!(near(run.device_current(r1), 0.1), lit, "{}", run.device_current(r1));
+        // A diode shorted through conducts both ways, a broken one never.
+        run.set_fault(r1, Some(Fault::Short));
+        assert!(run.works(lamp));
+        run.set_fault(r1, Some(Fault::Open));
+        assert!(!run.works(lamp));
+    }
+}
+
+#[test]
+fn an_led_lights_with_the_current_in_its_direction() {
+    for (turned, lit) in [(false, true), (true, false)] {
+        let mut k = Kit::new();
+        let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+        let minus = k.sym("pot_0v", 20.0, 120.0, "", "");
+        let p1 = k.sym("led", 60.0, 70.0, "-P1", "");
+        let (first, second) = if turned { ("K", "A") } else { ("A", "K") };
+        k.wire((plus, ""), (p1, first));
+        k.wire((p1, second), (minus, ""));
+        let run = run_of(&k.prj);
+        let led = element(&run, "-P1");
+        assert_eq!(run.works(led), lit, "turned {turned}");
+        assert_eq!(run.element_current(led) > 0.001, lit, "{}", run.element_current(led));
+    }
+}
+
+#[test]
+fn a_motor_turns_in_reverse_with_two_phases_changed() {
+    for (order, forward) in [(["U1", "V1", "W1"], true), (["V1", "U1", "W1"], false), (["V1", "W1", "U1"], true)] {
+        let mut k = Kit::new();
+        let l: Vec<u64> = [("pot_l1", 20.0), ("pot_l2", 28.0), ("pot_l3", 36.0)].into_iter().map(|(key, y)| k.sym(key, 20.0, y, "", "")).collect();
+        let q1 = k.sym("mps3", 60.0, 60.0, "-Q1", "");
+        let m1 = k.sym("motor3", 60.0, 120.0, "-M1", "");
+        for (i, (top, bottom)) in [("1", "2"), ("3", "4"), ("5", "6")].into_iter().enumerate() {
+            k.wire((l[i], ""), (q1, top));
+            k.wire((q1, bottom), (m1, order[i]));
+        }
+        let mut run = run_of(&k.prj);
+        let (q, m) = (dev(&run, "-Q1"), dev(&run, "-M1"));
+        assert_eq!(run.device_rotation(m), Some(forward), "{order:?}");
+        assert_eq!(run.rotation(element(&run, "-M1")), Some(forward));
+        assert_eq!(run.device_rotation(q), None, "a switch does not turn");
+        run.operate(q, false);
+        assert_eq!(run.device_rotation(m), None, "it stands");
     }
 }

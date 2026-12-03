@@ -6,7 +6,7 @@
 //! `openecraft_session::simulator` and `openecraft_core::simulation`.
 
 use super::*;
-use openecraft_core::model::simulation::Step;
+use openecraft_core::model::simulation::{Fault, Step};
 use openecraft_core::simulation::probe::Reading;
 use openecraft_core::simulation::st::{Type, Value};
 use openecraft_core::simulation::{live, reports, scenario, snapshot, trace};
@@ -69,6 +69,15 @@ enum Chosen {
     New,
 }
 
+/// What a fault is called.
+fn fault_title(fault: Fault) -> &'static str {
+    match fault {
+        Fault::Short => tr("Short circuit"),
+        Fault::Open => tr("Interruption"),
+        Fault::Earth => tr("Earth fault"),
+    }
+}
+
 fn rgb(c: [u8; 3]) -> egui::Color32 {
     egui::Color32::from_rgb(c[0], c[1], c[2])
 }
@@ -94,6 +103,9 @@ impl App {
             sim.tick(f64::from(ctx.input(|i| i.stable_dt).min(0.1)));
             self.simulation.phase = ctx.input(|i| i.time).fract() as f32;
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        }
+        for (tag, _, current) in self.simulation.sim.tripped() {
+            self.notify_warning(ctx, tr_fmt!("{} has tripped at {} A", tag, scenario::rounded(current)));
         }
     }
 
@@ -456,7 +468,7 @@ impl App {
 
     fn simulation_devices(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let rows = self.simulation.sim.devices();
-        let (mut operate, mut goto) = (None, None);
+        let (mut operate, mut goto, mut fault) = (None, None, None);
         egui::ScrollArea::horizontal().id_salt("simulation_devices_scroll").show(ui, |ui| {
             egui::Grid::new("simulation_devices").striped(true).num_columns(5).spacing([10.0, 3.0]).show(ui, |ui| {
                 for h in [tr("Device"), "", tr("State"), tr("Voltage"), tr("Current")] {
@@ -464,9 +476,22 @@ impl App {
                 }
                 ui.end_row();
                 for row in &rows {
-                    if ui.link(&row.tag).on_hover_text(tr("Show on the page")).clicked() {
+                    let tag = ui.link(&row.tag).on_hover_text(tr("Show on the page; the right mouse button puts a fault into the device"));
+                    if tag.clicked() {
                         goto = row.place;
                     }
+                    tag.context_menu(|ui| {
+                        for kind in [Fault::Short, Fault::Open, Fault::Earth] {
+                            if ui.selectable_label(row.fault == Some(kind), fault_title(kind)).clicked() {
+                                fault = Some((row.device, Some(kind)));
+                                ui.close();
+                            }
+                        }
+                        if ui.add_enabled(row.fault.is_some(), egui::Button::new(tr("No fault"))).clicked() {
+                            fault = Some((row.device, None));
+                            ui.close();
+                        }
+                    });
                     if row.operable {
                         if ui.small_button(tr("Operate")).on_hover_text(tr("As a click on the page: a switch changes over, a push button is pressed for a moment")).clicked() {
                             operate = Some(row.device);
@@ -474,11 +499,13 @@ impl App {
                     } else {
                         ui.label(String::new());
                     }
-                    if row.on {
-                        ui.colored_label(crate::style::ok(), tr("On"));
-                    } else {
-                        ui.weak(tr("Off"));
-                    }
+                    match (row.fault, row.forward) {
+                        (Some(kind), _) => ui.colored_label(rgb(live::FAULT), fault_title(kind)),
+                        (None, Some(true)) => ui.colored_label(crate::style::ok(), tr("Forward")),
+                        (None, Some(false)) => ui.colored_label(crate::style::ok(), tr("Reverse")),
+                        (None, None) if row.on => ui.colored_label(crate::style::ok(), tr("On")),
+                        (None, None) => ui.weak(tr("Off")),
+                    };
                     ui.label(format!("{} V", scenario::rounded(row.voltage)));
                     ui.label(format!("{} A", scenario::rounded(row.current)));
                     ui.end_row();
@@ -487,6 +514,10 @@ impl App {
         });
         if let Some(device) = operate {
             self.simulation_operate(ctx, device, false);
+        }
+        if let Some((device, kind)) = fault {
+            self.simulation.sim.set_fault(device, kind);
+            ctx.request_repaint();
         }
         if let Some((page, id)) = goto {
             self.goto(page, id);
@@ -629,6 +660,15 @@ fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
     if let Some(p) = r.power {
         ui.label(tr_fmt!("Power: {} W", scenario::rounded(p)));
     }
+    if let Some(forward) = r.forward {
+        ui.label(if forward { tr("Turns forward") } else { tr("Turns in reverse") });
+    }
+    if let Some(fault) = r.fault {
+        ui.colored_label(rgb(live::FAULT), fault_title(fault));
+    }
+    if let Some(heat) = r.heat.filter(|h| *h > 0.005) {
+        ui.label(tr_fmt!("Heated to {} % of what trips it", (heat * 100.0).round()));
+    }
     if let Some(works) = r.works {
         if works {
             ui.colored_label(rgb(live::WORKING), tr("Working"));
@@ -655,6 +695,7 @@ fn legend(ui: &mut egui::Ui) {
             (live::DEAD, tr("Dead")),
             (live::WORKING, tr("Working")),
             (live::ACTUATED, tr("Actuated")),
+            (live::FAULT, tr("Fault")),
         ] {
             // One piece, so that a line never ends between the colour and its name.
             let ink = ui.visuals().text_color();

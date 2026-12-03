@@ -229,8 +229,9 @@ queda donde se puso, y las `paths` entre puntos de conexión, cada uno dado por 
 o su designación: `{"type": "pole", "a": "13", "b": "14", "closes": true}` (un contacto,
 cerrado mientras el dispositivo está activado, con `"closes": false` mientras está
 desactivado), `{"type": "link", "a", "b"}` (siempre conductor),
-`{"type": "load", "a", "b"}` y `{"type": "source", "plus", "minus"}`. `power` (W) y
-`voltage` (V) valen donde el proyecto no tiene datos del dispositivo. Un símbolo cuyos
+`{"type": "load", "a", "b"}`, `{"type": "source", "plus", "minus"}` y
+`{"type": "diode", "anode", "cathode"}` (conductor solo del ánodo al cátodo). `power`
+(W) y `voltage` (V) valen donde el proyecto no tiene datos del dispositivo. Un símbolo cuyos
 puntos de conexión el modelo no encuentra se deja a los demás modelos; no sigue ninguna
 petición.
 

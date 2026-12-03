@@ -53,6 +53,10 @@ pub enum Path {
     /// Power supply: the input draws what the output delivers.
     Converter { input: (usize, usize), output: (usize, usize) },
     Transformer { primary: (usize, usize), secondary: (usize, usize) },
+    /// Conducts a direct current from the anode to the cathode only.
+    Diode { anode: usize, cathode: usize },
+    /// A diode that lights: a load in its forward direction.
+    Led { anode: usize, cathode: usize },
 }
 
 /// What a device model makes of a placed symbol.
@@ -288,6 +292,19 @@ pub fn sources(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> 
         _ => return None,
     }
     .usable()
+}
+
+/// Diodes and LEDs.
+pub fn semiconductors(_: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+    if def.pins.len() != 2 {
+        return None;
+    }
+    match symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
+        "diode" => Some(Shape::new(FnKind::Generic, vec![Path::Diode { anode: 0, cathode: 1 }], Drive::None)),
+        // About 20 mA.
+        "led" => Some(Shape { power: Some(0.5), ..Shape::new(FnKind::Signal, vec![Path::Led { anode: 0, cathode: 1 }], Drive::None) }),
+        _ => None,
+    }
 }
 
 /// Devices the current only passes: frequency converters and soft starters in their

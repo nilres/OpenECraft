@@ -226,8 +226,9 @@ betätigtes Betriebsmittel, das bleibt, wohin es gestellt wurde, und den `paths`
 Anschlüssen, jeweils über Index oder Bezeichnung angegeben:
 `{"type": "pole", "a": "13", "b": "14", "closes": true}` (ein Kontakt, geschlossen,
 solange das Betriebsmittel ein ist, mit `"closes": false`, solange es aus ist),
-`{"type": "link", "a", "b"}` (immer leitend), `{"type": "load", "a", "b"}` und
-`{"type": "source", "plus", "minus"}`. `power` (W) und `voltage` (V) gelten, wo das
+`{"type": "link", "a", "b"}` (immer leitend), `{"type": "load", "a", "b"}`,
+`{"type": "source", "plus", "minus"}` und `{"type": "diode", "anode", "cathode"}` (nur
+von der Anode zur Kathode leitend). `power` (W) und `voltage` (V) gelten, wo das
 Projekt keine Daten des Betriebsmittels hat. Ein Symbol, dessen Anschlüsse das Modell
 nicht findet, bleibt den anderen Modellen überlassen; es folgt keine Anfrage.
 

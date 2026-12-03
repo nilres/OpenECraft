@@ -36,6 +36,7 @@ pub mod snapshot;
 mod solve;
 pub mod st;
 pub mod trace;
+pub mod trip;
 
 pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Node, Transformer, EARTH};
 pub use devices::{Drive, Follow, Path, Shape};

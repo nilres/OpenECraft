@@ -37,6 +37,7 @@ pub fn builtin() -> Vec<Model> {
         Model::new("loads", tr_const!("Coils, valves, lamps, heaters and motors"), devices::loads),
         Model::new("sources", tr_const!("Power supplies, transformers and batteries"), devices::sources),
         Model::new("passing_devices", tr_const!("Meters, current transformers and drives in the main circuit"), devices::passing),
+        Model::new("semiconductors", tr_const!("Diodes and LEDs"), devices::semiconductors),
     ]
 }
 
@@ -69,6 +70,8 @@ pub enum DeclaredPath {
     Link { a: Pin, b: Pin },
     Load { a: Pin, b: Pin },
     Source { plus: Pin, minus: Pin },
+    /// Conducts a direct current from the anode to the cathode only.
+    Diode { anode: Pin, cathode: Pin },
 }
 
 fn yes() -> bool {
@@ -121,6 +124,7 @@ impl Declared {
                 DeclaredPath::Link { a, b } => Path::Link { a: pin(a)?, b: pin(b)? },
                 DeclaredPath::Load { a, b } => Path::Load { a: pin(a)?, b: pin(b)? },
                 DeclaredPath::Source { plus, minus } => Path::Source { plus: pin(plus)?, minus: pin(minus)? },
+                DeclaredPath::Diode { anode, cathode } => Path::Diode { anode: pin(anode)?, cathode: pin(cathode)? },
             })
         };
         let paths = self.paths.iter().map(path).collect::<Option<Vec<Path>>>()?;

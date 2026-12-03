@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::simulation::Fault;
 use crate::netlist::Netlist;
 
 fn circuit() -> Circuit {
@@ -57,4 +58,37 @@ fn a_device_is_found_by_the_end_of_its_tag_if_only_one_ends_so() {
     assert_eq!(c.find_device(&c.devices[k1].tag), Some(k1));
     assert_eq!(c.find_device("1"), None, "several tags end with 1");
     assert_eq!(c.find_device(""), None);
+}
+
+#[test]
+fn faults_are_put_in_and_repaired_by_steps_and_motors_are_expected_to_turn() {
+    let text = "fault -P2 short\nwait 0.1\nexpect -F1 off\nrepair -P2\nfault -K1 open\nfault -P1 earth\nexpect -M1 forward\nexpect -M1 reverse";
+    let steps = parse(&text.replace('\n', "; ")).unwrap();
+    assert_eq!(steps[0], Step::Fault { device: "-P2".into(), fault: Some(Fault::Short) });
+    assert_eq!(steps[3], Step::Fault { device: "-P2".into(), fault: None });
+    assert_eq!(steps[6], Step::Expect { device: "-M1".into(), state: Expected::Forward });
+    assert_eq!(format(&steps), text);
+    assert_eq!(device_of(&steps[3]), Some("-P2"));
+    for bad in ["fault -P2 burnt", "fault -P2", "repair"] {
+        assert!(parse(bad).is_err(), "{bad}");
+    }
+    // The relay is shorted: the breaker of the control voltage trips.
+    let steps = parse("expect -F1 on; fault -K1 short; wait 0.1; expect -F1 off; repair -K1; set -F1 on; wait 0.1; expect -F1 on; expect -P2 works; fault -X9 open; expect -P2 forward").unwrap();
+    let outcome = play(circuit(), &steps);
+    let failures: Vec<Option<Failure>> = outcome.steps.iter().map(|s| s.failure).collect();
+    assert_eq!(failures[..9], [None; 9], "{failures:?}");
+    assert_eq!(failures[9], Some(Failure::Unknown));
+    assert_eq!(failures[10], Some(Failure::State), "a lamp does not turn");
+}
+
+#[test]
+fn the_motor_of_the_conveyor_is_expected_to_turn_forward() {
+    let prj = crate::sample::demo_project();
+    let circuit = Circuit::build(&prj, &Netlist::build(&prj, true));
+    let steps = parse("expect -M1 forward; press -S3; wait 0.2; release -S3; wait 0.5; expect -M1 forward; expect -M1 reverse").unwrap();
+    let outcome = play(circuit, &steps);
+    let failures: Vec<Option<Failure>> = outcome.steps.iter().map(|s| s.failure).collect();
+    assert_eq!(failures, [Some(Failure::State), None, None, None, None, None, Some(Failure::State)]);
+    let issue = failure_issue("Start", 7, &steps[6], Failure::State, None);
+    assert!(issue.message().contains("-M1 does not turn in reverse"), "{}", issue.message());
 }

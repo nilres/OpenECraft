@@ -228,8 +228,10 @@ qui reste où il a été mis, et les `paths` entre points de connexion, chacun d
 indice ou sa désignation : `{"type": "pole", "a": "13", "b": "14", "closes": true}` (un
 contact, fermé tant que l'appareil est activé, avec `"closes": false` tant qu'il est
 désactivé), `{"type": "link", "a", "b"}` (toujours conducteur),
-`{"type": "load", "a", "b"}` et `{"type": "source", "plus", "minus"}`. `power` (W) et
-`voltage` (V) valent là où le projet n'a pas de données de l'appareil. Un symbole dont le
+`{"type": "load", "a", "b"}`, `{"type": "source", "plus", "minus"}` et
+`{"type": "diode", "anode", "cathode"}` (conducteur de l'anode vers la cathode
+seulement). `power` (W) et `voltage` (V) valent là où le projet n'a pas de données de
+l'appareil. Un symbole dont le
 modèle ne trouve pas les points de connexion est laissé aux autres modèles ; aucune
 requête ne suit.
 

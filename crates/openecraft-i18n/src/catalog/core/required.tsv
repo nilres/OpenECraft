@@ -493,6 +493,7 @@ Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / 
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales
 Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (instalación)
+Diodes and LEDs	Dioden und LEDs	Diodes et LED	Diodos y LED
 Directional valve	Wegeventil	Distributeur	Válvula distribuidora
 Disconnect switch 3-pole (NFPA)	Trennschalter 3-polig (NFPA)	Sectionneur 3 pôles (NFPA)	Seccionador 3 polos (NFPA)
 Disconnect terminal	Trennklemme	Borne sectionnable	Borne seccionable
@@ -1824,6 +1825,8 @@ Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulat
 Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulation {}, Schritt {}: Die Spannung von {} beträgt {} V, erwartet waren weniger als {} V	Simulation {}, étape {} : la tension de {} est de {} V, moins de {} V attendus	Simulación {}, paso {}: la tensión de {} es de {} V, se esperaban menos de {} V
 Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulation {}, Schritt {}: Die Spannung von {} beträgt {} V, erwartet waren mehr als {} V	Simulation {}, étape {} : la tension de {} est de {} V, plus de {} V attendus	Simulación {}, paso {}: la tensión de {} es de {} V, se esperaban más de {} V
 Simulation {}, step {}: {} cannot be operated by hand	Simulation {}, Schritt {}: {} lässt sich nicht von Hand betätigen	Simulation {}, étape {} : {} ne peut pas être actionné à la main	Simulación {}, paso {}: {} no se puede accionar a mano
+Simulation {}, step {}: {} does not turn forward	Simulation {}, Schritt {}: {} dreht nicht im Rechtslauf	Simulation {}, étape {} : {} ne tourne pas en marche avant	Simulación {}, paso {}: {} no gira en marcha directa
+Simulation {}, step {}: {} does not turn in reverse	Simulation {}, Schritt {}: {} dreht nicht im Linkslauf	Simulation {}, étape {} : {} ne tourne pas en marche arrière	Simulación {}, paso {}: {} no gira en marcha inversa
 Simulation {}, step {}: {} does not work, expected to work	Simulation {}, Schritt {}: {} arbeitet nicht, obwohl es arbeiten soll	Simulation {}, étape {} : {} ne fonctionne pas alors qu'il devrait fonctionner	Simulación {}, paso {}: {} no funciona, aunque debería funcionar
 Simulation {}, step {}: {} is not a device of the circuit	Simulation {}, Schritt {}: {} ist kein Betriebsmittel der Schaltung	Simulation {}, étape {} : {} n'est pas un appareil du circuit	Simulación {}, paso {}: {} no es un dispositivo del circuito
 Simulation {}, step {}: {} is off, expected on	Simulation {}, Schritt {}: {} ist aus, erwartet war ein	Simulation {}, étape {} : {} est désactivé, activé attendu	Simulación {}, paso {}: {} está desactivado, se esperaba activado

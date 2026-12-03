@@ -7,6 +7,7 @@ use super::models::{self, Model};
 use super::phasor::Phasor;
 use super::plc::{self, Point};
 use super::ratings::{self, Assumed, Assumption};
+use super::trip::Guard;
 use super::st::Type;
 use super::Uf;
 use crate::electrical::net_kind;
@@ -34,6 +35,9 @@ pub struct Node {
     pub fixed: Option<Phasor>,
     /// The given voltage is an alternating one.
     pub ac: bool,
+    /// Resistance behind the given voltage, Ω: what limits the short-circuit current
+    /// of a supply; 0: none.
+    pub r: f64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -48,6 +52,8 @@ pub enum Kind {
     Source { e: Phasor, r: f64, ac: bool },
     /// Input of a power supply: takes what its output delivers.
     Input { rated: f64 },
+    /// Conducts a direct current from `a` to `b` only.
+    Diode,
     /// Output of the PLC: a source from `b` to `a` while the run has it on.
     Output { point: usize },
 }
@@ -126,6 +132,8 @@ pub struct Circuit {
     pub transformers: Vec<Transformer>,
     /// Values without data in the project.
     pub assumptions: Vec<Assumption>,
+    /// The protective devices that trip: those with data.
+    pub guards: Vec<Guard>,
     /// The inputs and outputs of the PLC.
     pub points: Vec<Point>,
     /// The program of the PLC and its cycle time in s (0: the usual one).
@@ -137,6 +145,9 @@ pub struct Circuit {
 
 /// Earth.
 pub const EARTH: usize = 0;
+
+/// Resistance behind a direct voltage fed from outside, Ω.
+pub const DC_SUPPLY: f64 = 0.05;
 
 /// Conductance of a closed contact, S: a milliohm.
 pub(super) const CLOSED: f64 = 1000.0;
@@ -159,6 +170,7 @@ impl Circuit {
             }
         }
         b.devices();
+        b.guards();
         b.potentials();
         b.references();
         b.plc();
@@ -302,7 +314,7 @@ impl Builder<'_> {
         let start = self.c.branches.len();
         let mut loads = 0;
         for path in &shape.paths {
-            loads += usize::from(matches!(path, Path::Load { .. }));
+            loads += usize::from(matches!(path, Path::Load { .. } | Path::Led { .. }));
             self.path(element, s, path, shape.voltage);
         }
         if shape.paths.iter().any(|p| matches!(p, Path::Star(_))) {
@@ -356,6 +368,15 @@ impl Builder<'_> {
                 self.branch(element, na, nb, (*plus, Some(*minus)), Kind::Source { e: Phasor::real(u), r: 0.05, ac: false });
             }
             Path::Converter { input, output } => self.converter(element, s, *input, *output),
+            Path::Diode { anode, cathode } => {
+                let (na, nb) = (self.node(s, *anode), self.node(s, *cathode));
+                self.branch(element, na, nb, (*anode, Some(*cathode)), Kind::Diode);
+            }
+            Path::Led { anode, cathode } => {
+                let (na, inner, nb) = (self.node(s, *anode), self.inner(), self.node(s, *cathode));
+                self.branch(element, na, inner, (*anode, None), Kind::Diode);
+                self.branch(element, inner, nb, (*cathode, None), unrated);
+            }
             Path::Transformer { primary, secondary } => {
                 let primary = (self.node(s, primary.0), self.node(s, primary.1));
                 let secondary = (self.node(s, secondary.0), self.node(s, secondary.1));
@@ -462,6 +483,35 @@ impl Builder<'_> {
         }
     }
 
+    /// The protective devices with a rated current: circuit breakers, fuses and
+    /// motor protection switches with their characteristic, overload relays with the
+    /// one of a motor protection.
+    fn guards(&mut self) {
+        for (device, d) in self.c.devices.iter().enumerate() {
+            let protection = match d.drive {
+                Drive::Protection => crate::protection::of_device(self.prj, &d.tag),
+                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(p, FnKind::MotorProtection)),
+                _ => None,
+            };
+            if let Some(protection) = protection {
+                self.c.guards.push(Guard { device, protection });
+            }
+        }
+    }
+
+    /// What limits the short-circuit current of a potential fed from outside, Ω: the
+    /// mains by the short-circuit current at the supply point, a direct voltage like
+    /// a power supply.
+    fn supply_resistance(&self, v: Phasor, ac: bool) -> f64 {
+        let ik = f64::from(self.prj.electrical.supply.ik_max) * 1000.0;
+        match (v.abs() > 1e-6, ac) {
+            (false, _) => 0.0,
+            (true, true) if ik > 0.0 => v.abs() / ik,
+            (true, true) => 0.0,
+            (true, false) => DC_SUPPLY,
+        }
+    }
+
     /// Potentials are fed from outside unless a source of the project feeds them: a
     /// power supply, a transformer or a battery reached through contacts.
     fn potentials(&mut self) {
@@ -488,8 +538,9 @@ impl Builder<'_> {
                 continue;
             }
             if let Some((v, ac)) = potential(self.prj, &net.name, kind) {
+                let r = self.supply_resistance(v, ac);
                 let node = &mut self.c.nodes[i + 1];
-                (node.fixed, node.ac) = (Some(v), ac);
+                (node.fixed, node.ac, node.r) = (Some(v), ac, r);
             }
         }
     }
@@ -617,7 +668,7 @@ impl Design {
         let mut d = Design { nominal: c.nodes.iter().map(|n| n.fixed).collect(), next: vec![Vec::new(); c.nodes.len()] };
         for b in &c.branches {
             match b.kind {
-                Kind::Pole { .. } | Kind::Link => {
+                Kind::Pole { .. } | Kind::Link | Kind::Diode => {
                     d.next[b.a].push(b.b);
                     d.next[b.b].push(b.a);
                 }

@@ -5,6 +5,7 @@
 
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
+use openecraft_core::model::simulation::Fault;
 use openecraft_core::model::Project;
 use openecraft_core::simulation::live::{self, Live};
 use openecraft_core::simulation::models::Model;
@@ -50,6 +51,10 @@ pub struct DeviceRow {
     pub power: f64,
     /// Its first symbol: page and id.
     pub place: Option<(usize, u64)>,
+    /// What is wrong with it.
+    pub fault: Option<Fault>,
+    /// A motor that runs: it turns forward.
+    pub forward: Option<bool>,
 }
 
 #[derive(Default)]
@@ -71,6 +76,8 @@ pub struct Simulator {
     /// The live pages of the state `shown` (analysis, changes of the run).
     pages: HashMap<usize, Live>,
     shown: (u64, u64),
+    /// The trips of protective devices already told.
+    told: usize,
 }
 
 fn circuit(prj: &Project, an: &Analysis, plugins: &Plugins) -> Circuit {
@@ -111,6 +118,7 @@ impl Simulator {
         self.pages.clear();
         self.played = None;
         self.paused = false;
+        self.told = 0;
     }
 
     pub fn stop(&mut self) {
@@ -186,6 +194,22 @@ impl Simulator {
         done
     }
 
+    /// Puts a fault into a device, or repairs it.
+    pub fn set_fault(&mut self, device: usize, fault: Option<Fault>) {
+        let Some(run) = &mut self.run else { return };
+        run.set_fault(device, fault);
+        self.recorder.sample(run);
+    }
+
+    /// The protective devices that tripped since this was asked last: tag, time (s)
+    /// and current (A).
+    pub fn tripped(&mut self) -> Vec<(String, f64, f64)> {
+        let Some(run) = &self.run else { return Vec::new() };
+        let new = run.trips().get(self.told..).unwrap_or_default();
+        self.told = run.trips().len();
+        new.iter().map(|t| (run.circuit().devices[t.device].tag.clone(), t.time, t.current)).collect()
+    }
+
     /// The devices with a tag, in the order of the circuit.
     pub fn devices(&self) -> Vec<DeviceRow> {
         let Some(run) = &self.run else { return Vec::new() };
@@ -199,6 +223,8 @@ impl Simulator {
             current: run.device_current(i),
             power: run.device_power(i),
             place: d.elements.first().map(|&e| (c.elements[e].page, c.elements[e].id)),
+            fault: run.fault(i),
+            forward: run.device_rotation(i),
         };
         c.devices.iter().enumerate().filter(|(_, d)| !d.tag.is_empty()).map(row).collect()
     }
@@ -317,6 +343,7 @@ impl Simulator {
         self.run = Some(outcome.run);
         self.analysis = an.id;
         self.releases.clear();
+        self.told = 0;
         self.played = Some((s.name.clone(), outcome.steps));
         self.paused = true;
         true

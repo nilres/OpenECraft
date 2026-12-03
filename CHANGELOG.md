@@ -44,7 +44,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   sets it too. Scenarios set and expect variables of the PLC (`set Reset on`,
   `expect Count = 3`), the project check reports a program that cannot be read, and
   the commands `get_plc_program` and `set_plc_program` read and write it from the
-  command line and for AI agents.
+  command line and for AI agents. **Protective devices trip**: a circuit breaker, a
+  fuse or a motor protection switch with a part carries an overload for the time of
+  its characteristic and opens a short circuit at once; the short-circuit current of
+  the supply point limits what the mains deliver. **Faults** are put into a device
+  with the right mouse button in the pane *Simulation control* or by the steps of a
+  scenario (`fault -M1 short`, `fault -K1 open`, `fault -P1 earth`, `repair -M1`): a
+  short circuit, an interruption or an earth fault. **Diodes and LEDs** conduct in one
+  direction only, and a motor that runs shows whether it turns forward or in reverse
+  (`expect -M1 forward`).
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

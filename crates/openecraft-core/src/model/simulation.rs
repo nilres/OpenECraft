@@ -53,6 +53,19 @@ pub enum Step {
     Value { variable: String, value: f64 },
     /// Lets a forced input or output of the PLC go.
     Free(String),
+    /// Puts a fault into a device, or repairs it.
+    Fault { device: String, fault: Option<Fault> },
+}
+
+/// What is wrong with a device.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Fault {
+    /// Short circuit: its loads have no resistance, its contacts stay closed.
+    Short,
+    /// Interruption: nothing passes the device.
+    Open,
+    /// Its first connection touches earth.
+    Earth,
 }
 
 /// What a device is expected to do.
@@ -66,6 +79,10 @@ pub enum Expected {
     Idle,
     Above(Quantity, f64),
     Below(Quantity, f64),
+    /// The motor turns forward: the phases in their order at its connections, or
+    /// the positive pole at its first one.
+    Forward,
+    Reverse,
     /// A variable of the PLC has this value, more or less.
     Is(f64),
     More(f64),

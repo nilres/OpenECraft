@@ -13,6 +13,9 @@
 //! free Start                 lets a forced input or output go
 //! expect Motor on            a variable of the PLC: on, off
 //! expect Count = 3           … or its number, also `>` and `<`
+//! fault -M1 short            a fault in a device: short, open or earth
+//! repair -M1                 … and its end
+//! expect -M1 forward         the direction of a motor: forward or reverse
 //! ```
 
 use super::circuit::Circuit;
@@ -20,7 +23,7 @@ use super::plc::Variable;
 use super::run::Run;
 use super::st::Value;
 use crate::issue::{Issue, Severity};
-use crate::model::simulation::{Expected, Quantity, Step};
+use crate::model::simulation::{Expected, Fault, Quantity, Step};
 use openecraft_i18n::tr_fmt;
 
 /// Why a step failed.
@@ -72,6 +75,8 @@ fn expect(run: &Run, device: usize, state: Expected) -> Option<Failure> {
         Expected::Off => !run.is_on(device),
         Expected::Works => run.device_works(device),
         Expected::Idle => !run.device_works(device),
+        Expected::Forward => run.device_rotation(device) == Some(true),
+        Expected::Reverse => run.device_rotation(device) == Some(false),
         Expected::Above(q, limit) => {
             let found = measured(run, device, q);
             return (found <= limit).then_some(Failure::Value(found));
@@ -134,6 +139,13 @@ pub fn apply(run: &mut Run, step: &Step) -> Option<Failure> {
             (None, None) => Some(Failure::Unknown),
         },
         Step::Value { variable, value } => set_variable(run, variable, Value::Real(*value)),
+        Step::Fault { device, fault } => match run.circuit().find_device(device) {
+            Some(d) => {
+                run.set_fault(d, *fault);
+                None
+            }
+            None => Some(Failure::Unknown),
+        },
         Step::Free(variable) => match run.variable(variable) {
             Some(Variable::Point(point)) => {
                 run.force(point, None);
@@ -172,6 +184,13 @@ pub fn play_with(circuit: Circuit, steps: &[Step], seen: &mut dyn FnMut(&Run)) -
 
 const QUANTITIES: [(&str, Quantity); 3] = [("voltage", Quantity::Voltage), ("current", Quantity::Current), ("power", Quantity::Power)];
 
+const FAULTS: [(&str, Fault); 3] = [("short", Fault::Short), ("open", Fault::Open), ("earth", Fault::Earth)];
+
+/// The word of a fault in the steps.
+pub fn fault_name(fault: Fault) -> &'static str {
+    FAULTS.iter().find(|(_, x)| *x == fault).map_or("", |(name, _)| name)
+}
+
 fn quantity_name(q: Quantity) -> &'static str {
     QUANTITIES.iter().find(|(_, x)| *x == q).map_or("", |(name, _)| name)
 }
@@ -186,6 +205,8 @@ pub fn step_text(step: &Step) -> String {
             Expected::Off => format!("expect {device} off"),
             Expected::Works => format!("expect {device} works"),
             Expected::Idle => format!("expect {device} idle"),
+            Expected::Forward => format!("expect {device} forward"),
+            Expected::Reverse => format!("expect {device} reverse"),
             Expected::Above(q, v) => format!("expect {device} {} > {v}", quantity_name(*q)),
             Expected::Below(q, v) => format!("expect {device} {} < {v}", quantity_name(*q)),
             Expected::Is(v) => format!("expect {device} = {v}"),
@@ -194,6 +215,8 @@ pub fn step_text(step: &Step) -> String {
         },
         Step::Value { variable, value } => format!("set {variable} {value}"),
         Step::Free(variable) => format!("free {variable}"),
+        Step::Fault { device, fault: Some(fault) } => format!("fault {device} {}", fault_name(*fault)),
+        Step::Fault { device, fault: None } => format!("repair {device}"),
     }
 }
 
@@ -224,6 +247,8 @@ fn expected(words: &[&str]) -> Option<Expected> {
         ["<" | "<=", value] => Expected::Less(number(value)?),
         ["works"] => Expected::Works,
         ["idle"] => Expected::Idle,
+        ["forward"] => Expected::Forward,
+        ["reverse"] => Expected::Reverse,
         [quantity, op, value] => {
             let q = QUANTITIES.iter().find(|(name, _)| name == quantity)?.1;
             let v = number(value)?;
@@ -250,6 +275,8 @@ fn parse_step(line: &str) -> Option<Step> {
         ["set", _, "off"] => Step::Set { device: device()?, on: false },
         ["set", _, value] => Step::Value { variable: device()?, value: number(value)? },
         ["free", _] => Step::Free(device()?),
+        ["fault", _, kind] => Step::Fault { device: device()?, fault: Some(FAULTS.iter().find(|(name, _)| *name == kind)?.1) },
+        ["repair", _] => Step::Fault { device: device()?, fault: None },
         ["wait", time] => Step::Wait(seconds(time)?),
         ["wait", value, unit @ ("s" | "ms")] => Step::Wait(seconds(&format!("{value}{unit}"))?),
         ["expect", _, ..] => Step::Expect { device: device()?, state: expected(&keys[2..])? },
@@ -278,7 +305,7 @@ pub fn rounded(v: f64) -> String {
 /// The device a step names.
 pub fn device_of(step: &Step) -> Option<&str> {
     match step {
-        Step::Set { device, .. } | Step::Expect { device, .. } => Some(device),
+        Step::Set { device, .. } | Step::Expect { device, .. } | Step::Fault { device, .. } => Some(device),
         Step::Value { variable, .. } | Step::Free(variable) => Some(variable),
         Step::Wait(_) => None,
     }
@@ -304,6 +331,8 @@ pub fn failure_issue(name: &str, n: usize, step: &Step, failure: Failure, target
         (_, Some(Expected::Off)) => crate::issue!(w, target, "Simulation {}, step {}: {} is on, expected off", name, n, device),
         (_, Some(Expected::Works)) => crate::issue!(w, target, "Simulation {}, step {}: {} does not work, expected to work", name, n, device),
         (_, Some(Expected::Idle)) => crate::issue!(w, target, "Simulation {}, step {}: {} works, expected not to work", name, n, device),
+        (_, Some(Expected::Forward)) => crate::issue!(w, target, "Simulation {}, step {}: {} does not turn forward", name, n, device),
+        (_, Some(Expected::Reverse)) => crate::issue!(w, target, "Simulation {}, step {}: {} does not turn in reverse", name, n, device),
         (_, Some(Expected::Is(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected {}", name, n, device, found, rounded(v)),
         (_, Some(Expected::More(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected more than {}", name, n, device, found, rounded(v)),
         (_, Some(Expected::Less(v))) => crate::issue!(w, target, "Simulation {}, step {}: {} is {}, expected less than {}", name, n, device, found, rounded(v)),

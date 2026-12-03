@@ -258,3 +258,39 @@ fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
     let live = app.simulation.sim.live(&app.session.prj, &app.session.analysis, page).expect("the live page");
     assert_eq!(live.symbols.get(&symbol), Some(&openecraft_core::render::Ink::Color(live::WORKING)));
 }
+
+#[test]
+fn a_fault_is_shown_in_the_pane_and_a_tripped_breaker_is_reported() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::SimulationRun);
+    let p2 = app.simulation.sim.devices().into_iter().find(|d| d.tag.ends_with("-K1")).expect("device");
+    app.simulation.sim.set_fault(p2.device, Some(Fault::Short));
+    let texts = drawn(&ctx, |ui| app.simulation_pane(ui));
+    for expected in ["Short circuit", "Fault"] {
+        assert!(texts.iter().any(|t| t == expected), "{expected}: {texts:?}");
+    }
+    let (page, id) = p2.place.expect("place");
+    let reading = app.simulation.sim.reading(&app.session.prj, &app.session.analysis, page, id).expect("reading");
+    let texts = drawn(&ctx, |ui| reading_ui(ui, &reading));
+    assert!(texts.iter().any(|t| t == "Short circuit"), "{texts:?}");
+    app.simulation.sim.tick(0.1);
+    assert!(!on(&app, "-F1"));
+    app.simulation.sim.paused = true;
+    app.simulation_frame(&ctx);
+    let told = &app.messages.last().expect("message").text;
+    assert!(told.contains("-F1 has tripped at "), "{told}");
+    let count = app.messages.len();
+    app.simulation_frame(&ctx);
+    assert_eq!(app.messages.len(), count, "told once");
+}
+
+#[test]
+fn a_running_motor_shows_the_direction_it_turns_in() {
+    let (mut app, ctx) = opened(openecraft_core::sample::demo_project());
+    app.run(&ctx, Cmd::SimulationRun);
+    let start = app.simulation.sim.devices().into_iter().find(|d| d.tag.ends_with("-S3")).expect("device").device;
+    app.simulation.sim.operate(start, true);
+    app.simulation.sim.tick(0.5);
+    let texts = drawn(&ctx, |ui| app.simulation_pane(ui));
+    assert!(texts.iter().any(|t| t == "Forward"), "{texts:?}");
+}
