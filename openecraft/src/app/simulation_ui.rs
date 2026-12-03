@@ -9,7 +9,7 @@ use super::*;
 use openecraft_core::model::simulation::{Fault, Step};
 use openecraft_core::simulation::probe::Reading;
 use openecraft_core::simulation::st::{Type, Value};
-use openecraft_core::simulation::{live, reports, scenario, snapshot, trace};
+use openecraft_core::simulation::{live, motion, reports, scenario, snapshot, trace};
 use openecraft_session::simulator::{Operated, Simulator, SPEEDS};
 
 /// The time spans the timing diagram offers, s; 0: everything since the start.
@@ -37,7 +37,39 @@ pub(super) struct SimulationUi {
     span: usize,
     edit: Option<Edit>,
     program: ProgramEdit,
+    motion: Option<MotionEdit>,
 }
+
+/// A motion in the form of the pane.
+struct MotionEdit {
+    /// Its name in the project; none: a new one, or one made for a cylinder.
+    original: Option<String>,
+    name: String,
+    forward: String,
+    back: String,
+    time: f64,
+    returns: bool,
+    switches: String,
+    error: String,
+}
+
+impl MotionEdit {
+    fn of(m: &openecraft_core::model::simulation::Motion, original: Option<String>) -> MotionEdit {
+        MotionEdit {
+            original,
+            name: m.name.clone(),
+            forward: m.forward.join(" "),
+            back: m.back.join(" "),
+            time: if m.time > 0.0 { m.time } else { motion::STROKE },
+            returns: m.returns,
+            switches: motion::switches_text(&m.switches),
+            error: String::new(),
+        }
+    }
+}
+
+/// Example shown in the empty position switches of a motion.
+const SWITCHES_EXAMPLE: &str = "-BG1 95-100, -BG2 0-5";
 
 /// The program of the PLC in the editor of its pane.
 #[derive(Default)]
@@ -156,6 +188,7 @@ impl App {
     pub(super) fn simulation_follows_project(&mut self) {
         self.simulation.sim.stop();
         self.simulation.edit = None;
+        self.simulation.motion = None;
         self.simulation.wanted = self.workspace == Workspace::Simulation;
     }
 
@@ -462,6 +495,8 @@ impl App {
                 ui.weak(tr("Run the simulation to operate the push buttons and switches on the page and to see which wires are live."));
             }
             ui.separator();
+            self.simulation_motions(ui, &ctx);
+            ui.separator();
             self.simulation_scenarios(ui, &ctx);
         });
     }
@@ -521,6 +556,131 @@ impl App {
         }
         if let Some((page, id)) = goto {
             self.goto(page, id);
+        }
+    }
+
+    /// What the circuit moves: where it is now, and the motions the project stores.
+    fn simulation_motions(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        ui.label(RichText::new(tr("Motions")).strong());
+        ui.weak(tr("A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way."));
+        let rows = self.simulation.sim.motions();
+        let running = self.simulation.sim.running();
+        // Without a running simulation: the motions of the project.
+        let stored: Vec<String> = if running { Vec::new() } else { self.session.prj.simulation.motions.iter().map(|m| m.name.clone()).collect() };
+        let (mut put, mut chosen, mut delete) = (None, None, None);
+        for row in &rows {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(&row.name);
+                let mut percent = (row.position * 100.0).round();
+                if ui.add(egui::Slider::new(&mut percent, 0.0..=100.0).fixed_decimals(0).suffix(" %")).on_hover_text(tr("Where it is on its way; drag to put it there by hand")).changed() {
+                    put = Some((row.motion, percent / 100.0));
+                }
+                match row.direction {
+                    1 => ui.colored_label(crate::style::ok(), tr("Moves forward")),
+                    -1 => ui.colored_label(crate::style::ok(), tr("Moves back")),
+                    _ => ui.label(String::new()),
+                };
+                if ui.small_button(tr("Edit")).clicked() {
+                    chosen = Some((row.name.clone(), Some(row.motion)));
+                }
+                if !row.derived && ui.small_button(tr("Delete")).clicked() {
+                    delete = Some(row.name.clone());
+                }
+            });
+        }
+        for name in &stored {
+            ui.horizontal(|ui| {
+                ui.label(name);
+                if ui.small_button(tr("Edit")).clicked() {
+                    chosen = Some((name.clone(), None));
+                }
+                if ui.small_button(tr("Delete")).clicked() {
+                    delete = Some(name.clone());
+                }
+            });
+        }
+        if icons::text_button(ui, Icon::Plus, tr("New motion")).clicked() {
+            self.simulation.motion = Some(MotionEdit::of(&Default::default(), None));
+        }
+        if let Some((motion, position)) = put {
+            self.simulation.sim.set_position(motion, position);
+            ctx.request_repaint();
+        }
+        if let Some((name, row)) = chosen {
+            let prj = &self.session.prj;
+            let model = prj.simulation.motion(&name).cloned().or_else(|| self.simulation.sim.motion_model(prj, row?));
+            let original = prj.simulation.motion(&name).map(|m| m.name.clone());
+            self.simulation.motion = model.map(|m| MotionEdit::of(&m, original));
+        }
+        if let Some(name) = delete {
+            let args = Map::from_iter([("name".to_string(), name.into())]);
+            if let Err(e) = self.simulation_command("delete_simulation_motion", &args) {
+                self.notify_error(ctx, e);
+            }
+            self.simulation.motion = None;
+        }
+        self.simulation_motion_form(ui);
+    }
+
+    fn simulation_motion_form(&mut self, ui: &mut egui::Ui) {
+        let Some(edit) = &mut self.simulation.motion else { return };
+        let (mut save, mut cancel) = (false, false);
+        ui.separator();
+        egui::Grid::new("simulation_motion").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Name"));
+            ui.add(egui::TextEdit::singleline(&mut edit.name).desired_width(f32::INFINITY));
+            ui.end_row();
+            ui.label(tr("Moved forward by"));
+            ui.add(egui::TextEdit::singleline(&mut edit.forward).desired_width(f32::INFINITY));
+            ui.end_row();
+            ui.label(tr("Moved back by"));
+            ui.add(egui::TextEdit::singleline(&mut edit.back).desired_width(f32::INFINITY));
+            ui.end_row();
+            ui.label(tr("Time for the way"));
+            ui.add(egui::DragValue::new(&mut edit.time).range(0.01..=3600.0).clamp_existing_to_range(false).speed(0.1).suffix(" s"));
+            ui.end_row();
+            ui.label(tr("Position switches"));
+            ui.add(egui::TextEdit::singleline(&mut edit.switches).desired_width(f32::INFINITY).hint_text(SWITCHES_EXAMPLE));
+            ui.end_row();
+        });
+        ui.checkbox(&mut edit.returns, tr("Goes back by itself while nothing moves it forward"));
+        ui.weak(tr("Devices by their tags, separated by spaces: a motor that turns in reverse moves back. A position switch is its tag and the part of the way in percent it is actuated on."));
+        if !edit.error.is_empty() {
+            ui.colored_label(crate::style::error(), &edit.error);
+        }
+        ui.horizontal(|ui| {
+            save = ui.button(tr("Save")).clicked();
+            cancel = ui.button(tr("Cancel")).clicked();
+        });
+        if cancel {
+            self.simulation.motion = None;
+        } else if save {
+            self.simulation_motion_save();
+        }
+    }
+
+    /// Stores the motion of the form in the project; what is wrong with it stays
+    /// in the form.
+    fn simulation_motion_save(&mut self) {
+        let Some(edit) = &self.simulation.motion else { return };
+        let name = edit.name.trim().to_string();
+        let known = self.session.prj.simulation.motion(&name).is_some();
+        let mut args = Map::new();
+        args.insert("name".into(), edit.original.clone().unwrap_or_else(|| name.clone()).into());
+        args.insert("new_name".into(), name.clone().into());
+        args.insert("forward".into(), edit.forward.clone().into());
+        args.insert("back".into(), edit.back.clone().into());
+        args.insert("time".into(), edit.time.into());
+        args.insert("returns".into(), edit.returns.into());
+        args.insert("switches".into(), edit.switches.clone().into());
+        let result = if edit.original.is_none() && known { Err(tr_fmt!("A motion named {} already exists", name)) } else { self.simulation_command("set_simulation_motion", &args) };
+        match result {
+            Ok(()) => self.simulation.motion = None,
+            Err(e) => {
+                if let Some(edit) = &mut self.simulation.motion {
+                    edit.error = e;
+                }
+            }
         }
     }
 
@@ -648,6 +808,10 @@ impl App {
 fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
     if !r.name.is_empty() {
         ui.strong(&r.name);
+    }
+    if let Some(position) = r.position {
+        ui.label(tr_fmt!("Position: {} %", scenario::rounded(position)));
+        return;
     }
     match r.voltage {
         Some(v) if r.alternating => ui.label(tr_fmt!("Voltage: {} V AC", scenario::rounded(v))),

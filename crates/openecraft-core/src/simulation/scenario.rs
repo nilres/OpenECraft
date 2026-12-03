@@ -111,6 +111,20 @@ fn expect_variable(run: &Run, variable: Variable, state: Expected) -> Option<Fai
     }
 }
 
+/// What a motion is expected to be: on at the end of its way, off at its start, a
+/// number the percent of the way.
+fn expect_motion(run: &Run, motion: usize, state: Expected) -> Option<Failure> {
+    let percent = run.position(motion) * 100.0;
+    let met = match state {
+        Expected::On | Expected::Works => percent >= 100.0 - 1e-6,
+        Expected::Off | Expected::Idle => percent <= 1e-6,
+        Expected::Forward => run.direction(motion) == 1,
+        Expected::Reverse => run.direction(motion) == -1,
+        _ => return expect_number(percent, state),
+    };
+    (!met).then_some(Failure::State)
+}
+
 /// Sets a variable of the PLC by hand.
 fn set_variable(run: &mut Run, name: &str, value: Value) -> Option<Failure> {
     match run.variable(name) {
@@ -129,16 +143,27 @@ pub fn apply(run: &mut Run, step: &Step) -> Option<Failure> {
             run.advance(*seconds);
             None
         }
-        Step::Set { device, on } => match run.circuit().find_device(device) {
-            Some(d) => (!run.operate(d, *on)).then_some(Failure::Fixed),
-            None => set_variable(run, device, Value::Bool(*on)),
+        Step::Set { device, on } => match (run.circuit().find_device(device), run.circuit().motion(device)) {
+            (Some(d), _) => (!run.operate(d, *on)).then_some(Failure::Fixed),
+            (None, Some(m)) => {
+                run.set_position(m, f64::from(u8::from(*on)));
+                None
+            }
+            (None, None) => set_variable(run, device, Value::Bool(*on)),
         },
-        Step::Expect { device, state } => match (run.circuit().find_device(device), run.variable(device)) {
-            (Some(d), _) => expect(run, d, *state),
-            (None, Some(v)) => expect_variable(run, v, *state),
-            (None, None) => Some(Failure::Unknown),
+        Step::Expect { device, state } => match (run.circuit().find_device(device), run.circuit().motion(device), run.variable(device)) {
+            (Some(d), _, _) => expect(run, d, *state),
+            (None, Some(m), _) => expect_motion(run, m, *state),
+            (None, None, Some(v)) => expect_variable(run, v, *state),
+            (None, None, None) => Some(Failure::Unknown),
         },
-        Step::Value { variable, value } => set_variable(run, variable, Value::Real(*value)),
+        Step::Value { variable, value } => match run.circuit().motion(variable) {
+            Some(m) => {
+                run.set_position(m, value / 100.0);
+                None
+            }
+            None => set_variable(run, variable, Value::Real(*value)),
+        },
         Step::Fault { device, fault } => match run.circuit().find_device(device) {
             Some(d) => {
                 run.set_fault(d, *fault);

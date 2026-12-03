@@ -81,3 +81,15 @@ fn a_probe_follows_the_voltage_of_a_wire_and_the_current_of_a_device() {
     assert_eq!(signal(&run, &nl, l.p1), Some(Signal::Current(c.find_device("-P1").unwrap())));
     assert_eq!(signal(&run, &nl, 987_654), None);
 }
+
+#[test]
+fn a_cylinder_reads_where_it_is_on_its_way() {
+    let prj = crate::sample::example("pneumatic_press").unwrap();
+    let mut run = Run::new(Circuit::build(&prj, &Netlist::build(&prj, true)));
+    let name = run.circuit().motions[0].name.clone();
+    assert_eq!(motion(&run, &name).unwrap().position, Some(0.0));
+    run.set_position(0, 0.4);
+    let reading = motion(&run, &name).unwrap();
+    assert_eq!((reading.name.as_str(), reading.position, reading.voltage), (name.as_str(), Some(40.0), None));
+    assert!(motion(&run, "-S2").is_none());
+}

@@ -40,6 +40,14 @@ pub fn scenario_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Iss
     out
 }
 
+/// What is wrong with the motions of the project: devices the circuit lacks.
+pub fn motion_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issue> {
+    if prj.simulation.motions.is_empty() {
+        return Vec::new();
+    }
+    super::motion::issues(prj, &Circuit::build_with(prj, nl, models))
+}
+
 /// What is wrong with the program of the PLC: it cannot be read.
 pub fn program_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issue> {
     if prj.simulation.program.trim().is_empty() {

@@ -4,8 +4,12 @@ use openecraft_core::model::simulation::Scenario;
 use openecraft_core::render::Ink;
 
 fn relay() -> (Session, Plugins) {
+    example("self_holding_relay")
+}
+
+fn example(name: &str) -> (Session, Plugins) {
     let plugins = Plugins::new(Vec::<String>::new());
-    let mut s = Session::new(openecraft_core::sample::example("self_holding_relay").unwrap(), None);
+    let mut s = Session::new(openecraft_core::sample::example(name).unwrap(), None);
     s.refresh(&plugins, false);
     // The analysis of an opened project is built in the background.
     let start = std::time::Instant::now();
@@ -257,4 +261,33 @@ fn a_fault_is_put_into_a_device_and_the_trip_of_the_breaker_is_told_once() {
     // From rest again nothing has tripped.
     sim.start(&s.prj, &s.analysis, &plugins);
     assert!(sim.tripped().is_empty() && row(&sim, "-F1").on);
+}
+
+#[test]
+fn the_motions_are_listed_put_by_hand_and_read_at_the_cylinder() {
+    let (s, plugins) = example("pneumatic_press");
+    let mut sim = Simulator::default();
+    assert!(sim.motions().is_empty() && sim.motion_model(&s.prj, 0).is_none());
+    sim.set_position(0, 1.0);
+    sim.start(&s.prj, &s.analysis, &plugins);
+    let rows = sim.motions();
+    assert_eq!(rows.len(), 2);
+    assert!(rows[0].name.ends_with("-MM1") && rows[0].derived && rows[0].position == 0.0 && rows[0].direction == 0);
+    let model = sim.motion_model(&s.prj, 1).unwrap();
+    assert!(model.name == rows[1].name && model.returns && model.forward.len() == 1 && model.forward[0].ends_with("-MB2") && model.switches.len() == 2, "{model:?}");
+    assert!(sim.motion_model(&s.prj, 7).is_none());
+    sim.operate(device(&sim, "-S2"), false);
+    sim.tick(0.5);
+    let row = sim.motions().remove(0);
+    assert!(row.position > 0.3 && row.position < 0.6 && row.direction == 1, "{row:?}");
+    let bg1 = device(&sim, "-BG1");
+    assert!(!sim.run().unwrap().is_on(bg1));
+    sim.set_position(0, 1.0);
+    sim.set_position(9, 1.0);
+    assert!(sim.motions()[0].position == 1.0 && sim.run().unwrap().is_on(bg1));
+    let (page, id) = s.prj.pages.iter().enumerate().find_map(|(p, page)| page.symbols.iter().find(|x| x.tag == row.name).map(|x| (p, x.id))).unwrap();
+    let reading = sim.reading(&s.prj, &s.analysis, page, id).unwrap();
+    assert_eq!((reading.name.as_str(), reading.position), (row.name.as_str(), Some(100.0)));
+    let trace = sim.recorder().traces.iter().find(|t| t.signal == Signal::Position(0)).unwrap();
+    assert_eq!(trace.points.last().unwrap().1, 100.0);
 }

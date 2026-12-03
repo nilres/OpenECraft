@@ -186,3 +186,48 @@ fn faults_trips_and_the_direction_of_motors_are_part_of_the_steps_and_the_state(
     assert_eq!(device(&v["state"]["devices"], "-M1")["turns"], "forward");
     assert!(device(&v["state"]["devices"], "-K1").get("turns").is_none());
 }
+
+#[test]
+fn motions_are_listed_set_and_deleted_and_the_state_tells_where_they_are() {
+    let mut s = with_project(sample::example("pneumatic_press").unwrap());
+    let list = run(&mut s, "list_simulation_motions", json!({})).unwrap();
+    let motions = list["motions"].as_array().unwrap();
+    assert_eq!(motions.len(), 2);
+    let names: Vec<String> = motions.iter().map(|m| m["name"].as_str().unwrap().to_string()).collect();
+    let press = &motions[1];
+    assert!(names[1].ends_with("-MM2") && press["derived"] == true && press["returns"] == true && press["time"] == 1.0, "{press}");
+    assert!(press["forward"][0].as_str().unwrap().ends_with("-MB2") && press["switches"].as_array().unwrap().len() == 2, "{press}");
+    let v = run(&mut s, "simulate", json!({ "steps": "set -S2 on; wait 0.5; expect -MM1 forward; wait 1.5; expect -MM1 on; expect -BG1 on" })).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
+    assert_eq!(v["state"]["motions"], json!([{ "name": names[0], "position": 100.0, "moves": "rest" }, { "name": names[1], "position": 0.0, "moves": "rest" }]));
+    let v = run(&mut s, "simulate", json!({ "steps": "set -S2 on; wait 0.5" })).unwrap();
+    assert_eq!(v["state"]["motions"][0]["moves"], "forward");
+    // A motion of the project with the name of a cylinder takes the place of the one made for it.
+    let set = run(&mut s, "set_simulation_motion", json!({ "name": names[1], "forward": "-MB2", "returns": true, "time": 4, "switches": "-BG3 0-5, -BG2 95-100" })).unwrap();
+    assert_eq!(set, json!({ "name": names[1], "forward": ["-MB2"], "back": [], "returns": true, "time": 4.0, "switches": [{ "device": "-BG3", "from": 0.0, "to": 5.0 }, { "device": "-BG2", "from": 95.0, "to": 100.0 }] }));
+    let list = run(&mut s, "list_simulation_motions", json!({})).unwrap();
+    let stored = list["motions"].as_array().unwrap().iter().find(|m| m["name"] == names[1].as_str()).unwrap();
+    assert!(stored["derived"] == false && stored["time"] == 4.0 && list["motions"].as_array().unwrap().len() == 2, "{list}");
+    let v = run(&mut s, "simulate", json!({ "steps": "set -S2 on; wait 1.5; press -S3; wait 2; expect -MM2 > 40; expect -MM2 < 60; expect -MM2 forward" })).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
+    for (args, error) in [
+        (json!({ "name": "Slide", "time": 0 }), "between 0.01 and 3600 s"),
+        (json!({ "name": "Slide", "switches": "-BG1" }), "Cannot read the position switch: -BG1"),
+        (json!({ "name": " " }), "name"),
+    ] {
+        assert!(run(&mut s, "set_simulation_motion", args).unwrap_err().contains(error), "{error}");
+    }
+    assert_eq!(s.project().unwrap().simulation.motions.len(), 1);
+    // What the circuit lacks is told by the check.
+    run(&mut s, "set_simulation_motion", json!({ "name": "Slide", "forward": "-MB9" })).unwrap();
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let found = s.plugins.check(prj, &an);
+    let told: Vec<String> = found.iter().filter(|i| i.check == "simulation_motions").map(|i| i.message()).collect();
+    assert_eq!(told, ["Motion Slide of the simulation: no device -MB9 in the circuit"]);
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().simulation, prj.simulation);
+    assert!(run(&mut s, "set_simulation_motion", json!({ "name": "Slide", "new_name": names[1] })).unwrap_err().contains("already exists"));
+    assert_eq!(run(&mut s, "set_simulation_motion", json!({ "name": "Slide", "new_name": "Lift" })).unwrap()["name"], "Lift");
+    run(&mut s, "delete_simulation_motion", json!({ "name": "Lift" })).unwrap();
+    assert!(run(&mut s, "delete_simulation_motion", json!({ "name": "Lift" })).unwrap_err().contains("No motion named Lift"));
+}

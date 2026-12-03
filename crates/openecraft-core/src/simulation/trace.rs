@@ -21,6 +21,8 @@ pub enum Signal {
     Power(usize),
     /// A digital input or output of the PLC is on.
     Point(usize),
+    /// Where a motion is on its way, %.
+    Position(usize),
 }
 
 impl Signal {
@@ -30,7 +32,13 @@ impl Signal {
             Signal::Voltage(_) => "V",
             Signal::Current(_) => "A",
             Signal::Power(_) => "W",
+            Signal::Position(_) => "%",
         }
+    }
+
+    /// Changes evenly between the times it was noted at: a line, not steps.
+    pub fn ramp(self) -> bool {
+        matches!(self, Signal::Position(_))
     }
 
     /// On or off, drawn between two levels.
@@ -48,6 +56,7 @@ impl Signal {
             Signal::Current(d) => run.device_current(d),
             Signal::Power(d) => run.device_power(d),
             Signal::Point(i) => f64::from(u8::from(run.point_value(i).truth())),
+            Signal::Position(m) => run.position(m) * 100.0,
         }
     }
 
@@ -61,6 +70,7 @@ impl Signal {
             Signal::Current(d) => format!("I {}", c.devices[d].tag),
             Signal::Power(d) => format!("P {}", c.devices[d].tag),
             Signal::Point(i) => format!("{} {}", c.points[i].address, c.points[i].name),
+            Signal::Position(m) => c.motions[m].name.clone(),
         }
     }
 }
@@ -76,11 +86,42 @@ pub struct Trace {
 impl Trace {
     /// The value at a time (0 before the trace began).
     pub fn at(&self, time: f64) -> f64 {
-        self.points.iter().rev().find(|q| q.0 <= time + 1e-12).map_or(0.0, |q| q.1)
+        let before = self.points.iter().rev().find(|q| q.0 <= time + 1e-12);
+        if let (true, Some(a), Some(b)) = (self.signal.ramp(), before, self.points.iter().find(|q| q.0 > time + 1e-12)) {
+            return a.1 + (b.1 - a.1) * (time - a.0) / (b.0 - a.0);
+        }
+        before.map_or(0.0, |q| q.1)
     }
 
     pub fn max(&self) -> f64 {
         self.points.iter().map(|q| q.1).fold(0.0, f64::max)
+    }
+
+    /// Notes a value that changes evenly: what lies on the line of the two points
+    /// before moves the last of them. Another value at the time of the last point is
+    /// a step: the value was put there by hand.
+    fn ramp(&mut self, time: f64, v: f64) {
+        let n = self.points.len();
+        let Some(&last) = self.points.last() else { return };
+        if last.0 >= time {
+            if (last.1 - v).abs() > 1e-9 {
+                if n >= 2 && self.points[n - 2].0 >= time {
+                    self.points[n - 1].1 = v;
+                } else {
+                    self.points.push((last.0, v));
+                }
+            }
+            return;
+        }
+        if n >= 2 {
+            let (a, b) = (self.points[n - 2], self.points[n - 1]);
+            let off = (b.0 - a.0) * (v - a.1) - (b.1 - a.1) * (time - a.0);
+            if off.abs() <= 1e-6 * (time - a.0).max(1.0) {
+                self.points[n - 1] = (time, v);
+                return;
+            }
+        }
+        self.points.push((time, v));
     }
 }
 
@@ -108,6 +149,9 @@ impl Recorder {
                 rec.add(run, Signal::Point(i));
             }
         }
+        for m in 0..run.circuit().motions.len() {
+            rec.add(run, Signal::Position(m));
+        }
         rec
     }
 
@@ -133,14 +177,18 @@ impl Recorder {
         let time = run.time();
         for t in &mut self.traces {
             let v = t.signal.value(run);
-            let Some(last) = t.points.last_mut() else { continue };
-            if (last.1 - v).abs() <= 1e-9 * v.abs().max(1.0) {
-                continue;
-            }
-            if last.0 >= time {
-                last.1 = v;
+            if t.signal.ramp() {
+                t.ramp(time, v);
             } else {
-                t.points.push((time, v));
+                let Some(last) = t.points.last_mut() else { continue };
+                if (last.1 - v).abs() <= 1e-9 * v.abs().max(1.0) {
+                    continue;
+                }
+                if last.0 >= time {
+                    last.1 = v;
+                } else {
+                    t.points.push((time, v));
+                }
             }
             // A simulation left running forgets its oldest changes.
             if t.points.len() > MAX_POINTS {
@@ -210,18 +258,24 @@ pub fn draw(d: &mut dyn Draw, rec: &Recorder, from: f64, to: f64, width: f32) {
     for (i, trace) in rec.traces.iter().enumerate() {
         let (top, base) = (i as f32 * ROW + 1.6, (i + 1) as f32 * ROW - 1.6);
         d.text(p(1.0, (top + base) / 2.0), &trace.name, TEXT, Anchor::Left, VAnchor::Middle, Ink::Text);
-        let max = if trace.signal.digital() { 1.0 } else { trace.max().max(1e-9) };
+        let max = match trace.signal {
+            s if s.digital() => 1.0,
+            Signal::Position(_) => 100.0,
+            _ => trace.max().max(1e-9),
+        };
         let y = |v: f64| base - ((v / max).clamp(0.0, 1.0) as f32) * (base - top);
         // Nothing is known of a probe before it was put.
         let start = trace.points.first().map_or(from, |q| q.0.max(from));
         let mut last = trace.at(start);
         let mut pts: Vec<P> = vec![p(x(start), y(last))];
         for &(time, v) in trace.points.iter().filter(|q| q.0 > start && q.0 <= to) {
-            pts.push(p(x(time), y(last)));
+            if !trace.signal.ramp() {
+                pts.push(p(x(time), y(last)));
+            }
             pts.push(p(x(time), y(v)));
             last = v;
         }
-        pts.push(p(x(to), y(last)));
+        pts.push(p(x(to), y(if trace.signal.ramp() { trace.at(to) } else { last })));
         let ink = if trace.signal.digital() { Ink::Color(super::live::ACTUATED) } else { Ink::Color(super::live::LIVE) };
         if start <= to {
             d.poly(&pts, false, 0.35, ink, false);

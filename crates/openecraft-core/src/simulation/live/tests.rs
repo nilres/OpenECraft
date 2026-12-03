@@ -148,3 +148,19 @@ fn the_inputs_and_outputs_of_the_plc_that_are_on_are_shown_working() {
     assert_eq!(page(&run, &prj, &nl, page_of(card_in)).symbols.get(&card_in), Some(&Ink::Color(WORKING)));
     assert_eq!(page(&run, &prj, &nl, page_of(card_out)).symbols.get(&card_out), Some(&Ink::Color(WORKING)));
 }
+
+#[test]
+fn a_cylinder_that_has_left_its_start_is_shown_actuated() {
+    let prj = crate::sample::example("pneumatic_press").unwrap();
+    let nl = Netlist::build(&prj, true);
+    let mut run = Run::new(Circuit::build(&prj, &nl));
+    let name = run.circuit().motions[0].name.clone();
+    let (at, id) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == name).map(|s| (i, s.id))).expect("the cylinder");
+    assert!(!page(&run, &prj, &nl, at).symbols.contains_key(&id));
+    let s2 = run.circuit().find_device("-S2").unwrap();
+    run.operate(s2, true);
+    run.advance(0.3);
+    assert_eq!(page(&run, &prj, &nl, at).symbols.get(&id), Some(&Ink::Color(ACTUATED)));
+    run.advance(2.0);
+    assert_eq!(page(&run, &prj, &nl, at).symbols.get(&id), Some(&Ink::Color(ACTUATED)), "it stays out");
+}

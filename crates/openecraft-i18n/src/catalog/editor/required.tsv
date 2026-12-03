@@ -97,6 +97,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Eine lokale Datei oder ein Projekt auf dem Projektserver	Un fichier local ou un projet du serveur de projets	Un archivo local o un proyecto del servidor de proyectos
 A manufacturer for each role, from the catalogs with matching parts. A role it cannot fill takes a generic part, listed in the summary.	Ein Hersteller je Aufgabe, aus den Katalogen mit passenden Artikeln. Eine Aufgabe, die er nicht erfüllen kann, übernimmt ein generischer Artikel, in der Zusammenfassung aufgeführt.	Un fabricant par rôle, parmi les catalogues aux articles adaptés. Un rôle qu'il ne peut pas remplir prend un article générique, indiqué dans le résumé.	Un fabricante por función, de los catálogos con artículos adecuados. Una función que no pueda cubrir la toma un artículo genérico, indicado en el resumen.
 A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts	Ein Zählerschrank mit seiner Verteilung aus wenigen Antworten: Standort und Netzbetreiber, Gebäude und Verbraucher, die Hersteller der Artikel	Une armoire de comptage et sa distribution à partir de quelques réponses : site et gestionnaire de réseau, bâtiment et charges, fabricants des articles	Un armario de contadores y su distribución a partir de unas pocas respuestas: emplazamiento y distribuidora, edificio y cargas, fabricantes de los artículos
+A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Eine Bewegung ist, was die Schaltung bewegt: Ein Zylinder fährt aus, solange sein Ventil ein ist, ein Teil wandert, solange der Motor läuft. Positionsschalter sind auf einem Teil des Weges betätigt.	Un mouvement est ce que le circuit déplace : un vérin sort tant que son distributeur est activé, une pièce avance tant que le moteur tourne. Les interrupteurs de position sont actionnés sur une partie de la course.	Un movimiento es lo que el circuito mueve: un cilindro sale mientras su válvula está activada, una pieza avanza mientras el motor gira. Los interruptores de posición se accionan en una parte del recorrido.
 A new enclosure of the same part, bayed at this frame	Ein neues Gehäuse desselben Artikels, an diesem Rahmen angereiht	Une nouvelle enveloppe du même article, juxtaposée à ce cadre	Una nueva envolvente del mismo artículo, alineada en este marco
 A new enclosure standing in this room	Ein neues Gehäuse, das in diesem Raum steht	Une nouvelle enveloppe placée dans cette pièce	Una nueva envolvente situada en esta sala
 A new project	Ein neues Projekt	Un nouveau projet	Un proyecto nuevo
@@ -809,6 +810,7 @@ Devices ({})	Betriebsmittel ({})	Appareils ({})	Dispositivos ({})
 Devices are not copied: a device is placed once.	Geräte werden nicht kopiert: ein Gerät wird einmal platziert.	Les appareils ne sont pas copiés : un appareil est placé une seule fois.	Los aparatos no se copian: un aparato se coloca una sola vez.
 Devices are planned with single-line symbols and engineered in the multi-line schematic; both share the device tag.	Geräte werden mit einpoligen Symbolen geplant und im allpoligen Stromlaufplan projektiert; beide teilen das Betriebsmittelkennzeichen.	Les appareils sont planifiés avec des symboles unifilaires et étudiés dans le schéma développé multifilaire ; les deux partagent le repère de l'appareil.	Los equipos se planifican con símbolos unifilares y se proyectan en el esquema desarrollado multifilar; ambos comparten la identificación del equipo.
 Devices back to the devices to place: {}	Betriebsmittel zurück bei den zu platzierenden Betriebsmitteln: {}	Appareils retournés dans les appareils à placer : {}	Dispositivos devueltos a los dispositivos por colocar: {}
+Devices by their tags, separated by spaces: a motor that turns in reverse moves back. A position switch is its tag and the part of the way in percent it is actuated on.	Betriebsmittel mit ihren BMK, durch Leerzeichen getrennt: Ein Motor im Linkslauf bewegt zurück. Ein Positionsschalter ist sein BMK und der Teil des Weges in Prozent, auf dem er betätigt ist.	Appareils par leurs repères, séparés par des espaces : un moteur en marche arrière fait reculer. Un interrupteur de position est son repère et la partie de la course en pour cent sur laquelle il est actionné.	Aparatos por sus identificadores, separados por espacios: un motor en marcha inversa mueve hacia atrás. Un interruptor de posición es su identificador y la parte del recorrido en porcentaje en la que está accionado.
 Devices go back to the devices to place	Betriebsmittel kommen zurück zu den zu platzierenden Betriebsmitteln	Les appareils retournent dans les appareils à placer	Los dispositivos vuelven a los dispositivos por colocar
 Devices in the box: {}	Betriebsmittel im Kasten: {}	Appareils dans le cadre : {}	Dispositivos en el recuadro: {}
 Devices of a channel	Geräte eines Kanals	Appareils d'un canal	Aparatos de un canal
@@ -1194,6 +1196,7 @@ Global variable list with direct addresses for CODESYS, TwinCAT and others	Globa
 Go back to before this request: the project and the chat	Zum Stand vor dieser Anfrage zurückkehren: Projekt und Chat	Revenir à l'état d'avant cette requête : le projet et la discussion	Volver al estado anterior a esta solicitud: el proyecto y el chat
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
 Go to page	Zur Seite	Aller à la page	Ir a la página
+Goes back by itself while nothing moves it forward	Fährt von selbst zurück, solange nichts sie vorwärts bewegt	Revient de lui-même tant que rien ne le fait avancer	Vuelve por sí solo mientras nada lo mueve hacia delante
 Graphic line	Grafische Linie	Ligne graphique	Línea gráfica
 Graphic rectangle	Grafisches Rechteck	Rectangle graphique	Rectángulo gráfico
 Graphical form	Grafisches Formular	Formulaire graphique	Formulario gráfico
@@ -1588,6 +1591,7 @@ Module part; its size comes from the part	Modulartikel; seine Größe kommt vom 
 Module spaces to keep free	Frei zu haltende Teilungseinheiten	Modules à garder libres	Módulos que deben quedar libres
 Modules on top of each other on a table	Module übereinander auf einem Modultisch	Modules superposés sur une table	Módulos uno encima de otro en una mesa
 Most places of the postcode's region are served by {}	Die meisten Orte im Postleitbereich versorgt {}	La plupart des localités de la zone postale sont desservies par {}	La mayoría de las localidades de la zona postal las abastece {}
+Motions	Bewegungen	Mouvements	Movimientos
 Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	Motorschutzschalter, Leistungsschalter und andere Hauptfunktionen listen ihre Hilfskontakte auf	Les disjoncteurs-moteurs, disjoncteurs et autres fonctions principales listent leurs contacts auxiliaires	Los guardamotores, interruptores automáticos y otras funciones principales listan sus contactos auxiliares
 Motors feed the short circuit	Motoren speisen den Kurzschluss	Les moteurs alimentent le court-circuit	Los motores alimentan el cortocircuito
 Mounted on	Montiert auf	Monté sur	Montado en
@@ -1620,7 +1624,11 @@ Move to section	In Abschnitt verschieben	Déplacer vers la section	Mover a la se
 Move to window	In Programmfenster verschieben	Déplacer vers la fenêtre	Mover a la ventana
 Move up	Nach oben	Monter	Subir
 Move up in the 3D view (held)	In der 3D-Ansicht nach oben bewegen (gedrückt halten)	Monter dans la vue 3D (maintenir)	Subir en la vista 3D (mantener pulsado)
+Moved back by	Zurück bewegt von	Reculé par	Movido hacia atrás por
+Moved forward by	Vorwärts bewegt von	Avancé par	Movido hacia delante por
 Moved symbols pull their wires along and moved wires stay on the connection points they end at. Alt held while dragging reverses it; drag an end of a selected wire to disconnect it	Verschobene Symbole ziehen ihre Verbindungen mit, verschobene Verbindungen bleiben an den Anschlüssen, an denen sie enden. Alt beim Ziehen kehrt es um; das Ende einer ausgewählten Verbindung ziehen trennt es ab	Les symboles déplacés entraînent leurs fils et les fils déplacés restent sur les points de raccordement où ils aboutissent. Alt maintenu pendant le glissement l'inverse ; faire glisser une extrémité d'un fil sélectionné la déconnecte	Los símbolos movidos arrastran sus cables y los cables movidos permanecen en los puntos de conexión donde terminan. Mantener Alt al arrastrar lo invierte; arrastrar un extremo de un cable seleccionado lo desconecta
+Moves back	Fährt zurück	Recule	Retrocede
+Moves forward	Fährt vor	Avance	Avanza
 Moves this function to the existing device {}	Verschiebt diese Funktion zum vorhandenen Betriebsmittel {}	Déplace cette fonction vers l'appareil existant {}	Mueve esta función al dispositivo existente {}
 Moves this function to the new device {}	Verschiebt diese Funktion zum neuen Betriebsmittel {}	Déplace cette fonction vers le nouvel appareil {}	Mueve esta función al nuevo dispositivo {}
 Moves to the top level as page {}	Kommt als Seite {} auf die oberste Ebene	Passe au niveau supérieur comme page {}	Pasa al nivel superior como página {}
@@ -1667,6 +1675,7 @@ New graphics page	Neue Grafikseite	Nouvelle page graphique	Nueva página gráfic
 New harness	Neuer Kabelbaum	Nouveau faisceau	Nuevo mazo
 New installation plan page	Neue Installationsplan-Seite	Nouvelle page de plan d'installation	Nueva página de plano de instalación
 New items go onto this layer	Neue Objekte kommen auf diese Ebene	Les nouveaux éléments vont sur ce calque	Los nuevos elementos van a esta capa
+New motion	Neue Bewegung	Nouveau mouvement	Nuevo movimiento
 New mounting layout page	Neue Montageplan-Seite	Nouvelle page d'implantation	Nueva página de distribución de montaje
 New option	Neue Option	Nouvelle option	Nueva opción
 New overview page	Neue Übersichtsseite	Nouvelle page de vue d'ensemble	Nueva página de vista general
@@ -2118,6 +2127,7 @@ Position in the parts list	Position in der Artikelliste	Position dans la liste d
 Position of the cursor	Position des Mauszeigers	Position du curseur	Posición del cursor
 Position of the device tag (instead of the tag block)	Position des Betriebsmittelkennzeichens (anstelle des Kennzeichenblocks)	Position du repère d'appareil (au lieu du bloc de repère)	Posición de la designación del dispositivo (en lugar del bloque de designación)
 Position of the label (terminal number, address …)	Position der Beschriftung (Klemmennummer, Adresse …)	Position du libellé (numéro de borne, adresse …)	Posición de la etiqueta (número de borne, dirección …)
+Position: {} %	Position: {} %	Position : {} %	Posición: {} %
 Positions are relative to the lower right corner of the symbol.	Positionen beziehen sich auf die rechte untere Ecke des Symbols.	Les positions sont relatives au coin inférieur droit du symbole.	Las posiciones son relativas a la esquina inferior derecha del símbolo.
 Post distance	Pfostenabstand	Distance des pieux	Distancia de postes
 Postcode	Postleitzahl	Code postal	Código postal
@@ -2978,6 +2988,7 @@ Three wires must meet here: one in its direction and two across. Until then the 
 Three-phase short-circuit current at the supply point	Dreipoliger Kurzschlussstrom am Einspeisepunkt	Courant de court-circuit triphasé au point d'alimentation	Corriente de cortocircuito trifásica en el punto de alimentación
 Through all levels; move it to its place in the building's floor plan	Durch alle Ebenen; an seinen Platz im Gebäudegrundriss schieben	À travers tous les niveaux ; déplacez-la à sa position dans le plan du bâtiment	A través de todos los niveles; muévalo a su posición en la planta del edificio
 Tilt	Neigung	Inclinaison	Inclinación
+Time for the way	Zeit für den Weg	Temps de la course	Tiempo del recorrido
 Time span	Zeitspanne	Période	Intervalo de tiempo
 Time: {} s	Zeit: {} s	Temps : {} s	Tiempo: {} s
 Timing diagram	Zeitdiagramm	Chronogramme	Cronograma
@@ -3128,6 +3139,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Mausrad: Zoom · Rechtsklick: abbrechen · Grafik rastet auf 0,5 mm ein, Anschlusspunkte auf das 4-mm-Raster	Molette : zoom · clic droit : annuler · les graphiques s'alignent sur 0,5 mm, les points de connexion sur la grille de 4 mm	Rueda: zoom · clic derecho: cancelar · los gráficos se ajustan a 0,5 mm, los puntos de conexión a la cuadrícula de 4 mm
 When it differs from the page	Wenn sie von der Seite abweicht	Si elle diffère de la page	Si difiere de la página
 Where	Lage	Emplacement	Ubicación
+Where it is on its way; drag to put it there by hand	Wo sie auf ihrem Weg ist; ziehen, um sie von Hand dorthin zu stellen	Où il se trouve sur sa course ; faire glisser pour l'y placer à la main	Dónde está en su recorrido; arrastrar para ponerlo ahí a mano
 Where neither wire has a termination chosen for it	Wo für keine der beiden Leitungen ein Abschluss gewählt ist	Là où aucun des deux fils n'a de terminaison choisie	Donde ninguno de los dos cables tiene una terminación elegida
 Where the point is in the plant; y: its height above the ground level of the plant	Wo der Punkt in der Anlage liegt; y: seine Höhe über der Geländehöhe der Anlage	Emplacement du point dans l'installation ; y : sa hauteur au-dessus du niveau du sol de l'installation	Dónde está el punto en la instalación; y: su altura sobre el nivel del suelo de la instalación
 Where the roof was clicked in the 3D view	Wo in der 3D-Ansicht auf das Dach geklickt wurde	Là où le toit a été cliqué dans la vue 3D	Donde se hizo clic en la cubierta en la vista 3D

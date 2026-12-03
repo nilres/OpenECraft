@@ -5,7 +5,7 @@
 
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::model::simulation::Fault;
+use openecraft_core::model::simulation::{Fault, Motion};
 use openecraft_core::model::Project;
 use openecraft_core::simulation::live::{self, Live};
 use openecraft_core::simulation::models::Model;
@@ -34,6 +34,19 @@ pub enum Operated {
     Tapped,
     /// Nothing but its coil moves the device, or nothing moves it at all.
     Fixed,
+}
+
+/// A motion of the running simulation as a list shows it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MotionRow {
+    pub motion: usize,
+    pub name: String,
+    /// Where it is on its way, 0 to 1.
+    pub position: f64,
+    /// 1: it moves forward, -1 back, 0: it rests.
+    pub direction: i8,
+    /// Made for a cylinder of the project, not stored.
+    pub derived: bool,
 }
 
 /// A device of the running simulation as a list shows it.
@@ -244,7 +257,33 @@ impl Simulator {
     /// What a measuring instrument shows at a wire or a symbol of a page.
     pub fn reading(&mut self, prj: &Project, an: &Analysis, page: usize, id: u64) -> Option<Reading> {
         let flows = self.live(prj, an, page)?.flows;
-        probe::at(self.run.as_ref()?, &an.netlist, &flows, id)
+        let run = self.run.as_ref()?;
+        probe::at(run, &an.netlist, &flows, id).or_else(|| {
+            let s = prj.pages.get(page)?.symbols.iter().find(|s| s.id == id)?;
+            probe::motion(run, &s.tag)
+        })
+    }
+
+    /// What the circuit moves.
+    pub fn motions(&self) -> Vec<MotionRow> {
+        let Some(run) = &self.run else { return Vec::new() };
+        let motions = run.circuit().motions.iter().enumerate();
+        motions.map(|(m, motion)| MotionRow { motion: m, name: motion.name.clone(), position: run.position(m), direction: run.direction(m), derived: motion.derived }).collect()
+    }
+
+    /// A motion as the project stores it, or would.
+    pub fn motion_model(&self, prj: &Project, motion: usize) -> Option<Motion> {
+        let c = self.run.as_ref()?.circuit();
+        Some(openecraft_core::simulation::motion::stored(prj, c, c.motions.get(motion)?))
+    }
+
+    /// Puts a motion to a place of its way by hand (0 to 1).
+    pub fn set_position(&mut self, motion: usize, position: f64) {
+        let Some(run) = &mut self.run else { return };
+        if motion < run.circuit().motions.len() {
+            run.set_position(motion, position);
+            self.recorder.sample(run);
+        }
     }
 
     /// What was recorded since the start.

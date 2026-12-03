@@ -63,6 +63,8 @@ pub struct Run {
     trips: Vec<Trip>,
     /// Per branch: a diode conducts.
     diodes: Vec<bool>,
+    /// Per motion: where it is on its way, 0 to 1.
+    position: Vec<f64>,
     /// Counts the times the circuit was solved anew.
     changes: u64,
     plc: Controller,
@@ -91,11 +93,13 @@ impl Run {
             heat: vec![0.0; circuit.guards.len()],
             trips: Vec::new(),
             diodes: vec![false; branches],
+            position: vec![0.0; circuit.motions.len()],
             changes: 0,
             plc: Controller::new(&circuit.points, &circuit.program, circuit.cycle),
             time: 0.0,
             circuit,
         };
+        run.cams(false);
         run.settle();
         run.rest();
         run
@@ -107,7 +111,10 @@ impl Run {
         for _ in 0..100 {
             let moving: Vec<usize> = (0..self.due.len()).filter(|&d| self.due[d].is_some()).collect();
             if moving.is_empty() {
-                break;
+                // What the circuit at rest moves has arrived.
+                let Some(seconds) = (0..self.position.len()).filter_map(|m| self.travel_time(m)).min_by(f64::total_cmp) else { break };
+                self.travel(seconds);
+                self.cams(false);
             }
             for d in moving {
                 self.due[d] = None;
@@ -199,6 +206,76 @@ impl Run {
         for g in 0..self.heat.len() {
             self.heat[g] = trip::heated(self.heat[g], self.trip_time(g), seconds);
         }
+        self.travel(seconds);
+    }
+
+    /// Where a motion is on its way: 0 at its start, 1 at its end.
+    pub fn position(&self, motion: usize) -> f64 {
+        self.position[motion]
+    }
+
+    /// A device moves a motion: forward (`true`), or back as a motor that turns in
+    /// reverse.
+    fn moves(&self, device: usize) -> Option<bool> {
+        if let Some(forward) = self.device_rotation(device) {
+            return Some(forward);
+        }
+        let active = if self.circuit.devices[device].drive == Drive::None { self.device_works(device) } else { self.on[device] };
+        active.then_some(true)
+    }
+
+    /// The direction a motion moves in now: 1 forward, -1 back, 0 while it rests.
+    pub fn direction(&self, motion: usize) -> i8 {
+        let m = &self.circuit.motions[motion];
+        let any = |devices: &[usize], forward: bool| devices.iter().any(|&d| self.moves(d) == Some(forward));
+        let (forward, back) = (any(&m.forward, true) || any(&m.back, false), any(&m.back, true) || any(&m.forward, false));
+        let wanted = match (forward, back) {
+            (true, false) => 1,
+            (false, true) => -1,
+            (true, true) => 0,
+            (false, false) => -i8::from(m.returns),
+        };
+        let p = self.position[motion];
+        if (wanted == 1 && p >= 1.0 - EPS) || (wanted == -1 && p <= EPS) { 0 } else { wanted }
+    }
+
+    /// Puts a motion to a place of its way by hand.
+    pub fn set_position(&mut self, motion: usize, position: f64) {
+        self.position[motion] = position.clamp(0.0, 1.0);
+        self.cams(true);
+        self.settle();
+    }
+
+    /// Seconds until a motion actuates a position switch or arrives.
+    fn travel_time(&self, motion: usize) -> Option<f64> {
+        self.circuit.motions[motion].next(self.position[motion], self.direction(motion), |d| self.on[d])
+    }
+
+    fn travel(&mut self, seconds: f64) {
+        for m in 0..self.position.len() {
+            self.position[m] = self.circuit.motions[m].moved(self.position[m], self.direction(m), seconds);
+        }
+    }
+
+    /// Puts the position switches where the motions are; `noted`: as events. True if
+    /// one changed.
+    fn cams(&mut self, noted: bool) -> bool {
+        let mut changed = false;
+        for m in 0..self.position.len() {
+            for c in 0..self.circuit.motions[m].cams.len() {
+                let cam = &self.circuit.motions[m].cams[c];
+                let (device, wanted) = (cam.device, cam.actuated(self.position[m], self.on[cam.device]));
+                if self.on[device] != wanted {
+                    if noted {
+                        self.switch(device, wanted);
+                    } else {
+                        self.on[device] = wanted;
+                    }
+                    changed = true;
+                }
+            }
+        }
+        changed
     }
 
     /// Opens the protective devices that have taken all they carry. True if one did.
@@ -248,6 +325,7 @@ impl Run {
                     }
                 }
                 self.trip();
+                self.cams(true);
                 self.settle();
             }
             // The PLC reads what the relays just did.
@@ -355,7 +433,8 @@ impl Run {
         let relays = self.due.iter().flatten().copied();
         let timers = self.circuit.devices.iter().enumerate().filter(|(_, d)| d.delay > 0.0).map(|(i, d)| self.since[i] + d.delay).filter(|t| *t > self.time + EPS);
         let trips = (0..self.heat.len()).filter_map(|g| trip::remaining(self.heat[g], self.trip_time(g))).map(|t| self.time + t);
-        relays.chain(timers).chain(trips).min_by(f64::total_cmp)
+        let moves = (0..self.position.len()).filter_map(|m| self.travel_time(m)).map(|t| self.time + t);
+        relays.chain(timers).chain(trips).chain(moves).min_by(f64::total_cmp)
     }
 
     /// The direction a motor turns in: forward (`true`) with the phases in their

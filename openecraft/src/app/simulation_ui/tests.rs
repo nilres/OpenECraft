@@ -160,8 +160,13 @@ fn a_project_just_opened_is_simulated_as_soon_as_its_analysis_is_there() {
 }
 
 /// The texts a pane draws.
-fn drawn(ctx: &egui::Context, mut pane: impl FnMut(&mut egui::Ui)) -> Vec<String> {
-    let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(700.0, 500.0))), ..Default::default() }, |ui| pane(ui));
+fn drawn(ctx: &egui::Context, pane: impl FnMut(&mut egui::Ui)) -> Vec<String> {
+    drawn_in(ctx, 500.0, pane)
+}
+
+/// The texts a pane of this height shows.
+fn drawn_in(ctx: &egui::Context, height: f32, mut pane: impl FnMut(&mut egui::Ui)) -> Vec<String> {
+    let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(700.0, height))), ..Default::default() }, |ui| pane(ui));
     out.textures_delta.clear();
     out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect()
 }
@@ -293,4 +298,43 @@ fn a_running_motor_shows_the_direction_it_turns_in() {
     app.simulation.sim.tick(0.5);
     let texts = drawn(&ctx, |ui| app.simulation_pane(ui));
     assert!(texts.iter().any(|t| t == "Forward"), "{texts:?}");
+}
+
+#[test]
+fn the_pane_lists_the_motions_and_its_form_stores_one_in_the_project() {
+    let (mut app, ctx) = opened(openecraft_core::sample::example("pneumatic_press").expect("example"));
+    app.run(&ctx, Cmd::SimulationRun);
+    let texts = drawn_in(&ctx, 4000.0, |ui| app.simulation_pane(ui));
+    assert!(texts.iter().any(|t| t == "Motions") && texts.iter().any(|t| t == "New motion"), "{texts:?}");
+    let rows = app.simulation.sim.motions();
+    assert!(rows.iter().all(|r| texts.contains(&r.name)), "{texts:?}");
+    // The motion made for the press cylinder, slower, becomes one of the project.
+    let model = app.simulation.sim.motion_model(&app.session.prj, 1).expect("model");
+    app.simulation.motion = Some(MotionEdit::of(&model, None));
+    let texts = drawn_in(&ctx, 4000.0, |ui| app.simulation_pane(ui));
+    for expected in ["Moved forward by", "Moved back by", "Time for the way", "Position switches", "Save"] {
+        assert!(texts.iter().any(|t| t == expected), "{expected}: {texts:?}");
+    }
+    app.simulation.motion.as_mut().expect("form").time = 3.0;
+    app.simulation_motion_save();
+    assert!(app.simulation.motion.is_none());
+    let stored = app.session.prj.simulation.motion(&rows[1].name).expect("stored");
+    assert!(stored.time == 3.0 && stored.returns && stored.switches.len() == 2 && stored.forward == model.forward, "{stored:?}");
+    // A second one of that name is refused; what is wrong stays in the form.
+    app.simulation.motion = Some(MotionEdit::of(&model, None));
+    app.simulation_motion_save();
+    assert!(app.simulation.motion.as_ref().is_some_and(|m| m.error.contains("already exists")));
+    let form = app.simulation.motion.as_mut().expect("form");
+    (form.original, form.switches) = (Some(model.name.clone()), "-BG2".into());
+    app.simulation_motion_save();
+    assert!(app.simulation.motion.as_ref().is_some_and(|m| m.error.contains("Cannot read the position switch")));
+    assert_eq!(app.session.prj.simulation.motions.len(), 1);
+}
+
+#[test]
+fn a_cylinder_shows_its_position_under_the_pointer() {
+    let ctx = egui::Context::default();
+    let reading = Reading { name: "-MM1".into(), position: Some(40.0), ..Default::default() };
+    let texts = drawn(&ctx, |ui| reading_ui(ui, &reading));
+    assert_eq!(texts, ["-MM1", "Position: 40 %"]);
 }

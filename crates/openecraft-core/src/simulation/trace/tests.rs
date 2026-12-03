@@ -130,3 +130,67 @@ fn the_diagram_has_a_row_of_steps_per_trace_and_a_time_axis() {
     let (begin, probe) = (rec.traces[1].points[0].0, &d.polys[1]);
     assert!(begin >= 0.2 && probe[0].x > NAMES + 50.0 && probe.iter().all(|q| q.x >= probe[0].x), "{begin}: {probe:?}");
 }
+
+fn press() -> Run {
+    let prj = crate::sample::example("pneumatic_press").unwrap();
+    Run::new(Circuit::build(&prj, &Netlist::build(&prj, true)))
+}
+
+#[test]
+fn the_position_of_a_motion_is_recorded_as_a_ramp() {
+    let mut run = press();
+    let clamp = Signal::Position(run.circuit().motion("-MM1").unwrap());
+    let mut rec = Recorder::states(&run);
+    assert!(rec.has(clamp) && clamp.ramp() && !clamp.digital());
+    assert!(clamp.name(&run).ends_with("-MM1") && clamp.unit() == "%");
+    let s2 = run.circuit().find_device("-S2").unwrap();
+    run.operate(s2, true);
+    rec.sample(&run);
+    for _ in 0..20 {
+        run.advance_observed(0.1, &mut |r| rec.sample(r));
+        rec.sample(&run);
+    }
+    // Standing, the way out in a second, standing at the end: the samples on the way
+    // lie on one line.
+    let trace = rec.traces.iter().find(|t| t.signal == clamp).unwrap();
+    let q = &trace.points;
+    assert_eq!(q.len(), 4, "{q:?}");
+    assert!(q[0] == (0.0, 0.0) && q[1].1 == 0.0 && q[2].1 == 100.0 && q[3].1 == 100.0, "{q:?}");
+    assert!((q[2].0 - q[1].0 - 1.0).abs() < 1e-6 && q[1].0 < 0.1 && (q[3].0 - 2.0).abs() < 1e-9, "{q:?}");
+    assert!((trace.at(q[1].0 + 0.25) - 25.0).abs() < 1e-6);
+    assert_eq!((trace.at(-1.0), trace.at(1.5), trace.at(5.0)), (0.0, 100.0, 100.0));
+    assert!(clamp.value(&run) == 100.0);
+}
+
+#[test]
+fn a_ramp_is_drawn_as_a_line_between_its_points() {
+    let rec = Recorder { traces: vec![Trace { signal: Signal::Position(0), name: "Slide".into(), points: vec![(0.0, 0.0), (1.0, 100.0), (2.0, 50.0)] }] };
+    let mut d = Rec::default();
+    draw(&mut d, &rec, 0.0, 2.0, 120.0);
+    let line = &d.polys[0];
+    assert_eq!(line.len(), 4, "no steps: {line:?}");
+    assert!(line[0].y > line[2].y && line[2].y > line[1].y && line[0].x < line[1].x && line[1].x < line[2].x, "{line:?}");
+    assert!(d.texts.iter().any(|t| t == "100 %"), "{:?}", d.texts);
+    // A window on the way begins and ends on the line.
+    let mut d = Rec::default();
+    draw(&mut d, &rec, 0.25, 0.75, 120.0);
+    let part = &d.polys[0];
+    assert_eq!(part.len(), 2);
+    let (low, high) = (line[0].y, line[1].y);
+    assert!((part[0].y - (low + (high - low) * 0.25)).abs() < 0.01 && (part[1].y - (low + (high - low) * 0.75)).abs() < 0.01, "{part:?}");
+}
+
+#[test]
+fn a_ramp_keeps_the_points_where_it_bends_and_steps_where_it_is_put_by_hand() {
+    let mut t = Trace { signal: Signal::Position(0), name: String::new(), points: vec![(0.0, 0.0)] };
+    for (time, v) in [(0.5, 0.0), (1.0, 25.0), (1.5, 50.0), (2.0, 75.0), (2.0, 75.0), (3.0, 75.0), (4.0, 75.0)] {
+        t.ramp(time, v);
+    }
+    assert_eq!(t.points, [(0.0, 0.0), (0.5, 0.0), (2.0, 75.0), (4.0, 75.0)]);
+    // Put to another place, twice at the same time: the last one counts.
+    for (time, v) in [(4.0, 20.0), (4.0, 10.0), (5.0, 10.0), (6.0, 10.0)] {
+        t.ramp(time, v);
+    }
+    assert_eq!(t.points[3..], [(4.0, 75.0), (4.0, 10.0), (6.0, 10.0)]);
+    assert_eq!((t.at(3.9), t.at(4.0), t.at(5.5)), (75.0, 10.0, 10.0));
+}

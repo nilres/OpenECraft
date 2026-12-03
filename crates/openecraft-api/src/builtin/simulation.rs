@@ -9,13 +9,13 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::ext::Export;
-use openecraft_core::model::simulation::{Scenario, Step};
+use openecraft_core::model::simulation::{Motion, Scenario, Step};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::simulation::models::{self, Model};
 use openecraft_core::simulation::scenario::{self, Failure, Played};
 use openecraft_core::simulation::trace::Recorder;
-use openecraft_core::simulation::{reports, snapshot, Circuit, Drive, Run};
+use openecraft_core::simulation::{motion, reports, snapshot, Circuit, Drive, Run};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::sync::{Arc, RwLock};
@@ -39,7 +39,7 @@ fn current(models: &Models) -> Vec<Model> {
     if set.is_empty() { models::builtin() } else { set }
 }
 
-pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse");
+pub const STEPS: &str = tr_const!("Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>");
 
 const SIMULATE: &[Param] = &[optional("scenario", Kind::Str, tr_const!("Name of a scenario of the project to play")), optional("steps", Kind::Str, STEPS)];
 const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
@@ -70,6 +70,8 @@ impl Plugin for Simulation {
         reg.check("simulation_scenarios", tr_const!("Simulation scenarios"), move |prj, an| Ok(reports::scenario_issues(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.check("simulation_program", tr_const!("PLC program of the simulation"), move |prj, an| Ok(reports::program_issues(prj, &an.netlist, &current(&m))));
+        let m = self.models.clone();
+        reg.check("simulation_motions", tr_const!("Motions of the simulation"), move |prj, an| Ok(reports::motion_issues(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.report("simulation_operating_point", tr_const!("Simulation: voltages and currents"), move |prj, an| Ok(reports::operating_point(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
@@ -162,7 +164,95 @@ pub static COMMANDS: &[Spec] = &[
         params: &[optional("program", Kind::Str, tr_const!("The program as Structured Text")), optional("cycle_ms", Kind::Num, tr_const!("Cycle time in ms (default: 10)"))],
         run: set_program,
     },
+    Spec {
+        name: "list_simulation_motions",
+        help: tr_const!("Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches"),
+        params: &[],
+        run: list_motions,
+    },
+    Spec {
+        name: "set_simulation_motion",
+        help: tr_const!("Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the motion")),
+            optional("forward", Kind::Str, tr_const!("Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back")),
+            optional("back", Kind::Str, tr_const!("Tags of the devices that move it back")),
+            optional("returns", Kind::Bool, tr_const!("It goes back by itself while nothing moves it forward")),
+            optional("time", Kind::Num, tr_const!("Seconds for the whole way (default: 1)")),
+            optional("switches", Kind::Str, tr_const!("Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5")),
+            optional("new_name", Kind::Str, tr_const!("New name")),
+        ],
+        run: set_motion,
+    },
+    Spec { name: "delete_simulation_motion", help: tr_const!("Deletes a motion of the simulation"), params: &[param("name", Kind::Str, tr_const!("Name of the motion"))], run: delete_motion },
 ];
+
+fn motion_json(m: &Motion) -> Value {
+    let switches: Vec<Value> = m.switches.iter().map(|s| json!({ "device": s.device, "from": round(s.from), "to": round(s.to) })).collect();
+    json!({ "name": m.name, "forward": m.forward, "back": m.back, "returns": m.returns, "time": round(if m.time > 0.0 { m.time } else { motion::STROKE }), "switches": switches })
+}
+
+fn list_motions(prj: &mut Project, _: &Args) -> Result<Value, String> {
+    let c = Circuit::build(prj, &Netlist::build(prj, true));
+    let list: Vec<Value> = c
+        .motions
+        .iter()
+        .map(|m| {
+            let mut v = motion_json(&motion::stored(prj, &c, m));
+            v["derived"] = m.derived.into();
+            v
+        })
+        .collect();
+    Ok(json!({ "motions": list }))
+}
+
+fn set_motion(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if name.is_empty() {
+        return Err(tr_fmt!("Missing parameter: {}", "name"));
+    }
+    let switches = a.str("switches").map(motion::parse_switches).transpose()?;
+    let time = a.real("time");
+    if time.is_some_and(|t| !(0.01..=3600.0).contains(&t)) {
+        return Err(tr_fmt!("The time of a motion has to be between 0.01 and 3600 s"));
+    }
+    let list = &mut prj.simulation.motions;
+    let new = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
+    if let Some(new) = new.filter(|new| list.iter().any(|m| m.name == *new)) {
+        return Err(tr_fmt!("A motion named {} already exists", new));
+    }
+    let i = list.iter().position(|m| m.name == name).unwrap_or_else(|| {
+        list.push(Motion { name: name.into(), ..Default::default() });
+        list.len() - 1
+    });
+    if let Some(tags) = a.str("forward") {
+        list[i].forward = motion::tags(tags);
+    }
+    if let Some(tags) = a.str("back") {
+        list[i].back = motion::tags(tags);
+    }
+    if let Some(returns) = a.value("returns").and_then(Value::as_bool) {
+        list[i].returns = returns;
+    }
+    if let Some(time) = time {
+        list[i].time = time;
+    }
+    if let Some(switches) = switches {
+        list[i].switches = switches;
+    }
+    if let Some(new) = new {
+        list[i].name = new.into();
+    }
+    Ok(motion_json(&list[i]))
+}
+
+fn delete_motion(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name");
+    let list = &mut prj.simulation.motions;
+    let i = list.iter().position(|m| m.name == name).ok_or_else(|| tr_fmt!("No motion named {}", name))?;
+    list.remove(i);
+    Ok(json!({ "deleted": name }))
+}
 
 /// The program of the PLC with what it can name and what is wrong with it.
 fn program_json(prj: &Project) -> Value {
@@ -329,6 +419,14 @@ pub fn state_json(run: &Run) -> Value {
     let mut state = json!({ "time": round(run.time()), "devices": devices, "potentials": potentials, "events": events });
     if !c.points.is_empty() {
         state["plc"] = plc_json(run);
+    }
+    if !c.motions.is_empty() {
+        let moves = |m: usize| match run.direction(m) {
+            1 => "forward",
+            -1 => "back",
+            _ => "rest",
+        };
+        state["motions"] = c.motions.iter().enumerate().map(|(m, motion)| json!({ "name": motion.name, "position": round(run.position(m) * 100.0), "moves": moves(m) })).collect();
     }
     if !run.trips().is_empty() {
         state["trips"] = run.trips().iter().map(|t| json!({ "time": round(t.time), "device": c.devices[t.device].tag, "current": round(t.current) })).collect();

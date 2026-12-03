@@ -92,3 +92,17 @@ fn the_motor_of_the_conveyor_is_expected_to_turn_forward() {
     let issue = failure_issue("Start", 7, &steps[6], Failure::State, None);
     assert!(issue.message().contains("-M1 does not turn in reverse"), "{}", issue.message());
 }
+
+#[test]
+fn motions_are_put_and_expected_by_their_names() {
+    let prj = crate::sample::example("pneumatic_press").unwrap();
+    let c = Circuit::build(&prj, &Netlist::build(&prj, true));
+    let text = "expect -MM1 off; set -S2 on; wait 0.3; expect -MM1 forward; expect -MM1 > 10; expect -MM1 < 50; wait 1.5; expect -MM1 on; expect -BG1 on; \
+                set -MM1 40; expect -MM1 = 40; expect -BG1 off; set -MM2 on; expect -MM2 on; expect -MM2 reverse; set -MM2 off; expect -MM2 off; \
+                expect -MM1 off; expect -MM9 on; set -MM9 50";
+    let steps = parse(text).unwrap();
+    let outcome = play(c, &steps);
+    let failures: Vec<Option<Failure>> = outcome.steps.iter().map(|s| s.failure).collect();
+    assert_eq!(failures[..17], [None; 17], "{failures:?}");
+    assert_eq!(failures[17..], [Some(Failure::State), Some(Failure::Unknown), Some(Failure::Unknown)]);
+}

@@ -25,6 +25,7 @@ mod devices;
 pub mod flow;
 pub mod live;
 pub mod models;
+pub mod motion;
 mod phasor;
 pub mod plc;
 pub mod probe;

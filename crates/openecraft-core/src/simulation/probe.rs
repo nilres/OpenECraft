@@ -8,7 +8,7 @@ use crate::model::simulation::Fault;
 use crate::netlist::Netlist;
 
 /// The values at a wire or a symbol. A value that makes no sense there is none.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Reading {
     /// Name of the potential or tag of the device.
     pub name: String,
@@ -31,6 +31,14 @@ pub struct Reading {
     /// A protective device with data: what it has taken of the heat that trips it
     /// (0 to 1).
     pub heat: Option<f64>,
+    /// A motion: where it is on its way, %.
+    pub position: Option<f64>,
+}
+
+/// The reading at the symbol of a motion: a cylinder with its tag.
+pub fn motion(run: &Run, tag: &str) -> Option<Reading> {
+    let m = run.circuit().motions.iter().position(|m| m.name == tag)?;
+    Some(Reading { name: tag.to_string(), position: Some(run.position(m) * 100.0), ..Default::default() })
 }
 
 /// The reading at a wire: no voltage where no source reaches, the current where the
@@ -54,6 +62,7 @@ pub fn wire(run: &Run, nl: &Netlist, flows: &[Flow], wire: u64) -> Option<Readin
         forward: None,
         fault: None,
         heat: None,
+        position: None,
     })
 }
 
@@ -77,6 +86,7 @@ pub fn symbol(run: &Run, symbol: u64) -> Option<Reading> {
         forward: run.rotation(e),
         fault: run.fault(element.device),
         heat: run.heat(element.device),
+        position: None,
     })
 }
 

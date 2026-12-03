@@ -7,6 +7,7 @@ use super::models::{self, Model};
 use super::phasor::Phasor;
 use super::plc::{self, Point};
 use super::ratings::{self, Assumed, Assumption};
+use super::motion::Motion;
 use super::trip::Guard;
 use super::st::Type;
 use super::Uf;
@@ -139,6 +140,8 @@ pub struct Circuit {
     /// The program of the PLC and its cycle time in s (0: the usual one).
     pub program: String,
     pub cycle: f64,
+    /// What the circuit moves.
+    pub motions: Vec<Motion>,
     by_tag: HashMap<String, usize>,
     by_symbol: HashMap<u64, usize>,
 }
@@ -175,7 +178,18 @@ impl Circuit {
         b.references();
         b.plc();
         b.rate();
+        b.c.motions = super::motion::build(prj, nl, &b.c);
         b.c
+    }
+
+    /// The motion with this name, otherwise the only one whose name ends with it.
+    pub fn motion(&self, name: &str) -> Option<usize> {
+        if let Some(m) = self.motions.iter().position(|m| m.name == name) {
+            return Some(m);
+        }
+        let mut found = self.motions.iter().enumerate().filter(|(_, m)| !name.is_empty() && m.name.ends_with(name)).map(|(i, _)| i);
+        let first = found.next()?;
+        found.next().is_none().then_some(first)
     }
 
     pub fn device(&self, tag: &str) -> Option<usize> {

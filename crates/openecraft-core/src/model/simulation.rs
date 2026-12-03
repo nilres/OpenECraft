@@ -15,6 +15,36 @@ pub struct Simulation {
     /// Cycle time of the PLC, ms; 0: the usual 10 ms.
     #[serde(skip_serializing_if = "is_zero")]
     pub cycle_ms: u32,
+    /// What the circuit moves, with the position switches on the way.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub motions: Vec<Motion>,
+}
+
+/// Something the circuit moves: a cylinder, a slide, a part on a conveyor, the level
+/// of a tank.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Motion {
+    pub name: String,
+    /// Tags of the devices that move it forward while they are on or work; a motor
+    /// that turns in reverse moves it back.
+    pub forward: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub back: Vec<String>,
+    /// It goes back by itself while nothing moves it forward (a spring, its weight).
+    pub returns: bool,
+    /// Seconds for the whole way; 0: one second.
+    pub time: f64,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub switches: Vec<Cam>,
+}
+
+/// A position switch of a motion: actuated on a part of the way, in percent.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Cam {
+    pub device: String,
+    pub from: f64,
+    pub to: f64,
 }
 
 fn is_zero(v: &u32) -> bool {
@@ -23,7 +53,11 @@ fn is_zero(v: &u32) -> bool {
 
 impl Simulation {
     pub fn is_empty(&self) -> bool {
-        self.scenarios.is_empty() && self.program.is_empty() && self.cycle_ms == 0
+        self.scenarios.is_empty() && self.program.is_empty() && self.cycle_ms == 0 && self.motions.is_empty()
+    }
+
+    pub fn motion(&self, name: &str) -> Option<&Motion> {
+        self.motions.iter().find(|m| m.name == name)
     }
 
     pub fn scenario(&self, name: &str) -> Option<&Scenario> {

@@ -136,7 +136,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `simulation::plc` is the PLC of a run: its inputs and outputs as points of the
    circuit, the cycles of its program and the values set by hand; `simulation::trip`
    is how the protective devices of a run trip by their characteristics of
-   `protection`), …
+   `protection`; `simulation::motion` is what the circuit moves: the cylinders of
+   the fluid plan (`electrofluid`) and the motions of the project with the position
+   switches they actuate), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`

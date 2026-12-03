@@ -97,6 +97,14 @@ pub fn page(run: &Run, prj: &Project, nl: &Netlist, page_i: usize) -> Live {
             live.symbols.insert(e.id, Ink::Color(ACTUATED));
         }
     }
+    // What a motion has moved from its start: the cylinder with its name.
+    for (m, motion) in c.motions.iter().enumerate() {
+        if run.position(m) > 1e-9 || run.direction(m) == 1 {
+            for s in page.symbols.iter().filter(|s| s.tag == motion.name) {
+                live.symbols.insert(s.id, Ink::Color(ACTUATED));
+            }
+        }
+    }
     live
 }
 

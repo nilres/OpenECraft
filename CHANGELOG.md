@@ -52,7 +52,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   scenario (`fault -M1 short`, `fault -K1 open`, `fault -P1 earth`, `repair -M1`): a
   short circuit, an interruption or an earth fault. **Diodes and LEDs** conduct in one
   direction only, and a motor that runs shows whether it turns forward or in reverse
-  (`expect -M1 forward`).
+  (`expect -M1 forward`). **Motions**: what the circuit moves takes its time and
+  actuates its position switches. A cylinder of the fluid plan extends while the coil
+  of its valve is on and goes back by its spring or by the second coil; the position
+  switches linked to it are actuated at the ends of its way. A project adds motions of
+  its own (a slide, a part on a conveyor, a level: pane *Simulation control* ›
+  *Motions*, commands `set_simulation_motion`, `list_simulation_motions`,
+  `delete_simulation_motion`) with the devices that move them, the time for the way
+  and the part of the way each position switch is actuated on. The pane shows where a
+  motion is and puts it there by hand, the timing diagram draws its way, and scenarios
+  put and expect it (`set -MM1 100`, `expect -MM1 on`, `expect Slide > 50`).
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
