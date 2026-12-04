@@ -61,6 +61,8 @@ champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fon
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+Les arcs de cercle d'une bibliothèque de symboles conservent leur centre, leur rayon,
+leur angle de départ et leur angle de balayage. Ces valeurs se modifient dans les propriétés de l'arc sélectionné.
 Un élément sélectionné montre des **poignées** comme les formes d'une page : les coins et
 milieux des bords des rectangles, les coins des images (le rapport d'aspect est
 conservé), les extrémités et sommets des lignes et polylignes, quatre points d'un cercle

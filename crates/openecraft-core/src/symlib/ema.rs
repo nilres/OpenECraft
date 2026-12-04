@@ -372,6 +372,11 @@ impl Reader<'_> {
                     dashed: false,
                     color: *color,
                 },
+                // An EMA frame can scale a circle differently along its two axes.
+                Prim::Arc { arc, color } => Prim::Path {
+                    pts: arc.outline().into_iter().map(pt).collect(),
+                    closed: false, fill: false, width: 0.25, dashed: false, color: *color,
+                },
                 Prim::Path { pts, closed, fill, width, color, dashed } => Prim::Path {
                     pts: pts.iter().copied().map(pt).collect(),
                     closed: *closed,

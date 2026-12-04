@@ -108,6 +108,9 @@ fn symbol(out: &mut String, def: &SymbolDef, name: &str) {
             Prim::Circle { c, r, fill: filled, .. } => {
                 let _ = writeln!(out, "      (circle (center {}) (radius {}) {} {})", xy(*c), number(r * SCALE), stroke(0.0, false), fill(*filled));
             }
+            Prim::Arc { arc, .. } => {
+                let _ = writeln!(out, "      (arc (start {}) (mid {}) (end {}) {} {})", xy(arc.point(0.0)), xy(arc.point(0.5)), xy(arc.point(1.0)), stroke(0.0, false), fill(false));
+            }
             Prim::Text { pos, text, size, anchor, angle, .. } if !text.trim().is_empty() => {
                 // Libraries of this version give the angle in tenths of a degree.
                 let _ = writeln!(out, "      (text {} (at {} {}) (effects {}{}))", quote(text), xy(*pos), number(angle.unwrap_or(0.0) * 10.0), font((size / TEXT * FONT).max(0.8)), justify(*anchor));

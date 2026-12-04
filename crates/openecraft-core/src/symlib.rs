@@ -72,6 +72,7 @@ pub fn scale_def(def: &SymbolDef, factor: f32, key: &str) -> SymbolDef {
                 Prim::Path { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill, color: *color, width: *width, dashed: *dashed }
             }
             Prim::Circle { c, r, fill, color } => Prim::Circle { c: q(*c), r: r * factor, fill: *fill, color: *color },
+            Prim::Arc { arc, color } => Prim::Arc { arc: crate::geom::CircularArc { c: q(arc.c), r: arc.r * factor, ..*arc }, color: *color },
             Prim::Text { pos, text, size, anchor, angle, color } => Prim::Text { pos: q(*pos), text: text.clone(), size: *size, anchor: *anchor, angle: *angle, color: *color },
             Prim::Field { kind, pos, size, anchor, angle } => Prim::Field { kind: *kind, pos: q(*pos), size: *size, anchor: *anchor, angle: *angle },
             Prim::PropertyBlock(block) => Prim::PropertyBlock(symbols::PropertyBlock { pos: q(block.pos), ..block.clone() }),
@@ -212,6 +213,10 @@ fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
             hash_point(*c, h);
             r.to_bits().hash(h);
             fill.hash(h);
+        }
+        Prim::Arc { arc, color } => {
+            hash_point(arc.c, h);
+            (arc.r.to_bits(), arc.start.to_bits(), arc.sweep.to_bits(), color).hash(h);
         }
         Prim::Path {pts,closed,fill,color,width,dashed} => {
             for point in pts {hash_point(*point,h);}
@@ -531,6 +536,7 @@ pub fn prim_distance(prim: &Prim, q: P) -> f32 {
             let d = (q.dist(*c) - r).abs();
             if *fill && q.dist(*c) <= *r { 0.0 } else { d }
         }
+        Prim::Arc { arc, .. } => arc.distance(q),
         Prim::Text { pos, text, size, anchor, angle, .. } => {
             let (s,c) = angle.unwrap_or_default().to_radians().sin_cos();
             let d = q - *pos;
@@ -604,6 +610,7 @@ pub fn translate(prim: &mut Prim, d: P) {
         }
         Prim::Poly { pts, .. } | Prim::Path {pts,..} => pts.iter_mut().for_each(|q| *q = *q + d),
         Prim::Circle { c, .. } => *c = *c + d,
+        Prim::Arc { arc, .. } => arc.c = arc.c + d,
         Prim::Text { pos, .. } | Prim::Field { pos, .. } => *pos = *pos + d,
         Prim::PropertyBlock(block) => block.pos = block.pos + d,
     }

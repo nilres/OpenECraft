@@ -5,7 +5,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette, Tool};
-use openecraft_core::geom::{p, P, GRID};
+use openecraft_core::geom::{p, CircularArc, P, GRID};
 use openecraft_core::grips::symbol as symbol_grips;
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
@@ -452,6 +452,22 @@ fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock)
     ui.end_row();
 }
 
+fn arc_properties(ui: &mut egui::Ui, arc: &mut CircularArc) {
+    point_edit(ui, tr("Centre"), &mut arc.c, 0.1);
+    ui.label(tr("Radius"));
+    ui.add(egui::DragValue::new(&mut arc.r).speed(0.1).range(0.001..=1000.0).clamp_existing_to_range(false));
+    ui.end_row();
+    ui.label(tr("Start angle"));
+    ui.add(egui::DragValue::new(&mut arc.start).speed(0.5).range(-360.0..=360.0).clamp_existing_to_range(false));
+    ui.end_row();
+    ui.label(tr("Sweep angle"));
+    let mut sweep = arc.sweep;
+    if ui.add(egui::DragValue::new(&mut sweep).speed(0.5).range(-359.9999..=359.9999).clamp_existing_to_range(false)).changed() && sweep != 0.0 {
+        arc.sweep = sweep;
+    }
+    ui.end_row();
+}
+
 /// The properties of the selected element; gives whether the fallback image of a part
 /// picture is to be chosen.
 fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &mut UserSymbol) -> bool {
@@ -499,6 +515,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                 Prim::Line { .. } => tr("Line"),
                 Prim::Poly { .. } | Prim::Path {..} => tr("Polyline / rectangle"),
                 Prim::Circle { .. } => tr("Circle"),
+                Prim::Arc { .. } => tr("Arc"),
                 Prim::Text { .. } => tr("Text"),
                 Prim::Field { .. } => tr("Field"),
                 Prim::PropertyBlock(_) => tr("Attribute block"),
@@ -541,6 +558,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     ui.checkbox(fill, "");
                     ui.end_row();
                 }
+                Prim::Arc { arc, .. } => arc_properties(ui, arc),
                 Prim::Text { pos, text, size, anchor, .. } => {
                     ui.label(tr("Text"));
                     ui.text_edit_singleline(text);
@@ -586,7 +604,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                         }
                     });
                 }
-                Prim::Circle { color,.. } => super::drawing_ui::color_field(ui,color),
+                Prim::Circle { color,.. } | Prim::Arc { color, .. } => super::drawing_ui::color_field(ui,color),
                 Prim::PropertyBlock(block) => super::drawing_ui::color_field(ui, &mut block.color),
                 _ => (),
             }

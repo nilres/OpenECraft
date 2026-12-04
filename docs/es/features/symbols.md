@@ -60,6 +60,8 @@ dibujan en el editor de símbolos (líneas, rectángulos, círculos, textos, cam
 identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función como función
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
+Los arcos circulares de una biblioteca de símbolos conservan el centro, el radio, el
+ángulo inicial y el ángulo de barrido. Estos valores se editan en las propiedades del arco seleccionado.
 Un elemento seleccionado muestra **tiradores** como las formas de una página: las
 esquinas y los puntos medios de los bordes de los rectángulos, las esquinas de las
 imágenes (se conserva la relación de aspecto), los extremos y vértices de líneas y

@@ -56,6 +56,8 @@ JIS C 0617 übernehmen
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+Kreisbögen in einer Symbolbibliothek behalten Mittelpunkt, Radius, Start- und
+Öffnungswinkel. Diese Werte lassen sich in den Eigenschaften des ausgewählten Bogens ändern.
 Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
 Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
 Enden und Eckpunkte von Linien und Polylinien, vier Punkte eines Kreises für seinen

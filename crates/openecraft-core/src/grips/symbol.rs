@@ -111,6 +111,7 @@ pub fn grips(prim: &Prim) -> Vec<(Grip, P)> {
         Prim::Line { a, b, .. } => vec![(Grip::Point(0), *a), (Grip::Point(1), *b)],
         Prim::Poly { pts, .. } | Prim::Path { pts, .. } => pts.iter().enumerate().map(|(i, q)| (Grip::Point(i), *q)).collect(),
         Prim::Circle { c, r, .. } => [p(*r, 0.0), p(0.0, *r), p(-*r, 0.0), p(0.0, -*r)].into_iter().enumerate().map(|(i, d)| (Grip::Radius(i as u8), *c + d)).collect(),
+        Prim::Arc { arc, .. } => vec![(Grip::Point(0), arc.point(0.0)), (Grip::Radius(0), arc.point(0.5)), (Grip::Point(1), arc.point(1.0))],
         _ => Vec::new(),
     }
 }
@@ -147,6 +148,21 @@ pub fn drag(prim: &mut Prim, g: &Grab, to: P) {
         (None, Grip::Point(_), Prim::Line { b, .. }) => *b = to,
         (None, Grip::Point(i), Prim::Poly { pts, .. } | Prim::Path { pts, .. }) if i < pts.len() => pts[i] = to,
         (None, Grip::Radius(_), Prim::Circle { c, r, .. }) => *r = c.dist(to).max(MIN_SIZE / 4.0),
+        (None, Grip::Radius(_), Prim::Arc { arc, .. }) => arc.r = arc.c.dist(to).max(MIN_SIZE / 4.0),
+        (None, Grip::Point(i), Prim::Arc { arc, .. }) => {
+            if arc.c == to {
+                return;
+            }
+            let angle = arc.angle(to);
+            let (start, end) = if i == 0 { (angle, arc.start + arc.sweep) } else { (arc.start, angle) };
+            let sign = arc.sweep.signum();
+            let sweep = ((end - start) * sign).rem_euclid(360.0);
+            if !(0.00005..360.0 - 0.00005).contains(&sweep) {
+                return;
+            }
+            arc.start = normal_angle(start);
+            arc.sweep = sign * sweep;
+        }
         _ => return,
     }
     *prim = n;
@@ -167,6 +183,7 @@ pub fn turn_handle(prim: &Prim) -> Option<(P, P)> {
             r.is_valid().then(|| (r.center(), top(r)))
         }
         Prim::Circle { .. } | Prim::Image { .. } | Prim::PartPicture { .. } => None,
+        Prim::Arc { arc, .. } => Some((arc.c, top(arc.bounds()))),
         Prim::Text { pos, size, angle, .. } | Prim::Field { pos, size, angle, .. } => Some((*pos, *pos + p(0.0, -1.5 * size.max(1.0)).turned(angle.unwrap_or_default()))),
         Prim::PropertyBlock(b) => Some((b.pos, b.pos + p(0.0, -1.5 * b.size.max(1.0)).turned(b.angle))),
     }
@@ -202,6 +219,7 @@ pub fn turn(prim: &mut Prim, t: &Turning, deg: f32) {
             *angle = (a != 0.0).then_some(a);
         }
         Prim::PropertyBlock(b) => b.angle = normal_angle(b.angle + deg),
+        Prim::Arc { arc, .. } => arc.start = normal_angle(arc.start + deg),
         Prim::Circle { .. } => return,
     }
     *prim = n;
