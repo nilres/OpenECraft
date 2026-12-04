@@ -84,6 +84,7 @@ Clearance top	Distanță sus
 Clearances	Distanțe
 Client	Beneficiar
 Close	Închidere
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access cere autentificarea: folosiți Autentificare cu Cloudflare Access
 Code	Cod
 Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
@@ -91,6 +92,7 @@ Collision class	Clasă de coliziune
 Colour	Culoare
 Comment	Comentariu
 Commercial data	Date comerciale
+Compacting the database…	Se compactează baza de date…
 Company	Companie
 Component	Componentă individuală
 Components (assembly)	Componente (ansamblu)
@@ -568,6 +570,7 @@ Remove the boundary	Eliminați limita
 Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Au fost eliminate {} intrări de istoric și {} fișiere; baza de date are {} MB în loc de {} MB
 Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Repair	Reparație
 Report	Raport
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the row after the column	Afișare rând după coloană
 Side	Parte
 Sign in	Conectare
+Sign in with Cloudflare Access	Autentificare cu Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare Access în browserul web…
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
@@ -639,6 +644,7 @@ Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
 Signed in as {} ({})	Conectat ca {} ({})
+Signed in with Cloudflare Access	Autentificat cu Cloudflare Access
 Signed out	Deconectat
 Signing in…	Se conectează…
 Simulation	Simulare
@@ -702,6 +708,7 @@ The macro needs a name	Macro-ul are nevoie de un nume
 The page is released	Pagina este aprobată
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
+The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 Thermal	Termic

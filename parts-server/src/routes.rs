@@ -2,6 +2,7 @@
 
 use crate::auth::{hash_password, verify_account_password, Account};
 use crate::bundled;
+use crate::cloudflare;
 use crate::groups;
 use crate::storage::{now, Store};
 use crate::web;
@@ -13,11 +14,12 @@ use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
-use openecraft_auth::{AccessConfig, AccessFile, ClientIp, Directory, SignInError, Throttle};
+use openecraft_auth::cloudflare::Verifier;
+use openecraft_auth::{AccessConfig, AccessFile, ClientIp, Directory, SignInError, Throttle, TrustedProxies};
 use openecraft_parts::access::{groups_of, with_groups, Access, Grant, Group, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::{
     bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportResult, Installed, Login, PartList,
-    PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER,
+    PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
 use openecraft_parts::portal::{catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, User};
@@ -52,6 +54,12 @@ pub struct AppState {
     pub dashboard: Option<bool>,
     /// The legal notice of the operator, shown by the web page.
     pub legal: Arc<openecraft_parts::legal::LegalNotice>,
+    /// Checks the tokens of Cloudflare Access (`cloudflare_access` of the access settings).
+    pub cloudflare: Option<Arc<Verifier>>,
+    /// Reverse proxies whose headers name the client (`--trusted-proxy`).
+    pub trusted_proxies: TrustedProxies,
+    /// Set while a compaction runs (`POST /compact`): only one at a time.
+    pub compacting: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl AppState {
@@ -60,6 +68,7 @@ impl AppState {
     }
 
     pub fn new(store: Store, token: Option<String>, access: AccessFile<PartsRight>) -> AppState {
+        let cloudflare = access.config.cloudflare_access.clone().map(|c| Arc::new(Verifier::new(c)));
         AppState {
             store: Arc::new(Mutex::new(store)),
             token,
@@ -68,8 +77,21 @@ impl AppState {
             registration: None,
             registrations: Arc::default(),
             dashboard: None,
+            compacting: Arc::default(),
             legal: Arc::default(),
+            cloudflare,
+            trusted_proxies: TrustedProxies::default(),
         }
+    }
+
+    /// Checks the tokens of Cloudflare Access with this verifier (keys without network).
+    #[cfg(test)]
+    pub fn with_cloudflare(self, verifier: Verifier) -> AppState {
+        AppState { cloudflare: Some(Arc::new(verifier)), ..self }
+    }
+
+    pub fn with_trusted_proxies(self, proxies: Vec<std::net::IpAddr>) -> AppState {
+        AppState { trusted_proxies: TrustedProxies(proxies), ..self }
     }
 
     pub fn with_registration(self, fixed: Option<bool>) -> AppState {
@@ -96,7 +118,7 @@ pub fn default_access() -> openecraft_auth::AccessConfig<PartsRight> {
     openecraft_auth::AccessConfig { policy: Policy { anonymous: Role::Reader.name().into(), ..Default::default() }, ..Default::default() }
 }
 
-pub struct AppError(StatusCode, String);
+pub struct AppError(pub StatusCode, pub String);
 
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
@@ -153,6 +175,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
+        .route(&api("/compact"), post(compact).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/catalogs"), get(catalogs))
         .route(&api("/catalogs/{id}"), get(get_catalog).put(put_catalog).delete(delete_catalog))
         .route(&api("/catalogs/{id}/grants"), get(catalog_grants).put(set_catalog_grants))
@@ -179,6 +202,8 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/access"), get(access).put(save_access))
         .layer(DefaultBodyLimit::max(openecraft_parts::api::MAX_BODY))
         .layer(axum::middleware::from_fn_with_state(state.clone(), signed_in_changes))
+        .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
+        .layer(axum::Extension(state.trusted_proxies.clone()))
         .layer(axum::middleware::map_response(openecraft_auth::json_errors))
         .layer(axum::middleware::map_response(openecraft_auth::security_headers))
         .layer(cors())
@@ -208,7 +233,7 @@ fn cors() -> CorsLayer {
         .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE, header::IF_NONE_MATCH])
 }
 
-fn store(state: &AppState) -> MutexGuard<'_, Store> {
+pub(crate) fn store(state: &AppState) -> MutexGuard<'_, Store> {
     state.store.lock().unwrap_or_else(|e| e.into_inner())
 }
 
@@ -233,18 +258,21 @@ struct Caller {
     unknown_token: bool,
 }
 
-/// The caller of a request: the administrator token, a session or an anonymous
-/// caller (an unknown token is marked: reading with it fails).
+/// The caller of a request: the administrator token, a session, the user of a token
+/// of Cloudflare Access or an anonymous caller (an unknown token is marked: reading
+/// with it fails).
 fn caller(state: &AppState, headers: &HeaderMap) -> Caller {
     let token = presented(headers);
     if token.is_some_and(|p| state.token.as_deref().is_some_and(|t| token_matches(p, t))) {
         return Caller { user: Some(User { name: ADMIN.into(), role: Role::Admin, ..Default::default() }), access: Access::full(), unknown_token: false };
     }
     let user = token.and_then(|t| store(state).session(t).map(|a| a.user.clone()));
+    let access_user = openecraft_auth::cloudflare::access_user(headers);
+    let user = user.or_else(|| access_user.as_ref().and_then(|id| cloudflare::user(state, id)));
     let file = access_file(state);
     match user {
         Some(u) => Caller { access: access_of(&file.config, &u), user: Some(groups::shown(&u, &file.config.groups)), unknown_token: false },
-        None => Caller { user: None, access: file.config.policy.anonymous_access(), unknown_token: token.is_some() },
+        None => Caller { user: None, access: file.config.policy.anonymous_access(), unknown_token: token.is_some() || access_user.is_some() },
     }
 }
 
@@ -261,7 +289,7 @@ fn wrong_token() -> AppError {
 
 /// True if anybody can change the database.
 fn writable(state: &AppState, store: &Store) -> bool {
-    state.token.is_some() || !store.accounts().is_empty() || !access_file(state).config.directories.is_empty()
+    state.token.is_some() || state.cloudflare.is_some() || !store.accounts().is_empty() || !access_file(state).config.directories.is_empty()
 }
 
 /// The signed in user (any role) and their rights.
@@ -658,6 +686,83 @@ async fn export_json(State(state): State<AppState>, headers: HeaderMap, Query(mu
     Ok((export_headers("application/json", "parts.json"), json))
 }
 
+/// Attempts to compact the database while requests go on, before it is compacted in
+/// place (blocking them).
+const COMPACT_ATTEMPTS: usize = 3;
+
+/// Trims the history of all parts (with the limits of the request or of the server),
+/// removes the files nobody uses any more and compacts the database. The copy without
+/// free space is made while requests go on; only taking it in place locks the store.
+async fn compact(State(state): State<AppState>, headers: HeaderMap, body: axum::body::Bytes) -> Result<Json<Compacted>> {
+    let (admin, _) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
+    let request: Compact = if body.iter().all(u8::is_ascii_whitespace) { Compact::default() } else { serde_json::from_slice(&body).map_err(|e| bad(e.to_string()))? };
+    let running = Compacting::start(&state.compacting).ok_or_else(|| AppError(StatusCode::CONFLICT, "a compaction is already running".into()))?;
+    let copy = state.clone();
+    let result = tokio::task::spawn_blocking(move || -> std::io::Result<Compacted> {
+        let _running = running;
+        let lock = || store(&copy);
+        let (mut result, mut compaction) = {
+            let mut store = lock();
+            let retention = store.retention();
+            let retention = HistoryRetention { keep: request.keep.unwrap_or(retention.keep).max(1), max_age_days: request.max_age_days.or(retention.max_age_days) };
+            let size_before = store.size()?;
+            let (entries, files) = store.trim_history(retention)?;
+            let files = files + store.collect_garbage()?;
+            (Compacted { retention, entries, files, size_before, size_after: 0 }, store.compaction())
+        };
+        let mut attempts = 0;
+        while let Some(c) = compaction.take() {
+            attempts += 1;
+            if let Err(e) = c.copy() {
+                c.discard();
+                return Err(e);
+            }
+            let mut store = lock();
+            if !store.finish_compaction(c)? {
+                if attempts < COMPACT_ATTEMPTS {
+                    compaction = store.compaction();
+                } else {
+                    store.compact()?;
+                }
+            }
+        }
+        if attempts == 0 {
+            lock().compact()?;
+        }
+        result.size_after = lock().size()?;
+        Ok(result)
+    })
+    .await
+    .map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))??;
+    log::info!(
+        "history trimmed (keep {}, max. {} days): {} entries and {} files removed, {} MB -> {} MB ({})",
+        result.retention.keep,
+        result.retention.max_age_days.map_or("-".into(), |d| d.to_string()),
+        result.entries,
+        result.files,
+        result.size_before >> 20,
+        result.size_after >> 20,
+        admin.name
+    );
+    Ok(Json(result))
+}
+
+/// Marks a running compaction until it is dropped, also when the request fails.
+struct Compacting(Arc<std::sync::atomic::AtomicBool>);
+
+impl Compacting {
+    fn start(flag: &Arc<std::sync::atomic::AtomicBool>) -> Option<Compacting> {
+        use std::sync::atomic::Ordering;
+        flag.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).ok().map(|_| Compacting(flag.clone()))
+    }
+}
+
+impl Drop for Compacting {
+    fn drop(&mut self) {
+        self.0.store(false, std::sync::atomic::Ordering::Release);
+    }
+}
+
 /// The whole database as a SQLite file ([`Store::backup`]).
 async fn backup(State(state): State<AppState>, headers: HeaderMap) -> Result<Response> {
     let (admin, _) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
@@ -922,6 +1027,10 @@ async fn register(State(state): State<AppState>, ClientIp(client): ClientIp, Jso
     if bad_name || name.eq_ignore_ascii_case(ADMIN) {
         return Err(bad(format!("'{name}' cannot be used as a user name")));
     }
+    // Email addresses are the names of the users of Cloudflare Access.
+    if state.cloudflare.is_some() && name.contains('@') {
+        return Err(bad(format!("'{name}' is reserved for a user of Cloudflare Access")));
+    }
     openecraft_auth::check_password(&login.password).map_err(bad)?;
     let throttle = || state.registrations.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(wait) = throttle().wait(REGISTRATIONS, client, Instant::now()) {
@@ -1046,7 +1155,7 @@ async fn users(State(state): State<AppState>, headers: HeaderMap) -> Result<Json
         UserEntry {
             user: groups::shown(&a.user, &defined),
             sessions: alive().count(),
-            signed_in: alive().map(|s| s.started).max().unwrap_or(0),
+            signed_in: alive().map(|s| s.started).max().unwrap_or(0).max(a.access_signed_in),
             local_groups: groups_of(&defined, &a.user.name),
         }
     };

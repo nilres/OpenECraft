@@ -132,6 +132,53 @@ async fn history_of_changes() {
 }
 
 #[tokio::test]
+async fn administrators_trim_the_history_and_compact_the_database() {
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+    let path = std::env::temp_dir().join(format!("openecraft-test-{}-{nanos}", std::process::id())).join("compact.sqlite");
+    let mut store = Store::with_backend(Box::new(crate::storage::SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    store.set_retention(HistoryRetention { keep: 5, max_age_days: None });
+    let state = AppState::new(store, Some(TOKEN.into()), AccessFile::in_memory(default_access()));
+    let compacting = state.compacting.clone();
+    let app = router(state);
+    // Text that does not compress, so that the history takes room.
+    let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
+    let big: String = (0..16 * 1024)
+        .map(|_| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            char::from(b'a' + (x >> 32) as u8 % 26)
+        })
+        .collect();
+    for i in 0..5 {
+        let status = call(&app, "PUT", "/api/v1/parts/H.1", Some(TOKEN), &format!(r#"{{"description": "{i}", "note": "{big}"}}"#)).await.0;
+        assert!(status.is_success(), "{status}");
+    }
+    let eve = sign_up(&app, "eve", "Editor", "").await;
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(&eve), "").await.0, StatusCode::FORBIDDEN);
+    // Without a body, the limits of the server apply: nothing to remove.
+    let done: Compacted = json(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await;
+    assert_eq!((done.retention, done.entries), (HistoryRetention { keep: 5, max_age_days: None }, 0));
+    let done: Compacted = json(&app, "POST", "/api/v1/compact", Some(TOKEN), r#"{"keep": 2}"#).await;
+    assert_eq!((done.retention.keep, done.entries), (2, 3));
+    assert!(done.size_after > 0 && done.size_after < done.size_before, "{done:?}");
+    let history: Vec<HistoryEntry> = json(&app, "GET", "/api/v1/parts/H.1/history", None, "").await;
+    assert_eq!(history.len(), 2);
+    // The server goes on with the compacted database.
+    call(&app, "PUT", "/api/v1/parts/H.2", Some(TOKEN), r#"{"description": "after"}"#).await;
+    let part: Part = json(&app, "GET", "/api/v1/parts/H.2", None, "").await;
+    assert_eq!(part.description, "after");
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "{").await.0, StatusCode::BAD_REQUEST);
+    // One compaction at a time; the next one runs once it is done.
+    compacting.store(true, std::sync::atomic::Ordering::Release);
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0, StatusCode::CONFLICT);
+    compacting.store(false, std::sync::atomic::Ordering::Release);
+    assert!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0.is_success());
+    drop(app);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[tokio::test]
 async fn accessories_of_both_sides() {
     let app = app(Some(TOKEN));
     // The RCCB lists the signal contact, the signal contact names a second RCCB.
@@ -368,12 +415,12 @@ async fn web_page_and_texts() {
     assert!(headers[header::CONTENT_TYPE].to_str().unwrap().starts_with("text/html"));
     assert_eq!(headers[header::CONTENT_SECURITY_POLICY], openecraft_web::PAGE_CSP);
     assert_eq!(headers[header::X_FRAME_OPTIONS], "DENY");
-    assert!(String::from_utf8(page).unwrap().contains("<script src=\"/portal.js\"></script>"));
+    assert!(String::from_utf8(page).unwrap().contains("<script src=\"portal.js?v="));
     let (status, headers, script) = send(&app, "GET", "/portal.js", None, Vec::new()).await;
     assert_eq!(status, StatusCode::OK);
     assert!(headers[header::CONTENT_TYPE].to_str().unwrap().starts_with("text/javascript"));
     assert!(String::from_utf8(script).unwrap().contains("function search"));
-    for (path, kind, part) in [("/common.js", "text/javascript", "/api/v1"), ("/access.js", "text/javascript", "function adminAccess"), ("/web.css", "text/css", "--accent"), ("/logo.svg", "image/svg+xml", "<svg")] {
+    for (path, kind, part) in [("/common.js", "text/javascript", "\"api/v1\""), ("/access.js", "text/javascript", "function adminAccess"), ("/web.css", "text/css", "--accent"), ("/logo.svg", "image/svg+xml", "<svg")] {
         let (status, headers, body) = send(&app, "GET", path, None, Vec::new()).await;
         assert_eq!(status, StatusCode::OK, "{path}");
         assert!(headers[header::CONTENT_TYPE].to_str().unwrap().starts_with(kind), "{path}");
@@ -1098,4 +1145,36 @@ async fn catalogs_have_logos() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(headers[header::CONTENT_TYPE], "image/svg+xml");
     assert!(String::from_utf8(data).unwrap().contains("Siemens"));
+}
+
+#[tokio::test]
+async fn the_page_and_the_api_answer_under_a_base_path() {
+    let app = openecraft_web::base_path::under(Some("/parts"), app(None));
+    let (status, _, page) = send(&app, "GET", "/parts/", None, Vec::new()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(String::from_utf8(page).unwrap().contains("<script src=\"portal.js?v="));
+    for path in ["/parts/portal.js", "/parts/web.css", "/parts/api/v1/info", "/api/v1/info"] {
+        assert_eq!(send(&app, "GET", path, None, Vec::new()).await.0, StatusCode::OK, "{path}");
+    }
+}
+
+#[tokio::test]
+async fn the_page_names_its_files_by_version_and_they_are_kept() {
+    // A cache in front (Cloudflare keeps scripts for hours) must not mix a new page with
+    // old scripts: the page is checked at every visit and names its files with the hash
+    // of their content, which may be kept for a year.
+    let app = app(None);
+    let (_, headers, page) = send(&app, "GET", "/", None, Vec::new()).await;
+    assert_eq!(headers[header::CACHE_CONTROL], openecraft_web::NO_CACHE);
+    let page = String::from_utf8(page).unwrap();
+    for (name, content) in [("portal.js", web::SCRIPT), ("admin.js", web::ADMIN_SCRIPT), ("edit.js", web::EDIT_SCRIPT), ("dashboard.js", web::DASHBOARD_SCRIPT)].into_iter().chain(openecraft_web::SHARED_FILES) {
+        let address = format!("{name}?v={}", openecraft_web::version(content));
+        assert!(page.contains(&format!("=\"{address}\"")), "the page names {address}");
+        let (status, headers, _) = send(&app, "GET", &format!("/{address}"), None, Vec::new()).await;
+        assert_eq!(status, StatusCode::OK, "{address}");
+        assert_eq!(headers[header::CACHE_CONTROL], openecraft_web::IMMUTABLE, "{address}");
+        // The page of an older server asks without the version.
+        let (_, headers, _) = send(&app, "GET", &format!("/{name}"), None, Vec::new()).await;
+        assert_eq!(headers[header::CACHE_CONTROL], openecraft_web::NO_CACHE, "{name}");
+    }
 }

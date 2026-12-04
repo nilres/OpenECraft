@@ -12,6 +12,26 @@ pub fn background(work: impl FnOnce() + Send + 'static) {
     work();
 }
 
+/// Sends a request and waits for the answer (renewing a sign-in in the background).
+/// The browser cannot wait: there it fails.
+pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft_client::ehttp::Result<openecraft_client::ehttp::Response> {
+    #[cfg(not(target_arch = "wasm32"))]
+    return openecraft_client::ehttp::fetch_blocking(request);
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = request;
+        Err("blocking requests are not available in the browser".into())
+    }
+}
+
+/// Lets the requests of a web page send the cookies of its own site, as `fetch` of the
+/// browser does (`ehttp` sends none): the sign-in of Cloudflare Access in front of the
+/// servers beside the page. Called once at the start; nothing to do on the desktop.
+pub fn send_site_cookies() {
+    #[cfg(target_arch = "wasm32")]
+    openecraft_client::set_prepare(|request| request.credentials = openecraft_client::ehttp::Credentials::SameOrigin);
+}
+
 /// What a file is opened for; provides the file dialog filter.
 pub trait FileKind: Copy + Send + 'static {
     /// Filter name and extensions.
@@ -370,6 +390,42 @@ pub fn site_legal() -> openecraft_parts::legal::LegalNotice {
         }
     }
     notice
+}
+
+/// The server a web page starts with: the address the user chose (stored), else the
+/// one its operator set ([`site_server`]). A stored built-in `default` was never chosen:
+/// it was saved before the operator set one.
+pub fn site_or_stored(site: Option<String>, stored: Option<String>, default: &str) -> Option<String> {
+    match stored {
+        Some(url) if site.is_some() && url.trim() == default => site,
+        Some(url) => Some(url),
+        None => site,
+    }
+}
+
+/// The address of a server the operator of this web page set (`partsServer` or
+/// `projectServer` of `window.OPENECRAFT_SITE` in `config.js`), resolved against the
+/// address of the page, so that `/parts` names the parts server of the same host;
+/// `None` when it is empty and on the desktop, which nobody hosts.
+pub fn site_server(name: &str) -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let window = web_sys::window()?;
+        let site = js_sys::Reflect::get(&window, &wasm_bindgen::JsValue::from_str("OPENECRAFT_SITE")).ok()?;
+        let value = js_sys::Reflect::get(&site, &wasm_bindgen::JsValue::from_str(name)).ok()?.as_string()?;
+        let value = value.trim();
+        if value.is_empty() {
+            return None;
+        }
+        let page = window.location().href().ok()?;
+        let url = web_sys::Url::new_with_base(value, &page).ok()?.href();
+        Some(url.trim_end_matches('/').to_string())
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = name;
+        None
+    }
 }
 
 /// A value an application stored with its settings: JSON. The desktop reads RON as

@@ -84,6 +84,7 @@ Clearance top	Üst mesafe
 Clearances	Mesafeler
 Client	Müşteri
 Close	Kapat
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Code	Kod
 Coding: {}	Kodlama: {}
 Coil voltage	Bobin gerilimi
@@ -91,6 +92,7 @@ Collision class	Çakışma sınıfı
 Colour	Renk
 Comment	Açıklama
 Commercial data	Ticari veriler
+Compacting the database…	Veritabanı sıkıştırılıyor…
 Company	Şirket
 Component	Tekil parça
 Components (assembly)	Bileşenler (montaj grubu)
@@ -568,6 +570,7 @@ Remove the boundary	Sınırı kaldır
 Remove the level	Seviyeyi kaldır
 Remove the lightning protection system	Yıldırımdan korunma sistemini kaldır
 Remove the reference point	Referans noktasını kaldır
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} geçmiş kaydı ve {} dosya kaldırıldı; veritabanı {} MB yerine {} MB
 Rename the devices whose letters do not fit the scheme	Harfleri düzene uymayan cihazları yeniden adlandır
 Repair	Onarım
 Report	Rapor
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Katalogların logolarını göster
 Show the row after the column	Satırı sütundan sonra göster
 Side	Taraf
 Sign in	Oturum aç
+Sign in with Cloudflare Access	Cloudflare Access ile oturum aç
+Sign in with Cloudflare Access in the web browser…	Web tarayıcısında Cloudflare Access ile oturum açılıyor…
 Sign out	Oturumu kapat
 Sign the report	Raporu imzala
 Signal lamp	Sinyal lambası
@@ -639,6 +644,7 @@ Signed	İmzalandı
 Signed by {} on {}	{} tarafından {} tarihinde imzalandı
 Signed in as {}	{} olarak oturum açıldı
 Signed in as {} ({})	{} ({}) olarak oturum açıldı
+Signed in with Cloudflare Access	Cloudflare Access ile oturum açıldı
 Signed out	Oturum kapatıldı
 Signing in…	Oturum açılıyor…
 Simulation	Simülasyon
@@ -702,6 +708,7 @@ The macro needs a name	Makronun bir ada ihtiyacı var
 The page is released	Sayfa yayımlanmış
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
+The sign-in was cancelled	Oturum açma iptal edildi
 The template has no parameter {}	Şablonda {} parametresi yok
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 Thermal	Termik

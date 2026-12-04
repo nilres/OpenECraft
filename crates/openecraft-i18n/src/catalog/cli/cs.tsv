@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Porovná artikly projektu se serverem artiklů: novější verze, dobíhající, s ukončenou výrobou a odebrané artikly
@@ -92,6 +93,7 @@ Give either template or path	Zadejte buď template, nebo path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Height in mm; the image keeps its aspect ratio inside	Výška v mm; obrázek si v ní zachová poměr stran
+History entries kept per part (default: the setting of the server)	Počet záznamů historie na artikl (výchozí: nastavení serveru)
 Id of a file (file_id of vault_browse) that gets a new version	ID souboru (file_id z vault_browse), který dostane novou verzi
 Id of the file version (version_id of vault_browse)	ID verze souboru (version_id z vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID trezoru (pokud není zadáno, převezme se z relace)
@@ -207,10 +209,12 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Načte projektové soubory a archivy složky (a jejích podsložek) do databáze projektů
 Reads translations from CSV: first column the source line, one column per language code	Načte překlady z CSV: první sloupec zdrojový řádek, jeden sloupec na kód jazyka
 Redoes the last undone change	Znovu provede poslední vrácenou změnu
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Odstranit záznamy historie starší než tento počet dní; nejnovější záznam artiklu zůstane (výchozí: nastavení serveru)
 Remove the grants of the user or group (only of this role and scope, if given)	Odebrat přidělení uživatele nebo skupiny (pouze této role a rozsahu, jsou-li zadány)
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
 Removes a macro, or one of its further variants, from a macro library file	Odstraní makro nebo jednu z jeho dalších variant ze souboru knihovny maker
+Removes the sign-in with Cloudflare Access saved for the parts server	Odstraní přihlášení přes Cloudflare Access uložené pro server dílů
 Replace a template of the same name	Nahradit šablonu stejného názvu
 Replace the file at path if it exists	Nahradit soubor v path, pokud existuje
 Replace the project parts by their newer server versions	Nahradit artikly projektu jejich novějšími verzemi ze serveru
@@ -244,6 +248,8 @@ Shows the project properties, file, number of pages and devices and the check re
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Zobrazí role, přidělení a adresářové služby serveru artiklů, volitelně nastaví roli anonymních požadavků (pouze správci)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Ukazuje, zda se uživatelé mohou sami registrovat na serveru artiklů (jako čtenáři), a volitelně registraci otevře nebo uzavře (jen správci)
 Start anew at rest before the steps	Před kroky spustit znovu v klidu
+Sign in in the web browser: {}	Přihlaste se ve webovém prohlížeči: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Přihlásí se k serveru dílů za Cloudflare Access ve webovém prohlížeči (spravovaný OAuth) a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Začít ze šablony projektu (list_project_templates: dodávané jako Machine nebo Motor starter direct on line a ty ze složky šablon) nebo ze souboru šablony
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Začít ze šablony projektu: vestavěné (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) nebo projektového souboru
 Start from an example project (names: list_examples)	Začít z ukázkového projektu (názvy: list_examples)
@@ -273,6 +279,7 @@ The state of the running simulation: devices with voltage, current and power, po
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Zkrátí historii všech artiklů na serveru artiklů, odstraní již nepoužívané soubory a zkomprimuje databázi (jen správci)
 Undoes the last change	Vrátí zpět poslední změnu
 Unknown command: {}. Run openecraft-cli help for a list.	Neznámý příkaz: {}. Seznam zobrazí openecraft-cli help.
 Unknown example {}: see list_examples	Neznámý příklad {}: viz list_examples

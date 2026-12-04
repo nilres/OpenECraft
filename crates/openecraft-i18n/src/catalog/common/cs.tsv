@@ -84,6 +84,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
@@ -91,6 +92,7 @@ Collision class	Třída kolize
 Colour	Barva
 Comment	Komentář
 Commercial data	Obchodní údaje
+Compacting the database…	Komprimace databáze…
 Company	Firma
 Component	Jednotlivý díl
 Components (assembly)	Komponenty (sestava)
@@ -568,6 +570,7 @@ Remove the boundary	Odstranit hranici
 Remove the level	Odebrat úroveň
 Remove the lightning protection system	Odstranit ochranu před bleskem
 Remove the reference point	Odstranit referenční bod
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Odstraněno {} záznamů historie a {} souborů; databáze má {} MB místo {} MB
 Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Repair	Oprava
 Report	Výkaz
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Zobrazit loga katalogů
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
 Sign in	Přihlásit se
+Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
@@ -639,6 +644,7 @@ Signed	Podepsáno
 Signed by {} on {}	Podepsal {} dne {}
 Signed in as {}	Přihlášen jako {}
 Signed in as {} ({})	Přihlášen jako {} ({})
+Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Simulation	Simulace
@@ -702,6 +708,7 @@ The macro needs a name	Makro potřebuje název
 The page is released	Stránka je uvolněna
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
+The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry

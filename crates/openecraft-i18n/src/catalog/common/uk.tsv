@@ -84,6 +84,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Code	Код
 Coding: {}	Кодування: {}
 Coil voltage	Напруга котушки
@@ -91,6 +92,7 @@ Collision class	Клас колізій
 Colour	Колір
 Comment	Коментар
 Commercial data	Комерційні дані
+Compacting the database…	Стискання бази даних…
 Company	Компанія
 Component	Компонент
 Components (assembly)	Компоненти (збірка)
@@ -568,6 +570,7 @@ Remove the boundary	Видалити межу
 Remove the level	Видалити рівень
 Remove the lightning protection system	Видалити блискавкозахист
 Remove the reference point	Видалити опорну точку
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Видалено записів журналу: {}, файлів: {}; база даних займає {} МБ замість {} МБ
 Rename the devices whose letters do not fit the scheme	Перейменувати пристрої, літери яких не відповідають системі
 Repair	Ремонт
 Report	Звіт
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Показувати логотипи катал�
 Show the row after the column	Показувати рядок після стовпця
 Side	Сторона
 Sign in	Увійти
+Sign in with Cloudflare Access	Увійти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…
 Sign out	Вийти
 Sign the report	Підписати протокол
 Signal lamp	Сигнальна лампа
@@ -639,6 +644,7 @@ Signed	Підписано
 Signed by {} on {}	Підписав {} {}
 Signed in as {}	Ви ввійшли як {}
 Signed in as {} ({})	Ви ввійшли як {} ({})
+Signed in with Cloudflare Access	Виконано вхід через Cloudflare Access
 Signed out	Ви вийшли
 Signing in…	Вхід…
 Simulation	Симуляція
@@ -702,6 +708,7 @@ The macro needs a name	Макросу потрібна назва
 The page is released	Сторінку затверджено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
+The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим

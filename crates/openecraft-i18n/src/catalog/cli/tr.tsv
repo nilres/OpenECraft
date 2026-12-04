@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
 Check scheme file (JSON)	Kontrol şeması dosyası (JSON)
 Check-in comment	İade açıklaması
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access yalnızca bir OpenECraft parça sunucusunun önünde bulunur
 Column mapping {field code: column name} (added to the profile's)	Sütun eşlemesi {alan kodu: sütun adı} (profilinkine eklenir)
 Comment stored in the archive	Arşivde saklanan yorum
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Proje parçalarını parça sunucusuyla karşılaştırır: daha yeni sürümler, üretimden kalkan, üretimi durdurulan ve kaldırılan parçalar
@@ -92,6 +93,7 @@ Give either template or path	template veya path parametrelerinden birini verin
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Bir kullanıcıya veya gruba parça sunucusunun bir üreticisi (kapsam) için bir rol verir, deny ile haklarını geri alır, revoke ile yetki atamalarını kaldırır (yalnızca yöneticiler)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Height in mm; the image keeps its aspect ratio inside	mm cinsinden yükseklik; görüntü içinde en boy oranını korur
+History entries kept per part (default: the setting of the server)	Parça başına tutulan geçmiş kaydı sayısı (varsayılan: sunucunun ayarı)
 Id of a file (file_id of vault_browse) that gets a new version	Yeni sürüm alan bir dosyanın kimliği (vault_browse çıktısındaki file_id)
 Id of the file version (version_id of vault_browse)	Dosya sürümünün kimliği (vault_browse çıktısındaki version_id)
 Id of the knowledge vault (taken from the session if not given)	Bilgi kasasının kimliği (verilmezse oturumdan alınır)
@@ -207,10 +209,12 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Bir klasörün (ve alt klasörlerinin) proje dosyalarını ve arşivlerini proje veritabanına okur
 Reads translations from CSV: first column the source line, one column per language code	Çevirileri CSV'den okur: ilk sütun kaynak satır, dil kodu başına bir sütun
 Redoes the last undone change	Son geri alınan değişikliği yineler
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Bu kadar günden eski geçmiş kayıtlarını kaldır; bir parçanın en yeni kaydı kalır (varsayılan: sunucunun ayarı)
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
 Removes a macro, or one of its further variants, from a macro library file	Bir makroyu veya ek varyantlarından birini bir makro kütüphanesi dosyasından kaldırır
+Removes the sign-in with Cloudflare Access saved for the parts server	Parça sunucusu için kaydedilen Cloudflare Access oturumunu kaldırır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
 Replace the project parts by their newer server versions	Proje parçalarını daha yeni sunucu sürümleriyle değiştir
@@ -244,6 +248,8 @@ Shows the project properties, file, number of pages and devices and the check re
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Parça sunucusunun rollerini, yetki atamalarını ve dizin hizmetlerini gösterir, isteğe bağlı olarak anonim isteklerin rolünü ayarlar (yalnızca yöneticiler)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Kullanıcıların parça sunucusuna kendilerinin kayıt olup olamayacağını (okuyucu olarak) gösterir, isteğe bağlı olarak kaydı açar veya kapatır (yalnızca yöneticiler)
 Start anew at rest before the steps	Adımlardan önce durağan durumda yeniden başlat
+Sign in in the web browser: {}	Web tarayıcısında oturum açın: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web tarayıcısında Cloudflare Access arkasındaki parça sunucusunda oturum açar (yönetilen OAuth) ve oturumu bu Windows kullanıcısı için kaydeder; OpenECraft, komut satırı ve MCP bunu kullanır
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Bir proje şablonuyla (list_project_templates: Machine veya Motor starter direct on line gibi birlikte gelenler ve şablon klasöründekiler) veya bir şablon dosyasıyla başlayın
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Bir proje şablonuyla başlayın: yerleşik bir şablon (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) veya bir proje dosyası
 Start from an example project (names: list_examples)	Bir örnek projeden başla (adlar: list_examples)
@@ -273,6 +279,7 @@ The state of the running simulation: devices with voltage, current and power, po
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 Title block of the project (list_title_blocks)	Projenin antedi (list_title_blocks)
 Top edge in mm from the top of the title block area	Antet alanının üstünden mm cinsinden üst kenar
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Parça sunucusundaki tüm parçaların geçmişini kısaltır, artık kullanılmayan dosyaları kaldırır ve veritabanını sıkıştırır (yalnızca yöneticiler)
 Undoes the last change	Son değişikliği geri alır
 Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. Liste için openecraft-cli help komutunu çalıştırın.
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples

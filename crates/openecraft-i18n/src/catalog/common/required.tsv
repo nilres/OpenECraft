@@ -89,6 +89,7 @@ Clearance top	Abstand oben	Dégagement en haut	Distancia superior
 Clearances	Abstände	Distances	Distancias
 Client	Auftraggeber	Client	Cliente
 Close	Schließen	Fermer	Cerrar
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access verlangt eine Anmeldung: Mit Cloudflare Access anmelden verwenden	Cloudflare Access demande une connexion : utilisez Se connecter avec Cloudflare Access	Cloudflare Access pide un inicio de sesión: use Iniciar sesión con Cloudflare Access
 Code	Kurzzeichen	Code	Código
 Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
 Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
@@ -96,6 +97,7 @@ Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
 Colour	Farbe	Couleur	Color
 Comment	Kommentar	Commentaire	Comentario
 Commercial data	Kaufmännische Daten	Données commerciales	Datos comerciales
+Compacting the database…	Datenbank wird komprimiert…	Compactage de la base de données…	Compactando la base de datos…
 Company	Firma	Société	Empresa
 Component	Einzelteil	Pièce détachée	Componente
 Components (assembly)	Komponenten (Baugruppe)	Composants (ensemble)	Componentes (conjunto)
@@ -601,6 +603,7 @@ Remove the boundary	Grenze entfernen	Supprimer la limite	Eliminar el límite
 Remove the level	Ebene entfernen	Supprimer le niveau	Eliminar el nivel
 Remove the lightning protection system	Blitzschutzsystem entfernen	Supprimer le système de protection contre la foudre	Eliminar el sistema de protección contra el rayo
 Remove the reference point	Bezugspunkt entfernen	Supprimer le point de référence	Eliminar el punto de referencia
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} Historieneinträge und {} Dateien entfernt; die Datenbank hat {} MB statt {} MB	{} entrées d'historique et {} fichiers supprimés ; la base de données fait {} Mo au lieu de {} Mo	Se eliminaron {} entradas de historial y {} archivos; la base de datos ocupa {} MB en lugar de {} MB
 Rename the devices whose letters do not fit the scheme	Die Betriebsmittel umbenennen, deren Buchstaben nicht zum Schema passen	Renommer les appareils dont les lettres ne conviennent pas au schéma	Renombrar los dispositivos cuyas letras no encajan con el esquema
 Repair	Instandsetzung	Réparation	Reparación
 Report	Bericht	Rapport	Informe
@@ -667,6 +670,8 @@ Show the logos of the catalogs	Logos der Kataloge anzeigen	Afficher les logos de
 Show the row after the column	Zeile nach der Spalte anzeigen	Afficher la ligne après la colonne	Mostrar la fila después de la columna
 Side	Seite	Côté	Lado
 Sign in	Anmelden	Se connecter	Iniciar sesión
+Sign in with Cloudflare Access	Mit Cloudflare Access anmelden	Se connecter avec Cloudflare Access	Iniciar sesión con Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Anmeldung mit Cloudflare Access im Webbrowser…	Connexion avec Cloudflare Access dans le navigateur web…	Inicio de sesión con Cloudflare Access en el navegador web…
 Sign out	Abmelden	Se déconnecter	Cerrar sesión
 Sign the report	Protokoll unterschreiben	Signer le rapport	Firmar el informe
 Signal lamp	Meldeleuchte	Témoin d'avertissement	Luz de aviso
@@ -675,6 +680,7 @@ Signed	Unterschrieben	Signé	Firmado
 Signed by {} on {}	Unterschrieben von {} am {}	Signé par {} le {}	Firmado por {} el {}
 Signed in as {}	Angemeldet als {}	Connecté en tant que {}	Sesión iniciada como {}
 Signed in as {} ({})	Angemeldet als {} ({})	Connecté en tant que {} ({})	Sesión iniciada como {} ({})
+Signed in with Cloudflare Access	Mit Cloudflare Access angemeldet	Connecté avec Cloudflare Access	Sesión iniciada con Cloudflare Access
 Signed out	Abgemeldet	Déconnecté	Sesión cerrada
 Signing in…	Anmeldung…	Connexion…	Iniciando sesión…
 Simulation	Simulation	Simulation	Simulación
@@ -740,6 +746,7 @@ The page is released	Die Seite ist freigegeben	La page est validée	La página e
 The project changed: the simulation starts at rest again	Das Projekt wurde geändert: Die Simulation beginnt wieder im Ruhezustand	Le projet a changé : la simulation reprend au repos	El proyecto ha cambiado: la simulación vuelve a empezar en reposo
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
+The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
 Thermal	Thermik	Thermique	Térmica

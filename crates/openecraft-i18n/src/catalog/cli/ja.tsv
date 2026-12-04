@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	プロジェクト部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
@@ -88,6 +89,7 @@ Give either template or path	template または path のいずれかを指定し
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Height in mm; the image keeps its aspect ratio inside	高さ（mm）。画像はその中で縦横比を保ちます
+History entries kept per part (default: the setting of the server)	部品ごとに保持する履歴の件数 (既定: サーバーの設定)
 Id of a file (file_id of vault_browse) that gets a new version	新しいバージョンにするファイルの ID (vault_browse の file_id)
 Id of the file version (version_id of vault_browse)	ファイルバージョンの ID (vault_browse の version_id)
 Id of the knowledge vault (taken from the session if not given)	ナレッジ Vault の ID (省略時はセッションから取得)
@@ -200,10 +202,12 @@ Reader, Manufacturer, Editor or Admin	Reader、Manufacturer、Editor または A
 Reads the project files and archives of a folder (and its subfolders) into the project database	フォルダー (およびサブフォルダー) のプロジェクトファイルとアーカイブをプロジェクトデータベースに読み込みます
 Reads translations from CSV: first column the source line, one column per language code	CSV から翻訳を読み込みます: 最初の列はソース行、言語コードごとに 1 列
 Redoes the last undone change	最後に元に戻した変更をやり直します
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	この日数より古い履歴を削除します。部品の最新の履歴は残ります (既定: サーバーの設定)
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
 Removes a macro, or one of its further variants, from a macro library file	マクロ、またはその追加バリアントの 1 つをマクロライブラリファイルから削除します
+Removes the sign-in with Cloudflare Access saved for the parts server	部品サーバー用に保存された Cloudflare Access サインインを削除します
 Replace a template of the same name	同じ名前のテンプレートを置き換える
 Replace the file at path if it exists	path のファイルが存在する場合は置き換える
 Replace the project parts by their newer server versions	プロジェクト部品をサーバーの新しいバージョンに置き換える
@@ -237,6 +241,8 @@ Shows the project properties, file, number of pages and devices and the check re
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	部品サーバーのロール、付与、ディレクトリを表示し、必要に応じて匿名リクエストのロールを設定します (管理者のみ)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	ユーザーが部品サーバーに自分で登録できるか (閲覧者として) を表示し、必要に応じて登録の受け付けを開始または停止します (管理者のみ)
 Start anew at rest before the steps	ステップの前に初期状態から新たに開始する
+Sign in in the web browser: {}	Web ブラウザーでサインインしてください: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web ブラウザーで Cloudflare Access の背後にある部品サーバーにサインインし (マネージド OAuth)、この Windows ユーザーのサインインを保存します。OpenECraft、コマンド ライン、MCP が使用します
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	プロジェクトテンプレート (list_project_templates: 「機械」や「モーター始動器 (直入れ始動)」などの組み込みのものと、テンプレートフォルダーのもの) またはテンプレートファイルから開始します
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	プロジェクトテンプレートから開始します: 組み込みテンプレート (Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)) またはプロジェクトファイル
 Start from an example project (names: list_examples)	サンプルプロジェクトから開始（名前：list_examples）
@@ -266,6 +272,7 @@ The state of the running simulation: devices with voltage, current and power, po
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
 Top edge in mm from the top of the title block area	上端。表題欄領域の上端からの mm
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	部品サーバーのすべての部品の履歴を削減し、使われなくなったファイルを削除して、データベースを圧縮します (管理者のみ)
 Undoes the last change	最後の変更を元に戻します
 Unknown command: {}. Run openecraft-cli help for a list.	不明なコマンド: {}。一覧は openecraft-cli help で表示できます。
 Unknown example {}: see list_examples	不明なサンプル {}：list_examples を参照

@@ -53,6 +53,8 @@ enum Confirm {
     Delete(String),
     DeleteCatalog(String),
     DeleteUser(String),
+    /// Trim the history and compact the database of the server.
+    Compact,
 }
 
 pub struct ManagerApp {
@@ -95,7 +97,10 @@ impl ManagerApp {
         openecraft_i18n::init(cc.storage.and_then(|s| eframe::get_value::<String>(s, openecraft_ui::language::STORAGE_KEY)).as_deref());
         openecraft_ui::fonts::install_system_fallbacks(&cc.egui_ctx);
         openecraft_ui::theme::follow_system(&cc.egui_ctx);
-        if let Some(url) = cc.storage.and_then(|s| eframe::get_value::<String>(s, URL_KEY)) {
+        // A web parts manager starts with the server its operator set (config.js), as
+        // the web editor does.
+        let stored = cc.storage.and_then(|s| eframe::get_value::<String>(s, URL_KEY));
+        if let Some(url) = openecraft_ui::io::site_or_stored(openecraft_ui::io::site_server("partsServer"), stored, &client.url) {
             client.url = url;
         }
         ManagerApp {
@@ -140,7 +145,7 @@ impl ManagerApp {
                     self.logos.clear();
                     self.client.catalogs(ctx);
                 }
-                Reply::SignedIn(Ok(_)) | Reply::SignedOut => {
+                Reply::SignedIn(Ok(_)) | Reply::SignedOut | Reply::AccessSignedIn(Ok(())) => {
                     self.password.clear();
                     self.client.check(ctx);
                 }
@@ -265,9 +270,11 @@ impl ManagerApp {
                             ui.add(egui::TextEdit::singleline(&mut self.user_name).desired_width(120.0).hint_text(tr("User name")));
                             let pw = ui.add(egui::TextEdit::singleline(&mut self.password).password(true).desired_width(120.0).hint_text(tr("Password")));
                             let enter = pw.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                            openecraft_ui::portal::remember_sign_in(ui, &mut self.client);
                             if ui.add_enabled(!self.client.busy() && !self.user_name.trim().is_empty(), egui::Button::new(tr("Sign in"))).clicked() || enter {
                                 self.client.sign_in(&ctx, &self.user_name, &self.password);
                             }
+                            openecraft_ui::portal::access_sign_in(ui, &mut self.client);
                         }
                         None => {
                             ui.label(RichText::new(tr("read-only server")).color(Color32::from_rgb(220, 140, 0)))
@@ -278,6 +285,7 @@ impl ManagerApp {
                 }
                 None => {
                     ui.weak(tr("not connected"));
+                    openecraft_ui::portal::access_sign_in(ui, &mut self.client);
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -312,6 +320,14 @@ impl ManagerApp {
                 self.client.users(&ctx);
             }
             ui.separator();
+            if self.view == View::Users
+                && ui
+                    .add_enabled(!self.client.busy(), egui::Button::new(tr("Compact database…")))
+                    .on_hover_text(tr("Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back"))
+                    .clicked()
+            {
+                self.confirm = Some(Confirm::Compact);
+            }
             if self.view != View::Parts {
                 openecraft_ui::language::menu(ui);
                 ui.checkbox(&mut self.show_logos, tr("Logos")).on_hover_text(tr("Show the logos of the catalogs"));
@@ -701,6 +717,10 @@ impl ManagerApp {
             Confirm::Delete(n) => (tr_fmt!("Delete part {} from the server? This cannot be undone.", n), tr_const!("🗑 Delete")),
             Confirm::DeleteCatalog(id) => (tr_fmt!("Delete catalog {} from the server?", id), tr_const!("🗑 Delete")),
             Confirm::DeleteUser(n) => (tr_fmt!("Delete user {}? Their sessions and favorites are removed.", n), tr_const!("🗑 Delete")),
+            Confirm::Compact => (
+                tr("Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.").to_string(),
+                tr_const!("Compact"),
+            ),
         };
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm")).show(ctx, |ui| {
@@ -725,6 +745,7 @@ impl ManagerApp {
                 Some(Confirm::Delete(number)) => self.client.delete(ctx, &number),
                 Some(Confirm::DeleteCatalog(id)) => self.client.delete_catalog(ctx, &id),
                 Some(Confirm::DeleteUser(name)) => self.client.delete_user(ctx, &name),
+                Some(Confirm::Compact) => self.client.compact(ctx, &Default::default()),
                 None => {}
             },
             Some(false) => self.confirm = None,

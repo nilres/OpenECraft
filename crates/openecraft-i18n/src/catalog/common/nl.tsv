@@ -84,6 +84,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
 Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
@@ -91,6 +92,7 @@ Collision class	Botsingsklasse
 Colour	Kleur
 Comment	Commentaar
 Commercial data	Commerciële gegevens
+Compacting the database…	Database wordt gecomprimeerd…
 Company	Bedrijf
 Component	Onderdeel
 Components (assembly)	Componenten (samenstel)
@@ -568,6 +570,7 @@ Remove the boundary	Grens verwijderen
 Remove the level	Niveau verwijderen
 Remove the lightning protection system	De bliksembeveiliging verwijderen
 Remove the reference point	Referentiepunt verwijderen
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} geschiedenisitems en {} bestanden verwijderd; de database is {} MB in plaats van {} MB
 Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Repair	Reparatie
 Report	Rapport
@@ -631,6 +634,8 @@ Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
 Sign in	Aanmelden
+Sign in with Cloudflare Access	Aanmelden met Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Access in de webbrowser…
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
 Signal lamp	Signaallamp
@@ -639,6 +644,7 @@ Signed	Ondertekend
 Signed by {} on {}	Ondertekend door {} op {}
 Signed in as {}	Aangemeld als {}
 Signed in as {} ({})	Aangemeld als {} ({})
+Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Simulation	Simulatie
@@ -702,6 +708,7 @@ The macro needs a name	De macro heeft een naam nodig
 The page is released	De pagina is vrijgegeven
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
+The sign-in was cancelled	De aanmelding is geannuleerd
 The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch

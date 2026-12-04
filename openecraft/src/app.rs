@@ -567,10 +567,14 @@ impl App {
         let mut prj: Option<Project> = None;
         let mut file_name = None;
         let mut parts_db: Option<PartsDb> = None;
-        let mut server_url: Option<String> = None;
+        // A web editor starts with the servers its operator set (config.js).
+        let mut server_url: Option<String> = openecraft_ui::io::site_server("partsServer");
         let mut eplan_url: Option<String> = None;
         let mut server_kind: Option<PortalKind> = None;
         let mut remote = crate::remote::Remote::default();
+        if let Some(url) = openecraft_ui::io::site_server("projectServer") {
+            remote.url = url;
+        }
         let mut vault = crate::vault::Vault::default();
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
@@ -599,7 +603,8 @@ impl App {
             file_name = stored::get(storage, "file_name").flatten();
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
-            server_url = stored::get(storage, "parts_server_url");
+            let default_parts = openecraft_client::Endpoint::default().url;
+            server_url = openecraft_ui::io::site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
             eplan_url = stored::get(storage, "eplan_portal_url");
             server_kind = stored::get(storage, "parts_server_kind");
             macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());
@@ -625,7 +630,9 @@ impl App {
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
-            if let Some(url) = stored::get(storage, "project_server_url") {
+            let default_projects = openecraft_client::ProjectEndpoint::default().url;
+            let preset = openecraft_ui::io::site_server("projectServer");
+            if let Some(url) = openecraft_ui::io::site_or_stored(preset, stored::get(storage, "project_server_url"), &default_projects) {
                 remote.url = url;
             }
             if let Some(user) = stored::get::<String>(storage, "project_server_user").filter(|u| !u.is_empty()) {

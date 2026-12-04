@@ -84,6 +84,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
 Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
@@ -91,6 +92,7 @@ Collision class	Ütközési osztály
 Colour	Szín
 Comment	Megjegyzés
 Commercial data	Kereskedelmi adatok
+Compacting the database…	Az adatbázis tömörítése…
 Company	Cég
 Component	Alkotóelem
 Components (assembly)	Alkotóelemek (szerelvény)
@@ -568,6 +570,7 @@ Remove the boundary	Határ eltávolítása
 Remove the level	Szint eltávolítása
 Remove the lightning protection system	Villámvédelem eltávolítása
 Remove the reference point	Referenciapont eltávolítása
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} előzménybejegyzés és {} fájl eltávolítva; az adatbázis {} MB {} MB helyett
 Rename the devices whose letters do not fit the scheme	A sémához nem illeszkedő betűjelű készülékek átnevezése
 Repair	Javítás
 Report	Kimutatás
@@ -631,6 +634,8 @@ Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
 Sign in	Bejelentkezés
+Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…
 Sign out	Kijelentkezés
 Sign the report	Jegyzőkönyv aláírása
 Signal lamp	Jelzőlámpa
@@ -639,6 +644,7 @@ Signed	Aláírva
 Signed by {} on {}	Aláírta: {}, {}
 Signed in as {}	Bejelentkezve mint {}
 Signed in as {} ({})	Bejelentkezve mint {} ({})
+Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
 Simulation	Szimuláció
@@ -702,6 +708,7 @@ The macro needs a name	A makrónak névre van szüksége
 The page is released	Az oldal kiadva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika

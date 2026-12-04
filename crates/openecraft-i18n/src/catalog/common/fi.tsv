@@ -84,6 +84,7 @@ Clearance top	Etäisyys ylhäällä
 Clearances	Etäisyydet
 Client	Tilaaja
 Close	Sulje
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vaatii kirjautumisen: käytä Kirjaudu Cloudflare Access-palvelulla
 Code	Koodi
 Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
@@ -91,6 +92,7 @@ Collision class	Törmäysluokka
 Colour	Väri
 Comment	Kommentti
 Commercial data	Kaupalliset tiedot
+Compacting the database…	Tiivistetään tietokantaa…
 Company	Yritys
 Component	Yksittäisosa
 Components (assembly)	Komponentit (kokoonpano)
@@ -568,6 +570,7 @@ Remove the boundary	Poista raja
 Remove the level	Poista taso
 Remove the lightning protection system	Poista ukkossuojaus
 Remove the reference point	Poista vertailupiste
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Poistettiin {} historiamerkintää ja {} tiedostoa; tietokanta on {} Mt eikä {} Mt
 Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Repair	Korjaus
 Report	Raportti
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Näytä luetteloiden logot
 Show the row after the column	Näytä rivi sarakkeen jälkeen
 Side	Puoli
 Sign in	Kirjaudu sisään
+Sign in with Cloudflare Access	Kirjaudu Cloudflare Access-palvelulla
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-kirjautuminen verkkoselaimessa…
 Sign out	Kirjaudu ulos
 Sign the report	Allekirjoita pöytäkirja
 Signal lamp	Merkkivalo
@@ -639,6 +644,7 @@ Signed	Allekirjoitettu
 Signed by {} on {}	Allekirjoittanut {} {}
 Signed in as {}	Kirjautunut käyttäjänä {}
 Signed in as {} ({})	Kirjautunut käyttäjänä {} ({})
+Signed in with Cloudflare Access	Kirjauduttu Cloudflare Access-palvelulla
 Signed out	Kirjauduttu ulos
 Signing in…	Kirjaudutaan sisään…
 Simulation	Simulaatio
@@ -702,6 +708,7 @@ The macro needs a name	Makro tarvitsee nimen
 The page is released	Sivu on vapautettu
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The sign-in was cancelled	Kirjautuminen peruttiin
 The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
@@ -722,6 +729,7 @@ Underline	Alleviivaus
 Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}
 Unit	Yksikkö
+Unknown	Tuntematon
 Unknown column: {}	Tuntematon sarake: {}
 Unknown connector: {}	Tuntematon konnektori: {}
 Unknown device: {}	Tuntematon laite: {}

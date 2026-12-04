@@ -84,6 +84,7 @@ Clearance top	Зазор сверху
 Clearances	Зазоры
 Client	Заказчик
 Close	Закрыть
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Code	Код
 Coding: {}	Кодировка: {}
 Coil voltage	Напряжение катушки
@@ -91,6 +92,7 @@ Collision class	Класс коллизий
 Colour	Цвет
 Comment	Комментарий
 Commercial data	Коммерческие данные
+Compacting the database…	Сжатие базы данных…
 Company	Организация
 Component	Деталь
 Components (assembly)	Компоненты (сборка)
@@ -568,6 +570,7 @@ Remove the boundary	Удалить границу
 Remove the level	Удалить уровень
 Remove the lightning protection system	Удалить молниезащиту
 Remove the reference point	Удалить опорную точку
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Удалено записей истории: {}, файлов: {}; база данных занимает {} МБ вместо {} МБ
 Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
 Repair	Ремонт
 Report	Отчёт
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Показывать логотипы катал�
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
 Sign in	Войти
+Sign in with Cloudflare Access	Войти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
 Sign out	Выйти
 Sign the report	Подписать протокол
 Signal lamp	Сигнальная лампа
@@ -639,6 +644,7 @@ Signed	Подписано
 Signed by {} on {}	Подписал {} {}
 Signed in as {}	Вход выполнен как {}
 Signed in as {} ({})	Вход выполнен как {} ({})
+Signed in with Cloudflare Access	Выполнен вход через Cloudflare Access
 Signed out	Выход выполнен
 Signing in…	Вход…
 Simulation	Симуляция
@@ -702,6 +708,7 @@ The macro needs a name	Макросу нужно имя
 The page is released	Лист выпущен
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
+The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 Thermal	Тепловой режим

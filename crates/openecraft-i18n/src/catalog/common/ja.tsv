@@ -89,6 +89,7 @@ Collision class	干渉クラス
 Colour	色
 Comment	コメント
 Commercial data	商用データ
+Compacting the database…	データベースを圧縮しています…
 Company	会社
 Component	単品部品
 Components (assembly)	構成部品 (アセンブリ)
@@ -564,6 +565,7 @@ Remove the boundary	境界を削除
 Remove the level	レベルを削除
 Remove the lightning protection system	雷保護システムを削除
 Remove the reference point	基準点を削除
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	履歴 {} 件とファイル {} 件を削除しました。データベースは {} MB になりました (以前は {} MB)
 Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Repair	修理
 Report	レポート
@@ -627,6 +629,8 @@ Show the logos of the catalogs	カタログのロゴを表示
 Show the row after the column	列の後に行を表示
 Side	側
 Sign in	サインイン
+Sign in with Cloudflare Access	Cloudflare Access でサインイン
+Sign in with Cloudflare Access in the web browser…	Web ブラウザーで Cloudflare Access にサインイン中…
 Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
@@ -635,6 +639,7 @@ Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
 Signed in as {} ({})	{} ({}) としてサインイン中
+Signed in with Cloudflare Access	Cloudflare Access でサインインしました
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Simulation	シミュレーション
@@ -698,6 +703,7 @@ The macro needs a name	マクロには名前が必要です
 The page is released	ページはリリース済みです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
+The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱

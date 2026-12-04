@@ -84,6 +84,7 @@ Clearance top	Afstand øverst
 Clearances	Afstande
 Client	Bygherre
 Close	Luk
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kræver login: brug Log ind med Cloudflare Access
 Code	Kode
 Coding: {}	Kodning: {}
 Coil voltage	Spolespænding
@@ -91,6 +92,7 @@ Collision class	Kollisionsklasse
 Colour	Farve
 Comment	Kommentar
 Commercial data	Kommercielle data
+Compacting the database…	Komprimerer databasen…
 Company	Firma
 Component	Enkeltdel
 Components (assembly)	Komponenter (samling)
@@ -568,6 +570,7 @@ Remove the boundary	Fjern grænsen
 Remove the level	Fjern niveauet
 Remove the lightning protection system	Fjern lynbeskyttelsen
 Remove the reference point	Fjern referencepunktet
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Fjernede {} historikposter og {} filer; databasen fylder {} MB i stedet for {} MB
 Rename the devices whose letters do not fit the scheme	Omdøb de enheder, hvis bogstaver ikke passer til skemaet
 Repair	Reparation
 Report	Rapport
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Vis katalogernes logoer
 Show the row after the column	Vis rækken efter kolonnen
 Side	Side
 Sign in	Log på
+Sign in with Cloudflare Access	Log ind med Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Login med Cloudflare Access i webbrowseren…
 Sign out	Log af
 Sign the report	Underskriv rapporten
 Signal lamp	Signallampe
@@ -639,6 +644,7 @@ Signed	Underskrevet
 Signed by {} on {}	Underskrevet af {} den {}
 Signed in as {}	Logget på som {}
 Signed in as {} ({})	Logget på som {} ({})
+Signed in with Cloudflare Access	Logget ind med Cloudflare Access
 Signed out	Logget af
 Signing in…	Logger på…
 Simulation	Simulering
@@ -702,6 +708,7 @@ The macro needs a name	Makroen skal have et navn
 The page is released	Siden er frigivet
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
+The sign-in was cancelled	Login blev annulleret
 The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 Thermal	Termik

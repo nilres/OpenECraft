@@ -84,6 +84,7 @@ Clearance top	Distanza in alto
 Clearances	Distanze
 Client	Committente
 Close	Chiudi
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access richiede l'accesso: usa Accedi con Cloudflare Access
 Code	Codice
 Coding: {}	Codifica: {}
 Coil voltage	Tensione della bobina
@@ -91,6 +92,7 @@ Collision class	Classe di collisione
 Colour	Colore
 Comment	Commento
 Commercial data	Dati commerciali
+Compacting the database…	Compattazione del database…
 Company	Azienda
 Component	Componente
 Components (assembly)	Componenti (assieme)
@@ -568,6 +570,7 @@ Remove the boundary	Rimuovi il confine
 Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Rimosse {} voci di cronologia e {} file; il database occupa {} MB invece di {} MB
 Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Repair	Riparazione
 Report	Report
@@ -631,6 +634,8 @@ Show the logos of the catalogs	Mostra i loghi dei cataloghi
 Show the row after the column	Mostra la riga dopo la colonna
 Side	Lato
 Sign in	Accedi
+Sign in with Cloudflare Access	Accedi con Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Accesso con Cloudflare Access nel browser web…
 Sign out	Esci
 Sign the report	Firma il rapporto
 Signal lamp	Lampada di segnalazione
@@ -639,6 +644,7 @@ Signed	Firmato
 Signed by {} on {}	Firmato da {} il {}
 Signed in as {}	Accesso eseguito come {}
 Signed in as {} ({})	Accesso eseguito come {} ({})
+Signed in with Cloudflare Access	Accesso eseguito con Cloudflare Access
 Signed out	Disconnesso
 Signing in…	Accesso in corso…
 Simulation	Simulazione
@@ -702,6 +708,7 @@ The macro needs a name	La macro necessita di un nome
 The page is released	La pagina è rilasciata
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
+The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 Thermal	Termica
