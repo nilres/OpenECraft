@@ -61,6 +61,11 @@ champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fon
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+La zone de dessin remplit l'espace entre les volets **Bibliothèque** et **Propriétés**.
+Faites glisser un séparateur pour redimensionner son volet ou utilisez les boutons
+au-dessus du dessin pour masquer l'un des volets. La sélection d'un symbole ajuste à
+la vue son dessin, ses libellés et ses points de connexion. Cliquez sur **Ajuster**
+pour retrouver la vue d'ensemble après un zoom ou un déplacement.
 Un élément sélectionné montre des **poignées** comme les formes d'une page : les coins et
 milieux des bords des rectangles, les coins des images (le rapport d'aspect est
 conservé), les extrémités et sommets des lignes et polylignes, quatre points d'un cercle

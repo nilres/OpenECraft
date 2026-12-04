@@ -1065,6 +1065,7 @@ impl App {
         // The files of a split project as they were just read, if this is that project.
         let tracked = self.opened.take();
         self.session.replace(prj, file_name, tracked);
+        self.symed.select_symbol(None);
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));

@@ -56,6 +56,11 @@ JIS C 0617 übernehmen
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+Die Zeichenfläche füllt den Platz zwischen **Bibliothek** und **Eigenschaften**. Ziehen
+Sie einen Trenner, um die Breite zu ändern, oder blenden Sie die Bereiche mit den
+Schaltflächen über der Zeichenfläche aus. Beim Auswählen eines Symbols werden seine
+Grafik, Beschriftungen und Anschlusspunkte eingepasst. Mit **Einpassen** kehren Sie
+nach dem Zoomen oder Verschieben zur Gesamtansicht zurück.
 Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
 Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
 Enden und Eckpunkte von Linien und Polylinien, vier Punkte eines Kreises für seinen

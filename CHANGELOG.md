@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Resizable symbol canvas**: the drawing fills the remaining space beside the
+  collapsible library and properties panes. Library buttons stack in a narrow pane and
+  pair up again when it widens. Selecting a symbol fits its drawing and labels to the
+  canvas; *Fit* brings them into view again.
+
 - **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
   parts of several folders (such as a vendor's catalog of a product family next to the
   folders of its products) finds the macros and pictures it names in those folders by

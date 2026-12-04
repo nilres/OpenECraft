@@ -50,6 +50,10 @@ the CIS (GOST) and Japan (JIS) carry the device letters of GB/T 7159 (`KM`, `KA`
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+The canvas fills the space between the **Library** and **Properties** panes. Drag a
+divider to resize its pane, or use the buttons above the canvas to hide either pane.
+Selecting a symbol fits its graphics, labels and connection points to the canvas.
+Use **Fit** to restore the full view after zooming or panning.
 A selected element shows **grips** like the shapes of a page: the corners and edge
 middles of rectangles, the corners of images (the aspect ratio is kept), the ends and
 corner points of lines and polylines, four points on a circle for its radius. Its round
