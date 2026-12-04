@@ -3,7 +3,7 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
-## [0.1.5] - unreleased
+## [0.1.5] - 2026-12-04
 
 - **Circuit simulation** (#263): the circuits of a project are simulated. Push buttons,
   switches and protective devices are operated, relays pick up and drop out after their
