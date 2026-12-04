@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämnings
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
 Both ends	Båda ändar
+Bounce time	Studstid
 Brake (electromagnetic)	Broms (elektromagnetisk)
 Brake torque	Bromsmoment
 Brake voltage	Bromsspänning
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Regel {}: inget makro {}
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} har ingen variant {}
 Rule {}: {} is no page macro	Regel {}: {} är inget sidmakro
+Run-up time	Uppstartstid
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrisk separation eller ingen
 SVG image (one page)	SVG-bild (en sida)
 Saddle jumper	Insticksbygel

@@ -209,7 +209,7 @@ pub fn play_with(circuit: Circuit, steps: &[Step], seen: &mut dyn FnMut(&Run)) -
 
 const QUANTITIES: [(&str, Quantity); 3] = [("voltage", Quantity::Voltage), ("current", Quantity::Current), ("power", Quantity::Power)];
 
-const FAULTS: [(&str, Fault); 3] = [("short", Fault::Short), ("open", Fault::Open), ("earth", Fault::Earth)];
+const FAULTS: [(&str, Fault); 4] = [("short", Fault::Short), ("open", Fault::Open), ("earth", Fault::Earth), ("blocked", Fault::Blocked)];
 
 /// The word of a fault in the steps.
 pub fn fault_name(fault: Fault) -> &'static str {

@@ -271,6 +271,7 @@ Bend radius in drag chains	Poloměr ohybu v energetických řetězech
 Bend radius tubes	Poloměr ohybu trubek
 Bend radius wires	Poloměr ohybu vodičů
 Block {}	Blok {}
+Blocked	Zablokováno
 Bonding conductor	Vodič pospojování
 Bonding points	Body pospojování
 Border	Ohraničení
@@ -919,6 +920,7 @@ Floor	Dno
 Floor above ground	Podlaha nad terénem
 Floor plan with {} walls	Půdorys s {} stěnami
 Floor-standing part	Díl na podlahu
+Flow: {} l/min	Průtok: {} l/min
 Fluid and process	Tekutiny a procesní technika
 Follows its condition: use Apply conditions	Řídí se svou podmínkou: použijte Použít podmínky
 Font	Písmo
@@ -1764,6 +1766,7 @@ Pin-out	Zapojení pinů
 Pipe run	Potrubní trasa
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Potrubní trasa na stěně, stropu nebo podlaze místnosti, podél které se vedou hadice, trubky a potrubí: klikněte na rohy, poklikáním nebo Enter ukončíte
 Pipe run {} mm – double-click or Enter to finish	Potrubní trasa {} mm – poklikáním nebo Enter ukončíte
+Piston speed: {} m/s	Rychlost pístu: {} m/s
 Pitch	Sklon
 Pitch X / Y	Rozteč X / Y
 Place a comment on the page	Umístit komentář na stránku
@@ -1842,6 +1845,7 @@ Power: {} W	Výkon: {} W
 Pre-planning (CSV, Excel)	Předběžné plánování (CSV, Excel)
 Prefix	Předpona
 Press a key…	Stiskněte klávesu…
+Pressure: {} bar	Tlak: {} bar
 Preview	Náhled
 Previous item	Předchozí prvek
 Previous page tab	Předchozí karta stránky
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Prostor bez 
 Spare terminals	Rezervní svorky
 Special text	Speciální text
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciální text: vlastnosti projektu a stránky jako {page} nebo {prop:Name} se doplní při vykreslení stránky
+Speed: {} %	Otáčky: {} %
 Split down	Rozdělit dolů
 Split right	Rozdělit vpravo
 Stairs	Schodiště
@@ -2672,6 +2677,7 @@ View buttons	Tlačítka zobrazení
 Visible	Viditelná
 Voltage (line to line)	Napětí (sdružené)
 Voltage at maximum power	Napětí při maximálním výkonu
+Voltage drop: {} V ({} %)	Úbytek napětí: {} V ({} %)
 Voltage: {} V AC	Napětí: {} V AC
 Voltage: {} V DC	Napětí: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, zapisuje se do pozemku exportů IFC

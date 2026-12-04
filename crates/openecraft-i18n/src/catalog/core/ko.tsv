@@ -126,6 +126,7 @@ Bonding conductor {} refers to the unknown bonding point {}	본딩 도체 {}이(
 Bonding conductor {} – {} has no cross-section	본딩 도체 {} – {}에 단면적이 없습니다
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	본딩 도체 {} – {}의 단면적은 {} mm²이며, 최소 {} mm²가 필요합니다
 Both ends	양쪽 끝
+Bounce time	바운스 시간
 Brake (electromagnetic)	브레이크(전자식)
 Brake torque	제동 토크
 Brake voltage	브레이크 전압
@@ -1487,6 +1488,7 @@ Rule {}: no macro {}	규칙 {}: 매크로 {} 없음
 Rule {}: {}	규칙 {}: {}
 Rule {}: {} has no variant {}	규칙 {0}: {1}에 변형 {2}이(가) 없습니다
 Rule {}: {} is no page macro	규칙 {}: {}은(는) 페이지 매크로가 아닙니다
+Run-up time	기동 시간
 SELV, PELV, Electrical separation or none	SELV, PELV, 전기적 분리 또는 없음
 SVG image (one page)	SVG 이미지(한 페이지)
 Saddle jumper	새들 점퍼

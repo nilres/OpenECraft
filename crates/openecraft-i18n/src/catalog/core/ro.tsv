@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legă
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
 Both ends	Ambele capete
+Bounce time	Timp de vibrație
 Brake (electromagnetic)	Frână (electromagnetică)
 Brake torque	Cuplu de frânare
 Brake voltage	Tensiune de frână
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Regula {}: niciun macro {}
 Rule {}: {}	Regula {}: {}
 Rule {}: {} has no variant {}	Regula {}: {} nu are varianta {}
 Rule {}: {} is no page macro	Regula {}: {} nu este un macro de pagină
+Run-up time	Timp de pornire
 SELV, PELV, Electrical separation or none	SELV, PELV, Separare electrică sau niciuna
 SVG image (one page)	Imagine SVG (o pagină)
 Saddle jumper	Punte de inserție

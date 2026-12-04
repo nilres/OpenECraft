@@ -268,6 +268,7 @@ Bend radius in drag chains	拖链中的弯曲半径
 Bend radius tubes	管子弯曲半径
 Bend radius wires	导线弯曲半径
 Block {}	块 {}
+Blocked	卡住
 Bonding conductor	等电位联结导体
 Bonding points	联结点
 Border	边框
@@ -908,6 +909,7 @@ Float	浮动
 Floor	柜底
 Floor plan with {} walls	有 {} 面墙的平面图
 Floor-standing part	落地式部件
+Flow: {} l/min	流量：{} l/min
 Fluid and process	流体和过程
 Follows its condition: use Apply conditions	跟随其条件：请使用“应用条件”
 Font	字体
@@ -1739,6 +1741,7 @@ Pin-out	引脚分配
 Pipe run	管道走线
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	房间墙面、顶部或地面上的管道走线，软管、管子和管道沿其布线：单击各个角点，双击或按 Enter 完成
 Pipe run {} mm – double-click or Enter to finish	管道走线 {} mm – 双击或按 Enter 完成
+Piston speed: {} m/s	活塞速度：{} m/s
 Pitch	坡度
 Pitch X / Y	间距 X / Y
 Place a comment on the page	在页上放置批注
@@ -1816,6 +1819,7 @@ Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
 Prefix	前缀
 Press a key…	请按键…
+Pressure: {} bar	压力：{} bar
 Preview	预览
 Previous item	上一个元件
 Previous page tab	上一个页选项卡
@@ -2289,6 +2293,7 @@ Space kept free of routes, or for one class only: click two corners	不允许布
 Spare terminals	备用端子
 Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
+Speed: {} %	转速：{} %
 Split down	向下拆分
 Split right	向右拆分
 Stairs	楼梯
@@ -2634,6 +2639,7 @@ View buttons	视图按钮
 Visible	可见
 Voltage (line to line)	电压（线电压）
 Voltage at maximum power	最大功率点电压
+Voltage drop: {} V ({} %)	电压降：{} V（{} %）
 Voltage: {} V AC	电压：{} V AC
 Voltage: {} V DC	电压：{} V DC
 WGS 84, written into the site of IFC exports	WGS 84，写入 IFC 导出的场地

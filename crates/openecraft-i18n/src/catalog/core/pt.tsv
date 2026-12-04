@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipo
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
 Both ends	Ambas as extremidades
+Bounce time	Tempo de repique
 Brake (electromagnetic)	Freio (eletromagnético)
 Brake torque	Torque de frenagem
 Brake voltage	Tensão do freio
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Regra {}: nenhuma macro {}
 Rule {}: {}	Regra {}: {}
 Rule {}: {} has no variant {}	Regra {}: {} não tem variante {}
 Rule {}: {} is no page macro	Regra {}: {} não é uma macro de página
+Run-up time	Tempo de partida
 SELV, PELV, Electrical separation or none	SELV, PELV, Separação elétrica ou nenhuma
 SVG image (one page)	Imagem SVG (uma página)
 Saddle jumper	Ponte em sela

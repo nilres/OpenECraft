@@ -78,6 +78,10 @@ impl Plugin for Simulation {
         reg.report("simulation_assumptions", tr_const!("Simulation: assumed values"), move |prj, an| Ok(reports::assumptions(prj, &an.netlist, &current(&m))));
         let m = self.models.clone();
         reg.report("simulation_scenarios", tr_const!("Simulation: scenarios"), move |prj, an| Ok(reports::scenarios(prj, &an.netlist, &current(&m))));
+        let m = self.models.clone();
+        reg.report("simulation_voltage_drop", tr_const!("Simulation: voltage drop of the cables"), move |prj, an| Ok(reports::voltage_drop(prj, &an.netlist, &current(&m))));
+        let m = self.models.clone();
+        reg.report("simulation_pressures", tr_const!("Simulation: pressures and flows"), move |prj, an| Ok(reports::pressures(prj, &an.netlist, &current(&m))));
         self.exporters(reg);
         Ok(())
     }
@@ -163,6 +167,12 @@ pub static COMMANDS: &[Spec] = &[
         help: tr_const!("Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it"),
         params: &[optional("program", Kind::Str, tr_const!("The program as Structured Text")), optional("cycle_ms", Kind::Num, tr_const!("Cycle time in ms (default: 10)"))],
         run: set_program,
+    },
+    Spec {
+        name: "set_simulation_options",
+        help: tr_const!("Sets the options of the simulation: whether the contacts bounce when they close. Returns the options"),
+        params: &[optional("contact_bounce", Kind::Bool, tr_const!("Contacts bounce when they close"))],
+        run: set_options,
     },
     Spec {
         name: "list_simulation_motions",
@@ -267,6 +277,13 @@ fn program_json(prj: &Project) -> Value {
 
 fn get_program(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(program_json(prj))
+}
+
+fn set_options(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Some(bounce) = a.value("contact_bounce").and_then(Value::as_bool) {
+        prj.simulation.bounce = bounce;
+    }
+    Ok(json!({ "contact_bounce": prj.simulation.bounce }))
 }
 
 fn set_program(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -402,6 +419,10 @@ pub fn state_json(run: &Run) -> Value {
             if let Some(forward) = run.device_rotation(i) {
                 device["turns"] = json!(if forward { "forward" } else { "reverse" });
             }
+            // A motor: its speed in percent of the one it runs at.
+            if let Some(machine) = d.elements.iter().find_map(|&e| c.machine(e)) {
+                device["speed"] = round(run.speed(machine) * 100.0).into();
+            }
             device
         })
         .collect();
@@ -427,6 +448,15 @@ pub fn state_json(run: &Run) -> Value {
             _ => "rest",
         };
         state["motions"] = c.motions.iter().enumerate().map(|(m, motion)| json!({ "name": motion.name, "position": round(run.position(m) * 100.0), "moves": moves(m) })).collect();
+    }
+    if !c.leads.is_empty() {
+        let core = |(i, l): (usize, &openecraft_core::simulation::leads::Lead)| json!({ "cable": l.cable, "core": l.core, "current": round(run.lead_current(i).abs()), "voltage_drop": round(run.lead_drop(i).0) });
+        state["cables"] = c.leads.iter().enumerate().map(core).collect();
+    }
+    if !c.fluid.is_empty() {
+        let fluid = run.fluid();
+        state["hoses"] = c.fluid.lines.iter().enumerate().map(|(i, l)| json!({ "name": l.name, "pressure": round(fluid.pressure[i]), "flow": round(fluid.flow[i]) })).collect();
+        state["cylinders"] = c.fluid.cylinders.iter().enumerate().map(|(i, cylinder)| json!({ "tag": cylinder.tag, "speed": round(fluid.speed[i]) })).collect();
     }
     if !run.trips().is_empty() {
         state["trips"] = run.trips().iter().map(|t| json!({ "time": round(t.time), "device": c.devices[t.device].tag, "current": round(t.current) })).collect();

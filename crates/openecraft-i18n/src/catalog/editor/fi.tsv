@@ -271,6 +271,7 @@ Bend radius in drag chains	Taivutussäde kaapelinvetoketjuissa
 Bend radius tubes	Taivutussäde putket
 Bend radius wires	Taivutussäde johdot
 Block {}	Lohko {}
+Blocked	Jumissa
 Bonding conductor	Potentiaalintasausjohdin
 Bonding points	Potentiaalintasauksen liitäntäpisteet
 Border	Reunus
@@ -919,6 +920,7 @@ Floor	Pohja
 Floor above ground	Lattia maan yläpuolella
 Floor plan with {} walls	Pohjapiirros, {} seinää
 Floor-standing part	Lattialle sijoitettava osa
+Flow: {} l/min	Virtaus: {} l/min
 Fluid and process	Fluidi ja prosessi
 Follows its condition: use Apply conditions	Noudattaa ehtoaan: käytä toimintoa Käytä ehtoja
 Font	Fontti
@@ -1764,6 +1766,7 @@ Pin-out	Nastajärjestys
 Pipe run	Putkireitti
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Putkireitti huoneen seinällä, katossa tai lattialla, jota pitkin letkut, putket ja putkistot reititetään: napsauta kulmat, lopeta kaksoisnapsautuksella tai Enterillä
 Pipe run {} mm – double-click or Enter to finish	Putkireitti {} mm – lopeta kaksoisnapsautuksella tai Enterillä
+Piston speed: {} m/s	Männän nopeus: {} m/s
 Pitch	Kattokaltevuus
 Pitch X / Y	Jako X / Y
 Place a comment on the page	Sijoita kommentti sivulle
@@ -1842,6 +1845,7 @@ Power: {} W	Teho: {} W
 Pre-planning (CSV, Excel)	Esisuunnittelu (CSV, Excel)
 Prefix	Etuliite
 Press a key…	Paina näppäintä…
+Pressure: {} bar	Paine: {} bar
 Preview	Esikatselu
 Previous item	Edellinen kohde
 Previous page tab	Edellinen sivuvälilehti
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Tila, joka p
 Spare terminals	Varariviliittimet
 Special text	Erikoisteksti
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Erikoisteksti: projektin ja sivun ominaisuudet, kuten {page} tai {prop:Name}, täytetään, kun sivu piirretään
+Speed: {} %	Pyörimisnopeus: {} %
 Split down	Jaa alas
 Split right	Jaa oikealle
 Stairs	Portaat
@@ -2672,6 +2677,7 @@ View buttons	Näkymäpainikkeet
 Visible	Näkyvä
 Voltage (line to line)	Jännite (pääjännite)
 Voltage at maximum power	Jännite maksimiteholla
+Voltage drop: {} V ({} %)	Jännitteenalenema: {} V ({} %)
 Voltage: {} V AC	Jännite: {} V AC
 Voltage: {} V DC	Jännite: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, kirjoitetaan IFC-vientien tonttiin

@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Проводник �
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
 Both ends	Оба конца
+Bounce time	Время дребезга
 Brake (electromagnetic)	Тормоз (электромагнитный)
 Brake torque	Тормозной момент
 Brake voltage	Напряжение тормоза
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Правило {}: нет макроса {}
 Rule {}: {}	Правило {}: {}
 Rule {}: {} has no variant {}	Правило {}: у {} нет варианта {}
 Rule {}: {} is no page macro	Правило {}: {} не является макросом листа
+Run-up time	Время разгона
 SELV, PELV, Electrical separation or none	БСНН, ЗСНН, Электрическое разделение или нет
 SVG image (one page)	Изображение SVG (один лист)
 Saddle jumper	Седловая перемычка

@@ -62,7 +62,27 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   and the part of the way each position switch is actuated on. The pane shows where a
   motion is and puts it there by hand, the timing diagram draws its way, and scenarios
   put and expect it (`set -MM1 100`, `expect -MM1 on`, `expect Slide > 50`). A position
-  switch put by hand stays until its motion passes it. The **demo project** (example
+  switch put by hand stays until its motion passes it.
+  **Cables lose voltage**: a core of a cable with a length and a cross-section has the
+  resistance of its conductor, what it feeds gets less voltage and a relay behind too
+  long a cable does not pick up; the pointer reads the loss in volts and percent, and
+  the report *Simulation: voltage drop of the cables* lists it. **Motors start**: a
+  motor takes its starting current (property *Starting current ratio* or `Locked rotor
+  current` of its part, otherwise 5 times the rated one) until it has come to its speed
+  in its *Run-up time*, and a motor that is **blocked** (`fault -M1 blocked`) keeps it
+  until its protective device trips. **Contacts bounce** with the option *Contacts
+  bounce when they close* (pane *Simulation control*, command `set_simulation_options`):
+  a contact that closes opens and closes twice more within the *Bounce time* of its
+  device. **Pressures and flows**: the fluid power plans are calculated with the
+  circuit. Sources, pumps and compressors feed their lines, 3/2, 4/2 and 5/2 valves
+  follow their coils, non-return valves, flow control valves and pressure regulators do
+  their work, and a cylinder moves by the pressures on its piston as fast as its valves
+  and hoses let it (properties *Piston diameter*, *Piston rod diameter*, *Stroke*, *Flow
+  rate*, *Operating pressure*). Hoses under pressure are red and vented ones blue, the
+  pointer reads pressure, flow and the speed of a piston, Alt+click records the pressure
+  of a hose, and the report *Simulation: pressures and flows* lists them. The symbol of
+  the 5/2 directional valve shows its positions by its port numbers (1 to 2 at rest).
+  The **demo project** (example
   *4 · Conveyor with PLC and control cabinet*) has a PLC program, a part that travels
   on the conveyor past the proximity switch and four scenarios; the **website** runs
   the simulation live (*Simulate* in the schematic demo: click the push buttons on the

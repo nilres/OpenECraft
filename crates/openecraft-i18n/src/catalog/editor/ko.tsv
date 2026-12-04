@@ -268,6 +268,7 @@ Bend radius in drag chains	케이블 체인 내 굽힘 반경
 Bend radius tubes	튜브 굽힘 반경
 Bend radius wires	전선 굽힘 반경
 Block {}	블록 {}
+Blocked	구속
 Bonding conductor	본딩 도체
 Bonding points	본딩 지점
 Border	테두리
@@ -905,6 +906,7 @@ Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
 Floor-standing part	바닥 설치 부품
+Flow: {} l/min	유량: {} l/min
 Fluid and process	유체 및 공정
 Follows its condition: use Apply conditions	조건을 따릅니다. 조건 적용을 사용하세요
 Font	글꼴
@@ -1736,6 +1738,7 @@ Pin-out	핀 배치
 Pipe run	배관 경로
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	방의 벽, 천장 또는 바닥에 있는 배관 경로로, 호스, 튜브, 배관이 이를 따라 배선됩니다: 모서리를 클릭하고 두 번 클릭하거나 Enter로 완료
 Pipe run {} mm – double-click or Enter to finish	배관 경로 {} mm – 두 번 클릭하거나 Enter로 완료
+Piston speed: {} m/s	피스톤 속도: {} m/s
 Pitch	경사
 Pitch X / Y	간격 X / Y
 Place a comment on the page	페이지에 주석 배치
@@ -1812,6 +1815,7 @@ Power: {} W	전력: {} W
 Pre-planning (CSV, Excel)	사전 계획(CSV, Excel)
 Prefix	접두사
 Press a key…	키를 누르세요…
+Pressure: {} bar	압력: {} bar
 Preview	미리 보기
 Previous item	이전 항목
 Previous page tab	이전 페이지 탭
@@ -2286,6 +2290,7 @@ Space kept free of routes, or for one class only: click two corners	경로가 �
 Spare terminals	예비 단자
 Special text	특수 텍스트
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	특수 텍스트: {page} 또는 {prop:Name} 같은 프로젝트 및 페이지 속성은 페이지를 그릴 때 채워집니다
+Speed: {} %	속도: {} %
 Split down	아래로 분할
 Split right	오른쪽으로 분할
 Stairs	계단
@@ -2630,6 +2635,7 @@ View buttons	보기 버튼
 Visible	표시
 Voltage (line to line)	전압(선간)
 Voltage at maximum power	최대 전력 시 전압
+Voltage drop: {} V ({} %)	전압 강하: {} V ({} %)
 Voltage: {} V AC	전압: {} V AC
 Voltage: {} V DC	전압: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, IFC 내보내기의 부지에 기록됩니다

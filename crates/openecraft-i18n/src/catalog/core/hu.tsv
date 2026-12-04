@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálki
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
 Both ends	Mindkét vég
+Bounce time	Pergési idő
 Brake (electromagnetic)	Fék (elektromágneses)
 Brake torque	Fékezőnyomaték
 Brake voltage	Fékfeszültség
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	{}. szabály: nincs {} makró
 Rule {}: {}	{}. szabály: {}
 Rule {}: {} has no variant {}	{}. szabály: a(z) {} makrónak nincs {} változata
 Rule {}: {} is no page macro	{}. szabály: a(z) {} nem oldalmakró
+Run-up time	Felfutási idő
 SELV, PELV, Electrical separation or none	SELV, PELV, Villamos elválasztás vagy nincs
 SVG image (one page)	SVG-kép (egy oldal)
 Saddle jumper	Dugaszolható áthidaló

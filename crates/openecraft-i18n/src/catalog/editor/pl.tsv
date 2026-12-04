@@ -271,6 +271,7 @@ Bend radius in drag chains	Promień gięcia w prowadnikach kablowych
 Bend radius tubes	Promień gięcia węży
 Bend radius wires	Promień gięcia przewodów
 Block {}	Blok {}
+Blocked	Zablokowany
 Bonding conductor	Przewód wyrównawczy
 Bonding points	Punkty połączeń wyrównawczych
 Border	Obramowanie
@@ -919,6 +920,7 @@ Floor	Podłoga
 Floor above ground	Podłoga nad terenem
 Floor plan with {} walls	Rzut z {} ścianami
 Floor-standing part	Artykuł stojący na podłodze
+Flow: {} l/min	Przepływ: {} l/min
 Fluid and process	Płyny i procesy
 Follows its condition: use Apply conditions	Zgodnie z warunkiem: użyj polecenia Zastosuj warunki
 Font	Czcionka
@@ -1765,6 +1767,7 @@ Pin-out	Rozkład pinów
 Pipe run	Trasa rurociągu
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Trasa rurociągu na ścianie, suficie lub podłodze pomieszczenia, wzdłuż której prowadzi się węże, rurki i rury: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
 Pipe run {} mm – double-click or Enter to finish	Trasa rurociągu {} mm – dwukrotne kliknięcie lub Enter kończy
+Piston speed: {} m/s	Prędkość tłoka: {} m/s
 Pitch	Nachylenie
 Pitch X / Y	Rozstaw X / Y
 Place a comment on the page	Umieść komentarz na stronie
@@ -1843,6 +1846,7 @@ Power: {} W	Moc: {} W
 Pre-planning (CSV, Excel)	Planowanie wstępne (CSV, Excel)
 Prefix	Prefiks
 Press a key…	Naciśnij klawisz…
+Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
 Previous item	Poprzedni element
 Previous page tab	Poprzednia karta strony
@@ -2325,6 +2329,7 @@ Space kept free of routes, or for one class only: click two corners	Przestrzeń 
 Spare terminals	Zaciski rezerwowe
 Special text	Tekst specjalny
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Tekst specjalny: właściwości projektu i strony, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania strony
+Speed: {} %	Prędkość obrotowa: {} %
 Split down	Podziel w dół
 Split right	Podziel w prawo
 Stairs	Schody
@@ -2674,6 +2679,7 @@ View buttons	Przyciski widoku
 Visible	Widoczna
 Voltage (line to line)	Napięcie (międzyfazowe)
 Voltage at maximum power	Napięcie przy mocy maksymalnej
+Voltage drop: {} V ({} %)	Spadek napięcia: {} V ({} %)
 Voltage: {} V AC	Napięcie: {} V AC
 Voltage: {} V DC	Napięcie: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, zapisywana w terenie eksportów IFC

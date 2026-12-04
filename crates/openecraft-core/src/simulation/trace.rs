@@ -23,6 +23,8 @@ pub enum Signal {
     Point(usize),
     /// Where a motion is on its way, %.
     Position(usize),
+    /// Pressure of a hose line, bar.
+    Pressure(usize),
 }
 
 impl Signal {
@@ -33,6 +35,7 @@ impl Signal {
             Signal::Current(_) => "A",
             Signal::Power(_) => "W",
             Signal::Position(_) => "%",
+            Signal::Pressure(_) => "bar",
         }
     }
 
@@ -57,6 +60,7 @@ impl Signal {
             Signal::Power(d) => run.device_power(d),
             Signal::Point(i) => f64::from(u8::from(run.point_value(i).truth())),
             Signal::Position(m) => run.position(m) * 100.0,
+            Signal::Pressure(line) => run.fluid().pressure.get(line).copied().unwrap_or(0.0),
         }
     }
 
@@ -71,6 +75,7 @@ impl Signal {
             Signal::Power(d) => format!("P {}", c.devices[d].tag),
             Signal::Point(i) => format!("{} {}", c.points[i].address, c.points[i].name),
             Signal::Position(m) => c.motions[m].name.clone(),
+            Signal::Pressure(line) => format!("p {}", c.fluid.lines[line].name),
         }
     }
 }

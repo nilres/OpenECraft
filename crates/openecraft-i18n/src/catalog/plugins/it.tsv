@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Imposta il livello (morsetti multilivello) o il numero di ponticello di un morsetto
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Imposta i livelli dell'albero delle pagine (navigatore, segnalibri PDF, sommario, ordinamento) e entro cosa contano i numeri di pagina
 Sets the numbering scheme of the wires (only the given settings) and shows it	Imposta lo schema di numerazione dei conduttori (solo le impostazioni indicate) e lo mostra
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Imposta le opzioni della simulazione: se i contatti rimbalzano alla chiusura. Restituisce le opzioni
 Sets the plot frame of all pages that do not choose one	Imposta la cornice di stampa di tutte le pagine che non ne scelgono una
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Imposta il programma che il PLC esegue nella simulazione: testo strutturato (IEC 61131-3) con gli ingressi e le uscite del progetto tramite nome o indirizzo, temporizzatori, contatori e fronti; un programma vuoto lascia le uscite a ciò che viene forzato. Restituisce ciò che contiene di errato
 Sets the shield and the outer diameter of a cable	Imposta lo schermo e il diametro esterno di un cavo
@@ -969,9 +970,11 @@ Simulation scenarios	Scenari di simulazione
 Simulation: assumed values	Simulazione: valori ipotizzati
 Simulation: page in the simulated state (SVG)	Simulazione: pagina nello stato simulato (SVG)
 Simulation: pages in the simulated state (PDF)	Simulazione: pagine nello stato simulato (PDF)
+Simulation: pressures and flows	Simulazione: pressioni e portate
 Simulation: recorded values (CSV)	Simulazione: valori registrati (CSV)
 Simulation: scenarios	Simulazione: scenari
 Simulation: timing diagram (SVG)	Simulazione: diagramma temporale (SVG)
+Simulation: voltage drop of the cables	Simulazione: caduta di tensione dei cavi
 Simulation: voltages and currents	Simulazione: tensioni e correnti
 Single-line diagrams	Schemi unifilari
 Single-line pages and their multi-line counterparts	Pagine unifilari e le loro controparti multifilari

@@ -69,6 +69,8 @@ pub struct DeviceRow {
     pub operable: bool,
     /// It has a load (a lamp, a motor, a coil): something that works or does not.
     pub load: bool,
+    /// It is a motor: its rotor can be blocked.
+    pub motor: bool,
     /// Largest voltage (V), largest current (A) and power taken (W).
     pub voltage: f64,
     pub current: f64,
@@ -244,6 +246,7 @@ impl Simulator {
             on: if d.drive == Drive::None { run.device_works(i) } else { run.is_on(i) },
             operable: !matches!(d.drive, Drive::Coil | Drive::None),
             load: d.elements.iter().any(|&e| c.elements[e].branches.clone().any(|b| matches!(c.branches[b].kind, Kind::Load { .. }))),
+            motor: d.elements.iter().any(|&e| c.machine(e).is_some()),
             voltage: run.device_voltage(i),
             current: run.device_current(i),
             power: run.device_power(i),

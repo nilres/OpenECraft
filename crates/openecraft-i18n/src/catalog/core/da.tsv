@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} h
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
 Both ends	Begge ender
+Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
 Brake torque	Bremsemoment
 Brake voltage	Bremsespænding
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} har ingen variant {}
 Rule {}: {} is no page macro	Regel {}: {} er ikke en sidemakro
+Run-up time	Opstartstid
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrisk adskillelse eller ingen
 SVG image (one page)	SVG-billede (én side)
 Saddle jumper	Stikbro

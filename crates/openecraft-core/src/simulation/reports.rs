@@ -1,6 +1,7 @@
 //! The simulation as tables and as issues of the project check: the voltages and
-//! currents at rest and after every scenario, the values assumed without data, and
-//! the steps of the scenarios with what they found.
+//! currents at rest and after every scenario, what the cables lose and what the
+//! hoses carry then, the values assumed without data, and the steps of the scenarios
+//! with what they found.
 
 use super::circuit::{Circuit, Kind};
 use super::models::Model;
@@ -97,6 +98,51 @@ pub fn operating_point(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
         state_rows(&mut table, &s.name, &scenario::play(circuit.clone(), &s.steps).run);
     }
     table
+}
+
+/// A table with a row of every scenario: the circuit at rest, then after each one.
+fn after_each(prj: &Project, nl: &Netlist, models: &[Model], mut table: Table, rows: fn(&mut Table, &str, &Run)) -> Table {
+    let circuit = Circuit::build_with(prj, nl, models);
+    rows(&mut table, tr("At rest"), &Run::new(circuit.clone()));
+    for s in &prj.simulation.scenarios {
+        rows(&mut table, &s.name, &scenario::play(circuit.clone(), &s.steps).run);
+    }
+    table
+}
+
+/// What the cores of the cables with a length lose at rest and after each scenario:
+/// their current and the voltage, also in percent of the one they are fed with.
+pub fn voltage_drop(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
+    let table = Table::with_widths(&[
+        (tr_const!("Scenario"), 1.4),
+        (tr_const!("Cable"), 1.0),
+        (tr_const!("Core"), 0.7),
+        (tr_const!("Length"), 0.7),
+        (tr_const!("Cross-section"), 0.9),
+        (tr_const!("Current"), 0.7),
+        (tr_const!("Voltage drop"), 1.2),
+    ]);
+    after_each(prj, nl, models, table, |table, name, run| {
+        for (i, l) in run.circuit().leads.iter().enumerate() {
+            let (lost, fed) = run.lead_drop(i);
+            let percent = if fed > 1e-9 { lost / fed * 100.0 } else { 0.0 };
+            let drop = format!("{} V ({} %)", rounded(lost), rounded(percent));
+            let row = vec![name.to_string(), l.cable.clone(), l.core.clone(), format!("{} m", rounded(l.length)), format!("{} mm²", rounded(l.cross_section)), format!("{} A", rounded(run.lead_current(i).abs())), drop];
+            table.push(row, None);
+        }
+    })
+}
+
+/// The pressure and the flow of every hose line at rest and after each scenario.
+pub fn pressures(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
+    let table = Table::with_widths(&[(tr_const!("Scenario"), 1.4), (tr_const!("Hose"), 1.0), (tr_const!("Medium"), 1.2), (tr_const!("Pressure"), 0.8), (tr_const!("Flow"), 0.8)]);
+    after_each(prj, nl, models, table, |table, name, run| {
+        let state = run.fluid();
+        for (i, l) in run.circuit().fluid.lines.iter().enumerate() {
+            let row = vec![name.to_string(), l.name.clone(), l.medium.title().to_string(), format!("{} bar", rounded(state.pressure[i])), format!("{} l/min", rounded(state.flow[i]))];
+            table.push(row, None);
+        }
+    })
 }
 
 /// The values the simulation assumes because the project has no data for them.

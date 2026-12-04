@@ -9,7 +9,9 @@
 //! poles are closed; for that switching state the voltages of the nodes follow from
 //! the sum of the currents at every node (complex numbers, so that direct, single- and
 //! three-phase circuits are one calculation). The solution is the steady state of the
-//! switching state: starting currents, capacitors and electronics are not simulated.
+//! switching state: capacitors and electronics are not simulated. The cores of the
+//! cables have their resistance ([`leads`]). The fluid power plans have their pressures
+//! and flows ([`pressure`]), which move the cylinders.
 //! The voltages decide what the coils do next, after their pick-up and drop-out times.
 //!
 //! Values without data in the project (the power of a lamp without a part) are
@@ -23,11 +25,13 @@
 mod circuit;
 mod devices;
 pub mod flow;
+pub mod leads;
 pub mod live;
 pub mod models;
 pub mod motion;
 mod phasor;
 pub mod plc;
+pub mod pressure;
 pub mod probe;
 mod ratings;
 pub mod reports;
@@ -39,7 +43,7 @@ pub mod st;
 pub mod trace;
 pub mod trip;
 
-pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Node, Transformer, EARTH};
+pub use circuit::{Branch, Circuit, Converter, Device, Element, Kind, Machine, Node, Transformer, EARTH};
 pub use devices::{Drive, Follow, Path, Shape};
 pub use models::{Declared, Model};
 pub use phasor::Phasor;

@@ -271,6 +271,7 @@ Bend radius in drag chains	Радиус изгиба в кабельных це�
 Bend radius tubes	Радиус изгиба трубок
 Bend radius wires	Радиус изгиба проводов
 Block {}	Блок {}
+Blocked	Заблокирован
 Bonding conductor	Проводник уравнивания потенциалов
 Bonding points	Точки подключения уравнивания потенциалов
 Border	Граница
@@ -918,6 +919,7 @@ Floor	Днище
 Floor above ground	Пол над землёй
 Floor plan with {} walls	План с {} стенами
 Floor-standing part	Напольное изделие
+Flow: {} l/min	Расход: {} l/min
 Fluid and process	Гидропневматика и технологические процессы
 Follows its condition: use Apply conditions	Зависит от условия: используйте «Применить условия»
 Font	Шрифт
@@ -1763,6 +1765,7 @@ Pin-out	Распиновка
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
 Pipe run {} mm – double-click or Enter to finish	Трасса трубопровода {} мм – двойной щелчок или Enter – завершить
+Piston speed: {} m/s	Скорость поршня: {} m/s
 Pitch	Уклон
 Pitch X / Y	Шаг X / Y
 Place a comment on the page	Разместить комментарий на листе
@@ -1841,6 +1844,7 @@ Power: {} W	Мощность: {} W
 Pre-planning (CSV, Excel)	Предварительное планирование (CSV, Excel)
 Prefix	Префикс
 Press a key…	Нажмите клавишу…
+Pressure: {} bar	Давление: {} bar
 Preview	Предпросмотр
 Previous item	Предыдущий элемент
 Previous page tab	Предыдущая вкладка листа
@@ -2323,6 +2327,7 @@ Space kept free of routes, or for one class only: click two corners	Простр
 Spare terminals	Резервные клеммы
 Special text	Специальный текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Специальный текст: свойства проекта и листа, например {page} или {prop:Name}, подставляются при отрисовке листа
+Speed: {} %	Частота вращения: {} %
 Split down	Разделить вниз
 Split right	Разделить вправо
 Stairs	Лестницы
@@ -2671,6 +2676,7 @@ View buttons	Кнопки вида
 Visible	Видимый
 Voltage (line to line)	Напряжение (линейное)
 Voltage at maximum power	Напряжение при максимальной мощности
+Voltage drop: {} V ({} %)	Падение напряжения: {} V ({} %)
 Voltage: {} V AC	Напряжение: {} V AC
 Voltage: {} V DC	Напряжение: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, записывается в участок при экспорте IFC

@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjo
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
 Both ends	Molemmat päät
+Bounce time	Värähtelyaika
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
 Brake torque	Jarrutusmomentti
 Brake voltage	Jarrun jännite
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Sääntö {}: ei makroa {}
 Rule {}: {}	Sääntö {}: {}
 Rule {}: {} has no variant {}	Sääntö {}: kohteella {} ei ole muunnelmaa {}
 Rule {}: {} is no page macro	Sääntö {}: {} ei ole sivumakro
+Run-up time	Kiihdytysaika
 SELV, PELV, Electrical separation or none	SELV, PELV, Sähköinen erotus tai ei mitään
 SVG image (one page)	SVG-kuva (yksi sivu)
 Saddle jumper	Satulasilta

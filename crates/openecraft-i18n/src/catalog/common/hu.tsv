@@ -106,6 +106,7 @@ Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
+Contacts bounce when they close	Az érintkezők záráskor peregnek
 Content	Tartalom
 Control	Vezérlés
 Control voltage	Vezérlőfeszültség

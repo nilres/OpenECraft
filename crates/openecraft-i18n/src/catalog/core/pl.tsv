@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawcz
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
 Both ends	Oba końce
+Bounce time	Czas drgań styków
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
 Brake torque	Moment hamowania
 Brake voltage	Napięcie hamulca
@@ -1518,6 +1519,7 @@ Rule {}: no macro {}	Reguła {}: brak makra {}
 Rule {}: {}	Reguła {}: {}
 Rule {}: {} has no variant {}	Reguła {}: {} nie ma wariantu {}
 Rule {}: {} is no page macro	Reguła {}: {} nie jest makrem strony
+Run-up time	Czas rozruchu
 SELV, PELV, Electrical separation or none	SELV, PELV, Separacja elektryczna lub brak
 SVG image (one page)	Obraz SVG (jedna strona)
 Saddle jumper	Mostek wtykowy

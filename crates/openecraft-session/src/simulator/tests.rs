@@ -187,6 +187,7 @@ fn the_devices_are_listed_with_their_state_and_values() {
     let row = |tag: &str| rows.iter().find(|d| d.tag.ends_with(tag)).unwrap_or_else(|| panic!("no device {tag}"));
     assert_eq!([row("-P1").load, row("-M1").load, row("-K1").load, row("-S3").load, row("-T1").load], [true, true, true, false, false]);
     assert!(row("-S3").operable && !row("-P1").operable);
+    assert_eq!([row("-M1").motor, row("-P1").motor, row("-K1").motor], [true, false, false], "only the rotor of a motor can be blocked");
     let (s, plugins) = relay();
     let mut sim = Simulator::default();
     assert!(sim.devices().is_empty());

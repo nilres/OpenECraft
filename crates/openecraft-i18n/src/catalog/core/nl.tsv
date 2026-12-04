@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
 Both ends	Beide uiteinden
+Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
 Brake torque	Remkoppel
 Brake voltage	Remspanning
@@ -1518,6 +1519,7 @@ Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} heeft geen variant {}
 Rule {}: {} is no page macro	Regel {}: {} is geen paginamacro
+Run-up time	Aanlooptijd
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrische scheiding of geen
 SVG image (one page)	SVG-afbeelding (één pagina)
 Saddle jumper	Zadelbrug

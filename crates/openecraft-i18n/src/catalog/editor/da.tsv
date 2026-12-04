@@ -271,6 +271,7 @@ Bend radius in drag chains	Bøjningsradius i slæbekæder
 Bend radius tubes	Bøjningsradius slanger
 Bend radius wires	Bøjningsradius ledninger
 Block {}	Blok {}
+Blocked	Blokeret
 Bonding conductor	Udligningsleder
 Bonding points	Udligningspunkter
 Border	Kant
@@ -919,6 +920,7 @@ Floor	Bund
 Floor above ground	Gulv over terræn
 Floor plan with {} walls	Plantegning med {} vægge
 Floor-standing part	Gulvstående artikel
+Flow: {} l/min	Flow: {} l/min
 Fluid and process	Fluid og proces
 Follows its condition: use Apply conditions	Følger sin betingelse: brug Anvend betingelser
 Font	Skrifttype
@@ -1764,6 +1766,7 @@ Pin-out	Benforbindelse
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
 Pipe run {} mm – double-click or Enter to finish	Rørtracé {} mm – dobbeltklik eller tryk på Enter for at afslutte
+Piston speed: {} m/s	Stempelhastighed: {} m/s
 Pitch	Taghældning
 Pitch X / Y	Afstand X / Y
 Place a comment on the page	Placer en kommentar på siden
@@ -1842,6 +1845,7 @@ Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Forprojektering (CSV, Excel)
 Prefix	Præfiks
 Press a key…	Tryk på en tast…
+Pressure: {} bar	Tryk: {} bar
 Preview	Forhåndsvisning
 Previous item	Forrige element
 Previous page tab	Forrige sidefane
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Plads, der h
 Spare terminals	Reserveklemmer
 Special text	Specialtekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtekst: projekt- og sideegenskaber som {page} eller {prop:Name} udfyldes, når siden tegnes
+Speed: {} %	Hastighed: {} %
 Split down	Del nedad
 Split right	Del til højre
 Stairs	Trapper
@@ -2672,6 +2677,7 @@ View buttons	Visningsknapper
 Visible	Synlig
 Voltage (line to line)	Spænding (mellem faser)
 Voltage at maximum power	Spænding ved maksimal effekt
+Voltage drop: {} V ({} %)	Spændingsfald: {} V ({} %)
 Voltage: {} V AC	Spænding: {} V AC
 Voltage: {} V DC	Spænding: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, skrives ind i grunden ved IFC-eksport

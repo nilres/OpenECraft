@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Setează nivelul (borne multinivel) sau numărul de punte al unei borne
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Setează nivelurile arborelui paginilor (navigator, marcaje PDF, cuprins, sortare) și în cadrul a ce se numără paginile
 Sets the numbering scheme of the wires (only the given settings) and shows it	Setează schema de numerotare a conductoarelor (numai setările indicate) și o afișează
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Setează opțiunile simulării: dacă contactele vibrează la închidere. Returnează opțiunile
 Sets the plot frame of all pages that do not choose one	Setează chenarul tuturor paginilor care nu își aleg unul propriu
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Setează programul pe care PLC-ul îl rulează în simulare: Text structurat (IEC 61131-3) cu intrările și ieșirile proiectului după nume sau adresă, temporizatoare, numărătoare și fronturi; un program gol lasă ieșirile la ceea ce este forțat. Returnează ce este greșit în el
 Sets the shield and the outer diameter of a cable	Setează ecranul și diametrul exterior al unui cablu
@@ -969,9 +970,11 @@ Simulation scenarios	Scenarii de simulare
 Simulation: assumed values	Simulare: valori presupuse
 Simulation: page in the simulated state (SVG)	Simulare: pagină în starea simulată (SVG)
 Simulation: pages in the simulated state (PDF)	Simulare: pagini în starea simulată (PDF)
+Simulation: pressures and flows	Simulare: presiuni și debite
 Simulation: recorded values (CSV)	Simulare: valori înregistrate (CSV)
 Simulation: scenarios	Simulare: scenarii
 Simulation: timing diagram (SVG)	Simulare: diagramă de timp (SVG)
+Simulation: voltage drop of the cables	Simulare: căderea de tensiune a cablurilor
 Simulation: voltages and currents	Simulare: tensiuni și curenți
 Single-line diagrams	Scheme monofilare
 Single-line pages and their multi-line counterparts	Pagini monofilare și corespondentele lor multifilare

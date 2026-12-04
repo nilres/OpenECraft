@@ -164,3 +164,35 @@ fn a_cylinder_that_has_left_its_start_is_shown_actuated() {
     run.advance(2.0);
     assert_eq!(page(&run, &prj, &nl, at).symbols.get(&id), Some(&Ink::Color(ACTUATED)), "it stays out");
 }
+
+#[test]
+fn hoses_show_their_pressure_and_valves_that_they_have_switched() {
+    let prj = crate::sample::example("pneumatic_press").unwrap();
+    let nl = Netlist::build(&prj, true);
+    let mut run = Run::new(Circuit::build(&prj, &nl));
+    let plan = run.circuit().fluid.clone();
+    let name = run.circuit().motions[0].name.clone();
+    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == name)).expect("the cylinder");
+    let hoses: Vec<(u64, usize)> = prj.pages[at].wires.iter().filter_map(|w| plan.line(*nl.wire_net.get(&w.id)?).map(|l| (w.id, l))).collect();
+    let inks = |run: &Run| {
+        let live = page(run, &prj, &nl, at);
+        hoses.iter().map(|(id, l)| (live.wires.get(id).cloned(), run.fluid().pressure[*l])).collect::<Vec<_>>()
+    };
+    let expected = |p: f64| Some(Ink::Color(if p.abs() < NO_PRESSURE { RETURN } else { LIVE }));
+    let rest = inks(&run);
+    assert!(!rest.is_empty() && rest.iter().all(|(ink, p)| *ink == expected(*p)), "{rest:?}");
+    assert!(rest.iter().any(|(ink, _)| *ink == Some(Ink::Color(LIVE))) && rest.iter().any(|(ink, _)| *ink == Some(Ink::Color(RETURN))));
+    let valves: Vec<u64> = plan.valves.iter().map(|v| v.symbol).collect();
+    let live = page(&run, &prj, &nl, at);
+    assert!(!valves.is_empty() && valves.iter().all(|v| !live.symbols.contains_key(v)));
+    let s2 = run.circuit().find_device("-S2").unwrap();
+    run.operate(s2, true);
+    run.advance(0.3);
+    let live = page(&run, &prj, &nl, at);
+    let switched: Vec<usize> = (0..valves.len()).filter(|&i| run.valve(i)).collect();
+    assert!(!switched.is_empty() && switched.iter().all(|&i| live.symbols.get(&valves[i]) == Some(&Ink::Color(ACTUATED))));
+    // The side of the cylinder that was vented has the pressure now.
+    let now = inks(&run);
+    assert!(now.iter().all(|(ink, p)| *ink == expected(*p)));
+    assert!(now.iter().zip(&rest).any(|(a, b)| a.0 != b.0));
+}

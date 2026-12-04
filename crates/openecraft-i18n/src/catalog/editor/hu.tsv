@@ -271,6 +271,7 @@ Bend radius in drag chains	Hajlítási sugár energialáncokban
 Bend radius tubes	Hajlítási sugár, csövek
 Bend radius wires	Hajlítási sugár, vezetékek
 Block {}	{} blokk
+Blocked	Megszorult
 Bonding conductor	Potenciálkiegyenlítő vezető
 Bonding points	Potenciálkiegyenlítési pontok
 Border	Szegély
@@ -919,6 +920,7 @@ Floor	Fenéklemez
 Floor above ground	Padló a terep felett
 Floor plan with {} walls	Alaprajz {} fallal
 Floor-standing part	Padlón álló cikk
+Flow: {} l/min	Áramlás: {} l/min
 Fluid and process	Fluid- és folyamattechnika
 Follows its condition: use Apply conditions	A feltételét követi: használja a Feltételek alkalmazása parancsot
 Font	Betűtípus
@@ -1764,6 +1766,7 @@ Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
 Pipe run {} mm – double-click or Enter to finish	Csővezeték-nyomvonal {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
+Piston speed: {} m/s	Dugattyúsebesség: {} m/s
 Pitch	Hajlásszög
 Pitch X / Y	Osztás X / Y
 Place a comment on the page	Megjegyzés elhelyezése az oldalon
@@ -1842,6 +1845,7 @@ Power: {} W	Teljesítmény: {} W
 Pre-planning (CSV, Excel)	Előtervezés (CSV, Excel)
 Prefix	Előtag
 Press a key…	Nyomjon le egy billentyűt…
+Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
 Previous item	Előző elem
 Previous page tab	Előző oldallap
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Nyomvonalakt
 Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
+Speed: {} %	Fordulatszám: {} %
 Split down	Felosztás lefelé
 Split right	Felosztás jobbra
 Stairs	Lépcsők
@@ -2672,6 +2677,7 @@ View buttons	Nézetgombok
 Visible	Látható
 Voltage (line to line)	Feszültség (vonali)
 Voltage at maximum power	Feszültség maximális teljesítménynél
+Voltage drop: {} V ({} %)	Feszültségesés: {} V ({} %)
 Voltage: {} V AC	Feszültség: {} V AC
 Voltage: {} V DC	Feszültség: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, az IFC-exportok telkébe kerül

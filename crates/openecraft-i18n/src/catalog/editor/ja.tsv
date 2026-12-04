@@ -268,6 +268,7 @@ Bend radius in drag chains	ケーブルキャリア内の曲げ半径
 Bend radius tubes	チューブの曲げ半径
 Bend radius wires	電線の曲げ半径
 Block {}	ブロック {}
+Blocked	ロック
 Bonding conductor	ボンディング導体
 Bonding points	ボンディング点
 Border	外枠
@@ -907,6 +908,7 @@ Float	フロート
 Floor	底板
 Floor plan with {} walls	壁 {} 面の平面図
 Floor-standing part	床置き部品
+Flow: {} l/min	流量: {} l/min
 Fluid and process	流体とプロセス
 Follows its condition: use Apply conditions	条件に従います。[条件を適用] を使用してください
 Font	フォント
@@ -1738,6 +1740,7 @@ Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
 Pipe run {} mm – double-click or Enter to finish	配管ルート {} mm – ダブルクリックまたは Enter で終了
+Piston speed: {} m/s	ピストン速度: {} m/s
 Pitch	勾配
 Pitch X / Y	ピッチ X / Y
 Place a comment on the page	ページにコメントを配置
@@ -1815,6 +1818,7 @@ Power: {} W	電力: {} W
 Pre-planning (CSV, Excel)	事前計画 (CSV、Excel)
 Prefix	プレフィックス
 Press a key…	キーを押してください…
+Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
 Previous item	前のアイテム
 Previous page tab	前のページタブ
@@ -2289,6 +2293,7 @@ Space kept free of routes, or for one class only: click two corners	ルートを
 Spare terminals	予備端子
 Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
+Speed: {} %	速度: {} %
 Split down	下に分割
 Split right	右に分割
 Stairs	階段
@@ -2634,6 +2639,7 @@ View buttons	表示ボタン
 Visible	表示
 Voltage (line to line)	電圧 (線間)
 Voltage at maximum power	最大出力時の電圧
+Voltage drop: {} V ({} %)	電圧降下: {} V ({} %)
 Voltage: {} V AC	電圧: {} V AC
 Voltage: {} V DC	電圧: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84。IFC エクスポートの敷地に書き込まれます

@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni 
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
 Both ends	Her iki uç
+Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
 Brake torque	Fren torku
 Brake voltage	Fren gerilimi
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: {}	Kural {}: {}
 Rule {}: {} has no variant {}	Kural {}: {} makrosunun {} varyantı yok
 Rule {}: {} is no page macro	Kural {}: {} bir sayfa makrosu değil
+Run-up time	Yol alma süresi
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektriksel ayırma veya yok
 SVG image (one page)	SVG görüntüsü (tek sayfa)
 Saddle jumper	Eyer tipi köprü

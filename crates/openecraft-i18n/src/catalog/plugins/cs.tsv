@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Nastaví patro (vícepatrové svorky) nebo číslo propojky svorky
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Nastaví úrovně stromu stránek (navigátor, záložky PDF, obsah, řazení) a v rámci čeho se čísla stránek počítají
 Sets the numbering scheme of the wires (only the given settings) and shows it	Nastaví schéma číslování vodičů (pouze zadaná nastavení) a zobrazí je
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Nastaví možnosti simulace: zda kontakty při sepnutí zakmitávají. Vrací možnosti
 Sets the plot frame of all pages that do not choose one	Nastaví rámeček výkresu všech stránek, které si nevyberou vlastní
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Nastaví program, který PLC v simulaci vykonává: strukturovaný text (IEC 61131-3) se vstupy a výstupy projektu podle názvu nebo adresy, časovači, čítači a hranami; prázdný program ponechá výstupy tomu, co je vynuceno. Vrátí, co je v něm špatně
 Sets the shield and the outer diameter of a cable	Nastaví stínění a vnější průměr kabelu
@@ -969,9 +970,11 @@ Simulation scenarios	Scénáře simulace
 Simulation: assumed values	Simulace: předpokládané hodnoty
 Simulation: page in the simulated state (SVG)	Simulace: stránka v simulovaném stavu (SVG)
 Simulation: pages in the simulated state (PDF)	Simulace: stránky v simulovaném stavu (PDF)
+Simulation: pressures and flows	Simulace: tlaky a průtoky
 Simulation: recorded values (CSV)	Simulace: zaznamenané hodnoty (CSV)
 Simulation: scenarios	Simulace: scénáře
 Simulation: timing diagram (SVG)	Simulace: časový diagram (SVG)
+Simulation: voltage drop of the cables	Simulace: úbytek napětí kabelů
 Simulation: voltages and currents	Simulace: napětí a proudy
 Single-line diagrams	Jednopólová schémata
 Single-line pages and their multi-line counterparts	Jednopólové stránky a jejich vícepólové protějšky

@@ -271,6 +271,7 @@ Bend radius in drag chains	Raza de curbură în lanțurile portcablu
 Bend radius tubes	Rază de curbură tuburi
 Bend radius wires	Rază de curbură conductoare
 Block {}	Bloc {}
+Blocked	Blocat
 Bonding conductor	Conductor de legătură echipotențială
 Bonding points	Puncte de legătură echipotențială
 Border	Bordură
@@ -919,6 +920,7 @@ Floor	Podea
 Floor above ground	Pardoseală peste teren
 Floor plan with {} walls	Plan cu {} pereți
 Floor-standing part	Articol care stă pe pardoseală
+Flow: {} l/min	Debit: {} l/min
 Fluid and process	Fluide și procese
 Follows its condition: use Apply conditions	Urmează condiția sa: utilizați Aplicare condiții
 Font	Font
@@ -1764,6 +1766,7 @@ Pin-out	Configurația pinilor
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Pipe run {} mm – double-click or Enter to finish	Traseu de conducte {} mm – dublu clic sau Enter pentru a termina
+Piston speed: {} m/s	Viteza pistonului: {} m/s
 Pitch	Pantă
 Pitch X / Y	Pas X / Y
 Place a comment on the page	Plasare comentariu pe pagină
@@ -1842,6 +1845,7 @@ Power: {} W	Putere: {} W
 Pre-planning (CSV, Excel)	Preplanificare (CSV, Excel)
 Prefix	Prefix
 Press a key…	Apăsați o tastă…
+Pressure: {} bar	Presiune: {} bar
 Preview	Previzualizare
 Previous item	Elementul anterior
 Previous page tab	Fila de pagină anterioară
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Spațiu păs
 Spare terminals	Borne de rezervă
 Special text	Text special
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Text special: proprietățile proiectului și ale paginii, cum ar fi {page} sau {prop:Name}, sunt completate la desenarea paginii
+Speed: {} %	Turație: {} %
 Split down	Împarte în jos
 Split right	Împarte la dreapta
 Stairs	Scări
@@ -2672,6 +2677,7 @@ View buttons	Butoane de vizualizare
 Visible	Vizibil
 Voltage (line to line)	Tensiune (între faze)
 Voltage at maximum power	Tensiune la putere maximă
+Voltage drop: {} V ({} %)	Cădere de tensiune: {} V ({} %)
 Voltage: {} V AC	Tensiune: {} V AC
 Voltage: {} V DC	Tensiune: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, scrisă în terenul exporturilor IFC

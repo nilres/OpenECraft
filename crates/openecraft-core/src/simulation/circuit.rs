@@ -3,6 +3,8 @@
 //! netlist; a [`super::Run`] holds the states.
 
 use super::devices::{Drive, Follow, Path};
+use super::leads::{self, Lead};
+use super::pressure::Plan;
 use super::models::{self, Model};
 use super::phasor::Phasor;
 use super::plc::{self, Point};
@@ -98,6 +100,8 @@ pub struct Device {
     /// Time from the coil voltage to the contacts, s.
     pub pickup: f64,
     pub dropout: f64,
+    /// Time its contacts bounce for when they close, s; 0: they do not.
+    pub bounce: f64,
 }
 
 /// A power supply: its output is there while its input is.
@@ -109,6 +113,25 @@ pub struct Converter {
     pub output: usize,
     pub efficiency: f64,
 }
+
+/// A motor: while it comes to its speed it takes its starting current.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Machine {
+    pub element: usize,
+    /// Starting current as a multiple of the rated one.
+    pub ratio: f64,
+    /// Seconds to its speed at its rated voltage.
+    pub runup: f64,
+    /// Angle between voltage and current at rest, degrees.
+    pub angle: f64,
+}
+
+/// Starting current of a motor without data, as a multiple of its rated one
+/// (IEC 60909-0, 3.8.2), and the time it takes to its speed, s.
+pub const STARTING: f64 = 5.0;
+pub const RUN_UP: f64 = 0.5;
+/// Power factor of an alternating current motor at rest.
+const COS_AT_REST: f64 = 0.4;
 
 /// A transformer between two pairs of nodes.
 #[derive(Clone, Debug, PartialEq)]
@@ -131,6 +154,7 @@ pub struct Circuit {
     pub devices: Vec<Device>,
     pub converters: Vec<Converter>,
     pub transformers: Vec<Transformer>,
+    pub machines: Vec<Machine>,
     /// Values without data in the project.
     pub assumptions: Vec<Assumption>,
     /// The protective devices that trip: those with data.
@@ -142,6 +166,12 @@ pub struct Circuit {
     pub cycle: f64,
     /// What the circuit moves.
     pub motions: Vec<Motion>,
+    /// The fluid power plans.
+    pub fluid: Plan,
+    /// The cores of the cables with a resistance.
+    pub leads: Vec<Lead>,
+    wire_node: HashMap<u64, usize>,
+    wire_lead: HashMap<u64, usize>,
     by_tag: HashMap<String, usize>,
     by_symbol: HashMap<u64, usize>,
 }
@@ -178,7 +208,11 @@ impl Circuit {
         b.references();
         b.plc();
         b.rate();
+        let (plan, assumed) = super::pressure::build(prj, nl, &b.c);
+        b.c.fluid = plan;
+        b.c.assumptions.extend(assumed);
         b.c.motions = super::motion::build(prj, nl, &b.c);
+        b.c.fluid.link(&b.c.motions);
         b.c
     }
 
@@ -207,14 +241,30 @@ impl Circuit {
         found.next().is_none().then_some(first)
     }
 
+    /// The motor an element is.
+    pub fn machine(&self, element: usize) -> Option<usize> {
+        self.machines.iter().position(|m| m.element == element)
+    }
+
     /// The element of a placed symbol.
     pub fn element(&self, symbol: u64) -> Option<usize> {
         self.by_symbol.get(&symbol).copied()
     }
 
-    /// The node of a net of the netlist.
+    /// The node of a net of the netlist: of a net with cable cores, the one of the
+    /// side that feeds it.
     pub fn net_node(&self, net: usize) -> usize {
         net + 1
+    }
+
+    /// The node of a wire of a net: behind a cable core, the one at its far end.
+    pub fn wire_node(&self, wire: u64, net: usize) -> usize {
+        self.wire_node.get(&wire).copied().unwrap_or(net + 1)
+    }
+
+    /// The cable core a wire is.
+    pub fn wire_lead(&self, wire: u64) -> Option<usize> {
+        self.wire_lead.get(&wire).copied()
     }
 }
 
@@ -287,6 +337,8 @@ impl Builder<'_> {
         for (i, net) in self.nl.nets.iter().enumerate() {
             self.c.nodes.push(Node { name: net.name.clone(), named: net.named && !net.fluid, net: Some(i), ..Default::default() });
         }
+        let split = leads::split(self.prj, self.nl, &mut self.c.nodes);
+        (self.c.leads, self.c.wire_node, self.c.wire_lead, self.pins) = (split.leads, split.wire_node, split.wire_lead, split.pins);
     }
 
     fn inner(&mut self) -> usize {
@@ -294,14 +346,14 @@ impl Builder<'_> {
         self.c.nodes.len() - 1
     }
 
-    /// The node of a connection point: its net, or a node of its own when nothing is
-    /// connected to it.
+    /// The node of a connection point: its net (behind a cable core, the node there),
+    /// or a node of its own when nothing is connected to it.
     fn node(&mut self, s: &SymbolInst, pin: usize) -> usize {
-        if let Some(&net) = self.nl.pin_net.get(&(s.id, pin)) {
-            return net + 1;
-        }
         if let Some(&n) = self.pins.get(&(s.id, pin)) {
             return n;
+        }
+        if let Some(&net) = self.nl.pin_net.get(&(s.id, pin)) {
+            return net + 1;
         }
         let n = self.inner();
         self.pins.insert((s.id, pin), n);
@@ -316,7 +368,7 @@ impl Builder<'_> {
             }
             self.c.by_tag.insert(s.tag.clone(), self.c.devices.len());
         }
-        self.c.devices.push(Device { tag: s.tag.clone(), drive: Drive::None, latching: false, elements: vec![element], delay: 0.0, pickup: 0.0, dropout: 0.0 });
+        self.c.devices.push(Device { tag: s.tag.clone(), drive: Drive::None, latching: false, elements: vec![element], delay: 0.0, pickup: 0.0, dropout: 0.0, bounce: 0.0 });
         self.c.devices.len() - 1
     }
 
@@ -492,8 +544,9 @@ impl Builder<'_> {
                 None => 0.0,
             };
             let latching = drive != Drive::Hand || elements.iter().any(|&e| self.notes[e].drive == Drive::Hand && self.notes[e].latching);
+            let bounce = if self.prj.simulation.bounce { ratings::bounce(self.prj, &tag, drive) } else { 0.0 };
             let dev = &mut self.c.devices[d];
-            (dev.drive, dev.latching, dev.delay, dev.pickup, dev.dropout) = (drive, latching, delay, pickup, dropout);
+            (dev.drive, dev.latching, dev.delay, dev.pickup, dev.dropout, dev.bounce) = (drive, latching, delay, pickup, dropout, bounce);
         }
     }
 
@@ -535,6 +588,9 @@ impl Builder<'_> {
                 uf.union(b.a, b.b);
             }
         }
+        for l in &self.c.leads {
+            uf.union(l.a, l.b);
+        }
         let mut fed = vec![false; self.c.nodes.len()];
         for b in &self.c.branches {
             if matches!(b.kind, Kind::Source { .. }) {
@@ -565,6 +621,9 @@ impl Builder<'_> {
         let mut uf = Uf::new(self.c.nodes.len());
         for b in &self.c.branches {
             uf.union(b.a, b.b);
+        }
+        for l in &self.c.leads {
+            uf.union(l.a, l.b);
         }
         let mut grounded = vec![false; self.c.nodes.len()];
         for i in 0..self.c.nodes.len() {
@@ -655,6 +714,13 @@ impl Builder<'_> {
             self.assume(&e.tag, Assumed::Power, rating.power * rating.cos);
         }
         let angle = if machine { rating.cos.acos().to_degrees() } else { 0.0 };
+        if machine || e.kind == FnKind::MotorDc {
+            let (ratio, runup) = ratings::start(self.prj, &e.tag, e.kind);
+            let ratio = ratio.unwrap_or_else(|| self.assume(&e.tag, Assumed::Starting, STARTING));
+            let runup = runup.unwrap_or_else(|| self.assume(&e.tag, Assumed::RunUp, RUN_UP));
+            let at_rest = if machine { angle.max(COS_AT_REST.acos().to_degrees()) } else { 0.0 };
+            self.c.machines.push(Machine { element, ratio, runup, angle: at_rest });
+        }
         let (factor, rated) = match loads {
             Loads::Single => (1.0, u),
             Loads::Star => (1.0, u / 3f64.sqrt()),
@@ -673,13 +739,17 @@ impl Builder<'_> {
 /// connection point through the contacts as if all were closed.
 struct Design {
     nominal: Vec<Option<Phasor>>,
-    /// Neighbours through poles and links.
+    /// Neighbours through poles, links and cable cores.
     next: Vec<Vec<usize>>,
 }
 
 impl Design {
     fn new(c: &Circuit) -> Design {
         let mut d = Design { nominal: c.nodes.iter().map(|n| n.fixed).collect(), next: vec![Vec::new(); c.nodes.len()] };
+        for l in &c.leads {
+            d.next[l.a].push(l.b);
+            d.next[l.b].push(l.a);
+        }
         for b in &c.branches {
             match b.kind {
                 Kind::Pole { .. } | Kind::Link | Kind::Diode => {

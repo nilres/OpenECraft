@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
 Both ends	Oba konce
+Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
 Brake torque	Brzdný moment
 Brake voltage	Napětí brzdy
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: {}	Pravidlo {}: {}
 Rule {}: {} has no variant {}	Pravidlo {}: {} nemá variantu {}
 Rule {}: {} is no page macro	Pravidlo {}: {} není makro stránky
+Run-up time	Doba rozběhu
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrické oddělení nebo žádné
 SVG image (one page)	Obrázek SVG (jedna stránka)
 Saddle jumper	Zásuvná propojka

@@ -271,6 +271,7 @@ Bend radius in drag chains	Buigradius in sleepkettingen
 Bend radius tubes	Buigradius slangen
 Bend radius wires	Buigradius draden
 Block {}	Blok {}
+Blocked	Geblokkeerd
 Bonding conductor	Vereffeningsleider
 Bonding points	Aansluitpunten van de potentiaalvereffening
 Border	Rand
@@ -919,6 +920,7 @@ Floor	Bodem
 Floor above ground	Vloer boven maaiveld
 Floor plan with {} walls	Plattegrond met {} wanden
 Floor-standing part	Vloerstaand artikel
+Flow: {} l/min	Debiet: {} l/min
 Fluid and process	Fluïdum en proces
 Follows its condition: use Apply conditions	Volgt de voorwaarde: gebruik Voorwaarden toepassen
 Font	Lettertype
@@ -1764,6 +1766,7 @@ Pin-out	Pinbezetting
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
 Pipe run {} mm – double-click or Enter to finish	Leidingtracé {} mm – dubbelklik of druk op Enter om te voltooien
+Piston speed: {} m/s	Zuigersnelheid: {} m/s
 Pitch	Dakhelling
 Pitch X / Y	Steek X / Y
 Place a comment on the page	Een opmerking op de pagina plaatsen
@@ -1842,6 +1845,7 @@ Power: {} W	Vermogen: {} W
 Pre-planning (CSV, Excel)	Voorplanning (CSV, Excel)
 Prefix	Voorvoegsel
 Press a key…	Druk op een toets…
+Pressure: {} bar	Druk: {} bar
 Preview	Voorbeeld
 Previous item	Vorig element
 Previous page tab	Vorig paginatabblad
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Ruimte die v
 Spare terminals	Reserveklemmen
 Special text	Speciale tekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciale tekst: project- en pagina-eigenschappen zoals {page} of {prop:Name} worden ingevuld wanneer de pagina wordt getekend
+Speed: {} %	Toerental: {} %
 Split down	Onder splitsen
 Split right	Rechts splitsen
 Stairs	Trappen
@@ -2672,6 +2677,7 @@ View buttons	Weergaveknoppen
 Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
+Voltage drop: {} V ({} %)	Spanningsval: {} V ({} %)
 Voltage: {} V AC	Spanning: {} V AC
 Voltage: {} V DC	Spanning: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, wordt in het terrein van IFC-exports geschreven

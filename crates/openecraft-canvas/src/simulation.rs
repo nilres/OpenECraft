@@ -17,6 +17,7 @@ pub fn fault_title(fault: Fault) -> &'static str {
         Fault::Short => tr("Short circuit"),
         Fault::Open => tr("Interruption"),
         Fault::Earth => tr("Earth fault"),
+        Fault::Blocked => tr("Blocked"),
     }
 }
 
@@ -55,8 +56,27 @@ pub fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
     if !r.name.is_empty() {
         ui.strong(&r.name);
     }
+    let actuated = |ui: &mut egui::Ui| match r.actuated {
+        Some(true) => drop(ui.colored_label(rgb(live::ACTUATED), tr("Actuated"))),
+        Some(false) => drop(ui.weak(tr("At rest"))),
+        None => {}
+    };
     if let Some(position) = r.position {
         ui.label(tr_fmt!("Position: {} %", scenario::rounded(position)));
+    }
+    // A hose or a device of a fluid power plan.
+    if let Some(pressure) = r.pressure {
+        ui.label(tr_fmt!("Pressure: {} bar", scenario::rounded(pressure)));
+        if let Some(flow) = r.flow {
+            ui.label(tr_fmt!("Flow: {} l/min", scenario::rounded(flow)));
+        }
+        if let Some(v) = r.velocity {
+            ui.label(tr_fmt!("Piston speed: {} m/s", scenario::rounded(v)));
+        }
+        actuated(ui);
+        return;
+    }
+    if r.position.is_some() {
         return;
     }
     match r.voltage {
@@ -67,8 +87,14 @@ pub fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
     if let Some(i) = r.current {
         ui.label(tr_fmt!("Current: {} A", scenario::rounded(i)));
     }
+    if let Some((lost, percent)) = r.drop {
+        ui.label(tr_fmt!("Voltage drop: {} V ({} %)", scenario::rounded(lost), scenario::rounded(percent)));
+    }
     if let Some(p) = r.power {
         ui.label(tr_fmt!("Power: {} W", scenario::rounded(p)));
+    }
+    if let Some(speed) = r.speed {
+        ui.label(tr_fmt!("Speed: {} %", speed.round()));
     }
     if let Some(forward) = r.forward {
         ui.label(if forward { tr("Turns forward") } else { tr("Turns in reverse") });
@@ -86,13 +112,7 @@ pub fn reading_ui(ui: &mut egui::Ui, r: &Reading) {
             ui.weak(tr("Not working"));
         }
     }
-    if let Some(actuated) = r.actuated {
-        if actuated {
-            ui.colored_label(rgb(live::ACTUATED), tr("Actuated"));
-        } else {
-            ui.weak(tr("At rest"));
-        }
-    }
+    actuated(ui);
 }
 
 #[cfg(test)]

@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Anger våningen (våningsplintar) eller bygelnumret för en plint
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Anger nivåerna i sidträdet (navigator, PDF-bokmärken, innehållsförteckning, sortering) och inom vad sidnummer räknas
 Sets the numbering scheme of the wires (only the given settings) and shows it	Anger numreringsschemat för ledningarna (endast de angivna inställningarna) och visar det
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Ställer in simuleringens alternativ: om kontakterna studsar när de sluter. Returnerar alternativen
 Sets the plot frame of all pages that do not choose one	Anger ritningsramen för alla sidor som inte väljer någon
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Anger programmet som PLC:n kör i simuleringen: strukturerad text (IEC 61131-3) med projektets ingångar och utgångar med namn eller adress, timrar, räknare och flanker; ett tomt program lämnar utgångarna åt det som forceras. Returnerar vad som är fel i det
 Sets the shield and the outer diameter of a cable	Anger skärmen och ytterdiametern för en kabel
@@ -969,9 +970,11 @@ Simulation scenarios	Simuleringsscenarier
 Simulation: assumed values	Simulering: antagna värden
 Simulation: page in the simulated state (SVG)	Simulering: sida i simulerat tillstånd (SVG)
 Simulation: pages in the simulated state (PDF)	Simulering: sidor i simulerat tillstånd (PDF)
+Simulation: pressures and flows	Simulering: tryck och flöden
 Simulation: recorded values (CSV)	Simulering: registrerade värden (CSV)
 Simulation: scenarios	Simulering: scenarier
 Simulation: timing diagram (SVG)	Simulering: tidsdiagram (SVG)
+Simulation: voltage drop of the cables	Simulering: kablarnas spänningsfall
 Simulation: voltages and currents	Simulering: spänningar och strömmar
 Single-line diagrams	Enlinjescheman
 Single-line pages and their multi-line counterparts	Enlinjesidor och deras motsvarigheter i flerlinjeutförande

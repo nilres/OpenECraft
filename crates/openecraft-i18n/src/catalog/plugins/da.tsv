@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Angiver etagen (etageklemmer) eller bronummeret for en klemme
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Angiver sidetræets niveauer (navigator, PDF-bogmærker, indholdsfortegnelse, sortering) og inden for hvad sidenumre tælles
 Sets the numbering scheme of the wires (only the given settings) and shows it	Angiver nummereringsskemaet for forbindelserne (kun de angivne indstillinger) og viser det
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Indstiller simuleringens muligheder: om kontakterne preller, når de slutter. Returnerer mulighederne
 Sets the plot frame of all pages that do not choose one	Angiver plotrammen for alle sider, der ikke vælger en
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Angiver programmet, som PLC'en kører i simuleringen: struktureret tekst (IEC 61131-3) med projektets indgange og udgange ved navn eller adresse, timere, tællere og flanker; et tomt program overlader udgangene til det, der tvinges. Returnerer, hvad der er galt med det
 Sets the shield and the outer diameter of a cable	Angiver skærmen og den udvendige diameter for et kabel
@@ -969,9 +970,11 @@ Simulation scenarios	Simuleringsscenarier
 Simulation: assumed values	Simulering: antagne værdier
 Simulation: page in the simulated state (SVG)	Simulering: side i simuleret tilstand (SVG)
 Simulation: pages in the simulated state (PDF)	Simulering: sider i simuleret tilstand (PDF)
+Simulation: pressures and flows	Simulering: tryk og flow
 Simulation: recorded values (CSV)	Simulering: registrerede værdier (CSV)
 Simulation: scenarios	Simulering: scenarier
 Simulation: timing diagram (SVG)	Simulering: tidsdiagram (SVG)
+Simulation: voltage drop of the cables	Simulering: kablernes spændingsfald
 Simulation: voltages and currents	Simulering: spændinger og strømme
 Single-line diagrams	Enstregsdiagrammer
 Single-line pages and their multi-line counterparts	Enstregede sider og deres flerstregede modstykker

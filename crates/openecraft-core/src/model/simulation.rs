@@ -18,6 +18,9 @@ pub struct Simulation {
     /// What the circuit moves, with the position switches on the way.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub motions: Vec<Motion>,
+    /// The contacts bounce when they close.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub bounce: bool,
 }
 
 /// Something the circuit moves: a cylinder, a slide, a part on a conveyor, the level
@@ -53,7 +56,7 @@ fn is_zero(v: &u32) -> bool {
 
 impl Simulation {
     pub fn is_empty(&self) -> bool {
-        self.scenarios.is_empty() && self.program.is_empty() && self.cycle_ms == 0 && self.motions.is_empty()
+        self.scenarios.is_empty() && self.program.is_empty() && self.cycle_ms == 0 && self.motions.is_empty() && !self.bounce
     }
 
     pub fn motion(&self, name: &str) -> Option<&Motion> {
@@ -100,6 +103,9 @@ pub enum Fault {
     Open,
     /// Its first connection touches earth.
     Earth,
+    /// A motor that cannot turn: it takes its starting current for as long as it is
+    /// on.
+    Blocked,
 }
 
 /// What a device is expected to do.

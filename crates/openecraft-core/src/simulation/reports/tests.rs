@@ -1,6 +1,7 @@
 use super::*;
 use crate::issue::Severity;
 use crate::model::simulation::Scenario;
+use crate::parts::FnKind;
 use crate::simulation::models::builtin;
 use crate::testkit::Kit;
 
@@ -74,4 +75,56 @@ fn a_program_that_cannot_be_read_is_an_issue_of_the_project_check() {
     let issues = program_issues(&prj, &nl, &builtin());
     assert_eq!(issues.len(), 1);
     assert!(issues[0].severity == Severity::Error && issues[0].message().contains("2") && issues[0].message().contains("NOTHING"), "{}", issues[0].message());
+}
+
+#[test]
+fn the_voltage_drop_lists_the_cores_at_rest_and_after_each_scenario() {
+    // +24V, the switch -S1, a lamp of 24 W behind 50 m of the cable -W1 and the
+    // breaker -F1 on the way back to 0V.
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
+    let s1 = k.sym("sel", 60.0, 40.0, "-S1", "");
+    let p1 = k.sym("lamp", 60.0, 80.0, "-P1", "");
+    let f1 = k.sym("cb1", 60.0, 120.0, "-F1", "");
+    k.wire((plus, ""), (s1, "13"));
+    k.core((s1, "14"), (p1, "X1"), "-W1", "1");
+    k.core((p1, "X2"), (f1, "1"), "-W1", "2");
+    k.wire((f1, "2"), (minus, ""));
+    k.cable("-W1", "1 2", "0.5 mm²", 50.0);
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| {
+        p.voltage = "24 V DC".into();
+        p.power = "24 W".into();
+    });
+    k.prj.simulation.scenarios.push(Scenario { name: "On".into(), steps: scenario::parse("set -S1 on; wait 0.1").unwrap(), ..Default::default() });
+    let nl = Netlist::build(&k.prj, true);
+    let table = voltage_drop(&k.prj, &nl, &builtin());
+    assert_eq!(table.rows.len(), 4);
+    assert_eq!(table.rows[0], ["At rest", "-W1", "1", "50 m", "0.5 mm²", "0 A", "0 V (0 %)"]);
+    let on = &table.rows[2];
+    assert_eq!(on[..5], ["On", "-W1", "1", "50 m", "0.5 mm²"]);
+    // Each core has about 2 Ω: the lamp takes less than its ampere and both lose volts.
+    let number = |text: &str| text.split(' ').next().unwrap().parse::<f64>().unwrap();
+    let (amps, lost) = (number(&on[5]), number(&on[6]));
+    assert!(amps > 0.7 && amps < 1.0 && lost > 1.0 && lost < 3.0 && on[6].ends_with(" %)"), "{on:?}");
+    assert_eq!(table.rows[3][5], on[5], "the same current comes back");
+    // Without a cable with a length there is nothing to list.
+    k.prj.cables[0].length = 0.0;
+    assert!(voltage_drop(&k.prj, &Netlist::build(&k.prj, true), &builtin()).rows.is_empty());
+}
+
+#[test]
+fn the_pressures_list_the_hose_lines_at_rest_and_after_each_scenario() {
+    let mut prj = crate::sample::example("pneumatic_press").unwrap();
+    prj.simulation.scenarios.clear();
+    prj.simulation.scenarios.push(Scenario { name: "Clamp".into(), steps: scenario::parse("set -S2 on; wait 0.5").unwrap(), ..Default::default() });
+    let nl = Netlist::build(&prj, true);
+    let lines = Circuit::build(&prj, &nl).fluid.lines.len();
+    let table = pressures(&prj, &nl, &builtin());
+    assert!(lines > 2 && table.rows.len() == 2 * lines, "{lines}: {}", table.rows.len());
+    let (rest, moving) = table.rows.split_at(lines);
+    assert!(rest.iter().all(|r| r[0] == "At rest" && r[1].starts_with('H') && r[2] == "Compressed air" && r[4] == "0 l/min"), "{rest:?}");
+    assert!(rest.iter().any(|r| r[3] == "6 bar") && rest.iter().any(|r| r[3] == "0 bar"), "{rest:?}");
+    // The clamp is on its way: the hoses that fill it and that empty it carry a flow.
+    assert!(moving.iter().all(|r| r[0] == "Clamp") && moving.iter().filter(|r| r[4] != "0 l/min").count() >= 2, "{moving:?}");
 }

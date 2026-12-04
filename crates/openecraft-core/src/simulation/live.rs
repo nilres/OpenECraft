@@ -26,6 +26,8 @@ pub const FAULT: [u8; 3] = [190, 40, 200];
 
 /// Below this voltage a wire counts as the return path (V).
 const NO_VOLTAGE: f64 = 0.5;
+/// Below this pressure a hose counts as vented (bar).
+const NO_PRESSURE: f64 = 0.05;
 
 /// The live state of a page: the colours that replace the ones of its wires and
 /// symbols, and the paths through its symbols that conduct.
@@ -66,7 +68,15 @@ pub fn page(run: &Run, prj: &Project, nl: &Netlist, page_i: usize) -> Live {
     for w in &page.wires {
         let Some(&net) = nl.wire_net.get(&w.id) else { continue };
         if !nl.nets[net].fluid {
-            live.wires.insert(w.id, Ink::Color(node_color(run, c.net_node(net))));
+            live.wires.insert(w.id, Ink::Color(node_color(run, c.wire_node(w.id, net))));
+        } else if let Some(p) = c.fluid.line(net).and_then(|l| run.fluid().pressure.get(l)) {
+            // A hose under pressure, or one that is vented.
+            live.wires.insert(w.id, Ink::Color(if p.abs() < NO_PRESSURE { RETURN } else { LIVE }));
+        }
+    }
+    for (i, valve) in c.fluid.valves.iter().enumerate() {
+        if run.valve(i) && page.symbols.iter().any(|s| s.id == valve.symbol) {
+            live.symbols.insert(valve.symbol, Ink::Color(ACTUATED));
         }
     }
     for (i, e) in c.elements.iter().enumerate().filter(|(_, e)| e.page == page_i) {

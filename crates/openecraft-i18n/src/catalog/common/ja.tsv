@@ -104,6 +104,7 @@ Connections	接続
 Connector	コネクター
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
+Contacts bounce when they close	接点は閉じるときにバウンスする
 Content	内容
 Control	制御
 Control voltage	制御電圧

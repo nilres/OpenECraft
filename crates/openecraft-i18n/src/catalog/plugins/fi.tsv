@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Asettaa riviliittimen kerroksen (kerrosriviliittimet) tai siltanumeron
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Asettaa sivupuun tasot (navigaattori, PDF-kirjanmerkit, sisällysluettelo, lajittelu) ja sen, minkä sisällä sivunumerot lasketaan
 Sets the numbering scheme of the wires (only the given settings) and shows it	Asettaa johtojen numerointiskeeman (vain annetut asetukset) ja näyttää sen
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Asettaa simulaation asetukset: värähtelevätkö koskettimet sulkeutuessaan. Palauttaa asetukset
 Sets the plot frame of all pages that do not choose one	Asettaa piirustuskehyksen kaikille sivuille, jotka eivät valitse omaa
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Asettaa ohjelman, jota PLC suorittaa simulaatiossa: rakenteinen teksti (IEC 61131-3), jossa projektin tulot ja lähdöt nimellä tai osoitteella, ajastimet, laskurit ja reunat; tyhjä ohjelma jättää lähdöt pakotettuihin arvoihin. Palauttaa sen, mikä ohjelmassa on vialla
 Sets the shield and the outer diameter of a cable	Asettaa kaapelin suojavaipan ja ulkohalkaisijan
@@ -969,9 +970,11 @@ Simulation scenarios	Simulaatioskenaariot
 Simulation: assumed values	Simulaatio: oletetut arvot
 Simulation: page in the simulated state (SVG)	Simulaatio: sivu simuloidussa tilassa (SVG)
 Simulation: pages in the simulated state (PDF)	Simulaatio: sivut simuloidussa tilassa (PDF)
+Simulation: pressures and flows	Simulaatio: paineet ja virtaukset
 Simulation: recorded values (CSV)	Simulaatio: tallennetut arvot (CSV)
 Simulation: scenarios	Simulaatio: skenaariot
 Simulation: timing diagram (SVG)	Simulaatio: ajoituskaavio (SVG)
+Simulation: voltage drop of the cables	Simulaatio: kaapelien jännitteenalenema
 Simulation: voltages and currents	Simulaatio: jännitteet ja virrat
 Single-line diagrams	Yksinapaiset kaaviot
 Single-line pages and their multi-line counterparts	Yksinapaiset sivut ja niiden moninapaiset vastineet

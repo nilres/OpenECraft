@@ -8,6 +8,7 @@ use crate::parts::FnKind;
 use super::devices::{Drive, Follow};
 use super::phasor::Phasor;
 use super::plc::{self, Controller, Variable, Watch};
+use super::pressure::{self, Piston};
 use super::solve::System;
 use super::st::Value;
 use super::Uf;
@@ -24,6 +25,13 @@ const LEAK: f64 = 1e-9;
 /// What a power supply takes without load, W.
 const STANDBY: f64 = 1.0;
 const EPS: f64 = 1e-9;
+/// The steps the starting current of a motor falls in while it comes to its speed.
+const STEPS: f64 = 10.0;
+/// A contact that closes is closed, open, closed, open and closed for good, each for
+/// this part of its bounce time.
+const BOUNCES: f64 = 5.0;
+/// The least resistance of a cable core, Ω.
+const MIN_OHMS: f64 = 1e-6;
 /// Changes of state one call of [`Run::advance`] follows at most.
 const MAX_EVENTS: usize = 10_000;
 
@@ -52,6 +60,8 @@ pub struct Run {
     amps: Vec<Phasor>,
     /// Current out of the secondary of each transformer.
     secondary: Vec<Phasor>,
+    /// Current through each cable core from `a` to `b`.
+    leads: Vec<Phasor>,
     /// Nodes with a connection to a source or a given voltage.
     fed: Vec<bool>,
     ac: Vec<bool>,
@@ -68,6 +78,16 @@ pub struct Run {
     /// Per motion and position switch of it: the motion actuates the switch. A switch
     /// follows when this changes, so one put by hand stays until the motion passes.
     actuated: Vec<Vec<bool>>,
+    /// Per motor: its speed, 0 to 1.
+    speed: Vec<f64>,
+    /// Per element: the motor it is.
+    machine: Vec<Option<usize>>,
+    /// Per valve of the fluid power plans: it is actuated.
+    valves: Vec<bool>,
+    /// The pressures and flows of the fluid power plans.
+    fluid: pressure::State,
+    /// Per motion: the cylinder whose pressures move it.
+    pistons: Vec<Option<usize>>,
     /// Counts the times the circuit was solved anew.
     changes: u64,
     plc: Controller,
@@ -89,6 +109,7 @@ impl Run {
             volts: vec![Phasor::ZERO; nodes],
             amps: vec![Phasor::ZERO; branches],
             secondary: vec![Phasor::ZERO; circuit.transformers.len()],
+            leads: vec![Phasor::ZERO; circuit.leads.len()],
             fed: vec![false; nodes],
             ac: vec![false; nodes],
             events: Vec::new(),
@@ -98,6 +119,11 @@ impl Run {
             diodes: vec![false; branches],
             position: vec![0.0; circuit.motions.len()],
             actuated: circuit.motions.iter().map(|m| vec![false; m.cams.len()]).collect(),
+            speed: vec![0.0; circuit.machines.len()],
+            machine: (0..circuit.elements.len()).map(|e| circuit.machine(e)).collect(),
+            valves: vec![false; circuit.fluid.valves.len()],
+            fluid: pressure::State::default(),
+            pistons: (0..circuit.motions.len()).map(|m| circuit.fluid.cylinders.iter().position(|c| c.motion == Some(m) && c.driven && circuit.motions[m].derived)).collect(),
             changes: 0,
             plc: Controller::new(&circuit.points, &circuit.program, circuit.cycle),
             time: 0.0,
@@ -115,10 +141,23 @@ impl Run {
         for _ in 0..100 {
             let moving: Vec<usize> = (0..self.due.len()).filter(|&d| self.due[d].is_some()).collect();
             if moving.is_empty() {
-                // What the circuit at rest moves has arrived.
-                let Some(seconds) = (0..self.position.len()).filter_map(|m| self.travel_time(m)).min_by(f64::total_cmp) else { break };
-                self.travel(seconds);
-                self.cams(false);
+                // What the circuit at rest moves has arrived, its motors run.
+                let mut changed = false;
+                for m in 0..self.speed.len() {
+                    let rate = self.spin(m);
+                    let end = if rate > 0.0 { 1.0 } else { 0.0 };
+                    if rate != 0.0 && self.speed[m] != end {
+                        (self.speed[m], changed) = (end, true);
+                    }
+                }
+                if let Some(seconds) = (0..self.position.len()).filter_map(|m| self.travel_time(m)).min_by(f64::total_cmp) {
+                    self.travel(seconds);
+                    self.cams(false);
+                    changed = true;
+                }
+                if !changed {
+                    break;
+                }
             }
             for d in moving {
                 self.due[d] = None;
@@ -210,7 +249,65 @@ impl Run {
         for g in 0..self.heat.len() {
             self.heat[g] = trip::heated(self.heat[g], self.trip_time(g), seconds);
         }
+        for m in 0..self.speed.len() {
+            let s = (self.speed[m] + self.spin(m) * seconds).clamp(0.0, 1.0);
+            // The step it was on its way to.
+            let step = (s * STEPS).round() / STEPS;
+            self.speed[m] = if (s - step).abs() < 1e-7 { step } else { s };
+        }
         self.travel(seconds);
+    }
+
+    /// The speed of a motor: 0 at rest, 1 at its speed.
+    pub fn speed(&self, machine: usize) -> f64 {
+        self.speed[machine]
+    }
+
+    /// The part of its rated voltage a motor has.
+    fn fed_with(&self, machine: usize) -> f64 {
+        let c = &self.circuit;
+        let mut parts = c.elements[c.machines[machine].element].branches.clone().filter_map(|i| match c.branches[i].kind {
+            Kind::Load { rated, .. } if rated > 0.0 => Some(self.across(i).abs() / rated),
+            _ => None,
+        });
+        let first = parts.next().unwrap_or(0.0);
+        parts.fold(first, f64::min)
+    }
+
+    /// What the speed of a motor changes by in a second: it comes to its speed with
+    /// the square of its voltage and runs down without it, or blocked.
+    fn spin(&self, machine: usize) -> f64 {
+        let m = &self.circuit.machines[machine];
+        let (u, s) = (self.fed_with(machine), self.speed[machine]);
+        let stands = matches!(self.faults[self.circuit.elements[m.element].device], Some(Fault::Blocked | Fault::Open));
+        if !stands && u >= WORKS {
+            if s < 1.0 { u * u / m.runup } else { 0.0 }
+        } else if s > 0.0 {
+            -1.0 / m.runup
+        } else {
+            0.0
+        }
+    }
+
+    /// Seconds until a motor that comes to its speed takes less current.
+    fn spin_time(&self, machine: usize) -> Option<f64> {
+        let rate = self.spin(machine);
+        if rate <= 0.0 {
+            return None;
+        }
+        let s = self.speed[machine];
+        let next = (((s * STEPS + 1e-6).floor() + 1.0) / STEPS).min(1.0);
+        Some((next - s) / rate)
+    }
+
+    /// The impedance of a load now: that of a motor rises with its speed from the
+    /// one that takes its starting current.
+    fn impedance(&self, branch: usize, z: Phasor) -> Phasor {
+        let Some(machine) = self.machine[self.circuit.branches[branch].element] else { return z };
+        let m = &self.circuit.machines[machine];
+        let s = ((self.speed[machine] * STEPS + 1e-6).floor() / STEPS).min(1.0);
+        let factor = 1.0 + (m.ratio - 1.0) * (1.0 - s * s);
+        Phasor::polar(z.abs() / factor, m.angle + (z.angle() - m.angle) * s)
     }
 
     /// Where a motion is on its way: 0 at its start, 1 at its end.
@@ -224,20 +321,30 @@ impl Run {
         if let Some(forward) = self.device_rotation(device) {
             return Some(forward);
         }
-        let active = if self.circuit.devices[device].drive == Drive::None { self.device_works(device) } else { self.on[device] };
-        active.then_some(true)
+        self.active(device).then_some(true)
+    }
+
+    /// A device does what it is there for: one nothing moves works, another is on.
+    fn active(&self, device: usize) -> bool {
+        if self.circuit.devices[device].drive == Drive::None { self.device_works(device) } else { self.on[device] }
     }
 
     /// The direction a motion moves in now: 1 forward, -1 back, 0 while it rests.
     pub fn direction(&self, motion: usize) -> i8 {
         let m = &self.circuit.motions[motion];
-        let any = |devices: &[usize], forward: bool| devices.iter().any(|&d| self.moves(d) == Some(forward));
-        let (forward, back) = (any(&m.forward, true) || any(&m.back, false), any(&m.back, true) || any(&m.forward, false));
-        let wanted = match (forward, back) {
-            (true, false) => 1,
-            (false, true) => -1,
-            (true, true) => 0,
-            (false, false) => -i8::from(m.returns),
+        let wanted = if let Some(cylinder) = self.pistons[motion] {
+            // The pressures of its plan move the cylinder.
+            let v = self.fluid.speed.get(cylinder).copied().unwrap_or(0.0);
+            i8::from(v > EPS) - i8::from(v < -EPS)
+        } else {
+            let any = |devices: &[usize], forward: bool| devices.iter().any(|&d| self.moves(d) == Some(forward));
+            let (forward, back) = (any(&m.forward, true) || any(&m.back, false), any(&m.back, true) || any(&m.forward, false));
+            match (forward, back) {
+                (true, false) => 1,
+                (false, true) => -1,
+                (true, true) => 0,
+                (false, false) => -i8::from(m.returns),
+            }
         };
         let p = self.position[motion];
         if (wanted == 1 && p >= 1.0 - EPS) || (wanted == -1 && p <= EPS) { 0 } else { wanted }
@@ -250,15 +357,65 @@ impl Run {
         self.settle();
     }
 
+    /// How much faster than in its time a motion moves now: a cylinder the pressures
+    /// move takes the speed they give it.
+    fn pace(&self, motion: usize) -> f64 {
+        let Some(cylinder) = self.pistons[motion] else { return 1.0 };
+        let v = self.fluid.speed.get(cylinder).copied().unwrap_or(0.0).abs();
+        v * self.circuit.motions[motion].time / self.circuit.fluid.cylinders[cylinder].stroke
+    }
+
     /// Seconds until a motion actuates a position switch or arrives.
     fn travel_time(&self, motion: usize) -> Option<f64> {
-        self.circuit.motions[motion].next(self.position[motion], self.direction(motion), |c| self.actuated[motion][c])
+        let seconds = self.circuit.motions[motion].next(self.position[motion], self.direction(motion), |c| self.actuated[motion][c])?;
+        Some(seconds / self.pace(motion).max(1e-9))
     }
 
     fn travel(&mut self, seconds: f64) {
         for m in 0..self.position.len() {
-            self.position[m] = self.circuit.motions[m].moved(self.position[m], self.direction(m), seconds);
+            let p = self.circuit.motions[m].moved(self.position[m], self.direction(m), seconds * self.pace(m));
+            // At an end of the way it has arrived.
+            self.position[m] = if p > 1.0 - EPS { 1.0 } else if p < EPS { 0.0 } else { p };
         }
+    }
+
+    /// The pressures and flows of the fluid power plans.
+    pub fn fluid(&self) -> &pressure::State {
+        &self.fluid
+    }
+
+    /// A valve of the fluid power plans is actuated.
+    pub fn valve(&self, valve: usize) -> bool {
+        self.valves[valve]
+    }
+
+    /// Lets the valves follow their coils and the pressures and flows follow the
+    /// valves, the sources and the places of the cylinders.
+    fn flow(&mut self) {
+        let plan = &self.circuit.fluid;
+        if plan.is_empty() {
+            return;
+        }
+        for (i, valve) in plan.valves.iter().enumerate() {
+            let on = |k: usize| valve.coils.get(k).is_some_and(|&d| self.on[d]);
+            self.valves[i] = match valve.coils.len() {
+                0 => false,
+                1 => on(0),
+                // It stays where the coil that was on last has put it.
+                _ if on(0) != on(1) => on(0),
+                _ => self.valves[i],
+            };
+        }
+        let running: Vec<bool> = plan.sources.iter().map(|s| s.drives.is_empty() || s.drives.iter().any(|&d| self.active(d))).collect();
+        let pistons: Vec<Piston> = plan
+            .cylinders
+            .iter()
+            .map(|c| match c.motion {
+                Some(m) => Piston { position: self.position[m], held: self.pistons[m].is_none() },
+                None => Piston { position: 0.0, held: true },
+            })
+            .collect();
+        self.fluid = plan.solve(&self.valves, &running, &pistons);
     }
 
     /// Puts the position switches where the motions are; `noted`: as events. True if
@@ -442,7 +599,23 @@ impl Run {
         let timers = self.circuit.devices.iter().enumerate().filter(|(_, d)| d.delay > 0.0).map(|(i, d)| self.since[i] + d.delay).filter(|t| *t > self.time + EPS);
         let trips = (0..self.heat.len()).filter_map(|g| trip::remaining(self.heat[g], self.trip_time(g))).map(|t| self.time + t);
         let moves = (0..self.position.len()).filter_map(|m| self.travel_time(m)).map(|t| self.time + t);
-        relays.chain(timers).chain(trips).chain(moves).min_by(f64::total_cmp)
+        let spins = (0..self.speed.len()).filter_map(|m| self.spin_time(m)).map(|t| self.time + t);
+        let bounces = (0..self.since.len()).filter_map(|d| self.bounce_time(d));
+        relays.chain(timers).chain(trips).chain(moves).chain(spins).chain(bounces).min_by(f64::total_cmp)
+    }
+
+    /// The part of its bounce time a device that has just switched is in: 0 to 4.
+    fn bounce(&self, device: usize) -> Option<usize> {
+        let t = self.circuit.devices[device].bounce;
+        let since = self.time - self.since[device];
+        (t > 0.0 && since < t - EPS).then(|| (since * BOUNCES / t + 1e-6).floor() as usize)
+    }
+
+    /// When the contacts of a device bounce next.
+    fn bounce_time(&self, device: usize) -> Option<f64> {
+        let part = self.bounce(device)?;
+        let t = self.circuit.devices[device].bounce;
+        (part + 1 < BOUNCES as usize).then(|| self.since[device] + (part + 1) as f64 * t / BOUNCES)
     }
 
     /// The direction a motor turns in: forward (`true`) with the phases in their
@@ -498,9 +671,14 @@ impl Run {
         }
         match b.kind {
             Kind::Diode => self.diodes[branch].then_some(Phasor::real(CLOSED)),
-            Kind::Pole { closes } => (self.actuated(b.element) == closes).then_some(Phasor::real(CLOSED)),
+            Kind::Pole { closes } => {
+                let e = &self.circuit.elements[b.element];
+                // A contact that has just closed is open while it bounces back.
+                let back = matches!(e.follow, Follow::Direct | Follow::Inverse) && self.bounce(e.device).is_some_and(|part| part % 2 == 1);
+                (self.actuated(b.element) == closes && !back).then_some(Phasor::real(CLOSED))
+            }
             Kind::Link => Some(Phasor::real(CLOSED)),
-            Kind::Load { z, .. } => Some(z.recip()),
+            Kind::Load { z, .. } => Some(self.impedance(branch, z).recip()),
             Kind::Source { r, .. } => self.converter_of(branch).is_none_or(|c| self.supplying[c]).then_some(Phasor::real(1.0 / r)),
             Kind::Input { .. } => {
                 let g = self.circuit.converters.iter().position(|c| c.input == branch).map_or(0.0, |c| self.input[c]);
@@ -537,6 +715,7 @@ impl Run {
                 self.due[d] = Some(self.time + if wanted { dev.pickup } else { dev.dropout });
             }
         }
+        self.flow();
     }
 
     /// Lets the diodes conduct in their forward direction; in a circuit of
@@ -609,6 +788,17 @@ impl Run {
     /// Current out of the secondary of a transformer.
     pub fn secondary_current(&self, transformer: usize) -> Phasor {
         self.secondary[transformer]
+    }
+
+    /// Current through a cable core, from `a` to `b`.
+    pub fn lead_current(&self, lead: usize) -> Phasor {
+        self.leads[lead]
+    }
+
+    /// The voltage a cable core loses, V, and the voltage at the end that feeds it.
+    pub fn lead_drop(&self, lead: usize) -> (f64, f64) {
+        let l = &self.circuit.leads[lead];
+        ((self.volts[l.a] - self.volts[l.b]).abs(), self.volts[l.a].abs().max(self.volts[l.b].abs()))
     }
 
     /// A node is connected to a source or a given voltage, through whatever conducts.
@@ -697,6 +887,9 @@ impl Run {
                 uf.union(b.a, b.b);
             }
         }
+        for l in c.leads.iter().filter(|l| free[l.a] && free[l.b]) {
+            uf.union(l.a, l.b);
+        }
         for t in &c.transformers {
             let nodes = [t.primary.0, t.primary.1, t.secondary.0, t.secondary.1];
             let mut first = None;
@@ -725,6 +918,15 @@ impl Run {
                 for m in [b.a, b.b].into_iter().filter(|&m| free[m]) {
                     fed[groups.group[m]] = true;
                     ac[groups.group[m]] |= alternating;
+                }
+            }
+        }
+        for l in &c.leads {
+            groups.conductance(&volts, l.a, l.b, Phasor::real(1.0 / l.ohms.max(MIN_OHMS)));
+            for (m, other) in [(l.a, l.b), (l.b, l.a)] {
+                if free[m] && !free[other] {
+                    fed[groups.group[m]] = true;
+                    ac[groups.group[m]] |= c.nodes[other].ac;
                 }
             }
         }
@@ -774,6 +976,7 @@ impl Run {
             (Some(g), None) => (volts[b.a] - volts[b.b]) * g,
             (None, _) => Phasor::ZERO,
         }).collect();
+        self.leads = c.leads.iter().map(|l| (volts[l.a] - volts[l.b]) * (1.0 / l.ohms.max(MIN_OHMS))).collect();
         self.secondary = c.transformers.iter().map(|t| ((volts[t.primary.0] - volts[t.primary.1]) * t.ratio - (volts[t.secondary.0] - volts[t.secondary.1])) * (1.0 / t.r)).collect();
         self.volts = volts;
     }

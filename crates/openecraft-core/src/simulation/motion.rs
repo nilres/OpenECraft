@@ -5,7 +5,8 @@
 //! The motions of a circuit are those the project stores
 //! (`model::simulation::Motion`) and one for every cylinder whose valve has a coil in
 //! the circuit (`Project::fluid`: the coils linked to the valve, the position switches
-//! linked to the cylinder).
+//! linked to the cylinder) or that a source of pressure reaches: the pressures of its
+//! plan move that one (`super::pressure`).
 
 use super::Circuit;
 use crate::electrofluid;
@@ -134,12 +135,15 @@ pub fn build(prj: &Project, nl: &Netlist, c: &Circuit) -> Vec<Motion> {
             continue;
         }
         let coils: Vec<usize> = valves.iter().flat_map(|v| electrofluid::linked(prj, v)).filter_map(|t| c.find_device(t)).collect();
-        let Some(&first) = coils.first() else { continue };
+        let driven = c.fluid.cylinder(&tag).is_some_and(|k| c.fluid.cylinders[k].driven);
+        if coils.is_empty() && !driven {
+            continue;
+        }
         let switches = devices(electrofluid::linked(prj, &tag));
         let ends = [(1.0 - END, 1.0), (0.0, END)];
         motions.push(Motion {
             name: tag,
-            forward: vec![first],
+            forward: coils.first().copied().into_iter().collect(),
             back: coils.get(1).copied().into_iter().collect(),
             // A valve with one coil has a spring.
             returns: coils.len() == 1,

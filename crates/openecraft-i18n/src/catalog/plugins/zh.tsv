@@ -915,6 +915,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	设置端子的层（多层端子）或跳线编号
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	设置页树的层级（导航器、PDF 书签、目录、排序）以及页码在什么范围内计数
 Sets the numbering scheme of the wires (only the given settings) and shows it	设置导线的编号方案（仅设置给定的项）并显示
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	设置仿真选项：触点闭合时是否弹跳。返回选项
 Sets the plot frame of all pages that do not choose one	设置所有未选择图框的页的图框
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	设置 PLC 在仿真中运行的程序：结构化文本 (IEC 61131-3)，可按名称或地址使用项目的输入和输出，以及定时器、计数器和边沿；程序为空时输出保持强制设置的值。返回程序中的错误
 Sets the shield and the outer diameter of a cable	设置电缆的屏蔽和外径
@@ -962,9 +963,11 @@ Simulation scenarios	仿真场景
 Simulation: assumed values	仿真：假定值
 Simulation: page in the simulated state (SVG)	仿真：仿真状态下的页 (SVG)
 Simulation: pages in the simulated state (PDF)	仿真：仿真状态下的页 (PDF)
+Simulation: pressures and flows	仿真：压力和流量
 Simulation: recorded values (CSV)	仿真：记录的值 (CSV)
 Simulation: scenarios	仿真：场景
 Simulation: timing diagram (SVG)	仿真：时序图 (SVG)
+Simulation: voltage drop of the cables	仿真：电缆的电压降
 Simulation: voltages and currents	仿真：电压和电流
 Single-line diagrams	单线图
 Single-line pages and their multi-line counterparts	单线页及其对应的多线页

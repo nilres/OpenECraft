@@ -150,14 +150,15 @@ fn the_position_of_a_motion_is_recorded_as_a_ramp() {
         run.advance_observed(0.1, &mut |r| rec.sample(r));
         rec.sample(&run);
     }
-    // Standing, the way out in a second, standing at the end: the samples on the way
-    // lie on one line.
+    // Standing, the way out in about a second (against its flow control valve),
+    // standing at the end: the samples on the way lie on one line.
     let trace = rec.traces.iter().find(|t| t.signal == clamp).unwrap();
     let q = &trace.points;
     assert_eq!(q.len(), 4, "{q:?}");
     assert!(q[0] == (0.0, 0.0) && q[1].1 == 0.0 && q[2].1 == 100.0 && q[3].1 == 100.0, "{q:?}");
-    assert!((q[2].0 - q[1].0 - 1.0).abs() < 1e-6 && q[1].0 < 0.1 && (q[3].0 - 2.0).abs() < 1e-9, "{q:?}");
-    assert!((trace.at(q[1].0 + 0.25) - 25.0).abs() < 1e-6);
+    let way = q[2].0 - q[1].0;
+    assert!((way - 1.0).abs() < 0.05 && q[1].0 < 0.1 && (q[3].0 - 2.0).abs() < 1e-9, "{q:?}");
+    assert!((trace.at(q[1].0 + way / 4.0) - 25.0).abs() < 1e-6);
     assert_eq!((trace.at(-1.0), trace.at(1.5), trace.at(5.0)), (0.0, 100.0, 100.0));
     assert!(clamp.value(&run) == 100.0);
 }
@@ -193,4 +194,30 @@ fn a_ramp_keeps_the_points_where_it_bends_and_steps_where_it_is_put_by_hand() {
     }
     assert_eq!(t.points[3..], [(4.0, 75.0), (4.0, 10.0), (6.0, 10.0)]);
     assert_eq!((t.at(3.9), t.at(4.0), t.at(5.5)), (75.0, 10.0, 10.0));
+}
+
+#[test]
+fn the_pressure_of_a_hose_is_a_signal_in_bar() {
+    let mut run = press();
+    let plan = run.circuit().fluid.clone();
+    let motion = run.circuit().motion("-MM1").unwrap();
+    let line = plan.cylinders.iter().find(|c| c.motion == Some(motion)).unwrap().cap.unwrap().line;
+    let p = Signal::Pressure(line);
+    assert_eq!((p.unit(), p.name(&run)), ("bar", format!("p {}", plan.lines[line].name)));
+    assert!(!p.digital() && !p.ramp() && p.value(&run).abs() < 1e-6);
+    let mut rec = Recorder::states(&run);
+    assert!(rec.add(&run, p) && rec.has(p));
+    let s2 = run.circuit().find_device("-S2").unwrap();
+    run.operate(s2, true);
+    for _ in 0..20 {
+        run.advance_observed(0.1, &mut |r| rec.sample(r));
+        rec.sample(&run);
+    }
+    // Out at its end the piston has the pressure of the supply behind it.
+    assert!((p.value(&run) - 6.0).abs() < 0.01, "{}", p.value(&run));
+    let trace = rec.traces.iter().find(|t| t.signal == p).unwrap();
+    assert!(trace.points.len() >= 3 && trace.at(0.0).abs() < 1e-6 && (trace.at(2.0) - 6.0).abs() < 0.01, "{:?}", trace.points);
+    // On its way the pressure is the one that moves it against its flow control valve.
+    let moving = trace.at(0.5);
+    assert!(moving > 0.5 && moving < 6.0, "{moving}");
 }

@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Bir klemensin katını (katlı klemensler) veya köprü numarasını ayarlar
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Sayfa ağacının seviyelerini (gezgin, PDF yer işaretleri, içindekiler, sıralama) ve sayfa numaralarının neyin içinde sayıldığını ayarlar
 Sets the numbering scheme of the wires (only the given settings) and shows it	Tellerin numaralandırma şemasını ayarlar (yalnızca verilen ayarlar) ve gösterir
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Simülasyonun seçeneklerini ayarlar: kontakların kapanırken sıçrayıp sıçramadığı. Seçenekleri döndürür
 Sets the plot frame of all pages that do not choose one	Kendi çerçevesini seçmeyen tüm sayfaların çizim çerçevesini ayarlar
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	PLC'nin simülasyonda çalıştırdığı programı ayarlar: projenin giriş ve çıkışlarını adla veya adresle kullanan, zamanlayıcılar, sayıcılar ve kenarlar içeren Yapılandırılmış Metin (IEC 61131-3); boş bir program çıkışları zorlanan değerlere bırakır. Programdaki hataları döndürür
 Sets the shield and the outer diameter of a cable	Bir kablonun ekranını ve dış çapını ayarlar
@@ -969,9 +970,11 @@ Simulation scenarios	Simülasyon senaryoları
 Simulation: assumed values	Simülasyon: varsayım değerleri
 Simulation: page in the simulated state (SVG)	Simülasyon: simüle edilen durumdaki sayfa (SVG)
 Simulation: pages in the simulated state (PDF)	Simülasyon: simüle edilen durumdaki sayfalar (PDF)
+Simulation: pressures and flows	Simülasyon: basınçlar ve debiler
 Simulation: recorded values (CSV)	Simülasyon: kaydedilen değerler (CSV)
 Simulation: scenarios	Simülasyon: senaryolar
 Simulation: timing diagram (SVG)	Simülasyon: zaman diyagramı (SVG)
+Simulation: voltage drop of the cables	Simülasyon: kabloların gerilim düşümü
 Simulation: voltages and currents	Simülasyon: gerilimler ve akımlar
 Single-line diagrams	Tek hat şemaları
 Single-line pages and their multi-line counterparts	Tek hat sayfaları ve bunların çok hatlı karşılıkları

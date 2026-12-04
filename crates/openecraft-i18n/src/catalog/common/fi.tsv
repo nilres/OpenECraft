@@ -106,6 +106,7 @@ Connections	Yhteydet
 Connector	Liitin
 Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
+Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
 Content	Sisältö
 Control	Ohjaus
 Control voltage	Ohjausjännite

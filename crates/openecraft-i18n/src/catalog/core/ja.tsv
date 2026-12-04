@@ -126,6 +126,7 @@ Bonding conductor {} refers to the unknown bonding point {}	ボンディング�
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
 Both ends	両端
+Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
 Brake torque	ブレーキトルク
 Brake voltage	ブレーキ電圧
@@ -1486,6 +1487,7 @@ Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: {}	ルール {}: {}
 Rule {}: {} has no variant {}	ルール {}: {} にバリアント {} はありません
 Rule {}: {} is no page macro	ルール {}: {} はページマクロではありません
+Run-up time	始動時間
 SELV, PELV, Electrical separation or none	SELV、PELV、電気的分離、なし
 SVG image (one page)	SVG 画像 (1 ページ)
 Saddle jumper	サドルジャンパー

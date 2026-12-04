@@ -31,6 +31,18 @@ pub enum Assumed {
     Time,
     /// Secondary voltage of a transformer, V.
     Secondary,
+    /// Starting current of a motor, as a multiple of its rated one.
+    Starting,
+    /// Time a motor takes to its speed, s.
+    RunUp,
+    /// Diameter of the piston of a cylinder, mm.
+    Piston,
+    /// Stroke of a cylinder, mm.
+    Stroke,
+    /// Pressure of a source, bar.
+    Pressure,
+    /// What a flow control valve lets through at a pressure loss of 1 bar, l/min.
+    Flow,
 }
 
 impl Assumed {
@@ -40,6 +52,12 @@ impl Assumed {
             Assumed::Voltage => tr("Voltage"),
             Assumed::Time => tr("Time setting"),
             Assumed::Secondary => tr("Secondary voltage"),
+            Assumed::Starting => tr("Starting current ratio"),
+            Assumed::RunUp => tr("Run-up time"),
+            Assumed::Piston => tr("Piston diameter"),
+            Assumed::Stroke => tr("Stroke"),
+            Assumed::Pressure => tr("Operating pressure"),
+            Assumed::Flow => tr("Flow rate"),
         }
     }
 
@@ -50,6 +68,12 @@ impl Assumed {
             Assumed::Voltage => "voltage",
             Assumed::Time => "time_setting",
             Assumed::Secondary => "secondary_voltage",
+            Assumed::Starting => "starting_ratio",
+            Assumed::RunUp => "runup_time",
+            Assumed::Piston => "piston_diameter",
+            Assumed::Stroke => "stroke",
+            Assumed::Pressure => "operating_pressure",
+            Assumed::Flow => "flow_rate",
         }
     }
 
@@ -57,7 +81,11 @@ impl Assumed {
         match self {
             Assumed::Power => "W",
             Assumed::Voltage | Assumed::Secondary => "V",
-            Assumed::Time => "s",
+            Assumed::Time | Assumed::RunUp => "s",
+            Assumed::Starting => "",
+            Assumed::Piston | Assumed::Stroke => "mm",
+            Assumed::Pressure => "bar",
+            Assumed::Flow => "l/min",
         }
     }
 }
@@ -70,7 +98,7 @@ pub struct Assumption {
     pub value: f64,
 }
 
-fn number(prj: &Project, tag: &str, key: &str) -> Option<f64> {
+pub(super) fn number(prj: &Project, tag: &str, key: &str) -> Option<f64> {
     stored(prj, &Object::Device(tag.into()), key)?.trim().replace(',', ".").parse().ok()
 }
 
@@ -128,6 +156,25 @@ pub(super) fn of_load(prj: &Project, tag: &str, kind: FnKind, u: f64, three_phas
     Rating { power: power.max(1e-6), cos, voltage, assumed: found.is_none() }
 }
 
+/// Starting current of a motor as a multiple of its rated one and the time it takes
+/// to its speed in s, as far as the device or its part tells them.
+pub(super) fn start(prj: &Project, tag: &str, kind: FnKind) -> (Option<f64>, Option<f64>) {
+    let locked = || {
+        let part = part_of(prj, tag, kind)?;
+        let text = part.tech_value("Locked rotor current")?;
+        let rated = parse_current(&part.current).map(f64::from);
+        match (value_with_unit(text, "A").map(f64::from), rated) {
+            (Some(amps), Some(rated)) if amps > rated => Some(amps / rated),
+            _ => {
+                let from = text.find(|c: char| c.is_ascii_digit())?;
+                text[from..].chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',')).collect::<String>().replace(',', ".").parse().ok()
+            }
+        }
+    };
+    let ratio = number(prj, tag, "device.starting_ratio").or_else(locked).filter(|r| *r >= 1.0);
+    (ratio, number(prj, tag, "device.runup_time").filter(|t| *t > 0.0))
+}
+
 /// Voltage of a battery or a generator.
 pub(super) fn source_voltage(prj: &Project, tag: &str, kind: FnKind) -> Option<f64> {
     number(prj, tag, "device.rated_voltage").or_else(|| part_of(prj, tag, kind).and_then(|p| parse_voltage(&p.voltage)).map(f64::from))
@@ -180,6 +227,17 @@ pub(super) fn transformer(prj: &Project, tag: &str) -> TransformerData {
 pub(super) fn times(prj: &Project, tag: &str) -> (f64, f64, Option<f64>) {
     let ms = |key: &str, default: f64| number(prj, tag, key).map(|v| v / 1000.0).unwrap_or(default).max(0.001);
     (ms("device.pickup_time", 0.02), ms("device.dropout_time", 0.01), number(prj, tag, "device.time_setting").filter(|t| *t >= 0.0))
+}
+
+/// Time the contacts of a device bounce for when they close, s: the one set on it,
+/// otherwise a typical one of what moves it.
+pub(super) fn bounce(prj: &Project, tag: &str, drive: super::Drive) -> f64 {
+    let typical = match drive {
+        super::Drive::Coil => 0.003,
+        super::Drive::Hand => 0.005,
+        _ => 0.0,
+    };
+    number(prj, tag, "device.bounce_time").map(|ms| ms / 1000.0).unwrap_or(typical).max(0.0)
 }
 
 /// The time function set on a device: `Some(true)` on-delay, `Some(false)` off-delay.

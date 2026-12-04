@@ -271,6 +271,7 @@ Bend radius in drag chains	Enerji zincirlerinde bükülme yarıçapı
 Bend radius tubes	Bükme yarıçapı tüpler
 Bend radius wires	Bükme yarıçapı teller
 Block {}	Blok {}
+Blocked	Bloke
 Bonding conductor	Kuşaklama iletkeni
 Bonding points	Kuşaklama noktaları
 Border	Kenarlık
@@ -919,6 +920,7 @@ Floor	Taban
 Floor above ground	Zeminden yükseklik
 Floor plan with {} walls	{} duvarlı kat planı
 Floor-standing part	Zemine konan parça
+Flow: {} l/min	Debi: {} l/min
 Fluid and process	Akışkan ve proses
 Follows its condition: use Apply conditions	Koşuluna uyar: Koşulları uygula'yı kullanın
 Font	Yazı tipi
@@ -1764,6 +1766,7 @@ Pin-out	Pin dizilimi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Pipe run {} mm – double-click or Enter to finish	Boru güzergâhı {} mm – bitirmek için çift tıklayın veya Enter'a basın
+Piston speed: {} m/s	Piston hızı: {} m/s
 Pitch	Eğim
 Pitch X / Y	Aralık X / Y
 Place a comment on the page	Sayfaya bir yorum yerleştir
@@ -1842,6 +1845,7 @@ Power: {} W	Güç: {} W
 Pre-planning (CSV, Excel)	Ön planlama (CSV, Excel)
 Prefix	Önek
 Press a key…	Bir tuşa basın…
+Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
 Previous item	Önceki öğe
 Previous page tab	Önceki sayfa sekmesi
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Güzergâhla
 Spare terminals	Yedek klemensler
 Special text	Özel metin
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Özel metin: {page} veya {prop:Name} gibi proje ve sayfa özellikleri sayfa çizilirken doldurulur
+Speed: {} %	Hız: {} %
 Split down	Aşağı böl
 Split right	Sağa böl
 Stairs	Merdivenler
@@ -2672,6 +2677,7 @@ View buttons	Görünüm düğmeleri
 Visible	Görünür
 Voltage (line to line)	Gerilim (fazlar arası)
 Voltage at maximum power	Maksimum güçteki gerilim
+Voltage drop: {} V ({} %)	Gerilim düşümü: {} V ({} %)
 Voltage: {} V AC	Gerilim: {} V AC
 Voltage: {} V DC	Gerilim: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, IFC dışa aktarımlarının arsasına yazılır

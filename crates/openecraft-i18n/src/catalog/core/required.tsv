@@ -164,6 +164,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialausgleichsl
 Bonding conductor {} – {} has no cross-section	Potentialausgleichsleiter {} – {} hat keinen Querschnitt	Le conducteur d'équipotentialité {} – {} n'a pas de section	El conductor equipotencial {} – {} no tiene sección
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialausgleichsleiter {} – {} hat {} mm², mindestens {} mm² sind erforderlich	Le conducteur d'équipotentialité {} – {} a {} mm², au moins {} mm² sont requis	El conductor equipotencial {} – {} tiene {} mm², se requieren al menos {} mm²
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
+Bounce time	Prellzeit	Temps de rebond	Tiempo de rebote
 Bracket	Halter	Support	Soporte
 Braided sleeve	Geflechtschlauch	Gaine tressée	Funda trenzada
 Brake (electromagnetic)	Bremse (elektromagnetisch)	Frein (électromagnétique)	Freno (electromagnético)
@@ -1716,6 +1717,7 @@ Rule {}: no macro {}	Regel {}: kein Makro {}	Règle {} : aucune macro {}	Regla {
 Rule {}: {}	Regel {}: {}	Règle {} : {}	Regla {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} hat keine Variante {}	Règle {} : {} n'a pas de variante {}	Regla {}: {} no tiene variante {}
 Rule {}: {} is no page macro	Regel {}: {} ist kein Seitenmakro	Règle {} : {} n'est pas une macro de page	Regla {}: {} no es una macro de página
+Run-up time	Hochlaufzeit	Temps de démarrage	Tiempo de arranque
 SELV, PELV, Electrical separation or none	SELV, PELV, Schutztrennung oder keine	TBTS, TBTP, Séparation électrique ou aucune	MBTS, MBTP, Separación eléctrica o ninguna
 SVG image (one page)	SVG-Bild (eine Seite)	Image SVG (une page)	Imagen SVG (una página)
 Saddle jumper	Steckbrücke	Pont enfichable	Puente enchufable

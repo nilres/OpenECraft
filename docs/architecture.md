@@ -138,7 +138,11 @@ Layers, bottom up (a module may use its own layer and the layers below):
    is how the protective devices of a run trip by their characteristics of
    `protection`; `simulation::motion` is what the circuit moves: the cylinders of
    the fluid plan (`electrofluid`) and the motions of the project with the position
-   switches they actuate), …
+   switches they actuate; `simulation::leads` are the cores of the cables with a
+   length, whose resistance parts a net into the nodes they join, and
+   `simulation::pressure` are the pressures and flows of the fluid power plans
+   (`fluid`): the hose lines as nodes with the valves, fittings and cylinders between
+   them, solved like the circuit (`simulation::solve`)), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`

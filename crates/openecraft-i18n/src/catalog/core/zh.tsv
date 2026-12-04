@@ -125,6 +125,7 @@ Bonding conductor {} refers to the unknown bonding point {}	等电位联结导�
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
 Both ends	两端
+Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
 Brake torque	制动转矩
 Brake voltage	制动电压
@@ -1484,6 +1485,7 @@ Rule {}: no macro {}	规则 {}：没有宏 {}
 Rule {}: {}	规则 {}：{}
 Rule {}: {} has no variant {}	规则 {}：{} 没有变体 {}
 Rule {}: {} is no page macro	规则 {}：{} 不是页宏
+Run-up time	启动时间
 SELV, PELV, Electrical separation or none	SELV、PELV、电气隔离或无
 SVG image (one page)	SVG 图像（一页）
 Saddle jumper	鞍形跳线

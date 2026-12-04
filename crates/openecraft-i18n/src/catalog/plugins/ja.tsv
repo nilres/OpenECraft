@@ -915,6 +915,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	端子の段 (多段端子) またはジャンパー番号を設定します
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	ページツリーのレベル (ナビゲーター、PDF ブックマーク、目次、並べ替え) と、ページ番号を数える範囲を設定します
 Sets the numbering scheme of the wires (only the given settings) and shows it	電線の番号付けスキームを設定 (指定した設定のみ) して表示します
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	シミュレーションのオプションを設定します: 接点が閉じるときにバウンスするかどうか。オプションを返します
 Sets the plot frame of all pages that do not choose one	図枠を選択していないすべてのページの図枠を設定します
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	シミュレーションで PLC が実行するプログラムを設定します: ストラクチャードテキスト (IEC 61131-3)。プロジェクトの入力と出力を名前またはアドレスで指定でき、タイマー、カウンター、エッジを使用できます。空のプログラムでは、出力は強制された値のままになります。プログラムの問題点を返します
 Sets the shield and the outer diameter of a cable	ケーブルのシールドと外径を設定します
@@ -962,9 +963,11 @@ Simulation scenarios	シミュレーションシナリオ
 Simulation: assumed values	シミュレーション: 推定値
 Simulation: page in the simulated state (SVG)	シミュレーション: シミュレーション状態のページ (SVG)
 Simulation: pages in the simulated state (PDF)	シミュレーション: シミュレーション状態のページ (PDF)
+Simulation: pressures and flows	シミュレーション: 圧力と流量
 Simulation: recorded values (CSV)	シミュレーション: 記録した値 (CSV)
 Simulation: scenarios	シミュレーション: シナリオ
 Simulation: timing diagram (SVG)	シミュレーション: タイムチャート (SVG)
+Simulation: voltage drop of the cables	シミュレーション: ケーブルの電圧降下
 Simulation: voltages and currents	シミュレーション: 電圧と電流
 Single-line diagrams	単線結線図
 Single-line pages and their multi-line counterparts	単線ページと対応する複線ページ

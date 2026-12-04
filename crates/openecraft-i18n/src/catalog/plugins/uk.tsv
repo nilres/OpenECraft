@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Задає ярус (багатоярусні клеми) або номер перемички клеми
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Задає рівні дерева сторінок (навігатор, закладки PDF, зміст, сортування) і те, в межах чого рахуються номери сторінок
 Sets the numbering scheme of the wires (only the given settings) and shows it	Задає схему нумерації проводів (лише задані параметри) і показує її
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Задає параметри симуляції: чи брязкотять контакти під час замикання. Повертає параметри
 Sets the plot frame of all pages that do not choose one	Задає рамку аркуша для всіх сторінок, які не вибирають власну
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Задає програму, яку ПЛК виконує в симуляції: структурований текст (IEC 61131-3) із входами та виходами проєкту за іменем або адресою, таймерами, лічильниками та детекторами фронтів; за порожньої програми виходи визначаються тим, що задано примусово. Повертає помилки в ній
 Sets the shield and the outer diameter of a cable	Задає екран і зовнішній діаметр кабелю
@@ -969,9 +970,11 @@ Simulation scenarios	Сценарії симуляції
 Simulation: assumed values	Симуляція: прийняті значення
 Simulation: page in the simulated state (SVG)	Симуляція: сторінка зі станом симуляції (SVG)
 Simulation: pages in the simulated state (PDF)	Симуляція: сторінки зі станом симуляції (PDF)
+Simulation: pressures and flows	Симуляція: тиски та витрати
 Simulation: recorded values (CSV)	Симуляція: записані значення (CSV)
 Simulation: scenarios	Симуляція: сценарії
 Simulation: timing diagram (SVG)	Симуляція: часова діаграма (SVG)
+Simulation: voltage drop of the cables	Симуляція: спад напруги в кабелях
 Simulation: voltages and currents	Симуляція: напруги та струми
 Single-line diagrams	Однолінійні схеми
 Single-line pages and their multi-line counterparts	Однолінійні сторінки та їхні багатолінійні відповідники

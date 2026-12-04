@@ -57,6 +57,38 @@ fn a_lamp_lights_while_its_button_is_pressed() {
 }
 
 #[test]
+fn a_contact_that_closes_bounces_when_the_project_asks_for_it() {
+    let mut k = lamp_circuit();
+    let lit = |k: &Kit| {
+        let mut run = run_of(&k.prj);
+        let (s1, p1) = (dev(&run, "-S1"), element(&run, "-P1"));
+        run.operate(s1, true);
+        // The lamp at the start and in the middle of every millisecond after it.
+        let mut seen = vec![run.works(p1)];
+        run.advance(0.0005);
+        for _ in 0..6 {
+            seen.push(run.works(p1));
+            run.advance(0.001);
+        }
+        // Let go, the contact opens at once.
+        run.operate(s1, false);
+        seen.push(run.works(p1));
+        run.advance(0.01);
+        seen.push(run.works(p1));
+        seen
+    };
+    assert_eq!(lit(&k), [true, true, true, true, true, true, true, false, false]);
+    k.prj.simulation.bounce = true;
+    // A push button bounces for 5 ms: closed, open, closed, open and closed for good.
+    assert_eq!(lit(&k), [true, true, false, true, false, true, true, false, false]);
+    // The time set on the device counts.
+    k.prj.devices.entry("-S1".into()).or_default().values.insert("device.bounce_time".into(), "10".into());
+    assert_eq!(lit(&k), [true, true, true, false, false, true, true, false, false]);
+    let run = run_of(&k.prj);
+    assert_eq!(run.circuit().devices[dev(&run, "-S1")].bounce, 0.01);
+}
+
+#[test]
 fn the_net_behind_an_open_contact_is_not_fed() {
     let k = lamp_circuit();
     let mut run = run_of(&k.prj);
@@ -419,9 +451,13 @@ fn the_star_delta_starter_changes_to_delta_after_its_time() {
     run.operate(start, false);
     run.advance(0.5);
     assert!(run.is_on(k1) && run.is_on(k2) && !run.is_on(k3) && run.is_on(k4), "star");
-    let star = run.element_current(motor);
     assert!(run.works(motor), "230 V at windings made for 400 V");
-    run.advance(3.0);
+    // With a third of its torque the motor is still on its way to its speed.
+    let starting = run.element_current(motor);
+    run.advance(2.0);
+    let star = run.element_current(motor);
+    assert!(starting > 2.0 * star, "{starting} {star}");
+    run.advance(1.0);
     assert!(run.is_on(k1) && !run.is_on(k2) && run.is_on(k3), "delta after the time of -K4");
     let delta = run.element_current(motor);
     // 3.4 A in the lines means 3.4 / √3 in each winding; in star a third of the line current.
@@ -431,6 +467,111 @@ fn the_star_delta_starter_changes_to_delta_after_its_time() {
     run.operate(dev(&run, "-Q1"), false);
     run.advance(0.5);
     assert!(![k1, k2, k3].iter().any(|&d| run.is_on(d)) && !run.works(motor));
+}
+
+/// A three-phase motor of 4 kW behind the contactor -K1 and the motor protection
+/// switch -Q1 (set to 8.5 A), switched by -S1.
+fn motor_circuit() -> Kit {
+    let mut k = Kit::new();
+    let phases = [("pot_l1", 100.0), ("pot_l2", 108.0), ("pot_l3", 116.0)].map(|(key, x)| k.sym(key, x, 20.0, "", ""));
+    let q1 = k.sym("mps3", 100.0, 40.0, "-Q1", "");
+    let k1 = k.sym("main3", 100.0, 80.0, "-K1", "");
+    let m1 = k.sym("motor3", 100.0, 130.0, "-M1", "");
+    for (i, phase) in phases.into_iter().enumerate() {
+        k.wire((phase, ""), (q1, ["1", "3", "5"][i]));
+        k.wire((q1, ["2", "4", "6"][i]), (k1, ["1", "3", "5"][i]));
+        k.wire((k1, ["2", "4", "6"][i]), (m1, ["U1", "V1", "W1"][i]));
+    }
+    let plus = k.sym("pot_24", 200.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 200.0, 120.0, "", "");
+    let s1 = k.sym("sel", 220.0, 40.0, "-S1", "");
+    let coil = k.sym("coil", 220.0, 80.0, "-K1", "");
+    k.wire((plus, ""), (s1, "13"));
+    k.wire((s1, "14"), (coil, "A1"));
+    k.wire((coil, "A2"), (minus, ""));
+    k.part("-M1", FnKind::Motor3, "U1 V1 W1 PE", |p| {
+        p.voltage = "400 V".into();
+        p.power = "4 kW".into();
+        p.current = "8.5 A".into();
+        p.tech_data = "cos phi: 0.82\nLocked rotor current: 6 x In".into();
+    });
+    k.part("-Q1", FnKind::MotorProtection, "1 2 3 4 5 6", |p| {
+        p.current = "8.5 A".into();
+        p.tech_data = "Setting range: 6.3-10 A".into();
+    });
+    k
+}
+
+#[test]
+fn a_motor_takes_its_starting_current_until_it_is_at_its_speed() {
+    let k = motor_circuit();
+    let mut run = run_of(&k.prj);
+    let c = run.circuit();
+    let (motor, s1) = (element(&run, "-M1"), dev(&run, "-S1"));
+    let machine = c.machine(motor).unwrap();
+    assert_eq!((c.machines[machine].ratio, c.machines[machine].runup), (6.0, circuit::RUN_UP));
+    // The time is assumed, the ratio is data of the part.
+    assert!(c.assumptions.iter().any(|a| a.device == "-M1" && a.what == Assumed::RunUp));
+    assert!(!c.assumptions.iter().any(|a| a.what == Assumed::Starting));
+    assert_eq!(run.speed(machine), 0.0);
+    run.operate(s1, true);
+    run.advance(0.03);
+    let rated = run.element_current(motor) / 6.0;
+    assert!(near(run.element_current(motor), 6.0 * rated) && rated > 5.0, "{rated}");
+    // Half way the current has fallen by a quarter of what the start adds.
+    run.advance(0.25);
+    let speed = run.speed(machine);
+    assert!(speed > 0.45 && speed < 0.55, "{speed}");
+    let amps = run.element_current(motor);
+    assert!(amps > (1.0 + 5.0 * 0.64) * rated && amps < (1.0 + 5.0 * 0.85) * rated, "{amps}");
+    let id = run.circuit().elements[motor].id;
+    let reading = probe::symbol(&run, id).unwrap().speed.unwrap();
+    assert!(reading > 45.0 && reading < 55.0, "an instrument reads it in percent: {reading}");
+    run.advance(0.4);
+    assert_eq!(run.speed(machine), 1.0);
+    assert_eq!(probe::symbol(&run, id).unwrap().speed, Some(100.0));
+    assert!(near(run.element_current(motor), rated));
+    assert!(run.trips().is_empty(), "a start is no overload");
+    // Switched off it runs down; switched on again on its way it starts from there.
+    run.operate(s1, false);
+    run.advance(0.3);
+    assert!(run.speed(machine) > 0.3 && run.speed(machine) < 0.5, "{}", run.speed(machine));
+    run.operate(s1, true);
+    run.advance(0.03);
+    assert!(run.element_current(motor) < 5.9 * rated && run.element_current(motor) > 4.0 * rated);
+}
+
+#[test]
+fn a_motor_that_is_on_at_rest_runs_at_its_speed() {
+    let mut k = motor_circuit();
+    // The selector switch bridged: the contactor is on from the start.
+    let (s1, coil) = (k.prj.pages[0].symbols[8].id, k.prj.pages[0].symbols[9].id);
+    let plus = k.prj.pages[0].symbols[6].id;
+    assert_eq!(k.prj.pages[0].symbols[8].tag, "-S1");
+    let _ = s1;
+    k.wire((plus, ""), (coil, "A1"));
+    let run = run_of(&k.prj);
+    let motor = element(&run, "-M1");
+    assert_eq!(run.speed(run.circuit().machine(motor).unwrap()), 1.0);
+    assert!(run.element_current(motor) < 10.0, "{}", run.element_current(motor));
+}
+
+#[test]
+fn a_blocked_motor_trips_its_protection() {
+    let k = motor_circuit();
+    let mut run = run_of(&k.prj);
+    let (m1, q1, s1) = (dev(&run, "-M1"), dev(&run, "-Q1"), dev(&run, "-S1"));
+    run.set_fault(m1, Some(Fault::Blocked));
+    run.operate(s1, true);
+    run.advance(0.5);
+    let motor = element(&run, "-M1");
+    assert_eq!(run.speed(run.circuit().machine(motor).unwrap()), 0.0);
+    assert!(run.element_current(motor) > 40.0, "six times 8.5 A for as long as it is on");
+    assert!(run.is_on(q1));
+    run.advance(60.0);
+    assert!(!run.is_on(q1), "the motor protection switch has tripped");
+    assert_eq!(run.trips().len(), 1);
+    assert!(run.trips()[0].time > 1.0, "{}", run.trips()[0].time);
 }
 
 #[test]

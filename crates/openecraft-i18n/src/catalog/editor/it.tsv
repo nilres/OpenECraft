@@ -271,6 +271,7 @@ Bend radius in drag chains	Raggio di curvatura nelle catene portacavi
 Bend radius tubes	Raggio di curvatura tubi
 Bend radius wires	Raggio di curvatura conduttori
 Block {}	Blocco {}
+Blocked	Bloccato
 Bonding conductor	Conduttore equipotenziale
 Bonding points	Punti di collegamento equipotenziale
 Border	Bordo
@@ -919,6 +920,7 @@ Floor	Fondo
 Floor above ground	Pavimento sopra il terreno
 Floor plan with {} walls	Pianta con {} pareti
 Floor-standing part	Articolo a pavimento
+Flow: {} l/min	Portata: {} l/min
 Fluid and process	Fluidi e processo
 Follows its condition: use Apply conditions	Segue la sua condizione: usa Applica condizioni
 Font	Carattere
@@ -1764,6 +1766,7 @@ Pin-out	Piedinatura
 Pipe run	Percorso tubazioni
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percorso tubazioni su una parete, il soffitto o il pavimento del locale, lungo cui vengono instradati tubi flessibili, tubi e tubazioni: fai clic sugli angoli, doppio clic o Enter per terminare
 Pipe run {} mm – double-click or Enter to finish	Percorso tubazioni {} mm – doppio clic o Enter per terminare
+Piston speed: {} m/s	Velocità del pistone: {} m/s
 Pitch	Pendenza
 Pitch X / Y	Passo X / Y
 Place a comment on the page	Inserisci un commento sulla pagina
@@ -1842,6 +1845,7 @@ Power: {} W	Potenza: {} W
 Pre-planning (CSV, Excel)	Preprogettazione (CSV, Excel)
 Prefix	Prefisso
 Press a key…	Premi un tasto…
+Pressure: {} bar	Pressione: {} bar
 Preview	Anteprima
 Previous item	Elemento precedente
 Previous page tab	Scheda pagina precedente
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Spazio lasci
 Spare terminals	Morsetti di riserva
 Special text	Testo speciale
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Testo speciale: le proprietà di progetto e di pagina come {page} o {prop:Name} vengono compilate quando la pagina viene disegnata
+Speed: {} %	Velocità: {} %
 Split down	Dividi in basso
 Split right	Dividi a destra
 Stairs	Scale
@@ -2672,6 +2677,7 @@ View buttons	Pulsanti di visualizzazione
 Visible	Visibile
 Voltage (line to line)	Tensione (concatenata)
 Voltage at maximum power	Tensione alla potenza massima
+Voltage drop: {} V ({} %)	Caduta di tensione: {} V ({} %)
 Voltage: {} V AC	Tensione: {} V AC
 Voltage: {} V DC	Tensione: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, scritta nel sito delle esportazioni IFC

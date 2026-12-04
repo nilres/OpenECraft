@@ -923,6 +923,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Ustawia piętro (zaciski wielopiętrowe) lub numer mostka zacisku
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Ustawia poziomy drzewa stron (nawigator, zakładki PDF, spis treści, sortowanie) oraz to, w obrębie czego liczone są numery stron
 Sets the numbering scheme of the wires (only the given settings) and shows it	Ustawia schemat numeracji przewodów (tylko podane ustawienia) i wyświetla go
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Ustawia opcje symulacji: czy styki drgają przy zamykaniu. Zwraca opcje
 Sets the plot frame of all pages that do not choose one	Ustawia ramkę rysunku wszystkich stron, które nie wybierają własnej
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Ustawia program wykonywany przez PLC w symulacji: tekst strukturalny (IEC 61131-3) z wejściami i wyjściami projektu według nazwy lub adresu, timerami, licznikami i zboczami; pusty program pozostawia wyjścia temu, co wymuszono. Zwraca to, co jest w nim błędne
 Sets the shield and the outer diameter of a cable	Ustawia ekran i średnicę zewnętrzną kabla
@@ -970,9 +971,11 @@ Simulation scenarios	Scenariusze symulacji
 Simulation: assumed values	Symulacja: wartości przyjęte
 Simulation: page in the simulated state (SVG)	Symulacja: strona w stanie symulowanym (SVG)
 Simulation: pages in the simulated state (PDF)	Symulacja: strony w stanie symulowanym (PDF)
+Simulation: pressures and flows	Symulacja: ciśnienia i przepływy
 Simulation: recorded values (CSV)	Symulacja: zarejestrowane wartości (CSV)
 Simulation: scenarios	Symulacja: scenariusze
 Simulation: timing diagram (SVG)	Symulacja: wykres czasowy (SVG)
+Simulation: voltage drop of the cables	Symulacja: spadek napięcia w kablach
 Simulation: voltages and currents	Symulacja: napięcia i prądy
 Single-line diagrams	Schematy jednokreskowe
 Single-line pages and their multi-line counterparts	Strony jednokreskowe i ich odpowiedniki wielokreskowe

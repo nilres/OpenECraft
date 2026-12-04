@@ -271,6 +271,7 @@ Bend radius in drag chains	Böjradie i släpkedjor
 Bend radius tubes	Böjradie slangar
 Bend radius wires	Böjradie ledningar
 Block {}	Block {}
+Blocked	Blockerad
 Bonding conductor	Potentialutjämningsledare
 Bonding points	Anslutningspunkter för potentialutjämning
 Border	Kantlinje
@@ -919,6 +920,7 @@ Floor	Golv
 Floor above ground	Golv över mark
 Floor plan with {} walls	Planritning med {} väggar
 Floor-standing part	Golvstående artikel
+Flow: {} l/min	Flöde: {} l/min
 Fluid and process	Fluid och process
 Follows its condition: use Apply conditions	Följer sitt villkor: använd Tillämpa villkor
 Font	Teckensnitt
@@ -1764,6 +1766,7 @@ Pin-out	Stiftbeläggning
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Pipe run {} mm – double-click or Enter to finish	Rörgata {} mm – dubbelklicka eller tryck på Enter för att avsluta
+Piston speed: {} m/s	Kolvhastighet: {} m/s
 Pitch	Taklutning
 Pitch X / Y	Delning X / Y
 Place a comment on the page	Placera en kommentar på sidan
@@ -1842,6 +1845,7 @@ Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
 Prefix	Prefix
 Press a key…	Tryck på en tangent…
+Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
 Previous item	Föregående objekt
 Previous page tab	Föregående sidflik
@@ -2324,6 +2328,7 @@ Space kept free of routes, or for one class only: click two corners	Utrymme som 
 Spare terminals	Reservplintar
 Special text	Specialtext
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtext: projekt- och sidegenskaper som {page} eller {prop:Name} fylls i när sidan ritas
+Speed: {} %	Varvtal: {} %
 Split down	Dela nedåt
 Split right	Dela åt höger
 Stairs	Trappor
@@ -2672,6 +2677,7 @@ View buttons	Visningsknappar
 Visible	Synligt
 Voltage (line to line)	Spänning (huvudspänning)
 Voltage at maximum power	Spänning vid maximal effekt
+Voltage drop: {} V ({} %)	Spänningsfall: {} V ({} %)
 Voltage: {} V AC	Spänning: {} V AC
 Voltage: {} V DC	Spänning: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, skrivs in i tomten vid IFC-export

@@ -235,3 +235,40 @@ fn motions_are_listed_set_and_deleted_and_the_state_tells_where_they_are() {
     run(&mut s, "delete_simulation_motion", json!({ "name": "Lift" })).unwrap();
     assert!(run(&mut s, "delete_simulation_motion", json!({ "name": "Lift" })).unwrap_err().contains("No motion named Lift"));
 }
+
+#[test]
+fn the_options_are_set_and_the_state_tells_cables_motors_and_hoses() {
+    let mut s = with_project(sample::example("pneumatic_press").unwrap());
+    assert_eq!(run(&mut s, "set_simulation_options", json!({})).unwrap(), json!({ "contact_bounce": false }));
+    assert_eq!(run(&mut s, "set_simulation_options", json!({ "contact_bounce": true })).unwrap(), json!({ "contact_bounce": true }));
+    assert!(s.project().unwrap().simulation.bounce);
+    assert_eq!(run(&mut s, "set_simulation_options", json!({ "contact_bounce": false })).unwrap(), json!({ "contact_bounce": false }));
+    // The clamp on its way: its hoses carry a flow, the press stands.
+    let v = run(&mut s, "simulate", json!({ "steps": "set -S2 on; wait 0.5" })).unwrap();
+    let state = &v["state"];
+    let hoses = state["hoses"].as_array().unwrap();
+    assert!(hoses.iter().all(|h| h["name"].as_str().unwrap().starts_with('H')), "{hoses:?}");
+    assert!(hoses.iter().any(|h| h["pressure"].as_f64().unwrap() > 5.0) && hoses.iter().any(|h| h["flow"].as_f64().unwrap() > 0.0), "{hoses:?}");
+    let cylinders = state["cylinders"].as_array().unwrap();
+    assert_eq!(cylinders.len(), 2);
+    assert!(cylinders[0]["tag"].as_str().unwrap().ends_with("-MM1") && cylinders[0]["speed"].as_f64().unwrap() > 0.05 && cylinders[1]["speed"] == 0.0, "{cylinders:?}");
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let pressures = (s.plugins.report("simulation_pressures").unwrap().run)(prj, &an).unwrap();
+    assert!(pressures.rows.len() >= hoses.len() && pressures.rows[0][0] == "At rest", "{:?}", pressures.rows.first());
+    // The conveyor: its motor at its speed behind 15 m of cable.
+    let mut s = with_project(sample::demo_project());
+    let v = run(&mut s, "simulate", json!({ "steps": "press -S3; wait 0.2; release -S3; wait 2; expect -M1 forward" })).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
+    assert_eq!(device(&v["state"]["devices"], "-M1")["speed"], 100.0);
+    assert!(device(&v["state"]["devices"], "-K1").get("speed").is_none());
+    let cables = v["state"]["cables"].as_array().unwrap();
+    assert!(cables.iter().all(|c| c["cable"].as_str().unwrap().ends_with("-W1")), "{cables:?}");
+    let loaded: Vec<&Value> = cables.iter().filter(|c| c["current"].as_f64().unwrap() > 0.1).collect();
+    assert!(loaded.len() >= 3 && loaded.iter().all(|c| c["voltage_drop"].as_f64().unwrap() > 0.0), "{cables:?}");
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let drop = (s.plugins.report("simulation_voltage_drop").unwrap().run)(prj, &an).unwrap();
+    assert!(drop.rows.iter().any(|r| r[1].ends_with("-W1") && r[3] == "15 m"), "{:?}", drop.rows.first());
+    assert!(run(&mut s, "simulate", json!({})).unwrap()["state"].get("hoses").is_none(), "no fluid power plan");
+}

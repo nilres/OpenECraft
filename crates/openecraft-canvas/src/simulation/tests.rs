@@ -46,3 +46,17 @@ fn a_cylinder_shows_its_position_under_the_pointer() {
     let reading = Reading { name: "-MM1".into(), position: Some(40.0), ..Default::default() };
     assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["-MM1", "Position: 40 %"]);
 }
+
+#[test]
+fn a_cable_a_motor_and_a_hose_show_what_only_they_have() {
+    let reading = Reading { name: "W1".into(), voltage: Some(22.5), current: Some(0.8), drop: Some((1.5, 6.25)), ..Default::default() };
+    assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["W1", "Voltage: 22.5 V DC", "Current: 0.8 A", "Voltage drop: 1.5 V (6.25 %)"]);
+    let reading = Reading { name: "-M1".into(), voltage: Some(400.0), alternating: true, speed: Some(50.2), forward: Some(true), ..Default::default() };
+    assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["-M1", "Voltage: 400 V AC", "Speed: 50 %", "Turns forward"]);
+    let reading = Reading { name: "H3".into(), pressure: Some(5.9), flow: Some(4.8), ..Default::default() };
+    assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["H3", "Pressure: 5.9 bar", "Flow: 4.8 l/min"]);
+    let reading = Reading { name: "-MM1".into(), position: Some(40.0), pressure: Some(6.0), flow: Some(4.8), velocity: Some(0.1), ..Default::default() };
+    assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["-MM1", "Position: 40 %", "Pressure: 6 bar", "Flow: 4.8 l/min", "Piston speed: 0.1 m/s"]);
+    let reading = Reading { name: "-QM1".into(), pressure: Some(6.0), flow: Some(0.0), actuated: Some(true), ..Default::default() };
+    assert_eq!(drawn(|ui| reading_ui(ui, &reading)), ["-QM1", "Pressure: 6 bar", "Flow: 0 l/min", "Actuated"]);
+}

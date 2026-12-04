@@ -484,6 +484,14 @@ impl App {
                 ui.weak(tr("Run the simulation to operate the push buttons and switches on the page and to see which wires are live."));
             }
             ui.separator();
+            let mut bounce = self.session.prj.simulation.bounce;
+            if ui.checkbox(&mut bounce, tr("Contacts bounce when they close")).changed() {
+                let args = Map::from_iter([("contact_bounce".to_string(), bounce.into())]);
+                if let Err(e) = self.simulation_command("set_simulation_options", &args) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            ui.separator();
             self.simulation_motions(ui, &ctx);
             ui.separator();
             self.simulation_scenarios(ui, &ctx);
@@ -505,7 +513,8 @@ impl App {
                         goto = row.place;
                     }
                     tag.context_menu(|ui| {
-                        for kind in [Fault::Short, Fault::Open, Fault::Earth] {
+                        let blocked = row.motor.then_some(Fault::Blocked);
+                        for kind in [Fault::Short, Fault::Open, Fault::Earth].into_iter().chain(blocked) {
                             if ui.selectable_label(row.fault == Some(kind), fault_title(kind)).clicked() {
                                 fault = Some((row.device, Some(kind)));
                                 ui.close();

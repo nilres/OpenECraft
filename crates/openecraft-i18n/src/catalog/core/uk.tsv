@@ -130,6 +130,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Провідник �
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
 Both ends	Обидва кінці
+Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
 Brake torque	Гальмівний момент
 Brake voltage	Напруга гальма
@@ -1517,6 +1518,7 @@ Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
 Rule {}: {} has no variant {}	Правило {}: {} не має варіанта {}
 Rule {}: {} is no page macro	Правило {}: {} не є макросом сторінки
+Run-up time	Час розгону
 SELV, PELV, Electrical separation or none	БННН, ЗННН, Електричне розділення або немає
 SVG image (one page)	Зображення SVG (одна сторінка)
 Saddle jumper	Сідлоподібна перемичка

@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Beállítja egy sorkapocs szintjét (emeletes sorkapcsok) vagy áthidalásszámát
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Beállítja az oldalfa szintjeit (navigátor, PDF-könyvjelzők, tartalomjegyzék, rendezés), és azt, hogy az oldalszámok min belül számolódnak
 Sets the numbering scheme of the wires (only the given settings) and shows it	Beállítja a vezetékek számozási sémáját (csak a megadott beállításokat), és megjeleníti
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Beállítja a szimuláció beállításait: peregnek-e az érintkezők záráskor. Visszaadja a beállításokat
 Sets the plot frame of all pages that do not choose one	Beállítja az összes olyan oldal rajzkeretét, amely nem választ sajátot
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Beállítja a programot, amelyet a PLC a szimulációban futtat: strukturált szöveg (IEC 61131-3) a projekt be- és kimeneteivel név vagy cím szerint, időzítőkkel, számlálókkal és élfigyelőkkel; üres program esetén a kimenetek értéke az, amit kényszerítenek. Visszaadja a program hibáit
 Sets the shield and the outer diameter of a cable	Beállítja egy kábel árnyékolását és külső átmérőjét
@@ -969,9 +970,11 @@ Simulation scenarios	Szimulációs forgatókönyvek
 Simulation: assumed values	Szimuláció: feltételezett értékek
 Simulation: page in the simulated state (SVG)	Szimuláció: oldal szimulált állapotban (SVG)
 Simulation: pages in the simulated state (PDF)	Szimuláció: oldalak szimulált állapotban (PDF)
+Simulation: pressures and flows	Szimuláció: nyomások és áramlások
 Simulation: recorded values (CSV)	Szimuláció: rögzített értékek (CSV)
 Simulation: scenarios	Szimuláció: forgatókönyvek
 Simulation: timing diagram (SVG)	Szimuláció: idődiagram (SVG)
+Simulation: voltage drop of the cables	Szimuláció: a kábelek feszültségesése
 Simulation: voltages and currents	Szimuláció: feszültségek és áramok
 Single-line diagrams	Egyvonalas rajzok
 Single-line pages and their multi-line counterparts	Egyvonalas oldalak és többvonalas megfelelőik

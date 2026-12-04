@@ -922,6 +922,7 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Stelt de etage (etageklemmen) of het brugnummer van een klem in
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Stelt de niveaus van de paginaboom in (navigator, PDF-bladwijzers, inhoudsopgave, sortering) en waarbinnen paginanummers tellen
 Sets the numbering scheme of the wires (only the given settings) and shows it	Stelt het nummeringsschema van de draden in (alleen de opgegeven instellingen) en toont het
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Stelt de opties van de simulatie in: of de contacten denderen bij het sluiten. Geeft de opties terug
 Sets the plot frame of all pages that do not choose one	Stelt het plotkader in van alle pagina's die er geen kiezen
 Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Stelt het programma in dat de PLC in de simulatie uitvoert: gestructureerde tekst (IEC 61131-3) met de ingangen en uitgangen van het project op naam of adres, timers, tellers en flanken; een leeg programma laat de uitgangen over aan wat wordt geforceerd. Retourneert wat er mis mee is
 Sets the shield and the outer diameter of a cable	Stelt de afscherming en de buitendiameter van een kabel in
@@ -969,9 +970,11 @@ Simulation scenarios	Simulatiescenario's
 Simulation: assumed values	Simulatie: aangenomen waarden
 Simulation: page in the simulated state (SVG)	Simulatie: pagina in de gesimuleerde toestand (SVG)
 Simulation: pages in the simulated state (PDF)	Simulatie: pagina's in de gesimuleerde toestand (PDF)
+Simulation: pressures and flows	Simulatie: drukken en debieten
 Simulation: recorded values (CSV)	Simulatie: geregistreerde waarden (CSV)
 Simulation: scenarios	Simulatie: scenario's
 Simulation: timing diagram (SVG)	Simulatie: tijddiagram (SVG)
+Simulation: voltage drop of the cables	Simulatie: spanningsval van de kabels
 Simulation: voltages and currents	Simulatie: spanningen en stromen
 Single-line diagrams	Eenlijnschema's
 Single-line pages and their multi-line counterparts	Eenlijnige pagina's en hun meerlijnige tegenhangers

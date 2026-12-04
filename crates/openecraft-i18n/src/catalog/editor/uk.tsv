@@ -271,6 +271,7 @@ Bend radius in drag chains	Радіус згину в кабельних лан�
 Bend radius tubes	Радіус згину шлангів
 Bend radius wires	Радіус згину проводів
 Block {}	Блок {}
+Blocked	Заблоковано
 Bonding conductor	Провідник вирівнювання потенціалів
 Bonding points	Точки підключення вирівнювання потенціалів
 Border	Обрамлення
@@ -918,6 +919,7 @@ Floor	Днище
 Floor above ground	Підлога над землею
 Floor plan with {} walls	План із {} стінами
 Floor-standing part	Виріб на підлогу
+Flow: {} l/min	Витрата: {} l/min
 Fluid and process	Гідро-, пневмотехніка та технологія
 Follows its condition: use Apply conditions	Залежить від умови: скористайтеся командою «Застосувати умови»
 Font	Шрифт
@@ -1763,6 +1765,7 @@ Pin-out	Розпіновка
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
 Pipe run {} mm – double-click or Enter to finish	Траса трубопроводу {} мм – подвійне клацання або Enter – завершити
+Piston speed: {} m/s	Швидкість поршня: {} m/s
 Pitch	Нахил
 Pitch X / Y	Крок X / Y
 Place a comment on the page	Розмістити коментар на сторінці
@@ -1841,6 +1844,7 @@ Power: {} W	Потужність: {} W
 Pre-planning (CSV, Excel)	Попереднє планування (CSV, Excel)
 Prefix	Префікс
 Press a key…	Натисніть клавішу…
+Pressure: {} bar	Тиск: {} bar
 Preview	Попередній перегляд
 Previous item	Попередній елемент
 Previous page tab	Попередня вкладка сторінки
@@ -2323,6 +2327,7 @@ Space kept free of routes, or for one class only: click two corners	Прості
 Spare terminals	Резервні клеми
 Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки
+Speed: {} %	Швидкість обертання: {} %
 Split down	Розділити донизу
 Split right	Розділити праворуч
 Stairs	Сходи
@@ -2671,6 +2676,7 @@ View buttons	Кнопки вигляду
 Visible	Видимий
 Voltage (line to line)	Напруга (лінійна)
 Voltage at maximum power	Напруга за максимальної потужності
+Voltage drop: {} V ({} %)	Спад напруги: {} V ({} %)
 Voltage: {} V AC	Напруга: {} V AC
 Voltage: {} V DC	Напруга: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, записується в ділянку під час експорту IFC
