@@ -30,6 +30,7 @@ A plot boundary has at least three corners	Tontin rajalla on vähintään kolme 
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Projektin tallennus keskeytyi ennen kuin se valmistui. Avaa projekti kerran työpöytäohjelmassa, joka viimeistelee tallennuksen, ja avaa se sitten uudelleen täällä.
 A section number consists of letters and digits and does not start with 0	Osion numero koostuu kirjaimista ja numeroista eikä ala numerolla 0
 A section number must not be empty or contain a dot	Osion numero ei saa olla tyhjä eikä sisältää pistettä
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori molempiin pyörimissuuntiin lukituilla kontaktoreilla: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
@@ -1817,6 +1818,8 @@ The file was written by a newer version (format {}): data this version does not 
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Tiedosto on kirjoitettu uudemmalla OpenECraft-versiolla (muoto {}), jota tämä versio ei osaa lukea. Päivitä OpenECraft avataksesi sen. ({})
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
 The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio
+The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
+The folder holds several split projects: choose the folder of one of them.	Kansiossa on useita jaettuja projekteja: valitse niistä yhden kansio.
 The folder {} already holds the project {}: a split project needs a folder of its own	Kansiossa {} on jo projekti {}: jaettu projekti tarvitsee oman kansion
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Kansiossa {} on tiedostoja, jotka eivät kuulu mihinkään projektiin ({}): jaettu projekti tarvitsee oman kansion
 The formula ends too early	Kaava päättyy liian aikaisin

@@ -89,6 +89,19 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   page, read voltages and currents under the pointer, play the scenarios). The
   documentation has a chapter [Circuit simulation](docs/features/simulation.md), and
   the texts of the simulation are translated into all 20 languages.
+- **Split projects in the web editor**: opening the index file (`.oecp`) of a split
+  project asks for its folder, and the browser reads the files of the project from it
+  (other files and hidden folders such as `.git` are not read); a browser that cannot
+  hand over folders says so as before.
+- **Saving back in the web editor**: in Chromium browsers (Chrome, Edge) *Save* writes a
+  project opened in the browser back where it came from: a project file (`.oec`), an
+  archive (`.oecz`, written anew) or the folder of a split project, where only the
+  changed files are written and those of deleted pages and records removed. The
+  browser asks for the right to write at the first save. A save into a folder is
+  refused when another program (git) changed a file it would write or remove since
+  the project was opened, and a folder with a stopped save of the desktop program is
+  not opened. After *Save as*, *Save* no longer writes to the file opened before.
+  Other browsers download a project file.
 - **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
   parts of several folders (such as a vendor's catalog of a product family next to the
   folders of its products) finds the macros and pictures it names in those folders by

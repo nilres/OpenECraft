@@ -15,7 +15,7 @@ fn short_names_and_mime_types() {
 
 #[test]
 fn loaded_text_is_lossy() {
-    let l = Loaded { purpose: (), name: "a".into(), bytes: vec![b'o', b'k', 0xff] };
+    let l = Loaded { purpose: (), name: "a".into(), bytes: vec![b'o', b'k', 0xff], folder: None, handle: None };
     assert!(l.text().starts_with("ok"));
 }
 
@@ -106,6 +106,26 @@ fn the_desktop_has_no_servers_of_a_site() {
     // Only a hosted web page has config.js; the desktop keeps its own defaults.
     assert_eq!(site_server("partsServer"), None);
     assert_eq!(site_server("projectServer"), None);
+}
+
+#[test]
+fn a_folder_write_is_refused_for_files_another_program_changed() {
+    let guard = |path: &str, was: Option<&[u8]>| Guard { path: path.into(), was: was.map(<[u8]>::to_vec) };
+    let write = Write::Folder {
+        writes: vec![("p/a.json".into(), b"mine".to_vec()), ("p/new.json".into(), b"new".to_vec())],
+        removes: vec!["p/gone.json".into()],
+        guards: vec![guard("p/.oecp-save", None), guard("p/a.json", Some(b"old")), guard("p/new.json", None), guard("p/gone.json", Some(b"old"))],
+    };
+    let disk = |files: &[(&str, Option<&[u8]>)]| files.iter().map(|(path, content)| (path.to_string(), content.map(<[u8]>::to_vec))).collect::<Vec<_>>();
+    // As read, or already as written (also by another program), or removed.
+    assert!(changed_files(&write, &disk(&[("p/.oecp-save", None), ("p/a.json", Some(b"old")), ("p/new.json", None), ("p/gone.json", Some(b"old"))])).is_empty());
+    assert!(changed_files(&write, &disk(&[("p/.oecp-save", None), ("p/a.json", Some(b"mine")), ("p/new.json", Some(b"new")), ("p/gone.json", None)])).is_empty());
+    // Changed, added and journal left by others.
+    let changed = changed_files(&write, &disk(&[("p/.oecp-save", Some(b"{}")), ("p/a.json", Some(b"theirs")), ("p/new.json", Some(b"theirs")), ("p/gone.json", Some(b"theirs"))]));
+    assert_eq!(changed, ["p/.oecp-save", "p/a.json", "p/new.json", "p/gone.json"]);
+    // A file that is not there now was removed by another program.
+    assert_eq!(changed_files(&write, &disk(&[])), ["p/a.json"]);
+    assert!(changed_files(&Write::File(Vec::new()), &[]).is_empty());
 }
 
 #[test]
