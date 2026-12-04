@@ -50,6 +50,9 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   approvals, the tools a host offers agents (`Host`: the editor's open project, the
   command line's project file) and the MCP protocol both serve. The editor sends its
   requests and keeps keys and chats; the command line serves MCP on stdin / stdout.
+  The agent program of a subscription (Claude Code, Codex, Gemini CLI) runs a request
+  itself (`program`): the editor starts it with an MCP endpoint of its own and reads
+  its JSON lines into the chat.
 - `openecraft-site` writes the pages of the website that come from the library crates
   and the repository instead of from a hand: the symbol library, the example
   projects, the documentation, the release notes and the content files of

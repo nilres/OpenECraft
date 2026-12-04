@@ -100,7 +100,6 @@ Cable tag, e.g. -W1	ケーブルタグ (例: -W1)
 Cable type (default: NYM-J for its cores and cross-section)	ケーブルタイプ（既定：心線数と断面積に応じた NYM-J）
 Calibrates the time estimate of the machines from the actual times of the production feedback	製造フィードバックの実績時間から機械の時間見積もりを補正します
 Cannot read the plugin folder {}	プラグインフォルダー {} を読み取れません
-Cannot start {}: {}	{} を起動できません: {}
 Card tag, e.g. -A1	カードのタグ (例: -A1)
 Category, e.g. coils, contacts, terminals, plc	カテゴリ (例: coils、contacts、terminals、plc)
 Centre from the rear wall in mm	背板からの中心位置 (mm)

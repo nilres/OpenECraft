@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kablo etiketi, ör. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kablo tipi (varsayılan: damarları ve kesiti için NYM-J)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Makinelerin süre tahminini üretim geri bildirimindeki gerçek sürelerle kalibre eder
 Cannot read the plugin folder {}	{} eklenti klasörü okunamıyor
-Cannot start {}: {}	{} başlatılamıyor: {}
 Card tag, e.g. -A1	Kart etiketi, ör. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategori, ör. coils, contacts, terminals, plc
 Centre from the rear wall in mm	mm cinsinden arka duvardan merkez

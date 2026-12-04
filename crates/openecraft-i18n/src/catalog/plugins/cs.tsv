@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Označení kabelu, např. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Typ kabelu (výchozí: NYM-J pro jeho žíly a průřez)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Zkalibruje odhad času strojů podle skutečných časů ze zpětného hlášení výroby
 Cannot read the plugin folder {}	Nelze přečíst složku pluginů {}
-Cannot start {}: {}	Nelze spustit {}: {}
 Card tag, e.g. -A1	Označení karty, např. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategorie, např. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Střed od zadní stěny v mm

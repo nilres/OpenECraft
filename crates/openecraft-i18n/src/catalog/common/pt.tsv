@@ -60,6 +60,7 @@ Cable tag, e.g. -W20	Identificação do cabo, p. ex. -W20
 Cables	Cabos
 Cancel	Cancelar
 Cannot read {}: {}	Não é possível ler {}: {}
+Cannot start {}: {}	Não é possível iniciar {}: {}
 Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
 Catalog id	ID do catálogo

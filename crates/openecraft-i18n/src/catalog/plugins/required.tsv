@@ -154,7 +154,6 @@ Cable type (default: NYM-J for its cores and cross-section)	Kabeltyp (Standard: 
 Cable type, e.g. H07RN-F	Kabeltyp, z. B. H07RN-F	Type de câble, p. ex. H07RN-F	Tipo de cable, p. ej. H07RN-F
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibriert die Zeitschätzung der Maschinen mit den Istzeiten der Fertigungsrückmeldung	Calibre l'estimation du temps des machines à partir des temps réels du retour de production	Calibra la estimación de tiempo de las máquinas con los tiempos reales de la retroalimentación de producción
 Cannot read the plugin folder {}	Plugin-Ordner {} kann nicht gelesen werden	Impossible de lire le dossier de plugins {}	No se puede leer la carpeta de plugins {}
-Cannot start {}: {}	{} kann nicht gestartet werden: {}	Impossible de démarrer {} : {}	No se puede iniciar {}: {}
 Card tag, e.g. -A1	BMK der Karte, z. B. -A1	Repère de la carte, p. ex. -A1	Identificador de la tarjeta, p. ej. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategorie, z. B. coils, contacts, terminals, plc	Catégorie, p. ex. coils, contacts, terminals, plc	Categoría, p. ej. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Mitte von der Rückwand in mm	Centre depuis la paroi arrière en mm	Centro desde la pared trasera en mm

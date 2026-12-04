@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kaapelin tunnus, esim. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kaapelityyppi (oletus: NYM-J sen johtimille ja poikkipinta-alalle)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibroi koneiden aika-arvion tuotannon palautteen toteutuneista ajoista
 Cannot read the plugin folder {}	Laajennuskansiota {} ei voi lukea
-Cannot start {}: {}	Kohdetta {} ei voi käynnistää: {}
 Card tag, e.g. -A1	Kortin tunnus, esim. -A1
 Category, e.g. coils, contacts, terminals, plc	Luokka, esim. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Keskikohta takaseinästä millimetreinä

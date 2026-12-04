@@ -89,6 +89,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   page, read voltages and currents under the pointer, play the scenarios). The
   documentation has a chapter [Circuit simulation](docs/features/simulation.md), and
   the texts of the simulation are translated into all 20 languages.
+- **AI subscriptions in the assistant**: the AI assistant of the desktop editor also
+  works with a Claude, ChatGPT or Gemini subscription instead of an API key. *Settings ›
+  AI assistant › Add an AI service* offers *Claude subscription (Claude Code)*,
+  *ChatGPT subscription (Codex)* and *Gemini subscription (Gemini CLI)*: the editor runs
+  the agent program installed and signed in on this computer for each request, so it
+  never sees the account. The program reaches the open project only through the tools of
+  the editor (an MCP endpoint of its own), its changes wait for approval like those of
+  the assistant, each request stays one undo step, and a chat goes on with the session
+  of the program.
 - **Split projects in the web editor**: opening the index file (`.oecp`) of a split
   project asks for its folder, and the browser reads the files of the project from it
   (other files and hidden folders such as `.git` are not read); a browser that cannot

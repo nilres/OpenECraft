@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Identificador do cabo, por exemplo, -W1
 Cable type (default: NYM-J for its cores and cross-section)	Tipo de cabo (padrão: NYM-J para suas veias e sua seção)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Calibra a estimativa de tempo das máquinas com os tempos reais do retorno da produção
 Cannot read the plugin folder {}	Não é possível ler a pasta de plug-ins {}
-Cannot start {}: {}	Não é possível iniciar {}: {}
 Card tag, e.g. -A1	Identificador do cartão, por exemplo, -A1
 Category, e.g. coils, contacts, terminals, plc	Categoria, por exemplo, coils, contacts, terminals, plc
 Centre from the rear wall in mm	Centro a partir da parede traseira em mm

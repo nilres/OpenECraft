@@ -90,6 +90,17 @@ Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modelo en est
 lista sus modelos. Las claves se guardan en el almacén de credenciales de Windows, en
 otros sistemas hasta que se cierra el editor; nunca en los ajustes ni en el proyecto.
 
+Con una suscripción de Claude, ChatGPT o Gemini, añada su programa de agente en lugar de
+una clave (solo escritorio): *Suscripción de Claude (Claude Code)*, *Suscripción de
+ChatGPT (Codex)* o *Suscripción de Gemini (Gemini CLI)*. Instale el programa e inicie
+sesión una vez en un terminal (`claude` y luego `/login`, `codex login`, `gemini`);
+*Probar el programa* muestra la versión encontrada. El programa ejecuta cada solicitud con su
+propio modelo y los límites de la suscripción; el editor nunca ve la cuenta. Solo accede
+al proyecto abierto mediante las herramientas del editor (un punto de acceso MCP propio
+en este equipo), sus cambios le esperan como los del asistente y sus propias
+herramientas (archivos, comandos) están desactivadas o son de solo lectura. Un chat
+continúa la sesión del programa.
+
 - *Preguntar* responde a partir del proyecto y no cambia nada; *Agente* puede cambiarlo.
   El asistente usa los comandos de los plugins, la comprobación del proyecto, los
   informes y las exportaciones: las herramientas del servidor MCP.

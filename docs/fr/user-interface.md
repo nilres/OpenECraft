@@ -91,6 +91,17 @@ OpenAI ; *Charger les modèles* liste leurs modèles. Les clés sont conservées
 gestionnaire d'identifiants de Windows, ailleurs jusqu'à la fermeture de l'éditeur ;
 jamais dans les paramètres ou le projet.
 
+Avec un abonnement Claude, ChatGPT ou Gemini, ajoutez son programme d'agent au lieu d'une
+clé (bureau uniquement) : *Abonnement Claude (Claude Code)*, *Abonnement ChatGPT (Codex)*
+ou *Abonnement Gemini (Gemini CLI)*. Installez le programme et connectez-vous une fois
+dans un terminal (`claude` puis `/login`, `codex login`, `gemini`) ; *Tester le programme* affiche
+la version trouvée. Le programme exécute chaque requête avec son propre modèle et les
+limites de l'abonnement ; l'éditeur ne voit jamais le compte. Il n'accède au projet
+ouvert que par les outils de l'éditeur (un point d'accès MCP propre sur cet ordinateur),
+ses modifications vous attendent comme celles de l'assistant, et ses propres outils
+(fichiers, commandes) sont désactivés ou en lecture seule. Une discussion poursuit la
+session du programme.
+
 - *Demander* répond à partir du projet et ne modifie rien ; *Agent* peut le modifier.
   L'assistant utilise les commandes des plugins, le contrôle du projet, les rapports et
   les exports : les outils du serveur MCP.

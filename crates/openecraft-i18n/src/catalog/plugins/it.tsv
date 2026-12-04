@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Sigla cavo, ad es. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Tipo di cavo (predefinito: NYM-J per le sue anime e la sua sezione)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Calibra la stima dei tempi delle macchine in base ai tempi effettivi del riscontro della produzione
 Cannot read the plugin folder {}	Impossibile leggere la cartella dei plugin {}
-Cannot start {}: {}	Impossibile avviare {}: {}
 Card tag, e.g. -A1	Sigla della scheda, ad es. -A1
 Category, e.g. coils, contacts, terminals, plc	Categoria, ad es. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Centro dalla parete posteriore in mm

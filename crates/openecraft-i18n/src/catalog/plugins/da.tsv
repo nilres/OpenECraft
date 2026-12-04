@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kabelmærkning, f.eks. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kabeltype (standard: NYM-J til dets ledere og tværsnit)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibrerer maskinernes tidsestimat ud fra de faktiske tider i tilbagemeldingen fra produktionen
 Cannot read the plugin folder {}	Kan ikke læse plugin-mappen {}
-Cannot start {}: {}	Kan ikke starte {}: {}
 Card tag, e.g. -A1	Kortets mærkning, f.eks. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategori, f.eks. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Centrum fra bagvæggen i mm

@@ -91,6 +91,17 @@ OpenAI-Schnittstelle; *Modelle laden* listet ihre Modelle auf. Schlüssel liegen
 Anmeldeinformationsverwaltung von Windows, anderswo bis der Editor schließt; nie in den
 Einstellungen oder im Projekt.
 
+Mit einem Abo von Claude, ChatGPT oder Gemini fügen Sie statt eines Schlüssels dessen
+Agentenprogramm hinzu (nur Desktop): *Claude-Abo (Claude Code)*, *ChatGPT-Abo (Codex)*
+oder *Gemini-Abo (Gemini CLI)*. Installieren Sie das Programm und melden Sie sich einmal
+in einem Terminal an (`claude` dann `/login`, `codex login`, `gemini`); *Programm testen* zeigt
+die gefundene Version. Das Programm führt jede Anfrage mit seinem eigenen Modell und den
+Grenzen des Abos aus; der Editor sieht das Konto nie. Es erreicht das geöffnete Projekt
+nur über die Werkzeuge des Editors (einen eigenen MCP-Endpunkt auf diesem Computer),
+seine Änderungen warten wie die des Assistenten auf Sie, und seine eigenen Werkzeuge
+(Dateien, Befehle) sind abgeschaltet oder nur lesend. Ein Chat setzt die Sitzung des
+Programms fort.
+
 - *Fragen* antwortet aus dem Projekt und ändert nichts; *Agent* darf es ändern. Der
   Assistent nutzt die Befehle der Plugins, die Projektprüfung, die Auswertungen und die
   Exporte: die Werkzeuge des MCP-Servers.

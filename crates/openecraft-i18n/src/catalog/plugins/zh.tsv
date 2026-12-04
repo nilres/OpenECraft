@@ -100,7 +100,6 @@ Cable tag, e.g. -W1	电缆标识符，例如 -W1
 Cable type (default: NYM-J for its cores and cross-section)	电缆类型（默认：按芯数和截面积选用 NYM-J）
 Calibrates the time estimate of the machines from the actual times of the production feedback	根据生产反馈的实际时间校准机器的时间估算
 Cannot read the plugin folder {}	无法读取插件文件夹 {}
-Cannot start {}: {}	无法启动 {}：{}
 Card tag, e.g. -A1	卡件标识符，例如 -A1
 Category, e.g. coils, contacts, terminals, plc	类别，例如 coils、contacts、terminals、plc
 Centre from the rear wall in mm	距后板的中心距离 (mm)

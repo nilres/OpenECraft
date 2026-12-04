@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Позначення кабелю, напр. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Тип кабелю (за замовчуванням: NYM-J для його жил і перерізу)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Калібрує оцінку часу верстатів за фактичним часом зі зворотного зв’язку виробництва
 Cannot read the plugin folder {}	Не вдається прочитати папку плагінів {}
-Cannot start {}: {}	Не вдається запустити {}: {}
 Card tag, e.g. -A1	Позначення плати, напр. -A1
 Category, e.g. coils, contacts, terminals, plc	Категорія, напр. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Центр від задньої стінки в мм

@@ -100,7 +100,6 @@ Cable tag, e.g. -W1	케이블 태그(예: -W1)
 Cable type (default: NYM-J for its cores and cross-section)	케이블 유형(기본값: 심선 수와 단면적에 맞는 NYM-J)
 Calibrates the time estimate of the machines from the actual times of the production feedback	생산 피드백의 실제 시간으로 기계의 시간 추정을 보정합니다
 Cannot read the plugin folder {}	플러그인 폴더 {}을(를) 읽을 수 없습니다
-Cannot start {}: {}	{}을(를) 시작할 수 없습니다: {}
 Card tag, e.g. -A1	카드 태그(예: -A1)
 Category, e.g. coils, contacts, terminals, plc	범주(예: coils, contacts, terminals, plc)
 Centre from the rear wall in mm	후면벽부터 중심까지(mm)
