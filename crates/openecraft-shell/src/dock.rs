@@ -102,6 +102,7 @@ pub enum ToolPane {
     ProjectTemplate,
     Projects,
     Structure,
+    PageProperties,
     PropertyDatabase,
     SymbolEditor,
     Forms,
@@ -123,7 +124,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 42] = [
+    pub const ALL: [ToolPane; 43] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -152,6 +153,7 @@ impl ToolPane {
         ToolPane::ProjectTemplate,
         ToolPane::Projects,
         ToolPane::Structure,
+        ToolPane::PageProperties,
         ToolPane::PropertyDatabase,
         ToolPane::SymbolEditor,
         ToolPane::Forms,
@@ -171,13 +173,14 @@ impl ToolPane {
     /// Narrow tools open beside the navigators and the properties; the others are wide
     /// and open as tabs beside the page.
     pub fn is_side(self) -> bool {
-        matches!(self, ToolPane::Find | ToolPane::ProjectServer | ToolPane::Vault | ToolPane::Plugins | ToolPane::Assistant | ToolPane::Simulation | ToolPane::PlcProgram)
+        matches!(self, ToolPane::Find | ToolPane::ProjectServer | ToolPane::Vault | ToolPane::Plugins | ToolPane::Assistant | ToolPane::Simulation | ToolPane::PlcProgram | ToolPane::PageProperties)
     }
 
     /// Tools open as floating windows, so that it is clear what a button opened; the
-    /// find results and the AI assistant (beside the page it works on) open docked.
+    /// find results, the AI assistant (beside the page it works on) and the page
+    /// properties (a tab beside the properties, following the chosen page) open docked.
     pub fn floats(self) -> bool {
-        !matches!(self, ToolPane::Find | ToolPane::Assistant)
+        !matches!(self, ToolPane::Find | ToolPane::Assistant | ToolPane::PageProperties)
     }
 
     /// Size of the tool's window when it opens.
@@ -186,6 +189,7 @@ impl ToolPane {
         match self {
             T::Reports | T::Tables | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::Forms | T::Parts | T::DataPortal => [960.0, 640.0],
             T::Help | T::Potentials | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram => [480.0, 560.0],
+            T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
         }
     }
@@ -269,7 +273,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
     let tools = |t: &[ToolPane]| t.iter().map(|t| Pane::Tool(*t)).collect::<Vec<_>>();
     vec![
         (tr_const!("Navigators"), LeftTab::ALL.map(Pane::Navigator).to_vec()),
-        (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::Find)]),
+        (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::PageProperties), Pane::Tool(T::Find)]),
         (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings)]),
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
         (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::Preplanning, T::SingleLine])),
@@ -478,10 +482,12 @@ pub fn shown_document(tree: &Tree<Pane>, current: Pane) -> Pane {
 fn container_for(tree: &Tree<Pane>, pane: Pane) -> Option<TileId> {
     let area = pane.area();
     let order: Vec<Pane> = panes(tree);
-    // Prefer a pane of the same kind (navigator beside navigator, tool beside the page).
-    let candidates = order
+    // Prefer a pane of the same kind (navigator beside navigator, tool beside the page);
+    // the page properties go beside the properties.
+    let beside = (pane == Pane::Tool(ToolPane::PageProperties)).then_some(Pane::Properties);
+    let candidates = beside
         .iter()
-        .filter(|p| p.area() == area)
+        .chain(order.iter().filter(|p| p.area() == area))
         .chain(order.iter().filter(|p| area == Area::Bottom && p.area() == Area::Center))
         .chain(order.iter().filter(|p| area == Area::Left && p.area() == Area::Center));
     for p in candidates {

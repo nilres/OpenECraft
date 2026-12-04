@@ -1040,7 +1040,6 @@ No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No page with id {}	ID가 {}인 페이지가 없습니다
 No plugs	플러그 없음
-No report block {}	보고서 블록 {} 없음
 No routed wire, cable or tube {}	배선된 전선, 케이블 또는 튜브 {} 없음
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
 No subproject {}	하위 프로젝트 {}이(가) 없습니다
@@ -1727,6 +1726,7 @@ Tap	탭
 Tapped hole	탭 구멍
 Tapping	탭핑
 Target	대상
+Technical characteristics	기술 특성
 Temperature	온도
 Temperature controller	온도 컨트롤러
 Temperature range	온도 범위

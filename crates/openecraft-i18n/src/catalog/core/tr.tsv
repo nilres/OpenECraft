@@ -1060,7 +1060,6 @@ No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
 No page with id {}	{} kimlikli sayfa yok
 No plugs	Konnektör yok
-No report block {}	{} rapor bloğu yok
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
 No subproject {}	{} alt projesi yok
@@ -1757,6 +1756,7 @@ Tap	Kılavuz
 Tapped hole	Dişli delik
 Tapping	Kılavuz çekme
 Target	Hedef
+Technical characteristics	Teknik özellikler
 Temperature	Sıcaklık
 Temperature controller	Sıcaklık kontrol cihazı
 Temperature range	Sıcaklık aralığı

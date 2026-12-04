@@ -1060,7 +1060,6 @@ No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No page with id {}	Немає сторінки з ідентифікатором {}
 No plugs	Немає роз'ємів
-No report block {}	Немає блоку звітів {}
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
@@ -1758,6 +1757,7 @@ Tap	Мітчик
 Tapped hole	Різьбовий отвір
 Tapping	Нарізання різьби
 Target	Ціль
+Technical characteristics	Технічні характеристики
 Temperature	Температура
 Temperature controller	Регулятор температури
 Temperature range	Діапазон температур

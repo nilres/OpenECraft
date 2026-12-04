@@ -1060,7 +1060,6 @@ No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No page with id {}	Nessuna pagina con ID {}
 No plugs	Nessun connettore
-No report block {}	Nessun blocco di report {}
 No routed wire, cable or tube {}	Nessun conduttore, cavo o tubo posato {}
 No segment template named {}	Nessun modello di segmento denominato {}
 No subproject {}	Nessun sottoprogetto {}
@@ -1522,7 +1521,7 @@ Rule {}: {} is no page macro	Regola {}: {} non è una macro di pagina
 Run-up time	Tempo di avviamento
 SELV, PELV, Electrical separation or none	SELV, PELV, Separazione elettrica o nessuna
 SVG image (one page)	Immagine SVG (una pagina)
-Saddle jumper	Ponticello a innesto
+Saddle jumper	Ponticello a sella
 Safe torque off (STO)	Safe Torque Off (STO)
 Safety	Sicurezza
 Safety and security	Sicurezza e protezione
@@ -1758,6 +1757,7 @@ Tap	Maschio
 Tapped hole	Foro filettato
 Tapping	Filettatura
 Target	Destinazione
+Technical characteristics	Caratteristiche tecniche
 Temperature	Temperatura
 Temperature controller	Termoregolatore
 Temperature range	Campo di temperatura

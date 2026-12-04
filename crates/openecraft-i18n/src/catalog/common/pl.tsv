@@ -389,6 +389,7 @@ No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
+No report block {}	Brak bloku raportu {}
 No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
@@ -666,7 +667,7 @@ State	Stan
 Status	Stan
 Stop	Stop
 String	Łańcuch
-Strip	Odizolowanie
+Strip	Listwa zaciskowa
 Structure	Struktura
 Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
@@ -685,7 +686,6 @@ T-junction	Trójnik
 Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
-Technical characteristics	Charakterystyki techniczne
 Technical data	Dane techniczne
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków

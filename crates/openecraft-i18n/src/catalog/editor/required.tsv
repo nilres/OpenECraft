@@ -262,10 +262,12 @@ Area	Bereich	Zone	Zona
 Arms	Arme	Bras	Brazos
 Array	Feld	Champ	Campo
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
+As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
 As set for the project	Wie im Projekt eingestellt	Comme défini pour le projet	Según el proyecto
 As the grid operator expects	Wie der Netzbetreiber erwartet	Comme le gestionnaire de réseau l'attend	Como espera la distribuidora
 As the grid operator prefers	Wie der Netzbetreiber bevorzugt	Comme le gestionnaire de réseau le préfère	Como prefiere la distribuidora
+As the report form says	Wie im Berichtsformular	Comme le dit le formulaire du rapport	Como indica el formulario del informe
 As the rules say ({})	Wie die Regeln sagen ({})	Selon les règles ({})	Según las reglas ({})
 Ask	Fragen	Demander	Preguntar
 Ask again before this change	Vor dieser Änderung wieder fragen	Redemander avant cette modification	Volver a preguntar antes de este cambio
@@ -306,6 +308,7 @@ Automatic accessories	Automatisches Zubehör	Accessoires automatiques	Accesorios
 Automatic configuration	Automatische Konfiguration	Configuration automatique	Configuración automática
 Automatic mode pans with identified trackpad input, zooms with mouse-wheel input, and uses the wheel-source policy below for unknown sources.	Der automatische Modus verschiebt bei als Trackpad erkanntem Scrollen, zoomt bei als Mausrad erkanntem Scrollen und verwendet für unbekannte Quellen die unten gewählte Regel.	En mode automatique, le défilement identifié comme provenant d'un pavé tactile déplace la vue, celui d'une molette de souris zoome, et les sources inconnues suivent la règle ci-dessous.	En modo automático, el desplazamiento identificado como panel táctil desplaza la vista, el de la rueda del ratón hace zoom y las fuentes desconocidas siguen la regla siguiente.
 Automatic placement	Automatische Platzierung	Placement automatique	Colocación automática
+Automatic: as the part says – its tech data \"Distribution board overview: Show\" or \"Hide\", else its functions (protective, residual current, surge protective and arc fault detection devices, switches on the mains of a board)	Automatisch: wie das Bauteil sagt – seine technischen Daten „Distribution board overview: Show“ oder „Hide“, sonst seine Funktionen (Schutz-, Fehlerstrom-, Überspannungsschutz- und Brandschutzschalter, Schalter an der Einspeisung eines Verteilers)	Automatique : comme l'indique l'article – ses données techniques « Distribution board overview: Show » ou « Hide », sinon ses fonctions (appareils de protection, différentiels, parafoudres et détecteurs d'arc, interrupteurs sur l'arrivée d'un tableau)	Automático: según el artículo – sus datos técnicos «Distribution board overview: Show» o «Hide», si no sus funciones (aparatos de protección, diferenciales, protectores contra sobretensiones y detectores de arco, interruptores en la acometida de un cuadro)
 Automatic: {}	Automatisch: {}	Automatique : {}	Automático: {}
 Avoid:	Meiden:	Éviter :	Evitar:
 Back	Zurück	Retour	Atrás
@@ -610,6 +613,7 @@ Concrete base	Betonsockel	Socle béton	Base de hormigón
 Condition	Bedingung	Condition	Condición
 Condition (OPTION=value & …)	Bedingung (OPTION=Wert & …)	Condition (OPTION=valeur & …)	Condición (OPCIÓN=valor & …)
 Conductive frame	Leitfähiges Gestell	Bâti conducteur	Bastidor conductor
+Conductors in the colours of IEC 60445	Leiter in den Farben nach IEC 60445	Conducteurs aux couleurs de la CEI 60445	Conductores en los colores de IEC 60445
 Conflicts	Konflikte	Conflits	Conflictos
 Connect an AI service in the settings first.	Verbinden Sie zuerst in den Einstellungen einen KI-Dienst.	Connectez d'abord un service IA dans les paramètres.	Conecte primero un servicio de IA en los ajustes.
 Connect an AI service…	KI-Dienst verbinden…	Connecter un service IA…	Conectar un servicio de IA…
@@ -642,6 +646,7 @@ Contact image of coils and overload relays	Kontaktspiegel von Spulen und Motorsc
 Contact image placed by hand	Kontaktspiegel von Hand platziert	Image de contacts placée manuellement	Imagen de contactos colocada a mano
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhalt einer inaktiven Option ist ausgeblendet: Er wird nicht gezeichnet, ausgewertet, berichtet oder exportiert.	Le contenu d'une option inactive est masqué : il n'est ni dessiné, ni évalué, ni listé dans les rapports, ni exporté.	El contenido de una opción inactiva está oculto: no se dibuja, evalúa, informa ni exporta.
 Context	Kontext	Contexte	Contexto
+Continue on following pages	Auf Folgeseiten fortsetzen	Continuer sur les pages suivantes	Continuar en las páginas siguientes
 Control point {} added to {}: routing again…	Stützpunkt {} zu {} hinzugefügt: wird neu verlegt…	Point de passage {} ajouté à {} : nouveau routage…	Punto de paso {} añadido a {}: tendiendo de nuevo…
 Control point {} of {} moved: routing again…	Stützpunkt {} von {} verschoben: wird neu verlegt…	Point de passage {} de {} déplacé : nouveau routage…	Punto de paso {} de {} movido: tendiendo de nuevo…
 Control points: {}	Stützpunkte: {}	Points de passage : {}	Puntos de paso: {}
@@ -962,6 +967,7 @@ Dwelling units	Wohneinheiten	Logements	Viviendas
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
 Each request can still be taken back with one undo or Restore	Jede Anfrage lässt sich weiterhin mit einem Rückgängig oder Wiederherstellen zurücknehmen	Chaque requête peut toujours être annulée par une annulation ou Restaurer	Cada solicitud se puede seguir deshaciendo con un deshacer o Restaurar
+Each side names only what a wire connects to the terminal there (device and connection point, cable and core) instead of every device of its potential	Jede Seite nennt nur, was ein Draht dort an die Klemme anschließt (Betriebsmittel und Anschluss, Kabel und Ader), statt aller Betriebsmittel ihres Potentials	Chaque côté ne nomme que ce qu'un fil y raccorde à la borne (appareil et point de raccordement, câble et conducteur) au lieu de tous les appareils de son potentiel	Cada lado nombra solo lo que un hilo conecta allí al borne (dispositivo y punto de conexión, cable y conductor) en lugar de todos los dispositivos de su potencial
 Earlier in the order of the pages	Früher in der Reihenfolge der Seiten	Plus tôt dans l'ordre des pages	Antes en el orden de las páginas
 Earth electrodes	Erder	Prises de terre	Electrodos de tierra
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Erder eines Gebäudes (Fundament- und Ringerder, Tiefenerder per Klick in den Lageplan) und sein Blitzschutz mit den per Klick auf die Dächer gesetzten Fangstangen	Prises de terre d'un bâtiment (prises de terre de fondation et boucles, piquets placés par clic dans le plan de situation) et sa protection contre la foudre avec les tiges captrices placées par clic sur ses toits	Electrodos de tierra de un edificio (de cimentación y en anillo, picas colocadas con un clic en el plano de situación) y su protección contra el rayo con las puntas captadoras colocadas con un clic en sus tejados
@@ -1015,6 +1021,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Estimated along the installation zones: not all connections are routed in 3D yet	Entlang der Installationszonen geschätzt: noch nicht alle Verbindungen sind in 3D verlegt	Estimée le long des zones d'installation : toutes les connexions ne sont pas encore tracées en 3D	Estimada a lo largo de las zonas de instalación: todavía no todas las conexiones están trazadas en 3D
 Every command of the editor and of the plugins by name	Jeder Befehl des Editors und der Plugins nach Namen	Toutes les commandes de l'éditeur et des plugins par leur nom	Todos los comandos del editor y de los plugins por nombre
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jede Verbindung erhält eine Nummer für alle ihre Leitungen; die beiden Seiten einer Klemme sind getrennte Verbindungen.	Chaque liaison reçoit un numéro pour tous ses fils ; les deux côtés d'une borne sont des liaisons distinctes.	Cada conexión recibe un número para todos sus hilos; los dos lados de un borne son conexiones distintas.
+Every group on pages of its own	Jede Gruppe auf eigenen Seiten	Chaque groupe sur ses propres pages	Cada grupo en sus propias páginas
 Every item of the scope that meets the conditions must meet the requirement.	Jedes Element des Bereichs, das die Bedingungen erfüllt, muss die Anforderung erfüllen.	Chaque élément de la portée qui remplit les conditions doit remplir l'exigence.	Cada elemento del ámbito que cumple las condiciones debe cumplir el requisito.
 Every request of the assistant is one undo step	Jede Anfrage des Assistenten ist ein Rückgängig-Schritt	Chaque requête de l'assistant est une étape d'annulation	Cada solicitud del asistente es un paso de deshacer
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jedes Werkzeug ist ein Fenster: seine Registerkarte neben die Seite, zu den Navigatoren oder als eigenes Fenster ziehen.	Chaque outil est un panneau : faites glisser son onglet à côté de la page, dans les navigateurs ou hors de la fenêtre.	Cada herramienta es un panel: arrastre su pestaña junto a la página, a los navegadores o fuera como ventana.
@@ -1107,6 +1114,7 @@ Fit page	Seite einpassen	Ajuster la page	Ajustar página
 Fits {}	Passt zu {}	Compatible avec {}	Compatible con {}
 Fitted	Angebracht	Montée	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In das Rechteck eingepasst, Seitenverhältnis bleibt erhalten (PNG, JPEG)	Ajustée au rectangle en conservant ses proportions (PNG, JPEG)	Ajustada al rectángulo manteniendo su relación de aspecto (PNG, JPEG)
+Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
 Fixing	Befestigung	Fixation	Fijación
 Float	Abdocken	Détacher	Desacoplar
 Floor	Boden	Fond	Suelo
@@ -1125,6 +1133,7 @@ Fluid and process	Fluid und Verfahrenstechnik	Fluide et procédé	Fluidos y proc
 Flush-mounted lines run in slots in the walls along the installation zones, or down into the floor and along its zone	Unterputzleitungen verlaufen in Schlitzen der Wände entlang der Installationszonen oder hinab in den Fußboden und entlang seiner Zone	Les lignes encastrées passent dans des saignées des murs le long des zones d'installation, ou descendent dans le sol et suivent sa zone	Las líneas empotradas van en rozas de las paredes a lo largo de las zonas de instalación, o bajan al suelo y siguen su zona
 Folder containing plugin subfolders with plugin.json files	Ordner mit Plugin-Unterordnern und plugin.json-Dateien	Dossier contenant des sous-dossiers de plugins avec des fichiers plugin.json	Carpeta que contiene subcarpetas de plugins con archivos plugin.json
 Follows its condition: use Apply conditions	Folgt ihrer Bedingung: Verwenden Sie Bedingungen anwenden	Suit sa condition : utilisez Appliquer les conditions	Sigue su condición: use Aplicar condiciones
+Follows the project: pages added and removed with the rows	Folgt dem Projekt: Seiten werden mit den Zeilen angefügt und entfernt	Suit le projet : pages ajoutées et retirées avec les lignes	Sigue el proyecto: páginas añadidas y quitadas con las filas
 Font	Schrift	Police	Fuente
 Font sizes	Schriftgrößen	Tailles de police	Tamaños de fuente
 Foot	Antritt	Départ	Arranque
@@ -1133,6 +1142,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Für Artikel ohne Stock length; längere Profile müssen gestoßen werden	Pour les articles sans Stock length ; les profilés plus longs doivent être raboutés	Para artículos sin Stock length; los perfiles más largos deben empalmarse
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Für Artikel ohne Temperaturangaben (Max temperature, Operating temperature); 0: nicht geprüft	Pour les articles sans données de température (Max temperature, Operating temperature) ; 0 : non contrôlé	Para artículos sin datos de temperatura (Max temperature, Operating temperature); 0: no se comprueba
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Für den Import in die EPLAN-Artikelverwaltung (P_ARTICLE_*-Attribute, Texte in en_US)	Pour l'import dans la gestion d'articles EPLAN (attributs P_ARTICLE_*, textes en en_US)	Para importar en la gestión de artículos de EPLAN (atributos P_ARTICLE_*, textos en en_US)
+Form	Form	Forme	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Format der Querverweise, Struktur der Zielseite, Unterbrechungspunkte, Kontaktspiegel	Format des renvois, structure de la page cible, points d'interruption, images de contacts	Formato de las referencias cruzadas, estructura de la página destino, puntos de interrupción, imágenes de contactos
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Nagelbrett-Zeichnung des Kabelbaums maßstäblich mit Abzweiglängen und den Pin-Tabellen der Stecker	Plan de clouage du faisceau à l'échelle avec les longueurs des branches et les tableaux de broches des connecteurs	Plano de clavos del mazo a escala con las longitudes de las ramas y las tablas de pines de los conectores
 Formboard length	Formbrettlänge	Longueur sur planche	Longitud en tablero
@@ -1210,6 +1220,7 @@ Go back to before this request: the project and the chat	Zum Stand vor dieser An
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
 Go to page	Zur Seite	Aller à la page	Ir a la página
 Goes back by itself while nothing moves it forward	Fährt von selbst zurück, solange nichts sie vorwärts bewegt	Revient de lui-même tant que rien ne le fait avancer	Vuelve por sí solo mientras nada lo mueve hacia delante
+Graphic	Grafik	Graphique	Gráfico
 Graphic line	Grafische Linie	Ligne graphique	Línea gráfica
 Graphic rectangle	Grafisches Rechteck	Rectangle graphique	Rectángulo gráfico
 Graphical form	Grafisches Formular	Formulaire graphique	Formulario gráfico
@@ -1227,6 +1238,7 @@ Group column	Gruppierungsspalte	Colonne de regroupement	Columna de agrupación
 Group in the symbol list, e.g. your company	Gruppe in der Symbolliste, z. B. Ihre Firma	Groupe dans la liste des symboles, p. ex. votre société	Grupo en la lista de símbolos, p. ej. tu empresa
 Group the devices by their type (%, the type number of their part)	Betriebsmittel nach ihrem Typ gruppieren (%, die Typnummer ihres Artikels)	Grouper les appareils par type (%, la référence de type de leur article)	Agrupar los dispositivos por su tipo (%, el número de tipo de su pieza)
 Groups shown	Angezeigte Gruppen	Groupes affichés	Grupos mostrados
+Groups shown (none ticked: all)	Angezeigte Gruppen (keine angehakt: alle)	Groupes affichés (aucun coché : tous)	Grupos mostrados (ninguno marcado: todos)
 HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Halfway up the front or right slope; move it to its place	Auf halber Höhe der vorderen oder rechten Dachfläche; an seinen Platz verschieben	À mi-hauteur du versant avant ou droit ; déplacez-la à sa place	A media altura del faldón delantero o derecho; muévala a su lugar
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
@@ -1250,6 +1262,7 @@ Height reserved for the title block on a 400 mm wide border; 0: the standard 32 
 Heights above floor (IEC 60204-1)	Höhen über Boden (IEC 60204-1)	Hauteurs au-dessus du sol (CEI 60204-1)	Alturas sobre el suelo (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Beim Klicken, Verschieben oder Scrollen gedrückt gehalten. Strg ist Cmd unter macOS.	Maintenue en cliquant, déplaçant ou faisant défiler. Ctrl est Cmd sous macOS.	Se mantiene pulsada al hacer clic, mover o desplazar. Ctrl es Cmd en macOS.
 Help	Hilfe	Aide	Ayuda
+Hide	Ausblenden	Masquer	Ocultar
 Hide PV modules	PV-Module ausblenden	Masquer les modules photovoltaïques	Ocultar los módulos fotovoltaicos
 Hide ceiling	Decke ausblenden	Masquer le plafond	Ocultar el techo
 Hide the Discord button (shown again in Settings › Appearance)	Discord-Schaltfläche ausblenden (wieder einblenden unter Einstellungen › Erscheinungsbild)	Masquer le bouton Discord (réaffiché dans Paramètres › Apparence)	Ocultar el botón de Discord (se vuelve a mostrar en Ajustes › Apariencia)
@@ -1337,6 +1350,7 @@ Import…	Importieren…	Importer…	Importar…
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
 In every section counting starts again after the section number (2.3.1).	In jedem Abschnitt beginnt die Zählung nach der Abschnittsnummer neu (2.3.1).	Dans chaque section, le comptage recommence après le numéro de la section (2.3.1).	En cada sección, la numeración vuelve a empezar tras el número de la sección (2.3.1).
 In review	In Prüfung	En revue	En revisión
+In strip order, so that the first jumper is 1; their kinds go with them	In Leistenreihenfolge, die erste Brücke ist 1; ihre Art geht mit	Dans l'ordre du bornier, le premier pont est 1 ; leur type les suit	En el orden de la regleta, el primer puente es 1; su tipo va con ellos
 In strip order; PE and other non-numeric terminals keep their designation	In Leistenreihenfolge; PE und andere nicht numerische Klemmen behalten ihre Bezeichnung	Dans l'ordre du bornier ; PE et les autres bornes non numériques conservent leur désignation	En el orden de la regleta; PE y otros bornes no numéricos conservan su designación
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Im Browser funktionieren nur Dienste, die Anfragen von Webseiten zulassen (Anthropic tut das; für Ollama OLLAMA_ORIGINS setzen).	Dans le navigateur, seuls les services qui acceptent les requêtes de pages web fonctionnent (Anthropic oui ; pour Ollama, définissez OLLAMA_ORIGINS).	En el navegador solo funcionan los servicios que admiten solicitudes de páginas web (Anthropic lo hace; para Ollama defina OLLAMA_ORIGINS).
 In the filtered rows	In den gefilterten Zeilen	Dans les lignes filtrées	En las filas filtradas
@@ -1398,6 +1412,7 @@ Its pages replace the pages taken out	Seine Seiten ersetzen die ausgelagerten Se
 Join collinear wires	Fluchtende Verbindungen zusammenfassen	Fusionner les fils alignés	Unir cables alineados
 Joins	Verbindet	Relie	Une
 Joins wire pieces in a line where nothing else connects (current page)	Fasst Verbindungsstücke in einer Linie zusammen, an denen nichts anderes anschließt (aktuelle Seite)	Fusionne les segments de fil alignés où rien d'autre n'est connecté (page actuelle)	Une los tramos de cable alineados donde no se conecta nada más (página actual)
+Jumper numbers	Brückennummern	Numéros des ponts	Números de los puentes
 Jumper {}	Brücke {}	Pont {}	Puente {}
 Jumps over the other:	Springt über die andere:	Saute par-dessus l'autre :	Salta sobre el otro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Abzweigdosen, Geräteanschlussdosen für fest angeschlossene Geräte und Rauchwarnmelder	Boîtes de dérivation, boîtes de raccordement pour appareils fixes et détecteurs de fumée	Cajas de derivación, cajas de conexión para aparatos fijos y detectores de humo
@@ -1424,6 +1439,7 @@ Keywords: {}	Schlagwörter: {}	Mots-clés : {}	Palabras clave: {}
 KiCad board imported as device {} on page {}: {} connection points	KiCad-Platine als Betriebsmittel {} auf Seite {} importiert: {} Anschlusspunkte	Carte KiCad importée comme appareil {} sur la page {} : {} points de connexion	Placa de KiCad importada como dispositivo {} en la página {}: {} puntos de conexión
 KiCad import failed: {}	KiCad-Import fehlgeschlagen: {}	Échec de l'import KiCad : {}	Error al importar de KiCad: {}
 KiCad netlist	KiCad-Netzliste	Liste d'équipotentielles KiCad	Lista de redes de KiCad
+L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything black as printed (the conductor is written at every terminal)	L1 braun, L2 schwarz, L3 grau, N blau, PE grün-gelb; ohne alles schwarz wie gedruckt (der Leiter steht an jeder Klemme)	L1 marron, L2 noir, L3 gris, N bleu, PE vert-jaune ; sans, tout en noir comme imprimé (le conducteur est écrit à chaque borne)	L1 marrón, L2 negro, L3 gris, N azul, PE verde-amarillo; sin ello, todo en negro como impreso (el conductor figura en cada borne)
 LM Studio (on this computer)	LM Studio (auf diesem Computer)	LM Studio (sur cet ordinateur)	LM Studio (en este equipo)
 Label	Beschriftung	Libellé	Etiqueta
 Label (grey)	Beschriftung (grau)	Libellé (gris)	Etiqueta (gris)
@@ -1882,6 +1898,7 @@ Only messages of the current page	Nur Meldungen der aktuellen Seite	Seulement le
 Only on pages of these types (none ticked: on all)	Nur auf Seiten dieser Typen (keiner angehakt: auf allen)	Uniquement sur les pages de ces types (aucun coché : sur toutes)	Solo en páginas de estos tipos (ninguno marcado: en todas)
 Only parts whose function template provides the device's main function	Nur Artikel, deren Funktionsvorlage die Hauptfunktion des Betriebsmittels bietet	Uniquement les articles dont le modèle de fonction fournit la fonction principale de l'appareil	Solo artículos cuya plantilla de función ofrece la función principal del dispositivo
 Only rows that pass all filters are shown	Nur Zeilen, die alle Filter erfüllen, werden angezeigt	Seules les lignes qui passent tous les filtres sont affichées	Solo se muestran las filas que cumplen todos los filtros
+Only the devices wired directly (with cable and core)	Nur direkt verdrahtete Betriebsmittel (mit Kabel und Ader)	Seulement les appareils câblés directement (avec câble et conducteur)	Solo los dispositivos cableados directamente (con cable y conductor)
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
@@ -1988,6 +2005,7 @@ Own place	Eigene Stelle	Place propre	Lugar propio
 PCT loops (pre-planning)	PLT-Stellen (Vorplanung)	Boucles CCP (pré-étude)	Lazos PCT (preplanificación)
 PDF with comments	PDF mit Kommentaren	PDF avec commentaires	PDF con comentarios
 PDF {}	PDF {}	PDF {}	PDF {}
+PE over the mounting rail	PE über die Tragschiene	PE par le rail de montage	PE por el carril de montaje
 PLC channels	SPS-Kanäle	Canaux API	Canales PLC
 PLC hardware and bus topology	SPS-Hardware und Bustopologie	Matériel automate et topologie de bus	Hardware PLC y topología de bus
 PLC overview	SPS-Übersicht	Vue d'ensemble API	Resumen PLC
@@ -2008,6 +2026,7 @@ Page macro {} inserted as page {}	Seitenmakro {} als Seite {} eingefügt	Macro d
 Page macro: {}	Seitenmakro: {}	Macro de page : {}	Macro de página: {}
 Page name / number	Seitenname / -nummer	Nom / numéro de page	Nombre / número de página
 Page numbers count	Seitennummern zählen	Les numéros de page comptent	Los números de página cuentan
+Page of the report block {}	Seite des Berichtsblocks {}	Page du bloc de rapports {}	Página del bloque de informes {}
 Page of the target	Seite des Ziels	Page de la cible	Página del destino
 Page properties…	Seiteneigenschaften…	Propriétés de la page…	Propiedades de la página…
 Page template {} saved	Seitenvorlage {} gespeichert	Modèle de page {} enregistré	Plantilla de página {} guardada
@@ -2022,6 +2041,7 @@ Page {} – {}	Seite {} – {}	Page {} – {}	Página {} – {}
 Page, Insert center and properties	Seite, Einfügezentrum und Eigenschaften	Page, centre d'insertion et propriétés	Página, centro de inserción y propiedades
 Pages and structure	Seiten und Struktur	Pages et structure	Páginas y estructura
 Pages and templates using the frame follow	Seiten und Vorlagen mit diesem Rahmen ziehen mit	Les pages et modèles utilisant ce cadre suivent	Las páginas y plantillas que usan el marco lo siguen
+Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Für Zeilen, die nicht passen, werden nach dieser Seite Seiten angefügt und wieder entfernt, wenn es weniger Zeilen werden	Des pages sont ajoutées après celle-ci pour les lignes qui ne tiennent pas, et retirées quand les lignes diminuent	Se añaden páginas tras esta para las filas que no caben y se quitan de nuevo cuando hay menos filas
 Pages of revision {}	Seiten der Revision {}	Pages de la révision {}	Páginas de la revisión {}
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
 Pages sorted by designation	Seiten nach Kennzeichnung sortiert	Pages triées par désignation	Páginas ordenadas por designación
@@ -2331,6 +2351,7 @@ Rename…	Umbenennen…	Renommer…	Renombrar…
 Renaming this cable requires permission to edit the project data and all affected pages.	Zum Umbenennen dieses Kabels benötigen Sie Bearbeitungsrechte für die Projektdaten und alle betroffenen Seiten.	Le renommage de ce câble nécessite le droit de modifier les données du projet et toutes les pages concernées.	Para renombrar este cable se necesita permiso para editar los datos del proyecto y todas las páginas afectadas.
 Renumber 1 … n	Neu nummerieren 1 … n	Renuméroter 1 … n	Renumerar 1 … n
 Renumber contact	Kontakt neu nummerieren	Renuméroter le contact	Renumerar contacto
+Renumber jumpers 1 … n	Brücken neu nummerieren 1 … n	Renuméroter les ponts 1 … n	Renumerar puentes 1 … n
 Renumber pages	Seiten neu nummerieren	Renuméroter les pages	Renumerar páginas
 Renumber pages…	Seiten neu nummerieren…	Renuméroter les pages…	Renumerar páginas…
 Reopen last project	Letztes Projekt wieder öffnen	Rouvrir le dernier projet	Volver a abrir el último proyecto
@@ -2358,6 +2379,7 @@ Report blocks updated: {} pages	Auswertungsblöcke aktualisiert: {} Seiten	Blocs
 Report blocks…	Auswertungsblöcke…	Blocs de rapports…	Bloques de informes…
 Report forms	Berichtsformulare	Formulaires de rapport	Formularios de informe
 Report name (page heading)	Name der Auswertung (Seitenüberschrift)	Nom du rapport (titre de la page)	Nombre del informe (título de la página)
+Report page	Berichtsseite	Page de rapport	Página de informe
 Report with all harness wires	Bericht mit allen Kabelbaum-Leitungen	Rapport avec tous les fils du faisceau	Informe con todos los hilos del mazo
 Representation	Darstellung	Représentation	Representación
 Representations	Darstellungsarten	Représentations	Representaciones
@@ -2808,6 +2830,7 @@ Synchronize project parts from database	Projektartikel aus der Datenbank synchro
 T Text	T Text	T Texte	T Texto
 T-connections	T-Verbindungen	Jonctions en T	Uniones en T
 Tab	Tabulator	Tabulation	Tabulador
+Table	Tabelle	Tableau	Tabla
 Table import failed: {}	Tabellenimport fehlgeschlagen: {}	Échec de l'import du tableau : {}	Error al importar la tabla: {}
 Tablet mode	Tablet-Modus	Mode tablette	Modo tableta
 Tag field	Kennzeichenfeld	Champ de repère	Campo de designación
@@ -2895,6 +2918,7 @@ The file could not be imported as parts.	Die Datei konnte nicht als Artikel impo
 The file could not be opened as an OpenECraft project.	Die Datei konnte nicht als OpenECraft-Projekt geöffnet werden.	Le fichier n'a pas pu être ouvert comme projet OpenECraft.	El archivo no se ha podido abrir como proyecto de OpenECraft.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Die Datei hat keines der Formate, aus denen Artikel gelesen werden: CSV, JSON, BMEcat, EPLAN-XML, EDZ oder das ZIP-Paket eines Gehäusekonfigurators.	Le fichier n'est dans aucun des formats lus pour les articles : CSV, JSON, BMEcat, XML EPLAN, EDZ ou le paquet ZIP d'un configurateur d'enveloppes.	El archivo no tiene ninguno de los formatos de los que se leen artículos: CSV, JSON, BMEcat, XML de EPLAN, EDZ o el paquete ZIP de un configurador de envolventes.
 The first hour	Die erste Stunde	La première heure	La primera hora
+The graphic shows every column; choose the table to hide columns	Die Grafik zeigt alle Spalten; zum Ausblenden die Tabelle wählen	Le graphique montre toutes les colonnes ; choisir le tableau pour en masquer	El gráfico muestra todas las columnas; elegir la tabla para ocultarlas
 The grid operator decides the network system and the service fuse: ask for them.	Netzform und Hausanschlusssicherung legt der Netzbetreiber fest: dort erfragen.	Le gestionnaire de réseau fixe le schéma de liaison à la terre et le fusible de branchement : renseignez-vous auprès de lui.	La distribuidora decide el esquema de conexión a tierra y el fusible de acometida: consúltelos con ella.
 The horizontal wire	Die waagerechte Leitung	Le fil horizontal	El cable horizontal
 The input reads its connection again, the output follows the program	Der Eingang liest wieder seinen Anschluss, der Ausgang folgt dem Programm	L'entrée lit de nouveau sa connexion, la sortie suit le programme	La entrada vuelve a leer su conexión, la salida sigue al programa
@@ -3613,6 +3637,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} – {} of {} placed	{} – {} von {} platziert	{} – {} sur {} placés	{} – {} de {} colocados
 {}, freestanding	{}, Freifläche	{}, au sol	{}, sobre suelo
 {}, {} (copy of {}, revision {})	{}, {} (Kopie von {}, Revision {})	{}, {} (copie de {}, révision {})	{}, {} (copia de {}, revisión {})
+{}: 1 jumper renumbered	{}: 1 Brücke neu nummeriert	{} : 1 pont renuméroté	{}: 1 puente renumerado
 {}: a double-click opens its floor plan	{}: ein Doppelklick öffnet seinen Grundriss	{} : un double-clic ouvre son plan	{}: un doble clic abre su planta
 {}: click to show its floor plan	{}: Klicken zeigt seinen Grundriss	{} : cliquer pour afficher son plan	{}: haga clic para mostrar su planta
 {}: crimp together with the wire to {}	{}: zusammen mit der Leitung nach {} crimpen	{} : sertir avec le fil vers {}	{}: engastar junto con el cable hacia {}
@@ -3628,6 +3653,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: {} circuits behind {} residual current devices	{}: {} Stromkreise hinter {} Fehlerstromschutzschaltern	{} : {} circuits derrière {} interrupteurs différentiels	{}: {} circuitos tras {} interruptores diferenciales
 {}: {} holes, {} cutouts	{}: {} Bohrungen, {} Ausschnitte	{} : {} perçages, {} découpes	{}: {} taladros, {} recortes
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
+{}: {} jumpers renumbered	{}: {} Brücken neu nummeriert	{} : {} ponts renumérotés	{}: {} puentes renumerados
 {}: {} slots, ports {}	{}: {} Steckplätze, Ports {}	{} : {} emplacements, ports {}	{}: {} slots, puertos {}
 {}: {} terminals renumbered	{}: {} Klemmen neu nummeriert	{} : {} bornes renumérotées	{}: {} bornes renumerados
 {}: {} wires, {} m wire in total	{}: {} Leitungen, insgesamt {} m Leitung	{} : {} fils, {} m de fil au total	{}: {} hilos, {} m de hilo en total

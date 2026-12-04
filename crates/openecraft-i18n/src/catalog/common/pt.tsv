@@ -389,6 +389,7 @@ No plug {}	Nenhum plugue {}
 No project is open: use open_project or new_project first	Nenhum projeto está aberto: use primeiro open_project ou new_project
 No protective measure of its own	Sem medida de proteção própria
 No report block named {}	Nenhum bloco de relatório chamado {}
+No report block {}	Nenhum bloco de relatório {}
 No scenario named {}	Nenhum cenário chamado {}
 No segment {}	Nenhum segmento {}
 No station {}	Nenhuma estação {}
@@ -666,7 +667,7 @@ State	Estado
 Status	Status
 Stop	Desligar
 String	String
-Strip	Decapagem
+Strip	Régua de bornes
 Structure	Estrutura
 Subproject name	Nome do subprojeto
 Subsystem	Subsistema
@@ -685,7 +686,6 @@ T-junction	Peça em T
 Table of contents	Sumário
 Tables	Tabelas
 Tag	Identificador
-Technical characteristics	Características técnicas
 Technical data	Dados técnicos
 Terminal	Borne
 Terminal diagram	Diagrama de bornes

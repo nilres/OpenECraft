@@ -385,6 +385,7 @@ No plug {}	没有插头 {}
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
+No report block {}	没有报表块 {}
 No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
 No station {}	没有站 {}
@@ -680,7 +681,6 @@ T-junction	T型节点
 Table of contents	目录
 Tables	表格
 Tag	标识符
-Technical characteristics	技术特性
 Technical data	技术数据
 Terminal	端子
 Terminal diagram	端子图

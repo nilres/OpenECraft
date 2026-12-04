@@ -389,6 +389,7 @@ No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
+No report block {}	Nessun blocco di report {}
 No scenario named {}	Nessuno scenario denominato {}
 No segment {}	Nessun segmento {}
 No station {}	Nessuna stazione {}
@@ -666,7 +667,7 @@ State	Stato
 Status	Stato
 Stop	Arresto
 String	Stringa
-Strip	Spelatura
+Strip	Morsettiera
 Structure	Struttura
 Subproject name	Nome del sottoprogetto
 Subsystem	Sottosistema
@@ -685,7 +686,6 @@ T-junction	Pezzo a T
 Table of contents	Sommario
 Tables	Tabelle
 Tag	Sigla
-Technical characteristics	Caratteristiche tecniche
 Technical data	Dati tecnici
 Terminal	Morsetto
 Terminal diagram	Schema morsetti

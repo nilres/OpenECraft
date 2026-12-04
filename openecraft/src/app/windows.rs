@@ -158,7 +158,7 @@ impl App {
         self.save_layout_window(ctx);
         self.project_properties_window(ctx);
         self.parts_management_and_part_selection_window(ctx);
-        self.page_properties_window(ctx);
+        self.page_properties_request();
         self.section_properties_window(ctx);
         self.whats_new_window(ctx);
         self.template_windows(ctx);
@@ -513,15 +513,28 @@ impl App {
         self.parts_actions(&ctx, actions);
     }
 
-    /// Page properties.
-    pub(super) fn page_properties_window(&mut self, ctx: &egui::Context) {
-    if let Some(pi) = self.page_props {
-        let (window, esc) = self.dialogs.window(ctx, tr("Page properties"), "page_properties", None);
-        let mut open = !esc;
+    /// Page properties asked for a page (navigator, page tabs, properties): that page
+    /// is opened and the pane shows it.
+    pub(super) fn page_properties_request(&mut self) {
+        if let Some(pi) = self.page_props.take() {
+            if pi != self.session.page {
+                self.goto(pi, 0);
+            }
+            self.show_pane(Pane::Tool(ToolPane::PageProperties));
+        }
+    }
+
+    /// Page properties of the current page, as a tab beside the properties at the right:
+    /// choosing another page shows its properties.
+    pub(super) fn page_properties_pane(&mut self, ui: &mut egui::Ui) {
+    let ctx = &ui.ctx().clone();
+    {
+        let pi = self.session.page;
         let mut apply_structure = None;
         let mut apply_code = None;
         let mut document_action = None;
         let mut move_to = None;
+        let (report_info, mut report_action) = (report_page_ui::report_info(&self.session.prj, &self.session.analysis, pi), None);
         if pi < self.session.prj.pages.len() {
             let tb_names = openecraft_core::forms::names(&self.session.prj);
             let frame_names = openecraft_core::frame::names(&self.session.prj);
@@ -531,7 +544,7 @@ impl App {
             let reports = self.report_list("");
             let levels: Vec<(u64, String)> = self.session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
-            window.open(&mut open).resizable(false).show(ctx, |ui| {
+            egui::ScrollArea::vertical().id_salt("page_properties").show(ui, |ui| {
                 let pg = &mut self.session.prj.pages[pi];
                 egui::Grid::new("pgprops").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Page name / number"));
@@ -602,6 +615,7 @@ impl App {
                 if let PageKind::InstallationPlan(level) = pg.kind {
                     plan_page_options(ui, pg, &self.session.prj.layout, level);
                 }
+                report_action = report_info.as_ref().and_then(|info| report_page_ui::report_page_options(ui, pg, info)).or(report_action.take());
                 if pg.kind == PageKind::Document {
                     ui.horizontal(|ui| {
                         match &pg.document {
@@ -634,8 +648,6 @@ impl App {
                 apply_structure = page_structure_ui(ui, pg, pi, &page_aspects, &structure_entries);
                 apply_code = page_aspects_ui(ui, pg, pi, &structures);
             });
-        } else {
-            open = false;
         }
         match document_action {
             Some(true) => {
@@ -657,8 +669,8 @@ impl App {
         if let Some(id) = move_to {
             self.section_action(ctx, sections_ui::SectionAction::MovePage(pi, id));
         }
-        if !open {
-            self.page_props = None;
+        if let Err(e) = report_page_ui::follow_page(&mut self.session.prj, &self.session.analysis, pi, report_action) {
+            self.notify_error(ctx, e);
         }
     }
 

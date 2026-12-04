@@ -389,6 +389,7 @@ No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
+No report block {}	Geen rapportblok {}
 No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
 No station {}	Geen station {}
@@ -666,7 +667,7 @@ State	Status
 Status	Status
 Stop	Stop
 String	String
-Strip	Strippen
+Strip	Klemmenstrook
 Structure	Structuur
 Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
@@ -685,7 +686,6 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
-Technical characteristics	Technische kenmerken
 Technical data	Technische gegevens
 Terminal	Klem
 Terminal diagram	Klemmenplan

@@ -1060,7 +1060,6 @@ No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}
 No plugs	Žádné konektory
-No report block {}	Žádný blok výkazů {}
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
 No subproject {}	Žádný podprojekt {}
@@ -1522,7 +1521,7 @@ Rule {}: {} is no page macro	Pravidlo {}: {} není makro stránky
 Run-up time	Doba rozběhu
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrické oddělení nebo žádné
 SVG image (one page)	Obrázek SVG (jedna stránka)
-Saddle jumper	Zásuvná propojka
+Saddle jumper	Sedlová propojka
 Safe torque off (STO)	Bezpečně vypnutý moment (STO)
 Safety	Bezpečnost
 Safety and security	Bezpečnost a ochrana
@@ -1758,6 +1757,7 @@ Tap	Závitník
 Tapped hole	Závitový otvor
 Tapping	Řezání závitů
 Target	Cíl
+Technical characteristics	Technické charakteristiky
 Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah

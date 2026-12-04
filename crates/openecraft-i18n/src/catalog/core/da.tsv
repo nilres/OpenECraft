@@ -1060,7 +1060,6 @@ No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
 No page with id {}	Ingen side med id {}
 No plugs	Ingen stik
-No report block {}	Ingen rapportblok {}
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
 No subproject {}	Intet delprojekt {}
@@ -1522,7 +1521,7 @@ Rule {}: {} is no page macro	Regel {}: {} er ikke en sidemakro
 Run-up time	Opstartstid
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrisk adskillelse eller ingen
 SVG image (one page)	SVG-billede (én side)
-Saddle jumper	Stikbro
+Saddle jumper	Sadelbro
 Safe torque off (STO)	Sikker momentfrakobling (STO)
 Safety	Sikkerhed
 Safety and security	Sikkerhed og sikring
@@ -1758,6 +1757,7 @@ Tap	Gevindtap
 Tapped hole	Gevindhul
 Tapping	Gevindskæring
 Target	Mål
+Technical characteristics	Tekniske karakteristika
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde

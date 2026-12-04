@@ -547,3 +547,38 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     assert!(file.tracked.is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
+    use openecraft_core::model::ReportKind;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let at = s.prj.pages.len();
+    openecraft_core::ops::add_page(&mut s.prj, PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(&mut s.prj, &s.analysis, at, true).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let mine = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
+    let pages = mine(&s);
+    assert!(pages > 1, "a page per group");
+    // A page of the block removed by hand: the block puts it back in the same undo step.
+    let last = s.prj.pages.iter().rposition(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).unwrap();
+    s.prj.pages.remove(last);
+    s.commit(true);
+    let steps = s.history.undo_steps();
+    s.refresh(&plugins, false);
+    assert_eq!((mine(&s), s.history.undo_steps()), (pages, steps), "the page is back without an undo step of its own");
+    assert!(!s.commit(true), "nothing left to commit");
+    // Undo goes back past the change; nothing comes back and redo stays.
+    s.undo();
+    s.refresh(&plugins, false);
+    s.commit(true);
+    assert_eq!((mine(&s), s.history.undo_steps()), (pages, steps - 1));
+    assert!(s.history.can_redo());
+    s.undo();
+    s.refresh(&plugins, false);
+    s.commit(true);
+    assert_eq!(mine(&s), 0, "back before the block");
+}

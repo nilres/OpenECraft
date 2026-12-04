@@ -1061,7 +1061,6 @@ No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
 No page with id {}	Brak strony o identyfikatorze {}
 No plugs	Brak złączy
-No report block {}	Brak bloku raportu {}
 No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No segment template named {}	Brak szablonu segmentu o nazwie {}
 No subproject {}	Brak podprojektu {}
@@ -1523,7 +1522,7 @@ Rule {}: {} is no page macro	Reguła {}: {} nie jest makrem strony
 Run-up time	Czas rozruchu
 SELV, PELV, Electrical separation or none	SELV, PELV, Separacja elektryczna lub brak
 SVG image (one page)	Obraz SVG (jedna strona)
-Saddle jumper	Mostek wtykowy
+Saddle jumper	Mostek siodłowy
 Safe torque off (STO)	Bezpieczne wyłączenie momentu (STO)
 Safety	Bezpieczeństwo
 Safety and security	Bezpieczeństwo i ochrona
@@ -1761,6 +1760,7 @@ Tap	Gwintownik
 Tapped hole	Otwór gwintowany
 Tapping	Gwintowanie
 Target	Cel
+Technical characteristics	Charakterystyki techniczne
 Temperature	Temperatura
 Temperature controller	Regulator temperatury
 Temperature range	Zakres temperatury

@@ -1060,7 +1060,6 @@ No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
 No page with id {}	Nincs {} azonosítójú oldal
 No plugs	Nincsenek csatlakozók
-No report block {}	Nincs {} kimutatásblokk
 No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
 No subproject {}	Nincs ilyen alprojekt: {}
@@ -1522,7 +1521,7 @@ Rule {}: {} is no page macro	{}. szabály: a(z) {} nem oldalmakró
 Run-up time	Felfutási idő
 SELV, PELV, Electrical separation or none	SELV, PELV, Villamos elválasztás vagy nincs
 SVG image (one page)	SVG-kép (egy oldal)
-Saddle jumper	Dugaszolható áthidaló
+Saddle jumper	Nyereg áthidaló
 Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
 Safety and security	Biztonság és vagyonvédelem
@@ -1758,6 +1757,7 @@ Tap	Menetfúró
 Tapped hole	Menetes furat
 Tapping	Menetfúrás
 Target	Cél
+Technical characteristics	Műszaki jellemzők
 Temperature	Hőmérséklet
 Temperature controller	Hőmérséklet-szabályozó
 Temperature range	Hőmérséklet-tartomány

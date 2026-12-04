@@ -500,6 +500,13 @@ pub struct SymbolDef {
 }
 
 impl SymbolDef {
+    /// The connection points of a terminal on its external (top, `false`) or internal
+    /// (bottom, `true`) side, by their place in the symbol: a terminal can have more
+    /// than one on a side.
+    pub fn side_pins(&self, bottom: bool) -> Vec<usize> {
+        (0..self.pins.len()).filter(|&i| (self.pins[i].pos.y > 0.0) == bottom).collect()
+    }
+
     pub fn has_plc_channels(&self)->bool {
         !self.plc_channels.is_empty() && !matches!(self.func,Func::Overview|Func::Graphic)
     }
@@ -1307,6 +1314,16 @@ fn build_library() -> Vec<SymbolDef> {
     let mut t = def("term_n", "N terminal", C::Terminals, "X", Func::Terminal).label("N");
     t.show_tag = false;
     t.bridges = vec![(0, 1)];
+    v.push(t.build(&mut b));
+
+    // Terminal with two connection points on each side (four conductors): one wire per clamp.
+    b.l(-4.0, -4.0, -4.0, -2.0).l(4.0, -4.0, 4.0, -2.0).l(-4.0, -2.0, 4.0, -2.0).l(0.0, -2.0, 0.0, -1.0);
+    b.circle(0.0, 0.0, 1.0, false).l(0.0, 1.0, 0.0, 2.0).l(-4.0, 2.0, 4.0, 2.0).l(-4.0, 2.0, -4.0, 4.0).l(4.0, 2.0, 4.0, 4.0);
+    b.field(FieldKind::Tag, -1.6, 0.0, 2.0, Right).field(FieldKind::Label, 1.6, 0.0, 2.2, Left);
+    b.pin(-4.0, -4.0, "").pin(4.0, -4.0, "").pin(-4.0, 4.0, "").pin(4.0, 4.0, "");
+    let mut t = def("term_4", "Terminal with four connection points", C::Terminals, "X", Func::Terminal).label("1");
+    t.show_tag = false;
+    t.bridges = vec![(0, 1), (2, 3), (0, 2)];
     v.push(t.build(&mut b));
 
     // Disconnect terminal: knife between the two terminal points.

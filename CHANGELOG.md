@@ -504,6 +504,57 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   symbol names the copyright of its drawing (`copyrightNotice`, the line of
   `LICENSE-MIT`) beside its license; Google Search Console reported the field as
   missing ([website](docs/website.md#search-engines-and-link-previews)).
+- **Distribution board overview, terminal diagram with the wiring:** the report *Distribution
+  board overview* (`board_overview`) lists board by board (the cabinet a device is
+  placed in, else the location of its tag) every protective device of the mains, every
+  residual current and surge protective device and the main switches and switches on
+  the mains as a tree – every device below the one it is fed from, so that it shows what
+  a residual current device cuts off – with kind (circuit breaker, fuse, RCBO, arc fault
+  detection device by the tech data `Arc fault detection: yes` of its part, …),
+  type (`B 16 A`, `40 A RCD 30 mA`), phases, the residual current device protecting it,
+  function text, *Spare* or what it feeds, the rooms of its circuit, its outgoing
+  cables and where it is drawn; what it lists the part decides (its tech data
+  `Distribution board overview: Show | Hide`, else its functions), the new device
+  property *Distribution board overview* (tab *Device*) overrides it. The terminal diagram also names the devices wired directly to each
+  terminal with cable and core (by default only those; a page can name all devices of
+  the potential), its conductor – the outer conductor of the circuit breaker's pole a
+  terminal is wired from, every N of a residual current device by its own potential –
+  and the kind of its jumper, the devices as links to their page in the blue of cross
+  references; a page can hide the numbers of the jumpers (`set_report_page
+  jumper_numbers`) and draw the conductors in the colours of IEC 60445
+  (black as printed without, the conductor written at every terminal), the jumpers lie
+  on the terminals, every kind by its shape, with a legend. The new jumper kind *Busbar
+  bridge* (`busbar`) is the N or PE busbar terminals sit on (PE terminals allowed, no
+  jumper part); an interrupted N busbar is one busbar per section, a busbar passing a
+  terminal not on it is reported, and the bill of materials counts busbars by their
+  length (tech data `Busbar` of the terminal part, new part `GEN.TB-BUSBAR-10X3`).
+  *Renumber jumpers 1 … n* (`renumber_jumpers`) numbers the jumpers of a strip in its order. The strip option *PE over the mounting rail* (`set_strip pe_rail`)
+  connects the PE terminals of such strips of a board (the cabinet they are placed in, else
+  their tags without the last product aspect); the check *Wires at terminal
+  clamps* gives a hint where more wires end at one clamp of a terminal than it takes;
+  the new symbol *Terminal with four connection points* (`term_4`) takes two wires a side.
+  The import of Elektroplanung makes its fuse overview sheets pages of the distribution
+  board overview, which replaces the report *Fuse overview* of the import (pages of it
+  in saved projects open as the overview) ([#277](https://github.com/nilres/OpenECraft/issues/277)).
+- **Translations of terminal texts:** "Strip" is the terminal strip, not the stripping of
+  a wire, "Level" of a terminal no fill level (the measured variable of process
+  engineering has a text of its own) and the saddle jumper no plug-in jumper in German,
+  French, Spanish and further languages.
+- **Report pages show what is wanted:** the page properties of a report page choose the
+  groups shown (boards, strips … ticked one by one or as a pattern), the columns (a
+  tick each; with the graphical form, chosen first, those the graphic can leave out), the
+  aspects of the device tags, the tree of a report that has one and the graphical form
+  or the table (`set_report_page`), each page its own; a tree is drawn with lines from
+  branch to branch, texts too long for their column are wrapped (long words between
+  their syllables with a hyphen, by the rules of the language). The rows of the
+  distribution board overview link to their device by its cell only, in the blue of
+  cross references. The page properties open as a tab beside the properties at the
+  right and show the page chosen.
+  *Continue on following pages* (`continue_report_page`) adds pages for the rows that do
+  not fit and removes them when the rows shrink, optionally every group on pages of its
+  own; a page after the first is named after it (`S3`, `S3.1`, `S3.2` …). Report blocks can follow the project the same way (*Follows the project*): they
+  are generated again after every change that changes their pages, in the undo step of
+  that change, and their pages stay where the user moved them.
 
 ## [0.1.4] - 2026-11-29
 

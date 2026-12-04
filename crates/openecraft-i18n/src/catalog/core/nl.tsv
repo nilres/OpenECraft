@@ -1059,7 +1059,6 @@ No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No page with id {}	Geen pagina met de ID {}
 No plugs	Geen connectoren
-No report block {}	Geen rapportblok {}
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
@@ -1759,6 +1758,7 @@ Tap	Draadtap
 Tapped hole	Tapgat
 Tapping	Draadtappen
 Target	Doel
+Technical characteristics	Technische kenmerken
 Temperature	Temperatuur
 Temperature controller	Temperatuurregelaar
 Temperature range	Temperatuurbereik

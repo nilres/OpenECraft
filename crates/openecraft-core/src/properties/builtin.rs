@@ -176,6 +176,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.keywords", tr_const!("Keywords"), Device, General, Text, ""),
     r("device.serial", tr_const!("Serial number"), Device, General, Text, ""),
     r("device.asset", tr_const!("Asset number"), Device, General, Text, ""),
+    r("device.board_overview", tr_const!("Distribution board overview"), Device, General, Choice, "").of(&["Show", "Hide"]),
     // Commercial (from the assigned parts)
     r("device.exclude_from_bom",tr_const!("Exclude from bill of materials"),Device,Commercial,Bool,"false"),
     r("device.material_owner",tr_const!("Material owner device tag"),Device,Commercial,Text,""),

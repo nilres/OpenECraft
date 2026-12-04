@@ -389,6 +389,7 @@ No plug {}	Inget kontaktdon {}
 No project is open: use open_project or new_project first	Inget projekt är öppet: använd först open_project eller new_project
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
+No report block {}	Inget rapportblock {}
 No scenario named {}	Inget scenario med namnet {}
 No segment {}	Inget segment {}
 No station {}	Ingen station {}
@@ -666,7 +667,7 @@ State	Tillstånd
 Status	Status
 Stop	Stopp
 String	Sträng
-Strip	Avskalning
+Strip	Plint
 Structure	Struktur
 Subproject name	Delprojektets namn
 Subsystem	Delsystem
@@ -685,7 +686,6 @@ T-junction	T-stycke
 Table of contents	Innehållsförteckning
 Tables	Tabeller
 Tag	Beteckning
-Technical characteristics	Tekniska egenskaper
 Technical data	Tekniska data
 Terminal	Plint
 Terminal diagram	Plintschema

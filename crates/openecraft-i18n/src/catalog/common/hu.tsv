@@ -389,6 +389,7 @@ No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
+No report block {}	Nincs {} kimutatásblokk
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
 No station {}	Nincs {} állomás
@@ -666,7 +667,7 @@ State	Állapot
 Status	Állapot
 Stop	Leállítás
 String	String
-Strip	Csupaszolás
+Strip	Sorkapocs
 Structure	Struktúra
 Subproject name	Alprojekt neve
 Subsystem	Alrendszer
@@ -685,7 +686,6 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
-Technical characteristics	Műszaki jellemzők
 Technical data	Műszaki adatok
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv

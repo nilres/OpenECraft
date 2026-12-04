@@ -397,6 +397,7 @@ impl App {
             T::Reports => self.reports_pane(ui),
             T::Tables => self.tables_pane(ui),
             T::Find => self.find_pane(ui),
+            T::PageProperties => self.page_properties_pane(ui),
             T::Cables => self.cables_pane(ui),
             T::Potentials => self.potentials_pane(ui),
             T::TerminalStrips => self.strips_pane(ui),

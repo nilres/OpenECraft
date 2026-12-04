@@ -1060,7 +1060,6 @@ No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No page with id {}	Sivua tunnuksella {} ei ole
 No plugs	Ei liittimiä
-No report block {}	Ei raporttilohkoa {}
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No subproject {}	Aliprojektia {} ei ole
@@ -1758,6 +1757,7 @@ Tap	Kierretappi
 Tapped hole	Kierrereikä
 Tapping	Kierteitys
 Target	Kohde
+Technical characteristics	Tekniset ominaisuudet
 Temperature	Lämpötila
 Temperature controller	Lämpötilansäädin
 Temperature range	Lämpötila-alue
