@@ -138,6 +138,7 @@ impl App {
         });
         if cancel {
             self.shutdown = None;
+            self.shell.discarded = false;
             self.updater.restart = false;
         } else if complete && !credentials_busy {
             self.closing = true;

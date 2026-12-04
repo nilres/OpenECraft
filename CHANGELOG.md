@@ -558,6 +558,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   own; a page after the first is named after it (`S3`, `S3.1`, `S3.2` …). Report blocks can follow the project the same way (*Follows the project*): they
   are generated again after every change that changes their pages, in the undo step of
   that change, and their pages stay where the user moved them.
+- **The start page after discarded changes:** with *Settings › On startup › Show the start
+  page* the editor no longer opens the project of the last session behind File › Start
+  when its changes were discarded on closing. Unsaved work the editor kept (the window
+  was not closed through the dialog) still stays behind it.
 
 ## [0.1.4] - 2026-11-29
 
