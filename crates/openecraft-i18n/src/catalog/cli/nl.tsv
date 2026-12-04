@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Toont het manifest van een projectarchie
 Shows the project properties, file, number of pages and devices and the check result	Toont de projecteigenschappen, het bestand, het aantal pagina's en apparaten en het controleresultaat
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Toont de rollen, toekenningen en directoryservices van de artikelserver en stelt optioneel de rol van anonieme aanvragen in (alleen beheerders)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Toont of gebruikers zich zelf op de artikelserver mogen registreren (als lezer) en opent of sluit desgewenst de registratie (alleen beheerders)
-Start anew at rest before the steps	Vóór de stappen opnieuw in rust starten
 Sign in in the web browser: {}	Meld u aan in de webbrowser: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Meldt aan bij de artikelserver achter Cloudflare Access in de webbrowser (managed OAuth) en slaat de aanmelding op voor deze Windows-gebruiker; OpenECraft, de opdrachtregel en MCP gebruiken haar
+Start anew at rest before the steps	Vóór de stappen opnieuw in rust starten
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Beginnen met een projectsjabloon (list_project_templates: de meegeleverde zoals Machine of Motor starter direct on line, en die van de sjablonenmap) of een sjabloonbestand
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Beginnen met een projectsjabloon: een ingebouwde (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) of een projectbestand
 Start from an example project (names: list_examples)	Beginnen met een voorbeeldproject (namen: list_examples)

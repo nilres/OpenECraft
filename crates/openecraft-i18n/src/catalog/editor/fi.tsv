@@ -2323,15 +2323,15 @@ Sign-in saved in Windows Credential Manager. The server expiry still applies.	Ki
 Signed in to {} as {}	Kirjautunut kohteeseen {} käyttäjänä {}
 Signed out of Cloudflare Access	Kirjauduttu ulos Cloudflare Accessista
 Signed out of Vault	Kirjauduttu ulos Vaultista
+Signed out on the project server.	Kirjauduttu ulos projektipalvelimelta.
+Signed out on this device.	Kirjauduttu ulos tällä laitteella.
+Signed out on this device. The server sign-in could not be ended; check the connection.	Kirjauduttu ulos tällä laitteella. Palvelimen kirjautumista ei voitu päättää; tarkista yhteys.
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; uloskirjautuminen poistaa sen.
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Simuloi projektin virtapiirit: käytä sivun painikkeita ja kytkimiä ja seuraa johtoja, merkkivaloja ja releitä
 Simulation control	Simulaation ohjaus
 Simulation speed	Simulaation nopeus
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulaatio: käytä painiketta tai kytkintä napsauttamalla sitä; Vaihto pohjassa painike jää painetuksi
 Single step	Yksi askel
-Signed out on the project server.	Kirjauduttu ulos projektipalvelimelta.
-Signed out on this device.	Kirjauduttu ulos tällä laitteella.
-Signed out on this device. The server sign-in could not be ended; check the connection.	Kirjauduttu ulos tällä laitteella. Palvelimen kirjautumista ei voitu päättää; tarkista yhteys.
-Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; uloskirjautuminen poistaa sen.
 Single-line	Yksinapainen
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Yksinapaiset symbolit niille piirikaavion tehopiirin laitteille, joilla niitä ei vielä ole, uudelle yleiskuvasivulle
 Site plan, building {}	Asemapiirros, rakennus {}
@@ -2610,9 +2610,9 @@ This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
 This page in the simulated state (SVG)	Tämä sivu simuloidussa tilassa (SVG)
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
+This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This value is no longer followed	Tätä arvoa ei enää seurata
 This value is set by hand	Tämä arvo on asetettu käsin
-This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 Three fingers	Kolme sormea
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tässä on kohdattava kolme johdinta: yksi sen suunnassa ja kaksi poikittain. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä

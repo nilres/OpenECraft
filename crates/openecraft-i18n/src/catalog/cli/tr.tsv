@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Bir proje arşivinin manifestosunu göst
 Shows the project properties, file, number of pages and devices and the check result	Proje özelliklerini, dosyayı, sayfa ve cihaz sayısını ve kontrol sonucunu gösterir
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Parça sunucusunun rollerini, yetki atamalarını ve dizin hizmetlerini gösterir, isteğe bağlı olarak anonim isteklerin rolünü ayarlar (yalnızca yöneticiler)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Kullanıcıların parça sunucusuna kendilerinin kayıt olup olamayacağını (okuyucu olarak) gösterir, isteğe bağlı olarak kaydı açar veya kapatır (yalnızca yöneticiler)
-Start anew at rest before the steps	Adımlardan önce durağan durumda yeniden başlat
 Sign in in the web browser: {}	Web tarayıcısında oturum açın: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web tarayıcısında Cloudflare Access arkasındaki parça sunucusunda oturum açar (yönetilen OAuth) ve oturumu bu Windows kullanıcısı için kaydeder; OpenECraft, komut satırı ve MCP bunu kullanır
+Start anew at rest before the steps	Adımlardan önce durağan durumda yeniden başlat
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Bir proje şablonuyla (list_project_templates: Machine veya Motor starter direct on line gibi birlikte gelenler ve şablon klasöründekiler) veya bir şablon dosyasıyla başlayın
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Bir proje şablonuyla başlayın: yerleşik bir şablon (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) veya bir proje dosyası
 Start from an example project (names: list_examples)	Bir örnek projeden başla (adlar: list_examples)

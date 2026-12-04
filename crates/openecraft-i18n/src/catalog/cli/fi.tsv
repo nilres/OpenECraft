@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Näyttää projektiarkiston manifestin
 Shows the project properties, file, number of pages and devices and the check result	Näyttää projektin ominaisuudet, tiedoston, sivujen ja laitteiden määrän sekä tarkistuksen tuloksen
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Näyttää osapalvelimen roolit, myönnöt ja hakemistopalvelut ja valinnaisesti asettaa anonyymien pyyntöjen roolin (vain järjestelmänvalvojat)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Näyttää, voivatko käyttäjät rekisteröityä osapalvelimelle itse (lukijoina), ja valinnaisesti avaa tai sulkee rekisteröitymisen (vain järjestelmänvalvojat)
-Start anew at rest before the steps	Aloita uudelleen lepotilasta ennen askelia
 Sign in in the web browser: {}	Kirjaudu verkkoselaimessa: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Kirjautuu Cloudflare Access-palvelun takana olevaan osapalvelimeen verkkoselaimessa (hallittu OAuth) ja tallentaa kirjautumisen tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä
+Start anew at rest before the steps	Aloita uudelleen lepotilasta ennen askelia
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Aloita projektimallista (list_project_templates: mukana tulevat, kuten Kone tai Moottorin suorakäynnistys, ja mallikansion mallit) tai mallitiedostosta
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Aloita projektimallista: sisäisestä (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) tai projektitiedostosta
 Start from an example project (names: list_examples)	Aloita esimerkkiprojektista (nimet: list_examples)

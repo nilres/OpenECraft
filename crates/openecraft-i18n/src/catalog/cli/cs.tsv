@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Zobrazí manifest archivu projektu
 Shows the project properties, file, number of pages and devices and the check result	Zobrazí vlastnosti projektu, soubor, počet stránek a přístrojů a výsledek kontroly
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Zobrazí role, přidělení a adresářové služby serveru artiklů, volitelně nastaví roli anonymních požadavků (pouze správci)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Ukazuje, zda se uživatelé mohou sami registrovat na serveru artiklů (jako čtenáři), a volitelně registraci otevře nebo uzavře (jen správci)
-Start anew at rest before the steps	Před kroky spustit znovu v klidu
 Sign in in the web browser: {}	Přihlaste se ve webovém prohlížeči: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Přihlásí se k serveru dílů za Cloudflare Access ve webovém prohlížeči (spravovaný OAuth) a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají
+Start anew at rest before the steps	Před kroky spustit znovu v klidu
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Začít ze šablony projektu (list_project_templates: dodávané jako Machine nebo Motor starter direct on line a ty ze složky šablon) nebo ze souboru šablony
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Začít ze šablony projektu: vestavěné (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) nebo projektového souboru
 Start from an example project (names: list_examples)	Začít z ukázkového projektu (názvy: list_examples)

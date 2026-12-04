@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Mostra il manifest di un archivio di pro
 Shows the project properties, file, number of pages and devices and the check result	Mostra le proprietà del progetto, il file, il numero di pagine e di dispositivi e il risultato della verifica
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Mostra i ruoli, le assegnazioni e i servizi di directory del server articoli, impostando facoltativamente il ruolo delle richieste anonime (solo amministratori)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Mostra se gli utenti possono registrarsi da soli sul server degli articoli (come lettori), aprendo o chiudendo facoltativamente la registrazione (solo amministratori)
-Start anew at rest before the steps	Riavviare a riposo prima dei passi
 Sign in in the web browser: {}	Accedi nel browser web: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Accede al server dei componenti dietro Cloudflare Access nel browser web (OAuth gestito) e salva l'accesso per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano
+Start anew at rest before the steps	Riavviare a riposo prima dei passi
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Inizia da un modello di progetto (list_project_templates: quelli inclusi come Machine o Motor starter direct on line e quelli della cartella dei modelli) o da un file di modello
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Inizia da un modello di progetto: uno predefinito (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) o un file di progetto
 Start from an example project (names: list_examples)	Partire da un progetto di esempio (nomi: list_examples)

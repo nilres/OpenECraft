@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Wyświetla manifest archiwum projektu
 Shows the project properties, file, number of pages and devices and the check result	Wyświetla właściwości projektu, plik, liczbę stron i urządzeń oraz wynik kontroli
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Wyświetla role, przydziały i usługi katalogowe serwera artykułów, opcjonalnie ustawiając rolę żądań anonimowych (tylko administratorzy)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Pokazuje, czy użytkownicy mogą sami rejestrować się na serwerze artykułów (jako czytelnicy), opcjonalnie otwierając lub zamykając rejestrację (tylko administratorzy)
-Start anew at rest before the steps	Przed krokami uruchom od nowa w stanie spoczynku
 Sign in in the web browser: {}	Zaloguj się w przeglądarce: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Loguje do serwera części za Cloudflare Access w przeglądarce (zarządzany OAuth) i zapisuje logowanie dla tego użytkownika Windows; OpenECraft, wiersz poleceń i MCP z niego korzystają
+Start anew at rest before the steps	Przed krokami uruchom od nowa w stanie spoczynku
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Rozpocznij od szablonu projektu (list_project_templates: dołączonych, takich jak Machine lub Motor starter direct on line, oraz z folderu szablonów) lub pliku szablonu
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Rozpocznij od szablonu projektu: wbudowanego (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) lub pliku projektu
 Start from an example project (names: list_examples)	Zacznij od projektu przykładowego (nazwy: list_examples)

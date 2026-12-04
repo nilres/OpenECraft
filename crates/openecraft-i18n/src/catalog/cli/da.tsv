@@ -247,9 +247,9 @@ Shows the manifest of a project archive	Viser manifestet for et projektarkiv
 Shows the project properties, file, number of pages and devices and the check result	Viser projektegenskaber, fil, antal sider og enheder samt kontrolresultatet
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Viser artikelserverens roller, tildelinger og katalogtjenester og angiver eventuelt rollen for anonyme anmodninger (kun administratorer)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Viser, om brugere selv må registrere sig på artikelserveren (som læsere), og åbner eller lukker eventuelt registreringen (kun administratorer)
-Start anew at rest before the steps	Start forfra i hvile før trinnene
 Sign in in the web browser: {}	Log ind i webbrowseren: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Logger ind på artikelserveren bag Cloudflare Access i webbrowseren (administreret OAuth) og gemmer login for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det
+Start anew at rest before the steps	Start forfra i hvile før trinnene
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Start fra en projektskabelon (list_project_templates: de medfølgende som Maskine eller Motorstarter direkte start og dem i skabelonmappen) eller en skabelonfil
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Start fra en projektskabelon: en indbygget (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Start fra et eksempelprojekt (navne: list_examples)
