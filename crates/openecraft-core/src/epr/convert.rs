@@ -384,6 +384,10 @@ fn reach(prim: &Prim) -> Vec<P> {
         Prim::Line { a, b, .. } => vec![*a, *b],
         Prim::Poly { pts, .. } | Prim::Path { pts, .. } => pts.clone(),
         Prim::Circle { c, r, .. } => vec![*c - p(*r, *r), *c + p(*r, *r)],
+        Prim::Arc { arc, .. } => {
+            let r = arc.bounds();
+            vec![r.min, r.max]
+        }
         Prim::Text { pos, .. } => vec![*pos],
         _ => Vec::new(),
     }

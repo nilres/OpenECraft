@@ -5,7 +5,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette, Tool};
-use openecraft_core::geom::{p, P, GRID};
+use openecraft_core::geom::{p, CircularArc, P, GRID};
 use openecraft_core::grips::symbol as symbol_grips;
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
@@ -15,6 +15,7 @@ use openecraft_core::properties::{self, ObjectClass};
 use openecraft_core::render::{self, Draw, Ink, VAnchor};
 use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, PictureSource, PlcPoint, Prim, PropertyBlock};
 use openecraft_core::symlib::{self, Hit, SymbolLibrary, UserPin, UserSymbol, DRAW_SNAP};
+use openecraft_core::symlib::trim::{plan_trim, TrimMode};
 use crate::handles::{Handle, Handles, Turn};
 use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
 
@@ -32,6 +33,7 @@ pub enum SymTool {
     LabelField,
     AttributeBlock,
     PartPicture,
+    Trim,
 }
 
 impl SymTool {
@@ -54,6 +56,7 @@ pub struct SymbolEditor {
     /// Key of the edited symbol.
     sel: Option<String>,
     tool: SymTool,
+    trim_mode: TrimMode,
     start: Option<P>,
     hit: Option<Hit>,
     /// Pointer position of the running drag (symbol coordinates, snapped).
@@ -72,7 +75,7 @@ pub struct SymbolEditor {
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), zoom: 12.0, pan: egui::Vec2::ZERO }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, trim_mode: TrimMode::default(), start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), zoom: 12.0, pan: egui::Vec2::ZERO }
     }
 }
 
@@ -99,6 +102,10 @@ impl SymbolEditor {
     fn set_tool(&mut self, t: SymTool) {
         self.tool = t;
         self.start = None;
+        if t == SymTool::Trim {
+            self.hit = None;
+            self.stop_drag();
+        }
     }
 }
 
@@ -206,6 +213,9 @@ impl App {
                                 se.set_tool(t);
                             }
                         }
+                        if icons::toggle_button(ui, Icon::TrimCurve, tr("Trim curve"), se.tool == SymTool::Trim).clicked() {
+                            se.set_tool(SymTool::Trim);
+                        }
                     });
                     if se.tool == SymTool::Text {
                         ui.horizontal(|ui| {
@@ -213,8 +223,23 @@ impl App {
                             ui.text_edit_singleline(&mut se.text);
                         });
                     }
+                    if se.tool == SymTool::Trim {
+                        let label = match se.trim_mode {
+                            TrimMode::Remove => tr("Remove indicated span"),
+                            TrimMode::Keep => tr("Keep indicated span"),
+                        };
+                        egui::ComboBox::from_id_salt("symbol_trim_mode").selected_text(label).truncate().show_ui(ui, |ui| {
+                            ui.selectable_value(&mut se.trim_mode, TrimMode::Remove, tr("Remove indicated span"));
+                            ui.selectable_value(&mut se.trim_mode, TrimMode::Keep, tr("Keep indicated span"));
+                        });
+                    }
                     canvas(ui, se, &mut edited);
-                    ui.weak(tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid"));
+                    let hint = if se.tool == SymTool::Trim {
+                        tr("Point at a stroke to preview the span · click to trim · Esc to finish")
+                    } else {
+                        tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid")
+                    };
+                    ui.weak(hint);
                 });
                 ui.separator();
                 // ------------------------------------------------ properties
@@ -452,6 +477,22 @@ fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock)
     ui.end_row();
 }
 
+fn arc_properties(ui: &mut egui::Ui, arc: &mut CircularArc) {
+    point_edit(ui, tr("Centre"), &mut arc.c, 0.1);
+    ui.label(tr("Radius"));
+    ui.add(egui::DragValue::new(&mut arc.r).speed(0.1).range(0.001..=1000.0).clamp_existing_to_range(false));
+    ui.end_row();
+    ui.label(tr("Start angle"));
+    ui.add(egui::DragValue::new(&mut arc.start).speed(0.5).range(-360.0..=360.0).clamp_existing_to_range(false));
+    ui.end_row();
+    ui.label(tr("Sweep angle"));
+    let mut sweep = arc.sweep;
+    if ui.add(egui::DragValue::new(&mut sweep).speed(0.5).range(-359.9999..=359.9999).clamp_existing_to_range(false)).changed() && sweep != 0.0 {
+        arc.sweep = sweep;
+    }
+    ui.end_row();
+}
+
 /// The properties of the selected element; gives whether the fallback image of a part
 /// picture is to be chosen.
 fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &mut UserSymbol) -> bool {
@@ -499,6 +540,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                 Prim::Line { .. } => tr("Line"),
                 Prim::Poly { .. } | Prim::Path {..} => tr("Polyline / rectangle"),
                 Prim::Circle { .. } => tr("Circle"),
+                Prim::Arc { .. } => tr("Arc"),
                 Prim::Text { .. } => tr("Text"),
                 Prim::Field { .. } => tr("Field"),
                 Prim::PropertyBlock(_) => tr("Attribute block"),
@@ -541,6 +583,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                     ui.checkbox(fill, "");
                     ui.end_row();
                 }
+                Prim::Arc { arc, .. } => arc_properties(ui, arc),
                 Prim::Text { pos, text, size, anchor, .. } => {
                     ui.label(tr("Text"));
                     ui.text_edit_singleline(text);
@@ -586,7 +629,7 @@ fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u
                         }
                     });
                 }
-                Prim::Circle { color,.. } => super::drawing_ui::color_field(ui,color),
+                Prim::Circle { color,.. } | Prim::Arc { color, .. } => super::drawing_ui::color_field(ui,color),
                 Prim::PropertyBlock(block) => super::drawing_ui::color_field(ui, &mut block.color),
                 _ => (),
             }
@@ -823,6 +866,18 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
 
     // Mouse (not while fingers navigate)
     let clicked = resp.clicked_by(PointerButton::Primary);
+    let trim_preview = if se.tool == SymTool::Trim && !navigating {
+        let at = if clicked { resp.interact_pointer_pos().map(to_mm) } else { ptr };
+        match at.and_then(|q| plan_trim(&u.prims, q, 6.0 / zoom, se.trim_mode)) {
+            Some(plan) if clicked => {
+                plan.apply(&mut u.prims);
+                None
+            }
+            plan => plan,
+        }
+    } else {
+        None
+    };
     match (se.tool, snapped) {
         _ if navigating => {}
         (SymTool::Select, _) => select(ui, se, u, &resp, (to_mm, to_screen), (ptr, clicked)),
@@ -876,6 +931,17 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
         d.circle(pin.pos, 0.7, 0.2, ink, false);
         d.text(pin.pos + p(1.0, -0.9), &pin.label, 1.6, Anchor::Left, VAnchor::Middle, Ink::CrossRef);
     }
+    if let Some(plan) = trim_preview {
+        let ink = match se.trim_mode {
+            TrimMode::Remove => Ink::Error,
+            TrimMode::Keep => Ink::Highlight,
+        };
+        let mut section = plan.section;
+        if let Prim::Line { dashed, .. } | Prim::Path { dashed, .. } = &mut section {
+            *dashed = false;
+        }
+        render::draw_prims(&mut d, &[section], &inst, ink);
+    }
     // Previews
     let mut g = EguiDraw { painter: &painter, origin, zoom: se.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
     if let (Some(a), Some(q)) = (se.start, snapped) {
@@ -886,7 +952,7 @@ fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
             _ => {}
         }
     }
-    if let (Some(q), true) = (snapped, se.tool != SymTool::Select) {
+    if let (Some(q), true) = (snapped, !matches!(se.tool, SymTool::Select | SymTool::Trim)) {
         let c = pos2(origin.x + q.x * se.zoom, origin.y + q.y * se.zoom);
         painter.circle_stroke(c, 3.0, Stroke::new(1.0, pal.ghost));
     }
@@ -974,3 +1040,6 @@ fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
         se.hit = Some(Hit::Pin(u.pins.len() - 1));
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -67,6 +67,11 @@ fn fit(symbol: &UserSymbol, width: f32, height: f32) -> Option<Model2d> {
                 include(*c - p(*r, *r));
                 include(*c + p(*r, *r));
             }
+            Prim::Arc { arc, .. } => {
+                let r = arc.bounds();
+                include(r.min);
+                include(r.max);
+            }
             Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => {}
         }
     }
@@ -90,6 +95,9 @@ fn fit(symbol: &UserSymbol, width: f32, height: f32) -> Option<Model2d> {
                     Prim2d::Polyline { pts: pts.iter().copied().map(point).collect(), closed: *closed, fill: *fill }
                 }
                 Prim::Circle { c, r, fill, .. } => Prim2d::Circle { c: point(*c), r: r * scale, fill: *fill },
+                Prim::Arc { arc, .. } => Prim2d::Polyline {
+                    pts: arc.outline().into_iter().map(point).collect(), closed: false, fill: false,
+                },
                 Prim::Text { pos, text, size, .. } if r.contains(*pos) => Prim2d::Text { pos: point(*pos), text: text.clone(), size: size * scale },
                 _ => return None,
             })

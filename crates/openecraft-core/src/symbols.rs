@@ -359,6 +359,7 @@ pub enum Prim {
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
     PropertyBlock(PropertyBlock),
+    Arc { arc: crate::geom::CircularArc, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8; 3]> },
 }
 
 fn is_empty_data(data: &openecraft_parts::Shared<String>) -> bool {
@@ -777,6 +778,7 @@ pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
                 bounds.extend(p(c.x - r, c.y - r));
                 bounds.extend(p(c.x + r, c.y + r));
             }
+            Prim::Arc { arc, .. } => bounds.union(arc.bounds()),
             Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => {}
         }
     }

@@ -419,6 +419,7 @@ Jumper number	Номер перемычки
 Jumper number (terminals with the same number are bridged); 0 removes it	Номер перемычки (клеммы с одинаковым номером соединены перемычкой); 0 удаляет его
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Сохранять соединения (по умолчанию): присоединённые провода растягиваются, перемещаемые провода остаются на точках подключения и проводах, где они заканчиваются; false отсоединяет их
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Сохранить степень защиты: теплообменник или холодильный агрегат вместо вентиляторов с фильтром
+Keep the indicated span instead of removing it	Оставить указанный участок вместо его удаления
 Key figures of the project and a list of its device tags	Ключевые показатели проекта и список обозначений его устройств
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключевые показатели проекта: листы, символы, провода, устройства, изделия, кабели и результаты проверок
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ проложенного элемента: обозначение кабеля, hose:от|до для трубки, от|до для провода
@@ -542,6 +543,7 @@ Markers, comma separated: device, terminal, wire, cable (empty: all)	Марке�
 Marks a panel item as mounted or as a problem, or as open again	Отмечает элемент компоновки как смонтированный, как проблемный или снова как открытый
 Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Отмечает проложенный провод как смонтированный, как проблему или снова как открытый; провод задаётся двумя его концами
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Материал: galvanised_steel, stainless_steel, copper, copper_bonded_steel или aluminium
+Maximum distance from the stroke in mm (default: 0.1)	Максимальное расстояние до линии в мм (по умолчанию: 0,1)
 Maximum fill of a carrier in percent	Максимальное заполнение кабельной конструкции в процентах
 Maximum operating pressure in bar	Максимальное рабочее давление в bar
 Measuring range or set point	Диапазон измерения или уставка
@@ -1060,6 +1062,7 @@ Top edge in the coordinates of the face it is parallel to, mm	Верхний к�
 Top edge on the face in mm	Верхний край на поверхности в мм
 Top edge on the mounting plate in mm	Верхний край на монтажной панели в мм
 Translated line	Переведённая строка
+Trims a user symbol stroke at the crossings around the indicated point	Усекает линию пользовательского символа по пересечениям с обеих сторон указанной точки
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Поворот вокруг вертикальной оси в градусах, против часовой стрелки при виде сверху (90: лицевые стороны обращены вправо)
 Two wires at a connection point share a twin ferrule	Два провода в точке подключения получают общий двойной наконечник
 Unit, e.g. A	Единица, например A

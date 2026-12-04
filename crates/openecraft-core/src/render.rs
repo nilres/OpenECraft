@@ -651,6 +651,10 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 d.poly(&v, *closed, SYMBOL_W, ink, *fill);
             }
             Prim::Circle { c, r, fill, color } => d.circle(tf(*c), *r, SYMBOL_W, own(color, ink), *fill),
+            Prim::Arc { arc, color } => {
+                let points: Vec<_> = arc.outline().into_iter().map(tf).collect();
+                d.poly(&points, false, SYMBOL_W, own(color, ink), false);
+            }
             Prim::Image { name, data, corners } => {
                 let world = corners.map(tf);
                 let image = ImageItem {

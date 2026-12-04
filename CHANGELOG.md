@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Editable circular arcs in symbols**: symbol libraries can store a circular arc
+  with its centre, radius, start angle and sweep. The symbol editor can edit these
+  properties without turning the arc into a polyline.
+
+- **Trim curve in the symbol editor**: point at a stroke and click to remove or keep
+  the indicated span. The same operation is available as `trim_symbol_curve` from
+  the command line and MCP.
+
 - **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
   parts of several folders (such as a vendor's catalog of a product family next to the
   folders of its products) finds the macros and pictures it names in those folders by

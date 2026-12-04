@@ -1,6 +1,28 @@
 use super::*;
 
 #[test]
+fn trim_symbol_curve_keeps_the_symbol_identity_and_its_pins() {
+    use openecraft_core::symbols::Prim;
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut session = new_session();
+    let line = |a, b| Prim::Line { a, b, dashed: false };
+    let symbol = UserSymbol {
+        key: "user:trim".into(),
+        prims: vec![line(p(0.0, 0.0), p(10.0, 0.0)), line(p(5.0, -2.0), p(5.0, 2.0))],
+        pins: vec![UserPin { pos: p(0.0, 0.0), label: "1".into(), internal: false }],
+        ..Default::default()
+    };
+    session.project_mut().unwrap().symbols.push(symbol.clone());
+    let miss = run(&mut session, "trim_symbol_curve", json!({"symbol":"user:trim","x":0.0,"y":1.0})).unwrap();
+    assert_eq!(miss["changed"], false);
+    let result = run(&mut session, "trim_symbol_curve", json!({"symbol":"user:trim","x":2.0,"y":0.0})).unwrap();
+    assert_eq!(result["pieces"], 1);
+    let mut expected = symbol;
+    expected.prims[0] = line(p(5.0, 0.0), p(10.0, 0.0));
+    assert_eq!(session.project().unwrap().symbols[0], expected);
+}
+
+#[test]
 fn core_label_preview_and_alignment_are_registered_and_guarded() {
     let mut session = new_session();
     let prj = session.project_mut().unwrap();

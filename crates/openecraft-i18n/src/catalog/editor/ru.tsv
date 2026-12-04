@@ -1152,6 +1152,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Р�
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
 Keep connections	Сохранять соединения
+Keep indicated span	Оставить указанный участок
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
@@ -1775,6 +1776,7 @@ Plug in card	Установить плату
 Plugin commands	Команды плагинов
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Плагины добавляют команды, проверки, отчёты и экспорты. Внешние плагины загружаются из папок, указанных в переменной среды {} (по одной вложенной папке с plugin.json на плагин).
 Plus and minus leads from the modules to the inverter	Плюсовой и минусовой кабели от модулей к инвертору
+Point at a stroke to preview the span · click to trim · Esc to finish	Наведите на линию, чтобы увидеть участок · щелчок — усечь · Esc — завершить
 Points	Точки
 Polygon	Многоугольник
 Polyline	Полилиния
@@ -1899,6 +1901,7 @@ Remove from the group	Удалить из группы
 Remove from the harness	Удалить из жгута
 Remove from the list	Удалить из списка
 Remove from the station	Удалить из станции
+Remove indicated span	Удалить указанный участок
 Remove numbers	Удалить номера
 Remove part	Удалить изделие
 Remove profile	Удалить профиль
@@ -2276,6 +2279,7 @@ Standoff height	Высота стоек
 Star a command in Plugin commands to pin it here	Отметьте команду звёздочкой в окне «Команды плагинов», чтобы закрепить её здесь
 Star: the first point refers to all, the others to it	Звезда: первая точка ссылается на все, остальные – на неё
 Start again when the page structure changes	Начинать заново при изменении структуры листов
+Start angle	Начальный угол
 Start at	Начать с
 Start byte	Начальный байт
 Start of a move: Keep connections the other way round	Начало перемещения: «Сохранять соединения» наоборот
@@ -2317,6 +2321,7 @@ Suggested texts	Предлагаемые тексты
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
 Supply and conditions	Питание и условия
 Surge protection	Защита от перенапряжений
+Sweep angle	Угол разворота
 Swing frames out	Поворотные рамы выдвинуты
 Swing the enclosure door open or shut (door devices and their wires move with it)	Открыть или закрыть дверь корпуса (устройства на двери и их провода поворачиваются вместе с ней)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Открыть или закрыть дверь шкафа (устройства на двери и их провода движутся вместе с ней); угол — в меню правого щелчка
@@ -2514,6 +2519,7 @@ Total selectivity	Полная селективность
 Touch screen	Сенсорный экран
 Transfer project parts to database	Передать изделия проекта в базу данных
 Translate the project texts; documentation per language	Перевод текстов проекта; документация на каждом языке
+Trim curve	Усечь кривую
 Try again	Повторить
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот вокруг вертикальной оси, против часовой стрелки при виде сверху (90 °: лицевые стороны обращены вправо)
 Turn along a vertical conductor	Повернуть вдоль вертикального проводника

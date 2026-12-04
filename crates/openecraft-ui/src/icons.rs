@@ -30,6 +30,7 @@ pub enum Icon {
     Undo,
     Redo,
     Cut,
+    TrimCurve,
     Copy,
     Paste,
     Delete,
@@ -187,9 +188,9 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 170] = [
+    pub const ALL: [Icon; 171] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
-        Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
+        Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::TrimCurve, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
         Icon::SelectAll, Icon::PageProperties, Icon::Renumber, Icon::Previous, Icon::Next, Icon::Report, Icon::Table, Icon::Symbol,
         Icon::Device, Icon::InsertCenter, Icon::Wire, Icon::ConnDef, Icon::Junction, Icon::Corner, Icon::Crossing, Icon::Bridge, Icon::CableDef, Icon::Interruption, Icon::Potential, Icon::Macro,
@@ -255,6 +256,7 @@ impl Icon {
             Icon::Undo => "M 3.5 7 10 7 12 8 13 10 13 13 ; M 6.5 4 3.5 7 6.5 10",
             Icon::Redo => "M 12.5 7 6 7 4 8 3 10 3 13 ; M 9.5 4 12.5 7 9.5 10",
             Icon::Cut => "C 4.5 12 2 ; C 11.5 12 2 ; M 5.8 10.4 11.5 2 ; M 10.2 10.4 4.5 2",
+            Icon::TrimCurve => "M 4.5 3 4.5 13 ; M 11.5 3 11.5 13 ; M 1 8 4.5 8 ; M 6 8 7 8 ; M 9 8 10 8 ; M 11.5 8 15 8",
             Icon::Copy => "R 5 5 9 9 ; M 2 11 2 2 11 2",
             Icon::Paste => "R 3 3 10 11.5 ; R 5.5 1.5 5 3",
             Icon::Delete => "M 2.5 4 13.5 4 ; M 6 4 6 2 10 2 10 4 ; P 4 4 12 4 11 14.5 5 14.5 ; M 7 7 7 12 ; M 9 7 9 12",

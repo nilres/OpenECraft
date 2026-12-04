@@ -211,5 +211,70 @@ pub fn on_segment_interior(q: P, a: P, b: P) -> bool {
     dist_to_segment(q, a, b) < 0.01
 }
 
+/// A circular arc in millimetres and degrees. Like a turned point, its positive
+/// angles run counter-clockwise on the page. A full turn represents a circle.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CircularArc {
+    pub c: P,
+    pub r: f32,
+    pub start: f32,
+    pub sweep: f32,
+}
+
+impl CircularArc {
+    pub fn point(self, t: f32) -> P {
+        self.c + p(self.r, 0.0).turned(self.start + self.sweep * t)
+    }
+
+    pub fn angle(self, q: P) -> f32 {
+        let d = q - self.c;
+        (-d.y).atan2(d.x).to_degrees()
+    }
+
+    /// Parameter of the ray towards `q`, even when it lies beyond the end.
+    pub fn parameter(self, q: P) -> f32 {
+        let delta = ((self.angle(q) - self.start) * self.sweep.signum()).rem_euclid(360.0);
+        let delta = if delta >= 360.0 - 0.00005 { 0.0 } else { delta };
+        delta / self.sweep.abs()
+    }
+
+    pub fn nearest_parameter(self, q: P) -> f32 {
+        let t = self.parameter(q);
+        if t <= 1.0 {
+            t
+        } else if q.dist(self.point(0.0)) <= q.dist(self.point(1.0)) {
+            0.0
+        } else {
+            1.0
+        }
+    }
+
+    pub fn distance(self, q: P) -> f32 {
+        q.dist(self.point(self.nearest_parameter(q)))
+    }
+
+    pub fn section(self, from: f32, to: f32) -> Self {
+        Self { start: (self.start + self.sweep * from).rem_euclid(360.0), sweep: self.sweep * (to - from), ..self }
+    }
+
+    pub fn bounds(self) -> R {
+        let mut bounds = R::from_points(self.point(0.0), self.point(1.0));
+        for axis in [p(self.r, 0.0), p(0.0, -self.r), p(-self.r, 0.0), p(0.0, self.r)] {
+            let q = self.c + axis;
+            if self.parameter(q) <= 1.0 {
+                bounds.extend(q);
+            }
+        }
+        bounds
+    }
+
+    /// Point sampling for drawing back ends that use polylines. The model stays an arc.
+    pub fn outline(self) -> Vec<P> {
+        let step = (1.0 - 0.01 / self.r.max(0.01)).acos().to_degrees() * 2.0;
+        let steps = ((self.sweep.abs() / step.min(5.0)).ceil() as usize).clamp(2, 4096);
+        (0..=steps).map(|i| self.point(i as f32 / steps as f32)).collect()
+    }
+}
+
 #[cfg(test)]
 mod tests;
