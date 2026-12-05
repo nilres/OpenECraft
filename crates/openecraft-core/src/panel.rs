@@ -27,7 +27,7 @@ mod clipboard;
 mod checks;
 mod drives;
 mod fastening;
-mod fill;
+pub mod fill;
 mod lineup;
 mod macros;
 mod manufacturing;
@@ -55,7 +55,7 @@ pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remo
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
-pub use fill::{duct_capacity, duct_fill, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
+pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
@@ -1144,7 +1144,7 @@ pub struct Cell {
     pub part: String,
 }
 
-pub(crate) fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a crate::parts::Part> {
+pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a crate::parts::Part> {
     prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
 }
 
@@ -2406,7 +2406,7 @@ pub fn next_candidate(candidates: &[usize], current: Option<usize>) -> Option<us
 }
 
 /// Unrouted connection (at least one device not placed or in different enclosures).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct OpenWire {
     pub from: String,
     pub to: String,
@@ -2418,14 +2418,34 @@ pub struct OpenWire {
 /// [`connections`]) between placed devices through the cable ducts. Devices mounted
 /// on the same busbar system are connected by its bars, not by a wire.
 pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
+    let mut wired = wire_connections(prj, conns);
+    reroute_overfull(prj, &mut wired.routed, &wired.ends);
+    (wired.routed, wired.open)
+}
+
+/// The routes of the first pass of [`virtual_wiring`] for `conns`, with the index in
+/// `conns` of each routed wire and each open one.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Wired {
+    pub routed: Vec<RoutedWire>,
+    /// Where each routed wire starts and ends on the plate, for [`reroute`].
+    pub ends: Vec<(WireEnd, WireEnd)>,
+    pub routed_at: Vec<usize>,
+    pub open: Vec<OpenWire>,
+    pub open_at: Vec<usize>,
+}
+
+/// First pass of [`virtual_wiring`]: every connection routed on its own, shortest way.
+pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
     let mut routed = Vec::new();
     let mut ends = Vec::new();
     let mut open = Vec::new();
+    let (mut routed_at, mut open_at) = (Vec::new(), Vec::new());
     let mut points: HashMap<u64, Vec<PlacedPoint>> = HashMap::new();
     let pos = positions(&prj.layout);
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
-    for c in conns {
+    for (n, c) in conns.iter().enumerate() {
         let sa = &prj.pages[c.a.page].symbols[c.a.sym];
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
@@ -2442,6 +2462,7 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
         }
         let (Some((ea, ia)), Some((eb, ib))) = (locate_symbol(prj, sa), locate_symbol(prj, sb)) else {
             open.push(OpenWire { from, to, net: c.net.clone(), reason: "device not placed" });
+            open_at.push(n);
             continue;
         };
         if terminals && sa.tag==sb.tag && ia.id==ib.id {continue;}
@@ -2492,11 +2513,13 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
                 }
                 Err(reason) => {
                     open.push(OpenWire { from, to, net: c.net.clone(), reason });
+                    open_at.push(n);
                     continue;
                 }
             },
         };
         ends.push((pa, pb));
+        routed_at.push(n);
         let length = length + prj.layout.wire_reserve;
         routed.push(RoutedWire {
             enclosure: ea,
@@ -2519,8 +2542,7 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
             link: sa.tag == sb.tag && ia.id == ib.id,
         });
     }
-    reroute_overfull(prj, &mut routed, &ends);
-    (routed, open)
+    Wired { routed, ends, routed_at, open, open_at }
 }
 
 /// Second pass of the virtual wiring when a duct is filled above the limit: all wires
@@ -2528,10 +2550,19 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
 /// fill above the limit unless every other way is more than [`OVERFILL_COST`] times
 /// longer. Without overfull ducts the shortest routes stay.
 fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
-    let limit = prj.layout.duct_fill_limit;
-    if !duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit) {
-        return;
+    if overfull(prj, routed) {
+        reroute(prj, routed, ends);
     }
+}
+
+/// A duct is filled above the limit by `routed`.
+pub fn overfull(prj: &Project, routed: &[RoutedWire]) -> bool {
+    let limit = prj.layout.duct_fill_limit;
+    duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit)
+}
+
+/// The second pass of [`virtual_wiring`], whether or not a duct is overfull.
+pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireEnd)]) {
     let areas: Vec<f32> = routed.iter().map(|w| wire_area(&w.cross_section)).collect();
     let mut order: Vec<usize> = (0..routed.len()).collect();
     order.sort_by(|&a, &b| areas[b].total_cmp(&areas[a]));

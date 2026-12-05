@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Uma imagem guardada no formul�
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Um arquivo de projeto aberto pelo gerenciador de arquivos abre em seu lugar. Alterações não salvas da última sessão nunca são descartadas sem perguntar.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Uma pasta de projeto é uma pasta de arquivos: o navegador não consegue abri-la. Converta-a primeiro em um arquivo de projeto (.oec).
 A reference point at the origin of the plant	Um ponto de referência na origem da instalação
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Um bloco de relatório gera as páginas de um relatório, por exemplo, um diagrama de bornes por régua, e as atualiza.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Um cenário aciona dispositivos, deixa o tempo passar e diz o que é esperado; a verificação do projeto executa cada cenário.
@@ -591,11 +592,11 @@ Dashed	Tracejado
 Dead	Desenergizado
 Decimals	Casas decimais
 Default	Padrão
-Default (part data or definition)	Padrão (dados da peça ou definição)
 Default ({})	Padrão ({})
 Default for new projects	Padrão para novos projetos
 Default label	Rótulo padrão
 Default medium	Meio padrão
+Default of the definition	Padrão da definição
 Default rules	Regras padrão
 Default values	Valores padrão
 Define	Definir
@@ -943,7 +944,6 @@ Formula	Fórmula
 Formulas	Fórmulas
 Form…	Formulário…
 Forward	Sentido direto
-Frame	Moldura
 Frame of all pages that do not choose one	Moldura de todas as páginas que não escolhem uma
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra 
 From the 3D routing	Do roteamento 3D
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
+From the part data	Dos dados da peça
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
 From – to	De – até
 Full screen	Ecrã inteiro
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Último salvamento confirmado pelo
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
-Layer	Camada
 Layer {}	Camada {}
 Layer: {}	Camada: {}
 Layers of graphics, texts, dimensions and images	Camadas de gráficos, textos, cotas e imagens
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Largura de quebra (mm)
 Write the file for the other system; later imports detect conflicts against this export	Gravar o arquivo para o outro sistema; importações posteriores detectam conflitos em relação a esta exportação
 Writes the program into the project; a running simulation starts at rest with it	Grava o programa no projeto; uma simulação em andamento recomeça em repouso com ele
 Writing…	Escrevendo…
+Written by a newer version (format {}): open read-only	Escrito por uma versão mais recente (formato {}): aberto somente leitura
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD
 You may only view this project.	Você só pode visualizar este projeto.

@@ -130,7 +130,7 @@ impl App {
     pub(super) fn symbol_editor_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let mut action = None;
-        let (prj, se) = (&mut self.session.prj, &mut self.symed);
+        let (prj, se) = (self.session.prj.legacy_mut(), &mut self.symed);
         if se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
             se.sel = prj.symbols.first().map(|u| u.key.clone());
             se.hit = None;
@@ -287,10 +287,10 @@ impl App {
                 copy.name = format!("{} (copy)", copy.name);
                 copy.key = symlib::new_key(&self.session.prj.symbols, &copy.name);
                 self.symed.sel = Some(copy.key.clone());
-                self.session.prj.symbols.push(copy);
+                self.session.prj.legacy_mut().symbols.push(copy);
             }
             Some(Action::Delete(si)) => {
-                self.session.prj.symbols.remove(si);
+                self.session.prj.legacy_mut().symbols.remove(si);
                 self.symed.sel = None;
                 self.symed.hit = None;
             }
@@ -304,11 +304,14 @@ impl App {
     /// symbol editor.
     pub(super) fn symbol_picture_loaded(&mut self, file: openecraft_core::document::Document) {
         let se = &self.symed;
-        let Some(u) = se.sel.as_ref().and_then(|k| self.session.prj.symbols.iter_mut().find(|u| &u.key == k)) else { return };
-        if let Some(Prim::PartPicture { name, data, .. }) = se.selected(u).and_then(|i| u.prims.get_mut(i)) {
-            *name = file.name;
-            *data = file.data;
-        }
+        let Some(key) = se.sel.clone() else { return };
+        self.session.edit(openecraft_core::engine::Origin::Editor, "set_part_picture", |prj| {
+            let Some(u) = prj.symbols.iter_mut().find(|u| u.key == key) else { return };
+            if let Some(Prim::PartPicture { name, data, .. }) = se.selected(u).and_then(|i| u.prims.get_mut(i)) {
+                *name = file.name;
+                *data = file.data;
+            }
+        });
     }
 
     /// Adds a symbol showing the picture or SVG drawing `file`, named after it, and
@@ -319,7 +322,7 @@ impl App {
             Ok(u) => {
                 self.symed.sel = Some(u.key.clone());
                 self.symed.fit(&u);
-                self.session.prj.symbols.push(u);
+                self.session.edit(openecraft_core::engine::Origin::Editor, "create_symbol_from_image", |prj| prj.symbols.push(u));
             }
             Err(e) => self.notify_error(ctx, e),
         }

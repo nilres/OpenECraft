@@ -365,7 +365,7 @@ impl Remote {
     pub fn take_snapshot(&mut self, session: &mut Session, snapshot: Snapshot, sent: Option<&Sent>, time: String) -> Taken {
         let saved = sent.is_some();
         // Nothing changed since the request: the answer covers the whole project.
-        let complete = sent.is_some_and(|s| s.project == session.prj);
+        let complete = sent.is_some_and(|s| s.project == *session.prj);
         // After a save the saved state is the one sent: Undo back to an older saved
         // state while saving leaves changes.
         let clean = if saved { complete } else { !session.dirty() };
@@ -389,7 +389,7 @@ impl Remote {
         let base = sh.base.clone();
         let (lost, apply) = sh.update_keeping(snapshot, &relock);
         let before = session.prj.clone();
-        session.history.rebase(&mut session.prj, apply);
+        session.history.rebase(session.prj.legacy_mut(), apply);
         if !relock.is_empty() {
             self.lock(relock);
         }
@@ -425,7 +425,7 @@ impl Remote {
         self.access = None;
         let (shared, apply) = old.reopen(opened, &session.prj);
         let before = session.prj.clone();
-        session.history.rebase(&mut session.prj, apply);
+        session.history.rebase(session.prj.legacy_mut(), apply);
         self.shared = Some(shared);
         let kept = self.keep(&old.base, &before, &session.prj, KeptReason::Changed, time);
         self.unconfirmed = None;

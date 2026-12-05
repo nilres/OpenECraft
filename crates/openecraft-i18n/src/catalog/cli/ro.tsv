@@ -75,7 +75,7 @@ File of the other program, e.g. a project of Elektroplanung (.epr)	Fișierul cel
 File of the other side (%B of git)	Fișierul celeilalte părți (%B din git)
 File of this side, replaced by the result (%A of git)	Fișierul acestei părți, înlocuit de rezultat (%A din git)
 File to embed	Fișier de încorporat
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	Fișierul în care se salvează proiectul (.oec; .oecp: un proiect divizat în dosarul fișierului)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Fișierul în care se salvează proiectul (.oec; .oecproj: un dosar de proiect; .oecp: un proiect divizat în dosarul fișierului)
 File to upload	Fișierul de încărcat
 File to write	Fișierul de scris
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Găsește proiecte în baza de date de proiecte sau într-un folder: termeni separați prin ';', fiecare cheie=valoare, cheie~text sau text simplu
@@ -196,7 +196,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	Grupă principală de
 Profile whose column mapping is used	Profilul a cărui mapare a coloanelor este folosită
 Project database file (JSON)	Fișierul bazei de date de proiecte (JSON)
 Project database file (JSON) to update	Fișierul bazei de date de proiecte (JSON) de actualizat
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	Fișier de proiect (.oec), indexul unui proiect divizat (.oecp) sau arhivă (.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Fișier de proiect (.oec), dosar de proiect (.oecproj), indexul unui proiect divizat (.oecp) sau arhivă (.oecz)
 Project file that gets the pages	Fișierul de proiect care primește paginile
 Project file to write (default: the file itself; archives: next to it as .oec)	Fișierul de proiect de scris (implicit: fișierul însuși; arhive: alături, ca .oec)
 Project files, separated by ';'	Fișiere de proiect, separate prin ';'
@@ -300,6 +300,7 @@ Values to set (name: value; an empty value removes a property)	Valori de setat (
 Variant (default A): another variant of a macro of this name	Variantă (implicit A): o altă variantă a unui macro cu acest nume
 Vault user name (signs in)	Nume de utilizator Vault (pentru conectare)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecproj (dosar de proiect într-un dosar propriu), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
 Writes the check scheme of the project (checks switched off, message levels) to a file	Scrie schema de verificare a proiectului (verificări dezactivate, niveluri de mesaj) într-un fișier

@@ -427,7 +427,7 @@ Device list	Enhedsliste
 Device marker	Enhedsskilt
 Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
 Device tag {} must not contain blanks or the separators ; | ,	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | ,
-Device tag {} must start with -, = or +	Betegnelsen {} skal begynde med -, = eller +
+Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} already exists	Enheden {} findes allerede
 Device {} does not exist	Enheden {} findes ikke
 Devices and connection points	Enheder og tilslutningspunkter
@@ -1115,7 +1115,6 @@ No such object: {}	Intet sådant objekt: {}
 No surge protective device at the supply (IEC 60364-4-44)	Ingen overspændingsbeskyttelse ved forsyningen (IEC 60364-4-44)
 No template of the user is named {}	Ingen af brugerens skabeloner hedder {}
 No terminal {}	Ingen klemme {}
-No user defined property {}	Ingen brugerdefineret egenskab {}
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
@@ -1272,6 +1271,8 @@ Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
 Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
+Page {} is locked	Side {} er låst
+Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
 Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke længere
@@ -1292,7 +1293,6 @@ Panel layout settings	Indstillinger for tavlelayout
 Panel legend	Tavlelegende
 Parallel to the roof on roof hooks	Parallelt med taget på tagkroge
 Part accessories	Artikeltilbehør
-Part data is maintained in the parts management	Artikeldata vedligeholdes i artikelstyringen
 Part description	Artikelbeskrivelse
 Part differs	Artikel afviger
 Part note	Artikelbemærkning
@@ -1607,7 +1607,6 @@ Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
 Segregation: {} run together with power conductors over {} mm	Adskillelse: {} løber sammen med kraftledere over {} mm
-Selection list	Valgliste
 Selective up to (A)	Selektiv op til (A)
 Selectivity	Selektivitet
 Selector switch (NFPA)	Vælgerafbryder (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
 The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
 The file is empty	Filen er tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, går tabt ved lagring
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, kan gå tabt ved lagring
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen er skrevet af en nyere version af OpenECraft (format {}), som denne version ikke kan læse. Opdater OpenECraft for at åbne den. ({})
 The first column must be Key	Den første kolonne skal være Key
 The first value of a variable has to be a constant	En variabels startværdi skal være en konstant

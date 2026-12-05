@@ -427,7 +427,7 @@ Device list	Készüléklista
 Device marker	Készülékjelölő
 Device model {}: the symbols or the paths are missing	{} készülékmodell: hiányoznak a szimbólumok vagy az utak
 Device tag {} must not contain blanks or the separators ; | ,	A(z) {} azonosító nem tartalmazhat szóközt és ; | , elválasztót
-Device tag {} must start with -, = or +	A(z) {} azonosítónak -, = vagy + jellel kell kezdődnie
+Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} already exists	A(z) {} készülék már létezik
 Device {} does not exist	A(z) {} készülék nem létezik
 Devices and connection points	Készülékek és csatlakozási pontok
@@ -1115,7 +1115,6 @@ No such object: {}	Nincs ilyen objektum: {}
 No surge protective device at the supply (IEC 60364-4-44)	Nincs túlfeszültség-védelmi eszköz a betáplálásnál (IEC 60364-4-44)
 No template of the user is named {}	A felhasználónak nincs {} nevű sablonja
 No terminal {}	Nincs {} sorkapocs
-No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 No wires at the pins of {}	Nincs vezeték a(z) {} lábain
 Nominal discharge current	Névleges levezetési áram
 Non-return valve	Visszacsapó szelep
@@ -1272,6 +1271,8 @@ Page order	Oldalsorrend
 Page property of the property database (by key)	Oldal tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
+Page {} is locked	A(z) {} oldal zárolva van
+Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
@@ -1292,7 +1293,6 @@ Panel layout settings	Szekrényelrendezés beállításai
 Panel legend	Szekrényjelmagyarázat
 Parallel to the roof on roof hooks	A tetővel párhuzamosan tetőkampókon
 Part accessories	Cikktartozékok
-Part data is maintained in the parts management	Az alkatrészadatok karbantartása az alkatrészkezelésben történik
 Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
@@ -1607,7 +1607,6 @@ Second	Másodperc
 Second end only	Csak a második vég
 Secondary voltage	Szekunder feszültség
 Segregation: {} run together with power conductors over {} mm	Elkülönítés: {} {} mm hosszon erősáramú vezetőkkel együtt halad
-Selection list	Választéklista
 Selective up to (A)	Szelektív eddig (A)
 Selectivity	Szelektivitás
 Selector switch (NFPA)	Választókapcsoló (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
 The file was written by a newer version (format {}): data this version does not know is lost when saving	A fájlt egy újabb verzió írta ({} formátum): az ebben a verzióban ismeretlen adatok mentéskor elvesznek
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	A fájlt egy újabb verzió írta ({} formátum): az ebben a verzióban ismeretlen adatok mentéskor elveszhetnek
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	A fájlt az OpenECraft újabb verziója írta ({} formátum), amelyet ez a verzió nem tud olvasni. A megnyitásához frissítse az OpenECraftot. ({})
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie

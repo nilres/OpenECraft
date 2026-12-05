@@ -182,7 +182,7 @@ impl Level {
 }
 
 impl Check {
-    fn new(scope: Scope, when: &[(&str, Op, &str)], require: (&str, Op, &str), level: Level, message: &str) -> Check {
+    pub fn new(scope: Scope, when: &[(&str, Op, &str)], require: (&str, Op, &str), level: Level, message: &str) -> Check {
         Check {
             scope,
             when: when.iter().map(|w| Condition::new(w.0, w.1, w.2)).collect(),

@@ -258,7 +258,7 @@ pub fn sheet_of(project: &Project) -> usize {
 pub fn example(example: &Example) -> Result<File, String> {
     let sheet = english(|| {
         let project = (example.build)();
-        openecraft_core::svg::page_svg(&project, sheet_of(&project))
+        openecraft_core::svg::page_svg_with(&project, &openecraft_analysis::builtin_analysis(&project), sheet_of(&project))
     });
     Ok(File { path: format!("{}/{}/{FILE}", examples::FOLDER, examples::slug(example)), bytes: png(&example_card(example, &sheet))? })
 }

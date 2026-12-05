@@ -75,7 +75,7 @@ File of the other program, e.g. a project of Elektroplanung (.epr)	Plik innego p
 File of the other side (%B of git)	Plik drugiej strony (%B w git)
 File of this side, replaced by the result (%A of git)	Plik tej strony, zastępowany wynikiem (%A w git)
 File to embed	Plik do osadzenia
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	Plik, w którym zapisywany jest projekt (.oec; .oecp: projekt podzielony w folderze pliku)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Plik, w którym zapisywany jest projekt (.oec; .oecproj: folder projektu; .oecp: projekt podzielony w folderze pliku)
 File to upload	Plik do przekazania
 File to write	Plik do zapisania
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Wyszukuje projekty w bazie danych projektów lub folderze: terminy rozdzielone znakiem ';', każdy w postaci klucz=wartość, klucz~tekst lub zwykły tekst
@@ -196,7 +196,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	Główna grupa produk
 Profile whose column mapping is used	Profil, którego mapowanie kolumn jest używane
 Project database file (JSON)	Plik bazy danych projektów (JSON)
 Project database file (JSON) to update	Plik bazy danych projektów (JSON) do zaktualizowania
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	Plik projektu (.oec), indeks projektu podzielonego (.oecp) lub archiwum (.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Plik projektu (.oec), folder projektu (.oecproj), indeks projektu podzielonego (.oecp) lub archiwum (.oecz)
 Project file that gets the pages	Plik projektu, który otrzyma strony
 Project file to write (default: the file itself; archives: next to it as .oec)	Plik projektu do zapisania (domyślnie: sam plik; archiwa: obok jako .oec)
 Project files, separated by ';'	Pliki projektów, rozdzielone znakiem ';'
@@ -300,6 +300,7 @@ Values to set (name: value; an empty value removes a property)	Wartości do usta
 Variant (default A): another variant of a macro of this name	Wariant (domyślnie A): kolejny wariant makra o tej nazwie
 Vault user name (signs in)	Nazwa użytkownika Vault (logowanie)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co jest zapisywane: oec (plik projektu), oecp (projekt podzielony we własnym folderze) lub oecz (archiwum); domyślnie: według rozszerzenia wyjścia
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co jest zapisywane: oec (plik projektu), oecproj (folder projektu we własnym folderze), oecp (projekt podzielony we własnym folderze) lub oecz (archiwum); domyślnie: według rozszerzenia wyjścia
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Oblicza wartości szablonu projektu dla podanych parametrów (prąd znamionowy, zakresy nastawy, artykuły) bez rozpoczynania projektu
 Write the table as CSV to this file	Zapisz tabelę jako CSV w tym pliku
 Writes the check scheme of the project (checks switched off, message levels) to a file	Zapisuje schemat kontroli projektu (wyłączone kontrole, poziomy komunikatów) do pliku

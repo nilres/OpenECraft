@@ -415,7 +415,6 @@ Pushbutton	Taster	Bouton-poussoir	Pulsador
 Rail standoff	Schienenabstandshalter	Entretoise de rail	Separador de riel
 Rails	Schienen	Rails	Guías
 Reactor	Reaktor	Réacteur	Reactor
-Read only	Nur lesen	Lecture seule	Solo lectura
 Read only: sign in with a user who may change parts of this manufacturer	Nur lesen: melden Sie sich mit einem Benutzer an, der Artikel dieses Herstellers ändern darf	Lecture seule : connectez-vous avec un utilisateur autorisé à modifier les articles de ce fabricant	Solo lectura: inicie sesión con un usuario que pueda modificar artículos de este fabricante
 Read parts	Artikel lesen	Lire les articles	Leer artículos
 Reader	Leser	Lecteur	Lector
@@ -549,6 +548,7 @@ The catalogs with their manufacturer, version and description.	Die Kataloge mit 
 The checksum of {} does not match: the download is damaged	Die Prüfsumme von {} stimmt nicht: der Download ist beschädigt	La somme de contrôle de {} ne correspond pas : le téléchargement est endommagé	La suma de comprobación de {} no coincide: la descarga está dañada
 The dashboard is hidden	Das Dashboard ist ausgeblendet	Le tableau de bord est masqué	El panel está oculto
 The dashboard is shown	Das Dashboard wird angezeigt	Le tableau de bord est affiché	El panel se muestra
+The database has schema version {}, newer than {}	Die Datenbank hat die Schemaversion {}, neuer als {}	La base de données a la version de schéma {}, plus récente que {}	La base de datos tiene la versión de esquema {}, más reciente que {}
 The directory checks the password and sets the groups at every sign-in	Der Verzeichnisdienst prüft das Passwort und setzt die Gruppen bei jeder Anmeldung	L'annuaire vérifie le mot de passe et définit les groupes à chaque connexion	El directorio comprueba la contraseña y establece los grupos en cada inicio de sesión
 The favorites of a user are stored with the account.	Die Favoriten eines Benutzers werden mit dem Konto gespeichert.	Les favoris d'un utilisateur sont enregistrés avec le compte.	Los favoritos de un usuario se guardan con la cuenta.
 The file holds no access settings	Die Datei enthält keine Zugriffseinstellungen	Le fichier ne contient pas de paramètres d'accès	El archivo no contiene configuración de acceso
@@ -671,6 +671,8 @@ you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
 {} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
+{} is not a page path	{} ist kein Seitenpfad	{} n'est pas un chemin de page	{} no es una ruta de página
+{} is not text	{} ist kein Text	{} n'est pas du texte	{} no es texto
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
 {} projects	{} Projekte	{} projets	{} proyectos

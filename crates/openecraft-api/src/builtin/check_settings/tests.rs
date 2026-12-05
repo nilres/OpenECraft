@@ -56,3 +56,12 @@ fn stale_acceptances_and_csv() {
     assert!(csv.starts_with("Severity;Code;Message;Page;Item;Accepted\n"));
     assert!(csv.contains(&first.code()));
 }
+
+#[test]
+fn the_check_settings_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_check", json!({ "name": "wires", "enabled": false }), true, &[]);
+    let prj = step(&p, &prj, "set_message_level", json!({ "code": "devices.3f9a1c", "level": "off" }), true, &[]);
+    step(&p, &prj, "accept_message", json!({ "fingerprint": "devices.3f9a1c:3f9a1c2b:7", "note": "spare" }), true, &[]);
+}

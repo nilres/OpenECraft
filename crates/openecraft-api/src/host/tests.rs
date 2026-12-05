@@ -100,6 +100,104 @@ fn built_in_plugins_are_loaded() {
     assert!(models.contains(&"contacts") && models.contains(&"loads"), "{models:?}");
 }
 
+/// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
+/// without a code change.
+#[test]
+fn a_custom_power_property_is_defined_set_queried_and_survives_a_save() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2"), (3, "-M3")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    let def = run(&mut prj, "define_property", json!({ "key": "user.drive_power", "name": "Drive power", "class": "device", "type": "quantity", "unit": "kW", "unit_group": "power" })).unwrap();
+    assert_eq!(def["unit_group"], "power");
+    assert!(def["id"].as_u64().unwrap() > 0);
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.drive_power": "5,5 kW" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M2", "values": { "user.drive_power": "3000 W" } })).unwrap();
+    let hits = |prj: &mut Project, compare: &str| {
+        let r = run(prj, "query_property", json!({ "path": "device.drive_power", "compare": compare, "kind": "device" })).unwrap();
+        r["objects"].as_array().unwrap().iter().map(|o| o["object"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+    };
+    assert_eq!(hits(&mut prj, "> 5 kW"), ["device:-M1"]);
+    assert_eq!(hits(&mut prj, "< 5000 W"), ["device:-M2"]);
+    assert_eq!(hits(&mut prj, ">= 3 kW"), ["device:-M1", "device:-M2"]);
+    assert!(run(&mut prj, "query_property", json!({ "path": "drive_power", "compare": "> 5 m", "kind": "device" })).is_err());
+    let mut again = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(hits(&mut again, "> 5 kW"), ["device:-M1"]);
+    let shown = run(&mut again, "get_properties", json!({ "object": "device:-M1" })).unwrap();
+    let row = shown["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.drive_power").unwrap();
+    assert_eq!(row["display"], "5.5 kW");
+}
+
+/// Roadmap 2.14 done-when: a value overridden on one object differs from its level default and
+/// the override survives a change of the default.
+#[test]
+fn an_override_on_one_device_survives_a_change_of_the_project_default() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2"), (3, "-M3")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "default": "A" })).unwrap();
+    let shown = |prj: &mut Project, tag: &str| {
+        let r = run(prj, "get_properties", json!({ "object": format!("device:{tag}") })).unwrap();
+        let row = r["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.zone").unwrap().clone();
+        (row["value"].as_str().unwrap().to_string(), row["origin"].as_str().unwrap().to_string(), row["overridden"].as_bool().unwrap())
+    };
+    let s = |v: &str, o: &str, x: bool| (v.to_string(), o.to_string(), x);
+    assert_eq!(shown(&mut prj, "-M1"), s("A", "default", false));
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("Z", "set", true));
+    assert_eq!(shown(&mut prj, "-M2"), s("B", "project", false));
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "C" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("Z", "set", true), "the override stays");
+    assert_eq!(shown(&mut prj, "-M2"), s("C", "project", false));
+    assert_eq!(shown(&mut prj, "-M3"), s("C", "project", false));
+    // The saved file keeps both.
+    let mut again = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(shown(&mut again, "-M1"), s("Z", "set", true));
+    assert_eq!(shown(&mut again, "-M2"), s("C", "project", false));
+    // Reset shows the inherited value again.
+    run(&mut prj, "reset_property", json!({ "object": "device:-M1", "keys": "user.zone" })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("C", "project", false));
+    // Removing the project default falls back to the definition's.
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("A", "default", false));
+}
+
+#[test]
+fn a_value_at_a_level_the_definition_does_not_allow_is_refused() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    prj.devices.insert("-M1".into(), DeviceData::default());
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "motor3".into(), tag: "-M1".into(), ..Default::default() });
+    let def = run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "project" })).unwrap();
+    assert_eq!(def["overrides"], json!(["project"]));
+    let object = run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } }));
+    assert!(object.is_err(), "{object:?}");
+    assert!(run(&mut prj, "define_function", json!({ "key": "user.relay", "defaults": { "user.zone": "Z" } })).is_err());
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    // Clearing is always possible; so is a level that is allowed.
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "" } })).unwrap();
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "object" })).unwrap();
+    assert!(run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "C" } })).is_err());
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "library" })).unwrap();
+    assert!(run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Y" } })).is_err());
+    assert!(run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "sometimes" })).is_err());
+    // A built-in property keeps every level.
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "5" } })).unwrap();
+}
+
 #[test]
 fn plugin_folders_without_manifest_are_skipped() {
     let dir = std::env::temp_dir().join(format!("openecraft-api-{}", std::process::id()));
@@ -112,4 +210,364 @@ fn plugin_folders_without_manifest_are_skipped() {
     assert!(p.list().is_empty());
     assert_eq!(p.errors.len(), 2, "{:?}", p.errors);
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+mod engine_path {
+    use super::*;
+    use crate::external::External;
+    use openecraft_core::engine::{Kind, Origin as EngineOrigin};
+    use openecraft_core::history::History;
+    use openecraft_core::model::Cable;
+
+    struct Extra;
+
+    impl Plugin for Extra {
+        fn info(&self) -> Info {
+            Info { id: "extra".into(), name: Text::Borrowed("Extra"), version: "1".into(), description: Text::Borrowed("") }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("half_done", "Changes, then fails", vec![], |prj, _| {
+                prj.info.name = "half".into();
+                Err("failed on purpose".into())
+            })
+            // Two of the four cores of the demo's motor cable become a cable of their own: it needs a gland.
+            .command("split_cable", "Adds a cable", vec![], |prj, _| {
+                let part = prj.parts.iter().find(|p| p.number == "GEN.CBL-4G1.5").unwrap().clone();
+                let id = prj.new_id();
+                prj.cables.push(Cable { id, tag: "-W2".into(), cable_type: part.type_number.clone(), cores: part.tech_value("Cores").unwrap_or_default().into(), cross_section: part.tech_value("Cross-section").unwrap_or_default().into(), length: 15.0, part: part.number.clone(), ..Default::default() });
+                let page = prj.pages.iter().position(|p| p.name == "2").unwrap();
+                let wires: std::collections::BTreeSet<u64> = prj.pages[page].wires.iter().filter(|w| w.cable == "-W1").map(|w| w.id).take(2).collect();
+                openecraft_core::ops::assign_cores(prj, page, &wires, "-W2");
+                Ok(json!("ok"))
+            });
+            Ok(())
+        }
+    }
+
+    fn setup() -> (Plugins, Project, History) {
+        let mut p = plugins();
+        p.add(&Extra, Origin::BuiltIn).unwrap();
+        let prj = demo_project();
+        let h = History::new(&prj);
+        (p, prj, h)
+    }
+
+    fn run(p: &Plugins, h: &mut History, prj: &mut Project, name: &str, a: Value) -> Result<Value, String> {
+        p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, false, &args(a)).map(|(v, _)| v)
+    }
+
+    #[test]
+    fn a_command_is_one_undoable_step_with_its_name_and_origin() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        assert_eq!(run(&p, &mut h, &mut prj, "rename", json!({ "name": "X" })).unwrap(), "X");
+        let after = prj.clone();
+        assert_ne!(after, before);
+        assert_eq!(h.undo_steps(), 1);
+        let entry = h.log().entries().last().unwrap();
+        assert_eq!((entry.kind, entry.txn.command.as_str(), entry.txn.origin), (Kind::Do, "rename", EngineOrigin::Mcp));
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn a_failing_command_leaves_the_project_and_the_log_as_they_were() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        let log = h.log().clone();
+        assert_eq!(run(&p, &mut h, &mut prj, "half_done", json!({})).unwrap_err(), "failed on purpose");
+        assert_eq!(prj, before);
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+        // Wrong arguments are refused before anything runs.
+        assert!(run(&p, &mut h, &mut prj, "rename", json!({})).is_err());
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+    }
+
+    #[test]
+    fn the_fixups_after_a_command_are_undone_with_it() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        let glands = |p: &Project| p.layout.enclosures.iter().map(|e| e.items.len()).sum::<usize>();
+        run(&p, &mut h, &mut prj, "split_cable", json!({})).unwrap();
+        assert_eq!(glands(&prj), glands(&before) + 1, "the gland of the new cable");
+        assert_eq!(h.undo_steps(), 1, "command and gland are one step");
+        h.undo(&mut prj);
+        assert_eq!(glands(&prj), glands(&before));
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn the_answer_of_an_external_plugin_is_one_undoable_step() {
+        let mut p = Plugins::default();
+        let titled = External::new(
+            Info { id: "ext".into(), name: Text::Owned("Ext".into()), version: "1".into(), description: Text::Owned(String::new()) },
+            std::sync::Arc::new(|req: &Value| {
+                Ok(match req["method"].as_str().unwrap() {
+                    "describe" => json!({ "commands": [{ "name": "set_title", "params": [{ "name": "title", "kind": "str" }] }] }),
+                    _ => {
+                        let mut prj = req["project"].clone();
+                        prj["info"]["name"] = req["params"]["title"].clone();
+                        json!({ "result": "ok", "project": prj })
+                    }
+                })
+            }),
+        );
+        p.add(&titled, Origin::External("ext".into())).unwrap();
+        let mut prj = demo_project();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        run(&p, &mut h, &mut prj, "set_title", json!({ "title": "Plant 7" })).unwrap();
+        assert_eq!((prj.info.name.as_str(), h.undo_steps()), ("Plant 7", 1));
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+    }
+}
+
+/// The checks of the demo project and of the examples give what their functions give, in the
+/// order of the checks, and a second run with the kept results gives the same again.
+#[test]
+fn declared_and_wrapped_checks_run_like_the_plain_functions() {
+    let checks = openecraft_analysis::checks::builtin();
+    let mut queries = CheckQueries::default();
+    for e in openecraft_core::sample::EXAMPLES.iter() {
+        let prj = (e.build)();
+        let an = Analysis::build(&prj);
+        let before: Vec<Issue> = openecraft_core::checks::apply_settings(
+            &prj,
+            checks
+                .iter()
+                .flat_map(|c| {
+                    (c.run)(&prj, &an).unwrap_or_default().into_iter().map(|mut i| {
+                        i.check = c.name.clone();
+                        i
+                    })
+                })
+                .collect(),
+        );
+        assert_eq!(run_checks(&checks, &prj, &an), before, "{}", e.key);
+        assert_eq!(run_checks_in(&mut queries, &checks, &prj, &an), before, "{}: kept results", e.key);
+        let ran = queries.recomputed();
+        assert_eq!(run_checks_in(&mut queries, &checks, &prj, &an), before, "{}: again", e.key);
+        assert_eq!(queries.recomputed(), ran, "{}: nothing read changed", e.key);
+    }
+}
+
+/// Roadmap 2.6 PR 8: find and the table filter read defined properties, compared in units.
+#[test]
+fn find_and_table_filters_compare_defined_properties_in_their_units() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    run(&mut prj, "define_property", json!({ "key": "user.drive_power", "name": "Drive power", "class": "device", "type": "quantity", "unit": "kW", "unit_group": "power" })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.drive_power": "5,5 kW" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M2", "values": { "user.drive_power": "3000 W" } })).unwrap();
+    let found = |prj: &mut Project, v: Value| run(prj, "find", v).map(|r| r.as_array().unwrap().iter().map(|h| h["text"].as_str().unwrap().to_string()).collect::<Vec<_>>());
+    let hits = found(&mut prj, json!({ "property": "drive_power", "compare": "> 4000 W" })).unwrap();
+    assert_eq!(hits.len(), 1);
+    assert!(hits[0].contains("-M1") && hits[0].contains("5.5 kW"), "{hits:?}");
+    assert_eq!(found(&mut prj, json!({ "text": "3 kW", "kinds": "property" })).unwrap().len(), 1);
+    assert!(found(&mut prj, json!({ "property": "no_such", "compare": "> 1 kW" })).is_err());
+    assert!(found(&mut prj, json!({ "property": "drive_power", "compare": "> 1 m" })).is_err());
+    let only = found(&mut prj, json!({ "text": "-M1", "property": "drive_power" })).unwrap();
+    assert!(only.iter().all(|t| t.contains("Drive power")), "{only:?}");
+    assert!(found(&mut prj, json!({})).is_err());
+    let rows = |prj: &mut Project, filter: &str| run(prj, "table_replace", json!({ "table": "devices", "column": "drive power", "replace": "7 kW", "filter": filter }));
+    assert_eq!(rows(&mut prj, "user.drive_power < 4 kW").unwrap()["changed"], 1);
+    assert!(rows(&mut prj, "no_such > 1").is_err());
+}
+
+/// An edit of released pages: refused with the pages, or the next revision started in the same step (`start_revision`).
+mod released_pages {
+    use super::*;
+    use openecraft_core::engine::Origin as EngineOrigin;
+    use openecraft_core::history::History;
+    use openecraft_core::{ops, revision, subproject};
+
+    /// A project of the demo with revision A released and every page locked; the tag of a device and the pages it is on.
+    fn released() -> (Plugins, Project, String, Vec<String>) {
+        let mut prj = demo_project();
+        revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+        let tag = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).find(|t| !t.is_empty() && ops::rename_released(&prj, t).names.len() == 1).expect("a device on one page");
+        let on = prj.pages.iter().filter(|p| p.symbols.iter().any(|s| s.tag == tag)).map(|p| p.name.clone()).collect();
+        (Plugins::new(Vec::<String>::new()), prj, tag, on)
+    }
+
+    fn rename(p: &Plugins, h: &mut History, prj: &mut Project, tag: &str, start: bool) -> Result<Value, String> {
+        let mut a = json!({ "tag": tag, "new_tag": format!("{tag}9") });
+        if start {
+            a["start_revision"] = json!(true);
+        }
+        p.run_txn(p.command("rename_device").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).map(|(v, _)| v)
+    }
+
+    #[test]
+    fn the_refusal_lists_exactly_the_released_pages_and_names_the_parameter() {
+        let (p, mut prj, tag, on) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let e = rename(&p, &mut h, &mut prj, &tag, false).unwrap_err();
+        assert_eq!(e, ops::rename_released(&before, &tag).command_message());
+        assert!(e.contains("start_revision") && on.iter().all(|n| e.contains(n.as_str())), "{e}");
+        assert_eq!(ops::rename_released(&before, &tag).names, on);
+        assert_eq!(prj, before);
+        assert_eq!(h.undo_steps(), 0);
+    }
+
+    #[test]
+    fn yes_starts_a_draft_unlocks_only_the_named_pages_and_one_undo_restores_everything() {
+        let (p, mut prj, tag, on) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(h.undo_steps(), 1);
+        assert!(prj.all_tags().contains(&format!("{tag}9")));
+        for pg in &prj.pages {
+            assert_eq!(pg.locked, !on.contains(&pg.name), "page {}", pg.name);
+        }
+        assert_eq!(prj.revisions.len(), 2);
+        assert_eq!((prj.revisions[1].name.as_str(), prj.revisions[1].state), ("B", revision::State::Draft));
+        assert_eq!(prj.info.revision, "A");
+        // The released revision keeps the page as it was.
+        let kept = &prj.revisions[0].pages.0;
+        assert!(kept.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
+        assert_eq!(revision::pending(&prj).iter().map(|c| c.name.clone()).collect::<Vec<_>>(), on);
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        assert_eq!(prj.pages.iter().filter(|p| p.locked).count(), before.pages.len());
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
+        let (p, mut prj, tag, on) = released();
+        prj.revisions.clear();
+        prj.baselines.clear();
+        prj.info.revision.clear();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", revision::State::Released), ("B", revision::State::Draft)]);
+        assert_eq!(prj.baselines.len(), 1);
+        assert!(prj.revisions[0].pages.0.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn the_new_revision_is_released_again_by_the_existing_step() {
+        let (p, mut prj, tag, _) = released();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        let open = revision::open_revision(&prj).unwrap();
+        revision::release(&mut prj, open, true).unwrap();
+        assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("B", 2));
+        assert!(prj.pages.iter().all(|pg| pg.locked));
+        assert!(revision::pending(&prj).is_empty());
+    }
+
+    #[test]
+    fn a_second_edit_takes_the_open_draft() {
+        let (p, mut prj, tag, _) = released();
+        let first = ops::rename_released(&prj, &tag).pages;
+        let other = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).find(|t| !t.is_empty() && *t != tag && ops::rename_released(&prj, t).pages.iter().all(|id| !first.contains(id))).expect("a device on other pages");
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        rename(&p, &mut h, &mut prj, &other, true).unwrap();
+        assert_eq!(prj.revisions.len(), 2);
+    }
+
+    #[test]
+    fn pages_a_subproject_holds_are_never_unlocked() {
+        let (p, mut prj, tag, _) = released();
+        let ids: Vec<u64> = prj.pages.iter().filter(|pg| pg.symbols.iter().any(|s| s.tag == tag)).map(|pg| pg.id).collect();
+        subproject::extract(&mut prj, "sub", "", &ids, "2026-10-02").unwrap();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        for start in [false, true] {
+            let e = rename(&p, &mut h, &mut prj, &tag, start).unwrap_err();
+            assert!(e.contains("subproject sub"), "{e}");
+            assert_eq!(prj, before);
+        }
+        assert_eq!(h.undo_steps(), 0);
+    }
+
+    #[test]
+    fn other_errors_stay_errors_with_the_parameter() {
+        let (p, mut prj, _, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let a = json!({ "tag": "-NOPE", "new_tag": "-NOPE9", "start_revision": true });
+        let e = p.run_txn(p.command("rename_device").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, true, &args(a)).unwrap_err();
+        assert!(e.contains("No device"), "{e}");
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn the_started_revision_has_the_date_of_the_clock() {
+        let (mut p, mut prj, tag, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let dated = |p: &Plugins, prj: &mut Project, h: &mut History| {
+            let a = json!({ "tag": tag, "new_tag": format!("{tag}9"), "start_revision": true });
+            p.run_txn(p.command("rename_device").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).unwrap();
+        };
+        p.today = Some(|| "2026-12-03".to_string());
+        dated(&p, &mut prj, &mut h);
+        assert_eq!(prj.revisions[1].date, "2026-12-03");
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        // A project without any revision: the revision released first has the date too.
+        let (mut prj, mut h) = (before.clone(), History::new(&before));
+        prj.revisions.clear();
+        prj.baselines.clear();
+        dated(&p, &mut prj, &mut h);
+        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03") && prj.baselines.iter().all(|b| b.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn table_replace_takes_every_row_of_released_pages_into_one_revision() {
+        let (p, mut prj, _, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let run = |p: &Plugins, prj: &mut Project, h: &mut History, start: bool| {
+            let mut a = json!({ "table": "devices", "column": "description", "replace": "Checked" });
+            if start {
+                a["start_revision"] = json!(true);
+            }
+            p.run_txn(p.command("table_replace").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).map(|(v, _)| v)
+        };
+        // Without the parameter nothing changes and the refusal names it; no partial result.
+        let e = run(&p, &mut prj, &mut h, false).unwrap_err();
+        assert!(e.contains("start_revision"), "{e}");
+        assert_eq!(prj, before);
+        let done = run(&p, &mut prj, &mut h, true).unwrap();
+        assert!(done["changed"].as_u64().unwrap() > 1, "{done}");
+        assert_eq!(done["problems"].as_array().map(Vec::len), Some(0));
+        assert_eq!(prj.revisions.len(), 2);
+        assert_eq!(h.undo_steps(), 1);
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn every_command_that_changes_the_project_takes_the_parameter() {
+        let (p, _, _, _) = released();
+        for c in p.commands() {
+            let takes = c.params.iter().any(|x| x.name == "start_revision");
+            assert_eq!(takes, c.effect == crate::Effect::Change, "{}", c.name);
+        }
+    }
 }

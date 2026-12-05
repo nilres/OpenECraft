@@ -142,6 +142,7 @@ Dark	Donker
 Data portal	Dataportaal
 Data type	Gegevenstype
 Date	Datum
+Default value	Standaardwaarde
 Delete	Verwijderen
 Deny	Weigeren
 Depth	Diepte
@@ -221,6 +222,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Frame	Kader
 Frequency	Frequentie
 Frequency converter	Frequentieomvormer
 From	Van
@@ -293,6 +295,7 @@ Languages	Talen
 Last change	Laatste wijziging
 Last changed	Laatst gewijzigd
 Last changed by	Laatst gewijzigd door
+Layer	Laag
 Layers	Lagen
 Leave out stored baselines and wiring marks	Opgeslagen basisversies en bedradingsmarkeringen weglaten
 Left	Links
@@ -310,6 +313,7 @@ Limit (%)	Grenswaarde (%)
 Limits	Grenswaarden
 Line	Lijn
 Linear motor	Lineaire motor
+Lines	Lijnen
 Link	Koppeling
 Linked	Gekoppeld
 Load	Belasting
@@ -403,6 +407,7 @@ No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
+No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
 Nominal size	Nominale diameter
 None	Geen
 Not OK	Niet OK
@@ -459,7 +464,6 @@ Page properties	Pagina-eigenschappen
 Page templates	Paginasjablonen
 Page type	Paginatype
 Page {}	Pagina {}
-Page {} is locked	Pagina {} is vergrendeld
 Page {} of {}	Pagina {} van {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagina's
@@ -468,6 +472,7 @@ Panel layout	Kastlay-out
 Parameter {} has the wrong type	Parameter {} heeft het verkeerde type
 Part	Artikel
 Part data	Artikelgegevens
+Part data is maintained in the parts management	Artikelgegevens worden in het artikelbeheer onderhouden
 Part number	Artikelnummer
 Part number already exists	Artikelnummer bestaat al
 Part picture	Artikelafbeelding
@@ -554,6 +559,7 @@ Range	Bereik
 Rated current	Nominale stroom
 Rated power	Nominaal vermogen
 Rated voltage	Nominale spanning
+Read only	Alleen-lezen
 Rear wall	Achterwand
 Reason for the test	Reden van de test
 Rectangle	Rechthoek
@@ -625,6 +631,7 @@ Section	Sectie
 Segment	Segment
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
+Selection list	Keuzelijst
 Sensor	Sensor
 Sensors, switches, pushbuttons	Sensoren, schakelaars, drukknoppen
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV
 The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
-The page is released	De pagina is vrijgegeven
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The sign-in was cancelled	De aanmelding is geannuleerd
@@ -717,6 +723,7 @@ The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Dit project is geschreven door een nieuwere versie (formaat {}) en kan niet worden opgeslagen: open het met die versie
 Time	Tijd
 Title block	Titelblok
 To	Naar
@@ -818,9 +825,11 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} mm	{} mm
+{} must not be negative	{} mag niet negatief zijn
 {} parts	{} artikelen
 {} symbols	{} symbolen
 {} users	{} gebruikers
+{} was written by a newer version (format {}): open it with that version	{} is geschreven door een nieuwere versie (formaat {}): open het met die versie
 {} wires	{} draden
 {}, together with the wire to {}	{}, samen met de draad naar {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} staat niet op de vloer, kies een vloerstaand artikel

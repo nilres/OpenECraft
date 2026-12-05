@@ -58,9 +58,9 @@ fn document_kinds_name_count_and_sort_the_pages() {
 fn released_pages_are_not_deleted() {
     let mut s = new_session();
     run(&mut s, "add_page", json!({ "kind": "schematic" })).unwrap();
-    s.project_mut().unwrap().pages[1].locked = true;
+    s.legacy_mut().unwrap().pages[1].locked = true;
     assert_eq!(run(&mut s, "delete_page", json!({ "page": "2" })).unwrap_err(), "Released pages cannot be deleted");
-    assert!(run(&mut s, "set_page", json!({ "page": "2", "name": "9" })).unwrap_err().contains("locked"));
+    assert!(run(&mut s, "set_page", json!({ "page": "2", "name": "9" })).unwrap_err().contains("released pages 2"));
 }
 
 #[test]
@@ -163,7 +163,7 @@ fn pages_and_sections_move_before_others() {
 
 #[test]
 fn adding_a_page_continues_imported_numeric_subpage_names() {
-    let mut s=new_session();s.project_mut().unwrap().pages[0].name="20a".into();
+    let mut s=new_session();s.legacy_mut().unwrap().pages[0].name="20a".into();
     assert_eq!(run(&mut s,"add_page",json!({"kind":"schematic"})).unwrap()["name"],"21");
     assert_eq!(run(&mut s,"list_pages",json!({})).unwrap()[0]["name"],"20a");
 }

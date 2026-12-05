@@ -212,15 +212,15 @@ impl App {
             Some(Action::ShowLayout) => self.show_pane(crate::dock::Pane::LayoutView),
             Some(Action::Accept(issue, on)) => {
                 let (user, date) = (self.user_name(), self.today());
-                checks::accept(&mut self.session.prj, &issue, on, "", &user, &date);
+                checks::accept(self.session.prj.legacy_mut(), &issue, on, "", &user, &date);
             }
             Some(Action::Level(code, Some(l))) => {
-                self.session.prj.check_settings.levels.insert(code, l);
+                self.session.prj.legacy_mut().check_settings.levels.insert(code, l);
             }
             Some(Action::Level(code, None)) => {
-                self.session.prj.check_settings.levels.remove(&code);
+                self.session.prj.legacy_mut().check_settings.levels.remove(&code);
             }
-            Some(Action::Disable(name)) => self.session.prj.check_settings.disabled.push(name),
+            Some(Action::Disable(name)) => self.session.prj.legacy_mut().check_settings.disabled.push(name),
             Some(Action::Ask(issue)) => self.ask_about_issue(&issue),
             None => {}
         }
@@ -231,7 +231,7 @@ impl App {
         let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
         let stale: Vec<String> = checks::stale_accepted(&self.session.prj, &self.session.analysis.issues).into_iter().map(|a| a.id.clone()).collect();
         let (mut export, mut import) = (false, false);
-        let s = &mut self.session.prj.check_settings;
+        let s = &mut self.session.prj.legacy_mut().check_settings;
         ui.scope(|ui| {
             ui.horizontal(|ui| {
                 export = ui.button(tr("Export check scheme…")).on_hover_text(tr("Checks switched off and message levels as a file for other projects")).clicked();

@@ -5,8 +5,8 @@
 
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::fluid::{self, LineType, Medium};
 use openecraft_core::index::Index;
@@ -24,12 +24,47 @@ impl Plugin for Process {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
+        name: "list_hoses",
+        help: tr_const!("Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length"),
+        params: &[],
+        run: list_hoses,
+    },
+    Spec {
+        name: "list_fluid_nets",
+        help: tr_const!("Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function"),
+        params: &[],
+        run: list_fluid_nets,
+    },
+    Spec {
+        name: "list_fluid_groups",
+        help: tr_const!("Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order"),
+        params: &[],
+        run: list_fluid_groups,
+    },
+    Spec {
+        name: "list_electro_fluid",
+        help: tr_const!("Lists the fluid devices with solenoids or links and the electrical devices linked to them"),
+        params: &[],
+        run: list_electro_fluid,
+    },
+    Spec {
+        name: "list_pct_loops",
+        help: tr_const!("Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status"),
+        params: &[],
+        run: list_pct_loops,
+    },
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "set_fluid_port_role",
         help: tr_const!("Sets the fluid port function of a user symbol connection point"),
         params: &[
@@ -39,13 +74,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_fluid_port_role,
     },
-    Spec {
-        name: "list_hoses",
-        help: tr_const!("Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length"),
-        params: &[],
-        run: list_hoses,
-    },
-    Spec {
+    CtxSpec {
         name: "set_fluid_defaults",
         help: tr_const!("Sets the defaults of hoses that do not set their own values, and the hose number prefix"),
         params: &[
@@ -58,7 +87,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_fluid_defaults,
     },
-    Spec {
+    CtxSpec {
         name: "configure_hose",
         help: tr_const!("Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length"),
         params: &[
@@ -76,19 +105,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: configure_hose,
     },
-    Spec {
-        name: "list_fluid_nets",
-        help: tr_const!("Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function"),
-        params: &[],
-        run: list_fluid_nets,
-    },
-    Spec {
-        name: "list_fluid_groups",
-        help: tr_const!("Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order"),
-        params: &[],
-        run: list_fluid_groups,
-    },
-    Spec {
+    CtxSpec {
         name: "set_fluid_group",
         help: tr_const!("Creates or changes a fluid device group"),
         params: &[
@@ -102,19 +119,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_fluid_group,
     },
-    Spec {
+    CtxSpec {
         name: "delete_fluid_group",
         help: tr_const!("Deletes a fluid device group"),
         params: &[param("tag", Kind::Str, tr_const!("Device tag of the group, e.g. -KH1"))],
         run: delete_fluid_group,
     },
-    Spec {
-        name: "list_electro_fluid",
-        help: tr_const!("Lists the fluid devices with solenoids or links and the electrical devices linked to them"),
-        params: &[],
-        run: list_electro_fluid,
-    },
-    Spec {
+    CtxSpec {
         name: "link_fluid_device",
         help: tr_const!("Links a fluid device with the electrical devices that actuate or monitor it (replaces the links)"),
         params: &[
@@ -123,19 +134,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: link_fluid_device,
     },
-    Spec {
+    CtxSpec {
         name: "sync_electro_fluid",
         help: tr_const!("Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts between linked devices"),
         params: &[],
         run: sync_electro_fluid,
     },
-    Spec {
-        name: "list_pct_loops",
-        help: tr_const!("Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status"),
-        params: &[],
-        run: list_pct_loops,
-    },
-    Spec {
+    CtxSpec {
         name: "set_pct_loop",
         help: tr_const!("Creates or changes a PCT loop of the pre-planning"),
         params: &[
@@ -147,7 +152,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_pct_loop,
     },
-    Spec {
+    CtxSpec {
         name: "delete_pct_loop",
         help: tr_const!("Deletes a PCT loop of the pre-planning"),
         params: &[param("name", Kind::Str, tr_const!("Loop number"))],
@@ -181,83 +186,89 @@ fn list_hoses(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "hoses": hoses, "defaults": defaults }))
 }
 
-fn set_fluid_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    if let Some(m) = a.str("medium") {
-        prj.fluid.medium = Medium::from_code(m).ok_or_else(|| tr_fmt!("Unknown medium: {}", m))?;
-    }
-    for (name, field) in [("size", &mut prj.fluid.size), ("color", &mut prj.fluid.color), ("prefix", &mut prj.fluid.prefix)] {
-        if let Some(v) = a.str(name) {
-            *field = v.trim().into();
+fn set_fluid_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        if let Some(m) = a.str("medium") {
+            prj.fluid.medium = Medium::from_code(m).ok_or_else(|| tr_fmt!("Unknown medium: {}", m))?;
         }
-    }
-    if let Some(p) = num_in(a, "pressure", 0.0, NO_MAX)? {
-        prj.fluid.pressure = p;
-    }
-    if let Some(v) = a.num("allowance") {
-        prj.fluid.allowance = v;
-    }
-    list_hoses(prj, a)
+        for (name, field) in [("size", &mut prj.fluid.size), ("color", &mut prj.fluid.color), ("prefix", &mut prj.fluid.prefix)] {
+            if let Some(v) = a.str(name) {
+                *field = v.trim().into();
+            }
+        }
+        if let Some(p) = num_in(a, "pressure", 0.0, NO_MAX)? {
+            prj.fluid.pressure = p;
+        }
+        if let Some(v) = a.num("allowance") {
+            prj.fluid.allowance = v;
+        }
+        list_hoses(prj, a)
+    })
 }
 
-fn configure_hose(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("hose").trim().to_string();
-    let open = Netlist::build(prj, false);
-    let found = fluid::fluid_nets(prj, &open).into_iter().find(|n| n.number == name || n.net == name).ok_or_else(|| tr_fmt!("No hose {}", name))?;
-    let net = open.nets[found.index].clone();
-    let mut config = fluid::config_of(prj, &net);
-    if let Some(l) = a.str("line") {
-        config.line = LineType::from_code(l).ok_or_else(|| tr_fmt!("Unknown line type: {}", l))?;
-    }
-    for (field, value) in [("part", &mut config.part), ("fitting_a", &mut config.fitting_a), ("fitting_b", &mut config.fitting_b)] {
-        if let Some(v) = a.str(field) {
-            *value = v.trim().into();
+fn configure_hose(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("hose").trim().to_string();
+        let open = Netlist::build(prj, false);
+        let found = fluid::fluid_nets(prj, &open).into_iter().find(|n| n.number == name || n.net == name).ok_or_else(|| tr_fmt!("No hose {}", name))?;
+        let net = open.nets[found.index].clone();
+        let mut config = fluid::config_of(prj, &net);
+        if let Some(l) = a.str("line") {
+            config.line = LineType::from_code(l).ok_or_else(|| tr_fmt!("Unknown line type: {}", l))?;
         }
-    }
-    for (field, value) in [("pressure", &mut config.pressure), ("bend_radius", &mut config.bend_radius)] {
-        if let Some(v) = num_in(a, field, 0.0, NO_MAX)? {
-            *value = v;
+        for (field, value) in [("part", &mut config.part), ("fitting_a", &mut config.fitting_a), ("fitting_b", &mut config.fitting_b)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
         }
-    }
-    let medium = match a.str("medium") {
-        Some(m) if m.trim().is_empty() => Some(None),
-        Some(m) => Some(Some(Medium::from_code(m).ok_or_else(|| tr_fmt!("Unknown medium: {}", m))?)),
-        None => None,
-    };
-    let hose = (!config.is_default()).then_some(config);
-    for (pi, wid) in &net.wires {
-        let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
-        w.hose = hose.clone();
-        if let Some(m) = medium {
-            w.medium = m;
+        for (field, value) in [("pressure", &mut config.pressure), ("bend_radius", &mut config.bend_radius)] {
+            if let Some(v) = num_in(a, field, 0.0, NO_MAX)? {
+                *value = v;
+            }
         }
-        if let Some(v) = a.str("size") {
-            w.cross_section = v.trim().into();
+        let medium = match a.str("medium") {
+            Some(m) if m.trim().is_empty() => Some(None),
+            Some(m) => Some(Some(Medium::from_code(m).ok_or_else(|| tr_fmt!("Unknown medium: {}", m))?)),
+            None => None,
+        };
+        let hose = (!config.is_default()).then_some(config);
+        for (pi, wid) in &net.wires {
+            let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
+            w.hose = hose.clone();
+            if let Some(m) = medium {
+                w.medium = m;
+            }
+            if let Some(v) = a.str("size") {
+                w.cross_section = v.trim().into();
+            }
+            if let Some(v) = a.str("color") {
+                w.color = v.trim().into();
+            }
+            if let Some(l) = num_in(a, "length", 0.0, NO_MAX)? {
+                w.length = l;
+            }
         }
-        if let Some(v) = a.str("color") {
-            w.color = v.trim().into();
-        }
-        if let Some(l) = num_in(a, "length", 0.0, NO_MAX)? {
-            w.length = l;
-        }
-    }
-    let v = list_hoses(prj, a)?;
-    let hoses: Vec<Value> = v["hoses"].as_array().into_iter().flatten().filter(|h| h["net"] == net.name.as_str()).cloned().collect();
-    Ok(Value::Array(hoses))
+        let v = list_hoses(prj, a)?;
+        let hoses: Vec<Value> = v["hoses"].as_array().into_iter().flatten().filter(|h| h["net"] == net.name.as_str()).cloned().collect();
+        Ok(Value::Array(hoses))
+    })
 }
 
-fn set_fluid_port_role(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let key = a.req("symbol");
-    let pin = int_in(a, "pin", 0, u32::MAX.into())?.unwrap_or(0) as usize;
-    let code = a.req("role");
-    let role = if code == "automatic" { None } else {
-        Some(fluid::PortKind::ALL.into_iter().find(|kind| kind.code() == code).ok_or_else(|| tr_fmt!("Unknown port function: {}", code))?)
-    };
-    let def = prj.symbol(key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
-    if !def.is_fluid() { return Err(tr_fmt!("Symbol {} has no fluid ports", key)); }
-    if pin >= def.pins.len() { return Err(tr_fmt!("Connection point index {} is out of range", pin)); }
-    let symbol = prj.symbols.iter_mut().find(|s| s.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?;
-    if let Some(role) = role { symbol.fluid_ports.insert(pin, role); } else { symbol.fluid_ports.remove(&pin); }
-    Ok(json!({ "symbol": key, "pin": pin, "role": code }))
+fn set_fluid_port_role(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let key = a.req("symbol");
+        let pin = int_in(a, "pin", 0, u32::MAX.into())?.unwrap_or(0) as usize;
+        let code = a.req("role");
+        let role = if code == "automatic" { None } else {
+            Some(fluid::PortKind::ALL.into_iter().find(|kind| kind.code() == code).ok_or_else(|| tr_fmt!("Unknown port function: {}", code))?)
+        };
+        let def = prj.symbol(key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+        if !def.is_fluid() { return Err(tr_fmt!("Symbol {} has no fluid ports", key)); }
+        if pin >= def.pins.len() { return Err(tr_fmt!("Connection point index {} is out of range", pin)); }
+        let symbol = prj.symbols.iter_mut().find(|s| s.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?;
+        if let Some(role) = role { symbol.fluid_ports.insert(pin, role); } else { symbol.fluid_ports.remove(&pin); }
+        Ok(json!({ "symbol": key, "pin": pin, "role": code }))
+    })
 }
 
 fn list_fluid_nets(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -286,49 +297,53 @@ fn list_fluid_groups(prj: &mut Project, _: &Args) -> Result<Value, String> {
     groups_json(prj)
 }
 
-fn set_fluid_group(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("tag").trim().to_string();
-    if tag.is_empty() {
-        return Err(tr_fmt!("Missing parameter: {}", "tag"));
-    }
-    if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != tag) {
-        if new.is_empty() || prj.fluid.groups.iter().any(|g| g.tag == new) {
-            return Err(tr_fmt!("Device group {} already exists", new));
+fn set_fluid_group(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("tag").trim().to_string();
+        if tag.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "tag"));
         }
-    }
-    let i = match prj.fluid.groups.iter().position(|g| g.tag == tag) {
-        Some(i) => i,
-        None => {
-            prj.fluid.groups.push(DeviceGroup { tag: tag.clone(), ..Default::default() });
-            prj.fluid.groups.len() - 1
+        if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != tag) {
+            if new.is_empty() || prj.fluid.groups.iter().any(|g| g.tag == new) {
+                return Err(tr_fmt!("Device group {} already exists", new));
+            }
         }
-    };
-    let g = &mut prj.fluid.groups[i];
-    if let Some(k) = a.str("kind") {
-        g.kind = GroupKind::from_code(k).ok_or_else(|| tr_fmt!("Unknown group kind: {}", k))?;
-    }
-    for (field, value) in [("description", &mut g.description), ("part", &mut g.part)] {
-        if let Some(v) = a.str(field) {
-            *value = v.trim().into();
+        let i = match prj.fluid.groups.iter().position(|g| g.tag == tag) {
+            Some(i) => i,
+            None => {
+                prj.fluid.groups.push(DeviceGroup { tag: tag.clone(), ..Default::default() });
+                prj.fluid.groups.len() - 1
+            }
+        };
+        let g = &mut prj.fluid.groups[i];
+        if let Some(k) = a.str("kind") {
+            g.kind = GroupKind::from_code(k).ok_or_else(|| tr_fmt!("Unknown group kind: {}", k))?;
         }
-    }
-    if let Some(n) = int_in(a, "slots", 0, u32::MAX.into())? {
-        g.slots = n as u32;
-    }
-    if let Some(m) = a.str("members") {
-        g.members = crate::builtin::common::words(m).into_iter().map(String::from).collect();
-    }
-    if let Some(new) = a.str("new_name") {
-        g.tag = new.trim().into();
-    }
-    groups_json(prj)
+        for (field, value) in [("description", &mut g.description), ("part", &mut g.part)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
+        }
+        if let Some(n) = int_in(a, "slots", 0, u32::MAX.into())? {
+            g.slots = n as u32;
+        }
+        if let Some(m) = a.str("members") {
+            g.members = crate::builtin::common::words(m).into_iter().map(String::from).collect();
+        }
+        if let Some(new) = a.str("new_name") {
+            g.tag = new.trim().into();
+        }
+        groups_json(prj)
+    })
 }
 
-fn delete_fluid_group(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("tag");
-    let i = prj.fluid.groups.iter().position(|g| g.tag == tag).ok_or_else(|| tr_fmt!("No device group {}", tag))?;
-    prj.fluid.groups.remove(i);
-    groups_json(prj)
+fn delete_fluid_group(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("tag");
+        let i = prj.fluid.groups.iter().position(|g| g.tag == tag).ok_or_else(|| tr_fmt!("No device group {}", tag))?;
+        prj.fluid.groups.remove(i);
+        groups_json(prj)
+    })
 }
 
 fn electro_fluid_json(prj: &Project) -> Result<Value, String> {
@@ -347,24 +362,28 @@ fn list_electro_fluid(prj: &mut Project, _: &Args) -> Result<Value, String> {
     electro_fluid_json(prj)
 }
 
-fn link_fluid_device(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("tag").trim().to_string();
-    if tag.is_empty() {
-        return Err(tr_fmt!("Missing parameter: {}", "tag"));
-    }
-    let devices: Vec<String> = crate::builtin::common::words(a.req("devices")).into_iter().map(String::from).collect();
-    if devices.is_empty() {
-        prj.fluid.links.remove(&tag);
-    } else {
-        prj.fluid.links.insert(tag, devices);
-    }
-    electro_fluid_json(prj)
+fn link_fluid_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("tag").trim().to_string();
+        if tag.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "tag"));
+        }
+        let devices: Vec<String> = crate::builtin::common::words(a.req("devices")).into_iter().map(String::from).collect();
+        if devices.is_empty() {
+            prj.fluid.links.remove(&tag);
+        } else {
+            prj.fluid.links.insert(tag, devices);
+        }
+        electro_fluid_json(prj)
+    })
 }
 
-fn sync_electro_fluid(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let sync = electrofluid::synchronize(prj);
-    let linked: Vec<Value> = sync.linked.iter().map(|(f, e)| json!({ "fluid": f, "electrical": e })).collect();
-    Ok(json!({ "linked": linked, "texts_copied": sync.texts, "devices": electro_fluid_json(prj)? }))
+fn sync_electro_fluid(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let sync = electrofluid::synchronize(prj);
+        let linked: Vec<Value> = sync.linked.iter().map(|(f, e)| json!({ "fluid": f, "electrical": e })).collect();
+        Ok(json!({ "linked": linked, "texts_copied": sync.texts, "devices": electro_fluid_json(prj)? }))
+    })
 }
 
 fn loops_json(prj: &Project) -> Result<Value, String> {
@@ -393,43 +412,47 @@ fn list_pct_loops(prj: &mut Project, _: &Args) -> Result<Value, String> {
     loops_json(prj)
 }
 
-fn set_pct_loop(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if name.is_empty() {
-        return Err(tr_fmt!("Missing parameter: {}", "name"));
-    }
-    if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
-        if new.is_empty() || prj.pct_loops.iter().any(|l| l.name == new) {
-            return Err(tr_fmt!("PCT loop {} already exists", new));
+fn set_pct_loop(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if name.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
-    }
-    let i = match prj.pct_loops.iter().position(|l| l.name == name) {
-        Some(i) => i,
-        None => {
-            prj.pct_loops.push(PctLoop { name: name.clone(), ..Default::default() });
-            prj.pct_loops.len() - 1
+        if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
+            if new.is_empty() || prj.pct_loops.iter().any(|l| l.name == new) {
+                return Err(tr_fmt!("PCT loop {} already exists", new));
+            }
         }
-    };
-    let l = &mut prj.pct_loops[i];
-    for (field, value) in [("description", &mut l.description), ("range", &mut l.range)] {
-        if let Some(v) = a.str(field) {
-            *value = v.trim().into();
+        let i = match prj.pct_loops.iter().position(|l| l.name == name) {
+            Some(i) => i,
+            None => {
+                prj.pct_loops.push(PctLoop { name: name.clone(), ..Default::default() });
+                prj.pct_loops.len() - 1
+            }
+        };
+        let l = &mut prj.pct_loops[i];
+        for (field, value) in [("description", &mut l.description), ("range", &mut l.range)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
         }
-    }
-    if let Some(d) = a.str("devices") {
-        l.devices = crate::builtin::common::words(d).into_iter().map(String::from).collect();
-    }
-    if let Some(new) = a.str("new_name") {
-        l.name = new.trim().into();
-    }
-    loops_json(prj)
+        if let Some(d) = a.str("devices") {
+            l.devices = crate::builtin::common::words(d).into_iter().map(String::from).collect();
+        }
+        if let Some(new) = a.str("new_name") {
+            l.name = new.trim().into();
+        }
+        loops_json(prj)
+    })
 }
 
-fn delete_pct_loop(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    let i = prj.pct_loops.iter().position(|l| l.name == name).ok_or_else(|| tr_fmt!("No PCT loop {}", name))?;
-    prj.pct_loops.remove(i);
-    loops_json(prj)
+fn delete_pct_loop(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let i = prj.pct_loops.iter().position(|l| l.name == name).ok_or_else(|| tr_fmt!("No PCT loop {}", name))?;
+        prj.pct_loops.remove(i);
+        loops_json(prj)
+    })
 }
 
 #[cfg(test)]

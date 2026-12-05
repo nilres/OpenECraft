@@ -249,7 +249,12 @@ impl App {
                     self.perform(ctx, r);
                 }
             }
-            Some(None) => self.discard.cancel(),
+            Some(None) => {
+                self.discard.cancel();
+                // What was read for the cancelled open belongs to no project.
+                self.opened = None;
+                self.opened_newer = None;
+            }
             None => {}
         }
     }
@@ -320,6 +325,7 @@ impl App {
     pub(super) fn reports_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let mut jump = None;
+        let mut probe_row: Option<usize> = None;
         let mut export = None;
         let mut export_xlsx = None;
         let mut add_page = None;
@@ -355,16 +361,39 @@ impl App {
                 }
             });
             ui.separator();
-            let Some(table) = self.session.analysis.report(&self.session.prj, kind) else { return };
+            let Some(table) = self.session.report(kind) else {
+                if self.session.report_pending(kind) {
+                    ui.spinner();
+                } else {
+                    ui.weak(tr("(no entries)"));
+                }
+                return;
+            };
             egui::ScrollArea::both().id_salt("report_table").auto_shrink([false, false]).show(ui, |ui| {
                 egui::Grid::new("report").striped(true).spacing([14.0, 4.0]).show(ui, |ui| {
                     for h in table.header_texts() {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
+                    // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
+                    let is_bom = kind == ReportKind::BillOfMaterials.into() && self.session.report_current(kind);
+                    let bom = if is_bom { openecraft_core::integration::bom(&self.session.prj, &self.session.analysis) } else { Vec::new() };
+                    let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, &bom, &[]);
+                    // `integration::bom` leaves out the rows without a part: count the lines it keeps.
+                    let mut line = 0;
                     for (row, target) in table.rows.iter().zip(&table.targets) {
+                        let index = (is_bom && row.len() > 7 && !row[3].is_empty()).then(|| {
+                            line += 1;
+                            line - 1
+                        });
+                        let here = index.is_some_and(|i| shown.bom.contains(&i));
                         for (i, cell) in row.iter().enumerate() {
-                            if i == 0 && target.is_some() {
+                            if is_bom && i == 3 {
+                                let text = if here { RichText::new(cell).strong() } else { RichText::new(cell) };
+                                if ui.selectable_label(here, text).clicked() {
+                                    probe_row = index;
+                                }
+                            } else if i == 0 && target.is_some() {
                                 if ui.link(cell).clicked() {
                                     jump = *target;
                                 }
@@ -383,7 +412,11 @@ impl App {
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
         }
+        if let Some(index) = probe_row {
+            self.probe_bom_line(index);
+        }
         if let Some(kind) = export_xlsx {
+            self.session.analysis_now(&self.plugins);
             if let Some(t) = self.session.analysis.report(&self.session.prj, kind) {
                 let title = self.report_title(kind);
                 let bytes = openecraft_core::xlsx::write(&[(title.clone(), t.sheet_rows())]);
@@ -392,6 +425,7 @@ impl App {
             }
         }
         if let Some(kind) = export {
+            self.session.analysis_now(&self.plugins);
             if let Some(t) = self.session.analysis.report(&self.session.prj, kind) {
                 let csv = t.to_csv_bom();
                 let name = format!("{}.csv", self.report_title(kind).replace(' ', "_").to_lowercase());
@@ -413,7 +447,8 @@ impl App {
         let cover_page = self.session.prj.pages.iter().position(|p| p.kind == PageKind::Cover).unwrap_or(0);
         let cover_place = openecraft_core::render::cover_logo_place(&self.session.prj, &openecraft_core::frame::of_page(&self.session.prj, cover_page));
         window.open(&mut open).default_width(520.0).min_width(360.0).show(ctx, |ui| {
-            let info = &mut self.session.prj.info;
+            let prj = self.session.prj.legacy_mut();
+            let info = &mut prj.info;
             egui::Grid::new("prj").num_columns(2).show(ui, |ui| {
                 info_rows(ui, info);
                 ui.label(tr("Logo")).on_hover_text(tr("Shown on the cover page and by the image elements of title blocks that show the project logo"));
@@ -459,7 +494,7 @@ impl App {
                     ui.end_row();
                 }
                 ui.label(tr("Title block"));
-                let forms = &mut self.session.prj.forms;
+                let forms = &mut prj.forms;
                 let current = if forms.default_title_block.is_empty() { openecraft_core::forms::STANDARD.to_string() } else { forms.default_title_block.clone() };
                 egui::ComboBox::from_id_salt("prjtb").selected_text(&current).show_ui(ui, |ui| {
                     for n in prj_tb_names.iter().cloned() {
@@ -471,12 +506,12 @@ impl App {
                 ui.end_row();
             });
             ui.separator();
-            super::wizard_ui::grid_connection(ui, &mut self.session.prj.grid);
+            super::wizard_ui::grid_connection(ui, &mut self.session.prj.legacy_mut().grid);
             ui.separator();
             // The list fills the height the user gives the dialog (at least a few rows)
             // and scrolls; the slack below keeps the window from growing with it.
             let height = (ui.available_height() - 2.0 * ui.spacing().interact_size.y).max(PROPERTY_LIST_HEIGHT);
-            property_list(ui, &mut self.session.prj.info.properties, height);
+            property_list(ui, &mut self.session.prj.legacy_mut().info.properties, height);
         });
         self.show_project = open;
         if choose_logo {
@@ -488,14 +523,16 @@ impl App {
 
     /// The part selection and the small dialogs of the tools (they stay windows).
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
-        self.parts_ui.selector(ctx, &self.parts_db, &mut self.session.prj);
+        self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.released_window(ctx);
         self.parts_import_window(ctx);
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);
         self.arrange_windows(ctx);
         self.save_macro_dialog(ctx);
+        self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);
         self.properties_float_window(ctx);
@@ -509,7 +546,7 @@ impl App {
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.parts_ui.no_project = self.closed;
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, &mut self.session.prj);
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut());
         self.parts_actions(&ctx, actions);
     }
 
@@ -547,13 +584,14 @@ impl App {
             let tb_names = openecraft_core::forms::names(&self.session.prj);
             let frame_names = openecraft_core::frame::names(&self.session.prj);
             let page_aspects = self.session.prj.structures.page_aspects();
-            let structure_entries = self.session.prj.structures.entries.clone();
+            let structure_entries = self.session.prj.structures.entries().cloned().collect::<Vec<_>>();
             let structures = self.session.prj.structures.clone();
             let reports = self.report_list("");
             let levels: Vec<(u64, String)> = self.session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
             egui::ScrollArea::vertical().id_salt("page_properties").show(ui, |ui| {
-                let pg = &mut self.session.prj.pages[pi];
+                let prj = self.session.prj.legacy_mut();
+                let pg = &mut prj.pages[pi];
                 egui::Grid::new("pgprops").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Page name / number"));
                     ui.text_edit_singleline(&mut pg.name);
@@ -572,11 +610,14 @@ impl App {
                         for (k, title) in &reports {
                             ui.selectable_value(&mut pg.kind, PageKind::Report(*k), tr_fmt!("Report: {}", title));
                         }
-                        for e in &self.session.prj.layout.enclosures {
+                        for e in &prj.layout.enclosures {
                             ui.selectable_value(&mut pg.kind, PageKind::Mounting(e.id), tr_fmt!("Mounting layout {}", e.name));
                         }
-                        for e in &self.session.prj.layout.enclosures {
+                        for e in &prj.layout.enclosures {
                             ui.selectable_value(&mut pg.kind, PageKind::Drilling(e.id), tr_fmt!("Drilling pattern {}", e.name));
+                        }
+                        for e in &prj.layout.enclosures {
+                            ui.selectable_value(&mut pg.kind, PageKind::Model(e.id), tr_fmt!("Model view {}", e.name));
                         }
                         // One entry; the level is chosen below with the other options of the plan.
                         if let Some(&(first, _)) = levels.first() {
@@ -621,8 +662,9 @@ impl App {
                     });
                 }
                 if let PageKind::InstallationPlan(level) = pg.kind {
-                    plan_page_options(ui, pg, &self.session.prj.layout, level);
+                    plan_page_options(ui, pg, &prj.layout, level);
                 }
+                model_page_options(ui, pg, &prj.layout);
                 report_action = report_info.as_ref().and_then(|info| report_page_ui::report_page_options(ui, pg, info)).or(report_action.take());
                 if pg.kind == PageKind::Document {
                     ui.horizontal(|ui| {
@@ -666,18 +708,18 @@ impl App {
             None => {}
         }
         if let Some((dt, move_devices)) = apply_structure {
-            ops::set_page_structure(&mut self.session.prj, pi, &dt, move_devices);
+            ops::set_page_structure(self.session.prj.legacy_mut(), pi, &dt, move_devices);
         }
         if let Some((kind, code)) = apply_code {
             match openecraft_core::structure::check_code(kind, &code) {
-                Ok(code) => openecraft_core::structure::set_page_aspect(&mut self.session.prj, pi, kind, &code),
+                Ok(code) => openecraft_core::structure::set_page_aspect(self.session.prj.legacy_mut(), pi, kind, &code),
                 Err(e) => self.notify_error(ctx, e),
             }
         }
         if let Some(id) = move_to {
             self.section_action(ctx, sections_ui::SectionAction::MovePage(pi, id));
         }
-        if let Err(e) = report_page_ui::follow_page(&mut self.session.prj, &self.session.analysis, pi, report_action) {
+        if let Err(e) = report_page_ui::follow_page(self.session.prj.legacy_mut(), &self.session.analysis, pi, report_action) {
             self.notify_error(ctx, e);
         }
     }
@@ -710,7 +752,7 @@ impl App {
 
 /// The structure section of the page properties: the identifiers per aspect, checked
 /// before they can be applied. Returns the structure to apply.
-fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[Aspect], structure_entries: &[openecraft_core::model::structure::Entry]) -> Option<(Dt, bool)> {
+fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[Aspect], structure_entries: &[openecraft_core::model::structure::StructureSegment]) -> Option<(Dt, bool)> {
     let mut apply = None;
     ui.label(RichText::new(tr("Structure (IEC 81346)")).strong());
     let key = ui.scope_id().with(("page_structure", pi));
@@ -733,8 +775,8 @@ fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[As
                 let r = icons::button(ui, Icon::ChevronDown, tr("Identifiers of the structure management"));
                 egui::Popup::menu(&r).show(|ui| {
                     for e in defined {
-                        if ui.button(format!("{}  {}", a.format(&e.id), e.description)).clicked() {
-                            *dt.get_mut(a) = e.id.clone();
+                        if ui.button(format!("{}  {}", a.format(&e.identifier), e.description)).clicked() {
+                            *dt.get_mut(a) = e.identifier.clone();
                             ui.close();
                         }
                     }
@@ -799,6 +841,66 @@ fn page_aspects_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, structures: &openecr
         });
     }
     out
+}
+
+/// The options of a model view page: direction, section, explosion and the hand dimensions.
+fn model_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Page, layout: &openecraft_core::model::panel::Layout) {
+    use openecraft_core::model::{Axis3, HandDim, SectionPlane, ViewDir};
+    if !matches!(pg.kind, PageKind::Model(_)) {
+        return;
+    }
+    let kind = pg.kind;
+    let m = &mut pg.model;
+    let axis = |ui: &mut egui::Ui, id: &str, a: &mut Axis3| {
+        egui::ComboBox::from_id_salt(id).width(40.0).selected_text(a.key()).show_ui(ui, |ui| {
+            for x in Axis3::ALL {
+                ui.selectable_value(a, x, x.key());
+            }
+        });
+    };
+    ui.horizontal(|ui| {
+        ui.label(tr("View"));
+        egui::ComboBox::from_id_salt("mvdir").selected_text(tr(m.dir.title())).show_ui(ui, |ui| {
+            for d in ViewDir::ALL {
+                ui.selectable_value(&mut m.dir, d, tr(d.title()));
+            }
+        });
+    });
+    ui.horizontal(|ui| {
+        let mut on = m.section.is_some();
+        if ui.checkbox(&mut on, tr("Section")).on_hover_text(tr("Cuts the model open at a plane: what lies beyond it is left out")).changed() {
+            let enc = layout.enclosures.iter().find(|e| matches!(kind, PageKind::Model(id) if id == e.id));
+            m.section = on.then(|| enc.map_or_else(SectionPlane::default, |e| SectionPlane::through_middle(Axis3::X, e)));
+        }
+        if let Some(s) = &mut m.section {
+            axis(ui, "mvsec", &mut s.axis);
+            ui.add(egui::DragValue::new(&mut s.at).speed(1.0).suffix(" mm"));
+            ui.checkbox(&mut s.flip, tr("Other side"));
+        }
+    });
+    ui.horizontal(|ui| {
+        ui.label(tr("Exploded view"));
+        ui.add(egui::DragValue::new(&mut m.explode).range(0.0..=10.0).clamp_existing_to_range(false).speed(0.01)).on_hover_text(tr("How far the parts move apart (0: not exploded)"));
+        axis(ui, "mvexp", &mut m.explode_axis);
+    });
+    let mut remove = None;
+    for (i, dim) in m.dimensions.iter_mut().enumerate() {
+        ui.horizontal(|ui| {
+            for v in dim.a.iter_mut().chain(dim.b.iter_mut()) {
+                ui.add(egui::DragValue::new(v).speed(1.0));
+            }
+            ui.label(format!("= {:.0} mm", openecraft_core::modelview::length(dim)));
+            if ui.small_button(tr("Delete")).clicked() {
+                remove = Some(i);
+            }
+        });
+    }
+    if let Some(i) = remove {
+        m.dimensions.remove(i);
+    }
+    if ui.button(tr("Add dimension")).on_hover_text(tr("A dimension between two points of the model (x, y, z in mm each)")).clicked() {
+        m.dimensions.push(HandDim { a: [0.0; 3], b: [100.0, 0.0, 0.0] });
+    }
 }
 
 /// The options of an installation plan page: scale, rooms, what is shown and the parts

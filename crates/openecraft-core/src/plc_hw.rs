@@ -411,13 +411,6 @@ pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
     }
 }
 
-/// Renames a device tag in the stations.
-pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
-    for st in prj.plc.stations.iter_mut().filter(|s| s.tag == old) {
-        st.tag = new.to_string();
-    }
-}
-
 /// Renames a station everywhere (cards, controllers, connections).
 pub fn rename_station(prj: &mut Project, old: &str, new: &str) {
     if old == new || old.is_empty() {

@@ -78,7 +78,7 @@ impl Kit {
 /// Makes the wires of the first connection of harness -WH1 a core of a new cable
 /// `-W77` (the demo harness has no cable).
 pub fn with_cable(prj: &mut Project) {
-    let an = crate::analysis::Analysis::checked(prj);
+    let an = crate::analysis::Analysis::build(prj);
     let c = an.connections.iter().find(|c| c.harness == "-WH1").unwrap();
     let net = an.open.nets.iter().find(|n| n.pins.contains(&c.a) && n.pins.contains(&c.b)).unwrap().clone();
     for (pi, id) in &net.wires {

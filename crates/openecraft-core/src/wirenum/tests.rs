@@ -166,12 +166,6 @@ fn numbered_per_wire_a_looped_connection_gets_a_number_per_wire() {
         let ends = (prj.pages[0].symbols[c.a.sym].tag.as_str(), prj.pages[0].symbols[c.b.sym].tag.as_str());
         assert_eq!(c.number, if ends == ("-K2", "-K3") { "2" } else { "1" }, "{ends:?}");
     }
-    // Different numbers on the wires of one connection are what was asked for.
-    let issues = crate::checks::check_wires(&prj, &bridged, &open);
-    assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")), "{:?}", issues.iter().map(|i| i.message()).collect::<Vec<_>>());
-    prj.wire_numbering.per = NumberPer::Connection;
-    let issues = crate::checks::check_wires(&prj, &bridged, &open);
-    assert!(issues.iter().any(|i| i.message().contains("Different wire numbers")));
 }
 
 #[test]

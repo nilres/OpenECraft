@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	O imagine păstrată în formu
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profil mapează câmpurile neutre la numele de coloane ale unui anumit sistem (de ex. MATNR pentru numărul ERP în SAP). Fără mapare, sunt recunoscute numele uzuale în engleză și germană.
 A project definition based on this one, with its own defaults and scheme	O definiție de proiect bazată pe aceasta, cu propriile valori implicite și schemă
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	În schimb se deschide un fișier de proiect deschis din managerul de fișiere. Modificările nesalvate ale ultimei sesiuni nu sunt niciodată renunțate fără întrebare.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Un dosar de proiect este un dosar de fișiere: browserul nu îl poate deschide. Convertiți-l mai întâi într-un fișier de proiect (.oec).
 A reference point at the origin of the plant	Un punct de referință în originea instalației
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Un bloc de raport generează paginile unui raport, de ex. o schemă de borne pentru fiecare șir, și le actualizează.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Un scenariu acționează dispozitive, lasă timpul să treacă și spune ce se așteaptă; verificarea proiectului redă fiecare scenariu.
@@ -591,11 +592,11 @@ Dashed	Întrerupt
 Dead	Fără tensiune
 Decimals	Zecimale
 Default	Implicit
-Default (part data or definition)	Implicit (date de articol sau definiție)
 Default ({})	Implicit ({})
 Default for new projects	Implicit pentru proiecte noi
 Default label	Etichetă implicită
 Default medium	Mediu implicit
+Default of the definition	Implicit al definiției
 Default rules	Reguli implicite
 Default values	Valori implicite
 Define	Definire
@@ -943,7 +944,6 @@ Formula	Formulă
 Formulas	Formule
 Form…	Formular…
 Forward	Sens direct
-Frame	Cadru
 Frame of all pages that do not choose one	Chenarul tuturor paginilor care nu își aleg unul propriu
 Free air	Pozare liberă
 Free air factor	Factor de pozare liberă
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	De la rând la rând; 0: fără umbr
 From the 3D routing	Din traseul 3D
 From the function definition	Din definiția de funcție
 From the left end	De la capătul stâng
+From the part data	Din datele articolului
 From the top left corner of the drawing area	De la colțul stânga sus al zonei de desen
 From – to	De la – până la
 Full screen	Ecran complet
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Ultima salvare confirmată de serv
 Last {} s	Ultimele {} s
 Later in the order of the pages	Mai târziu în ordinea paginilor
 Latitude, longitude	Latitudine, longitudine
-Layer	Strat
 Layer {}	Stratul {}
 Layer: {}	Strat: {}
 Layers of graphics, texts, dimensions and images	Straturi pentru grafică, texte, cote și imagini
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Lățime de rupere a rândurilor (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrieți fișierul pentru celălalt sistem; importurile ulterioare detectează conflictele față de acest export
 Writes the program into the project; a running simulation starts at rest with it	Scrie programul în proiect; o simulare în curs pornește din nou din repaus cu el
 Writing…	Se scrie…
+Written by a newer version (format {}): open read-only	Scris de o versiune mai nouă (format {}): deschis doar pentru citire
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-LL-ZZ
 You may only view this project.	Puteți doar vizualiza acest proiect.

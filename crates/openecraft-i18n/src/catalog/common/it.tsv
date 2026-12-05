@@ -142,6 +142,7 @@ Dark	Scuro
 Data portal	Data Portal
 Data type	Tipo di dati
 Date	Data
+Default value	Valore predefinito
 Delete	Elimina
 Deny	Nega
 Depth	Profondità
@@ -221,6 +222,7 @@ Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Format	Formato
+Frame	Cornice
 Frequency	Frequenza
 Frequency converter	Convertitore di frequenza
 From	Da
@@ -293,6 +295,7 @@ Languages	Lingue
 Last change	Ultima modifica
 Last changed	Ultima modifica
 Last changed by	Ultima modifica di
+Layer	Livello
 Layers	Livelli
 Leave out stored baselines and wiring marks	Ometti le baseline salvate e i contrassegni di cablatura
 Left	Sinistra
@@ -310,6 +313,7 @@ Limit (%)	Limite (%)
 Limits	Limiti
 Line	Linea
 Linear motor	Motore lineare
+Lines	Linee
 Link	Link
 Linked	Collegato
 Load	Utenza
@@ -403,6 +407,7 @@ No such section	Sezione inesistente
 No symbol with id {}	Nessun simbolo con ID {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
+No user defined property {}	Nessuna proprietà definita dall'utente {}
 Nominal size	Diametro nominale
 None	Nessuno
 Not OK	Non OK
@@ -459,7 +464,6 @@ Page properties	Proprietà pagina
 Page templates	Modelli di pagina
 Page type	Tipo di pagina
 Page {}	Pagina {}
-Page {} is locked	La pagina {} è bloccata
 Page {} of {}	Pagina {} di {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagine
@@ -468,6 +472,7 @@ Panel layout	Layout del quadro
 Parameter {} has the wrong type	Il parametro {} ha il tipo errato
 Part	Articolo
 Part data	Dati articolo
+Part data is maintained in the parts management	I dati degli articoli vengono gestiti nella gestione articoli
 Part number	Codice articolo
 Part number already exists	Il codice articolo esiste già
 Part picture	Immagine dell'articolo
@@ -554,6 +559,7 @@ Range	Campo
 Rated current	Corrente nominale
 Rated power	Potenza nominale
 Rated voltage	Tensione nominale
+Read only	Sola lettura
 Rear wall	Parete posteriore
 Reason for the test	Motivo della verifica
 Rectangle	Rettangolo
@@ -625,6 +631,7 @@ Section	Sezione
 Segment	Tratto
 Select	Seleziona
 Select a part in the tree or create a new one.	Seleziona un articolo nell'albero o creane uno nuovo.
+Selection list	Elenco di selezione
 Sensor	Sensore
 Sensors, switches, pushbuttons	Sensori, interruttori, pulsanti
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Il campo FV a terr
 The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
-The page is released	La pagina è rilasciata
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The sign-in was cancelled	L'accesso è stato annullato
@@ -717,6 +723,7 @@ The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 Thermal	Termica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Questo progetto è stato scritto da una versione più recente (formato {}) e non può essere salvato: aprilo con quella versione
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Time	Tempo
 Title block	Cartiglio
@@ -819,9 +826,11 @@ yes	sì
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
 {} mm	{} mm
+{} must not be negative	{} non deve essere negativo
 {} parts	{} articoli
 {} symbols	{} simboli
 {} users	{} utenti
+{} was written by a newer version (format {}): open it with that version	{} è stato scritto da una versione più recente (formato {}): aprilo con quella versione
 {} wires	{} conduttori
 {}, together with the wire to {}	{}, insieme al conduttore verso {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} non poggia sul pavimento, scegli un articolo a pavimento

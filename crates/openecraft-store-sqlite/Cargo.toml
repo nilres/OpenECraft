@@ -1,0 +1,11 @@
+[package]
+name = "openecraft-store-sqlite"
+version.workspace = true
+edition = "2021"
+description = "SQLite backend of the OpenECraft ProjectStore (project.oecdb), native only"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+rusqlite = { version = "0.37", features = ["bundled"] }

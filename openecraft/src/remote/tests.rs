@@ -277,7 +277,7 @@ impl Server {
 }
 
 fn edit(session: &mut crate::session::Session, page: usize, text: &str) {
-    session.prj.pages[page].description = text.into();
+    session.prj.legacy_mut().pages[page].description = text.into();
     assert!(session.commit(true));
 }
 
@@ -364,7 +364,7 @@ fn a_kept_change_is_taken_over_again_on_purpose() {
     let (mut server, mut ben, mut b) = partial_save();
     let kept = ben.kept[0].clone();
     let targets = kept.differing(&b.prj);
-    b.prj = openecraft_core::collab::restore(&b.prj, &kept.project, &targets);
+    *b.prj.legacy_mut() = openecraft_core::collab::restore(&b.prj, &kept.project, &targets);
     assert!(b.commit(true));
     // The editor requests the lock of the change, then saves it.
     let sh = ben.shared.as_ref().unwrap();
@@ -471,7 +471,7 @@ fn a_refused_lock_keeps_the_change() {
     server.lock(&anna, &[Target::Page(1)]).unwrap();
     edit(&mut b, 0, "Ben");
     assert!(server.lock(&ben, &[Target::Page(1)]).is_err());
-    let kept = ben.revert(&mut b.prj, &[Target::Page(1)], KeptReason::Refused, "now".into());
+    let kept = ben.revert(b.prj.legacy_mut(), &[Target::Page(1)], KeptReason::Refused, "now".into());
     assert_eq!(kept.len(), 1);
     assert_eq!(b.prj.pages[0].description, "Supply");
     assert_eq!(ben.kept[0].project.pages[0].description, "Ben");
@@ -876,7 +876,7 @@ fn restarted() -> (Server, Remote, crate::session::Session) {
 fn reopening_keeps_unsaved_edits_with_a_new_session_and_id_range() {
     let (mut server, mut ben, mut b) = restarted();
     let old_end = ben.shared.as_ref().unwrap().id_end;
-    let mine = b.prj.new_id();
+    let mine = b.prj.legacy_mut().new_id();
     assert!(mine < old_end);
     let opened = server.reopen(&ben, Vec::new());
     let taken = ben.take_reopened(&mut b, opened, "now".into());
@@ -888,7 +888,7 @@ fn reopening_keeps_unsaved_edits_with_a_new_session_and_id_range() {
     assert!(b.dirty(), "the edits are not saved yet");
     assert_eq!(ben.checked_rev, 0);
     assert_eq!(sh.unlocked_changes(&b.prj), vec![Target::Page(1), Target::Page(2)], "the edits lock again");
-    let id = b.prj.new_id();
+    let id = b.prj.legacy_mut().new_id();
     assert!(id >= 2 * openecraft_core::collab::ID_BLOCK && id < sh.id_end, "new objects get ids of the new range");
     // Undo goes back without leaving the new range or the server's project.
     b.undo();
@@ -932,7 +932,7 @@ fn reopening_never_puts_stale_edits_over_foreign_work() {
 fn reopening_keeps_a_copy_of_edits_of_a_removed_page() {
     let (mut server, mut ben, mut b) = restarted();
     let (mut anna, mut a) = server.open("anna");
-    a.prj.pages.remove(1);
+    a.prj.legacy_mut().pages.remove(1);
     assert!(a.commit(true));
     save(&mut server, &mut anna, &mut a, &[Target::Project]);
     assert_eq!(server.project().pages.len(), 1);

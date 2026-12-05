@@ -1,0 +1,8 @@
+[package]
+name = "openecraft-jobs"
+version.workspace = true
+edition = "2021"
+description = "Jobs of OpenECraft: work that runs beside the window, cooperatively cancellable, with progress and partial results; the thread is injected, so it also runs without threads"
+license = "MIT OR Apache-2.0"
+
+[dependencies]

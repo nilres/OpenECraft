@@ -3,8 +3,8 @@
 //! revision.
 
 use openecraft_ui::icons::{self, Icon};
-use super::App;
-use openecraft_core::model::ReportKind;
+use crate::session::Session;
+use openecraft_core::engine::Origin;
 use openecraft_core::revision::{self, Status};
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
@@ -43,24 +43,35 @@ enum Action {
     Release,
 }
 
-impl App {
-    #[allow(clippy::too_many_lines)]
-    pub(super) fn revisions_pane(&mut self, ui: &mut egui::Ui) {
-        let ctx = &ui.ctx().clone();
+/// What the pane asks of the app after drawing.
+#[derive(Default)]
+pub(super) struct RevisionsOut {
+    /// Message of a revision step, or the reason it failed.
+    pub notice: Option<Result<String, String>>,
+    /// Select the page (index) and item.
+    pub jump: Option<(usize, u64)>,
+    /// Show the revision overview report.
+    pub overview: bool,
+}
+
+/// Draws the pane; `user` signs a decision, `marks` is the editor's setting to mark changes.
+#[allow(clippy::too_many_lines)]
+pub(super) fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, marks: &mut bool, ui: &mut egui::Ui) -> RevisionsOut {
+    let mut out = RevisionsOut::default();
+    {
         let mut create = false;
         let mut lock = None;
-        let mut jump = None;
-        let mut overview = false;
         let mut action = None;
-        let r = &mut self.revisions_ui;
+        let r = &mut *st;
         if r.name.is_empty() {
-            r.name = revision::next_name(&self.session.prj);
-            r.date = self.session.prj.info.date.clone();
-            r.author = self.session.prj.info.creator.clone();
+            r.name = revision::next_name(&session.prj);
+            r.date = session.prj.info.date.clone();
+            r.author = session.prj.info.creator.clone();
         }
-        let user = self.user_name();
-        let locked = self.session.prj.pages.iter().filter(|p| p.locked).count();
-        let open_rev = revision::open_revision(&self.session.prj);
+        let mut wf = session.prj.workflow.clone();
+        let mut page_locked = session.prj.pages[session.page].locked;
+        let locked = session.prj.pages.iter().filter(|p| p.locked).count();
+        let open_rev = revision::open_revision(&session.prj);
         ui.scope(|ui| {
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 egui::Grid::new("revs").striped(true).num_columns(5).show(ui, |ui| {
@@ -68,8 +79,8 @@ impl App {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
-                    for (i, r) in self.session.prj.revisions.iter().enumerate() {
-                        let s = revision::status(&self.session.prj, i);
+                    for (i, r) in session.prj.revisions.iter().enumerate() {
+                        let s = revision::status(&session.prj, i);
                         ui.label(&r.name);
                         ui.label(RichText::new(s.title()).color(status_color(s)));
                         ui.label(&r.date);
@@ -78,14 +89,13 @@ impl App {
                         ui.end_row();
                     }
                 });
-                if self.session.prj.revisions.is_empty() {
+                if session.prj.revisions.is_empty() {
                     ui.weak(tr("No revision yet. Changes are tracked from the first revision on."));
                 }
 
                 ui.separator();
-                egui::CollapsingHeader::new(RichText::new(tr("Approval workflow")).strong()).id_salt("workflow").default_open(self.session.prj.workflow.active()).show(ui, |ui| {
-                    let wf = &mut self.session.prj.workflow;
-                    let rui = &mut self.revisions_ui;
+                egui::CollapsingHeader::new(RichText::new(tr("Approval workflow")).strong()).id_salt("workflow").default_open(wf.active()).show(ui, |ui| {
+                    let rui = &mut *st;
                     if !rui.editing_approvers {
                         rui.approvers = wf.approvers.join(", ");
                     }
@@ -112,8 +122,8 @@ impl App {
 
                 if let Some(i) = open_rev {
                     ui.separator();
-                    let rev = &self.session.prj.revisions[i];
-                    let s = revision::status(&self.session.prj, i);
+                    let rev = &session.prj.revisions[i];
+                    let s = revision::status(&session.prj, i);
                     ui.horizontal(|ui| {
                         ui.label(RichText::new(tr_fmt!("Revision {}", rev.name)).strong());
                         ui.label(RichText::new(s.title()).color(status_color(s)).strong());
@@ -121,10 +131,10 @@ impl App {
                             ui.weak(tr_fmt!("review round {}", rev.round));
                         }
                     });
-                    let decisions = revision::decisions(&self.session.prj, i);
+                    let decisions = revision::decisions(&session.prj, i);
                     if s != Status::Draft {
                         let approved = decisions.iter().filter(|a| a.approved).count();
-                        ui.label(tr_fmt!("{} of {} approvals", approved, self.session.prj.workflow.needed()));
+                        ui.label(tr_fmt!("{} of {} approvals", approved, wf.needed()));
                         for a in &decisions {
                             let (text, color) = if a.approved { (tr("approved"), crate::style::ok()) } else { (tr("rejected"), crate::style::error()) };
                             ui.horizontal(|ui| {
@@ -136,11 +146,11 @@ impl App {
                             });
                         }
                     }
-                    let is_approver = self.session.prj.workflow.is_approver(&user);
-                    let rui = &mut self.revisions_ui;
+                    let is_approver = wf.is_approver(user);
+                    let rui = &mut *st;
                     ui.horizontal_wrapped(|ui| match s {
                         Status::Draft => {
-                            if self.session.prj.workflow.active() {
+                            if wf.active() {
                                 if ui.button(tr("Submit for review")).clicked() {
                                     action = Some(Action::Submit);
                                 }
@@ -179,7 +189,7 @@ impl App {
                     });
                 } else {
                     ui.separator();
-                    let rui = &mut self.revisions_ui;
+                    let rui = &mut *st;
                     ui.label(RichText::new(tr("New revision")).strong());
                     egui::Grid::new("newrev").num_columns(2).show(ui, |ui| {
                         ui.label(tr("Index"));
@@ -195,7 +205,7 @@ impl App {
                         ui.text_edit_multiline(&mut rui.description);
                         ui.end_row();
                     });
-                    let label = if self.session.prj.workflow.active() {
+                    let label = if wf.active() {
                         tr("Create draft")
                     } else {
                         ui.checkbox(&mut rui.lock, tr("Release: lock all pages"));
@@ -206,24 +216,23 @@ impl App {
 
                 ui.separator();
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(tr_fmt!("{} of {} pages locked", locked, self.session.prj.pages.len()));
+                    ui.label(tr_fmt!("{} of {} pages locked", locked, session.prj.pages.len()));
                     if ui.button(tr("Lock all")).clicked() {
                         lock = Some(true);
                     }
                     if ui.button(tr("Unlock all")).clicked() {
                         lock = Some(false);
                     }
-                    let pg = &mut self.session.prj.pages[self.session.page];
-                    ui.checkbox(&mut pg.locked, tr_fmt!("Page {} locked", pg.name));
+                    ui.checkbox(&mut page_locked, tr_fmt!("Page {} locked", session.prj.pages[session.page].name));
                 });
                 ui.separator();
                 ui.horizontal(|ui| {
-                    let since = revision::last_released(&self.session.prj).map(|r| r.name.clone()).unwrap_or_default();
+                    let since = revision::last_released(&session.prj).map(|r| r.name.clone()).unwrap_or_default();
                     ui.label(RichText::new(if since.is_empty() { tr("Changes").to_string() } else { tr_fmt!("Changes since revision {}", since) }).strong());
-                    ui.checkbox(&mut self.editor.show_revision_marks, tr("Revision marks"));
-                    overview = icons::text_button(ui, Icon::Report, tr("Revision overview")).clicked();
+                    ui.checkbox(&mut *marks, tr("Revision marks"));
+                    out.overview = icons::text_button(ui, Icon::Report, tr("Revision overview")).clicked();
                 });
-                for pc in &self.session.analysis.changes {
+                for pc in &session.analysis.changes {
                     let title = match pc.page {
                         Some(_) => tr_fmt!("Page {} ({})", pc.name, pc.changes.len()),
                         None => tr_fmt!("Page {} (deleted)", pc.name),
@@ -234,7 +243,7 @@ impl App {
                             match pc.page {
                                 Some(pi) if c.kind != revision::ChangeKind::Removed => {
                                     if ui.link(text.trim()).clicked() {
-                                        jump = Some((pi, if c.what == "Page" { 0 } else { c.id }));
+                                        out.jump = Some((pi, if c.what == "Page" { 0 } else { c.id }));
                                     }
                                 }
                                 _ => {
@@ -244,57 +253,56 @@ impl App {
                         }
                     });
                 }
-                if self.session.analysis.changes.is_empty() && revision::last_released(&self.session.prj).is_some() {
+                if session.analysis.changes.is_empty() && revision::last_released(&session.prj).is_some() {
                     ui.weak(tr("No changes since the last revision."));
                 }
             });
         });
+        if wf != session.prj.workflow {
+            session.edit(Origin::Editor, "edit_workflow", |prj| prj.workflow = wf);
+        }
+        if page_locked != session.prj.pages[session.page].locked {
+            let page = session.page;
+            session.edit(Origin::Editor, "lock_page", |prj| prj.pages[page].locked = page_locked);
+        }
         if create {
-            let r = &self.revisions_ui;
-            let name = r.name.trim().to_string();
-            revision::create(&mut self.session.prj, &name, &r.date, &r.author, &r.description, r.lock);
-            let msg = if self.session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) };
-            self.notify(ctx, msg);
-            self.revisions_ui.name.clear();
-            self.revisions_ui.description.clear();
+            let name = st.name.trim().to_string();
+            session.edit(Origin::Editor, "create_revision", |prj| revision::create(prj, &name, &st.date, &st.author, &st.description, st.lock));
+            let msg = if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) };
+            out.notice = Some(Ok(msg));
+            st.name.clear();
+            st.description.clear();
         }
         if let (Some(action), Some(i)) = (action, open_rev) {
-            let name = self.session.prj.revisions[i].name.clone();
+            let name = session.prj.revisions[i].name.clone();
             let result = match action {
-                Action::Submit => revision::submit(&mut self.session.prj, i).map(|_| tr_fmt!("Revision {} submitted for review", name)),
+                Action::Submit => session.edit(Origin::Editor, "submit_revision", |prj| revision::submit(prj, i)).map(|_| tr_fmt!("Revision {} submitted for review", name)),
                 Action::Withdraw => {
-                    revision::withdraw(&mut self.session.prj, i);
+                    session.edit(Origin::Editor, "withdraw_revision", |prj| revision::withdraw(prj, i));
                     Ok(tr_fmt!("Revision {} withdrawn", name))
                 }
                 Action::Discard => {
-                    revision::discard(&mut self.session.prj, i);
-                    self.revisions_ui.name.clear();
+                    session.edit(Origin::Editor, "discard_revision", |prj| revision::discard(prj, i));
+                    st.name.clear();
                     Ok(tr_fmt!("Draft of revision {} discarded", name))
                 }
                 Action::Decide(approved) => {
-                    let note = std::mem::take(&mut self.revisions_ui.note);
-                    let date = self.today();
-                    revision::decide(&mut self.session.prj, i, &user, &date, approved, note.trim())
+                    let note = std::mem::take(&mut st.note);
+                    let date = openecraft_ui::io::today();
+                    session
+                        .edit(Origin::Editor, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, note.trim()))
                         .map(|_| if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) })
                 }
-                Action::Release => revision::release(&mut self.session.prj, i, self.revisions_ui.lock).map(|_| tr_fmt!("Revision {} released", name)),
+                Action::Release => session.edit(Origin::Editor, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
             };
-            match result {
-                Ok(msg) => self.notify(ctx, msg),
-                Err(e) => self.notify_error(ctx, e),
-            }
+            out.notice = Some(result);
         }
         if let Some(l) = lock {
-            for pg in &mut self.session.prj.pages {
-                pg.locked = l;
-            }
-        }
-        if let Some((pg, id)) = jump {
-            self.goto(pg, id);
-        }
-        if overview {
-            self.report_kind = ReportKind::RevisionOverview.into();
-            self.show_reports = true;
+            session.edit(Origin::Editor, "lock_pages", |prj| prj.pages.iter_mut().for_each(|pg| pg.locked = l));
         }
     }
+    out
 }
+
+#[cfg(test)]
+mod tests;

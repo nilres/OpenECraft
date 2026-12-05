@@ -5,6 +5,184 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **The editor no longer freezes while it analyses an edit:** after an edit the netlists, wiring and device index of the project are built on a thread beside the window, and an edit during the build stops it and starts it again for the newest state. Until it is done the views show the analysis before (after a move or a text edit), or stay empty where pages, devices or wires were added or deleted; the status bar shows "Checking the project" meanwhile. Report tables are made beside the window too. Commands that write from the analysis (number wires, import a table, take over cable lengths, connection definitions, integration exports and imports) build it first.
+- **The editor no longer freezes while checking:** after an edit the project check runs on a thread beside the window and the status bar shows "Checking the project" until it ends; the list of messages keeps the earlier results meanwhile. A new edit stops a check that is still running and starts it again for the newest state.
+- **Block properties:** a property definition can have a format (the format language) that computes its value
+  for every object. Names in the format are bound to the properties' ids when the definition is saved, so a
+  renamed property keeps the same value and only its name changes in the format text (comments and layout stay).
+  A name is read by the property it is bound to, whatever the text says now; a rename that the text cannot
+  write (a key with a `-`, a word of the language) is refused, and a merge or a macro keeps every binding
+  right when the ids change (a macro also brings the properties its formats read). A computed value is
+  checked against the type of its property (a quantity keeps its full precision).
+  Formats that read each other share one budget of 10,000 steps (the steps of the properties a format reads
+  count in it) and nest at most 16 deep and 64 levels of syntax in all; a format that is
+  over budget, reads itself in a cycle or reads a removed property shows `#ERR` with the reason instead of a
+  value, and the other block properties are still computed. A value set at an override level the definition
+  allows wins over the format; where no level is allowed, setting a value is refused. `define_property` takes
+  `format`, and the new command `eval_format` shows the value, the steps and the properties a format reads
+  (command line, MCP and the editor's plugins).
+- **Names of devices, cables and harnesses saved as rows:** project files now keep the own part of each tag (`-K1`) once, beside the ids of its structure levels, so a renamed level changes one row and no tag; older files are upgraded when opened.
+- **Check for irregular tags:** the project check lists device, cable and harness tags that cannot be built from structure and name (an aspect twice, the aspects in another order, blanks around the tag); they are kept as written.
+- **Symbols name their device by its hidden id:** the tag a device symbol shows now follows the device, so a renamed device shows its new tag on every symbol of every page, and a tag typed into a symbol that exists joins that device. Files and exchange formats are unchanged.
+- **Project folder in a database:** in the desktop editor and the command line a project folder `Name.oecproj` keeps the pages and data of the project in one SQLite database `project.oecdb` and writes every change as one transaction, so a crash during a save leaves the project as it was or as it is saved. `library/`, `documents/` and `models/` stay files. The browser keeps its single file.
+- **Older project folders convert:** a folder of split files (`project.json`, `pages/`, `data/`) converts when it is opened or saved, after a copy of the whole folder as `<folder>.split.bak` beside it. An older version refuses the converted folder instead of reading stale files. The split files can be written again as an export; `.oec`, `.oecp` and `.oecz` files still open, and an archive of a project folder still holds the split files.
+- **Compiled formats:** every format of a block property now runs as a compiled program (constant work is
+  folded and a `let` value is computed once), kept by the bound text so it is compiled once and again only
+  when the format changes. The estimated cost of a format, the steps of its longest way through the program
+  (what a set it reads may weigh in the project is counted), is shown in the property definition editor, and
+  the new check "Expensive formats" warns about a format estimated at more than 2000 steps (a fifth of its
+  budget). The new command `check_format` (command line, MCP and the editor's plugins) checks the text of a
+  format without evaluating it: its syntax, the properties its names stand for and its estimated steps. The
+  star-delta example has a block property, the drive label, computed from the drive power.
+- **One expression language under the template formulas:** the formulas of project templates are now read by
+  the new format language core (units, `let`, `match`, a step budget and a limit on the size of texts and
+  lists; the base of the block properties of roadmap 2.7). Formulas written as before give the same values and
+  the same messages; the one difference is that a formula nested more than 80 levels deep (a sum of more than
+  80 terms, more than 80 `if` calls inside one another) is refused with "The formula is nested too deeply".
+- **Function library of the format language:** a format of a block property can now call more than sixty functions, the
+  same in the editor, in the command line and on the web. Text: `upper`, `lower`, `title`, `trim`, `part`, `left`,
+  `right`, `pad`, `pad_left`, `pad_right`, `repeat`, `length`, `starts_with`, `ends_with`, `contains`, `index_of`,
+  `count_of`, `split`, `like` and `ilike` (wildcards `*` and `?`), `digits`, `lang` (one language of a multilingual
+  text) and `format(value, pattern)` for numbers (`#,##0.00`), dates (`dd.MM.yyyy`) and quantities (`0.0 mA`).
+  Mathematics: `exp`, `ln`, `log`, the trigonometric functions (they take radians or an angle such as `90 deg`),
+  `deg`, `rad`, `trunc`, `round_even` (half to even), `round_to` (to a step such as 0.5), `clamp`, `gcd`, `lcm`,
+  equality within a tolerance (`near`, `near_percent`) and the logic functions `nand`, `nor`, `xnor` and `implies`.
+  Also `lookup` in a list of pairs, `on_error(value, fallback)`, the units `convert`, `unit_of` and `value_of`, and
+  dates (`date`, `year`, `month`, `day`, `weekday`, `day_of_year`, `days_between`, `add_days`, `add_months`,
+  `add_years`), which only know the dates they are given and never read the clock. The mathematics comes from one
+  portable library, so a result has the same last digit on every platform. Every call counts in the step budget by
+  what it does and by the size of the texts it looks at, and a call with constant numbers or dates is computed when
+  the format is compiled. The formulas of project templates keep the functions they had.
+- **Regular expressions in formats:** the format language of block properties has `regex_match`, `regex_find`,
+  `regex_find_all`, `regex_replace` (with `$1` and `${name}` for the groups), `regex_split` and `regex_captures`.
+  Patterns have Unicode classes, named groups, the flags `i`, `m`, `s` and `x`, and also backreferences and
+  look-arounds. A pattern that backtracks past the steps a format has left gives an error value instead of
+  freezing the editor, the same on every computer. A pattern written in the format is checked when the format is
+  saved.
+- **Replacement tables:** `replace(value, "colours")` maps a value to another text, for example `PE` to
+  `green-yellow`, from a table of the project or of the property library; a table written in the format
+  (`replace(value, [["PE", "gn-ye"]], "colours")`) is asked first and may fall back to a stored one, and a table of the
+  project may fall back to the global one of the same name. A value no table lists stays as it is. The commands
+  `define_replacement_table` and `remove_replacement_table` (command line, MCP and the Plugins tab) keep the
+  tables; the global ones travel with the exported property library. A table that a format uses cannot be removed.
+- **Sets, filters and aggregates in formats:** a format of a block property can now read sets of objects and
+  calculate with them. A path leads through the functions of a device (`device_functions`), the connection points of a
+  function or a device (`connection_points`), what a connection point is wired to (`target`, through the points
+  where wires meet), and to the page and the project, so that `sum(connection_points.target.cross_section)` adds
+  the cross-sections of everything a device is wired to. A condition in square brackets filters a set
+  (`connection_points[kind = "PE"]`), and `filter`, `map`, `sort`, `distinct`, `first`, `last`, `nth`, `any`, `all`
+  and `none` work on sets and on lists, with the names of the element read first inside them. The aggregates
+  `count`, `sum`, `avg`, `min`, `max`, `median`, `mode`, `stddev` and `distinct_count` take a set or a list; of an
+  empty set they give 0 for `count`, `sum` and `distinct_count` and an empty value for the others, never an
+  error. A set is read as one read and every element costs one step of the budget, so the estimated cost of a
+  format grows with the sets it reads in the project. The editor, the command line and the web run the same code
+  on the tree and on the compiled program, with equal results.
+- **Exports can be cancelled:** an export that runs beside the window now shows how far it is in the status bar, with a Cancel button that stops it at its next step. The layout of the 3D view runs on the same cancellable jobs; imports of large files still run to the end, without a Cancel button.
+- Internal: the find, potentials, languages, inspection, tables and compare panes work on the open project (session) and their own state instead of the whole editor, and change the project through edits of the session.
+- Internal: the requests, revisions, report blocks and cables panes work on the open project (session) and their own state instead of the whole editor, and change the project through edits of the session.
+- Internal: the pre-planning, process, harness and project template panes work on the open project (session) and their own state instead of the whole editor.
+- **Property arrangements as library items:** a placement scheme is a library item of the project folder (`library/general/property_scheme/`) and goes through property library files with its new entries and defaults. A scheme can name a default for each symbol variant (`set_default_property_scheme`; a function definition has its scheme already): a symbol placed without a scheme gets it. Schemes have entries for the connection point designations and the contact image of a coil (text settings, height, angle and shift; the contact image stays upright), drawn on screen, in SVG, PDF and DXF; `arrange_symbol_text` sets them at a symbol and a scheme keeps them.
+- **Editing and finding arrangements:** `edit_property_schemes` changes a setting of many schemes at once and places them again at their symbols, the editor applies the settings of a placed property to all schemes, `list_unused_property_schemes` and the check "Property arrangements" find schemes nothing uses, and the editor lists and removes them.
+- **Property arrangements with every placement setting:** a placed property text has the settings of an
+  arrangement, grouped as text (font, width factor, bold, italic, underline, colour, layer, visible, name),
+  format (12 alignment positions, angle, line spacing, languages stacked, side by side, one or neutral),
+  text box (frame, fill, leader line), alignment box (fixed width and height, line breaks removed, no
+  hyphenation, shrink to fit), value and unit (display unit, decimal places, zero as blank, date format)
+  and position (docked to another text above, below, left or right so that docked texts move together
+  and never overlap, centring, base point, X and Y from the page path). Every setting is drawn on screen,
+  in SVG, PDF and DXF, kept by schemes and set with the existing command `place_property`; the editor shows
+  them under each placed property. Files without the settings load and draw as before.
+- **Faster after an edit:** the editor now reads only the pages and enclosures an edit changed into its analysis (netlists, device index, panel wiring) instead of comparing every page of the project again; a language switch compares none.
+- **Changing released pages through the next revision:** an edit that would change released pages (renaming a device, cable or structure identifier, a table cell, a symbol on a page, the letter codes) is no longer just refused. The editor names the released pages and offers to start the next revision, which keeps what they look like, unlocks only those pages and makes the change as one undo step; release it again afterwards. On the command line and in MCP every command that changes the project takes the parameter `start_revision` for that yes. Pages that a subproject holds stay locked.
+- **Report blocks and pre-planning follow a renamed structure level too:** the project file (format 7) names the structure identifiers of report blocks and pre-planning segments by the id of their row as well, so renaming a level changes one row and none of their texts (fewer changes for version control, project folders and the project server). Files of the formats 0 to 6 open as before (converted when opened); an older version of OpenECraft cannot read a format 7 file, so open it with this version.
+- **Renaming a structure level no longer rewrites page files:** the project file (format 6) names the structure identifiers of pages and structure boxes by the hidden id of their row instead of by text, so renaming a level changes one row of the structure data and none of the structure fields of any page file (pages with device tags of that level still change until the tags follow, a later step; fewer changes for version control, project folders and the project server). Files of the formats 0 to 5 open as before (converted when opened); an older version of OpenECraft cannot read a format 6 file, so open it with this version.
+- **Structure identifiers in the file format 5:** every level of a structure identifier (`A1` and `A1.P2` of `=A1.P2`) has a permanent hidden id, and the project file holds one row per level with its own text. Renaming a level changes one row and keeps its id, also across undo, save and reload. Files of the formats 0 to 4 convert when they are opened (a copy stays as `<file>.format<N>.bak`); older versions open a file of the new format read only. Structure template files keep their form.
+- **Renaming a device follows it everywhere:** after a rename of a device or of a structure level, these still named the old tag and now take the new one: wiring marks, frozen routes, control points and the laying of wires, tubes and cables, inspection results and sources, solar arrays on the plot and on roofs (device, earthing, combiner, inverters of the strings), the busbar of earth electrodes, the motor that drives a pump or compressor, the source and target of cables, and the connectors and end treatments of harnesses.
+- **Renaming a structure level** also changes the report blocks and the pre-planning segments that use it.
+- **Tags with the aspect `#`:** a device tag such as `#S1-K1` and a page designation such as `#S1` are accepted.
+- An edit of the editor (a move, a drag, a command on one page) now costs time in proportion to the pages it changed instead of comparing and copying the whole project; a frame without an edit compares nothing.
+- **3D routing follows the edits it depends on:** the routes of cabinets, rooms and line-ups that share no space are searched in groups; moving a part in one cabinet routes only its group again, the others keep their routes.
+- **Overrides per property:** a property definition names the levels at which a value may
+  be set (project, function definition, single object; all by default, so no existing
+  property changes). A value set for the whole project (`set_project_defaults`) applies
+  to every object of the property's kinds below the function definition and the object's
+  own value; a value overridden on one object stays when the project default changes. The
+  properties panel marks an overridden value and offers Reset to inherited
+  (`reset_property`); the definition editor has a check box per level. Formats follow
+  with roadmap 2.7.
+
+- **Faster 3D view without a graphics card:** the painting order of the equipment only
+  compares boxes that overlap on the screen (zoomed out on 10,000 boxes about 11 ms
+  instead of 420 ms).
+- **Report tables are kept between edits:** the rack elevation and the PV strings report are computed again only when the panel layout, the parts or the language changed; the other reports are computed again after every change, as before.
+- **Defined properties in the editor and the tables:** the property definition editor sets
+  the object classes a property applies to, a quantity with its unit group and display
+  unit, bounds and a pattern; the value of a quantity is typed as `5.5 kW` or as a number
+  with a unit chosen in a list. The tables of devices, cables and pages get a column for
+  every property defined by the project, in the unit asked for (`table_get` takes
+  `units`), edited, filled and exported as CSV like the others. The star-delta example
+  gains a drive power in kW on its motor.
+  A number typed into such a column is read in the unit the column shows, a CSV names the
+  column by its property key, and the device list report gets the same columns.
+- **Search and filters read defined properties:** Find has a kind "Properties" that matches
+  the values of the properties the project defines, and the `find` command takes `property`
+  (key, short name or title) and `compare` (`> 2 kW` matches 5500 W, in any unit of the
+  property); the table filter accepts `power > 2 kW` as well as text, in the editor,
+  `table_get`, `table_replace` and the command line. An unknown property or a unit of
+  another group is refused with a message. `{prop:...}` in forms also takes short names.
+- **Property values resolve through one chain:** a property without an own value takes the
+  default of the function definition, then part data, then the definition default, in an
+  order fixed in code; the properties panel and `get_properties` now name part data as
+  its own origin (`part`) instead of `default`.
+- **Forward-only file versions:** fields of a project file this version does not know
+  (from a newer version or a plugin) are kept when the file is saved, at the project, its
+  pages, symbols, wires and texts, devices, cables and property definitions, also in split
+  projects and archives. Older files are converted when opened, with a backup of the
+  original, and `convert_project` converts them without opening the editor.
+- **Files of a newer format open read-only:** a project a newer version wrote opens read
+  only in the editor, and Save, Save As and the automatic save refuse it, so the data
+  this version does not know is never stamped with an older format number. The command
+  line and the MCP server refuse to save it, and the project server neither opens nor
+  accepts a project of a newer format.
+- **Faster clicks in large 3D layouts:** a click in the 3D view finds the device under the
+  pointer through the tree of the boxes instead of projecting the whole scene (about a
+  microsecond on 10,000 boxes).
+- **Smoother large 3D layouts on the graphics card:** the 3D view draws only the equipment in view
+  (about a fifth to half of the vertices of a 10,000 box field, for a few tens of microseconds on
+  the processor), the picture stays the same.
+- **Checks say what they read:** a check of a plugin can say `"scope": "local"` or `"global"` in its answer to `describe` (default `global`), and a check in Rust can declare the part of the project it reads and then runs again only when that part changes ([plugins](docs/plugins.md)).
+- **Library items are files:** a project folder holds the parts the project uses, its user
+  symbols, title blocks, plot frames, macros and report schemes as readable files, one per item,
+  in `library/general/<kind>/` (pretty JSON, the same bytes under every save, so they
+  merge as text in git). A save rewrites only the items that changed, keeps an item file
+  another program changed, and moves the items of a folder written before out of its
+  `data/` files. A project archive (`.oecz`) carries the `library/` files.
+- **Property paths and queries:** `query_property` finds the objects of a class whose property has a value or satisfies a comparison such as `> 5 kW` (paths like `device.rated_power`, `rated_power` or `device.part.manufacturer`; quantities are compared in SI). `define_property` takes `id`, `kinds`, `unit_group`, `bounds` and `pattern` and the type `quantity`, `list_property_definitions` shows id, kinds and unit group, and `rename_property` gives a user property a new key and keeps its id and values.
+- **Commands are recorded:** a command of the Plugins tab, the command line, the MCP
+  server and the website demos runs as one transaction of the project's operation log,
+  named after the command and the front end. A command that fails changes nothing; the
+  devices following structure boxes and the cable glands added after it are undone
+  with it. Opening or replacing a project starts the log anew.
+- **Property values as rows:** the values of custom and unit properties are stored as
+  property rows (file format 4, converted when a file is opened) and merge per object and
+  property in shared projects. Values of properties this version does not know, for example
+  from a newer file, are no longer lost when the project is saved: they are kept, and
+  Project information and `project_info` show their number. Redefining a custom property
+  with another unit group (or a quantity as another type) is refused while it has values,
+  also by a property library import, and saving a quantity property again no longer
+  multiplies its default. Inserting a subproject brings the custom values edited in it,
+  and revisions and project comparisons see changes of custom values.
+- **Macros carry their property definitions:** a saved macro keeps the user defined
+  property definitions its values use. When it is inserted into a project that lacks
+  them, the project setting *Property definitions of inserted macros* (Settings ›
+  Further project settings: ask, take over, do not take over) decides; the editor asks
+  with a dialog, the command line and MCP take them over unless the setting is
+  "never". Older macro files load as before.
+- **Property catalog on the website:** `reference/properties/` lists every built-in property by object
+  class and category, and a page for every property (`reference/property-<key>/`, in English,
+  German, French and Spanish) gives its key, permanent id, object classes, data type, unit,
+  selection list and whether it is read only; a new property gets its page with the next
+  build, a test fails otherwise.
 - **Title blocks from DXF and DWG drawings** (#420): `title_block_from_dxf` (a command
   of the sheets plugin, with the `content` of a DXF file; `title_block_from_file` reads
   a DXF or DWG file on the command line) makes a title block of the project from a
@@ -251,6 +429,83 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   pane moved into a project's window belongs to it. Closing a window closes its project;
   with unsaved changes the window stays and says so. Desktop only: the browser has one
   window and keeps one project.
+- **Project folder (`.oecproj`):** a project can live in a folder with `Name.oecproj` (name,
+  file format, project ID, standards), `project.json`, `pages/`, `data/`, `documents/` (embedded
+  files by their hash), `models/` and `library/` (see *Library items are files*). `convert_project` (command line, MCP) turns `.oec`, `.oecp`
+  and `.oecz` files into one (a backup of a converted original stays beside it) and a folder
+  exports to `.oec` (library). The editor (Save As with a `.oecproj` name), the command line, MCP
+  and the project list open and save `.oecproj` files; a save keeps files that another program
+  (a pull) changed meanwhile and tells so; old files open unchanged.
+- **Archive of a project folder (`.oecz`, version 3):** the archive of a project opened from a
+  `.oecproj` folder holds the files of the folder (`Name.oecproj` with its project ID and standards,
+  `project.json`, `pages/`, `data/`, `documents/`, `models/` and `library/`, never locks, temporary
+  files, journals, `.cache/`, `output/` or `history/`), written by the editor and by `archive_project`
+  and `convert_project`. Opening it as a project folder (`ProjectFolder::import`) unpacks it into a
+  new or empty folder and keeps the project ID; names that leave the folder are refused. Archives of
+  version 1 and 2 and of projects without a folder are read and written as before.
+- **Saved per operation (project folders):** a project opened from or saved to a `.oecproj` folder
+  writes every finished change (also undo and redo) to the folder at once, only the files that
+  changed, so Save is no longer needed and nothing is lost when the program stops. A failed write
+  leaves the project marked unsaved and says so; files another program changed are kept. The
+  command line and MCP write after every command. On the desktop a new project is saved as a
+  project folder by default (Save and `new_project` with a path without extension); other project
+  files are saved by Save as before, and the web editor keeps its single file. Limit: the files
+  of one save are written one after the other and not journaled across files yet (unlike a
+  split project), so a crash in the middle of a save can leave a mix of old and new files.
+- **SQLite project store (library):** the new crate `openecraft-store-sqlite` keeps a project in one
+  database (`project.oecdb`, WAL) behind `ProjectStore`; the project folder does not use it yet
+  and no front end does either.
+- **Model view pages with section, exploded view and hand dimensions:** *Layout
+  space › Production › New model view page* adds a page with a parallel projection of
+  the enclosure and everything in it (front, right side, top or isometric). The page
+  properties cut it open at a plane (*Section*, any axis, either side), move the parts
+  apart along an axis (*Exploded view*) and carry hand dimensions between two points of
+  the model, measured in mm; *Section view on or off* and *Exploded view on or off*
+  switch the first two on the page at hand. The settings are kept with the page
+  (older files open unchanged). Commands: `add_page --kind model_view --enclosure`,
+  `set_page --view --section_axis --section_at --section_flip --explode --explode_axis
+  --dimension`.
+
+- **Plot style tables and output modes:** File › Import › *Import plot styles…* reads an
+  AutoCAD plot style table, colour-dependent (`.ctb`) or named (`.stb`), and keeps it in
+  the project. The PDF and SVG exports print through it: the table changes the colour,
+  screening and line weight of the lines (named styles follow the plot style of a layer).
+  The new export option `output` prints in `colour`, `grey` or `bw` (black and white),
+  also for the HTML print document; the tool `import_plot_styles` reads a table from the
+  command line and MCP. Light fills of plates and panels follow the output mode alone.
+- **Start page in File › Home:** the Home page of the File tab lists the recent projects
+  and the example projects together; a click opens one.
+- **DXF / DWG import as symbols:** `import_dxf` and `import_dwg` with `symbols` turn the
+  blocks of a drawing into user symbols (library DXF), their references into placed
+  symbols and their attributes into the device tag, function text, label, article and
+  properties of the device (`TAG` and `NAME` set the tag by default; `attributes` chooses
+  the mapping, e.g. `NAME=tag,RATING=device.technical`). Scaled or mirrored references
+  stay graphics.
+- **PDF/A and PDF layers:** the PDF export (File > Export, `export pdf`) has two new
+  options. *PDF/A-3b* embeds every font, writes XMP metadata, the file identifier and an
+  sRGB output intent (an ICC profile written by the program from the sRGB primaries, no
+  third-party profile); part 3 is used because the files of document pages are attached.
+  *Layers* put the drawing into optional content groups a viewer can switch, one per
+  layer of the drawing and per kind of line (wires, texts, frame, cross references …).
+  Stream lengths of all PDF files are now exact. To check a file with veraPDF:
+  `verapdf --flavour 3b file.pdf` (`cargo test -p openecraft-core -- --ignored pdfa_passes_verapdf`).
+- **Warnings instead of reconnecting moved devices:** the new wire setting "List a
+  warning per line instead of reconnecting moved devices" (wire settings, command
+  `wire_settings`, `warn_moved`) leaves the lines of a moved device where they are.
+  The check "Lines left by a move" lists a warning for each one that still ends open.
+  Off (the default), moving reconnects the lines with corners as before.
+- **Layer manager:** a layer sets the line type (solid, dashed, dash-dot), line weight,
+  text height, bold and italic, transparency and plot style name of its items, besides
+  colour, visibility, locking and printing. Screen, SVG, PDF and DXF draw the same
+  (transparency mixes the colour with the paper; in DXF the settings are on the layer
+  itself). An item keeps a weight or dashing of its own. *New items go onto these layers*
+  chooses the default layer of shapes, texts, dimensions and images; the layer chosen in
+  the editor wins. Older projects open with the settings unchanged.
+- **Cross-probing reaches the bill of materials and the PLC overview** (#266): clicking a part
+  number in the bill of materials or a card in the PLC points selects its device on the page, in
+  the panel layout and in the 3D view, and what is selected in the schematic or the layout marks
+  the device's lines in the bill of materials and its card in the PLC points. The probed device is
+  one shared state of the session (`openecraft_core::cross_select::probe`).
 - **Page in a window of its own:** *View › Page in new window* (or the pane menu of the
   page tab) shows the page in a window with its own ribbon, to move to another monitor;
   every command works there and edits stay in step with the main window, which keeps
@@ -307,10 +562,31 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   endpoints, midpoints, intersections, perpendicular feet, tangent points and centres of
   wires, lines, polylines, circles, arcs and the connection points of symbols, with a marker
   and the name of the snap at the pointer (perpendicular and tangent start from the last
-  point of the wire or graphic being drawn); a symbol being placed or a part dragged in
-  keeps the snap of its connection points and the grid. Selecting and snapping look only
-  at the items near the pointer through an R-tree of the page, so both stay under 1 ms on
-  a page of 50,000 objects.
+  point of the wire or graphic being drawn). Selecting and snapping look only at the items
+  near the pointer through an R-tree of the page, so both stay under 1 ms on a page of
+  50,000 objects.
+- **Hidden object ids and file format 3:** every object of a project carries a
+  permanent hidden id of a client number and a counter (the devices too: by tag, so a
+  rename keeps it), and the project holds the table of its clients. A local install is
+  client 0 with the ids 1, 2, 3 and so on; copies and pasted objects get new ids.
+  Projects are written in format 3 only; files of the formats 1 and 2 are converted when
+  opened and the original is kept beside them as `<file>.format<N>.bak`.
+  Older versions open format 3 files and warn that saving loses data.
+- **Units module:** `openecraft_core::units` knows the units of 15 groups (length, power,
+  temperature, pressure, flow, ...), converts between them, reads typed values such as
+  `1,5 kW` or `20 °C` (decimal point or comma, grouped thousands) and shows a value in a
+  unit. It has no user interface yet; later features use it for properties.
+- **PLCnext export:** *File › Export* writes the PLC points as global variables of a
+  PLCopen XML file (IEC 61131-10) with their `%IX` / `%QX` addresses, which Phoenix
+  Contact PLCnext Engineer imports (exporter `plc_plcnext`).
+- **Wire processing machine formats:** the wire processing list of a harness is also
+  exported for Komax (`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) and
+  Rittal Wire Terminal (`wire_rittal`, CSV): one wire per row in processing order with
+  cut length, colour, cross-section, stripping lengths, terminals and seals. The vendors
+  publish no complete file specifications, so the column names are the commonly
+  documented shape and may need mapping in the machine's import profile.
+- **Arrow keys in the ribbon:** with the key tips on (Alt or F10), the left and right
+  arrow keys move through every ribbon tab, wrapping around at the ends.
 - **Command line (roadmap 1.17):** the status bar has a command line (Ctrl+Shift+K or
   Home › Find › Command line). Type the name of any command of the editor or of a plugin
   (`save_as`, `zoom in`, `align_items`) or a short alias (`l` line, `rec` rectangle, `c` circle, `m` move, `sa`
@@ -320,8 +596,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   counter-clockwise from the right. Window selection (drag from left to right: items
   inside) and crossing selection (from right to left: items touched) were already in the
   page editor and are covered by more tests. Still open: dynamic input at the cursor.
-- **Arrow keys in the ribbon:** with the key tips on (Alt or F10), the left and right
-  arrow keys move through every ribbon tab, wrapping around at the ends.
+- **Faster 3D view when zoomed in on a large panel layout:** the processor drawing of the
+  3D view and the picking of a click leave out the equipment outside the view, found with
+  a bounding volume tree over the boxes (`openecraft_parts::bvh`). In a field of 10 000
+  boxes, a view of a part of it takes 19 ms and the whole field 420 ms. The whole field
+  is still slow (ordering all pairs of boxes), and the graphics card drawing is unchanged. Nothing looks different.
 - **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
   (tools, navigators, Insert center, properties, layout panes), by area as in
   *View › Panes*, and adds the one picked as a tab beside the pane.

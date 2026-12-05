@@ -198,7 +198,6 @@ Date (YYYY-MM-DD)	날짜(YYYY-MM-DD)
 Date of the acceptance	승인 날짜
 Default property values	속성 기본값
 Default symbol key	기본 심볼 키
-Default value	기본값
 Define the identifiers in use (default: true)	사용 중인 식별자 정의(기본값: true)
 Defines a reusable project function definition or changes it	재사용 가능한 프로젝트 기능 정의를 정의하거나 변경합니다
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	구조 식별자 또는 페이지 측면의 코드(문서 종류)를 정의하거나 설명을 변경합니다
@@ -311,7 +310,7 @@ Figure	지표
 File to write (xlsx)	쓸 파일(xlsx)
 Files cannot be written here: leave out the path to get the content	여기서는 파일을 쓸 수 없습니다: 내용을 받으려면 경로를 생략하십시오
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	모든 (필터링된) 행의 열에서 텍스트를 찾아 바꿉니다. 찾을 텍스트가 없으면 열을 바꿀 텍스트로 채웁니다
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명 및 정의된 속성의 값
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
 Fingerprint of the message as shown by check	check에 표시되는 메시지의 지문
 First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예: 192.168.0.0)
@@ -677,7 +676,7 @@ Only shows the package, no job is recorded	패키지만 표시하고 작업은 �
 Only shows what would change	변경될 내용만 표시
 Only the pages of this work area (list_structure)	이 작업 영역의 페이지만(list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
 Only this part number	이 부품 번호만
@@ -711,7 +710,6 @@ Page name (default: all pages)	페이지 이름 (기본: 모든 페이지)
 Page name (default: next number)	페이지 이름(기본값: 다음 번호)
 Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
 Page {} is generated and cannot be edited	페이지 {}은(는) 생성된 페이지이므로 편집할 수 없습니다
-Page {} is out in subproject {}: insert or discard the subproject first	페이지 {}이(가) 하위 프로젝트 {}(으)로 분리되어 있습니다: 먼저 하위 프로젝트를 다시 삽입하거나 취소하십시오
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)
 Panel layout checks	패널 레이아웃 검사
 Panel manufacturing	패널 제조
@@ -1057,6 +1055,7 @@ The message text, kept for the list of accepted messages	승인된 메시지 목
 The name must not be empty	이름은 비워 둘 수 없습니다
 The number of copies must be between 1 and 100	복사본 수는 1에서 100 사이여야 합니다
 The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 합니다
+The page is released	페이지가 릴리스되었습니다
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
 The plugin program did not answer within {} s and was stopped	플러그인 프로그램이 {}초 안에 응답하지 않아 중지되었습니다
@@ -1248,7 +1247,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc 또는 xlpe
 sequential, page_column, potential or format	sequential, page_column, potential 또는 format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium 또는 plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date 또는 link(기본값 text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link 또는 quantity(기본값 text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt 또는 it
 too long	너무 김
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray(기본값), ladder, trunking, conduit, drag_chain, buried 또는 free
@@ -1280,7 +1279,6 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is the source language	{}은(는) 원본 언어입니다
 {} must be at least {}	{}은(는) {} 이상이어야 합니다
 {} must be between {} and {}	{}은(는) {}에서 {} 사이여야 합니다
-{} must not be negative	{}은(는) 음수일 수 없습니다
 {} of job {} changed since the hand-off	작업 {1}의 {0}이(가) 인계 이후 변경되었습니다
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
 {} would stand outside the room {}	{}이(가) 방 {} 밖에 놓이게 됩니다

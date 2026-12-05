@@ -142,6 +142,7 @@ Dark	Sötét
 Data portal	Adatportál
 Data type	Adattípus
 Date	Dátum
+Default value	Alapértelmezett érték
 Delete	Törlés
 Deny	Megtagadás
 Depth	Mélység
@@ -221,6 +222,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Frame	Keret
 Frequency	Frekvencia
 Frequency converter	Frekvenciaváltó
 From	Forrás
@@ -293,6 +295,7 @@ Languages	Nyelvek
 Last change	Utolsó módosítás
 Last changed	Utoljára módosítva
 Last changed by	Utoljára módosította
+Layer	Réteg
 Layers	Rétegek
 Leave out stored baselines and wiring marks	Az alapállapotok és huzalozási jelölések kihagyása
 Left	Bal
@@ -310,6 +313,7 @@ Limit (%)	Határérték (%)
 Limits	Határértékek
 Line	Vonal
 Linear motor	Lineáris motor
+Lines	Vonalak
 Link	Hivatkozás
 Linked	Kapcsolva
 Load	Fogyasztó
@@ -403,6 +407,7 @@ No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
+No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 Nominal size	Névleges méret
 None	Nincs
 Not OK	Nem OK
@@ -459,7 +464,6 @@ Page properties	Oldaltulajdonságok
 Page templates	Oldalsablonok
 Page type	Oldaltípus
 Page {}	Oldal {}
-Page {} is locked	A(z) {} oldal zárolva van
 Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
 Pages	Oldalak
@@ -468,6 +472,7 @@ Panel layout	Szekrényelrendezés
 Parameter {} has the wrong type	A(z) {} paraméter típusa hibás
 Part	Alkatrész
 Part data	Alkatrészadatok
+Part data is maintained in the parts management	Az alkatrészadatok karbantartása az alkatrészkezelésben történik
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part picture	Alkatrész képe
@@ -554,6 +559,7 @@ Range	Tartomány
 Rated current	Névleges áram
 Rated power	Névleges teljesítmény
 Rated voltage	Névleges feszültség
+Read only	Csak olvasható
 Rear wall	Hátfal
 Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
@@ -625,6 +631,7 @@ Section	Szakasz
 Segment	Szakasz
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
+Selection list	Választéklista
 Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
 Server	Szerver
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföl
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
-The page is released	Az oldal kiadva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The sign-in was cancelled	A bejelentkezés megszakadt
@@ -717,6 +723,7 @@ The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Ezt a projektet újabb verzió írta (formátum: {}), ezért nem menthető: nyissa meg azzal a verzióval
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
 Time	Idő
 Title block	Szövegmező
@@ -819,9 +826,11 @@ yes	igen
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
 {} mm	{} mm
+{} must not be negative	A(z) {} nem lehet negatív
 {} parts	{} alkatrész
 {} symbols	Szimbólumok: {}
 {} users	{} felhasználó
+{} was written by a newer version (format {}): open it with that version	{} fájlt újabb verzió írta (formátum: {}): nyissa meg azzal a verzióval
 {} wires	{} vezeték
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nem a padlón áll, válasszon padlón álló alkatrészt

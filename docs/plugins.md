@@ -27,7 +27,19 @@ The built-in plugin `assistant_prompts` has `review_project`, `fix_errors`,
 `explain_page`, `draw_circuit` and `suggest_parts`.
 
 Names are snake_case and unique among all plugins; commands must not take the name of
-a built-in tool. Changes a command makes to the project are one undo step.
+a built-in tool. Changes a command makes to the project are one undo step: every
+front end runs a command as a transaction of the project's operation log (with the
+command's name and the front end), a command that fails changes nothing, and the
+fixups that follow it (devices following structure boxes, cable glands) are part of
+the same step. An external plugin's returned project is recorded as the difference to
+the project it was given.
+
+A Rust plugin can register a command with `reg.command_ctx(name, help, params, body)`
+instead of `reg.command(…)`: the body gets a `Ctx` (`project`, `set`, `create`,
+`delete`, `edit`) instead of a `&mut Project`, and what it changes is recorded as typed
+operations, so undo and redo keep the ids of what the command created, deleted and moved.
+`Command` has a new public field `ctx` (`None` for the other commands) and is
+constructed by the registry; code that builds a `Command { … }` literal must add it.
 `openecraft-cli plugins` lists the loaded plugins, *Tools › Manage plugins* in the
 editor enables and disables them (remembered by the editor).
 
@@ -84,6 +96,17 @@ standards it follows and other names. The *Reports* pane, `list_reports` (`searc
 and the website find a report by every word of the search in its title as shown, its
 name or one keyword, ignoring case, spaces and punctuation (`Report::matches`), so
 `VDE 0100 600` finds the inspection and test report by `DIN VDE 0100-600`.
+
+The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
+project and the language are as they were. A report added with `reg.report(…)` reads
+everything, so its table is computed again for every analysis, as before. A built-in
+report can set `Report::reads` (a function of a `Reader`, which gives the project through
+`project(&[Area::Layout, Area::Parts])`) to declare what it reads; its table is then kept
+while those areas do not change. Checks are queries the same way: `reg.check(…)` reads
+everything and runs for every analysis, `Check::declared` names what it reads and its issues
+are kept in the `CheckQueries` of the session's `QueryDb` until that changes. A registry
+entry is the unit of the query; no front end keeps its own cache beside it. The external
+protocol is unchanged.
 
 Texts given as `&'static str` are English catalog entries (`tr_const!`, see AGENTS.md)
 and are shown translated. Issues of a check carry either a finished text
@@ -193,7 +216,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title", "scope"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -221,6 +244,8 @@ models; no request follows.
 A command that answers with an error leaves the project unchanged, also in the editor
 and the MCP server.
 
+The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. `API_VERSION` stays the same.
+
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
 it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_reports`,
@@ -245,7 +270,15 @@ is), `add` (it only adds to the project) or `change` (it may change, replace or 
 what is there; the default). The MCP server passes it on as the annotations of the
 tool (`readOnlyHint`, `destructiveHint`), by which a client decides whether to ask its
 user before a call; a plugin in Rust says it with `.effect(Effect::Read)` after
-`reg.command(…)`. The title of a tool is its name as words (`set_spares`: *Set spares*).
+`reg.command(…)`; `.scope(Scope::Local)` after `reg.check(…)` says that a check reads
+only what it is near, and `Check::declared(name, title, read, run)` makes a check that
+runs again only when its slice of the project (what `read` returns) changes. The title of a tool is its name as words (`set_spares`: *Set spares*).
+
+Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
+description of the command): when the change would edit released pages, the host starts the next revision for exactly
+those pages and runs the command again, in the same undo step; without it the command fails with an error that names the
+pages and the parameter. A command refuses released pages with `openecraft_core::model::released::Refusal` (its `refuse()`
+is the error text); a plugin in Rust or an external plugin gets the parameter only when it declares it itself.
 
 `describe` is asked once when the plugin is loaded; checks run after every change of
 the project in the editor, so they should answer quickly. The project's check settings
@@ -274,6 +307,14 @@ draws the automatic connections between its own items, which belong to its macro
 the result counts them in `wires`.
 The editor, CLI and MCP expose the same command. Large CLI parameter
 objects can be supplied as `--json @parameters.json` to avoid shell argument limits.
+A macro may carry `properties`, the user defined property definitions its values use
+(optional; older macros have none). When a macro is inserted, the project setting
+`accept_properties_from_macros` (`ask`, `always`, `never`) decides whether definitions
+the project lacks are merged into its property database (by id, then key, like
+`import_property_library`). `insert_macro` follows the setting with `ask` treated as
+`always`; only the editor asks. A definition whose id another definition of the project
+already has gets a new id. `set_accept_properties_from_macros` (`value`: `ask`,
+`always` or `never`; without `value` it reports the setting) changes the setting.
 User symbol pins may set `internal: true` for jumper attachment nodes. They still
 participate in local bridges but do not appear as physical device endpoints. A wire
 passing through an internal pin connects to it; other pins need a wire end there.
@@ -772,3 +813,15 @@ The shared `list_cross_references` command returns each function's `id`, `page`,
 targets). Optional `id` and `page` filters use native symbol IDs and page names.
 The property is also available through `get_properties` and property pickers;
 `set_properties` rejects attempts to freeze its computed value.
+
+### Property paths and queries
+
+A property path names a property of an object: `device.rated_power` (full name), `rated_power` (short name within the object's kind), `device.supplementary[2]` (index) or `device.part.manufacturer` (`.part.` and `.device.` hops to the related part or device). A missing relation has no value; a name no property has is an error.
+
+`query_property` returns the objects of a `kind` (default: the first name of the `path`) whose property has a value or satisfies `compare`: an operator (`=`, `!=`, `<`, `<=`, `>`, `>=`, `~` for contains) and a value read in the type of the property. A quantity takes a unit of its group (`> 5 kW`; without a unit the SI base unit) and is compared in SI; a unit of another group is an error.
+
+```json
+{"path": "device.drive_power", "compare": "> 5 kW", "kind": "device"}
+```
+
+Each result has `object` (as `get_properties` reads it), `title` and `value`. `define_property` also takes `id` (change that property), `kinds` (object classes separated by commas), `unit_group` (e.g. `power`), `bounds` (`min..max`) and `pattern`, and the type `quantity`; `list_property_definitions` shows `id`, `kinds` and `unit_group`; `rename_property` gives a user property a new key and keeps its `id`, values and placements. The additions are backwards compatible; `API_VERSION` is unchanged. A later addition: `define_property` takes `overrides` (the levels at which a value may be set, separated by commas: `project`, `function`, `object`; all by default, `library` for none), `set_properties` and `define_function` refuse a value at a level the definition does not allow, `set_project_defaults` sets values for the whole project (the level between the part and the definition default; `get_properties` shows `origin` `project` and `overridden`), and `reset_property` removes the value of an object so that the inherited one shows again. Block properties: `define_property` takes `format` (the text of a format that computes the value, in the format language; a redefinition without `format` keeps the format, an empty one removes it), `list_property_definitions` shows it, `get_properties` shows `error` where a format fails (the value is then `#ERR`), and the command `eval_format` (`object`, `text`) gives the value as `text`, its `type`, the `steps` taken, the properties it `reads` and the `errors`. The command `check_format` (`text`, `class` of the property, `device` by default) checks the text of a format without evaluating it: `ok`, the `errors` (a syntax error with its place, a name no property has), the properties it `reads` and its `cost`, the steps it is estimated to take (the longest way through the compiled format, a path that goes through a set weighted by the size the set may have in the project); `expensive` says that the cost is above the `limit` of 2000 steps, which the check `expensive_formats` reports for the formats of the property definitions. Every format runs compiled and its program is kept by the bound text. A value set at an override level the definition allows wins over the format; without one (`overrides` `library`) `set_properties` refuses it. Formats that read each other share one budget of 10000 steps and nest at most 16 deep; a cycle gives every property in it an error. Regular expressions and replacement tables: formats have `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` and `regex_captures` (patterns with backreferences and look-arounds included; a pattern that backtracks beyond the steps left gives the error of a format over its budget) and `replace(value, table)`. The commands `define_replacement_table` (`name`, `entries` as an object of values and the texts that replace them, `level` `project` or `global`, `fallback`) and `remove_replacement_table` (`name`, `level`) keep the tables: the global ones are exported and imported with the property library, the project's own are not. A table a format names cannot be removed while it is the last of its name, and `check_format` reports a format that names a table no level has. The additions are backwards compatible.

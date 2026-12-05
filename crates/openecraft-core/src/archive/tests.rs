@@ -38,11 +38,11 @@ fn archive_contains_project_files_and_manifest() {
     doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj.baselines.push(Default::default());
-    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: true, compact: true };
-    let bytes = archive(&prj, &opts);
+    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
+    let bytes = archive_with(&prj, &opts, Vec::new());
     let m = manifest(&bytes).unwrap();
-    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", BASE_FORMAT));
-    assert_eq!(m.version, ARCHIVE_VERSION);
+    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));
+    assert_eq!(m.version, SPLIT_VERSION);
     // The files of a split project, its index first, and the PDF.
     assert_eq!((m.files.first().map(String::as_str), m.files.last().map(String::as_str)), (Some(storage::INDEX), Some("project.pdf")));
     let embedded: Vec<&String> = m.files.iter().filter(|f| f.starts_with("files/")).collect();
@@ -62,7 +62,7 @@ fn archive_contains_project_files_and_manifest() {
     let (again, _) = read_project(&bytes).unwrap();
     assert_eq!(again.pages.len(), prj.pages.len());
     // Without the compact option the archive holds the whole project.
-    let (whole, _, _) = restore(&archive(&prj, &ArchiveOptions::default())).unwrap();
+    let (whole, _, _) = restore(&archive_with(&prj, &ArchiveOptions::default(), Vec::new())).unwrap();
     assert!(whole == prj);
 }
 
@@ -89,21 +89,6 @@ fn archives_of_version_1_are_still_read() {
 }
 
 #[test]
-fn the_same_embedded_file_is_archived_once() {
-    let mut prj = demo_project();
-    for _ in 0..3 {
-        let id = prj.new_id();
-        let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
-        doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
-        prj.pages.push(doc);
-    }
-    let bytes = archive(&prj, &ArchiveOptions::default());
-    let m = manifest(&bytes).unwrap();
-    assert_eq!(m.files.iter().filter(|f| f.starts_with("files/")).count(), 1);
-    assert!(restore(&bytes).unwrap().0 == prj);
-}
-
-#[test]
 fn old_files_are_converted() {
     let old = r#"{ "info": { "name": "Old" },
         "devices": { "-K1": { "part": "CT-9A-24DC" } },
@@ -113,51 +98,19 @@ fn old_files_are_converted() {
     let (prj, conv) = convert(old).unwrap();
     assert_eq!(conv.from, 0);
     assert!(conv.converted() && !conv.newer());
-    assert_eq!(conv.steps.len(), 3);
+    assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
-    assert_eq!(prj.format, BASE_FORMAT);
+    assert_eq!(prj.format, FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    assert!(prj.to_json().contains(&format!("\"format\": {BASE_FORMAT}")));
+    assert!(prj.to_json().contains(&format!("\"format\": {FORMAT}")));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: BASE_FORMAT, steps: Vec::new() });
-    let newer = prj.to_json().replace(&format!("\"format\": {BASE_FORMAT}"), "\"format\": 99");
+    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
+    let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
     let (_, conv) = convert(&newer).unwrap();
     assert!(conv.newer());
     assert!(conv.message().is_some());
     assert!(convert("{ nope").is_err());
-}
-
-#[test]
-fn page_aspects_raise_the_format_only_when_used() {
-    let mut prj = demo_project();
-    let plain = prj.to_json();
-    assert!(plain.contains(&format!("\"format\": {BASE_FORMAT},")));
-    for key in ["designation", "page_aspects", "page_tree", "page_numbers"] {
-        assert!(!plain.contains(&format!("\"{key}\"")), "{key} in a file without page aspects");
-    }
-    prj.pages[1].designation.insert("document".into(), "EFS".into());
-    prj.structures.page_tree = vec!["document".into()];
-    prj.structures.page_numbers = crate::structure::PageNumbers::PerDesignation;
-    let text = prj.to_json();
-    assert!(text.starts_with(&format!("{{\n  \"format\": {FORMAT},")), "{}", &text[..40]);
-    let (back, conv) = convert(&text).unwrap();
-    assert!(!conv.converted() && !conv.newer() && conv.message().is_none());
-    assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (FORMAT, "EFS"));
-    assert_eq!(back.structures, prj.structures);
-    // As the split files and in archives.
-    let files = storage::split(&prj).unwrap();
-    let texts: Vec<String> = files.values().map(|f| String::from_utf8_lossy(f).replace(' ', "")).collect();
-    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{FORMAT}"))));
-    let bytes = archive(&prj, &ArchiveOptions::default());
-    let (restored, _, conv) = restore(&bytes).unwrap();
-    assert_eq!((conv.from, restored.pages[1].designation.len()), (FORMAT, 1));
-    // Values of newer versions do not make the file unreadable.
-    let future = text.replace("\"per_designation\"", "\"per_volume\"").replace("\"document\": \"EFS\"", "\"document\": \"EFS\", \"volume\": \"2\"");
-    let (later, _) = convert(&future).unwrap();
-    assert_eq!(later.structures.page_numbers, crate::structure::PageNumbers::PerSection);
-    assert_eq!(later.pages[1].designation["volume"], "2", "unknown page aspects are kept");
-    assert_eq!(crate::structure::page_full_name(&later.pages[1]), format!("&EFS/{}", later.pages[1].name));
 }
 
 #[test]
@@ -192,15 +145,190 @@ fn packed_projects_are_small_and_read_back() {
 }
 
 #[test]
-fn zip_bombs_are_refused() {
-    let mut z = ZipWriter::new("2026-01-02");
-    z.add("zeros.bin", &vec![0u8; 1 << 20]);
-    z.add("small.txt", b"x");
-    let bytes = z.finish();
-    assert!(bytes.len() < 1 << 16, "deflated");
-    assert_eq!(crate::zip::read_zip_limited(&bytes, (1 << 20) + 1).unwrap().len(), 2);
-    let err = crate::zip::read_zip_limited(&bytes, 1 << 20).unwrap_err();
-    assert!(err.contains("more than"), "{err}");
+fn user_properties_of_older_files_get_ids_when_converted() {
+    let old = r#"{ "format": 2, "info": { "name": "Old" },
+        "property_db": { "properties": [ { "key": "user.a", "name": "A" }, { "key": "user.b" } ] } }"#;
+    let (prj, conv) = convert(old).unwrap();
+    assert_eq!(prj.property_db.properties[1].name, "user.b", "an empty name is filled from the key");
+    assert!(conv.steps.iter().any(|s| s.contains("2 user properties")), "{:?}", conv.steps);
+    let ids: Vec<u32> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
+    assert_eq!(ids, vec![1 << 16, (1 << 16) + 1]);
+    let (again, conv) = convert(&prj.to_json()).unwrap();
+    assert!(conv.steps.is_empty());
+    assert_eq!(again.property_db, prj.property_db);
+}
+
+/// One fixture per format version `convert` still reads (see `fixtures/`).
+const FIXTURES: [(u32, &str); 8] = [
+    (0, include_str!("fixtures/format0.oec")),
+    (1, include_str!("fixtures/format1.oec")),
+    (2, include_str!("fixtures/format2.oec")),
+    (3, include_str!("fixtures/format3.oec")),
+    (4, include_str!("fixtures/format4.oec")),
+    (5, include_str!("fixtures/format5.oec")),
+    (6, include_str!("fixtures/format6.oec")),
+    (7, include_str!("fixtures/format7.oec")),
+];
+
+/// The project file in an archive of version 1.
+fn archive_of_version_1(text: &str) -> Vec<u8> {
+    let mut zip = ZipWriter::new("2026-01-02");
+    zip.add(PROJECT_FILE, text.as_bytes());
+    zip.add(MANIFEST_FILE, br#"{ "generator": "OpenECraft 0.1.1", "format": 1, "files": ["project.oec"] }"#);
+    zip.finish()
+}
+
+#[test]
+fn every_old_fixture_upgrades_on_open() {
+    for (from, text) in FIXTURES {
+        for bytes in [text.as_bytes().to_vec(), archive_of_version_1(text)] {
+            let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
+            assert_eq!(conv.from, from);
+            assert!(conv.converted() && !conv.newer() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
+            assert_eq!(prj.format, FORMAT);
+            // Only the current format is written, and it is read without a step.
+            let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
+            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
+            assert!(again == prj, "format {from}");
+        }
+    }
+}
+
+#[test]
+fn the_steps_of_each_fixture_are_reported() {
+    let all = |from: usize| convert(FIXTURES[from].1).unwrap().1.steps;
+    let steps = |from: usize| all(from).into_iter().filter(|s| !s.contains("names saved as rows")).collect::<Vec<_>>();
+    // Every format before 8 gets its names as rows; the fixture of format 7 has four devices.
+    assert_eq!(all(7), vec!["4 device, cable and harness names saved as rows".to_string()]);
+    assert!(all(3).last().is_some_and(|s| s.ends_with("names saved as rows")));
+    let has = |from: usize, text: &str| assert!(steps(from).iter().any(|s| s.contains(text)), "format {from}: {:?}", steps(from));
+    has(0, "single part assignments");
+    has(0, "placed properties converted");
+    has(0, "file format version added");
+    has(0, "hidden ids added to 1 devices");
+    has(1, "3 report references");
+    has(2, "2 user properties");
+    assert_eq!(steps(3), vec!["2 custom property values moved to property rows".to_string()]);
+    assert_eq!(steps(4), vec!["hidden ids added to 13 structure identifiers".to_string(), "7 structure identifiers of pages and structure boxes saved as row ids".to_string()]);
+    assert_eq!(steps(5), vec!["23 structure identifiers of pages and structure boxes saved as row ids".to_string()]);
+    assert_eq!(steps(6), vec!["13 structure identifiers of report blocks and pre-planning saved as row ids".to_string()]);
+    let (prj, _) = convert(FIXTURES[3].1).unwrap();
+    assert_eq!(prj.devices["-M1"].values.keys().map(String::as_str).collect::<Vec<_>>(), ["device.technical"]);
+}
+
+/// The JSON of a project with a field no version knows at every level that keeps
+/// them: the project, a page, a placed symbol, a wire, a text, a device, a cable and
+/// a property definition.
+fn with_unknown_fields() -> (Project, serde_json::Value) {
+    use serde_json::json;
+    let mut prj = demo_project();
+    let note = crate::model::properties::PropDef { key: "user.note".into(), name: "Note".into(), class: crate::model::properties::ObjectClass::Device, ..Default::default() };
+    crate::properties::define(&mut prj, note).unwrap();
+    let mut v: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let future = |level: &str| json!({ "level": level, "nested": { "list": [1, 2.5, "x", null, true] } });
+    let filled = |p: &serde_json::Value, list: &str| p[list].as_array().is_some_and(|l| !l.is_empty());
+    v["x_project"] = future("project");
+    let page = v["pages"].as_array_mut().unwrap().iter_mut().find(|p| filled(p, "symbols") && filled(p, "wires") && filled(p, "texts")).expect("a page with symbols, wires and texts");
+    page["x_page"] = future("page");
+    page["symbols"][0]["x_symbol"] = future("symbol");
+    page["wires"][0]["x_wire"] = future("wire");
+    page["texts"][0]["x_text"] = future("text");
+    let device = v["devices"].as_object_mut().unwrap().values_mut().next().expect("a device");
+    device["x_device"] = future("device");
+    v["cables"][0]["x_cable"] = future("cable");
+    v["property_db"]["properties"][0]["x_definition"] = future("definition");
+    (Project::from_json(&v.to_string()).unwrap(), v)
+}
+
+fn json_of(prj: &Project) -> serde_json::Value {
+    serde_json::from_str(&prj.to_json()).unwrap()
+}
+
+#[test]
+fn unknown_fields_survive_the_split_into_files() {
+    let (prj, original) = with_unknown_fields();
+    let files = storage::split(&prj).unwrap();
+    let holds = |folder: &str, text: &str| files.iter().any(|(n, c)| n.starts_with(folder) && String::from_utf8_lossy(c).contains(text));
+    // The project's own go to the index, the others to the files of their records.
+    assert!(holds(storage::INDEX, "x_project"));
+    assert!(holds("pages/", "x_symbol") && holds("pages/", "x_wire") && holds("pages/", "x_text") && holds("pages/", "x_page"));
+    assert!(holds("data/devices/", "x_device"));
+    assert!(holds("data/cables/", "x_cable"));
+    assert!(holds("data/property_db", "x_definition"));
+    let (back, conv) = storage::join(&files).unwrap();
+    assert!(conv.steps.is_empty());
+    assert_eq!(json_of(&back), original, "split project");
+    // Saving again changes no file, and a change to a page writes only that page.
+    assert_eq!(storage::split(&back).unwrap(), files);
+    let mut edited = back.clone();
+    edited.pages[0].name = "renamed".into();
+    let (changed, _) = storage::split_since(&edited, Some(&back)).unwrap();
+    assert!(!changed.is_empty() && changed.len() < files.len() / 2, "{} of {}", changed.len(), files.len());
+}
+
+#[test]
+fn unknown_fields_survive_the_conversion_of_an_old_file() {
+    let mut old: serde_json::Value = serde_json::from_str(FIXTURES[3].1).unwrap();
+    old["x_project"] = serde_json::json!({ "a": 1 });
+    old["pages"][0]["x_page"] = serde_json::json!("p");
+    old["devices"]["-M1"]["x_device"] = serde_json::json!([1, 2]);
+    old["property_db"]["properties"][0]["x_definition"] = serde_json::json!(true);
+    let (prj, conv) = convert(&old.to_string()).unwrap();
+    assert_eq!(conv.from, 3);
+    let saved = json_of(&prj);
+    for (path, value) in [
+        ("/x_project", old["x_project"].clone()),
+        ("/pages/0/x_page", old["pages"][0]["x_page"].clone()),
+        ("/devices/-M1/x_device", old["devices"]["-M1"]["x_device"].clone()),
+        ("/property_db/properties/0/x_definition", true.into()),
+    ] {
+        assert_eq!(saved.pointer(path), Some(&value), "{path}");
+    }
+}
+
+#[test]
+fn a_file_of_a_newer_format_keeps_what_this_version_does_not_know() {
+    let (_, original) = with_unknown_fields();
+    let mut newer = original.clone();
+    newer["format"] = serde_json::json!(FORMAT + 1);
+    let (read, conv) = convert(&newer.to_string()).unwrap();
+    assert!(conv.newer());
+    let mut saved = json_of(&read);
+    // The unknown fields are kept in memory; the format number is not part of this check.
+    saved["format"] = original["format"].clone();
+    assert_eq!(saved, original);
+}
+
+#[test]
+fn the_identifiers_of_a_format_4_file_get_rows_with_ids_and_keep_their_texts() {
+    use crate::model::structure::Aspect::{self, Assignment, Function, Location, Other, Product};
+    let (prj, conv) = convert(FIXTURES[4].1).unwrap();
+    assert_eq!(conv.from, 4);
+    let s = &prj.structures;
+    assert_eq!(s.segments.len(), 13);
+    assert!(s.segments.iter().all(|x| x.id != 0));
+    let defined: Vec<(Aspect, &str, &str)> = s.entries().map(|e| (e.aspect, e.identifier.as_str(), e.description.as_str())).collect();
+    assert_eq!(
+        defined,
+        [(Assignment, "PRD", "Production"), (Function, "A1", "Conveyor"), (Function, "A1.P2", "Pump 2"), (Location, "CAB1", "Main cabinet"), (Other, "S1", "Safety"), (Product, "U1-A3", "Drive")]
+    );
+    // Used but not defined, the levels above them too; the texts of the pages did not change.
+    for (aspect, id) in [(Function, "B7"), (Function, "B7.2"), (Function, "B7.2.1"), (Function, "C4"), (Function, "C4.1"), (Location, "FIELD"), (Product, "U1")] {
+        assert!(s.segment(aspect, id).is_some_and(|x| !x.defined), "{id}");
+    }
+    assert_eq!((prj.pages[1].function.as_str(), prj.pages[1].product.as_str(), prj.pages[0].assignment.as_str()), ("B7.2.1", "U1-A3", "PRD"));
+    assert_eq!(prj.object_ids().len(), prj.object_ids().iter().collect::<std::collections::BTreeSet<_>>().len());
+    // Written as rows, one per level, and read back without a step.
+    let text = prj.to_json();
+    assert!(text.contains("\"segments\"") && !text.contains("\"entries\"") && !text.contains("more_aspects"));
+    let (again, conv) = convert(&text).unwrap();
+    assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
+    assert_eq!(again.structures, prj.structures);
+    // The same in an archive and in the files of a folder.
+    let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    assert_eq!(restored.structures, prj.structures);
+    let (joined, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
+    assert_eq!(joined.structures, prj.structures);
 }
 
 #[test]
@@ -222,7 +350,8 @@ fn a_file_of_a_newer_format_this_version_cannot_read_says_so() {
 fn a_project_with_mounting_planes_is_written_in_the_newest_format() {
     let mut prj = Project::default();
     prj.layout.enclosures.push(crate::panel::Enclosure { id: 1, ..Default::default() });
-    assert_eq!(prj.file_format(), BASE_FORMAT);
+    // This version writes only the newest format (upstream writes its base format without mounting planes).
+    assert_eq!(prj.file_format(), FORMAT);
     crate::panel::add_plane(&mut prj, 0, crate::panel::MountingPlane { w: 200.0, h: 200.0, distance: 50.0, ..Default::default() }).unwrap();
     assert_eq!(prj.file_format(), FORMAT);
     assert!(prj.to_json().contains(&format!("\"format\": {FORMAT},")));
@@ -232,21 +361,51 @@ fn a_project_with_mounting_planes_is_written_in_the_newest_format() {
     assert!(conv.message().is_none());
 }
 
+/// A file written by the upstream line (its format 3; it writes its base format 2 without
+/// the newer data) with what came in with it: mounting planes, a simulation, the place of
+/// contact images, a PE rail and busbar jumpers. It loads as a project file and from a
+/// split folder (as the web editor opens one).
 #[test]
-fn the_pdf_of_an_archive_has_the_reports_of_the_host() {
-    let mut prj = crate::model::Project::new_default();
-    let id = prj.new_id();
-    prj.pages.push(Page::new(id, "2", "Contents", PageKind::Report(crate::model::ReportId::new("plugin_contents"))));
-    let mut reg = crate::ext::Registry::default();
-    reg.report("plugin_contents", "Contents", |_, _| {
-        let mut t = crate::table::Table::new(["Page"]);
-        t.push(vec!["Pump station".into()], Some((0, 0)));
-        Ok(t)
-    });
-    let opts = ArchiveOptions { pdf: true, ..Default::default() };
-    let pdf = |bytes: Vec<u8>| String::from_utf8(read_zip(&bytes).unwrap().into_iter().find(|f| f.0 == PDF_FILE).unwrap().1).unwrap();
-    let with = pdf(archive_with(&prj, &opts, crate::reports::builtin().into_iter().chain(reg.reports).collect()));
-    assert!(with.contains("(Pump station) Tj") && with.contains("/Subtype /Link"));
-    // Without the plugin the page says that its report is missing.
-    assert!(pdf(archive(&prj, &opts)).contains("is not available"));
+fn an_upstream_format_file_with_its_new_data_loads() {
+    use crate::model::{ContactImagePlace, JumperKind};
+    let upstream = r#"{ "format": 3, "info": { "name": "Upstream" },
+        "pages": [ { "id": 1, "name": "1", "symbols": [
+            { "id": 10, "sym": "coil", "tag": "-K1", "pos": { "x": 200.0, "y": 100.0 }, "pins": ["A1", "A2"],
+              "contact_image_place": "symbol", "contact_image_offset": { "x": 20.0, "y": 30.0 } } ] } ],
+        "xref": { "contact_image_place": "page_bottom" },
+        "strips": { "-X1": { "jumpers": { "1": 1, "2": 1 }, "jumper_kinds": { "1": "Busbar" }, "pe_rail": true } },
+        "layout": { "enclosures": [ { "id": 5, "name": "+A1", "width": 600.0, "height": 800.0, "depth": 250.0,
+            "planes": [ { "id": 6, "name": "Plate 2", "x": 50.0, "y": 100.0, "w": 300.0, "h": 400.0, "distance": 60.0, "thickness": 2.0 },
+                        { "id": 7, "name": "Frame", "kind": "swing_frame", "w": 200.0, "h": 300.0 } ] } ] },
+        "simulation": { "program": "Valve := Part_present;", "cycle_ms": 20,
+            "scenarios": [ { "name": "Start", "steps": [ { "Set": { "device": "-S1", "on": true } } ] } ] },
+        "next_id": 11 }"#;
+    let check = |prj: &Project| {
+        let planes = &prj.layout.enclosures[0].planes;
+        assert_eq!(planes.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Plate 2", "Frame"]);
+        assert_eq!((planes[0].distance, planes[1].kind), (60.0, crate::model::panel::PlaneKind::SwingFrame));
+        assert_eq!((prj.simulation.program.as_str(), prj.simulation.cycle_ms, prj.simulation.scenarios.len()), ("Valve := Part_present;", 20, 1));
+        assert_eq!(prj.xref.contact_image_place, ContactImagePlace::PageBottom);
+        let coil = &prj.pages[0].symbols[0];
+        assert_eq!((coil.contact_image_place, coil.contact_image_offset), (Some(ContactImagePlace::Symbol), Some(crate::geom::p(20.0, 30.0))));
+        let strip = &prj.strips["-X1"];
+        assert!(strip.pe_rail && strip.jumper_kinds[&1] == JumperKind::Busbar && strip.jumpers.len() == 2);
+    };
+    let (prj, conv) = convert(upstream).unwrap();
+    assert_eq!(conv.from, 3);
+    check(&prj);
+    // Written again in this version's format, it reads back the same.
+    let (again, conv) = convert(&prj.to_json()).unwrap();
+    assert!(conv.steps.is_empty());
+    check(&again);
+    // A split folder of the upstream line: the project data of its index names the format.
+    let mut files = crate::storage::split(&prj).unwrap();
+    let index = files.get_mut(crate::storage::INDEX).unwrap();
+    let mut v: serde_json::Value = serde_json::from_slice(index).unwrap();
+    assert_eq!(v["project"]["format"], crate::model::FORMAT);
+    v["project"]["format"] = 3.into();
+    *index = serde_json::to_vec(&v).unwrap();
+    let (joined, conv) = crate::storage::join(&files).unwrap();
+    assert_eq!(conv.from, 3);
+    check(&joined);
 }

@@ -13,6 +13,17 @@ mit einem Revisionsdreieck markiert und in der *Revisionsübersicht* ausgewertet
 geänderte Elemente nennen die geänderten Eigenschaften mit altem und neuem Wert
 (`Device tag: -K1 › -K2; Position`).
 
+Eine Änderung, die freigegebene Seiten ändern würde (Umbenennen eines Geräts oder Kabels, einer
+Kennung der Struktur, eine Tabellenzelle, ein Symbol auf einer Seite, die Buchstabencodes), wird
+nicht einfach abgelehnt: Der Editor nennt die freigegebenen Seiten und bietet an, die nächste
+Revision zu starten. Ja behält den Stand der freigegebenen Seiten (eine Seite, die ohne Revision
+gesperrt ist, bekommt zuerst ihren Schnappschuss), startet die nächste Revision als Entwurf,
+entsperrt nur die genannten Seiten und führt die Änderung aus, alles in einem Rückgängig-Schritt;
+geben Sie die Revision danach wieder frei. Seiten, die ein Teilprojekt hält, sind aus einem
+anderen Grund gesperrt und werden so nie entsperrt. In der Befehlszeile und in MCP nimmt jeder
+Befehl, der das Projekt ändert, den Parameter `start_revision` für dieses Ja; ohne ihn nennt die
+Ablehnung die Seiten und den Parameter.
+
 ## Freigabeablauf
 
 Sind Genehmiger festgelegt (*Projektdaten › Revisionen… ›

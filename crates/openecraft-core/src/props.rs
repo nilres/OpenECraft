@@ -10,17 +10,89 @@ use crate::symlib::Symbols;
 use std::sync::OnceLock;
 pub use crate::model::{default_anchor, is_left, migrate};
 pub use crate::model::props::Scheme;
+pub mod layout;
 
-/// Text of a placed property ("" if it has no value).
+/// Text of a placed property ("" if it has no value): the value in the unit, decimal
+/// places and date format of the placement, with the property name in front and in
+/// the languages the placement shows.
 pub fn text(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> String {
     let Some(d) = properties::valid_key(prj, &pp.key) else { return String::new() };
-    let Some(obj) = properties::object_at_symbol(prj, page_i, s, d.class) else { return String::new() };
-    let v = properties::display(prj, &obj, &pp.key);
-    if v.is_empty() || !pp.name {
-        v
-    } else {
-        format!("{}: {v}", d.title_of(&pp.key))
+    // A property of several kinds is read from the first object the symbol has.
+    let kinds = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
+    let Some(obj) = kinds.iter().find_map(|c| properties::object_at_symbol(prj, page_i, s, *c)) else { return String::new() };
+    let raw = properties::get(prj, &obj, &pp.key);
+    let v = format_value(d, &raw, &pp.value);
+    if v.is_empty() {
+        return v;
     }
+    let neutral = pp.format.languages == PropLanguages::Neutral;
+    let name = (pp.name && !neutral).then(|| d.title_of(&pp.key));
+    let with_name = |t: String| match &name {
+        Some(n) => format!("{n}: {t}"),
+        None => t,
+    };
+    let langs = &prj.languages;
+    match &pp.format.languages {
+        PropLanguages::Source => with_name(v),
+        PropLanguages::Neutral => v,
+        PropLanguages::One(code) => with_name(langs.translate(&v, code)),
+        PropLanguages::Stacked | PropLanguages::SideBySide => {
+            let mut shown: Vec<String> = Vec::new();
+            for l in langs.all() {
+                let t = with_name(langs.translate(&v, &l));
+                if !shown.contains(&t) {
+                    shown.push(t);
+                }
+            }
+            shown.join(if pp.format.languages == PropLanguages::Stacked { "\n" } else { " / " })
+        }
+    }
+}
+
+/// A value as shown with the unit, decimal places, zero as blank and date format of a
+/// placement (the property's own display where the placement sets none).
+pub fn format_value(d: &properties::PropDef, raw: &str, f: &PropValueFormat) -> String {
+    if raw.is_empty() {
+        return String::new();
+    }
+    if *f == PropValueFormat::default() {
+        return d.format(raw);
+    }
+    let number = |x: f64| match f.decimals {
+        Some(n) => format!("{x:.*}", n as usize),
+        None => crate::model::prop_value::shown(x),
+    };
+    let with_unit = |x: f64, unit: &str| {
+        if f.blank_zero && x == 0.0 {
+            String::new()
+        } else if unit.is_empty() {
+            number(x)
+        } else {
+            format!("{} {unit}", number(x))
+        }
+    };
+    match d.parse_value(raw) {
+        properties::PropValue::Quantity { si, group } if d.ty == properties::DataType::Quantity => {
+            let unit = group.unit(&f.unit).or_else(|| group.unit(&d.unit)).unwrap_or(group.base());
+            with_unit(unit.from_si(si), unit.symbol)
+        }
+        properties::PropValue::Int(n) if d.ty == properties::DataType::Integer => with_unit(n as f64, &d.unit),
+        properties::PropValue::Real(x) if d.ty == properties::DataType::Real => with_unit(x, &d.unit),
+        properties::PropValue::Date(t) | properties::PropValue::DateTime(t) => date_text(&t, f.date),
+        _ => d.format(raw),
+    }
+}
+
+/// `YYYY-MM-DD` with an optional `THH:MM` in the date format.
+fn date_text(t: &str, format: DateFormat) -> String {
+    let (date, time) = t.split_once('T').unwrap_or((t, ""));
+    let parts: Vec<&str> = date.split('-').collect();
+    let day = match (format, parts.as_slice()) {
+        (DateFormat::Dmy, [y, m, d]) => format!("{d}.{m}.{y}"),
+        (DateFormat::Mdy, [y, m, d]) => format!("{m}/{d}/{y}"),
+        _ => date.to_string(),
+    };
+    if time.is_empty() { day } else { format!("{day} {time}") }
 }
 
 /// A symbol block resolves part data on its function's selected assignment.
@@ -85,6 +157,7 @@ pub fn builtin_schemes() -> &'static [Scheme] {
                 description: String::new(),
                 entries: keys.iter().enumerate().map(|(i, k)| PlacedProp { key: k.to_string(), offset: p(0.0, i as f32 * 2.8), ..Default::default() }).collect(),
                 builtin: true,
+                ..Default::default()
             })
             .collect()
     })
@@ -103,18 +176,105 @@ pub fn all_schemes(prj: &Project) -> impl Iterator<Item = &Scheme> {
     builtin_schemes().iter().chain(prj.property_db.schemes.iter())
 }
 
+/// How far a scheme moves a text with the symbol: only what is measured from the
+/// insertion point; a docked text moves with the one it is docked to, and the column
+/// and row of the page path are the page's.
+fn moved_by(pp: &PlacedProp, reference: P) -> P {
+    if pp.position.dock.is_some() || pp.position.base != PropBase::Insertion {
+        return P::default();
+    }
+    p(if pp.position.x_from_column { 0.0 } else { reference.x }, if pp.position.y_from_row { 0.0 } else { reference.y })
+}
+
 /// A scheme from the properties placed at a symbol.
 pub fn capture(symbols: &Symbols, s: &SymbolInst, name: &str) -> Scheme {
     let r = reference(symbols, s);
-    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - r, ..pp.clone() }).collect();
-    Scheme { name: name.trim().into(), description: String::new(), entries, builtin: false }
+    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), ..pp.clone() }).collect();
+    Scheme { name: name.trim().into(), entries, pin_labels: s.pin_text.clone(), contact_image: s.contact_text.clone(), ..Default::default() }
 }
 
 /// Places the properties of a scheme at a symbol (replacing the ones placed so far).
 pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme) {
     let r = reference(symbols, s);
-    s.props = scheme.entries.iter().map(|e| PlacedProp { offset: e.offset + r, ..e.clone() }).collect();
+    s.props = scheme.entries.iter().map(|e| PlacedProp { offset: e.offset + moved_by(e, r), ..e.clone() }).collect();
+    s.pin_text = scheme.pin_labels.clone();
+    s.contact_text = scheme.contact_image.clone();
     s.scheme = scheme.name.clone();
+}
+
+/// Makes a scheme the default of a symbol variant (empty `scheme_name`: none).
+pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result<(), String> {
+    let symbol = crate::symlib::scale_of(symbol.trim()).0;
+    if prj.symbol(symbol).is_none() {
+        return Err(tr_fmt!("Unknown symbol: {}", symbol));
+    }
+    if scheme_name.is_empty() {
+        prj.property_db.symbol_schemes.remove(symbol);
+    } else if scheme(prj, scheme_name).is_none() {
+        return Err(tr_fmt!("Unknown scheme: {}", scheme_name));
+    } else {
+        prj.property_db.symbol_schemes.insert(symbol.into(), scheme_name.into());
+    }
+    Ok(())
+}
+
+/// The project's schemes that nothing uses: no symbol was taken from them and they
+/// are no default of a symbol variant or function definition.
+pub fn unused_schemes(prj: &Project) -> Vec<&Scheme> {
+    prj.property_db.unused_schemes(&prj.scheme_usage())
+}
+
+/// Takes the settings of the placed property `from` (text height, horizontal alignment, text, format, text box, alignment
+/// box, value and unit, name shown; not its place) into the entries of the scheme that
+/// show the same property. Returns whether an entry changed.
+pub fn take_settings(scheme: &mut Scheme, from: &PlacedProp) -> bool {
+    let mut changed = false;
+    for e in scheme.entries.iter_mut().filter(|e| e.key == from.key) {
+        let before = e.clone();
+        *e = PlacedProp {
+            name: from.name,
+            size: from.size,
+            anchor: from.anchor,
+            text: from.text.clone(),
+            format: from.format.clone(),
+            text_box: from.text_box.clone(),
+            fit: from.fit.clone(),
+            value: from.value.clone(),
+            ..before.clone()
+        };
+        changed |= *e != before;
+    }
+    changed
+}
+
+/// Changes the schemes `names` (empty: all project schemes) with `edit`, which tells
+/// whether it changed the scheme it got, and places every changed scheme again at the
+/// symbols using it. All or none: nothing changes when `edit` or the check fails.
+/// Returns the names of the schemes changed and the number of symbols updated.
+pub fn edit_many(prj: &mut Project, names: &[String], mut edit: impl FnMut(&mut Scheme) -> Result<bool, String>) -> Result<(Vec<String>, usize), String> {
+    for n in names {
+        if builtin_scheme(n).is_some() {
+            return Err(tr_fmt!("{} is a built-in scheme", n));
+        }
+        if !prj.property_db.schemes.iter().any(|s| &s.name == n) {
+            return Err(tr_fmt!("Unknown scheme: {}", n));
+        }
+    }
+    let mut changed = Vec::new();
+    let mut edited = prj.property_db.schemes.clone();
+    for s in edited.iter_mut().filter(|s| names.is_empty() || names.contains(&s.name)) {
+        if edit(s)? {
+            changed.push(s.name.clone());
+        }
+    }
+    for s in edited.iter().filter(|s| changed.contains(&s.name)) {
+        if let Some(e) = s.entries.iter().find(|e| properties::valid_key(prj, &e.key).is_none()) {
+            return Err(tr_fmt!("Unknown property: {}", e.key));
+        }
+    }
+    prj.property_db.schemes = edited;
+    let symbols = changed.iter().map(|n| reapply(prj, n)).sum();
+    Ok((changed, symbols))
 }
 
 /// Adds or replaces a project scheme.
@@ -139,6 +299,8 @@ pub fn define_scheme(prj: &mut Project, scheme: Scheme) -> Result<(), String> {
 /// Removes a project scheme; symbols using it keep their placed properties.
 pub fn remove_scheme(prj: &mut Project, name: &str) {
     prj.property_db.schemes.retain(|s| s.name != name);
+    prj.property_db.symbol_schemes.retain(|_, n| n != name);
+    prj.property_db.functions.iter_mut().filter(|d| d.scheme == name).for_each(|d| d.scheme.clear());
     for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.scheme == name) {
         s.scheme.clear();
     }

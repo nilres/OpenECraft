@@ -27,8 +27,9 @@ fn obstacles(prj: &Project, idx: &Index, pi: usize) -> Vec<R> {
     let page = &prj.pages[pi];
     let mut result: Vec<R> = page.symbols.iter().filter_map(|s| prj.symbol(&s.sym).map(|d| s.bounds(&d))).collect();
     for s in &page.symbols {
-        result.extend(s.props.iter().map(|pp| prop_bounds(prj, pi, s, pp)));
-        if let Some(def) = prj.symbol(&s.sym) {
+        let def = prj.symbol(&s.sym);
+        result.extend(props_bounds(prj, pi, s, def.as_deref()));
+        if let Some(def) = def {
             result.extend(tag_block_bounds(prj, idx, pi, &def, s));
             result.extend(pin_label_places(prj, idx, pi, &def, s).into_iter().map(|l| l.bounds));
         }

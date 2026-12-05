@@ -260,6 +260,7 @@ fn bench_gpu_frame_of_a_large_layout() {
     }
     shuffled.faces.iter_mut().for_each(|f| f.obj = f.obj.map(|o| perm[o]));
     shuffled.bvh = openecraft_core::parts::bvh::Bvh::build(&shuffled.objects);
+    shuffled.index_picks();
     for (name, scene) in [("ordered", &ordered), ("shuffled", &shuffled)] {
         let g = geometry(scene);
         for f in [900.0, 5000.0] {

@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Dátum (ÉÉÉÉ-HH-NN)
 Date of the acceptance	Az elfogadás dátuma
 Default property values	Alapértelmezett tulajdonságértékek
 Default symbol key	Alapértelmezett szimbólum kulcsa
-Default value	Alapértelmezett érték
 Define the identifiers in use (default: true)	A használt azonosítók definiálása (alapértelmezés: true)
 Defines a reusable project function definition or changes it	Újrafelhasználható projektfunkció-definíciót hoz létre vagy módosít
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definiál egy struktúraazonosítót vagy egy oldalaspektus kódját (dokumentumfajta), vagy módosítja a leírását
@@ -313,7 +312,7 @@ Figure	Mutató
 File to write (xlsx)	Írandó fájl (xlsx)
 Files cannot be written here: leave out the path to get the content	Itt nem lehet fájlokat írni: hagyja el az elérési utat a tartalom lekéréséhez
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Szöveget keres és cserél az összes (szűrt) sor egy oszlopában; keresőszöveg nélkül az oszlop a cserével töltődik ki
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Szöveget keres a teljes projektben: oldalak, készülékazonosítók, funkciószövegek, szabad szövegek, vezetékszámok, sorkapcsok, kábelek, alkatrészek, leírások
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Szöveget keres a teljes projektben: oldalak, készülékazonosítók, funkciószövegek, szabad szövegek, vezetékszámok, sorkapcsok, kábelek, alkatrészek, leírások és a definiált tulajdonságok értékei
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Megkeresi egy szekrényrendszer legkisebb szabványos méretét, amely befogadja az elrendezést, és alkalmazza
 Fingerprint of the message as shown by check	Az üzenet ujjlenyomata a check szerint
 First address of the subnet, e.g. 192.168.0.0	Az alhálózat első címe, pl. 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbí
 Only shows what would change	Csak megjeleníti, mi változna
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Csak ezek a típusok, vesszővel elválasztva: page, function_text, text, description
 Only these pages (names separated by commas)	Csak ezek az oldalak (nevek vesszővel elválasztva)
 Only this part number	Csak ez a cikkszám
@@ -718,7 +717,6 @@ Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
-Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)
 Panel layout checks	Szekrényelrendezési ellenőrzések
 Panel manufacturing	Szekrénygyártás
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	Az üzenet szövege, az
 The name must not be empty	A név nem lehet üres
 The number of copies must be between 1 and 100	A másolatok száma 1 és 100 között legyen
 The number of cores must be from 1 to 60	Az erek száma 1 és 60 között legyen
+The page is released	Az oldal kiadva
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plugin program did not answer within {} s and was stopped	A bővítményprogram nem válaszolt {} mp alatt, ezért leállt
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc vagy xlpe
 sequential, page_column, potential or format	sequential, page_column, potential vagy format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium vagy plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date vagy link (alapértelmezés: text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link vagy quantity (alapértelmezés: text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt vagy it
 too long	túl hosszú
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (alapértelmezett), ladder, trunking, conduit, drag_chain, buried vagy free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is the source language	{} a forrásnyelv
 {} must be at least {}	A(z) {} legalább {} legyen
 {} must be between {} and {}	A(z) {} értéke {} és {} között legyen
-{} must not be negative	A(z) {} nem lehet negatív
 {} of job {} changed since the hand-off	A(z) {1} megbízás {0} eleme módosult az átadás óta
 {} segments need {} bends	{} szakaszhoz {} hajlítás szükséges
 {} would stand outside the room {}	A(z) {} a(z) {} helyiségen kívül állna

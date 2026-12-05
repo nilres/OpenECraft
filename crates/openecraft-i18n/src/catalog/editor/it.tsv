@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Un'immagine salvata nel modulo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profilo associa i campi neutri ai nomi delle colonne di un determinato sistema (ad es. MATNR per il numero ERP in SAP). Senza mappatura vengono riconosciuti i nomi comuni in inglese e tedesco.
 A project definition based on this one, with its own defaults and scheme	Una definizione di progetto basata su questa, con propri valori predefiniti e schema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Un file di progetto aperto dal gestore dei file si apre al suo posto. Le modifiche non salvate dell'ultima sessione non vengono mai scartate senza chiedere.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Una cartella di progetto è una cartella di file: il browser non può aprirla. Convertirla prima in un file di progetto (.oec).
 A reference point at the origin of the plant	Un punto di riferimento nell'origine dell'impianto
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Un blocco di report genera le pagine di un report, ad es. uno schema morsetti per morsettiera, e le aggiorna.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Uno scenario aziona dispositivi, lascia passare il tempo e dice che cosa è atteso; la verifica del progetto esegue ogni scenario.
@@ -591,11 +592,11 @@ Dashed	Tratteggiato
 Dead	Fuori tensione
 Decimals	Decimali
 Default	Predefinito
-Default (part data or definition)	Predefinito (dati articolo o definizione)
 Default ({})	Predefinito ({})
 Default for new projects	Predefinito per i nuovi progetti
 Default label	Etichetta predefinita
 Default medium	Fluido predefinito
+Default of the definition	Predefinito della definizione
 Default rules	Regole predefinite
 Default values	Valori predefiniti
 Define	Definisci
@@ -943,7 +944,6 @@ Formula	Formula
 Formulas	Formule
 Form…	Modulo…
 Forward	Marcia avanti
-Frame	Cornice
 Frame of all pages that do not choose one	Cornice di tutte le pagine che non ne scelgono una
 Free air	In aria libera
 Free air factor	Fattore aria libera
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in in
 From the 3D routing	Dal percorso 3D
 From the function definition	Dalla definizione di funzione
 From the left end	Dall'estremità sinistra
+From the part data	Dai dati articolo
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
 From – to	Da – a
 Full screen	Schermo intero
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Ultimo salvataggio confermato dal 
 Last {} s	Ultimi {} s
 Later in the order of the pages	Dopo nell'ordine delle pagine
 Latitude, longitude	Latitudine, longitudine
-Layer	Livello
 Layer {}	Livello {}
 Layer: {}	Livello: {}
 Layers of graphics, texts, dimensions and images	Livelli di grafica, testi, quote e immagini
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writing…	Scrittura…
+Written by a newer version (format {}): open read-only	Scritto da una versione più recente (formato {}): aperto in sola lettura
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-GG
 You may only view this project.	Puoi solo visualizzare questo progetto.

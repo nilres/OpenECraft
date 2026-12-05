@@ -142,6 +142,7 @@ Dark	Tumma
 Data portal	Dataportaali
 Data type	Tietotyyppi
 Date	Päivämäärä
+Default value	Oletusarvo
 Delete	Poista
 Deny	Estä
 Depth	Syvyys
@@ -221,6 +222,7 @@ Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Format	Muoto
+Frame	Kehys
 Frequency	Taajuus
 Frequency converter	Taajuusmuuttaja
 From	Mistä
@@ -293,6 +295,7 @@ Languages	Kielet
 Last change	Viimeisin muutos
 Last changed	Viimeksi muutettu
 Last changed by	Viimeksi muuttanut
+Layer	Taso
 Layers	Tasot
 Leave out stored baselines and wiring marks	Jätä pois tallennetut vertailutilat ja johdotusmerkinnät
 Left	Vasen
@@ -310,6 +313,7 @@ Limit (%)	Raja (%)
 Limits	Raja-arvot
 Line	Viiva
 Linear motor	Lineaarimoottori
+Lines	Viivat
 Link	Linkki
 Linked	Linkitetty
 Load	Kuorma
@@ -403,6 +407,7 @@ No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block of the project named {}	Projektissa ei ole nimiötä {}
+No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
 Nominal size	Nimelliskoko
 None	Ei mitään
 Not OK	Ei OK
@@ -459,7 +464,6 @@ Page properties	Sivun ominaisuudet
 Page templates	Sivumallit
 Page type	Sivutyyppi
 Page {}	Sivu {}
-Page {} is locked	Sivu {} on lukittu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
 Pages	Sivut
@@ -468,6 +472,7 @@ Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
 Part	Osa
 Part data	Osan tiedot
+Part data is maintained in the parts management	Osien tietoja ylläpidetään osien hallinnassa
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part picture	Osan kuva
@@ -554,6 +559,7 @@ Range	Alue
 Rated current	Mitoitusvirta
 Rated power	Mitoitusteho
 Rated voltage	Mitoitusjännite
+Read only	Vain luku
 Rear wall	Takaseinä
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
@@ -625,6 +631,7 @@ Section	Osio
 Segment	Osuus
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
+Selection list	Valintaluettelo
 Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
 Server	Palvelin
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Maa-asennettu auri
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
-The page is released	Sivu on vapautettu
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The sign-in was cancelled	Kirjautuminen peruttiin
@@ -717,6 +723,7 @@ The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Tämän projektin on kirjoittanut uudempi versio (muoto {}), eikä sitä voi tallentaa: avaa se kyseisellä versiolla
 Thyristor, triac, transistor	Tyristori, triac, transistori
 Time	Aika
 Title block	Nimiö
@@ -820,9 +827,11 @@ yes	kyllä
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
 {} mm	{} mm
+{} must not be negative	{} ei saa olla negatiivinen
 {} parts	{} osaa
 {} symbols	Symboleja: {}
 {} users	{} käyttäjää
+{} was written by a newer version (format {}): open it with that version	{} on uudemman version kirjoittama (muoto {}): avaa se kyseisellä versiolla
 {} wires	{} johtoa
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} ei seiso lattialla, valitse lattialle sijoitettava osa

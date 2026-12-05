@@ -176,6 +176,9 @@ impl IntoResponse for AppError {
 
 impl From<std::io::Error> for AppError {
     fn from(e: std::io::Error) -> Self {
+        if e.kind() == std::io::ErrorKind::InvalidInput {
+            return AppError(StatusCode::UNPROCESSABLE_ENTITY, e.to_string());
+        }
         log::error!("storage error: {e}");
         AppError(StatusCode::INTERNAL_SERVER_ERROR, format!("storage error: {e}"))
     }
@@ -611,6 +614,9 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
     let rights = caller.rights(&name);
     if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| rights.contains(r)) {
         return Err(AppError(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
+    }
+    if req.project.format > openecraft_core::model::FORMAT {
+        return Err(AppError(StatusCode::UNPROCESSABLE_ENTITY, format!("the project was written by a newer version (file format {}, this server reads up to {}): update the server", req.project.format, openecraft_core::model::FORMAT)));
     }
     server.sessions.touch(&name, &req.session, Instant::now())?;
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();

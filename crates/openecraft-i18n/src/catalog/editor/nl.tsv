@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Een afbeelding die in het form
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Een profiel wijst de neutrale velden toe aan de kolomnamen van een bepaald systeem (bijv. MATNR voor het ERP-nummer in SAP). Zonder toewijzing worden gangbare Engelse en Duitse namen herkend.
 A project definition based on this one, with its own defaults and scheme	Een projectdefinitie op basis van deze, met eigen standaardwaarden en schema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Een projectbestand dat vanuit bestandsbeheer wordt geopend, opent in plaats daarvan. Niet-opgeslagen wijzigingen van de laatste sessie worden nooit zonder te vragen verworpen.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Een projectmap is een map met bestanden: de browser kan deze niet openen. Converteer deze eerst naar een projectbestand (.oec).
 A reference point at the origin of the plant	Een referentiepunt in de oorsprong van de installatie
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Een rapportblok genereert de pagina's van een rapport, bijv. één klemmenplan per klemmenstrook, en werkt ze bij.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Een scenario bedient apparaten, laat tijd verstrijken en zegt wat er wordt verwacht; de projectcontrole speelt elk scenario af.
@@ -591,11 +592,11 @@ Dashed	Gestreept
 Dead	Spanningsloos
 Decimals	Decimalen
 Default	Standaard
-Default (part data or definition)	Standaard (artikelgegevens of definitie)
 Default ({})	Standaard ({})
 Default for new projects	Standaard voor nieuwe projecten
 Default label	Standaardlabel
 Default medium	Standaardmedium
+Default of the definition	Standaard van de definitie
 Default rules	Standaardregels
 Default values	Standaardwaarden
 Define	Definiëren
@@ -943,7 +944,6 @@ Formula	Formule
 Formulas	Formules
 Form…	Formulier…
 Forward	Rechtsom
-Frame	Kader
 Frame of all pages that do not choose one	Kader van alle pagina's die er geen kiezen
 Free air	Vrij in de lucht
 Free air factor	Factor vrij in de lucht
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in d
 From the 3D routing	Uit de 3D-routering
 From the function definition	Uit de functiedefinitie
 From the left end	Vanaf het linkeruiteinde
+From the part data	Uit de artikelgegevens
 From the top left corner of the drawing area	Vanaf de linkerbovenhoek van het tekengebied
 From – to	Van – tot
 Full screen	Volledig scherm
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Laatste door de projectserver beve
 Last {} s	Laatste {} s
 Later in the order of the pages	Later in de volgorde van de pagina's
 Latitude, longitude	Breedtegraad, lengtegraad
-Layer	Laag
 Layer {}	Laag {}
 Layer: {}	Laag: {}
 Layers of graphics, texts, dimensions and images	Lagen van grafiek, teksten, maatvoering en afbeeldingen
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Afbreekbreedte (mm)
 Write the file for the other system; later imports detect conflicts against this export	Het bestand voor het andere systeem schrijven; latere imports detecteren conflicten ten opzichte van deze export
 Writes the program into the project; a running simulation starts at rest with it	Schrijft het programma naar het project; een lopende simulatie begint daarmee weer in rust
 Writing…	Schrijven…
+Written by a newer version (format {}): open read-only	Geschreven door een nieuwere versie (formaat {}): alleen-lezen geopend
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	JJJJ-MM-DD
 You may only view this project.	Je mag dit project alleen bekijken.

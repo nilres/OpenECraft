@@ -101,6 +101,9 @@ pub struct Macro {
     /// The other variants.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub variants: Vec<MacroVariant>,
+    /// User defined property definitions the values of the clip use.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub properties: Vec<crate::properties::PropDef>,
     /// Inserting it draws the automatic connections of its items (EPLAN window macros
     /// hold no wires).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -145,7 +148,15 @@ impl MacroLibrary {
     pub fn upsert_variant(&mut self, mut m: Macro, variant: &str) -> bool {
         let variant = if variant.trim().is_empty() { FIRST_VARIANT } else { variant.trim() };
         match self.macros.iter_mut().find(|x| x.name == m.name) {
-            Some(x) => x.set_variant(variant, m.description, m.clip, m.page_description),
+            Some(x) => {
+                for d in std::mem::take(&mut m.properties) {
+                    match x.properties.iter_mut().find(|e| e.key == d.key) {
+                        Some(e) => *e = d,
+                        None => x.properties.push(d),
+                    }
+                }
+                x.set_variant(variant, m.description, m.clip, m.page_description)
+            }
             None => {
                 m.variant = if variant == FIRST_VARIANT { String::new() } else { variant.to_string() };
                 self.upsert(m);
@@ -375,6 +386,81 @@ impl Macro {
     }
 }
 
+impl Macro {
+    /// Takes over the user defined definitions of `prj` whose keys the values of the
+    /// clip use, so that inserting the macro into another project can bring them along.
+    pub fn include_properties(&mut self, prj: &Project) {
+        let used: BTreeSet<&str> = std::iter::once(&self.clip)
+            .chain(self.variants.iter().map(|v| &v.clip))
+            .flat_map(|clip| {
+                clip.symbols
+                    .iter()
+                    .flat_map(|s| s.values.keys())
+                    .chain(clip.devices.values().flat_map(|d| d.values.keys()))
+                    .chain(clip.cables.iter().flat_map(|c| c.values.keys()))
+            })
+            .map(|k| crate::properties::split_key(k).0)
+            .collect();
+        let mut taken: Vec<&crate::properties::PropDef> = prj.property_db.properties.iter().filter(|d| used.contains(d.key.as_str())).collect();
+        // The properties the formats of those read come along, and those the formats of
+        // these read: the macro must compute the same values in the project it is put into.
+        let mut at = 0;
+        while at < taken.len() {
+            for b in &taken[at].format.bindings {
+                if let Some(d) = prj.property_db.properties.iter().find(|d| d.id == b.id && !b.id.is_none()) {
+                    if !taken.iter().any(|t| t.id == d.id) {
+                        taken.push(d);
+                    }
+                }
+            }
+            at += 1;
+        }
+        self.properties = taken.into_iter().cloned().collect();
+    }
+}
+
+/// The definitions of a macro that `prj` does not have yet.
+pub fn missing_properties(prj: &Project, m: &Macro) -> Vec<crate::properties::PropDef> {
+    m.properties.iter().filter(|d| !prj.property_db.properties.iter().any(|x| x.key == d.key)).cloned().collect()
+}
+
+/// Takes the missing definitions of a macro over into the project. Returns the number
+/// taken over.
+pub fn accept_properties(prj: &mut Project, m: &Macro) -> usize {
+    let mut properties = missing_properties(prj, m);
+    // What the formats of the macro's definitions read, by key, before the ids change: ids
+    // mean something only in the project the macro was made in.
+    let bound = crate::properties::Library { properties: m.properties.clone(), ..Default::default() }.bound_formats();
+    // Custom ids are per client: an id another definition of this project has must
+    // not match it in the merge, so a fresh one is assigned instead.
+    for d in &mut properties {
+        if prj.property_db.properties.iter().any(|x| x.id == d.id) {
+            d.id = crate::properties::PropId(0);
+        }
+    }
+    let lib = crate::properties::Library { properties, ..Default::default() };
+    crate::properties::merge_library_bound(prj, lib, bound)
+}
+
+/// Applies the project setting before a macro is inserted. With `interactive` and the
+/// setting "ask" nothing is taken over and the missing definitions are returned, for
+/// the front end to ask about ([`accept_properties`] after a yes); otherwise "ask"
+/// takes them over like "always".
+pub fn import_properties(prj: &mut Project, m: &Macro, interactive: bool) -> Vec<crate::properties::PropDef> {
+    use crate::properties::AcceptProperties;
+    match prj.accept_properties_from_macros {
+        AcceptProperties::Never => {}
+        AcceptProperties::Always => {
+            accept_properties(prj, m);
+        }
+        AcceptProperties::Ask if interactive => return missing_properties(prj, m),
+        AcceptProperties::Ask => {
+            accept_properties(prj, m);
+        }
+    }
+    Vec::new()
+}
+
 /// Window macro from the selected items of a page.
 pub fn from_selection(page: &Page, sel: &BTreeSet<u64>, name: &str) -> Macro {
     Macro { name: name.into(), kind: MacroKind::Window, clip: ops::copy(page, sel), ..Default::default() }
@@ -413,6 +499,7 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
         }
     };
     m.clip.include_project_data(prj);
+    m.include_properties(prj);
     Ok(m)
 }
 

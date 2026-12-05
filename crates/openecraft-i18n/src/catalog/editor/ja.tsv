@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	フォームに保存される
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
 A project definition based on this one, with its own defaults and scheme	これを基にした、独自の既定値とスキームを持つプロジェクト定義
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	代わりにファイルマネージャーから開いたプロジェクトファイルが開きます。前回のセッションの未保存の変更は、確認なしに破棄されることはありません。
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	プロジェクトフォルダーはファイルのフォルダーです。ブラウザーでは開けません。先にプロジェクトファイル（.oec）に変換してください。
 A reference point at the origin of the plant	設備の原点にある基準点
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	レポートブロックはレポートのページ (例: 端子台ごとに 1 つの端子図) を生成し、更新します。
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	シナリオはデバイスを操作し、時間を進め、期待する結果を指定します。プロジェクトチェックはすべてのシナリオを実行します。
@@ -584,10 +585,10 @@ Dashed	破線
 Dead	無電圧
 Decimals	小数点以下の桁数
 Default	既定
-Default (part data or definition)	既定値 (部品データまたは定義)
 Default ({})	既定（{}）
 Default label	既定のラベル
 Default medium	既定の媒体
+Default of the definition	定義の既定値
 Default rules	既定のルール
 Default values	既定値
 Define	定義
@@ -930,7 +931,6 @@ Formula	数式
 Formulas	数式
 Form…	フォーム…
 Forward	正転
-Frame	枠
 Frame of all pages that do not choose one	図枠を選択していないすべてのページの図枠
 Free air	空中
 Free air factor	空中係数
@@ -948,6 +948,7 @@ From a template file…	テンプレートファイルから…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
 From the function definition	機能定義から
 From the left end	左端から
+From the part data	部品データから
 From the top left corner of the drawing area	図面領域の左上隅から
 From – to	から – まで
 Full screen	全画面表示
@@ -1188,7 +1189,6 @@ Last save confirmed by the project server: {}	プロジェクトサーバーが�
 Last {} s	直近 {} s
 Later in the order of the pages	ページの順序で後へ
 Latitude, longitude	緯度、経度
-Layer	レイヤー
 Layer {}	レイヤー {}
 Layer: {}	レイヤー: {}
 Layers of graphics, texts, dimensions and images	図形、テキスト、寸法、画像のレイヤー
@@ -2739,6 +2739,7 @@ Wrap width (mm)	折り返し幅 (mm)
 Write the file for the other system; later imports detect conflicts against this export	相手システム用のファイルを書き込みます。以降のインポートでは、このエクスポートとの競合が検出されます
 Writes the program into the project; a running simulation starts at rest with it	プログラムをプロジェクトに書き込みます。実行中のシミュレーションは、このプログラムで初期状態から再開します
 Writing…	書き込み中…
+Written by a newer version (format {}): open read-only	新しいバージョンで書き込まれました（形式 {}）：読み取り専用で開きました
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	このプロジェクトは閲覧のみ可能です。

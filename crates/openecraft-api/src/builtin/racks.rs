@@ -3,8 +3,8 @@
 
 use crate::builtin::common::{enclosure_index, int_in};
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, rack};
 use openecraft_core::parts::mechanics;
@@ -19,12 +19,23 @@ impl Plugin for Racks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
+        name: "list_racks",
+        help: tr_const!("Lists the 19-inch racks with their rack units, the parts on them from the top and the free units"),
+        params: &[optional("rack", Kind::Str, RACK)],
+        run: list_racks,
+    },
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "add_rack",
         help: tr_const!("Adds a 19-inch rack: a frame with two pairs of 19-inch mounting rails, as many rack units high as fit (42 U in 2000 mm)"),
         params: &[
@@ -36,7 +47,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_rack,
     },
-    Spec {
+    CtxSpec {
         name: "mount_in_rack",
         help: tr_const!("Mounts a device or a 19-inch part on the rails of a rack, at a rack unit (counted from the bottom) or in the highest free units"),
         params: &[
@@ -46,12 +57,6 @@ pub static COMMANDS: &[Spec] = &[
             optional("side", Kind::Str, tr_const!("Side of the rack the part is mounted from: front (default) or rear (on the rear rails)")),
         ],
         run: mount_in_rack,
-    },
-    Spec {
-        name: "list_racks",
-        help: tr_const!("Lists the 19-inch racks with their rack units, the parts on them from the top and the free units"),
-        params: &[optional("rack", Kind::Str, RACK)],
-        run: list_racks,
     },
 ];
 
@@ -96,41 +101,45 @@ fn rack_json(prj: &Project, ri: usize) -> Value {
     })
 }
 
-fn add_rack(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim().to_string();
-    if prj.layout.enclosures.iter().any(|e| e.name == name) {
-        return Err(tr_fmt!("Enclosure {} exists already", name));
-    }
-    let size = (a.num("width").unwrap_or(RACK_SIZE.0), a.num("height").unwrap_or(RACK_SIZE.1), a.num("depth").unwrap_or(RACK_SIZE.2));
-    let least = (panel::RACK_WIDTH + 2.0 * FRAME, 2.0 * mechanics::RACK_MARGIN + panel::RACK_UNIT, MIN_DEPTH);
-    if !(size.0 >= least.0 && size.1 >= least.1 && size.2 >= least.2 && size.0.is_finite() && size.1.is_finite() && size.2.is_finite()) {
-        let mm = |v: f32| format!("{:.0}", v.ceil());
-        return Err(tr_fmt!("A 19-inch rack is at least {} mm wide, {} mm high and {} mm deep", mm(least.0), mm(least.1), mm(least.2)));
-    }
-    let room = a.str("room").map(|r| enclosure_index(prj, r)).transpose()?;
-    let mut e = panel::new_enclosure(prj, "", &name);
-    panel::apply_system(&mut e, panel::RACK_SYSTEM, Some(size));
-    prj.layout.enclosures.push(e);
-    let ri = prj.layout.enclosures.len() - 1;
-    if let Some(r) = room {
-        panel::set_room(prj, ri, Some(r), None)?;
-    }
-    Ok(rack_json(prj, ri))
+fn add_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        if prj.layout.enclosures.iter().any(|e| e.name == name) {
+            return Err(tr_fmt!("Enclosure {} exists already", name));
+        }
+        let size = (a.num("width").unwrap_or(RACK_SIZE.0), a.num("height").unwrap_or(RACK_SIZE.1), a.num("depth").unwrap_or(RACK_SIZE.2));
+        let least = (panel::RACK_WIDTH + 2.0 * FRAME, 2.0 * mechanics::RACK_MARGIN + panel::RACK_UNIT, MIN_DEPTH);
+        if !(size.0 >= least.0 && size.1 >= least.1 && size.2 >= least.2 && size.0.is_finite() && size.1.is_finite() && size.2.is_finite()) {
+            let mm = |v: f32| format!("{:.0}", v.ceil());
+            return Err(tr_fmt!("A 19-inch rack is at least {} mm wide, {} mm high and {} mm deep", mm(least.0), mm(least.1), mm(least.2)));
+        }
+        let room = a.str("room").map(|r| enclosure_index(prj, r)).transpose()?;
+        let mut e = panel::new_enclosure(prj, "", &name);
+        panel::apply_system(&mut e, panel::RACK_SYSTEM, Some(size));
+        prj.layout.enclosures.push(e);
+        let ri = prj.layout.enclosures.len() - 1;
+        if let Some(r) = room {
+            panel::set_room(prj, ri, Some(r), None)?;
+        }
+        Ok(rack_json(prj, ri))
+    })
 }
 
-fn mount_in_rack(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = rack_index(prj, a.req("rack"))?;
-    let unit = int_in(a, "unit", 1, 100)?.map(|u| u as u32);
-    let face = match a.str("side").map(|s| s.trim().to_lowercase()).as_deref() {
-        None | Some("front") => panel::Face::Plate,
-        Some("rear") => panel::Face::Rear,
-        Some(other) => return Err(tr_fmt!("Unknown side of a rack: {} (front or rear)", other)),
-    };
-    let id = panel::mount_in_rack_on(prj, ri, a.req("device"), unit, face)?;
-    let e = &prj.layout.enclosures[ri];
-    let (first, n) = e.item(id).and_then(|it| rack::slot(e, it)).unwrap_or_default();
-    let side = if face == panel::Face::Rear { "rear" } else { "front" };
-    Ok(json!({ "id": id, "unit": first, "units": n, "side": side, "rack": rack_json(prj, ri) }))
+fn mount_in_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = rack_index(prj, a.req("rack"))?;
+        let unit = int_in(a, "unit", 1, 100)?.map(|u| u as u32);
+        let face = match a.str("side").map(|s| s.trim().to_lowercase()).as_deref() {
+            None | Some("front") => panel::Face::Plate,
+            Some("rear") => panel::Face::Rear,
+            Some(other) => return Err(tr_fmt!("Unknown side of a rack: {} (front or rear)", other)),
+        };
+        let id = panel::mount_in_rack_on(prj, ri, a.req("device"), unit, face)?;
+        let e = &prj.layout.enclosures[ri];
+        let (first, n) = e.item(id).and_then(|it| rack::slot(e, it)).unwrap_or_default();
+        let side = if face == panel::Face::Rear { "rear" } else { "front" };
+        Ok(json!({ "id": id, "unit": first, "units": n, "side": side, "rack": rack_json(prj, ri) }))
+    })
 }
 
 fn list_racks(prj: &mut Project, a: &Args) -> Result<Value, String> {

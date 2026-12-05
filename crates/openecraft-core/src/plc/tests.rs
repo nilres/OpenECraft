@@ -59,16 +59,6 @@ fn symbol_table_round_trip() {
 }
 
 #[test]
-fn addresses_used_on_two_cards_are_reported() {
-    let mut prj = demo_project();
-    let s = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.label == "I0.2").unwrap();
-    s.tag = "-A3".into();
-    s.label = "I0.0".into();
-    let msgs: Vec<String> = crate::analysis::Analysis::checked(&prj).issues.into_iter().map(|i| i.message()).collect();
-    assert!(msgs.iter().any(|m| m == "PLC address I0.0 used on several cards: -A1, -A3"), "{msgs:#?}");
-}
-
-#[test]
 fn iec_global_variables_per_address_space() {
     let mut prj = demo_project();
     let gvl = global_variables(&prj, &nl(&prj));
@@ -139,7 +129,7 @@ fn large_nets_list_twenty_targets() {
 #[test]
 fn step7_twincat_and_schneider_exports() {
     let prj = crate::sample::demo_project();
-    let an = crate::analysis::Analysis::checked(&prj);
+    let an = crate::analysis::Analysis::build(&prj);
     let nl = &an.netlist;
     let n = tags(&prj, nl).iter().filter(|(_, p)| absolute(&prj, p).is_some()).count();
     assert!(n > 0);
@@ -164,7 +154,7 @@ fn step7_twincat_and_schneider_exports() {
 #[test]
 fn mitsubishi_devices_are_octal() {
     let prj = crate::sample::demo_project();
-    let an = crate::analysis::Analysis::checked(&prj);
+    let an = crate::analysis::Analysis::build(&prj);
     let csv = mitsubishi_comments(&prj, &an.netlist);
     let mut lines = csv.lines();
     assert_eq!(lines.next(), Some("\"Device Name\",\"Comment\""));
@@ -262,7 +252,7 @@ fn new_cards_start_after_the_bytes_of_the_others() {
     let ai = place(&mut prj, "plc_ai", None);
     assert_eq!(ai.label, "IW2");
     assert_eq!(place(&mut prj, "plc_out", None).label, "Q1.0");
-    let issues = crate::analysis::Analysis::checked(&prj).issues;
+    let issues = crate::analysis::Analysis::build(&prj).issues;
     assert!(!issues.iter().any(|i| i.message().starts_with("PLC address")), "{:#?}", issues.iter().map(|i| i.message()).collect::<Vec<_>>());
     // Readdressing keeps a card where it was placed.
     assert_eq!(readdress(&mut prj, &b.tag), 0);
@@ -314,23 +304,6 @@ fn analog_addresses_follow_the_scheme_of_the_station() {
     prj.plc.stations[0].scheme = crate::plc_hw::Scheme::Siemens;
     crate::plc_hw::convert_addresses(&mut prj);
     assert_eq!(labels(&prj, &card), ["IW0", "IW2", "IW4"]);
-}
-
-#[test]
-fn addresses_used_twice_on_one_card_are_reported() {
-    let mut prj = demo_project();
-    let s = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.label == "I0.2").unwrap();
-    s.label = "I0.0".into();
-    let msgs: Vec<String> = crate::analysis::Analysis::checked(&prj).issues.into_iter().map(|i| i.message()).collect();
-    assert!(msgs.iter().any(|m| m == "PLC address I0.0 used 2 times on card -A1"), "{msgs:#?}");
-    // Analog words too.
-    let mut prj = Project::default();
-    let card = place(&mut prj, "plc_ai", None).tag;
-    place(&mut prj, "plc_ai", Some(&card));
-    prj.pages[0].symbols[1].label = "IW0".into();
-    let dup = duplicate_addresses(&prj, &nl(&prj));
-    assert_eq!(dup.len(), 1);
-    assert_eq!((dup[0].0.as_str(), dup[0].1.len()), ("IW0", 2));
 }
 
 #[test]

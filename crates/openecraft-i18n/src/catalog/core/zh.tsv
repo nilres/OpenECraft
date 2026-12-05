@@ -411,7 +411,7 @@ Device list	设备列表
 Device marker	设备标牌
 Device model {}: the symbols or the paths are missing	设备模型 {}：缺少符号或路径
 Device tag {} must not contain blanks or the separators ; | ,	设备标识 {} 不能包含空格或分隔符 ; | ,
-Device tag {} must start with -, = or +	设备标识 {} 必须以 -、= 或 + 开头
+Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} already exists	设备 {} 已存在
 Device {} does not exist	设备 {} 不存在
 Devices and connection points	设备和连接点
@@ -1068,7 +1068,6 @@ No such object: {}	对象不存在：{}
 No surge protective device at the supply (IEC 60364-4-44)	电源进线处没有浪涌保护器 (IEC 60364-4-44)
 No template of the user is named {}	没有名为 {} 的用户模板
 No terminal {}	没有端子 {}
-No user defined property {}	用户定义属性 {} 不存在
 No wires at the pins of {}	{} 的引脚上没有导线
 Nominal discharge current	标称放电电流
 Non-return valve	单向阀
@@ -1217,6 +1216,8 @@ Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
 Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page {} has no single-line symbols	页 {} 没有单线符号
+Page {} is locked	页 {} 已锁定
+Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
@@ -1236,7 +1237,6 @@ Panel layout settings	安装板布局设置
 Panel legend	机柜图例
 Parallel to the roof on roof hooks	平行于屋面，安装在屋面挂钩上
 Part accessories	部件附件
-Part data is maintained in the parts management	部件数据在部件管理中维护
 Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
@@ -1546,7 +1546,6 @@ Second	秒
 Second end only	仅第二端
 Secondary voltage	二次电压
 Segregation: {} run together with power conductors over {} mm	隔离：{} 与动力导体并行敷设超过 {} mm
-Selection list	选择列表
 Selective up to (A)	选择性上限 (A)
 Selectivity	选择性
 Selector switch (NFPA)	选择开关 (NFPA)
@@ -1810,6 +1809,7 @@ The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
 The file was written by a newer version (format {}): data this version does not know is lost when saving	该文件由较新版本写入（格式 {}）：保存时将丢失此版本无法识别的数据
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	该文件由较新版本写入（格式 {}）：保存时可能丢失此版本无法识别的数据
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	该文件由较新版本的 OpenECraft（格式 {}）写入，此版本无法读取。请更新 OpenECraft 后打开。（{}）
 The first column must be Key	第一列必须是 Key
 The first value of a variable has to be a constant	变量的初始值必须是常量

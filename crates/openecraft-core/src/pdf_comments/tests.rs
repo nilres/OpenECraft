@@ -110,15 +110,6 @@ fn compressed_object_streams_are_read() {
 }
 
 #[test]
-fn the_pdf_export_reads_back_without_comments() {
-    let prj = demo_project();
-    let an = crate::analysis::Analysis::checked(&prj);
-    let pdf = crate::pdf::document_with(&prj, &an);
-    let a = read(pdf.as_bytes()).unwrap();
-    assert!(a.is_empty(), "cross reference links are no comments: {a:?}");
-}
-
-#[test]
 fn other_files_are_refused() {
     assert!(read(b"PK\x03\x04").is_err());
     assert!(read(b"%PDF-1.4\n%%EOF").is_err());

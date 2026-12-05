@@ -84,7 +84,7 @@ fn undo_analyses_the_project_before_the_panes_read_it() {
     }
     // A socket outlet put into a room and into the schematic of a circuit.
     let breaker = inst::breakers(&app.session.prj, &app.session.analysis.netlist).into_iter().next().expect("breaker").tag;
-    let prj = &mut app.session.prj;
+    let prj = app.session.prj.legacy_mut();
     let ri = prj.layout.enclosures.iter().position(|e| e.is_room()).expect("room");
     let (lo, _) = openecraft_core::panel::bounds(&openecraft_core::panel::outline(&prj.layout.enclosures[ri]));
     let q = openecraft_core::panel::site_poses(prj)[ri].apply([lo[0] + 10.0, 0.0, lo[1] + 1000.0]);
@@ -114,7 +114,7 @@ fn undo_from_the_ribbon_leaves_the_device_index_to_the_next_frame() {
     let devices = |app: &App| app.session.index.devices.keys().cloned().collect::<Vec<String>>();
     let before = devices(&app);
     let breaker = inst::breakers(&app.session.prj, &app.session.analysis.netlist).into_iter().next().expect("breaker").tag;
-    let prj = &mut app.session.prj;
+    let prj = app.session.prj.legacy_mut();
     let ri = prj.layout.enclosures.iter().position(|e| e.is_room()).expect("room");
     let (lo, _) = openecraft_core::panel::bounds(&openecraft_core::panel::outline(&prj.layout.enclosures[ri]));
     let q = openecraft_core::panel::site_poses(prj)[ri].apply([lo[0] + 10.0, 0.0, lo[1] + 1000.0]);

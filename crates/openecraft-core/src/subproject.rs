@@ -7,7 +7,8 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
-use std::collections::BTreeSet;
+use crate::model::prop_rows::PropRows;
+use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::subproject::{Child, Parent, Subprojects};
 
 /// Ids reserved for the new objects of one subproject.
@@ -164,11 +165,15 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     prj.fix_next_id();
     let mut pages = sub.pages.clone();
     let mut renumbered = 0;
+    // Old id (in the subproject) to new id of the objects that were renumbered.
+    let mut moved: BTreeMap<u64, u64> = BTreeMap::new();
     for pg in &mut pages {
         let mut fresh = |id: &mut u64, prj: &mut Project| {
             if !taken.insert(*id) {
+                let old = *id;
                 *id = prj.new_id();
                 taken.insert(*id);
+                moved.insert(old, *id);
                 renumbered += 1;
             }
         };
@@ -179,6 +184,11 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
         renumber!(symbols, wires, texts, shapes, dimensions, images, conn_defs, cable_defs, junctions, structure_boxes);
     }
     let pages_inserted = pages.len();
+    // The property values of the replaced pages go with them; those of the inserted ones
+    // come from the subproject (below, once the definitions are merged).
+    let removed_objects: BTreeSet<u64> = removed.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
+    prj.property_rows.remove_where(|o| removed_objects.contains(&o));
+    let inserted_objects: BTreeSet<u64> = sub.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
     for (i, pg) in pages.into_iter().enumerate() {
         prj.pages.insert(at + i, pg);
     }
@@ -220,7 +230,8 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
             None => prj.parts.push(p.clone()),
         }
     }
-    prj.property_db.merge(sub.property_db.clone());
+    crate::properties::merge_library(prj, sub.property_db.clone());
+    take_rows(prj, sub, &inserted_objects, &moved);
     crate::symlib::merge(&mut prj.symbols, crate::symlib::SymbolLibrary { symbols: sub.symbols.to_vec() });
 
     // Option assignments of the inserted pages.
@@ -247,6 +258,44 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     c.locked_before.clear();
     prj.normalize();
     Ok(Inserted { name: child.name, pages_removed: removed.len(), pages_inserted, devices: sub.devices.len(), parts: sub.parts.len(), renumbered })
+}
+
+/// Takes the property rows of the inserted pages, devices and cables from the subproject
+/// (`inserted`: the subproject's ids of the objects on its pages; `moved`: the ids that
+/// changed). The definitions of the subproject are merged already; a property is found
+/// again by its key.
+fn take_rows(prj: &mut Project, sub: &Project, inserted: &BTreeSet<u64>, moved: &BTreeMap<u64, u64>) {
+    if sub.property_rows.is_empty() {
+        return;
+    }
+    prj.sync_device_ids();
+    let schema = crate::schema::Schema::of(prj);
+    let sub_schema = crate::schema::Schema::of(sub);
+    let prop = |id: crate::properties::PropId| sub_schema.by_id(id).and_then(|d| schema.by_name(&d.key)).map(|d| d.id);
+    // The object of the project each object of the subproject is now.
+    let mut object: BTreeMap<u64, u64> = inserted.iter().map(|&id| (id, moved.get(&id).copied().unwrap_or(id))).collect();
+    for (tag, id) in &sub.names {
+        if let Some(now) = prj.device_id(tag) {
+            object.insert(*id, now);
+        }
+    }
+    for c in &sub.cables {
+        if let Some(x) = prj.cable(&c.tag) {
+            object.insert(c.id, x.id);
+        }
+    }
+    let theirs = sub.property_rows.extract(|o| object.contains_key(&o));
+    let targets: BTreeSet<u64> = object.values().copied().collect();
+    let mut taken = PropRows::default();
+    for (&old, &new) in &object {
+        for (p, index, value) in theirs.of_object(old) {
+            if let Some(p) = prop(p) {
+                taken.set(new, p, index, Some(value.clone()));
+            }
+        }
+    }
+    prj.property_rows.remove_where(|o| targets.contains(&o));
+    prj.property_rows.absorb(taken);
 }
 
 /// Gives up a subproject that is out: its pages are unlocked again and the record is

@@ -4,22 +4,31 @@
 //! simulation from the registries of `openecraft_api::Plugins`, so an extension is
 //! available everywhere at once.
 
+use crate::engine::Ctx;
 pub use crate::model::structure::LetterScheme;
 use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::issue::Issue;
+use crate::report_queries::Reader;
 use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::any::Any;
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
+/// The body of a command that works through a [`Ctx`] and so makes typed ops only.
+pub type CtxFn = dyn Fn(&mut Ctx, &Args) -> Result<Value, String> + Send + Sync;
 pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync;
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
+/// A report that declares what it reads ([`Report::reads`]).
+pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
+pub type ReadFn = dyn Fn(&Project) -> Slice + Send + Sync;
+pub type DeclaredFn = dyn Fn(&Slice) -> Vec<Issue> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 
@@ -93,15 +102,97 @@ pub struct Command {
     pub help: Text,
     pub params: Vec<Param>,
     pub effect: Effect,
+    /// What every host can call; for a command with a [`Command::ctx`] it runs that body on a
+    /// context and drops the ops.
     pub run: Arc<CommandFn>,
+    /// The body of a command that makes typed ops through a [`Ctx`] (`Registry::command_ctx`):
+    /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
+    pub ctx: Option<Arc<CtxFn>>,
 }
 
 /// Adds its issues to the project check.
+///
+/// `run` is what every host can call. `reads` says what the findings depend on: a check
+/// written as a plain function reads [`Reads::Everything`] and runs again after every
+/// change; one built with [`Check::declared`] runs again only when what it reads differs.
 #[derive(Clone)]
 pub struct Check {
     pub name: String,
     pub title: Text,
     pub run: Arc<CheckFn>,
+    pub scope: Scope,
+    pub reads: Reads,
+}
+
+/// Whether the findings of a check depend only on the objects it is asked about and their
+/// neighbours (`Local`: a run for a scope computes only those) or on the whole project
+/// (`Global`: duplicate names, completeness of a device). Default `Global`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Scope {
+    Local,
+    #[default]
+    Global,
+}
+
+/// What a check reads.
+#[derive(Clone, Default)]
+pub enum Reads {
+    /// The project and the analysis as a whole (the wrapper of an old `fn(&Project, &Analysis)`).
+    #[default]
+    Everything,
+    /// A part of the project: `read` takes it, `run` finds the issues in it alone.
+    Declared(Declared),
+}
+
+#[derive(Clone)]
+pub struct Declared {
+    pub read: Arc<ReadFn>,
+    pub run: Arc<DeclaredFn>,
+}
+
+/// The part of the project a declared check reads, compared by value.
+#[derive(Clone)]
+pub struct Slice {
+    value: Arc<dyn Any + Send + Sync>,
+    same: fn(&dyn Any, &dyn Any) -> bool,
+}
+
+impl Slice {
+    pub fn new<V: PartialEq + Send + Sync + 'static>(value: V) -> Slice {
+        Slice { value: Arc::new(value), same: |a, b| matches!((a.downcast_ref::<V>(), b.downcast_ref::<V>()), (Some(a), Some(b)) if a == b) }
+    }
+
+    pub fn get<V: 'static>(&self) -> &V {
+        self.value.downcast_ref().expect("slice read with another type than it was made with")
+    }
+}
+
+impl PartialEq for Slice {
+    fn eq(&self, other: &Self) -> bool {
+        (self.same)(&*self.value, &*other.value)
+    }
+}
+
+impl Check {
+    /// A check that reads `read` of the project and nothing else: `run` gets only that.
+    pub fn declared<V: PartialEq + Send + Sync + 'static>(name: &str, title: impl Into<Text>, read: impl Fn(&Project) -> V + Send + Sync + 'static, run: impl Fn(&V) -> Vec<Issue> + Send + Sync + 'static) -> Check {
+        let (read, run) = (Arc::new(read), Arc::new(run));
+        let (whole_read, whole_run) = (read.clone(), run.clone());
+        Check {
+            name: name.into(),
+            title: title.into(),
+            run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
+            scope: Scope::Global,
+            reads: Reads::Declared(Declared { read: Arc::new(move |prj| Slice::new(read(prj))), run: Arc::new(move |s| run(s.get::<V>())) }),
+        }
+    }
+
+    /// Marks the check as local.
+    pub fn local(mut self) -> Check {
+        self.scope = Scope::Local;
+        self
+    }
 }
 
 /// A table generated from the project (editor: Reports, command line: `report`).
@@ -113,6 +204,10 @@ pub struct Report {
     /// follows (`DIN VDE 0100-600`, `IEC 60364-6`), other names of it.
     pub keywords: Vec<String>,
     pub run: Arc<ReportFn>,
+    /// The same report for the queries, declaring through its [`Reader`] what it reads, so
+    /// that its table is kept while that stays as it is. Without it `run` is wrapped and
+    /// counts as reading everything (computed again for every analysis).
+    pub reads: Option<Arc<ReadsFn>>,
 }
 
 impl Report {
@@ -210,7 +305,22 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run) });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None });
+        self
+    }
+
+    /// Like [`Registry::command`] for a body that takes a [`Ctx`]: every change it makes is a
+    /// typed op, so the step it makes in a history keeps the ids of what it creates, deletes
+    /// and moves.
+    pub fn command_ctx(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: fn(&mut Ctx, &Args) -> Result<Value, String>) -> &mut Self {
+        self.commands.push(Command {
+            name: name.into(),
+            help: help.into(),
+            params,
+            effect: Effect::default(),
+            run: Arc::new(move |prj, args| run(&mut Ctx::new(prj), args)),
+            ctx: Some(Arc::new(run)),
+        });
         self
     }
 
@@ -223,12 +333,20 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run) });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything });
+        self
+    }
+
+    /// Says whether the check added last is local or global ([`Scope`]; global when not said).
+    pub fn scope(&mut self, scope: Scope) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.scope = scope;
+        }
         self
     }
 
     pub fn report(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
-        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run) });
+        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None });
         self
     }
 
@@ -327,6 +445,9 @@ impl Registry {
         c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m)
     }
 }
+
+mod queries;
+pub use queries::CheckQueries;
 
 #[cfg(test)]
 mod tests;

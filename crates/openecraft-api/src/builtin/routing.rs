@@ -5,8 +5,8 @@
 
 use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::parts::Part;
@@ -22,7 +22,8 @@ impl Plugin for Routing {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -34,6 +35,22 @@ pub static COMMANDS: &[Spec] = &[
         run: list_cable_parts,
     },
     Spec {
+        name: "list_routing",
+        help: tr_const!("Lists the 3D routing: routed wires, cables and tubes with lengths and status, bundles, branches, shields, routing paths, changes and problems"),
+        params: &[optional("kind", Kind::Str, tr_const!("Only wire, cable or tube"))],
+        run: list_routing,
+    },
+    Spec {
+        name: "list_cables",
+        help: tr_const!("Lists the cables of the project with type, cores, cross-section, length, part and the number of wires assigned to them"),
+        params: &[],
+        run: list_cables,
+    },
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "apply_cable_part",
         help: tr_const!("Applies a catalog part to a cable, including cores, cross-section and declared outer diameter"),
         params: &[
@@ -42,7 +59,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: apply_cable_part,
     },
-    Spec {
+    CtxSpec {
         name: "routing_rules",
         help: tr_const!("Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves, how lines are laid in rooms and the depth of slots and of lines in the floor"),
         params: &[
@@ -67,7 +84,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: routing_rules,
     },
-    Spec {
+    CtxSpec {
         name: "set_laying",
         help: tr_const!("Sets how a cable, wire or tube is laid in rooms: surface-mounted, flush-mounted in the walls along the installation zones, or in the floor; default: as the routing rules say"),
         params: &[
@@ -76,7 +93,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_laying,
     },
-    Spec {
+    CtxSpec {
         name: "installation_zones",
         help: tr_const!("Lists the installation zones flush-mounted lines run in, changes, adds or removes one, or resets them to those of DIN 18015-3"),
         params: &[
@@ -90,7 +107,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: installation_zones,
     },
-    Spec {
+    CtxSpec {
         name: "add_routing_path",
         help: tr_const!("Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer"),
         params: &[
@@ -105,7 +122,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_routing_path,
     },
-    Spec {
+    CtxSpec {
         name: "add_routing_reservation",
         help: tr_const!("Reserves space over the mounting plate: kept free of routes, or for one class only"),
         params: &[
@@ -119,19 +136,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_routing_reservation,
     },
-    Spec {
+    CtxSpec {
         name: "remove_routing_object",
         help: tr_const!("Removes a routing path or reservation"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, tr_const!("Id of the path or reservation"))],
         run: remove_routing_object,
     },
-    Spec {
-        name: "list_routing",
-        help: tr_const!("Lists the 3D routing: routed wires, cables and tubes with lengths and status, bundles, branches, shields, routing paths, changes and problems"),
-        params: &[optional("kind", Kind::Str, tr_const!("Only wire, cable or tube"))],
-        run: list_routing,
-    },
-    Spec {
+    CtxSpec {
         name: "freeze_routes",
         help: tr_const!("Freezes routes for production (kept by the recalculation while possible) or releases them"),
         params: &[
@@ -140,7 +151,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: freeze_routes,
     },
-    Spec {
+    CtxSpec {
         name: "add_control_point",
         help: tr_const!("Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything"),
         params: &[
@@ -152,7 +163,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_control_point,
     },
-    Spec {
+    CtxSpec {
         name: "move_control_point",
         help: tr_const!("Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it"),
         params: &[
@@ -165,7 +176,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: move_control_point,
     },
-    Spec {
+    CtxSpec {
         name: "remove_control_point",
         help: tr_const!("Removes a control point of the route of a wire, cable or tube, or all of them"),
         params: &[
@@ -174,7 +185,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: remove_control_point,
     },
-    Spec {
+    CtxSpec {
         name: "set_cable_shield",
         help: tr_const!("Sets the shield and the outer diameter of a cable"),
         params: &[
@@ -185,13 +196,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_cable_shield,
     },
-    Spec {
-        name: "list_cables",
-        help: tr_const!("Lists the cables of the project with type, cores, cross-section, length, part and the number of wires assigned to them"),
-        params: &[],
-        run: list_cables,
-    },
-    Spec {
+    CtxSpec {
         name: "add_cable",
         help: tr_const!("Adds a cable to the project; assign wires to it with add_cable_definition"),
         params: &[
@@ -206,7 +211,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: add_cable,
     },
-    Spec {
+    CtxSpec {
         name: "set_cable",
         help: tr_const!("Changes type, cores, cross-section, length or description of a cable; wires keep their place when the cores are renamed"),
         params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION],
@@ -231,97 +236,103 @@ fn rules_json(r: &routing3d::RoutingRules) -> Value {
     serde_json::to_value(r).unwrap_or(Value::Null)
 }
 
-fn routing_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let r = &mut prj.layout.routing;
-    if let Some(v) = a.value("wires_3d").and_then(Value::as_bool) {
-        r.wires_3d = v;
-    }
-    if let Some(v)=a.value("reuse_failed_searches").and_then(Value::as_bool) {r.reuse_failed_searches=v;}
-    for (name, field) in [
-        ("grid", &mut r.grid),
-        ("clearance", &mut r.clearance),
-        ("free_factor", &mut r.free_factor),
-        ("segregation", &mut r.segregation),
-        ("segregation_factor", &mut r.segregation_factor),
-        ("bend_wire", &mut r.bend_wire),
-        ("bend_cable", &mut r.bend_cable),
-        ("bend_tube", &mut r.bend_tube),
-        ("cut_wire", &mut r.cut_wire),
-        ("cut_cable", &mut r.cut_cable),
-        ("cut_tube", &mut r.cut_tube),
-        ("cable_reserve", &mut r.cable_reserve),
-        ("pigtail", &mut r.pigtail),
-    ] {
-        if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
-            *field = v;
+fn routing_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let r = &mut prj.layout.routing;
+        if let Some(v) = a.value("wires_3d").and_then(Value::as_bool) {
+            r.wires_3d = v;
         }
-    }
-    for (name, field, max) in [("slot_depth", &mut r.slot_depth, 200.0), ("floor_depth", &mut r.floor_depth, 300.0)] {
-        if let Some(v) = num_in(a, name, 1.0, max)? {
-            *field = v;
+        if let Some(v)=a.value("reuse_failed_searches").and_then(Value::as_bool) {r.reuse_failed_searches=v;}
+        for (name, field) in [
+            ("grid", &mut r.grid),
+            ("clearance", &mut r.clearance),
+            ("free_factor", &mut r.free_factor),
+            ("segregation", &mut r.segregation),
+            ("segregation_factor", &mut r.segregation_factor),
+            ("bend_wire", &mut r.bend_wire),
+            ("bend_cable", &mut r.bend_cable),
+            ("bend_tube", &mut r.bend_tube),
+            ("cut_wire", &mut r.cut_wire),
+            ("cut_cable", &mut r.cut_cable),
+            ("cut_tube", &mut r.cut_tube),
+            ("cable_reserve", &mut r.cable_reserve),
+            ("pigtail", &mut r.pigtail),
+        ] {
+            if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
+                *field = v;
+            }
         }
-    }
-    if let Some(l) = a.str("laying") {
-        r.laying = Laying::from_key(l).ok_or_else(|| tr_fmt!("Unknown laying: {}", l))?;
-    }
-    r.grid = r.grid.max(5.0);
-    Ok(rules_json(r))
+        for (name, field, max) in [("slot_depth", &mut r.slot_depth, 200.0), ("floor_depth", &mut r.floor_depth, 300.0)] {
+            if let Some(v) = num_in(a, name, 1.0, max)? {
+                *field = v;
+            }
+        }
+        if let Some(l) = a.str("laying") {
+            r.laying = Laying::from_key(l).ok_or_else(|| tr_fmt!("Unknown laying: {}", l))?;
+        }
+        r.grid = r.grid.max(5.0);
+        Ok(rules_json(r))
+    })
 }
 
-fn set_laying(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let key = a.req("item").trim().to_string();
-    if key.is_empty() {
-        return Err(tr_fmt!("Unknown item: {}", key));
-    }
-    match a.req("laying").trim() {
-        k if k.eq_ignore_ascii_case("default") => {
-            prj.layout.laying.remove(&key);
+fn set_laying(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let key = a.req("item").trim().to_string();
+        if key.is_empty() {
+            return Err(tr_fmt!("Unknown item: {}", key));
         }
-        k => {
-            let l = Laying::from_key(k).ok_or_else(|| tr_fmt!("Unknown laying: {}", k))?;
-            prj.layout.laying.insert(key, l);
+        match a.req("laying").trim() {
+            k if k.eq_ignore_ascii_case("default") => {
+                prj.layout.laying.remove(&key);
+            }
+            k => {
+                let l = Laying::from_key(k).ok_or_else(|| tr_fmt!("Unknown laying: {}", k))?;
+                prj.layout.laying.insert(key, l);
+            }
         }
-    }
-    Ok(json!({ "default": prj.layout.routing.laying.key(), "items": prj.layout.laying.iter().map(|(k, l)| (k.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>() }))
+        Ok(json!({ "default": prj.layout.routing.laying.key(), "items": prj.layout.laying.iter().map(|(k, l)| (k.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>() }))
+    })
 }
 
 fn zones_json(zones: &[InstallationZone]) -> Value {
     json!(zones.iter().map(|z| json!({ "name": z.name, "kind": z.kind.key(), "from": z.from, "to": z.to, "on": z.on })).collect::<Vec<_>>())
 }
 
-fn installation_zones(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let zones = &mut prj.layout.routing.zones;
-    if a.flag("reset") {
-        *zones = routing3d::german_zones();
-    }
-    if let Some(name) = a.str("name").map(str::trim).filter(|n| !n.is_empty()) {
-        let k = match zones.iter().position(|z| z.name.eq_ignore_ascii_case(name)) {
-            Some(k) => k,
-            None if a.flag("remove") => return Err(tr_fmt!("No installation zone {}", name)),
-            None => {
-                zones.push(InstallationZone { name: name.into(), on: true, ..Default::default() });
-                zones.len() - 1
+fn installation_zones(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let zones = &mut prj.layout.routing.zones;
+        if a.flag("reset") {
+            *zones = routing3d::german_zones();
+        }
+        if let Some(name) = a.str("name").map(str::trim).filter(|n| !n.is_empty()) {
+            let k = match zones.iter().position(|z| z.name.eq_ignore_ascii_case(name)) {
+                Some(k) => k,
+                None if a.flag("remove") => return Err(tr_fmt!("No installation zone {}", name)),
+                None => {
+                    zones.push(InstallationZone { name: name.into(), on: true, ..Default::default() });
+                    zones.len() - 1
+                }
+            };
+            if a.flag("remove") {
+                zones.remove(k);
+                return Ok(zones_json(zones));
             }
-        };
-        if a.flag("remove") {
-            zones.remove(k);
-            return Ok(zones_json(zones));
+            let mut z = zones[k].clone();
+            if let Some(kind) = a.str("kind") {
+                z.kind = ZoneKind::from_key(kind).ok_or_else(|| tr_fmt!("Unknown zone kind: {}", kind))?;
+            }
+            z.from = num_in(a, "from", 0.0, NO_MAX)?.unwrap_or(z.from);
+            z.to = num_in(a, "to", 0.0, NO_MAX)?.unwrap_or(z.to);
+            if let Some(on) = a.value("on").and_then(Value::as_bool) {
+                z.on = on;
+            }
+            if z.to <= z.from {
+                return Err(tr_fmt!("The zone {} ends before it starts", z.name));
+            }
+            zones[k] = z;
         }
-        let mut z = zones[k].clone();
-        if let Some(kind) = a.str("kind") {
-            z.kind = ZoneKind::from_key(kind).ok_or_else(|| tr_fmt!("Unknown zone kind: {}", kind))?;
-        }
-        z.from = num_in(a, "from", 0.0, NO_MAX)?.unwrap_or(z.from);
-        z.to = num_in(a, "to", 0.0, NO_MAX)?.unwrap_or(z.to);
-        if let Some(on) = a.value("on").and_then(Value::as_bool) {
-            z.on = on;
-        }
-        if z.to <= z.from {
-            return Err(tr_fmt!("The zone {} ends before it starts", z.name));
-        }
-        zones[k] = z;
-    }
-    Ok(zones_json(zones))
+        Ok(zones_json(zones))
+    })
 }
 
 fn classes_arg(a: &Args) -> Result<Vec<Class>, String> {
@@ -329,57 +340,63 @@ fn classes_arg(a: &Args) -> Result<Vec<Class>, String> {
     crate::builtin::common::words(list).into_iter().map(|c| Class::from_key(c).ok_or_else(|| tr_fmt!("Unknown class: {}", c))).collect()
 }
 
-fn add_routing_path(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let kind = match a.str("kind") {
-        Some(k) => PathKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown path kind: {}", k))?,
-        None => PathKind::Any,
-    };
-    let classes = classes_arg(a)?;
-    let height = a.num("height").unwrap_or(50.0);
-    let e = &prj.layout.enclosures[ei];
-    let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| e.plate_point(openecraft_core::geom::p(x, y), height)).collect();
-    if points.len() < 2 {
-        return Err(tr_fmt!("A routing path needs {} points at least", 2));
-    }
-    let id = prj.new_id();
-    let name = a.str("name").map(String::from).unwrap_or_else(|| format!("P{}", prj.layout.enclosures[ei].paths.len() + 1));
-    let path = RoutingPath { id, name, kind, points, width: num_in(a, "width", 1.0, NO_MAX)?.unwrap_or(50.0), classes, reserve: num_in(a, "reserve", 0.0, 90.0)?.unwrap_or(0.0), face: None };
-    let out = serde_json::to_value(&path).unwrap_or(Value::Null);
-    prj.layout.enclosures[ei].paths.push(path);
-    Ok(out)
+fn add_routing_path(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let kind = match a.str("kind") {
+            Some(k) => PathKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown path kind: {}", k))?,
+            None => PathKind::Any,
+        };
+        let classes = classes_arg(a)?;
+        let height = a.num("height").unwrap_or(50.0);
+        let e = &prj.layout.enclosures[ei];
+        let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| e.plate_point(openecraft_core::geom::p(x, y), height)).collect();
+        if points.len() < 2 {
+            return Err(tr_fmt!("A routing path needs {} points at least", 2));
+        }
+        let id = prj.new_id();
+        let name = a.str("name").map(String::from).unwrap_or_else(|| format!("P{}", prj.layout.enclosures[ei].paths.len() + 1));
+        let path = RoutingPath { id, name, kind, points, width: num_in(a, "width", 1.0, NO_MAX)?.unwrap_or(50.0), classes, reserve: num_in(a, "reserve", 0.0, 90.0)?.unwrap_or(0.0), face: None };
+        let out = serde_json::to_value(&path).unwrap_or(Value::Null);
+        prj.layout.enclosures[ei].paths.push(path);
+        Ok(out)
+    })
 }
 
-fn add_routing_reservation(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let mode = match a.str("mode").map(|m| m.trim().to_ascii_lowercase()) {
-        None => ReserveMode::Keepout,
-        Some(m) if m == "keepout" => ReserveMode::Keepout,
-        Some(m) => ReserveMode::For(Class::from_key(&m).ok_or_else(|| tr_fmt!("Unknown class: {}", m))?),
-    };
-    let (x, y, w, h) = (a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0), a.num("w").unwrap_or(0.0).abs(), a.num("h").unwrap_or(0.0).abs());
-    let depth = prj.layout.enclosures[ei].depth;
-    let id = prj.new_id();
-    let name = a.str("name").map(String::from).unwrap_or_else(|| format!("R{}", prj.layout.enclosures[ei].reservations.len() + 1));
-    let e = &prj.layout.enclosures[ei];
-    let (min, far) = (e.plate_point(openecraft_core::geom::p(x, y), 0.0), e.plate_point(openecraft_core::geom::p(x + w, y + h), 0.0));
-    let r = Reservation { id, name, min, max: [far[0], far[1], depth], mode };
-    let out = serde_json::to_value(&r).unwrap_or(Value::Null);
-    prj.layout.enclosures[ei].reservations.push(r);
-    Ok(out)
+fn add_routing_reservation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let mode = match a.str("mode").map(|m| m.trim().to_ascii_lowercase()) {
+            None => ReserveMode::Keepout,
+            Some(m) if m == "keepout" => ReserveMode::Keepout,
+            Some(m) => ReserveMode::For(Class::from_key(&m).ok_or_else(|| tr_fmt!("Unknown class: {}", m))?),
+        };
+        let (x, y, w, h) = (a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0), a.num("w").unwrap_or(0.0).abs(), a.num("h").unwrap_or(0.0).abs());
+        let depth = prj.layout.enclosures[ei].depth;
+        let id = prj.new_id();
+        let name = a.str("name").map(String::from).unwrap_or_else(|| format!("R{}", prj.layout.enclosures[ei].reservations.len() + 1));
+        let e = &prj.layout.enclosures[ei];
+        let (min, far) = (e.plate_point(openecraft_core::geom::p(x, y), 0.0), e.plate_point(openecraft_core::geom::p(x + w, y + h), 0.0));
+        let r = Reservation { id, name, min, max: [far[0], far[1], depth], mode };
+        let out = serde_json::to_value(&r).unwrap_or(Value::Null);
+        prj.layout.enclosures[ei].reservations.push(r);
+        Ok(out)
+    })
 }
 
-fn remove_routing_object(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let id = a.int("id").unwrap_or(0) as u64;
-    let e = &mut prj.layout.enclosures[ei];
-    let before = e.paths.len() + e.reservations.len();
-    e.paths.retain(|p| p.id != id);
-    e.reservations.retain(|r| r.id != id);
-    if e.paths.len() + e.reservations.len() == before {
-        return Err(tr_fmt!("No routing path or reservation {}", id));
-    }
-    Ok(json!({ "removed": id }))
+fn remove_routing_object(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let id = a.int("id").unwrap_or(0) as u64;
+        let e = &mut prj.layout.enclosures[ei];
+        let before = e.paths.len() + e.reservations.len();
+        e.paths.retain(|p| p.id != id);
+        e.reservations.retain(|r| r.id != id);
+        if e.paths.len() + e.reservations.len() == before {
+            return Err(tr_fmt!("No routing path or reservation {}", id));
+        }
+        Ok(json!({ "removed": id }))
+    })
 }
 
 fn list_routing(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -431,18 +448,20 @@ fn list_routing(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "items": items, "bundles": bundles, "branches": branches, "shields": shields, "paths": paths, "frozen": prj.layout.frozen.len(), "changes": changes, "problems": problems }))
 }
 
-fn freeze_routes(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let keys: Vec<String> = a.str("keys").map(|k| k.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect()).unwrap_or_default();
-    if a.flag("release") {
-        let n = routing3d::release(prj, &keys);
-        return Ok(json!({ "released": n, "frozen": prj.layout.frozen.len() }));
-    }
-    let an = Analysis::build(prj);
-    if let Some(k) = keys.iter().find(|k| an.routing.item(k).is_none_or(|i| !i.routed())) {
-        return Err(tr_fmt!("No routed item {}", k));
-    }
-    let n = routing3d::freeze(prj, &an.routing, &keys);
-    Ok(json!({ "frozen": n, "total": prj.layout.frozen.len() }))
+fn freeze_routes(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let keys: Vec<String> = a.str("keys").map(|k| k.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect()).unwrap_or_default();
+        if a.flag("release") {
+            let n = routing3d::release(prj, &keys);
+            return Ok(json!({ "released": n, "frozen": prj.layout.frozen.len() }));
+        }
+        let an = Analysis::build(prj);
+        if let Some(k) = keys.iter().find(|k| an.routing.item(k).is_none_or(|i| !i.routed())) {
+            return Err(tr_fmt!("No routed item {}", k));
+        }
+        let n = routing3d::freeze(prj, &an.routing, &keys);
+        Ok(json!({ "frozen": n, "total": prj.layout.frozen.len() }))
+    })
 }
 
 /// The control points of route `key`: the enclosure each is relative to and where.
@@ -468,46 +487,54 @@ fn control_index(a: &Args) -> Result<Option<usize>, String> {
     }
 }
 
-fn add_control_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let key = a.req("key");
-    let at = control_at(prj, a)?;
-    let an = Analysis::build(prj);
-    let n = routing3d::add_control(prj, &an.routing, key, at)?;
-    Ok(json!({ "key": key, "index": n + 1, "control_points": control_list(prj, key) }))
+fn add_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let key = a.req("key");
+        let at = control_at(prj, a)?;
+        let an = Analysis::build(prj);
+        let n = routing3d::add_control(prj, &an.routing, key, at)?;
+        Ok(json!({ "key": key, "index": n + 1, "control_points": control_list(prj, key) }))
+    })
 }
 
-fn move_control_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let key = a.req("key");
-    let index = control_index(a)?.unwrap_or(0);
-    let at = control_at(prj, a)?;
-    routing3d::move_control(prj, key, index, at)?;
-    Ok(json!({ "key": key, "index": index + 1, "control_points": control_list(prj, key) }))
+fn move_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let key = a.req("key");
+        let index = control_index(a)?.unwrap_or(0);
+        let at = control_at(prj, a)?;
+        routing3d::move_control(prj, key, index, at)?;
+        Ok(json!({ "key": key, "index": index + 1, "control_points": control_list(prj, key) }))
+    })
 }
 
-fn remove_control_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let key = a.req("key");
-    let n = routing3d::remove_control(prj, key, control_index(a)?)?;
-    Ok(json!({ "key": key, "removed": n, "control_points": control_list(prj, key) }))
+fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let key = a.req("key");
+        let n = routing3d::remove_control(prj, key, control_index(a)?)?;
+        Ok(json!({ "key": key, "removed": n, "control_points": control_list(prj, key) }))
+    })
 }
 
-fn set_cable_shield(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("cable");
-    let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
-    if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
-        c.shielded = Some(v);
-    }
-    if let Some(e) = a.str("ends") {
-        c.shield_ends = ShieldEnds::from_key(e).ok_or_else(|| tr_fmt!("Unknown shield ends: {}", e))?;
-    }
-    if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
-        c.diameter = d;
-    }
-    Ok(json!({
-        "cable": c.tag,
-        "shielded": routing3d::is_shielded(c),
-        "ends": c.shield_ends.key(),
-        "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
-    }))
+fn set_cable_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("cable");
+        let c = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
+        if let Some(v) = a.value("shielded").and_then(Value::as_bool) {
+            c.shielded = Some(v);
+        }
+        if let Some(e) = a.str("ends") {
+            c.shield_ends = ShieldEnds::from_key(e).ok_or_else(|| tr_fmt!("Unknown shield ends: {}", e))?;
+        }
+        if let Some(d) = num_in(a, "diameter", 0.0, NO_MAX)? {
+            c.diameter = d;
+        }
+        Ok(json!({
+            "cable": c.tag,
+            "shielded": routing3d::is_shielded(c),
+            "ends": c.shield_ends.key(),
+            "diameter_mm": (routing3d::cable_diameter(c) * 10.0).round() / 10.0,
+        }))
+    })
 }
 
 /// The cable part `number` of the project or the built-in catalog, taken into the project.
@@ -554,39 +581,45 @@ fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
     Ok(())
 }
 
-fn add_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.str("tag").map(str::trim).unwrap_or_default();
-    if let Some(problem) = (!tag.is_empty()).then(|| openecraft_core::ops::new_cable_problem(prj, tag)).flatten() {
-        return Err(problem);
-    }
-    let auto = openecraft_core::ops::add_cable(prj, a.str("structure").map(str::trim).unwrap_or_default());
-    let index = prj.cables.iter().position(|c| c.tag == auto).ok_or_else(|| tr_fmt!("No cable {}", auto))?;
-    if !tag.is_empty() {
-        prj.cables[index].tag = tag.into();
-    }
-    if let Some(number) = a.str("part") {
-        let part = cable_part(prj, number)?;
-        openecraft_core::ops::apply_project_cable_part(prj, index, &part);
-    }
-    edit_cable(prj, index, a)?;
-    Ok(cable_json(prj, &prj.cables[index]))
+fn add_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.str("tag").map(str::trim).unwrap_or_default();
+        if let Some(problem) = (!tag.is_empty()).then(|| openecraft_core::ops::new_cable_problem(prj, tag)).flatten() {
+            return Err(problem);
+        }
+        let auto = openecraft_core::ops::add_cable(prj, a.str("structure").map(str::trim).unwrap_or_default());
+        let index = prj.cables.iter().position(|c| c.tag == auto).ok_or_else(|| tr_fmt!("No cable {}", auto))?;
+        if !tag.is_empty() {
+            prj.cables[index].tag = tag.into();
+        }
+        if let Some(number) = a.str("part") {
+            let part = cable_part(prj, number)?;
+            openecraft_core::ops::apply_project_cable_part(prj, index, &part);
+        }
+        edit_cable(prj, index, a)?;
+        Ok(cable_json(prj, &prj.cables[index]))
+    })
 }
 
-fn set_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("cable");
-    let index = prj.cables.iter().position(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
-    edit_cable(prj, index, a)?;
-    Ok(cable_json(prj, &prj.cables[index]))
+fn set_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("cable");
+        let index = prj.cables.iter().position(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
+        edit_cable(prj, index, a)?;
+        Ok(cable_json(prj, &prj.cables[index]))
+    })
 }
 
-fn apply_cable_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag=a.req("cable");
-    let index=prj.cables.iter().position(|c|c.tag==tag).ok_or_else(||tr_fmt!("No cable {}",tag))?;
-    let part=cable_part(prj,a.req("part"))?;
-    openecraft_core::ops::apply_project_cable_part(prj,index,&part);
-    let cable=&prj.cables[index];
-    Ok(json!({"cable":cable.tag,"part":cable.part,"cable_type":cable.cable_type,"cores":cable.cores,
-              "cross_section":cable.cross_section,"diameter_mm":cable.diameter}))
+fn apply_cable_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag=a.req("cable");
+        let index=prj.cables.iter().position(|c|c.tag==tag).ok_or_else(||tr_fmt!("No cable {}",tag))?;
+        let part=cable_part(prj,a.req("part"))?;
+        openecraft_core::ops::apply_project_cable_part(prj,index,&part);
+        let cable=&prj.cables[index];
+        Ok(json!({"cable":cable.tag,"part":cable.part,"cable_type":cable.cable_type,"cores":cable.cores,
+                  "cross_section":cable.cross_section,"diameter_mm":cable.diameter}))
+    })
 }
 
 fn list_cable_parts(prj: &mut Project, _a: &Args) -> Result<Value, String> {

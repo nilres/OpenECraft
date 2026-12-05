@@ -9,7 +9,7 @@ fn placed(prj: &Project) -> (usize, u64) {
 #[test]
 fn what_the_schematic_selects_is_selected_and_picked_back() {
     let prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let mut ui = PanelUi::default();
     let item = placed(&prj);
     let pick = LayoutPick { items: vec![item], ..Default::default() };
@@ -30,7 +30,7 @@ fn what_the_schematic_selects_is_selected_and_picked_back() {
 #[test]
 fn a_cable_selected_in_the_schematic_is_its_route() {
     let prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let Some(cable) = an.routing.items.iter().find(|i| i.kind == routing3d::RouteKind::Cable) else { return };
     let mut ui = PanelUi::default();
     let pick = LayoutPick { cables: vec![cable.key.clone()], ..Default::default() };
@@ -42,7 +42,7 @@ fn a_cable_selected_in_the_schematic_is_its_route() {
 #[test]
 fn items_deleted_meanwhile_are_not_selected() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let item = placed(&prj);
     panel::remove_items(&mut prj.layout.enclosures[item.0], &[item.1]);
     let mut ui = PanelUi::default();
@@ -53,7 +53,7 @@ fn items_deleted_meanwhile_are_not_selected() {
 #[test]
 fn show_pick_brings_the_device_into_the_3d_view() {
     let prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let item = placed(&prj);
     let mut ui = PanelUi::default();
     assert!(ui.show_pick(&prj, &an, &LayoutPick { items: vec![item], ..Default::default() }, true));
@@ -65,7 +65,7 @@ fn show_pick_brings_the_device_into_the_3d_view() {
 #[test]
 fn what_another_view_deleted_leaves_the_selection() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let item = placed(&prj);
     let mut ui = PanelUi::default();
     assert!(ui.cross_select(&prj, &an, &LayoutPick { items: vec![item], ..Default::default() }));
@@ -73,19 +73,19 @@ fn what_another_view_deleted_leaves_the_selection() {
     assert_eq!(ui.selection.len(), 1, "still there");
     // Deleted in the schematic's view of the layout (another pane or window).
     panel::remove_items(&mut prj.layout.enclosures[item.0], &[item.1]);
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     ui.drop_missing(&prj, &an);
     assert!(ui.pick().is_empty());
     // A wire whose device is gone from the schematic.
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let w = an.wiring.first().unwrap().clone();
     assert!(ui.cross_select(&prj, &an, &LayoutPick { wires: vec![w.key()], ..Default::default() }));
     let tag = prj.layout.enclosures[w.enclosure].item(w.items.0).unwrap().tag.clone();
     for page in &mut prj.pages {
         page.symbols.retain(|s| s.tag != tag);
     }
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     ui.drop_missing(&prj, &an);
     assert!(ui.selected_wire.is_none());
 }
@@ -93,7 +93,7 @@ fn what_another_view_deleted_leaves_the_selection() {
 #[test]
 fn delete_completely_takes_the_device_out_of_the_pages_too() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
     let item = placed(&prj);
     let tag = prj.layout.enclosures[item.0].item(item.1).unwrap().tag.clone();
     let mut ui = PanelUi::default();

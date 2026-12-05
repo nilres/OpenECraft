@@ -8,7 +8,6 @@ use crate::session::Session;
 use crate::vault::Origin;
 use openecraft_api::builtin::integration::connector;
 use openecraft_client::vault::{item_records, Entry, Target, Upload, ROOT};
-use openecraft_core::analysis::Analysis;
 use openecraft_core::archive;
 use openecraft_core::integration;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -207,6 +206,7 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (prj, conv) = archive::read_project(&bytes)?;
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
+    s.mark_newer(&conv);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });
     if let Some(path) = a.str("path") {
         s.save(Some(path))?;
@@ -244,8 +244,8 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
         return Ok((out.into_bytes(), default));
     }
     if a.str("connector").is_some() {
-        let prj = s.project_mut()?;
-        let an = Analysis::with_builtin(prj);
+        let an = s.analysis()?;
+        let prj = s.legacy_mut()?;
         if a.req("connector") == "exchange" {
             return Ok((integration::exchange(prj, &an).into_bytes(), format!("{stem}_exchange.json")));
         }
@@ -253,6 +253,7 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
         let text = integration::export(prj, &an, c, "");
         return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension)));
     }
+    s.refuse_write()?;
     let prj = s.project()?;
     let default = match &s.vault.origin {
         Some(o) => o.name.clone(),
@@ -306,8 +307,8 @@ fn sync_items(s: &mut Session, a: &Args) -> Result<Value, String> {
     let found = s.vault.lookup(numbers)?;
     let text = item_records(&found);
     let c = integration::connector("plm").ok_or_else(|| tr_fmt!("Unknown connector: {}", "plm"))?;
-    let prj = s.project_mut()?;
-    let an = Analysis::with_builtin(prj);
+    let an = s.analysis()?;
+    let prj = s.legacy_mut()?;
     let preview = integration::import(prj, &an, c, &text, &BTreeMap::new())?;
     let applied = if a.flag("apply") { Some(integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default())) } else { None };
     Ok(json!({

@@ -3,6 +3,12 @@ use crate::geom::p;
 use crate::model::{Junction,JunctionKind,TeeDir,SymbolInst,Wire};
 use crate::symlib::{UserPin,UserSymbol};
 
+/// The query databases of the netlists and, for the project handed in, the pages they scanned
+/// again (per netlist: the bridged one and the one with the sides apart).
+fn scanning(nq:&mut NetQueries,prj:&Project)->(Netlist,usize) {
+    nq.sync(prj);let (nl,_)=nq.netlists(prj);(nl,nq.scanned()/2)
+}
+
 fn project()->Project {
     let mut prj=Project::default();
     prj.pages[0].values.insert("page.explicit_wire_junctions".into(),"true".into());
@@ -39,13 +45,13 @@ fn pasting_explicit_wires_preserves_existing_implicit_circuit_contacts() {
 #[test]
 fn wire_policy_edits_invalidate_cached_scans_and_inherit_can_restore_legacy_contacts() {
     let mut prj=project();prj.pages[0].values.clear();prj.symbols[0].pin_directions.clear();
-    let mut scans=Scans::default();let nl=Netlist::build_with(&prj,true,&mut scans);
+    let mut nq=NetQueries::default();let (nl,_)=scanning(&mut nq,&prj);
     assert_eq!(nl.wire_net[&10],nl.wire_net[&12]);
-    let _=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,0);
+    assert_eq!(scanning(&mut nq,&prj).1,0);
     prj.pages[0].wires[0].explicit_junctions=Some(true);
-    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,1);assert_ne!(nl.wire_net[&10],nl.wire_net[&12]);
+    let (nl,scanned)=scanning(&mut nq,&prj);assert_eq!(scanned,1);assert_ne!(nl.wire_net[&10],nl.wire_net[&12]);
     prj.pages[0].wires[0].explicit_junctions=None;
-    let nl=Netlist::build_with(&prj,true,&mut scans);assert_eq!(nl.wire_net[&10],nl.wire_net[&12]);
+    let (nl,_)=scanning(&mut nq,&prj);assert_eq!(nl.wire_net[&10],nl.wire_net[&12]);
 }
 
 #[test]
@@ -124,13 +130,13 @@ fn pin_directions_follow_rotation_and_mirroring_after_serialization() {
 
 #[test]
 fn scope_and_junction_edits_invalidate_cached_scans_of_explicit_pages() {
-    let mut prj=project();let mut scans=Scans::default();
-    let _=Netlist::build_with(&prj,true,&mut scans);
-    let _=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,0);
+    let mut prj=project();let mut nq=NetQueries::default();
+    scanning(&mut nq,&prj);
+    assert_eq!(scanning(&mut nq,&prj).1,0);
     prj.pages[0].symbols[0].values.insert("function.connection_scope".into(),"other".into());
-    let _=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,1,"the scope names the net");
+    assert_eq!(scanning(&mut nq,&prj).1,1,"the scope names the net");
     prj.pages[0].junctions.push(Junction::corner(p(20.,10.),TeeDir::Down,TeeDir::Right));
-    let _=Netlist::build_with(&prj,true,&mut scans);assert_eq!(scans.scanned,1,"a corner joins wires on an explicit page");
+    assert_eq!(scanning(&mut nq,&prj).1,1,"a corner joins wires on an explicit page");
 }
 
 #[test]
@@ -138,12 +144,12 @@ fn bend_invalidates_cached_sheet_contacts() {
     let mut prj = Project::default();
     let wire = |id,a,b| Wire { id, a, b, ..Default::default() };
     prj.pages[0].wires = vec![wire(1,p(0.,0.),p(40.,0.)), wire(2,p(20.,0.),p(20.,-8.))];
-    let mut scans = Scans::default();
-    let before = Netlist::build_with(&prj,true,&mut scans);
+    let mut nq = NetQueries::default();
+    let (before,_) = scanning(&mut nq,&prj);
     assert_eq!(before.wire_net[&1], before.wire_net[&2]);
     prj.pages[0].wires[0].bend = Some([p(0.,16.),p(0.,16.)]);
-    let after = Netlist::build_with(&prj,true,&mut scans);
-    assert_eq!(scans.scanned, 1);
+    let (after,scanned) = scanning(&mut nq,&prj);
+    assert_eq!(scanned, 1);
     assert_ne!(after.wire_net[&1], after.wire_net[&2]);
     assert_eq!(after.wire_net, Netlist::build(&prj,true).wire_net);
 }

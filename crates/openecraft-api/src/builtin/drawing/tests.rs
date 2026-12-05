@@ -1,4 +1,83 @@
 use super::*;
+use crate::builtin::step_testing::{changes, setup, step};
+use crate::builtin::TYPED;
+
+#[test]
+fn the_typed_drawing_commands_have_a_context_body() {
+    let (p, _) = setup();
+    for c in CTX_COMMANDS {
+        assert!(p.command(c.name).unwrap().ctx.is_some(), "{}", c.name);
+        assert!(TYPED.contains(&c.name), "{} is not typed", c.name);
+    }
+}
+
+/// Every typed drawing command, run in a chain on the demo project: only typed ops,
+/// undo and redo exact with the ids kept, the key of the page in the change set.
+#[test]
+fn drawing_commands_make_only_typed_ops() {
+    let (p, mut prj) = setup();
+    prj.pages.retain(|x| x.is_editable() && !x.locked);
+    let page = prj.pages[0].id;
+    let pg = prj.pages[0].name.clone();
+    let go = |prj: &mut Project, name: &str, args: Value| {
+        *prj = step(&p, prj, name, args, true, &[page]);
+    };
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 300, "y": 200, "tag": "-K9"}));
+    let sym = prj.pages[0].symbols.last().unwrap().id;
+    go(&mut prj, "update_symbol", json!({"page": pg, "id": sym, "x": 310, "y": 210, "function_text": "Test"}));
+    go(&mut prj, "move_items", json!({"page": pg, "ids": [sym], "dx": 20, "dy": 0}));
+    go(&mut prj, "copy_items", json!({"page": pg, "ids": [sym], "dx": 0, "dy": 40}));
+    go(&mut prj, "add_wire", json!({"page": pg, "points": [[20, 10], [60, 10]]}));
+    let wire = prj.pages[0].wires.last().unwrap().id;
+    go(&mut prj, "update_wire", json!({"page": pg, "id": wire, "number": "W77"}));
+    go(&mut prj, "move_wire_end", json!({"page": pg, "id": wire, "end": "to", "x": 80, "y": 10}));
+    go(&mut prj, "add_text", json!({"page": pg, "x": 30, "y": 30, "text": "Hello"}));
+    let text = prj.pages[0].texts.last().unwrap().id;
+    go(&mut prj, "update_text", json!({"page": pg, "id": text, "text": "Bye", "bold": true}));
+    go(&mut prj, "align_items", json!({"page": pg, "ids": [sym, text], "align": "left"}));
+    go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
+    go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
+    go(&mut prj, "add_t_junction", json!({"page": pg, "x": 40, "y": 10, "direction": "down"}));
+    go(&mut prj, "add_corner", json!({"page": pg, "x": 220, "y": 30}));
+    go(&mut prj, "add_crossing", json!({"page": pg, "x": 240, "y": 40}));
+    go(&mut prj, "add_bridge", json!({"page": pg, "x": 260, "y": 50}));
+    go(&mut prj, "delete_items", json!({"page": pg, "ids": [text]}));
+}
+
+/// Cases outside the page objects: property values of a deleted symbol, a terminal level
+/// in a placed strip and a macro that brings property definitions.
+#[test]
+fn drawing_commands_with_side_tables_are_typed() {
+    use openecraft_core::model::prop_value::PropValue;
+    use openecraft_core::properties::{all_defs, define, ObjectClass, PropDef};
+    let (p, mut prj) = setup();
+    let pi = prj.pages.iter().position(|x| x.is_editable() && !x.locked && !x.symbols.is_empty()).unwrap();
+    let page = prj.pages[pi].id;
+    let pg = prj.pages[pi].name.clone();
+    let def = PropDef { key: "user.t".into(), name: "T".into(), class: ObjectClass::Function, ..Default::default() };
+    define(&mut prj, def).unwrap();
+    let prop = all_defs(&prj).find(|d| d.key == "user.t").unwrap().id;
+    let sym = prj.pages[pi].symbols[0].id;
+    prj.property_rows.set(sym, prop, 0, Some(PropValue::Text("x".into())));
+    let after = step(&p, &prj, "delete_items", json!({"page": pg, "ids": [sym]}), true, &[page]);
+    assert!(!after.property_rows.has_object(sym));
+
+    let list = openecraft_core::strips::terminals(&prj, "-X1");
+    let three = list.iter().find(|t| t.label == "3").unwrap().clone();
+    let tpg = prj.pages[three.page].name.clone();
+    step(&p, &prj, "update_symbol", json!({"page": tpg, "id": three.id, "label": "3@2"}), true, &[]);
+
+    let ids = [sym].into_iter().collect();
+    let m = serde_json::to_value(openecraft_core::macros::capture(&prj, pi, Some(&ids), "M").unwrap()).unwrap();
+    let mut bare = openecraft_core::sample::demo_project();
+    bare.property_db.properties.clear();
+    let bare_page = bare.pages[pi].id;
+    step(&p, &bare, "insert_macro", json!({"page": pg, "macro": m.to_string(), "x": 40, "y": 40}), true, &[bare_page]);
+}
+
+fn page_svg(prj: &Project, page: usize) -> String {
+    openecraft_core::svg::page_svg_with(prj, &openecraft_analysis::builtin_analysis(prj), page)
+}
 
 #[test]
 fn core_label_preview_and_alignment_are_registered_and_guarded() {
@@ -229,10 +308,10 @@ fn attribute_block_defaults_are_exposed_placed_and_editable_after_reopen() {
     assert_eq!(defs[0]["default_values"]["function.supplementary[2]"], "Library detail");
     assert_eq!(defs[0]["property_blocks"].as_array().unwrap().len(), 1);
     let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"user:block_defaults","x":40,"y":40})).unwrap();
-    assert!(openecraft_core::svg::page_svg(s.project().unwrap(), 0).contains("Library detail"));
+    assert!(page_svg(s.project().unwrap(), 0).contains("Library detail"));
     run(&mut s, "set_properties", json!({"object":format!("function:{}", placed["id"]),"values":{"function.supplementary[2]":"Edited detail"}})).unwrap();
     let prj = Project::from_json(&s.project().unwrap().to_json()).unwrap();
-    let svg = openecraft_core::svg::page_svg(&prj, 0);
+    let svg = page_svg(&prj, 0);
     assert!(svg.contains("Edited detail") && !svg.contains("Library detail"));
     let copy = openecraft_core::symlib::from_def(&prj.symbol("user:block_defaults").unwrap(), &prj.symbols);
     assert_eq!(copy.default_values, prj.symbols[0].default_values);
@@ -254,10 +333,10 @@ fn user_symbol_function_text_defaults_are_live_after_shared_placement_and_reopen
     let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"user:function_default","x":40,"y":40})).unwrap();
     let prj = s.project().unwrap();
     assert_eq!(prj.pages[0].symbols[0].function_text, "Library default");
-    assert!(openecraft_core::svg::page_svg(prj, 0).contains("Library default"));
+    assert!(page_svg(prj, 0).contains("Library default"));
     run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"function_text":"Edited in project"})).unwrap();
     let reopened = Project::from_json(&s.project().unwrap().to_json()).unwrap();
-    let svg = openecraft_core::svg::page_svg(&reopened, 0);
+    let svg = page_svg(&reopened, 0);
     assert!(svg.contains("Edited in project") && !svg.contains("Library default"));
     assert_eq!(reopened.symbols[0].default_function_text, "Library default");
     let copied = openecraft_core::symlib::from_def(&reopened.symbol("user:function_default").unwrap(), &reopened.symbols);
@@ -360,7 +439,7 @@ fn imported_contact_can_be_placed_and_wired() {
     let symbols = &project.pages[0].symbols;
     assert_eq!(net.pin_net[&(symbols[0].id, 0)], net.pin_net[&(symbols[1].id, 0)]);
     assert_eq!(symbols[0].pins, ["1"]);
-    assert!(openecraft_core::svg::page_svg(&project, 0).contains("<circle"));
+    assert!(page_svg(&project, 0).contains("<circle"));
 }
 
 /// Messages of the project checks (like the `check` tool of the command line).
@@ -445,7 +524,7 @@ fn locked_pages_are_not_changed() {
     let mut s = new_session();
     s.project_mut().unwrap().pages[0].locked = true;
     let err = run(&mut s, "add_text", json!({ "page": "1", "x": 0, "y": 0, "text": "x" })).unwrap_err();
-    assert_eq!(err, "Page 1 is locked");
+    assert!(err.contains("released pages 1") && err.contains("start_revision"), "{err}");
 }
 
 #[test]
@@ -858,9 +937,9 @@ fn cable_core_texts_are_placed_and_reset() {
 fn wire_settings_are_shown_and_changed() {
     let mut s = new_session();
     let shown = run(&mut s, "wire_settings", json!({})).unwrap();
-    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "reroute": false }));
-    let changed = run(&mut s, "wire_settings", json!({ "jump": "Arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true })).unwrap();
-    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true }));
+    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "reroute": false, "warn_moved": false }));
+    let changed = run(&mut s, "wire_settings", json!({ "jump": "Arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true })).unwrap();
+    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true }));
     let w = &s.project().unwrap().wire_settings;
     assert_eq!((w.jump, w.jump_wire, w.tee, w.reroute), (JumpStyle::Arc, JumpWire::Horizontal, TeeStyle::LargeDot, true));
     assert!(run(&mut s, "wire_settings", json!({ "jump": "loop" })).is_err());
@@ -936,7 +1015,7 @@ fn imported_symbols_are_scaled_with_their_wires_and_keep_their_texts() {
     let net = openecraft_core::netlist::Netlist::build(&project, false);
     let symbols = &project.pages[0].symbols;
     assert_eq!(net.pin_net[&(symbols[0].id, 0)], net.pin_net[&(symbols[1].id, 0)], "the wire still ends at the connection point");
-    assert!(openecraft_core::svg::page_svg(&project, 0).contains("BIG"));
+    assert!(page_svg(&project, 0).contains("BIG"));
     assert!(run(&mut s, "update_symbol", json!({"page":"1","id":placed["id"],"scale":50})).is_err(), "out of range");
 }
 
@@ -1143,6 +1222,89 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
     assert_eq!(prj.pages.len(), pages + 1);
     let new = prj.pages.iter().find(|p| json!(p.name) == inserted["page"]).unwrap();
     assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
+}
+
+/// The remaining writing drawing commands, each one step on the empty project: only typed
+/// ops that never set the pages whole, undo and redo exact with the ids kept, the key of the
+/// page in the change set.
+#[test]
+fn the_other_drawing_commands_make_only_typed_ops() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let pg = prj.pages[0].name.clone();
+    let go = |prj: &mut Project, name: &str, args: Value| {
+        *prj = step(&p, prj, name, args, true, &[page]);
+    };
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().id;
+    go(&mut prj, "place_part", json!({"page": pg, "part": "GEN.LMP-GN-24", "x": 100, "y": 20}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 40, "y": 80, "tag": "-K1"}));
+    let k1 = last(&prj);
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 120, "y": 80, "tag": "-K2"}));
+    go(&mut prj, "place_pin_label", json!({"page": pg, "id": k1, "pin": "A2", "side": "below", "dx": 1, "dy": 2}));
+    go(&mut prj, "connect", json!({"page": pg, "from": "-K1:A2", "to": "-K2:A1"}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 40, "y": 160, "tag": "-K3"}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 120, "y": 160, "tag": "-K4"}));
+    go(&mut prj, "route", json!({"page": pg, "from": "-K3:A2", "to": "-K4:A2"}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "no", "x": 200, "y": 40}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": 200, "y": 80, "tag": "-K5"}));
+    go(&mut prj, "autoconnect", json!({"page": pg}));
+    let ids: Vec<u64> = [(250, 200), (300, 220), (380, 210)]
+        .iter()
+        .map(|(x, y)| {
+            go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "coil", "x": x, "y": y}));
+            last(&prj)
+        })
+        .collect();
+    go(&mut prj, "distribute_items", json!({"page": pg, "ids": ids}));
+    go(&mut prj, "place_symbol", json!({"page": pg, "symbol": "intr", "x": 380, "y": 80, "rotation": 270, "label": "L1_OUT"}));
+    let a = last(&prj);
+    go(&mut prj, "place_interruption_texts", json!({"page": pg, "ids": [a], "side": "above"}));
+    go(&mut prj, "add_corner", json!({"page": pg, "x": 400, "y": 120, "arms": "up right"}));
+    let corner = prj.pages[0].junctions.last().unwrap().id;
+    go(&mut prj, "update_connection_symbol", json!({"page": pg, "id": corner, "arms": "down left"}));
+}
+
+/// The commands on the symbol table and the wire settings, and the cable definition lines.
+#[test]
+fn the_symbol_table_and_cable_commands_make_only_typed_ops() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let pg = prj.pages[0].name.clone();
+    prj.symbols.push(UserSymbol { key: "user:paths".into(), func: Func::Junction, pins: vec![UserPin::default(); 3], ..Default::default() });
+    prj.symbols.push(UserSymbol { key: "user:port".into(), pins: vec![UserPin::default()], ..Default::default() });
+    for (name, area) in [("merge_symbol_definitions", "symbols"), ("set_pin_connection_directions", "symbols"), ("set_symbol_junction_paths", "symbols"), ("wire_settings", "wire_settings")] {
+        let args = match name {
+            "merge_symbol_definitions" => json!({"definitions": {"items": [{"key": "user:new", "name": "New", "pins": [{"label": "1"}]}]}}),
+            "set_pin_connection_directions" => json!({"symbol": "user:port", "pin": 0, "directions": "up,right"}),
+            "set_symbol_junction_paths" => json!({"symbol": "user:paths", "paths": {"links": [[0, 1], [0, 2]]}}),
+            _ => json!({"jump": "bridge", "tee": "large_dot"}),
+        };
+        assert!(changes(&p, &prj, name, args).contains(openecraft_core::changes::Input::Area(area)), "{name}: no key {area}");
+    }
+    let def = json!({"key": "user:new", "name": "New", "pins": [{"label": "1"}]});
+    let prj = step(&p, &prj, "merge_symbol_definitions", json!({"definitions": {"items": [def]}}), true, &[]);
+    let prj = step(&p, &prj, "set_pin_connection_directions", json!({"symbol": "user:port", "pin": 0, "directions": "up,right"}), true, &[]);
+    let prj = step(&p, &prj, "set_symbol_junction_paths", json!({"symbol": "user:paths", "paths": {"links": [[0, 1], [0, 2]]}}), true, &[]);
+    let prj = step(&p, &prj, "wire_settings", json!({"jump": "bridge", "tee": "large_dot"}), true, &[]);
+    let contact = r#"<O17 A1="17/1" A1261="0" A1262="13" A1263="0" A185="1"><P150 P20013="Q"/><P11 P20406="X1"/><S40x1201 A762="0/0"/><S61x183 A1061="0" A1063="0"><S16x1062 A161="1" A163=""/></S61x183></O17>"#;
+    let xml = format!(r#"<EplanPxfRoot Name="drive" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/>{contact}</MacroVariant></EplanPxfRoot>"#);
+    let _ = step(&p, &prj, "import_ema", json!({"xml": xml}), true, &[]);
+
+    // Five wires under a cable definition line: the cores are applied and their labels aligned.
+    let mut prj = Project::new_default();
+    for i in 0..5 {
+        prj.pages[0].wires.push(Wire { id: 100 + i, a: openecraft_core::geom::p(80. + i as f32 * 12., 60.), b: openecraft_core::geom::p(80. + i as f32 * 12., 140.), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let mut prj = step(&p, &prj, "add_cable_definition", json!({"page": pg, "points": [[70, 100], [140, 100]]}), true, &[page]);
+    let id = prj.pages[0].cable_defs.last().unwrap().id;
+    prj.cables[0].cores = "BN BK GY BU GNYE".into();
+    prj.pages[0].wires.iter_mut().for_each(|w| (w.cable, w.core) = Default::default());
+    let prj = step(&p, &prj, "apply_cable_definition", json!({"page": pg, "id": id}), true, &[page]);
+    let _ = step(&p, &prj, "align_core_labels", json!({"page": pg, "id": id, "gap": 2.0}), true, &[page]);
 }
 
 #[test]

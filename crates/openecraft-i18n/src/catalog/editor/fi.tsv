@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva,
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Tiedostonhallinnasta avattu projektitiedosto avautuu sen sijaan. Viime istunnon tallentamattomia muutoksia ei koskaan hylätä kysymättä.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Projektikansio on tiedostokansio: selain ei voi avata sitä. Muunna se ensin projektitiedostoksi (.oec).
 A reference point at the origin of the plant	Vertailupiste laitoksen origossa
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Raporttilohko luo raportin sivut, esim. yhden riviliitinkaavion rimaa kohden, ja päivittää ne.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Skenaario käyttää laitteita, antaa ajan kulua ja kertoo, mitä odotetaan; projektin tarkistus toistaa jokaisen skenaarion.
@@ -600,11 +601,11 @@ Dashed	Katkoviiva
 Dead	Jännitteetön
 Decimals	Desimaalit
 Default	Oletus
-Default (part data or definition)	Oletus (osan tiedot tai määrittely)
 Default ({})	Oletus ({})
 Default for new projects	Oletus uusille projekteille
 Default label	Oletusnimitys
 Default medium	Oletusväliaine
+Default of the definition	Määrittelyn oletus
 Default rules	Oletussäännöt
 Default values	Oletusarvot
 Define	Määritä
@@ -954,7 +955,6 @@ Formula	Kaava
 Formulas	Kaavat
 Form…	Lomake…
 Forward	Eteenpäin
-Frame	Kehys
 Frame of all pages that do not choose one	Kaikkien niiden sivujen kehys, jotka eivät valitse omaa
 Free air	Vapaa reititys
 Free air factor	Vapaan reitityksen kerroin
@@ -973,6 +973,7 @@ From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvell
 From the 3D routing	3D-reitityksestä
 From the function definition	Toimintomäärittelystä
 From the left end	Vasemmasta päästä
+From the part data	Osan tiedoista
 From the top left corner of the drawing area	Piirustusalueen vasemmasta yläkulmasta
 From – to	Mistä – mihin
 Full screen	Koko näyttö
@@ -1221,7 +1222,6 @@ Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvi
 Last {} s	Viimeiset {} s
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
-Layer	Taso
 Layer {}	Taso {}
 Layer: {}	Taso: {}
 Layers of graphics, texts, dimensions and images	Grafiikan, tekstien, mitoitusten ja kuvien tasot
@@ -2824,6 +2824,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writing…	Kirjoittaa…
+Written by a newer version (format {}): open read-only	Uudemman version kirjoittama (muoto {}): avattu vain luku -tilassa
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP
 You may only view this project.	Voit vain katsella tätä projektia.

@@ -3,10 +3,10 @@
 //! connection / cable / layer navigators.
 
 use openecraft_ui::icons::{self, Icon};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::Tool;
-use openecraft_core::graphics::{self, Layer};
+use openecraft_core::graphics::{self, Layer, LineType};
 use crate::io::Loaded;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{junctions, pin_designation};
@@ -186,7 +186,7 @@ impl App {
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !b.structure.get(*a).is_empty()).collect();
         let effective = structure::box_scope(pg, b).structure();
-        let pg = &mut self.session.prj.pages[pi];
+        let pg = &mut self.session.prj.legacy_mut().pages[pi];
         let Some(b) = pg.structure_boxes.iter_mut().find(|b| b.id == id) else { return };
         ui.label(RichText::new(tr("Structure box")).strong());
         ui.add(egui::Label::new(RichText::new(tr("Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.")).weak()).wrap());
@@ -363,7 +363,7 @@ impl App {
             b: size,
             file: openecraft_core::document::Document::new(&name, &loaded.bytes),
             px,
-            layer: self.editor.active_layer.clone(),
+            layer: graphics::new_item_layer(&self.session.prj, &self.editor.active_layer, graphics::GraphicKind::Image),
             ..Default::default()
         };
         self.editor.set_tool(Tool::Insert);
@@ -385,7 +385,7 @@ impl App {
         let names = graphics::layer_names(&self.session.prj);
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
-        let pg = &mut self.session.prj.pages[pi];
+        let pg = &mut self.session.prj.legacy_mut().pages[pi];
         if let Some(t) = pg.texts.iter_mut().find(|t| t.id == id) {
             text_properties(ui, t, &names);
             return true;
@@ -605,7 +605,7 @@ impl App {
             }
         }
         if j != before {
-            if let Some(x) = self.session.prj.pages[pi].junctions.iter_mut().find(|x| x.id == id) {
+            if let Some(x) = self.session.prj.legacy_mut().pages[pi].junctions.iter_mut().find(|x| x.id == id) {
                 *x = j.clone();
             }
         }
@@ -673,11 +673,12 @@ impl App {
         });
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let changed = cd != before;
-        if let Some(c) = self.session.prj.pages[pi].conn_defs.iter_mut().find(|c| c.id == id) {
+        if let Some(c) = self.session.prj.legacy_mut().pages[pi].conn_defs.iter_mut().find(|c| c.id == id) {
             *c = cd;
         }
         if changed || reapply {
-            conndef::apply(&mut self.session.prj, &self.session.analysis.open, pi, id);
+            self.session.analysis_now(&self.plugins);
+            conndef::apply(self.session.prj.legacy_mut(), &self.session.analysis.open, pi, id);
         }
     }
 
@@ -708,7 +709,7 @@ impl App {
             ui.label(crossed.len().to_string());
             ui.end_row();
         });
-        if let Some(c) = self.session.prj.cables.iter_mut().find(|c| c.tag == def.cable) {
+        if let Some(c) = self.session.prj.legacy_mut().cables.iter_mut().find(|c| c.tag == def.cable) {
             ui.separator();
             egui::Grid::new("cbdcable_data").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Type"));
@@ -760,12 +761,12 @@ impl App {
                 self.editor.set_tool(Tool::CableDef);
             }
         });
-        if let Some(c) = self.session.prj.pages[pi].cable_defs.iter_mut().find(|c| c.id == id) {
+        if let Some(c) = self.session.prj.legacy_mut().pages[pi].cable_defs.iter_mut().find(|c| c.id == id) {
             *c = def.clone();
         }
         if ui.button(tr("Align core labels…")).clicked() { self.start_core_label_alignment(); }
         if apply {
-            cabledef::apply(&mut self.session.prj, pi, id);
+            cabledef::apply(self.session.prj.legacy_mut(), pi, id);
             let result = cabledef::plan(&self.session.prj, pi, def.a, def.b, &def.cable);
             let ctx = ui.ctx().clone();
             if result.unassigned() > 0 { self.notify_warning(&ctx, result.summary()); }
@@ -781,7 +782,7 @@ impl App {
             let s = &self.session.prj.pages[pi].symbols[i];
             self.session.prj.symbol(&s.sym).is_some_and(|d| render::is_vertical_point(&d, s))
         });
-        let page = &mut self.session.prj.pages[pi];
+        let page = &mut self.session.prj.legacy_mut().pages[pi];
         let first = page.symbols[syms[0]].text_side;
         let same = syms.iter().all(|&i| page.symbols[i].text_side == first);
         let by_hand = syms.iter().any(|&i| page.symbols[i].label_place.is_some() || page.symbols[i].xref_place.is_some());
@@ -840,15 +841,19 @@ impl App {
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
         let pins = symbols.get(&s.sym).filter(|d| d.show_pin_labels).map_or(0, |d| d.pins.len().min(s.pins.len()));
+        let layer_names: Vec<String> = self.session.prj.layers.iter().map(|l| l.name.clone()).collect();
+        let language_codes = self.session.prj.languages.all();
+        let base_pins = symbols.get(&s.sym).map_or(0, |d| d.pins.len());
         // One row per designation place: the poles of a single-line symbol share one.
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
+        let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some();
         egui::CollapsingHeader::new(tr("Property placement")).id_salt("placement").default_open(open).show(ui, |ui| {
             let added = super::properties_ui::key_picker(ui, &self.session.prj, &classes, false, tr("➕ Place property"));
             let mut save_scheme = None;
             let mut apply_scheme = None;
-            let s = &mut self.session.prj.pages[pi].symbols[si];
+            let s = &mut self.session.prj.legacy_mut().pages[pi].symbols[si];
             ui.horizontal(|ui| {
                 if s.tag_offset.is_some() {
                     ui.weak(tr("Tag placed by hand"));
@@ -890,6 +895,22 @@ impl App {
             if let Some(i) = remove {
                 s.props.remove(i);
             }
+            let keys: Vec<String> = s.props.iter().map(|pp| pp.key.clone()).collect();
+            let mut to_all = None;
+            for (i, pp) in s.props.iter_mut().enumerate().filter(|_| remove.is_none()) {
+                let others: Vec<String> = keys.iter().enumerate().filter(|(j, k)| *j != i && **k != pp.key).map(|(_, k)| k.clone()).collect();
+                let cx = super::arrangement_ui::Context { others: &others, layers: &layer_names, languages: &language_codes, pins: base_pins };
+                super::arrangement_ui::settings(ui, i, &titles[i], pp, &cx);
+                if ui.small_button(tr_fmt!("Apply settings of {} to all schemes", titles[i])).on_hover_text(tr("Sets the text, format, box, value and unit settings of this property in every scheme of the project that places it and places the schemes again")).clicked() {
+                    to_all = Some(pp.clone());
+                }
+            }
+            if pins > 0 {
+                super::arrangement_ui::arranged(ui, "pin_labels", tr("Connection point designations"), &mut s.pin_text, true, &layer_names);
+            }
+            if contact_image {
+                super::arrangement_ui::arranged(ui, "contact_image", tr("Contact image"), &mut s.contact_text, false, &layer_names);
+            }
             if let Some(k) = added {
                 props::add(&symbols, s, &k);
             }
@@ -906,22 +927,56 @@ impl App {
                 let id = ui.scope_id().with("new_scheme");
                 let mut name: String = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();
                 ui.add(egui::TextEdit::singleline(&mut name).hint_text(tr("Scheme name")).desired_width(90.0));
-                if ui.add_enabled(!s.props.is_empty() && !name.trim().is_empty(), egui::Button::new(tr("Save as scheme"))).on_hover_text(tr("Saves the placed properties as a placement scheme of the project")).clicked() {
+                if ui.add_enabled((!s.props.is_empty() || s.pin_text.is_some() || s.contact_text.is_some()) && !name.trim().is_empty(), egui::Button::new(tr("Save as scheme"))).on_hover_text(tr("Saves the placed properties as a placement scheme of the project")).clicked() {
                     save_scheme = Some(props::capture(&symbols, s, &name));
                     name.clear();
                 }
                 ui.data_mut(|d| d.insert_temp(id, name));
             });
+            let mut make_default = false;
+            let mut drop_scheme = None;
+            ui.horizontal(|ui| {
+                if ui.add_enabled(!s.scheme.is_empty(), egui::Button::new(tr("Default for this symbol kind"))).on_hover_text(tr("New symbols of this kind get the properties of this scheme")).clicked() {
+                    make_default = true;
+                }
+            });
+            if !unused.is_empty() {
+                egui::CollapsingHeader::new(tr_fmt!("Unused schemes: {}", unused.len())).id_salt("unused schemes").show(ui, |ui| {
+                    for name in &unused {
+                        ui.horizontal(|ui| {
+                            ui.label(name);
+                            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                                drop_scheme = Some(name.clone());
+                            }
+                        });
+                    }
+                });
+            }
+            if make_default {
+                let (symbol, name) = (s.library_key().to_string(), s.scheme.clone());
+                if let Err(e) = self.session.edit(openecraft_core::engine::Origin::Editor, "set_default_property_scheme", |prj| props::set_default(prj, &symbol, &name)) {
+                    self.notify_error(&ui.ctx().clone(), e);
+                }
+            }
+            if let Some(name) = drop_scheme {
+                self.session.edit(openecraft_core::engine::Origin::Editor, "remove_property_scheme", |prj| props::remove_scheme(prj, &name));
+            }
+            if let Some(from) = to_all {
+                let result = self.session.edit(openecraft_core::engine::Origin::Editor, "edit_property_schemes", |prj| props::edit_many(prj, &[], |sc| Ok(props::take_settings(sc, &from))));
+                if let Err(e) = result {
+                    self.notify_error(&ui.ctx().clone(), e);
+                }
+            }
             if let Some(name) = apply_scheme {
                 let ids = [self.session.prj.pages[pi].symbols[si].id];
-                if let Err(e) = props::apply_to(&mut self.session.prj, &name, &ids) {
+                if let Err(e) = props::apply_to(self.session.prj.legacy_mut(), &name, &ids) {
                     self.notify_error(&ui.ctx().clone(), e);
                 }
             }
             if let Some(scheme) = save_scheme {
                 let name = scheme.name.clone();
-                match props::define_scheme(&mut self.session.prj, scheme) {
-                    Ok(()) => self.session.prj.pages[pi].symbols[si].scheme = name,
+                match props::define_scheme(self.session.prj.legacy_mut(), scheme) {
+                    Ok(()) => self.session.prj.legacy_mut().pages[pi].symbols[si].scheme = name,
                     Err(e) => self.notify_error(&ui.ctx().clone(), e),
                 }
             }
@@ -937,7 +992,7 @@ impl App {
                 while graphics::layer(&self.session.prj, &tr_fmt!("Layer {}", n)).is_some() {
                     n += 1;
                 }
-                self.session.prj.layers.push(Layer::new(&tr_fmt!("Layer {}", n)));
+                self.session.prj.legacy_mut().layers.push(Layer::new(&tr_fmt!("Layer {}", n)));
             }
             if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).on_hover_text(tr("Takes over the layers of a settings scheme, e.g. exported from another project")).clicked() {
                 self.io.open(ui.ctx(), crate::io::Purpose::SettingsScheme);
@@ -951,7 +1006,7 @@ impl App {
         // Layers only used by items get a definition so they can be switched.
         for name in graphics::layer_names(&self.session.prj) {
             if graphics::layer(&self.session.prj, &name).is_none() {
-                self.session.prj.layers.push(Layer::new(&name));
+                self.session.prj.legacy_mut().layers.push(Layer::new(&name));
             }
         }
         let counts: Vec<usize> = self.session.prj.layers.iter().map(|l| graphics::layer_count(&self.session.prj, &l.name)).collect();
@@ -974,7 +1029,7 @@ impl App {
                 ui.label(tr("(default)"));
                 ui.weak(default_count.to_string());
                 ui.end_row();
-                for (i, l) in self.session.prj.layers.iter_mut().enumerate() {
+                for (i, l) in self.session.prj.legacy_mut().layers.iter_mut().enumerate() {
                     // Hidden or locked layers cannot take new items.
                     let usable = l.visible && !l.locked;
                     ui.add_enabled_ui(usable, |ui| ui.radio_value(&mut self.editor.active_layer, l.name.clone(), ""))
@@ -1022,11 +1077,41 @@ impl App {
                         }
                     });
                     ui.end_row();
+                    ui.label("");
+                    ui.horizontal_wrapped(|ui| {
+                        let type_name = |t: LineType| match t {
+                            LineType::Solid => tr_const!("Solid"),
+                            LineType::Dashed => tr_const!("Dashed"),
+                            LineType::DashDot => tr_const!("Dash-dot"),
+                        };
+                        egui::ComboBox::from_id_salt(("layer_line_type", i)).selected_text(tr(type_name(l.line_type))).width(80.0).show_ui(ui, |ui| {
+                            for t in LineType::ALL {
+                                ui.selectable_value(&mut l.line_type, t, tr(type_name(t)));
+                            }
+                        }).response.on_hover_text(tr("Line type of the shapes and dimensions that are not dashed themselves"));
+                        ui.add(egui::DragValue::new(&mut l.weight).range(0.0..=2.0).clamp_existing_to_range(false).speed(0.05).suffix(" mm")).on_hover_text(tr("Line weight of the shapes without their own; 0 = the normal one"));
+                        ui.add(egui::DragValue::new(&mut l.text_size).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm")).on_hover_text(tr("Height of the texts of the layer; 0 = the height of the text"));
+                        ui.toggle_value(&mut l.text_bold, tr("Bold"));
+                        ui.toggle_value(&mut l.text_italic, tr("Italic"));
+                        ui.add(egui::DragValue::new(&mut l.transparency).range(0..=graphics::MAX_TRANSPARENCY).clamp_existing_to_range(false).suffix(" %")).on_hover_text(tr("Transparency: how much of the paper shows through"));
+                        ui.add(egui::TextEdit::singleline(&mut l.plot_style).desired_width(70.0).hint_text(tr("Plot style"))).on_hover_text(tr("Name of the plot style of the layer"));
+                    });
+                    ui.end_row();
                 }
             });
         });
+        ui.separator();
+        ui.label(RichText::new(tr("New items go onto these layers")).strong());
+        egui::Grid::new("default_layers").num_columns(2).show(ui, |ui| {
+            let d = &mut self.session.prj.legacy_mut().default_layers;
+            for (label, layer) in [(tr("Shapes"), &mut d.shape), (tr("Texts"), &mut d.text), (tr("Dimensions"), &mut d.dimension), (tr("Images"), &mut d.image)] {
+                ui.label(label);
+                layer_combo(ui, &format!("default_layer_{label}"), layer, &names);
+                ui.end_row();
+            }
+        });
         if let Some((old, new)) = rename {
-            graphics::rename_layer(&mut self.session.prj, &old, &new);
+            graphics::rename_layer(self.session.prj.legacy_mut(), &old, &new);
             if self.editor.active_layer == old {
                 self.editor.active_layer = new;
             }
@@ -1036,7 +1121,7 @@ impl App {
             self.notify_error(&ctx, tr(p));
         }
         if let Some(name) = remove {
-            graphics::remove_layer(&mut self.session.prj, &name);
+            graphics::remove_layer(self.session.prj.legacy_mut(), &name);
             if self.editor.active_layer == name {
                 self.editor.active_layer.clear();
             }
@@ -1096,12 +1181,13 @@ impl App {
             self.editor.selection = wires.iter().filter(|w| w.0 == self.session.page).map(|w| w.1).collect();
         }
         if let Some((pg, wid)) = define {
+            self.session.analysis_now(&self.plugins);
             if let Some(w) = self.session.prj.pages[pg].wires.iter().find(|w| w.id == wid) {
                 let mid = openecraft_core::geom::p((w.a.x + w.b.x) / 2.0, (w.a.y + w.b.y) / 2.0);
                 let mut cd = conndef::adopt(&self.session.prj, &self.session.analysis.open, pg, mid);
-                cd.id = self.session.prj.new_id();
+                cd.id = self.session.prj.legacy_mut().new_id();
                 let id = cd.id;
-                self.session.prj.pages[pg].conn_defs.push(cd);
+                self.session.prj.legacy_mut().pages[pg].conn_defs.push(cd);
                 self.goto(pg, id);
             }
         }
@@ -1111,7 +1197,7 @@ impl App {
         let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("New cable")).on_hover_text(tr("In the structure of the current page")).clicked() {
-                let tag = ops::add_cable(&mut self.session.prj, &structure);
+                let tag = ops::add_cable(self.session.prj.legacy_mut(), &structure);
                 self.editor.cable_target = tag;
             }
             if ui.button(tr("Cables…")).clicked() {
@@ -1204,10 +1290,17 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Rename device"), "rename_device", None);
         let mut open = !esc;
         let mut done = false;
+        let mut asked = None;
+        let may_start = self.remote.shared.is_none();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr_fmt!("New tag for {}", old));
             let r = ui.text_edit_singleline(&mut new);
-            let problem = rename_problem(&self.session.prj, &old, new.trim());
+            let (problem, released) = ops::rename_problem_split(&self.session.prj, &old, new.trim());
+            let offered = released.can_start_revision() && may_start;
+            let problem = problem.or_else(|| (!released.is_empty() && !offered).then(|| released.message()));
+            if offered {
+                ui.weak(tr_fmt!("The pages {} are released: renaming asks to start the next revision.", released.names.join(", ")));
+            }
             if let Some(p) = &problem {
                 ui.colored_label(crate::style::error(), p);
             }
@@ -1215,7 +1308,11 @@ impl App {
             let ok = problem.is_none();
             ui.horizontal(|ui| {
                 if (ui.add_enabled(ok, egui::Button::new(tr("Rename"))).clicked() || (enter && ok)) && new.trim() != old {
-                    ops::rename_device(&mut self.session.prj, &old, new.trim());
+                    if released.is_empty() {
+                        ops::rename_device(self.session.prj.legacy_mut(), &old, new.trim());
+                    } else {
+                        asked = Some((old.clone(), new.trim().to_string(), released.clone()));
+                    }
                     done = true;
                 }
                 if ui.button(tr("Cancel")).clicked() {
@@ -1223,17 +1320,17 @@ impl App {
                 }
             });
         });
+        if let Some((old, new, released)) = asked {
+            self.ask_next_revision("rename_device", released, move |prj| {
+                ops::rename_device(prj, &old, &new);
+                Ok(())
+            });
+        }
         if open && !done {
             self.rename_device = Some((old, new));
         }
     }
 }
-
-/// Why a device cannot be renamed to `new` (None: it can).
-pub(super) fn rename_problem(prj: &openecraft_core::model::Project, old: &str, new: &str) -> Option<String> {
-    ops::rename_problem(prj, old, new)
-}
-
 /// What the context menu of a device in the navigator asks for.
 #[derive(Clone, Copy)]
 pub(super) enum DeviceAction {

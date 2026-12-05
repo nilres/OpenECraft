@@ -701,7 +701,7 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
 
 /// Apply a PLC overview row without changing the other channels of its module.
 pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comment:&str)->Result<bool,String> {
-    use openecraft_i18n::{tr,tr_fmt};
+    use openecraft_i18n::tr_fmt;
     if let Some(index)=point.channel_index {
         let mut changed=channels::set(prj,point.id,index,"address",address)?;
         changed|=channels::set(prj,point.id,index,"symbol",symbolic)?;
@@ -711,7 +711,7 @@ pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comme
     let Some((pi,si))=prj.pages.iter().enumerate().find_map(|(pi,p)|p.symbols.iter().position(|s|s.id==point.id).map(|si|(pi,si))) else {
         return Err(tr_fmt!("No connection point {}",point.id));
     };
-    if prj.pages[pi].locked {return Err(tr("The row lies on a released page").into());}
+    if prj.pages[pi].locked {return Err(crate::model::released::Refusal::of(prj,[prj.pages[pi].id]).refuse());}
     let s=&prj.pages[pi].symbols[si];
     if !is_plc(&prj.symbol_table(),s) || prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {
         return Err(tr_fmt!("No connection point {}",point.id));

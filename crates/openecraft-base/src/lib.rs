@@ -1,0 +1,23 @@
+//! Foundation modules of the OpenECraft project model: geometry, XML, ZIP, XLSX,
+//! parameters, tables, issues, formulas, fonts, QR codes, units and raster images.
+//! They depend on nothing else of the model; `openecraft-core` re-exports them, so
+//! their paths stay `openecraft_core::<module>`. Contains no UI code.
+#![cfg_attr(not(test), warn(clippy::too_many_lines))]
+
+pub mod format_lang;
+pub mod formula;
+pub mod geom;
+pub mod issue;
+pub mod keywords;
+pub mod parallel;
+pub mod params;
+pub mod qr;
+pub mod raster;
+pub mod sexpr;
+pub mod table;
+pub mod ttf;
+pub mod units;
+pub mod wallscan;
+pub mod xlsx;
+pub mod xml;
+pub mod zip;

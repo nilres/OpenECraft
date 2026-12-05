@@ -102,7 +102,7 @@ impl Simulation {
         reg.exporter_with("simulation_pdf", tr_const!("Simulation: pages in the simulated state (PDF)"), "pdf", false, with(PAGES), move |prj, an, a| {
             let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
             let (run, _) = recorded(prj, an, a, &current(&m))?;
-            Ok(Export::Text(snapshot::pages_pdf(&run, prj, an, &pages)))
+            Ok(Export::Text(openecraft_formats::simulation::pages_pdf(&run, prj, an, &pages)))
         });
         let m = self.models.clone();
         reg.exporter_with("simulation_timing", tr_const!("Simulation: timing diagram (SVG)"), "svg", false, SIMULATE.to_vec(), move |prj, an, a| {

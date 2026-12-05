@@ -247,6 +247,7 @@ pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>
         .into_iter()
         .map(|(k, v)| (k.to_string(), v))
         .collect();
+        crate::macros::import_properties(prj, &m, false);
         let at = crate::macros::insert_page(prj, prj.pages.len().saturating_sub(1), &m, &values);
         let (function, location) = structure(prj, s);
         let pg = &mut prj.pages[at];

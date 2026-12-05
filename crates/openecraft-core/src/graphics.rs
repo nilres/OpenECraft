@@ -3,11 +3,11 @@
 
 use crate::geom::{dist_to_segment, p, P, R};
 use crate::model::*;
-pub use crate::model::graphics::Layer;
+pub use crate::model::graphics::{DefaultLayers, Layer, LineType};
 
 impl Default for Layer {
     fn default() -> Self {
-        Layer { name: String::new(), visible: true, locked: false, print: true, color: None }
+        Layer { name: String::new(), visible: true, locked: false, print: true, color: None, line_type: LineType::Solid, weight: 0.0, text_size: 0.0, text_bold: false, text_italic: false, transparency: 0, plot_style: String::new() }
     }
 }
 
@@ -32,6 +32,78 @@ pub fn locked(prj: &Project, name: &str) -> bool {
 
 pub fn color(prj: &Project, name: &str) -> Option<[u8; 3]> {
     layer(prj, name).and_then(|l| l.color)
+}
+
+/// Most the paper may show through a layer (per cent).
+pub const MAX_TRANSPARENCY: u8 = 90;
+
+/// What an item draws as on its layer: the layer's colour, weight, line type, text style
+/// and transparency, for the items that have none of their own.
+#[derive(Clone, Copy)]
+pub struct Look<'a>(Option<&'a Layer>);
+
+impl<'a> Look<'a> {
+    /// An item on no layer.
+    pub const NONE: Look<'static> = Look(None);
+
+    pub fn of(prj: &'a Project, layer: &str) -> Look<'a> {
+        Look(self::layer(prj, layer))
+    }
+
+    pub fn line_type(&self) -> LineType {
+        self.0.map_or(LineType::Solid, |l| l.line_type)
+    }
+
+    /// Line weight for an item with the weight `own` (0 = none of its own).
+    pub fn weight(&self, own: f32) -> f32 {
+        if own > 0.0 { own } else { self.0.map_or(0.0, |l| l.weight) }
+    }
+
+    /// The text with the text style of the layer.
+    pub fn text(&self, t: &TextItem) -> TextItem {
+        let Some(l) = self.0 else { return t.clone() };
+        TextItem {
+            size: if l.text_size > 0.0 { l.text_size } else { t.size },
+            bold: t.bold || l.text_bold,
+            italic: t.italic || l.text_italic,
+            ..t.clone()
+        }
+    }
+
+    /// The colour `rgb` as it shows through the transparency of the layer: mixed with
+    /// the paper (white), so that every back end draws the same.
+    pub fn blend(&self, rgb: [u8; 3]) -> [u8; 3] {
+        let t = self.0.map_or(0, |l| l.transparency.min(MAX_TRANSPARENCY)) as u32;
+        rgb.map(|c| ((c as u32 * (100 - t) + 255 * t) / 100) as u8)
+    }
+
+    pub fn transparent(&self) -> bool {
+        self.0.is_some_and(|l| l.transparency > 0)
+    }
+}
+
+/// Layer a new item of `kind` lands on: the `active` layer of the editor, otherwise the
+/// default layer of its kind when that can take items.
+pub fn new_item_layer(prj: &Project, active: &str, kind: GraphicKind) -> String {
+    if !active.is_empty() {
+        return active.to_string();
+    }
+    let d = &prj.default_layers;
+    let name = match kind {
+        GraphicKind::Shape => &d.shape,
+        GraphicKind::Text => &d.text,
+        GraphicKind::Dimension => &d.dimension,
+        GraphicKind::Image => &d.image,
+    };
+    if layer(prj, name).is_some() && shown(prj, name, false) && !locked(prj, name) { name.clone() } else { String::new() }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GraphicKind {
+    Shape,
+    Text,
+    Dimension,
+    Image,
 }
 
 /// Layer of a graphic item; None for symbols, wires and the other electrical items.
@@ -96,6 +168,12 @@ pub fn rename_layer(prj: &mut Project, old: &str, new: &str) {
     if let Some(l) = prj.layers.iter_mut().find(|l| l.name == old) {
         l.name = new.to_string();
     }
+    let d = &mut prj.default_layers;
+    for f in [&mut d.shape, &mut d.text, &mut d.dimension, &mut d.image] {
+        if f == old {
+            *f = new.to_string();
+        }
+    }
     for_each_layer_field(prj, |l| {
         if l == old {
             *l = new.to_string();
@@ -106,6 +184,12 @@ pub fn rename_layer(prj: &mut Project, old: &str, new: &str) {
 /// Removes a layer; its items move to the default layer.
 pub fn remove_layer(prj: &mut Project, name: &str) {
     prj.layers.retain(|l| l.name != name);
+    let d = &mut prj.default_layers;
+    for f in [&mut d.shape, &mut d.text, &mut d.dimension, &mut d.image] {
+        if f == name {
+            f.clear();
+        }
+    }
     for_each_layer_field(prj, |l| {
         if l == name {
             l.clear();

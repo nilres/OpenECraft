@@ -48,6 +48,7 @@ pub fn entry(file: &str, html: &str) -> Option<Entry> {
     let (first, below) = (parts.next(), parts.next());
     let listed = match (first, below) {
         (Some("symbols"), Some(below)) => crate::symbols::is_category(below),
+        (Some("reference"), Some(below)) => !crate::properties::is_property_folder(below),
         (Some("news"), Some(_)) => false,
         _ => parts.next().is_none(),
     };

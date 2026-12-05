@@ -484,7 +484,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
     let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
     let frames = lib.frames.len();
-    let (title_blocks, schemes) = forms::merge(s.project_mut()?, lib);
+    let (title_blocks, schemes) = forms::merge(s.legacy_mut()?, lib);
     Ok(json!({ "title_blocks": title_blocks, "schemes": schemes, "frames": frames }))
 }
 
@@ -511,7 +511,7 @@ fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {
     let json = s.server.library(grid::LIBRARY)?.ok_or_else(|| tr("The parts server has no grid operator profiles yet").to_string())?;
     let profiles = grid::import(&json)?;
     let ids: Vec<String> = profiles.iter().map(|p| p.id.clone()).collect();
-    grid::add_profiles(s.project_mut()?, profiles);
+    s.edit("import_grid_operators", |prj| grid::add_profiles(prj, profiles))?;
     Ok(json!({ "imported": ids }))
 }
 
@@ -671,7 +671,7 @@ fn check_updates(s: &mut Session, a: &Args) -> Result<Value, String> {
     let local = s.server.kind.update_candidates(&s.project()?.parts);
     let remote = s.server.versions(&local)?;
     let updates = portal::check_updates(&local, &remote);
-    let applied = if a.flag("apply") { portal::apply_updates(&mut s.project_mut()?.parts, &remote, &updates) } else { 0 };
+    let applied = if a.flag("apply") { portal::apply_updates(&mut s.legacy_mut()?.parts, &remote, &updates) } else { 0 };
     Ok(json!({ "updates": updates, "applied": applied }))
 }
 
@@ -727,7 +727,7 @@ fn import_eplan_symbols(s: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_core::symlib::ema;
     let path = std::path::absolute(a.req("path")).map_err(|e| e.to_string())?;
     let part = a.str("part").filter(|n| !n.is_empty());
-    let project = s.project_mut()?;
+    let project = s.legacy_mut()?;
     if path.is_file() && is_project_export(&path) {
         return symbol_definitions(project, &path, a);
     }
