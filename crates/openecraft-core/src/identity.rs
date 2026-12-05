@@ -206,18 +206,6 @@ impl Project {
         );
     }
 
-    /// Whether the text and the id of every symbol agree: a bound symbol shows the tag of its
-    /// device, and a tag that names a device is bound.
-    pub fn device_refs_agree(&self) -> bool {
-        self.refs_agree().0
-    }
-
-    /// The same for the cable symbols, wires, connection definitions and cable definitions and
-    /// their cables.
-    pub fn cable_refs_agree(&self) -> bool {
-        self.refs_agree().1
-    }
-
     /// Whether the symbols agree with their devices and the cable holders with their cables, in
     /// one walk over the project: `(devices, cables)`.
     pub fn refs_agree(&self) -> (bool, bool) {
