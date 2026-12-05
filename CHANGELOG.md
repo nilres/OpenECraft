@@ -435,9 +435,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   Projects that use the new aspects or letter codes are written in file format 3. New
   structure templates for a manufacturing line, a power supply system and a building.
   The website explains reference designations and the letters of the edition of 2019.
-- **Closing a pane's window closes its panes** (#469): the close button of a window
-  opened with *Open in new window* put its panes (the symbol editor, say) back into the
-  main window as tabs. They now close, like with the close buttons of their tabs.
 - **Auto-connect wires every pole** (#338): placing or moving a multi-pole symbol
   such as a 3- or 4-pole main contact under another one drew a wire for the middle pole
   only, because the outer poles of the wide symbol were taken to face sideways. The
