@@ -122,7 +122,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Altera o nome, a posição, o tamanho, o tipo ou os artigos de um plano de montagem; o que está montado nele move-se com ele
 Changes the properties of a wire	Altera as propriedades de um fio
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Altera o sistema, o tamanho e os componentes de um gabinete (base, lados acoplados, placa de entrada de cabos); os itens ancorados acompanham
-Check {} failed: {}	A verificação {} falhou: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifica o layout do painel: colisões, distâncias (montagem, ventilação, EMC), espaço de serviço, alturas acima do piso, classes de colisão, temperaturas e fabricabilidade
 Checks the project (errors, warnings, hints)	Verifica o projeto (erros, avisos, dicas)
 Checks the project and explains its errors and warnings	Verifica o projeto e explica seus erros e avisos

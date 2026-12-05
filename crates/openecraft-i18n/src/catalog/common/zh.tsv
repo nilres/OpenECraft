@@ -72,6 +72,7 @@ Changing the data or the results afterwards takes the signature away.	之后修�
 Channel	通道
 Characteristic	特性
 Check settings	检查设置
+Check {} failed: {}	检查 {} 失败：{}
 Checks	检查
 Circuit	回路
 Circuit breaker	断路器

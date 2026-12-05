@@ -3,20 +3,25 @@
 //! A report that declares what it reads ([`Report::reads`] and [`Report::areas`], through a
 //! [`Reader`]) is computed again only when one of those areas or the language changed;
 //! the others (the old `fn(&Project, &Analysis)`) are wrapped: they read everything, so
-//! they are computed again with every analysis, as before.
+//! they are computed again with every analysis, as before. The checks declare their reads
+//! the same way ([`crate::ext::Reads::Declared`], through the same [`Reader`]).
 
 use crate::analysis::Analysis;
-use crate::ext::Report;
+use crate::ext::{Report, Slice};
 use crate::index::Index;
+use crate::model::forms::Forms;
+use crate::model::project_template::TemplateDefinition;
 use crate::model::{Layout, Page, Project, Section};
 use crate::netlist::{Connection, Netlist};
 use crate::parts::Part;
+use crate::production::Ends;
 use crate::table::Table;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::cell::Cell;
 use std::sync::{Arc, Mutex};
 
-/// A part of the project or of its analysis a report can declare to read ([`Report::areas`]).
+/// A part of the project or of its analysis a report or a check can declare to read ([`Report::areas`],
+/// [`crate::ext::Declared::areas`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Area {
     /// The panel layout (`Project::layout`).
@@ -37,7 +42,16 @@ pub enum Area {
     Connections,
     /// `Analysis::index`.
     Index,
+    /// `Analysis::ends`: the wires ending at each connection point.
+    Ends,
+    /// The title blocks and report forms (`Project::forms`), not part of [`Area::Rest`].
+    Forms,
+    /// The project template: its parameters and formulas (`Project::template`), not part of [`Area::Rest`].
+    Template,
 }
+
+/// How many areas there are.
+const AREAS: usize = 11;
 
 /// The pages and the sections, one input.
 type Pages = (Vec<Page>, Vec<Section>);
@@ -72,18 +86,26 @@ pub struct Reader<'a> {
     db: Option<&'a Db>,
     /// The areas the report declared.
     areas: &'a [Area],
+    /// The part of the project a check of [`crate::ext::Check::declared`] reads, compared by value.
+    slice: Option<&'a Slice>,
 }
 
 thread_local! {
-    /// The areas the report being computed read although it did not declare them: a bug of the
-    /// report that [`ReportDb::undeclared`] shows to the tests (the table of the run is still made).
+    /// The areas the report or check being computed read although it did not declare them: a bug
+    /// that [`ReportDb::undeclared`] and [`crate::ext::CheckQueries::undeclared`] show to the tests
+    /// (the table or the issues of the run are still made).
     static UNDECLARED: Cell<Vec<Area>> = const { Cell::new(Vec::new()) };
 }
 
 impl<'a> Reader<'a> {
     /// A reader that records nothing, for a report run apart from the queries.
     pub fn plain(prj: &'a Project, an: &'a Analysis) -> Reader<'a> {
-        Reader { prj, an, db: None, areas: &[] }
+        Reader { prj, an, db: None, areas: &[], slice: None }
+    }
+
+    /// A reader that records the reads in `db` (a query of a report or a check).
+    pub(crate) fn recording(prj: &'a Project, an: &'a Analysis, db: &'a Db, areas: &'a [Area], slice: Option<&'a Slice>) -> Reader<'a> {
+        Reader { prj, an, db: Some(db), areas, slice }
     }
 
     fn read(&self, area: Area) {
@@ -98,17 +120,7 @@ impl<'a> Reader<'a> {
             return;
         }
         // Only the read is recorded; the value is in the project or the analysis.
-        match area {
-            Area::Layout => db.input::<_, Arc<Layout>>("layout", &()).map(drop),
-            Area::Parts => db.input::<_, Arc<Vec<Part>>>("parts", &()).map(drop),
-            Area::Pages => db.input::<_, Arc<Pages>>("report_pages", &()).map(drop),
-            Area::Rest => db.input::<_, Arc<Project>>("report_rest", &()).map(drop),
-            Area::Netlist => db.input::<_, Arc<Netlist>>("report_netlist", &()).map(drop),
-            Area::Open => db.input::<_, Arc<Netlist>>("report_open", &()).map(drop),
-            Area::Connections => db.input::<_, Arc<Vec<Connection>>>("report_connections", &()).map(drop),
-            Area::Index => db.input::<_, Arc<Index>>("report_index", &()).map(drop),
-        }
-        .ok();
+        db.input::<_, u64>("area", &(area as u64)).ok();
     }
 
     /// The project, for a report that reads only `areas` of it (and the language):
@@ -130,7 +142,9 @@ impl<'a> Reader<'a> {
                 Area::Layout => view.layout = self.prj.layout.clone(),
                 Area::Parts => view.parts = self.prj.parts.clone(),
                 Area::Pages => (view.pages, view.sections) = (self.prj.pages.clone(), self.prj.sections.clone()),
-                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index => {}
+                Area::Forms => view.forms = self.prj.forms.clone(),
+                Area::Template => view.template = self.prj.template.clone(),
+                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends => {}
             }
         }
         view
@@ -159,6 +173,22 @@ impl<'a> Reader<'a> {
         self.read(Area::Index);
         &self.an.index
     }
+
+    /// The wires ending at each connection point.
+    pub fn ends(&self) -> &'a Ends {
+        self.read(Area::Ends);
+        &self.an.ends
+    }
+
+    /// The part of the project a check made with [`crate::ext::Check::declared`] reads.
+    pub fn slice<V: 'static>(&self) -> &'a V {
+        self.slice.expect("a slice is read by a check of Check::declared").get()
+    }
+}
+
+/// The areas the report or check being computed read without declaring them, taken.
+pub(crate) fn take_undeclared() -> Vec<Area> {
+    UNDECLARED.take()
 }
 
 type Context = (*const Project, *const Analysis);
@@ -187,7 +217,7 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
             if r.stamp.is_some() {
                 db.input::<_, u64>("report_stamp", &name)?;
             }
-            reads(&Reader { prj, an, db: Some(db), areas: &r.areas })
+            reads(&Reader::recording(prj, an, db, &r.areas, None))
         }
         None => {
             // Wrapped: reads everything, so every analysis is a change.
@@ -198,8 +228,8 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
     Ok(table.unwrap_or_default())
 }
 
-/// The copies of what the declared reports read, as they were last set as inputs.
-#[derive(Default)]
+/// The copies of what the declared reports or checks read, as they were last compared.
+#[derive(Clone, Default)]
 struct Copies {
     layout: Option<Arc<Layout>>,
     parts: Option<Arc<Vec<Part>>>,
@@ -209,14 +239,66 @@ struct Copies {
     open: Option<Arc<Netlist>>,
     connections: Option<Arc<Vec<Connection>>>,
     index: Option<Arc<Index>>,
+    ends: Option<Arc<Ends>>,
+    forms: Option<Arc<Forms>>,
+    template: Option<Arc<TemplateDefinition>>,
 }
 
-/// Sets `name` to a new copy when `same` says the held one is not what the project has now.
-fn keep<V: PartialEq + Send + Sync + 'static>(db: &mut Db, held: &mut Option<Arc<V>>, name: &'static str, same: impl FnOnce(&V) -> bool, now: impl FnOnce() -> V) {
-    if !held.as_deref().is_some_and(same) {
-        let copy = Arc::new(now());
-        *held = Some(copy.clone());
-        db.set_input(name, &(), copy, Durability::Low);
+/// Takes a new copy when `same` says the held one is not what the project has now; true when it did.
+fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl FnOnce() -> V) -> bool {
+    if held.as_deref().is_some_and(same) {
+        return false;
+    }
+    *held = Some(Arc::new(now()));
+    true
+}
+
+/// The areas of a project and its analysis as inputs of a query database: each area is the input
+/// `area(n)`, a number raised whenever the area differs from the copy compared last.
+#[derive(Clone, Default)]
+pub(crate) struct Areas {
+    copies: Copies,
+    numbers: [u64; AREAS],
+    /// The analysis each derived copy (netlist, open netlist, connections, index, ends) was last compared for.
+    derived: [u64; 5],
+}
+
+impl Areas {
+    /// Compares the copies of `areas` with `prj` and `an`, raising the number of each that changed.
+    pub(crate) fn sync(&mut self, prj: &Project, an: &Analysis, areas: &[Area]) {
+        let c = &mut self.copies;
+        // What the analysis derived is compared once for each analysis, not for each call (always for an
+        // analysis that was not built).
+        let mut changed = |slot: usize| an.id == 0 || std::mem::replace(&mut self.derived[slot], an.id) != an.id;
+        for area in areas {
+            let new = match area {
+                Area::Layout => keep(&mut c.layout, |l| *l == prj.layout, || prj.layout.clone()),
+                Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
+                Area::Pages => keep(&mut c.pages, |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
+                Area::Rest => {
+                    let now = rest(prj);
+                    let same = c.rest.as_deref() == Some(&now);
+                    keep(&mut c.rest, |_| same, || now)
+                }
+                Area::Forms => keep(&mut c.forms, |f| *f == prj.forms, || prj.forms.clone()),
+                Area::Template => keep(&mut c.template, |t| *t == prj.template, || prj.template.clone()),
+                Area::Netlist => keep(&mut c.netlist, |v| !changed(0) || *v == an.netlist, || an.netlist.clone()),
+                Area::Open => keep(&mut c.open, |v| !changed(1) || *v == an.open, || an.open.clone()),
+                Area::Connections => keep(&mut c.connections, |v| !changed(2) || *v == an.connections, || an.connections.clone()),
+                Area::Index => keep(&mut c.index, |v| !changed(3) || *v == an.index, || an.index.clone()),
+                Area::Ends => keep(&mut c.ends, |v| !changed(4) || *v == an.ends, || an.ends.clone()),
+            };
+            if new {
+                self.numbers[*area as usize] += 1;
+            }
+        }
+    }
+
+    /// Sets the inputs of `areas` in `db` to their numbers.
+    pub(crate) fn set(&self, db: &mut Db, areas: &[Area]) {
+        for area in areas {
+            db.set_input("area", &(*area as u64), self.numbers[*area as usize], Durability::Low);
+        }
     }
 }
 
@@ -225,36 +307,9 @@ struct Inner {
     db: Db,
     /// The analysis the inputs were last set for.
     synced: u64,
-    /// The analysis each derived copy (netlist, open netlist, connections, index) was last compared for.
-    derived: [u64; 4],
-    copies: Copies,
+    areas: Areas,
     /// Areas declared reports read without declaring them, for tests.
     undeclared: Vec<(String, Area)>,
-}
-
-impl Inner {
-    /// Brings the inputs of the areas `r` declares up to date with `prj` and `an`.
-    fn sync(&mut self, prj: &Project, an: &Analysis, r: &Report) {
-        let (db, c) = (&mut self.db, &mut self.copies);
-        let mut changed = |slot: usize| std::mem::replace(&mut self.derived[slot], an.id) != an.id;
-        for area in &r.areas {
-            match area {
-                Area::Layout => keep(db, &mut c.layout, "layout", |l| *l == prj.layout, || prj.layout.clone()),
-                Area::Parts => keep(db, &mut c.parts, "parts", |p| *p == prj.parts, || prj.parts.clone()),
-                Area::Pages => keep(db, &mut c.pages, "report_pages", |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
-                Area::Rest => {
-                    let now = rest(prj);
-                    let same = c.rest.as_deref() == Some(&now);
-                    keep(db, &mut c.rest, "report_rest", |_| same, || now)
-                }
-                // What the analysis derived is compared once for each analysis, not for each call.
-                Area::Netlist => keep(db, &mut c.netlist, "report_netlist", |v| !changed(0) || *v == an.netlist, || an.netlist.clone()),
-                Area::Open => keep(db, &mut c.open, "report_open", |v| !changed(1) || *v == an.open, || an.open.clone()),
-                Area::Connections => keep(db, &mut c.connections, "report_connections", |v| !changed(2) || *v == an.connections, || an.connections.clone()),
-                Area::Index => keep(db, &mut c.index, "report_index", |v| !changed(3) || *v == an.index, || an.index.clone()),
-            }
-        }
-    }
 }
 
 /// The report queries of a project, shared by the analyses built one after the other
@@ -301,7 +356,8 @@ impl ReportDb {
             s.db.set_input("analysis", &(), an.id, Durability::Low);
         }
         // Every call: the report reads `prj`, which may be newer than the analysis.
-        s.sync(prj, an, r);
+        s.areas.sync(prj, an, &r.areas);
+        s.areas.set(&mut s.db, &r.areas);
         if let Some(stamp) = &r.stamp {
             s.db.set_input("report_stamp", &r.name, stamp(), Durability::Low);
         }

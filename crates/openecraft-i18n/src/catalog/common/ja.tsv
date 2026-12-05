@@ -72,6 +72,7 @@ Changing the data or the results afterwards takes the signature away.	後から�
 Channel	チャンネル
 Characteristic	特性
 Check settings	チェックの設定
+Check {} failed: {}	チェック {} が失敗しました: {}
 Checks	チェック
 Circuit	回路
 Circuit breaker	遮断器
