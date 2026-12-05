@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = valoare tipică pentru puterea nominală
 0: no wrapping	0: fără rupere a rândurilor
 1 cable duct	1 canal de cablu
+1 connection drawn automatically	1 conexiune desenată automat
 1 device	1 aparat
 1 door	1 ușă
 1 project on the server	1 proiect pe server
@@ -239,6 +240,7 @@ At the top level	La nivelul superior
 Attach an enclosure here	Alătură aici o carcasă
 Author	Autor
 Auto-connect	Conectare automată
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Conectarea automată nu a găsit niciun punct de conexiune liber în fața brațelor sale: desenați firele lipsă până la el, sau plasați-l în linie cu puncte de conexiune libere
 Auto-connect selection	Conectare automată selecție
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automat (din definiția potențialului)
@@ -760,7 +762,7 @@ Draw inner walls	Desenează pereți interiori
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Desenați limita terenului în planul de situație: clic pe colțuri, pe primul sau apăsați Enter pentru a închide; toate clădirile trebuie să rămână în interior
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Desenați limita terenului în planul de situație; toate clădirile trebuie să rămână în interior
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Desenați pagina singur: grafică pentru fiecare pagină și un desen de rând repetat pentru fiecare rând; textele preiau coloanele ca substituenți
-Draw the three wires of the T-junction to it: one in its direction and two across	Desenați cele trei fire ale piesei T până la ea: unul în direcția ei și două transversal
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Desenați cele trei fire ale piesei T până la ea, sau activați conectarea automată și plasați-o în fața unor puncte de conexiune libere
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Desenați cele două fire ale colțului până la el, sau activați conectarea automată și plasați-l în fața unor puncte de conexiune libere
 Draw walls	Desenează pereți
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Desenați fire în toate cele patru direcții până la ea, sau activați conectarea automată și plasați-o în fața unor puncte de conexiune libere

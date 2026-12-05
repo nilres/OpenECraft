@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 定格容量の標準値
 0: no wrapping	0: 折り返しなし
 1 cable duct	配線ダクト 1
+1 connection drawn automatically	1 件の接続を自動的に描画しました
 1 device	デバイス 1
 1 door	ドア 1
 1 project on the server	サーバー上のプロジェクト: 1 件
@@ -237,6 +238,7 @@ At the top level	最上位
 Attach an enclosure here	ここに筐体を連結
 Author	作成者
 Auto-connect	自動接続
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	自動接続はその分岐に向き合う空き接続点を見つけられませんでした：不足している接続線をここまで描くか、空き接続点と一直線上に置いてください
 Auto-connect selection	選択範囲を自動接続
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	自動 (電位定義から)
@@ -749,7 +751,7 @@ Draw inner walls	内壁を描く
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	配置図に敷地境界を描きます：頂点をクリックし、最初の頂点をクリックするか Enter で閉じます。すべての建物は内側に収める必要があります
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	配置図に敷地境界を描きます。すべての建物はその内側に収める必要があります
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	ページを自分で描画します: 全ページ共通のグラフィックと、行ごとに繰り返される行図形。テキストでは列をプレースホルダーとして使用できます
-Draw the three wires of the T-junction to it: one in its direction and two across	T分岐の3本の接続線をここまで描いてください：1本はその方向に、2本は横方向に
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T分岐の3本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	コーナーの2本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
 Draw walls	壁を描く
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	4方向すべてから接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください

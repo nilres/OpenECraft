@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = mitoitustehon tyypillinen arvo
 0: no wrapping	0: ei rivitystä
 1 cable duct	1 johtokouru
+1 connection drawn automatically	1 yhteys piirretty automaattisesti
 1 device	1 laite
 1 door	1 ovi
 1 project on the server	1 projekti palvelimella
@@ -239,6 +240,7 @@ At the top level	Ylimmällä tasolla
 Attach an enclosure here	Liitä kotelo tähän
 Author	Tekijä
 Auto-connect	Automaattiyhdistys
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automaattiyhdistys ei löytänyt vapaata liitäntäpistettä sen haarojen vastapäätä: piirrä puuttuvat johtimet siihen tai sijoita se samalle linjalle vapaiden liitäntäpisteiden kanssa
 Auto-connect selection	Yhdistä valinta automaattisesti
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automaattinen (potentiaalin määrityksestä)
@@ -769,7 +771,7 @@ Draw inner walls	Piirrä väliseinät
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen: napsauta kulmia, ensimmäistä tai paina Enter sulkeaksesi; kaikkien rakennusten on oltava sisäpuolella
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen; kaikkien rakennusten on oltava sen sisällä
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Piirrä sivu itse: grafiikka jokaiselle sivulle ja rivipiirros, joka toistetaan jokaiselle riville; tekstit käyttävät sarakkeita paikkamerkkeinä
-Draw the three wires of the T-junction to it: one in its direction and two across	Piirrä T-haaran kolme johdinta siihen: yksi sen suunnassa ja kaksi poikittain
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Piirrä T-haaran kolme johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Piirrä kulman kaksi johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
 Draw walls	Piirrä seinät
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Piirrä siihen johtimet kaikista neljästä suunnasta tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä

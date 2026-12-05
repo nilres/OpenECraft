@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = типовое значение для номинальной мощности
 0: no wrapping	0: без переноса
 1 cable duct	1 кабельный канал
+1 connection drawn automatically	Автоматически нарисовано соединений: 1
 1 device	1 устройство
 1 door	1 дверь
 1 project on the server	1 проект на сервере
@@ -239,6 +240,7 @@ At the top level	На верхнем уровне
 Attach an enclosure here	Пристроить здесь шкаф
 Author	Автор
 Auto-connect	Автосоединение
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автосоединение не нашло свободных точек подключения напротив его ветвей: проведите к нему недостающие провода или поставьте его на одной линии со свободными точками подключения
 Auto-connect selection	Автосоединение выделенного
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Автоматически (из определения потенциала)
@@ -759,7 +761,7 @@ Draw inner walls	Рисовать внутренние стены
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Нарисовать границу участка на генплане: щёлкайте по углам, по первому или Enter, чтобы замкнуть; все здания должны оставаться внутри
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Нарисовать границу участка на генплане; все здания должны оставаться внутри неё
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Нарисуйте лист сами: графика для каждого листа и чертёж строки, повторяемый для каждой строки; тексты принимают столбцы как заполнители
-Draw the three wires of the T-junction to it: one in its direction and two across	Проведите к Т-образному узлу его три провода: один в его направлении и два поперёк
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Проведите к Т-образному узлу его три провода или включите автосоединение и поставьте его напротив свободных точек подключения
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Проведите к углу его два провода или включите автосоединение и поставьте его напротив свободных точек подключения
 Draw walls	Рисовать стены
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Проведите к нему провода во всех четырёх направлениях или включите автосоединение и поставьте его напротив свободных точек подключения

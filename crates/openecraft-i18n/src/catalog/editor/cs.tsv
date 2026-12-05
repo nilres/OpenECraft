@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typická hodnota jmenovitého výkonu
 0: no wrapping	0: bez zalomení
 1 cable duct	1 kabelový kanál
+1 connection drawn automatically	Automaticky nakresleno 1 spojení
 1 device	1 přístroj
 1 door	1 dveře
 1 project on the server	1 projekt na serveru
@@ -239,6 +240,7 @@ At the top level	Na nejvyšší úrovni
 Attach an enclosure here	Připojit sem skříň
 Author	Autor
 Auto-connect	Automatické propojení
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatické propojení nenašlo žádný volný připojovací bod naproti jeho ramenům: nakreslete k němu chybějící vodiče, nebo ho umístěte do řady s volnými připojovacími body
 Auto-connect selection	Automaticky propojit výběr
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automaticky (z definice potenciálu)
@@ -760,7 +762,7 @@ Draw inner walls	Kreslit vnitřní stěny
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu: klikněte na rohy, na první nebo stiskněte Enter pro uzavření; všechny budovy musí zůstat uvnitř
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu; všechny budovy musí zůstat uvnitř
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Nakreslete stránku sami: grafika pro každou stránku a kresba řádku opakovaná pro každý řádek; texty přebírají sloupce jako zástupné symboly
-Draw the three wires of the T-junction to it: one in its direction and two across	Nakreslete k T-kusu jeho tři vodiče: jeden v jeho směru a dva napříč
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k T-kusu jeho tři vodiče, nebo zapněte automatické propojení a umístěte ho naproti volným připojovacím bodům
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k rohu jeho dva vodiče, nebo zapněte automatické spojování a umístěte ho naproti volným připojovacím bodům
 Draw walls	Kreslit stěny
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k němu vodiče ve všech čtyřech směrech, nebo zapněte automatické spojování a umístěte ho naproti volným připojovacím bodům

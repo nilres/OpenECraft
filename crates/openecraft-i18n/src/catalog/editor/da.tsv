@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typisk værdi for mærkeeffekten
 0: no wrapping	0: ingen ombrydning
 1 cable duct	1 kabelkanal
+1 connection drawn automatically	1 forbindelse tegnet automatisk
 1 device	1 enhed
 1 door	1 dør
 1 project on the server	1 projekt på serveren
@@ -239,6 +240,7 @@ At the top level	På øverste niveau
 Attach an enclosure here	Sammenbyg en kapsling her
 Author	Forfatter
 Auto-connect	Autoforbind
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autoforbind fandt intet frit tilslutningspunkt over for dets arme: tegn de manglende ledere til det, eller placer det på linje med frie tilslutningspunkter
 Auto-connect selection	Autoforbind markering
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatisk (fra potentialedefinitionen)
@@ -760,7 +762,7 @@ Draw inner walls	Tegn indervægge
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Tegn grundgrænsen i situationsplanen: klik på hjørnerne, på det første eller tryk Enter for at lukke; alle bygninger skal ligge inden for
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Tegn grundgrænsen i situationsplanen; alle bygninger skal ligge inden for den
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Tegn selv siden: grafik til hver side og en rækketegning, der gentages for hver række; tekster bruger kolonnerne som pladsholdere
-Draw the three wires of the T-junction to it: one in its direction and two across	Tegn T-stykkets tre ledere til det: en i dets retning og to på tværs
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Tegn T-stykkets tre ledere til det, eller slå automatisk forbindelse til og placer det over for frie tilslutningspunkter
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Tegn hjørnets to ledere til det, eller slå automatisk forbindelse til og placer det over for frie tilslutningspunkter
 Draw walls	Tegn vægge
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Tegn ledere i alle fire retninger til den, eller slå automatisk forbindelse til og placer den over for frie tilslutningspunkter

@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = valore tipico della potenza nominale
 0: no wrapping	0: nessun a capo
 1 cable duct	1 canalina
+1 connection drawn automatically	1 collegamento disegnato automaticamente
 1 device	1 dispositivo
 1 door	1 porta
 1 project on the server	1 progetto sul server
@@ -239,6 +240,7 @@ At the top level	Al livello superiore
 Attach an enclosure here	Affianca qui un involucro
 Author	Autore
 Auto-connect	Collegamento automatico
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Il collegamento automatico non ha trovato alcun punto di collegamento libero di fronte ai suoi bracci: disegna i conduttori mancanti fino a esso, oppure collocalo in linea con punti di collegamento liberi
 Auto-connect selection	Collega automaticamente la selezione
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatico (dalla definizione del potenziale)
@@ -760,7 +762,7 @@ Draw inner walls	Disegna pareti interne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria: clicca sui vertici, sul primo o premi Invio per chiudere; tutti gli edifici devono restare all'interno
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria; tutti gli edifici devono restare all'interno
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Disegna tu la pagina: grafica per ogni pagina e un disegno di riga ripetuto per ogni riga; i testi usano le colonne come segnaposto
-Draw the three wires of the T-junction to it: one in its direction and two across	Disegna i tre conduttori del pezzo a T fino a esso: uno nella sua direzione e due trasversali
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Disegna i tre conduttori del pezzo a T fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Disegna i due conduttori dell'angolo fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
 Draw walls	Disegna pareti
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Disegna conduttori nelle quattro direzioni fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi

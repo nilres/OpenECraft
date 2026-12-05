@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = wartość typowa dla mocy znamionowej
 0: no wrapping	0: bez zawijania
 1 cable duct	1 korytko kablowe
+1 connection drawn automatically	Automatycznie narysowano 1 połączenie
 1 device	1 urządzenie
 1 door	1 drzwi
 1 project on the server	1 projekt na serwerze
@@ -239,6 +240,7 @@ At the top level	Na najwyższym poziomie
 Attach an enclosure here	Dołącz tu obudowę
 Author	Autor
 Auto-connect	Autołączenie
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autołączenie nie znalazło wolnego punktu przyłączenia naprzeciw jego ramion: narysuj do niego brakujące przewody lub umieść go w linii z wolnymi punktami przyłączenia
 Auto-connect selection	Autołączenie zaznaczenia
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatycznie (z definicji potencjału)
@@ -760,7 +762,7 @@ Draw inner walls	Rysuj ściany wewnętrzne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym: kliknij narożniki, pierwszy lub Enter, aby zamknąć; wszystkie budynki muszą pozostać w jej obrębie
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym; wszystkie budynki muszą pozostać w jej obrębie
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Narysuj stronę samodzielnie: grafika dla każdej strony i rysunek wiersza powtarzany dla każdego wiersza; teksty używają kolumn jako symboli zastępczych
-Draw the three wires of the T-junction to it: one in its direction and two across	Narysuj trzy przewody trójnika do niego: jeden w jego kierunku i dwa poprzeczne
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Narysuj trzy przewody trójnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Narysuj dwa przewody narożnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
 Draw walls	Rysuj ściany
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Narysuj do niego przewody we wszystkich czterech kierunkach lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia

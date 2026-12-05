@@ -1364,23 +1364,12 @@ impl Editor {
         pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
     }
 
-    /// The connection symbol the tool would place at `q`: a T-junction with its stem
-    /// after the wires meeting there (and the tool's routing), a corner with the arms
-    /// of the two wires there, else in the tool's direction.
-    fn junction_at(&self, page: &Page, q: P, kind: JunctionKind) -> Junction {
-        let arms = junctions::arms(page, q);
+    /// The connection symbol the tool would place at `q`: a T-junction or a corner
+    /// turned to take the wires there and, with Auto-connect on, the most facing
+    /// connection points; else (and among equal turns) in the tool's direction.
+    fn junction_at(&self, prj: &Project, page: &Page, q: P, kind: JunctionKind) -> Junction {
         let proto = if self.symbol_proto.kind == kind { self.symbol_proto.clone() } else { Junction::new(kind, q) };
-        match kind {
-            JunctionKind::Tee => match arms.as_deref().and_then(junctions::stem_of) {
-                Some(dir) => Junction { pos: q, dir, ..proto },
-                None => Junction { pos: q, ..proto },
-            },
-            JunctionKind::Corner => match arms.as_deref().and_then(junctions::corner_of) {
-                Some((v, h)) => Junction::corner(q, v, h),
-                None => Junction { pos: q, ..proto },
-            },
-            JunctionKind::Crossing | JunctionKind::Bridge => Junction { pos: q, ..proto },
-        }
+        routing::orient_junction(&prj.symbol_table(), page, Junction { pos: q, ..proto }, self.autoconnect)
     }
 
     fn wire_path(&mut self, prj: &Project, page: &Page, a: P, b: P) -> Vec<P> {
@@ -1919,7 +1908,7 @@ impl Editor {
                 }
             }
             Tool::Junction(kind) => {
-                let j = self.junction_at(page, sn, kind);
+                let j = self.junction_at(prj, page, sn, kind);
                 // The arms themselves where no wires are there yet.
                 if junctions::arms(page, sn).is_none_or(|a| a.is_empty()) {
                     for (a, b) in render::junction_arms(&j, render::JUNCTION_R * 2.0) {
@@ -1927,6 +1916,9 @@ impl Editor {
                     }
                 }
                 render::junction_symbol(g, &j, Ink::Ghost, !j.is_corner(), true);
+                if self.autoconnect && !page.junctions.iter().any(|o| o.pos.same(sn)) {
+                    draw_hints(g, &routing::autoconnect_junction(&prj.symbol_table(), page, &j));
+                }
             }
             Tool::Comment | Tool::Markup(..) => {}
             Tool::Insert => {
@@ -2418,7 +2410,7 @@ impl Editor {
             out.message = Some(tr("There is a connection symbol at this point already").to_string());
             return;
         }
-        let mut j = self.junction_at(&prj.pages[page_i], sn, kind);
+        let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
         j.id = prj.new_id();
         let id = j.id;
         prj.pages[page_i].junctions.push(j);
@@ -2428,10 +2420,12 @@ impl Editor {
             if drawn == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", drawn) }
         } else if junctions::fits(prj, &prj.pages[page_i], &j) {
             String::new()
+        } else if self.autoconnect {
+            tr("Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points").to_string()
         } else {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
-                JunctionKind::Tee => tr("Draw the three wires of the T-junction to it: one in its direction and two across").to_string(),
+                JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })

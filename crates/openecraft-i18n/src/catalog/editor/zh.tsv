@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 额定功率的典型值
 0: no wrapping	0：不换行
 1 cable duct	1 条线槽
+1 connection drawn automatically	已自动绘制 1 个连接
 1 device	1 个设备
 1 door	1 扇门
 1 project on the server	服务器上有 1 个项目
@@ -237,6 +238,7 @@ At the top level	在顶层
 Attach an enclosure here	在此处并接机柜
 Author	作者
 Auto-connect	自动连接
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	自动连接未找到正对其分支的空闲连接点：请将缺少的连接线画到此处，或将其放在与空闲连接点对齐的位置
 Auto-connect selection	自动连接所选内容
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	自动（来自电位定义）
@@ -750,7 +752,7 @@ Draw inner walls	绘制内墙
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	在总平面图中绘制场地边界：单击其角点，单击第一个或按 Enter 闭合；所有建筑必须位于其内
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	在总平面图中绘制场地边界；所有建筑必须位于其内
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	自行绘制页：每页的图形，以及每行重复的行图形；文本将列用作占位符
-Draw the three wires of the T-junction to it: one in its direction and two across	将T型节点的三条连接线画到此处：一条沿其方向，两条横向
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	将T型节点的三条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	将拐角的两条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置
 Draw walls	绘制墙壁
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	向四个方向画连接线到此处，或开启自动连接并将其放在正对空闲连接点的位置

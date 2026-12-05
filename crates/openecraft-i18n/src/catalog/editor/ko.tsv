@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 정격 용량의 일반값
 0: no wrapping	0: 줄 바꿈 없음
 1 cable duct	케이블 덕트 1개
+1 connection drawn automatically	연결 1개가 자동으로 그려짐
 1 device	장치 1개
 1 door	문 1개
 1 project on the server	서버에 프로젝트 1개
@@ -237,6 +238,7 @@ At the top level	최상위 수준
 Attach an enclosure here	여기에 외함 연결
 Author	작성자
 Auto-connect	자동 연결
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	자동 연결이 그 분기와 마주하는 빈 접속점을 찾지 못했습니다: 빠진 연결선을 여기까지 그리거나, 빈 접속점과 일직선 위에 배치하십시오
 Auto-connect selection	선택 항목 자동 연결
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	자동(전위 정의에서)
@@ -747,7 +749,7 @@ Draw inner walls	내벽 그리기
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	배치도에 부지 경계를 그립니다: 꼭짓점을 클릭하고 첫 번째를 클릭하거나 Enter로 닫습니다. 모든 건물은 그 안에 있어야 합니다
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	배치도에 부지 경계를 그립니다. 모든 건물은 그 안에 있어야 합니다
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	페이지를 직접 그립니다: 모든 페이지에 표시할 그래픽과 각 행마다 반복되는 행 도면. 텍스트는 열을 자리 표시자로 사용합니다
-Draw the three wires of the T-junction to it: one in its direction and two across	T분기점의 세 연결선을 여기까지 그리십시오: 하나는 그 방향으로, 둘은 가로로
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T분기점의 세 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	모서리의 두 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
 Draw walls	벽 그리기
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	네 방향 모두에서 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오

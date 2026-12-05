@@ -308,6 +308,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   database with large models could not afford; the server was stopped by the system
   and the page answered with an error. The dashboard now counts the parts one at a
   time.
+- **T-junctions turn to their wires when placed** (#395): a T-junction placed on a
+  straight wire kept the direction of the tool (stem down), so a connection point
+  above a horizontal wire got no wire, and on a vertical wire the T did not fit the
+  wire through it. The T-junction and corner tools now turn the symbol so that its arms
+  take the wires already there and, with Auto-connect on, the most connection points
+  facing it (the tool's own direction where several turns do as well); the preview
+  shows the wires Auto-connect will draw. Without anything to connect, the message
+  says that Auto-connect found nothing instead of asking for the three wires by hand,
+  and "1 connection drawn automatically" is translated into all languages.
 
 ## [0.1.5] - 2026-12-04
 

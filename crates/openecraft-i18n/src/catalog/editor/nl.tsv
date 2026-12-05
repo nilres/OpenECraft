@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typische waarde voor het nominale vermogen
 0: no wrapping	0: geen tekstterugloop
 1 cable duct	1 kabelgoot
+1 connection drawn automatically	1 verbinding automatisch getekend
 1 device	1 apparaat
 1 door	1 deur
 1 project on the server	1 project op de server
@@ -239,6 +240,7 @@ At the top level	Op het hoogste niveau
 Attach an enclosure here	Hier een behuizing aanbouwen
 Author	Auteur
 Auto-connect	Automatisch verbinden
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatisch verbinden vond geen vrij aansluitpunt tegenover zijn armen: teken de ontbrekende draden ernaartoe, of plaats het in lijn met vrije aansluitpunten
 Auto-connect selection	Selectie automatisch verbinden
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatisch (uit de potentiaaldefinitie)
@@ -760,7 +762,7 @@ Draw inner walls	Binnenwanden tekenen
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	De perceelgrens in de situatietekening tekenen: klik op de hoeken, op de eerste of druk op Enter om te sluiten; alle gebouwen moeten erbinnen blijven
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	De perceelgrens in de situatietekening tekenen; alle gebouwen moeten erbinnen blijven
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Teken de pagina zelf: grafiek voor elke pagina en een rijtekening die voor elke rij wordt herhaald; teksten gebruiken de kolommen als tijdelijke aanduidingen
-Draw the three wires of the T-junction to it: one in its direction and two across	Teken de drie draden van het T-stuk ernaartoe: één in zijn richting en twee dwars
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Teken de drie draden van het T-stuk ernaartoe, of zet Auto-connect aan en plaats het tegenover vrije aansluitpunten
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Teken de twee draden van de hoek ernaartoe, of zet Auto-connect aan en plaats hem tegenover vrije aansluitpunten
 Draw walls	Wanden tekenen
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Teken draden in alle vier richtingen ernaartoe, of zet Auto-connect aan en plaats het tegenover vrije aansluitpunten

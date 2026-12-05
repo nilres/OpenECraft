@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = типове значення для номінальної потужності
 0: no wrapping	0: без перенесення
 1 cable duct	1 кабельний канал
+1 connection drawn automatically	Автоматично намальовано з’єднань: 1
 1 device	1 пристрій
 1 door	1 двері
 1 project on the server	1 проєкт на сервері
@@ -239,6 +240,7 @@ At the top level	На верхньому рівні
 Attach an enclosure here	Прибудувати тут шафу
 Author	Автор
 Auto-connect	Автопідключення
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автопідключення не знайшло вільних точок підключення навпроти його гілок: проведіть до нього відсутні проводи або поставте його на одній лінії з вільними точками підключення
 Auto-connect selection	Автопідключення виділеного
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Автоматично (з визначення потенціалу)
@@ -759,7 +761,7 @@ Draw inner walls	Малювати внутрішні стіни
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Намалювати межу ділянки на генплані: клацайте по кутах, по першому або Enter, щоб замкнути; усі будівлі мають залишатися всередині
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Намалювати межу ділянки на генплані; усі будівлі мають залишатися всередині неї
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Накресліть сторінку самостійно: графіка для кожної сторінки та креслення рядка, що повторюється для кожного рядка; тексти використовують стовпці як заповнювачі
-Draw the three wires of the T-junction to it: one in its direction and two across	Проведіть до Т-подібного вузла його три проводи: один у його напрямку і два впоперек
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Проведіть до Т-подібного вузла його три проводи або ввімкніть автоз'єднання і поставте його навпроти вільних точок підключення
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Проведіть до кута його два проводи або ввімкніть автоз'єднання і поставте його навпроти вільних точок підключення
 Draw walls	Малювати стіни
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Проведіть до нього проводи в усіх чотирьох напрямках або ввімкніть автоз'єднання і поставте його навпроти вільних точок підключення

@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typiskt värde för märkeffekten
 0: no wrapping	0: ingen radbrytning
 1 cable duct	1 kabelkanal
+1 connection drawn automatically	1 förbindelse ritad automatiskt
 1 device	1 enhet
 1 door	1 dörr
 1 project on the server	1 projekt på servern
@@ -239,6 +240,7 @@ At the top level	På översta nivån
 Attach an enclosure here	Bygg ihop en kapsling här
 Author	Författare
 Auto-connect	Autoanslut
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autoanslut hittade ingen fri anslutningspunkt mitt emot dess armar: rita de saknade ledarna till det, eller placera det i linje med fria anslutningspunkter
 Auto-connect selection	Autoanslut markering
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatisk (från potentialdefinitionen)
@@ -760,7 +762,7 @@ Draw inner walls	Rita innerväggar
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen: klicka på hörnen, på det första eller tryck Enter för att stänga; alla byggnader måste ligga innanför
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen; alla byggnader måste ligga innanför
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rita sidan själv: grafik för varje sida och en radritning som upprepas för varje rad; texter använder kolumnerna som platshållare
-Draw the three wires of the T-junction to it: one in its direction and two across	Rita T-styckets tre ledare till det: en i dess riktning och två tvärs över
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rita T-styckets tre ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rita hörnets två ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter
 Draw walls	Rita väggar
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Rita ledare i alla fyra riktningar till den, eller slå på automatisk anslutning och placera den vänd mot fria anslutningspunkter

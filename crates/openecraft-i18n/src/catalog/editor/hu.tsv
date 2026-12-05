@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = a névleges teljesítményhez tartozó tipikus érték
 0: no wrapping	0: nincs tördelés
 1 cable duct	1 kábelcsatorna
+1 connection drawn automatically	1 összeköttetés automatikusan megrajzolva
 1 device	1 készülék
 1 door	1 ajtó
 1 project on the server	1 projekt a kiszolgálón
@@ -239,6 +240,7 @@ At the top level	A legfelső szinten
 Attach an enclosure here	Szekrény sorolása ide
 Author	Szerző
 Auto-connect	Automatikus összekötés
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Az automatikus összekötés nem talált szabad csatlakozási pontot a karjaival szemben: rajzolja hozzá a hiányzó vezetékeket, vagy helyezze egy vonalba szabad csatlakozási pontokkal
 Auto-connect selection	Kijelölés automatikus összekötése
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatikus (a potenciáldefinícióból)
@@ -760,7 +762,7 @@ Draw inner walls	Belső falak rajzolása
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon: kattintson a sarkokra, lezáráshoz az elsőre vagy nyomja meg az Entert; minden épületnek belül kell maradnia
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon; minden épületnek belül kell maradnia
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rajzolja meg saját maga az oldalt: grafika minden oldalhoz és egy sorrajz, amely minden sornál ismétlődik; a szövegek az oszlopokat helyőrzőként használják
-Draw the three wires of the T-junction to it: one in its direction and two across	Rajzolja a T-elem három vezetékét hozzá: egyet az irányában és kettőt keresztben
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a T-elem három vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a sarok két vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
 Draw walls	Falak rajzolása
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Rajzoljon hozzá vezetékeket mind a négy irányban, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
