@@ -205,6 +205,7 @@ Bus connection {} - {}: cable {} does not exist	Busverbindung {} - {}: Kabel {} 
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Busbar bridge	Sammelschiene	Barre de pontage	Barra de puenteo
 Busbar machine	Schienenbearbeitungsmaschine	Machine à barres	Máquina de pletinas
+Busbar ratings	Bemessungswerte der Sammelschienen	Caractéristiques assignées des jeux de barres	Valores asignados de los embarrados
 Busbar system	Sammelschienensystem	Système de barres	Sistema de pletinas
 Busbar systems	Sammelschienensysteme	Systèmes de jeux de barres	Sistemas de embarrado
 Buzzer	Summer	Ronfleur	Zumbador
@@ -2570,6 +2571,7 @@ yellow	gelb	jaune	amarillo
 {} A of the commercial unit are above the {} A of direct metering: transformer-rated metering	{} A der Gewerbeeinheit liegen über den {} A der direkten Messung: Wandlermessung	Les {} A du local commercial dépassent les {} A du comptage direct : comptage sur transformateurs	Los {} A del local comercial superan los {} A de la medida directa: medida indirecta
 {} A, 30 mA, type {}	{} A, 30 mA, Typ {}	{} A, 30 mA, type {}	{} A, 30 mA, tipo {}
 {} and {} are not selective	{} und {} sind nicht selektiv	{} et {} ne sont pas sélectifs	{} y {} no son selectivos
+{} busbar systems have no short-circuit withstand data	{} Sammelschienensysteme haben keine Angaben zur Kurzschlussfestigkeit	{} jeux de barres n'ont pas de données de tenue aux courts-circuits	{} sistemas de embarrado no tienen datos de resistencia al cortocircuito
 {} cannot be changed	{} kann nicht geändert werden	{} ne peut pas être modifié	{} no se puede modificar
 {} cannot be removed	{} kann nicht entfernt werden	{} ne peut pas être supprimé	{} no se puede quitar
 {} cannot be renamed	{} kann nicht umbenannt werden	{} ne peut pas être renommé	{} no se puede renombrar
@@ -2779,6 +2781,7 @@ yellow	gelb	jaune	amarillo
 {}: operations per year needed for the B10d of {}	{}: Schaltspiele pro Jahr für den B10d von {} nötig	{} : nombre de manœuvres par an nécessaire pour le B10d de {}	{}: se necesitan las maniobras por año para el B10d de {}
 {}: part {} is not in the project parts	{}: Artikel {} ist nicht in den Projektartikeln	{} : l'article {} n'est pas dans les articles du projet	{}: el artículo {} no está en los artículos del proyecto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artikel {} ist nicht in den Projektartikeln (Artikelverwaltung › synchronisieren)	{} : l'article {} n'est pas dans les articles du projet (Gestion des articles › synchroniser)	{}: el artículo {} no está en los artículos del proyecto (Gestión de artículos › sincronizar)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: Stoßkurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Stoßstrom {} kA	{} : courant de crête de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de crête admissible {} kA	{}: corriente de cresta de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de cresta admisible {} kA
 {}: pin {} is not a pin of the part {}	{}: Pin {} ist kein Pin des Artikels {}	{} : la broche {} n'est pas une broche de l'article {}	{}: el pin {} no es un pin del artículo {}
 {}: pin {} placed {} times	{}: Stift {} ist {}-mal platziert	{} : broche {} placée {} fois	{}: pin {} colocado {} veces
 {}: pipe run {} crosses an opening ({})	{}: Rohrtrasse {} kreuzt eine Öffnung ({})	{} : le chemin de tuyauterie {} traverse une ouverture ({})	{}: el recorrido de tuberías {} cruza una abertura ({})
@@ -2798,6 +2801,7 @@ yellow	gelb	jaune	amarillo
 {}: selective main circuit breaker {} A above {} A ({})	{}: selektiver Hauptleitungsschutzschalter {} A über {} A ({})	{} : disjoncteur de branchement sélectif {} A au-delà de {} A ({})	{}: interruptor selectivo de acometida {} A por encima de {} A ({})
 {}: shaft {} has no valid levels or size	{}: Schacht {} hat keine gültigen Ebenen oder Maße	{} : la gaine {} n'a pas de niveaux ou de dimensions valides	{}: el patinillo {} no tiene niveles o medidas válidos
 {}: shaft {} joins no two rooms	{}: Schacht {} verbindet keine zwei Räume	{} : la gaine {} ne relie pas deux pièces	{}: el patinillo {} no une dos salas
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: Kurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Kurzzeitstrom {} kA	{} : courant de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de courte durée admissible {} kA	{}: corriente de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de corta duración admisible {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: einpoliges Symbol '{}' passt nicht zum Stromlaufplan ('{}')	{} : le symbole unifilaire '{}' ne correspond pas au schéma développé ('{}')	{}: el símbolo unifilar '{}' no coincide con el esquema desarrollado ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: Steckplatz {} von Baugruppenträger {} wird von {} und {} belegt	{} : l'emplacement {} du châssis {} est occupé par {} et {}	{}: el slot {} del bastidor {} lo ocupan {} y {}
 {}: solenoid coil not linked to a valve	{}: Magnetspule mit keinem Ventil verknüpft	{} : bobine liée à aucun distributeur	{}: bobina no vinculada a ninguna válvula
@@ -2825,6 +2829,7 @@ yellow	gelb	jaune	amarillo
 {}: the class {} has the letter code {} in {}	{}: Die Klasse {} hat den Kennbuchstaben {} in {}	{} : la classe {} a le code lettre {} dans {}	{}: la clase {} tiene el código de letras {} en {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: Der Ausschnitt für {} reicht über die Fuge zwischen den Türflügeln und wird von Hand geschnitten	{} : la découpe pour {} passe par-dessus le joint entre les vantaux de la porte et est faite à la main	{}: el recorte para {} sobrepasa la junta entre las hojas de la puerta y se hace a mano
 {}: the device {} of PV array {} does not exist	{}: das Betriebsmittel {} der PV-Anlage {} gibt es nicht	{} : l'appareil {} du champ photovoltaïque {} n'existe pas	{}: el dispositivo {} del campo fotovoltaico {} no existe
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: Die Betriebsmittel auf dem Sammelschienensystem {} nehmen {} A mit dem Belastungsfaktor {} auf, mehr als sein Bemessungsstrom {} A	{} : les appareils du jeu de barres {} absorbent {} A avec le facteur de diversité {}, au-dessus de son courant assigné {} A	{}: los equipos del sistema de embarrado {} toman {} A con el factor de diversidad {}, por encima de su corriente asignada {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: die Erdungsschiene {} der PV-Anlage {} existiert nicht	{} : la barre de terre {} du champ photovoltaïque {} n'existe pas	{}: la barra de tierra {} del campo fotovoltaico {} no existe
 {}: the freestanding PV array {} stands on {}	{}: die Freiflächenanlage {} steht auf {}	{} : le champ au sol {} se trouve sur {}	{}: el campo sobre suelo {} está sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: die Freiflächenanlagen {} und {} stehen übereinander	{} : les champs au sol {} et {} se superposent	{}: los campos sobre suelo {} y {} se superponen
@@ -2878,6 +2883,7 @@ yellow	gelb	jaune	amarillo
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} liegt {} … {} mm über dem Boden, zulässig {} … {} mm	{} : {} est à {} … {} mm au-dessus du sol, admis {} … {} mm	{}: {} está a {} … {} mm sobre el suelo, admisible {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg auf {} überschreiten die Traglast von {} kg	{} : {} kg sur {} dépassent sa charge de {} kg	{}: {} kg en {} superan su carga de {} kg
 {}: {} leads into no room	{}: {} führt in keinen Raum	{} : {} ne mène à aucune salle	{}: {} no lleva a ninguna sala
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lässt {} A²s bei {} kA durch, das Sammelschienensystem {} hält {} A²s stand	{} : {} laisse passer {} A²s à {} kA, le jeu de barres {} supporte {} A²s	{}: {} deja pasar {} A²s a {} kA, el sistema de embarrado {} soporta {} A²s
 {}: {} lies above the sloped ceiling	{}: {} liegt über der Dachschräge	{} : {} se trouve au-dessus du plafond rampant	{}: {} queda por encima del techo inclinado
 {}: {} lies in a restricted placing area of the {}	{}: {} liegt in einer Sperrfläche für Geräte auf {}	{} : {} se trouve dans une zone interdite au placement sur {}	{}: {} está en una zona restringida para la colocación en {}
 {}: {} meter places, more than {} in one cabinet ({})	{}: {} Zählerplätze, mehr als {} in einem Schrank ({})	{} : {} emplacements de compteur, plus de {} dans une armoire ({})	{}: {} puestos de contador, más de {} en un armario ({})

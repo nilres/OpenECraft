@@ -310,6 +310,8 @@ covered), material (heat transfer coefficient), ambient and allowed inside tempe
 air/air heat exchanger (W/K, when the degree of protection must be kept) or cooling unit
 output, heater output that also keeps the inside above the dew point of the ambient air
 (relative humidity); report *Enclosure climate*, the check warns when cooling is needed.
+The panel *Cooling estimate (IEC 60890)* sizes fans and coolers with a linear heat
+balance; it is not the temperature-rise verification of IEC 61439-1, 10.10.
 
 The heat map of the mounting plate stratifies the mean temperature and adds a plume
 above every device with power loss data; horizontal ducts hold plumes back (warm air

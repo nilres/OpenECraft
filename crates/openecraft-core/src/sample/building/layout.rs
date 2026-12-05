@@ -259,8 +259,15 @@ fn enclosures(prj: &mut Project, db: &PartsDb) -> [usize; 6] {
         panel::place_device_on(prj, cc1, tag, p(x, 900.0), Face::Door);
     }
     panel::place_accessory(prj, cc1, "GEN.HANDLE-SWING", Face::Door, p(700.0, 900.0));
-    let cc2 = cabinet(prj, "GEN.TS-800X2000X500", "+CC2", duct, &[380.0, 720.0, 1050.0, 1400.0], &[230.0, 560.0, 900.0, 1230.0, 1580.0]);
+    // The upper duct higher than in +CC1: the wires of the incoming fuse switch bend
+    // into it from the top of the switch.
+    let cc2 = cabinet(prj, "GEN.TS-800X2000X500", "+CC2", duct, &[380.0, 720.0, 1050.0, 1400.0], &[200.0, 560.0, 900.0, 1230.0, 1580.0]);
     on_rail(prj, cc2, 380.0, 100.0, &["=WAT+CC2-X0", "=WAT+CC2-Q1", "=WAT+CC2-Q11", "=WAT+CC2-Q12"]);
+    // The incoming fuse switch turned over: its 16 mm² wires come up from below, from the
+    // terminals, and leave at the top for the motor protection switches.
+    if let Some(q) = prj.layout.enclosures[cc2].items.iter_mut().find(|i| i.tag == "=WAT+CC2-Q1") {
+        q.rotation = Some(crate::model::panel::PanelRotation::Deg180);
+    }
     on_rail(prj, cc2, 720.0, 100.0, &["=WAT+CC2-K11", "=WAT+CC2-K12"]);
     on_rail(prj, cc2, 720.0, 480.0, &["=WAT+CC2-X11"]);
     on_rail(prj, cc2, 720.0, 600.0, &["=WAT+CC2-X12"]);

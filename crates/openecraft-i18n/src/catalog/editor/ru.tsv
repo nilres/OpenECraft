@@ -181,6 +181,7 @@ Always allowed:	Всегда разрешено:
 An AI agent asks to change the project: see the AI assistant.	ИИ-агент просит изменить проект: см. ИИ-помощник.
 An AI agent connected over MCP wants to change the project: {}	ИИ-агент, подключённый через MCP, хочет изменить проект: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Архив (.oecz) – это ZIP-файл с проектом, манифестом и внедрёнными документами и изображениями в виде отдельных файлов.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Оценка для подбора вентиляторов и холодильных агрегатов (линейный тепловой баланс), а не проверка превышения температуры по IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Вход или выход остаётся таким, каким задан, пока его не освободят, в том числе щелчком по его символу на листе; переменная программы записывается один раз.
 An interruption point can have its own in its property Cross reference text	Точка разрыва может иметь собственный текст в свойстве Текст перекрёстной ссылки
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
@@ -441,7 +442,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Щелчок при перемещении
 Click, or drag it into the page	Щёлкните или перетащите на лист
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Щелчок в точке x {} мм, z {} мм на плане здания: туда помещается новое мансардное окно или новое фотоэлектрическое поле.
-Climate (IEC 60890)	Климат (IEC 60890)
 Clipboard	Буфер обмена
 Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
@@ -516,6 +516,7 @@ Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
 Control point {} of {} moved: routing again…	Опорная точка {} для {} перемещена: повторная прокладка…
 Control points: {}	Опорные точки: {}
+Cooling estimate (IEC 60890)	Оценка охлаждения (IEC 60890)
 Coordinate reference system	Система координат
 Copies	Копии
 Copies function texts between both representations where one is empty	Копирует тексты функций между обоими представлениями, если одно из них пусто

@@ -161,6 +161,7 @@ Bus connection to {}: the station does not exist	Collegamento bus a {}: la stazi
 Bus connection {} - {}: cable {} does not exist	Collegamento bus {} - {}: il cavo {} non esiste
 Bus coupler	Accoppiatore bus
 Busbar machine	Macchina per la lavorazione delle barre
+Busbar ratings	Valori nominali delle sbarre
 Busbar system	Sistema di sbarre
 Busbar systems	Sistemi di sbarre
 Buzzer	Cicalino
@@ -2242,6 +2243,7 @@ yellow	giallo
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
 {} and {} are not selective	{} e {} non sono selettivi
+{} busbar systems have no short-circuit withstand data	{} sistemi di sbarre non hanno dati di tenuta al cortocircuito
 {} cannot be changed	{} non può essere modificato
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
@@ -2409,6 +2411,7 @@ yellow	giallo
 {}: operations per year needed for the B10d of {}	{}: manovre all'anno necessarie per il B10d di {}
 {}: part {} is not in the project parts	{}: l'articolo {} non è negli articoli del progetto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: l'articolo {} non è negli articoli del progetto (Gestione articoli › sincronizza)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: corrente di picco di cortocircuito {} kA sul sistema di sbarre {} sopra la sua corrente nominale di picco ammissibile {} kA
 {}: pin {} is not a pin of the part {}	{}: il pin {} non è un pin dell'articolo {}
 {}: pin {} placed {} times	{}: pin {} posizionato {} volte
 {}: pipe run {} crosses an opening ({})	{}: il percorso tubazioni {} attraversa un'apertura ({})
@@ -2421,6 +2424,7 @@ yellow	giallo
 {}: room {} stands outside the plot boundary	{}: il locale {} si trova fuori dal confine del lotto
 {}: routing path {} is full ({} % of its usable cross-section)	{}: il percorso di instradamento {} è pieno ({} % della sua sezione utile)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: la corrente di secondo guasto {} A su {} non interrompe entro {} s (richiede {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: corrente di cortocircuito {} kA sul sistema di sbarre {} sopra la sua corrente nominale di breve durata ammissibile {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: il simbolo unifilare '{}' non corrisponde allo schema ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: lo slot {} del rack {} è occupato da {} e {}
 {}: solenoid coil not linked to a valve	{}: bobina non collegata a una valvola
@@ -2448,6 +2452,7 @@ yellow	giallo
 {}: the class {} has the letter code {} in {}	{}: la classe {} ha il codice letterale {} in {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: il taglio per {} supera la fessura tra le ante della porta e viene eseguito a mano
 {}: the device {} of PV array {} does not exist	{}: il dispositivo {} del campo fotovoltaico {} non esiste
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: i dispositivi sul sistema di sbarre {} assorbono {} A con il fattore di contemporaneità {}, sopra la sua corrente nominale {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: la barra di terra {} del campo FV {} non esiste
 {}: the freestanding PV array {} stands on {}	{}: il campo FV a terra {} si trova su {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: i campi FV a terra {} e {} si sovrappongono
@@ -2491,6 +2496,7 @@ yellow	giallo
 {}: {} is not one of its choices	{}: {} non è una delle sue scelte
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} è a {} … {} mm dal pavimento, consentiti {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg su {} superano il suo carico di {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lascia passare {} A²s a {} kA, il sistema di sbarre {} sopporta {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} si trova in un'area interdetta al posizionamento su {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} moduli del campo fotovoltaico {} non sono collegati ad alcuna stringa
 {}: {} modules, the head has {} slots	{}: {} moduli, la testa ha {} slot

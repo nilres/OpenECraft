@@ -358,7 +358,9 @@ l'altitude du site), échangeur de chaleur air/air (W/K, lorsque le degré de pr
 doit être conservé) ou puissance du climatiseur, puissance de chauffage qui maintient
 aussi l'intérieur au-dessus du point de rosée de l'air ambiant (humidité relative) ;
 rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidissement
-est nécessaire.
+est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
+ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
+vérification de l'échauffement selon la CEI 61439-1, 10.10.
 
 La carte thermique de la plaque de montage stratifie la température moyenne et ajoute
 un panache au-dessus de chaque appareil ayant des données de puissance dissipée ; les

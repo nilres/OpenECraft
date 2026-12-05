@@ -40,7 +40,7 @@ zoom, language, check results and the messages of the session.
 | Configurator | *Project data › Configurator*: options, rules with page macros, *Generate pages* |
 | Bulk changes | *Project data › Edit in table* (or the table button of a navigator): devices, connections, terminals, cables, plug pins, PLC points, pages, parts and the results of the inspection; filter, edit, fill, find and replace, CSV |
 | Project check | *Messages* pane (`F4`): sortable table of the messages; click shows the object, right click accepts, changes the level or switches the check off |
-| Enclosure climate | panel layout: select the enclosure › *Climate (IEC 60890)* |
+| Enclosure climate | panel layout: select the enclosure › *Cooling estimate (IEC 60890)* |
 | Terminal strips / PLC | *Devices › Terminal strips* / *Devices › PLC overview* |
 | Plugs | place pins from the symbol group *Plugs*; *Devices › Plugs* for pin order and both sides |
 | Revisions | *Project data › Revisions*: create (and release) revisions, approval workflow, lock / unlock pages, see changes |

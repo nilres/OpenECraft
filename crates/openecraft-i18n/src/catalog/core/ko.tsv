@@ -155,6 +155,7 @@ Bus connection to {}: the station does not exist	{}에 대한 버스 연결: 스
 Bus connection {} - {}: cable {} does not exist	버스 연결 {0} - {1}: 케이블 {2}이(가) 없습니다
 Bus coupler	버스 커플러
 Busbar machine	부스바 가공기
+Busbar ratings	모선 정격
 Busbar system	부스바 시스템
 Buzzer	부저
 Buzzer BZ (JIS)	부저 BZ(JIS)

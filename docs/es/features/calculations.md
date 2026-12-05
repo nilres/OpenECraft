@@ -18,7 +18,14 @@ cuchillas seccionadoras (subgrupo de artículos `Solid link`, el seccionamiento 
 después de los transformadores de una medida) solo secciona: no protege nada, no tiene
 selectividad propia y la corriente lo atraviesa; la carga de un cable es la corriente
 asignada del artículo que aporta la función en su extremo (el mando motorizado de un
-interruptor automático, no el interruptor).
+interruptor automático, no el interruptor). La corriente atraviesa el primario de los
+transformadores de corriente. El lado de red de un dispositivo es el que mira al
+suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un dispositivo
+alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés. Un
+conductor que termina en un dispositivo de protección
+más pequeño – una derivación de un embarrado a un interruptor automático – queda
+protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que
+alimente también un contacto o un interruptor.
 
 ## Cálculos eléctricos y verificación
 
@@ -30,7 +37,9 @@ interruptor automático, no el interruptor).
   IEC 60364-4-41, -4-43): la fuente a partir de las corrientes de cortocircuito en el
   punto de suministro (con su R/X) o de un transformador (potencia asignada, uk, pérdidas
   en carga, factor de corrección KT) y de la red aguas arriba (S''kQ); los cables desde
-  el suministro hasta cada dispositivo de protección y hasta el final de su circuito; los
+  el suministro hasta cada dispositivo de protección y hasta el final de su circuito (a
+  través de los interruptores-seccionadores con fusibles y el primario de los
+  transformadores de corriente); los
   motores asíncronos conectados a la red añaden ILR / IrM = 5 (o `Locked rotor current`)
   cuando superan el 1 % de la corriente del suministro. Los dispositivos de protección de
   la red con sus bandas tiempo-corriente (IEC 60898-1 B / C / D / K / Z, protección de
@@ -56,6 +65,13 @@ interruptor automático, no el interruptor).
   de protección de acompañamiento en kA por número de artículo) se editan en la ventana
   y con `coordination_table`. Informes *Cortocircuito y desconexión*, *Selectividad*
   (con su fundamento);
+- *Valores asignados de los embarrados* (IEC 61439-1): cada sistema de embarrado del
+  diseño del armario frente a las corrientes de cortocircuito en sus barras (las de los
+  equipos alimentados desde ellas, si no las del dispositivo aguas arriba o de la
+  alimentación) con su `Rated short-time withstand current: 25 kA 1 s` (`Icw`; por
+  encima cuenta la energía que deja pasar el dispositivo aguas arriba) y su `Rated peak
+  withstand current: 52.5 kA` (`Ipk`), y las corrientes asignadas de los equipos que
+  alimenta con el factor de diversidad frente a su `Rated current`;
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
   `Current`, `Power factor`, `Efficiency`), la carga de cada dispositivo de protección, la

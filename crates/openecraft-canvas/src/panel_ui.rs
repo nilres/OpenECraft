@@ -193,7 +193,7 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     use openecraft_core::climate::{self, Cooling, Installation, Material};
     let result = climate::calculate(prj, &prj.layout.enclosures[ei]);
     let c = &mut prj.layout.enclosures[ei].climate;
-    egui::CollapsingHeader::new(tr("Climate (IEC 60890)")).id_salt("climate").show(ui, |ui| {
+    egui::CollapsingHeader::new(tr("Cooling estimate (IEC 60890)")).id_salt("climate").show(ui, |ui| {
         egui::Grid::new("pclimate").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("Installation"));
             egui::ComboBox::from_id_salt("installation").selected_text(c.installation.title()).show_ui(ui, |ui| {
@@ -269,7 +269,9 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
         if !result.without_data.is_empty() {
             ui.weak(tr_fmt!("Without power loss data: {}", result.without_data.join(", ")));
         }
-    });
+    })
+    .header_response
+    .on_hover_text(tr("An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10"));
 }
 
 /// Collision class chooser: any class, the built-in classes and the project's own.

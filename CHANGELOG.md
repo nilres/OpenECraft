@@ -308,6 +308,40 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   database with large models could not afford; the server was stopped by the system
   and the page answered with an error. The dashboard now counts the parts one at a
   time.
+- **Busbar ratings** (#416): the check *Busbar ratings* compares each busbar system of
+  the panel layout with the short-circuit currents at its bars: the rated short-time
+  withstand current (`Rated short-time withstand current: 25 kA 1 s`, `Icw`; above it
+  the energy the protective device upstream lets through counts) and the rated peak
+  withstand current (`Rated peak withstand current: 52.5 kA`, `Ipk`), and the rated
+  currents of the devices it feeds with the diversity factor with its rated current.
+  The busbar systems of the catalog have the data. The climate panel of an enclosure
+  is called *Cooling estimate (IEC 60890)*: it sizes the cooling and is not the
+  temperature-rise verification of IEC 61439-1. A load calculation without loads no
+  longer shows `-0.00`.
+- **Short circuits through fuse switches and current transformers** (#416): the
+  short-circuit, selectivity and load calculations follow the mains through fuse switch
+  disconnectors, fuse disconnectors and the primaries of current transformers, so the
+  devices behind a metering get their currents through the supply cable and their
+  device upstream (the short-circuit report of the industrial main distribution lists
+  every strip and breaker). A conductor ending at a smaller protective device, a tap
+  from a busbar, is protected against overload by it (IEC 60364-4-43, 433.2.2). New
+  catalog parts: Hager NCN miniature circuit breakers of 10 kA (the examples use them
+  where 6 kA are too little) and NH1 solid links (the isolation before the generation
+  meter of the metering example, whose conductors behind the 160 A coupling switch are
+  now 70 mm²). The wires to the incoming fuse switch of the pump cabinet in the
+  building example are 16 mm², the switch turned over beneath a higher duct.
+- **Devices fed at their even connection points** (#416): the short-circuit,
+  selectivity, overload and busbar calculations and the distribution board reports
+  find the line side of a device from the supply instead of its designations, so a
+  fuse switch or a switch turned over (fed at 2, 4, 6) protects and feeds what lies
+  behind its odd connection points. The distribution busbar, the coupling switch and
+  the busbar of the inverters of the metering example get their currents through the
+  supply cable; its feeder of the general consumers has 63 A fuses, selective to the
+  125 A fuses before the meter, and the message that its coupling switch is not
+  selective to them is accepted with the reason. Accepted selectivity messages stay
+  accepted when the language changes, and the commands that check a project on their
+  own (harnesses, wiring, project figures) apply its check settings like the editor;
+  the summary of a project on the command line counts only the open messages.
 
 ## [0.1.5] - 2026-12-04
 

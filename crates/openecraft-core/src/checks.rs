@@ -41,6 +41,7 @@ pub fn builtin() -> Vec<Check> {
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| crate::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| crate::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
         entry("short_circuit", tr_const!("Short circuit and disconnection"), |prj, an| crate::shortcircuit::problems(prj, &an.netlist, &an.connections)),
+        entry("busbar_ratings", tr_const!("Busbar ratings"), |prj, an| crate::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &busbar_systems(prj, &an.netlist))),
         entry("loads", tr_const!("Loads and power supplies"), |prj, an| crate::loads::problems(prj, &an.netlist)),
         entry("emc", tr_const!("EMC"), |prj, an| crate::emc::problems(prj, &an.netlist, &an.connections)),
         entry("safety", tr_const!("Safety functions"), |prj, _| crate::safety::problems(prj)),
@@ -161,9 +162,16 @@ pub fn issues_csv(prj: &Project, issues: &[Issue]) -> String {
     out
 }
 
-/// Issues of all built-in checks, errors first.
+/// Issues of the built-in checks the project enables, named by their check and with the
+/// project's settings applied (like the host runs them), errors first.
 pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
-    let mut issues: Vec<Issue> = builtin().iter().flat_map(|c| (c.run)(prj, an).unwrap_or_default()).collect();
+    let found = builtin().into_iter().filter(|c| is_enabled(prj, &c.name)).flat_map(|c| {
+        (c.run)(prj, an).unwrap_or_default().into_iter().map(move |mut i| {
+            i.check = c.name.clone();
+            i
+        })
+    });
+    let mut issues = apply_settings(prj, found.collect());
     issues.sort_by_key(|i| i.severity);
     issues
 }
@@ -623,6 +631,14 @@ fn check_duct_fill(prj: &Project, fill: &[panel::DuctFill]) -> Vec<Issue> {
         v.push(Issue::plain(severity, message, None));
     }
     v
+}
+
+/// The busbar systems of the panel layout for the short-circuit calculation.
+pub(crate) fn busbar_systems(prj: &Project, nl: &Netlist) -> Vec<crate::shortcircuit::Bars> {
+    panel::busbars::uses(prj, nl)
+        .into_iter()
+        .map(|u| crate::shortcircuit::Bars { place: prj.layout.enclosures[u.enclosure].name.clone(), part: u.part, nets: u.conductors, devices: u.devices, incoming: u.incoming })
+        .collect()
 }
 
 /// Enclosures that get too warm without cooling (rooms are not calculated).

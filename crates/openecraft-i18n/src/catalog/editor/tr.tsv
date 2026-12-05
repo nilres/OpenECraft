@@ -181,6 +181,7 @@ Always allowed:	Her zaman izinli:
 An AI agent asks to change the project: see the AI assistant.	Bir yapay zeka ajanı projeyi değiştirmek istiyor: yapay zeka asistanına bakın.
 An AI agent connected over MCP wants to change the project: {}	MCP üzerinden bağlı bir yapay zeka ajanı projeyi değiştirmek istiyor: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arşiv (.oecz); projeyi, bir manifestoyu ve gömülü belgeleri ve görüntüleri ayrı dosyalar olarak içeren bir ZIP dosyasıdır.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Fanların ve soğutucuların boyutlandırılması için bir tahmin (doğrusal ısı dengesi), IEC 61439-1, 10.10 sıcaklık artışı doğrulaması değildir
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Bir giriş veya çıkış, serbest bırakılana kadar ayarlandığı gibi kalır; bu, sayfadaki sembolüne tıklanarak da yapılabilir; programın bir değişkeni ise bir kez yazılır.
 An interruption point can have its own in its property Cross reference text	Bir kesinti noktası, Çapraz referans metni özelliğinde kendi metnine sahip olabilir
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
@@ -441,7 +442,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Taşırken tıklama
 Click, or drag it into the page	Tıklayın veya sayfaya sürükleyin
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Bina planında x {} mm, z {} mm konumuna tıklandı: yeni bir çatı penceresi veya PV dizisi oraya gelir.
-Climate (IEC 60890)	İklimlendirme (IEC 60890)
 Clipboard	Pano
 Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
@@ -517,6 +517,7 @@ Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
 Control point {} of {} moved: routing again…	Ara nokta {} ({}) taşındı: yeniden döşeniyor…
 Control points: {}	Ara noktalar: {}
+Cooling estimate (IEC 60890)	Soğutma tahmini (IEC 60890)
 Coordinate reference system	Koordinat referans sistemi
 Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar

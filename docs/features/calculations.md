@@ -16,7 +16,13 @@ disconnector fitted with solid links (part subgroup `Solid link`, the isolation 
 and after the transformers of a metering) isolates only: it protects nothing, has no
 selectivity of its own and the current passes it; the load of a cable is the rated
 current of the part providing the function at its end (the motor operator on a
-circuit breaker, not the breaker).
+circuit breaker, not the breaker). The current passes the primaries of current
+transformers. The line side of a device is the one facing the supply: the odd
+designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a
+fuse switch turned over. A conductor that ends at a smaller protective device – a tap
+from a
+busbar to a circuit breaker – is protected against overload by that device
+(IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
 
 ## Electrical calculations and verification
 
@@ -27,7 +33,8 @@ circuit breaker, not the breaker).
   IEC 60364-4-41, -4-43): the source from the short-circuit currents at the supply
   point (with its R/X) or from a transformer (rated power, uk, load losses, correction
   factor KT) and the network upstream (S''kQ); the cables from the supply to each
-  protective device and on to the end of its circuit; asynchronous motors on the
+  protective device and on to the end of its circuit (through fuse switch
+  disconnectors and the primaries of current transformers); asynchronous motors on the
   mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
   supply's current. The protective devices of the mains with their time-current bands
   (IEC 60898-1 B / C / D / K / Z, motor protection class 10, gG / aM fuses, electronic
@@ -50,6 +57,12 @@ circuit breaker, not the breaker).
   tables (selectivity and back-up limits in kA by part number) are edited in the window
   and with `coordination_table`. Reports *Short circuit and disconnection*,
   *Selectivity* (with its basis);
+- *Busbar ratings* (IEC 61439-1): each busbar system of the panel layout against the
+  short-circuit currents at its bars (those at the devices fed from them, otherwise
+  those at the device upstream or of the supply) with its `Rated short-time withstand
+  current: 25 kA 1 s` (`Icw`; above it the energy the device upstream lets through
+  counts) and `Rated peak withstand current: 52.5 kA` (`Ipk`), and the rated currents
+  of the devices it feeds with the diversity factor against its `Rated current`;
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
   `Efficiency`), the load of each protective device, demand with the rated diversity

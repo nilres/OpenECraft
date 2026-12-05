@@ -356,7 +356,9 @@ altitud del emplazamiento), intercambiador de calor aire/aire (W/K, cuando hay q
 mantener el grado de protección) o potencia del equipo de refrigeración, potencia de la
 calefacción que además mantiene el interior por encima del punto de rocío del aire
 ambiente (humedad relativa); informe *Climatización de armarios*, la comprobación
-advierte cuando se necesita refrigeración.
+advierte cuando se necesita refrigeración. El panel *Estimación de la refrigeración
+(IEC 60890)* dimensiona ventiladores y equipos de refrigeración con un balance térmico
+lineal; no es la verificación del calentamiento según IEC 61439-1, 10.10.
 
 El mapa térmico de la placa de montaje estratifica la temperatura media y añade un
 penacho sobre cada dispositivo con datos de potencia disipada; las canaletas horizontales

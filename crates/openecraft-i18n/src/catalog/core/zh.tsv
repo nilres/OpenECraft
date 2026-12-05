@@ -153,6 +153,7 @@ Bus connection to {}: the station does not exist	到 {} 的总线连接：该站
 Bus connection {} - {}: cable {} does not exist	总线连接 {} - {}：电缆 {} 不存在
 Bus coupler	总线耦合器
 Busbar machine	母线加工机
+Busbar ratings	母线额定值
 Busbar system	母线系统
 Buzzer	蜂鸣器
 Buzzer BZ (JIS)	蜂鸣器 BZ (JIS)

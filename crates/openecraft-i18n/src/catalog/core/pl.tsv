@@ -161,6 +161,7 @@ Bus connection to {}: the station does not exist	Połączenie magistrali z {}: s
 Bus connection {} - {}: cable {} does not exist	Połączenie magistrali {} - {}: kabel {} nie istnieje
 Bus coupler	Sprzęgło magistrali
 Busbar machine	Maszyna do obróbki szyn
+Busbar ratings	Wartości znamionowe szyn zbiorczych
 Busbar system	System szyn zbiorczych
 Busbar systems	Systemy szyn zbiorczych
 Buzzer	Brzęczyk
@@ -2245,6 +2246,7 @@ yellow	żółty
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nie jest przyłączone do połączeń wyrównawczych
 {} and {} are not selective	{} i {} nie są selektywne
+{} busbar systems have no short-circuit withstand data	{} systemów szyn zbiorczych nie ma danych o wytrzymałości zwarciowej
 {} cannot be changed	Nie można zmienić {}
 {} cannot be removed	Nie można usunąć {}
 {} cannot be renamed	Nie można zmienić nazwy {}
@@ -2412,6 +2414,7 @@ yellow	żółty
 {}: operations per year needed for the B10d of {}	{}: wymagana liczba cykli łączeniowych na rok dla B10d {}
 {}: part {} is not in the project parts	{}: artykułu {} nie ma wśród artykułów projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artykułu {} nie ma wśród artykułów projektu (Zarządzanie artykułami › synchronizuj)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: prąd udarowy zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu szczytowego wytrzymywanego {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} nie jest pinem części {}
 {}: pin {} placed {} times	{}: pin {} umieszczony {} razy
 {}: pipe run {} crosses an opening ({})	{}: trasa rurociągu {} przecina otwór ({})
@@ -2424,6 +2427,7 @@ yellow	żółty
 {}: room {} stands outside the plot boundary	{}: pomieszczenie {} stoi poza granicą działki
 {}: routing path {} is full ({} % of its usable cross-section)	{}: ścieżka prowadzenia {} jest pełna ({} % jej użytecznego przekroju)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: prąd podwójnego zwarcia {} A w {} nie powoduje wyłączenia w ciągu {} s (wymaga {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: prąd zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu krótkotrwałego wytrzymywanego {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: symbol jednokreskowy '{}' nie pasuje do schematu elektrycznego ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: gniazdo {} kasety {} jest zajęte przez {} i {}
 {}: solenoid coil not linked to a valve	{}: cewka elektromagnetyczna niepowiązana z zaworem
@@ -2451,6 +2455,7 @@ yellow	żółty
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device {} of PV array {} does not exist	{}: urządzenie {} instalacji PV {} nie istnieje
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: urządzenia na systemie szyn zbiorczych {} pobierają {} A przy współczynniku jednoczesności {}, powyżej jego prądu znamionowego {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: szyna uziemiająca {} pola PV {} nie istnieje
 {}: the freestanding PV array {} stands on {}	{}: naziemne pole PV {} stoi na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: naziemne pola PV {} i {} nachodzą na siebie
@@ -2494,6 +2499,7 @@ yellow	żółty
 {}: {} is not one of its choices	{}: {} nie jest jedną z jego wartości do wyboru
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} znajduje się {} … {} mm nad podłogą, dopuszczalne {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} przekracza jej nośność {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} przepuszcza {} A²s przy {} kA, system szyn zbiorczych {} wytrzymuje {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} leży w obszarze zastrzeżonym dla montażu na {}
 {}: {} modules of PV array {} are not connected to a string	{}: {} modułów instalacji PV {} nie jest podłączonych do łańcucha
 {}: {} modules, the head has {} slots	{}: moduły: {}, głowica ma {} gniazd

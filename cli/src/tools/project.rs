@@ -104,7 +104,7 @@ fn summary(s: &Session) -> Result<Value, String> {
     let mut an = Analysis::build(prj);
     an.issues = s.plugins.check(prj, &an);
     an.issues.sort_by_key(|i| i.severity);
-    let count = |sev| an.issues.iter().filter(|i| i.severity == sev).count();
+    let count = |sev| an.issues.iter().filter(|i| i.severity == sev && !i.accepted).count();
     let i = &prj.info;
     Ok(json!({
         "name": i.name,

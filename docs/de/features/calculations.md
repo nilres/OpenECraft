@@ -18,7 +18,13 @@ Sicherungslasttrennschalter, der mit Trennmessern bestückt ist (Artikel-Untergr
 Er schützt nichts, hat keine eigene Selektivität und der Strom fließt durch ihn
 hindurch; die Last eines Kabels ist der Bemessungsstrom des Artikels, der die Funktion
 an seinem Ende bereitstellt (der Motorantrieb an einem Leistungsschalter, nicht der
-Schalter).
+Schalter). Der Strom fließt durch die Primärseite von Stromwandlern. Die Netzseite
+eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
+die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
+eingebauten Sicherungslasttrennschalters. Eine Leitung, die
+an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
+einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
+(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter.
 
 ## Elektrische Berechnungen und Nachweise
 
@@ -29,7 +35,8 @@ Schalter).
   IEC 60364-4-41, -4-43): die Quelle aus den Kurzschlussströmen am Einspeisepunkt (mit
   ihrem R/X) oder aus einem Transformator (Bemessungsleistung, uk, Kurzschlussverluste,
   Korrekturfaktor KT) und dem vorgelagerten Netz (S''kQ); die Kabel von der Einspeisung
-  zu jeder Schutzeinrichtung und weiter bis zum Ende ihres Stromkreises;
+  zu jeder Schutzeinrichtung und weiter bis zum Ende ihres Stromkreises (durch
+  Sicherungslasttrennschalter und die Primärseite von Stromwandlern);
   Asynchronmotoren am Netz tragen ILR / IrM = 5 (oder `Locked rotor current`) bei, wenn
   sie 1 % des Stroms der Einspeisung überschreiten. Die Schutzeinrichtungen des Netzes
   mit ihren Zeit-Strom-Bändern (IEC 60898-1 B / C / D / K / Z, Motorschutz Klasse 10,
@@ -54,6 +61,13 @@ Schalter).
   ab. Die Koordinationstabellen (Selektivitäts- und Back-up-Grenzen in kA nach
   Artikelnummer) werden im Fenster und mit `coordination_table` bearbeitet. Auswertungen
   *Kurzschluss und Abschaltung*, *Selektivität* (mit ihrer Grundlage);
+- *Bemessungswerte der Sammelschienen* (IEC 61439-1): jedes Sammelschienensystem des
+  Schaltschrankaufbaus gegen die Kurzschlussströme an seinen Schienen (die an den von
+  ihnen gespeisten Betriebsmitteln, sonst die am vorgelagerten Schutzorgan oder der
+  Einspeisung) mit seinem `Rated short-time withstand current: 25 kA 1 s` (`Icw`;
+  darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
+  peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
+  Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
 - *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`), die Last jeder Schutzeinrichtung, Bedarf mit dem

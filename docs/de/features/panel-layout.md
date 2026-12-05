@@ -359,7 +359,9 @@ einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 Aufstellorts), Luft/Luft-Wärmetauscher (W/K, wenn die Schutzart erhalten bleiben muss)
 oder Leistung des Kühlgeräts, Heizleistung, die das Innere auch über dem Taupunkt der
 Umgebungsluft hält (relative Luftfeuchte); Auswertung *Gehäuseklimatisierung*, die
-Prüfung warnt, wenn Kühlung nötig ist.
+Prüfung warnt, wenn Kühlung nötig ist. Das Feld *Kühlungsabschätzung (IEC 60890)*
+legt Lüfter und Kühlgeräte mit einer linearen Wärmebilanz aus; es ist nicht der
+Nachweis der Erwärmung nach IEC 61439-1, 10.10.
 
 Die Wärmekarte der Montageplatte schichtet die mittlere Temperatur und fügt über jedem
 Betriebsmittel mit Verlustleistungsdaten eine Wärmefahne hinzu; waagerechte Kanäle

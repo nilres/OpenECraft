@@ -19,7 +19,13 @@ le sectionnement avant et après les transformateurs d'un comptage) ne fait que
 sectionner : il ne protège rien, n'a pas de sélectivité propre et le courant le
 traverse ; la charge d'un câble est le courant assigné de l'article qui assure la
 fonction à son extrémité (la commande motorisée d'un disjoncteur, non le
-disjoncteur).
+disjoncteur). Le courant traverse le primaire des transformateurs de courant. Le côté
+réseau d'un appareil est celui tourné vers l'alimentation : les repères impairs
+(1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté par ceux-ci, comme un
+interrupteur-sectionneur à fusibles monté à l'envers. Un
+conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
+jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
+(IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
 
 ## Calculs électriques et vérification
 
@@ -32,7 +38,8 @@ disjoncteur).
   point d'alimentation (avec son R/X) ou d'après un transformateur (puissance assignée,
   uk, pertes en charge, facteur de correction KT) et le réseau amont (S''kQ) ; les
   câbles de l'alimentation jusqu'à chaque appareil de protection, puis jusqu'à
-  l'extrémité de son circuit ; les moteurs asynchrones sur le réseau ajoutent
+  l'extrémité de son circuit (à travers les interrupteurs-sectionneurs à fusibles et le
+  primaire des transformateurs de courant) ; les moteurs asynchrones sur le réseau ajoutent
   ILR / IrM = 5 (ou `Locked rotor current`) lorsqu'ils dépassent 1 % du courant de
   l'alimentation. Les appareils de protection du réseau avec leurs bandes
   temps-courant (IEC 60898-1 B / C / D / K / Z, protection moteur classe 10, fusibles
@@ -57,6 +64,13 @@ disjoncteur).
   Les tables de coordination (limites de sélectivité et d'accompagnement en kA par
   référence d'article) se modifient dans la fenêtre et avec `coordination_table`.
   Rapports *Court-circuit et coupure*, *Sélectivité* (avec sa base) ;
+- *Caractéristiques assignées des jeux de barres* (CEI 61439-1) : chaque jeu de barres
+  de l'implantation d'armoire face aux courants de court-circuit à ses barres (ceux des
+  appareils qu'elles alimentent, sinon ceux de l'appareil en amont ou de
+  l'alimentation) avec son `Rated short-time withstand current: 25 kA 1 s` (`Icw` ;
+  au-delà, l'énergie que laisse passer l'appareil en amont compte) et son `Rated peak
+  withstand current: 52.5 kA` (`Ipk`), et les courants assignés des appareils qu'il
+  alimente avec le facteur de diversité face à son `Rated current` ;
 - *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,
   `Current`, `Power factor`, `Efficiency`), la charge de chaque appareil de
