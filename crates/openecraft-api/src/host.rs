@@ -420,28 +420,26 @@ pub fn run_checks_in<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<I
 /// project changed meanwhile stops at its next check instead of after the last one.
 pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
     let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).collect();
-    let mut found: Vec<Option<Vec<Issue>>> = Vec::with_capacity(checks.len());
-    for c in &checks {
-        if cancelled() {
-            return None;
-        }
-        found.push(queries.issues(c, prj));
+    if cancelled() {
+        return None;
     }
-    let wrapped: Vec<usize> = (0..checks.len()).filter(|&i| found[i].is_none()).collect();
-    let ran = openecraft_core::analysis::par_map(&wrapped, |&i| {
-        if cancelled() {
+    queries.prepare(checks.iter().copied(), prj, an);
+    let queries = &*queries;
+    // Once a check saw the cancel, the others do not ask again.
+    let stopped = std::sync::atomic::AtomicBool::new(false);
+    let found = openecraft_core::analysis::par_map(&checks, |c| {
+        if stopped.load(std::sync::atomic::Ordering::Relaxed) || cancelled() {
+            stopped.store(true, std::sync::atomic::Ordering::Relaxed);
             return None;
         }
-        Some(match (checks[i].run)(prj, an) {
+        Some(queries.ask(c, prj, an).unwrap_or_else(|| match (c.run)(prj, an) {
             Ok(found) => found,
-            Err(e) => vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", checks[i].name, e)],
-        })
+            Err(e) => vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", c.name, e)],
+        }))
     });
-    for (i, issues) in wrapped.into_iter().zip(ran) {
-        found[i] = Some(issues?);
-    }
+    let found: Vec<Vec<Issue>> = found.into_iter().collect::<Option<_>>()?;
     let labelled = checks.iter().zip(found).flat_map(|(c, issues)| {
-        issues.unwrap_or_default().into_iter().map(|mut i| {
+        issues.into_iter().map(|mut i| {
             i.check = c.name.clone();
             i
         })

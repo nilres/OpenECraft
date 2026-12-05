@@ -108,8 +108,13 @@ analysis derived; its table is then kept while those areas, the language and the
 `stamp` (a number for what the report reads beside them, such as the device models of the
 simulation) do not change. A read of an area that was not declared is named by
 `Analysis::reports_undeclared`, which the tests of the reports check to be empty. Checks are queries the same way: `reg.check(…)` reads
-everything and runs for every analysis, `Check::declared` names what it reads and its issues
-are kept in the `CheckQueries` of the session's `QueryDb` until that changes. A registry
+everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)`
+(or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
+`Check::declared` compares a slice of the project instead; their issues are kept in the
+`CheckQueries` of the session's `QueryDb` while what they read and the language do not
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms` and `Area::Template` serve
+reports and checks alike. A read of an area a check did not declare is named by
+`CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. The external
 protocol is unchanged.
 
@@ -277,7 +282,8 @@ tool (`readOnlyHint`, `destructiveHint`), by which a client decides whether to a
 user before a call; a plugin in Rust says it with `.effect(Effect::Read)` after
 `reg.command(…)`; `.scope(Scope::Local)` after `reg.check(…)` says that a check reads
 only what it is near, and `Check::declared(name, title, read, run)` makes a check that
-runs again only when its slice of the project (what `read` returns) changes. The title of a tool is its name as words (`set_spares`: *Set spares*).
+runs again only when its slice of the project (what `read` returns) changes; `.check_reads(areas, run)`
+after `reg.check(…)` makes one that runs again only when those areas change. The title of a tool is its name as words (`set_spares`: *Set spares*).
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly
