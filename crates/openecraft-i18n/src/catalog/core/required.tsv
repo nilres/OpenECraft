@@ -106,6 +106,7 @@ Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réacti
 Ampere	Ampere	Ampère	Amperio
 Ampere-hour meter	Amperestundenzähler	Compteur d'ampères-heures	Contador de amperios-hora
 An address expected instead of {}	Statt {} wird eine Adresse erwartet	Une adresse est attendue à la place de {}	Se espera una dirección en lugar de {}
+An enclosure or panel item shows a tag other than the name of its device	Ein Gehäuse oder Aufbauelement zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Une enveloppe ou un élément d'implantation affiche un repère autre que le nom de son appareil	Una envolvente o un elemento de montaje muestra una designación distinta del nombre de su aparato
 An image of the PDF file cannot be read: {}	Ein Bild der PDF-Datei kann nicht gelesen werden: {}	Une image du fichier PDF ne peut pas être lue : {}	No se puede leer una imagen del archivo PDF: {}
 An image of the PDF file has no size or is too large	Ein Bild der PDF-Datei hat keine Größe oder ist zu groß	Une image du fichier PDF n'a pas de taille ou est trop grande	Una imagen del archivo PDF no tiene tamaño o es demasiado grande
 An option cannot hide all pages	Eine Option kann nicht alle Seiten ausblenden	Une option ne peut pas masquer toutes les pages	Una opción no puede ocultar todas las páginas
@@ -625,6 +626,7 @@ Enclosure body	Gehäusekörper	Corps de l'armoire	Cuerpo del armario
 Enclosure climate	Gehäuseklimatisierung	Climatisation des armoires	Climatización de armarios
 Enclosure light	Schaltschrankleuchte	Éclairage d'armoire	Luz de armario
 Enclosure not found - choose another one in the page properties	Gehäuse nicht gefunden – wählen Sie in den Seiteneigenschaften ein anderes	Enveloppe introuvable - choisissez-en une autre dans les propriétés de la page	Envolvente no encontrada - elige otra en las propiedades de la página
+Enclosures and panel items bound to the device of their tag	Gehäuse und Aufbauelemente an das Betriebsmittel ihres Kennzeichens gebunden	Enveloppes et éléments d'implantation liés à l'appareil de leur repère	Envolventes y elementos de montaje vinculados al aparato de su designación
 Encoder	Geber	Codeur	Encoder
 Encrypted PDF files cannot be read	Verschlüsselte PDF-Dateien können nicht gelesen werden	Les fichiers PDF chiffrés ne peuvent pas être lus	No se pueden leer archivos PDF cifrados
 End bracket	Endhalter	Butée d'arrêt	Soporte final
