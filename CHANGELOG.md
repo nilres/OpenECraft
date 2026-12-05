@@ -601,6 +601,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   a bounding volume tree over the boxes (`openecraft_parts::bvh`). In a field of 10 000
   boxes, a view of a part of it takes 19 ms and the whole field 420 ms. The whole field
   is still slow (ordering all pairs of boxes), and the graphics card drawing is unchanged. Nothing looks different.
+- **Page in a window of its own:** *View › Page in new window* (or the pane menu of the
+  page tab) shows the page in a window with its own ribbon, to move to another monitor;
+  every command works there and edits stay in step with the main window, which keeps
+  the start page when the page was its only document. *Page back to main window* (or
+  closing the window) puts it back. Dragging a tab out of the window is not done yet.
+- **Wire list (panel routing) shows every wire number**
+  ([#465](https://github.com/nilres/OpenECraft/issues/465)): the connections not routed
+  (device not placed, no way into the other enclosure) kept an empty *Wire no.* column.
 - **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
   (tools, navigators, Insert center, properties, layout panes), by area as in
   *View › Panes*, and adds the one picked as a tab beside the pane.
