@@ -24,8 +24,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Names of devices, cables and harnesses saved as rows:** project files now keep the own part of each tag (`-K1`) once, beside the ids of its structure levels, so a renamed level changes one row and no tag; older files are upgraded when opened.
 - **Check for irregular tags:** the project check lists device, cable and harness tags that cannot be built from structure and name (an aspect twice, the aspects in another order, blanks around the tag); they are kept as written.
 - **Symbols name their device by its hidden id:** the tag a device symbol shows now follows the device, so a renamed device shows its new tag on every symbol of every page, and a tag typed into a symbol that exists joins that device. Files and exchange formats are unchanged.
-- **Project folder in a database:** in the desktop editor and the command line a project folder `Name.oecproj` keeps the pages and data of the project in one SQLite database `project.oecdb` and writes every change as one transaction, so a crash during a save leaves the project as it was or as it is saved. `library/`, `documents/` and `models/` stay files. The browser keeps its single file.
-- **Older project folders convert:** a folder of split files (`project.json`, `pages/`, `data/`) converts when it is opened or saved, after a copy of the whole folder as `<folder>.split.bak` beside it. An older version refuses the converted folder instead of reading stale files. The split files can be written again as an export; `.oec`, `.oecp` and `.oecz` files still open, and an archive of a project folder still holds the split files.
 - **Compiled formats:** every format of a block property now runs as a compiled program (constant work is
   folded and a `let` value is computed once), kept by the bound text so it is compiled once and again only
   when the format changes. The estimated cost of a format, the steps of its longest way through the program
@@ -452,9 +450,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   files are saved by Save as before, and the web editor keeps its single file. Limit: the files
   of one save are written one after the other and not journaled across files yet (unlike a
   split project), so a crash in the middle of a save can leave a mix of old and new files.
-- **SQLite project store (library):** the new crate `openecraft-store-sqlite` keeps a project in one
-  database (`project.oecdb`, WAL) behind `ProjectStore`; the project folder does not use it yet
-  and no front end does either.
 - **Model view pages with section, exploded view and hand dimensions:** *Layout
   space › Production › New model view page* adds a page with a parallel projection of
   the enclosure and everything in it (front, right side, top or isometric). The page
