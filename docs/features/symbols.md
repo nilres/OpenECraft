@@ -50,6 +50,15 @@ the CIS (GOST) and Japan (JIS) carry the device letters of GB/T 7159 (`KM`, `KA`
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+**From image…** makes a symbol of a picture (PNG, JPEG) or an SVG drawing, named after
+the file: a picture becomes an image 40 mm wide at its aspect ratio, an SVG drawing its
+lines, shapes and texts; the top left corner is the insertion point, and the connection
+points are then set on it. The command `create_symbol_from_image` does the same with a
+size of its own and named connection points (`pins` as `VIN:0,8;GND:40,8`, in mm from
+the top left corner, y downwards, on the 4 mm grid, each with a name and a point of its
+own); it answers with what the symbol still lacks. Filled shapes of a drawing stay
+filled only when they are black or nearly so; lighter ones become outlines. A picture
+file may hold up to 4 MiB.
 A selected element shows **grips** like the shapes of a page: the corners and edge
 middles of rectangles, the corners of images (the aspect ratio is kept), the ends and
 corner points of lines and polylines, four points on a circle for its radius. Its round

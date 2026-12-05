@@ -66,6 +66,7 @@ Catalog	Catalogo
 Catalog id	ID catalogo
 Category	Categoria
 Category, e.g. Motors	Categoria, ad es. Motori
+Centre point	Centro
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
@@ -116,6 +117,7 @@ Control voltage	Tensione di comando
 Controller	Controllore
 Cooling	Raffreddamento
 Copper	Rame
+Copper bars	Barre di rame
 Core	Anima
 Cores	Anime
 Corner	Angolo
@@ -219,6 +221,7 @@ Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Format	Formato
+Frequency	Frequenza
 Frequency converter	Convertitore di frequenza
 From	Da
 Full page name	Nome completo della pagina
@@ -731,6 +734,7 @@ Undo	Annulla
 Unexpected argument: {}	Argomento imprevisto: {}
 Unit	Unità
 Unknown column: {}	Colonna sconosciuta: {}
+Unknown command: {}	Comando sconosciuto: {}
 Unknown connector: {}	Connettore sconosciuto: {}
 Unknown device: {}	Dispositivo sconosciuto: {}
 Unknown enclosure system: {}	Sistema di armadi sconosciuto: {}
@@ -769,6 +773,7 @@ Warning	Avviso
 Warnings	Avvisi
 Weight	Peso
 Width	Larghezza
+Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
 Width in mm	Larghezza in mm
 Window	Finestra
 Wire	Conduttore

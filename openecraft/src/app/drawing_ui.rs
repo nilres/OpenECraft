@@ -840,6 +840,8 @@ impl App {
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
         let pins = symbols.get(&s.sym).filter(|d| d.show_pin_labels).map_or(0, |d| d.pins.len().min(s.pins.len()));
+        // One row per designation place: the poles of a single-line symbol share one.
+        let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some();
         egui::CollapsingHeader::new(tr("Property placement")).id_salt("placement").default_open(open).show(ui, |ui| {
@@ -862,7 +864,7 @@ impl App {
             }
             // A single connection point is placed freely (device connection points).
             if pins > 1 {
-                pin_label_placement(ui, s, pins);
+                pin_label_placement(ui, s, &stacks);
             }
             let mut remove = None;
             egui::Grid::new("pprops").num_columns(4).show(ui, |ui| {
@@ -1324,18 +1326,17 @@ fn contact_image_placement(ui: &mut egui::Ui, s: &mut SymbolInst) {
     });
 }
 
-fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, pins: usize) {
+/// The places of the designations `stacks` ([`render::pin_label_stacks`]), each stored on
+/// the first pin of its point.
+fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, stacks: &[(usize, String)]) {
     ui.label(tr("Connection point designations"));
     ui.weak(tr("Drag a connection point designation of the selected symbol to place it."));
     egui::Grid::new("pinlabels").num_columns(3).show(ui, |ui| {
-        for i in 0..pins {
-            if s.pins[i].is_empty() {
-                continue;
-            }
+        for &(i, ref text) in stacks {
             let label = s.pin_placement(i);
             let shown = label.side.map(|x| x.on_page(s.rot, s.mirror));
             let mut side = shown;
-            ui.label(&s.pins[i]);
+            ui.label(text);
             egui::ComboBox::from_id_salt(("pinside", i)).selected_text(side_title(side)).show_ui(ui, |ui| {
                 ui.selectable_value(&mut side, None, side_title(None));
                 for x in LabelSide::ALL {

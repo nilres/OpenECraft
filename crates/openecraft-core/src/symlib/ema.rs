@@ -6,7 +6,10 @@ use crate::symbols::{Anchor, Prim};
 use openecraft_parts::xml::{self, Element};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+mod connections;
+pub use connections::Connections;
 mod contact;
+pub mod definitions;
 mod placeholder;
 pub use placeholder::Placeholder;
 mod transfer;
@@ -31,6 +34,10 @@ pub struct Variant {
     pub transfers: Vec<Transfer>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub placeholders: Vec<Placeholder>,
+    /// Connection symbols, interruption points, connection definition points and
+    /// structure boxes as native objects ([`crate::macros::eplan_window`] places them).
+    #[serde(default, skip_serializing_if = "Connections::is_empty")]
+    pub connections: Connections,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -153,6 +160,8 @@ struct Reader<'a> {
     result: Variant,
     budget: usize,
     logic: transfer::Logic,
+    /// The directions each interruption point may connect in (empty: any).
+    interruption_directions: Vec<Vec<crate::model::TeeDir>>,
 }
 
 impl Reader<'_> {
@@ -207,7 +216,7 @@ impl Reader<'_> {
         }
     }
 
-    fn graphic(&mut self, el: &Element, f: Frame) -> Option<Prim> {
+    fn graphic(el: &Element, f: Frame) -> Option<Prim> {
         let q = |k| xy(el.attribute(k)?);
         // PXF omits zero-valued positions, including the first or last point of a line.
         let local_point = |key| match el.attribute(key) {
@@ -419,21 +428,30 @@ impl Reader<'_> {
             self.unresolved(el, f, "mapping has artwork but no pin anchors");
             return;
         }
-        if !symbol.pins.is_empty() && labels.len() != symbol.pins.len() {
+        // A single-line placement names every pole on the drawn points: designation i
+        // goes to point i % k (1 top, 2 bottom, 3 top, ...). Stacked in any other
+        // drawing (multi-line, contact image, ...) they would short the poles or hide a
+        // wrong mapping.
+        let k = symbol.pins.len();
+        let poles = labels.len() / k.max(1);
+        if k > 0 && (labels.len() != k * poles || (poles > 1 && self.result.function_type != 2)) {
             self.result.warnings.insert(format!("pin count {}", symbol.key));
             self.unresolved(el, f, "supplied mapping has a different pin count");
             return;
         }
         let base = target.pins.len();
         let plug = plug(el);
-        for (pin, label) in symbol.pins.iter().zip(labels) {
+        for (i, label) in labels.into_iter().enumerate().take(k * poles) {
+            let pin = &symbol.pins[i % k];
             let name = if label.is_empty() { pin.label.as_str() } else { label };
             let label = if plug.is_empty() { name.to_string() } else { format!("{plug}.{name}") };
             target.pins.push(UserPin { pos: pt(pin.pos), label, internal: false });
         }
-        for &(a, b) in &symbol.bridges {
-            if a < symbol.pins.len() && b < symbol.pins.len() {
-                target.bridges.push((base + a, base + b));
+        for pole in 0..poles {
+            for &(a, b) in &symbol.bridges {
+                if a < k && b < k {
+                    target.bridges.push((base + pole * k + a, base + pole * k + b));
+                }
             }
         }
     }
@@ -512,6 +530,12 @@ impl Reader<'_> {
                         self.result.placeholders.push(placeholder::read(el));
                         self.result.warnings.insert("placeholder alternatives retained; placement uses the saved state".into());
                     }
+                    (_, Some("SPECIAL"), Some(id)) if connections::native(id) => {
+                        if self.connection(el, f, id) {
+                            return Ok(());
+                        }
+                        self.unresolved(el, f, "connection symbol; its directions need the SPECIAL definition");
+                    }
                     _ => self.unresolved(el, f, "connection or control placement; master semantics unavailable"),
                 }
                 // Some placements also instantiate a device-specific embedded drawing.
@@ -532,10 +556,16 @@ impl Reader<'_> {
                 }
                 return Ok(());
             }
+            "O88" if el.attribute("A1261").and_then(|id| self.libraries.get(id)).copied() == Some("SPECIAL") && el.attribute("A1262") == Some("2") => {
+                if !self.connection(el, f, "2") {
+                    self.unresolved(el, f, "invalid structure box");
+                }
+                return Ok(());
+            }
             "O26" | "O4" | "MacroVariant" => (),
             tag if tag.starts_with('P') || tag == "S40x1201" || tag == "S61x183" => return Ok(()),
             _ => {
-                if let Some(g) = self.graphic(el, f) {
+                if let Some(g) = Self::graphic(el, f) {
                     if el.attribute("A406") == Some("1") {
                         return Ok(());
                     }
@@ -666,12 +696,23 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
         let mut functions = Vec::new();
         v.descendants("O17", &mut functions);
         let tags: BTreeSet<_> = functions.iter().copied().filter_map(device_tag).collect();
+        let libraries: BTreeMap<&str, &str> = v.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect();
+        // A device with connection symbols that map becomes a window macro of its own;
+        // with none that map it stays a symbol.
+        let mut records = Vec::new();
+        for name in ["O42", "O59", "O70", "O88"] {
+            v.descendants(name, &mut records);
+        }
+        let native = records.iter().any(|el| {
+            el.attribute("A1261").and_then(|id| libraries.get(id)) == Some(&"SPECIAL")
+                && el.attribute("A1262").is_some_and(|n| connections::native(n) && connections::resolves(el, n, mappings))
+        });
         let mut r = Reader {
             definitions: defs.into_iter().filter_map(|e| Some((e.attribute("A1")?, e))).collect(),
-            libraries: v.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect(),
+            libraries,
             layers: v.all("O76").filter_map(|e| Some((e.attribute("A1426")?, e))).collect(),
             mappings,
-            split_devices: tags.len() > 1,
+            split_devices: tags.len() > 1 || (native && !tags.is_empty()),
             result: Variant {
                 function_type,
                 variant_id,
@@ -683,9 +724,11 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
                 connection_markers: Vec::new(),
                 transfers: Vec::new(),
                 placeholders: Vec::new(),
+                connections: Connections::default(),
             },
             budget: 250_000,
             logic: Default::default(),
+            interruption_directions: Vec::new(),
         };
         let mut channel_pins = Vec::new();
         if function_type == 1 && !r.split_devices {
@@ -701,6 +744,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
         }
         if matches!(function_type, 1 | 2 | 4 | 6) {
             r.walk(v, Frame { origin: p(-origin.x, origin.y), x: p(1., 0.), y: p(0., -1.) }, 0)?;
+            connections::orient(&mut r.result, &r.interruption_directions);
         } else {
             r.result.warnings.insert(format!("representation {function_type}"));
         }

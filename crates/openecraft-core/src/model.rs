@@ -468,10 +468,12 @@ pub enum ReportKind {
     /// The devices of each distribution board the user operates (protective, residual
     /// current and surge protective devices, switches) as a tree.
     BoardOverview,
+    /// The copper bars developed flat; its graphical form draws each bar.
+    CopperBars,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 52] = [
+    pub const ALL: [ReportKind; 53] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -496,6 +498,7 @@ impl ReportKind {
         ReportKind::HarnessData,
         ReportKind::DuctFill,
         ReportKind::DuctsRailsTotals,
+        ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
         ReportKind::Climate,
@@ -581,6 +584,7 @@ impl ReportKind {
             ReportKind::CableTotals => tr_const!("Cable totals per type"),
             ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
+            ReportKind::CopperBars => tr_const!("Copper bars"),
         }
     }
 
@@ -644,6 +648,7 @@ impl ReportKind {
             ReportKind::CableTotals => "cable_totals",
             ReportKind::DuctsRailsTotals => "ducts_rails_totals",
             ReportKind::BoardOverview => "board_overview",
+            ReportKind::CopperBars => "copper_bars",
         }
     }
 
@@ -2201,12 +2206,17 @@ impl TextItem {
     /// The width factor of its letters, 1 when it is not one a text can have (see
     /// [`WIDTH_FACTOR`]).
     pub fn factor(&self) -> f32 {
-        Some(self.width_factor).filter(|f| WIDTH_FACTOR.contains(f)).unwrap_or(1.0)
+        width_factor(self.width_factor)
     }
 }
 
 /// The width factors a text can have.
 pub const WIDTH_FACTOR: std::ops::RangeInclusive<f32> = 0.1..=10.0;
+
+/// The width factor `f` of letters, 1 when it is not one a text can have.
+pub fn width_factor(f: f32) -> f32 {
+    Some(f).filter(|f| WIDTH_FACTOR.contains(f)).unwrap_or(1.0)
+}
 
 fn is_unit(v: &f32) -> bool {
     *v == 1.0
@@ -2753,16 +2763,17 @@ impl Project {
     }
 
     /// File format the project is written in: [`FORMAT`] once a page has page aspects
-    /// or the project uses the functional assignment, the other aspect, letter codes or
-    /// letter-code classes of user symbols (older versions then warn that they lose data
-    /// on saving), otherwise [`BASE_FORMAT`].
+    /// or the project uses the functional assignment, the other aspect, letter codes,
+    /// letter-code classes of user symbols or PDM links of pages by id (older versions
+    /// then warn that they lose data on saving), otherwise [`BASE_FORMAT`].
     pub fn file_format(&self) -> u32 {
         let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
         let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
         let classes = self.symbols.iter().any(|u| !u.class.is_empty());
         // Mounting planes too: versions before them cannot read the faces of their items.
         let planes = self.layout.enclosures.iter().any(|e| !e.planes.is_empty());
-        if pages || classes || planes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
+        let links = !self.integration.page_links.is_empty() && self.pages.iter().any(|p| self.integration.page_links.contains_key(&p.id));
+        if pages || classes || planes || links || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {

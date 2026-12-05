@@ -11,6 +11,8 @@ pub(super) enum PaneRequest {
     Float(Pane),
     Close(Pane),
     Help(Pane),
+    /// A closed pane (the second) as a tab beside the pane.
+    AddNew(Pane, Pane),
     /// Beside its tabs: on the right (`Horizontal`) or below.
     Split(Pane, egui_tiles::LinearDir),
     /// Into a window of its own.
@@ -131,6 +133,23 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
         let closable = self.host.is_some() || (pane != Pane::Page && (!pane.is_document() || self.documents > 1));
         let own_windows = self.app.own_windows;
         egui::Popup::menu(&r).show(|ui| {
+            // Closed panes as tabs beside this one, in the sections of View › Panes.
+            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p));
+            if !groups.is_empty() {
+                ui.menu_button(tr("Add pane"), |ui| {
+                    for (title, panes) in groups {
+                        ui.menu_button(tr(title), |ui| {
+                            for p in panes {
+                                if ui.button(self.app.pane_title(p)).clicked() {
+                                    self.request = Some(PaneRequest::AddNew(pane, p));
+                                    ui.close();
+                                }
+                            }
+                        });
+                    }
+                });
+                ui.separator();
+            }
             if tabs.children.len() > 1 {
                 if icons::text_button(ui, Icon::SplitRight, tr("Split right")).on_hover_text(tr("Show the pane beside its tabs")).clicked() {
                     self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Horizontal));
@@ -146,8 +165,7 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
                 self.request = Some(PaneRequest::Float(pane));
                 ui.close();
             }
-            // The page stays in the main window with the ribbon.
-            if own_windows && closable && pane != Pane::Page {
+            if own_windows && (closable || pane == Pane::Page) && !matches!(pane, Pane::Project(_)) {
                 let alone = self.host.is_some() && tabs.children.len() == 1 && self.documents_in_window(tiles) == 1;
                 if !alone && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Show the pane in a window of its own, to move to another monitor and maximize")).clicked() {
                     self.request = Some(PaneRequest::NewWindow(pane));
@@ -262,9 +280,23 @@ impl App {
                     self.show_pane(p);
                 }
             }
+            // The page is never closed: its window's close button puts it back.
+            PaneRequest::Close(Pane::Page) if host.is_some() => {
+                self.shell.windows.back(&mut self.dock, Pane::Page);
+                self.show_pane(Pane::Page);
+            }
             PaneRequest::Close(p) if host.is_some() => self.shell.windows.remove(p),
             PaneRequest::Close(p) => dock::close(&mut self.dock, p),
             PaneRequest::Help(p) => self.help_for(p),
+            PaneRequest::AddNew(p, new) => {
+                let tree = match host {
+                    None => Some(&mut self.dock),
+                    Some(id) => self.shell.windows.get_mut(id).map(|w| &mut w.tree),
+                };
+                if let Some(tree) = tree {
+                    dock::add_beside(tree, p, new);
+                }
+            }
             PaneRequest::Split(p, dir) => {
                 let tree = match host {
                     None => Some(&mut self.dock),
@@ -352,7 +384,7 @@ impl App {
     }
 
     /// The content of a pane.
-    pub(super) fn pane_ui(&mut self, ui: &mut egui::Ui, pane: Pane, idx: &Index) {
+    pub(super) fn pane_content(&mut self, ui: &mut egui::Ui, pane: Pane, idx: &Index) {
         // Clicks make a pane the active one: keys go to the document worked in.
         if ui.input(|i| i.pointer.any_pressed()) && ui.rect_contains_pointer(ui.max_rect()) {
             self.active_pane = Some(pane);
@@ -365,7 +397,7 @@ impl App {
             ui.painter().rect_stroke(ui.max_rect().shrink(1.0), 2.0, ui.visuals().selection.stroke, egui::StrokeKind::Inside);
         }
         match pane {
-            Pane::Page => self.page_pane(ui, idx),
+            Pane::Page | Pane::Project(_) => self.page_pane(ui, idx),
             Pane::LayoutView => self.layout_view_pane(ui),
             Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
             pane => {
@@ -381,7 +413,7 @@ impl App {
                         Pane::LayoutProperties => self.layout_properties_pane(ui),
                         Pane::WiringChecklist => self.wiring_checklist_pane(ui),
                         Pane::Tool(t) => self.tool_pane(ui, t),
-                        Pane::Page | Pane::LayoutView | Pane::WiringWorkbench => {}
+                        Pane::Page | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
                     }
                 });
             }
@@ -449,6 +481,7 @@ impl App {
         match pane {
             // The page tabs below name the page.
             Pane::Page => tr("Page").into(),
+            Pane::Project(n) => self.project_label(n).into(),
             Pane::Properties => tr("Properties").into(),
             Pane::Navigator(LeftTab::Check) => {
                 let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();

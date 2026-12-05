@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	In te stellen waa
 Variant (default A): another variant of a macro of this name	Variant (standaard A): een andere variant van een macro met deze naam
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
-Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten
 Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
 Writes the check scheme of the project (checks switched off, message levels) to a file	Schrijft het controleschema van het project (uitgeschakelde controles, meldingsniveaus) naar een bestand

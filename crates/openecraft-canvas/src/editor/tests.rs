@@ -650,6 +650,44 @@ fn connection_point_designation_is_dragged_into_place() {
 }
 
 #[test]
+fn designation_of_poles_on_one_point_is_dragged_together() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    let (top, bottom) = (p(0.0, -4.0), p(0.0, 4.0));
+    prj.symbols.push(UserSymbol {
+        key: "user:poles".into(),
+        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false }],
+        pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false }).collect(),
+        ..Default::default()
+    });
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "user:poles".into(), pos: p(100.0, 100.0), tag: "-Q1".into(), pins: (1..=6).map(|i| i.to_string()).collect(), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.selection.insert(7);
+    let def = prj.symbol("user:poles").unwrap();
+    let idx = Index::build(&prj);
+    // Every pin of the point leads to the one place drawn for it.
+    let label = pin_place(&prj, &idx, 0, &prj.pages[0].symbols[0], 5).unwrap();
+    assert_eq!((label.pin, label.text.as_str()), (1, "2/4/6"));
+    let from = ed.w2s(SCREEN, label.bounds.center());
+    let to = ed.w2s(SCREEN, label.bounds.center() + p(3.0, -2.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(from, true)]);
+    for i in 1..=5 {
+        let t = i as f32 / 5.0;
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from + (to - from) * t)]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!(s.pin_placement(1).side, Some(label.side), "stored on the first pin of the point");
+    assert!([0, 2, 3, 4, 5].iter().all(|&i| s.pin_placement(i).is_auto()));
+    let moved = render::pin_label_places(&prj, &Index::build(&prj), 0, &def, s).into_iter().find(|l| l.pin == 1).unwrap();
+    assert!((moved.pos - label.pos).dist(p(3.0, -2.0)) < 0.6, "{moved:?}");
+}
+
+#[test]
 fn interruption_name_and_cross_reference_are_dragged_on_their_own() {
     let mut prj = Project::default();
     let id = prj.new_id();
@@ -740,6 +778,35 @@ fn window_from_the_right_selects_what_it_crosses() {
     assert!(ed.selection.is_empty(), "left to right needs the whole wire");
     drag(&mut ed, &ctx, &mut prj, 0, p(120.0, 40.0), p(100.0, 80.0));
     assert_eq!(ed.selection, BTreeSet::from([5]));
+}
+
+#[test]
+fn window_and_crossing_selection_edge_cases() {
+    let window = R::from_points(p(10.0, 10.0), p(50.0, 50.0));
+    // A window larger than the item contains it; an item larger than the window is only crossed.
+    let big = R::from_points(p(0.0, 0.0), p(100.0, 100.0));
+    assert!(!box_selects(window, false, big) && box_selects(window, true, big));
+    assert!(box_selects(big, false, window));
+    // An item touching the edge counts as crossed, and an item above the window is not.
+    let touching = R::from_points(p(50.0, 20.0), p(70.0, 30.0));
+    assert!(box_selects(window, true, touching) && !box_selects(window, false, touching));
+    let above = R::from_points(p(20.0, 0.0), p(30.0, 9.0));
+    assert!(!box_selects(window, true, above));
+
+    // Shift adds the window to the selection, otherwise it replaces it.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(60.0, 60.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 6, a: p(40.0, 160.0), b: p(60.0, 160.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0));
+    assert_eq!(ed.selection, BTreeSet::from([5]));
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 140.0), p(70.0, 180.0));
+    assert_eq!(ed.selection, BTreeSet::from([6]));
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([5, 6]));
 }
 
 #[test]
@@ -1044,6 +1111,35 @@ fn the_junction_tool_takes_its_direction_from_the_wires() {
     // The select tool picks it.
     ed.set_tool(Tool::Select);
     assert_eq!(ed.hit(&prj, 0, p(100.4, 60.0)), Some(prj.pages[0].junctions[0].id));
+}
+
+#[test]
+fn the_tee_tool_turns_to_a_rail_and_the_pin_facing_it() {
+    // Regression (#395): on a rail the T-junction kept its stem down, so a contact
+    // above got no wire and the T did not fit the rail.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(20.0, 80.0), b: p(120.0, 80.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Tee));
+    assert_eq!(ed.symbol_proto.dir, TeeDir::Down);
+    ed.typed = Some(p(60.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let j = &prj.pages[0].junctions[0];
+    assert_eq!((j.dir, j.variant), (TeeDir::Up, 3), "the stem turns to the contact, the routing stays");
+    assert_eq!(out.message.as_deref(), Some("1 connection drawn automatically"));
+    assert!(junctions::fits(&prj, &prj.pages[0], j));
+    assert_eq!(ed.symbol_proto.dir, TeeDir::Down, "the tool keeps its direction");
+    // Nothing faces a T on a vertical wire: it still turns across the wire, and the
+    // message says Auto-connect found nothing.
+    prj.pages[0].wires.push(Wire { id: 6, a: p(200.0, 20.0), b: p(200.0, 140.0), ..Default::default() });
+    ed.typed = Some(p(200.0, 100.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert_eq!(prj.pages[0].junctions[1].dir, TeeDir::Left);
+    assert!(out.message.is_some_and(|m| m.starts_with("Auto-connect found no free connection point")));
 }
 
 #[test]
@@ -1655,6 +1751,215 @@ fn devices_and_walls_are_dragged_on_an_installation_plan_page() {
     let (a, b) = (on_page(&prj, at), on_page(&prj, plant(&prj, [2000.0, 1500.0])));
     drag(&mut ed, &ctx, &mut prj, page, a, b);
     assert_eq!(socket_at(&prj), at);
+}
+
+#[test]
+fn paste_on_another_page_keeps_the_coordinates() {
+    let mut prj = Project::default();
+    let b = ops::add_page(&mut prj, PageKind::Schematic, 1);
+    let c = ops::add_page(&mut prj, PageKind::Schematic, 2);
+    prj.pages[0].wires.push(Wire { id: 500, a: p(100.0, 100.0), b: p(100.0, 140.0), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor::default();
+    let copied = ops::copy(&prj.pages[0], &BTreeSet::from([500]));
+    let text = copied.to_text();
+    ed.copied(copied, text.clone(), prj.pages[0].id);
+    ed.hover = Some(p(200.0, 200.0));
+    // What comes back from the clipboard: read from its text, with a line end added.
+    let pasted_text = format!("{text}\r\n");
+    let clip = Clip::from_text(&pasted_text).unwrap();
+    let wire = |prj: &Project, page: usize, ids: &BTreeSet<u64>| prj.pages[page].wires.iter().find(|w| ids.contains(&w.id)).map(|w| (w.a, w.b)).unwrap();
+    // On its own page at the pointer, as before.
+    assert_eq!(ed.paste_at(&prj, 0, &clip, &pasted_text), p(200.0, 200.0));
+    // On another page where it was on its own; there again at the pointer.
+    let ids = ed.paste(&mut prj, b, &clip, &pasted_text);
+    assert_eq!(wire(&prj, b, &ids), (p(100.0, 100.0), p(100.0, 140.0)));
+    assert_eq!(ed.paste_at(&prj, b, &clip, &pasted_text), p(200.0, 200.0));
+    // Back on the page it was copied from: at the pointer, not on top of the original.
+    let ids = ed.paste(&mut prj, 0, &clip, &pasted_text);
+    assert_eq!(wire(&prj, 0, &ids).0, p(200.0, 200.0));
+    // A third page: its own coordinates again.
+    assert_eq!(ed.paste_at(&prj, c, &clip, &pasted_text), p(100.0, 100.0));
+    // A clip of another program keeps its coordinates on any page, but not beyond the
+    // drawing area.
+    let mut other = clip.clone();
+    other.wires[0].b = p(100.0, 120.0);
+    let other_text = other.to_text();
+    assert_eq!(ed.paste_at(&prj, 0, &other, &other_text), p(100.0, 100.0));
+    other.wires[0].b = p(100.0, 900.0);
+    assert_eq!(ed.paste_at(&prj, 0, &other, &other.to_text()), p(200.0, 200.0));
+    // Pasted, it lies there: on that page again at the pointer.
+    other.wires[0].b = p(100.0, 120.0);
+    ed.paste(&mut prj, c, &other, &other_text);
+    assert_eq!(ed.paste_at(&prj, c, &other, &other_text), p(200.0, 200.0));
+    assert_eq!(ed.paste_at(&prj, b, &other, &other_text), p(100.0, 100.0));
+}
+
+#[test]
+fn paste_after_undo_goes_to_the_coordinates_again() {
+    let mut prj = Project::default();
+    let b = ops::add_page(&mut prj, PageKind::Schematic, 1);
+    prj.pages[0].wires.push(Wire { id: 500, a: p(100.0, 100.0), b: p(100.0, 140.0), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor::default();
+    let clip = ops::copy(&prj.pages[0], &BTreeSet::from([500]));
+    let text = clip.to_text();
+    ed.copied(clip.clone(), text.clone(), prj.pages[0].id);
+    ed.hover = Some(p(200.0, 200.0));
+    let before = prj.clone();
+    ed.paste(&mut prj, b, &clip, &text);
+    assert_eq!(ed.paste_at(&prj, b, &clip, &text), p(200.0, 200.0));
+    // Undo restores the project as it was: the page holds no copy of the clip any more.
+    prj = before;
+    assert_eq!(ed.paste_at(&prj, b, &clip, &text), p(100.0, 100.0));
+    let ids = ed.paste(&mut prj, b, &clip, &text);
+    assert!(prj.pages[b].wires.iter().any(|w| ids.contains(&w.id) && w.a == p(100.0, 100.0)));
+    // Deleted by hand: the same.
+    ops::delete(&mut prj.pages[b], &ids);
+    assert_eq!(ed.paste_at(&prj, b, &clip, &text), p(100.0, 100.0));
+}
+
+#[test]
+fn the_page_copied_from_is_forgotten_with_its_project() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 500, a: p(100.0, 100.0), b: p(100.0, 140.0), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor::default();
+    let clip = ops::copy(&prj.pages[0], &BTreeSet::from([500]));
+    let text = clip.to_text();
+    ed.copied(clip.clone(), text.clone(), prj.pages[0].id);
+    ed.hover = Some(p(200.0, 200.0));
+    assert_eq!(ed.paste_at(&prj, 0, &clip, &text), p(200.0, 200.0));
+    // Another project, its first page with the same id.
+    let other = Project::default();
+    assert_eq!(other.pages[0].id, prj.pages[0].id);
+    ed.project_replaced();
+    assert_eq!(ed.paste_at(&other, 0, &clip, &text), p(100.0, 100.0));
+}
+
+#[test]
+fn a_symbol_whose_graphic_leaves_the_drawing_area_is_pasted_at_the_pointer() {
+    let mut prj = Project::default();
+    let b = ops::add_page(&mut prj, PageKind::Schematic, 1);
+    let area = openecraft_core::frame::of_page(&prj, b).area();
+    let graphic = prj.symbol("coil").expect("coil").bounds;
+    assert!(graphic.max.x > 1.0);
+    let ed = Editor { hover: Some(p(200.0, 200.0)), ..Default::default() };
+    let place = |prj: &mut Project, x: f32| {
+        prj.pages[0].symbols = vec![coil(500, p(x, area.min.y + 100.0), "-K1")];
+        ops::copy(&prj.pages[0], &BTreeSet::from([500]))
+    };
+    // Its insertion point lies in the drawing area, its graphic beyond the border.
+    let over = place(&mut prj, area.max.x - graphic.max.x / 2.0);
+    assert_eq!(ed.paste_at(&prj, b, &over, &over.to_text()), p(200.0, 200.0));
+    let inside = place(&mut prj, area.max.x - graphic.max.x - 1.0);
+    assert_eq!(ed.paste_at(&prj, b, &inside, &inside.to_text()), inside.bounds().min);
+}
+
+#[test]
+fn ctrl_c_and_ctrl_v_paste_on_another_page_at_the_coordinates() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    let b = ops::add_page(&mut prj, PageKind::Schematic, 1);
+    let (a, z) = (p(100.0, 100.0), p(100.0, 140.0));
+    prj.pages[0].wires.push(Wire { id: 500, a, b: z, ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Copy]);
+    let text = ed.clip_text.clone();
+    assert!(!text.is_empty());
+    frame(&mut ed, &ctx, &mut prj, b, vec![Event::Paste(format!("{text}\r\n"))]);
+    assert_eq!(prj.pages[b].wires.iter().map(|w| (w.a, w.b)).collect::<Vec<_>>(), [(a, z)]);
+    // Once more on that page: not on top of the first copy.
+    frame(&mut ed, &ctx, &mut prj, b, vec![Event::Paste(text)]);
+    assert_eq!(prj.pages[b].wires.len(), 2);
+    assert_ne!((prj.pages[b].wires[1].a, prj.pages[b].wires[1].b), (a, z));
+}
+
+#[test]
+fn object_snaps_pull_the_pointer_onto_points_of_the_drawing_when_on() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor::default();
+    let grid_point = ed.snap_pointer(&prj, 0, 1, p(30.9, 40.1), None);
+    assert_eq!(grid_point, p(32.0, 40.0), "off by default: the grid");
+    assert_eq!(ed.snap_found, None);
+    ed.snap_kinds = ed.snap_kinds.toggled(SnapKind::Endpoint).toggled(SnapKind::Midpoint);
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(10.9, 21.1), None), p(10.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Endpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(30.0, 21.0), None), p(30.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Midpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(100.0, 100.0), None), p(100.0, 100.0), "nothing near: the grid");
+}
+
+/// Review of #429: a symbol being placed snaps from its connection points (they land on
+/// the grid and on the snap lines of wire ends); object snaps do not move its origin.
+#[test]
+fn object_snaps_leave_the_pin_snap_of_a_symbol_being_placed() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor::default();
+    let near_midpoint = p(30.0, 21.0);
+    let by_pins = ed.snap_pointer(&prj, 0, 1, near_midpoint, Some(("coil", true)));
+    ed.snap_kinds = SnapKinds::default().toggled(SnapKind::Midpoint).toggled(SnapKind::Endpoint).toggled(SnapKind::Intersection);
+    for placing in [Some(("coil", true)), Some(("coil", false)), Some(("no", true))] {
+        let off = { let mut plain = Editor::default(); plain.snap_pointer(&prj, 0, 1, near_midpoint, placing) };
+        assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, placing), off, "{placing:?}");
+        assert_eq!(ed.snap_found, None, "no snap marker while placing");
+    }
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, Some(("coil", true))), by_pins);
+    assert_ne!(by_pins, p(30.3, 20.7), "the origin is not pulled onto the midpoint");
+    // Without a symbol the snap still applies.
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, None), p(30.3, 20.7));
+}
+
+/// Review of #429: an edit that is not committed yet keeps the analysis (the pointer is
+/// down or a field has the focus); hits still find the items where they are now.
+#[test]
+fn hits_follow_an_edit_not_committed_yet() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.0, 10.0), b: p(50.0, 10.0), ..Default::default() });
+    let idx = Index::build(&prj);
+    let an = Analysis::build(&prj);
+    let mut ed = Editor::default();
+    let run = |ed: &mut Editor, prj: &mut Project, events: Vec<Event>| {
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ed.ui(ui, prj, 0, &idx, &an);
+        });
+        out.textures_delta.clear();
+    };
+    run(&mut ed, &mut prj, vec![]);
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 10.0)), Some(1));
+    // The pointer goes down; meanwhile the wire moves (as a field of the properties
+    // would move it) without a new analysis.
+    run(&mut ed, &mut prj, vec![Event::PointerMoved(pos2(1190.0, 790.0)), button(pos2(1190.0, 790.0), true)]);
+    prj.pages[0].wires[0].a = p(10.0, 80.0);
+    prj.pages[0].wires[0].b = p(50.0, 80.0);
+    run(&mut ed, &mut prj, vec![]);
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 80.0)), Some(1), "found where it is now");
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 10.0)), None, "not where it was");
+}
+
+#[test]
+fn hit_test_on_a_page_of_50000_objects_stays_under_1_ms() {
+    let mut prj = Project::default();
+    prj.pages[0].wires = (0..50_000u64).map(|i| {
+        let a = p((i % 250) as f32 * 8.0, (i / 250) as f32 * 8.0);
+        Wire { id: i + 1, a, b: a + p(4.0, 0.0), ..Default::default() }
+    }).collect();
+    let ed = Editor { index_analysis: Some(1), ..Default::default() };
+    assert_eq!(ed.hit(&prj, 0, p(2.0, 0.0)), Some(1));
+    let started = std::time::Instant::now();
+    let mut hits = 0;
+    for i in 0..1000u64 {
+        hits += ed.hit(&prj, 0, p((i % 250) as f32 * 8.0 + 2.0, (i / 250) as f32 * 8.0 + 0.2)).is_some() as usize;
+    }
+    let each = started.elapsed().as_secs_f64(); // 1000 hits: seconds in total are ms each
+    assert_eq!(hits, 1000);
+    let limit = if cfg!(debug_assertions) { 25.0 } else { 1.0 };
+    assert!(each < limit, "{each} ms per hit test");
 }
 
 #[test]

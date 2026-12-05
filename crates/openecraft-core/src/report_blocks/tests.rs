@@ -77,11 +77,14 @@ fn blocks_generate_one_page_set_per_group_and_replace_them() {
     assert!(first.continued && !second.continued);
     assert_eq!(first.title, "Cable connection diagram -W1");
     assert_eq!(second.rows[0][4], "GNYE");
-    // Generating again keeps place and page names.
+    // Generating again keeps place, page names and PDM links.
+    let link = crate::model::integration::DocLink { number: "DOC-W1".into(), ..Default::default() };
+    prj.integration.page_links.insert(prj.pages[pages[1]].id, link.clone());
     assert_eq!(generate(&mut prj, &an, 0), Ok(2));
     let again = block_pages_of(&prj, "Cables");
     assert_eq!(again, pages);
     assert_eq!(again.iter().map(|&i| prj.pages[i].name.clone()).collect::<Vec<_>>(), names);
+    assert_eq!(prj.integration.page_links.iter().collect::<Vec<_>>(), [(&prj.pages[again[1]].id, &link)]);
     // Released pages stop the block.
     prj.pages[pages[0]].locked = true;
     assert!(generate(&mut prj, &an, 0).is_err());

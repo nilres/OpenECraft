@@ -24,6 +24,8 @@ openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --pa
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path drive.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part BEC.EK1100
+openecraft-cli --project drawing.oec import_eplan_symbols --path Macros
+openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --part ACME.RELAY
 ```
 
 - En la línea de comandos cada cambio se escribe de inmediato en `--project`. En una sesión
@@ -125,7 +127,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN` o la herramienta `parts_connect` (también con
   `user` / `password`); por defecto el servidor de artículos público
   `https://parts-server.openecraft.org`
-  ([servidor de artículos público](parts-server.md#servidor-de-artículos-público)). `parts_connect` con `kind: Eplan` lee en su lugar el EPLAN
+  ([servidor de artículos público](parts-server.md#servidor-de-artículos-público)), solo para
+  leer: los cambios (`parts_import`, `parts_save`, `parts_attach`, …) solo van a un
+  servidor indicado con `--server`, `OPENECRAFT_SERVER` o `parts_connect` / `parts_sign_in_access` con su `url`,
+  para que el archivo de artículos de una empresa nunca acabe por error en el servidor
+  público. Los datos de inicio de sesión (`--token`, `parts_connect` con `user` o
+  `token`) también van solo allí. `parts_connect` con `kind: Eplan` lee en su lugar el EPLAN
   Data Portal (el token es el token de acceso personal; solo búsqueda, `parts_get`,
   `parts_file` y `parts_check_updates`). Las herramientas del portal de datos buscan con
   facetas (`parts_search`), gestionan catálogos, archivos, favoritos y usuarios

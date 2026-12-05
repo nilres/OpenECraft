@@ -941,3 +941,40 @@ fn a_wire_from_the_door_to_a_mounting_plane_is_routed_from_the_mounting_plate_on
     // The mounting plate shows it as far as it runs in the cabinet, the door its part there.
     assert!(!w.paths_in(0, Face::Plate).is_empty() && !w.paths_in(0, Face::Door).is_empty());
 }
+
+#[test]
+fn a_link_of_two_points_of_one_device_is_wired_but_not_laid_in_3d() {
+    // The conveyor's link between the auxiliary contacts -K1:53 and -K1:83, with the
+    // wires routed in 3D, through the ducts and without them: in the wiring with its
+    // length, no route in 3D.
+    let mut prj = crate::sample::example("conveyor").unwrap();
+    prj.layout.routing.wires_3d = true;
+    let link = |a: &str, b: &str| [a, b] == ["-K1:53", "-K1:83"] || [b, a] == ["-K1:53", "-K1:83"];
+    for ducts in [true, false] {
+        if !ducts {
+            prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|i| i.kind != ItemKind::Duct));
+        }
+        let an = Analysis::checked(&prj);
+        let (k, w) = an.wiring.iter().enumerate().find(|(_, w)| link(&w.from, &w.to)).expect("link in the wiring");
+        assert!(w.links_one_device() && w.length > 0.0 && !wire_in_3d(&prj.layout, w), "ducts: {ducts}");
+        assert!(an.routing.item(&wire_key(w)).is_none() && !an.routing.items.iter().any(|i| i.wire == Some(k)), "ducts: {ducts}");
+    }
+}
+
+#[test]
+fn a_wire_between_two_devices_on_one_item_is_laid_in_3d() {
+    // The coils -MB1 and -MB2 sit on the valves of valve terminal -KH1: placed in the
+    // cabinet, the 0 V wire -MB1:A2 - -MB2:A2 runs between two points of its one item,
+    // but between two devices, and is laid in 3D like any other.
+    let mut prj = crate::sample::example("pneumatic_press").unwrap();
+    prj.layout.routing.wires_3d = true;
+    let e = crate::panel::new_enclosure(&mut prj, "", "+A");
+    prj.layout.enclosures.push(e);
+    crate::panel::place_device(&mut prj, 0, "-KH1", crate::geom::p(300.0, 300.0)).unwrap();
+    let an = Analysis::checked(&prj);
+    let coils = |a: &str, b: &str| [a, b] == ["-MB1:A2", "-MB2:A2"] || [b, a] == ["-MB1:A2", "-MB2:A2"];
+    let (k, w) = an.wiring.iter().enumerate().find(|(_, w)| coils(&w.from, &w.to)).expect("coil wire in the wiring");
+    assert_eq!(w.items.0, w.items.1);
+    assert!(!w.links_one_device() && wire_in_3d(&prj.layout, w));
+    assert!(an.routing.item(&wire_key(w)).is_some_and(|i| i.wire == Some(k)));
+}

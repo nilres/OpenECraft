@@ -41,7 +41,7 @@ pub struct VaultUi {
     name: String,
     comment: String,
     /// History revision of the project when it was checked in.
-    saving_rev: u64,
+    pub(super) saving_rev: u64,
 }
 
 enum Action {
@@ -436,11 +436,14 @@ impl App {
         }
     }
 
-    /// Checks the project in as a new version of the file it was opened from.
+    /// Checks the main project in as a new version of the file it was opened from,
+    /// whichever window is in front.
     pub(super) fn check_in_project(&mut self) {
-        let Some(o) = self.vault.origin.clone() else { return };
-        self.vault_ui.saving_rev = self.session.history.rev;
-        let comment = std::mem::take(&mut self.vault_ui.comment);
-        self.vault.upload(&o.folder, &o.name, self.session.prj.to_json().into_bytes(), &comment, true);
+        self.with_main(|app| {
+            let Some(o) = app.vault.origin.clone() else { return };
+            app.vault_ui.saving_rev = app.session.history.rev;
+            let comment = std::mem::take(&mut app.vault_ui.comment);
+            app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);
+        })
     }
 }

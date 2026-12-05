@@ -160,17 +160,6 @@ fn text_string(text: &str) -> String {
     format!("<FEFF{hex}>")
 }
 
-fn text_width(text: &str, size: f32) -> f32 {
-    text.chars()
-        .map(|c| match win_ansi(c) {
-            b @ 32..=126 => crate::text::HELVETICA[(b - 32) as usize] as f32,
-            _ => 556.0,
-        })
-        .sum::<f32>()
-        * size
-        / 1000.0
-}
-
 fn rgb(ink: Ink) -> (f32, f32, f32) {
     match ink {
         Ink::Frame | Ink::FrameText => (0.33, 0.33, 0.33),
@@ -380,7 +369,7 @@ impl Draw for PdfDraw {
                     * fs
                     / K
             }
-            None => text_width(text, fs) / K,
+            None => crate::text::drawn_width(text, st.size * K, st.bold) / K,
         } * st.width;
         // Narrow or wide letters: the horizontal scaling of the text state.
         let tz = if st.width != 1.0 { format!("{:.1} Tz ", st.width * 100.0) } else { String::new() };

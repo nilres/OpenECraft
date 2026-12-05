@@ -2,10 +2,10 @@
 //! or shows full screen (the 3D view beside the schematic on a second monitor). Each
 //! window has its own tile tree, so it holds several panes as tabs or side by side. A
 //! pane is in one place only: the main window's tree or one of the windows. The page
-//! stays in the main window with the ribbon. The windows belong to their workspace
+//! can be in a window too, every window has the ribbon. The windows belong to their workspace
 //! like its tree (`crate::dock::Side`). No UI code: `app/pane_windows_ui.rs` draws them.
 
-use crate::dock::{self, Pane};
+use crate::dock::{self, Pane, ToolPane};
 use egui_tiles::{Tile, Tree};
 use serde::{Deserialize, Serialize};
 
@@ -40,6 +40,23 @@ impl Geometry {
         [self.pixels[0] / pixels_per_point, self.pixels[1] / pixels_per_point]
     }
 
+    /// Brings a place on no monitor (a restored workspace of a setup with other
+    /// monitors) onto the first monitor, offset by `n` windows, its size kept within
+    /// it. Whether it moved.
+    pub fn clamp(&mut self, monitors: &[crate::monitors::Monitor], n: usize) -> bool {
+        let Some(first) = monitors.first() else { return false };
+        // The title bar is what the user grabs: a point in it must be on a monitor.
+        let grab = [self.pixels[0] + 16.0, self.pixels[1] + 8.0];
+        if monitors.iter().any(|m| m.holds(grab)) {
+            return false;
+        }
+        let ppp = self.pixels_per_point.max(0.1);
+        let offset = 48.0 * (n + 1) as f32;
+        self.pixels = [first.x as f32 + offset, first.y as f32 + offset];
+        self.size = [self.size[0].min(first.w as f32 * 0.75 / ppp), self.size[1].min(first.h as f32 * 0.75 / ppp)];
+        true
+    }
+
     /// Whether a window with this outer position and inner size in points is in this
     /// place.
     pub fn holds(&self, outer: [f32; 2], size: [f32; 2], pixels_per_point: f32) -> bool {
@@ -48,6 +65,15 @@ impl Geometry {
         let points = (Self::TOLERANCE / pixels_per_point.max(0.1)).max(1.0);
         near(at.pixels, self.pixels, Self::TOLERANCE) && near(size, self.size, points)
     }
+}
+
+/// Where a window is kept in a workspace file: the place it goes back to and whether
+/// it is maximized or full screen (the main window, the windows of projects).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct WindowPlace {
+    pub geometry: Option<Geometry>,
+    pub maximized: bool,
+    pub fullscreen: bool,
 }
 
 /// A window with panes.
@@ -74,6 +100,15 @@ impl PaneWindow {
     pub fn panes(&self) -> Vec<Pane> {
         dock::panes(&self.tree)
     }
+
+    /// The project the window is the window of, `None` for a window of panes that show
+    /// the project in front (`crate::projects`).
+    pub fn project(&self) -> Option<u32> {
+        self.panes().into_iter().find_map(|p| match p {
+            Pane::Project(n) => Some(n),
+            _ => None,
+        })
+    }
 }
 
 /// The windows of a workspace.
@@ -81,6 +116,9 @@ impl PaneWindow {
 #[serde(default)]
 pub struct PaneWindows {
     pub list: Vec<PaneWindow>,
+    /// The start page was docked in the main window for the page that left it alone
+    /// (`keep_document`); it goes again when a document comes back.
+    pub start_for_page: bool,
 }
 
 impl PaneWindows {
@@ -111,10 +149,31 @@ impl PaneWindows {
         self.list.iter().map(|w| w.id).collect()
     }
 
-    /// A pane can go to a window of its own unless it is the page (it stays with the
-    /// ribbon) or the last document of the main window.
+    /// A pane can go to a window of its own unless it is the last document of the main
+    /// window. The page can always go: the main window then gets the start page as its
+    /// document (`keep_document`). Every window has the ribbon.
     pub fn can_move(main: &Tree<Pane>, pane: Pane) -> bool {
-        pane != Pane::Page && (dock::find(main, pane).is_none() || dock::can_close(main, pane))
+        pane == Pane::Page || dock::find(main, pane).is_none() || dock::can_close(main, pane)
+    }
+
+    /// The main window keeps a document: when the page left it alone, the start page
+    /// takes its place.
+    fn keep_document(&mut self, main: &mut Tree<Pane>) {
+        if !dock::panes(main).iter().any(|p| p.is_document()) {
+            dock::show(main, Pane::Tool(ToolPane::Start));
+            self.start_for_page = true;
+        }
+    }
+
+    /// A document is back in the main window: the start page that took its place goes.
+    fn drop_start(&mut self, main: &mut Tree<Pane>) {
+        let start = Pane::Tool(ToolPane::Start);
+        if let (true, Some(id)) = (self.start_for_page, dock::find(main, start)) {
+            if dock::panes(main).iter().any(|p| p.is_document() && *p != start) {
+                main.remove_recursively(id);
+                self.start_for_page = false;
+            }
+        }
     }
 
     /// Takes a pane out of the main tree or out of its window (a window left empty
@@ -143,6 +202,7 @@ impl PaneWindows {
             }
         }
         self.detach(main, pane);
+        self.keep_document(main);
         let id = self.list.iter().map(|w| w.id).max().unwrap_or(1) + 1;
         self.list.push(PaneWindow::new(id, pane));
         Some(id)
@@ -150,10 +210,11 @@ impl PaneWindows {
 
     /// Moves a pane into the window `id`, as a tab where panes of its kind are.
     pub fn move_to(&mut self, main: &mut Tree<Pane>, pane: Pane, id: u32) -> bool {
-        if self.get(id).is_none() || self.find(pane) == Some(id) || !Self::can_move(main, pane) {
+        if self.get(id).is_none() || self.find(pane) == Some(id) || matches!(pane, Pane::Project(_)) || !Self::can_move(main, pane) {
             return false;
         }
         self.detach(main, pane);
+        self.keep_document(main);
         // The window may have closed because the pane was its last one.
         match self.get_mut(id) {
             Some(w) => dock::show(&mut w.tree, pane),
@@ -164,21 +225,43 @@ impl PaneWindows {
 
     /// Puts a pane of a window back into the main window.
     pub fn back(&mut self, main: &mut Tree<Pane>, pane: Pane) {
-        if self.find(pane).is_some() {
+        if self.find(pane).is_some() && !matches!(pane, Pane::Project(_)) {
             self.detach(main, pane);
             dock::show(main, pane);
+            self.drop_start(main);
+        }
+    }
+
+    /// The window of the project `n`.
+    pub fn of_project(&self, n: u32) -> Option<u32> {
+        self.find(Pane::Project(n))
+    }
+
+    /// Takes the windows of projects out (they stay when the workspace changes).
+    pub fn take_projects(&mut self) -> Vec<PaneWindow> {
+        let (projects, rest) = std::mem::take(&mut self.list).into_iter().partition(|w| w.project().is_some());
+        self.list = rest;
+        projects
+    }
+
+    /// Adds windows taken out of another workspace, with ids of their own here.
+    pub fn adopt(&mut self, windows: Vec<PaneWindow>) {
+        for mut w in windows {
+            w.id = self.list.iter().map(|w| w.id).max().unwrap_or(1) + 1;
+            self.list.push(w);
         }
     }
 
     /// Closes the window `id`: its panes go back into the main window, so that none is
-    /// lost.
+    /// lost; the project of a window of a project is closed instead (the caller closes it).
     pub fn close(&mut self, main: &mut Tree<Pane>, id: u32) {
         let Some(i) = self.list.iter().position(|w| w.id == id) else { return };
         let w = self.list.remove(i);
         let shown = dock::visible(&w.tree);
-        for p in w.panes() {
+        for p in w.panes().into_iter().filter(|p| !matches!(p, Pane::Project(_))) {
             dock::show(main, p);
         }
+        self.drop_start(main);
         // The panes seen in the window are the ones seen after it closed.
         for p in shown {
             main.make_active(|_, tile| matches!(tile, Tile::Pane(q) if *q == p));
@@ -188,7 +271,9 @@ impl PaneWindows {
     /// Closes every window (Reset pane layout, Gather windows of a missing monitor).
     pub fn close_all(&mut self, main: &mut Tree<Pane>) {
         for id in self.ids() {
-            self.close(main, id);
+            if self.get(id).is_some_and(|w| w.project().is_none()) {
+                self.close(main, id);
+            }
         }
     }
 
@@ -199,10 +284,9 @@ impl PaneWindows {
         self.detach(&mut scratch, pane);
     }
 
-    /// Makes the read windows consistent with the main tree: the page and panes
-    /// docked in the main window or in an earlier window are dropped from them, so is
-    /// the start page of earlier versions; empty windows and windows with the same id
-    /// are dropped.
+    /// Makes the read windows consistent with the main tree: panes docked in the main
+    /// window or in an earlier window are dropped from them, so is the start page of
+    /// earlier versions; empty windows and windows with the same id are dropped.
     pub fn tidy(&mut self, main: &Tree<Pane>) {
         let mut seen: Vec<Pane> = dock::panes(main);
         let mut ids = Vec::new();
@@ -213,7 +297,7 @@ impl PaneWindows {
         });
         for w in &mut self.list {
             for p in w.panes() {
-                if p == Pane::Page || p == Pane::Tool(dock::ToolPane::Start) || seen.contains(&p) {
+                if p == Pane::Tool(dock::ToolPane::Start) || seen.contains(&p) {
                     if let Some(id) = dock::find(&w.tree, p) {
                         w.tree.remove_recursively(id);
                     }
@@ -225,6 +309,32 @@ impl PaneWindows {
         self.list.retain(|w| w.tree.root().is_some() && !w.panes().is_empty());
     }
 
+    /// Brings windows whose place is on no monitor (a restored workspace of a setup
+    /// with other monitors) onto the first monitor, their size kept within it.
+    pub fn clamp(&mut self, monitors: &[crate::monitors::Monitor]) {
+        for (n, w) in self.list.iter_mut().enumerate() {
+            if w.geometry.as_mut().is_some_and(|g| g.clamp(monitors, n)) {
+                w.maximized = false;
+                w.fullscreen = false;
+            }
+        }
+    }
+
+    /// The places of the windows of projects, by project.
+    pub fn project_places(&self) -> Vec<(u32, WindowPlace)> {
+        self.list.iter().filter_map(|w| Some((w.project()?, WindowPlace { geometry: w.geometry, maximized: w.maximized, fullscreen: w.fullscreen }))).collect()
+    }
+
+    /// Gives windows of projects (taken out with `take_projects`) the places saved for
+    /// their project.
+    pub fn place_projects(windows: &mut [PaneWindow], places: &[(u32, WindowPlace)]) {
+        for w in windows {
+            if let Some((_, p)) = places.iter().find(|(n, _)| Some(*n) == w.project()) {
+                (w.geometry, w.maximized, w.fullscreen) = (p.geometry, p.maximized, p.fullscreen);
+            }
+        }
+    }
+
     pub fn to_json(&self) -> String {
         serde_json::to_string(self).unwrap_or_default()
     }
@@ -232,6 +342,8 @@ impl PaneWindows {
     /// Saved windows, tidied against the main tree; none if they cannot be read.
     pub fn from_json(text: &str, main: &Tree<Pane>) -> PaneWindows {
         let mut w: PaneWindows = serde_json::from_str(text).unwrap_or_default();
+        // The projects of a window are not open when the app starts again.
+        w.take_projects();
         w.tidy(main);
         w
     }

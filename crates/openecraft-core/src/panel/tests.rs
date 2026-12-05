@@ -1212,6 +1212,43 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
 }
 
 #[test]
+fn a_wire_between_two_points_of_one_device_is_routed() {
+    // The conveyor feeds the auxiliary contacts -K1:53 and -K1:83 from 24 V: a link
+    // between two contacts of the placed contactor.
+    let mut prj = crate::sample::example("conveyor").unwrap();
+    let an = Analysis::checked(&prj);
+    let link = |from: &str, to: &str| [from, to] == ["-K1:53", "-K1:83"] || [to, from] == ["-K1:53", "-K1:83"];
+    let w = an.wiring.iter().find(|w| link(&w.from, &w.to)).expect("routed link");
+    assert!(w.links_one_device());
+    assert!(w.route.via_ducts && w.length > prj.layout.wire_reserve + 50.0, "{}", w.length);
+    let report = an.report(&prj, crate::model::ReportKind::PanelWiring).unwrap();
+    assert!(report.rows.iter().any(|r| r.iter().any(|c| c == "-K1:53") && r.iter().any(|c| c == "-K1:83")));
+    // The same point drawn twice and two points bridged inside the symbol have no wire.
+    let c = an.connections.iter().find(|c| link(&crate::netlist::pin_designation(&prj, c.a), &crate::netlist::pin_designation(&prj, c.b))).unwrap().clone();
+    let twin = prj.pages[c.a.page].symbols[c.a.sym].clone();
+    let id = prj.new_id();
+    prj.pages[c.a.page].symbols.push(crate::model::SymbolInst { id, ..twin.clone() });
+    let same = Connection { b: crate::netlist::PinRef { sym: prj.pages[c.a.page].symbols.len() - 1, ..c.a }, ..c.clone() };
+    use crate::model::symlib::{UserPin, UserSymbol};
+    prj.symbols.push(UserSymbol { key: "user:linked".into(), pins: vec![UserPin::default(), UserPin { pos: p(0.0, 8.0), ..Default::default() }], bridges: vec![(0, 1)], ..Default::default() });
+    let id = prj.new_id();
+    prj.pages[c.a.page].symbols.push(crate::model::SymbolInst { id, sym: "user:linked".into(), pins: vec!["1".into(), "2".into()], ..twin });
+    let at = |pin| crate::netlist::PinRef { page: c.a.page, sym: prj.pages[c.a.page].symbols.len() - 1, pin };
+    let bridged = Connection { a: at(0), b: at(1), ..c.clone() };
+    // Run through twice (there and back), one wire.
+    let back = Connection { a: c.b, b: c.a, ..c.clone() };
+    let (routed, _) = virtual_wiring(&prj, &[c.clone(), back]);
+    assert_eq!(routed.len(), 1);
+    let wires = [same, bridged];
+    let (routed, open) = virtual_wiring(&prj, &wires);
+    assert!(routed.is_empty() && open.is_empty(), "{:?}", routed.iter().map(|w| (&w.from, &w.to)).collect::<Vec<_>>());
+    // Without the bridge they are two points of the device to wire.
+    prj.symbols.iter_mut().find(|u| u.key == "user:linked").unwrap().bridges.clear();
+    let (routed, _) = virtual_wiring(&prj, &wires);
+    assert_eq!(routed.iter().map(|w| (w.from.as_str(), w.to.as_str())).collect::<Vec<_>>(), [("-K1:1", "-K1:2")]);
+}
+
+#[test]
 fn wiring_and_heights_follow_a_mounting_plate_that_is_not_at_the_usual_place() {
     let e = Enclosure { mounting_origin: Some([60.0, 40.0, 35.0]), mounting_size: Some([400.0, 600.0]), elevation: Some(0.0), ..Default::default() };
     assert_eq!(e.plate_point(p(10.0, 20.0), 5.0), [70.0, 60.0, 40.0]);

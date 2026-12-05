@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	Wartości do usta
 Variant (default A): another variant of a macro of this name	Wariant (domyślnie A): kolejny wariant makra o tej nazwie
 Vault user name (signs in)	Nazwa użytkownika Vault (logowanie)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co jest zapisywane: oec (plik projektu), oecp (projekt podzielony we własnym folderze) lub oecz (archiwum); domyślnie: według rozszerzenia wyjścia
-Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Oblicza wartości szablonu projektu dla podanych parametrów (prąd znamionowy, zakresy nastawy, artykuły) bez rozpoczynania projektu
 Write the table as CSV to this file	Zapisz tabelę jako CSV w tym pliku
 Writes the check scheme of the project (checks switched off, message levels) to a file	Zapisuje schemat kontroli projektu (wyłączone kontrole, poziomy komunikatów) do pliku

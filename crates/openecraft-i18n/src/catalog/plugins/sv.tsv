@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopierar objekt flera gånger med ett fast avstånd; apparater får nya beteckningar, plintar nya nummer
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierar element med elementen som är monterade på dem till x / y på en yta, även i en annan kapsling; apparater utelämnas (en apparat placeras bara en gång)
 Copper bar cutting list	Kaplista för kopparskenor
-Copper bars	Kopparskenor
 Corner points in metres	Hörnpunkter i meter
 Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i mm
 Correction of the time estimate	Korrigering av tidsuppskattningen
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Högsta omgivningstemperatur i °C
 Highest device above the floor (0: not checked)	Högsta apparat över golvet (0: kontrolleras inte)
 Highest inside temperature in °C	Högsta innertemperatur i °C
 Highest three-phase short-circuit current at the supply in kA	Högsta trefasiga kortslutningsström vid matningen i kA
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Hål: avsnitt:avstånd:diameter, t.ex. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Vågrät justering: left, center eller right
 Horizontal pitch of the pattern in mm	Mönstrets horisontella delning i mm
 Hose colour	Slangfärg

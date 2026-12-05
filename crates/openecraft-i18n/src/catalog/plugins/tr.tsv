@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Öğeleri sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Öğeleri üzerlerine monte edilmiş öğelerle birlikte bir yüzeyde x / y konumuna, başka bir panoya da kopyalar; cihazlar atlanır (bir cihaz yalnızca bir kez yerleştirilir)
 Copper bar cutting list	Bakır bara kesim listesi
-Copper bars	Bakır baralar
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
 Correction of the time estimate	Süre tahmini düzeltmesi
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	°C cinsinden en yüksek ortam sıcaklığı
 Highest device above the floor (0: not checked)	Zeminden en yüksek cihaz (0: kontrol edilmez)
 Highest inside temperature in °C	°C cinsinden en yüksek iç sıcaklık
 Highest three-phase short-circuit current at the supply in kA	kA cinsinden beslemedeki en yüksek üç fazlı kısa devre akımı
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Delikler: segment:mesafe:çap, ör. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Yatay hizalama: left, center veya right
 Horizontal pitch of the pattern in mm	mm cinsinden desenin yatay aralığı
 Hose colour	Hortum rengi

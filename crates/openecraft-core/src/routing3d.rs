@@ -555,7 +555,7 @@ pub fn wire_key(w: &RoutedWire) -> String {
 /// without cable ducts always ([`between_points`]) and a wire with control points
 /// (it is led through them), never a wire to the door.
 pub fn wire_in_3d(layout: &Layout, w: &RoutedWire) -> bool {
-    (layout.routing.wires_3d || between_points(layout, w) || has_controls(layout, w)) && w.door == (None, None)
+    (layout.routing.wires_3d || between_points(layout, w) || has_controls(layout, w)) && w.door == (None, None) && !w.links_one_device()
 }
 
 /// Where a route with these ends crosses the hinge of a swing frame: one of its ends
@@ -1343,7 +1343,7 @@ fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netli
             laying: Laying::Surface,
         });
     }
-    // Wires: cable cores run in their cable.
+    // Wires: cable cores run in their cable, links of one device are not laid.
     let net_of: HashMap<(String, String), &Connection> = conns
         .iter()
         .map(|c| ((crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b)), c))
@@ -1351,7 +1351,7 @@ fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &Netli
     let wire_ends = crate::production::Ends::new(prj, conns);
     for (i, w) in wiring.iter().enumerate() {
         let conn = net_of.get(&(w.from.clone(), w.to.clone())).or_else(|| net_of.get(&(w.to.clone(), w.from.clone())));
-        if conn.is_some_and(|c| !c.cable.is_empty()) {
+        if conn.is_some_and(|c| !c.cable.is_empty()) || w.links_one_device() {
             continue;
         }
         let class = class_of_net(prj, &w.net);

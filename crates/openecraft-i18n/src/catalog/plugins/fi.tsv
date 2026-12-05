@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopioi kohteita useita kertoja kiinteällä etäisyydellä; laitteet saavat uudet tunnukset, riviliittimet uudet numerot
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopioi kohteet niihin asennettuine kohteineen pinnan kohtaan x / y, myös toiseen koteloon; laitteet jätetään pois (laite sijoitetaan vain kerran)
 Copper bar cutting list	Kuparikiskojen leikkuuluettelo
-Copper bars	Kuparikiskot
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
 Correction of the time estimate	Aika-arvion korjaus
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Ympäristön korkein lämpötila °C:na
 Highest device above the floor (0: not checked)	Ylin laite lattiasta (0: ei tarkisteta)
 Highest inside temperature in °C	Korkein sisälämpötila °C:na
 Highest three-phase short-circuit current at the supply in kA	Suurin kolmivaiheinen oikosulkuvirta syötössä kA:na
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Reiät: osuus:etäisyys:halkaisija, esim. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Vaakatasaus: left, center tai right
 Horizontal pitch of the pattern in mm	Kuvion vaakajako millimetreinä
 Hose colour	Letkun väri

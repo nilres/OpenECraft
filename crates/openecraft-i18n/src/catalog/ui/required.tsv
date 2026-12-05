@@ -63,6 +63,8 @@ Filter criteria	Filterkriterien	Critères de filtre	Criterios de filtro
 Fits these parts	Passt zu diesen Artikeln	Compatible avec ces articles	Compatible con estos artículos
 Floor mounting	Bodenmontage	Montage au sol	Montaje en suelo
 Forget saved token	Gespeichertes Token entfernen	Supprimer le jeton enregistré	Eliminar token guardado
+Front cutout	Frontausschnitt	Découpe frontale	Recorte frontal
+Front cutouts	Frontausschnitte	Découpes frontales	Recortes frontales
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktionen, die der Artikel bietet. Verwendet für die Gerätewahl, das Kontaktbild (Reservekontakte), die Projektprüfung und die Vergabe von Anschlussbezeichnungen. Bezeichnungen werden in der Anschlussreihenfolge des Symbols aufgeführt, durch Leerzeichen getrennt.	Fonctions fournies par l'article. Utilisées pour la sélection d'appareil, l'image des contacts (contacts de réserve), le contrôle du projet et l'attribution des désignations de connexion. Les désignations sont listées dans l'ordre des connexions du symbole, séparées par des espaces.	Funciones que ofrece el artículo. Se usan para la selección de dispositivos, la imagen de contactos (contactos de reserva), la comprobación del proyecto y la asignación de designaciones de conexión. Las designaciones se enumeran en el orden de conexión del símbolo, separadas por espacios.
 Generate from function template	Aus Funktionsschablone erzeugen	Générer à partir du modèle de fonctions	Generar a partir de la plantilla de funciones
 Group by	Gruppieren nach	Grouper par	Agrupar por
@@ -71,6 +73,7 @@ Identifying letter of devices using this part (K, Q, S …)	Kennbuchstabe von Be
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT importieren…	Importer STL / OBJ / STEP / IGES / IFC / JT…	Importar STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	SVG importieren…	Importer SVG…	Importar SVG…
 Import its model…	Ihr Modell importieren…	Importer son modèle…	Importar su modelo…
+In the door in front of the part when it is mounted on the mounting plate	In der Tür vor dem Artikel, wenn er auf der Montageplatte montiert ist	Dans la porte devant l'article lorsqu'il est monté sur la plaque de montage	En la puerta delante del artículo cuando está montado en la placa de montaje
 In the door, when they differ from the cutouts	In der Tür, wenn sie von den Ausschnitten abweichen	Dans la porte, lorsqu'elles diffèrent des découpes	En la puerta, cuando difieren de los recortes
 Internal values of the EPLAN part exchange (0: undefined)	Interne Werte des EPLAN-Artikelaustauschs (0: undefiniert)	Valeurs internes de l'échange d'articles EPLAN (0 : non défini)	Valores internos del intercambio de artículos de EPLAN (0: indefinido)
 Isometric view, everything shown	Isometrische Ansicht, alles sichtbar	Vue isométrique, tout visible	Vista isométrica, todo visible

@@ -162,6 +162,11 @@ pub fn enclosure_item_solids(prj: &Project, e: &Enclosure) -> Vec<(Option<u64>, 
         solid(name, base, false, tris, colors);
     }
     item.set(None);
+    // The copper bars placed in the enclosure, bent as they are made.
+    let m = &prj.layout.manufacturing;
+    for b in m.bars.iter().filter(|b| b.enclosure == e.name && b.place.is_some()) {
+        solid(&format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+    }
     // The drives of the machines on the floor (shafts, couplings, belts, gear cases).
     for d in panel::drives(prj, e) {
         let name = e.items.iter().find(|i| i.id == d.machine).map_or_else(|| "Drive".to_string(), |i| format!("{} drive", i.tag));

@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typická hodnota jmenovitého výkonu
 0: no wrapping	0: bez zalomení
 1 cable duct	1 kabelový kanál
+1 connection drawn automatically	Automaticky nakresleno 1 spojení
 1 device	1 přístroj
 1 door	1 dveře
 1 project on the server	1 projekt na serveru
@@ -112,6 +113,7 @@ Add filter	Přidat filtr
 Add folder…	Přidat složku…
 Add group	Přidat skupinu
 Add missing parts of the example catalog	Přidat chybějící artikly ukázkového katalogu
+Add pane	Přidat panel
 Add part…	Přidat artikl…
 Add profile for this connector	Přidat profil pro tento konektor
 Add rule	Přidat pravidlo
@@ -238,6 +240,7 @@ At the top level	Na nejvyšší úrovni
 Attach an enclosure here	Připojit sem skříň
 Author	Autor
 Auto-connect	Automatické propojení
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatické propojení nenašlo žádný volný připojovací bod naproti jeho ramenům: nakreslete k němu chybějící vodiče, nebo ho umístěte do řady s volnými připojovacími body
 Auto-connect selection	Automaticky propojit výběr
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automaticky (z definice potenciálu)
@@ -469,6 +472,8 @@ Columns × rows	Sloupce × řádky
 Columns, filter, sort order and rows of the report pages	Sloupce, filtr, řazení a řádky stránek výkazů
 Columns: {}	Sloupce: {}
 Comma	Čárka
+Command line	Příkazový řádek
+Command…	Příkaz…
 Comment #{} – {} {}	Komentář #{} – {} {}
 Comment on the current page	Komentář na aktuální stránce
 Comments ({} open)	Komentáře ({} otevřených)
@@ -576,11 +581,11 @@ DC leads	Vodiče DC
 DRAFT	NÁVRH
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	NÁVRH, KE SCHVÁLENÍ a SCHVÁLENO v aktuálním jazyce; po uvolnění nic
 DWG import failed: {}	Import DWG selhal: {}
-DWG imported as page {}: {} lines, {} texts	DWG importován jako stránka {}: čáry {}, texty {}
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG importován jako stránka {}: čáry {}, texty {} (neimportováno: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG importován jako stránka {}: prvky výkresu {}, texty {}
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importován jako stránka {}: prvky výkresu {}, texty {} (neimportováno: {})
 DXF import failed: {}	Import DXF se nezdařil: {}
-DXF imported as page {}: {} lines, {} texts	DXF importováno jako stránka {}: čáry: {}, texty: {}
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importováno jako stránka {}: čáry: {}, texty: {} (neimportováno: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {}
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {} (neimportováno: {})
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
 Dead	Bez napětí
@@ -757,7 +762,7 @@ Draw inner walls	Kreslit vnitřní stěny
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu: klikněte na rohy, na první nebo stiskněte Enter pro uzavření; všechny budovy musí zůstat uvnitř
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu; všechny budovy musí zůstat uvnitř
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Nakreslete stránku sami: grafika pro každou stránku a kresba řádku opakovaná pro každý řádek; texty přebírají sloupce jako zástupné symboly
-Draw the three wires of the T-junction to it: one in its direction and two across	Nakreslete k T-kusu jeho tři vodiče: jeden v jeho směru a dva napříč
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k T-kusu jeho tři vodiče, nebo zapněte automatické propojení a umístěte ho naproti volným připojovacím bodům
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k rohu jeho dva vodiče, nebo zapněte automatické spojování a umístěte ho naproti volným připojovacím bodům
 Draw walls	Kreslit stěny
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k němu vodiče ve všech čtyřech směrech, nebo zapněte automatické spojování a umístěte ho naproti volným připojovacím bodům
@@ -767,7 +772,7 @@ Drawing area {} x {} mm, column width {} mm	Kreslicí plocha {} x {} mm, šířk
 Drawing as new page	Výkres jako nová stránka
 Drawn as a connection dot; the routing stays	Kreslen jako spojovací bod; vedení zůstává
 Drawn form	Kreslený formulář
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Místo tabulky nakreslí svorkovnici se svorkami a propojkami nebo kabely s jejich žílami; sloupce formuláře se nepoužijí
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Místo tabulky nakreslí svorkovnici se svorkami a propojkami, kabely s jejich žílami nebo měděné přípojnice pro dílnu; sloupce formuláře se nepoužijí
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Vykreslí symbol větší nebo menší; jeho texty si zachovají velikost a připojené vodiče se přizpůsobí
 Drilling list (CSV)	Seznam vrtání (CSV)
 Drilling list of this face (CSV)	Seznam otvorů této plochy (CSV)
@@ -951,7 +956,6 @@ Freestanding PV array {}: {} modules, {} kWp	Pozemní FV pole {}: {} modulů, {}
 Freestanding PV arrays	Pozemní FV pole
 Freeze all routes	Zmrazit všechny trasy
 Freeze route	Zmrazit trasu
-Frequency	Kmitočet
 From / to	Od / do
 From a template file…	Ze souboru šablony…
 From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastínění v zimě
@@ -1535,7 +1539,7 @@ Node	Uzel
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
-Not a point: type x y or @dx dy	Není bod: zadejte x y nebo @dx dy
+Not a point: type x y, @dx dy or @length<angle	Není bod: zadejte x y, @dx dy nebo @délka<úhel
 Not a symbol library: {}	Nejde o knihovnu symbolů: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nezměněno, zámek byl odmítnut: {}. Vaše verze zůstává v podokně Projektový server.
 Not changed: {}	Nezměněno: {}
@@ -2611,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde
 Two fingers	Dva prsty
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dvě křídla, každé zavěšené na své vnější hraně; přístroje na dveřích jdou s křídlem pod svým středem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Zde se musí stýkat dva vodiče v pravém úhlu. Při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm nebo @dx dy relativně k poslednímu bodu; působí jako kliknutí aktuálním nástrojem
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Zadejte ve stavovém řádku příkaz editoru nebo pluginu jeho názvem nebo krátkým aliasem (l čára, rec obdélník, sa uložit) a stiskněte Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm, @dx dy relativně k poslednímu bodu nebo @délka<úhel (stupně); působí jako kliknutí aktuálním nástrojem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Měřítko rozhraní
 Understood	Rozumím
@@ -2995,6 +3000,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} je ve schématu: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} není v databázi artiklů ani na serveru artiklů
 {} is not an enclosure: only enclosures can be dropped here	{} není skříň: sem lze pustit jen skříně
+{} is not available now	{} teď není k dispozici
 {} is not in the disk image	{} není v obrazu disku
 {} is not in the parts database yet: import it, then drag it here	{} ještě není v databázi dílů: importujte jej a pak jej sem přetáhněte
 {} is not made for wall mounting: place it on a mounting rail	{} není určen pro montáž na stěnu: umístěte jej na lištu

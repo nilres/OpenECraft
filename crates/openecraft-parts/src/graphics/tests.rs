@@ -187,6 +187,9 @@ fn svg_view_is_the_drawing_not_its_page() {
     // White with an outline is an outline; another fill stays one without a stroke.
     let fills = parse_svg(r##"<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff" stroke="black"/><g stroke="none" fill="red"><circle cx="5" cy="5" r="2"/></g></svg>"##).unwrap();
     assert_eq!(fills.prims, [Prim2d::Rect { min: [0.0, 0.0], max: [10.0, 10.0], fill: false }, Prim2d::Circle { c: [5.0, 5.0], r: 2.0, fill: true }]);
+    // Fills not kept are outlines, also without a stroke.
+    let outlined = parse_svg_with(r##"<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#eee" stroke="none"/><circle cx="5" cy="5" r="2" fill="black"/></svg>"##, |f| f == "black").unwrap();
+    assert_eq!(outlined.prims, [Prim2d::Rect { min: [0.0, 0.0], max: [10.0, 10.0], fill: false }, Prim2d::Circle { c: [5.0, 5.0], r: 2.0, fill: true }]);
     // Nothing visible is no drawing.
     assert!(parse_svg(r#"<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="none" stroke="none"/></svg>"#).is_err());
 }

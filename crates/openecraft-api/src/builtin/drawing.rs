@@ -23,6 +23,10 @@ use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+/// The symbols to read from an EPLAN project export (shared with the file tool of the
+/// command line).
+pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
+pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("Without symbols: also read the project's definitions again, replacing them"));
 
 pub struct Drawing;
 
@@ -89,10 +93,30 @@ pub static COMMANDS: &[Spec] = &[
         run: make_macro,
     },
     Spec {
+        name: "create_symbol_from_image",
+        help: tr_const!("Adds a user symbol showing a picture (PNG, JPEG) or an SVG drawing, sized in mm, with named connection points over it; its insertion point is the top left corner"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the symbol")),
+            param("file", Kind::Str, tr_const!("File name of the picture (.png, .jpg, .svg)")),
+            param("data", Kind::Str, tr_const!("Content of the file in base64; an SVG drawing also as its text")),
+            param("width", Kind::Num, tr_const!("Width in mm")),
+            optional("height", Kind::Num, tr_const!("Height in mm (default: the aspect ratio of the picture)")),
+            optional("pins", Kind::Str, tr_const!("Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards")),
+            optional("library", Kind::Str, tr_const!("Library the symbol is listed under (default: User)")),
+        ],
+        run: create_symbol_from_image,
+    },
+    Spec {
         name: "import_ema",
         help: tr_const!("Imports 2D EPLAN window macro variants into the project symbol library"),
         params: &[param("xml", Kind::Str, tr_const!("EPLAN window macro XML"))],
         run: import_ema,
+    },
+    Spec {
+        name: "import_eplan_symbol_definitions",
+        help: tr_const!("Reads the symbol definitions of an EPLAN project export (PXF) into the project symbol library, so that window macros get their connection points; a definition of the same key is replaced"),
+        params: &[param("xml", Kind::Str, tr_const!("EPLAN project export XML (PXF)")), EPLAN_SYMBOLS, EPLAN_REFRESH],
+        run: import_eplan_symbol_definitions,
     },
     Spec {
         name: "list_symbols",
@@ -831,11 +855,46 @@ fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
     Ok(json!({"keys":keys,"added":prj.symbols.len()-before}))
 }
 
+fn create_symbol_from_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (file, data) = (a.req("file"), a.req("data"));
+    // An SVG drawing as its text (perhaps after a byte order mark), else base64.
+    let bytes = if data.trim_start_matches(|c: char| c == '\u{feff}' || c.is_whitespace()).starts_with('<') {
+        data.as_bytes().to_vec()
+    } else {
+        openecraft_core::document::Document { name: file.into(), data: data.trim().to_string().into() }.bytes()?
+    };
+    let pins = openecraft_core::symbol_image::parse_pins(a.str("pins").unwrap_or_default())?;
+    let mut u = openecraft_core::symbol_image::symbol(&prj.symbols, a.req("name"), file, &bytes, a.num("width").unwrap_or_default(), a.num("height"), pins)?;
+    if let Some(library) = a.str("library").map(str::trim).filter(|l| !l.is_empty()) {
+        u.library = library.into();
+    }
+    let out = json!({ "key": u.key, "pins": u.pins.iter().map(|pin| &pin.label).collect::<Vec<_>>(), "graphics": u.prims.len(), "problems": openecraft_core::symlib::problems(&u) });
+    prj.symbols.push(u);
+    Ok(out)
+}
+
 fn import_ema(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let variants = openecraft_core::symlib::ema::decode_with_library(a.req("xml"), &prj.symbols)?;
     let added = openecraft_core::symlib::ema::import_project(prj, &variants);
     let windows: Vec<_> = variants.iter().filter_map(openecraft_core::macros::eplan_window).collect();
     Ok(json!({"added":added,"variants":variants,"macros":windows}))
+}
+
+/// The definitions `user:eplan-lib:<library>:<number>:<variant>` of an EPLAN project export.
+pub fn import_eplan_symbol_definitions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::symlib::{self, ema::definitions};
+    let wanted = match a.str("symbols").filter(|s| !s.trim().is_empty()) {
+        Some(list) => definitions::wanted(list).map_err(|symbol| tr_fmt!("Not a symbol: {}", symbol))?,
+        None => definitions::needed(prj, a.flag("refresh")),
+    };
+    if wanted.is_empty() {
+        return Err(tr("The project has no unresolved EPLAN symbols: give the symbols to read, or refresh to read its definitions again").into());
+    }
+    let (read, not_found) = definitions::read(a.req("xml"), &wanted)?;
+    let keys: Vec<String> = read.iter().map(|d| d.key.clone()).collect();
+    let replaced: Vec<&String> = keys.iter().filter(|k| prj.symbols.iter().any(|s| &s.key == *k)).collect();
+    let (added, _) = symlib::merge(&mut prj.symbols, symlib::SymbolLibrary { symbols: read });
+    Ok(json!({ "added": added, "replaced": replaced, "keys": keys, "not_found": not_found }))
 }
 
 pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -854,7 +913,8 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let page = editable(prj, a.req("page"))?;
     let ids = ops::paste(prj, page, &m.resolve(&values), p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()));
     let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
-    Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions }))
+    let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
+    Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
 }
 
 fn make_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -889,22 +949,17 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(key) => v["symbol"]["key"].as_str() == Some(key),
         None => v["function_type"].as_u64() == Some(1),
     });
-    if let Some(value) = selected.filter(|v| v["devices"].is_array()) {
-        let variant = serde::Deserialize::deserialize(value.as_ref()).map_err(|e: serde_json::Error| e.to_string())?;
-        if let Some(mut m) = openecraft_core::macros::eplan_window(&variant) {
-            if tag.is_some() {
-                return Err(tr("A multi-device window carries its own device tags").into());
-            }
-            let mirror = a.flag("mirror");
-            for s in &mut m.clip.symbols {
-                s.pos = s.pos.transform(rot, mirror);
-                s.rot = rot;
-                s.mirror = mirror;
-            }
-            openecraft_core::symlib::ema::install(&mut prj.symbols, &[variant]);
-            let ids = openecraft_core::macro_boxes::place(prj, i, &m, &Default::default(), pos);
-            return Ok(json!({"part":number,"ids":ids,"macro":m.name}));
+    if let Some((variant, mut m)) = selected.and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())) {
+        if tag.is_some() {
+            return Err(tr("A multi-device window carries its own device tags").into());
         }
+        m.clip.transform(rot, a.flag("mirror"));
+        openecraft_core::symlib::ema::install(&mut prj.symbols, &[variant]);
+        let values = Default::default();
+        let ids = ops::paste(prj, i, &m.resolve(&values), pos);
+        let macro_box = macro_boxes::record(prj, i, &m, &values, &ids);
+        let wires = macro_boxes::connect(prj, i, macro_box, &m, &ids, false);
+        return Ok(json!({"part":number,"ids":ids,"macro":m.name,"wires":wires}));
     }
     let choice = openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag);
     let (symbol, pins) = choice
@@ -998,6 +1053,8 @@ fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
         name => Some(LabelSide::from_name(name).ok_or_else(|| tr_fmt!("Unknown side: {}", name))?),
     };
     let shift = p(num_in(a, "dx", -50.0, 50.0)?.unwrap_or(0.0), num_in(a, "dy", -50.0, 50.0)?.unwrap_or(0.0));
+    // The poles of a single-line symbol on one point share the place of the first.
+    let pi = openecraft_core::render::stack_head(&def, &prj.pages[i].symbols[si], pi);
     let s = &mut prj.pages[i].symbols[si];
     let label = PinPlacement { side: side.map(|x| x.in_symbol(s.rot, s.mirror)), offset: shift.untransform(s.rot, s.mirror) };
     s.set_pin_placement(pi, label);

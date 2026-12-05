@@ -36,4 +36,9 @@ fn rectangles_overlap_and_are_crossed_by_segments() {
     assert!(r.crosses(p(1.0, -1.0), p(1.0, 0.2)), "ending inside");
     assert!(!r.crosses(p(-1.0, -1.0), p(-1.0, 3.0)));
     assert!(!r.crosses(p(3.0, -1.0), p(0.5, -0.1)));
+    // The part inside: cut at both edges, at one, or the whole segment.
+    assert_eq!(r.clip(p(-1.0, 0.5), p(3.0, 0.5)), Some((p(0.0, 0.5), p(2.0, 0.5))));
+    assert_eq!(r.clip(p(1.0, -1.0), p(1.0, 0.5)), Some((p(1.0, 0.0), p(1.0, 0.5))));
+    assert_eq!(r.clip(p(0.5, 0.5), p(1.5, 0.5)), Some((p(0.5, 0.5), p(1.5, 0.5))));
+    assert_eq!(r.clip(p(-1.0, -1.0), p(-1.0, 3.0)), None);
 }

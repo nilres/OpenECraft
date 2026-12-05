@@ -66,6 +66,7 @@ Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
 Category, e.g. Motors	Категория, напр. Двигатели
+Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
@@ -116,6 +117,7 @@ Control voltage	Напряжение управления
 Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
+Copper bars	Медные шины
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -219,6 +221,7 @@ Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
 Format	Формат
+Frequency	Частота
 Frequency converter	Преобразователь частоты
 From	От
 Full page name	Полное имя листа
@@ -731,6 +734,7 @@ Undo	Отменить
 Unexpected argument: {}	Непредвиденный аргумент: {}
 Unit	Единица
 Unknown column: {}	Неизвестный столбец: {}
+Unknown command: {}	Неизвестная команда: {}
 Unknown connector: {}	Неизвестный коннектор: {}
 Unknown device: {}	Неизвестное устройство: {}
 Unknown enclosure system: {}	Неизвестная система корпусов: {}
@@ -769,6 +773,7 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weight	Масса
 Width	Ширина
+Width and height must be greater than 0	Ширина и высота должны быть больше 0
 Width in mm	Ширина в мм
 Window	Окно
 Wire	Провод

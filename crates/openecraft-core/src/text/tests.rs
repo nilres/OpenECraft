@@ -130,3 +130,17 @@ fn narrow_lettering_with_a_width_factor() {
     assert!(crate::dxf::pages_dxf(&prj, &[0]).contains("\n41\n0.500\n"));
     assert!(crate::pdf::document(&prj).contains("50.0 Tz"));
 }
+
+#[test]
+fn drawn_width_follows_the_font_of_the_exports() {
+    // Helvetica at 1.25 times the size: "W" 0.944 em, "i" 0.222 em.
+    assert!((drawn_width("W", 10.0, false) - 11.8).abs() < 1e-4);
+    assert!((drawn_width("i", 10.0, false) - 2.775).abs() < 1e-4);
+    assert!((drawn_width("Ä", 10.0, false) - 6.95).abs() < 1e-4);
+    let cjk = char::from_u32(0x4E2D).unwrap().to_string();
+    assert!((drawn_width(&cjk, 10.0, false) - 12.5).abs() < 1e-4);
+    assert_eq!(drawn_width("", 10.0, false), 0.0);
+    // Bold texts in Helvetica-Bold: "i" 0.278 em, "t" 0.333 em.
+    assert!((drawn_width("it", 10.0, true) - 7.6375).abs() < 1e-4);
+    assert!((drawn_width("W", 10.0, true) - drawn_width("W", 10.0, false)).abs() < 1e-4);
+}

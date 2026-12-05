@@ -106,6 +106,9 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
         return Err(tr_fmt!("Generated page {} is released", pg.name));
     }
     let before = prj.pages.len();
+    // A page generated again with the same name and designation keeps its PDM link.
+    let place = |p: &Page| (p.name.clone(), p.function.clone(), p.location.clone(), p.assignment.clone(), p.other.clone(), p.designation.clone());
+    let mut linked: Vec<_> = prj.pages.iter().filter(|p| p.generated && prj.integration.page_links.contains_key(&p.id)).map(|p| (place(p), p.id)).collect();
     prj.pages.retain(|p| !p.generated);
     let mut out = Generated { removed: before - prj.pages.len(), pages: Vec::new() };
     if prj.pages.is_empty() {
@@ -125,7 +128,13 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
         let at = crate::macros::insert_page(prj, prj.pages.len() - 1, &m, &values);
         prj.pages[at].generated = true;
         out.pages.push(prj.pages[at].name.clone());
+        let here = place(&prj.pages[at]);
+        if let Some(i) = linked.iter().position(|(p, _)| *p == here) {
+            let (_, old) = linked.remove(i);
+            prj.integration.carry_page_links([(old, prj.pages[at].id)]);
+        }
     }
+    prj.integration.drop_deleted_pages(&prj.pages);
     Ok(out)
 }
 

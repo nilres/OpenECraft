@@ -260,7 +260,8 @@ potentiel.
 
 Sélectionner / sélectionner par fenêtre / déplacer avec des fils qui suivent et restent
 orthogonaux, pivoter, refléter, copier / couper / coller (par le presse-papiers, les
-appareils reçoivent de nouveaux repères), annuler / rétablir, textes, accrochage à la
+appareils reçoivent de nouveaux repères ; sur une autre page aux coordonnées d'où ils ont
+été copiés, sur leur propre page au pointeur), annuler / rétablir, textes, accrochage à la
 grille, déplacement de la vue et zoom. Un fil attaché à quelque chose qui se déplace
 garde sa direction : un coin ou une jonction à son extrémité éloignée y glisse le long du
 fil (une jonction sur un rail de potentiel reste sur le rail), sinon le fil reçoit un
@@ -291,7 +292,7 @@ extrémité se déplace, elle se connecte à ce sur quoi elle est déposée et l
 orthogonal. Commandes :
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Aides à l'édition : tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage) ;
+Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage) ;
 les points de connexion et les extrémités de fil hors de cette grille (dessins importés,
 boîtes d'appareil de taille quelconque) ajoutent des lignes de grille invisibles qui les
 traversent, de sorte que le pointeur s'y accroche là où elles sont plus proches que la
@@ -300,7 +301,7 @@ tels fils ; un symbole en cours de placement ou de déplacement s'accroche à pa
 propres points de connexion (et un fil déplacé à partir de ses extrémités), ils arrivent
 donc sur de telles lignes et la connexion auto les relie ;
 un champ de coordonnées dans la barre d'outils (`x y` absolu ou `@dx dy` relatif au
-dernier point, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
+dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
 numéros de bornes) ;
@@ -401,7 +402,8 @@ l'autre côté, au-dessus ou au-dessous, selon ce qui est le premier dégagé de
 de fils avec toutes ses lignes, renvois compris. Le repère d'une fonction située juste à
 côté d'une fonction du même appareil dans la même rangée (comme des parafoudres dessinés
 pôle par pôle) est montré une seule fois, à la première d'entre elles, comme le repère de
-bornier d'une rangée de bornes. Un bloc de repère placé à la main reste où il est.
+bornier d'une rangée de bornes et le repère de connecteur d'une rangée de broches et de
+douilles. Un bloc de repère placé à la main reste où il est.
 
 ## Rechercher
 

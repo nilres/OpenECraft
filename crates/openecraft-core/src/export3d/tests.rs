@@ -379,3 +379,34 @@ fn a_part_models_colours_are_exported_to_gltf() {
     // Solids in one colour keep a single primitive.
     assert!(v["meshes"].as_array().unwrap().iter().filter(|m| m["name"] == "+A1 mounting plate").all(|m| m["primitives"].as_array().unwrap().len() == 1));
 }
+
+#[test]
+fn placed_copper_bars_are_solids_of_the_exports() {
+    let mut prj = demo_project();
+    let e = prj.layout.enclosures[0].name.clone();
+    let bar = |id, name: &str, place| crate::manufacturing::CopperBar {
+        id,
+        enclosure: e.clone(),
+        name: name.into(),
+        width: 30.0,
+        thickness: 10.0,
+        count: 3,
+        segments: vec![200.0, 150.0],
+        bends: vec![crate::manufacturing::Bend { angle: 90.0, ..Default::default() }],
+        place,
+        ..Default::default()
+    };
+    let place = crate::manufacturing::BarPlace { at: [50.0, 60.0, 5.0], pitch: [0.0, 50.0, 0.0], ..Default::default() };
+    prj.layout.manufacturing.bars = vec![bar(1, "L1", Some(place)), bar(2, "L2", None)];
+    let solids = enclosure_item_solids(&prj, &prj.layout.enclosures[0]);
+    let copper: Vec<&Solid> = solids.iter().filter(|(_, s)| s.name.starts_with("Copper bar")).map(|(_, s)| s).collect();
+    assert_eq!(copper.len(), 1, "only the placed bar");
+    assert_eq!((copper[0].name.as_str(), copper[0].color), ("Copper bar L1", panel::busbars::COPPER));
+    // Three bars of two stretches and six steps of the bend: four sides each, two ends.
+    assert_eq!(copper[0].triangles.len(), 3 * (8 * 4 + 2) * 2);
+    let text = step(&prj, "panel.stp");
+    assert!(text.contains("FACETED_BREP('Copper bar L1'"));
+    assert_references_defined(&text);
+    assert!(ifc(&prj, "panel.ifc").contains("'Copper bar L1'"));
+    assert!(gltf(&prj).contains("\"Copper bar L1\""));
+}

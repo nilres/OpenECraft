@@ -8,6 +8,7 @@ use crate::geom::{p, R};
 use crate::macros::{Macro, MacroLibrary};
 use crate::model::{Page, Project};
 use crate::ops::{self, Clip};
+use crate::routing;
 pub use crate::model::macro_box::MacroBox;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -23,12 +24,29 @@ fn library_macro(lib: &MacroLibrary, b: &MacroBox) -> Option<Macro> {
     if b.variant.is_empty() { Some(m.clone()) } else { m.with_variant(&b.variant) }
 }
 
-/// Places a window macro at `at` on a page and records the box; returns the ids of the
-/// placed items.
+/// Places a window macro at `at` on a page, records the box and draws the automatic
+/// connections of its items ([`connect`]); returns the ids of the placed items.
 pub fn place(prj: &mut Project, page_i: usize, m: &Macro, values: &BTreeMap<String, String>, at: crate::geom::P) -> BTreeSet<u64> {
     let ids = ops::paste(prj, page_i, &m.resolve(values), at);
-    record(prj, page_i, m, values, &ids);
+    let id = record(prj, page_i, m, values, &ids);
+    connect(prj, page_i, id, m, &ids, false);
     ids
+}
+
+/// Draws the automatic connections between the items `ids` placed from `m` when it has
+/// them ([`Macro::autoconnect`]) and adds the wires to its box `id`; with `page`, the
+/// connection points still free are then also connected with the rest of the page (those
+/// wires are not part of the box). Returns the number of wires drawn.
+pub fn connect(prj: &mut Project, page_i: usize, id: u64, m: &Macro, ids: &BTreeSet<u64>, page: bool) -> usize {
+    if !m.autoconnect {
+        return 0;
+    }
+    let own = routing::apply_autoconnect_to(prj, page_i, ids, Some(ids));
+    let n = own.len();
+    if let Some(b) = prj.pages[page_i].macro_boxes.iter_mut().find(|b| b.id == id) {
+        b.items.extend(own);
+    }
+    n + if page { routing::apply_autoconnect(prj, page_i, ids) } else { 0 }
 }
 
 /// Records a box for items placed from a macro.
@@ -127,8 +145,9 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
                 s.tag = tag.clone();
             }
         }
+        let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };
         if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == id) {
-            x.items = ids.into_iter().collect();
+            x.items = ids.into_iter().chain(wires).collect();
             x.source = fingerprint(&m.clip);
         }
         res.updated += 1;
@@ -149,6 +168,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         m.category = old.category.clone();
         m.description = old.description.clone();
         m.value_sets = old.value_sets.clone();
+        m.autoconnect = old.autoconnect;
     }
     let source = fingerprint(&m.clip);
     if b.variant.is_empty() {

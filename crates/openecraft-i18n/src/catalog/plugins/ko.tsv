@@ -154,7 +154,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	항목을 일정한 간격으로 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	요소를 그 위에 장착된 요소와 함께 면의 x / y 위치로 복사합니다(다른 외함으로도 가능). 장치는 제외됩니다(장치는 한 번만 배치됩니다)
 Copper bar cutting list	동바 절단 목록
-Copper bars	동바
 Corner points in metres	꼭짓점(m)
 Corner points on the mounting plate in mm	장착 플레이트 위의 꺾임점(mm)
 Correction of the time estimate	시간 추정 보정
@@ -378,7 +377,6 @@ Highest ambient temperature in °C	최고 주위 온도(°C)
 Highest device above the floor (0: not checked)	바닥으로부터 가장 높은 장치 높이(0: 검사 안 함)
 Highest inside temperature in °C	최고 내부 온도(°C)
 Highest three-phase short-circuit current at the supply in kA	전원 공급부의 최대 3상 단락 전류(kA)
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	구멍: 구간:거리:직경(예: 0:20:9; 2:30:11)
 Horizontal alignment: left, center or right	가로 맞춤: left, center 또는 right
 Horizontal pitch of the pattern in mm	패턴의 가로 간격(mm)
 Hose colour	호스 색상

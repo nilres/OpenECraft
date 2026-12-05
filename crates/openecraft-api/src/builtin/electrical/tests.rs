@@ -14,6 +14,8 @@ fn settings_and_calculations_of_the_demo() {
     let devices = sc["devices"].as_array().unwrap();
     assert!(!devices.is_empty());
     assert!(devices.iter().all(|d| d["breaks"] == true && d["ik_max_a"].as_f64() == Some(6000.0)));
+    // Whether a fuse disconnects faster than the shortest time of its curve.
+    assert!(devices.iter().all(|d| d["disconnection_below_curve"].is_boolean()));
     // TT: final circuits within 0.2 s, by a residual current device.
     assert!(devices.iter().all(|d| (d["permitted_s"].as_f64().unwrap() - 0.2).abs() < 1e-6 && d["disconnects"] == false));
 

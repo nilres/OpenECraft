@@ -652,6 +652,23 @@ fn a_row_of_terminals_shows_the_strip_tag_once() {
     assert!(tags.iter().all(|x| *x < 100.0 || (*x > 180.0 && *x < 200.0)), "{tags:?}");
 }
 
+#[test]
+fn a_row_of_plug_sockets_shows_the_plug_tag_once() {
+    let mut prj = Project::default();
+    for (i, (sym, x)) in [("plug_f", 100.0), ("plug_f", 108.0), ("plug_f", 116.0), ("plug_m", 200.0), ("plug_m", 208.0)].into_iter().enumerate() {
+        let label = (i + 1).to_string();
+        prj.pages[0].symbols.push(SymbolInst { id: 10 + i as u64, sym: sym.into(), pos: p(x, 100.0), tag: "-1X6".into(), label, ..Default::default() });
+    }
+    let an = Analysis::with_builtin(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    let tags: Vec<f32> = d.texts.iter().filter(|t| t.1 == "-1X6").map(|t| t.0.x).collect();
+    assert_eq!(tags.len(), 2, "first socket and first pin of each row: {tags:?}");
+    assert!(tags.iter().all(|x| *x < 100.0 || (*x > 180.0 && *x < 200.0)), "{tags:?}");
+    let numbers: Vec<&str> = d.texts.iter().filter(|t| (t.0.y - 100.0).abs() < 5.0 && t.1 != "-1X6").map(|t| t.1.as_str()).collect();
+    assert_eq!(numbers, ["1", "2", "3", "4", "5"], "every pin keeps its number");
+}
+
 fn spd(id: u64, x: f32, tag: &str, function_text: &str) -> SymbolInst {
     SymbolInst { id, sym: "spd".into(), pos: p(x, 180.0), tag: tag.into(), function_text: function_text.into(), pins: vec!["L1".into(), "PE".into()], ..Default::default() }
 }
@@ -1225,6 +1242,30 @@ fn the_arms_of_a_preview_start_where_the_wires_do() {
     for j in [Junction { dot: true, ..j.clone() }, Junction::new(JunctionKind::Crossing, p(0., 0.)), Junction::new(JunctionKind::Corner, p(0., 0.))] {
         assert!(junction_arms(&j, 8.).iter().all(|(a, _)| a.same(p(0., 0.))));
     }
+}
+/// Row labels on both sides and column labels at the top and the bottom.
+#[test]
+fn frame_strips_can_repeat_on_the_right_and_at_the_bottom() {
+    let project = Project::default();
+    let labels = |r: &Rec, text: &str| r.texts.iter().filter(|t| t.1 == text).map(|t| t.0).collect::<Vec<_>>();
+    let plain = crate::frame::PlotFrame::default();
+    let mut d = Rec::default();
+    draw_plot_frame(&mut d, &project, 0, &plain);
+    assert_eq!(labels(&d, "B").len(), 1);
+    let all = crate::frame::PlotFrame { right_strip: true, bottom_strip: true, ..Default::default() };
+    let (b, a) = (all.border(), all.area());
+    let mut d = Rec::default();
+    draw_plot_frame(&mut d, &project, 0, &all);
+    let rows = labels(&d, "B");
+    assert_eq!(rows.len(), 2);
+    assert!((rows[0].x - (b.min.x + a.min.x) / 2.0).abs() < 1e-3 && (rows[1].x - (a.max.x + b.max.x) / 2.0).abs() < 1e-3);
+    let columns = labels(&d, "10");
+    assert_eq!(columns.len(), 2);
+    assert!((columns[1].y - (a.max.y + all.title_origin().y) / 2.0).abs() < 1e-3);
+    assert!(columns[1].x < b.max.x - all.strip);
+    // The strips are closed by lines along the area.
+    assert!(d.line_positions.contains(&(p(a.max.x, b.min.y), p(a.max.x, all.title_origin().y))));
+    assert!(d.line_positions.contains(&(p(b.min.x, a.max.y), p(b.max.x, a.max.y))));
 }
 
 /// The demo project with a graphical terminal diagram page (colours on or off) and the

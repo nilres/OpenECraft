@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню; пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
 Copper bar cutting list	Карта розкрою мідних шин
-Copper bars	Мідні шини
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Correction of the time estimate	Корекція оцінки часу
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Максимальна температура
 Highest device above the floor (0: not checked)	Найвищий пристрій над підлогою (0: не перевіряється)
 Highest inside temperature in °C	Максимальна внутрішня температура в °C
 Highest three-phase short-circuit current at the supply in kA	Найбільший трифазний струм короткого замикання на вводі живлення в kA
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Отвори: ділянка:відстань:діаметр, напр. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Горизонтальне вирівнювання: left, center або right
 Horizontal pitch of the pattern in mm	Горизонтальний крок масиву в мм
 Hose colour	Колір шланга

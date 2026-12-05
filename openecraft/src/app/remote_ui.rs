@@ -297,7 +297,8 @@ impl App {
     /// Requests the locks for new changes; changes of what others have locked are
     /// taken back. Call after the history has committed the frame's changes.
     pub(super) fn check_locks(&mut self, ctx: &egui::Context) {
-        if self.remote.checked_rev == self.session.history.rev {
+        // The server belongs to the main project, not to one in a window of its own.
+        if self.current != crate::projects::MAIN || self.remote.checked_rev == self.session.history.rev {
             return;
         }
         self.remote.checked_rev = self.session.history.rev;
@@ -322,7 +323,7 @@ impl App {
     /// Saves to the project server; `release` locks are released afterwards. Returns
     /// false without a session to save with (`Remote::status` tells why).
     pub(super) fn save_remote(&mut self, release: Vec<Target>) -> bool {
-        self.remote.save(&self.session.prj, release)
+        self.with_main(|app| app.remote.save(&app.session.prj, release))
     }
 
     /// Writes the local recovery copy now (it is written every 30 s otherwise): the
@@ -337,7 +338,7 @@ impl App {
     /// are due (`committed`: no drag or text input is under way). Call after the
     /// frame's edits were committed and their locks checked.
     pub(super) fn autosave_remote(&mut self, ctx: &egui::Context, committed: bool) {
-        if self.remote.shared.is_none() {
+        if self.current != crate::projects::MAIN || self.remote.shared.is_none() {
             self.server_auto = crate::server_save::Auto::default();
             return;
         }
@@ -397,9 +398,15 @@ impl App {
         sh.locks.iter().filter(|l| l.session == sh.session.session).map(|l| l.target).collect()
     }
 
+    /// The shared project, when it is the project in front: the locks are about the
+    /// pages of the main project only.
+    pub(super) fn front_shared(&self) -> Option<&Shared> {
+        self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN)
+    }
+
     /// Text and colour of a page's lock in the page list.
     pub(super) fn page_lock_mark(&self, id: u64) -> Option<(String, Color32)> {
-        let sh = self.remote.shared.as_ref()?;
+        let sh = self.front_shared()?;
         if let Some(l) = sh.holder(Target::Page(id)) {
             return Some((format!("🔒 {}", l.user), crate::style::lock()));
         }
@@ -410,18 +417,18 @@ impl App {
     /// Page `page` is locked by another user of the shared project.
     pub(super) fn page_held_by_other(&self, page: usize) -> bool {
         let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) else { return false };
-        self.remote.shared.as_ref().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
+        self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
     pub(super) fn page_locked_by(&self) -> Option<String> {
         let id = self.session.prj.pages.get(self.session.page)?.id;
-        Some(self.remote.shared.as_ref()?.holder(Target::Page(id))?.user.clone())
+        Some(self.front_shared()?.holder(Target::Page(id))?.user.clone())
     }
 
     /// Context menu entries of a page in the page list: the target to lock, or to
     /// save and release (true).
     pub(super) fn page_lock_menu(&self, ui: &mut egui::Ui, id: u64) -> Option<(Target, bool)> {
-        let sh = self.remote.shared.as_ref()?;
+        let sh = self.front_shared()?;
         let target = Target::Page(id);
         if sh.owns(target) {
             ui.button(tr("Save and release page")).clicked().then_some((target, true))

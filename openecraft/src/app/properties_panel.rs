@@ -808,12 +808,22 @@ impl App {
             if def.show_pin_labels {
                 ui.label(tr("Connection points"));
                 // Fixed rows of four: a wrapping row in a grid cell would overlap the
-                // row below it.
+                // row below it. The fields grow with their designations, the same width
+                // down a column.
+                let font = egui::TextStyle::Body.resolve(ui.style());
+                let texts: Vec<f32> = edited
+                    .pins
+                    .iter()
+                    .map(|pin| ui.painter().layout_no_wrap(pin.clone(), font.clone(), ui.visuals().text_color()).size().x)
+                    .collect();
+                // Four fields side by side in the width there is.
+                let cap = (ui.available_width() - 3.0 * ui.spacing().item_spacing.x) / 4.0;
+                let widths = pin_column_widths(&texts, ui.spacing().button_padding.x, cap);
                 ui.vertical(|ui| {
                     for row in edited.pins.chunks_mut(4) {
                         ui.horizontal(|ui| {
-                            for pin in row {
-                                ui.add(egui::TextEdit::singleline(pin).desired_width(32.0));
+                            for (pin, width) in row.iter_mut().zip(&widths) {
+                                ui.add(egui::TextEdit::singleline(pin).desired_width(*width));
                             }
                         });
                     }
@@ -1107,6 +1117,26 @@ impl App {
             }
         }
     }
+}
+
+/// Widths of the connection point fields, one per column of the rows of four, for
+/// designations `texts` points wide in fields whose frame has `padding` on each side
+/// (the button padding, larger in tablet mode). A symbol with one connection point
+/// gets a field as wide as the other fields, wider for a longer designation; with
+/// several, each column is as wide as its longest designation, from two characters up
+/// to `cap`, the width four fields of a row may each take.
+fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
+    // The frame on both sides and room for the cursor.
+    let fitted = |text: f32| text + 2.0 * padding + 2.0;
+    if let [text] = texts {
+        return vec![fitted(*text).max(120.0)];
+    }
+    let narrow = fitted(18.0);
+    let mut widths = vec![narrow; texts.len().min(4)];
+    for (i, text) in texts.iter().enumerate() {
+        widths[i % 4] = widths[i % 4].max(fitted(*text));
+    }
+    widths.into_iter().map(|width| width.min(cap.max(narrow))).collect()
 }
 
 #[cfg(test)]

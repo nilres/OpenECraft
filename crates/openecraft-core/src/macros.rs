@@ -38,10 +38,12 @@ pub struct MacroVariant {
 /// Name of the variant a macro holds in its own items when none is given.
 pub const FIRST_VARIANT: &str = "A";
 
-/// A PXF window with several identified devices becomes a native multi-object macro.
+/// A PXF window with several identified devices, or with connection symbols,
+/// interruption points, connection definition points or structure boxes, becomes a
+/// native multi-object macro; its wires are the automatic connections.
 /// Its individual definitions are installed with the variant's symbol library.
 pub fn eplan_window(v: &crate::symlib::ema::Variant) -> Option<Macro> {
-    if v.devices.is_empty() {
+    if v.devices.is_empty() && v.connections.is_empty() {
         return None;
     }
     let mut clip = Clip { anchor: Some(Default::default()), ..Clip::new() };
@@ -61,7 +63,25 @@ pub fn eplan_window(v: &crate::symlib::ema::Variant) -> Option<Macro> {
             ..Default::default()
         });
     }
-    Some(Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, ..Default::default() })
+    let c = &v.connections;
+    for s in &c.interruptions {
+        clip.symbols.push(SymbolInst { id: clip.symbols.len() as u64 + 1, ..s.clone() });
+    }
+    clip.junctions.clone_from(&c.junctions);
+    clip.conn_defs.clone_from(&c.conn_defs);
+    clip.structure_boxes.clone_from(&c.structure_boxes);
+    Some(Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, autoconnect: true, ..Default::default() })
+}
+
+/// The window macro ([`eplan_window`]) of a variant as a part stores it
+/// (`Part::eplan_variants`), with the variant.
+pub fn eplan_window_of(value: &serde_json::Value) -> Option<(crate::symlib::ema::Variant, Macro)> {
+    if !value["devices"].is_array() && !value["connections"].is_object() {
+        return None;
+    }
+    let v: crate::symlib::ema::Variant = serde::Deserialize::deserialize(value).ok()?;
+    let m = eplan_window(&v)?;
+    Some((v, m))
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -81,6 +101,10 @@ pub struct Macro {
     /// The other variants.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub variants: Vec<MacroVariant>,
+    /// Inserting it draws the automatic connections of its items (EPLAN window macros
+    /// hold no wires).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub autoconnect: bool,
 }
 
 /// The macro library (stored with the application, like the parts database).
