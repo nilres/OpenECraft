@@ -14,10 +14,11 @@ use crate::parts::Part;
 use crate::table::Table;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::cell::Cell;
+use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex};
 
 /// A part of the project or of its analysis a report can declare to read ([`Report::areas`]).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Area {
     /// The panel layout (`Project::layout`).
     Layout,
@@ -71,7 +72,7 @@ fn rest(prj: &Project) -> Project {
 pub struct Reader<'a> {
     prj: &'a Project,
     an: &'a Analysis,
-    db: Option<&'a Db>,
+    db: &'a Db,
     /// The areas the report declared.
     areas: &'a [Area],
 }
@@ -83,13 +84,8 @@ thread_local! {
 }
 
 impl<'a> Reader<'a> {
-    /// A reader that records nothing, for a report run apart from the queries.
-    pub fn plain(prj: &'a Project, an: &'a Analysis) -> Reader<'a> {
-        Reader { prj, an, db: None, areas: &[] }
-    }
-
     fn read(&self, area: Area) {
-        let Some(db) = self.db else { return };
+        let db = self.db;
         if !self.areas.contains(&area) {
             // Not declared: whatever the state of the inputs, the table depends on every analysis,
             // so it is never stale; the tests see the bug through `ReportDb::undeclared`.
@@ -189,7 +185,7 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
             if r.stamp.is_some() {
                 db.input::<_, u64>("report_stamp", &name)?;
             }
-            reads(&Reader { prj, an, db: Some(db), areas: &r.areas })
+            reads(&Reader { prj, an, db, areas: &r.areas })
         }
         None => {
             // Wrapped: reads everything, so every analysis is a change.
@@ -222,24 +218,50 @@ fn keep<V: PartialEq + Send + Sync + 'static>(db: &mut Db, held: &mut Option<Arc
     }
 }
 
+/// What was read without being declared: each name with each area once, however often it was read.
+#[derive(Debug)]
+pub struct Undeclared<A: Ord>(BTreeSet<(String, A)>);
+
+impl<A: Ord> Default for Undeclared<A> {
+    fn default() -> Self {
+        Self(BTreeSet::new())
+    }
+}
+
+impl<A: Ord + Clone> Undeclared<A> {
+    /// Notes that `name` read `area`.
+    pub fn record(&mut self, name: &str, area: A) {
+        self.0.insert((name.to_string(), area));
+    }
+
+    /// The names and areas, sorted.
+    pub fn list(&self) -> Vec<(String, A)> {
+        self.0.iter().cloned().collect()
+    }
+}
+
 #[derive(Default)]
 struct Inner {
     db: Db,
     /// The analysis the inputs were last set for.
     synced: u64,
-    /// The analysis each derived copy (netlist, open netlist, connections, index) was last compared for.
-    derived: [u64; 4],
+    /// The analysis each copy (in the order of [`Area`]) was last compared for.
+    compared: [u64; 8],
     copies: Copies,
     /// Areas declared reports read without declaring them, for tests.
-    undeclared: Vec<(String, Area)>,
+    undeclared: Undeclared<Area>,
 }
 
 impl Inner {
-    /// Brings the inputs of the areas `r` declares up to date with `prj` and `an`.
+    /// Brings the inputs of the areas `r` declares up to date with `prj` and `an`. Each area is compared
+    /// once for each analysis: the tables of an analysis stay those of the project it was built from, also
+    /// while report pages are generated into the project (`report_blocks::follow`).
     fn sync(&mut self, prj: &Project, an: &Analysis, r: &Report) {
         let (db, c) = (&mut self.db, &mut self.copies);
-        let mut changed = |slot: usize| std::mem::replace(&mut self.derived[slot], an.id) != an.id;
         for area in &r.areas {
+            if std::mem::replace(&mut self.compared[*area as usize], an.id) == an.id {
+                continue;
+            }
             match area {
                 Area::Layout => keep(db, &mut c.layout, "layout", |l| *l == prj.layout, || prj.layout.clone()),
                 Area::Parts => keep(db, &mut c.parts, "parts", |p| *p == prj.parts, || prj.parts.clone()),
@@ -249,24 +271,24 @@ impl Inner {
                     let same = c.rest.as_deref() == Some(&now);
                     keep(db, &mut c.rest, "report_rest", |_| same, || now)
                 }
-                // What the analysis derived is compared once for each analysis, not for each call.
-                Area::Netlist => keep(db, &mut c.netlist, "report_netlist", |v| !changed(0) || *v == an.netlist, || an.netlist.clone()),
-                Area::Open => keep(db, &mut c.open, "report_open", |v| !changed(1) || *v == an.open, || an.open.clone()),
-                Area::Connections => keep(db, &mut c.connections, "report_connections", |v| !changed(2) || *v == an.connections, || an.connections.clone()),
-                Area::Index => keep(db, &mut c.index, "report_index", |v| !changed(3) || *v == an.index, || an.index.clone()),
+                Area::Netlist => keep(db, &mut c.netlist, "report_netlist", |v| *v == an.netlist, || an.netlist.clone()),
+                Area::Open => keep(db, &mut c.open, "report_open", |v| *v == an.open, || an.open.clone()),
+                Area::Connections => keep(db, &mut c.connections, "report_connections", |v| *v == an.connections, || an.connections.clone()),
+                Area::Index => keep(db, &mut c.index, "report_index", |v| *v == an.index, || an.index.clone()),
             }
         }
     }
 }
 
 /// The report queries of a project, shared by the analyses built one after the other
-/// with the same [`crate::analysis::QueryDb`]. A clone starts cold.
+/// with the same [`crate::analysis::QueryDb`]. A clone is a handle to the same queries: a table one
+/// analysis computed is kept for the analyses built on a copy of its `QueryDb` (beside the window).
 #[derive(Default)]
 pub struct ReportDb(Arc<Mutex<Inner>>);
 
 impl Clone for ReportDb {
     fn clone(&self) -> Self {
-        Self::default()
+        self.share()
     }
 }
 
@@ -302,7 +324,9 @@ impl ReportDb {
             s.synced = an.id;
             s.db.set_input("analysis", &(), an.id, Durability::Low);
         }
-        // Every call: the report reads `prj`, which may be newer than the analysis.
+        // The function of the report as it is now (a job of a registry before may have set another).
+        let reads = r.reads.as_ref().map_or(0, address);
+        s.db.set_input("report_fn", &r.name, (address(&r.run), reads), Durability::High);
         s.sync(prj, an, r);
         if let Some(stamp) = &r.stamp {
             s.db.set_input("report_stamp", &r.name, stamp(), Durability::Low);
@@ -311,7 +335,9 @@ impl ReportDb {
         CONTEXT.with(|c| c.set(Some((prj, an))));
         let table = s.db.get(&REPORT, r.name.clone());
         CONTEXT.with(|c| c.set(None));
-        s.undeclared.extend(UNDECLARED.take().into_iter().map(|a| (r.name.clone(), a)));
+        for a in UNDECLARED.take() {
+            s.undeclared.record(&r.name, a);
+        }
         table.ok()
     }
 
@@ -320,8 +346,9 @@ impl ReportDb {
         self.0.lock().map_or(0, |s| s.db.recomputed("report"))
     }
 
-    /// The reports that read an area they did not declare, with the area (for tests: none is a bug).
+    /// The reports that read an area they did not declare, with the area, each once (for tests: every
+    /// entry is a bug of the report, the list must be empty).
     pub fn undeclared(&self) -> Vec<(String, Area)> {
-        self.0.lock().map_or_else(|_| Vec::new(), |s| s.undeclared.clone())
+        self.0.lock().map_or_else(|_| Vec::new(), |s| s.undeclared.list())
     }
 }

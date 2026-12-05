@@ -151,7 +151,7 @@ fn the_diagram_reports_declare_their_reads_and_are_kept_by_what_they_do_not_read
     let before: Vec<_> = DIAGRAMS.iter().map(|k| first.report(&prj, *k).unwrap()).collect();
     assert_eq!(first.reports_computed(), 3);
 
-    // The info, the forms, the revisions, the report blocks and the counter of ids are not read; neither is
+    // The info, the revisions, the report blocks and the counter of ids are not read; neither is
     // another analysis of the same project.
     prj.info.name.push('x');
     prj.revisions.push(Default::default());
@@ -239,14 +239,124 @@ fn a_report_that_reads_an_area_it_did_not_declare_is_never_stale_even_when_anoth
 
 #[test]
 fn a_report_that_declares_reads_without_areas_is_computed_again_with_every_analysis() {
+    use openecraft_core::table::Table;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    // Its function takes nothing from the reader: only the missing areas make every analysis a change.
+    let runs = Arc::new(AtomicUsize::new(0));
+    let counted = runs.clone();
     let mut reports = builtin();
-    reports.push(counting("no_areas", Vec::new()));
-    let (_, mut prj) = with_strips();
+    reports.push(Report {
+        name: "no_areas".into(),
+        title: openecraft_core::params::Text::Borrowed("No areas"),
+        keywords: Vec::new(),
+        run: Arc::new(|_, _| Ok(Table::default())),
+        reads: Some(Arc::new(move |_| Ok(Table { rows: vec![vec![counted.fetch_add(1, Ordering::Relaxed).to_string()]], ..Default::default() }))),
+        areas: Vec::new(),
+        stamp: None,
+    });
+    let prj = example("conveyor");
     let mut cache = QueryDb::default();
-    let before = analysis(&prj, &mut cache, &reports).report(&prj, ReportId::new("no_areas")).unwrap();
-    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
-    prj.pages[page].wires.pop();
+    for n in 1..=3 {
+        let an = analysis(&prj, &mut cache, &reports);
+        an.report(&prj, ReportId::new("no_areas")).unwrap();
+        an.report(&prj, ReportId::new("no_areas")).unwrap();
+        assert_eq!((an.reports_computed(), runs.load(Ordering::Relaxed)), (n, n), "once for each analysis of the unchanged project");
+        assert!(an.reports_undeclared().is_empty());
+    }
+}
+
+#[test]
+fn a_read_that_was_not_declared_is_named_once_however_often_it_happens() {
+    use openecraft_core::report_queries::Area;
+    let mut reports = builtin();
+    reports.push(counting("wrong", vec![Area::Layout]));
+    let prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    for _ in 0..3 {
+        let an = analysis(&prj, &mut cache, &reports);
+        an.report(&prj, ReportId::new("wrong")).unwrap();
+        assert_eq!(an.reports_undeclared(), [("wrong".to_string(), Area::Connections)]);
+    }
+}
+
+/// The example with strips, its pages on a frame of its own with other columns than the default one.
+pub fn with_frames() -> Project {
+    let (_, mut prj) = with_strips();
+    let mut frame = openecraft_core::frame::find(&prj, openecraft_core::frame::DEFAULT);
+    (frame.name, frame.columns, frame.rows) = ("Plant 3x2".into(), 3, 2);
+    prj.forms.frames.push(frame);
+    prj.forms.default_frame = "Plant 3x2".into();
+    for p in &mut prj.pages {
+        p.frame.clear();
+    }
+    prj
+}
+
+#[test]
+fn the_diagram_reports_place_their_cross_references_on_the_frames_of_the_project() {
+    let reports = builtin();
+    let mut prj = with_frames();
+    let mut cache = QueryDb::default();
     let an = analysis(&prj, &mut cache, &reports);
-    let after = an.report(&prj, ReportId::new("no_areas")).unwrap();
-    assert_ne!(before.rows, after.rows);
+    let (_, plain) = with_strips();
+    let plain_an = analysis(&plain, &mut QueryDb::default(), &reports);
+    for k in DIAGRAMS {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        let table = an.report(&prj, k).unwrap();
+        assert_eq!(*table, (r.run)(&prj, &an).unwrap(), "{k:?}: the frame of the project, not the default one");
+        if k != ReportKind::TerminalStripOverview {
+            assert_ne!(table.rows, plain_an.report(&plain, k).unwrap().rows, "{k:?}: the columns of the frame show");
+        }
+    }
+    assert!(an.reports_undeclared().is_empty());
+    // A frame with other columns is a change of what they read.
+    let computed = an.reports_computed();
+    prj.forms.frames[0].columns = 5;
+    let an = analysis(&prj, &mut cache, &reports);
+    for k in DIAGRAMS {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        assert_eq!(*an.report(&prj, k).unwrap(), (r.run)(&prj, &an).unwrap(), "{k:?}");
+    }
+    assert_eq!(an.reports_computed(), computed + 3);
+}
+
+#[test]
+fn report_blocks_generated_with_one_analysis_take_the_tables_of_the_project_it_was_built_from() {
+    use openecraft_core::model::report_blocks::ReportBlock;
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    for (name, kind) in [("DC", ReportKind::DeviceConnections), ("TD", ReportKind::TerminalDiagram)] {
+        prj.report_blocks.push(ReportBlock { name: name.into(), kind: kind.into(), per_group: true, auto: true, ..Default::default() });
+    }
+    openecraft_core::report_blocks::generate_all_with(&mut prj, reports.clone()).unwrap();
+    // The pages of the device connections go before the schematics, and one of them is gone.
+    let of = |p: &openecraft_core::model::Page, b: &str| p.report.as_ref().is_some_and(|r| r.block == b);
+    let mut dc: Vec<_> = prj.pages.iter().filter(|p| of(p, "DC")).cloned().collect();
+    assert!(dc.len() > 1, "a page for every device, {}", dc.len());
+    prj.pages.retain(|p| !of(p, "DC"));
+    dc.remove(0);
+    prj.pages.splice(0..0, dc);
+    let mut cache = QueryDb::default();
+    let an = analysis(&prj, &mut cache, &reports);
+    let before = prj.clone();
+    // Following the project inserts the page again in front of the pages the connections point at.
+    assert_eq!(openecraft_core::report_blocks::follow(&mut prj, &an), 1);
+    assert_eq!(prj.pages.len(), before.pages.len() + 1);
+    assert_eq!(an.reports_computed(), 2, "each table once, before the first block changed the pages");
+    let td = reports.iter().find(|r| r.name == ReportKind::TerminalDiagram.name()).unwrap();
+    assert_eq!(*an.report(&prj, ReportKind::TerminalDiagram).unwrap(), (td.run)(&before, &an).unwrap());
+    assert_eq!(an.reports_computed(), 2);
+}
+
+#[test]
+fn two_blocks_of_one_report_compute_its_table_once() {
+    use openecraft_core::model::report_blocks::ReportBlock;
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    for name in ["TD 1", "TD 2"] {
+        prj.report_blocks.push(ReportBlock { name: name.into(), kind: ReportKind::TerminalDiagram.into(), auto: true, ..Default::default() });
+    }
+    let an = analysis(&prj, &mut QueryDb::default(), &reports);
+    assert_eq!(openecraft_core::report_blocks::follow(&mut prj, &an), 2);
+    assert_eq!(an.reports_computed(), 1);
 }
