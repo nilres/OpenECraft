@@ -108,6 +108,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
             f(Kind::Device, &mut it.owner_device);
         }
     }
+    for pl in prj.layout.manufacturing.bars.iter_mut().filter_map(|b| b.place.as_mut()) {
+        f(Kind::Device, &mut pl.start_joint);
+        f(Kind::Device, &mut pl.end_joint);
+    }
     for t in &mut prj.layout.terminations {
         f(Kind::Pin, &mut t.at);
         f(Kind::Pin, &mut t.to);

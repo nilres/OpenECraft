@@ -33,6 +33,19 @@ impl App {
         std::mem::swap(&mut self.session, &mut p.session);
         std::mem::swap(&mut self.editor, &mut p.editor);
         p.project = std::mem::replace(&mut self.current, project);
+        // Keys and gestures are settings of the user, not of a project: they go along.
+        self.editor.shortcuts = p.editor.shortcuts.clone();
+        self.editor.gestures = p.editor.gestures.clone();
+    }
+
+    /// Runs `f` with the main project in `session`: the project server and the vault
+    /// belong to it, whichever window is in front.
+    pub(super) fn with_main<R>(&mut self, f: impl FnOnce(&mut Self) -> R) -> R {
+        let before = self.current;
+        self.activate(MAIN);
+        let r = f(self);
+        self.activate(before);
+        r
     }
 
     pub(super) fn session_of(&self, project: u32) -> Option<&Session> {

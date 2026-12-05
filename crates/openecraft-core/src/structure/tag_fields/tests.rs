@@ -33,6 +33,7 @@ const NOT_VISITED: &[(&str, &str)] = &[
 /// The fields [`visit`] reaches that the guard test looks for by name.
 const VISITED: &[&str] = &[
     "Project.devices",
+    "BarPlace.start_joint",
     "Cam.device",
     "Project.strips",
     "Project.plugs",
@@ -92,6 +93,8 @@ fn project() -> Project {
         prj.simulation.motions.push(Motion { name: "Slide".into(), forward: vec!["-K1".into()], switches: vec![Cam { device: "-K1".into(), from: 0.0, to: 10.0 }], ..Default::default() });
         prj.simulation.scenarios.push(Scenario { name: "Start".into(), steps: vec![Step::Set { device: "-K1".into(), on: true }], ..Default::default() });
     }
+    let place = crate::manufacturing::BarPlace { start_joint: "-K1".into(), end_joint: "-K1".into(), ..Default::default() };
+    prj.layout.manufacturing.bars.push(crate::manufacturing::bars::CopperBar { name: "L9".into(), place: Some(place), ..Default::default() });
     prj.wiring_marks.push(WiringMark { from: "-K1:13".into(), to: "-X1:1".into(), ..Default::default() });
     prj.inspection.results.push(TestResult { circuit: "-K1".into(), ..Default::default() });
     prj.inspection.sources.push(SourceResult { device: "-K1".into(), ..Default::default() });
@@ -209,6 +212,8 @@ fn each_missed_field_is_renamed() {
     let a = prj.layout.plot.solar.last().unwrap();
     assert_eq!((a.device.as_str(), a.earthing.as_str(), a.combiner.as_str()), ("-K10", "-K10", "-K10"));
     assert_eq!(prj.harnesses.last().unwrap().ends[0].device, "-K10");
+    let pl = prj.layout.manufacturing.bars.last().unwrap().place.as_ref().unwrap();
+    assert_eq!((pl.start_joint.as_str(), pl.end_joint.as_str()), ("-K10", "-K10"));
 }
 
 #[test]

@@ -16,8 +16,12 @@ pub struct PlotFrame {
     pub landscape: bool,
     /// Width and height (as drawn) of custom paper in mm.
     pub custom: [f32; 2],
-    /// Distance of the border from the paper edge.
+    /// Distance of the border from the paper edge (left and right only with
+    /// `margin_y`).
     pub margin: f32,
+    /// Distance of the border from the top and bottom paper edges; none: `margin`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub margin_y: Option<f32>,
     /// Width of the column and row strips.
     pub strip: f32,
     pub columns: usize,
@@ -26,6 +30,12 @@ pub struct PlotFrame {
     pub row_labels: Labels,
     /// Column / row strips (cross references) on schematic and overview pages.
     pub strips: bool,
+    /// The row strip also right of the drawing area.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub right_strip: bool,
+    /// The column strip also below the drawing area (above the title block).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub bottom_strip: bool,
     /// Title block of the pages with this frame that do not choose one (e.g. a
     /// narrower one for A4 portrait); empty: the project default.
     #[serde(skip_serializing_if = "String::is_empty")]

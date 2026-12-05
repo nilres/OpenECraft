@@ -590,7 +590,7 @@ pub static ALL: &[Def] = &[
     d(C::MoveBy, "move_by", tr_const!("Move selection by…"), I::Move),
     d(C::Find, "find", tr_const!("Find…"), I::Find).keys("Ctrl+F").tip(tr_const!("Find and replace in the whole project")),
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
-    d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Space").tip(tr_const!("Type a command by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
+    d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
@@ -650,7 +650,7 @@ pub static ALL: &[Def] = &[
     d(C::SnapIntersection, "snap_intersection", tr_const!("Intersection"), I::SnapIntersection).toggle().tip(tr_const!("Snap to where wires, lines, circles and arcs cross")),
     d(C::SnapPerpendicular, "snap_perpendicular", tr_const!("Perpendicular"), I::SnapPerpendicular).toggle().tip(tr_const!("Snap to the point where a line from the last point meets a wire or line at a right angle")),
     d(C::SnapTangent, "snap_tangent", tr_const!("Tangent"), I::SnapTangent).toggle().tip(tr_const!("Snap to the point where a line from the last point touches a circle or arc")),
-    d(C::SnapCentre, "snap_centre", tr_const!("Centre"), I::SnapCentre).toggle().tip(tr_const!("Snap to the centre of circles, arcs and ellipses")),
+    d(C::SnapCentre, "snap_centre", tr_const!("Centre point"), I::SnapCentre).toggle().tip(tr_const!("Snap to the centre of circles, arcs and ellipses")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),

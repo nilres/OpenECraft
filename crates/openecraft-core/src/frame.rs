@@ -88,12 +88,15 @@ impl Default for PlotFrame {
             landscape: true,
             custom: [420.0, 297.0],
             margin: 10.0,
+            margin_y: None,
             strip: 5.0,
             columns: 10,
             rows: 6,
             column_labels: Labels::Numbers,
             row_labels: Labels::Letters,
             strips: true,
+            right_strip: false,
+            bottom_strip: false,
             title_block: String::new(),
             title_height: 0.0,
         }
@@ -122,11 +125,18 @@ impl PlotFrame {
         self.size().1
     }
 
+    /// Sets the distance from the top and bottom paper edges; none or the value of
+    /// `margin`: the border follows `margin` on all sides again.
+    pub fn set_margin_y(&mut self, y: Option<f32>) {
+        self.margin_y = y.filter(|&y| y != self.margin);
+    }
+
     /// The border.
     pub fn border(&self) -> R {
         let (w, h) = self.size();
-        let m = self.margin.clamp(0.0, w.min(h) / 4.0);
-        R { min: p(m, m), max: p(w - m, h - m) }
+        let clamp = |m: f32| m.clamp(0.0, w.min(h) / 4.0);
+        let (mx, my) = (clamp(self.margin), clamp(self.margin_y.unwrap_or(self.margin)));
+        R { min: p(mx, my), max: p(w - mx, h - my) }
     }
 
     fn strip_w(&self) -> f32 {
@@ -154,7 +164,8 @@ impl PlotFrame {
     pub fn area(&self) -> R {
         let b = self.border();
         let s = self.strip_w();
-        R { min: p(b.min.x + s, b.min.y + s), max: p(b.max.x, self.title_origin().y) }
+        let (right, bottom) = (if self.right_strip { s } else { 0.0 }, if self.bottom_strip { s } else { 0.0 });
+        R { min: p(b.min.x + s, b.min.y + s), max: p(b.max.x - right, self.title_origin().y - bottom) }
     }
 
     pub fn column_width(&self) -> f32 {

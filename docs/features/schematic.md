@@ -228,7 +228,8 @@ into nets across pages. Selecting a wire highlights its whole potential.
 ## Editing
 
 Select / window select / move with wires that follow and stay square, rotate, mirror,
-copy / cut / paste (via clipboard, devices get new tags), undo / redo, texts, grid
+copy / cut / paste (via clipboard, devices get new tags; on another page at the
+coordinates they were copied from, on their own page at the pointer), undo / redo, texts, grid
 snapping, pan and zoom. A wire attached to something that moves keeps its direction:
 a corner or a junction at its far end slides along the wire there (a junction on a
 rail stays on the rail), otherwise the wire gets a jog or a route around what is in
@@ -354,7 +355,8 @@ other side, above or below, whichever is first clear of symbols and wires with a
 lines, the cross references included. The tag of
 a function right beside one of the same device in the same row (such as surge
 arresters drawn pole by pole) is shown once, at the first of them, like the strip tag
-of a row of terminals. A tag block placed by hand stays where it is.
+of a row of terminals and the plug tag of a row of plug pins and sockets. A tag block
+placed by hand stays where it is.
 
 ## Find
 

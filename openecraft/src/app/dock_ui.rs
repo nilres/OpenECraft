@@ -11,8 +11,8 @@ pub(super) enum PaneRequest {
     Float(Pane),
     Close(Pane),
     Help(Pane),
-    /// A closed tool as a tab beside the pane.
-    AddNew(Pane, ToolPane),
+    /// A closed pane (the second) as a tab beside the pane.
+    AddNew(Pane, Pane),
     /// Beside its tabs: on the right (`Horizontal`) or below.
     Split(Pane, egui_tiles::LinearDir),
     /// Into a window of its own.
@@ -132,23 +132,21 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
         let r = icons::button(ui, Icon::Dots, tr("Pane menu"));
         let closable = self.host.is_some() || (pane != Pane::Page && (!pane.is_document() || self.documents > 1));
         let own_windows = self.app.own_windows;
-        let addable: Vec<ToolPane> = dock::menu_groups()
-            .into_iter()
-            .flat_map(|(_, panes)| panes)
-            .filter_map(|p| if let Pane::Tool(t) = p { Some(t) } else { None })
-            .filter(|t| !self.app.pane_shown(Pane::Tool(*t)) && !self.app.floating.contains(&Pane::Tool(*t)) && self.app.shell.windows.find(Pane::Tool(*t)).is_none())
-            .collect();
         egui::Popup::menu(&r).show(|ui| {
-            if !addable.is_empty() {
-                ui.menu_button(tr("Add New"), |ui| {
-                    egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
-                        for t in &addable {
-                            if ui.button(self.app.pane_title(Pane::Tool(*t))).clicked() {
-                                self.request = Some(PaneRequest::AddNew(pane, *t));
-                                ui.close();
+            // Closed panes as tabs beside this one, in the sections of View › Panes.
+            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p) || self.app.floating.contains(&p) || self.app.shell.windows.find(p).is_some());
+            if !groups.is_empty() {
+                ui.menu_button(tr("Add pane"), |ui| {
+                    for (title, panes) in groups {
+                        ui.menu_button(tr(title), |ui| {
+                            for p in panes {
+                                if ui.button(self.app.pane_title(p)).clicked() {
+                                    self.request = Some(PaneRequest::AddNew(pane, p));
+                                    ui.close();
+                                }
                             }
-                        }
-                    });
+                        });
+                    }
                 });
                 ui.separator();
             }
@@ -290,13 +288,13 @@ impl App {
             PaneRequest::Close(p) if host.is_some() => self.shell.windows.remove(p),
             PaneRequest::Close(p) => dock::close(&mut self.dock, p),
             PaneRequest::Help(p) => self.help_for(p),
-            PaneRequest::AddNew(p, t) => {
+            PaneRequest::AddNew(p, new) => {
                 let tree = match host {
                     None => Some(&mut self.dock),
                     Some(id) => self.shell.windows.get_mut(id).map(|w| &mut w.tree),
                 };
                 if let Some(tree) = tree {
-                    dock::add_beside(tree, p, Pane::Tool(t));
+                    dock::add_beside(tree, p, new);
                 }
             }
             PaneRequest::Split(p, dir) => {

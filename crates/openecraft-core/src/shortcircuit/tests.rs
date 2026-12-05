@@ -155,6 +155,16 @@ fn selectivity_of_breakers_and_fuses() {
 }
 
 #[test]
+fn no_selectivity_beyond_the_band_of_a_fuse_upstream() {
+    // The breaker's curve goes below the 4 ms where the band of the fuse ends: the
+    // fuse's shortest time there is unknown, so it is not selective.
+    let g63 = protection("63 A", "", FnKind::Fuse);
+    let c16 = protection("16 A", "Characteristic: C\nTrip curve max: 1.45: 3600; 5: 10; 10: 0.01; 50: 0.003", FnKind::Breaker1);
+    let limit = selectivity_limit(&g63, &c16, 6000.0);
+    assert!(limit > 2.0 * 16.0 && limit < 1000.0, "{limit}");
+}
+
+#[test]
 fn the_currents_behind_a_cable_are_those_of_a_circuit() {
     // The same feeder as a point behind its cable, without a schematic.
     let k = feeder((FnKind::Breaker1, "16 A", "Characteristic: C\nBreaking capacity: 10 kA"), "2.5 mm²", 30.0);

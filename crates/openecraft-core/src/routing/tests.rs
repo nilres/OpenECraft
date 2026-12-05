@@ -901,6 +901,52 @@ fn autoconnect_wires_into_the_free_arms_of_connection_symbols() {
     assert_eq!(autoconnect(&prj.symbol_table(), &prj.pages[0], &BTreeSet::from([tee]), 400.0), vec![(p(60.0, 80.0), p(60.0, 44.0))]);
 }
 
+#[test]
+fn a_placed_connection_symbol_turns_to_its_wires_and_the_pins_facing_it() {
+    // Regression (#395): a T-junction placed on a straight wire kept the direction of
+    // the tool, so it took no wire or did not fit the wire through it.
+    use crate::netlist::junctions::fits;
+    let place = |prj: &mut Project, j: Junction, connect: bool| {
+        let j = orient_junction(&prj.symbol_table(), &prj.pages[0], j, connect);
+        let id = prj.new_id();
+        prj.pages[0].junctions.push(Junction { id, ..j });
+        let n = apply_autoconnect(prj, 0, &BTreeSet::from([id]));
+        let j = prj.pages[0].junctions.last().cloned().unwrap();
+        (n, j.clone(), fits(prj, &prj.pages[0], &j))
+    };
+    let tee = |q: P| Junction::new(JunctionKind::Tee, q);
+    // A rail with a contact above: the stem turns up, source and order stay.
+    let mut prj = Project::default();
+    wire(&mut prj, p(20.0, 80.0), p(120.0, 80.0));
+    sym(&mut prj, "no", p(60.0, 40.0));
+    let (n, j, fit) = place(&mut prj, tee(p(60.0, 80.0)), true);
+    assert_eq!((n, j.dir, j.variant, fit), (1, TeeDir::Up, 3, true));
+    // A vertical wire with a coil to the right facing it: the stem turns right.
+    let mut prj = Project::default();
+    wire(&mut prj, p(60.0, 20.0), p(60.0, 140.0));
+    let coil = sym(&mut prj, "coil", p(120.0, 80.0));
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == coil).unwrap().rot = 1;
+    let (n, j, fit) = place(&mut prj, tee(p(60.0, 80.0)), true);
+    assert_eq!((n, j.dir, fit), (1, TeeDir::Right, true));
+    // Without Auto-connect, or with nothing facing it, it takes the first turn that
+    // fits the wire; at an empty point it stays as it is.
+    let mut prj = Project::default();
+    wire(&mut prj, p(60.0, 20.0), p(60.0, 140.0));
+    assert_eq!(orient_junction(&prj.symbol_table(), &prj.pages[0], tee(p(60.0, 80.0)), false).dir, TeeDir::Left);
+    assert_eq!(orient_junction(&prj.symbol_table(), &prj.pages[0], tee(p(60.0, 80.0)), true).dir, TeeDir::Left);
+    assert_eq!(orient_junction(&prj.symbol_table(), &prj.pages[0], tee(p(200.0, 80.0)), true), tee(p(200.0, 80.0)));
+    // A corner at the end of a wire from above turns to the coil on the right.
+    let mut prj = Project::default();
+    wire(&mut prj, p(60.0, 20.0), p(60.0, 80.0));
+    let coil = sym(&mut prj, "coil", p(120.0, 80.0));
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == coil).unwrap().rot = 1;
+    let (n, j, fit) = place(&mut prj, Junction::new(JunctionKind::Corner, p(60.0, 80.0)), true);
+    assert_eq!((n, j.arms(), fit), (1, vec![TeeDir::Up, TeeDir::Right], true));
+    // Crossings and bridges stay as they are.
+    let crossing = Junction { dir: TeeDir::Left, ..Junction::new(JunctionKind::Crossing, p(60.0, 50.0)) };
+    assert_eq!(orient_junction(&prj.symbol_table(), &prj.pages[0], crossing.clone(), true), crossing);
+}
+
 /// A connection from the symbol below up to the one above in a staircase of four
 /// corners, with a label and a connection definition point on its middle wires.
 fn staircase() -> (Project, u64, u64, u64) {

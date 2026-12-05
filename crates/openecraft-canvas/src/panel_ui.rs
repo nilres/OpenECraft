@@ -2062,6 +2062,20 @@ impl PanelUi {
                     });
                     ui.end_row();
                 }
+                if let Some(patterns) = part.as_ref().map(|p| &p.mounting_data.patterns).filter(|l| !l.is_empty()) {
+                    ui.label(tr("Drilling pattern"));
+                    let own = tr("The part's own");
+                    let shown = if it.pattern.is_empty() { own.to_string() } else { it.pattern.clone() };
+                    egui::ComboBox::from_id_salt("drillpattern").selected_text(shown).show_ui(ui, |ui| {
+                        ui.selectable_value(&mut it.pattern, String::new(), own);
+                        for dp in patterns {
+                            ui.selectable_value(&mut it.pattern, dp.name.clone(), dp.name.as_str());
+                        }
+                    })
+                    .response
+                    .on_hover_text(tr("The holes and cutouts the device is fitted with: its part's own or a further pattern of the part (rear connection, turned)"));
+                    ui.end_row();
+                }
                 if !opening {
                     ui.label(tr("Horizontal position"));
                     align_editor(ui, "anchorx", &mut it.anchor.x);

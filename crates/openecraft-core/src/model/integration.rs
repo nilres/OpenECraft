@@ -1,6 +1,7 @@
 //! Data of `crate::integration` that the project file holds (see `docs/architecture.md`).
 
 
+use super::Page;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -12,7 +13,14 @@ pub struct Integration {
     /// Links of the parts, by part number.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub items: BTreeMap<String, ItemLink>,
-    /// Links of the pages, by page name.
+    /// Links of the pages, by page id: they stay with a page that is renamed or moved
+    /// to another structure or document kind.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub page_links: BTreeMap<u64, DocLink>,
+    /// Links of the pages by page name, as files before 0.1.5 keep them. Such a link is
+    /// the link of the one page with that name until an import changes it, which moves
+    /// it to `page_links` ([`Integration::page_link_mut`]); the integration check
+    /// reports the others ([`Integration::unplaced_links`]).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub documents: BTreeMap<String, DocLink>,
     #[serde(skip_serializing_if = "DocLink::is_default")]
@@ -22,6 +30,88 @@ pub struct Integration {
     pub baseline: BTreeMap<String, BTreeMap<String, String>>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub log: Vec<SyncEntry>,
+}
+
+/// Why a link an older file keeps by page name belongs to no page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unplaced {
+    /// No page has the name.
+    NoPage,
+    /// Several pages have the name (pages of different structures).
+    SeveralPages,
+    /// The one page with the name has a link by its id.
+    Replaced,
+}
+
+impl Integration {
+    /// The link of every page, in their order: by page id, otherwise the link an older
+    /// file keeps by the page name if no other page has that name.
+    pub fn links_of_pages<'a>(&'a self, pages: &[Page]) -> Vec<Option<&'a DocLink>> {
+        let mut count: BTreeMap<&str, usize> = BTreeMap::new();
+        if !self.documents.is_empty() {
+            for p in pages {
+                *count.entry(p.name.as_str()).or_default() += 1;
+            }
+        }
+        pages
+            .iter()
+            .map(|p| self.page_links.get(&p.id).or_else(|| if count.get(p.name.as_str()) == Some(&1) { self.documents.get(&p.name) } else { None }))
+            .collect()
+    }
+
+    /// The link of one page of `pages` (see [`Integration::links_of_pages`]).
+    pub fn page_link<'a>(&'a self, page: &Page, pages: &[Page]) -> Option<&'a DocLink> {
+        self.page_links.get(&page.id).or_else(|| {
+            let old = self.documents.get(&page.name)?;
+            (pages.iter().filter(|p| p.name == page.name).count() == 1).then_some(old)
+        })
+    }
+
+    /// The link of a page to change: a link an older file keeps by its name moves to
+    /// the page id first.
+    pub fn page_link_mut(&mut self, page: &Page, pages: &[Page]) -> &mut DocLink {
+        if !self.page_links.contains_key(&page.id) && self.page_link(page, pages).is_some() {
+            if let Some(old) = self.documents.remove(&page.name) {
+                self.page_links.insert(page.id, old);
+            }
+        }
+        self.page_links.entry(page.id).or_default()
+    }
+
+    /// Links older files keep by page name that belong to no page, and why.
+    pub fn unplaced_links<'a>(&'a self, pages: &[Page]) -> Vec<(&'a str, &'a DocLink, Unplaced)> {
+        self.documents
+            .iter()
+            .filter_map(|(name, link)| {
+                let mut named = pages.iter().filter(|p| &p.name == name);
+                let why = match (named.next(), named.next()) {
+                    (None, _) => Unplaced::NoPage,
+                    (Some(_), Some(_)) => Unplaced::SeveralPages,
+                    (Some(p), None) if self.page_links.contains_key(&p.id) => Unplaced::Replaced,
+                    _ => return None,
+                };
+                Some((name.as_str(), link, why))
+            })
+            .collect()
+    }
+
+    /// Moves the links of pages that were generated again to the new pages:
+    /// `(old id, new id)`.
+    pub fn carry_page_links(&mut self, moves: impl IntoIterator<Item = (u64, u64)>) {
+        for (old, new) in moves {
+            if let Some(link) = self.page_links.remove(&old) {
+                self.page_links.insert(new, link);
+            }
+        }
+    }
+
+    /// Drops the links of pages the project does not have any more.
+    pub fn drop_deleted_pages(&mut self, pages: &[Page]) {
+        if !self.page_links.is_empty() {
+            let ids: std::collections::BTreeSet<u64> = pages.iter().map(|p| p.id).collect();
+            self.page_links.retain(|id, _| ids.contains(id));
+        }
+    }
 }
 
 /// One exchange with another system.
