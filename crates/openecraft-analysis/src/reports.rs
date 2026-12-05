@@ -115,7 +115,7 @@ pub fn builtin() -> Vec<Report> {
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
     use Area::{Connections, Index, Layout, Netlist, Open, Pages, Parts, Rest};
-    let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(rd.project(&[Layout, Parts])))))) };
+    let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
         ReportKind::RackElevation => layout_and_parts(rack_elevation),
