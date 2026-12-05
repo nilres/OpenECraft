@@ -9,8 +9,9 @@ also for the HTML print document; *File › Print* opens all or the current page
 browser with its print dialog) with bookmarks per page, clickable cross
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
-and copyable, **DXF** (R12, layers by kind) and **DWG** (AutoCAD 2004,
-the same drawing) per page or all pages side by side, or as sheets (export option
+and copyable, **DXF** and **DWG** (AutoCAD 2004 in
+millimetres, the same drawing: layers by kind, solid and dashed line types, the text
+style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
 paper size, in a DXF or DWG of AutoCAD 2004; every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option

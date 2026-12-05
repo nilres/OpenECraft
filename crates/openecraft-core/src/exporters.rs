@@ -80,7 +80,7 @@ pub fn builtin() -> Vec<Exporter> {
     }))
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, vec![PAGE_OPT, SHEETS, EXPLODE], text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
-        if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, &pages, blocks) } else { Ok(crate::dxf::pages_dxf_with(prj, an, &pages, blocks)) }
+        if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, &pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, &pages, blocks) }
     }))
     .exporter_with("dwg", tr_const!("DWG drawing"), "dwg", true, vec![PAGE_OPT, SHEETS, EXPLODE], |prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));

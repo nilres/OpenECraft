@@ -25,6 +25,9 @@ fn page_as_dxf() {
     let layers: Vec<&str> = p.windows(2).filter(|w| w[0].0 == 0 && !["BLOCK", "ENDBLK"].contains(&w[0].1) && w[1].0 == 8).map(|w| w[1].1).collect();
     assert!(layers.iter().all(|l| LAYERS.iter().any(|(n, _)| n == l)), "{layers:?}");
     assert!(layers.contains(&"OEC_WIRES") && layers.contains(&"OEC_XREF"));
+    // Every text in the text style of the table.
+    assert!(p.windows(2).any(|w| w[0] == (0, "STYLE") && w[1] == (2, TEXT_STYLE)));
+    assert_eq!(count("TEXT") + count("ATTRIB") + count("ATTDEF"), p.iter().filter(|x| **x == (7, TEXT_STYLE)).count());
     // Device tags are texts; y is flipped (page top = PAGE_H).
     assert!(p.contains(&(1, "-Q1")));
     let frame_top = p.windows(2).any(|w| w[0] == (20, "287.000") || w[1] == (20, "287.000"));

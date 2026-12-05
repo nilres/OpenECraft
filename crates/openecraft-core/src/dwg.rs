@@ -1,6 +1,8 @@
 //! DWG export and import (AutoCAD 2004 binary drawings, read: R12 … 2018) through the
 //! DXF code: the drawing is converted with `acadrust`, so pages, NC data and imported
-//! drawings look exactly like their DXF counterparts. Pages can also be written as
+//! drawings look exactly like their DXF counterparts. The DXF export of the pages is
+//! converted the same way into a DXF of AutoCAD 2004 ([`pages_dxf_2004`]), with the
+//! layers, line types and text style of [`crate::dxf`]. Pages can also be written as
 //! sheets: a paper space layout per page in one DXF or DWG drawing ([`sheets`]). The
 //! symbols are block references with their fields as attributes, unless exploded.
 
@@ -102,15 +104,29 @@ fn written_dxf(doc: &CadDocument) -> Result<String, acadrust::DxfError> {
     Ok(decode(&bytes, legacy_encoding(doc.version, &doc.header.code_page)).replace("\r\n", "\n"))
 }
 
-/// Pages as one DWG drawing, side by side like [`crate::dxf::pages_dxf`].
-pub fn pages_dwg(prj: &Project, pages: &[usize]) -> Result<Vec<u8>, String> {
-    from_dxf(&crate::dxf::pages_dxf(prj, pages))
+/// Pages as one drawing of AutoCAD 2004 in millimetres, side by side in model space as
+/// [`crate::dxf::pages_dxf_with`] draws them (`blocks`: the symbols as block references).
+pub fn pages_drawing(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<CadDocument, String> {
+    let dxf = crate::dxf::pages_dxf_with(prj, an, pages, blocks);
+    let mut doc = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).and_then(|r| r.read()).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
+    doc.version = VERSION;
+    (doc.header.insertion_units, doc.header.measurement) = (4, 1);
+    Ok(doc)
 }
 
-/// Pages as one DWG drawing, drawn with the host's analysis; `blocks`: the symbols as
-/// block references (see [`crate::dxf::pages_dxf_with`]).
+/// [`pages_drawing`] as an ASCII DXF drawing of AutoCAD 2004.
+pub fn pages_dxf_2004(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
+    ascii_dxf(&pages_drawing(prj, an, pages, blocks)?)
+}
+
+/// Pages as one DWG drawing, side by side like [`crate::dxf::pages_dxf`].
+pub fn pages_dwg(prj: &Project, pages: &[usize]) -> Result<Vec<u8>, String> {
+    pages_dwg_with(prj, &crate::analysis::Analysis::with_builtin(prj), pages, true)
+}
+
+/// [`pages_drawing`] as a DWG drawing.
 pub fn pages_dwg_with(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<Vec<u8>, String> {
-    from_dxf(&crate::dxf::pages_dxf_with(prj, an, pages, blocks))
+    DwgWriter::write_to_vec(&pages_drawing(prj, an, pages, blocks)?).map_err(|e| tr_fmt!("DWG export failed: {}", e))
 }
 
 /// An entity of another drawing, to be added to this one: without its handles.
@@ -189,6 +205,14 @@ pub fn sheets(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], bl
             own.handle = Handle::NULL;
             doc.line_types.add_or_replace(own);
         }
+        for t in page.text_styles.iter() {
+            if doc.text_styles.contains(&t.name) {
+                continue;
+            }
+            let mut own = t.clone();
+            own.handle = Handle::NULL;
+            doc.text_styles.add_or_replace(own);
+        }
         doc.assign_table_entry_handles();
         copy_blocks(&mut doc, &page).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
         let name = layout_name(&crate::structure::page_full_name(&prj.pages[i]), &names);
@@ -227,10 +251,15 @@ fn rename_layout(doc: &mut CadDocument, old: &str, new: &str) {
     }
 }
 
-/// [`sheets`] as an ASCII DXF drawing: characters beyond ASCII as `\U+XXXX`, so the
-/// text means the same in the code page the drawing names.
+/// [`sheets`] as an ASCII DXF drawing.
 pub fn sheets_dxf(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
-    let dxf = written_dxf(&sheets(prj, an, pages, blocks)?).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
+    ascii_dxf(&sheets(prj, an, pages, blocks)?)
+}
+
+/// A drawing as an ASCII DXF file: characters beyond ASCII as `\U+XXXX`, so the text
+/// means the same in the code page the drawing names.
+fn ascii_dxf(doc: &CadDocument) -> Result<String, String> {
+    let dxf = written_dxf(doc).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
     let mut out = String::with_capacity(dxf.len());
     for c in dxf.chars() {
         if c.is_ascii() {

@@ -166,7 +166,7 @@ fn the_exports_write_sheets_on_request() {
         (e.run)(&demo, &an, &crate::params::Args(args.as_object().unwrap())).unwrap()
     };
     let (crate::ext::Export::Text(sheets), crate::ext::Export::Text(side_by_side)) = (export("dxf", true), export("dxf", false)) else { panic!() };
-    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1009"));
+    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1018"));
     assert!(matches!(export("dwg", true), crate::ext::Export::Binary(b) if b.starts_with(b"AC1018")));
 }
 
@@ -246,4 +246,33 @@ fn the_exports_explode_symbols_on_request() {
         assert!(dxf(serde_json::json!({ "sheets": sheets })).contains("\nINSERT\n"));
         assert!(!dxf(serde_json::json!({ "sheets": sheets, "explode": true })).contains("\nINSERT\n"));
     }
+}
+
+#[test]
+fn pages_as_a_drawing_of_autocad_2004() {
+    let demo = demo_project();
+    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let pages = [0, k1_page(&demo)];
+    let dxf = pages_dxf_2004(&demo, &an, &pages, true).unwrap();
+    assert!(dxf.is_ascii());
+    let back = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap();
+    assert_eq!(back.version, DxfVersion::AC1018);
+    // Millimetres, metric; the pages side by side in model space as the R12 drawing has them.
+    assert_eq!((back.header.insertion_units, back.header.measurement), (4, 1));
+    let r12 = DxfReader::from_reader(Cursor::new(crate::dxf::pages_dxf_with(&demo, &an, &pages, true).into_bytes())).unwrap().read().unwrap();
+    assert_eq!(back.model_space_entities().count(), r12.model_space_entities().count());
+    // OpenECraft's layers, line types and text style, used by every text.
+    assert!(back.layers.contains("OEC_WIRES") && back.line_types.contains("DASHED"));
+    assert!(back.text_styles.get(crate::dxf::TEXT_STYLE).is_some_and(|s| s.font_file == "arial.ttf"));
+    let texts: Vec<&str> = back.entities().filter_map(|e| match e {
+        EntityType::Text(t) => Some(t.style.as_str()),
+        _ => None,
+    }).collect();
+    assert!(texts.len() > 20 && texts.iter().all(|s| *s == crate::dxf::TEXT_STYLE), "{texts:?}");
+    // The DWG is the same drawing.
+    let dwg = DwgReader::from_stream(Cursor::new(pages_dwg_with(&demo, &an, &pages, true).unwrap())).read().unwrap();
+    assert_eq!(dwg.model_space_entities().count(), back.model_space_entities().count());
+    assert!(dwg.text_styles.get(crate::dxf::TEXT_STYLE).is_some());
+    // Sheets have the text style too.
+    assert!(sheets(&demo, &an, &pages, true).unwrap().text_styles.get(crate::dxf::TEXT_STYLE).is_some());
 }

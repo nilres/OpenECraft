@@ -120,7 +120,7 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   page, with its paper size and on the layers of the export, in a DXF or DWG of
   AutoCAD 2004 (AC1018) in millimetres that opens on the first page; model space stays
   empty. Texts keep characters beyond ASCII (`mm²`). Without it the pages stand side by
-  side in model space as before (DXF R12). In the editor the export asks for both: a
+  side in model space as before. In the editor the export asks for both: a
   page left empty exports every page.
 - **Symbols as blocks in DXF and DWG** (#401): the DXF and DWG exports write every placed
   symbol as a block reference, so a device is picked as one object in AutoCAD. Its
@@ -131,6 +131,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   same in every export; on sheets the blocks are defined once for all layouts. The
   option *Explode* (`explode`) writes single lines and texts as before. The DXF import
   leaves hidden attributes out.
+- **DXF of AutoCAD 2004** (#401): the DXF export is a drawing of AutoCAD 2004 (AC1018)
+  instead of R12, like the DWG export, in millimetres and ASCII (characters beyond it as
+  `\U+XXXX`), with OpenECraft's layers by kind, its solid and dashed line types and
+  the text style `OEC` (Arial) that every text and attribute uses, also on sheets.
   drawing names (`$DWGCODEPAGE`), characters beyond it included. The same holds for
   DXF files of AutoCAD 2004 and older that are not UTF-8, and the DXF file the website
   converts a DWG drawing to keeps its texts in the code page it declares.

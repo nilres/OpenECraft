@@ -10,8 +10,9 @@ o la actual en el navegador con su diálogo de impresión) con marcadores por p�
 referencias cruzadas y filas de informes en las que se puede hacer clic (los enlaces a
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
-Ubuntu, de modo que se pueden buscar y copiar, **DXF** (R12, capas por tipo) y **DWG**
-(AutoCAD 2004, el mismo dibujo) por página o todas las páginas una junto a otra, o como
+Ubuntu, de modo que se pueden buscar y copiar, **DXF** y **DWG**
+(AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
+discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
 página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004;
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de

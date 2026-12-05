@@ -1,6 +1,7 @@
 //! DXF export (AutoCAD R12, millimetres): lines, polylines, circles and texts on
-//! layers by kind (lines, wires, texts, frame, cross references …). Several pages
-//! are placed side by side. Every placed symbol is a block reference whose fields
+//! layers by kind (lines, wires, texts, frame, cross references …) in the text style
+//! `OEC`. Several pages are placed side by side. The exports write it as a drawing of
+//! AutoCAD 2004 ([`crate::dwg`]). Every placed symbol is a block reference whose fields
 //! (device tag, function text, connection point designations, properties) are
 //! attributes; exploded, its elements stand alone.
 
@@ -22,6 +23,10 @@ const LAYERS: [(&str, u8); 7] = [
     ("OEC_ERROR", 1),
     ("OEC_FILL", 9),
 ];
+
+/// Text style of all texts and its font.
+pub const TEXT_STYLE: &str = "OEC";
+const FONT: &str = "arial.ttf";
 
 /// Invisible attributes of every symbol block: the full device tag and the symbol.
 pub const TAG_ATTRIBUTE: &str = "OEC_TAG";
@@ -200,7 +205,7 @@ impl DxfDraw {
         // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
         let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
         let out = self.target();
-        let _ = write!(out, "40\n{:.3}\n1\n{}\n", st.size * 0.9, shown);
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{TEXT_STYLE}\n", st.size * 0.9, shown);
         if let Some((tag, flags)) = attribute {
             if kind == "ATTDEF" {
                 let _ = write!(out, "3\n{tag}\n");
@@ -364,7 +369,8 @@ impl Draw for DxfDraw {
     }
 }
 
-/// DXF header with line types and the given layers (name, AutoCAD colour index).
+/// DXF header with line types, the text style and the given layers (name, AutoCAD
+/// colour index).
 pub fn header(out: &mut String, layers: &[(String, u8)]) {
     out.push_str("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n");
     out.push_str("0\nSECTION\n2\nTABLES\n");
@@ -372,6 +378,7 @@ pub fn header(out: &mut String, layers: &[(String, u8)]) {
     out.push_str("0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n");
     out.push_str("0\nLTYPE\n2\nDASHED\n70\n0\n3\nDashed\n72\n65\n73\n2\n40\n2.5\n49\n1.5\n49\n-1.0\n");
     out.push_str("0\nENDTAB\n");
+    let _ = write!(out, "0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\n{TEXT_STYLE}\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\n{FONT}\n4\n\n0\nENDTAB\n");
     let _ = write!(out, "0\nTABLE\n2\nLAYER\n70\n{}\n", layers.len());
     for (name, color) in layers {
         let _ = write!(out, "0\nLAYER\n2\n{name}\n70\n0\n62\n{color}\n6\nCONTINUOUS\n");

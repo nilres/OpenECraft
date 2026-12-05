@@ -11,7 +11,8 @@ avec des signets par page, des références croisées et des lignes de rapport c
 (les liens vers des pages non incluses sont supprimés) ; les textes au-delà du Latin-1
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles,
-**DXF** (R12, calques par type) et **DWG** (AutoCAD 2004, le même dessin) par page ou
+**DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
+types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
 présentation de l'espace papier par page, nommée d'après la page, avec son format de
 papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
