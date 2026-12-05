@@ -36,6 +36,7 @@ pub(in crate::format_lang) const FUNCTIONS: &[Function] = &[
     function("xnor", 2, Some(2), free, |a| Ok(Value::Bool(a[0].truth() == a[1].truth()))),
     function("implies", 2, Some(2), free, |a| Ok(Value::Bool(!a[0].truth() || a[1].truth()))),
     function("lookup", 2, Some(3), scan, lookup),
+    function("error", 1, Some(1), cheap, raise),
 ];
 
 fn real(f: fn(f64) -> f64, v: &Value) -> Result<Value, String> {
@@ -182,6 +183,12 @@ fn near_percent(a: &[Value]) -> Result<Value, String> {
         _ => (a[0].num()?, a[1].num()?),
     };
     Ok(Value::Bool(close(x, y) || (x - y).abs() <= y.abs() * percent / 100.0))
+}
+
+/// `error(text)`: ends the evaluation with an error value that carries the text (the user's own, so not translated);
+/// `on_error` catches it.
+fn raise(a: &[Value]) -> Result<Value, String> {
+    Err(a[0].text())
 }
 
 /// `lookup(table, key)` or `lookup(table, key, otherwise)`: the value paired with the first
