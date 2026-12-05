@@ -1815,8 +1815,7 @@ fn a_symbol_whose_graphic_leaves_the_drawing_area_is_pasted_at_the_pointer() {
     let area = openecraft_core::frame::of_page(&prj, b).area();
     let graphic = prj.symbol("coil").expect("coil").bounds;
     assert!(graphic.max.x > 1.0);
-    let mut ed = Editor::default();
-    ed.hover = Some(p(200.0, 200.0));
+    let ed = Editor { hover: Some(p(200.0, 200.0)), ..Default::default() };
     let place = |prj: &mut Project, x: f32| {
         prj.pages[0].symbols = vec![coil(500, p(x, area.min.y + 100.0), "-K1")];
         ops::copy(&prj.pages[0], &BTreeSet::from([500]))
@@ -1836,8 +1835,7 @@ fn ctrl_c_and_ctrl_v_paste_on_another_page_at_the_coordinates() {
     let (a, z) = (p(100.0, 100.0), p(100.0, 140.0));
     prj.pages[0].wires.push(Wire { id: 500, a, b: z, ..Default::default() });
     prj.fix_next_id();
-    let mut ed = Editor::default();
-    ed.selection = BTreeSet::from([500]);
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Copy]);
     let text = ed.clip_text.clone();
     assert!(!text.is_empty());

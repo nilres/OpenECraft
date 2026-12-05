@@ -1254,7 +1254,9 @@ fn untagged_eplan_devices_keep_their_connection_symbols_when_placed_as_a_part() 
     assert_eq!(imported["variants"][0]["devices"], Value::Null);
     connection_window_part(&mut s, &imported);
     let placed = run(&mut s, "place_part", json!({"page": "1", "part": "FEEDER", "x": 200, "y": 200})).unwrap();
-    assert_eq!(placed["macro"], "Feeder");
+    // Named like its variant (function type 1, variant 0), as import_ema names it.
+    assert_eq!(placed["macro"], "Feeder (1/0)");
+    assert_eq!(placed["macro"], imported["macros"][0]["name"]);
     let page = &s.project().unwrap().pages[0];
     assert_eq!(page.junctions.len(), 1);
     assert_eq!(page.symbols.iter().filter(|x| x.sym == "intr").count(), 1);

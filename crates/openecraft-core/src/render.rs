@@ -156,7 +156,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
             Some(t) => {
                 if let Some(layout) = &t.layout {
                     crate::forms::draw_layout(d, layout, &t, prj, page_i, frame.area().min);
-                } else if !(t.graphic && report_graphics::draw(d, prj, kind, &t, &frame)) {
+                } else if !(t.graphic && report_graphics::draw(d, kind, &t, &frame)) {
                     draw_report(d, &t, &frame);
                 }
             }

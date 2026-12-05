@@ -673,7 +673,7 @@ impl Clip {
     /// mirroring it at the vertical axis through the origin (as [`P::transform`]); the
     /// turns of symbols and connection symbols add to their own.
     pub fn transform(&mut self, rot: u8, mirror: bool) {
-        if rot % 4 == 0 && !mirror {
+        if rot.is_multiple_of(4) && !mirror {
             return;
         }
         let f = |q: P| q.transform(rot, mirror);

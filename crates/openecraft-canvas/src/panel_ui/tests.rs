@@ -3415,7 +3415,7 @@ fn a_link_of_one_device_is_drawn_in_3d_only_when_selected() {
     let mut ui = PanelUi { enclosure: k, show_wires: true, ..Default::default() };
     let ctx = egui::Context::default();
     let shown = ui.shown_3d(&prj, k);
-    let picked = |scene: &Scene3d| scene.picks.iter().any(|(_, _, t)| matches!(t, routing_ui::RouteRef::Wire(i) if *i == link));
+    let picked = |scene: &scene3d::Scene3d| scene.picks.iter().any(|(_, _, t)| matches!(t, routing_ui::RouteRef::Wire(i) if *i == link));
     assert!(!picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));
     ui.selected_wire = Some((an.wiring[link].from.clone(), an.wiring[link].to.clone()));
     assert!(picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));

@@ -1407,7 +1407,7 @@ fn levels_of_a_terminal_are_one_block() {
     let prj = crate::sample::demo_project();
     let frame = crate::frame::of_page(&prj, 0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     let boxes: Vec<&(P, P)> = d.rects.iter().filter(|(a, b)| ((b.x - a.x).abs() - 18.0).abs() < 0.1).collect();
     assert_eq!(boxes.len(), 2, "one block of three levels and one terminal: {boxes:?}");
     let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
@@ -1450,11 +1450,11 @@ fn jumpers_take_the_colour_of_their_conductor() {
     let frame = crate::frame::of_page(&prj, 0);
     let vertical_blue = |d: &Rec| d.lines.iter().zip(&d.line_positions).any(|(ink, (a, b))| *ink == Ink::Color([30, 100, 200]) && (a.x - b.x).abs() < 0.01 && (a.y - b.y).abs() > 3.0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     assert!(!vertical_blue(&d));
     t.colors = true;
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     assert!(vertical_blue(&d), "the N jumper blue");
 }
 
@@ -1468,11 +1468,11 @@ fn a_pe_jumper_is_green_yellow_in_colours() {
     let vertical = |d: &Rec, ink: Ink| d.lines.iter().zip(&d.line_positions).any(|(i, (a, b))| *i == ink && (a.x - b.x).abs() < 0.01 && (a.y - b.y).abs() > 3.0);
     let (green, yellow) = (Ink::Color([0, 140, 60]), Ink::Color([230, 200, 0]));
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     assert!(!vertical(&d, yellow), "black and white without yellow");
     t.colors = true;
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     assert!(vertical(&d, green) && vertical(&d, yellow), "the PE jumper green with yellow dashes");
 }
 
@@ -1487,7 +1487,7 @@ fn internal_targets_end_before_the_function_text() {
     let prj = crate::sample::demo_project();
     let frame = crate::frame::of_page(&prj, 0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     let int = d.texts.iter().find(|x| x.1.starts_with("=HV+HWR-X1:1@2")).expect("internal targets");
     let ft = d.texts.iter().find(|x| x.1 == "N-Schiene").expect("function text");
     // Width of capitals and signs: about 0.75 of the size each.
@@ -1506,7 +1506,7 @@ fn a_jumper_shows_the_terminals_it_is_plugged_into() {
     let prj = crate::sample::demo_project();
     let frame = crate::frame::of_page(&prj, 0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     let tracks = report_graphics::jumper_tracks(&t);
     assert_ne!(tracks["-X1/1"], tracks["-X1/2"]);
     let big: Vec<&(P, f32)> = d.circles.iter().filter(|(_, r)| *r > crate::render::SYMBOL_W * 3.0).collect();
@@ -1528,7 +1528,7 @@ fn jumper_numbers_stand_inside_the_box_and_can_be_hidden() {
     let prj = crate::sample::demo_project();
     let frame = crate::frame::of_page(&prj, 0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     let boxes: Vec<(P, P)> = d.rects.iter().filter(|(a, b)| ((b.x - a.x).abs() - 18.0).abs() < 0.1).map(|(a, b)| (p(a.x.min(b.x), a.y.min(b.y)), p(a.x.max(b.x), a.y.max(b.y)))).collect();
     let first = boxes.iter().min_by(|a, b| a.0.y.total_cmp(&b.0.y)).copied().unwrap();
     let number = d.texts.iter().find(|t| t.1 == "7").expect("the number");
@@ -1537,7 +1537,7 @@ fn jumper_numbers_stand_inside_the_box_and_can_be_hidden() {
     assert!(bar - first.0.x >= 3.0, "room left of the first jumper: {bar} {first:?}");
     t.jumper_numbers = false;
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     assert!(!d.texts.iter().any(|t| t.1 == "7"), "numbers hidden");
 }
 
@@ -1570,7 +1570,7 @@ fn terminal_targets_link_to_their_devices() {
     let prj = crate::sample::demo_project();
     let frame = crate::frame::of_page(&prj, 0);
     let mut d = Rec::default();
-    report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame);
+    report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame);
     let i = d.texts.iter().position(|t| t.1 == "-F1:2").expect("the target");
     assert_eq!(d.inks[i], Ink::CrossRef);
     let pos = d.texts[i].0;
@@ -1595,7 +1595,7 @@ fn jumper_kinds_are_read_from_codes_in_any_language() {
     let frame = crate::frame::of_page(&prj, 0);
     for lang in [Lang::En, Lang::De] {
         let mut d = Rec::default();
-        with_lang(lang, || report_graphics::draw(&mut d, &prj, ReportKind::TerminalDiagram.into(), &t, &frame));
+        with_lang(lang, || report_graphics::draw(&mut d, ReportKind::TerminalDiagram.into(), &t, &frame));
         let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
         let (busbar, rail) = with_lang(lang, || (JumperKind::Busbar.title(), openecraft_i18n::tr("mounting rail")));
         assert!(texts.contains(&busbar) && texts.contains(&rail), "{lang:?}: {texts:?}");

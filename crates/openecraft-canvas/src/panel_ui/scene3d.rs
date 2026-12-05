@@ -1723,7 +1723,7 @@ impl PanelUi {
                 .collect();
             let in_cable = |w: &panel::RoutedWire| !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
             let duct_boxes: Vec<(V3, V3)> = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).map(|i| up_box(panel::item_box(e, i))).collect();
-            for (wi, wire) in an.wiring.iter().enumerate().filter(|(_, wire)| wire.in_enclosure(k) && !routed_3d(wire) && (!wire.links_one_device() || Some(*wi) == selected_wire)) {
+            for (wi, wire) in an.wiring.iter().enumerate().filter(|(wi, wire)| wire.in_enclosure(k) && !routed_3d(wire) && (!wire.links_one_device() || Some(*wi) == selected_wire)) {
                 let selected = Some(wi) == selected_wire;
                 if in_cable(wire) && !selected {
                     continue;
@@ -2160,9 +2160,9 @@ pub(super) fn reach(objects: &[(V3, V3)], faces: &[SceneFace]) -> Vec<(V3, V3)> 
     for f in faces {
         if let Some(o) = f.obj {
             for q in &f.pts[..f.n as usize] {
-                for k in 0..3 {
-                    reach[o].0[k] = reach[o].0[k].min(q[k]);
-                    reach[o].1[k] = reach[o].1[k].max(q[k]);
+                for (k, &c) in q.iter().enumerate() {
+                    reach[o].0[k] = reach[o].0[k].min(c);
+                    reach[o].1[k] = reach[o].1[k].max(c);
                 }
             }
         }

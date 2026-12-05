@@ -79,8 +79,8 @@ fn title_blocks_are_read_from_dxf_drawings() {
     let args = serde_json::json!({ "name": "Company", "content": content, "block": "STRIP", "map": "JOBNO={project}", "area": "0,0,400,16" });
     let v = run("title_block_from_dxf", args.clone()).unwrap();
     assert_eq!((v["width"].as_f64(), v["height"].as_f64(), v["unmapped"].clone()), (Some(400.0), Some(16.0), serde_json::json!(["OTHER"])));
-    // 16 mm high: at the bottom of the 32 mm title block area.
-    assert_eq!(v["items"][0]["a"]["y"].as_f64(), Some(32.0));
+    // 16 mm high: at the bottom of the 32 mm title block area, its top line 16 mm down.
+    assert_eq!(v["items"][0]["a"]["y"].as_f64(), Some(16.0));
     assert_eq!(v["items"][1]["text"], "{project}");
     // Through set_title_block: again it replaces the project's own, a built-in name is refused.
     run("title_block_from_dxf", args.clone()).unwrap();

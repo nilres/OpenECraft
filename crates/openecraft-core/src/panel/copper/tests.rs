@@ -197,7 +197,12 @@ fn a_diagonal_bar_collides_only_with_what_it_runs_through() {
     prj.layout.enclosures[0].items = vec![device(9003, "-Q3", 300.0, 560.0, 50.0, 30.0)];
     assert!(findings(&prj, CheckKind::Collision).is_empty(), "{:?}", findings(&prj, CheckKind::Collision));
     let pieces = chain(&placed(&prj.layout.enclosures[0], &prj.layout.manufacturing.bars[0], &BarRules::default())[0]);
-    assert!(boxes(&pieces, 20.0, 5.0).iter().all(|b| (b.1[0] - b.0[0]) < 50.0 && (b.1[1] - b.0[1]) < 50.0));
+    // The straight stretches along x at both ends are one box each; the bends and the
+    // diagonal stretch between them are cut into small ones.
+    let bx = boxes(&pieces, 20.0, 5.0);
+    let long = |b: &(V3, V3)| (b.1[0] - b.0[0]) >= 50.0 || (b.1[1] - b.0[1]) >= 50.0;
+    assert!(bx.len() > 10 && long(&bx[0]) && long(&bx[bx.len() - 1]), "{bx:?}");
+    assert!(!bx[1..bx.len() - 1].iter().any(long), "{bx:?}");
 }
 
 #[test]

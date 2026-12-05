@@ -399,7 +399,7 @@ fn body_start(mesh: &crate::parts::Mesh3d, k: usize, length: f32, tolerance: f32
     // The body's walls are the outermost ones: an inner plane (the mounting plate) is none.
     let mut walls = planes.into_iter().filter(|p| p.1 >= section / 4.0).map(|p| p.0);
     let first = walls.next()?;
-    let last = walls.last()?;
+    let last = walls.next_back()?;
     ((last - first - length).abs() <= tolerance).then_some(first)
 }
 

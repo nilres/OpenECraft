@@ -377,16 +377,7 @@ impl App {
                 ui.label(tr("Page heading"));
                 ui.add(egui::TextEdit::singleline(&mut form.title).hint_text(kind_title.clone()).desired_width(320.0));
                 ui.end_row();
-                ui.label(tr("Rows per page"));
-                // The default of the form being edited, as a table or as its graphic.
-                let graphic = form.graphic && form.layout.is_none() && openecraft_core::report_blocks::has_graphic(kind);
-                let default_rows = openecraft_core::report_blocks::page_rows(kind, None, graphic);
-                let fixed = openecraft_core::report_blocks::fixed_rows(kind, graphic);
-                let mut rows = fixed.unwrap_or(if form.rows == 0 { default_rows } else { form.rows });
-                if ui.add_enabled(fixed.is_none(), egui::DragValue::new(&mut rows).range(5..=80).clamp_existing_to_range(false)).changed() {
-                    form.rows = if rows == default_rows { 0 } else { rows };
-                }
-                ui.end_row();
+                rows_field(ui, &mut form, kind);
                 ui.label(tr("Text size"));
                 ui.add(egui::DragValue::new(&mut form.text_size).speed(0.05).range(0.0..=5.0).clamp_existing_to_range(false).suffix(" mm"))
                     .on_hover_text(tr("0 = fitted to the rows per page"));
@@ -456,6 +447,20 @@ impl App {
         }
         action
     }
+}
+
+/// The rows per page of a report form: the default of the form being edited, as a
+/// table or as its graphic; fixed for a graphic with a fixed number of rows.
+fn rows_field(ui: &mut egui::Ui, form: &mut ReportForm, kind: ReportId) {
+    ui.label(tr("Rows per page"));
+    let graphic = form.graphic && form.layout.is_none() && openecraft_core::report_blocks::has_graphic(kind);
+    let default_rows = openecraft_core::report_blocks::page_rows(kind, None, graphic);
+    let fixed = openecraft_core::report_blocks::fixed_rows(kind, graphic);
+    let mut rows = fixed.unwrap_or(if form.rows == 0 { default_rows } else { form.rows });
+    if ui.add_enabled(fixed.is_none(), egui::DragValue::new(&mut rows).range(5..=80).clamp_existing_to_range(false)).changed() {
+        form.rows = if rows == default_rows { 0 } else { rows };
+    }
+    ui.end_row();
 }
 
 /// Title of a column stored in a form (its key, or the name of an older file).
