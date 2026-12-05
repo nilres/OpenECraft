@@ -621,20 +621,29 @@ fn remember(manifest: &Path, seen: Seen) {
     }
 }
 
-/// The files of the folder as they are now.
+/// The files of the folder as they are now. A damaged or half-merged file is left out:
+/// it counts as another program's and a save keeps it (a project the folder failed to
+/// open never writes over the file someone has to resolve).
 fn hash_disk(dir: &Path) -> Seen {
     let mut seen = Seen::new();
+    let sound = |rel: &str, content: &[u8]| !rel.ends_with(".json") || integrity::check_file(rel, content).is_ok();
     for top in ["pages", "data", DOCUMENTS, LIBRARY] {
         for path in walk(&dir.join(top)) {
-            if top == LIBRARY && !library::is_file(&rel_path(dir, &path)) {
+            let rel = rel_path(dir, &path);
+            if top == LIBRARY && !library::is_file(&rel) {
                 continue;
             }
-            let hash = if top == DOCUMENTS { String::new() } else { std::fs::read(&path).map(|c| storage::sha256(&c)).unwrap_or_default() };
-            seen.insert(rel_path(dir, &path), hash);
+            if top == DOCUMENTS {
+                seen.insert(rel, String::new());
+            } else if let Ok(content) = std::fs::read(&path).map_err(|_| ()).and_then(|c| if sound(&rel, &c) { Ok(c) } else { Err(()) }) {
+                seen.insert(rel, storage::sha256(&content));
+            }
         }
     }
     if let Ok(content) = std::fs::read(dir.join(INDEX_FILE)) {
-        seen.insert(INDEX_FILE.into(), storage::sha256(&content));
+        if sound(INDEX_FILE, &content) {
+            seen.insert(INDEX_FILE.into(), storage::sha256(&content));
+        }
     }
     seen
 }

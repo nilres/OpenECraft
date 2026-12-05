@@ -714,3 +714,29 @@ fn a_save_takes_the_backup_of_the_day_first() {
     assert!(copy.load().unwrap().project == prj);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
+
+#[test]
+fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
+    let dir = temp_dir("failed-open").join("plant");
+    let prj = demo_project();
+    ProjectFolder::create(&dir, &prj).unwrap();
+    let manifest = dir.join(format!("{}.oecproj", file_stem(&prj.info.name)));
+    let page = page_files(&dir)[0].clone();
+    let good = std::fs::read_to_string(&page).unwrap();
+    let merged = format!("<<<<<<< HEAD\n{good}\n=======\n{good}\n>>>>>>> theirs\n");
+    std::fs::write(&page, &merged).unwrap();
+    std::fs::write(dir.join(INDEX_FILE), "{").unwrap();
+    // Another process (the editor restoring its last project at start) fails to open the
+    // folder, so it never read it; then the user saves the project it has in memory.
+    SEEN.lock().unwrap().remove(&manifest);
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert!(folder.load().is_err());
+    SEEN.lock().unwrap().remove(&manifest);
+    let mut edited = prj.clone();
+    edited.info.name.push_str(" (edited)");
+    let saved = ProjectFolderStore::save_to(&manifest, &edited).unwrap();
+    assert!(saved.foreign >= 2, "{saved:?}");
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), merged);
+    assert_eq!(std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap(), "{");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
