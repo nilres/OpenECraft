@@ -212,10 +212,13 @@ pub fn add_box(prj: &mut Project, page_i: usize, a: P, b: P, tag: &str, function
     let def = prj.symbol(DEVICE_BOX).ok_or("devbox")?;
     let mut s = ops::new_symbol(prj, page_i, &ops::PlaceCtx::default(), &def, r.min, 0, false);
     if !tag.trim().is_empty() {
-        s.tag = crate::structure::scope(&prj.pages[page_i], r.min).complete(tag.trim());
+        s.set_tag(crate::structure::scope(&prj.pages[page_i], r.min).complete(tag.trim()));
     }
     s.function_text = function_text.into();
     s.size = Some(p(r.width(), r.height()));
+    // The default arrangement was placed for the usual size of the box: its offsets are
+    // relative to the lower right corner, so place it again for the drawn one.
+    ops::place_scheme_again(prj, &mut s);
     let id = s.id;
     prj.pages[page_i].symbols.push(s);
     Ok(id)
@@ -233,7 +236,7 @@ pub fn place_point(prj: &mut Project, page_i: usize, pos: P, rot: u8, tag: &str,
     };
     let def = prj.symbol(DEVICE_POINT).ok_or("devconn")?;
     let mut s = ops::new_symbol(prj, page_i, &ops::PlaceCtx::default(), &def, pos, rot % 4, false);
-    s.tag = tag;
+    s.set_tag(tag);
     s.pins = vec![match designation.trim() {
         "" => designation_at(prj, page_i, pos, &s.tag),
         d => d.to_string(),
@@ -334,7 +337,7 @@ pub fn show_pins(prj: &mut Project, page_i: usize, box_id: u64, designations: &[
 pub fn set_tag(prj: &mut Project, page_i: usize, box_id: u64, tag: &str) {
     let points = points_of(prj, &prj.pages[page_i], box_id);
     for s in prj.pages[page_i].symbols.iter_mut().filter(|s| s.id == box_id || points.contains(&s.id)) {
-        s.tag = tag.into();
+        s.set_tag(tag);
     }
 }
 
@@ -350,7 +353,7 @@ pub fn assign(prj: &mut Project, page_i: usize, point_id: u64, box_id: u64) -> R
         return Err(tr("No device connection point with this id on the page").into());
     }
     if let Some(s) = prj.pages[page_i].symbols.iter_mut().find(|s| s.id == point_id) {
-        s.tag = tag;
+        s.set_tag(tag);
     }
     Ok(())
 }

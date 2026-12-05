@@ -139,6 +139,7 @@ Dark	어둡게
 Data portal	데이터 포털
 Data type	데이터 유형
 Date	날짜
+Default value	기본값
 Delete	삭제
 Deny	거부
 Depth	깊이
@@ -217,6 +218,7 @@ Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Format	형식
+Frame	프레임
 Frequency	주파수
 Frequency converter	주파수 변환기
 From	시작
@@ -289,6 +291,7 @@ Languages	언어
 Last change	마지막 변경
 Last changed	마지막 변경
 Last changed by	마지막 변경자
+Layer	레이어
 Layers	레이어
 Leave out stored baselines and wiring marks	저장된 기준선과 배선 표시 제외
 Left	왼쪽
@@ -306,6 +309,7 @@ Limit (%)	한계(%)
 Limits	한계값
 Line	선
 Linear motor	리니어 모터
+Lines	선
 Link	링크
 Linked	연결됨
 Load	부하
@@ -399,6 +403,7 @@ No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
+No user defined property {}	사용자 정의 속성 {}이(가) 없습니다
 Nominal size	호칭경
 None	없음
 Not OK	OK 아님
@@ -455,7 +460,6 @@ Page properties	페이지 속성
 Page templates	페이지 템플릿
 Page type	페이지 유형
 Page {}	페이지 {}
-Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} of {}	{}/{} 페이지
 Page {}: {}	{} 페이지: {}
 Pages	페이지
@@ -464,6 +468,7 @@ Panel layout	패널 레이아웃
 Parameter {} has the wrong type	매개 변수 {}의 형식이 잘못되었습니다
 Part	부품
 Part data	부품 데이터
+Part data is maintained in the parts management	부품 데이터는 부품 관리에서 관리됩니다
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part picture	부품 이미지
@@ -550,6 +555,7 @@ Range	범위
 Rated current	정격 전류
 Rated power	정격 전력
 Rated voltage	정격 전압
+Read only	읽기 전용
 Rear wall	후면벽
 Reason for the test	시험 사유
 Rectangle	사각형
@@ -620,6 +626,7 @@ Section	구역
 Segment	구간
 Select	선택
 Select a part in the tree or create a new one.	트리에서 부품을 선택하거나 새 부품을 만드세요.
+Selection list	선택 목록
 Sensor	센서
 Sensors, switches, pushbuttons	센서, 스위치, 푸시버튼
 Server	서버
@@ -704,7 +711,6 @@ The freestanding PV array {} stands outside the plot boundary	지상형 태양�
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
 The macro needs a name	매크로에 이름이 필요합니다
-The page is released	페이지가 릴리스되었습니다
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The sign-in was cancelled	로그인이 취소되었습니다
@@ -712,6 +718,7 @@ The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
 Thermal	열
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	이 프로젝트는 더 새로운 버전에서 작성되었으며(형식 {}) 저장할 수 없습니다: 해당 버전으로 여십시오
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
 Time	시간
 Title block	표제란
@@ -813,9 +820,11 @@ yes	예
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
 {} mm	{} mm
+{} must not be negative	{}은(는) 음수일 수 없습니다
 {} parts	부품 {}개
 {} symbols	심볼 {}개
 {} users	사용자 {}개
+{} was written by a newer version (format {}): open it with that version	{}은(는) 더 새로운 버전에서 작성되었습니다(형식 {}): 해당 버전으로 여십시오
 {} wires	전선 {}개
 {}, together with the wire to {}	{}, {}(으)로 가는 전선과 함께
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {}은(는) 바닥 설치형이 아닙니다. 바닥 설치형 부품을 선택하십시오

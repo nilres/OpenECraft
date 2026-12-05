@@ -2,27 +2,102 @@
 //! device index, saved state and file name. No UI code, so the rules (dirty, first
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
-use openecraft_core::storage::folder::Tracked;
+use openecraft_core::store::split_folder::Tracked;
+use openecraft_core::store::{layout, Changeset, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
-use openecraft_core::analysis::{self, Analysis, Cache, Issue, Progress, Step};
+use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
+use openecraft_core::engine::{EngineError, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::index::Index;
-use openecraft_core::model::{PageKind, Project};
+use openecraft_core::ext::CheckQueries;
+use openecraft_core::model::{PageKind, Project, ReportId};
+use openecraft_core::table::Table;
+use std::collections::{BTreeSet, HashMap, HashSet};
+use crate::shape;
+use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
 use std::sync::{Arc, Mutex};
 
+/// The open project: readable through `Deref`, writable only through [`Prj::legacy_mut`]
+/// or [`Session::edit`]. A field of its own, so that a borrow of it leaves the rest of the
+/// session (page, analysis, probe) free. It counts the writes, so that a frame without
+/// one compares nothing (roadmap 1.2).
+pub struct Prj {
+    project: Project,
+    writes: u64,
+    legacy_writes: u64,
+}
+
+impl std::ops::Deref for Prj {
+    type Target = Project;
+    fn deref(&self) -> &Project {
+        &self.project
+    }
+}
+
+impl std::fmt::Debug for Prj {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.project.fmt(f)
+    }
+}
+
+impl PartialEq<Project> for Prj {
+    fn eq(&self, other: &Project) -> bool {
+        self.project == *other
+    }
+}
+
+impl Prj {
+    /// Writes to the project without naming the change: it is found by comparison at the
+    /// next [`Session::commit`]. The conventions test counts the calls (`legacy_writes.txt`).
+    pub fn legacy_mut(&mut self) -> &mut Project {
+        self.writes += 1;
+        self.legacy_writes += 1;
+        &mut self.project
+    }
+
+    /// How many times the project was handed out for writing without saying what changes
+    /// ([`Prj::legacy_mut`]): the writes the history finds by comparing.
+    pub fn legacy_writes(&self) -> u64 {
+        self.legacy_writes
+    }
+
+    /// How many times the project was handed out for writing ([`Prj::legacy_mut`], typed ops).
+    pub fn writes(&self) -> u64 {
+        self.writes
+    }
+}
+
 pub struct Session {
-    pub prj: Project,
+    pub prj: Prj,
     /// Index of the page shown.
     pub page: usize,
     pub history: History,
+    /// Typed ops applied to the project since the last commit: one transaction, whatever
+    /// number of frames a drag took ([`Session::apply_ops`]).
+    open: Vec<Op>,
     pub analysis: Analysis,
     /// Page scans of the last analysis: only changed pages are scanned again.
-    cache: Cache,
+    cache: QueryDb,
+    /// The history revision whose change sets the analysis has taken
+    /// ([`Session::analysis_outdated`]).
     analysis_rev: u64,
+    /// The history revision the queries of `cache` hold the project of; none: they hold
+    /// another project or none (the next build compares everything).
+    cache_rev: Option<u64>,
+    /// The next `refresh` builds the analysis whatever changed ([`Session::invalidate`]).
+    stale: bool,
     analysis_lang: openecraft_i18n::Lang,
     /// Device index; while an edit is in progress it follows every frame.
     pub index: Index,
+    /// The query database the index is built by: only pages that changed are read again.
+    index_db: openecraft_core::index::IndexDb,
+    /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    index_writes: Option<u64>,
+    /// The count of writes at the last commit: a commit without a write since compares nothing.
+    committed_writes: u64,
+    /// The count of writes that name nothing ([`Prj::legacy_writes`]) at the last commit.
+    committed_legacy: u64,
     /// History state of the last save; none: the project differs from every file.
     saved: Option<u64>,
     /// File the project was opened from or saved to.
@@ -30,6 +105,23 @@ pub struct Session {
     /// The files of a split project as they were when it was opened or last saved:
     /// a save writes what differs from them and leaves what another program changed.
     pub tracked: Option<Tracked>,
+    /// The format of the file the project was read from when a newer version wrote it:
+    /// the project is read only and never written, since this version would stamp
+    /// data it does not know with its own format ([`Session::mark_newer`]).
+    newer: Option<u32>,
+    /// A project folder (`.oecproj`) is saved per operation: the project as the folder
+    /// holds it, which every committed change is written against ([`Session::commit`]).
+    /// None: the project has no folder (Save writes it).
+    stored: Option<Project>,
+    /// The pages of the folder were compared with `stored` since it was attached: they name the
+    /// rows it has (`ProjectStore::pages_stale`); until then the first write checks.
+    stored_checked: bool,
+    /// The history state whose write failed (not tried again until the state changes)
+    /// and the error to show once.
+    store_failed: Option<u64>,
+    save_error: Option<String>,
+    /// Files of the folder another program changed that a write would have replaced.
+    store_foreign: usize,
     /// The project is new to the session (at its start or replaced) and has no analysis
     /// yet: the next one is built in the background (`opening`).
     replaced: bool,
@@ -43,6 +135,27 @@ pub struct Session {
     shown: bool,
     /// The analysis of an opened project may be built on another thread.
     threaded: bool,
+    /// Where the checks of an analysis run (the editor gives the runner of its threads,
+    /// [`Session::set_runner`]); none: here, at once, as the command line and the tests
+    /// have them.
+    runner: Option<Runner>,
+    /// The checks of the analysis shown, running beside the window under the one key `()`:
+    /// the checks of a newer analysis cancel them.
+    checking: Slots<(), Checked>,
+    /// The structure of the project (netlists, wiring, index, panels) being built beside the window
+    /// under the one key `()`: a newer revision cancels the build before.
+    rebuilding: Slots<(), Option<Rebuilt>>,
+    /// The revision and language `rebuilding` builds the analysis of.
+    rebuilding_for: Option<(u64, openecraft_i18n::Lang)>,
+    /// The routing of the analysis emptied because the shape of the project changed: the interim routing of the next build.
+    kept_routing: Option<openecraft_core::routing3d::Routing>,
+    /// The shape of the project the analysis shown was built for ([`shape::of`]); none: it is
+    /// empty or not known, so that it is replaced by an empty one when the project changes.
+    shown_shape: Option<u64>,
+    /// The build beside the window failed: the next one runs here, where a failure shows.
+    build_here: bool,
+    /// The report tables computed beside the window ([`Session::report`]).
+    reports: Mutex<Reports>,
     /// The 3D routing is searched elsewhere ([`Session::await_routing`]).
     awaiting: bool,
     /// The search elsewhere for the project opened ended: its analysis is built here.
@@ -63,6 +176,8 @@ pub struct Session {
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
+    /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
+    pub probe: openecraft_core::cross_select::probe::Probe,
 }
 
 /// An analysis built in the background for the history revision `rev` in the language
@@ -74,22 +189,71 @@ struct Opening {
     shared: Arc<Mutex<Built>>,
 }
 
+/// What the checks of an analysis found on another thread, for the history revision `rev`
+/// in the language `lang`, with the results of the checks that declare what they read.
+struct Checked {
+    issues: Vec<Issue>,
+    queries: CheckQueries,
+    rev: u64,
+    lang: openecraft_i18n::Lang,
+}
+
+/// The analysis a worker built beside the window for the history revision `rev` in the language
+/// `lang`, with the queries it ran on and what the checks of it start from.
+struct Rebuilt {
+    analysis: Analysis,
+    cache: QueryDb,
+    rev: u64,
+    lang: openecraft_i18n::Lang,
+    /// The shape of the project it was built from ([`shape::of`]).
+    shape: u64,
+    /// The project, the queries and the routing of the state it was built from, for the checks.
+    snapshot: Snapshot3,
+    /// The tables of the reports the views showed ([`Session::report`]), made with it.
+    tables: Vec<(ReportId, Arc<Table>)>,
+}
+
+/// What the checks of an analysis run on: the project, the queries as built and the routing.
+type Snapshot3 = (Project, QueryDb, Option<openecraft_core::routing3d::Routing>);
+
+/// The report tables a front end asked for: each with the analysis (its `id`) it was made for, the
+/// reports it wants again with every analysis, the jobs making them and the ones that failed there.
+#[derive(Default)]
+struct Reports {
+    tables: HashMap<ReportId, (u64, Arc<Table>)>,
+    wanted: BTreeSet<ReportId>,
+    jobs: Slots<ReportId, Option<Arc<Table>>>,
+    /// The analysis (its `id`) each job runs for.
+    running: HashMap<ReportId, u64>,
+    failed: HashSet<(ReportId, u64)>,
+    /// The reports a job found nothing to make for (the registry does not have them): not asked again for that analysis.
+    absent: HashSet<(ReportId, u64)>,
+}
+
+/// Stops the build of the analysis at its next step (a panic that is not one: it carries no message).
+struct Stopped;
+
 /// The cache of a 3D routing searched in the background, once it is done (an error if
 /// the search failed).
-type Routed = Arc<Mutex<Option<Result<Cache, ()>>>>;
+type Routed = Arc<Mutex<Option<Result<QueryDb, ()>>>>;
 
 /// Where a build in the background starts.
 const STARTED: Progress = Progress { step: Step::Netlists, done: 0, total: 0 };
 
 struct Built {
     progress: Progress,
-    result: Option<Result<(Analysis, Cache), ()>>,
+    result: Option<Result<(Analysis, QueryDb), ()>>,
 }
 
 /// For a split project: its files as they are now. Its new objects get ids apart
 /// from those of other copies of the folder.
 fn track(prj: &mut Project, file_name: Option<&str>) -> Option<Tracked> {
-    let index = std::path::Path::new(file_name.filter(|f| openecraft_core::storage::folder::is_index(std::path::Path::new(f)))?);
+    // A project folder keeps what it read itself (`ProjectFolder`).
+    if file_name.is_some_and(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+        prj.scatter_ids();
+        return None;
+    }
+    let index = std::path::Path::new(file_name.filter(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)))?);
     prj.scatter_ids();
     // The project was not read from the folder just now (it is restored, or came
     // from elsewhere): nothing is known of the files, so a save replaces none that
@@ -108,23 +272,44 @@ impl Session {
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
-            prj,
+            prj: Prj { project: prj, writes: 0, legacy_writes: 0 },
             page,
             history,
+            open: Vec::new(),
             analysis: Analysis::default(),
-            cache: Cache::default(),
+            cache: QueryDb::default(),
             analysis_rev: 0,
+            cache_rev: None,
+            stale: false,
             analysis_lang: openecraft_i18n::lang(),
             index: Index::default(),
+            index_db: Default::default(),
             index_rev: 0,
+            index_writes: None,
+            committed_writes: 0,
+            committed_legacy: 0,
             saved,
             file_name,
             tracked,
+            newer: None,
+            stored: None,
+            store_failed: None,
+            stored_checked: false,
+            save_error: None,
+            store_foreign: 0,
             replaced: true,
             opening: None,
             waiting: None,
             shown: false,
             threaded: analysis::threads() >= 2,
+            runner: None,
+            checking: Slots::default(),
+            rebuilding: Slots::default(),
+            rebuilding_for: None,
+            kept_routing: None,
+            shown_shape: None,
+            build_here: false,
+            reports: Mutex::default(),
             awaiting: false,
             searched: false,
             routing: None,
@@ -132,6 +317,7 @@ impl Session {
             elsewhere: false,
             asked: None,
             structure_kept: Vec::new(),
+            probe: Default::default(),
         }
     }
 
@@ -141,30 +327,40 @@ impl Session {
     /// `tracked`: the files of a split project as it was read (none: they are looked
     /// at now).
     pub fn replace(&mut self, prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        self.prj = prj;
-        self.prj.normalize();
-        let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::storage::folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
+        self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1 };
+        self.prj.legacy_mut().normalize();
+        let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = match read {
             Some(read) => {
-                self.prj.scatter_ids();
+                self.prj.legacy_mut().scatter_ids();
                 Some(read)
             }
-            None => track(&mut self.prj, file_name.as_deref()),
+            None => track(self.prj.legacy_mut(), file_name.as_deref()),
         };
         self.file_name = file_name;
+        self.newer = None;
+        self.attach_store();
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
-        let rev = self.history.rev + 1;
-        self.history = History::new(&self.prj);
-        self.history.rev = rev;
+        self.history.replace(&self.prj, "replace_project");
+        self.committed_writes = self.prj.writes();
+        self.committed_legacy = self.prj.legacy_writes();
         self.mark_saved();
         self.replaced = true;
+        self.cache_rev = None;
         self.opening = None;
+        self.checking.cancel(&());
+        self.rebuilding.cancel(&());
+        self.rebuilding_for = None;
+        self.build_here = false;
+        self.reports = Mutex::default();
+        self.open.clear();
         self.waiting = None;
         self.awaiting = false;
         self.searched = false;
         self.routing = None;
         self.asked = None;
+        self.probe = Default::default();
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker
@@ -179,7 +375,7 @@ impl Session {
     }
 
     /// The search of [`Session::await_routing`] ended: with the routing it found
-    /// ([`Cache::routing_searched`]), which the analysis takes, or with none, and the
+    /// ([`QueryDb::routing_searched`]), which the analysis takes, or with none, and the
     /// analysis searches it here.
     /// A search asked for after an edit ([`Session::routing_asked`]) is taken only if
     /// the project and the language are still as they were: the next analysis builds
@@ -246,13 +442,13 @@ impl Session {
             && !self.searched
             && self.opening.is_none()
             && !self.prj.layout.enclosures.is_empty()
-            && (self.analysis_rev != self.history.rev || self.analysis_lang != openecraft_i18n::lang())
+            && self.analysis_outdated(openecraft_i18n::lang())
     }
 
     /// Puts the files of the split project in place as an earlier run of the app
     /// read them (stored with the project that is restored at the start).
     pub fn restore_tracked(&mut self, tracked: Option<Tracked>) {
-        let index = self.file_name.as_deref().filter(|f| openecraft_core::storage::folder::is_index(std::path::Path::new(f))).map(std::path::Path::new);
+        let index = self.file_name.as_deref().filter(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f))).map(std::path::Path::new);
         if let Some(tracked) = tracked.filter(|t| index.is_some_and(|index| t.is_for(index))) {
             self.tracked = Some(tracked);
         }
@@ -262,10 +458,104 @@ impl Session {
     /// the project read again, into the project and its undo and redo steps: undo
     /// must not take back the changes of others. The result counts as saved.
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
-        self.history.rebase(&mut self.prj, |p| openecraft_core::storage::take_over(p, from, names));
+        self.open.clear();
+        self.history.rebase(&mut self.prj.project, |p| openecraft_core::storage::take_over(p, from, names));
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
         self.mark_saved();
+    }
+
+    /// The project was just read from, or saved to, its folder (`.oecproj`): from now on
+    /// every committed change is written to it ([`Session::commit`]). Without a folder
+    /// the project is saved only by Save.
+    pub fn attach_store(&mut self) {
+        let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
+        self.stored = folder.map(|_| self.prj.clone());
+        self.stored_checked = false;
+        self.store_failed = None;
+    }
+
+    /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
+    /// is the folder as it is on disk; the project and its unsaved state stay, so that the
+    /// next commit writes the recovered changes.
+    pub fn attach_store_to(&mut self, base: Project) {
+        self.stored = Some(base);
+        self.stored_checked = false;
+        self.store_failed = None;
+    }
+
+    /// The project was read from a file a newer version wrote (`format`): it opens read
+    /// only and every save, also to a new file, is refused, because this version
+    /// would stamp data it cannot upgrade with its own format number.
+    pub fn mark_newer(&mut self, format: u32) {
+        self.newer = Some(format);
+        self.stored = None;
+    }
+
+    /// The format of the newer version that wrote the project, if one did.
+    pub fn newer_format(&self) -> Option<u32> {
+        self.newer
+    }
+
+    /// Why the editor shows the project read only, if it does.
+    pub fn read_only_reason(&self) -> Option<String> {
+        self.newer.map(|f| openecraft_i18n::tr_fmt!("Written by a newer version (format {}): open read-only", f))
+    }
+
+    /// The error a save of this project gets, if it may not be written.
+    pub fn refuse_write(&self) -> Result<(), String> {
+        match self.newer {
+            Some(f) => Err(openecraft_i18n::tr_fmt!("This project was written by a newer version (format {}) and cannot be saved: open it with that version", f)),
+            None => Ok(()),
+        }
+    }
+
+    /// The project is saved per operation: it has a folder.
+    pub fn saves_per_operation(&self) -> bool {
+        self.stored.is_some()
+    }
+
+    /// The error of the last write to the folder, once. The project stays unsaved.
+    pub fn take_save_error(&mut self) -> Option<String> {
+        self.save_error.take()
+    }
+
+    /// Files another program changed that the last writes did not replace, once.
+    pub fn take_store_foreign(&mut self) -> usize {
+        std::mem::take(&mut self.store_foreign)
+    }
+
+    /// Writes what changed since the folder was written (an edit, undo or redo) as one
+    /// step. shortcut: on the calling thread, only the changed files; a writer thread
+    /// when a write is seen to stop the window (plan 3-1 PR 3).
+    fn flush_store(&mut self) {
+        if self.newer.is_some() {
+            return;
+        }
+        let Some(base) = &self.stored else { return };
+        if !self.dirty() || self.store_failed == Some(self.history.state()) {
+            return;
+        }
+        let folder = self.file_name.as_deref().map(std::path::Path::new).ok_or_else(String::new).and_then(ProjectFolderStore::open);
+        let checked = self.stored_checked;
+        // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
+        let write = |mut store: ProjectFolderStore| {
+            let stale = !checked && store.pages_stale(base)?;
+            store.commit_counted(&Changeset::between_as(Some(base), &self.prj, stale)?)
+        };
+        match folder.and_then(write) {
+            Ok(saved) => {
+                self.stored = Some(self.prj.clone());
+                self.stored_checked = true;
+                self.store_failed = None;
+                self.store_foreign += saved.foreign;
+                self.mark_saved();
+            }
+            Err(e) => {
+                self.store_failed = Some(self.history.state());
+                self.save_error = Some(e);
+            }
+        }
     }
 
     /// Changes since the last save (undo back to the saved state leaves none).
@@ -299,23 +589,151 @@ impl Session {
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
     }
 
+    /// Changes the project by `f` and commits it at once as one undo step named
+    /// `command`, recorded as coming from `origin`.
+    pub fn edit<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, f: impl FnOnce(&mut Project) -> R) -> R {
+        let r = f(self.prj.legacy_mut());
+        let before = std::mem::replace(&mut self.history.origin, origin);
+        self.commit_as(true, command);
+        self.history.origin = before;
+        r
+    }
+
+    /// Like [`Session::edit`] for an edit that `refusal` named the released pages of: in the same undo step the next
+    /// revision is started for them (`openecraft_core::revision::start_next`) and `f` runs on the unlocked pages.
+    /// When `f` fails nothing changed. Gives the name of the revision with `f`'s answer.
+    pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
+        self.edit(origin, command, |prj| {
+            let before = prj.clone();
+            let author = prj.info.creator.clone();
+            let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
+            if result.is_err() {
+                *prj = before;
+            }
+            result
+        })
+    }
+
+    /// Applies typed ops to the project and keeps them open: they become one undo step at
+    /// the next [`Session::commit`] that may commit, however many calls came before (the
+    /// frames of a drag). A failing op changes nothing, the earlier ones of the call are
+    /// taken back.
+    pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
+        for (i, op) in ops.iter().enumerate() {
+            self.prj.writes += 1;
+            if let Err(e) = op.apply(&mut self.prj.project) {
+                ops[..i].iter().rev().for_each(|o| _ = o.inverse().apply(&mut self.prj.project));
+                return Err(e);
+            }
+        }
+        ops.into_iter().for_each(|op| self.open_op(op));
+        Ok(())
+    }
+
+    /// Like [`Session::apply_ops`], committed at once as one undo step named `command`.
+    pub fn edit_ops(&mut self, origin: openecraft_core::engine::Origin, command: &str, ops: Vec<Op>) -> Result<(), EngineError> {
+        self.apply_ops(ops)?;
+        let before = std::mem::replace(&mut self.history.origin, origin);
+        self.commit_as(true, command);
+        self.history.origin = before;
+        Ok(())
+    }
+
+    /// Whether ops wait for the end of the gesture.
+    pub fn has_open_ops(&self) -> bool {
+        !self.open.is_empty()
+    }
+
+    /// Adds `op` to the open ones; setting a property twice (every frame of a drag) leaves one op.
+    fn open_op(&mut self, op: Op) {
+        // shortcut: scans back over the open property ops, upgrade to an index when a drag of thousands of objects shows in a profile.
+        if let Op::Typed(TypedOp::SetProp { object, prop, after, .. }) = &op {
+            let found = self.open.iter().rposition(|o| !matches!(o, Op::Typed(TypedOp::SetProp { .. }))).map_or(0, |i| i + 1);
+            let same = self.open[found..].iter().position(|o| matches!(o, Op::Typed(TypedOp::SetProp { object: x, prop: y, .. }) if x == object && y == prop));
+            if let Some(i) = same {
+                let Op::Typed(TypedOp::SetProp { before, after: now, .. }) = &mut self.open[found + i] else { return };
+                *now = after.clone();
+                if before == now {
+                    self.open.remove(found + i);
+                }
+                return;
+            }
+        }
+        self.open.push(op);
+    }
+
+    /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
+    /// the project is as it was; the fixups of structure boxes and cable glands are part of
+    /// its undo step. Gives its answer with what the fixups did added.
+    pub fn run_command(&mut self, plugins: &Plugins, command: &openecraft_api::Command, origin: openecraft_core::engine::Origin, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
+        // Nothing written beyond the last commit: the step compares the pages its ops name, not the project.
+        self.history.set_known(self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy);
+        let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
+        self.history.set_known(false);
+        let (value, kept) = ran?;
+        self.structure_kept.extend(kept);
+        self.flush_store();
+        Ok(value)
+    }
+
     /// Makes the finished edits one undo step (`can_commit` is false while the user
     /// is still dragging or typing).
     /// Returns whether a change was committed (the shell shows it at once). Devices
     /// moved into or out of structure boxes take their structure in the same undo step.
     pub fn commit(&mut self, can_commit: bool) -> bool {
-        if can_commit {
-            let kept = openecraft_core::structure_boxes::follow(&mut self.prj, self.history.committed());
+        self.commit_as(can_commit, "")
+    }
+
+    fn commit_as(&mut self, can_commit: bool, command: &str) -> bool {
+        // Nothing written since the last commit: no comparison of the project (an idle frame).
+        if !can_commit {
+            return false;
+        }
+        if self.prj.writes() == self.committed_writes && self.open.is_empty() {
+            // An undo, or a project still unsaved in its folder, goes to the files.
+            self.flush_store();
+            return false;
+        }
+        // Typed ops alone since the last commit: they name the pages they changed, so the commit
+        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
+        // rename devices on other pages: with them the whole project is compared.
+        let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+        let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
+            .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
+            .flatten();
+        {
+            // Devices placed in any way get their hidden id now, so it stays the same in every save.
+            let committed = self.history.committed();
+            // The fixups change the fields beside the pages when the ops name their pages: that is no write that names nothing.
+            self.prj.writes += 1;
+            self.prj.legacy_writes += u64::from(named.is_none());
+            let (prj, pages) = (&mut self.prj.project, named.as_deref());
+            prj.sync_device_ids();
+            let kept = openecraft_core::structure_boxes::follow(prj, committed);
             self.structure_kept.extend(kept);
             // New cables leaving an enclosure get their cable glands.
-            openecraft_core::routing3d::glands::follow(&mut self.prj, self.history.committed());
+            openecraft_core::routing3d::glands::follow(prj, committed, pages);
+            // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
+            prj.sync_device_ids();
         }
-        self.history.track(&self.prj, can_commit)
+        let changed = if !self.open.is_empty() {
+            let ops = std::mem::take(&mut self.open);
+            // The ops do not fit the committed project when an edit is still pending: commit the working copy whole, so nothing is lost.
+            self.history.set_known(named.is_some());
+            self.history.track_ops(&self.prj, ops, command) || self.history.track_as(&self.prj, true, command)
+        } else {
+            self.history.track_as(&self.prj, true, command)
+        };
+        self.committed_writes = self.prj.writes();
+        self.committed_legacy = self.prj.legacy_writes();
+        self.flush_store();
+        changed
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
     /// (reports and checks of `plugins`), and the device index after a committed
-    /// change or, while `editing`, every frame. The analysis of a project just opened
+    /// change or, while `editing`, a write (by the index query: pages that did not change
+    /// are not read again; a frame without either builds nothing). The analysis of a project just opened
     /// is built in the background ([`Session::opening`]); after an edit, where threads
     /// are, only the 3D routing is searched in the background, without them where the
     /// front end searches it elsewhere ([`Session::search_routing_elsewhere`])
@@ -323,10 +741,16 @@ impl Session {
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
         self.refresh_analysis(plugins);
-        if editing || self.index_rev != self.history.rev {
-            self.index = Index::build(&self.prj);
-            self.index_rev = self.history.rev;
+        let writes = self.prj.writes();
+        // Writes not committed yet reach the index while `editing` only (a drag shows its devices as it goes).
+        if self.index_rev == self.history.rev && (!editing || self.index_writes == Some(writes)) {
+            return;
         }
+        // Committed changes are known by the history; writes not yet committed (a drag) are not: their pages are compared.
+        let changes = (self.index_writes.is_some() && writes == self.committed_writes && self.open.is_empty()).then(|| self.history.changes_since(self.index_rev));
+        self.index = self.index_db.build_changed(&self.prj, changes.as_ref());
+        self.index_rev = self.history.rev;
+        self.index_writes = Some(writes);
     }
 
     /// Rebuilds the analysis like [`Session::refresh`], but not the device index: a
@@ -335,29 +759,411 @@ impl Session {
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
         self.take_opened();
         self.take_routed();
+        self.take_rebuilt(plugins);
+        self.take_checked(plugins);
+        self.take_reports();
         let lang = openecraft_i18n::lang();
-        if self.opening.is_none() && !self.awaiting && (self.analysis_rev != self.history.rev || self.analysis_lang != lang) {
+        if self.opening.is_none() && !self.awaiting && self.analysis_outdated(lang) {
             if self.replaced {
                 self.open_in_background(plugins.checks().cloned().collect(), plugins.reports().cloned().collect());
             } else {
-                let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| std::mem::take(&mut self.analysis.routing));
-                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a| plugins.check(p, a), &|_| {});
-                self.analysis_rev = self.history.rev;
-                self.analysis_lang = lang;
-                // Report blocks that follow the project get pages for the rows added or
-                // removed, in the undo step of the change (or the undo) that moved the rows:
-                // a step of their own would come back after every undo.
-                if self.prj.report_blocks.iter().any(|b| b.auto) {
-                    let clean = self.prj == *self.history.committed();
-                    if openecraft_core::report_blocks::follow(&mut self.prj, &self.analysis) > 0 && clean {
-                        self.history.amend(&self.prj);
-                    }
-                }
-                if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
-                    self.route_in_background();
+                match self.runner.clone() {
+                    Some(runner) if !std::mem::take(&mut self.build_here) => self.rebuild_beside(&runner, plugins, lang),
+                    runner => self.rebuild_here(plugins, lang, runner.as_ref()),
                 }
             }
         }
+    }
+
+    /// The analysis of the project as it is now, built here at once (the structure; the checks beside the
+    /// window where there is a runner) when it is not there yet. A command that writes to the project from the
+    /// netlists or the wiring calls it first: the analysis shown may be of an earlier state.
+    pub fn analysis_now(&mut self, plugins: &Plugins) {
+        let lang = openecraft_i18n::lang();
+        if self.opening.is_none() && !self.awaiting && !self.replaced && self.analysis_outdated(lang) {
+            self.rebuild_here(plugins, lang, self.runner.clone().as_ref());
+        }
+    }
+
+    /// The table of report `id` for the analysis shown. Where the checks run beside the window
+    /// ([`Session::set_runner`]) it is made there too: `None` until it is ready (the window repaints then),
+    /// and the table of an earlier analysis is given meanwhile. Without a runner it is made at once.
+    /// A command that writes or exports from the table calls [`Session::analysis_now`] and asks
+    /// [`Analysis::report`] itself.
+    pub fn report(&self, id: impl Into<ReportId>) -> Option<Arc<Table>> {
+        let id = id.into();
+        let Some(runner) = &self.runner else { return self.analysis.report(&self.prj, id) };
+        let Ok(mut st) = self.reports.lock() else { return self.analysis.report(&self.prj, id) };
+        st.wanted.insert(id);
+        let earlier = st.tables.get(&id).cloned();
+        let an = self.analysis.id;
+        if let Some((made_for, table)) = &earlier {
+            if *made_for == an {
+                return Some(table.clone());
+            }
+        }
+        // While the analysis is being built, or empty, the build brings the table.
+        if !self.rebuilding.is_empty() || !self.analysis_current() || an == 0 {
+            return earlier.map(|(_, t)| t);
+        }
+        if st.absent.contains(&(id, an)) {
+            return None;
+        }
+        if st.failed.contains(&(id, an)) {
+            return self.analysis.report(&self.prj, id);
+        }
+        if st.running.get(&id) != Some(&an) {
+            let (prj, mut queries, before, reports, lang) = (self.prj.clone(), self.cache.clone(), self.analysis.routing.clone(), self.analysis.reports().to_vec(), openecraft_i18n::lang());
+            queries.set_changes(openecraft_core::changes::ChangeSet::default());
+            let job = move |ctx: &Ctx| -> Option<Arc<Table>> {
+                openecraft_i18n::with_lang(lang, || {
+                    if ctx.cancelled() {
+                        return None;
+                    }
+                    let analysis = analyse(&prj, &mut queries, Some(&before), reports, |_, _, _| Vec::new(), &|_| {});
+                    if ctx.cancelled() {
+                        return None;
+                    }
+                    analysis.report(&prj, id)
+                })
+            };
+            st.jobs.start(runner, id, openecraft_i18n::tr("Generating the report"), job);
+            st.running.insert(id, an);
+        }
+        earlier.map(|(_, t)| t)
+    }
+
+    /// [`Session::report`] gave `None` because the table is still being made (not because there is none).
+    pub fn report_pending(&self, id: impl Into<ReportId>) -> bool {
+        let id = id.into();
+        self.runner.is_some() && self.reports.lock().is_ok_and(|st| !st.absent.contains(&(id, self.analysis.id)))
+    }
+
+    /// The table [`Session::report`] gives for `id` is of the analysis shown, which is of the project as it is now:
+    /// what a click on a row may look up in the analysis.
+    pub fn report_current(&self, id: impl Into<ReportId>) -> bool {
+        let id = id.into();
+        if self.runner.is_none() {
+            return true;
+        }
+        self.analysis_current() && self.rebuilding.is_empty() && self.reports.lock().is_ok_and(|st| st.tables.get(&id).is_some_and(|(an, _)| *an == self.analysis.id))
+    }
+
+    /// Takes the report tables made beside the window; one that cannot be made there is made here the next time it is asked for.
+    fn take_reports(&mut self) {
+        let an = self.analysis.id;
+        let Ok(mut st) = self.reports.lock() else { return };
+        for (id, outcome) in st.jobs.finished() {
+            let made_for = st.running.remove(&id).unwrap_or(0);
+            match outcome {
+                Outcome::Done(Some(table)) if made_for == an => {
+                    st.tables.insert(id, (made_for, table));
+                }
+                Outcome::Done(None) => {
+                    st.absent.insert((id, made_for));
+                }
+                Outcome::Done(_) | Outcome::Cancelled => {}
+                Outcome::Failed(_) => {
+                    st.failed.insert((id, made_for));
+                }
+            }
+        }
+    }
+
+    /// The tables made with the analysis just adopted, which they are of.
+    fn adopt_tables(&mut self, tables: Vec<(ReportId, Arc<Table>)>) {
+        let an = self.analysis.id;
+        let Ok(mut st) = self.reports.lock() else { return };
+        let wanted: Vec<ReportId> = st.wanted.iter().copied().collect();
+        // The jobs of the analysis before make tables of it.
+        for id in wanted {
+            st.jobs.cancel(&id);
+            st.running.remove(&id);
+        }
+        st.failed.clear();
+        st.absent.clear();
+        for (id, table) in tables {
+            st.tables.insert(id, (an, table));
+        }
+    }
+
+    /// Builds the analysis on this thread; with a `runner` only the structure (the views read its
+    /// netlists), the checks, which read everything, find their issues on a copy beside the window and the
+    /// issues of before stay until then.
+    fn rebuild_here(&mut self, plugins: &Plugins, lang: openecraft_i18n::Lang, runner: Option<&Runner>) {
+        self.rebuilding.cancel(&());
+        self.rebuilding_for = None;
+        // The queries take what the edits since their last build changed, not the whole project.
+        if let Some(rev) = self.cache_rev {
+            self.cache.set_changes(self.history.changes_since(rev));
+        }
+        let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| self.earlier_routing(false));
+        match runner {
+            None => self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {}),
+            Some(runner) => {
+                let issues = std::mem::take(&mut self.analysis.issues);
+                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {});
+                self.analysis.issues = issues;
+                // The copy is taken after the build: the project has not changed since, so the build of the job
+                // takes everything from the queries (no change to compute) and is quick.
+                let mut queries = self.cache.clone();
+                queries.set_changes(openecraft_core::changes::ChangeSet::default());
+                let snapshot = (self.prj.clone(), queries, Some(self.analysis.routing.clone()));
+                self.check_beside(runner, plugins, snapshot, lang);
+            }
+        }
+        self.analysis_rev = self.history.rev;
+        self.cache_rev = Some(self.history.rev);
+        self.stale = false;
+        self.analysis_lang = lang;
+        self.shown_shape = Some(shape::of(&self.prj));
+        self.adopt_tables(Vec::new());
+        self.follow_report_blocks();
+        if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
+            self.route_in_background();
+        }
+        // A runner that runs at once (no threads) has the issues ready now.
+        self.take_checked(plugins);
+    }
+
+    /// Builds the structure of the analysis on a worker of `runner` ([`Session::set_runner`]), for the
+    /// revision and language of now, on a copy of the project and of the queries (with the change set since
+    /// their last build). The frame shows the analysis it has until the build is adopted
+    /// ([`Session::take_rebuilt`]), and only while the places the analysis names still hold the same
+    /// objects ([`shape::of`]): after pages, devices or wires were added, deleted or reordered it shows an
+    /// empty analysis, so that no reader looks up a place that is not there. A newer revision cancels the
+    /// build before at its next step.
+    fn rebuild_beside(&mut self, runner: &Runner, plugins: &Plugins, lang: openecraft_i18n::Lang) {
+        let rev = self.history.rev;
+        if self.rebuilding_for == Some((rev, lang)) && !self.stale {
+            return;
+        }
+        // Taken before the shown analysis is emptied below: the interim routing of the build.
+        let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| self.earlier_routing(true));
+        if self.analysis.id != 0 && self.shown_shape != Some(shape::of(&self.prj)) {
+            self.kept_routing = Some(self.analysis.routing.clone());
+            let mut empty = Analysis::default();
+            empty.set_reports(plugins.reports().cloned());
+            let old = std::mem::replace(&mut self.analysis, empty);
+            self.discard(old);
+            self.shown_shape = None;
+        }
+        self.stale = false;
+        // The checks of the analysis before read a state that is gone.
+        self.checking.cancel(&());
+        let mut queries = self.cache.clone();
+        if let Some(from) = self.cache_rev {
+            queries.set_changes(self.history.changes_since(from));
+        }
+        let (prj, reports) = (self.prj.clone(), plugins.reports().cloned().collect::<Vec<Report>>());
+        let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
+        let job = move |ctx: &Ctx| -> Option<Rebuilt> {
+            // Stops the build at its next step: the unwinding is caught below and is not a failure.
+            let progress = |p: Progress| {
+                if ctx.cancelled() {
+                    std::panic::resume_unwind(Box::new(Stopped));
+                }
+                if p.done == 0 {
+                    let at = Step::ALL.iter().position(|s| *s == p.step).unwrap_or(0);
+                    ctx.progress(at as f32 / Step::ALL.len() as f32, p.step.title());
+                }
+            };
+            let built = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                openecraft_i18n::with_lang(lang, || {
+                    if ctx.cancelled() {
+                        return None;
+                    }
+                    let analysis = analyse(&prj, &mut queries, before.as_ref(), reports, |_, _, _| Vec::new(), &progress);
+                    let shape = shape::of(&prj);
+                    // For the checks, which start from the queries as built.
+                    let mut for_checks = queries.clone();
+                    for_checks.set_changes(openecraft_core::changes::ChangeSet::default());
+                    let routing = Some(analysis.routing.clone());
+                    // The tables the views show are made here, so that they find them when the analysis is shown.
+                    let tables = wanted.into_iter().take_while(|_| !ctx.cancelled()).filter_map(|id| analysis.report(&prj, id).map(|t| (id, t))).collect();
+                    Some(Rebuilt { analysis, cache: queries, rev, lang, shape, snapshot: (prj, for_checks, routing), tables })
+                })
+            }));
+            match built {
+                Ok(r) => r,
+                Err(_) if ctx.cancelled() => None,
+                Err(e) => std::panic::resume_unwind(e),
+            }
+        };
+        self.rebuilding.start(runner, (), openecraft_i18n::tr("Analysing the project"), job);
+        self.rebuilding_for = Some((rev, lang));
+        // A runner that runs at once (no threads) has the analysis ready now.
+        self.take_rebuilt(plugins);
+    }
+
+    /// Drops what the frame no longer needs (an analysis or the queries of a project of a thousand pages take
+    /// longer to free than a frame may take) on a thread of its own where there is a runner, which is where
+    /// there are threads; a thread that cannot be started drops it here.
+    fn discard<T: Send + 'static>(&self, old: T) {
+        if self.runner.is_none() {
+            return drop(old);
+        }
+        let slot = Arc::new(Mutex::new(Some(old)));
+        let handed = slot.clone();
+        if std::thread::Builder::new().spawn(move || drop(handed.lock().ok().and_then(|mut o| o.take()))).is_err() {
+            drop(slot.lock().ok().and_then(|mut o| o.take()));
+        }
+    }
+
+    /// Takes the analysis built beside the window once it is ready: it is shown when it is of the revision
+    /// and language of now (and the plugins did not change since), and its checks start. Its queries are
+    /// kept either way, so that the next build compares only what changed after it.
+    fn take_rebuilt(&mut self, plugins: &Plugins) {
+        for (_, outcome) in self.rebuilding.finished() {
+            match outcome {
+                Outcome::Done(Some(r)) if !self.stale => {
+                    let old = std::mem::replace(&mut self.cache, r.cache);
+                    self.discard(old);
+                    self.cache_rev = Some(r.rev);
+                    if r.rev == self.history.rev && r.lang == openecraft_i18n::lang() {
+                        let mut analysis = r.analysis;
+                        if self.shown_shape == Some(r.shape) {
+                            analysis.issues = std::mem::take(&mut self.analysis.issues);
+                        }
+                        let old = std::mem::replace(&mut self.analysis, analysis);
+                        self.discard(old);
+                        self.adopt_tables(r.tables);
+                        self.analysis_rev = r.rev;
+                        self.analysis_lang = r.lang;
+                        self.shown_shape = Some(r.shape);
+                        self.kept_routing = None;
+                        self.follow_report_blocks();
+                        if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
+                            self.route_in_background();
+                        }
+                        if let Some(runner) = self.runner.clone() {
+                            self.check_beside(&runner, plugins, r.snapshot, r.lang);
+                        }
+                    }
+                }
+                // Cancelled, or invalidated since (the plugins changed, the 3D routing came): the next build does it.
+                Outcome::Done(_) | Outcome::Cancelled => {}
+                // Built here, where a failure shows.
+                Outcome::Failed(_) => self.build_here = true,
+            }
+        }
+        if self.rebuilding.is_empty() {
+            self.rebuilding_for = None;
+        }
+        self.take_checked(plugins);
+    }
+
+    /// Report blocks that follow the project get pages for the rows added or removed, in the undo step of
+    /// the change (or the undo) that moved the rows: a step of their own would come back after every undo.
+    fn follow_report_blocks(&mut self) {
+        if self.prj.report_blocks.iter().any(|b| b.auto) {
+            let clean = self.prj == *self.history.committed();
+            if openecraft_core::report_blocks::follow(self.prj.legacy_mut(), &self.analysis) > 0 && clean {
+                self.history.amend(&self.prj);
+            }
+        }
+    }
+
+    /// The checks run beside the window ([`Session::set_runner`]): the front end tells it
+    /// by `runner`; without one they run in `refresh`.
+    pub fn set_runner(&mut self, runner: Option<Runner>) {
+        self.runner = runner;
+    }
+
+    /// There is a runner for the checks ([`Session::set_runner`]).
+    pub fn has_runner(&self) -> bool {
+        self.runner.is_some()
+    }
+
+    /// The checks of the analysis shown are running beside the window: its issues are
+    /// those of an earlier state until they end.
+    pub fn checking(&self) -> bool {
+        !self.checking.is_empty() || !self.rebuilding.is_empty()
+    }
+
+    /// Starts the checks of the analysis just built on `snapshot` (the project, the queries and the routing
+    /// of the state before as the analysis took them), for the revision and language of now. They
+    /// cancel the checks of the analysis before and stop at their own next check once cancelled
+    /// (a newer revision).
+    fn check_beside(&mut self, runner: &Runner, plugins: &Plugins, snapshot: (Project, QueryDb, Option<openecraft_core::routing3d::Routing>), lang: openecraft_i18n::Lang) {
+        let (prj, mut cache, before) = snapshot;
+        let (checks, reports, rev) = (plugins.checks().cloned().collect::<Vec<Check>>(), plugins.reports().cloned().collect::<Vec<Report>>(), self.history.rev);
+        let job = move |ctx: &Ctx| {
+            let mut checked = Checked { issues: Vec::new(), queries: CheckQueries::default(), rev, lang };
+            openecraft_i18n::with_lang(lang, || {
+                if ctx.cancelled() {
+                    return;
+                }
+                let an = analyse(&prj, &mut cache, before.as_ref(), reports, |_, _, _| Vec::new(), &|_| {});
+                if ctx.cancelled() {
+                    return;
+                }
+                let cancelled = || ctx.cancelled();
+                let Some(mut issues) = openecraft_api::run_checks_until(cache.checks_mut(), &checks, &prj, &an, &cancelled) else { return };
+                issues.sort_by_key(|i| i.severity);
+                checked.issues = issues;
+                checked.queries = std::mem::take(cache.checks_mut());
+            });
+            checked
+        };
+        self.checking.start(runner, (), openecraft_i18n::tr("Checking the project"), job);
+    }
+
+    /// Takes the issues the checks found beside the window once they are ready: they replace
+    /// those of the analysis shown when they are of its revision and language (otherwise
+    /// the analysis after is being checked). A check that failed beside the window runs here.
+    fn take_checked(&mut self, plugins: &Plugins) {
+        for (_, outcome) in self.checking.finished() {
+            match outcome {
+                Outcome::Done(c) => {
+                    *self.cache.checks_mut() = c.queries;
+                    if c.rev == self.analysis_rev && c.lang == self.analysis_lang {
+                        self.analysis.issues = c.issues;
+                    }
+                }
+                Outcome::Cancelled => {}
+                // Run here, where a failure shows.
+                // Only for the state shown; otherwise the next job does it.
+                Outcome::Failed(_) if self.analysis_rev == self.history.rev && self.analysis_lang == openecraft_i18n::lang() => {
+                    let mut issues = plugins.check_in(self.cache.checks_mut(), &self.prj, &self.analysis);
+                    issues.sort_by_key(|i| i.severity);
+                    self.analysis.issues = issues;
+                }
+                Outcome::Failed(_) => {}
+            }
+        }
+    }
+
+    /// The analysis needs a build: the language, the plugins or the project (revision)
+    /// changed. The queries of the cache then take from the build what they have to
+    /// compute again (an edit that is undone before the frame computes nothing).
+    fn analysis_outdated(&self, lang: openecraft_i18n::Lang) -> bool {
+        // A build beside the window that started for a stale analysis (plugins, routing) is not adopted yet.
+        self.stale || self.analysis_lang != lang || self.analysis_rev != self.history.rev || self.rebuilding_for.is_some()
+    }
+
+    /// The routing the next build starts from: that of the analysis shown, or of the one that was emptied
+    /// for a changed shape of the project (`keep`: a copy, the build beside the window is not adopted yet).
+    fn earlier_routing(&mut self, keep: bool) -> openecraft_core::routing3d::Routing {
+        if self.analysis.id == 0 {
+            let kept = if keep { self.kept_routing.clone() } else { self.kept_routing.take() };
+            return kept.unwrap_or_default();
+        }
+        if keep {
+            self.analysis.routing.clone()
+        } else {
+            std::mem::take(&mut self.analysis.routing)
+        }
+    }
+
+    /// The analysis is of the project and the language as they are now.
+    pub fn analysis_current(&self) -> bool {
+        !self.analysis_outdated(openecraft_i18n::lang())
+    }
+
+    /// The query databases of the analysis, for counters.
+    pub fn queries(&self) -> &QueryDb {
+        &self.cache
     }
 
     /// Where the analysis of the project just opened is while it is built in the
@@ -385,6 +1191,10 @@ impl Session {
         let (rev, lang) = (self.history.rev, openecraft_i18n::lang());
         let prj = self.prj.clone();
         let mut cache = std::mem::take(&mut self.cache);
+        self.cache_rev = None;
+        self.checking.cancel(&());
+        self.rebuilding.cancel(&());
+        self.rebuilding_for = None;
         let job = {
             let shared = shared.clone();
             move || {
@@ -395,7 +1205,7 @@ impl Session {
                 };
                 let built = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     openecraft_i18n::with_lang(lang, || {
-                        let an = analyse(&prj, &mut cache, None, reports, |p, a| openecraft_api::run_checks(&checks, p, a), &progress);
+                        let an = analyse(&prj, &mut cache, None, reports, |p, a, q| openecraft_api::run_checks_in(q, &checks, p, a), &progress);
                         (an, cache)
                     })
                 }));
@@ -429,10 +1239,13 @@ impl Session {
         match result {
             Ok((analysis, cache)) => {
                 self.cache = cache;
+                self.cache_rev = Some(rev);
                 if rev == self.history.rev && lang == openecraft_i18n::lang() {
                     self.analysis = analysis;
                     self.analysis_rev = rev;
+                    self.stale = false;
                     self.analysis_lang = lang;
+                    self.shown_shape = Some(shape::of(&self.prj));
                     self.replaced = false;
                 } else {
                     // Of another state or language: its routing is searched anew.
@@ -452,7 +1265,7 @@ impl Session {
         let out = shared.clone();
         std::thread::spawn(move || {
             let built = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                openecraft_i18n::with_lang(lang, || Analysis::build_with(&prj, &mut cache));
+                openecraft_i18n::with_lang(lang, || cache.analyse(&prj));
                 cache
             }));
             if let Ok(mut o) = out.lock() {
@@ -495,15 +1308,18 @@ impl Session {
 
     /// The next `refresh` rebuilds the analysis (plugins changed).
     pub fn invalidate(&mut self) {
-        self.analysis_rev = self.history.rev.wrapping_add(1);
+        self.stale = true;
     }
 
     pub fn undo(&mut self) {
-        self.history.undo(&mut self.prj);
+        self.open.clear();
+        // The history applies the step: not a write to compare at the next commit.
+        self.history.undo(&mut self.prj.project);
     }
 
     pub fn redo(&mut self) {
-        self.history.redo(&mut self.prj);
+        self.open.clear();
+        self.history.redo(&mut self.prj.project);
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated
@@ -531,18 +1347,23 @@ impl Session {
 /// ([`Session::snapshot`]).
 pub struct Snapshot {
     pub prj: Project,
-    cache: Cache,
+    cache: QueryDb,
     checks: Vec<Check>,
     pub reports: Vec<Report>,
     lang: openecraft_i18n::Lang,
 }
 
 impl Snapshot {
+    /// The query databases the analysis of the snapshot runs on.
+    pub fn queries(&self) -> &QueryDb {
+        &self.cache
+    }
+
     /// The analysis of the project with the reports and the issues of the checks, in
     /// the language of the editor when the snapshot was taken.
     pub fn analyse(&mut self) -> Analysis {
         let Snapshot { prj, cache, checks, reports, lang } = self;
-        openecraft_i18n::with_lang(*lang, || analyse(prj, cache, None, reports.clone(), |p, a| openecraft_api::run_checks(checks.iter(), p, a), &|_| {}))
+        openecraft_i18n::with_lang(*lang, || analyse(prj, cache, None, reports.clone(), |p, a, q| openecraft_api::run_checks_in(q, checks.iter(), p, a), &|_| {}))
     }
 }
 
@@ -554,26 +1375,26 @@ impl Snapshot {
 pub fn search_routing(project: &str, lang: &str, prebuilt: &str) -> Result<String, String> {
     let prj = Project::read_json(project)?;
     let lang = openecraft_i18n::Lang::from_code(lang).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown language: {}", lang))?;
-    let mut cache = Cache::default();
+    let mut cache = QueryDb::default();
     if !prebuilt.is_empty() {
         // One that cannot be read is searched.
         let _ = cache.adopt_routing(prebuilt);
     }
-    openecraft_i18n::with_lang(lang, || Analysis::build_with(&prj, &mut cache));
+    openecraft_i18n::with_lang(lang, || cache.analyse(&prj));
     cache.routing_searched().ok_or_else(|| openecraft_i18n::tr("Loading…").to_string())
 }
 
 /// The analysis of `prj` with the reports and the issues `check` finds, telling
 /// `progress` each step; with `before`, the 3D routing is not searched
-/// ([`Analysis::build_kept`]).
-pub fn analyse(prj: &Project, cache: &mut Cache, before: Option<&openecraft_core::routing3d::Routing>, reports: impl IntoIterator<Item = Report>, check: impl Fn(&Project, &Analysis) -> Vec<Issue>, progress: &(dyn Fn(Progress) + Sync)) -> Analysis {
+/// ([`QueryDb::analyse_kept`]).
+pub fn analyse(prj: &Project, cache: &mut QueryDb, before: Option<&openecraft_core::routing3d::Routing>, reports: impl IntoIterator<Item = Report>, check: impl Fn(&Project, &Analysis, &mut openecraft_core::ext::CheckQueries) -> Vec<Issue>, progress: &(dyn Fn(Progress) + Sync)) -> Analysis {
     let mut an = match before {
-        Some(before) => Analysis::build_kept(prj, cache, before),
-        None => Analysis::build_progress(prj, cache, progress),
+        Some(before) => cache.analyse_kept_progress(prj, before, progress),
+        None => cache.analyse_progress(prj, progress),
     };
     an.set_reports(reports);
     progress(Progress { step: Step::Checks, done: 0, total: 0 });
-    an.issues = check(prj, &an);
+    an.issues = check(prj, &an, cache.checks_mut());
     an.issues.sort_by_key(|i| i.severity);
     an
 }

@@ -56,7 +56,7 @@ fn a_value_that_is_no_number_is_refused() {
 fn a_drawing_is_shown_and_converted() {
     with_lang(Lang::En, || {
         let project = sample::demo_project();
-        let dxf = openecraft_core::dxf::pages_dxf(&project, &[0]);
+        let dxf = openecraft_core::dxf::pages_dxf_with(&project, &openecraft_analysis::builtin_analysis(&project), &[0], true);
         let answer = call("drawing", "", dxf.as_bytes());
         assert!(answer["error"].is_null(), "{answer}");
         assert!(answer["svg"].as_str().unwrap().starts_with("<svg "));

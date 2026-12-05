@@ -45,13 +45,18 @@ impl Verification {
     }
 }
 
-/// All ids of pages and page items with the page index they are on.
-fn ids(prj: &Project) -> Vec<(u64, usize)> {
+/// All hidden ids of the project; those of pages and page items with the page index
+/// they are on (only these can be repaired).
+fn ids(prj: &Project) -> Vec<(u64, Option<usize>)> {
     let mut v = Vec::new();
+    let mut on_pages = 0;
     for (pi, pg) in prj.pages.iter().enumerate() {
-        v.push((pg.id, pi));
-        v.extend(crate::options::item_ids(pg).into_iter().map(|id| (id, pi)));
+        v.push((pg.id, Some(pi)));
+        v.extend(crate::options::item_ids(pg).into_iter().map(|id| (id, Some(pi))));
+        on_pages += 1 + crate::options::item_ids(pg).len();
     }
+    // `object_ids` lists the pages and their items first, in the same order.
+    v.extend(prj.object_ids().into_iter().skip(on_pages).map(|id| (id, None)));
     v
 }
 
@@ -72,11 +77,15 @@ fn used_tags(prj: &Project) -> BTreeSet<String> {
     tags
 }
 
-fn unused<'a, V>(map: &'a BTreeMap<String, V>, tags: &BTreeSet<String>, field: &str) -> Vec<&'a String> {
+fn unused<'a, V>(map: &'a ByDevice<V>, tags: &BTreeSet<String>, field: &str) -> Vec<&'a String> {
     map.keys().filter(|t| !tags.contains(*t) && !field.contains(&format!("\"{t}\""))).collect()
 }
 
-pub fn verify(prj: &Project) -> Verification {
+/// The analysis with the reports and checks of the host, the check results of a verification come from.
+pub type Analyse = fn(&Project) -> Analysis;
+
+/// The verification with the issues of the analysis `an` (its checks have run).
+pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut v = Vec::new();
     let mut push = |severity, message: String, target, repairable| v.push(Finding { severity, message, target, repairable });
 
@@ -84,12 +93,14 @@ pub fn verify(prj: &Project) -> Verification {
     let mut seen = BTreeMap::new();
     let mut max = 0;
     for (id, pi) in ids(prj) {
-        max = max.max(id);
+        if crate::objectid::client_of(id) == prj.client {
+            max = max.max(crate::objectid::counter_of(id));
+        }
         if seen.insert(id, pi).is_some() {
-            push(Severity::Error, tr_fmt!("Id {} is used more than once", id), Some((pi, id)), true);
+            push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
         }
     }
-    if prj.next_id <= max.max(prj.model_options.max_id()) {
+    if prj.next_id <= max {
         push(Severity::Error, tr("The next free id is already in use").into(), None, true);
     }
 
@@ -110,6 +121,32 @@ pub fn verify(prj: &Project) -> Verification {
                 push(Severity::Error, tr_fmt!("Page {}: unknown symbol {}", pg.name, s.sym), Some((pi, s.id)), false);
             }
         }
+        for id in crate::model::structure_refs::missing_rows(pg) {
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
+        }
+    }
+    // Parked pages of model options are written like the pages: they can name a lost row too.
+    for pg in prj.model_options.options.iter().flat_map(|o| &o.parked).filter_map(|p| match &p.item {
+        crate::model::options::Item::Page(pg) => Some(pg),
+        _ => None,
+    }) {
+        for id in crate::model::structure_refs::missing_rows(pg) {
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), None, false);
+        }
+    }
+    for id in crate::model::structure_refs::missing_block_rows(prj) {
+        push(Severity::Warning, tr_fmt!("A structure identifier of a report block or of pre-planning names row {}, which the file lacks: set it again", id), None, false);
+    }
+
+    for id in prj.names.keys().flat_map(|t| crate::model::names::lost_rows(t)).collect::<std::collections::BTreeSet<u64>>() {
+        push(Severity::Warning, tr_fmt!("A device name names row {}, which the file lacks", id), None, false);
+    }
+
+    if !prj.device_tables_agree() {
+        push(Severity::Warning, tr("Rows of the device tables are not kept under the ids of their device names").to_string(), None, true);
+    }
+    if !prj.device_refs_agree() {
+        push(Severity::Warning, tr("A symbol shows a tag other than the name of its device").to_string(), None, true);
     }
 
     // Device data.
@@ -168,7 +205,6 @@ pub fn verify(prj: &Project) -> Verification {
         push(Severity::Info, tr_fmt!("This is subproject {} of {}", p.name, p.project), None, false);
     }
 
-    let an = Analysis::checked(prj);
     let count = |sev| an.issues.iter().filter(|i| i.severity == sev).count();
     Verification { findings: v, check_errors: count(Severity::Error), check_warnings: count(Severity::Warning) }
 }
@@ -182,12 +218,13 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     let mut done = Vec::new();
     // Duplicate ids get new ones.
     prj.fix_next_id();
-    let mut seen = BTreeSet::new();
+    let mut seen: BTreeSet<u64> = ids(prj).into_iter().filter(|(_, pi)| pi.is_none()).map(|(id, _)| id).collect();
     let mut renumbered = 0;
+    let client = prj.client;
     for pi in 0..prj.pages.len() {
         let mut fresh = |id: &mut u64, next: &mut u64| {
             if !seen.insert(*id) {
-                *id = *next;
+                *id = crate::objectid::make(client, *next);
                 *next += 1;
                 seen.insert(*id);
                 renumbered += 1;
@@ -204,6 +241,15 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     }
     if renumbered > 0 {
         done.push(tr_fmt!("{} duplicate ids renumbered", renumbered));
+    }
+
+    if !prj.device_tables_agree() {
+        prj.adopt_device_ids();
+        done.push(tr("Rows of the device tables moved under the ids of their device names").to_string());
+    }
+    if !prj.device_refs_agree() {
+        prj.bind_devices();
+        done.push(tr("Symbols bound to the device of their tag").to_string());
     }
 
     let tags = used_tags(prj);
@@ -239,6 +285,3 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     }
     done
 }
-
-#[cfg(test)]
-mod tests;

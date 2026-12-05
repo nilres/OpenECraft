@@ -161,3 +161,36 @@ fn cables_are_added_changed_listed_and_keep_their_wires_with_a_part() {
     let list = run(&mut s, "list_cables", json!({})).unwrap();
     assert_eq!(list.as_array().unwrap().len(), 3);
 }
+
+#[test]
+fn the_routing_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(demo().project().unwrap().clone());
+    c.step("routing_rules", json!({ "grid": 20, "segregation": 150, "wires_3d": true }));
+    c.step("set_laying", json!({ "item": "-W1", "laying": "floor" }));
+    c.step("installation_zones", json!({ "name": "ZX", "kind": "above_floor", "from": 600, "to": 800 }));
+    c.step("add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, 50], [300, 700]], "kind": "cables", "classes": "signal, control", "width": 40 }));
+    c.step("add_routing_reservation", json!({ "enclosure": "+CAB1", "x": 300, "y": 600, "w": 200, "h": 100, "mode": "power" }));
+    let id = c.prepare("list_routing", json!({}))["paths"][0]["id"].as_u64().unwrap();
+    c.step("remove_routing_object", json!({ "enclosure": "+CAB1", "id": id }));
+    c.step("freeze_routes", json!({ "keys": "-W1" }));
+    c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "x": 200, "y": 200, "z": 50 }));
+    c.step("move_control_point", json!({ "key": "-W1", "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220, "z": 50 }));
+    c.step("remove_control_point", json!({ "key": "-W1" }));
+    c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
+    c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
+    c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
+    c.step("apply_cable_part", json!({ "cable": "-W5", "part": "GEN.CBL-4G1.5" }));
+    c.covers(CTX_COMMANDS);
+}
+
+#[test]
+fn a_cable_command_adds_the_missing_glands_inside_its_typed_step() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(demo().project().unwrap().clone());
+    // An old file: glands added automatically, but the cable's gland is missing.
+    c.prj.layout.auto_glands = true;
+    c.prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|i| !i.part.starts_with("GEN.GLAND")));
+    c.step("set_cable", json!({ "cable": "-W1", "length": 9 }));
+    assert!(c.prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|i| i.part.starts_with("GEN.GLAND")), "the gland follows");
+}

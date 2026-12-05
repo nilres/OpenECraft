@@ -168,6 +168,7 @@ impl Host for Cli<'_> {
 }
 
 pub fn serve(session: &mut Session, input: impl BufRead, mut output: impl Write) -> Result<(), String> {
+    session.origin = openecraft_core::engine::Origin::Mcp;
     for line in input.lines() {
         let line = line.map_err(|e| e.to_string())?;
         if line.trim().is_empty() {

@@ -13,6 +13,17 @@ rapportées dans la *vue d'ensemble des révisions* ; les éléments modifiés n
 propriétés modifiées avec l'ancienne et la nouvelle valeur
 (`Device tag: -K1 › -K2; Position`).
 
+Une modification qui changerait des pages libérées (renommer un appareil ou un câble, un
+identifiant de la structure, une cellule d'un tableau, un symbole sur une page, les codes
+lettres) n'est pas simplement refusée : l'éditeur indique quelles pages sont libérées et
+propose de démarrer la révision suivante. Oui garde l'état des pages libérées (une page
+verrouillée sans révision reçoit d'abord son instantané), démarre la révision suivante comme
+brouillon, déverrouille uniquement les pages nommées et effectue la modification, le tout en
+une seule étape d'annulation ; libérez ensuite de nouveau la révision. Les pages qu'un
+sous-projet détient sont verrouillées pour une autre raison et ne sont jamais déverrouillées
+ainsi. En ligne de commande et dans MCP, chaque commande qui modifie le projet accepte le
+paramètre `start_revision` pour ce oui ; sans lui, le refus nomme les pages et le paramètre.
+
 ## Processus de diffusion
 
 Lorsque des approbateurs sont définis (*Données de projet › Révisions… › Circuit

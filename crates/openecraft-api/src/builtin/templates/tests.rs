@@ -38,3 +38,13 @@ fn a_bundled_template_shows_its_sizing() {
     assert_eq!(current["value"], "14.6");
     assert_eq!(t["pages"].as_array().unwrap().len(), 4, "the report pages");
 }
+
+#[test]
+fn the_template_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_template", json!({ "name": "Pump", "description": "One pump" }), true, &[]);
+    let prj = step(&p, &prj, "set_template_parameter", json!({ "name": "POWER_KW", "default": "2.2", "number": true }), true, &[]);
+    let prj = step(&p, &prj, "set_template_formula", json!({ "name": "CURRENT", "formula": "round(POWER_KW * 2, 1)" }), true, &[]);
+    step(&p, &prj, "remove_template_parameter", json!({ "name": "CURRENT" }), true, &[]);
+}

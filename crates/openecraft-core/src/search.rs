@@ -1,11 +1,17 @@
 //! Project-wide find and replace (in the spirit of EPLAN's Find): page names and
 //! descriptions, device tags, function texts, free texts, wire numbers, terminals,
-//! cables and part numbers. Replacing changes texts only (free texts, function texts,
+//! cables, part numbers and the values of defined properties (found by key or name,
+//! compared in their units: `> 2 kW`). Replacing changes texts only (free texts, function texts,
 //! page, device and cable descriptions) and leaves released pages alone; tags are
 //! renamed with `ops::rename_device`.
 
+use crate::model::properties::{ObjectClass, PropDef};
 use crate::model::Project;
+use crate::properties::{self, Object};
+use crate::schema::path::{self, Comparison, Path};
+use crate::schema::{applies, Schema};
 use crate::symbols::Func;
+use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
@@ -23,10 +29,13 @@ pub enum Kind {
     Part,
     /// Device or cable description.
     Description,
+    /// Value of a property defined by the project (or the named one).
+    Property,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 9] = [Kind::Page, Kind::Device, Kind::FunctionText, Kind::Text, Kind::WireNumber, Kind::Terminal, Kind::Cable, Kind::Part, Kind::Description];
+    pub const ALL: [Kind; 10] =
+        [Kind::Page, Kind::Device, Kind::FunctionText, Kind::Text, Kind::WireNumber, Kind::Terminal, Kind::Cable, Kind::Part, Kind::Description, Kind::Property];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -39,6 +48,7 @@ impl Kind {
             Kind::Cable => "cable",
             Kind::Part => "part",
             Kind::Description => "description",
+            Kind::Property => "property",
         }
     }
 
@@ -60,6 +70,11 @@ pub struct Query {
     pub whole_word: bool,
     /// Kinds searched; empty = all.
     pub kinds: Vec<Kind>,
+    /// Restricts [`Kind::Property`] to the property with this key or name (built-in ones too).
+    pub property: String,
+    /// With `property`: instead of the text, the values that satisfy this comparison
+    /// (`> 2 kW`, in the units of the property). Check with [`check`].
+    pub compare: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -154,6 +169,88 @@ impl Query {
     }
 }
 
+/// The definitions `name` denotes: a key, a short name of an object class or a title.
+fn named<'a>(prj: &'a Project, name: &str) -> Result<Vec<&'a PropDef>, String> {
+    let schema = Schema::of(prj);
+    let name = name.trim();
+    if let Some(d) = schema.by_name(name) {
+        return Ok(vec![d]);
+    }
+    let mut out: Vec<&PropDef> = Vec::new();
+    for class in OBJECTS {
+        if let Some(d) = schema.by_short_name(class, name)? {
+            if !out.iter().any(|o| o.id == d.id) {
+                out.push(d);
+            }
+        }
+    }
+    if out.is_empty() {
+        out = schema.iter().filter(|d| d.title().eq_ignore_ascii_case(name)).collect();
+    }
+    if out.is_empty() {
+        return Err(tr_fmt!("Unknown property: {}", name));
+    }
+    Ok(out)
+}
+
+/// Classes of the objects whose properties are searched.
+const OBJECTS: [ObjectClass; 5] = [ObjectClass::Project, ObjectClass::Page, ObjectClass::Device, ObjectClass::Cable, ObjectClass::Part];
+
+/// Whether the property and the comparison of a query can be used: the property has a
+/// definition, a comparison names one and reads.
+pub fn check(prj: &Project, q: &Query) -> Result<(), String> {
+    let defs = if q.property.trim().is_empty() { Vec::new() } else { named(prj, &q.property)? };
+    if !q.compare.trim().is_empty() {
+        if q.property.trim().is_empty() {
+            return Err(tr("Give the property to compare").to_string());
+        }
+        let compare = Comparison::parse(&q.compare)?;
+        let fits: Vec<_> = defs.iter().map(|d| compare.fits(d)).collect();
+        if let Some(Err(e)) = fits.iter().find(|r| r.is_err()).filter(|_| fits.iter().all(Result::is_err)) {
+            return Err(e.clone());
+        }
+    }
+    Ok(())
+}
+
+/// The hits of [`Kind::Property`]: the values of the properties of every object.
+fn find_properties(prj: &Project, q: &Query, out: &mut Vec<Hit>) {
+    let named_only = !q.property.trim().is_empty();
+    let defs = if named_only { named(prj, &q.property).ok() } else { None };
+    if named_only && defs.is_none() {
+        return;
+    }
+    let compare = Some(&q.compare).filter(|c| !c.trim().is_empty()).and_then(|c| Comparison::parse(c).ok());
+    for class in OBJECTS {
+        let class_defs: Vec<&PropDef> = match &defs {
+            Some(d) => d.iter().copied().filter(|d| applies(d, class)).collect(),
+            None => Schema::of(prj).all(class).filter(|d| !d.builtin).collect(),
+        };
+        if class_defs.is_empty() {
+            continue;
+        }
+        for obj in path::objects(prj, class) {
+            for d in &class_defs {
+                for key in d.value_keys() {
+                    let text = properties::display(prj, &obj, &key);
+                    let hit = match &compare {
+                        Some(c) => Path::parse(&key).and_then(|p| path::resolve_with_unit(prj, &obj, &p)).and_then(|(v, u)| c.matches(&v, u)).unwrap_or(false),
+                        None => !text.is_empty() && q.matches(&text),
+                    };
+                    if hit {
+                        let at = match &obj {
+                            Object::Page(id) => prj.pages.iter().position(|p| p.id == *id).map(|p| (p, 0)),
+                            Object::Device(tag) => first_location(prj, tag),
+                            _ => None,
+                        };
+                        out.push(Hit { kind: Kind::Property, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{}: {} = {}", obj.title(prj), d.title_of(&key), text.replace('\n', " ")) });
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// Everything in the project that matches, in page order (project-wide hits last).
 pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
     let mut out = Vec::new();
@@ -206,6 +303,9 @@ pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
         if q.wants(Kind::Description) && q.matches(&d.description) {
             out.push(Hit { kind: Kind::Description, page: at.map(|a| a.0), item: at.map_or(0, |a| a.1), text: format!("{tag}: {}", d.description) });
         }
+    }
+    if q.wants(Kind::Property) && (!q.text.is_empty() || !q.compare.trim().is_empty()) {
+        find_properties(prj, q, &mut out);
     }
     out
 }

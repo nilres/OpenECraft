@@ -89,6 +89,7 @@ impl App {
         let mut open = true;
         let mut submit = draft.waiting && !self.remote.busy();
         let mut cancel = false;
+        let may_start = self.remote.shared.is_none();
         window.open(&mut open).default_width(520.0).show(ctx, |ui| {
             ui.label(tr_fmt!("New tag for {}", draft.old));
             let output = ui.add_enabled_ui(!draft.waiting, |ui| {
@@ -101,7 +102,11 @@ impl App {
                 state.store(ctx, output.response.id);
             }
             if output.response.changed() { draft.error = None; }
-            let problem = ops::cable_rename_problem(&self.session.prj, draft.id, &draft.text);
+            let (problem, released) = ops::cable_rename_problem_split(&self.session.prj, draft.id, &draft.text);
+            let problem = problem.or_else(|| (!released.is_empty() && !(released.can_start_revision() && may_start)).then(|| released.message()));
+            if released.can_start_revision() && may_start {
+                ui.weak(tr_fmt!("The pages {} are released: renaming asks to start the next revision.", released.names.join(", ")));
+            }
             if let Some(error) = problem.as_ref().or(draft.error.as_ref()) { ui.colored_label(crate::style::error(), error); }
             if draft.waiting { ui.label(tr("Acquiring locks for the cable rename…")); }
             let enter = (output.response.has_focus() || output.response.lost_focus()) && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -116,11 +121,18 @@ impl App {
             if submit || cancel { output.response.surrender_focus(); }
         });
         if !open || cancel { draft.cancel(&mut self.remote); return; }
+        let (_, released) = ops::cable_rename_problem_split(&self.session.prj, draft.id, &draft.text);
+        if submit && released.can_start_revision() && may_start {
+            draft.cancel(&mut self.remote);
+            let (id, text) = (draft.id, draft.text.clone());
+            self.ask_next_revision("rename_cable", released, move |prj| ops::rename_project_cable(prj, id, &text).map(|_| ()));
+            return;
+        }
         if submit {
             let result = draft.prepare(&self.session.prj).and_then(|next| locks(&self.remote, &self.session.prj, &next).map(|free| (next, free)));
             match result {
                 Ok((next, free)) if free.is_empty() => {
-                    self.session.prj = next;
+                    self.session.edit(openecraft_core::engine::Origin::Editor, "rename_cable", |prj| *prj = next);
                     if self.editor.cable_target == draft.old { self.editor.cable_target = draft.text.trim().into(); }
                     return;
                 }

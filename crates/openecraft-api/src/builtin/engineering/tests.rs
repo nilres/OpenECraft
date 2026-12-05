@@ -24,3 +24,14 @@ fn climate_and_sizing_of_the_demo() {
     assert_eq!(z["voltage_drop_limit_percent"], 5.0);
     assert!(!z["cables"].as_array().unwrap().is_empty());
 }
+
+#[test]
+fn the_engineering_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let name = prj.layout.enclosures.iter().find(|e| !e.is_room()).unwrap().name.clone();
+    let prj = step(&p, &prj, "enclosure_climate", json!({ "enclosure": name, "material": "plastic", "extra_loss": 300.0 }), true, &[]);
+    let mut thin = prj.clone();
+    thin.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.cross_section = "0.05 mm²".into());
+    step(&p, &thin, "size_wires", json!({}), true, &[]);
+}

@@ -135,23 +135,6 @@ pub struct WireTermination {
     pub kind: Termination,
 }
 
-impl Layout {
-    /// Keeps the chosen terminations of wire ends when a device is renamed.
-    pub fn rename_device(&mut self, old: &str, new: &str) {
-        let rename = |s: &mut String| {
-            if s == old {
-                *s = new.to_string();
-            } else if let Some(pin) = s.strip_prefix(old).and_then(|r| r.strip_prefix(':')) {
-                *s = format!("{new}:{pin}");
-            }
-        };
-        for t in &mut self.terminations {
-            rename(&mut t.at);
-            rename(&mut t.to);
-        }
-    }
-}
-
 /// The plot (parcel of land) of the plant.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1238,6 +1221,7 @@ pub enum Align {
 }
 
 /// A wire's stretch in a duct.
+#[derive(Clone, Debug, PartialEq)]
 pub struct Stretch {
     pub from: f32,
     pub to: f32,

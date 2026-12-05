@@ -6,6 +6,7 @@ use crate::model::*;
 use crate::parts::PartsDb;
 use openecraft_i18n::tr_const;
 
+mod bench;
 mod building;
 mod cabinets;
 mod connectors;
@@ -23,6 +24,8 @@ mod room;
 mod site;
 mod star_delta;
 mod workflow;
+
+pub use bench::{bench_project, BENCH_SIZES};
 
 /// An example project of the gallery.
 pub struct Example {
@@ -43,21 +46,21 @@ pub const EXAMPLES: [Example; 18] = [
         level: 1,
         title: tr_const!("1 · First circuit: push buttons and lamps"),
         description: tr_const!("One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials."),
-        build: lamp::project,
+        build: || synced(lamp::project()),
     },
     Example {
         key: "self_holding_relay",
         level: 2,
         title: tr_const!("2 · Relay with self-holding contact"),
         description: tr_const!("Start / stop circuit with a relay: coil and contacts form one device with cross references and contact image, terminal strip, wire numbers, terminal diagram and connection list."),
-        build: relay::project,
+        build: || synced(relay::project()),
     },
     Example {
         key: "star_delta_starter",
         level: 3,
         title: tr_const!("3 · Star-delta motor starter"),
         description: tr_const!("Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports."),
-        build: star_delta::project,
+        build: || synced(star_delta::project()),
     },
     Example {
         key: "conveyor",
@@ -71,91 +74,91 @@ pub const EXAMPLES: [Example; 18] = [
         level: 5,
         title: tr_const!("5 · Electro-pneumatic press"),
         description: tr_const!("Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders."),
-        build: press::project,
+        build: || synced(press::project()),
     },
     Example {
         key: "pump_station",
         level: 6,
         title: tr_const!("6 · Pump station with structure identifiers"),
         description: tr_const!("Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment."),
-        build: plant::project,
+        build: || synced(plant::project()),
     },
     Example {
         key: "engineering_workflow",
         level: 7,
         title: tr_const!("7 · Revisions, review and change requests"),
         description: tr_const!("The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with."),
-        build: workflow::project,
+        build: || synced(workflow::project()),
     },
     Example {
         key: "cabinet_lineup",
         level: 8,
         title: tr_const!("8 · Control cabinets in a line-up"),
         description: tr_const!("The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing."),
-        build: cabinets::project,
+        build: || synced(cabinets::project()),
     },
     Example {
         key: "electrical_room",
         level: 9,
         title: tr_const!("9 · Electrical room"),
         description: tr_const!("The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling."),
-        build: room::project,
+        build: || synced(room::project()),
     },
     Example {
         key: "pump_room",
         level: 10,
         title: tr_const!("10 · Pump room"),
         description: tr_const!("The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall."),
-        build: pump_room::project,
+        build: || synced(pump_room::project()),
     },
     Example {
         key: "building_services",
         level: 11,
         title: tr_const!("11 · Building services with water supply and PV storage"),
         description: tr_const!("A whole building in two rooms: the supply cable and the water main come in through building entries to the house connection box and the remote controlled valve; main distribution with busbars, Hager NH fuse switch disconnectors of three sizes and energy meters; cables and the water pipe pass a wall penetration into the technical room with PLC and pump cabinets, tanks and booster pumps, a compressor with air receiver and dryers and oilers at the outlets, a heat pump with buffer tank and hot water circulation, temperature, pressure and level sensors, a PV system with generator junction box, Victron MultiPlus-II and Inverter RS on the wall, Cerbo GX and Pylontech batteries in a 19-inch rack."),
-        build: building::project,
+        build: || synced(building::project()),
     },
     Example {
         key: "connector_handling",
         level: 12,
         title: tr_const!("12 · Connectors, pin-outs and ribbon cables"),
         description: tr_const!("Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours."),
-        build: connectors::project,
+        build: || synced(connectors::project()),
     },
     Example {
         key: "pv_transformer_metering",
         level: 13,
         title: tr_const!("13 · Transformer-rated metering with PV and grid protection"),
         description: tr_const!("The distribution cabinet of an apartment building with an 88 kWp PV system, built from Hager univers parts: busbars with surge arrester and connection point zone, consumption and generation metering with NH1 fuse switch disconnectors on component modules, current transformers, voltage paths and meter cabinets with test terminal blocks, heat pump and inverter feeders, grid and system protection with voltage and frequency relay, buffered 24 V supply, fire brigade switch and a coupling switch with motor operator, undervoltage release and auxiliary switch built in; the cabinet comes with its plinth and lifting eyes."),
-        build: metering::project,
+        build: || synced(metering::project()),
     },
     Example {
         key: "industrial_main_distribution",
         level: 14,
         title: tr_const!("14 · Main low-voltage distribution of an industrial plant"),
         description: tr_const!("Two bayed Hager univers cabinets: two aluminium supplies on busbar terminals for Al, transformer metering isolated by NH strips with solid links, a power analyser for the zero export of the battery storage, feeders on NH fuse switch disconnector strips of a 185 mm busbar system with current transformers clipped in behind them and energy meters on the Tree bus (DC charging station, sub-distributions, air conditioning), heat pumps behind residual current devices of type B, PV inverters and battery storage behind two coupling switches with motor operators, undervoltage releases and auxiliary switches, cable entry flanges for the large cables."),
-        build: nshv::project,
+        build: || synced(nshv::project()),
     },
     Example {
         key: "plant_buildings",
         level: 15,
         title: tr_const!("15 · Plant with buildings, levels and a shaft"),
         description: tr_const!("The pump room in a plant of two buildings: the main building with the electrical room on its ground level and the control room above, joined by a shaft; the pump house with pump motor 2, linked by a cable trench between the building entries through which its motor cable is routed; façade lights on the outside walls and a weather station on the roof."),
-        build: site::project,
+        build: || synced(site::project()),
     },
     Example {
         key: "office_building",
         level: 16,
         title: tr_const!("16 · Office building with roof, stair and installation"),
         description: tr_const!("The plant of level 15 with an office building: the office on the ground level and the attic under a gable roof whose slopes cut its ceiling down to the knee wall, a stair turned at a quarter landing, roof windows in the front slope; Gira socket outlets, a network outlet and a switch, an MDT KNX push button and room temperature controller, a TV outlet at their mounting heights, a COSMO heating circuit manifold and a single-room control box."),
-        build: house::project,
+        build: || synced(house::project()),
     },
     Example {
         key: "office_installation_plans",
         level: 17,
         title: tr_const!("17 · Installation plans of the office building"),
         description: tr_const!("The office building of level 16 on installation plan pages: one page per level with the walls, doors and windows, the rooms with their identifier and description, the devices with their plan symbols from the symbol library turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom."),
-        build: plans::project,
+        build: || synced(plans::project()),
     },
     Example {
         key: "mounting_planes",
@@ -165,6 +168,12 @@ pub const EXAMPLES: [Example; 18] = [
         build: planes::project,
     },
 ];
+
+/// The project with the hidden ids of its devices.
+fn synced(mut prj: Project) -> Project {
+    prj.sync_device_ids();
+    prj
+}
 
 /// The example project of a name of [`EXAMPLES`].
 pub fn example(key: &str) -> Option<Project> {
@@ -398,6 +407,7 @@ pub fn demo_project() -> Project {
     number_wires(&mut prj);
     add_door_harness(&mut prj);
     add_simulation(&mut prj);
+    prj.sync_device_ids();
     prj
 }
 

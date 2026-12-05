@@ -1,0 +1,176 @@
+//! The device / cross-reference index as queries (roadmap 2.4, `docs/architecture/queries.md`):
+//! `page_index` reads one page and the symbols, `project_index` merges the pages in order.
+//! [`IndexDb`] feeds a project to the engine and keeps the results from build to build;
+//! [`Index::build`] stays as the legacy path the tests compare with.
+
+use crate::changes::ChangeSet;
+use super::{DeviceEntry, Index, Loc};
+use crate::model::{DeviceBoxRole, Page, PageKind, Project};
+use crate::symbols::Func;
+use crate::symlib::Symbols;
+use openecraft_query::{Db, Durability, Error, Query};
+use std::collections::BTreeMap;
+use std::sync::Arc;
+
+/// Key of a page input: its hidden id, or its position for a project whose ids are
+/// missing or repeated (old files). `(0, id)` or `(1, position)`.
+type PageKey = (u32, u64);
+
+/// A page as an input: equal when it is the same copy or has the same content.
+struct PageIn(Arc<Page>);
+
+impl PartialEq for PageIn {
+    fn eq(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
+    }
+}
+
+/// The symbols of the project as an input: equal for the same snapshot.
+struct SymbolsIn(Symbols);
+
+impl PartialEq for SymbolsIn {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.same_snapshot(&other.0)
+    }
+}
+
+/// What one page adds to the index; `Loc::page` is 0 here, the merge sets the position,
+/// so moving a page in the list does not recompute it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PageIndex {
+    devices: BTreeMap<String, DeviceEntry>,
+    interruptions: BTreeMap<String, Vec<Loc>>,
+    cable_cores: BTreeMap<String, Vec<(u64, String)>>,
+}
+
+static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
+static PROJECT_INDEX: Query<(), Index> = Query { name: "project_index", run: project_index };
+
+fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
+    let page = db.input::<_, PageIn>("page", &key)?;
+    let symbols = db.input::<_, SymbolsIn>("symbols", &())?;
+    let page = &page.0;
+    let mut idx = PageIndex::default();
+    for w in &page.wires {
+        if !w.cable.is_empty() {
+            idx.cable_cores.entry(w.cable.clone()).or_default().push((w.id, w.core.clone()));
+        }
+    }
+    if !matches!(page.kind, PageKind::Schematic | PageKind::Overview) {
+        return Ok(idx);
+    }
+    for s in &page.symbols {
+        let Some(def) = symbols.0.get(&s.sym) else { continue };
+        let loc = Loc { page: 0, sym_id: s.id, pos: s.pos };
+        if page.kind == PageKind::Overview && def.func != Func::Overview {
+            continue;
+        }
+        match def.func {
+            Func::Interruption => idx.interruptions.entry(s.interruption_key()).or_default().push(loc),
+            Func::Potential | Func::Junction | Func::Graphic => {}
+            _ if s.tag.is_empty() => {}
+            Func::Main { .. } if s.box_role != DeviceBoxRole::Device => idx.devices.entry(s.tag.clone()).or_default().boxes.push(loc),
+            Func::Main { .. } => idx.devices.entry(s.tag.clone()).or_default().mains.push(loc),
+            Func::Aux(_) | Func::Auxiliary => idx.devices.entry(s.tag.clone()).or_default().auxs.push(loc),
+            Func::Terminal | Func::Plc | Func::Plug(_) | Func::Connection => idx.devices.entry(s.tag.clone()).or_default().others.push(loc),
+            Func::Overview => idx.devices.entry(s.tag.clone()).or_default().overviews.push(loc),
+        }
+    }
+    Ok(idx)
+}
+
+fn project_index(db: &Db, _: ()) -> Result<Index, Error> {
+    let keys = db.input::<_, Vec<PageKey>>("page_keys", &())?;
+    let mut idx = Index::default();
+    for (pi, key) in keys.iter().enumerate() {
+        let part = db.get(&PAGE_INDEX, *key)?;
+        let at = |l: &Loc| Loc { page: pi, ..*l };
+        for (cable, cores) in &part.cable_cores {
+            idx.cable_cores.entry(cable.clone()).or_default().extend(cores.iter().map(|(id, core)| (pi, *id, core.clone())));
+        }
+        for (name, locs) in &part.interruptions {
+            idx.interruptions.entry(name.clone()).or_default().extend(locs.iter().map(at));
+        }
+        for (tag, d) in &part.devices {
+            let e = idx.devices.entry(tag.clone()).or_default();
+            e.mains.extend(d.mains.iter().map(at));
+            e.auxs.extend(d.auxs.iter().map(at));
+            e.others.extend(d.others.iter().map(at));
+            e.overviews.extend(d.overviews.iter().map(at));
+            e.boxes.extend(d.boxes.iter().map(at));
+        }
+    }
+    // Same stable contact image as `Index::build`.
+    for dev in idx.devices.values_mut() {
+        dev.auxs.sort_by(|a, b| a.page.cmp(&b.page).then(a.pos.x.total_cmp(&b.pos.x)).then(a.pos.y.total_cmp(&b.pos.y)));
+    }
+    Ok(idx)
+}
+
+/// The query database of the index and the copies of the pages it was fed. A clone is a
+/// snapshot: it keeps the inputs and the results and goes on on its own.
+#[derive(Default, Clone)]
+pub struct IndexDb {
+    db: Db,
+    pages: BTreeMap<PageKey, Arc<Page>>,
+    /// Pages the last build compared with the ones held.
+    compared: usize,
+    /// How many times the index was built, for tests that count the work of idle frames.
+    builds: usize,
+}
+
+impl IndexDb {
+    /// The index of `prj`; only the pages that differ from the last call are read again.
+    pub fn build(&mut self, prj: &Project) -> Index {
+        self.build_changed(prj, None)
+    }
+
+    /// Like [`IndexDb::build`] for a project that differs from the last one by `changes`
+    /// only: a page they do not name is not compared, the symbol table only when they
+    /// name more than pages. `None`: compare everything.
+    pub fn build_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) -> Index {
+        self.compared = 0;
+        self.builds += 1;
+        let ids: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
+        let keyed = ids.len() == prj.pages.len() && !ids.contains(&0);
+        let keys: Vec<PageKey> = prj.pages.iter().enumerate().map(|(i, p)| if keyed { (0, p.id) } else { (1, i as u64) }).collect();
+        // shortcut: inputs of removed pages stay in the database, upgrade when sessions run long on projects that lose many pages.
+        let live: std::collections::BTreeSet<PageKey> = keys.iter().copied().collect();
+        self.pages.retain(|k, _| live.contains(k));
+        if changes.is_none_or(ChangeSet::beyond_pages) {
+            self.db.set_input("symbols", &(), SymbolsIn(prj.symbol_table()), Durability::High);
+        }
+        for (key, page) in keys.iter().zip(&prj.pages) {
+            if changes.is_some_and(|c| !c.page_may_differ(page.id)) && self.pages.contains_key(key) {
+                continue;
+            }
+            self.compared += 1;
+            if self.pages.get(key).is_some_and(|have| **have == *page) {
+                continue;
+            }
+            let copy = Arc::new(page.clone());
+            self.pages.insert(*key, copy.clone());
+            self.db.set_input("page", key, PageIn(copy), Durability::Low);
+        }
+        self.db.set_input("page_keys", &(), keys, Durability::Low);
+        (*self.db.get(&PROJECT_INDEX, ()).expect("the index queries read inputs that are set and are not cancelled")).clone()
+    }
+
+    /// How many times the index was built ([`IndexDb::build`], [`IndexDb::build_changed`]).
+    pub fn builds(&self) -> usize {
+        self.builds
+    }
+
+    /// Pages the last [`IndexDb::build`] compared with the ones held.
+    pub fn compared(&self) -> usize {
+        self.compared
+    }
+
+    /// How often the query of this name ran (`page_index`, `project_index`), for tests.
+    pub fn recomputed(&self, query: &str) -> usize {
+        self.db.recomputed(query)
+    }
+}
+
+#[cfg(test)]
+mod tests;

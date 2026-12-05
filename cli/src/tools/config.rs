@@ -33,6 +33,13 @@ pub static TOOLS: &[Tool] = &[
         run: import_settings,
     },
     Tool {
+        name: "import_plot_styles",
+        help: tr_const!("Takes a plot style table (AutoCAD .ctb or .stb) for the PDF, SVG and HTML output of the project"),
+        params: &[param("path", Kind::Str, tr_const!("Plot style table file (CTB or STB)"))],
+        needs_project: true,
+        run: import_plot_styles,
+    },
+    Tool {
         name: "export_check_scheme",
         help: tr_const!("Writes the check scheme of the project (checks switched off, message levels) to a file"),
         params: &[param("path", Kind::Str, tr_const!("Output file (JSON)"))],
@@ -129,8 +136,18 @@ fn export_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn import_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let taken = openecraft_core::settings_scheme::apply(s.project_mut()?, &text)?;
+    let taken = openecraft_core::settings_scheme::apply(s.legacy_mut()?, &text)?;
     Ok(json!({ "taken": taken }))
+}
+
+fn import_plot_styles(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("path");
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    let table = openecraft_core::plotstyle::parse(&bytes)?;
+    let styles = table.styles.len();
+    let color_dependent = table.color_dependent;
+    s.legacy_mut()?.plot_table = Some(table);
+    Ok(json!({ "styles": styles, "color_dependent": color_dependent }))
 }
 
 fn export_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -142,7 +159,7 @@ fn export_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     openecraft_core::checks::apply_scheme(prj, &text)?;
     Ok(json!({ "disabled": prj.check_settings.disabled, "levels": prj.check_settings.levels.len() }))
 }
@@ -150,7 +167,7 @@ fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let r = openecraft_core::macro_boxes::update(s.project_mut()?, &lib);
+    let r = openecraft_core::macro_boxes::update(s.legacy_mut()?, &lib);
     Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing }))
 }
 
@@ -233,7 +250,7 @@ fn insert_library_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("macros");
     args.insert("macro".into(), json!(text));
-    openecraft_api::builtin::drawing::insert_macro(s.project_mut()?, &Args(&args))
+    openecraft_api::builtin::drawing::insert_macro(s.legacy_mut()?, &Args(&args))
 }
 
 fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -244,14 +261,14 @@ fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         openecraft_core::xlsx::rows_of_csv(String::from_utf8_lossy(&bytes).trim_start_matches('\u{feff}'))
     };
-    let (segments, added, updated) = preplanning::import_rows(s.project_mut()?, &rows)?;
+    let (segments, added, updated) = preplanning::import_rows(s.legacy_mut()?, &rows)?;
     Ok(json!({ "segments_created": segments, "devices_added": added, "devices_updated": updated }))
 }
 
 fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let roots: Vec<u64> = match a.str("segment") {
         Some(p) => {
             let want = p.trim().trim_matches('/');
@@ -271,7 +288,7 @@ fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String
 fn generate_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let g = config::generate(s.project_mut()?, &lib)?;
+    let g = config::generate(s.legacy_mut()?, &lib)?;
     Ok(json!({ "removed": g.removed, "pages": g.pages }))
 }
 

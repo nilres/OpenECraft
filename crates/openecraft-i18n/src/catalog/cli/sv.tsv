@@ -75,7 +75,7 @@ File of the other program, e.g. a project of Elektroplanung (.epr)	Fil från det
 File of the other side (%B of git)	Den andra sidans fil (%B i git)
 File of this side, replaced by the result (%A of git)	Den här sidans fil, ersätts av resultatet (%A i git)
 File to embed	Fil att bädda in
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	Fil som projektet sparas i (.oec; .oecp: ett delat projekt i filens mapp)
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Fil som projektet sparas i (.oec; .oecproj: en projektmapp; .oecp: ett delat projekt i filens mapp)
 File to upload	Fil som ska laddas upp
 File to write	Fil som ska skrivas
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Söker projekt i projektdatabasen eller en mapp: termer åtskilda med ';', var och en nyckel=värde, nyckel~text eller vanlig text
@@ -196,7 +196,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	Produkthuvudgrupp: El
 Profile whose column mapping is used	Profil vars kolumnmappning används
 Project database file (JSON)	Projektdatabasfil (JSON)
 Project database file (JSON) to update	Projektdatabasfil (JSON) som ska uppdateras
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	Projektfil (.oec), index för ett delat projekt (.oecp) eller arkiv (.oecz)
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projektfil (.oec), projektmapp (.oecproj), index för ett delat projekt (.oecp) eller arkiv (.oecz)
 Project file that gets the pages	Projektfil som får sidorna
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektfil som ska skrivas (standard: själva filen; arkiv: bredvid som .oec)
 Project files, separated by ';'	Projektfiler, åtskilda med ';'
@@ -300,6 +300,7 @@ Values to set (name: value; an empty value removes a property)	Värden som ska a
 Variant (default A): another variant of a macro of this name	Variant (standard A): ytterligare en variant av ett makro med detta namn
 Vault user name (signs in)	Vault-användarnamn (loggar in)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecproj (projektmapp i en egen mapp), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beräknar värdena i en projektmall för de angivna parametrarna (märkström, inställningsområden, artiklar) utan att starta ett projekt
 Write the table as CSV to this file	Skriv tabellen som CSV till den här filen
 Writes the check scheme of the project (checks switched off, message levels) to a file	Skriver projektets kontrollschema (avstängda kontroller, meddelandenivåer) till en fil

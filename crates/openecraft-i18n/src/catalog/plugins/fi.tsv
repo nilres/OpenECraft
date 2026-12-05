@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Päivämäärä (VVVV-KK-PP)
 Date of the acceptance	Hyväksynnän päivämäärä
 Default property values	Ominaisuuksien oletusarvot
 Default symbol key	Oletussymbolin avain
-Default value	Oletusarvo
 Define the identifiers in use (default: true)	Määritä käytössä olevat tunnukset (oletus: true)
 Defines a reusable project function definition or changes it	Määrittää uudelleenkäytettävän projektin toimintomäärittelyn tai muuttaa sitä
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Määrittää rakennetunnuksen tai sivuaspektin koodin (dokumenttilaji) tai muuttaa sen kuvausta
@@ -313,7 +312,7 @@ Figure	Tunnusluku
 File to write (xlsx)	Kirjoitettava tiedosto (xlsx)
 Files cannot be written here: leave out the path to get the content	Tiedostoja ei voi kirjoittaa tässä: jätä polku pois saadaksesi sisällön
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Etsii ja korvaa tekstiä kaikkien (suodatettujen) rivien sarakkeessa; ilman hakutekstiä sarake täytetään korvaavalla tekstillä
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Etsii tekstiä koko projektista: sivut, laitetunnukset, toimintotekstit, vapaat tekstit, johtonumerot, riviliittimet, kaapelit, osat, kuvaukset
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Etsii tekstiä koko projektista: sivut, laitetunnukset, toimintotekstit, vapaat tekstit, johtonumerot, riviliittimet, kaapelit, osat, kuvaukset ja määriteltyjen ominaisuuksien arvot
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Etsii kotelojärjestelmän pienimmän vakiokoon, johon asennus mahtuu, ja käyttää sitä
 Fingerprint of the message as shown by check	Ilmoituksen sormenjälki sellaisena kuin check sen näyttää
 First address of the subnet, e.g. 192.168.0.0	Aliverkon ensimmäinen osoite, esim. 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei k
 Only shows what would change	Näyttää vain, mikä muuttuisi
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Vain nämä tunnuskirjaimet (pilkuilla erotettuina, esim. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Vain nämä lajit pilkuilla erotettuina: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Vain nämä lajit pilkuilla erotettuina: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
 Only these pages (names separated by commas)	Vain nämä sivut (nimet pilkuilla erotettuina)
 Only this part number	Vain tämä osanumero
@@ -718,7 +717,6 @@ Page name (default: next number)	Sivun nimi (oletus: seuraava numero)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
 Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
-Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)
 Panel layout checks	Kaappiasennuksen tarkistukset
 Panel manufacturing	Kaappivalmistus
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	Ilmoituksen teksti, sä
 The name must not be empty	Nimi ei saa olla tyhjä
 The number of copies must be between 1 and 100	Kopioiden määrän on oltava välillä 1 ja 100
 The number of cores must be from 1 to 60	Johdinten määrän on oltava 1–60
+The page is released	Sivu on vapautettu
 The plinth height must not be negative	Sokkelin korkeus ei saa olla negatiivinen
 The plot frame {} is in use	Piirustuskehys {} on käytössä
 The plugin program did not answer within {} s and was stopped	Laajennusohjelma ei vastannut {} sekunnissa, ja se pysäytettiin
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc tai xlpe
 sequential, page_column, potential or format	sequential, page_column, potential tai format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium tai plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date tai link (oletus text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link tai quantity (oletus text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt tai it
 too long	liian pitkä
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (oletus), ladder, trunking, conduit, drag_chain, buried tai free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is the source language	{} on lähdekieli
 {} must be at least {}	{} on oltava vähintään {}
 {} must be between {} and {}	{} on oltava välillä {} ja {}
-{} must not be negative	{} ei saa olla negatiivinen
 {} of job {} changed since the hand-off	Työn {1} {0} on muuttunut luovutuksen jälkeen
 {} segments need {} bends	{} osuutta tarvitsee {} taivutusta
 {} would stand outside the room {}	{} jäisi tilan {} ulkopuolelle

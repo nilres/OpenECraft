@@ -427,7 +427,7 @@ Device list	Laiteluettelo
 Device marker	Laitekilpi
 Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
 Device tag {} must not contain blanks or the separators ; | ,	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | ,
-Device tag {} must start with -, = or +	Tunnuksen {} on alettava merkillä -, = tai +
+Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -, =, + tai #
 Device {} already exists	Laite {} on jo olemassa
 Device {} does not exist	Laitetta {} ei ole olemassa
 Devices and connection points	Laitteet ja liitäntäpisteet
@@ -1115,7 +1115,6 @@ No such object: {}	Objektia ei ole: {}
 No surge protective device at the supply (IEC 60364-4-44)	Syötössä ei ole ylijännitesuojaa (IEC 60364-4-44)
 No template of the user is named {}	Käyttäjän malleista mikään ei ole nimeltään {}
 No terminal {}	Ei riviliitintä {}
-No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
 No wires at the pins of {}	Liittimen {} nastoissa ei ole johtimia
 Nominal discharge current	Nimellispurkausvirta
 Non-return valve	Takaiskuventtiili
@@ -1272,6 +1271,8 @@ Page order	Sivujärjestys
 Page property of the property database (by key)	Ominaisuustietokannan sivuominaisuus (avaimen perusteella)
 Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
+Page {} is locked	Sivu {} on lukittu
+Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Page {} is released: unlock it to rename its devices	Sivu {} on vapautettu: avaa sen lukitus nimetäksesi sen laitteet uudelleen
 Page {} shows an enclosure that no longer exists	Sivu {} näyttää kotelon, jota ei enää ole
 Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olemassa
@@ -1292,7 +1293,6 @@ Panel layout settings	Kaappiasennuksen asetukset
 Panel legend	Kaapin selite
 Parallel to the roof on roof hooks	Katon suuntaisesti kattokoukuilla
 Part accessories	Osien lisävarusteet
-Part data is maintained in the parts management	Osien tietoja ylläpidetään osien hallinnassa
 Part description	Osan kuvaus
 Part differs	Osa poikkeaa
 Part note	Osan huomautus
@@ -1607,7 +1607,6 @@ Second	Sekunti
 Second end only	Vain toinen pää
 Secondary voltage	Toisiojännite
 Segregation: {} run together with power conductors over {} mm	Erottelu: {} kulkevat teholinjojen kanssa {} mm:n matkalla
-Selection list	Valintaluettelo
 Selective up to (A)	Selektiivinen enintään (A)
 Selectivity	Selektiivisyys
 Selector switch (NFPA)	Valintakytkin (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The file is damaged or not a project of Elektroplanung	Tiedosto on vioittunut tai se ei ole Elektroplanung-projekti
 The file is empty	Tiedosto on tyhjä
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, menetetään tallennettaessa
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, voivat kadota tallennettaessa
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Tiedosto on kirjoitettu uudemmalla OpenECraft-versiolla (muoto {}), jota tämä versio ei osaa lukea. Päivitä OpenECraft avataksesi sen. ({})
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
 The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio

@@ -144,3 +144,23 @@ fn doors_and_windows_open_either_way_or_slide() {
     assert!(run(&mut s, "set_wall_opening", json!({ "room": "+ROOM1", "id": id, "opens": "upwards" })).is_err());
     assert!(run(&mut s, "add_wall_opening", json!({ "room": "+ROOM1", "kind": "penetration", "wall": "wall2", "opens": "left_in" })).is_err());
 }
+
+#[test]
+fn the_room_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "add_room", json!({ "name": "+ROOM1", "width": 5000, "depth": 4000, "height": 3000, "x": 1000, "z": 2000 }), true, &[]);
+    let prj = step(&p, &prj, "set_room", json!({ "room": "+ROOM1", "height": 2900 }), true, &[]);
+    let prj = step(&p, &prj, "place_in_room", json!({ "enclosure": "+CAB1", "room": "+ROOM1", "x": 800, "z": 100 }), true, &[]);
+    let prj = step(&p, &prj, "add_wall_profile", json!({ "room": "+ROOM1", "kind": "rail", "face": "wall1", "x1": 2900, "y1": 1040, "x2": 3400, "y2": 1040 }), true, &[]);
+    let prj = step(&p, &prj, "mount_on_wall", json!({ "room": "+ROOM1", "device": "-K1", "face": "wall1", "x": 3000, "y": 1000 }), true, &[]);
+    let prj = step(&p, &prj, "add_wall_opening", json!({ "room": "+ROOM1", "kind": "window", "wall": "wall2", "x": 500, "width": 800, "sill": 1000 }), true, &[]);
+    let id = prj.layout.enclosures.iter().find(|e| e.name == "+ROOM1").unwrap().items.iter().find(|i| i.opening == Opening::Window).unwrap().id;
+    let prj = step(&p, &prj, "set_wall_opening", json!({ "room": "+ROOM1", "id": id, "width": 900 }), true, &[]);
+    let prj = step(&p, &prj, "add_inner_wall", json!({ "room": "+ROOM1", "x1": 2000, "z1": 0, "x2": 2000, "z2": 2000 }), true, &[]);
+    let prj = step(&p, &prj, "set_inner_wall", json!({ "room": "+ROOM1", "wall": "inner1", "offset": 500, "thickness": 150 }), true, &[]);
+    let prj = step(&p, &prj, "add_pipe_run", json!({ "room": "+ROOM1", "face": "wall1", "points": [[500, 800], [4000, 800], [4000, 1500]] }), true, &[]);
+    let prj = step(&p, &prj, "add_room", json!({ "name": "+ROOM2" }), true, &[]);
+    let prj = step(&p, &prj, "set_room_outline", json!({ "room": "+ROOM2", "corners": "0,0; 6000,0; 6000,6000; 3000,6000; 3000,3000; 0,3000" }), true, &[]);
+    step(&p, &prj, "set_room_wall", json!({ "room": "+ROOM2", "wall": 2, "offset": 500 }), true, &[]);
+}

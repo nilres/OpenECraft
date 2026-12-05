@@ -427,7 +427,7 @@ Device list	Cihaz listesi
 Device marker	Cihaz işareti
 Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
 Device tag {} must not contain blanks or the separators ; | ,	{} etiketi boşluk veya ; | , ayırıcılarını içeremez
-Device tag {} must start with -, = or +	{} etiketi -, = veya + ile başlamalıdır
+Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil
 Devices and connection points	Cihazlar ve bağlantı noktaları
@@ -1115,7 +1115,6 @@ No such object: {}	Böyle bir nesne yok: {}
 No surge protective device at the supply (IEC 60364-4-44)	Beslemede aşırı gerilim koruma cihazı yok (IEC 60364-4-44)
 No template of the user is named {}	{} adında bir kullanıcı şablonu yok
 No terminal {}	{} klemensi yok
-No user defined property {}	{} kullanıcı tanımlı özelliği yok
 No wires at the pins of {}	{} pinlerinde tel yok
 Nominal discharge current	Nominal deşarj akımı
 Non-return valve	Çek valf
@@ -1272,6 +1271,8 @@ Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
+Page {} is locked	Sayfa {} kilitli
+Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
 Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
@@ -1292,7 +1293,6 @@ Panel layout settings	Pano yerleşimi ayarları
 Panel legend	Pano lejantı
 Parallel to the roof on roof hooks	Çatı kancaları üzerinde çatıya paralel
 Part accessories	Parça aksesuarları
-Part data is maintained in the parts management	Parça verileri parça yönetiminde tutulur
 Part description	Parça açıklaması
 Part differs	Parça farklı
 Part note	Parça notu
@@ -1607,7 +1607,6 @@ Second	Saniye
 Second end only	Yalnızca ikinci uç
 Secondary voltage	Sekonder gerilim
 Segregation: {} run together with power conductors over {} mm	Ayırma: {}, {} mm boyunca güç iletkenleriyle birlikte geçiyor
-Selection list	Seçim listesi
 Selective up to (A)	Şu değere kadar seçici (A)
 Selectivity	Seçicilik
 Selector switch (NFPA)	Seçici şalter (NFPA)
@@ -1877,6 +1876,7 @@ The embedded document {} is damaged	Gömülü belge {} hasarlı
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Dosya daha yeni bir sürümle yazılmış (format {}): bu sürümün tanımadığı veriler kaydederken kaybolur
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Dosya daha yeni bir sürümle yazılmış (format {}): bu sürümün tanımadığı veriler kaydederken kaybolabilir
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Dosya, bu sürümün okuyamadığı daha yeni bir OpenECraft sürümüyle (biçim {}) yazılmış. Açmak için OpenECraft'ı güncelleyin. ({})
 The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır

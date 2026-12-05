@@ -134,6 +134,9 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         }
         _ => m.merge(base.as_ref(), &ours, &theirs),
     };
+    // The pages are files of their own and name their identifiers by the id of a row: a row one
+    // side dropped as unused may be named by a page of the other side.
+    let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     Ok(Merged { content: super::line(&merged)?, conflicts: m.conflicts })
 }
 
@@ -247,6 +250,74 @@ impl Merge {
     }
 }
 
+/// The rows of the structure management ([`crate::model::structure`]) of a node.
+fn segments(node: &Node) -> &[Node] {
+    match node {
+        Node::Map(fields) => match fields.iter().find(|(k, _)| k == "segments") {
+            Some((_, Node::List(rows))) => rows,
+            _ => &[],
+        },
+        _ => &[],
+    }
+}
+
+fn number(row: &Node, name: &str) -> u64 {
+    match row {
+        Node::Map(fields) => fields.iter().find(|(k, _)| k == name).and_then(|(_, v)| if let Node::Value(Value::Number(n)) = v { n.as_u64() } else { None }).unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// The row without its definition: what a row a side removed deliberately comes back as.
+fn undefined(row: &Node) -> Node {
+    match row {
+        Node::Map(fields) => Node::Map(fields.iter().filter(|(k, _)| k != "defined" && k != "description").cloned().collect()),
+        other => other.clone(),
+    }
+}
+
+/// The merged structure file with every row back that a side still had (a defined one without
+/// its definition: the removal stands, the next save drops the row when no page names it,
+/// losing it would lose the structure of a page that does), and the rows above a row that is
+/// there (a level without the level above would read as a top level).
+fn keep_rows(merged: Node, sides: &[&Node], base: Option<&Node>) -> Node {
+    let Node::Map(mut fields) = merged else { return merged };
+    let Some(at) = fields.iter().position(|(k, _)| k == "segments") else {
+        // Nothing merged to keep rows in: a side with rows, none in the result.
+        if sides.iter().all(|side| segments(side).is_empty()) {
+            return Node::Map(fields);
+        }
+        fields.push(("segments".into(), Node::List(Vec::new())));
+        return keep_rows(Node::Map(fields), sides, base);
+    };
+    let Node::List(rows) = &mut fields[at].1 else { return Node::Map(fields) };
+    let mut present: std::collections::BTreeSet<u64> = rows.iter().map(|r| number(r, "id")).collect();
+    let before = rows.len();
+    let from = |id: u64| sides.iter().copied().chain(base).flat_map(segments).find(|r| number(r, "id") == id).cloned();
+    for row in sides.iter().flat_map(|side| segments(side)) {
+        let id = number(row, "id");
+        if id != 0 && present.insert(id) {
+            rows.push(undefined(row));
+        }
+    }
+    let mut i = 0;
+    while i < rows.len() {
+        let parent = number(&rows[i], "parent");
+        if parent != 0 && !present.contains(&parent) {
+            if let Some(row) = from(parent) {
+                present.insert(parent);
+                rows.push(undefined(&row));
+            }
+        }
+        i += 1;
+    }
+    if rows.len() > before {
+        // As the writer orders them: by aspect, then id.
+        rows.sort_by_key(|r| (number(r, "aspect"), number(r, "id")));
+    }
+    Node::Map(fields)
+}
+
 fn fields(map: &[(String, Node)]) -> Entries<'_> {
     map.iter().map(|(k, v)| (k.clone(), v)).collect()
 }
@@ -263,15 +334,20 @@ fn keyed(list: &[Node], names: bool) -> Option<Entries<'_>> {
     }
 }
 
-/// The records of a list by their `id`; none if a record has none or ids repeat.
+/// The records of a list by their `id`; none if a record has none or ids repeat. A
+/// property row has none: it is named by its object, property and index.
 fn by_id(list: &[Node]) -> Option<Entries<'_>> {
     let mut seen = BTreeSet::new();
     list.iter()
         .map(|node| {
             let Node::Map(fields) = node else { return None };
-            let id = match fields.iter().find(|(k, _)| k == "id")? {
-                (_, Node::Value(Value::Number(n))) => n.to_string(),
-                _ => return None,
+            let number = |name: &str| match fields.iter().find(|(k, _)| k == name) {
+                Some((_, Node::Value(Value::Number(n)))) => Some(n.to_string()),
+                _ => None,
+            };
+            let id = match number("id") {
+                Some(id) => id,
+                None => format!("row:{}.{}.{}", number("object")?, number("prop")?, number("index").unwrap_or_else(|| "0".into())),
             };
             seen.insert(id.clone()).then_some((id, node))
         })

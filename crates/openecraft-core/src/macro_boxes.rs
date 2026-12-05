@@ -27,6 +27,7 @@ fn library_macro(lib: &MacroLibrary, b: &MacroBox) -> Option<Macro> {
 /// Places a window macro at `at` on a page, records the box and draws the automatic
 /// connections of its items ([`connect`]); returns the ids of the placed items.
 pub fn place(prj: &mut Project, page_i: usize, m: &Macro, values: &BTreeMap<String, String>, at: crate::geom::P) -> BTreeSet<u64> {
+    crate::macros::import_properties(prj, m, false);
     let ids = ops::paste(prj, page_i, &m.resolve(values), at);
     let id = record(prj, page_i, m, values, &ids);
     connect(prj, page_i, id, m, &ids, false);
@@ -142,7 +143,7 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
         for s in prj.pages[pi].symbols.iter_mut().filter(|s| ids.contains(&s.id) && !s.tag.is_empty()) {
             let rel = s.pos - at;
             if let Some((_, _, tag)) = old_tags.iter().find(|(sym, q, _)| *sym == s.sym && (q.x - rel.x).abs() < 1.0 && (q.y - rel.y).abs() < 1.0) {
-                s.tag = tag.clone();
+                s.set_tag(tag.clone());
             }
         }
         let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };
@@ -164,6 +165,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         return Err(openecraft_i18n::tr("The macro box has no items left").into());
     }
     let mut m = crate::macros::from_selection(&prj.pages[page_i], &items, &b.name);
+    m.include_properties(prj);
     if let Some(old) = lib.get(&b.name) {
         m.category = old.category.clone();
         m.description = old.description.clone();

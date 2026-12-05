@@ -427,7 +427,7 @@ Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | ,	Marcajul {} nu poate conține spații sau separatorii ; | ,
-Device tag {} must start with -, = or +	Marcajul {} trebuie să înceapă cu -, = sau +
+Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
 Devices and connection points	Dispozitive și puncte de conexiune
@@ -1115,7 +1115,6 @@ No such object: {}	Nu există obiectul: {}
 No surge protective device at the supply (IEC 60364-4-44)	Niciun dispozitiv de protecție la supratensiune la alimentare (IEC 60364-4-44)
 No template of the user is named {}	Niciun șablon al utilizatorului nu se numește {}
 No terminal {}	Nicio bornă {}
-No user defined property {}	Nu există proprietatea definită de utilizator {}
 No wires at the pins of {}	Niciun fir la pinii lui {}
 Nominal discharge current	Curent nominal de descărcare
 Non-return valve	Supapă de reținere
@@ -1272,6 +1271,8 @@ Page order	Ordinea paginilor
 Page property of the property database (by key)	Proprietate de pagină din baza de date de proprietăți (după cheie)
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
+Page {} is locked	Pagina {} este blocată
+Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
@@ -1292,7 +1293,6 @@ Panel layout settings	Setări amplasare în tablou
 Panel legend	Legendă tablou
 Parallel to the roof on roof hooks	Paralel cu acoperișul pe cârlige de acoperiș
 Part accessories	Accesorii ale articolelor
-Part data is maintained in the parts management	Datele articolelor sunt gestionate în administrarea articolelor
 Part description	Descriere articol
 Part differs	Articol diferit
 Part note	Notă articol
@@ -1607,7 +1607,6 @@ Second	Secundă
 Second end only	Doar al doilea capăt
 Secondary voltage	Tensiune secundară
 Segregation: {} run together with power conductors over {} mm	Separare: {} trec împreună cu conductoare de putere pe {} mm
-Selection list	Listă de selecție
 Selective up to (A)	Selectiv până la (A)
 Selectivity	Selectivitate
 Selector switch (NFPA)	Comutator selector (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pierd la salvare
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pot pierde la salvare
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Fișierul a fost scris de o versiune mai nouă de OpenECraft (format {}) pe care această versiune nu o poate citi. Actualizați OpenECraft pentru a-l deschide. ({})
 The first column must be Key	Prima coloană trebuie să fie Key
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă

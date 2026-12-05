@@ -46,16 +46,16 @@ impl ModelOptions {
         self.options.iter().find(|o| o.members.contains(&id))
     }
 
-    /// Largest id of the parked content.
-    pub fn max_id(&self) -> u64 {
-        let mut max = 0;
+    /// All ids of the parked content.
+    pub fn ids(&self) -> Vec<u64> {
+        let mut ids = Vec::new();
         for p in self.options.iter().flat_map(|o| &o.parked) {
-            max = max.max(p.item.id());
+            ids.push(p.item.id());
             if let Item::Page(pg) = &p.item {
-                max = max.max(page_max_id(pg));
+                ids.extend(item_ids(pg));
             }
         }
-        max
+        ids
     }
 
     /// Parked content on or of the given pages (option names).
@@ -63,21 +63,6 @@ impl ModelOptions {
         let on = |p: &Parked| pages.contains(&p.page) && !matches!(p.item, Item::Page(_)) || pages.contains(&p.item.id());
         self.options.iter().filter(|o| o.parked.iter().any(on)).map(|o| o.name.as_str()).collect()
     }
-}
-
-fn page_max_id(pg: &Page) -> u64 {
-    let mut ids = vec![pg.id];
-    ids.extend(pg.symbols.iter().map(|x| x.id));
-    ids.extend(pg.wires.iter().map(|x| x.id));
-    ids.extend(pg.texts.iter().map(|x| x.id));
-    ids.extend(pg.shapes.iter().map(|x| x.id));
-    ids.extend(pg.dimensions.iter().map(|x| x.id));
-    ids.extend(pg.images.iter().map(|x| x.id));
-    ids.extend(pg.conn_defs.iter().map(|x| x.id));
-    ids.extend(pg.cable_defs.iter().map(|x| x.id));
-    ids.extend(pg.junctions.iter().map(|x| x.id));
-    ids.extend(pg.structure_boxes.iter().map(|x| x.id));
-    ids.into_iter().max().unwrap_or(0)
 }
 
 /// Ids of a page's items (not the page itself).

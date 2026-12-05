@@ -27,7 +27,7 @@ fn import_dictionary(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, Some(path)) => std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?,
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "path")),
     };
-    let n = translation::from_csv(s.project_mut()?, &text)?;
+    let n = translation::from_csv(s.legacy_mut()?, &text)?;
     let mut v = list(s.project()?)?;
     v["imported"] = n.into();
     Ok(v)

@@ -39,7 +39,7 @@ pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {
 
 impl App {
     pub(super) fn xref_body(&mut self, ui: &mut egui::Ui) {
-        let x = &mut self.session.prj.xref;
+        let x = &mut self.session.prj.legacy_mut().xref;
         ui.scope(|ui| {
             egui::Grid::new("xref").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Prefix"));

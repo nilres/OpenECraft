@@ -56,7 +56,7 @@ fn the_pages_of_the_site_are_complete() {
     }
     // The pages the links of the content files may lead to.
     let examples: Vec<String> = openecraft_core::sample::EXAMPLES.iter().map(|e| format!("examples/{}/", crate::examples::slug(e))).collect();
-    let site: Vec<String> = folders.iter().map(|f| format!("{f}/")).chain(["", "compare/", "panel-builders/", "electricians/", "education/", "symbols/", "examples/"].map(String::from)).chain(examples.iter().cloned()).collect();
+    let site: Vec<String> = folders.iter().map(|f| format!("{f}/")).chain(["", "compare/", "panel-builders/", "electricians/", "education/", "symbols/", "examples/", "reference/properties/"].map(String::from)).chain(examples.iter().cloned()).collect();
     let mut titles = std::collections::BTreeSet::new();
     for content in &contents {
         let name = &content.folder;

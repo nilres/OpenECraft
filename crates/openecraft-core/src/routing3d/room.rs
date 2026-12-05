@@ -39,7 +39,7 @@ pub(super) fn hangs(prj: &Project, ci: usize) -> bool {
 
 
 /// How far outside its cable gland a route through the room starts, mm.
-const OUTSIDE: f32 = 60.0;
+pub const OUTSIDE: f32 = 60.0;
 /// Smallest edge of the cells of a room's grid, mm: rooms are large, their routes
 /// run along walls and pipe runs.
 pub const ROOM_GRID: f32 = 50.0;

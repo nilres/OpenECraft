@@ -377,3 +377,60 @@ fn floor_plans_under_levels() {
     assert!(run(&mut s, "detect_floor_plan", lvl).unwrap_err().contains("no floor plan"));
     assert_eq!(s.project().unwrap().layout.enclosures.len(), 2);
 }
+
+#[test]
+fn the_building_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(new_session().project().unwrap().clone());
+    c.step("add_building", json!({ "name": "+H1", "x": 30000, "z": 0 }));
+    c.step("add_level", json!({ "building": "+H1" }));
+    c.prepare("add_room", json!({ "name": "+EG", "building": "+H1", "level": "L0", "x": 0, "z": 0, "width": 8000, "depth": 6000 }));
+    c.prepare("add_room", json!({ "name": "+DG", "building": "+H1", "level": "L1", "x": 0, "z": 0, "width": 8000, "depth": 6000 }));
+    c.step("set_building", json!({ "building": "+H1", "x": 31000 }));
+    c.step("set_level", json!({ "building": "+H1", "level": "L1", "name": "Attic" }));
+    c.step("place_on_level", json!({ "room": "+EG", "building": "+H1", "level": "L0", "x": 500, "z": 0 }));
+    c.step("add_shaft", json!({ "building": "+H1", "x": 3000, "z": 2000 }));
+    c.step("set_shaft", json!({ "building": "+H1", "shaft": "S1", "width": 400 }));
+    c.step("add_stair", json!({ "building": "+H1", "x": 1000, "z": 5000, "kind": "quarter_landing", "turn": "right" }));
+    c.step("set_stair", json!({ "building": "+H1", "stair": "ST1", "width": 800 }));
+    c.step("add_roof", json!({ "building": "+H1", "shape": "gable", "eaves": 4000, "pitch": 40 }));
+    c.step("add_roof_window", json!({ "building": "+H1", "roof": "R1" }));
+    let window = c.prj.layout.buildings[0].roofs[0].windows[0].id;
+    c.step("set_roof_window", json!({ "building": "+H1", "roof": "R1", "window": window, "width": 1140 }));
+    c.step("add_pv_array", json!({ "building": "+H1", "roof": "R1", "columns": 5 }));
+    c.step("set_pv_array", json!({ "building": "+H1", "roof": "R1", "array": "PV1", "columns": 4 }));
+    c.prepare("place_part", json!({ "page": "1", "part": "GEN.INV-PV-10KW", "x": 200, "y": 100 }));
+    c.step("add_pv_string", json!({ "building": "+H1", "roof": "R1", "array": "PV1" }));
+    c.step("set_pv_string", json!({ "building": "+H1", "roof": "R1", "array": "PV1", "string": "S1", "series": 5, "parallel": 2 }));
+    c.step("pv_strings", json!({ "t_min": -30 }));
+    c.step("set_roof", json!({ "building": "+H1", "roof": "R1", "shape": "flat" }));
+    c.step("add_earth_electrode", json!({ "building": "+H1", "kind": "foundation" }));
+    c.step("set_earth_electrode", json!({ "building": "+H1", "electrode": "E1", "name": "Foundation" }));
+    c.step("set_lightning_protection", json!({ "building": "+H1", "class": 2 }));
+    c.step("add_air_rod", json!({ "building": "+H1", "height": 2000 }));
+    c.step("set_air_rod", json!({ "building": "+H1", "rod": "F1", "height": 1000 }));
+    // Links between buildings and the plot.
+    for k in 1..=2 {
+        c.step("add_building", json!({ "name": format!("+B{k}"), "x": 60000 + 20000 * k, "z": 0 }));
+        c.prepare("add_room", json!({ "name": format!("+R{k}"), "building": format!("+B{k}") }));
+        c.prepare("add_wall_opening", json!({ "room": format!("+R{k}"), "kind": "entry", "wall": "wall3" }));
+    }
+    c.step("add_site_link", json!({ "from": "+R1", "to": "+R2", "kind": "conduit", "points": [[2000, 6000]] }));
+    c.step("set_site_link", json!({ "link": "SL1", "kind": "bridge", "length": 25000 }));
+    c.step("set_plot", json!({ "outline": [[0, -10000], [200000, -10000], [200000, 20000], [0, 20000]], "name": "Flur 3" }));
+    c.step("set_reference_point", json!({ "x": 100000, "z": 0, "easting": 32512000.5, "northing": 5812000.25, "height": 50, "crs": "EPSG:25832" }));
+    // The floor plan of a level.
+    let id = c.prj.layout.buildings[1].levels[0].id;
+    let mut img = openecraft_core::raster::Gray::new(600, 400, 240);
+    for (lo, hi) in [([50, 50], [550, 80]), ([50, 320], [550, 350]), ([50, 50], [80, 350]), ([520, 50], [550, 350]), ([290, 80], [302, 320])] {
+        img.fill(lo, hi, 170);
+    }
+    img.fill([290, 180], [302, 270], 240);
+    floorplan::set_plan(&mut c.prj, id, Some(floorplan::new_plan("plan.png", &img, 0.5))).unwrap();
+    let lvl = json!({ "building": "+B1", "level": "L0" });
+    c.step("set_floor_plan", json!({ "building": "+B1", "level": "L0", "x": 1000 }));
+    c.step("calibrate_floor_plan", json!({ "building": "+B1", "level": "L0", "points": [[50, 60], [550, 60]], "distance": 5000 }));
+    c.step("detect_floor_plan", json!({ "building": "+B1", "level": "L0", "min_room": 0.5 }));
+    c.step("trace_floor_plan", lvl);
+    c.covers(CTX_COMMANDS);
+}

@@ -2,7 +2,7 @@
 //! schematic pages: `cargo run --release -p openecraft-api --example scale -- 1000`.
 
 use openecraft_api::Plugins;
-use openecraft_core::analysis::{Analysis, Cache};
+use openecraft_core::analysis::QueryDb;
 use openecraft_core::model::{PageKind, Project};
 use std::time::Instant;
 
@@ -14,9 +14,9 @@ fn main() {
     println!("{} pages, {symbols} symbols, {wires} wires", prj.pages.len());
     let plugins = Plugins::new(Vec::<String>::new());
 
-    let mut cache = Cache::default();
+    let mut cache = QueryDb::default();
     let t = Instant::now();
-    let an = Analysis::build_with(&prj, &mut cache);
+    let an = cache.analyse(&prj);
     println!("analysis: {:?}", t.elapsed());
     profile(&prj);
     let t = Instant::now();
@@ -38,15 +38,17 @@ fn main() {
     let page = changed.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap_or(0);
     changed.pages[page].wires.pop();
     let t = Instant::now();
-    let an = Analysis::build_with(&changed, &mut cache);
+    let an = cache.analyse(&changed);
     println!("analysis after a change of one page: {:?} ({} page scans)", t.elapsed(), cache.scanned());
     let t = Instant::now();
     plugins.check(&changed, &an);
     println!("checks after a change of one page: {:?}", t.elapsed());
-    let mut scans = openecraft_core::netlist::Scans::default();
-    openecraft_core::netlist::Netlist::build_with(&prj, true, &mut scans);
+    let mut nets = openecraft_core::netlist::NetQueries::default();
+    nets.sync(&prj);
+    nets.netlists(&prj);
     let t = Instant::now();
-    openecraft_core::netlist::Netlist::build_with(&changed, true, &mut scans);
+    nets.sync(&changed);
+    nets.netlists(&changed);
     println!("  netlist after a change of one page: {:?}", t.elapsed());
 }
 
@@ -95,7 +97,7 @@ fn large_project(pages: usize) -> Project {
             for s in &mut p.symbols {
                 s.id = prj.new_id();
                 if s.tag.starts_with('-') {
-                    s.tag = format!("=C{n}{}", s.tag);
+                    s.set_tag(format!("=C{n}{}", s.tag));
                 }
             }
             for w in &mut p.wires {

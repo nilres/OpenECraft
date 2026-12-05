@@ -94,6 +94,7 @@ impl App {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {
                     // Saving goes back to the vault (Check in project), not to a local file.
+                    self.opened_newer = conv.newer().then_some(conv.from);
                     self.replace_project(prj, None);
                     let folder = if file.parent_folder_id.is_empty() { self.vault.folder() } else { file.parent_folder_id.clone() };
                     self.vault.origin = Some(Origin { folder, name: file.name.clone() });
@@ -106,7 +107,7 @@ impl App {
             Use::Model => {
                 let number = self.vault_ui.model_part.clone();
                 let kind = if file.name.to_lowercase().ends_with(".svg") { ModelKind::Front2d } else { ModelKind::Mesh3d };
-                let part = self.session.prj.parts.iter_mut().chain(self.parts_db.parts.iter_mut()).find(|p| p.number == number);
+                let part = self.session.prj.legacy_mut().parts.iter_mut().chain(self.parts_db.parts.iter_mut()).find(|p| p.number == number);
                 let msg = match part {
                     Some(part) => pe::apply_model(part, kind, &file.name, &bytes).unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e)),
                     None => tr_fmt!("Model import failed: {}", tr_fmt!("part {} not found", number)),
@@ -385,7 +386,7 @@ impl App {
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
         match what {
-            What::Project => Ok(self.session.prj.to_json().into_bytes()),
+            What::Project => self.session.refuse_write().map(|()| self.session.prj.to_json().into_bytes()),
             What::Export(name) => {
                 let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
                 let mut extra = Map::new();
@@ -397,7 +398,8 @@ impl App {
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
-                Ok(integration::export(&mut self.session.prj, &self.session.analysis, c, &today).into_bytes())
+                self.session.analysis_now(&self.plugins);
+                Ok(integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today).into_bytes())
             }
         }
     }
@@ -428,7 +430,7 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 }
             }
-            Action::CheckIn => self.check_in_project(),
+            Action::CheckIn => self.check_in_project(ctx),
             Action::SyncItems => {
                 let numbers = self.session.prj.parts.iter().map(|p| p.number.clone()).collect();
                 self.vault.lookup_items(numbers);
@@ -438,9 +440,12 @@ impl App {
 
     /// Checks the main project in as a new version of the file it was opened from,
     /// whichever window is in front.
-    pub(super) fn check_in_project(&mut self) {
+    pub(super) fn check_in_project(&mut self, ctx: &egui::Context) {
         self.with_main(|app| {
             let Some(o) = app.vault.origin.clone() else { return };
+            if let Err(e) = app.session.refuse_write() {
+                return app.notify_warning(ctx, e);
+            }
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
             app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);

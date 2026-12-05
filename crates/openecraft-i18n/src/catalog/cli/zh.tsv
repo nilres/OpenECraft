@@ -71,7 +71,7 @@ File id (see the attachments of parts_get)	文件 ID（参见 parts_get 的 atta
 File name in the vault	Vault 中的文件名
 File of the other program, e.g. a project of Elektroplanung (.epr)	其他程序的文件，例如 Elektroplanung 项目 (.epr)
 File to embed	要嵌入的文件
-File to save the project to (.oec; .oecp: a split project in the folder of the file)	保存项目的文件（.oec；.oecp：在该文件所在文件夹中的拆分项目）
+File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	保存项目的文件（.oec；.oecproj：项目文件夹；.oecp：在该文件所在文件夹中的拆分项目）
 File to upload	要上传的文件
 File to write	要写入的文件
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	在项目数据库或文件夹中查找项目：各条件以 ';' 分隔，每个条件为 键=值、键~文本 或纯文本
@@ -190,7 +190,7 @@ Product top group: Electrical, Fluid, Mechanics or Process	产品主组：Electr
 Profile whose column mapping is used	使用其列映射的配置文件
 Project database file (JSON)	项目数据库文件 (JSON)
 Project database file (JSON) to update	要更新的项目数据库文件 (JSON)
-Project file (.oec), index of a split project (.oecp) or archive (.oecz)	项目文件（.oec）、拆分项目的索引（.oecp）或归档（.oecz）
+Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	项目文件（.oec）、项目文件夹（.oecproj）、拆分项目的索引（.oecp）或归档（.oecz）
 Project file that gets the pages	接收这些页的项目文件
 Project file to write (default: the file itself; archives: next to it as .oec)	要写入的项目文件（默认：文件本身；归档：在其旁边另存为 .oec）
 Project files, separated by ';'	项目文件，以 ';' 分隔
@@ -293,6 +293,7 @@ Values to set (name: value; an empty value removes a property)	要设置的值�
 Variant (default A): another variant of a macro of this name	变体（默认 A）：同名宏的另一个变体
 Vault user name (signs in)	Vault 用户名（用于登录）
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
+What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecproj（单独文件夹中的项目文件夹）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目
 Write the table as CSV to this file	将表格以 CSV 格式写入此文件
 Writes the check scheme of the project (checks switched off, message levels) to a file	将项目的检查方案（已关闭的检查、消息级别）写入文件

@@ -427,7 +427,7 @@ Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
 Device tag {} must not contain blanks or the separators ; | ,	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | ,
-Device tag {} must start with -, = or +	Beteckningen {} måste börja med -, = eller +
+Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte
 Devices and connection points	Apparater och anslutningspunkter
@@ -1115,7 +1115,6 @@ No such object: {}	Inget sådant objekt: {}
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
-No user defined property {}	Ingen användardefinierad egenskap {}
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
@@ -1272,6 +1271,8 @@ Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
+Page {} is locked	Sida {} är låst
+Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
@@ -1292,7 +1293,6 @@ Panel layout settings	Inställningar för skåplayout
 Panel legend	Teckenförklaring för skåp
 Parallel to the roof on roof hooks	Parallellt med taket på takkrokar
 Part accessories	Artikeltillbehör
-Part data is maintained in the parts management	Artikeldata underhålls i artikelhanteringen
 Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
@@ -1607,7 +1607,6 @@ Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
 Segregation: {} run together with power conductors over {} mm	Separation: {} löper tillsammans med kraftledare över {} mm
-Selection list	Vallista
 Selective up to (A)	Selektiv upp till (A)
 Selectivity	Selektivitet
 Selector switch (NFPA)	Väljarbrytare (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till går förlorade vid sparande
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till kan gå förlorade vid sparande
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen har skrivits av en nyare version av OpenECraft (format {}) som den här versionen inte kan läsa. Uppdatera OpenECraft för att öppna den. ({})
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant

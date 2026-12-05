@@ -160,9 +160,7 @@ Strukturkennzeichenverwaltung legt die Ebenen der nach Struktur gruppierten Seit
 (z. B. `=` → `+` → `&`), für den Navigator, die Webseite des Projektservers, die
 PDF-Lesezeichen und das Inhaltsverzeichnis (eine Spalte je Ebene); Seitennummern können
 je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Seiten nach
-Kennzeichnung sortieren* ordnet die Seiten danach. Dateien ohne Dokumentart behalten das
-Dateiformat 2; ältere Versionen öffnen Dateien mit Dokumentart und warnen, dass sie beim
-Speichern verloren geht. Befehle: `define_structure` (Aspekt `document`),
+Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Mitlaufende Querverweise
@@ -331,7 +329,9 @@ MCP: `add_text`, `update_text`.
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Polylinien und
 Polygone (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / horizontal /
 vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). **Ebenen**
-(Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe; DXF- / DWG-Export je Ebene.
+(Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe, Linienart, Linienstärke, Texthöhe,
+fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
+DXF- / DWG-Export je Ebene.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 

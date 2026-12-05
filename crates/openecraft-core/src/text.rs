@@ -16,7 +16,7 @@ pub fn est_width(text: &str, size: f32) -> f32 {
 }
 
 /// Glyph widths of Helvetica (1/1000 em) for ASCII 32..=126.
-pub(crate) const HELVETICA: [u16; 95] = [
+pub const HELVETICA: [u16; 95] = [
     278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556,
     278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667,
     611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833,
@@ -66,20 +66,21 @@ pub struct TextStyle {
     pub underline: bool,
     /// Width of the letters to their usual width.
     pub width: f32,
+    pub font: crate::model::PropFont,
 }
 
 impl TextStyle {
     pub fn plain(size: f32, h: Anchor, v: VAnchor) -> TextStyle {
-        TextStyle { size, h, v, angle: 0.0, bold: false, italic: false, underline: false, width: 1.0 }
+        TextStyle { size, h, v, angle: 0.0, bold: false, italic: false, underline: false, width: 1.0, font: crate::model::PropFont::Default }
     }
 
     /// The style of a text item; its lines are anchored at their middle.
     pub fn of(t: &TextItem) -> TextStyle {
-        TextStyle { size: t.size, h: t.align, v: VAnchor::Middle, angle: t.angle, bold: t.bold, italic: t.italic, underline: t.underline, width: t.factor() }
+        TextStyle { size: t.size, h: t.align, v: VAnchor::Middle, angle: t.angle, bold: t.bold, italic: t.italic, underline: t.underline, width: t.factor(), font: crate::model::PropFont::Default }
     }
 
     pub fn is_plain(&self) -> bool {
-        self.angle == 0.0 && !self.bold && !self.italic && !self.underline && self.width == 1.0
+        self.angle == 0.0 && !self.bold && !self.italic && !self.underline && self.width == 1.0 && self.font == crate::model::PropFont::Default
     }
 }
 

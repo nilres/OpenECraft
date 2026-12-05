@@ -40,3 +40,30 @@ fn pct_loops_of_the_pre_planning() {
     assert_eq!(v.as_array().unwrap().iter().filter(|l| l["defined"] == true).count(), 0);
     assert!(run(&mut s, "delete_pct_loop", json!({ "name": "110" })).is_err());
 }
+
+#[test]
+fn the_process_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    use crate::Plugins;
+    use openecraft_core::symbols::SymbolDomain;
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    prj.symbols.push(UserSymbol { key: "user:silencer".into(), domain: SymbolDomain::Fluid, pins: vec![UserPin::default()], ..Default::default() });
+    let prj = step(&p, &prj, "set_fluid_port_role", json!({ "symbol": "user:silencer", "pin": 0, "role": "exhaust" }), true, &[]);
+    let prj = step(&p, &prj, "set_fluid_defaults", json!({ "medium": "hydraulic_oil", "prefix": "S", "pressure": 12 }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "fl_source", "x": 100, "y": 120 }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "fl_filter", "x": 100, "y": 100 }), true, &[]);
+    let prj = step(&p, &prj, "add_wire", json!({ "page": "1", "points": [[100, 124], [100, 140], [130, 140], [130, 96], [100, 96]] }), true, &[]);
+    let net = fluid::fluid_nets(&prj, &Netlist::build(&prj, false))[0].net.clone();
+    let page = prj.pages[0].id;
+    let prj = step(&p, &prj, "configure_hose", json!({ "hose": net, "line": "tube", "part": "PUN-8", "length": 1.5 }), true, &[page]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "fl_valve52", "x": 200, "y": 100, "tag": "-QM1" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 300, "y": 100, "tag": "-MB1" }), true, &[]);
+    let prj = step(&p, &prj, "set_fluid_group", json!({ "tag": "-KH1", "kind": "valve_terminal", "slots": 4, "members": "-QM1" }), true, &[]);
+    let prj = step(&p, &prj, "delete_fluid_group", json!({ "tag": "-KH1" }), true, &[]);
+    let prj = step(&p, &prj, "sync_electro_fluid", json!({}), true, &[]);
+    let prj = step(&p, &prj, "link_fluid_device", json!({ "tag": "-QM1", "devices": "-MB2" }), true, &[]);
+    let prj = step(&p, &prj, "set_pct_loop", json!({ "name": "101", "description": "Tank temperature" }), true, &[]);
+    step(&p, &prj, "delete_pct_loop", json!({ "name": "101" }), true, &[]);
+}

@@ -1,0 +1,244 @@
+{
+  "format": 5,
+  "info": {
+    "name": "Hall (format 5)",
+    "description": "",
+    "company": "",
+    "creator": "",
+    "date": "",
+    "revision": "A"
+  },
+  "pages": [
+    {
+      "id": 1,
+      "name": "1",
+      "description": "Drive",
+      "assignment": "PRD",
+      "function": "A1.P2",
+      "location": "CAB1",
+      "product": "U1-A3",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": []
+    },
+    {
+      "id": 2,
+      "name": "2",
+      "description": "Free",
+      "function": "B7.2.1",
+      "installation": "SITE.N",
+      "location": "FIELD",
+      "other": "S1",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": []
+    },
+    {
+      "id": 3,
+      "name": "3",
+      "description": "Pump",
+      "assignment": "PRD.L2",
+      "function": "A1.P3.M",
+      "installation": "SITE",
+      "location": "CAB1.L",
+      "other": "S1.2",
+      "product": "U1",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": [],
+      "structure_boxes": [
+        {
+          "id": 50,
+          "a": {
+            "x": 10.0,
+            "y": 10.0
+          },
+          "b": {
+            "x": 100.0,
+            "y": 80.0
+          },
+          "structure": {
+            "function": "A1.P2",
+            "location": "CAB1.L"
+          }
+        },
+        {
+          "id": 51,
+          "a": {
+            "x": 10.0,
+            "y": 10.0
+          },
+          "b": {
+            "x": 100.0,
+            "y": 80.0
+          },
+          "structure": {
+            "assignment": "PRD",
+            "installation": "SITE",
+            "other": "S1",
+            "product": "U1-A3"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "4",
+      "description": "Same",
+      "assignment": "PRD",
+      "function": "A1.P2",
+      "location": "CAB1",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": []
+    }
+  ],
+  "parts": [],
+  "devices": {},
+  "layout": {
+    "enclosures": [],
+    "wire_reserve": 100.0,
+    "ferrules": true,
+    "duct_fill_limit": 70.0,
+    "hardware": true
+  },
+  "cables": [],
+  "wire_numbering": {
+    "scheme": "Sequential",
+    "prefix": "",
+    "start": 1
+  },
+  "forms": {},
+  "structures": {
+    "segments": [
+      {
+        "id": 52,
+        "aspect": 1,
+        "text": "PRD",
+        "description": "Production",
+        "defined": true
+      },
+      {
+        "id": 58,
+        "aspect": 1,
+        "parent": 52,
+        "text": "L2"
+      },
+      {
+        "id": 53,
+        "aspect": 2,
+        "text": "A1",
+        "description": "Conveyor",
+        "defined": true
+      },
+      {
+        "id": 54,
+        "aspect": 2,
+        "parent": 53,
+        "text": "P2",
+        "description": "Pump 2",
+        "defined": true
+      },
+      {
+        "id": 59,
+        "aspect": 2,
+        "parent": 53,
+        "text": "P3"
+      },
+      {
+        "id": 60,
+        "aspect": 2,
+        "parent": 59,
+        "text": "M"
+      },
+      {
+        "id": 61,
+        "aspect": 2,
+        "text": "B7"
+      },
+      {
+        "id": 62,
+        "aspect": 2,
+        "parent": 61,
+        "text": "2"
+      },
+      {
+        "id": 63,
+        "aspect": 2,
+        "parent": 62,
+        "text": "1"
+      },
+      {
+        "id": 64,
+        "aspect": 3,
+        "text": "SITE"
+      },
+      {
+        "id": 65,
+        "aspect": 3,
+        "parent": 64,
+        "text": "N"
+      },
+      {
+        "id": 55,
+        "aspect": 4,
+        "text": "CAB1",
+        "description": "Main cabinet",
+        "defined": true
+      },
+      {
+        "id": 66,
+        "aspect": 4,
+        "parent": 55,
+        "text": "L"
+      },
+      {
+        "id": 67,
+        "aspect": 4,
+        "text": "FIELD"
+      },
+      {
+        "id": 56,
+        "aspect": 5,
+        "text": "S1",
+        "description": "Safety",
+        "defined": true
+      },
+      {
+        "id": 68,
+        "aspect": 5,
+        "parent": 56,
+        "text": "2"
+      },
+      {
+        "id": 57,
+        "aspect": 6,
+        "parent": 69,
+        "text": "A3",
+        "join": "-",
+        "description": "Drive",
+        "defined": true
+      },
+      {
+        "id": 69,
+        "aspect": 6,
+        "text": "U1"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "number": 0,
+      "name": "local"
+    }
+  ],
+  "next_id": 70
+}

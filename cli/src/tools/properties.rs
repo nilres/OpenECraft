@@ -3,7 +3,7 @@
 
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::properties::Library;
+use openecraft_core::properties::{self, Library};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -25,7 +25,7 @@ pub static TOOLS: &[Tool] = &[
 ];
 
 fn export_library(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let content = s.project()?.property_db.to_json();
+    let content = s.project()?.property_db.for_export().to_json();
     match a.str("path") {
         Some(path) => {
             std::fs::write(path, &content).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
@@ -39,7 +39,7 @@ fn import_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
     let lib = Library::from_json(&text)?;
-    let n = s.project_mut()?.property_db.merge(lib);
+    let n = properties::merge_library(s.legacy_mut()?, lib);
     Ok(json!({ "path": path, "imported": n }))
 }
 

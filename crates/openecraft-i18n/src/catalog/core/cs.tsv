@@ -427,7 +427,7 @@ Device list	Seznam přístrojů
 Device marker	Štítek přístroje
 Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
 Device tag {} must not contain blanks or the separators ; | ,	Označení {} nesmí obsahovat mezery ani oddělovače ; | ,
-Device tag {} must start with -, = or +	Označení {} musí začínat znakem -, = nebo +
+Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} already exists	Přístroj {} již existuje
 Device {} does not exist	Přístroj {} neexistuje
 Devices and connection points	Přístroje a přípojné body
@@ -1115,7 +1115,6 @@ No such object: {}	Žádný takový objekt: {}
 No surge protective device at the supply (IEC 60364-4-44)	Na přívodu není přepěťová ochrana (IEC 60364-4-44)
 No template of the user is named {}	Žádná šablona uživatele se nejmenuje {}
 No terminal {}	Žádná svorka {}
-No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
 Nominal discharge current	Jmenovitý výbojový proud
 Non-return valve	Zpětný ventil
@@ -1272,6 +1271,8 @@ Page order	Pořadí stránek
 Page property of the property database (by key)	Vlastnost stránky z databáze vlastností (podle klíče)
 Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
+Page {} is locked	Stránka {} je uzamčena
+Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
@@ -1292,7 +1293,6 @@ Panel layout settings	Nastavení rozvržení rozváděče
 Panel legend	Legenda rozváděče
 Parallel to the roof on roof hooks	Rovnoběžně se střechou na střešních hácích
 Part accessories	Příslušenství dílů
-Part data is maintained in the parts management	Data artiklů se spravují ve správě artiklů
 Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
@@ -1607,7 +1607,6 @@ Second	Sekunda
 Second end only	Jen druhý konec
 Secondary voltage	Sekundární napětí
 Segregation: {} run together with power conductors over {} mm	Oddělení: {} vede se silovými vodiči v délce {} mm
-Selection list	Výběrový seznam
 Selective up to (A)	Selektivní do (A)
 Selectivity	Selektivita
 Selector switch (NFPA)	Volicí přepínač (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Vložený dokument {} je poškozen
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se při uložení ztratí
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se mohou při uložení ztratit
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Soubor byl zapsán novější verzí OpenECraft (formát {}), kterou tato verze neumí přečíst. Aktualizujte OpenECraft, abyste jej otevřeli. ({})
 The first column must be Key	První sloupec musí být Key
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta

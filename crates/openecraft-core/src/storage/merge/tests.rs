@@ -173,7 +173,7 @@ fn projects_edited_on_two_branches_merge_file_by_file() {
     assert_eq!(merged.pages.len(), base.pages.len() + 1);
     assert!(!merged.parts.iter().any(|p| p.number == part.number));
     assert_eq!(merged.next_id, ours.next_id);
-    assert!(crate::verify::verify(&merged).findings.iter().all(|f| f.severity != crate::issue::Severity::Error));
+    assert!(crate::verify::verify_with(&merged, &crate::analysis::Analysis::build(&merged)).findings.iter().all(|f| f.severity != crate::issue::Severity::Error));
 
     // Both sides create an object: the same id on two pages. The files merge, the
     // verification finds the id and repairs it.
@@ -185,5 +185,31 @@ fn projects_edited_on_two_branches_merge_file_by_file() {
     assert_eq!(merged.pages.len(), ours.pages.len());
     assert!(split(&merged).unwrap().contains_key(INDEX));
     let _ = crate::verify::repair(&mut merged);
-    assert!(crate::verify::verify(&merged).findings.iter().all(|f| !f.repairable));
+    assert!(crate::verify::verify_with(&merged, &crate::analysis::Analysis::build(&merged)).findings.iter().all(|f| !f.repairable));
+}
+
+#[test]
+fn property_rows_are_merged_by_object_and_property() {
+    use crate::properties::{self, DataType, Object, ObjectClass, PropDef};
+    let mut base = demo_project();
+    for key in ["user.a", "user.b"] {
+        properties::define(&mut base, PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, ty: DataType::Text, ..Default::default() }).unwrap();
+    }
+    let mut tags = base.devices.keys().cloned();
+    let (tag, other) = (tags.next().unwrap(), tags.next().unwrap());
+    let device = Object::Device(tag);
+    properties::set(&mut base, &device, "user.a", "base").unwrap();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    // Different properties and objects: no conflict; the same one changed on both sides is one.
+    properties::set(&mut ours, &device, "user.b", "ours").unwrap();
+    properties::set(&mut theirs, &Object::Device(other.clone()), "user.a", "theirs").unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(properties::get(&merged, &device, "user.a"), "base");
+    assert_eq!(properties::get(&merged, &device, "user.b"), "ours");
+    assert_eq!(properties::get(&merged, &Object::Device(other.clone()), "user.a"), "theirs");
+    properties::set(&mut ours, &Object::Device(other.clone()), "user.a", "ours too").unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(properties::get(&merged, &Object::Device(other), "user.a"), "ours too", "ours is kept");
 }

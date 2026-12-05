@@ -7,7 +7,6 @@ use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::forms::{self, ReportForm, ReportScheme};
 use openecraft_core::report_blocks::{self, ReportBlock};
-use openecraft_core::analysis::Analysis;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 use openecraft_api::builtin::reports::{block_json};
@@ -60,7 +59,7 @@ pub static TOOLS: &[Tool] = &[
 
 fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
     let kind = a.str("kind").map(|k| report_id(&s.plugins, k)).transpose()?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let name = a.req("name").trim().to_string();
     let index = match prj.report_blocks.iter().position(|b| b.name == name) {
         Some(i) => i,
@@ -95,13 +94,12 @@ fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn generate_report_blocks(s: &mut Session, a: &Args) -> Result<Value, String> {
     let reports: Vec<openecraft_api::Report> = s.plugins.reports().cloned().collect();
-    let prj = s.project_mut()?;
+    let an = a.str("name").map(|_| s.analysis()).transpose()?;
+    let prj = s.legacy_mut()?;
     let pages = match a.str("name") {
         Some(name) => {
             let i = prj.report_blocks.iter().position(|b| b.name == name).ok_or_else(|| tr_fmt!("No report block named {}", name))?;
-            let mut an = Analysis::build(prj);
-            an.set_reports(reports);
-            report_blocks::generate(prj, &an, i)?
+            report_blocks::generate(prj, an.as_ref().expect("name given"), i)?
         }
         None => report_blocks::generate_all_with(prj, reports)?,
     };
@@ -110,7 +108,7 @@ fn generate_report_blocks(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn set_report_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let kind = report_id(&s.plugins, a.req("kind"))?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let name = a.req("name").trim().to_string();
     let form: ReportForm = serde_json::from_value(a.value("form").cloned().unwrap_or_default()).map_err(|e| tr_fmt!("Invalid form: {}", e))?;
     let scheme = ReportScheme { name: name.clone(), kind, form };
@@ -122,6 +120,7 @@ fn set_report_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn output_reports(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let an = s.analysis()?;
     let prj = s.project()?;
     let target = a.req("target");
     let block = a.str("block");
@@ -130,8 +129,6 @@ fn output_reports(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let pages = report_blocks::report_pages(prj, block);
     let text = std::fs::read_to_string(target).map_err(|e| tr_fmt!("Cannot read {}: {}", target, openecraft_i18n::io_error(&e)))?;
-    let mut an = Analysis::build(prj);
-    an.set_reports(s.plugins.reports().cloned());
     let (json, n) = report_blocks::output_to_file(prj, &an, &pages, &text)?;
     std::fs::write(target, json).map_err(|e| tr_fmt!("Cannot write {}: {}", target, openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "target": target, "pages": n }))

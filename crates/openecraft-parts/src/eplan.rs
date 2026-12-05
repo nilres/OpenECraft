@@ -33,12 +33,13 @@ fn is_language(code: &str) -> bool {
     b.len() == 5 && b[2] == b'_' && [b[0], b[1], b[3], b[4]].iter().all(|c| c.is_ascii_alphabetic() || *c == b'?')
 }
 
-/// The text of a multi-language value in the preferred language. Language neutral
-/// texts (`??_??@{{LOGO!}};//??_??@LOGO!;`) come after English and German. A `;`
-/// ends an entry only before the next language code: texts may contain it.
-pub fn language_text(value: &str) -> String {
+/// The entries of a multi-language value (`de_DE@Eingang;en_US@Input;`): the language code
+/// of each (`??_??` for the language neutral text) and its text, trimmed and without the
+/// `{{…}}` around it. A `//` before a code is skipped. A `;` ends an entry only before the
+/// next language code: texts may contain it. Empty when the value has no language code.
+pub fn language_entries(value: &str) -> Vec<(String, String)> {
     if !value.contains('@') {
-        return value.trim().to_string();
+        return Vec::new();
     }
     let mut segments: Vec<&str> = value.split(';').collect();
     if segments.last().is_some_and(|s| s.trim().is_empty()) {
@@ -56,18 +57,22 @@ pub fn language_text(value: &str) -> String {
             }
         }
     }
-    let entries: Vec<(&str, &str)> = raw
-        .iter()
-        .map(|(l, t)| (*l, t.trim()))
-        .map(|(l, t)| (l, t.strip_prefix("{{").and_then(|t| t.strip_suffix("}}")).unwrap_or(t)))
-        .filter(|(_, t)| !t.is_empty())
-        .collect();
+    raw.iter()
+        .map(|(l, t)| (l.to_string(), t.trim()))
+        .map(|(l, t)| (l, t.strip_prefix("{{").and_then(|t| t.strip_suffix("}}")).unwrap_or(t).to_string()))
+        .collect()
+}
+
+/// The text of a multi-language value in the preferred language. Language neutral
+/// texts (`??_??@{{LOGO!}};//??_??@LOGO!;`) come after English and German.
+pub fn language_text(value: &str) -> String {
+    let entries: Vec<(String, String)> = language_entries(value).into_iter().filter(|(_, t)| !t.is_empty()).collect();
     for lang in ["en_US", "en_GB", "de_DE", "??_??"] {
         if let Some((_, t)) = entries.iter().find(|(l, _)| l.eq_ignore_ascii_case(lang)) {
-            return t.to_string();
+            return t.clone();
         }
     }
-    entries.first().map(|(_, t)| t.to_string()).unwrap_or_else(|| value.trim().to_string())
+    entries.first().map(|(_, t)| t.clone()).unwrap_or_else(|| value.trim().to_string())
 }
 
 fn attr<'a>(el: &'a Element, name: &str) -> Option<&'a str> {

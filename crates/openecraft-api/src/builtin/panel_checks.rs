@@ -5,7 +5,7 @@
 
 use crate::builtin::common::{num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
-use crate::Registry;
+use crate::{Ctx, Registry};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, thermal, ClassRule, Enclosure, PanelRules};
@@ -44,7 +44,7 @@ impl Plugin for PanelChecks {
             vec![param("enclosure", Kind::Str, ENCLOSURE)],
             |prj, a| panel_thermal(prj, a),
         )
-        .command(
+        .command_ctx(
             "panel_rules",
             tr_const!("Shows or changes the rules of the panel layout checks; values in mm (temperature in °C)"),
             vec![
@@ -69,7 +69,7 @@ impl Plugin for PanelChecks {
             ],
             panel_rules,
         )
-        .command(
+        .command_ctx(
             "set_collision_rule",
             tr_const!("Sets the distance between two collision classes or lets them overlap; replaces the rule of the same classes"),
             vec![
@@ -81,19 +81,19 @@ impl Plugin for PanelChecks {
             ],
             set_collision_rule,
         )
-        .command(
+        .command_ctx(
             "set_item_class",
             tr_const!("Sets the collision class of a panel item (empty: automatic)"),
             vec![param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, tr_const!("Item id")), param("class", Kind::Str, CLASS)],
             set_item_class,
         )
-        .command(
+        .command_ctx(
             "set_enclosure_elevation",
             tr_const!("Sets the height of the enclosure's bottom above the floor (heights of devices, terminals and actuators are checked)"),
             vec![param("enclosure", Kind::Str, ENCLOSURE), param("elevation", Kind::Num, tr_const!("Height in mm without plinth; negative: unknown (wall mounted)"))],
             set_enclosure_elevation,
         )
-        .command(
+        .command_ctx(
             "set_enclosure_site",
             tr_const!("Places the line-up of an enclosure in the room (3D view of all enclosures); without x and z it is placed from the plant layout or next to the other line-ups"),
             vec![
@@ -171,93 +171,103 @@ fn panel_thermal(prj: &Project, a: &Args) -> Result<Value, String> {
     }))
 }
 
-fn panel_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let r = &mut prj.layout.checks;
-    if a.flag("reset") {
-        *r = PanelRules::default();
-    }
-    for (name, field) in [
-        ("device_gap", &mut r.device_gap),
-        ("duct_gap", &mut r.duct_gap),
-        ("edge_distance", &mut r.edge_distance),
-        ("service_space", &mut r.service_space),
-        ("operating_min", &mut r.operating_min),
-        ("operating_max", &mut r.operating_max),
-        ("actuator_min", &mut r.actuator_min),
-        ("actuator_max", &mut r.actuator_max),
-        ("terminal_min", &mut r.terminal_min),
-        ("device_temperature", &mut r.device_temperature),
-        ("hole_web", &mut r.hole_web),
-        ("hole_edge", &mut r.hole_edge),
-        ("cutout_web", &mut r.cutout_web),
-        ("min_profile", &mut r.min_profile),
-        ("stock_length", &mut r.stock_length),
-    ] {
-        if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
-            *field = v;
+fn panel_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let r = &mut prj.layout.checks;
+        if a.flag("reset") {
+            *r = PanelRules::default();
         }
-    }
-    if let Some(v) = num_in(a, "stratification", 1.0, 2.0)? {
-        r.stratification = v;
-    }
-    if let Some(v) = a.value("busbars_in_totals").and_then(Value::as_bool) {
-        r.busbars_in_totals = v;
-    }
-    Ok(rules_json(r))
-}
-
-fn set_collision_rule(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let (ca, cb) = (a.req("a").trim().to_ascii_lowercase(), a.req("b").trim().to_ascii_lowercase());
-    if ca.is_empty() || cb.is_empty() {
-        return Err(tr("Both classes are needed").to_string());
-    }
-    let classes = &mut prj.layout.checks.classes;
-    let same = |r: &ClassRule| (r.a == ca && r.b == cb) || (r.a == cb && r.b == ca);
-    let at = classes.iter().position(same);
-    if a.flag("remove") {
-        let i = at.ok_or_else(|| tr_fmt!("No rule for {} and {}", ca, cb))?;
-        classes.remove(i);
-    } else {
-        let rule = ClassRule { a: ca, b: cb, distance: num_in(a, "distance", 0.0, NO_MAX)?.unwrap_or(0.0), ignore: a.flag("ignore") };
-        match at {
-            Some(i) => classes[i] = rule,
-            None => classes.push(rule),
+        for (name, field) in [
+            ("device_gap", &mut r.device_gap),
+            ("duct_gap", &mut r.duct_gap),
+            ("edge_distance", &mut r.edge_distance),
+            ("service_space", &mut r.service_space),
+            ("operating_min", &mut r.operating_min),
+            ("operating_max", &mut r.operating_max),
+            ("actuator_min", &mut r.actuator_min),
+            ("actuator_max", &mut r.actuator_max),
+            ("terminal_min", &mut r.terminal_min),
+            ("device_temperature", &mut r.device_temperature),
+            ("hole_web", &mut r.hole_web),
+            ("hole_edge", &mut r.hole_edge),
+            ("cutout_web", &mut r.cutout_web),
+            ("min_profile", &mut r.min_profile),
+            ("stock_length", &mut r.stock_length),
+        ] {
+            if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
+                *field = v;
+            }
         }
-    }
-    Ok(rules_json(&prj.layout.checks))
+        if let Some(v) = num_in(a, "stratification", 1.0, 2.0)? {
+            r.stratification = v;
+        }
+        if let Some(v) = a.value("busbars_in_totals").and_then(Value::as_bool) {
+            r.busbars_in_totals = v;
+        }
+        Ok(rules_json(r))
+    })
 }
 
-fn set_item_class(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let id = a.int("id").unwrap_or(0) as u64;
-    let it = prj.layout.enclosures[ei].items.iter_mut().find(|i| i.id == id).ok_or_else(|| tr_fmt!("No item {}", id))?;
-    it.class = a.req("class").trim().to_ascii_lowercase();
-    let it = &prj.layout.enclosures[ei].items.iter().find(|i| i.id == id).unwrap();
-    let class = panel::item_class(prj, &panel::device_kinds(prj), it);
-    Ok(json!({ "id": id, "class": class, "automatic": it.class.is_empty() }))
+fn set_collision_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (ca, cb) = (a.req("a").trim().to_ascii_lowercase(), a.req("b").trim().to_ascii_lowercase());
+        if ca.is_empty() || cb.is_empty() {
+            return Err(tr("Both classes are needed").to_string());
+        }
+        let classes = &mut prj.layout.checks.classes;
+        let same = |r: &ClassRule| (r.a == ca && r.b == cb) || (r.a == cb && r.b == ca);
+        let at = classes.iter().position(same);
+        if a.flag("remove") {
+            let i = at.ok_or_else(|| tr_fmt!("No rule for {} and {}", ca, cb))?;
+            classes.remove(i);
+        } else {
+            let rule = ClassRule { a: ca, b: cb, distance: num_in(a, "distance", 0.0, NO_MAX)?.unwrap_or(0.0), ignore: a.flag("ignore") };
+            match at {
+                Some(i) => classes[i] = rule,
+                None => classes.push(rule),
+            }
+        }
+        Ok(rules_json(&prj.layout.checks))
+    })
 }
 
-fn set_enclosure_elevation(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let v = a.num("elevation").unwrap_or(-1.0);
-    let e = &mut prj.layout.enclosures[ei];
-    e.elevation = (v >= 0.0).then_some(v);
-    Ok(json!({ "enclosure": e.name, "elevation": e.elevation, "floor_height": panel::floor_height(e) }))
+fn set_item_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let id = a.int("id").unwrap_or(0) as u64;
+        let it = prj.layout.enclosures[ei].items.iter_mut().find(|i| i.id == id).ok_or_else(|| tr_fmt!("No item {}", id))?;
+        it.class = a.req("class").trim().to_ascii_lowercase();
+        let it = &prj.layout.enclosures[ei].items.iter().find(|i| i.id == id).unwrap();
+        let class = panel::item_class(prj, &panel::device_kinds(prj), it);
+        Ok(json!({ "id": id, "class": class, "automatic": it.class.is_empty() }))
+    })
 }
 
-fn set_enclosure_site(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let place = match (a.num("x"), a.num("z")) {
-        (None, None) => None,
-        (x, z) => Some(panel::SitePlace { x: x.unwrap_or_default(), z: z.unwrap_or_default(), angle: a.num("angle").unwrap_or_default() }),
-    };
-    panel::set_site(prj, ei, place);
-    let poses = panel::site_poses(prj);
-    let lineup: Vec<Value> = panel::lineup_of(&prj.layout, ei)
-        .into_iter()
-        .map(|i| json!({ "enclosure": prj.layout.enclosures[i].name, "at": poses[i].at, "angle": poses[i].angle.to_degrees() }))
-        .collect();
-    Ok(json!({ "automatic": place.is_none(), "lineup": lineup }))
+fn set_enclosure_elevation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let v = a.num("elevation").unwrap_or(-1.0);
+        let e = &mut prj.layout.enclosures[ei];
+        e.elevation = (v >= 0.0).then_some(v);
+        Ok(json!({ "enclosure": e.name, "elevation": e.elevation, "floor_height": panel::floor_height(e) }))
+    })
+}
+
+fn set_enclosure_site(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let place = match (a.num("x"), a.num("z")) {
+            (None, None) => None,
+            (x, z) => Some(panel::SitePlace { x: x.unwrap_or_default(), z: z.unwrap_or_default(), angle: a.num("angle").unwrap_or_default() }),
+        };
+        panel::set_site(prj, ei, place);
+        let poses = panel::site_poses(prj);
+        let lineup: Vec<Value> = panel::lineup_of(&prj.layout, ei)
+            .into_iter()
+            .map(|i| json!({ "enclosure": prj.layout.enclosures[i].name, "at": poses[i].at, "angle": poses[i].angle.to_degrees() }))
+            .collect();
+        Ok(json!({ "automatic": place.is_none(), "lineup": lineup }))
+    })
 }
 
 #[cfg(test)]

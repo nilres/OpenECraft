@@ -9,7 +9,7 @@
 //! trunk (no argument) the folder is the page being built.
 
 use openecraft_site::frame::File;
-use openecraft_site::{build, changes, content, docs, examples, llms, missing, news, preview, symbols};
+use openecraft_site::{build, changes, content, docs, examples, llms, missing, news, preview, properties, symbols};
 use std::path::{Path, PathBuf};
 
 fn main() {
@@ -24,6 +24,7 @@ fn main() {
     let mut files: Vec<File> = Vec::new();
     files.extend(content::site(&content::read(&website.join("content")).unwrap_or_else(|e| fail(&e))));
     files.extend(symbols::site());
+    files.extend(properties::site());
     files.extend(examples::site());
     // The pictures of links to the pages of the symbols and the examples.
     files.extend(preview::symbols().unwrap_or_else(|e| fail(&e)));

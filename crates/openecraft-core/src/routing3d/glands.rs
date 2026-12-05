@@ -223,10 +223,15 @@ fn put_into(prj: &mut Project, k: usize, part: &str, face: Face) -> Option<u64> 
 /// [`crate::panel::Layout::auto_glands`]): a cable gland for every cable that needs a
 /// way into an enclosure and finds none ([`add_missing`]). A change of the layout alone
 /// adds none (a gland deleted by hand stays deleted). Gives the glands added and the
-/// cables that found no place for one.
-pub fn follow(prj: &mut Project, before: &Project) -> Glands {
+/// cables that found no place for one. `pages`: the change touched these pages among the pages.
+pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Glands {
     // Called after every edit in the editor: without cables there is nothing to do.
-    if !prj.layout.auto_glands || prj.cables.is_empty() || (prj.cables == before.cables && prj.pages == before.pages) {
+    let same = |prj: &Project| match pages {
+        // A change known to touch these pages only: only they are compared.
+        Some(ids) => ids.iter().all(|id| prj.pages.iter().find(|p| p.id == *id) == before.pages.iter().find(|p| p.id == *id)),
+        None => prj.pages == before.pages,
+    };
+    if !prj.layout.auto_glands || prj.cables.is_empty() || (prj.cables == before.cables && same(prj)) {
         return Glands::default();
     }
     add_missing(prj)

@@ -106,7 +106,7 @@ fn overview_counts_defined_and_used_identifiers() {
     assert!(problems(&prj).is_empty());
     assert_eq!(remove_unused(&mut prj), 1);
     assert!(prj.structures.entry(Aspect::Location, "FIELD").is_none());
-    prj.structures.entries.clear();
+    prj.structures.segments.clear();
     assert!(problems(&prj).is_empty());
 }
 
@@ -476,7 +476,7 @@ fn renaming_a_level_renames_the_levels_below() {
 #[test]
 fn newer_aspects_are_stored_where_older_versions_do_not_read_them() {
     let mut prj = Project { pages: vec![page("A1", "CAB1")], ..Default::default() };
-    assert_eq!(prj.file_format(), crate::model::BASE_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::FORMAT); // forward-only file versions: one format
     prj.structures.aspects = vec![Aspect::Assignment, Aspect::Function, Aspect::Other];
     prj.structures.define(Aspect::Assignment, "PRD", "Production");
     prj.structures.define(Aspect::Function, "A1", "Plant");

@@ -26,14 +26,16 @@ impl Shutdown {
         let step = Arc::new(AtomicUsize::new(0));
         let progress = step.clone();
         let (previous, store, ready) = autosave.closing();
-        let (project, parts, macros) = (session.prj.clone(), parts.clone(), macros.clone());
+        // A project of a newer format leaves no recovery copy: this version would stamp it with its own format.
+        let project = session.newer_format().is_none().then(|| session.prj.clone());
+        let (parts, macros) = (parts.clone(), macros.clone());
         let job = Job::start(String::new(), ctx, move || {
             if let Some(previous) = previous {
                 let _ = previous.join();
             }
             progress.store(1, Ordering::Relaxed);
             let mut prepared = Prepared::default();
-            let packed = openecraft_core::archive::pack(&project);
+            let packed = project.map(|project| openecraft_core::archive::pack(&project)).unwrap_or_default();
             if ready {
                 store.store("project", packed.as_bytes().to_vec());
             }

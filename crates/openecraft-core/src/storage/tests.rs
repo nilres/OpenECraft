@@ -51,7 +51,7 @@ fn pages_and_records_are_files_of_one_line() {
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
     assert_eq!(index["layout"], LAYOUT);
     assert_eq!(index["pages"].as_array().unwrap().len(), prj.pages.len());
-    assert_eq!(index["project"]["format"], crate::model::BASE_FORMAT);
+    assert_eq!(index["project"]["format"], crate::model::FORMAT);
     assert_eq!(index["project"]["info"]["name"], prj.info.name.as_str());
     for field in ["pages", "devices", "parts", "layout", "next_id"] {
         assert!(index["project"].get(field).is_none(), "{field}");
@@ -86,6 +86,7 @@ fn records_are_spread_over_folders() {
     for i in 0..400 {
         prj.devices.insert(format!("-K{i}"), Default::default());
     }
+    prj.sync_device_ids();
     let files = split(&prj).unwrap();
     let folders: BTreeSet<&str> = files.keys().filter_map(|p| p.strip_prefix("data/devices/")).filter_map(|p| p.split_once('/')).map(|(folder, _)| folder).collect();
     assert_eq!(folders.len(), 16);
@@ -310,7 +311,9 @@ fn only_a_project_is_split() {
     // Anything the capture does not take is an error, never an empty project.
     assert!("text".serialize(Capture { skip: &|_| false }).is_err());
     assert!(vec![1].serialize(Capture { skip: &|_| false }).is_err());
-    assert!(BTreeMap::from([("a", 1)]).serialize(Capture { skip: &|_| false }).is_err());
+    // A map is the project with fields it does not know (`flatten`): its keys must be text.
+    assert!(BTreeMap::from([(1, 1)]).serialize(Capture { skip: &|_| false }).is_err());
+    assert_eq!(BTreeMap::from([("a", 1), ("b", 2)]).serialize(Capture { skip: &|k| k == "b" }).unwrap().keys().collect::<Vec<_>>(), ["a"]);
     assert!(demo_project().serialize(Capture { skip: &|_| false }).is_ok());
 }
 
@@ -369,6 +372,6 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, crate::model::BASE_FORMAT));
+    assert_eq!((conv.from, prj.format), (1, crate::model::FORMAT));
     assert!(conv.converted());
 }

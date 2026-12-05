@@ -651,8 +651,9 @@ pub fn convert(prj: &mut Project, to: &LetterScheme) -> Result<Vec<(String, Stri
         })
         .collect();
     let leaving: BTreeSet<&str> = plans.iter().map(|(t, _)| t.as_str()).collect();
-    if let Some(pg) = prj.pages.iter().find(|pg| pg.locked && pg.symbols.iter().any(|s: &SymbolInst| leaving.contains(s.tag.as_str()))) {
-        return Err(tr_fmt!("Page {} is released: unlock it to rename its devices", pg.name));
+    let released = crate::model::released::Refusal::of(prj, prj.pages.iter().filter(|pg| pg.symbols.iter().any(|s: &SymbolInst| leaving.contains(s.tag.as_str()))).map(|pg| pg.id));
+    if !released.is_empty() {
+        return Err(released.refuse());
     }
     let existing = crate::structure::device_tags(prj);
     let mut taken: BTreeSet<String> = BTreeSet::new();

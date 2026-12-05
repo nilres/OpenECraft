@@ -158,7 +158,7 @@ fn a_project_becomes_pages_devices_and_connections() {
     // The plant is the function of its pages; the fuse overview is the distribution board overview.
     assert_eq!(prj.pages.len(), 2);
     assert_eq!((prj.pages[1].description.as_str(), prj.pages[1].kind), ("Sicherungsübersicht", PageKind::Report(crate::model::ReportKind::BoardOverview.into())));
-    assert_eq!(prj.structures.entries[0].description, "Hauptverteilung");
+    assert_eq!(prj.structures.entries().next().unwrap().description, "Hauptverteilung");
     let page = &prj.pages[0];
     assert_eq!((page.name.as_str(), page.description.as_str(), page.function.as_str(), page.location.as_str()), ("1", "Steuerung", "HV1", "EG"));
     assert_eq!(page.kind, PageKind::Schematic);
@@ -199,7 +199,7 @@ fn a_project_becomes_pages_devices_and_connections() {
     assert_eq!((text.text.as_str(), text.pos, text.bold), ("Pumpensteuerung", p(20.0, 100.0), true));
     assert!((text.size - 14.0 * 25.4 / 72.0).abs() < 0.001);
 
-    let an = Analysis::checked(prj);
+    let an = Analysis::build(prj);
     let errors: Vec<String> = an.issues.iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect();
     assert!(errors.is_empty(), "{errors:?}");
 }
@@ -316,7 +316,7 @@ fn example_projects() {
         let stem = path.file_stem().unwrap().to_string_lossy().to_string();
         let shown = !show.is_empty() && stem.contains(&show);
         if shown || paths.len() < 50 || stem.contains("komplett") || stem.ends_with("artikelliste") {
-            let an = Analysis::checked(prj);
+            let an = Analysis::build(prj);
             for i in an.issues.iter().filter(|i| i.severity <= Severity::Warning) {
                 assert!(i.severity != Severity::Error, "{}: {}", path.display(), i.message());
                 let text: String = i.message().chars().map(|c| if c.is_ascii_digit() { '#' } else { c }).collect();
@@ -335,7 +335,7 @@ fn example_projects() {
                 }
             }
             for i in 0..prj.pages.len() {
-                std::fs::write(Path::new(out).join(format!("{stem}_{i}.svg")), crate::svg::page_svg(prj, i)).unwrap();
+                std::fs::write(Path::new(out).join(format!("{stem}_{i}.svg")), crate::svg::page_svg_with(prj, &Analysis::build(prj), i)).unwrap();
             }
         }
     }

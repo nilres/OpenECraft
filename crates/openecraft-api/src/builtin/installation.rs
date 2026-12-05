@@ -6,8 +6,8 @@
 
 use crate::builtin::common::num_in;
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::installation as inst;
 use openecraft_core::model::Project;
@@ -24,7 +24,8 @@ impl Plugin for Installation {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -35,27 +36,32 @@ const Z: &str = tr_const!("z in the plant (towards the front) in mm");
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
-        name: "add_installation_plan_pages",
-        help: tr_const!("Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout"),
-        params: &[optional("building", Kind::Str, tr_const!("Building (location, e.g. +B1); without it: all buildings"))],
-        run: add_plan_pages,
-    },
-    Spec {
         name: "plan_symbols",
         help: tr_const!("Lists the symbols of installation plans (IEC 60617-11) a part can be shown with: key and name"),
         params: &[],
         run: plan_symbols,
     },
     Spec {
-        name: "set_plan_symbol",
-        help: tr_const!("Sets the symbol of a part on installation plans (a key of plan_symbols or another symbol of the library); a part of a catalog is copied into the project first"),
-        params: &[
-            param("part", Kind::Str, tr_const!("Part number")),
-            optional("symbol", Kind::Str, tr_const!("Symbol key, e.g. inst_thermostat; empty: the symbol of its kind")),
-        ],
-        run: set_plan_symbol,
+        name: "list_breakers",
+        help: tr_const!("Lists the protective devices of the mains for final circuits (up to 32 A): rated current, characteristic, phases, residual current protection and whether spare"),
+        params: &[optional("spare", Kind::Bool, tr_const!("Only the spare ones (feeding nothing yet)"))],
+        run: list_breakers,
     },
     Spec {
+        name: "list_circuits",
+        help: tr_const!("Lists the final circuits of the schematic with the socket outlets, switches, lights and heating elements behind their protective devices (kind, part, room), their connections and cables with the lengths of their 3D routes (estimated where not routed), currents and voltage drops"),
+        params: &[
+            optional("breaker", Kind::Str, tr_const!("Only the circuit of this protective device")),
+            optional("unplaced", Kind::Bool, tr_const!("Only the devices not placed yet")),
+            optional("estimate", Kind::Bool, tr_const!("Estimate the lengths along the installation zones instead of routing in 3D (faster)")),
+        ],
+        run: list_circuits,
+    },
+];
+
+/// The commands that change the project, through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "place_installation",
         help: tr_const!("Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)"),
         params: &[
@@ -76,7 +82,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: place_installation,
     },
-    Spec {
+    CtxSpec {
+        name: "add_installation_plan_pages",
+        help: tr_const!("Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout"),
+        params: &[optional("building", Kind::Str, tr_const!("Building (location, e.g. +B1); without it: all buildings"))],
+        run: add_plan_pages,
+    },
+    CtxSpec {
         name: "place_circuit_device",
         help: tr_const!("Places a socket outlet, switch, light or heating element of a circuit of the schematic in a room at a point of the plant like place_installation (one placed before moves), or makes an item placed without a device tag that device"),
         params: &[
@@ -89,27 +101,20 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: place_circuit_device,
     },
-    Spec {
-        name: "list_breakers",
-        help: tr_const!("Lists the protective devices of the mains for final circuits (up to 32 A): rated current, characteristic, phases, residual current protection and whether spare"),
-        params: &[optional("spare", Kind::Bool, tr_const!("Only the spare ones (feeding nothing yet)"))],
-        run: list_breakers,
-    },
-    Spec {
-        name: "list_circuits",
-        help: tr_const!("Lists the final circuits of the schematic with the socket outlets, switches, lights and heating elements behind their protective devices (kind, part, room), their connections and cables with the lengths of their 3D routes (estimated where not routed), currents and voltage drops"),
-        params: &[
-            optional("breaker", Kind::Str, tr_const!("Only the circuit of this protective device")),
-            optional("unplaced", Kind::Bool, tr_const!("Only the devices not placed yet")),
-            optional("estimate", Kind::Bool, tr_const!("Estimate the lengths along the installation zones instead of routing in 3D (faster)")),
-        ],
-        run: list_circuits,
-    },
-    Spec {
+    CtxSpec {
         name: "write_circuit_cables",
         help: tr_const!("Writes the lengths of the cables of the final circuits (of their 3D routes, estimated where not routed) into the cable list"),
         params: &[],
         run: write_circuit_cables,
+    },
+    CtxSpec {
+        name: "set_plan_symbol",
+        help: tr_const!("Sets the symbol of a part on installation plans (a key of plan_symbols or another symbol of the library); a part of a catalog is copied into the project first"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number")),
+            optional("symbol", Kind::Str, tr_const!("Symbol key, e.g. inst_thermostat; empty: the symbol of its kind")),
+        ],
+        run: set_plan_symbol,
     },
 ];
 
@@ -165,50 +170,54 @@ fn placed_json(prj: &Project, tag: &str) -> Result<Value, String> {
     Ok(json!({ "id": it.id, "device": tag, "part": it.part, "room": e.name, "face": panel::room_face_key(e, it.face), "x": it.x, "y": it.y }))
 }
 
-fn place_installation(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let ri = room_arg(prj, a)?;
-    let at = [a.num("x").unwrap_or(0.0), a.num("z").unwrap_or(0.0)];
-    let text = |k: &str| a.str(k).map(str::trim).filter(|v| !v.is_empty()).map(String::from);
-    let cores = match a.int("cores") {
-        Some(n) if !(1..=60).contains(&n) => return Err(tr("The number of cores must be from 1 to 60").to_string()),
-        n => n.map(|n| n as usize),
-    };
-    let opts = inst::Options {
-        from: text("from"),
-        tag: text("tag"),
-        cable: text("cable"),
-        cable_type: text("cable_type"),
-        cable_part: text("cable_part"),
-        cores,
-        mm2: num_in(a, "cross_section", 0.1, 1000.0)?,
-        length: num_in(a, "length", 0.0, 100_000.0)?,
-        height: num_in(a, "height", 0.0, 100_000.0)?,
-    };
-    let part = a.req("part").trim();
-    let Some(breaker) = text("breaker") else {
-        // Only into the room, with the device tag given.
-        let id = inst::place_at(prj, ri, part, at, opts.height)?;
-        if let Some(tag) = &opts.tag {
-            inst::name_item(prj, id, tag).inspect_err(|_| prj.layout.enclosures[ri].items.retain(|i| i.id != id))?;
-        }
-        let e = &prj.layout.enclosures[ri];
-        let it = e.item(id).ok_or_else(|| tr_fmt!("No socket outlet, switch or light {}", id))?;
-        let device = if it.tag.is_empty() { Value::Null } else { json!(it.tag) };
-        return Ok(json!({ "id": id, "device": device, "part": it.part, "room": e.name, "face": panel::room_face_key(e, it.face), "x": it.x, "y": it.y }));
-    };
-    let tag = inst::add_device(prj, &breaker, part, ri, at, &opts)?;
-    let mut out = placed_json(prj, &tag)?;
-    let page = prj.pages.iter().find(|pg| prj.layout.installation_pages.contains(&pg.id) && pg.symbols.iter().any(|s| s.tag == tag)).map(|pg| pg.name.clone());
-    let cable = prj.cables.iter().find(|c| c.values.get("cable.target").is_some_and(|t| *t == tag));
-    out["page"] = json!(page);
-    out["cable"] = json!(cable.map(|c| c.tag.clone()));
-    out["from"] = json!(cable.and_then(|c| c.values.get("cable.source").cloned()));
-    Ok(out)
+fn place_installation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_arg(prj, a)?;
+        let at = [a.num("x").unwrap_or(0.0), a.num("z").unwrap_or(0.0)];
+        let text = |k: &str| a.str(k).map(str::trim).filter(|v| !v.is_empty()).map(String::from);
+        let cores = match a.int("cores") {
+            Some(n) if !(1..=60).contains(&n) => return Err(tr("The number of cores must be from 1 to 60").to_string()),
+            n => n.map(|n| n as usize),
+        };
+        let opts = inst::Options {
+            from: text("from"),
+            tag: text("tag"),
+            cable: text("cable"),
+            cable_type: text("cable_type"),
+            cable_part: text("cable_part"),
+            cores,
+            mm2: num_in(a, "cross_section", 0.1, 1000.0)?,
+            length: num_in(a, "length", 0.0, 100_000.0)?,
+            height: num_in(a, "height", 0.0, 100_000.0)?,
+        };
+        let part = a.req("part").trim();
+        let Some(breaker) = text("breaker") else {
+            // Only into the room, with the device tag given.
+            let id = inst::place_at(prj, ri, part, at, opts.height)?;
+            if let Some(tag) = &opts.tag {
+                inst::name_item(prj, id, tag).inspect_err(|_| prj.layout.enclosures[ri].items.retain(|i| i.id != id))?;
+            }
+            let e = &prj.layout.enclosures[ri];
+            let it = e.item(id).ok_or_else(|| tr_fmt!("No socket outlet, switch or light {}", id))?;
+            let device = if it.tag.is_empty() { Value::Null } else { json!(it.tag) };
+            return Ok(json!({ "id": id, "device": device, "part": it.part, "room": e.name, "face": panel::room_face_key(e, it.face), "x": it.x, "y": it.y }));
+        };
+        let tag = inst::add_device(prj, &breaker, part, ri, at, &opts)?;
+        let mut out = placed_json(prj, &tag)?;
+        let page = prj.pages.iter().find(|pg| prj.layout.installation_pages.contains(&pg.id) && pg.symbols.iter().any(|s| s.tag == tag)).map(|pg| pg.name.clone());
+        let cable = prj.cables.iter().find(|c| c.values.get("cable.target").is_some_and(|t| *t == tag));
+        out["page"] = json!(page);
+        out["cable"] = json!(cable.map(|c| c.tag.clone()));
+        out["from"] = json!(cable.and_then(|c| c.values.get("cable.source").cloned()));
+        Ok(out)
+    })
 }
 
-fn add_plan_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let pages = inst::add_plan_pages(prj, a.str("building"), None)?;
-    Ok(json!({ "pages": pages.iter().map(|i| json!({ "page": prj.pages[*i].name, "description": prj.pages[*i].description })).collect::<Vec<_>>() }))
+fn add_plan_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let pages = inst::add_plan_pages(prj, a.str("building"), None)?;
+        Ok(json!({ "pages": pages.iter().map(|i| json!({ "page": prj.pages[*i].name, "description": prj.pages[*i].description })).collect::<Vec<_>>() }))
+    })
 }
 
 fn list_breakers(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -234,27 +243,31 @@ fn list_circuits(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(out))
 }
 
-fn place_circuit_device(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("device").trim().to_string();
-    let list = circuits(prj, true);
-    let sc = inst::circuit_of(&list, &tag).ok_or_else(|| tr_fmt!("{} is no socket outlet, switch, light or heating element of a circuit of the schematic", tag))?.clone();
-    match a.int("item").and_then(|v| u64::try_from(v).ok()) {
-        Some(item) => inst::link_device(prj, &sc, &tag, item)?,
-        None => {
-            let ri = room_arg(prj, a)?;
-            inst::place_device(prj, &sc, &tag, ri, a.str("part").unwrap_or(""), [a.num("x").unwrap_or(0.0), a.num("z").unwrap_or(0.0)])?;
+fn place_circuit_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("device").trim().to_string();
+        let list = circuits(prj, true);
+        let sc = inst::circuit_of(&list, &tag).ok_or_else(|| tr_fmt!("{} is no socket outlet, switch, light or heating element of a circuit of the schematic", tag))?.clone();
+        match a.int("item").and_then(|v| u64::try_from(v).ok()) {
+            Some(item) => inst::link_device(prj, &sc, &tag, item)?,
+            None => {
+                let ri = room_arg(prj, a)?;
+                inst::place_device(prj, &sc, &tag, ri, a.str("part").unwrap_or(""), [a.num("x").unwrap_or(0.0), a.num("z").unwrap_or(0.0)])?;
+            }
         }
-    }
-    let mut out = placed_json(prj, &tag)?;
-    out["breaker"] = json!(sc.breaker);
-    Ok(out)
+        let mut out = placed_json(prj, &tag)?;
+        out["breaker"] = json!(sc.breaker);
+        Ok(out)
+    })
 }
 
-fn write_circuit_cables(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let list = circuits(prj, false);
-    let n = inst::write_cables(prj, &list);
-    let cables: Vec<Value> = list.iter().flat_map(|c| &c.legs).filter(|l| !l.cable.is_empty()).filter_map(|l| prj.cables.iter().find(|x| x.tag == l.cable)).map(|c| json!({ "cable": c.tag, "length": c.length, "cable_type": c.cable_type })).collect();
-    Ok(json!({ "cables": n, "list": cables }))
+fn write_circuit_cables(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let list = circuits(prj, false);
+        let n = inst::write_cables(prj, &list);
+        let cables: Vec<Value> = list.iter().flat_map(|c| &c.legs).filter(|l| !l.cable.is_empty()).filter_map(|l| prj.cables.iter().find(|x| x.tag == l.cable)).map(|c| json!({ "cable": c.tag, "length": c.length, "cable_type": c.cable_type })).collect();
+        Ok(json!({ "cables": n, "list": cables }))
+    })
 }
 
 fn plan_symbols(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -262,18 +275,20 @@ fn plan_symbols(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!(list))
 }
 
-fn set_plan_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let number = a.req("part");
-    let symbol = a.str("symbol").unwrap_or_default().trim().to_string();
-    if !symbol.is_empty() && prj.symbol(&symbol).is_none() {
-        return Err(tr_fmt!("Unknown symbol: {}", symbol));
-    }
-    inst::take_part(prj, number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
-    let part = prj.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
-    part.plan_symbol = symbol;
-    let part = part.clone();
-    let shown = inst::kind_of(&part).map(|k| inst::plan_symbol(prj, &part, k));
-    Ok(json!({ "part": part.number, "plan_symbol": part.plan_symbol, "shown": shown }))
+fn set_plan_symbol(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let number = a.req("part");
+        let symbol = a.str("symbol").unwrap_or_default().trim().to_string();
+        if !symbol.is_empty() && prj.symbol(&symbol).is_none() {
+            return Err(tr_fmt!("Unknown symbol: {}", symbol));
+        }
+        inst::take_part(prj, number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
+        let part = prj.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
+        part.plan_symbol = symbol;
+        let part = part.clone();
+        let shown = inst::kind_of(&part).map(|k| inst::plan_symbol(prj, &part, k));
+        Ok(json!({ "part": part.number, "plan_symbol": part.plan_symbol, "shown": shown }))
+    })
 }
 
 #[cfg(test)]

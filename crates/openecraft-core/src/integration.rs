@@ -607,7 +607,7 @@ pub fn wire_state(text: &str) -> Option<&'static str> {
     }
 }
 
-fn part_mut<'a>(prj: &'a mut Project, number: &str) -> Option<&'a mut crate::model::Part> {
+pub fn part_mut<'a>(prj: &'a mut Project, number: &str) -> Option<&'a mut crate::model::Part> {
     if !prj.parts.iter().any(|p| p.number == number) {
         let p = crate::parts::catalog().iter().find(|p| p.number == number)?.clone();
         prj.parts.push(p);

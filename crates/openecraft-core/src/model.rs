@@ -35,12 +35,22 @@ pub mod harness;
 pub mod config;
 pub mod project_template;
 pub mod structure;
+pub mod structure_levels;
+pub mod structure_refs;
+pub mod names;
+pub mod by_device;
+pub mod name_table;
+pub mod device_ref;
+pub use by_device::ByDevice;
 pub mod subproject;
 pub mod review;
 pub mod inspection;
 pub mod revision;
+pub mod released;
 pub mod compare;
 pub mod properties;
+pub mod prop_value;
+pub mod prop_rows;
 pub mod electrical;
 pub mod grid;
 pub mod integration;
@@ -63,11 +73,18 @@ pub mod frame;
 pub mod manufacturing;
 pub mod climate;
 pub mod props;
-/// Newest file format this version reads and writes: 3 once pages have page aspects
-/// ([`Project::file_format`]).
-pub const FORMAT: u32 = 3;
-/// Format of the files without page aspects, which older versions read without a warning.
-pub const BASE_FORMAT: u32 = 2;
+pub mod arrangement;
+pub use arrangement::*;
+pub mod extra;
+/// The file format this version writes and the newest it reads: 3 has the hidden
+/// object ids with the client table ([`crate::objectid`]), 4 the property rows
+/// ([`crate::properties::rows`]), 5 a row with a hidden id for each level of a
+/// structure identifier ([`crate::structure::segments`]), 6 the identifiers of pages and
+/// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
+/// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
+/// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
+/// ([`crate::archive::convert`]).
+pub const FORMAT: u32 = 8;
 /// Ids between the places a working copy starts its new ids at ([`Project::scatter_ids`]).
 pub const ID_SLOT: u64 = 1024;
 /// Number of those places.
@@ -101,6 +118,7 @@ pub struct Project {
     #[serde(default = "legacy_format")]
     pub format: u32,
     pub info: ProjectInfo,
+    #[serde(with = "structure_refs::pages")]
     pub pages: Vec<Page>,
     /// Page sections (a tree, siblings in this order); see [`crate::sections`].
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -109,8 +127,8 @@ pub struct Project {
     /// Source-format records retained by importers for data without a native field.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub import_sources: BTreeMap<String, openecraft_parts::Shared<serde_json::Value>>,
-    /// Device level data (article assignment etc.) keyed by device tag.
-    pub devices: BTreeMap<String, DeviceData>,
+    /// Device level data (article assignment etc.) by device; calls by tag ([`ByDevice`]).
+    pub devices: ByDevice<DeviceData>,
     /// Panel layout (enclosures, mounting plates, rails, ducts, devices).
     pub layout: Layout,
     pub cables: Vec<Cable>,
@@ -128,14 +146,14 @@ pub struct Project {
     #[serde(skip_serializing_if = "WireSettings::is_default")]
     pub wire_settings: WireSettings,
     /// Terminal strip data (order, jumpers, spare terminals) keyed by strip tag.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub strips: BTreeMap<String, StripData>,
+    #[serde(skip_serializing_if = "ByDevice::is_empty")]
+    pub strips: ByDevice<StripData>,
     /// Plug data (pin order) keyed by plug tag.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub plugs: BTreeMap<String, plugs::PlugData>,
+    #[serde(skip_serializing_if = "ByDevice::is_empty")]
+    pub plugs: ByDevice<plugs::PlugData>,
     /// PLC card data (start address, rack / slot) keyed by card tag.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub plc_cards: BTreeMap<String, PlcCard>,
+    #[serde(skip_serializing_if = "ByDevice::is_empty")]
+    pub plc_cards: ByDevice<PlcCard>,
     /// PLC stations, bus systems, bus connections and device descriptions.
     #[serde(skip_serializing_if = "plc_hw::Hardware::is_empty")]
     pub plc: plc_hw::Hardware,
@@ -151,7 +169,7 @@ pub struct Project {
     /// Title blocks and report forms.
     pub forms: forms::Forms,
     /// Report blocks: report pages generated and updated together.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", with = "structure_refs::pages")]
     pub report_blocks: Vec<report_blocks::ReportBlock>,
     /// Options and generation rules of the configurator.
     #[serde(skip_serializing_if = "config::Configuration::is_empty")]
@@ -178,7 +196,7 @@ pub struct Project {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub mounting_marks: Vec<mounting::MountingMark>,
     /// Pre-planning: segments with planned devices, segment templates.
-    #[serde(skip_serializing_if = "preplanning::Preplanning::is_empty")]
+    #[serde(skip_serializing_if = "preplanning::Preplanning::is_empty", with = "structure_refs::pages")]
     pub preplanning: preplanning::Preplanning,
     /// Structure management: defined identifiers, aspects of the pages, work areas.
     #[serde(skip_serializing_if = "structure::Structures::is_default")]
@@ -189,6 +207,12 @@ pub struct Project {
     /// Layers of graphics, texts, dimensions and images (visibility, locking, print).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub layers: Vec<graphics::Layer>,
+    /// Layers that new graphics, texts, dimensions and images land on.
+    #[serde(skip_serializing_if = "graphics::DefaultLayers::is_default")]
+    pub default_layers: graphics::DefaultLayers,
+    /// Plot style table (imported `.ctb` / `.stb`) applied to the printed output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plot_table: Option<graphics::PlotTable>,
     /// Approvers of revisions (release workflow).
     #[serde(skip_serializing_if = "revision::Workflow::is_default")]
     pub workflow: revision::Workflow,
@@ -211,6 +235,9 @@ pub struct Project {
     /// User defined properties, function definitions and placement schemes.
     #[serde(skip_serializing_if = "properties::Library::is_empty")]
     pub property_db: properties::Library,
+    /// Whether macros bring their property definitions along when inserted.
+    #[serde(skip_serializing_if = "properties::AcceptProperties::is_default")]
+    pub accept_properties_from_macros: properties::AcceptProperties,
     /// Field wiring: plant layout, route network, bonding and cable accessories.
     #[serde(skip_serializing_if = "field::Field::is_empty")]
     pub field: field::Field,
@@ -229,10 +256,29 @@ pub struct Project {
     /// Links to ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines.
     #[serde(skip_serializing_if = "integration::Integration::is_empty")]
     pub integration: integration::Integration,
+    /// The clients that created objects ([`crate::objectid`]): who each client number
+    /// of an object id stands for.
+    pub clients: crate::objectid::Clients,
+    /// The names of the devices by hidden id (roadmap 2.2b PR 2, [`name_table::NameTable`]):
+    /// the id follows a rename. Written as the map `device_ids` by tag; the store form writes
+    /// the rows of `stored_names` instead.
+    #[serde(rename = "device_ids", skip_serializing_if = "name_table::NameTable::skip")]
+    pub names: name_table::NameTable,
+    /// The names of devices, cables and harnesses as rows: the store form only
+    /// ([`crate::names`]); never filled in memory.
+    #[serde(rename = "names", skip_serializing_if = "names::Stored::skip")]
+    pub stored_names: names::Stored,
+    /// Values of custom and unit properties by object and property id
+    /// ([`crate::properties::rows`]), also rows this version cannot read.
+    #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
+    pub property_rows: crate::model::prop_rows::PropRows,
     /// Scenarios of the simulation (`crate::simulation`).
     #[serde(skip_serializing_if = "simulation::Simulation::is_empty")]
     pub simulation: simulation::Simulation,
     pub next_id: u64,
+    /// Client this working copy creates objects for (not stored; 0: a local install).
+    #[serde(skip)]
+    pub client: u16,
     /// First id this working copy of a split project gives to a new object (not
     /// stored, never compared; 0: none): see [`Project::scatter_ids`].
     #[serde(skip)]
@@ -240,18 +286,92 @@ pub struct Project {
     /// Lookup table of the user symbols (not stored, never compared).
     #[serde(skip)]
     pub symbol_cache: crate::symlib::SymbolCache,
+    /// Fields this version does not know, kept as they were read ([`extra::Extra`]).
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
+}
+
+impl Project {
+    /// A copy without its pages, for the queries of the analysis that hold the pages apart.
+    /// Lists every field, so a new one is a compile error here until it is copied.
+    pub(crate) fn without_pages(&self) -> Project {
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        Project {
+            format: *format,
+            info: info.clone(),
+            pages: Vec::new(),
+            sections: sections.clone(),
+            parts: parts.clone(),
+            import_sources: import_sources.clone(),
+            devices: devices.clone(),
+            layout: layout.clone(),
+            cables: cables.clone(),
+            wire_numbering: wire_numbering.clone(),
+            potentials: potentials.clone(),
+            wire_defaults: wire_defaults.clone(),
+            wire_colors: *wire_colors,
+            wire_settings: wire_settings.clone(),
+            strips: strips.clone(),
+            plugs: plugs.clone(),
+            plc_cards: plc_cards.clone(),
+            plc: plc.clone(),
+            revisions: revisions.clone(),
+            harnesses: harnesses.clone(),
+            symbols: symbols.clone(),
+            forms: forms.clone(),
+            report_blocks: report_blocks.clone(),
+            configuration: configuration.clone(),
+            template: template.clone(),
+            marking: marking.clone(),
+            fluid: fluid.clone(),
+            pct_loops: pct_loops.clone(),
+            languages: languages.clone(),
+            wiring_marks: wiring_marks.clone(),
+            mounting_marks: mounting_marks.clone(),
+            preplanning: preplanning.clone(),
+            structures: structures.clone(),
+            page_templates: page_templates.clone(),
+            layers: layers.clone(),
+            default_layers: default_layers.clone(),
+            plot_table: plot_table.clone(),
+            workflow: workflow.clone(),
+            baselines: baselines.clone(),
+            review: review.clone(),
+            inspection: inspection.clone(),
+            electrical: electrical.clone(),
+            grid: grid.clone(),
+            property_db: property_db.clone(),
+            accept_properties_from_macros: *accept_properties_from_macros,
+            field: field.clone(),
+            subprojects: subprojects.clone(),
+            model_options: model_options.clone(),
+            xref: xref.clone(),
+            check_settings: check_settings.clone(),
+            simulation: simulation.clone(),
+            integration: integration.clone(),
+            clients: clients.clone(),
+            names: names.clone(),
+            stored_names: Default::default(),
+            property_rows: property_rows.clone(),
+            next_id: *next_id,
+            client: *client,
+            id_floor: *id_floor,
+            symbol_cache: symbol_cache.clone(),
+            extra: extra.clone(),
+        }
+    }
 }
 
 impl Default for Project {
     fn default() -> Self {
         let mut prj = Project {
-            format: BASE_FORMAT,
+            format: FORMAT,
             info: ProjectInfo::default(),
             pages: Vec::new(),
             sections: Vec::new(),
             parts: Vec::new(),
             import_sources: BTreeMap::new(),
-            devices: BTreeMap::new(),
+            devices: ByDevice::new(),
             layout: Layout::default(),
             cables: Vec::new(),
             wire_numbering: WireNumbering::default(),
@@ -259,9 +379,9 @@ impl Default for Project {
             wire_defaults: Default::default(),
             wire_colors: false,
             wire_settings: Default::default(),
-            strips: BTreeMap::new(),
-            plugs: BTreeMap::new(),
-            plc_cards: BTreeMap::new(),
+            strips: ByDevice::new(),
+            plugs: ByDevice::new(),
+            plc_cards: ByDevice::new(),
             plc: Default::default(),
             revisions: Vec::new(),
             harnesses: Vec::new(),
@@ -280,6 +400,8 @@ impl Default for Project {
             structures: Default::default(),
             page_templates: Vec::new(),
             layers: Vec::new(),
+            default_layers: Default::default(),
+            plot_table: None,
             workflow: Default::default(),
             baselines: Vec::new(),
             review: Default::default(),
@@ -292,11 +414,18 @@ impl Default for Project {
             model_options: Default::default(),
             check_settings: Default::default(),
             xref: Default::default(),
+            accept_properties_from_macros: Default::default(),
             integration: Default::default(),
+            clients: Default::default(),
+            names: name_table::NameTable::new(),
+            stored_names: Default::default(),
+            property_rows: Default::default(),
             simulation: Default::default(),
             next_id: 1,
+            client: 0,
             id_floor: IdFloor::default(),
             symbol_cache: Default::default(),
+            extra: Default::default(),
         };
         let id = prj.new_id();
         prj.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
@@ -374,6 +503,9 @@ pub enum PageKind {
     /// doors and windows and the installation devices with their symbols, tags and
     /// circuits; what it shows is [`Page::plan`].
     InstallationPlan(u64),
+    /// 3D model view of an enclosure (enclosure id) in a parallel projection; what it
+    /// shows is [`Page::model`].
+    Model(u64),
 }
 
 impl PageKind {
@@ -388,13 +520,14 @@ impl PageKind {
             PageKind::Graphic => tr("Graphics").into(),
             PageKind::Document => tr("Document (embedded file)").into(),
             PageKind::InstallationPlan(_) => tr("Installation plan").into(),
+            PageKind::Model(_) => tr("Model view").into(),
         }
     }
 
-    /// The enclosure a mounting layout or drilling pattern page shows.
+    /// The enclosure a mounting layout, drilling pattern or model view page shows.
     pub fn enclosure(self) -> Option<u64> {
         match self {
-            PageKind::Mounting(id) | PageKind::Drilling(id) => Some(id),
+            PageKind::Mounting(id) | PageKind::Drilling(id) | PageKind::Model(id) => Some(id),
             _ => None,
         }
     }
@@ -752,15 +885,17 @@ pub struct Page {
     /// Structure of the page (IEC 81346) without prefix signs: functional assignment
     /// (`==`), function (`=`), installation site (`++`), location (`+`), other aspect
     /// (`#`) and higher-level product (`-`). Devices placed on the page inherit it.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::assignment")]
     pub assignment: String,
+    #[serde(with = "structure_refs::function")]
     pub function: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::installation")]
     pub installation: String,
+    #[serde(with = "structure_refs::location")]
     pub location: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::other")]
     pub other: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "structure_refs::product")]
     pub product: String,
     /// Page aspects of the page designation (key → code, e.g. `document` → `EFS`),
     /// see `crate::structure::PAGE_ASPECTS`; devices do not inherit them. Keys this
@@ -794,6 +929,9 @@ pub struct Page {
     /// What an installation plan page shows.
     #[serde(default, skip_serializing_if = "PlanView::is_default")]
     pub plan: PlanView,
+    /// What a model view page shows: direction, section, explosion, dimensions.
+    #[serde(default, skip_serializing_if = "ModelView::is_default")]
+    pub model: ModelView,
     /// Report pages: what part of the report the page shows (report blocks, pages
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -827,6 +965,134 @@ pub struct Page {
     /// the page's (`crate::structure::scope`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub structure_boxes: Vec<structure::StructureBox>,
+    /// Lines left open by a move of their device ([`WireSettings::warn_moved`]): the
+    /// check "Lines left by a move" lists those that still end open.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub moved_lines: Vec<MovedLine>,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
+}
+
+/// An end of a wire that a move left where it was.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct MovedLine {
+    pub wire: u64,
+    pub at: P,
+}
+
+/// Axis of the 3D view of an enclosure: x to the right, y up, z towards the door.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Axis3 {
+    X,
+    #[default]
+    Y,
+    Z,
+}
+
+impl Axis3 {
+    pub const ALL: [Axis3; 3] = [Axis3::X, Axis3::Y, Axis3::Z];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Axis3::X => "x",
+            Axis3::Y => "y",
+            Axis3::Z => "z",
+        }
+    }
+
+    pub fn index(self) -> usize {
+        self as usize
+    }
+}
+
+/// Direction a model view looks from.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ViewDir {
+    Front,
+    Right,
+    Top,
+    #[default]
+    Iso,
+}
+
+impl ViewDir {
+    pub const ALL: [ViewDir; 4] = [ViewDir::Front, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
+
+    /// Name shown (English, translate with `tr`).
+    pub fn title(self) -> &'static str {
+        match self {
+            ViewDir::Front => tr_const!("Front"),
+            ViewDir::Right => tr_const!("Right side"),
+            ViewDir::Top => tr_const!("Top"),
+            ViewDir::Iso => tr_const!("Isometric"),
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            ViewDir::Front => "front",
+            ViewDir::Right => "right",
+            ViewDir::Top => "top",
+            ViewDir::Iso => "iso",
+        }
+    }
+}
+
+/// The plane a model view is cut at: what lies beyond `at` (mm, along `axis`) is left
+/// out, or what lies before it with `flip`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SectionPlane {
+    pub axis: Axis3,
+    pub at: f32,
+    pub flip: bool,
+}
+
+impl SectionPlane {
+    /// A plane through the middle of the enclosure along `axis`: a new section shows the
+    /// inside instead of cutting everything away.
+    pub fn through_middle(axis: Axis3, e: &panel::Enclosure) -> Self {
+        Self { axis, at: [e.width, e.height, e.depth][axis.index()] / 2.0, flip: false }
+    }
+}
+
+/// A dimension of a model view drawn by hand between two points of the model (mm, the
+/// coordinates of the 3D view).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HandDim {
+    pub a: [f32; 3],
+    pub b: [f32; 3],
+}
+
+/// What a 3D model view page ([`PageKind::Model`]) shows.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModelView {
+    pub dir: ViewDir,
+    /// A section view: the model cut open at a plane.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<SectionPlane>,
+    /// Exploded view: how far the parts move apart (0: not exploded, 1: twice as far
+    /// from the middle as they are) along `explode_axis`.
+    #[serde(skip_serializing_if = "is_zero_f32")]
+    pub explode: f32,
+    pub explode_axis: Axis3,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub dimensions: Vec<HandDim>,
+}
+
+fn is_zero_f32(v: &f32) -> bool {
+    *v == 0.0
+}
+
+impl ModelView {
+    pub fn is_default(&self) -> bool {
+        *self == ModelView::default()
+    }
 }
 
 /// What an installation plan page ([`PageKind::InstallationPlan`]) shows besides the
@@ -1029,6 +1295,7 @@ impl Page {
             document: None,
             kind,
             plan: PlanView::default(),
+            model: ModelView::default(),
             report: None,
             symbols: Vec::new(),
             wires: Vec::new(),
@@ -1042,6 +1309,8 @@ impl Page {
             values: BTreeMap::new(),
             macro_boxes: Vec::new(),
             structure_boxes: Vec::new(),
+            moved_lines: Vec::new(),
+            extra: Default::default(),
         }
     }
 
@@ -1083,8 +1352,12 @@ pub struct SymbolInst {
     /// Quarter turns clockwise.
     pub rot: u8,
     pub mirror: bool,
-    /// Device tag, e.g. `-K1`.
+    /// Device tag, e.g. `-K1`: the text of the name row of [`SymbolInst::device`] (derived;
+    /// set it with [`SymbolInst::set_tag`]).
     pub tag: String,
+    /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
+    #[serde(skip)]
+    pub device: device_ref::DeviceRef,
     /// Symbol specific designation: terminal number, potential name, PLC address,
     /// interruption point name, ...
     pub label: String,
@@ -1130,6 +1403,12 @@ pub struct SymbolInst {
     /// Placement scheme the placed properties were taken from.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub scheme: String,
+    /// Arrangement entry of the connection point designations (from the scheme).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pin_text: Option<ArrangedText>,
+    /// Arrangement entry of the contact image (from the scheme).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact_text: Option<ArrangedText>,
     /// Function definition; empty = the symbol's built-in one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub function_def: String,
@@ -1150,6 +1429,9 @@ pub struct SymbolInst {
     /// What a device box does for the device of its tag (see [`crate::device_boxes`]).
     #[serde(skip_serializing_if = "DeviceBoxRole::is_device")]
     pub box_role: DeviceBoxRole,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 /// What a device box does for the device of its tag.
@@ -1180,6 +1462,19 @@ pub struct PinLabel {
 }
 
 impl SymbolInst {
+    /// Sets the device tag. The symbol is unbound until [`Project::bind_devices`] (which
+    /// every commit runs) looks the tag up: a tag that exists joins that device.
+    pub fn set_tag(&mut self, tag: impl Into<String>) {
+        self.tag = tag.into();
+        self.device = Default::default();
+    }
+
+    /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
+    /// a cable symbol belongs to the cable, not to a device.
+    pub fn is_cable_symbol(&self) -> bool {
+        self.values.get("function.cable").is_some_and(|v| *v == self.tag)
+    }
+
     /// The key of the symbol this one places, without its scale factor
     /// ([`crate::symlib::scaled_key`]).
     pub fn library_key(&self) -> &str {
@@ -1298,6 +1593,7 @@ impl Default for SymbolInst {
             rot: 0,
             mirror: false,
             tag: String::new(),
+            device: Default::default(),
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
@@ -1312,12 +1608,15 @@ impl Default for SymbolInst {
             level: None,
             props: Vec::new(),
             scheme: String::new(),
+            pin_text: None,
+            contact_text: None,
             function_def: String::new(),
             values: BTreeMap::new(),
             plc_bindings: BTreeMap::new(),
             size: None,
             pin_label: None,
             box_role: DeviceBoxRole::Device,
+            extra: Default::default(),
         }
     }
 }
@@ -1550,11 +1849,42 @@ pub struct PlacedProp {
     /// Fixed property of older files, converted on loading.
     #[serde(rename = "kind", skip_serializing)]
     pub legacy: Option<PropKind>,
+    /// Font, width factor, style, colour, layer, visibility.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub text: PropText,
+    /// Vertical alignment, angle, line spacing, languages.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub format: PropFormat,
+    /// Frame, fill and leader line.
+    #[serde(rename = "box", skip_serializing_if = "is_zero")]
+    pub text_box: PropBox,
+    /// Fixed width and height, line breaks, hyphenation, shrinking.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub fit: PropFit,
+    /// Unit, decimal places, zero as blank, date format.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub value: PropValueFormat,
+    /// Docking, centring, base point, column and row.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub position: PropPosition,
 }
 
 impl Default for PlacedProp {
     fn default() -> Self {
-        PlacedProp { key: String::new(), offset: p(4.0, 4.0), size: 2.0, anchor: crate::symbols::Anchor::Left, name: false, legacy: None }
+        PlacedProp {
+            key: String::new(),
+            offset: p(4.0, 4.0),
+            size: 2.0,
+            anchor: crate::symbols::Anchor::Left,
+            name: false,
+            legacy: None,
+            text: Default::default(),
+            format: Default::default(),
+            text_box: Default::default(),
+            fit: Default::default(),
+            value: Default::default(),
+            position: Default::default(),
+        }
     }
 }
 
@@ -1612,6 +1942,9 @@ pub struct Wire {
     /// automatic position.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cable_offset: Option<P>,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 impl Wire {
@@ -1718,6 +2051,9 @@ pub struct Cable {
     /// Cable property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 impl Cable {
@@ -2047,6 +2383,10 @@ pub struct WireSettings {
     /// and crossings) instead of stretching the wires.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub reroute: bool,
+    /// Moving a device leaves its lines where they are and lists a warning per line
+    /// to review ([`crate::checks`]) instead of reconnecting them with corners.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub warn_moved: bool,
 }
 
 impl WireSettings {
@@ -2175,6 +2515,9 @@ pub struct TextItem {
     /// have none of their own.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub path_function: bool,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 impl Default for TextItem {
@@ -2198,6 +2541,7 @@ impl Default for TextItem {
             background: false,
             link: String::new(),
             path_function: false,
+            extra: Default::default(),
         }
     }
 }
@@ -2650,6 +2994,9 @@ pub struct DeviceData {
     /// Device property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
+    /// Fields this version does not know, kept as they were read.
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 impl PropKind {
@@ -2703,7 +3050,7 @@ impl Project {
 
     pub fn new_id(&mut self) -> u64 {
         self.next_id = self.next_id.max(self.id_floor.0);
-        let id = self.next_id;
+        let id = crate::objectid::make(self.client, self.next_id);
         self.next_id += 1;
         id
     }
@@ -2745,40 +3092,57 @@ impl Project {
     /// An error names the place in the file (`pages[2].kind: …`): read a second time
     /// with the path tracked, so that reading a valid file costs nothing more.
     pub fn read_json(text: &str) -> Result<Project, String> {
-        serde_json::from_str(text).map_err(|e| {
-            let mut de = serde_json::Deserializer::from_str(text);
-            let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
-                Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
-                _ => e.to_string(),
-            };
-            tr_fmt!("Not a valid project file: {}", error)
-        })
+        // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
+        structure_refs::reading(
+            || {
+                serde_json::from_str(text).map_err(|e| {
+                    let mut de = serde_json::Deserializer::from_str(text);
+                    let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
+                        Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
+                        _ => e.to_string(),
+                    };
+                    tr_fmt!("Not a valid project file: {}", error)
+                })
+            },
+            Project::resolve_references,
+        )
     }
 
-    /// Content of a project file.
+    /// What a file names by id, replaced by the texts of the rows: structure identifiers and device names.
+    fn resolve_references(&mut self) {
+        self.resolve_structure_refs();
+        self.resolve_names();
+    }
+
+    /// Content of a project file: the store form, the pages name their structure identifiers by row
+    /// ([`structure_refs`]).
     pub fn to_json(&self) -> String {
-        let text = serde_json::to_string_pretty(self).unwrap_or_default();
-        let (stored, written) = (format!("\"format\": {},", self.format), format!("\"format\": {},", self.file_format()));
+        let prj = self.complete();
+        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj).unwrap_or_default());
+        let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
         if stored == written { text } else { text.replacen(&stored, &written, 1) }
     }
 
-    /// File format the project is written in: [`FORMAT`] once a page has page aspects
-    /// or the project uses the functional assignment, the other aspect, letter codes,
-    /// letter-code classes of user symbols or PDM links of pages by id (older versions
-    /// then warn that they lose data on saving), otherwise [`BASE_FORMAT`].
+    /// File format the project is written in: always [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
-        let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
-        let classes = self.symbols.iter().any(|u| !u.class.is_empty());
-        // Mounting planes too: versions before them cannot read the faces of their items.
-        let planes = self.layout.enclosures.iter().any(|e| !e.planes.is_empty());
-        let links = !self.integration.page_links.is_empty() && self.pages.iter().any(|p| self.integration.page_links.contains_key(&p.id));
-        if pages || classes || planes || links || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
+        FORMAT
+    }
+
+    /// Whether pages have page aspects (designations): their signs are then reserved
+    /// in structure identifiers.
+    pub fn uses_page_aspects(&self) -> bool {
+        self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
     pub fn normalize(&mut self) {
         self.format = self.file_format();
         self.fix_next_id();
+        if self.clients.get(0).is_none() {
+            self.clients.0.insert(0, crate::objectid::Client { number: 0, name: "local".into() });
+        }
+        self.sync_device_ids();
+        let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
+        self.property_db.assign_ids_above(self.client, floor);
         // Make sure each symbol has a designation for each pin.
         let symbols = self.symbol_table();
         for pg in &mut self.pages {
@@ -2800,38 +3164,9 @@ impl Project {
         }
     }
 
-    /// Makes `next_id` larger than every id in use.
+    /// Makes `next_id` larger than the counter of every id of this client in use.
     pub fn fix_next_id(&mut self) {
-        let mut max = 0;
-        for pg in &self.pages {
-            max = max.max(pg.id);
-            max = pg.symbols.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.wires.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.texts.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.shapes.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.dimensions.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.images.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.conn_defs.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.cable_defs.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.junctions.iter().map(|s| s.id).fold(max, u64::max);
-            max = pg.structure_boxes.iter().map(|s| s.id).fold(max, u64::max);
-        }
-        for e in &self.layout.enclosures {
-            max = max.max(e.id);
-            max = e.items.iter().map(|i| i.id).fold(max, u64::max);
-            max = e.inner_walls.iter().map(|w| w.id).chain(e.paths.iter().map(|p| p.id)).fold(max, u64::max);
-            max = e.planes.iter().map(|p| p.id).fold(max, u64::max);
-        }
-        for b in &self.layout.buildings {
-            max = [b.id].into_iter().chain(b.levels.iter().map(|l| l.id)).chain(b.shafts.iter().map(|s| s.id)).fold(max, u64::max);
-        }
-        max = self.layout.site_links.iter().map(|l| l.id).fold(max, u64::max);
-        max = self.cables.iter().map(|c| c.id).fold(max, u64::max);
-        max = self.harnesses.iter().map(|h| h.id).fold(max, u64::max);
-        let f = &self.field;
-        max = f.nodes.iter().map(|x| x.id).chain(f.segments.iter().map(|x| x.id)).chain(f.outlines.iter().map(|x| x.id)).fold(max, u64::max);
-        max = f.bonds.iter().map(|x| x.id).chain(f.accessories.iter().map(|x| x.id)).fold(max, u64::max);
-        max = max.max(self.model_options.max_id());
+        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max().unwrap_or(0);
         self.next_id = self.next_id.max(max + 1);
     }
 

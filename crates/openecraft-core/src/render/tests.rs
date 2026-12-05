@@ -122,11 +122,11 @@ fn an_explicit_reference_field_suppresses_only_duplicate_automatic_references() 
         SymbolInst {id:2,sym:"no".into(),tag:"-K1".into(),pos:p(80.,40.),..Default::default()}];
     let symbol=&prj.pages[0].symbols[1];let idx=Index::build(&prj);
     let mut def=(*prj.symbol("no").unwrap()).clone();
-    let mut automatic=Rec::default();draw_annotations(&mut automatic,&prj,&idx,0,&def,symbol,Ink::Line);
+    let mut automatic=Rec::default();draw_annotations(&mut automatic,&prj,&idx,0,false,&def,symbol,Ink::Line);
     assert_eq!(automatic.page_links.len(),1);
     def.prims.push(Prim::PropertyBlock(PropertyBlock {rows:vec![BlockRow::Property(references::PROPERTY.into())],
         pos:p(0.,0.),step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:0.,align:BlockAlign::Start,color:None}));
-    let mut explicit=Rec::default();draw_annotations(&mut explicit,&prj,&idx,0,&def,symbol,Ink::Line);
+    let mut explicit=Rec::default();draw_annotations(&mut explicit,&prj,&idx,0,false,&def,symbol,Ink::Line);
     assert!(explicit.page_links.is_empty());
     assert!(explicit.texts.iter().any(|(_,t,_,_)|t=="-K1"));
 }
@@ -153,7 +153,7 @@ fn placed_wire_labels_render_live_values_despite_hidden_automatic_labels_after_r
     for value in ["BN","BU",""] {
         prj.pages[0].wires[0].core=value.into();
         prj=Project::from_json(&prj.to_json()).unwrap();
-        let an=Analysis::with_builtin(&prj);let mut draw=Rec::default();
+        let an=Analysis::build(&prj);let mut draw=Rec::default();
         draw_wire_labels(&mut draw,&prj,&an,0,&core_labels_with_index(&prj,&an.index,0));
         if value.is_empty() {assert!(draw.styled.is_empty());}
         else {
@@ -212,7 +212,7 @@ fn attribute_block_part_values_use_full_identity_on_structured_pages() {
         values: [("function.part_number".into(), "SECOND".into())].into_iter().collect(), ..Default::default()
     });
     let prj = Project::from_json(&prj.to_json()).unwrap();
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut draw = Rec::default();
     draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
     assert!(draw.texts.iter().any(|(_, text, _, _)| text == "SECOND"));
@@ -225,7 +225,7 @@ fn separately_annotated_wires_keep_properties_without_duplicate_labels() {
     let mut prj = Project::default();
     prj.pages[0].wires.push(Wire { id: 10, a: p(20., 20.), b: p(80., 20.), number: "101".into(), cable: "-W1".into(), core: "BN".into(), hide_labels: true, ..Default::default() });
     let prj = Project::from_json(&prj.to_json()).unwrap();
-    let analysis = Analysis::with_builtin(&prj);
+    let analysis = Analysis::build(&prj);
     let mut hidden = Rec::default();
     draw_wire_labels(&mut hidden, &prj, &analysis, 0, &core_labels_with_index(&prj, &analysis.index, 0));
     assert!(hidden.texts.is_empty() && hidden.lines.is_empty());
@@ -250,7 +250,7 @@ fn imported_pin_fields_follow_instance_designations_and_explicit_angles() {
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "user:pin_field".into(), pos: p(40., 40.), rot: 1, pins: vec!["99".into()], ..Default::default() });
-    let analysis = Analysis::with_builtin(&prj);
+    let analysis = Analysis::build(&prj);
     let mut draw = Rec::default();
     draw_page(&mut draw, &prj, &analysis.index, &analysis, 0, &Opts::default());
     let field = draw.styled.iter().find(|(_, text, _)| text == "99").unwrap();
@@ -268,6 +268,9 @@ struct Rec {
     line_positions: Vec<(P,P)>,
     page_links: Vec<(P,P,usize)>,
     images: Vec<(String, [P; 4])>,
+    now: Option<String>,
+    line_layers: Vec<Option<String>>,
+    text_inks: Vec<(String, Ink)>,
     circles: Vec<(P, f32)>,
     inks: Vec<Ink>,
 }
@@ -276,6 +279,7 @@ impl Draw for Rec {
     fn line(&mut self, a: P, b: P, _: f32, ink: Ink, _: bool) {
         self.lines.push(ink);
         self.line_positions.push((a,b));
+        self.line_layers.push(self.now.clone());
     }
     fn poly(&mut self, pts: &[P], _: bool, _: f32, ink: Ink, fill: bool) {
         self.polys.push((pts.to_vec(), ink, fill));
@@ -289,6 +293,7 @@ impl Draw for Rec {
     }
     fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
         self.styled.push((pos, text.into(), *style));
+        self.text_inks.push((text.into(), ink));
         self.text(pos, text, style.size, style.h, style.v, ink);
     }
     fn rect(&mut self, a: P, b: P, _: f32, _: Ink, _: bool) {
@@ -298,6 +303,7 @@ impl Draw for Rec {
         self.urls.push((min, max, url.into()));
     }
     fn link(&mut self, min:P, max:P, page:usize) { self.page_links.push((min,max,page)); }
+    fn layer(&mut self, name: Option<&str>) { self.now = name.map(String::from); }
     fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
         self.images.push((img.file.name.clone(), *corners));
     }
@@ -344,7 +350,7 @@ fn part_pictures_show_the_picture_of_the_chosen_part_fitted_into_their_area() {
     symbols.push(place(5, "user:main", "-K2", p(40., 160.), 0));
     symbols.push(place(6, "user:fallback", "-K2", p(100., 160.), 0));
     let prj = Project::from_json(&prj.to_json()).unwrap();
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut draw = Rec::default();
     draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
     let turned = R::from_points(p(160., 40.) + p(20., 10.).transform(1, false), p(160., 40.));
@@ -467,7 +473,7 @@ fn explicit_function_field_avoids_a_second_automatic_annotation() {
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 50, sym: "user:live_function".into(), pos: p(40., 40.), tag: "-K1".into(), function_text: "Live note".into(), ..Default::default() });
-    let analysis = Analysis::with_builtin(&prj);
+    let analysis = Analysis::build(&prj);
     let mut drawing = Rec::default();
     draw_page(&mut drawing, &prj, &analysis.index, &analysis, 0, &Opts::default());
     assert_eq!(drawing.texts.iter().filter(|(_, t, _, _)| t == "Live note").count(), 1);
@@ -505,7 +511,7 @@ fn free_texts_are_drawn_with_style_background_and_link() {
         link: "https://example.org".into(),
         ..Default::default()
     });
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let mine: Vec<_> = d.styled.iter().filter(|(_, _, st)| st.angle == 90.0).collect();
@@ -548,77 +554,6 @@ fn cover_rows_sit_centred_inside_their_box() {
 }
 
 #[test]
-fn graphical_terminal_and_cable_diagrams() {
-    use crate::forms::ReportForm;
-    use crate::model::ReportKind;
-    let mut prj = crate::sample::demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("2".into(), 1);
-    for kind in [ReportKind::TerminalDiagram, ReportKind::CableDiagram] {
-        prj.forms.reports.insert(kind.into(), ReportForm { graphic: true, ..Default::default() });
-    }
-    let at = prj.pages.len();
-    crate::ops::add_page(&mut prj, PageKind::Report(ReportKind::TerminalDiagram.into()), at);
-    crate::ops::add_page(&mut prj, PageKind::Report(ReportKind::CableDiagram.into()), at + 1);
-    let an = Analysis::with_builtin(&prj);
-    let table = crate::report_blocks::page_table(&prj, &an, at).unwrap();
-    assert!(table.graphic);
-    assert_eq!(table.per_page, crate::report_blocks::GRAPHIC_ROWS_PER_PAGE);
-
-    let mut d = Rec::default();
-    draw_page(&mut d, &prj, &an.index, &an, at, &Opts::default());
-    let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
-    assert!(texts.contains(&"-X1"), "strip heading");
-    for label in ["1", "2", "3", "PE"] {
-        assert!(texts.contains(&label), "terminal {label}");
-    }
-    assert!(texts.iter().any(|t| t.starts_with("Plug-in jumper")), "jumper listed below: {texts:?}");
-    // A box per terminal (4) and a bar per end bracket / end plate (4), and the frame.
-    assert!(d.rects.len() >= 8, "{} boxes", d.rects.len());
-    assert!(!texts.contains(&"External (top)"), "no table header");
-
-    let mut d = Rec::default();
-    draw_page(&mut d, &prj, &an.index, &an, at + 1, &Opts::default());
-    let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
-    assert!(texts.iter().any(|t| t.starts_with("-W1")), "cable band heading: {texts:?}");
-
-    // Without the switch the table is drawn.
-    prj.forms.reports.clear();
-    let an = Analysis::with_builtin(&prj);
-    assert!(!crate::report_blocks::page_table(&prj, &an, at).unwrap().graphic);
-    assert!(crate::report_blocks::has_graphic(ReportKind::CableDiagram) && !crate::report_blocks::has_graphic(ReportKind::DeviceList));
-}
-
-#[test]
-fn graphical_plug_diagram_and_plc_assignment() {
-    use crate::forms::ReportForm;
-    use crate::model::ReportKind;
-    let mut prj = crate::sample::demo_project();
-    for kind in [ReportKind::PlugDiagram, ReportKind::PlcAssignment] {
-        prj.forms.reports.insert(kind.into(), ReportForm { graphic: true, ..Default::default() });
-    }
-    let at = prj.pages.len();
-    crate::ops::add_page(&mut prj, PageKind::Report(ReportKind::PlugDiagram.into()), at);
-    crate::ops::add_page(&mut prj, PageKind::Report(ReportKind::PlcAssignment.into()), at + 1);
-    let an = Analysis::with_builtin(&prj);
-    for (page, heading) in [(at, "Socket side"), (at + 1, "Inputs from")] {
-        let table = crate::report_blocks::page_table(&prj, &an, page).unwrap();
-        assert!(table.graphic);
-        let mut d = Rec::default();
-        draw_page(&mut d, &prj, &an.index, &an, page, &Opts::default());
-        let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
-        assert!(texts.contains(&heading), "{texts:?}");
-        if let Some(first) = table.rows.first() {
-            assert!(texts.contains(&first[0].as_str()), "group heading {}", first[0]);
-        }
-    }
-    let plc = crate::report_blocks::page_table(&prj, &an, at + 1).unwrap();
-    assert!(!plc.rows.is_empty(), "the demo has PLC points");
-    assert!(crate::report_blocks::has_graphic(ReportKind::PlugDiagram) && crate::report_blocks::has_graphic(ReportKind::PlcAssignment));
-}
-
-#[test]
 fn mounting_pages_show_every_face_with_items() {
     let mut prj = crate::sample::demo_project();
     let pi = prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
@@ -630,7 +565,7 @@ fn mounting_pages_show_every_face_with_items() {
     fan.x = 10.0;
     fan.y = 10.0;
     e.items.push(fan);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, pi, &Opts::default());
     let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
@@ -644,7 +579,7 @@ fn a_row_of_terminals_shows_the_strip_tag_once() {
         let label = (i + 1).to_string();
         prj.pages[0].symbols.push(SymbolInst { id: 10 + i as u64, sym: "term".into(), pos: p(x, 100.0), tag: "-X1".into(), label, ..Default::default() });
     }
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let tags: Vec<f32> = d.texts.iter().filter(|t| t.1 == "-X1").map(|t| t.0.x).collect();
@@ -659,7 +594,7 @@ fn a_row_of_plug_sockets_shows_the_plug_tag_once() {
         let label = (i + 1).to_string();
         prj.pages[0].symbols.push(SymbolInst { id: 10 + i as u64, sym: sym.into(), pos: p(x, 100.0), tag: "-1X6".into(), label, ..Default::default() });
     }
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let tags: Vec<f32> = d.texts.iter().filter(|t| t.1 == "-1X6").map(|t| t.0.x).collect();
@@ -685,7 +620,7 @@ fn adjacent_functions_of_one_device_show_the_tag_once() {
     for (i, x) in [140.0, 148.0, 156.0, 164.0].into_iter().enumerate() {
         prj.pages[0].symbols.push(spd(10 + i as u64, x, "-F1", if i == 0 { "Surge protection" } else { "" }));
     }
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let tags: Vec<f32> = d.texts.iter().filter(|t| t.1 == "-F1").map(|t| t.0.x).collect();
@@ -699,7 +634,7 @@ fn adjacent_functions_of_one_device_show_the_tag_once() {
     // Far enough apart, each shows its tag.
     prj.pages[0].symbols[1].pos.x = 160.0;
     prj.pages[0].symbols.truncate(2);
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     assert_eq!(d.texts.iter().filter(|t| t.1 == "-F1").count(), 2);
@@ -715,7 +650,7 @@ fn a_tag_block_moves_to_the_side_clear_of_neighbouring_symbols() {
     let block = tag_block_bounds(&prj, &Index::build(&prj), 0, &def, &s).unwrap();
     assert!(block.min.x > 108.0, "right of -F2: {block:?}");
     assert!(other_bodies(&prj, &s).iter().all(|b| !b.overlaps(&block)));
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let f2 = d.texts.iter().find(|t| t.1 == "-F2").unwrap();
@@ -745,7 +680,7 @@ fn a_moved_tag_block_keeps_its_cross_references_clear_of_wires() {
     prj.pages[0].symbols.push(SymbolInst { id: 3, sym: "spd".into(), pos: p(b.min.x - 4.0, b.center().y), tag: "-F9".into(), ..Default::default() });
     let y = b.center().y + 2.0;
     prj.pages[0].wires.push(Wire { id: 4, a: p(b.max.x + 1.0, y), b: p(b.max.x + 30.0, y), ..Default::default() });
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let contact = prj.pages[0].symbols[1].clone();
     let block = tag_block_bounds(&prj, &an.index, 0, &def, &contact).unwrap();
     assert!(block.max.y <= b.min.y, "above, not right with the reference on the wire: {block:?}");
@@ -766,7 +701,7 @@ fn a_tag_block_placed_by_hand_stays_where_it_is() {
     let def = prj.symbol("spd").unwrap();
     let block = tag_block_bounds(&prj, &Index::build(&prj), 0, &def, &s).unwrap();
     assert_eq!(block.min, p(99.0, 179.0));
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     assert_eq!(d.texts.iter().filter(|t| t.1 == "-F1").count(), 2, "the tag placed by hand is shown");
@@ -786,7 +721,7 @@ fn the_contact_image_of_a_turned_coil_stays_clear_of_its_pins() {
     };
     prj.pages[0].symbols.push(sym(1, "coil", p(200.0, 100.0), 1, &["A1", "A2"]));
     prj.pages[0].symbols.push(sym(2, "no", p(100.0, 60.0), 0, &["13", "14"]));
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let def = prj.symbol("coil").unwrap();
@@ -799,6 +734,166 @@ fn the_contact_image_of_a_turned_coil_stays_clear_of_its_pins() {
     assert!(image.iter().all(|t| t.0.y > b.max.y), "{image:?} {b:?}");
 }
 
+fn coil_with_contact(pin_text: Option<ArrangedText>, contact_text: Option<ArrangedText>) -> Rec {
+    let mut prj = Project::default();
+    let sym = |id: u64, key: &str, pos: P, pins: &[&str]| SymbolInst {
+        id,
+        sym: key.into(),
+        pos,
+        tag: "-K1".into(),
+        pins: pins.iter().map(|s| s.to_string()).collect(),
+        ..Default::default()
+    };
+    prj.pages[0].symbols.push(SymbolInst { pin_text, contact_text, ..sym(1, "coil", p(200.0, 100.0), &["A1", "A2"]) });
+    prj.pages[0].symbols.push(sym(2, "no", p(100.0, 60.0), &["13", "14"]));
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    d
+}
+
+fn text_of<'a>(d: &'a Rec, text: &str, near_x: f32) -> Vec<&'a (P, String, f32, Anchor)> {
+    d.texts.iter().filter(|t| t.1 == text && (t.0.x - near_x).abs() < 20.0).collect()
+}
+
+#[test]
+fn the_arrangement_entry_of_the_connection_point_designations_changes_their_drawing() {
+    let plain = coil_with_contact(None, None);
+    let base = text_of(&plain, "A1", 200.0);
+    assert_eq!(base.len(), 1);
+    assert!(plain.styled.iter().all(|(_, t, _)| t != "A1"), "without an entry the plain text call is used");
+
+    let entry = ArrangedText { size: 3.0, offset: p(2.0, 1.0), angle: 90.0, text: PropText { bold: true, width_factor: 0.8, ..Default::default() } };
+    let arranged = coil_with_contact(Some(entry), None);
+    let moved = text_of(&arranged, "A1", 200.0);
+    assert_eq!(moved.len(), 1);
+    assert_eq!(moved[0].0, base[0].0 + p(2.0, 1.0));
+    assert_eq!(moved[0].2, 3.0);
+    let style = arranged.styled.iter().find(|(_, t, _)| t == "A1").map(|s| s.2).unwrap();
+    assert!(style.bold && style.angle == 90.0 && style.width == 0.8);
+    // The other designations of the same symbol follow the entry, the other symbols do not.
+    assert_eq!(text_of(&arranged, "A2", 200.0)[0].2, 3.0);
+    assert_eq!(text_of(&arranged, "13", 100.0)[0].2, SMALL_SIZE);
+
+    let hidden = coil_with_contact(Some(ArrangedText { text: PropText { hidden: true, ..Default::default() }, ..Default::default() }), None);
+    assert!(text_of(&hidden, "A1", 200.0).is_empty() && text_of(&hidden, "A2", 200.0).is_empty());
+    assert_eq!(text_of(&hidden, "13", 100.0).len(), 1);
+}
+
+#[test]
+fn the_arrangement_entry_of_the_contact_image_changes_its_drawing() {
+    // The rows of the image repeat the contact designations below the coil.
+    let in_image = |d: &Rec, text: &str| d.texts.iter().filter(|t| t.1 == text && (t.0.x - 200.0).abs() < 20.0 && t.0.y > 100.0).cloned().collect::<Vec<_>>();
+    let plain = coil_with_contact(None, None);
+    let base = in_image(&plain, "13");
+    assert_eq!(base.len(), 1, "{:?}", plain.texts);
+    let lines = plain.line_positions.len();
+
+    let entry = ArrangedText { size: 3.0, offset: p(0.0, 4.0), text: PropText { italic: true, ..Default::default() }, ..Default::default() };
+    let arranged = coil_with_contact(None, Some(entry));
+    let moved = in_image(&arranged, "13");
+    assert_eq!(moved.len(), 1);
+    assert_eq!(moved[0].0, base[0].0 + p(0.0, 4.0));
+    assert_eq!(moved[0].2, 3.0);
+    assert!(arranged.styled.iter().any(|(_, t, s)| t == "13" && s.italic));
+    // The contact glyph moves with the texts; the pin designations of the coil stay.
+    assert_eq!(arranged.line_positions.len(), lines);
+    assert_eq!(text_of(&arranged, "A1", 200.0)[0].2, SMALL_SIZE);
+
+    let hidden = coil_with_contact(None, Some(ArrangedText { text: PropText { hidden: true, ..Default::default() }, ..Default::default() }));
+    assert!(in_image(&hidden, "13").is_empty() && in_image(&hidden, "14").is_empty());
+    assert!(hidden.line_positions.len() < lines, "the glyph of the image is not drawn either");
+}
+
+fn coil_page(prj_setup: impl Fn(&mut Project), pin_text: Option<ArrangedText>, contact_text: Option<ArrangedText>, second_contact: bool) -> Rec {
+    let mut prj = Project::default();
+    prj_setup(&mut prj);
+    let sym = |id: u64, key: &str, pos: P, pins: &[&str]| SymbolInst { id, sym: key.into(), pos, tag: "-K1".into(), pins: pins.iter().map(|s| s.to_string()).collect(), ..Default::default() };
+    prj.pages[0].symbols.push(SymbolInst { pin_text, contact_text, ..sym(1, "coil", p(200.0, 100.0), &["A1", "A2"]) });
+    prj.pages[0].symbols.push(sym(2, "no", p(100.0, 60.0), &["13", "14"]));
+    if second_contact {
+        prj.pages[0].symbols.push(sym(3, "no", p(140.0, 60.0), &["23", "24"]));
+    }
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    d
+}
+
+fn in_contact_image<'a>(d: &'a Rec, text: &str) -> Vec<&'a (P, String, TextStyle)> {
+    d.styled.iter().filter(|t| t.1 == text && (t.0.x - 200.0).abs() < 20.0 && t.0.y > 100.0).collect()
+}
+
+#[test]
+fn colour_underline_and_layer_of_both_entries_reach_the_drawing() {
+    let layer = |visible: bool| move |prj: &mut Project| {
+        let mut l = crate::graphics::Layer::new("Marks");
+        l.visible = visible;
+        l.color = Some([9, 8, 7]);
+        prj.layers.push(l);
+    };
+    let entry = ArrangedText { text: PropText { underline: true, color: Some([1, 2, 3]), layer: "Marks".into(), ..Default::default() }, ..Default::default() };
+    let d = coil_page(layer(true), Some(entry.clone()), Some(entry.clone()), false);
+    for (text, found) in [("A1", d.styled.iter().filter(|t| t.1 == "A1").collect::<Vec<_>>()), ("13", in_contact_image(&d, "13"))] {
+        assert_eq!(found.len(), 1, "{text}");
+        assert!(found[0].2.underline, "{text}");
+        assert!(d.text_inks.contains(&(text.to_string(), Ink::Color([1, 2, 3]))), "{text}: {:?}", d.text_inks);
+    }
+    // The glyphs of the image are on the layer of the entry too.
+    let plain = coil_page(|_| {}, None, None, false);
+    let glyph = d.line_layers.iter().filter(|l| l.as_deref() == Some("Marks")).count();
+    assert!(glyph >= 2, "{:?}", d.line_layers);
+    assert_eq!(d.line_positions.len(), plain.line_positions.len());
+
+    // A hidden layer and the hidden flag draw nothing of the entry: no text, no glyph, no link.
+    let by_layer = coil_page(layer(false), Some(entry.clone()), Some(entry), false);
+    let by_flag = coil_page(|_| {}, Some(ArrangedText { text: PropText { hidden: true, ..Default::default() }, ..Default::default() }), Some(ArrangedText { text: PropText { hidden: true, ..Default::default() }, ..Default::default() }), false);
+    assert!(by_layer.styled.iter().all(|t| t.1 != "A1" && t.1 != "13") && by_layer.texts.iter().all(|t| t.1 != "A1" || t.0.x < 100.0));
+    assert_eq!(by_layer.line_positions, by_flag.line_positions);
+    assert_eq!(by_layer.page_links, by_flag.page_links);
+}
+
+#[test]
+fn the_contact_image_stays_upright_and_its_rows_keep_clear_of_each_other() {
+    let rows = |d: &Rec| {
+        let y = |text: &str| d.texts.iter().find(|t| t.1 == text && (t.0.x - 200.0).abs() < 20.0 && t.0.y > 100.0).map(|t| t.0.y).unwrap();
+        y("23") - y("13")
+    };
+    let plain = coil_page(|_| {}, None, None, true);
+    let big = coil_page(|_| {}, None, Some(ArrangedText { size: 6.0, ..Default::default() }), true);
+    assert_eq!(rows(&plain), 3.0);
+    assert!((rows(&big) - 3.0 * 6.0 / SMALL_SIZE).abs() < 0.01, "{}", rows(&big));
+    // The angle of the entry is no setting of the image: nothing turns, nothing moves.
+    let turned = coil_page(|_| {}, None, Some(ArrangedText { size: 6.0, angle: 90.0, ..Default::default() }), true);
+    assert!(turned.styled.iter().filter(|t| t.0.y > 100.0 && (t.0.x - 200.0).abs() < 20.0).all(|t| t.2.angle == 0.0));
+    assert_eq!(turned.texts.iter().map(|t| t.0).collect::<Vec<_>>(), big.texts.iter().map(|t| t.0).collect::<Vec<_>>());
+    assert_eq!(turned.line_positions, big.line_positions);
+}
+
+#[test]
+fn the_arrangement_entries_reach_svg_and_dxf_like_the_screen() {
+    let project = |entry: Option<ArrangedText>| {
+        let mut prj = Project::default();
+        prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), pos: p(200.0, 100.0), pins: vec!["A1".into(), "A2".into()], pin_text: entry.clone(), contact_text: entry, ..Default::default() });
+        prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "no".into(), tag: "-K1".into(), pos: p(100.0, 60.0), pins: vec!["13".into(), "14".into()], ..Default::default() });
+        prj
+    };
+    let lines = |prj: &Project, text: &str| crate::svg::page_svg_with(prj, &Analysis::build(prj), 0).lines().filter(|l| l.starts_with("<text") && l.ends_with(&format!(">{text}</text>"))).map(String::from).collect::<Vec<_>>();
+    let entry = ArrangedText { text: PropText { bold: true, width_factor: 0.8, font: PropFont::Mono, ..Default::default() }, ..Default::default() };
+    let plain = project(None);
+    let arranged = project(Some(entry));
+    for text in ["A1", "13"] {
+        let (before, after) = (lines(&plain, text), lines(&arranged, text));
+        assert!(!before[0].contains("font-weight") && before[0].contains(">"), "{before:?}");
+        // "13" is also the designation of the contact itself, the coil's image is the second one.
+        let drawn = after.iter().find(|l| l.contains("font-weight=\"bold\"")).unwrap_or_else(|| panic!("{text}: {after:?}"));
+        assert!(drawn.contains("scale(0.800 1)"), "{drawn}");
+    }
+    let (before, after) = (crate::dxf::pages_dxf_with(&plain, &Analysis::build(&plain), &[0], true), crate::dxf::pages_dxf_with(&arranged, &Analysis::build(&arranged), &[0], true));
+    assert!(!before.contains("7\nMONO\n") && after.contains("7\nMONO\n"));
+    assert!(after.contains("41\n0.800\n"));
+}
+
 /// An overload relay F1 at (100, 100) with an auxiliary contact 95-96 on page 1.
 fn overload_relay() -> Project {
     let mut prj = Project::default();
@@ -809,7 +904,7 @@ fn overload_relay() -> Project {
 }
 
 fn image_of(prj: &Project, id: u64) -> Option<ContactImage> {
-    let an = Analysis::with_builtin(prj);
+    let an = Analysis::build(prj);
     let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
     contact_image(prj, &an.index, 0, &prj.symbol(&s.sym).unwrap(), s)
 }
@@ -830,7 +925,7 @@ fn a_contact_image_placed_by_hand_is_drawn_there() {
     prj.pages[0].symbols[0].contact_image_offset = Some(p(-30.0, 20.0));
     let image = image_of(&prj, 1).unwrap();
     assert_eq!(image.origin, p(70.0, 120.0));
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     assert!(d.texts.iter().any(|t| t.1 == "95" && t.0 == p(70.0 - 3.6, 120.0)), "{:?}", d.texts);
@@ -876,7 +971,7 @@ fn the_contact_image_of_a_coil_keeps_wide_designations_clear_of_its_outgoing_wir
     prj.pages[0].symbols.push(sym(1, "coil", p(152.0, 120.0), &["A1", "A2"]));
     prj.pages[0].symbols.push(sym(2, "main3", p(40.0, 60.0), &["1", "3", "5", "2", "4", "6"]));
     prj.pages[0].symbols.push(sym(3, "no", p(80.0, 60.0), &["13", "14"]));
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let b = prj.symbol("coil").unwrap().world_bounds(p(152.0, 120.0), 0, false);
@@ -896,7 +991,7 @@ fn black_wires_are_drawn_black_not_in_the_wire_ink() {
     let red = crate::potentials::color_rgb("RD").unwrap();
     prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 100.0), b: p(200.0, 100.0), color: "BK".into(), ..Default::default() });
     prj.pages[0].wires.push(Wire { id: 2, a: p(100.0, 150.0), b: p(200.0, 150.0), color: "RD".into(), ..Default::default() });
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     assert!(d.lines.contains(&Ink::Color(black)), "{:?}", d.lines);
@@ -910,7 +1005,7 @@ fn only_web_links_are_exported() {
     for (id, link) in [(1, "javascript:alert(1)"), (2, "file:///C:/Windows/System32/calc.exe"), (3, "mailto:anna@example.org")] {
         prj.pages[0].texts.push(TextItem { id, pos: p(100.0, 100.0 + id as f32 * 10.0), text: "x".into(), link: link.into(), ..Default::default() });
     }
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let urls: Vec<&str> = d.urls.iter().map(|u| u.2.as_str()).collect();
@@ -929,7 +1024,7 @@ fn interruption_texts_are_drawn_where_they_were_placed() {
     let s = &mut prj.pages[0].symbols[0];
     s.label_place = Some(TextPlace { offset: p(2.0, -5.0), anchor: Anchor::Center, angle: 0.0 });
     s.xref_place = Some(TextPlace { offset: p(6.0, 5.0), anchor: Anchor::Right, angle: 0.0 });
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let names: Vec<_> = d.texts.iter().filter(|t| t.1 == "L1_OUT").collect();
@@ -954,7 +1049,7 @@ fn cable_cores_line_up_at_the_cable_definition_line_and_keep_their_offset() {
         w.core = c.into();
     }
     let cores = |prj: &Project| {
-        let an = Analysis::with_builtin(prj);
+        let an = Analysis::build(prj);
         let mut d = Rec::default();
         draw_page(&mut d, prj, &an.index, &an, 0, &Opts::default());
         ["L1", "L2", "L3", "N", "PE"].map(|c| d.texts.iter().find(|t| t.1 == c).map(|t| t.0).expect(c))
@@ -1075,7 +1170,7 @@ fn turned_interruption_texts_are_drawn_upright_with_an_upright_link() {
         let id = prj.new_id();
         prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(100.0, 100.0), rot: 0, label: "L1_OUT".into(), text_along: page == 0, ..Default::default() });
     }
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     let name = d.styled.iter().find(|t| t.1 == "L1_OUT").expect("the name is turned");
@@ -1095,7 +1190,7 @@ fn report_pages_without_their_report_say_so() {
     let mut prj = crate::sample::demo_project();
     let at = prj.pages.len();
     crate::ops::add_page(&mut prj, PageKind::Report(ReportId::new("plugin_contents")), at);
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let svg = crate::svg::page_svg_with(&prj, &an, at);
     assert!(svg.contains("Report plugin_contents is not available: the plugin that provides it is not loaded"));
     // A frozen table stands in for the report.
@@ -1118,7 +1213,7 @@ fn tee_page(dot: bool) -> Project {
 
 /// The lines of the first page with their ink, `selected` items selected.
 fn drawn(prj: &Project, selected: &[u64]) -> Vec<(P, P, Ink)> {
-    let an = Analysis::with_builtin(prj);
+    let an = Analysis::build(prj);
     let mut draw = Rec::default();
     let opts = Opts { selected: selected.iter().copied().collect(), ..Default::default() };
     draw_page(&mut draw, prj, &an.index, &an, 0, &opts);
@@ -1158,7 +1253,7 @@ fn the_diagonal_takes_the_colour_of_its_wire() {
     let mut prj = tee_page(false);
     prj.wire_colors = true;
     prj.pages[0].wires[1].color = "GNYE".into();
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let colors = crate::potentials::wire_colors(&prj, &an.netlist, &an.open);
     let parts = crate::potentials::color_parts(&colors[&2]);
     assert_eq!(parts.len(), 2);
@@ -1268,42 +1363,6 @@ fn frame_strips_can_repeat_on_the_right_and_at_the_bottom() {
     assert!(d.line_positions.contains(&(p(b.min.x, a.max.y), p(b.max.x, a.max.y))));
 }
 
-/// The demo project with a graphical terminal diagram page (colours on or off) and the
-/// recording of its drawing.
-fn terminal_diagram_drawing(colors: bool, jumpers: &[(&str, u32)], kinds: &[(u32, crate::model::JumperKind)]) -> Rec {
-    use crate::model::ReportKind;
-    let mut prj = crate::sample::demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    for (t, j) in jumpers {
-        data.jumpers.insert((*t).into(), *j);
-    }
-    for (j, k) in kinds {
-        data.jumper_kinds.insert(*j, *k);
-    }
-    let at = prj.pages.len();
-    crate::ops::add_page(&mut prj, PageKind::Report(ReportKind::TerminalDiagram.into()), at);
-    let view = &mut prj.pages[at].report.get_or_insert_with(Default::default).view;
-    view.graphic = Some(true);
-    view.colors = colors;
-    let an = Analysis::with_builtin(&prj);
-    let mut d = Rec::default();
-    draw_page(&mut d, &prj, &an.index, &an, at, &Opts::default());
-    d
-}
-
-/// The terminal diagram names the conductor of every terminal, so that a black and white
-/// print loses nothing; in colours its wires follow IEC 60445 (PE green and yellow), else
-/// everything is black.
-#[test]
-fn terminal_diagram_shows_conductors_black_or_in_colours() {
-    let black = terminal_diagram_drawing(false, &[], &[]);
-    let texts: Vec<&str> = black.texts.iter().map(|t| t.1.as_str()).collect();
-    assert!(texts.contains(&"PE"), "the conductor written at the terminal: {texts:?}");
-    assert!(!black.lines.iter().any(|i| matches!(i, Ink::Color(_))), "black as printed");
-    let colours = terminal_diagram_drawing(true, &[], &[]);
-    assert!(colours.lines.contains(&Ink::Color([0, 140, 60])) && colours.lines.contains(&Ink::Color([230, 200, 0])), "PE green and yellow");
-}
-
 #[test]
 fn report_cells_wrap_at_words() {
     assert_eq!(wrap_cell("Socket outlet: -XD1, -XD2", 14, 3), ["Socket outlet:", "-XD1, -XD2"]);
@@ -1351,25 +1410,6 @@ fn report_trees_are_drawn_with_lines_only() {
     assert!(d.line_positions.iter().filter(|(a, b)| (a.x - level1).abs() < 0.01 && (b.x - level1).abs() < 0.01).all(|(a, b)| a.y.max(b.y) <= 30.0 + 2.5 + 0.01), "{:?}", d.line_positions);
     // The horizontal line of -K1 (depth 2) ends where its text begins.
     assert!(d.line_positions.iter().any(|(a, b)| (a.y - 27.5).abs() < 0.01 && (b.y - 27.5).abs() < 0.01 && (b.x - 6.7).abs() < 0.01), "{:?}", d.line_positions);
-}
-
-/// Two jumpers of one strip (1 – 3 and 2 – PE) lie on the boxes on tracks of their own,
-/// and the legend names their kind.
-#[test]
-fn jumpers_lie_on_the_terminals_on_tracks_of_their_own() {
-    use crate::model::JumperKind;
-    let d = terminal_diagram_drawing(false, &[("1", 1), ("3", 1), ("2", 2), ("PE", 2)], &[(1, JumperKind::Wire), (2, JumperKind::Busbar)]);
-    // The vertical lines of the jumpers: one x per jumper.
-    let mut xs: Vec<i32> = d.lines.iter().zip(&d.line_positions).filter(|(ink, (a, b))| **ink == Ink::Line && (a.x - b.x).abs() < 0.01 && (a.y - b.y).abs() > 3.0).map(|(_, (a, _))| (a.x * 10.0) as i32).collect();
-    xs.sort();
-    xs.dedup();
-    assert!(xs.len() >= 2, "two jumpers on two tracks: {xs:?}");
-    // On the boxes: between the left and right edge of a terminal box.
-    let boxes: Vec<(f32, f32)> = d.rects.iter().map(|(a, b)| (a.x.min(b.x), a.x.max(b.x))).filter(|(l, r)| (r - l - 18.0).abs() < 0.1).collect();
-    assert!(!boxes.is_empty());
-    assert!(xs.iter().all(|x| boxes.iter().any(|(l, r)| (*x as f32 / 10.0) > *l && (*x as f32 / 10.0) < *r)), "{xs:?} {boxes:?}");
-    let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
-    assert!(texts.contains(&"Wire jumper") && texts.contains(&"Busbar bridge"), "legend: {texts:?}");
 }
 
 /// A header too long for its column is wrapped instead of running over the next one.

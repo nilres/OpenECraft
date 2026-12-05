@@ -1,5 +1,5 @@
 //! Writes the 3D routing of the example projects into a folder
-//! ([`Cache::routing_searched`]): the website serves them beside its page, so that an
+//! ([`QueryDb::routing_searched`]): the website serves them beside its page, so that an
 //! example is there at once instead of after a search in the browser
 //! (`docs/website.md`).
 //!
@@ -12,7 +12,7 @@
 //! of trunk (no argument) the folder is `routing` in the page being built, and a
 //! debug build is left without.
 
-use openecraft_core::analysis::{Analysis, Cache};
+use openecraft_core::analysis::QueryDb;
 use openecraft_core::model::Project;
 use openecraft_core::sample::EXAMPLES;
 use openecraft_i18n::Lang;
@@ -75,10 +75,10 @@ fn search(projects: &[(&str, Project)], jobs: &[(usize, Lang)]) -> Vec<(String, 
                 let at = next.fetch_add(1, Ordering::Relaxed);
                 let Some(&(i, lang)) = jobs.get(at) else { break };
                 let (key, prj) = &projects[i];
-                let mut cache = Cache::default();
-                openecraft_i18n::with_lang(lang, || Analysis::build_with(prj, &mut cache));
+                let mut cache = QueryDb::default();
+                openecraft_i18n::with_lang(lang, || cache.analyse(prj));
                 let routing = cache.routing_searched().unwrap_or_else(|| fail(&format!("{key}: no routing")));
-                let any = Cache::routing_for_any_language(&routing).unwrap_or_else(|e| fail(&format!("{key}: {e}")));
+                let any = QueryDb::routing_for_any_language(&routing).unwrap_or_else(|e| fail(&format!("{key}: {e}")));
                 *found[at].lock().unwrap() = (routing, any);
             });
         }

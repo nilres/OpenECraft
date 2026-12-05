@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, n
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A project definition based on this one, with its own defaults and scheme	Definicja projektu oparta na tej, z własnymi wartościami domyślnymi i schematem
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Zamiast tego otwiera się plik projektu otwarty z menedżera plików. Niezapisane zmiany z ostatniej sesji nigdy nie są odrzucane bez pytania.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Folder projektu to folder plików: przeglądarka nie może go otworzyć. Najpierw przekonwertuj go na plik projektu (.oec).
 A reference point at the origin of the plant	Punkt odniesienia w początku układu instalacji
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Blok raportu generuje strony raportu, np. jeden schemat zacisków na listwę, i aktualizuje je.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scenariusz przełącza urządzenia, pozwala upływać czasowi i określa, czego się oczekuje; kontrola projektu odtwarza każdy scenariusz.
@@ -591,11 +592,11 @@ Dashed	Kreskowana
 Dead	Bez napięcia
 Decimals	Miejsca dziesiętne
 Default	Domyślne
-Default (part data or definition)	Domyślne (dane artykułu lub definicja)
 Default ({})	Domyślnie ({})
 Default for new projects	Domyślnie dla nowych projektów
 Default label	Domyślna etykieta
 Default medium	Medium domyślne
+Default of the definition	Domyślne z definicji
 Default rules	Reguły domyślne
 Default values	Wartości domyślne
 Define	Zdefiniuj
@@ -943,7 +944,6 @@ Formula	Formuła
 Formulas	Formuły
 Form…	Formularz…
 Forward	Obroty w prawo
-Frame	Ramka
 Frame of all pages that do not choose one	Ramka wszystkich stron, które nie wybierają własnej
 Free air	Swobodnie w powietrzu
 Free air factor	Współczynnik swobodnego prowadzenia
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienie
 From the 3D routing	Z trasowania 3D
 From the function definition	Z definicji funkcji
 From the left end	Od lewego końca
+From the part data	Z danych artykułu
 From the top left corner of the drawing area	Od lewego górnego rogu obszaru rysunku
 From – to	Od – do
 Full screen	Pełny ekran
@@ -1209,7 +1210,6 @@ Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez s
 Last {} s	Ostatnie {} s
 Later in the order of the pages	Później w kolejności stron
 Latitude, longitude	Szerokość, długość geograficzna
-Layer	Warstwa
 Layer {}	Warstwa {}
 Layer: {}	Warstwa: {}
 Layers of graphics, texts, dimensions and images	Warstwy grafiki, tekstów, wymiarów i obrazów
@@ -2783,6 +2783,7 @@ Wrap width (mm)	Szerokość zawijania (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapisz plik dla innego systemu; późniejsze importy wykrywają konflikty względem tego eksportu
 Writes the program into the project; a running simulation starts at rest with it	Zapisuje program w projekcie; działająca symulacja zaczyna z nim od stanu spoczynku
 Writing…	Pisanie…
+Written by a newer version (format {}): open read-only	Zapisany przez nowszą wersję (format {}): otwarty tylko do odczytu
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Możesz tylko wyświetlać ten projekt.

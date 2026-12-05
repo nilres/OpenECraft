@@ -55,7 +55,7 @@ fn macro_boxes_are_updated_from_a_library_file() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
     let dir = temp_dir("macro-boxes");
-    let prj = s.project_mut().unwrap();
+    let prj = s.legacy_mut().unwrap();
     let sel: std::collections::BTreeSet<u64> = [prj.pages[1].symbols[0].id].into();
     let m = openecraft_core::macros::from_selection(&prj.pages[1], &sel, "One");
     openecraft_core::macro_boxes::place(prj, 1, &m, &Default::default(), openecraft_core::geom::p(200.0, 150.0));
@@ -72,10 +72,10 @@ fn macro_boxes_are_updated_from_a_library_file() {
 fn check_schemes_are_written_and_read() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
-    s.project_mut().unwrap().check_settings.disabled.push("cables".into());
+    s.legacy_mut().unwrap().check_settings.disabled.push("cables".into());
     let file = temp_dir("check-scheme").join("scheme.json");
     run(&mut s, "export_check_scheme", json!({ "path": file.to_str().unwrap() })).unwrap();
-    s.project_mut().unwrap().check_settings.disabled.clear();
+    s.legacy_mut().unwrap().check_settings.disabled.clear();
     let r = run(&mut s, "import_check_scheme", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!(r["disabled"], json!(["cables"]));
 }
@@ -89,6 +89,20 @@ fn settings_schemes_are_written_and_read() {
     run(&mut s, "new_project", json!({ "discard": true })).unwrap();
     let r = run(&mut s, "import_settings", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!(r["taken"].as_array().unwrap().len(), 11);
+}
+
+#[test]
+fn plot_style_tables_are_read() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("plot-styles").join("table.stb");
+    let body = "lineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
+    std::fs::write(&file, format!("PIAFILEVERSION_2.0,STBVER1\n{body}")).unwrap();
+    let r = run(&mut s, "import_plot_styles", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert_eq!(r["styles"], 1);
+    assert!(s.project().unwrap().plot_table.is_some());
+    std::fs::write(&file, b"nothing").unwrap();
+    assert!(run(&mut s, "import_plot_styles", json!({ "path": file.to_str().unwrap() })).is_err());
 }
 
 #[test]

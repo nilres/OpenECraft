@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	En bild som sparas i formulär
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil mappar de neutrala fälten till kolumnnamnen i ett visst system (t.ex. MATNR för ERP-numret i SAP). Utan mappning identifieras vanliga engelska och tyska namn.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baserad på den här, med egna standardvärden och schema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	En projektfil som öppnas från filhanteraren öppnas i stället. Osparade ändringar från senaste sessionen förkastas aldrig utan att fråga.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	En projektmapp är en mapp med filer: webbläsaren kan inte öppna den. Konvertera den först till en projektfil (.oec).
 A reference point at the origin of the plant	En referenspunkt i anläggningens origo
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Ett rapportblock genererar sidorna i en rapport, t.ex. ett plintschema per plintrad, och uppdaterar dem.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Ett scenario manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp varje scenario.
@@ -591,11 +592,11 @@ Dashed	Streckad
 Dead	Spänningslös
 Decimals	Decimaler
 Default	Standard
-Default (part data or definition)	Standard (artikeldata eller definition)
 Default ({})	Standard ({})
 Default for new projects	Standard för nya projekt
 Default label	Standardetikett
 Default medium	Standardmedium
+Default of the definition	Definitionens standard
 Default rules	Standardregler
 Default values	Standardvärden
 Define	Definiera
@@ -943,7 +944,6 @@ Formula	Formel
 Formulas	Formler
 Form…	Formulär…
 Forward	Framåt
-Frame	Ram
 Frame of all pages that do not choose one	Ram för alla sidor som inte väljer någon
 Free air	Fri förläggning
 Free air factor	Faktor för fri förläggning
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Från rad till rad; 0: skuggfritt p�
 From the 3D routing	Från 3D-dragningen
 From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
+From the part data	Från artikeldata
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
 From – to	Från – till
 Full screen	Helskärm
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Senaste sparning som projektserver
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
-Layer	Lager
 Layer {}	Lager {}
 Layer: {}	Lager: {}
 Layers of graphics, texts, dimensions and images	Lager för grafik, texter, måttsättningar och bilder
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writing…	Skriver…
+Written by a newer version (format {}): open read-only	Skrivet av en nyare version (format {}): öppnat skrivskyddat
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du får endast visa det här projektet.

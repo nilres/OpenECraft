@@ -142,6 +142,7 @@ Dark	Mörkt
 Data portal	Dataportal
 Data type	Datatyp
 Date	Datum
+Default value	Standardvärde
 Delete	Ta bort
 Deny	Neka
 Depth	Djup
@@ -221,6 +222,7 @@ Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Format	Format
+Frame	Ram
 Frequency	Frekvens
 Frequency converter	Frekvensomriktare
 From	Från
@@ -293,6 +295,7 @@ Languages	Språk
 Last change	Senaste ändring
 Last changed	Senast ändrad
 Last changed by	Senast ändrad av
+Layer	Lager
 Layers	Lager
 Leave out stored baselines and wiring marks	Utelämna sparade baslinjer och inkopplingsmarkeringar
 Left	Vänster
@@ -310,6 +313,7 @@ Limit (%)	Gräns (%)
 Limits	Gränsvärden
 Line	Linje
 Linear motor	Linjärmotor
+Lines	Linjer
 Link	Länk
 Linked	Länkad
 Load	Last
@@ -403,6 +407,7 @@ No such section	Avsnittet finns inte
 No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
+No user defined property {}	Ingen användardefinierad egenskap {}
 Nominal size	Nominell storlek
 None	Inga
 Not OK	Inte OK
@@ -459,7 +464,6 @@ Page properties	Sidegenskaper
 Page templates	Sidmallar
 Page type	Sidtyp
 Page {}	Sida {}
-Page {} is locked	Sida {} är låst
 Page {} of {}	Sida {} av {}
 Page {}: {}	Sida {}: {}
 Pages	Sidor
@@ -468,6 +472,7 @@ Panel layout	Skåplayout
 Parameter {} has the wrong type	Parametern {} har fel typ
 Part	Artikel
 Part data	Artikeldata
+Part data is maintained in the parts management	Artikeldata underhålls i artikelhanteringen
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part picture	Artikelbild
@@ -554,6 +559,7 @@ Range	Område
 Rated current	Märkström
 Rated power	Märkeffekt
 Rated voltage	Märkspänning
+Read only	Skrivskyddad
 Rear wall	Bakvägg
 Reason for the test	Anledning till provningen
 Rectangle	Rektangel
@@ -625,6 +631,7 @@ Section	Avsnitt
 Segment	Avsnitt
 Select	Markera
 Select a part in the tree or create a new one.	Välj en artikel i trädet eller skapa en ny.
+Selection list	Vallista
 Sensor	Givare
 Sensors, switches, pushbuttons	Givare, brytare, tryckknappar
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Det markmonterade 
 The identifier must not be empty	Beteckningen får inte vara tom
 The long side of the modules along the rows	Modulernas långsida längs raderna
 The macro needs a name	Makrot behöver ett namn
-The page is released	Sidan är frisläppt
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The sign-in was cancelled	Inloggningen avbröts
@@ -717,6 +723,7 @@ The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Det här projektet skrevs av en nyare version (format {}) och kan inte sparas: öppna det med den versionen
 Thyristor, triac, transistor	Tyristor, triac, transistor
 Time	Tid
 Title block	Namnruta
@@ -819,9 +826,11 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
 {} mm	{} mm
+{} must not be negative	{} får inte vara negativ
 {} parts	{} artiklar
 {} symbols	{} symboler
 {} users	{} användare
+{} was written by a newer version (format {}): open it with that version	{} skrevs av en nyare version (format {}): öppna den med den versionen
 {} wires	{} ledningar
 {}, together with the wire to {}	{}, tillsammans med ledaren till {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står inte på golvet, välj en golvstående artikel

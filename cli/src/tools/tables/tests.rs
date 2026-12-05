@@ -35,3 +35,20 @@ fn tables_are_read_changed_and_round_tripped() {
     assert_eq!((r["changed"].as_u64(), r["problems"].as_array().map(|p| p.len())), (Some(1), Some(0)));
     assert_eq!(s.project().unwrap().devices["-K1"].description, "Spare contactor");
 }
+
+#[test]
+fn table_shows_a_defined_quantity_in_the_unit_asked_and_sets_it() {
+    let motor = |t: &Value| t["rows"].as_array().unwrap().iter().find(|r| r["key"] == "-M1").unwrap()["Drive power"].clone();
+    let mut s = demo();
+    run(&mut s, "define_property", json!({ "key": "user.drive_power", "name": "Drive power", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW" })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "user.drive_power": "1.5 kW" } })).unwrap();
+    let t = run(&mut s, "table_get", json!({ "table": "devices", "filter": "-M1" })).unwrap();
+    assert_eq!(motor(&t), "1.5 kW");
+    assert_eq!(t["columns"].as_array().unwrap().last().unwrap(), &json!({ "name": "Drive power", "editable": true, "property": "user.drive_power", "unit": "kW" }));
+    let t = run(&mut s, "table_get", json!({ "table": "devices", "filter": "-M1", "units": { "user.drive_power": "W" } })).unwrap();
+    assert_eq!(motor(&t), "1500 W");
+    let r = run(&mut s, "table_set", json!({ "table": "devices", "key": "-M1", "column": "Drive power", "value": "2 kW" })).unwrap();
+    assert_eq!(r["changed"], true);
+    let t = run(&mut s, "table_get", json!({ "table": "devices", "filter": "-M1" })).unwrap();
+    assert_eq!(motor(&t), "2 kW");
+}

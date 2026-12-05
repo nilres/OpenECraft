@@ -25,7 +25,7 @@ fn idle(app: &mut App, ctx: &egui::Context) {
 }
 
 fn edit(app: &mut App, text: &str) {
-    app.session.prj.pages[0].description = text.into();
+    app.session.prj.legacy_mut().pages[0].description = text.into();
     assert!(app.session.commit(true));
 }
 
@@ -221,14 +221,14 @@ fn shared_app() -> (App, Project, ServerProject) {
     app.remote.shared = Some(Shared::open("synthetic-project", opened).0);
     let project = app.remote.project().unwrap();
     app.reconnect = Some(Reconnect { project: project.clone(), state: ReconnectState::Failed("synthetic disconnect".into()), ask_name: false });
-    app.session.prj.info.name = "Synthetic local work".into();
+    app.session.prj.legacy_mut().info.name = "Synthetic local work".into();
     assert!(app.session.commit(true));
     assert!(app.session.dirty());
     (app, baseline, project)
 }
 
 fn assert_signed_out_preserves_work(app: &App, before: &Project, state: u64, revision: u64, recovery: &ServerProject) {
-    assert_eq!(&app.session.prj, before);
+    assert_eq!(app.session.prj, *before);
     assert_eq!(app.session.history.state(), state);
     assert_eq!(app.session.history.rev, revision);
     assert!(app.session.dirty());
@@ -371,7 +371,7 @@ fn changes_a_save_left_out_are_not_saved_again_by_themselves() {
     assert!(!app.remote.saving());
     assert!(app.session.dirty(), "not shown as saved either");
     // A further edit is a change to save.
-    app.session.prj.info.name = "Synthetic later work".into();
+    app.session.prj.legacy_mut().info.name = "Synthetic later work".into();
     assert!(app.session.commit(true));
     tick(&mut app, 501.0, true);
     tick(&mut app, 531.0, true);

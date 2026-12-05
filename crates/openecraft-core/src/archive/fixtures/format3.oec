@@ -1,0 +1,8 @@
+{
+  "format": 3,
+  "info": { "name": "Pump station (format 3)", "properties": { "user.note": "project note" } },
+  "devices": { "-M1": { "parts": [], "values": { "user.note": "motor note", "device.technical": "kept" } } },
+  "property_db": { "properties": [ { "id": 65536, "key": "user.note", "name": "Note", "class": "Device", "type": "Text" } ] },
+  "pages": [ { "id": 1, "name": "1", "kind": "Schematic" } ],
+  "next_id": 2
+}

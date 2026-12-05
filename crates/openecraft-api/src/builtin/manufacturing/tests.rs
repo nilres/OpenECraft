@@ -143,6 +143,25 @@ fn handoff_feedback_and_status() {
 }
 
 #[test]
+fn the_manufacturing_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let prj = step(&p, &prj, "set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }), true, &[]);
+    let prj = step(&p, &prj, "machining_strategy", json!({ "face": "door", "machine": "punch_turret", "tap": false }), true, &[]);
+    let prj = step(&p, &prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100, 200, 100", "bends": "90; 90", "end_holes": 9 }), true, &[]);
+    let prj = step(&p, &prj, "copper_bar_rules", json!({ "stock_length": 300 }), true, &[]);
+    let id = prj.layout.manufacturing.bars[0].id;
+    step(&p, &prj, "remove_copper_bar", json!({ "id": id }), true, &[]);
+    let cfg = run(&p, &mut prj.clone(), "export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).unwrap().to_string().replace("+CAB1", "+CAB7");
+    step(&p, &prj, "import_enclosure_configuration", json!({ "text": cfg }), true, &[]);
+    step(&p, &prj, "configure_enclosure", json!({ "enclosure": "+CAB1", "system": "compact" }), true, &[]);
+    let handed = step(&p, &prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }), true, &[]);
+    let fed = step(&p, &handed, "production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;600\nCAB1-1;CAB1_door.nc;failed;\n" }), true, &[]);
+    step(&p, &fed, "calibrate_machines", json!({ "apply": true }), true, &[]);
+}
+
+#[test]
 fn copper_bars_are_placed_in_their_enclosure() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();

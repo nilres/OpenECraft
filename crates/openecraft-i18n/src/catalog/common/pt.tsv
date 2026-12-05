@@ -142,6 +142,7 @@ Dark	Escuro
 Data portal	Portal de dados
 Data type	Tipo de dados
 Date	Data
+Default value	Valor padrão
 Delete	Excluir
 Deny	Negar
 Depth	Profundidade
@@ -221,6 +222,7 @@ Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Format	Formato
+Frame	Moldura
 Frequency	Frequência
 Frequency converter	Inversor de frequência
 From	De
@@ -293,6 +295,7 @@ Languages	Idiomas
 Last change	Última alteração
 Last changed	Última alteração
 Last changed by	Última alteração por
+Layer	Camada
 Layers	Camadas
 Leave out stored baselines and wiring marks	Omitir linhas de base armazenadas e marcas de fiação
 Left	Esquerda
@@ -310,6 +313,7 @@ Limit (%)	Limite (%)
 Limits	Limites
 Line	Linha
 Linear motor	Motor linear
+Lines	Linhas
 Link	Vínculo
 Linked	Vinculado
 Load	Carga
@@ -403,6 +407,7 @@ No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
+No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 Nominal size	Diâmetro nominal
 None	Nenhum
 Not OK	Não OK
@@ -459,7 +464,6 @@ Page properties	Propriedades da página
 Page templates	Modelos de página
 Page type	Tipo de página
 Page {}	Página {}
-Page {} is locked	A página {} está bloqueada
 Page {} of {}	Página {} de {}
 Page {}: {}	Página {}: {}
 Pages	Páginas
@@ -468,6 +472,7 @@ Panel layout	Layout do painel
 Parameter {} has the wrong type	O parâmetro {} tem o tipo errado
 Part	Peça
 Part data	Dados da peça
+Part data is maintained in the parts management	Os dados de peças são mantidos no gerenciamento de peças
 Part number	Número da peça
 Part number already exists	O número da peça já existe
 Part picture	Imagem da peça
@@ -554,6 +559,7 @@ Range	Faixa
 Rated current	Corrente nominal
 Rated power	Potência nominal
 Rated voltage	Tensão nominal
+Read only	Somente leitura
 Rear wall	Parede traseira
 Reason for the test	Motivo do ensaio
 Rectangle	Retângulo
@@ -625,6 +631,7 @@ Section	Seção
 Segment	Trecho
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
+Selection list	Lista de seleção
 Sensor	Sensor
 Sensors, switches, pushbuttons	Sensores, chaves, botões
 Server	Servidor
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	O arranjo FV no so
 The identifier must not be empty	O identificador não pode ficar vazio
 The long side of the modules along the rows	O lado longo dos módulos ao longo das fileiras
 The macro needs a name	A macro precisa de um nome
-The page is released	A página está liberada
 The project changed: the simulation starts at rest again	O projeto foi alterado: a simulação recomeça em repouso
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
 The sign-in was cancelled	O login foi cancelado
@@ -717,6 +723,7 @@ The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
 Thermal	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Este projeto foi escrito por uma versão mais recente (formato {}) e não pode ser salvo: abra-o com essa versão
 Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Tempo
 Title block	Selo
@@ -819,9 +826,11 @@ yes	sim
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
 {} mm	{} mm
+{} must not be negative	{} não pode ser negativo
 {} parts	{} peças
 {} symbols	{} símbolos
 {} users	{} usuários
+{} was written by a newer version (format {}): open it with that version	{} foi escrito por uma versão mais recente (formato {}): abra-o com essa versão
 {} wires	{} fios
 {}, together with the wire to {}	{}, junto com o fio para {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} não fica no piso, escolha uma peça apoiada no piso

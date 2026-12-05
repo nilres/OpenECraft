@@ -49,6 +49,7 @@ impl Langs {
             (Some("news"), _) => Langs::English,
             (Some("docs"), _) => Langs::Required,
             (Some("symbols"), Some(below)) if !crate::symbols::is_category(below) => Langs::Required,
+            (Some("reference"), Some(below)) if crate::properties::is_property_folder(below) => Langs::Required,
             _ => Langs::All,
         }
     }
@@ -248,6 +249,10 @@ pub fn trail(page: &Page, place: Place) -> Vec<(String, String)> {
     // A symbol lies beside the categories: its category comes between.
     if let Some(def) = (first == crate::symbols::FOLDER).then(|| crate::symbols::by_folder(below)).flatten() {
         out.push((place.to(&format!("{section}{}/", crate::symbols::slug(def.category))), def.category.title().to_string()));
+    }
+    // A property lies beside the overview of the catalog, which comes between.
+    if first == "reference" && crate::properties::is_property_folder(below) {
+        out.push((place.to(&format!("{}/", crate::properties::FOLDER)), tr("Property catalog").to_string()));
     }
     out.push((place.to(&format!("{section}{below}/")), own()));
     out

@@ -1,0 +1,116 @@
+{
+  "format": 4,
+  "info": {
+    "name": "Hall (format 4)",
+    "description": "",
+    "company": "",
+    "creator": "",
+    "date": "",
+    "revision": "A"
+  },
+  "pages": [
+    {
+      "id": 1,
+      "name": "1",
+      "description": "Drive",
+      "assignment": "PRD",
+      "function": "A1.P2",
+      "location": "CAB1",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": []
+    },
+    {
+      "id": 2,
+      "name": "2",
+      "description": "Free",
+      "function": "B7.2.1",
+      "location": "FIELD",
+      "other": "S1",
+      "product": "U1-A3",
+      "kind": "Schematic",
+      "symbols": [],
+      "wires": [],
+      "texts": [],
+      "shapes": []
+    }
+  ],
+  "parts": [],
+  "devices": {
+    "=C4.1+CAB1-K1": {
+      "parts": [],
+      "description": ""
+    }
+  },
+  "layout": {
+    "enclosures": [],
+    "wire_reserve": 100.0,
+    "ferrules": true,
+    "duct_fill_limit": 70.0,
+    "hardware": true
+  },
+  "cables": [],
+  "wire_numbering": {
+    "scheme": "Sequential",
+    "prefix": "",
+    "start": 1
+  },
+  "forms": {},
+  "structures": {
+    "aspects": [
+      "Function",
+      "Location",
+      "Product"
+    ],
+    "more_aspects": [
+      "assignment",
+      "other"
+    ],
+    "entries": [
+      {
+        "aspect": "Function",
+        "id": "A1",
+        "description": "Conveyor"
+      },
+      {
+        "aspect": "Function",
+        "id": "A1.P2",
+        "description": "Pump 2"
+      },
+      {
+        "aspect": "Location",
+        "id": "CAB1",
+        "description": "Main cabinet"
+      },
+      {
+        "aspect": "Product",
+        "id": "U1-A3",
+        "description": "Drive"
+      }
+    ],
+    "more_entries": [
+      {
+        "aspect": "assignment",
+        "id": "PRD",
+        "description": "Production"
+      },
+      {
+        "aspect": "other",
+        "id": "S1",
+        "description": "Safety"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "number": 0,
+      "name": "local"
+    }
+  ],
+  "device_ids": {
+    "=C4.1+CAB1-K1": 3
+  },
+  "next_id": 4
+}

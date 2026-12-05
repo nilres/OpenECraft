@@ -1,0 +1,24 @@
+[package]
+name = "openecraft-base"
+version.workspace = true
+edition = "2021"
+description = "Foundation modules of the OpenECraft project model (geometry, XML, ZIP, XLSX, tables, issues, formulas, fonts, raster images), re-exported by openecraft-core"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+openecraft-parts = { path = "../openecraft-parts" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+miniz_oxide = "0.8"
+libm = "0.2"
+# Regular expressions of the format language. Without the default features, so that only the
+# Unicode tables a pattern needs are in the web build (`\w`, `\d`, `\s`, case folding and the
+# general categories `\p{L}`); the features of `regex-syntax` are the ones that count.
+fancy-regex = { version = "0.20", default-features = false, features = ["std"] }
+regex-automata = { version = "0.4", default-features = false, features = ["unicode-word-boundary"] }
+regex-syntax = { version = "0.8", default-features = false, features = ["std", "unicode-perl", "unicode-case", "unicode-gencat"] }
+png = "0.18"
+
+[dev-dependencies]
+epaint_default_fonts = "0.37"

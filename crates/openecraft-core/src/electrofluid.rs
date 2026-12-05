@@ -243,25 +243,5 @@ pub fn synchronize(prj: &mut Project) -> Sync {
     sync
 }
 
-/// Follows a renamed device in the groups and links.
-pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
-    let f = &mut prj.fluid;
-    for g in &mut f.groups {
-        for t in std::iter::once(&mut g.tag).chain(g.members.iter_mut()) {
-            if t == old {
-                *t = new.to_string();
-            }
-        }
-    }
-    if let Some(els) = f.links.remove(old) {
-        f.links.entry(new.to_string()).or_default().extend(els);
-    }
-    for t in f.links.values_mut().flat_map(|v| v.iter_mut()) {
-        if t == old {
-            *t = new.to_string();
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests;

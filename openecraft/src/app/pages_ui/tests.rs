@@ -17,7 +17,7 @@ fn showing_a_frame_keeps_values_outside_the_ranges_of_its_fields() {
     };
     let ctx = Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.session.prj.forms.frames = vec![frame.clone()];
+    app.session.prj.legacy_mut().forms.frames = vec![frame.clone()];
     app.pages_ui.frame = frame.name.clone();
     app.pages_ui.rename = frame.name.clone();
     for n in 0..3 {

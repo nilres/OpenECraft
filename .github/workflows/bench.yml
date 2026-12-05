@@ -1,0 +1,20 @@
+name: Bench
+
+# The 1,000- and 5,000-page benchmark projects (docs/architecture.md, "Benchmarks"). The
+# 5,000-page project takes minutes and many GB of memory, so it runs nightly, by hand and when
+# a pull request gets the label `bench-5000`; ci.yml runs the 1,000-page one on every push.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  bench:
+    if: ${{ github.event_name != 'pull_request' || github.event.label.name == 'bench-5000' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - run: cargo bench -p openecraft-analysis --bench speed --locked -- all

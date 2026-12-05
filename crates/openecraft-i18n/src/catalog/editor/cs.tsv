@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Obrázek uložený ve formulá
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutrální pole na názvy sloupců konkrétního systému (např. MATNR pro číslo ERP v SAP). Bez mapování se rozpoznají běžné anglické a německé názvy.
 A project definition based on this one, with its own defaults and scheme	Definice projektu založená na této, s vlastními výchozími hodnotami a schématem
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Místo toho se otevře soubor projektu otevřený ze správce souborů. Neuložené změny z poslední relace se nikdy nezahodí bez dotazu.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Složka projektu je složka souborů: prohlížeč ji nemůže otevřít. Nejprve ji převeďte na soubor projektu (.oec).
 A reference point at the origin of the plant	Referenční bod v počátku zařízení
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Blok výkazů vytváří stránky výkazu, např. jedno schéma svorkovnice na každou svorkovnici, a aktualizuje je.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scénář ovládá přístroje, nechává plynout čas a říká, co se očekává; kontrola projektu přehraje každý scénář.
@@ -591,11 +592,11 @@ Dashed	Čárkovaná
 Dead	Bez napětí
 Decimals	Desetinná místa
 Default	Výchozí
-Default (part data or definition)	Výchozí (data artiklu nebo definice)
 Default ({})	Výchozí ({})
 Default for new projects	Výchozí pro nové projekty
 Default label	Výchozí popisek
 Default medium	Výchozí médium
+Default of the definition	Výchozí hodnota definice
 Default rules	Výchozí pravidla
 Default values	Výchozí hodnoty
 Define	Definovat
@@ -943,7 +944,6 @@ Formula	Vzorec
 Formulas	Vzorce
 Form…	Formulář…
 Forward	Chod vpravo
-Frame	Rámeček
 Frame of all pages that do not choose one	Rámeček všech stránek, které si nevyberou vlastní
 Free air	Volné vedení
 Free air factor	Faktor volného vedení
@@ -962,6 +962,7 @@ From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastíněn
 From the 3D routing	Z 3D trasování
 From the function definition	Z definice funkce
 From the left end	Od levého konce
+From the part data	Z dat artiklu
 From the top left corner of the drawing area	Od levého horního rohu kreslicí plochy
 From – to	Od – do
 Full screen	Celá obrazovka
@@ -1208,7 +1209,6 @@ Last save confirmed by the project server: {}	Poslední uložení potvrzené pro
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
 Latitude, longitude	Zeměpisná šířka, délka
-Layer	Vrstva
 Layer {}	Vrstva {}
 Layer: {}	Vrstva: {}
 Layers of graphics, texts, dimensions and images	Vrstvy grafiky, textů, kót a obrázků
@@ -2781,6 +2781,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writing…	Píše…
+Written by a newer version (format {}): open read-only	Zapsáno novější verzí (formát {}): otevřeno jen pro čtení
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Tento projekt si můžete pouze prohlížet.

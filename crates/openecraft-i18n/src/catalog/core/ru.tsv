@@ -427,7 +427,7 @@ Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
 Device tag {} must not contain blanks or the separators ; | ,	Обозначение {} не должно содержать пробелы и разделители ; | ,
-Device tag {} must start with -, = or +	Обозначение {} должно начинаться с -, = или +
+Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
 Devices and connection points	Устройства и точки подключения
@@ -1115,7 +1115,6 @@ No such object: {}	Объект не найден: {}
 No surge protective device at the supply (IEC 60364-4-44)	Нет устройства защиты от перенапряжений на вводе питания (IEC 60364-4-44)
 No template of the user is named {}	Нет пользовательского шаблона с именем {}
 No terminal {}	Нет клеммы {}
-No user defined property {}	Нет пользовательского свойства {}
 No wires at the pins of {}	Нет проводов на контактах {}
 Nominal discharge current	Номинальный разрядный ток
 Non-return valve	Обратный клапан
@@ -1272,6 +1271,8 @@ Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
+Page {} is locked	Лист {} заблокирован
+Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
@@ -1292,7 +1293,6 @@ Panel layout settings	Настройки компоновки шкафа
 Panel legend	Легенда шкафа
 Parallel to the roof on roof hooks	Параллельно крыше на кровельных крюках
 Part accessories	Принадлежности изделий
-Part data is maintained in the parts management	Данные изделий ведутся в управлении изделиями
 Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
@@ -1607,7 +1607,6 @@ Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
 Segregation: {} run together with power conductors over {} mm	Разделение: {} проходят вместе с силовыми проводниками на протяжении {} мм
-Selection list	Список выбора
 Selective up to (A)	Селективен до (A)
 Selectivity	Селективность
 Selector switch (NFPA)	Переключатель (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Встроенный документ {} п�
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записан более новой версией (формат {}): данные, неизвестные этой версии, будут потеряны при сохранении
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Файл записан более новой версией (формат {}): данные, неизвестные этой версии, могут быть потеряны при сохранении
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записан более новой версией OpenECraft (формат {}), которую эта версия не может прочитать. Обновите OpenECraft, чтобы открыть его. ({})
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой

@@ -417,7 +417,7 @@ Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
 Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
-Device tag {} must start with -, = or +	機器タグ {} は -、= または + で始まる必要があります
+Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません
 Devices and connection points	デバイスと接続ポイント
@@ -1091,7 +1091,6 @@ No such object: {}	該当するオブジェクトがありません: {}
 No surge protective device at the supply (IEC 60364-4-44)	電源供給部にサージ防護デバイスがありません (IEC 60364-4-44)
 No template of the user is named {}	{} という名前のユーザーテンプレートはありません
 No terminal {}	端子 {} はありません
-No user defined property {}	ユーザー定義プロパティ {} がありません
 No wires at the pins of {}	{} のピンに電線がありません
 Nominal discharge current	公称放電電流
 Non-return valve	逆止弁
@@ -1240,6 +1239,8 @@ Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
+Page {} is locked	ページ {} はロックされています
+Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
@@ -1259,7 +1260,6 @@ Panel layout settings	盤レイアウトの設定
 Panel legend	盤凡例
 Parallel to the roof on roof hooks	屋根フックで屋根と平行
 Part accessories	部品アクセサリ
-Part data is maintained in the parts management	部品データは部品管理で管理されます
 Part description	部品の説明
 Part differs	部品が異なります
 Part note	部品の備考
@@ -1572,7 +1572,6 @@ Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
-Selection list	選択リスト
 Selective up to (A)	選択遮断の上限 (A)
 Selectivity	選択性
 Selector switch (NFPA)	セレクタースイッチ (NFPA)
@@ -1837,6 +1836,7 @@ The embedded document {} is damaged	埋め込みドキュメント {} が破損�
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
 The file was written by a newer version (format {}): data this version does not know is lost when saving	このファイルは新しいバージョン (形式 {}) で書き込まれています。このバージョンが認識しないデータは保存時に失われます
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	このファイルは新しいバージョン (形式 {}) で書き込まれています。このバージョンが認識しないデータは保存時に失われる可能性があります
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	このファイルは、このバージョンでは読み込めない新しいバージョンの OpenECraft (形式 {}) で書き込まれています。開くには OpenECraft を更新してください。({})
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります

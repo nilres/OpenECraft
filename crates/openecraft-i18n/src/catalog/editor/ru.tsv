@@ -80,6 +80,7 @@ A picture kept in the form, e.g. the company logo	Изображение, хра
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
 A project definition based on this one, with its own defaults and scheme	Определение проекта на основе этого, с собственными значениями по умолчанию и схемой
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Вместо этого открывается файл проекта, открытый из файлового менеджера. Несохранённые изменения последнего сеанса никогда не отбрасываются без вопроса.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проекта — это папка с файлами: браузер не может её открыть. Сначала преобразуйте её в файл проекта (.oec).
 A reference point at the origin of the plant	Опорная точка в начале координат установки
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Блок отчёта создаёт листы отчёта, например одну схему клемм на колодку, и обновляет их.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Сценарий приводит устройства в действие, выжидает время и задаёт, что ожидается; проверка проекта воспроизводит каждый сценарий.
@@ -590,11 +591,11 @@ Dashed	Штриховая
 Dead	Без напряжения
 Decimals	Знаков после запятой
 Default	По умолчанию
-Default (part data or definition)	По умолчанию (данные изделия или определение)
 Default ({})	По умолчанию ({})
 Default for new projects	По умолчанию для новых проектов
 Default label	Подпись по умолчанию
 Default medium	Среда по умолчанию
+Default of the definition	По умолчанию из определения
 Default rules	Правила по умолчанию
 Default values	Значения по умолчанию
 Define	Определить
@@ -942,7 +943,6 @@ Formula	Формула
 Formulas	Формулы
 Form…	Форма…
 Forward	Прямое вращение
-Frame	Рамка
 Frame of all pages that do not choose one	Рамка всех листов, для которых она не выбрана
 Free air	Открытая прокладка
 Free air factor	Коэффициент открытой прокладки
@@ -961,6 +961,7 @@ From row to row; 0: free of shade in winter	От ряда к ряду; 0: без
 From the 3D routing	Из 3D-трассировки
 From the function definition	Из определения функции
 From the left end	От левого конца
+From the part data	Из данных изделия
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
 From – to	От – до
 Full screen	Полноэкранный режим
@@ -1207,7 +1208,6 @@ Last save confirmed by the project server: {}	Последнее сохране�
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
-Layer	Слой
 Layer {}	Слой {}
 Layer: {}	Слой: {}
 Layers of graphics, texts, dimensions and images	Слои графики, текстов, размеров и изображений
@@ -2780,6 +2780,7 @@ Wrap width (mm)	Ширина переноса (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записать файл для другой системы; последующие импорты выявляют конфликты относительно этого экспорта
 Writes the program into the project; a running simulation starts at rest with it	Записывает программу в проект; запущенная симуляция начинается с ней заново из состояния покоя
 Writing…	Пишет…
+Written by a newer version (format {}): open read-only	Записан более новой версией (формат {}): открыт только для чтения
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ГГГГ-ММ-ДД
 You may only view this project.	Вы можете только просматривать этот проект.

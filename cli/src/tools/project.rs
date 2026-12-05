@@ -4,7 +4,6 @@ use super::{optional, param, Args, Kind, Param, Tool};
 use crate::session::Session;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_core::sample;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -17,7 +16,7 @@ pub static TOOLS: &[Tool] = &[
         name: "new_project",
         help: tr_const!("Creates a new project (optionally the demo project) and saves it if a path is given"),
         params: &[
-            optional("path", Kind::Str, tr_const!("File to save the project to (.oec; .oecp: a split project in the folder of the file)")),
+            optional("path", Kind::Str, tr_const!("File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)")),
             optional("name", Kind::Str, tr_const!("Project name")),
             optional("demo", Kind::Bool, tr_const!("Start from the demo project")),
             optional("example", Kind::Str, tr_const!("Start from an example project (names: list_examples)")),
@@ -41,7 +40,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "open_project",
         help: tr_const!("Opens a project file or archive (files of older versions are converted)"),
-        params: &[param("path", Kind::Str, tr_const!("Project file (.oec), index of a split project (.oecp) or archive (.oecz)")), DISCARD],
+        params: &[param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")), DISCARD],
         needs_project: false,
         run: open_project,
     },
@@ -99,11 +98,9 @@ fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
     Ok(())
 }
 
-fn summary(s: &Session) -> Result<Value, String> {
+fn summary(s: &mut Session) -> Result<Value, String> {
+    let an = s.checked()?;
     let prj = s.project()?;
-    let mut an = Analysis::build(prj);
-    an.issues = s.plugins.check(prj, &an);
-    an.issues.sort_by_key(|i| i.severity);
     let count = |sev| an.issues.iter().filter(|i| i.severity == sev).count();
     let i = &prj.info;
     Ok(json!({
@@ -119,6 +116,7 @@ fn summary(s: &Session) -> Result<Value, String> {
         "unsaved": s.unsaved(),
         "pages": prj.pages.len(),
         "devices": Index::build(prj).devices.len(),
+        "unknown_property_rows": openecraft_core::properties::unknown_rows(prj),
         "errors": count(Severity::Error),
         "warnings": count(Severity::Warning),
         "can_undo": s.can_undo(),
@@ -153,7 +151,9 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     s.replace(prj, None);
     if let Some(path) = a.str("path") {
-        s.save(Some(path))?;
+        // A new project is a project folder unless the name asks for a file.
+        let path = if std::path::Path::new(path).extension().is_some() { path.to_string() } else { format!("{path}.{}", openecraft_core::store::layout::EXT) };
+        s.save(Some(&path))?;
     }
     summary(s)
 }
@@ -219,7 +219,7 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let info = &mut s.project_mut()?.info;
+    let info = &mut s.legacy_mut()?.info;
     for (name, field) in [
         ("name", &mut info.name),
         ("description", &mut info.description),
@@ -252,8 +252,8 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
     }
     match a.str("logo") {
-        Some("") => s.project_mut()?.info.logo = None,
-        Some(path) => s.project_mut()?.info.logo = Some(super::sheets::read_picture(path)?),
+        Some("") => s.legacy_mut()?.info.logo = None,
+        Some(path) => s.legacy_mut()?.info.logo = Some(super::sheets::read_picture(path)?),
         None => {}
     }
     summary(s)

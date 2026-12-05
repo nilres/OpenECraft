@@ -29,7 +29,20 @@ par l'utilisateur. Le plugin intégré `assistant_prompts` propose `review_proje
 
 Les noms sont en snake_case et uniques parmi tous les plugins ; les commandes ne doivent pas
 prendre le nom d'un outil intégré. Les modifications qu'une commande apporte au projet
-forment une seule étape d'annulation. `openecraft-cli plugins` liste les plugins chargés,
+forment une seule étape d'annulation : chaque interface exécute une commande comme une
+transaction du journal des opérations du projet (avec le nom de la commande et l'interface),
+une commande qui échoue ne change rien, et les ajustements qui la suivent (appareils qui
+suivent les cadres de structure, presse-étoupes) font partie de la même étape. Le projet
+renvoyé par un plugin externe est enregistré comme la différence avec le projet reçu.
+
+Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
+au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
+`delete`, `edit`) au lieu d'un `&mut Project`, et ce qu'il change est enregistré comme
+opérations typées, de sorte qu'annuler et rétablir gardent les ids de ce que la commande
+a créé, supprimé et déplacé. `Command` a un nouveau champ public `ctx` (`None` pour les
+autres commandes) et est construit par le registre ; le code qui construit un littéral
+`Command { … }` doit l'ajouter.
+`openecraft-cli plugins` liste les plugins chargés,
 *Outils › Gérer les plugins* dans l'éditeur les active et les désactive (l'éditeur s'en
 souvient).
 
@@ -90,6 +103,8 @@ non traduits : les normes qu'il suit et d'autres noms. Le volet *Rapports*, `lis
 tel qu'il est affiché, dans son nom ou dans un mot-clé, sans tenir compte de la casse, des
 espaces ni de la ponctuation (`Report::matches`) : ainsi `VDE 0100 600` trouve le rapport
 de vérification par `DIN VDE 0100-600`.
+
+Les tables des rapports sont des requêtes (`openecraft_core::report_queries`) : elles sont conservées tant que le projet et la langue restent inchangés. Un rapport ajouté avec `reg.report(…)` lit tout, sa table est donc recalculée à chaque analyse, comme avant. Un rapport intégré peut définir `Report::reads` (une fonction d'un `Reader`, qui donne le projet par `project(&[Area::Layout, Area::Parts])`) pour déclarer ce qu'il lit ; sa table est alors conservée tant que ces zones ne changent pas. Le protocole externe est inchangé.
 
 Les textes donnés comme `&'static str` sont des entrées anglaises du catalogue (`tr_const!`,
 voir AGENTS.md) et sont affichés traduits. Les messages d'un contrôle portent soit un texte
@@ -208,7 +223,7 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title", "scope"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
@@ -238,6 +253,8 @@ requête ne suit.
 Une commande qui répond par une erreur laisse le projet inchangé, dans l'éditeur et le
 serveur MCP aussi.
 
+Les identifiants de structure sont sous forme de texte dans `project.structures` (`entries` par aspect, comme dans un fichier modèle de structure), sans les identifiants cachés de leurs niveaux. L'hôte reporte les identifiants sur le projet que renvoie une commande, par aspect et identifiant ; un projet renvoyé avec des lignes `segments` fonctionne aussi. `API_VERSION` reste inchangé.
+
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
 qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans
@@ -263,8 +280,17 @@ reste tel quel), `add` (elle ne fait qu'ajouter au projet) ou `change` (elle peu
 remplacer ou supprimer ce qui existe ; la valeur par défaut). Le serveur MCP le transmet
 comme annotations de l'outil (`readOnlyHint`, `destructiveHint`), d'après lesquelles un
 client décide de demander ou non à son utilisateur avant un appel ; un plugin en Rust le
-dit avec `.effect(Effect::Read)` après `reg.command(…)`. Le titre d'un outil est son nom
+dit avec `.effect(Effect::Read)` après `reg.command(…)` ; `.scope(Scope::Local)` après
+`reg.check(…)` dit qu'un contrôle ne lit que ce qui est près de lui, et
+`Check::declared(name, title, read, run)` crée un contrôle qui ne se relance que si sa
+partie du projet (ce que renvoie `read`) change. Le titre d'un outil est son nom
 en mots (`set_spares` : *Set spares*).
+
+Chaque commande intégrée d'effet `change` prend le paramètre `start_revision` (`openecraft_api::START_REVISION`, dans la
+description de la commande) : lorsque la modification changerait des pages libérées, l'hôte démarre la révision suivante
+pour ces pages exactement et relance la commande, dans la même étape d'annulation ; sans lui la commande échoue avec une
+erreur qui nomme les pages et le paramètre. Une commande refuse des pages libérées avec `openecraft_core::model::released::Refusal`
+(`refuse()` donne le texte de l'erreur) ; un plugin en Rust ou externe n'a le paramètre que s'il le déclare lui-même.
 
 `describe` est demandé une fois au chargement du plugin ; les contrôles s'exécutent après
 chaque modification du projet dans l'éditeur, ils doivent donc répondre vite. Les paramètres
@@ -299,6 +325,15 @@ pas de fils) trace les liaisons automatiques entre ses propres objets, qui appar
 sa boîte de macro ; le résultat les compte dans `wires`. L'éditeur, la CLI et MCP exposent la même commande. Les grands objets de
 paramètres de la CLI peuvent être fournis comme `--json @parameters.json` pour éviter les
 limites d'arguments du shell.
+Une macro peut porter `properties`, les définitions de propriétés utilisateur que ses
+valeurs utilisent (facultatif ; les anciennes macros n'en ont pas). À l'insertion d'une
+macro, le réglage de projet `accept_properties_from_macros` (`ask`, `always`, `never`)
+décide si les définitions manquantes au projet sont fusionnées dans sa base de
+propriétés (par ID, puis clé, comme `import_property_library`). `insert_macro` traite
+`ask` comme `always` ; seul l'éditeur pose la question. Une définition dont l'ID est déjà
+celui d'une autre définition du projet reçoit un nouvel ID.
+`set_accept_properties_from_macros` (`value` : `ask`, `always` ou `never` ; sans `value`
+elle indique le réglage) modifie le réglage.
 Les broches de symboles utilisateur peuvent régler `internal: true` pour des noeuds de
 rattachement de cavaliers. Elles participent toujours aux ponts locaux mais n'apparaissent
 pas comme extrémités physiques d'appareil. Un fil qui traverse une broche interne s'y
@@ -866,3 +901,15 @@ natifs et les noms de page.
 La propriété est aussi disponible par `get_properties` et les sélecteurs de propriétés ;
 `set_properties` rejette les tentatives de figer sa valeur calculée.
 
+
+### Chemins de propriétés et requêtes
+
+Un chemin de propriété désigne une propriété d'un objet : `device.rated_power` (nom complet), `rated_power` (nom court dans le genre de l'objet), `device.supplementary[2]` (indice) ou `device.part.manufacturer` (sauts `.part.` et `.device.` vers l'article ou l'appareil associé). Une relation absente n'a pas de valeur ; un nom qu'aucune propriété ne porte est une erreur.
+
+`query_property` renvoie les objets d'un `kind` (par défaut : le premier nom du `path`) dont la propriété a une valeur ou satisfait `compare` : un opérateur (`=`, `!=`, `<`, `<=`, `>`, `>=`, `~` pour contient) et une valeur lue dans le type de la propriété. Une grandeur accepte une unité de son groupe (`> 5 kW` ; sans unité, l'unité de base SI) et est comparée en SI ; une unité d'un autre groupe est une erreur.
+
+```json
+{"path": "device.drive_power", "compare": "> 5 kW", "kind": "device"}
+```
+
+Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`. `define_property` accepte aussi `id` (modifier cette propriété), `kinds` (classes d'objet séparées par des virgules), `unit_group` (p. ex. `power`), `bounds` (`min..max`) et `pattern`, ainsi que le type `quantity` ; `list_property_definitions` montre `id`, `kinds` et `unit_group` ; `rename_property` donne une nouvelle clé à une propriété utilisateur et conserve son `id`, ses valeurs et ses placements. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas. Ajout ultérieur : `define_property` accepte `overrides` (les niveaux auxquels une valeur peut être définie, séparés par des virgules : `project`, `function`, `object` ; tous par défaut, `library` pour aucun), `set_properties` et `define_function` refusent une valeur à un niveau non autorisé, `set_project_defaults` définit des valeurs pour tout le projet (le niveau entre la pièce et la valeur par défaut de la définition ; `get_properties` indique `origin` `project` et `overridden`), et `reset_property` supprime la valeur d un objet pour que la valeur héritée s affiche de nouveau. Propriétés de bloc : `define_property` accepte `format` (le texte d'un format qui calcule la valeur, dans le langage de formats ; une nouvelle définition sans `format` garde le format, un texte vide le supprime), `list_property_definitions` l'indique, `get_properties` indique `error` là où un format échoue (la valeur est alors `#ERR`), et la commande `eval_format` (`object`, `text`) donne la valeur comme `text`, son `type`, les `steps` utilisés, les propriétés lues `reads` et les `errors`. La commande `check_format` (`text`, `class` de la propriété, `device` par défaut) vérifie le texte d'un format sans l'évaluer : `ok`, les `errors` (une erreur de syntaxe avec sa position, un nom qu'aucune propriété n'a), les propriétés lues `reads` et son `cost`, les étapes estimées (le chemin le plus long dans le format compilé, un chemin qui traverse un ensemble compte avec la taille que l'ensemble peut avoir dans le projet) ; `expensive` dit que le coût dépasse la `limit` de 2000 étapes, ce que la vérification `expensive_formats` signale pour les formats des définitions de propriétés. Chaque format s'exécute compilé et son programme est gardé selon le texte lié. Une valeur posée à un niveau de remplacement que la définition autorise l'emporte sur le format ; sans un tel niveau (`overrides` `library`), `set_properties` la refuse. Les formats qui se lisent entre eux partagent un budget de 10000 étapes et ne s'imbriquent pas au-delà de 16 niveaux ; un cycle donne une erreur à chaque propriété qui en fait partie. Expressions régulières et tables de remplacement : les formats ont `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` et `regex_captures` (y compris les motifs avec références arrière et assertions de contexte ; un motif qui revient en arrière au-delà des étapes restantes donne l'erreur d'un format qui dépasse son budget) et `replace(value, table)`. Les commandes `define_replacement_table` (`name`, `entries` comme objet de valeurs et des textes qui les remplacent, `level` `project` ou `global`, `fallback`) et `remove_replacement_table` (`name`, `level`) gèrent les tables : les tables globales sont exportées et importées avec la bibliothèque de propriétés, celles du projet ne le sont pas. Une table qu'un format nomme ne peut pas être supprimée tant qu'elle est la dernière de son nom, et `check_format` signale un format qui nomme une table qu'aucun niveau n'a. Les ajouts sont rétrocompatibles.

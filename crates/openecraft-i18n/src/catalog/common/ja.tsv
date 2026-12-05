@@ -139,6 +139,7 @@ Dark	ダーク
 Data portal	データポータル
 Data type	データ型
 Date	日付
+Default value	既定値
 Delete	削除
 Deny	拒否
 Depth	奥行き
@@ -217,6 +218,7 @@ Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Format	書式
+Frame	枠
 Frequency	周波数
 Frequency converter	インバーター
 From	接続元
@@ -289,6 +291,7 @@ Languages	言語
 Last change	最終変更
 Last changed	最終変更
 Last changed by	最終変更者
+Layer	レイヤー
 Layers	レイヤー
 Leave out stored baselines and wiring marks	保存されたベースラインと配線マークを除外
 Left	左
@@ -306,6 +309,7 @@ Limit (%)	上限 (%)
 Limits	制限値
 Line	線
 Linear motor	リニアモーター
+Lines	線
 Link	リンク
 Linked	リンク済み
 Load	負荷
@@ -399,6 +403,7 @@ No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
+No user defined property {}	ユーザー定義プロパティ {} がありません
 Nominal size	呼び径
 None	なし
 Not OK	NG
@@ -455,7 +460,6 @@ Page properties	ページプロパティ
 Page templates	ページテンプレート
 Page type	ページタイプ
 Page {}	ページ {}
-Page {} is locked	ページ {} はロックされています
 Page {} of {}	{} / {} ページ
 Page {}: {}	ページ {}: {}
 Pages	ページ
@@ -464,6 +468,7 @@ Panel layout	盤レイアウト
 Parameter {} has the wrong type	パラメーター {} の型が正しくありません
 Part	部品
 Part data	部品データ
+Part data is maintained in the parts management	部品データは部品管理で管理されます
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part picture	部品画像
@@ -550,6 +555,7 @@ Range	範囲
 Rated current	定格電流
 Rated power	定格出力
 Rated voltage	定格電圧
+Read only	読み取り専用
 Rear wall	背板
 Reason for the test	試験の理由
 Rectangle	四角形
@@ -620,6 +626,7 @@ Section	セクション
 Segment	区間
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
+Selection list	選択リスト
 Sensor	センサー
 Sensors, switches, pushbuttons	センサー、スイッチ、押しボタン
 Server	サーバー
@@ -704,7 +711,6 @@ The freestanding PV array {} stands outside the plot boundary	野立てPVアレ�
 The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
-The page is released	ページはリリース済みです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The sign-in was cancelled	サインインはキャンセルされました
@@ -712,6 +718,7 @@ The template has no parameter {}	テンプレートにパラメーター {} は�
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	このプロジェクトは新しいバージョンで書き込まれており（形式 {}）、保存できません：そのバージョンで開いてください
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
 Title block	表題欄
@@ -812,9 +819,11 @@ yes	はい
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
 {} mm	{} mm
+{} must not be negative	{} に負の値は指定できません
 {} parts	{} 個の部品
 {} symbols	{} 個のシンボル
 {} users	ユーザー {} 人
+{} was written by a newer version (format {}): open it with that version	{} は新しいバージョンで書き込まれました（形式 {}）：そのバージョンで開いてください
 {} wires	{} 本の電線
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} は床置きではありません。床置き部品を選択してください
