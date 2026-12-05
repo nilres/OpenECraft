@@ -64,7 +64,7 @@ fn title_block_choice() {
 #[test]
 fn title_blocks_are_drawn_with_page_values() {
     let mut prj = demo_project();
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert!(svg.contains("Demo conveyor"));
     assert!(svg.contains(&format!("2 / {}", prj.pages.len())));
     // A custom title block with a project property.
@@ -72,7 +72,7 @@ fn title_blocks_are_drawn_with_page_values() {
     let item = FormItem::text(p(10.0, 10.0), "Order {prop:Order}", 3.0, Anchor::Left);
     prj.forms.title_blocks.push(Form { name: "Mine".into(), items: vec![item] });
     prj.pages[1].title_block = "Mine".into();
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert!(svg.contains("Order 4711-XY"));
     assert!(!svg.contains("Demo conveyor"), "standard title block is not drawn");
 }
@@ -105,25 +105,6 @@ fn report_columns_follow_the_form() {
     assert_eq!(report_columns(Some(&f), &headers), vec![2, 0]);
     let f = ReportForm { columns: vec!["Unknown".into()], ..Default::default() };
     assert_eq!(report_columns(Some(&f), &headers), vec![0, 1, 2]);
-}
-
-#[test]
-fn report_pages_use_their_form() {
-    let mut prj = demo_project();
-    let id = prj.new_id();
-    prj.pages.push(crate::model::Page::new(id, "99", "Devices", PageKind::Report(ReportKind::DeviceList.into())));
-    let page = prj.pages.len() - 1;
-    let form = ReportForm { title: "Our device list".into(), columns: vec!["Part number".into(), "Device tag".into()], rows: 10, ..Default::default() };
-    prj.forms.reports.insert(ReportKind::DeviceList.into(), form);
-    let svg = crate::svg::page_svg(&prj, page);
-    assert!(svg.contains("Our device list"));
-    let (part, tag) = (svg.find(">Part number<").unwrap(), svg.find(">Device tag<").unwrap());
-    assert!(part < tag, "columns in the order of the form");
-    assert!(!svg.contains(">Function text<"));
-    // The forms are saved with the project (report kinds as keys).
-    let json = serde_json::to_string(&prj).unwrap();
-    let back: Project = serde_json::from_str(&json).unwrap();
-    assert_eq!(back.forms, prj.forms);
 }
 
 #[test]
@@ -168,6 +149,10 @@ fn property_database_values_fill_placeholders() {
     assert_eq!(fill("{prop:page.drawing_number}", &prj, 1), "D-17");
     assert_eq!(fill("{prop:page.drawing_number}", &prj, 0), "");
     assert_eq!(fill("{prop:project.pages}", &prj, 0), prj.pages.len().to_string());
+    // Short names of the registry find them too; a free property of the same name wins.
+    assert_eq!(fill("{prop:customer} {prop:drawing_number}", &prj, 1), "ACME D-17");
+    prj.info.properties.insert("customer".into(), "free".into());
+    assert_eq!(fill("{prop:customer}", &prj, 1), "free");
 }
 
 #[test]
@@ -178,31 +163,6 @@ fn row_placeholders_take_the_cells_by_key_or_title() {
     assert_eq!(fill_row("{Tag}: {Artikel}", &keys, &headers, &row), "-K1: {{odd}}");
     assert_eq!(fill_row("{project} {Missing} {{x}}", &keys, &headers, &row), "{project} {Missing} {{x}}");
     assert_eq!(fill_row("open {", &keys, &headers, &row), "open {");
-}
-
-#[test]
-fn a_drawn_form_replaces_the_table_of_a_report_page() {
-    let mut prj = demo_project();
-    let page = prj.pages.iter().position(|p| p.kind == PageKind::Report(ReportKind::DeviceList.into())).unwrap();
-    let an = crate::analysis::Analysis::with_builtin(&prj);
-    let table = an.report(&prj, ReportKind::DeviceList).unwrap();
-    let keys = table.header_keys();
-    let mut layout = starting_layout(&keys, &table.header_texts(), &table.widths, 380.0);
-    // A mark only the drawn form has, with a column and a project placeholder.
-    layout.row.push(FormItem::text(p(300.0, 3.0), &format!("#{{{}}}@{{project}}", keys[0]), 2.0, Anchor::Left));
-    prj.forms.reports.insert(ReportKind::DeviceList.into(), ReportForm { layout: Some(layout.clone()), ..Default::default() });
-    let t = crate::report_blocks::page_table(&prj, &an, page).unwrap();
-    assert_eq!(t.layout.as_ref(), Some(&layout));
-    assert_eq!(t.keys.len(), t.headers.len());
-    let first = &t.rows[0][0];
-    let svg = crate::svg::page_svg_with(&prj, &an, page);
-    assert!(svg.contains(&format!("#{first}@Demo conveyor")), "row placeholders filled");
-    assert!(svg.contains(&tr("Device list").to_string()), "{{report}} is the page heading");
-    let (a, b) = items_bounds(&layout.row).unwrap();
-    assert!(a.x <= 0.0 && b.x >= 300.0);
-    // Without the layout the page is the table again.
-    prj.forms.reports.clear();
-    assert!(!crate::svg::page_svg_with(&prj, &an, page).contains(&format!("#{first}@")));
 }
 
 #[test]
@@ -290,12 +250,12 @@ fn title_block_logos_are_exported_and_loaded_as_textures() {
     prj.info.logo = Some(logo.clone());
     // The project logo once, although two elements show it.
     assert_eq!(page_pictures(&prj, 1), vec![company.clone(), logo.clone()]);
-    let svg = crate::svg::page_svg(&prj, 1);
+    let svg = crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 1);
     assert_eq!(svg.matches("data:image/png;base64,").count(), 3);
     assert!(svg.contains(&*company.file.data));
     // The cover page shows the project logo too.
     assert_eq!(prj.pages[0].kind, PageKind::Cover);
-    let logos = |page| crate::svg::page_svg(&prj, page).matches(&*logo.file.data).count();
+    let logos = |page| crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), page).matches(&*logo.file.data).count();
     assert_eq!(logos(0), logos(1) + 1);
 
     // Saved and loaded with the project.
@@ -515,7 +475,7 @@ fn the_stamp_follows_the_revision_workflow() {
     assert_eq!(stamp_text(&prj), None, "released without a text");
     prj.forms.stamp.released = "AS BUILT".into();
     // On every page, also in the exports; saved with the project.
-    assert!(crate::svg::page_svg(&prj, 3).contains("AS BUILT"));
+    assert!(crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 3).contains("AS BUILT"));
     let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
     assert_eq!(back.forms.stamp, prj.forms.stamp);
 }

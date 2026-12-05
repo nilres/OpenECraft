@@ -138,8 +138,7 @@ management chooses the levels of the pages grouped by structure (e.g. `=` → `+
 for the navigator, the web page of the project server, the PDF bookmarks and the table
 of contents (a column per level); page numbers can count per designation, so that
 `&EFS/1` and `&EMA/1` both exist, and *Sort pages by designation* orders the pages by
-it. Files without a document kind keep the file format 2; older versions open files with
-one and warn that saving loses it. Commands: `define_structure` (aspect `document`),
+it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Live cross references
@@ -255,7 +254,7 @@ disconnect one end, select the wire and drag the square handle at that end: only
 end moves, it connects to what it is dropped on and the wire stays square. Commands:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Editing aids: grid sizes 1, 2, 4, 8 and 16 mm (View);
+Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View);
 connection points and wire ends off that grid (imported drawings, device boxes of any
 size) add invisible grid lines through them, so the pointer snaps to them where they
 are nearer than the grid, wires can start at such points and things can be connected
@@ -263,7 +262,7 @@ to such wires; a symbol being placed or moved snaps from its own connection poin
 (and a moved wire from its ends), so they land on such lines and auto-connect joins
 them; a
 coordinate field in the tool bar (`x y` absolute or `@dx dy` relative to the last
-point, Enter acts like a click of the current tool); *Home › Align* (edges or
+point, `@length<angle` in degrees, Enter acts like a click of the current tool); *Home › Align* (edges or
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
@@ -289,7 +288,9 @@ MCP: `add_text`, `update_text`.
 Lines, rectangles, circles, ellipses, arcs, polylines and
 polygons (width, colour, dashed, filled), dimensions (aligned / horizontal / vertical,
 scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
-(navigator › Layers): visible, locked, printed, colour; DXF / DWG export per layer.
+(navigator › Layers): visible, locked, printed, colour, line type, line weight, text height,
+bold / italic, transparency and plot style name; new items land on the default layer of their kind;
+DXF / DWG export per layer.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 

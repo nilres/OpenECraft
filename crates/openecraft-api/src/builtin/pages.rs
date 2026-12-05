@@ -2,8 +2,9 @@
 
 use crate::builtin::common::*;
 use crate::params::{optional, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use openecraft_core::engine::{PropRef, Value as Prop};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::structure::{self, Aspect, Dt};
@@ -20,7 +21,8 @@ impl Plugin for Pages {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -38,6 +40,72 @@ pub static COMMANDS: &[Spec] = &[
         run: get_page,
     },
     Spec {
+        name: "list_cross_references",
+        help: tr_const!("Cross references"),
+        params: &[
+            optional("id", Kind::Int, tr_const!("Symbol ID")),
+            optional("page", Kind::Str, tr_const!("Page")),
+        ],
+        run: list_cross_references,
+    },
+    Spec {
+        name: "list_sections",
+        help: tr_const!("Lists the page sections in tree order; the page names start with the section number"),
+        params: &[],
+        run: list_sections,
+    },
+];
+
+/// The commands that work through a [`Ctx`]: what they change in the pages and in the section table is typed ops.
+/// All are listed in `builtin::TYPED`.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "set_cross_references",
+        help: tr_const!("Sets how cross references are shown (only the given settings) and shows the settings"),
+        params: &[
+            optional("prefix", Kind::Str, tr_const!("In front of the page name (default /)")),
+            optional("separator", Kind::Str, tr_const!("Between page and column (default .)")),
+            optional("row", Kind::Bool, tr_const!("Show the row after the column")),
+            optional("structure", Kind::Str, tr_const!("Structure of the target page: different (default), always or never")),
+            optional("page", Kind::Str, tr_const!("Page of the target: full (default) or local (number within the section if both pages are in the same section)")),
+            optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star, pairs or chain")),
+            optional("interruption_text", Kind::Str, tr_const!("Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}")),
+            optional("contact_image", Kind::Bool, tr_const!("Draw the contact image of coils and overload relays (default true)")),
+            optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
+            optional("contact_image_place", Kind::Str, tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)")),
+        ],
+        run: set_cross_references,
+    },
+    CtxSpec {
+        name: "add_section",
+        help: tr_const!("Adds a page section with the next free number"),
+        params: &[
+            optional("parent", Kind::Str, tr_const!("Section to add a subsection to (default: top level)")),
+            optional("number", Kind::Str, tr_const!("Number within the parent (default: the next free one)")),
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: add_section,
+    },
+    CtxSpec {
+        name: "set_section",
+        help: tr_const!("Changes number, description or parent of a page section; the names of its pages follow"),
+        params: &[
+            SECTION,
+            optional("number", Kind::Str, tr_const!("New number within the parent")),
+            optional("description", Kind::Str, tr_const!("Description")),
+            optional("parent", Kind::Str, tr_const!("Moves the section into this one (empty = top level)")),
+            optional("move", Kind::Str, tr_const!("up or down: swaps place and number with the neighbouring section")),
+            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order")),
+        ],
+        run: set_section,
+    },
+    CtxSpec {
+        name: "delete_section",
+        help: tr_const!("Deletes a page section; its pages and subsections go to the section above"),
+        params: &[SECTION],
+        run: delete_section,
+    },
+    CtxSpec {
         name: "set_page",
         help: tr_const!("Changes name, description or structure of a page"),
         params: &[
@@ -71,42 +139,23 @@ pub static COMMANDS: &[Spec] = &[
             optional("cabinet_scale", Kind::Num, tr_const!("Installation plan: size of the cabinet symbols in % (100: their footprint)")),
             optional("rooms", Kind::Str, tr_const!("Installation plan: the rooms the page is about, comma separated (the rest of the level is cut off at the edge); empty: the whole level")),
             optional("tag_parts", Kind::Str, tr_const!("Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag")),
+            optional("view", Kind::Str, tr_const!("Model view: the direction it looks from: front, right, top or iso")),
+            optional("section_axis", Kind::Str, tr_const!("Model view: the axis (x, y or z) of the plane the model is cut at; none: no section")),
+            optional("section_at", Kind::Num, tr_const!("Model view: where the section plane cuts its axis in mm (what lies beyond is left out)")),
+            optional("section_flip", Kind::Bool, tr_const!("Model view: leave out what lies before the section plane instead")),
+            optional("explode", Kind::Num, tr_const!("Model view: how far the parts move apart (0: not exploded, 1: twice as far from the middle)")),
+            optional("explode_axis", Kind::Str, tr_const!("Model view: the axis (x, y or z) the parts move apart along")),
+            optional("dimension", Kind::Str, tr_const!("Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions")),
         ],
         run: set_page,
     },
-    Spec {
+    CtxSpec {
         name: "delete_page",
         help: tr_const!("Deletes a page"),
         params: &[PAGE],
         run: delete_page,
     },
-    Spec {
-        name: "set_cross_references",
-        help: tr_const!("Sets how cross references are shown (only the given settings) and shows the settings"),
-        params: &[
-            optional("prefix", Kind::Str, tr_const!("In front of the page name (default /)")),
-            optional("separator", Kind::Str, tr_const!("Between page and column (default .)")),
-            optional("row", Kind::Bool, tr_const!("Show the row after the column")),
-            optional("structure", Kind::Str, tr_const!("Structure of the target page: different (default), always or never")),
-            optional("page", Kind::Str, tr_const!("Page of the target: full (default) or local (number within the section if both pages are in the same section)")),
-            optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star, pairs or chain")),
-            optional("interruption_text", Kind::Str, tr_const!("Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}")),
-            optional("contact_image", Kind::Bool, tr_const!("Draw the contact image of coils and overload relays (default true)")),
-            optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
-            optional("contact_image_place", Kind::Str, tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)")),
-        ],
-        run: set_cross_references,
-    },
-    Spec {
-        name: "list_cross_references",
-        help: tr_const!("Cross references"),
-        params: &[
-            optional("id", Kind::Int, tr_const!("Symbol ID")),
-            optional("page", Kind::Str, tr_const!("Page")),
-        ],
-        run: list_cross_references,
-    },
-    Spec {
+    CtxSpec {
         name: "renumber_pages",
         help: tr_const!("Numbers the pages with a start value and step; released pages keep their name"),
         params: &[
@@ -119,46 +168,11 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: renumber_pages,
     },
-    Spec {
+    CtxSpec {
         name: "sort_pages",
         help: tr_const!("Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number"),
         params: &[],
         run: sort_pages,
-    },
-    Spec {
-        name: "list_sections",
-        help: tr_const!("Lists the page sections in tree order; the page names start with the section number"),
-        params: &[],
-        run: list_sections,
-    },
-    Spec {
-        name: "add_section",
-        help: tr_const!("Adds a page section with the next free number"),
-        params: &[
-            optional("parent", Kind::Str, tr_const!("Section to add a subsection to (default: top level)")),
-            optional("number", Kind::Str, tr_const!("Number within the parent (default: the next free one)")),
-            optional("description", Kind::Str, tr_const!("Description")),
-        ],
-        run: add_section,
-    },
-    Spec {
-        name: "set_section",
-        help: tr_const!("Changes number, description or parent of a page section; the names of its pages follow"),
-        params: &[
-            SECTION,
-            optional("number", Kind::Str, tr_const!("New number within the parent")),
-            optional("description", Kind::Str, tr_const!("Description")),
-            optional("parent", Kind::Str, tr_const!("Moves the section into this one (empty = top level)")),
-            optional("move", Kind::Str, tr_const!("up or down: swaps place and number with the neighbouring section")),
-            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order")),
-        ],
-        run: set_section,
-    },
-    Spec {
-        name: "delete_section",
-        help: tr_const!("Deletes a page section; its pages and subsections go to the section above"),
-        params: &[SECTION],
-        run: delete_section,
     },
 ];
 
@@ -175,8 +189,9 @@ fn section_json(prj: &Project, id: u64) -> Value {
     })
 }
 
-fn sort_pages(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let changed = openecraft_core::page_tree::sort_pages(prj);
+fn sort_pages(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    let changed = ctx.edit(|p| Ok(openecraft_core::page_tree::sort_pages(p)))?;
+    let prj = ctx.project();
     Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(structure::page_full_name).collect::<Vec<_>>() }))
 }
 
@@ -184,71 +199,77 @@ fn list_sections(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(sections::tree(prj).into_iter().map(|(id, _)| section_json(prj, id)).collect())
 }
 
-fn add_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let parent = section_id(prj, a.str("parent").unwrap_or_default())?;
-    let id = sections::add(prj, parent, a.str("description").unwrap_or_default());
-    if let Some(n) = a.str("number") {
-        if let Err(e) = sections::set_number(prj, id, n) {
-            prj.sections.retain(|s| s.id != id);
-            return Err(tr(e).into());
-        }
-    }
-    Ok(section_json(prj, id))
-}
-
-fn set_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = section_id(prj, a.req("section"))?;
-    if id == 0 {
-        return Err(tr("Give a section").into());
-    }
-    let before = match a.str("before").map(str::trim) {
-        Some(b) if !b.is_empty() => Some((b, section_id(prj, b)?)),
-        _ => None,
-    };
-    let parent_of = |prj: &Project, s: u64| sections::get(prj, s).map_or(0, |s| s.parent);
-    match (a.str("parent"), before) {
-        (p, Some((name, b))) => {
-            let parent = match p {
-                Some(p) => section_id(prj, p)?,
-                None => parent_of(prj, b),
-            };
-            if parent_of(prj, b) != parent {
-                return Err(tr_fmt!("{} is not in that section", name));
+fn add_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let parent = section_id(prj, a.str("parent").unwrap_or_default())?;
+        let id = sections::add(prj, parent, a.str("description").unwrap_or_default());
+        if let Some(n) = a.str("number") {
+            if let Err(e) = sections::set_number(prj, id, n) {
+                prj.sections.retain(|s| s.id != id);
+                return Err(tr(e).into());
             }
-            sections::move_section_to(prj, id, parent, Some(b)).map_err(tr)?;
         }
-        (Some(p), None) => {
-            let parent = section_id(prj, p)?;
-            sections::set_parent(prj, id, parent).map_err(tr)?;
-        }
-        (None, None) => {}
-    }
-    if let Some(n) = a.str("number") {
-        sections::set_number(prj, id, n).map_err(tr)?;
-    }
-    if let Some(d) = a.str("description") {
-        if let Some(s) = prj.sections.iter_mut().find(|s| s.id == id) {
-            s.description = d.into();
-        }
-    }
-    match a.str("move").map(|m| m.trim().to_ascii_lowercase()) {
-        Some(m) if m == "up" || m == "down" => {
-            sections::move_section(prj, id, m == "up");
-        }
-        Some(m) => return Err(tr_fmt!("Unknown setting: {}", m)),
-        None => {}
-    }
-    Ok(section_json(prj, id))
+        Ok(section_json(prj, id))
+    })
 }
 
-fn delete_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = section_id(prj, a.req("section"))?;
-    if id == 0 {
-        return Err(tr("Give a section").into());
-    }
-    let number = sections::full_number(prj, id);
-    sections::delete(prj, id).map_err(tr)?;
-    Ok(json!({ "deleted": number }))
+fn set_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = section_id(prj, a.req("section"))?;
+        if id == 0 {
+            return Err(tr("Give a section").into());
+        }
+        let before = match a.str("before").map(str::trim) {
+            Some(b) if !b.is_empty() => Some((b, section_id(prj, b)?)),
+            _ => None,
+        };
+        let parent_of = |prj: &Project, s: u64| sections::get(prj, s).map_or(0, |s| s.parent);
+        match (a.str("parent"), before) {
+            (p, Some((name, b))) => {
+                let parent = match p {
+                    Some(p) => section_id(prj, p)?,
+                    None => parent_of(prj, b),
+                };
+                if parent_of(prj, b) != parent {
+                    return Err(tr_fmt!("{} is not in that section", name));
+                }
+                sections::move_section_to(prj, id, parent, Some(b)).map_err(tr)?;
+            }
+            (Some(p), None) => {
+                let parent = section_id(prj, p)?;
+                sections::set_parent(prj, id, parent).map_err(tr)?;
+            }
+            (None, None) => {}
+        }
+        if let Some(n) = a.str("number") {
+            sections::set_number(prj, id, n).map_err(tr)?;
+        }
+        if let Some(d) = a.str("description") {
+            if let Some(s) = prj.sections.iter_mut().find(|s| s.id == id) {
+                s.description = d.into();
+            }
+        }
+        match a.str("move").map(|m| m.trim().to_ascii_lowercase()) {
+            Some(m) if m == "up" || m == "down" => {
+                sections::move_section(prj, id, m == "up");
+            }
+            Some(m) => return Err(tr_fmt!("Unknown setting: {}", m)),
+            None => {}
+        }
+        Ok(section_json(prj, id))
+    })
+}
+
+fn delete_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = section_id(prj, a.req("section"))?;
+        if id == 0 {
+            return Err(tr("Give a section").into());
+        }
+        let number = sections::full_number(prj, id);
+        sections::delete(prj, id).map_err(tr)?;
+        Ok(json!({ "deleted": number }))
+    })
 }
 
 fn list_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -307,11 +328,11 @@ fn get_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
 /// The keys of [`set_page`] for the options of an installation plan page.
 const PLAN_KEYS: [&str; 14] = ["tags", "circuit_colors", "connections", "room_names", "room_descriptions", "legend", "legend_at", "tag_size", "room_size", "legend_size", "symbol_scale", "cabinet_scale", "tag_parts", "rooms"];
 
-/// The options of an installation plan page: all checked on a copy first, so that a
-/// wrong value leaves the page as it was.
-fn set_plan(prj: &mut Project, i: usize, a: &Args) -> Result<(), String> {
+/// The options of an installation plan page with the values given, checked: `None` when
+/// none is given.
+fn plan_of(prj: &Project, i: usize, a: &Args) -> Result<Option<PlanView>, String> {
     if !PLAN_KEYS.iter().any(|k| a.value(k).is_some()) {
-        return Ok(());
+        return Ok(None);
     }
     let PageKind::InstallationPlan(level) = prj.pages[i].kind else {
         return Err(tr_fmt!("Page {} is no installation plan", prj.pages[i].name));
@@ -350,152 +371,228 @@ fn set_plan(prj: &mut Project, i: usize, a: &Args) -> Result<(), String> {
         }
         plan.rooms = names;
     }
-    prj.pages[i].plan = plan;
-    Ok(())
+    Ok(Some(plan))
 }
 
-fn set_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = unlocked(prj, a.req("page"))?;
+/// The keys of [`set_page`] for the options of a model view page.
+const MODEL_KEYS: [&str; 7] = ["view", "section_axis", "section_at", "section_flip", "explode", "explode_axis", "dimension"];
+
+fn axis(t: &str) -> Result<Axis3, String> {
+    Axis3::ALL.into_iter().find(|x| x.key().eq_ignore_ascii_case(t.trim())).ok_or_else(|| tr_fmt!("Unknown axis: {} (x, y or z)", t))
+}
+
+/// The options of a model view page with the values given, checked: `None` when none is given.
+fn model_of(prj: &Project, i: usize, a: &Args) -> Result<Option<ModelView>, String> {
+    if !MODEL_KEYS.iter().any(|k| a.value(k).is_some()) {
+        return Ok(None);
+    }
+    if !matches!(prj.pages[i].kind, PageKind::Model(_)) {
+        return Err(tr_fmt!("Page {} is no model view", prj.pages[i].name));
+    }
+    let mut m = prj.pages[i].model.clone();
+    if let Some(v) = a.str("view") {
+        m.dir = ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(v.trim())).ok_or_else(|| tr_fmt!("Unknown view: {} (front, right, top or iso)", v))?;
+    }
+    if let Some(t) = a.str("section_axis") {
+        m.section = match t.trim().to_ascii_lowercase().as_str() {
+            "" | "none" => None,
+            _ => {
+                let ax = axis(t)?;
+                let enc = prj.layout.enclosures.iter().find(|e| matches!(prj.pages[i].kind, PageKind::Model(id) if id == e.id));
+                Some(match (m.section, enc) {
+                    (Some(s), _) => SectionPlane { axis: ax, ..s },
+                    (None, Some(e)) => SectionPlane::through_middle(ax, e),
+                    (None, None) => SectionPlane { axis: ax, ..Default::default() },
+                })
+            }
+        };
+    }
+    if let Some(at) = num_in(a, "section_at", -100_000.0, 100_000.0)? {
+        m.section.as_mut().ok_or_else(|| tr("Set section_axis first").to_string())?.at = at;
+    }
+    if let Some(flip) = a.value("section_flip").and_then(Value::as_bool) {
+        m.section.as_mut().ok_or_else(|| tr("Set section_axis first").to_string())?.flip = flip;
+    }
+    if let Some(x) = num_in(a, "explode", 0.0, 10.0)? {
+        m.explode = x;
+    }
+    if let Some(t) = a.str("explode_axis") {
+        m.explode_axis = axis(t)?;
+    }
+    if let Some(t) = a.str("dimension") {
+        if t.trim().eq_ignore_ascii_case("none") {
+            m.dimensions.clear();
+        } else {
+            let v: Vec<f32> = t.split(',').map(|n| n.trim().parse::<f32>()).collect::<Result<_, _>>().map_err(|_| tr_fmt!("Not six numbers x1,y1,z1,x2,y2,z2: {}", t))?;
+            if v.len() != 6 || v.iter().any(|n| !n.is_finite()) {
+                return Err(tr_fmt!("Not six numbers x1,y1,z1,x2,y2,z2: {}", t));
+            }
+            m.dimensions.push(HandDim { a: [v[0], v[1], v[2]], b: [v[3], v[4], v[5]] });
+        }
+    }
+    Ok(Some(m))
+}
+
+fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = unlocked(ctx.project(), a.req("page"))?;
+    let id = ctx.project().pages[i].id;
     // Leading and trailing blanks are no part of a name.
     if let Some(name) = a.str("name").map(str::trim) {
+        let prj = ctx.project();
         if name.is_empty() {
             return Err(tr("A page needs a name").to_string());
         }
         if structure::name_taken(prj, Some(i), name, &structure::page_designation(&prj.pages[i])) {
             return Err(tr_fmt!("A page named {} already exists", name));
         }
-        prj.pages[i].name = name.into();
+        ctx.set(id, PropRef::PageName, Prop::Text(name.into()))?;
     }
     if let Some(d) = a.str("description") {
-        prj.pages[i].description = d.into();
+        ctx.set(id, PropRef::PageDescription, Prop::Text(d.into()))?;
     }
     if let Some(c) = a.str("condition") {
-        prj.pages[i].condition = c.trim().into();
+        ctx.set(id, PropRef::PageCondition, Prop::Text(c.trim().into()))?;
+        let prj = ctx.project();
         if let Some(p) = openecraft_core::project_templates::problems(prj).into_iter().find(|p| p.starts_with(&tr_fmt!("Page {}: {}", prj.pages[i].name, ""))) {
             return Err(p);
         }
     }
     if let Some(f) = a.str("frame") {
-        if !f.is_empty() && !frame::names(prj).iter().any(|n| n == f) {
+        if !f.is_empty() && !frame::names(ctx.project()).iter().any(|n| n == f) {
             return Err(tr_fmt!("No plot frame named {}", f));
         }
-        prj.pages[i].frame = f.into();
+        ctx.set(id, PropRef::PageFrame, Prop::Text(f.into()))?;
     }
     if let Some(t) = a.str("title_block") {
-        if !t.is_empty() && !openecraft_core::forms::names(prj).iter().any(|n| n == t) {
+        if !t.is_empty() && !openecraft_core::forms::names(ctx.project()).iter().any(|n| n == t) {
             return Err(tr_fmt!("No title block named {}", t));
         }
-        prj.pages[i].title_block = t.into();
+        ctx.set(id, PropRef::PageTitleBlock, Prop::Text(t.into()))?;
     }
     if let Some(s) = num_in(a, "scale", 0.001, 100_000.0)? {
-        prj.pages[i].scale = s;
+        ctx.set(id, PropRef::PageScale, Prop::Num(s))?;
     }
-    set_plan(prj, i, a)?;
+    if let Some(plan) = plan_of(ctx.project(), i, a)? {
+        ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;
+    }
+    if let Some(model) = model_of(ctx.project(), i, a)? {
+        ctx.set(id, PropRef::PageModel, Prop::Model(Box::new(model)))?;
+    }
     if Aspect::ALL.iter().any(|asp| a.str(asp.key()).is_some()) {
-        let mut dt = Dt::of_page(&prj.pages[i]);
+        let mut dt = Dt::of_page(&ctx.project().pages[i]);
         for asp in Aspect::ALL {
             if let Some(v) = a.str(asp.key()) {
                 *dt.get_mut(asp) = openecraft_core::structure::check_identifier(asp, v)?;
             }
         }
-        ops::set_page_structure(prj, i, &dt, true);
+        // The devices on the page move along: renaming them reaches the whole project.
+        ctx.edit(|p| {
+            ops::set_page_structure(p, i, &dt, true);
+            Ok(())
+        })?;
     }
     for kind in structure::PAGE_ASPECTS {
         if let Some(v) = a.str(kind.key) {
             let code = structure::check_code(kind, v)?;
-            structure::set_page_aspect(prj, i, kind, &code);
+            ctx.edit(|p| {
+                structure::set_page_aspect(p, i, kind, &code);
+                Ok(())
+            })?;
         }
     }
     let mut i = i;
     let before = match a.str("before").map(str::trim) {
-        Some(b) if !b.is_empty() => Some((b, page_index(prj, b)?)),
+        Some(b) if !b.is_empty() => Some((b, page_index(ctx.project(), b)?)),
         _ => None,
     };
     match (a.str("section"), before) {
         (s, Some((name, b))) => {
             let section = match s {
-                Some(s) => section_id(prj, s)?,
-                None => sections::of_page(prj, b),
+                Some(s) => section_id(ctx.project(), s)?,
+                None => sections::of_page(ctx.project(), b),
             };
-            if sections::of_page(prj, b) != section {
+            if sections::of_page(ctx.project(), b) != section {
                 return Err(tr_fmt!("{} is not in that section", name));
             }
-            i = sections::move_page_to(prj, i, section, Some(b)).map_err(tr)?;
+            i = ctx.edit(|p| sections::move_page_to(p, i, section, Some(b)).map_err(|e| tr(e).to_string()))?;
         }
         (Some(s), None) => {
-            let section = section_id(prj, s)?;
-            i = sections::move_page(prj, i, section).map_err(tr)?;
+            let section = section_id(ctx.project(), s)?;
+            i = ctx.edit(|p| sections::move_page(p, i, section).map_err(|e| tr(e).to_string()))?;
         }
         (None, None) => {}
     }
+    let prj = ctx.project();
     let mut v = page_json(&prj.pages[i]);
     v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
     Ok(v)
 }
 
-fn set_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let x = &mut prj.xref;
-    if let Some(v) = a.str("prefix") {
-        x.prefix = v.to_string();
-    }
-    if let Some(v) = a.str("separator") {
-        x.separator = v.to_string();
-    }
-    if let Some(v) = a.value("row").and_then(Value::as_bool) {
-        x.row = v;
-    }
-    if let Some(v) = a.value("contact_image").and_then(Value::as_bool) {
-        x.hide_contact_image = !v;
-    }
-    if let Some(v) = a.value("contact_image_devices").and_then(Value::as_bool) {
-        x.contact_image_devices = v;
-    }
-    if let Some(v) = a.str("contact_image_place") {
-        x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| tr_fmt!("Unknown setting: {}", v))?;
-    }
-    if let Some(v) = a.str("structure") {
-        x.structure = match v.trim().to_ascii_lowercase().as_str() {
-            "different" => XrefStructure::Different,
-            "always" => XrefStructure::Always,
-            "never" => XrefStructure::Never,
-            other => return Err(tr_fmt!("Unknown setting: {}", other)),
+fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let x = &mut prj.xref;
+        if let Some(v) = a.str("prefix") {
+            x.prefix = v.to_string();
+        }
+        if let Some(v) = a.str("separator") {
+            x.separator = v.to_string();
+        }
+        if let Some(v) = a.value("row").and_then(Value::as_bool) {
+            x.row = v;
+        }
+        if let Some(v) = a.value("contact_image").and_then(Value::as_bool) {
+            x.hide_contact_image = !v;
+        }
+        if let Some(v) = a.value("contact_image_devices").and_then(Value::as_bool) {
+            x.contact_image_devices = v;
+        }
+        if let Some(v) = a.str("contact_image_place") {
+            x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| tr_fmt!("Unknown setting: {}", v))?;
+        }
+        if let Some(v) = a.str("structure") {
+            x.structure = match v.trim().to_ascii_lowercase().as_str() {
+                "different" => XrefStructure::Different,
+                "always" => XrefStructure::Always,
+                "never" => XrefStructure::Never,
+                other => return Err(tr_fmt!("Unknown setting: {}", other)),
+            };
+        }
+        if let Some(v) = a.str("page") {
+            x.page = match v.trim().to_ascii_lowercase().as_str() {
+                "full" => XrefPage::Full,
+                "local" => XrefPage::LocalInSection,
+                other => return Err(tr_fmt!("Unknown setting: {}", other)),
+            };
+        }
+        if let Some(v) = a.str("interruptions") {
+            x.interruptions = match v.trim().to_ascii_lowercase().as_str() {
+                "all" => InterruptionMode::All,
+                "star" => InterruptionMode::Star,
+                "pairs" => InterruptionMode::Pairs,
+                "chain" => InterruptionMode::Chain,
+                other => return Err(tr_fmt!("Unknown setting: {}", other)),
+            };
+        }
+        if let Some(v) = a.str("interruption_text") {
+            x.interruption_text = if v.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT.to_string() } else { v.to_string() };
+        }
+        let structure = match x.structure {
+            XrefStructure::Different => "different",
+            XrefStructure::Always => "always",
+            XrefStructure::Never => "never",
         };
-    }
-    if let Some(v) = a.str("page") {
-        x.page = match v.trim().to_ascii_lowercase().as_str() {
-            "full" => XrefPage::Full,
-            "local" => XrefPage::LocalInSection,
-            other => return Err(tr_fmt!("Unknown setting: {}", other)),
+        let page = match x.page {
+            XrefPage::Full => "full",
+            XrefPage::LocalInSection => "local",
         };
-    }
-    if let Some(v) = a.str("interruptions") {
-        x.interruptions = match v.trim().to_ascii_lowercase().as_str() {
-            "all" => InterruptionMode::All,
-            "star" => InterruptionMode::Star,
-            "pairs" => InterruptionMode::Pairs,
-            "chain" => InterruptionMode::Chain,
-            other => return Err(tr_fmt!("Unknown setting: {}", other)),
+        let interruptions = match x.interruptions {
+            InterruptionMode::All => "all",
+            InterruptionMode::Star => "star",
+            InterruptionMode::Pairs => "pairs",
+            InterruptionMode::Chain => "chain",
         };
-    }
-    if let Some(v) = a.str("interruption_text") {
-        x.interruption_text = if v.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT.to_string() } else { v.to_string() };
-    }
-    let structure = match x.structure {
-        XrefStructure::Different => "different",
-        XrefStructure::Always => "always",
-        XrefStructure::Never => "never",
-    };
-    let page = match x.page {
-        XrefPage::Full => "full",
-        XrefPage::LocalInSection => "local",
-    };
-    let interruptions = match x.interruptions {
-        InterruptionMode::All => "all",
-        InterruptionMode::Star => "star",
-        InterruptionMode::Pairs => "pairs",
-        InterruptionMode::Chain => "chain",
-    };
-    Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code() }))
+        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code() }))
+    })
 }
 
 fn list_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -515,7 +612,7 @@ fn list_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(rows.into())
 }
 
-fn renumber_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let defaults = PageNumbering::default();
     let start = a.int("start").unwrap_or(defaults.start.into());
     let step = a.int("step").unwrap_or(defaults.step.into());
@@ -531,9 +628,10 @@ fn renumber_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
         per_structure: a.flag("per_structure"),
         subpages: a.value("subpages").and_then(Value::as_bool).unwrap_or(defaults.subpages),
         sections: a.flag("sections"),
-        pages: crate::builtin::devices::page_list(prj, a.str("pages"))?,
+        pages: crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?,
     };
-    let n = numbering::renumber_pages(prj, &opts);
+    let n = ctx.edit(|p| Ok(numbering::renumber_pages(p, &opts)))?;
+    let prj = ctx.project();
     let mut out = json!({ "renamed": n, "pages": prj.pages.iter().map(|pg| pg.name.clone()).collect::<Vec<_>>() });
     // Released pages keep their names: the numbers of the others count their places.
     let kept: Vec<String> = prj.pages.iter().enumerate().filter(|(i, pg)| pg.locked && (opts.pages.is_empty() || opts.pages.contains(i))).map(|(_, pg)| pg.name.clone()).collect();
@@ -544,11 +642,15 @@ fn renumber_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-fn delete_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn delete_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
     let i = page_index(prj, a.req("page"))?;
     if out_in_subproject(prj, i).is_some() {
-        return Err(locked_reason(prj, i));
+        return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[i].id]).refuse());
     }
-    let pg = ops::delete_page(prj, i).map_err(tr)?;
+    let pg = ctx.edit(|p| ops::delete_page(p, i).map_err(|e| tr(e).to_string()))?;
     Ok(json!({ "deleted": pg.name }))
 }
+
+#[cfg(test)]
+mod tests;

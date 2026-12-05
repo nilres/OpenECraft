@@ -98,6 +98,23 @@ fn letter_schemes_are_listed_chosen_and_converted() {
 }
 
 #[test]
+fn converting_letter_codes_on_released_pages_needs_start_revision() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "lamp", "x": 40, "y": 40, "tag": "-H1" })).unwrap();
+    s.edit("release", |prj| openecraft_core::revision::create(prj, "A", "2026-10-01", "T. Tester", "First release", true)).unwrap();
+    let before = s.project().unwrap().clone();
+    let e = run(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019", "convert": true })).unwrap_err();
+    assert!(e.contains("start_revision") && e.contains(&before.pages[0].name), "{e}");
+    assert_eq!(*s.project().unwrap(), before);
+    let v = run(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019", "convert": true, "start_revision": true })).unwrap();
+    assert_eq!(v["renamed"], json!([{ "from": "-H1", "to": "-PF1" }]));
+    let prj = s.project().unwrap();
+    assert_eq!((prj.revisions.len(), prj.revisions[1].state), (2, openecraft_core::revision::State::Draft));
+    assert!(!prj.revisions[1].date.is_empty());
+    assert!(!prj.pages[0].locked);
+}
+
+#[test]
 fn devices_are_listed_with_their_letter_classes() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 40, "y": 40, "tag": "-K1" })).unwrap();

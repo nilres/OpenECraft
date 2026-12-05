@@ -123,7 +123,7 @@ fn a_jumper_follows_its_terminal_to_another_level() {
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": ones[1], "level": 3 })).unwrap();
     let jumpers = s.project().unwrap().strips["-X1"].jumpers.clone();
     assert_eq!(jumpers.into_iter().collect::<Vec<_>>(), [("1@3".to_string(), 4)]);
-    let an = openecraft_core::analysis::Analysis::checked(s.project().unwrap());
+    let an = openecraft_analysis::checked_analysis(s.project().unwrap());
     assert!(!an.issues.iter().any(|i| i.message().contains("which is not placed")));
 
     // A level another symbol has already is refused.
@@ -299,7 +299,7 @@ fn a_jumper_given_with_a_level_goes_to_the_new_key() {
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "level": 2, "jumper": 5 })).unwrap();
     let p = s.project().unwrap();
     assert_eq!(p.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("1@2", 5)]);
-    let an = openecraft_core::analysis::Analysis::checked(p);
+    let an = openecraft_analysis::checked_analysis(p);
     assert!(!an.issues.iter().any(|i| i.message().contains("which is not placed")));
 }
 
@@ -321,4 +321,20 @@ fn only_terminals_answer_a_level() {
     let (pi, si) = prj.pages.iter().enumerate().find_map(|(pi, p)| p.symbols.iter().position(|s| symbols.get(&s.sym).is_some_and(|d| d.func != openecraft_core::symbols::Func::Terminal)).map(|si| (pi, si))).unwrap();
     prj.pages[pi].symbols[si].level = Some(2);
     assert_eq!(crate::builtin::common::symbol_json(&symbols, &prj.pages[pi].symbols[si])["level"], json!(null));
+}
+
+#[test]
+fn the_terminal_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    for name in ["set_terminal", "set_jumper_kind", "set_strip", "renumber_strip"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+    let jumpered = step(&p, &prj, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "jumper": 5 }), true, &[]);
+    step(&p, &prj, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 2 }), true, &[]);
+    step(&p, &jumpered, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "wire" }), true, &[]);
+    step(&p, &prj, "set_strip", json!({ "strip": "-X1", "spares": 2, "order": "3,1,2,PE", "automatic_accessories": false }), true, &[]);
+    let mut shuffled = prj.clone();
+    shuffled.strips.entry("-X1".into()).or_default().order = vec!["3".into(), "1".into(), "2".into(), "PE".into()];
+    step(&p, &shuffled, "renumber_strip", json!({ "strip": "-X1" }), true, &[]);
 }

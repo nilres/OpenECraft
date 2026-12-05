@@ -19,7 +19,7 @@ fn a_new_cable_out_of_an_enclosure_gets_a_gland_of_its_size() {
     assert!(before.layout.auto_glands, "on by default");
     let mut prj = before.clone();
     split(&mut prj);
-    let added = follow(&mut prj, &before).added;
+    let added = follow(&mut prj, &before, None).added;
     assert_eq!(added.len(), 1);
     let e = &prj.layout.enclosures[0];
     let g = e.item(added[0]).unwrap();
@@ -31,18 +31,18 @@ fn a_new_cable_out_of_an_enclosure_gets_a_gland_of_its_size() {
     let other = e.items.iter().find(|i| i.face == Face::Bottom && i.id != g.id).unwrap();
     assert!(g.x >= other.x + other.w || g.x + g.w <= other.x || g.y >= other.y + other.h || g.y + g.h <= other.y);
     // Both cables are routed, each through a gland.
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(["-W1", "-W2"].iter().all(|k| an.routing.item(k).unwrap().routed()), "{:?}", an.routing.problems);
     // Nothing more without a change; a gland removed by hand stays removed while only
     // the layout changes, and comes back with the next change of the cables.
     let same = prj.clone();
-    assert!(follow(&mut prj, &same).added.is_empty());
+    assert!(follow(&mut prj, &same, None).added.is_empty());
     let mut removed = prj.clone();
     removed.layout.enclosures[0].items.retain(|i| i.id != added[0]);
-    assert!(follow(&mut removed, &prj).added.is_empty());
+    assert!(follow(&mut removed, &prj, None).added.is_empty());
     let kept = removed.clone();
     removed.cables[0].length += 1.0;
-    assert_eq!(follow(&mut removed, &kept).added.len(), 1);
+    assert_eq!(follow(&mut removed, &kept, None).added.len(), 1);
 }
 
 #[test]
@@ -51,7 +51,7 @@ fn without_the_option_glands_are_added_only_on_request() {
     before.layout.auto_glands = false;
     let mut prj = before.clone();
     split(&mut prj);
-    assert!(follow(&mut prj, &before).added.is_empty());
+    assert!(follow(&mut prj, &before, None).added.is_empty());
     assert_eq!(add_missing(&mut prj).added.len(), 1);
     assert!(add_missing(&mut prj).added.is_empty());
     // Stored only where it is off.

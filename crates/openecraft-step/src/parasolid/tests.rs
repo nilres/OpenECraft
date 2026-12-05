@@ -66,7 +66,7 @@ fn faceted_bodies_of_the_writer_are_read() {
     };
     let mut prj = openecraft_core::model::Project::default();
     prj.layout.enclosures.push(openecraft_core::panel::Enclosure { name: "+A1".into(), width: 600.0, height: 800.0, depth: 250.0, ..Default::default() });
-    let text = openecraft_core::export3d::parasolid(&prj);
+    let text = openecraft_formats::export3d::parasolid(&prj);
     let mesh = parse_parasolid(text.as_bytes()).unwrap();
     let s = mesh.size();
     for (k, expected) in [600.0, 252.0, 800.0].into_iter().enumerate() {

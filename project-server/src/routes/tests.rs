@@ -1226,6 +1226,20 @@ async fn inspection_results_are_entered_without_opening_the_project() {
 }
 
 #[tokio::test]
+async fn a_save_of_a_newer_format_is_refused() {
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let mut newer = anna.snapshot.project.clone();
+    newer.format = openecraft_core::model::FORMAT + 1;
+    newer.pages[0].description = "Newer".into();
+    let req = SaveRequest { session: anna.session.clone(), project: newer, ..Default::default() };
+    let (status, text) = call(&app, "PUT", "/api/v1/projects/Plant%201", None, serde_json::to_string(&req).unwrap()).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{text}");
+    assert!(text.contains("newer version"), "{text}");
+    assert_eq!(properties(&app, "Plant%201").await.revision, anna.snapshot.revision);
+}
+
+#[tokio::test]
 async fn the_page_and_the_api_answer_under_a_base_path() {
     let app = openecraft_web::base_path::under(Some("/projects"), app_with(None, true));
     let (status, _, page) = get(&app, "/projects/", None).await;

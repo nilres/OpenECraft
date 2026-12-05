@@ -6,7 +6,7 @@ use crate::structure;
 use crate::symbols::Func;
 use std::collections::{BTreeMap, HashMap};
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Loc {
     pub page: usize,
     pub sym_id: u64,
@@ -50,7 +50,7 @@ impl Loc {
     }
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct DeviceEntry {
     pub mains: Vec<Loc>,
     pub auxs: Vec<Loc>,
@@ -66,16 +66,33 @@ pub struct DeviceEntry {
 /// conductor lands on, for one page.
 pub(crate) type Landings = HashMap<u64, (usize, usize)>;
 
-#[derive(Default)]
+/// The landings worked out so far, page -> landings. A cache of what the project
+/// gives: it takes no part in comparison, and a clone starts empty.
+#[derive(Debug, Default)]
+pub(crate) struct LandingCache(pub(crate) std::sync::Mutex<HashMap<usize, Landings>>);
+
+impl Clone for LandingCache {
+    fn clone(&self) -> Self {
+        LandingCache::default()
+    }
+}
+
+impl PartialEq for LandingCache {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Index {
     pub devices: BTreeMap<String, DeviceEntry>,
-    pub interruptions: HashMap<String, Vec<Loc>>,
+    pub interruptions: BTreeMap<String, Vec<Loc>>,
     /// Cable assignments across all pages: page, wire id, core designation.
-    pub cable_cores: HashMap<String, Vec<(usize, u64, String)>>,
+    pub cable_cores: BTreeMap<String, Vec<(usize, u64, String)>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
-    pub(crate) landings: std::sync::Mutex<HashMap<usize, Landings>>,
+    pub(crate) landings: LandingCache,
 }
 
 impl Index {
@@ -173,6 +190,9 @@ fn outgoing(prj: &Project, l: &Loc) -> bool {
     let (_, dir) = def.arrow(s.pos, s.rot, s.mirror);
     if dir.x.abs() > dir.y.abs() { dir.x > 0.0 } else { dir.y > 0.0 }
 }
+
+mod query;
+pub use query::IndexDb;
 
 #[cfg(test)]
 mod tests;

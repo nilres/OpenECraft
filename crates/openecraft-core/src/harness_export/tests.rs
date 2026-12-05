@@ -4,7 +4,7 @@ use crate::sample::demo_project;
 #[test]
 fn the_interface_document_holds_the_whole_harness() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let doc = document(&prj, &an, None).unwrap();
     assert_eq!(doc["format"], FORMAT);
     assert_eq!(doc["version"], FORMAT_VERSION);
@@ -32,7 +32,7 @@ fn the_interface_document_holds_the_whole_harness() {
 fn processing_list_in_processing_order() {
     let mut prj = demo_project();
     prj.layout.routing.cut_wire = 50.0;
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let csv = processing_list(&prj, &an, None).unwrap();
     let lines: Vec<&str> = csv.lines().collect();
     assert_eq!(lines[0], PROCESSING_COLUMNS.join(";"));
@@ -54,7 +54,7 @@ fn processing_list_in_processing_order() {
 #[test]
 fn the_bundle_in_3d() {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     crate::harness::topology::store(&mut prj, &an, "-WH1").unwrap();
     let seg = prj.harnesses[0].segments[0].id.clone();
     prj.harnesses[0].protections.push(harness::Protection { id: "P1".into(), segment: seg.clone(), start: 0.1, end: 0.9, ..Default::default() });
@@ -63,11 +63,6 @@ fn the_bundle_in_3d() {
     let t = crate::harness::topology::of(&prj, &an, "-WH1").unwrap();
     assert_eq!(s.len(), t.segments.len() + 2 + t.nodes.len());
     assert!(s.iter().any(|x| x.name == "P1" && !x.triangles.is_empty()));
-    let g = gltf(&prj, &an, None).unwrap();
-    assert!(g.contains("\"version\":\"2.0\"") && g.contains("\"-WH1\""));
-    assert!(serde_json::from_str::<Value>(&g).is_ok());
-    assert!(!jt(&prj, &an, Some("-WH1")).unwrap().is_empty());
-    assert!(!crate::solidcraft::read(&solidcraft(&prj, &an, Some("-WH1")).unwrap()).unwrap().bodies.is_empty());
 }
 
 #[test]

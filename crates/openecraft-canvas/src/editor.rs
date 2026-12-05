@@ -26,7 +26,9 @@ use openecraft_core::grips::{self, Grip};
 use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
+use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
 use std::collections::{BTreeSet, HashMap, HashSet};
+use std::sync::{Arc, Mutex};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Tool {
@@ -170,6 +172,8 @@ enum Drag {
     /// pointer from its middle when the drag began, `deg` how far it is turned.
     Turn { turning: grips::Turning, start: f32, deg: f32 },
 }
+
+type PageIndexKey = (u64, u64, [usize; 10]);
 
 struct SnapCache {
     page: usize,
@@ -396,7 +400,8 @@ impl Draw for EguiDraw<'_> {
             return;
         }
         let color = self.color(ink);
-        let galley = self.painter.layout_no_wrap(text.to_string(), FontId::proportional(px), color);
+        let family = if st.font == openecraft_core::model::PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+        let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
         let size = vec2(galley.size().x * st.width, galley.size().y);
         // Top left corner of the text relative to its anchor, before the rotation.
         let off = vec2(
@@ -558,6 +563,38 @@ pub struct PlacePayload {
     pub pins: Vec<String>,
 }
 
+/// The marker of an object snap at `at`, in the shape CAD programs use for its kind.
+fn snap_marker(painter: &Painter, at: Pos2, kind: SnapKind) {
+    let stroke = Stroke::new(1.8, crate::style::snap());
+    let r = 5.0;
+    match kind {
+        SnapKind::Endpoint => {
+            painter.rect_stroke(Rect::from_center_size(at, vec2(2.0 * r, 2.0 * r)), 0.0, stroke, egui::StrokeKind::Middle);
+        }
+        SnapKind::Midpoint => {
+            painter.add(EShape::closed_line(vec![at + vec2(0.0, -r), at + vec2(r, r), at + vec2(-r, r)], stroke));
+        }
+        SnapKind::Intersection => {
+            painter.line_segment([at + vec2(-r, -r), at + vec2(r, r)], stroke);
+            painter.line_segment([at + vec2(-r, r), at + vec2(r, -r)], stroke);
+        }
+        SnapKind::Perpendicular => {
+            painter.line_segment([at + vec2(-r, r), at + vec2(r, r)], stroke);
+            painter.line_segment([at + vec2(-r, r), at + vec2(-r, -r)], stroke);
+            painter.line_segment([at + vec2(-r, 0.0), at + vec2(0.0, 0.0)], stroke);
+            painter.line_segment([at + vec2(0.0, 0.0), at + vec2(0.0, r)], stroke);
+        }
+        SnapKind::Tangent => {
+            painter.circle_stroke(at, r, stroke);
+            painter.line_segment([at + vec2(-r - 2.0, -r), at + vec2(r + 2.0, -r)], stroke);
+        }
+        SnapKind::Centre => {
+            painter.circle_stroke(at, r, stroke);
+            painter.circle_filled(at, 1.2, crate::style::snap());
+        }
+    }
+}
+
 fn crosshair_segments(rect: Rect, center: Pos2, full_canvas: bool) -> [[Pos2; 2]; 2] {
     let (left, right, top, bottom) = if full_canvas {
         (rect.left(), rect.right(), rect.top(), rect.bottom())
@@ -671,6 +708,13 @@ pub struct Editor {
     /// Wire routing preview: from, to and the path.
     route_cache: Option<(P, P, Vec<P>)>,
     snap_cache: Option<SnapCache>,
+    /// The object snaps that are on (Edit > Object snap).
+    pub snap_kinds: SnapKinds,
+    /// The object snap the pointer is on: shown as a marker.
+    pub snap_found: Option<Snap>,
+    /// Analysis of the frame shown last: tells when `page_index` is out of date.
+    index_analysis: Option<u64>,
+    page_index: Mutex<Option<(PageIndexKey, Arc<PageIndex>)>>,
     /// The user's keyboard shortcuts.
     pub shortcuts: crate::shortcuts::Shortcuts,
     /// The user's mouse gestures and modifier keys.
@@ -740,6 +784,10 @@ impl Default for Editor {
             textures: HashMap::new(),
             route_cache: None,
             snap_cache: None,
+            snap_kinds: SnapKinds::default(),
+            snap_found: None,
+            index_analysis: None,
+            page_index: Mutex::new(None),
             text_proto: None,
             place_once: None,
             keys_active: true,
@@ -1106,17 +1154,19 @@ impl Editor {
         let page = &prj.pages[page_i];
         let tol = (8.0 / self.zoom).max(0.4);
         let usable = |layer: &str| graphics::shown(prj, layer, false) && !graphics::locked(prj, layer);
+        let ix = self.page_index(prj, page_i);
+        let near = ix.near(q, tol.max(1.2) + 0.01);
         if self.core_label_page == Some(page.id) {
             if let Some((id, _, _)) = self.core_label_hits.iter().find(|(_, _, r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) { return Some(*id); }
         }
-        for t in page.texts.iter().rev().filter(|t| usable(&t.layer)) {
+        for t in near.of(Kind::Text).iter().map(|i| &page.texts[*i]).filter(|t| usable(&t.layer)) {
             if render::text_bounds(prj, page_i, t).expand(tol * 0.5).contains(q) {
                 return Some(t.id);
             }
         }
         let mut best: Option<(f32, u64)> = None;
         let mut graphic: Option<(f32, u64)> = None;
-        for s in page.symbols.iter().rev() {
+        for s in near.of(Kind::Symbol).iter().map(|i| &page.symbols[*i]) {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             let b = s.bounds(&def);
             // A device box is picked at its outline: what is inside stays selectable.
@@ -1134,37 +1184,59 @@ impl Editor {
         if let Some((_, id)) = best {
             return Some(id);
         }
-        for c in page.cable_defs.iter().rev() {
+        for c in near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]) {
             if render::cable_def_text_bounds(prj, page, c).iter().any(|r| r.contains(q)) { return Some(c.id); }
         }
-        if let Some(c) = page.conn_defs.iter().rev().find(|c| c.pos.dist(q) <= tol.max(1.2)) {
+        if let Some(c) = near.of(Kind::ConnDef).iter().map(|i| &page.conn_defs[*i]).find(|c| c.pos.dist(q) <= tol.max(1.2)) {
             return Some(c.id);
         }
-        if let Some(j) = page.junctions.iter().rev().find(|j| j.pos.dist(q) <= tol.max(1.2)) {
+        if let Some(j) = near.of(Kind::Junction).iter().map(|i| &page.junctions[*i]).find(|j| j.pos.dist(q) <= tol.max(1.2)) {
             return Some(j.id);
         }
-        for w in page.wires.iter().rev() {
+        for w in near.of(Kind::Wire).iter().map(|i| &page.wires[*i]) {
             if w.distance_to(q) <= tol {
                 return Some(w.id);
             }
         }
-        if let Some(c) = page.cable_defs.iter().rev().find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
+        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
             return Some(c.id);
         }
         if let Some((_, id)) = graphic {
             return Some(id);
         }
-        if let Some(d) = page.dimensions.iter().rev().find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
+        if let Some(d) = near.of(Kind::Dimension).iter().map(|i| &page.dimensions[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
             return Some(d.id);
         }
-        if let Some(s) = page.shapes.iter().rev().find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
+        if let Some(s) = near.of(Kind::Shape).iter().map(|i| &page.shapes[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
             return Some(s.id);
         }
         // A structure box is picked at its outline, so that clicks inside reach its devices.
-        if let Some(b) = page.structure_boxes.iter().rev().find(|b| structure_boxes::outline_distance(b, q) <= tol) {
+        if let Some(b) = near.of(Kind::StructureBox).iter().map(|i| &page.structure_boxes[*i]).find(|b| structure_boxes::outline_distance(b, q) <= tol) {
             return Some(b.id);
         }
-        page.images.iter().rev().find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+        near.of(Kind::Image).iter().map(|i| &page.images[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+    }
+
+    /// The spatial index of page `page_i`: kept while the analysis of the project, the
+    /// page and the number of its items stay the same, built afresh for every call
+    /// when no analysis is known.
+    fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
+        let page = &prj.pages[page_i];
+        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
+        let key = (
+            page.id,
+            analysis,
+            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), page.dimensions.len(), page.shapes.len(), page.structure_boxes.len(), page.images.len()],
+        );
+        let mut cache = self.page_index.lock().unwrap_or_else(|e| e.into_inner());
+        match cache.as_ref().filter(|(k, _)| *k == key) {
+            Some((_, ix)) => ix.clone(),
+            None => {
+                let ix = Arc::new(PageIndex::of_page(prj, page_i));
+                *cache = Some((key, ix.clone()));
+                ix
+            }
+        }
     }
 
     /// Tag block or placed property of a selected symbol under `q`.
@@ -1174,12 +1246,13 @@ impl Editor {
             return Some(PropHandle::Wire(*id, *which));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
-            for (i, pp) in s.props.iter().enumerate() {
-                if render::prop_bounds(prj, page_i, s, pp).expand(0.3).contains(q) {
+            let def = prj.symbol(&s.sym);
+            for (i, r) in render::props_bounds(prj, page_i, s, def.as_deref()).into_iter().enumerate() {
+                if r.expand(0.3).contains(q) {
                     return Some(PropHandle::Symbol(s.id, Handle::Prop(i)));
                 }
             }
-            let Some(def) = prj.symbol(&s.sym) else { continue };
+            let Some(def) = def else { continue };
             if let Some(l) = render::pin_label_places(prj, idx, page_i, &def, s).iter().find(|l| l.bounds.expand(0.2).contains(q)) {
                 let pin = if def.pins.len() == 1 { Handle::OnlyPin } else { Handle::Pin(l.pin) };
                 return Some(PropHandle::Symbol(s.id, pin));
@@ -1356,6 +1429,8 @@ impl Editor {
             _ => None,
         });
         let drop_hover = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
+        self.index_analysis = Some(an.id);
+        self.snap_found = None;
         let needs_snap = !self.tool.is_review() && (self.tool != Tool::Select || resp.clicked_by(PointerButton::Primary) || drop_hover);
         let snapped = if needs_snap {
             world.map(|w| self.snap_pointer(prj, page_i, an.id, w, placing))
@@ -1532,6 +1607,12 @@ impl Editor {
                 }
             }
         }
+        if let Some(found) = self.snap_found.filter(|_| editable) {
+            let at = self.w2s(rect, found.point);
+            snap_marker(&painter.with_clip_rect(rect), at, found.kind);
+            let label = tr(found.kind.name());
+            painter.with_clip_rect(rect).text(at + vec2(10.0, -10.0), Align2::LEFT_BOTTOM, label, FontId::proportional(11.0), crate::style::snap());
+        }
         if let Drag::Box { start } = self.drag {
             if let Some(ptr) = ptr {
                 let r = Rect::from_two_pos(start, ptr);
@@ -1588,7 +1669,7 @@ impl Editor {
             let page = &prj.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
             if let Some(s) = page.symbols.iter().find(|s| self.selection.contains(&s.id)) {
-                boxes.extend(s.props.iter().map(|pp| render::prop_bounds(prj, page_i, s, pp)));
+                boxes.extend(render::props_bounds(prj, page_i, s, prj.symbol(&s.sym).as_deref()));
                 if let Some(def) = prj.symbol(&s.sym) {
                     boxes.extend(render::tag_block_bounds(prj, idx, page_i, &def, s));
                     boxes.extend(render::pin_label_places(prj, idx, page_i, &def, s).into_iter().map(|l| l.bounds));
@@ -2032,7 +2113,8 @@ impl Editor {
         let needed = if kind == ShapeKind::Polygon { 3 } else { 2 };
         if pts.len() >= needed {
             let id = prj.new_id();
-            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer: self.active_layer.clone(), ..Default::default() });
+            let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
+            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer, ..Default::default() });
         }
     }
 
@@ -2040,9 +2122,10 @@ impl Editor {
     /// are clicked.
     fn complete(&mut self, prj: &mut Project, page_i: usize, out: &mut CanvasOutput) {
         let pts = std::mem::take(&mut self.pts);
-        let layer = self.active_layer.clone();
+        let active = self.active_layer.clone();
         match self.tool.clone() {
             Tool::Dimension(kind) => {
+                let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
                 let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale: graphics::page_scale(&prj.pages[page_i]), ..Default::default() };
                 dm.offset = graphics::dim_offset_through(&dm, pts[2]);
                 if graphics::dim_length(&dm).abs() > 0.01 {
@@ -2086,6 +2169,7 @@ impl Editor {
                     return;
                 }
                 let id = prj.new_id();
+                let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Shape);
                 prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
             }
         }
@@ -2138,7 +2222,7 @@ impl Editor {
             if def.func == Func::Connection && s.tag != *tag {
                 s.pins = vec![device_boxes::next_designation(prj, tag)];
             }
-            s.tag = tag.clone();
+            s.set_tag(tag.clone());
         }
         let once = self.place_once.take();
         if let Some((label, pins)) = &once {
@@ -2178,6 +2262,21 @@ impl Editor {
     /// points instead, so they land on such lines; a device connection point snaps
     /// itself, onto the outline of its box.
     fn snap_pointer(&mut self, prj: &Project, page_i: usize, analysis: u64, w: P, placing: Option<(&str, bool)>) -> P {
+        let grid_point = self.grid_snap_pointer(prj, page_i, analysis, w, placing);
+        if self.snap_kinds.is_empty() {
+            return grid_point;
+        }
+        let from = self.wire_start.or(self.pts.last().copied());
+        match self.page_index(prj, page_i).snap(w, 10.0 / self.zoom, from, self.snap_kinds) {
+            Some(found) => {
+                self.snap_found = Some(found);
+                found.point
+            }
+            None => grid_point,
+        }
+    }
+
+    fn grid_snap_pointer(&mut self, prj: &Project, page_i: usize, analysis: u64, w: P, placing: Option<(&str, bool)>) -> P {
         let page = &prj.pages[page_i];
         let rebuild = self.snap_cache.as_ref().is_none_or(|cache| {
             cache.page != page_i
@@ -2266,7 +2365,9 @@ impl Editor {
                 for _ in 0..if counter_clockwise { 3 } else { 1 } {
                     routing::rotate(prj, page_i, items);
                 }
-                **moving = routing::Moving::keeping(prj, page_i, items, moving.keeps());
+                let mut next = routing::Moving::keeping(prj, page_i, items, moving.keeps());
+                next.carry_warnings(moving);
+                **moving = next;
                 let page = &prj.pages[page_i];
                 *points = snap_lines::points_of(prj, page, items);
                 *lines = snap_lines::SnapLines::without(prj, page, self.grid, points);
@@ -2370,7 +2471,7 @@ impl Editor {
                     let mut t = self.text_proto.clone().unwrap_or_else(|| TextItem { text: "Text".into(), ..Default::default() });
                     t.id = id;
                     t.pos = sn;
-                    t.layer = self.active_layer.clone();
+                    t.layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Text);
                     prj.pages[page_i].texts.push(t);
                     // The tool stays for the next text; the properties show this one.
                     self.selection = BTreeSet::from([id]);
@@ -2465,7 +2566,7 @@ impl Editor {
                             prj.symbol(&s.sym).and_then(|def| render::tag_block_bounds(prj, idx, page_i, &def, s)).map(|r| r.min - s.pos).unwrap_or_default()
                         }),
                         (Some(s), Handle::Pin(i)) => pin_place(prj, idx, page_i, s, i).map(|l| l.shift).unwrap_or_default(),
-                        (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos).unwrap_or_default(),
+                        (Some(s), Handle::OnlyPin) => pin_place(prj, idx, page_i, s, 0).map(|l| l.pos - s.pos - s.pin_text.as_ref().map_or_else(P::default, |a| a.offset)).unwrap_or_default(),
                         (Some(s), Handle::Intr(t)) => prj.symbol(&s.sym).map(|def| intr_place(&def, s, t).offset).unwrap_or_default(),
                         (Some(s), Handle::ContactImage) => prj.symbol(&s.sym).and_then(|def| render::contact_image(prj, idx, page_i, &def, s)).map(|c| c.origin - s.pos).unwrap_or_default(),
                         _ => P::default(),

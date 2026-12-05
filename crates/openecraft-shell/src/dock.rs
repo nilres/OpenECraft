@@ -215,6 +215,9 @@ pub enum Pane {
     WiringChecklist,
     /// Wiring and mounting assistant: the 3D view with the current step.
     WiringWorkbench,
+    /// The page of the project `n` (not the first one) in a window of its own; closing the
+    /// window closes the project (`crate::projects`).
+    Project(u32),
 }
 
 /// Where a pane opens when it is shown.
@@ -526,6 +529,25 @@ pub fn show(tree: &mut Tree<Pane>, pane: Pane) {
         }
     }
     tree.make_active(|_, tile| matches!(tile, Tile::Pane(p) if *p == pane));
+}
+
+/// Adds a closed pane as a tab of the tabs `anchor` is one of, and makes it active
+/// (the pane menu's Add New). `false` if `pane` is open already or `anchor` is not in
+/// a tab bar of the tree.
+pub fn add_beside(tree: &mut Tree<Pane>, anchor: Pane, pane: Pane) -> bool {
+    if find(tree, pane).is_some() {
+        return false;
+    }
+    let Some(parent) = find(tree, anchor).and_then(|id| tree.tiles.parent_of(id)) else { return false };
+    if !matches!(tree.tiles.get(parent), Some(Tile::Container(Container::Tabs(_)))) {
+        return false;
+    }
+    let id = tree.tiles.insert_pane(pane);
+    if let Some(Tile::Container(c)) = tree.tiles.get_mut(parent) {
+        c.add_child(id);
+    }
+    tree.make_active(|_, tile| matches!(tile, Tile::Pane(p) if *p == pane));
+    true
 }
 
 /// Closes a pane; the page and the last document of a tree stay.

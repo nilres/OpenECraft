@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Зображення, збер
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профіль зіставляє нейтральні поля з назвами стовпців певної системи (напр. MATNR для номера ERP у SAP). Без зіставлення розпізнаються поширені англійські та німецькі назви.
 A project definition based on this one, with its own defaults and scheme	Визначення проєкту на основі цього, з власними стандартними значеннями та схемою
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Натомість відкривається файл проєкту, відкритий із файлового менеджера. Незбережені зміни останнього сеансу ніколи не відкидаються без запиту.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проєкту — це папка з файлами: браузер не може її відкрити. Спочатку перетворіть її на файл проєкту (.oec).
 A reference point at the origin of the plant	Опорна точка в початку координат установки
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Блок звітів генерує сторінки звіту, напр. одну схему клем на колодку, і оновлює їх.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Сценарій приводить пристрої в дію, вичікує час і задає, що очікується; перевірка проєкту відтворює кожен сценарій.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Скасувати / вибрати ін�
 Card	Плата
 Cards without station: {}	Плати без станції: {}
 Cell temperatures of the strings	Температури елементів ланцюжків
-Centre	Центр
 Chain: outgoing points to the next page, incoming points to the previous one	Ланцюжок: вихідні точки на наступну сторінку, вхідні на попередню
 Change project properties of the selected projects	Змінити властивості вибраних проєктів
 Change request	Запит на зміну
@@ -585,11 +585,11 @@ Dashed	Штрихова
 Dead	Без напруги
 Decimals	Десяткові знаки
 Default	За замовчуванням
-Default (part data or definition)	За замовчуванням (дані виробу або визначення)
 Default ({})	За замовчуванням ({})
 Default for new projects	Типово для нових проєктів
 Default label	Стандартна мітка
 Default medium	Стандартне середовище
+Default of the definition	За замовчуванням з визначення
 Default rules	Стандартні правила
 Default values	Значення за замовчуванням
 Define	Визначити
@@ -937,7 +937,6 @@ Formula	Формула
 Formulas	Формули
 Form…	Форма…
 Forward	Пряме обертання
-Frame	Рамка
 Frame of all pages that do not choose one	Рамка всіх сторінок, які не вибирають власну
 Free air	Вільне прокладання
 Free air factor	Коефіцієнт вільного прокладання
@@ -950,13 +949,13 @@ Freestanding PV array {}: {} modules, {} kWp	Наземне фотоелектр
 Freestanding PV arrays	Наземні фотоелектричні поля
 Freeze all routes	Зафіксувати всі траси
 Freeze route	Зафіксувати трасу
-Frequency	Частота
 From / to	Від / до
 From a template file…	Із файлу шаблону…
 From row to row; 0: free of shade in winter	Від ряду до ряду; 0: без затінення взимку
 From the 3D routing	З 3D-трасування
 From the function definition	З визначення функції
 From the left end	Від лівого кінця
+From the part data	З даних виробу
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
 From – to	Від – до
 Full screen	Повноекранний режим
@@ -1203,7 +1202,6 @@ Last save confirmed by the project server: {}	Останнє збереженн�
 Last {} s	Останні {} s
 Later in the order of the pages	Пізніше в порядку сторінок
 Latitude, longitude	Широта, довгота
-Layer	Шар
 Layer {}	Шар {}
 Layer: {}	Шар: {}
 Layers of graphics, texts, dimensions and images	Шари графіки, текстів, розмірів і зображень
@@ -1534,7 +1532,7 @@ Node	Вузол
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 Not a page template file: {}	Не файл шаблонів сторінок: {}
-Not a point: type x y or @dx dy	Не є точкою: введіть x y або @dx dy
+Not a point: type x y, @dx dy or @length<angle	Не є точкою: введіть x y, @dx dy або @length<angle
 Not a symbol library: {}	Не бібліотека символів: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не змінено, блокування відхилено: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Not changed: {}	Не змінено: {}
@@ -2610,7 +2608,7 @@ Twin ferrules where two wires share a connection point	Подвійні нако
 Two fingers	Два пальці
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Дві стулки, кожна на завісах біля своєї зовнішньої кромки; прилади на дверях рухаються зі стулкою під їхньою серединою
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Тут мають сходитися два проводи під прямим кутом. За ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Введіть точку й натисніть Enter: x y у мм або @dx dy відносно останньої точки; діє як клацання поточним інструментом
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введіть точку й натисніть Enter: x y у мм, @dx dy відносно останньої точки або @length<angle (у градусах); діє як клацання поточним інструментом
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пік
 UI scale	Масштаб інтерфейсу
 Understood	Зрозуміло
@@ -2775,6 +2773,7 @@ Wrap width (mm)	Ширина перенесення (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записати файл для іншої системи; подальші імпорти виявлятимуть конфлікти щодо цього експорту
 Writes the program into the project; a running simulation starts at rest with it	Записує програму в проєкт; запущена симуляція починається з нею заново зі стану спокою
 Writing…	Пише…
+Written by a newer version (format {}): open read-only	Записано новішою версією (формат {}): відкрито лише для читання
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	РРРР-ММ-ДД
 You may only view this project.	Ви можете лише переглядати цей проєкт.

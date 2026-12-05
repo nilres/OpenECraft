@@ -31,6 +31,16 @@ const SAMPLE: &str = r#"<?xml version="1.0" encoding="utf-8"?>
 </partsmanagement>"#;
 
 #[test]
+fn language_entries_of_a_value() {
+    assert_eq!(language_entries("??_??@{{LOGO!}};//??_??@LOGO!;"), [("??_??".to_string(), "LOGO!".to_string()), ("??_??".to_string(), "LOGO!".to_string())]);
+    assert_eq!(language_entries("en_US@a;b;de_DE@c;"), [("en_US".to_string(), "a;b".to_string()), ("de_DE".to_string(), "c".to_string())]);
+    assert_eq!(language_entries("de_DE@Eingang;en_US@In;put;??_??@Q;").len(), 3);
+    assert!(language_entries("plain; text").is_empty());
+    assert!(language_entries("").is_empty());
+    assert!(language_entries("mail@example.org").is_empty());
+}
+
+#[test]
 fn multi_language_texts() {
     assert_eq!(language_text("de_DE@Schütz;en_US@Contactor;"), "Contactor");
     assert_eq!(language_text("fr_FR@Contacteur;de_DE@Schütz;"), "Schütz");

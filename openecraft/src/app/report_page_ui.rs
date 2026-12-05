@@ -6,7 +6,7 @@ use eframe::egui;
 use egui::RichText;
 use openecraft_core::model::report_blocks::{ReportPart, ReportView};
 use openecraft_core::model::{Page, PageKind, Project, TagParts};
-use openecraft_core::reports::Analysis;
+use openecraft_core::analysis::Analysis;
 use openecraft_i18n::{tr, tr_fmt};
 
 /// What the page properties show of the report of a page.
@@ -224,7 +224,7 @@ fn options(ui: &mut egui::Ui, part: &mut ReportPart, info: &ReportInfo) -> Optio
 pub(super) fn board_overview_row(ui: &mut egui::Ui, prj: &mut Project, tag: &str) {
     use openecraft_core::properties::{self, Object};
     let obj = Object::Device(tag.to_string());
-    let current = properties::stored(prj, &obj, "device.board_overview").unwrap_or("").to_string();
+    let current = properties::stored(prj, &obj, "device.board_overview").as_deref().unwrap_or("").to_string();
     let text = |v: &str| match v {
         "Show" => tr("Show"),
         "Hide" => tr("Hide"),

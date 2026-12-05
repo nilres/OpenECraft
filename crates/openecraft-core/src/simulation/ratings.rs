@@ -242,7 +242,7 @@ pub(super) fn bounce(prj: &Project, tag: &str, drive: super::Drive) -> f64 {
 
 /// The time function set on a device: `Some(true)` on-delay, `Some(false)` off-delay.
 pub(super) fn time_function(prj: &Project, tag: &str) -> Option<bool> {
-    match stored(prj, &Object::Device(tag.into()), "device.time_function")? {
+    match &*stored(prj, &Object::Device(tag.into()), "device.time_function")? {
         "On-delay" | "Star-delta" => Some(true),
         "Off-delay" => Some(false),
         _ => None,

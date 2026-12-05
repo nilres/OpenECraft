@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Un'immagine salvata nel modulo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profilo associa i campi neutri ai nomi delle colonne di un determinato sistema (ad es. MATNR per il numero ERP in SAP). Senza mappatura vengono riconosciuti i nomi comuni in inglese e tedesco.
 A project definition based on this one, with its own defaults and scheme	Una definizione di progetto basata su questa, con propri valori predefiniti e schema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Un file di progetto aperto dal gestore dei file si apre al suo posto. Le modifiche non salvate dell'ultima sessione non vengono mai scartate senza chiedere.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Una cartella di progetto è una cartella di file: il browser non può aprirla. Convertirla prima in un file di progetto (.oec).
 A reference point at the origin of the plant	Un punto di riferimento nell'origine dell'impianto
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Un blocco di report genera le pagine di un report, ad es. uno schema morsetti per morsettiera, e le aggiorna.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Uno scenario aziona dispositivi, lascia passare il tempo e dice che cosa è atteso; la verifica del progetto esegue ogni scenario.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Annulla / seleziona strumento / cancella 
 Card	Scheda
 Cards without station: {}	Schede senza stazione: {}
 Cell temperatures of the strings	Temperature di cella delle stringhe
-Centre	Centro
 Chain: outgoing points to the next page, incoming points to the previous one	Catena: punti uscenti alla pagina successiva, punti entranti alla precedente
 Change project properties of the selected projects	Modifica le proprietà di progetto dei progetti selezionati
 Change request	Richiesta di modifica
@@ -586,11 +586,11 @@ Dashed	Tratteggiato
 Dead	Fuori tensione
 Decimals	Decimali
 Default	Predefinito
-Default (part data or definition)	Predefinito (dati articolo o definizione)
 Default ({})	Predefinito ({})
 Default for new projects	Predefinito per i nuovi progetti
 Default label	Etichetta predefinita
 Default medium	Fluido predefinito
+Default of the definition	Predefinito della definizione
 Default rules	Regole predefinite
 Default values	Valori predefiniti
 Define	Definisci
@@ -938,7 +938,6 @@ Formula	Formula
 Formulas	Formule
 Form…	Modulo…
 Forward	Marcia avanti
-Frame	Cornice
 Frame of all pages that do not choose one	Cornice di tutte le pagine che non ne scelgono una
 Free air	In aria libera
 Free air factor	Fattore aria libera
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	Campo FV a terra {}: {} moduli, {} 
 Freestanding PV arrays	Campi FV a terra
 Freeze all routes	Congela tutti i percorsi
 Freeze route	Congela percorso
-Frequency	Frequenza
 From / to	Da / a
 From a template file…	Da un file modello…
 From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in inverno
 From the 3D routing	Dal percorso 3D
 From the function definition	Dalla definizione di funzione
 From the left end	Dall'estremità sinistra
+From the part data	Dai dati articolo
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
 From – to	Da – a
 Full screen	Schermo intero
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	Ultimo salvataggio confermato dal 
 Last {} s	Ultimi {} s
 Later in the order of the pages	Dopo nell'ordine delle pagine
 Latitude, longitude	Latitudine, longitudine
-Layer	Livello
 Layer {}	Livello {}
 Layer: {}	Livello: {}
 Layers of graphics, texts, dimensions and images	Livelli di grafica, testi, quote e immagini
@@ -1535,7 +1533,7 @@ Node	Nodo
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
 Not a page template file: {}	Non è un file di modelli di pagina: {}
-Not a point: type x y or @dx dy	Non è un punto: digita x y o @dx dy
+Not a point: type x y, @dx dy or @length<angle	Non è un punto: digita x y, @dx dy o @length<angle
 Not a symbol library: {}	Non è una libreria di simboli: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Non modificato, il blocco è stato rifiutato: {}. La tua versione resta nel pannello Server di progetto.
 Not changed: {}	Non modificato: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	Puntalini doppi dove due 
 Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm o @dx dy rispetto all'ultimo punto; agisce come un clic dello strumento corrente
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm, @dx dy rispetto all'ultimo punto o @length<angle (gradi); agisce come un clic dello strumento corrente
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scala dell'interfaccia
 Understood	Capito
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writing…	Scrittura…
+Written by a newer version (format {}): open read-only	Scritto da una versione più recente (formato {}): aperto in sola lettura
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-GG
 You may only view this project.	Puoi solo visualizzare questo progetto.

@@ -240,7 +240,7 @@ impl Converter<'_> {
                 continue;
             }
             // The name of the drawing describes the location.
-            self.prj.structures.entries.push(Entry { aspect: Aspect::Location, id: name.trim_start_matches('+').to_string(), description: r.name.clone() });
+            self.prj.structures.define(Aspect::Location, name.trim_start_matches('+'), &r.name);
             self.squared += usize::from(r.squared);
             made.push(Made { room, lo, outline });
         }

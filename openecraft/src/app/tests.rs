@@ -164,3 +164,11 @@ fn updates_switched_off_before_stay_off() {
     assert_eq!(stored.updates, crate::updater::Policy::Ask);
     assert_eq!(stored.skipped_version, "0.2.0");
 }
+
+#[test]
+fn a_new_desktop_project_is_saved_as_a_project_folder() {
+    assert_eq!(files::save_ext(None, true), "oecproj");
+    assert_eq!(files::save_ext(Some("plant.oecproj"), true), "oecproj");
+    assert_eq!(files::save_ext(Some("plant.oec"), true), "oec", "a file stays a file");
+    assert_eq!(files::save_ext(None, false), "oec", "the web editor downloads one file");
+}

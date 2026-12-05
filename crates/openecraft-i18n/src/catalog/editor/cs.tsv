@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Obrázek uložený ve formulá
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutrální pole na názvy sloupců konkrétního systému (např. MATNR pro číslo ERP v SAP). Bez mapování se rozpoznají běžné anglické a německé názvy.
 A project definition based on this one, with its own defaults and scheme	Definice projektu založená na této, s vlastními výchozími hodnotami a schématem
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Místo toho se otevře soubor projektu otevřený ze správce souborů. Neuložené změny z poslední relace se nikdy nezahodí bez dotazu.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Složka projektu je složka souborů: prohlížeč ji nemůže otevřít. Nejprve ji převeďte na soubor projektu (.oec).
 A reference point at the origin of the plant	Referenční bod v počátku zařízení
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Blok výkazů vytváří stránky výkazu, např. jedno schéma svorkovnice na každou svorkovnici, a aktualizuje je.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scénář ovládá přístroje, nechává plynout čas a říká, co se očekává; kontrola projektu přehraje každý scénář.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výb�
 Card	Karta
 Cards without station: {}	Karty bez stanice: {}
 Cell temperatures of the strings	Teploty článků stringů
-Centre	Střed
 Chain: outgoing points to the next page, incoming points to the previous one	Řetěz: odchozí body na další stránku, příchozí na předchozí
 Change project properties of the selected projects	Změnit vlastnosti vybraných projektů
 Change request	Požadavek na změnu
@@ -586,11 +586,11 @@ Dashed	Čárkovaná
 Dead	Bez napětí
 Decimals	Desetinná místa
 Default	Výchozí
-Default (part data or definition)	Výchozí (data artiklu nebo definice)
 Default ({})	Výchozí ({})
 Default for new projects	Výchozí pro nové projekty
 Default label	Výchozí popisek
 Default medium	Výchozí médium
+Default of the definition	Výchozí hodnota definice
 Default rules	Výchozí pravidla
 Default values	Výchozí hodnoty
 Define	Definovat
@@ -938,7 +938,6 @@ Formula	Vzorec
 Formulas	Vzorce
 Form…	Formulář…
 Forward	Chod vpravo
-Frame	Rámeček
 Frame of all pages that do not choose one	Rámeček všech stránek, které si nevyberou vlastní
 Free air	Volné vedení
 Free air factor	Faktor volného vedení
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	Pozemní FV pole {}: {} modulů, {}
 Freestanding PV arrays	Pozemní FV pole
 Freeze all routes	Zmrazit všechny trasy
 Freeze route	Zmrazit trasu
-Frequency	Kmitočet
 From / to	Od / do
 From a template file…	Ze souboru šablony…
 From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastínění v zimě
 From the 3D routing	Z 3D trasování
 From the function definition	Z definice funkce
 From the left end	Od levého konce
+From the part data	Z dat artiklu
 From the top left corner of the drawing area	Od levého horního rohu kreslicí plochy
 From – to	Od – do
 Full screen	Celá obrazovka
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	Poslední uložení potvrzené pro
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
 Latitude, longitude	Zeměpisná šířka, délka
-Layer	Vrstva
 Layer {}	Vrstva {}
 Layer: {}	Vrstva: {}
 Layers of graphics, texts, dimensions and images	Vrstvy grafiky, textů, kót a obrázků
@@ -1535,7 +1533,7 @@ Node	Uzel
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
-Not a point: type x y or @dx dy	Není bod: zadejte x y nebo @dx dy
+Not a point: type x y, @dx dy or @length<angle	Není bod: zadejte x y, @dx dy nebo @length<angle
 Not a symbol library: {}	Nejde o knihovnu symbolů: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nezměněno, zámek byl odmítnut: {}. Vaše verze zůstává v podokně Projektový server.
 Not changed: {}	Nezměněno: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde
 Two fingers	Dva prsty
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dvě křídla, každé zavěšené na své vnější hraně; přístroje na dveřích jdou s křídlem pod svým středem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Zde se musí stýkat dva vodiče v pravém úhlu. Při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm nebo @dx dy relativně k poslednímu bodu; působí jako kliknutí aktuálním nástrojem
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm, @dx dy relativně k poslednímu bodu nebo @length<angle (ve stupních); působí jako kliknutí aktuálním nástrojem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Měřítko rozhraní
 Understood	Rozumím
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writing…	Píše…
+Written by a newer version (format {}): open read-only	Zapsáno novější verzí (formát {}): otevřeno jen pro čtení
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Tento projekt si můžete pouze prohlížet.

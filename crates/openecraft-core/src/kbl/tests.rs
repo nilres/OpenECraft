@@ -209,7 +209,7 @@ fn the_schema_is_read() {
 #[test]
 fn the_demo_harness_is_valid_kbl() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let x = export(&prj, &an, None).unwrap();
     assert!(x.starts_with("<?xml"));
     let e = errors(&x);
@@ -232,7 +232,7 @@ fn the_demo_harness_is_valid_kbl() {
 
 fn dressed() -> Project {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     topology::store(&mut prj, &an, "-WH1").unwrap();
     let h = &mut prj.harnesses[0];
     h.part = "WH-4711".into();
@@ -256,7 +256,7 @@ fn dressed() -> Project {
 #[test]
 fn every_kind_of_harness_content_is_valid_kbl() {
     let prj = dressed();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let x = export(&prj, &an, Some("-WH1")).unwrap();
     let e = errors(&x);
     assert!(e.is_empty(), "{}", e.join("\n"));
@@ -282,12 +282,12 @@ fn every_kind_of_harness_content_is_valid_kbl() {
 fn cables_and_options() {
     let mut prj = dressed();
     crate::testkit::with_cable(&mut prj);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let ws = harness::wires(&prj, &an, "-WH1");
     assert!(ws.iter().any(|w| w.cable == "-W77"));
     let sym = prj.pages.iter().flat_map(|p| p.symbols.iter()).find(|s| s.tag == ws[0].from.0).unwrap().id;
     prj.model_options.options.push(crate::options::ModelOption { name: "LIGHT".into(), description: "Lamp option".into(), members: [sym].into_iter().collect(), ..Default::default() });
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let x = export(&prj, &an, None).unwrap();
     let e = errors(&x);
     assert!(e.is_empty(), "{}", e.join("\n"));
@@ -303,7 +303,7 @@ fn several_harnesses() {
     let mut prj = demo_project();
     let id = prj.new_id();
     prj.harnesses.push(Harness { id, tag: "-WH2".into(), ..Default::default() });
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(export(&prj, &an, None).unwrap_err().contains("-WH1, -WH2"));
     assert!(export(&prj, &an, Some("-WH9")).is_err());
     // A harness without wires is still a valid container.

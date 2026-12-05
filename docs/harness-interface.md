@@ -7,6 +7,7 @@ OpenECraft hands harnesses to manufacturing and to other tools in three ways:
 | KBL (VDA 4964) | `kbl` (one harness), `kbl_zip` (all) | The harness as KBL 2.4 SR-1 container |
 | Harness interface | `harness_json`, command `harness_data` | The complete harness data as JSON (format `openecraft.harness`) |
 | Wire processing list | `harness_processing` | One CSV row per wire for cutting, stripping and crimping machines |
+| Wire machine formats | `wire_komax`, `wire_schleuniger`, `wire_rittal` | The processing list as Komax CSV, Schleuniger XML and Rittal Wire Terminal CSV |
 | Bundle in 3D | `harness_gltf`, `harness_jt` | Segments as tubes of their bundle diameter, protections, fixings, connectors |
 
 All of them are exporters of the built-in plugin `project_exports`, so they are in

@@ -65,7 +65,7 @@ fn content_of_an_inactive_option_is_parked_on_assignment() {
     set_active(&mut prj, "Off", false).unwrap();
     assign(&mut prj, "Off", &[s]).unwrap();
     assert!(!in_pages(&prj, s));
-    assert!(prj.model_options.max_id() >= s);
+    assert!(prj.model_options.ids().contains(&s));
     prj.next_id = 1;
     prj.fix_next_id();
     assert!(prj.next_id > s);

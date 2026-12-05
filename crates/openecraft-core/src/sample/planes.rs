@@ -52,5 +52,6 @@ pub(super) fn project() -> Project {
     panel::place_accessory(&mut prj, 0, "GEN.HANDLE-SWING", Face::Door, p(540.0, 350.0));
     // Mounting planes are written in the newest file format.
     prj.format = prj.file_format();
+    prj.sync_device_ids();
     prj
 }

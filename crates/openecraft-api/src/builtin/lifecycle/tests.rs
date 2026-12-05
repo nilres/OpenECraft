@@ -61,3 +61,13 @@ fn devices_change_over_to_successors() {
     assert!(prj.devices[&tag].parts.iter().any(|r| r.number == "NEW.1"));
     assert!(issues(&prj).iter().all(|i| !i.message().contains(&number)));
 }
+
+#[test]
+fn using_successors_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    let (tag, number) = discontinued(&mut prj, "NEW.1");
+    prj.parts.push(Part { number: "NEW.1".into(), ..Default::default() });
+    let after = step(&p, &prj, "use_successor_parts", json!({ "number": number }), true, &[]);
+    assert!(after.devices[&tag].parts.iter().any(|r| r.number == "NEW.1"));
+}

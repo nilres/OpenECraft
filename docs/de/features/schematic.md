@@ -160,9 +160,7 @@ Strukturkennzeichenverwaltung legt die Ebenen der nach Struktur gruppierten Seit
 (z. B. `=` → `+` → `&`), für den Navigator, die Webseite des Projektservers, die
 PDF-Lesezeichen und das Inhaltsverzeichnis (eine Spalte je Ebene); Seitennummern können
 je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Seiten nach
-Kennzeichnung sortieren* ordnet die Seiten danach. Dateien ohne Dokumentart behalten das
-Dateiformat 2; ältere Versionen öffnen Dateien mit Dokumentart und warnen, dass sie beim
-Speichern verloren geht. Befehle: `define_structure` (Aspekt `document`),
+Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Mitlaufende Querverweise
@@ -291,7 +289,7 @@ quadratischen Griff an diesem Ende ziehen: Nur dieses Ende bewegt sich, es verbi
 mit dem, worauf es abgelegt wird, und die Leitung bleibt rechtwinklig. Befehle:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Bearbeitungshilfen: Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
+Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Mitte, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
 Anschlusspunkte und Leitungsenden abseits dieses Rasters (importierte Zeichnungen,
 Geräteboxen beliebiger Größe) fügen unsichtbare Rasterlinien durch sie hinzu, sodass der
 Mauszeiger dort an ihnen fängt, wo sie näher sind als das Raster, Leitungen an solchen
@@ -301,7 +299,7 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 Autoverbinden sie
 verbindet; ein
 Koordinatenfeld in der Werkzeugleiste (`x y` absolut oder `@dx dy` relativ zum letzten
-Punkt, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
+Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
 Kennzeichen und Klemmennummern);
@@ -330,7 +328,9 @@ MCP: `add_text`, `update_text`.
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Polylinien und
 Polygone (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / horizontal /
 vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). **Ebenen**
-(Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe; DXF- / DWG-Export je Ebene.
+(Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe, Linienart, Linienstärke, Texthöhe,
+fett / kursiv, Transparenz und Plotstil-Name; neue Elemente kommen auf die Standardebene ihrer Art;
+DXF- / DWG-Export je Ebene.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 

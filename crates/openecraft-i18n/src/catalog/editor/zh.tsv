@@ -78,6 +78,7 @@ A picture kept in the form, e.g. the company logo	保存在表单中的图像，
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A project definition based on this one, with its own defaults and scheme	基于此定义的项目定义，具有自己的默认值和方案
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	改为打开从文件管理器打开的项目文件。上次会话中未保存的更改绝不会在未询问的情况下被丢弃。
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	项目文件夹是一个包含多个文件的文件夹：浏览器无法打开。请先将其转换为项目文件（.oec）。
 A reference point at the origin of the plant	位于设施原点的参考点
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	报表块生成报表的页（例如每个端子排一个端子图）并更新这些页。
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	场景会操作设备、等待时间经过并说明预期结果；项目检查会运行每个场景。
@@ -319,7 +320,6 @@ Cancel / select tool / clear selection	取消 / 选择工具 / 清除所选内�
 Card	卡件
 Cards without station: {}	没有站的卡件：{}
 Cell temperatures of the strings	组串的电池温度
-Centre	中心
 Change project properties of the selected projects	更改所选项目的项目属性
 Change request	变更请求
 Change requests	变更请求
@@ -580,10 +580,10 @@ Dashed	虚线
 Dead	不带电
 Decimals	小数位数
 Default	默认
-Default (part data or definition)	默认值（部件数据或定义）
 Default ({})	默认（{}）
 Default label	默认标签
 Default medium	默认介质
+Default of the definition	定义的默认值
 Default rules	默认规则
 Default values	默认值
 Define	定义
@@ -926,7 +926,6 @@ Formula	公式
 Formulas	公式
 Form…	表单…
 Forward	正转
-Frame	外框
 Frame of all pages that do not choose one	所有未选择图框的页使用的图框
 Free air	自由布线
 Free air factor	自由布线系数
@@ -939,12 +938,12 @@ Freestanding PV array {}: {} modules, {} kWp	地面光伏阵列 {}：{} 块组�
 Freestanding PV arrays	地面光伏阵列
 Freeze all routes	冻结所有布线
 Freeze route	冻结布线
-Frequency	频率
 From / to	从 / 到
 From a template file…	来自模板文件…
 From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮挡
 From the function definition	来自功能定义
 From the left end	距左端
+From the part data	来自部件数据
 From the top left corner of the drawing area	从绘图区域左上角起
 From – to	从 – 到
 Full screen	全屏
@@ -1185,7 +1184,6 @@ Last save confirmed by the project server: {}	项目服务器确认的上次保�
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
-Layer	图层
 Layer {}	图层 {}
 Layer: {}	图层：{}
 Layers of graphics, texts, dimensions and images	图形、文本、尺寸标注和图像的图层
@@ -1511,7 +1509,7 @@ Node	节点
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 Not a page template file: {}	不是页模板文件：{}
-Not a point: type x y or @dx dy	不是点：请输入 x y 或 @dx dy
+Not a point: type x y, @dx dy or @length<angle	不是点：请输入 x y、@dx dy 或 @length<angle
 Not a symbol library: {}	不是符号库：{}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	未更改，锁定被拒绝：{}。你的版本保留在项目服务器窗格中。
 Not changed: {}	未更改：{}
@@ -2571,7 +2569,7 @@ Twin ferrules where two wires share a connection point	两根导线共用一个�
 Two fingers	双指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	两扇门扇，各自在外侧边缘铰接；门上的设备随其中心下方的门扇一起转动
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	此处必须有两条连接线直角相交。开启自动连接时，正对其分支的连接点会接到它上。
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），或 @dx dy 表示相对于上一个点；其作用与当前工具的单击相同
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm）、@dx dy（相对于上一个点）或 @length<angle（单位为度）；其作用与当前工具的单击相同
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V，I {} A，{} kWp
 UI scale	界面缩放
 Understood	知道了
@@ -2733,6 +2731,7 @@ Wrap width (mm)	换行宽度 (mm)
 Write the file for the other system; later imports detect conflicts against this export	为其他系统写入文件；之后的导入将检测与此导出的冲突
 Writes the program into the project; a running simulation starts at rest with it	将程序写入项目；正在运行的仿真会使用该程序从初始状态重新开始
 Writing…	正在编写…
+Written by a newer version (format {}): open read-only	由较新版本写入（格式 {}）：以只读方式打开
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	您只能查看此项目。

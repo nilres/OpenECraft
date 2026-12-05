@@ -6,8 +6,8 @@
 //! each atomically.
 
 use openecraft_core::collab::{name_key, stored_name, CopySource, ProjectMeta, ID_BLOCK};
-use openecraft_core::model::Project;
-use openecraft_core::storage::folder::{self, Tracked};
+use openecraft_core::model::{Project, FORMAT};
+use openecraft_core::store::split_folder::{self as folder, Tracked};
 use openecraft_core::storage::INDEX_EXT;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, VecDeque};
@@ -98,7 +98,13 @@ impl Store {
             let invalid = |e: String| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", path.display()));
             let project = if old {
                 let file = dir.join(format!("{name}.{OLD_EXT}"));
-                let project = Project::from_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
+                let project = Project::read_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
+                if project.format > FORMAT {
+                    log::error!("skipping {}: {}", file.display(), newer_message(project.format));
+                    continue;
+                }
+                let mut project = project;
+                project.normalize();
                 let mut files = None;
                 folder::save_tracked(&path, &project, &mut files).map_err(io::Error::other)?;
                 tracked.insert(name.clone(), files);
@@ -108,7 +114,11 @@ impl Store {
                 log::info!("converted {} to a split project in {}; the file is kept as {}", file.display(), path.parent().unwrap_or(dir).display(), Path::new(&kept).display());
                 project
             } else {
-                let (project, _, files) = folder::open_tracked(&path).map_err(invalid)?;
+                let (project, conv, files) = folder::open_tracked(&path).map_err(invalid)?;
+                if conv.newer() {
+                    log::error!("skipping {}: {}", path.display(), newer_message(conv.from));
+                    continue;
+                }
                 tracked.insert(name.clone(), Some(files));
                 project
             };
@@ -170,6 +180,7 @@ impl Store {
     /// in seconds since 1970, `from` the project it is a copy of. If its files cannot
     /// be written, nothing of it stays.
     pub fn create(&mut self, name: &str, mut project: Project, user: &str, now: u64, from: Option<CopySource>) -> io::Result<()> {
+        refuse_newer(&project)?;
         project.normalize();
         let next_id = project.next_id;
         let result = self.put(name, Entry { project, revision: 1, next_id, meta: ProjectMeta::created(user, now), copied_from: from });
@@ -186,6 +197,7 @@ impl Store {
     /// Replaces the project; a new revision, last changed by `user` at `now`, if it
     /// changed. Returns the revision.
     pub fn save(&mut self, name: &str, project: Project, user: &str, now: u64) -> io::Result<u64> {
+        refuse_newer(&project)?;
         let Some(old) = self.projects.get(name) else {
             return Err(io::Error::new(io::ErrorKind::NotFound, name.to_string()));
         };
@@ -238,6 +250,19 @@ impl Store {
         self.put(name, entry)?;
         Ok(first)
     }
+}
+
+fn newer_message(format: u32) -> String {
+    format!("the project was written by a newer version (file format {format}, this server reads up to {FORMAT}): update the server")
+}
+
+/// A project of a newer file format is neither opened nor accepted: this server
+/// would stamp what it cannot upgrade with its own format.
+fn refuse_newer(project: &Project) -> io::Result<()> {
+    if project.format > FORMAT {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, newer_message(project.format)));
+    }
+    Ok(())
 }
 
 /// Index file of the project `name` in the data directory.

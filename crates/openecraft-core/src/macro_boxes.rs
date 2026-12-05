@@ -26,6 +26,7 @@ fn library_macro(lib: &MacroLibrary, b: &MacroBox) -> Option<Macro> {
 /// Places a window macro at `at` on a page and records the box; returns the ids of the
 /// placed items.
 pub fn place(prj: &mut Project, page_i: usize, m: &Macro, values: &BTreeMap<String, String>, at: crate::geom::P) -> BTreeSet<u64> {
+    crate::macros::import_properties(prj, m, false);
     let ids = ops::paste(prj, page_i, &m.resolve(values), at);
     record(prj, page_i, m, values, &ids);
     ids
@@ -124,7 +125,7 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
         for s in prj.pages[pi].symbols.iter_mut().filter(|s| ids.contains(&s.id) && !s.tag.is_empty()) {
             let rel = s.pos - at;
             if let Some((_, _, tag)) = old_tags.iter().find(|(sym, q, _)| *sym == s.sym && (q.x - rel.x).abs() < 1.0 && (q.y - rel.y).abs() < 1.0) {
-                s.tag = tag.clone();
+                s.set_tag(tag.clone());
             }
         }
         if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == id) {
@@ -145,6 +146,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         return Err(openecraft_i18n::tr("The macro box has no items left").into());
     }
     let mut m = crate::macros::from_selection(&prj.pages[page_i], &items, &b.name);
+    m.include_properties(prj);
     if let Some(old) = lib.get(&b.name) {
         m.category = old.category.clone();
         m.description = old.description.clone();

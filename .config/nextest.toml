@@ -1,0 +1,28 @@
+# cargo nextest profiles (https://nexte.st). `cargo test --workspace` stays the gate of
+# AGENTS.md and of a release; these profiles only make the development loop faster.
+
+[profile.default]
+slow-timeout = { period = "60s" }
+
+# Every test except the slow ones (over a minute each in a debug build, measured on
+# 2026-12-02). Agents run it before they push; merge trains and releases run them all.
+[profile.quick]
+default-filter = """
+not (
+    test(=panel_ui::tests::cable_cores_are_drawn_with_their_cable)
+  | test(=panel_ui::tests::cores_part_from_their_cable_without_lying_in_each_other)
+  | test(=panel_ui::tests::nothing_drawn_in_3d_clips_anything)
+  | test(=panel_ui::tests::parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen)
+  | test(=panel_ui::tests::wires_and_cables_laid_side_by_side_keep_in_front_of_the_plate)
+  | test(=panel_ui::tests::wires_pass_in_front_of_the_busbars)
+  | test(=panel_ui::view3d::tests::a_device_clicked_in_another_cabinet_shows_that_cabinet_fitted)
+  | test(=tools::project::tests::examples_are_listed_and_opened)
+  | test(=routing3d::tests::fittings_in_a_pipe_are_turned_to_the_pipes_they_join)
+  | test(=routing3d::tests::wires_and_cables_without_cable_ducts_are_tied_into_bundles_along_the_back)
+  | test(=building_services::building_services_route_from_room_to_room)
+  | test(=sample::tests::examples_are_consistent)
+  | test(=by_device::reports_and_exports_keep_their_order_in_the_other_examples_too)
+  | test(=storage::tests::libraries_are_stored_by_name)
+  | test(=session::tests::the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the_same_on_every_example)
+)
+"""

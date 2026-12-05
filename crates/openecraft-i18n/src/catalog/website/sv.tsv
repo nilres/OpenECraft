@@ -236,7 +236,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Licens
 Licenses	Licenser
 Limit	Gräns
-Lines	Linjer
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	Linjer, polylinjer, cirklar, bågar, ellipser, splines, texter och block i DXF- och DWG-ritningar.
 Link copied	Länken har kopierats
 Live demo	Livedemo
@@ -481,7 +480,6 @@ Two bayed enclosures with rails, ducts and busbars	Två sammanbyggda kapslingar 
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Två fria program med öppen källkod för elscheman: vad QElectroTech är känt för och vad OpenECraft tillför med rapporter, skåplayout i 3D och kontroller.
 Type a command, or help	Skriv ett kommando, eller help
 Type help for the commands, or pick one on the right.	Skriv help för kommandona, eller välj ett till höger.
-Unknown command: {}	Okänt kommando: {}
 Use the tools	Använd verktygen
 Uses	Användning
 Voltage drop calculator	Spänningsfallsberäknare

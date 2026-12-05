@@ -36,6 +36,62 @@ fn live_function_references_are_read_only_and_queryable_through_the_registry() {
 }
 
 #[test]
+fn properties_are_defined_with_kinds_bounds_and_listed_with_their_ids() {
+    let mut s = new_session();
+    let d = run(&mut s, "define_property", json!({"key":"user.rating","name":"Rating","class":"device","kinds":"device, cable","type":"quantity","unit_group":"current","unit":"A","bounds":"0..630","pattern":"^[0-9.]+$"})).unwrap();
+    assert_eq!(d["kinds"], json!(["device", "cable"]));
+    assert_eq!(d["bounds"], json!({"min": 0.0, "max": 630.0}));
+    assert_eq!(d["pattern"], "^[0-9.]+$");
+    let id = d["id"].as_u64().unwrap();
+    let list = run(&mut s, "list_property_definitions", json!({"filter":"user.rating","class":"cable"})).unwrap();
+    assert_eq!(list[0]["id"], id);
+    assert_eq!(list[0]["unit_group"], "current");
+    for bad in [json!({"kinds":"part"}), json!({"kinds":"nothing"}), json!({"kinds":"cable"}), json!({"bounds":"5..1"}), json!({"bounds":"five"}), json!({"unit_group":"nope"}), json!({"id":id + 1})] {
+        let mut args = json!({"key":"user.rating","name":"Rating","class":"device"});
+        args.as_object_mut().unwrap().extend(bad.as_object().unwrap().clone());
+        assert!(run(&mut s, "define_property", args).is_err(), "{bad}");
+    }
+    // The id names the property when it is changed; a different key is not a change.
+    let again = run(&mut s, "define_property", json!({"id":id,"key":"user.rating","name":"Rated current","class":"device"})).unwrap();
+    assert_eq!((again["id"].as_u64(), again["name"].as_str()), (Some(id), Some("Rated current")));
+    assert!(run(&mut s, "define_property", json!({"id":id,"key":"user.other","name":"X","class":"device"})).is_err());
+}
+
+#[test]
+fn a_renamed_property_keeps_its_id_and_values() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
+    let d = run(&mut s, "define_property", json!({"key":"user.code","name":"Code","class":"device"})).unwrap();
+    run(&mut s, "set_properties", json!({"object":"device:-K1","values":{"user.code":"A7"}})).unwrap();
+    let r = run(&mut s, "rename_property", json!({"property":"user.code","key":"user.customer_code"})).unwrap();
+    assert_eq!(r["property"]["id"], d["id"]);
+    assert_eq!(r["values_moved"], 0, "the value is a row of the id: it follows without moving");
+    let by_id = run(&mut s, "rename_property", json!({"property":d["id"].to_string(),"key":"user.cc"})).unwrap();
+    assert_eq!(by_id["property"]["key"], "user.cc");
+    let q = run(&mut s, "query_property", json!({"path":"cc","kind":"device"})).unwrap();
+    assert_eq!((q["count"].as_u64(), q["objects"][0]["value"].as_str()), (Some(1), Some("A7")));
+    assert!(run(&mut s, "rename_property", json!({"property":"device.rated_power","key":"user.x"})).is_err());
+    assert!(run(&mut s, "rename_property", json!({"property":"user.cc","key":"bad key"})).is_err());
+}
+
+#[test]
+fn queries_find_objects_by_path_with_and_without_a_comparison() {
+    let mut s = new_session();
+    for tag in ["-Q1", "-Q2"] {
+        run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":tag,"x":40,"y":40})).unwrap();
+    }
+    run(&mut s, "set_properties", json!({"object":"device:-Q1","values":{"device.rated_voltage":"400"}})).unwrap();
+    let has = run(&mut s, "query_property", json!({"path":"device.rated_voltage"})).unwrap();
+    assert_eq!(has["count"], 1);
+    assert_eq!(has["objects"][0]["object"], "device:-Q1");
+    let none = run(&mut s, "query_property", json!({"path":"device.rated_voltage","compare":"< 400"})).unwrap();
+    assert_eq!(none["count"], 0);
+    assert!(run(&mut s, "query_property", json!({"path":"rated_voltage"})).is_err());
+    assert!(run(&mut s, "query_property", json!({"path":"device.nothing"})).is_err());
+    assert!(run(&mut s, "query_property", json!({"path":"device.rated_voltage","compare":">"})).is_err());
+}
+
+#[test]
 fn live_sheet_frame_fields_are_available_through_the_shared_property_registry() {
     let mut s=new_session();
     run(&mut s,"set_page",json!({"page":"1","name":"16","function":"Site","location":"CC1"})).unwrap();
@@ -179,4 +235,303 @@ fn properties_are_placed_and_schemes_reused() {
     let mine = list.as_array().unwrap().iter().find(|x| x["name"] == "Motor plate").unwrap();
     assert_eq!(mine["used"], 2);
     assert!(run(&mut s, "apply_property_scheme", json!({ "name": "Nope" })).is_err());
+}
+
+#[test]
+fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
+    let r = run(&mut s, "place_property", json!({
+        "id": id, "key": "device.rated_power", "font": "mono", "width_factor": 0.8, "bold": true, "color": "#ff0000", "valign": "top",
+        "angle": 90, "languages": "stacked", "frame": true, "box_width": 20, "unit": "W", "decimals": 1, "centring": 2, "base": "centre",
+    })).unwrap();
+    assert_eq!(r["text"], "4.0 kW");
+    assert_eq!(r["settings"]["text"]["font"], "Mono");
+    assert_eq!(r["settings"]["position"]["base"], "Centre");
+    let r = run(&mut s, "place_property", json!({ "id": id, "key": "device.speed", "dock_to": "device.rated_power", "dock_side": "above" })).unwrap();
+    assert_eq!(r["settings"]["position"]["dock"]["side"], "Above");
+    // What was not named stays.
+    let r = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "bold": false })).unwrap();
+    assert_eq!(r["settings"]["text"].get("bold"), None);
+    assert_eq!(r["settings"]["text"]["font"], "Mono");
+    // The settings are part of a scheme.
+    let sc = run(&mut s, "save_property_scheme", json!({ "name": "Arranged", "id": id })).unwrap();
+    assert_eq!(sc["entries"][0]["settings"]["format"]["angle"], 90.0);
+    let m2 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Arranged", "ids": [m2] })).unwrap();
+    let prj = s.project_mut().unwrap();
+    let placed = &prj.pages[0].symbols.iter().find(|x| x.id == m2).unwrap().props[0];
+    assert_eq!((placed.text.font, placed.format.angle, placed.value.decimals), (openecraft_core::model::PropFont::Mono, 90.0, Some(1)));
+    // Wrong values and missing texts are refused.
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "valign": "sideways" })).is_err());
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "color": "red" })).is_err());
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "width_factor": 50 })).is_err());
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dock_to": "device.nothing" })).is_err());
+    assert!(run(&mut s, "place_property", json!({ "id": id, "key": "device.nothing", "bold": true })).is_err());
+}
+
+#[test]
+fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
+    // The texts a symbol draws itself get entries of their own, which a scheme keeps.
+    let r = run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "bold": true, "size": 3, "dx": 1.5 } })).unwrap();
+    assert_eq!((r["entry"]["size"].as_f64(), r["entry"]["text"]["bold"].as_bool()), (Some(3.0), Some(true)));
+    assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "title", "settings": {} })).is_err());
+    assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "size": 99 } })).is_err());
+    let plate = run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
+    assert_eq!(plate["pin_labels"]["size"], 3.0);
+    let m2 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Spare", "id": id })).unwrap();
+
+    // One setting for several schemes at once.
+    let r = run(&mut s, "edit_property_schemes", json!({ "settings": { "bold": true, "color": "#00ff00" } })).unwrap();
+    assert_eq!((r["schemes"].clone(), r["symbols"].clone()), (json!(["Plate", "Spare"]), json!(2)));
+    let r = run(&mut s, "edit_property_schemes", json!({ "schemes": "Plate", "key": "device.speed", "settings": { "italic": true } })).unwrap();
+    assert_eq!(r["schemes"], json!(["Plate"]));
+    let r = run(&mut s, "edit_property_schemes", json!({ "target": "contact_image", "settings": { "size": 4 } })).unwrap();
+    assert_eq!(r["schemes"], json!(["Plate", "Spare"]));
+    let list = run(&mut s, "list_property_schemes", json!({})).unwrap();
+    let plate = list.as_array().unwrap().iter().find(|x| x["name"] == "Plate").unwrap();
+    assert_eq!(plate["entries"][0]["settings"]["text"]["bold"], true);
+    assert_eq!(plate["entries"][1]["settings"]["text"]["italic"], true);
+    assert_eq!(plate["contact_image"]["size"], 4.0);
+    let r = run(&mut s, "edit_property_schemes", json!({ "schemes": "Spare", "target": "contact_image", "remove": true })).unwrap();
+    assert_eq!(r["schemes"], json!(["Spare"]));
+    // A wrong setting or scheme changes nothing.
+    let before = s.project_mut().unwrap().property_db.clone();
+    assert!(run(&mut s, "edit_property_schemes", json!({ "settings": { "width_factor": 50 } })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "schemes": "Nope", "settings": { "bold": false } })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "schemes": "Description", "settings": { "bold": false } })).is_err());
+    assert_eq!(s.project_mut().unwrap().property_db, before);
+
+    // Nothing uses a scheme until a symbol is taken from it or it is a default.
+    run(&mut s, "save_property_scheme", json!({ "name": "Idle", "id": m2 })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": m2 })).unwrap();
+    let unused = run(&mut s, "list_unused_property_schemes", json!({})).unwrap();
+    assert_eq!(unused.as_array().unwrap().iter().map(|x| x["name"].as_str().unwrap()).collect::<Vec<_>>(), ["Idle"]);
+    run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Idle" })).unwrap();
+    assert!(run(&mut s, "list_unused_property_schemes", json!({})).unwrap().as_array().unwrap().is_empty());
+    assert!(run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Nope" })).is_err());
+    run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" })).unwrap();
+
+    // A symbol placed now gets the default; the check lists what is left over.
+    let m3 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 240, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    let prj = s.project_mut().unwrap();
+    let placed = prj.pages[0].symbols.iter().find(|x| x.id == m3).unwrap();
+    assert_eq!((placed.scheme.as_str(), placed.props.len()), ("Plate", 2));
+    assert!(placed.pin_text.is_some() && placed.contact_text.is_some());
+    let an = openecraft_analysis::builtin_analysis(prj);
+    let issues = s.plugins.check(s.project().unwrap(), &an);
+    let unused: Vec<String> = issues.iter().map(|i| i.message()).filter(|m| m.contains("arrangement")).collect();
+    assert_eq!(unused.len(), 1, "{unused:?}");
+    assert!(unused[0].contains("Idle"));
+}
+
+#[test]
+fn editing_many_schemes_changes_only_what_differs_and_checks_what_place_property_checks() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Other", "id": id })).unwrap();
+    let m2 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    // A text moved by hand stays where it is when the setting is already what it is asked to be.
+    run(&mut s, "edit_property_schemes", json!({ "settings": { "bold": true } })).unwrap();
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 33 })).unwrap();
+    let r = run(&mut s, "edit_property_schemes", json!({ "settings": { "bold": true } })).unwrap();
+    assert!(r["schemes"].as_array().unwrap().is_empty() && r["symbols"] == 0, "{r}");
+    let prj = s.project_mut().unwrap();
+    assert_eq!(prj.pages[0].symbols.iter().find(|x| x.id == m2).unwrap().props[1].offset.x, 33.0);
+
+    // No settings, a removal of placed properties, a docking to itself or to a text the scheme lacks.
+    let before = prj.property_db.clone();
+    assert!(run(&mut s, "edit_property_schemes", json!({})).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "settings": {} })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "remove": true })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "target": "pin_labels", "settings": {} })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "settings": { "dock_to": "device.speed" } })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "key": "device.speed", "settings": { "dock_to": "device.speed" } })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "key": "device.speed", "settings": { "dock_to": "device.nothing" } })).is_err());
+    assert!(run(&mut s, "edit_property_schemes", json!({ "target": "contact_image", "settings": { "angle": 45 } })).is_err());
+    assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "contact_image", "settings": { "angle": 45 } })).is_err());
+    assert_eq!(s.project_mut().unwrap().property_db, before);
+    let r = run(&mut s, "edit_property_schemes", json!({ "key": "device.speed", "settings": { "dock_to": "device.rated_power" } })).unwrap();
+    assert_eq!(r["schemes"], json!(["Plate", "Other"]));
+}
+
+fn property_row(s: &mut Session, object: &str, key: &str) -> Value {
+    let rows = run(s, "get_properties", json!({"object":object,"all":true,"filter":key})).unwrap();
+    rows["properties"].as_array().unwrap().iter().find(|r| r["key"] == key).unwrap().clone()
+}
+
+#[test]
+fn block_properties_are_defined_evaluated_renamed_and_bounded_through_the_registry() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
+    let code = run(&mut s, "define_property", json!({"key":"user.code","name":"Code","class":"device"})).unwrap();
+    let label = run(&mut s, "define_property", json!({"key":"user.label","name":"Label","class":"device","overrides":"library","format":"-- the label\n\"K:\" & user.code"})).unwrap();
+    assert_eq!(label["format"], "-- the label\n\"K:\" & user.code");
+    run(&mut s, "set_properties", json!({"object":"device:-K1","values":{"user.code":"A7"}})).unwrap();
+    let row = property_row(&mut s, "device:-K1", "user.label");
+    assert_eq!((row["value"].as_str(), row["editable"].as_bool(), row["error"].is_null()), (Some("K:A7"), Some(false), true));
+    assert!(run(&mut s, "set_properties", json!({"object":"device:-K1","values":{"user.label":"mine"}})).is_err());
+
+    // eval_format shows the value, the steps and what was read.
+    let e = run(&mut s, "eval_format", json!({"object":"device:-K1","text":"user.label & \"!\""})).unwrap();
+    assert_eq!((e["text"].as_str(), e["type"].as_str(), e["errors"].as_array().unwrap().len()), (Some("K:A7!"), Some("text"), 0));
+    assert!(e["steps"].as_u64().unwrap() > 0);
+    let reads: Vec<&str> = e["reads"].as_array().unwrap().iter().map(|r| r["property"].as_str().unwrap()).collect();
+    assert_eq!(reads, ["user.label", "user.code"]);
+    let bad = run(&mut s, "eval_format", json!({"object":"device:-K1","text":"\"open"})).unwrap();
+    assert!(bad["errors"][0].as_str().unwrap().contains("at character"), "{bad}");
+
+    // check_format: a good format with its estimate, a syntax error, an unknown name, a dear one.
+    let good = run(&mut s, "check_format", json!({"text":"user.label & \"!\""})).unwrap();
+    assert_eq!((good["ok"].as_bool(), good["errors"].as_array().unwrap().len(), good["expensive"].as_bool()), (Some(true), 0, Some(false)));
+    assert!(good["cost"].as_u64().unwrap() > 0, "{good}");
+    assert_eq!(good["reads"], json!(["user.label"]));
+    let syntax = run(&mut s, "check_format", json!({"text":"\"open"})).unwrap();
+    assert_eq!((syntax["ok"].as_bool(), syntax["cost"].as_u64()), (Some(false), Some(0)));
+    assert!(syntax["errors"][0].as_str().unwrap().contains("at character"), "{syntax}");
+    let unknown = run(&mut s, "check_format", json!({"text":"user.label & user.nothing & pi","class":"device"})).unwrap();
+    assert_eq!(unknown["ok"], false);
+    assert_eq!(unknown["errors"].as_array().unwrap().len(), 1, "{unknown}");
+    assert!(unknown["errors"][0].as_str().unwrap().contains("user.nothing"), "{unknown}");
+    let dear = run(&mut s, "check_format", json!({"text":format!("join(\",\", {})", vec!["1"; 1500].join(", "))})).unwrap();
+    assert_eq!((dear["ok"].as_bool(), dear["expensive"].as_bool()), (Some(true), Some(true)));
+    assert!(dear["cost"].as_u64().unwrap() > dear["limit"].as_u64().unwrap());
+    assert!(run(&mut s, "check_format", json!({"text":"1","class":"nonsense"})).is_err());
+
+    // A rename shows the new name in the format; redefining without a format keeps it.
+    run(&mut s, "rename_property", json!({"property":code["id"].as_u64().unwrap().to_string(),"key":"user.ident"})).unwrap();
+    let listed = run(&mut s, "list_property_definitions", json!({"filter":"user.label"})).unwrap();
+    assert_eq!(listed[0]["format"], "-- the label\n\"K:\" & user.ident");
+    let again = run(&mut s, "define_property", json!({"key":"user.label","name":"Label 2","class":"device","overrides":"library"})).unwrap();
+    assert_eq!(again["format"], "-- the label\n\"K:\" & user.ident");
+    assert_eq!(property_row(&mut s, "device:-K1", "user.label")["value"], "K:A7");
+    let cleared = run(&mut s, "define_property", json!({"key":"user.label","name":"Label 2","class":"device","format":""})).unwrap();
+    assert_eq!(cleared["format"], "");
+    assert_eq!(property_row(&mut s, "device:-K1", "user.label")["value"], "");
+    assert!(run(&mut s, "define_property", json!({"key":"user.label","name":"x","class":"device","format":"(1 +"})).is_err());
+
+    // Over budget: an error value with the message, the other block properties still computed.
+    let long = format!("join(\",\", {})", vec!["1"; 6000].join(", "));
+    run(&mut s, "define_property", json!({"key":"user.big","name":"Big","class":"device","overrides":"library","format":long})).unwrap();
+    run(&mut s, "define_property", json!({"key":"user.small","name":"Small","class":"device","overrides":"library","format":"\"ok\""})).unwrap();
+    let big = property_row(&mut s, "device:-K1", "user.big");
+    assert_eq!(big["value"], "#ERR");
+    assert!(big["error"].as_str().unwrap().contains("10000"), "{big}");
+    assert_eq!(property_row(&mut s, "device:-K1", "user.small")["value"], "ok");
+    let e = run(&mut s, "eval_format", json!({"object":"device:-K1","text":"user.big"})).unwrap();
+    assert_eq!(e["text"], "#ERR");
+    assert!(e["errors"][0].as_str().unwrap().contains("10000"), "{e}");
+}
+
+#[test]
+fn the_expensive_formats_check_runs_through_the_plugins() {
+    use openecraft_core::block_format::EXPENSIVE_STEPS;
+    use openecraft_core::properties::{define, FormatDef, Group, ObjectClass, PropDef};
+    let block = |key: &str, items: usize| PropDef {
+        key: key.into(),
+        name: key.into(),
+        class: ObjectClass::Device,
+        group: Group::User,
+        override_levels: vec!["library".into()],
+        format: FormatDef { text: format!("join(\",\", {})", vec!["1"; items].join(", ")), ..Default::default() },
+        ..Default::default()
+    };
+    let found = |s: &Session| {
+        let prj = s.project().unwrap();
+        let an = openecraft_core::analysis::Analysis::build(prj);
+        s.plugins.check(prj, &an).into_iter().filter(|i| i.check == "expensive_formats").count()
+    };
+    let mut s = new_session();
+    define(s.project_mut().unwrap(), block("user.cheap", 100)).unwrap();
+    assert_eq!(found(&s), 0);
+    define(s.project_mut().unwrap(), block("user.dear", EXPENSIVE_STEPS as usize)).unwrap();
+    assert_eq!(found(&s), 1);
+}
+
+fn colour_of(s: &mut Session, core: &str) -> String {
+    run(s, "set_properties", json!({"object":"device:-K1","values":{"user.core":core}})).unwrap();
+    run(s, "eval_format", json!({"object":"device:-K1","text":"replace(user.core, \"colours\")"})).unwrap()["text"].as_str().unwrap().to_string()
+}
+
+fn session_with_core() -> Session {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
+    run(&mut s, "define_property", json!({"key":"user.core","name":"Core","class":"device"})).unwrap();
+    s
+}
+
+#[test]
+fn replacement_tables_are_defined_and_removed_through_the_registry_at_two_levels() {
+    let mut s = session_with_core();
+    let global = run(&mut s, "define_replacement_table", json!({"name":"colours","level":"global","entries":{"PE":"green-yellow","N":"blue"}})).unwrap();
+    assert_eq!((global["level"].as_str(), global["entries"].as_u64()), (Some("global"), Some(2)));
+    assert_eq!(colour_of(&mut s, "PE"), "green-yellow");
+    // The project's table wins; without a fallback it does not ask the global one.
+    run(&mut s, "define_replacement_table", json!({"name":"colours","entries":{"PE":"gn-ye"}})).unwrap();
+    assert_eq!(colour_of(&mut s, "PE"), "gn-ye");
+    assert_eq!(colour_of(&mut s, "N"), "N");
+    let again = run(&mut s, "define_replacement_table", json!({"name":"colours","level":"project","entries":{"PE":"gn-ye"},"fallback":true})).unwrap();
+    assert_eq!(again["fallback"], true);
+    assert_eq!(colour_of(&mut s, "N"), "blue");
+    // A number is read as its text.
+    run(&mut s, "define_replacement_table", json!({"name":"sizes","entries":{"1":2}})).unwrap();
+    assert_eq!(s.project_mut().unwrap().property_db.project_replacements[1].entries[0].text, "2");
+    // Removal.
+    let removed = run(&mut s, "remove_replacement_table", json!({"name":"colours"})).unwrap();
+    assert_eq!((removed["level"].as_str(), removed["entries_removed"].as_u64()), (Some("project"), Some(1)));
+    assert_eq!(colour_of(&mut s, "N"), "blue");
+    assert!(run(&mut s, "remove_replacement_table", json!({"name":"colours"})).is_err(), "no project table of the name any more");
+    run(&mut s, "remove_replacement_table", json!({"name":"colours","level":"global"})).unwrap();
+}
+
+#[test]
+fn a_replacement_table_a_format_uses_cannot_be_removed_and_check_format_finds_one_that_is_missing() {
+    let mut s = session_with_core();
+    let colour = json!({"key":"user.colour","name":"Colour","class":"device","format":"replace(user.core, \"colours\")","overrides":"library"});
+    // The format is saved before its table, as a format may read a property defined later; check_format says what is missing.
+    let missing = run(&mut s, "check_format", json!({"text":"replace(user.core, \"colours\")"})).unwrap();
+    assert_eq!(missing["ok"], false);
+    assert!(missing["errors"][0].as_str().unwrap().contains("colours"), "{missing}");
+    run(&mut s, "define_replacement_table", json!({"name":"colours","entries":{"PE":"green-yellow"}})).unwrap();
+    run(&mut s, "define_property", colour).unwrap();
+    let e = run(&mut s, "remove_replacement_table", json!({"name":"colours"})).unwrap_err();
+    assert!(e.contains("user.colour"), "{e}");
+    assert_eq!(s.project_mut().unwrap().property_db.project_replacements.len(), 1);
+    let checked = run(&mut s, "check_format", json!({"text":"replace(user.core, \"colours\")"})).unwrap();
+    assert_eq!(checked["ok"], true);
+}
+
+#[test]
+fn bad_replacement_tables_and_levels_are_refused() {
+    let mut s = new_session();
+    assert!(run(&mut s, "define_replacement_table", json!({"name":"t","level":"local","entries":{}})).is_err());
+    assert!(run(&mut s, "define_replacement_table", json!({"name":" ","entries":{}})).is_err());
+    assert!(run(&mut s, "define_replacement_table", json!({"name":"t","level":"global","entries":{},"fallback":true})).is_err());
+    assert!(run(&mut s, "remove_replacement_table", json!({"name":"t","level":"nowhere"})).is_err());
+    assert!(run(&mut s, "remove_replacement_table", json!({"name":"t"})).is_err());
+}
+
+#[test]
+fn regular_expressions_run_in_formats_through_the_registry() {
+    let mut s = session_with_core();
+    let eval = |s: &mut Session, text: &str| run(s, "eval_format", json!({"object":"device:-K1","text":text})).unwrap();
+    assert_eq!(eval(&mut s, "regex_replace(\"K12\", \"^(\\\\D+)(\\\\d+)$\", \"$1-$2\")")["text"], "K-12");
+    assert_eq!(eval(&mut s, "regex_match(\"abab\", \"^(ab)\\\\1$\")")["text"], "true");
+    // A bad pattern does not parse; one that runs away stops at the steps.
+    let bad = eval(&mut s, "regex_match(\"a\", \"(b\")");
+    assert!(bad["errors"][0].as_str().unwrap().contains("Invalid regular expression"), "{bad}");
+    let runaway = eval(&mut s, "regex_match(repeat(\"a\", 40) & \"c\", \"^(a|aa)+\\\\1$\")");
+    assert!(runaway["errors"][0].as_str().unwrap().contains("10000 steps"), "{runaway}");
 }

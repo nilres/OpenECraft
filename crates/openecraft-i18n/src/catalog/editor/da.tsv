@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formu
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil knytter de neutrale felter til kolonnenavnene i et bestemt system (f.eks. MATNR for ERP-nummeret i SAP). Uden en tilknytning genkendes almindelige engelske og tyske navne.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baseret på denne, med egne standardværdier og eget skema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	En projektfil åbnet fra filhåndteringen åbnes i stedet. Ikke-gemte ændringer fra sidste session kasseres aldrig uden at spørge.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	En projektmappe er en mappe med filer: browseren kan ikke åbne den. Konverter den først til en projektfil (.oec).
 A reference point at the origin of the plant	Et referencepunkt i anlæggets origo
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	En rapportblok genererer siderne i en rapport, f.eks. ét klemdiagram pr. klemrække, og opdaterer dem.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Et scenarie betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller hvert scenarie.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Annuller / vælg værktøj / ryd markerin
 Card	Kort
 Cards without station: {}	Kort uden station: {}
 Cell temperatures of the strings	Celletemperaturer for strengene
-Centre	Midte
 Chain: outgoing points to the next page, incoming points to the previous one	Kæde: udgående punkter til næste side, indgående til forrige
 Change project properties of the selected projects	Ændr projektegenskaber for de valgte projekter
 Change request	Ændringsanmodning
@@ -586,11 +586,11 @@ Dashed	Stiplet
 Dead	Spændingsløs
 Decimals	Decimaler
 Default	Standard
-Default (part data or definition)	Standard (artikeldata eller definition)
 Default ({})	Standard ({})
 Default for new projects	Standard for nye projekter
 Default label	Standardetiket
 Default medium	Standardmedie
+Default of the definition	Definitionens standard
 Default rules	Standardregler
 Default values	Standardværdier
 Define	Definer
@@ -938,7 +938,6 @@ Formula	Formel
 Formulas	Formler
 Form…	Formular…
 Forward	Forlæns
-Frame	Ramme
 Frame of all pages that do not choose one	Ramme for alle sider, der ikke vælger en
 Free air	Fri luft
 Free air factor	Faktor for fri luft
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	Jordmonteret solcellefelt {}: {} mo
 Freestanding PV arrays	Jordmonterede solcellefelter
 Freeze all routes	Fastlås alle føringer
 Freeze route	Fastlås føring
-Frequency	Frekvens
 From / to	Fra / til
 From a template file…	Fra en skabelonfil…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
 From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
+From the part data	Fra artikeldata
 From the top left corner of the drawing area	Fra tegneområdets øverste venstre hjørne
 From – to	Fra – til
 Full screen	Fuld skærm
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	Seneste lagring bekræftet af proj
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
 Latitude, longitude	Bredde, længde
-Layer	Lag
 Layer {}	Lag {}
 Layer: {}	Lag: {}
 Layers of graphics, texts, dimensions and images	Lag for grafik, tekster, målsætninger og billeder
@@ -1535,7 +1533,7 @@ Node	Knude
 None – draw it with the redline / greenline tools of the toolbar.	Ingen – tegn dem med redline- / greenline-værktøjerne på værktøjslinjen.
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 Not a page template file: {}	Ikke en sideskabelonfil: {}
-Not a point: type x y or @dx dy	Ikke et punkt: skriv x y eller @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ikke et punkt: skriv x y, @dx dy eller @length<angle
 Not a symbol library: {}	Ikke et symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Ikke ændret, låsen blev afvist: {}. Din version gemmes i ruden Projektserver.
 Not changed: {}	Ikke ændret: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvo
 Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Her skal to ledere mødes i ret vinkel. Med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm eller @dx dy i forhold til det sidste punkt; det virker som et klik med det aktuelle værktøj
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm, @dx dy i forhold til det sidste punkt eller @length<angle (grader); det virker som et klik med det aktuelle værktøj
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skalering af brugerfladen
 Understood	Forstået
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Ombrydningsbredde (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen til det andet system; senere importer registrerer konflikter i forhold til denne eksport
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet til projektet; en kørende simulering starter i hvile igen med det
 Writing…	Skriver…
+Written by a newer version (format {}): open read-only	Skrevet af en nyere version (format {}): åbnet skrivebeskyttet
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du må kun se dette projekt.

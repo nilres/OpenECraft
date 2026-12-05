@@ -418,7 +418,7 @@ Device list	Lista urządzeń
 Device marker	Oznacznik urządzenia
 Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak symboli lub ścieżek
 Device tag {} must not contain blanks or the separators ; | ,	Oznaczenie {} nie może zawierać spacji ani separatorów ; | ,
-Device tag {} must start with -, = or +	Oznaczenie {} musi zaczynać się od -, = lub +
+Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
 Devices and connection points	Urządzenia i punkty połączeń
@@ -1068,7 +1068,6 @@ No such object: {}	Brak obiektu: {}
 No surge protective device at the supply (IEC 60364-4-44)	Brak ogranicznika przepięć na zasilaniu (IEC 60364-4-44)
 No template of the user is named {}	Żaden szablon użytkownika nie nazywa się {}
 No terminal {}	Brak zacisku {}
-No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
 No wires at the pins of {}	Brak przewodów na pinach {}
 Nominal discharge current	Znamionowy prąd wyładowczy
 Non-return valve	Zawór zwrotny
@@ -1208,6 +1207,7 @@ PLC symbol table (CSV)	Tablica symboli PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tablica symboli PLC dla Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tablica zmiennych PLC dla Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Tagi PLC dla Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Zmienne PLC dla Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Zmienne PLC dla Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukcyjne zestawienie materiałów PLM (JSON)
@@ -1223,6 +1223,8 @@ Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
+Page {} is locked	Strona {} jest zablokowana
+Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
@@ -1243,7 +1245,6 @@ Panel layout settings	Ustawienia zabudowy szafy
 Panel legend	Legenda szafy
 Parallel to the roof on roof hooks	Równolegle do dachu na hakach dachowych
 Part accessories	Akcesoria części
-Part data is maintained in the parts management	Dane artykułów są utrzymywane w zarządzaniu artykułami
 Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
@@ -1551,7 +1552,6 @@ Schematic A4 portrait	Schemat A4 pionowo
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
 Segregation: {} run together with power conductors over {} mm	Separacja: {} biegną razem z przewodami mocy na odcinku {} mm
-Selection list	Lista wyboru
 Selective up to (A)	Selektywny do (A)
 Selectivity	Selektywność
 Selector switch (NFPA)	Przełącznik wyboru (NFPA)
@@ -1818,6 +1818,7 @@ The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
 The file is empty	Plik jest pusty
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Plik został zapisany przez nowszą wersję (format {}): dane nieznane tej wersji zostaną utracone podczas zapisywania
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Plik został zapisany przez nowszą wersję (format {}): dane nieznane tej wersji mogą zostać utracone podczas zapisywania
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Plik został zapisany przez nowszą wersję OpenECraft (format {}), której ta wersja nie potrafi odczytać. Zaktualizuj OpenECraft, aby go otworzyć. ({})
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą

@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil, nötr alanları belirli bir sistemin sütun adlarıyla eşler (ör. SAP'de ERP numarası için MATNR). Eşleme yoksa İngilizce ve Almanca yaygın adlar tanınır.
 A project definition based on this one, with its own defaults and scheme	Kendi varsayılanları ve şemasıyla bu tanıma dayanan bir proje tanımı
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Bunun yerine dosya yöneticisinden açılan proje dosyası açılır. Son oturumun kaydedilmemiş değişiklikleri sormadan asla atılmaz.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Proje klasörü bir dosya klasörüdür: tarayıcı onu açamaz. Önce bir proje dosyasına (.oec) dönüştürün.
 A reference point at the origin of the plant	Tesisin orijininde bir referans noktası
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Rapor bloğu, bir raporun sayfalarını oluşturur (ör. şerit başına bir klemens şeması) ve bunları günceller.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Senaryo cihazlara kumanda eder, zamanın geçmesini sağlar ve ne beklendiğini belirtir; proje kontrolü her senaryoyu oynatır.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	İptal / araç seç / seçimi temizle
 Card	Kart
 Cards without station: {}	İstasyonsuz kartlar: {}
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
-Centre	Merkez
 Chain: outgoing points to the next page, incoming points to the previous one	Zincir: çıkan noktalar sonraki sayfaya, gelen noktalar öncekine
 Change project properties of the selected projects	Seçili projelerin proje özelliklerini değiştir
 Change request	Değişiklik talebi
@@ -586,11 +586,11 @@ Dashed	Kesik çizgili
 Dead	Gerilimsiz
 Decimals	Ondalık basamak
 Default	Varsayılan
-Default (part data or definition)	Varsayılan (parça verileri veya tanım)
 Default ({})	Varsayılan ({})
 Default for new projects	Yeni projeler için varsayılan
 Default label	Varsayılan yazı
 Default medium	Varsayılan ortam
+Default of the definition	Tanımın varsayılanı
 Default rules	Varsayılan kurallar
 Default values	Varsayılan değerler
 Define	Tanımla
@@ -938,7 +938,6 @@ Formula	Formül
 Formulas	Formüller
 Form…	Form…
 Forward	İleri
-Frame	Çerçeve
 Frame of all pages that do not choose one	Kendi çerçevesini seçmeyen tüm sayfaların çerçevesi
 Free air	Serbest havada
 Free air factor	Serbest hava faktörü
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	Arazi tipi PV dizisi {}: {} modül,
 Freestanding PV arrays	Arazi tipi PV dizileri
 Freeze all routes	Tüm güzergâhları dondur
 Freeze route	Güzergâhı dondur
-Frequency	Frekans
 From / to	Başlangıç / hedef
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
 From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
+From the part data	Parça verilerinden
 From the top left corner of the drawing area	Çizim alanının sol üst köşesinden
 From – to	Başlangıç – bitiş
 Full screen	Tam ekran
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	Proje sunucusunun onayladığı so
 Last {} s	Son {} s
 Later in the order of the pages	Sayfa sırasında daha sonra
 Latitude, longitude	Enlem, boylam
-Layer	Katman
 Layer {}	Katman {}
 Layer: {}	Katman: {}
 Layers of graphics, texts, dimensions and images	Grafik, metin, ölçü ve görüntü katmanları
@@ -1535,7 +1533,7 @@ Node	Düğüm
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 Not a page template file: {}	Sayfa şablonu dosyası değil: {}
-Not a point: type x y or @dx dy	Nokta değil: x y veya @dx dy yazın
+Not a point: type x y, @dx dy or @length<angle	Nokta değil: x y, @dx dy veya @length<angle yazın
 Not a symbol library: {}	Sembol kütüphanesi değil: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Değiştirilmedi, kilit reddedildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not changed: {}	Değiştirilmedi: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	İki telin bir bağlantı
 Two fingers	İki parmak
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	İki kanat, her biri dış kenarından menteşeli; kapıdaki cihazlar ortalarının altındaki kanatla birlikte hareket eder
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Burada iki tel dik açıyla birleşmeli. Otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Bir nokta yazın ve Enter'a basın: mm cinsinden x y veya son noktaya göre @dx dy; geçerli aracın tıklaması gibi davranır
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Bir nokta yazın ve Enter'a basın: mm cinsinden x y, son noktaya göre @dx dy veya @length<angle (derece); geçerli aracın tıklaması gibi davranır
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Arayüz ölçeği
 Understood	Anlaşıldı
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Kaydırma genişliği (mm)
 Write the file for the other system; later imports detect conflicts against this export	Diğer sistem için dosyayı yaz; sonraki içe aktarımlar bu dışa aktarıma göre çakışmaları algılar
 Writes the program into the project; a running simulation starts at rest with it	Programı projeye yazar; çalışan bir simülasyon bu programla durağan durumda yeniden başlar
 Writing…	Yazıyor…
+Written by a newer version (format {}): open read-only	Daha yeni bir sürüm tarafından yazıldı (biçim {}): salt okunur açıldı
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-AA-GG
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.

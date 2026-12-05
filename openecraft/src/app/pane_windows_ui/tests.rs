@@ -81,9 +81,9 @@ fn pane_menu_requests_move_panes_between_windows() {
     app.pane_request(PaneRequest::Close(Pane::LayoutProperties), Some(a));
     assert!(app.shell.windows.is_empty());
     frame(&mut app, &ctx);
-    // The page never leaves the main window.
+    // The page can leave the main window too.
     app.pane_request(PaneRequest::NewWindow(Pane::Page), None);
-    assert!(app.shell.windows.is_empty());
+    assert!(app.shell.windows.find(Pane::Page).is_some());
 }
 
 #[test]
@@ -200,4 +200,70 @@ fn the_main_window_opens_where_it_was_before_it_was_minimized() {
     storage.set_string("window", "at -32000 without a size".into());
     main.keep(&mut storage);
     assert_eq!(storage.get_string("window").as_deref(), Some("on the first monitor"));
+}
+
+/// The ribbon of a window is drawn with its tree in place: `windows` and `pane_shown`
+/// answer for the panes of that same window.
+fn ribbon_frame(app: &mut App, ctx: &egui::Context) {
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() }, |ui| {
+        app.ribbon_window = true;
+        egui::Panel::top("ribbon_test").show(ui, |ui| app.ribbon_bar(ui));
+        app.ribbon_window = false;
+    })
+    .drop_without_applying_deltas();
+}
+
+#[test]
+fn the_ribbon_of_a_window_sees_the_panes_of_its_window() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    app.run(&ctx, Cmd::PageInWindow);
+    let id = app.shell.windows.find(Pane::Page).unwrap();
+    ribbon_frame(&mut app, &ctx);
+    // While the window's tree is drawn only that tree is out, the ribbon is not.
+    let swapped = std::mem::replace(&mut app.shell.windows.get_mut(id).unwrap().tree, egui_tiles::Tree::empty(egui::Id::unique("t")));
+    assert!(!app.cmd_enabled(Cmd::PageToMainWindow), "the swap is what the ribbon must not see");
+    app.shell.windows.get_mut(id).unwrap().tree = swapped;
+    assert!(app.cmd_enabled(Cmd::PageToMainWindow));
+
+    // The layout tab stays while the 3D view is in a window.
+    app.run(&ctx, Cmd::View3dInWindow);
+    app.ribbon.tab = crate::ribbon::TabId::LayoutSpace;
+    ribbon_frame(&mut app, &ctx);
+    assert_eq!(app.ribbon.tab, crate::ribbon::TabId::LayoutSpace);
+}
+
+#[test]
+fn the_page_opens_in_a_window_with_the_ribbon_and_goes_back() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    assert!(app.cmd_enabled(Cmd::PageInWindow));
+    assert!(!app.cmd_enabled(Cmd::PageToMainWindow));
+    app.run(&ctx, Cmd::PageInWindow);
+    let id = app.shell.windows.find(Pane::Page).expect("the page has a window");
+    assert!(dock::find(&app.dock, Pane::Page).is_none());
+    assert!(app.pane_shown(Pane::Page));
+    assert!(!app.cmd_enabled(Cmd::PageInWindow));
+    assert!(app.cmd_enabled(Cmd::PageToMainWindow));
+    frame(&mut app, &ctx);
+    frame(&mut app, &ctx);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(id), "drawn with the ribbon without losing the page");
+    assert!(!app.ribbon_window, "the ribbon flag is reset after the window");
+
+    // Edits go to the shared session: a page added meanwhile keeps the page in its window.
+    let pages = app.session.prj.pages.len();
+    app.add_page(openecraft_core::model::PageKind::Schematic);
+    assert_eq!(app.session.prj.pages.len(), pages + 1);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(id));
+    frame(&mut app, &ctx);
+
+    // The close button of its tab puts the page back instead of dropping it.
+    app.pane_request(PaneRequest::Close(Pane::Page), Some(id));
+    assert!(app.shell.windows.find(Pane::Page).is_none());
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+
+    app.run(&ctx, Cmd::PageInWindow);
+    app.run(&ctx, Cmd::PageToMainWindow);
+    assert!(app.shell.windows.is_empty());
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
 }

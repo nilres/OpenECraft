@@ -68,3 +68,64 @@ fn terminals_on_a_level_of_their_symbol_are_found_by_their_key() {
     let hits = find(&prj, &Query { kinds: vec![Kind::Terminal], ..Query::new("-X1:1@2") });
     assert_eq!(hits.iter().map(|h| h.text.as_str()).collect::<Vec<_>>(), ["-X1:1@2"]);
 }
+
+fn with_power() -> Project {
+    use crate::properties::{self, DataType, Group, Object, ObjectClass, PropDef};
+    let mut prj = demo_project();
+    let def = PropDef {
+        key: "user.drive_power".into(),
+        name: "Drive power".into(),
+        class: ObjectClass::Device,
+        group: Group::Drive,
+        ty: DataType::Quantity,
+        unit_group: "power".into(),
+        unit: "kW".into(),
+        ..Default::default()
+    };
+    properties::define(&mut prj, def).unwrap();
+    properties::set(&mut prj, &Object::Device("-K1".into()), "user.drive_power", "5,5 kW").unwrap();
+    properties::set(&mut prj, &Object::Device("-Q1".into()), "user.drive_power", "1800 W").unwrap();
+    prj
+}
+
+fn tags(prj: &Project, q: &Query) -> Vec<String> {
+    find(prj, q).into_iter().map(|h| h.text.split(':').next().unwrap_or_default().trim_start_matches("Device ").to_string()).collect()
+}
+
+#[test]
+fn text_search_reads_the_values_of_defined_properties() {
+    let prj = with_power();
+    let hits = find(&prj, &Query { kinds: vec![Kind::Property], ..Query::new("5.5") });
+    assert_eq!(hits.len(), 1);
+    assert_eq!(hits[0].kind, Kind::Property);
+    assert!(hits[0].text.contains("-K1") && hits[0].text.contains("Drive power") && hits[0].text.contains("5.5 kW"), "{}", hits[0].text);
+    assert!(hits[0].page.is_some() && hits[0].item != 0);
+    // Without a kind it is part of the whole search; a value is no text to replace.
+    assert!(find(&prj, &Query::new("5.5 kW")).iter().any(|h| h.kind == Kind::Property));
+    assert!(!Kind::Property.replaceable());
+}
+
+#[test]
+fn a_named_property_is_compared_in_any_unit() {
+    let prj = with_power();
+    let q = |property: &str, compare: &str| Query { kinds: vec![Kind::Property], property: property.into(), compare: compare.into(), ..Default::default() };
+    assert_eq!(tags(&prj, &q("user.drive_power", "> 2 kW")), ["-K1"]);
+    assert_eq!(tags(&prj, &q("drive_power", "< 2000 W")), ["-Q1"]);
+    assert_eq!(tags(&prj, &q("Drive power", ">= 1.8 kW")).len(), 2);
+    // A built-in property by its name, a bare number in its own unit.
+    assert!(check(&prj, &q("device.rated_power", "> 0")).is_ok());
+    // Text of the named property only.
+    assert_eq!(tags(&prj, &Query { property: "user.drive_power".into(), ..Query::new("1.8") }), ["-Q1"]);
+}
+
+#[test]
+fn an_unknown_property_or_a_comparison_without_one_is_refused() {
+    let prj = with_power();
+    let bad = |property: &str, compare: &str| check(&prj, &Query { property: property.into(), compare: compare.into(), ..Query::new("x") });
+    assert!(bad("no_such", "> 1 kW").unwrap_err().contains("no_such"));
+    assert!(bad("", "> 1 kW").is_err());
+    assert!(bad("user.drive_power", "> ").is_err());
+    assert!(bad("user.drive_power", "> 1 kW").is_ok());
+    // A refused property finds nothing.
+    assert!(find(&prj, &Query { kinds: vec![Kind::Property], property: "no_such".into(), ..Query::new("x") }).is_empty());
+}

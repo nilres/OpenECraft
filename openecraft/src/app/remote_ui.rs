@@ -6,7 +6,6 @@
 
 use openecraft_ui::icons::{self, Icon};
 use super::App;
-use openecraft_core::history::History;
 use crate::server_save::{Facts, State};
 use crate::remote::{Blocked, Link, NameError, Remote, Reply, Sent};
 use egui::{Color32, RichText};
@@ -72,11 +71,10 @@ impl App {
                     let (shared, prj) = Shared::open(&name, *opened);
                     let next_id = prj.next_id;
                     self.replace_project(prj, None);
-                    self.session.prj.next_id = next_id;
+                    self.session.prj.legacy_mut().next_id = next_id;
                     // Undo must not go back to the project opened before.
-                    let rev = self.session.history.rev + 1;
-                    self.session.history = History::new(&self.session.prj);
-                    self.session.history.rev = rev;
+                    self.session.history.replace(&self.session.prj, "open_remote");
+                    let rev = self.session.history.rev;
                     self.session.mark_saved();
                     self.remote.checked_rev = rev;
                     self.remote.shared = Some(shared);
@@ -144,7 +142,7 @@ impl App {
                     if let Some(sh) = &mut self.remote.shared {
                         sh.denied(&targets);
                     }
-                    let kept = self.remote.revert(&mut self.session.prj, &targets, KeptReason::Refused, openecraft_ui::io::now_text());
+                    let kept = self.remote.revert(self.session.prj.legacy_mut(), &targets, KeptReason::Refused, openecraft_ui::io::now_text());
                     if !kept.is_empty() {
                         self.notify_warning(ctx, tr_fmt!("Not changed, the lock was refused: {}. Your version is kept in the Project server pane.", kept.join(", ")));
                     }
@@ -297,7 +295,8 @@ impl App {
     /// Requests the locks for new changes; changes of what others have locked are
     /// taken back. Call after the history has committed the frame's changes.
     pub(super) fn check_locks(&mut self, ctx: &egui::Context) {
-        if self.remote.checked_rev == self.session.history.rev {
+        // The server belongs to the main project, not to one in a window of its own.
+        if self.current != crate::projects::MAIN || self.remote.checked_rev == self.session.history.rev {
             return;
         }
         self.remote.checked_rev = self.session.history.rev;
@@ -308,7 +307,7 @@ impl App {
                 .iter()
                 .map(|t| tr_fmt!("{} (locked by {})", Remote::describe(&self.session.prj, *t), sh.holder(*t).map(|l| l.user.as_str()).unwrap_or_default()))
                 .collect();
-            if self.remote.revert(&mut self.session.prj, &held, KeptReason::Refused, openecraft_ui::io::now_text()).is_empty() {
+            if self.remote.revert(self.session.prj.legacy_mut(), &held, KeptReason::Refused, openecraft_ui::io::now_text()).is_empty() {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}", who.join(", ")));
             } else {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}. Your version is kept in the Project server pane.", who.join(", ")));
@@ -337,7 +336,7 @@ impl App {
     /// are due (`committed`: no drag or text input is under way). Call after the
     /// frame's edits were committed and their locks checked.
     pub(super) fn autosave_remote(&mut self, ctx: &egui::Context, committed: bool) {
-        if self.remote.shared.is_none() {
+        if self.current != crate::projects::MAIN || self.remote.shared.is_none() {
             self.server_auto = crate::server_save::Auto::default();
             return;
         }
@@ -627,7 +626,10 @@ impl App {
                 .clicked()
             {
                 let name = self.remote.new_name.clone();
-                self.remote.create(&name, &self.session.prj);
+                match self.session.refuse_write() {
+                    Ok(()) => self.remote.create(&name, &self.session.prj),
+                    Err(e) => self.notify_warning(&ui.ctx().clone(), e),
+                }
             }
         });
         self.kept_section(ui, false);
@@ -695,7 +697,7 @@ impl App {
             KeptAction::Compare => self.compare_ui.set_kept(tr_fmt!("Your version of {}", k.time), k.project),
             KeptAction::TakeOver => {
                 let targets = k.differing(&self.session.prj);
-                self.session.prj = restore(&self.session.prj, &k.project, &targets);
+                *self.session.prj.legacy_mut() = restore(&self.session.prj, &k.project, &targets);
                 let what: Vec<String> = targets.iter().map(|t| Remote::describe(&k.project, *t)).collect();
                 self.notify(&ctx, tr_fmt!("Your version taken over: {}. Save to store it on the project server.", what.join(", ")));
             }
@@ -755,7 +757,7 @@ impl App {
                 }
                 if ui.small_button(tr("Release without saving")).on_hover_text(tr("Your unsaved changes of it are taken back")).clicked() {
                     if let Some(sh) = &self.remote.shared {
-                        self.session.prj = sh.revert(&self.session.prj, &[*t]);
+                        *self.session.prj.legacy_mut() = sh.revert(&self.session.prj, &[*t]);
                     }
                     self.remote.release(vec![*t]);
                 }

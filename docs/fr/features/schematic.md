@@ -159,9 +159,7 @@ niveaux des pages groupées par structure (par ex. `=` → `+` → `&`) pour le 
 page web du serveur de projets, les signets PDF et la table des matières (une colonne
 par niveau) ; les numéros de page peuvent compter par désignation, de sorte que `&EFS/1`
 et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les pages
-selon elle. Les fichiers sans type de document gardent le format de fichier 2 ; les
-versions antérieures ouvrent les fichiers qui en ont un et avertissent qu'il est perdu à
-l'enregistrement. Commandes : `define_structure` (aspect `document`),
+selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
 ## Renvois en direct
@@ -291,7 +289,7 @@ extrémité se déplace, elle se connecte à ce sur quoi elle est déposée et l
 orthogonal. Commandes :
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Aides à l'édition : tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage) ;
+Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage) ;
 les points de connexion et les extrémités de fil hors de cette grille (dessins importés,
 boîtes d'appareil de taille quelconque) ajoutent des lignes de grille invisibles qui les
 traversent, de sorte que le pointeur s'y accroche là où elles sont plus proches que la
@@ -300,7 +298,7 @@ tels fils ; un symbole en cours de placement ou de déplacement s'accroche à pa
 propres points de connexion (et un fil déplacé à partir de ses extrémités), ils arrivent
 donc sur de telles lignes et la connexion auto les relie ;
 un champ de coordonnées dans la barre d'outils (`x y` absolu ou `@dx dy` relatif au
-dernier point, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
+dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
 numéros de bornes) ;
@@ -330,8 +328,9 @@ MCP : `add_text`, `update_text`.
 Lignes, rectangles, cercles, ellipses, arcs, polylignes et
 polygones (épaisseur, couleur, pointillé, rempli), cotations (alignées / horizontales /
 verticales, échelle, unité), images PNG / JPEG (aussi dans l'export PDF et SVG).
-**Calques** (navigateur › Calques) : visible, verrouillé, imprimé, couleur ; export DXF /
-DWG par calque. *Exporter…* et *Importer…* du volet Calques transmettent les calques avec
+**Calques** (navigateur › Calques) : visible, verrouillé, imprimé, couleur, type de trait, épaisseur, hauteur de texte,
+gras / italique, transparence et nom du style de tracé ; les nouveaux éléments vont sur le calque par
+défaut de leur type ; export DXF / DWG par calque. *Exporter…* et *Importer…* du volet Calques transmettent les calques avec
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
 

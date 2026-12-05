@@ -193,7 +193,7 @@ Consequences:
 
 ### F2. Two extension systems; the built-in one is closed and partly stale
 
-`Analysis::build` (`crates/openecraft-core/src/reports.rs:107`) is a hand-written
+`Analysis::build` (then `crates/openecraft-core/src/reports.rs:107`, now `crates/openecraft-analysis/src/reports.rs`) is a hand-written
 orchestrator: a 41-arm `match` producing every report, followed by 25 `issues.extend`
 lines whose sources return six different shapes (`Vec<Issue>`,
 `Vec<(String, Option<_>)>`, `Vec<(Severity, String, Option<_>)>`,

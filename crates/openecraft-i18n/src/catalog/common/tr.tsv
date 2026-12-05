@@ -60,11 +60,13 @@ Cable tag, e.g. -W20	Kablo etiketi, ör. -W20
 Cables	Kablolar
 Cancel	İptal
 Cannot read {}: {}	{} okunamıyor: {}
+Cannot start {}: {}	{} başlatılamıyor: {}
 Cannot write {}: {}	{} yazılamıyor: {}
 Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
 Category, e.g. Motors	Kategori, ör. Motorlar
+Centre	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
@@ -139,6 +141,7 @@ Dark	Koyu
 Data portal	Veri portalı
 Data type	Veri tipi
 Date	Tarih
+Default value	Varsayılan değer
 Delete	Sil
 Deny	Reddet
 Depth	Derinlik
@@ -218,6 +221,8 @@ Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Format	Format
+Frame	Çerçeve
+Frequency	Frekans
 Frequency converter	Frekans konvertörü
 From	Başlangıç
 Full page name	Tam sayfa adı
@@ -289,6 +294,7 @@ Languages	Diller
 Last change	Son değişiklik
 Last changed	Son değişiklik
 Last changed by	Son değiştiren
+Layer	Katman
 Layers	Katmanlar
 Leave out stored baselines and wiring marks	Kaydedilmiş referans sürümleri ve kablolama işaretlerini dahil etme
 Left	Sol
@@ -306,6 +312,7 @@ Limit (%)	Sınır (%)
 Limits	Sınırlar
 Line	Çizgi
 Linear motor	Lineer motor
+Lines	Çizgiler
 Link	Bağlantı
 Linked	İlişkilendirilmiş
 Load	Yük
@@ -399,6 +406,7 @@ No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block of the project named {}	Projede {} adında antet yok
+No user defined property {}	{} kullanıcı tanımlı özelliği yok
 Nominal size	Nominal çap
 None	Yok
 Not OK	Tamam değil
@@ -455,7 +463,6 @@ Page properties	Sayfa özellikleri
 Page templates	Sayfa şablonları
 Page type	Sayfa tipi
 Page {}	Sayfa {}
-Page {} is locked	Sayfa {} kilitli
 Page {} of {}	Sayfa {} / {}
 Page {}: {}	Sayfa {}: {}
 Pages	Sayfalar
@@ -464,6 +471,7 @@ Panel layout	Pano yerleşimi
 Parameter {} has the wrong type	{} parametresinin tipi yanlış
 Part	Parça
 Part data	Parça verileri
+Part data is maintained in the parts management	Parça verileri parça yönetiminde tutulur
 Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part picture	Parça resmi
@@ -550,6 +558,7 @@ Range	Aralık
 Rated current	Anma akımı
 Rated power	Anma gücü
 Rated voltage	Anma gerilimi
+Read only	Salt okunur
 Rear wall	Arka duvar
 Reason for the test	Test nedeni
 Rectangle	Dikdörtgen
@@ -621,6 +630,7 @@ Section	Bölüm
 Segment	Segment
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
+Selection list	Seçim listesi
 Sensor	Sensör
 Sensors, switches, pushbuttons	Sensörler, şalterler, butonlar
 Server	Sunucu
@@ -705,7 +715,6 @@ The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizi
 The identifier must not be empty	Tanımlayıcı boş olamaz
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
-The page is released	Sayfa yayımlanmış
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The sign-in was cancelled	Oturum açma iptal edildi
@@ -713,6 +722,7 @@ The template has no parameter {}	Şablonda {} parametresi yok
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Bu proje daha yeni bir sürüm tarafından yazıldı (biçim {}) ve kaydedilemez: o sürümle açın
 Thyristor, triac, transistor	Tristör, triyak, transistör
 Time	Zaman
 Title block	Antet
@@ -730,6 +740,7 @@ Undo	Geri al
 Unexpected argument: {}	Beklenmeyen bağımsız değişken: {}
 Unit	Birim
 Unknown column: {}	Bilinmeyen sütun: {}
+Unknown command: {}	Bilinmeyen komut: {}
 Unknown connector: {}	Bilinmeyen bağlayıcı: {}
 Unknown device: {}	Bilinmeyen cihaz: {}
 Unknown enclosure system: {}	Bilinmeyen pano sistemi: {}
@@ -813,9 +824,11 @@ yes	evet
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
 {} mm	{} mm
+{} must not be negative	{} negatif olamaz
 {} parts	{} parça
 {} symbols	{} sembol
 {} users	{} kullanıcı
+{} was written by a newer version (format {}): open it with that version	{} daha yeni bir sürüm tarafından yazıldı (biçim {}): o sürümle açın
 {} wires	{} tel
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} zemine konmaz, zemine konan bir parça seçin

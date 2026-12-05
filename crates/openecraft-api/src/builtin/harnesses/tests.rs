@@ -74,7 +74,7 @@ fn protections_fixings_ends_and_parts() {
     let h = &s.project().unwrap().harnesses[0];
     assert_eq!((h.protections.len(), h.fixings.len(), h.ends.len(), h.parts.len()), (1, 1, 1, 1));
     // The KBL export carries them.
-    let kbl = openecraft_core::kbl::export(s.project().unwrap(), &Analysis::checked(s.project().unwrap()), None).unwrap();
+    let kbl = openecraft_core::kbl::export(s.project().unwrap(), &openecraft_analysis::checked_analysis(s.project().unwrap()), None).unwrap();
     assert!(kbl.contains("<Part_number>NW10</Part_number>") && kbl.contains("<Part_number>RING-M4</Part_number>") && kbl.contains("<Co_pack_occurrence "));
     for (cmd, args) in [
         ("set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "remove": true })),
@@ -87,4 +87,21 @@ fn protections_fixings_ends_and_parts() {
     let h = &s.project().unwrap().harnesses[0];
     assert!(h.protections.is_empty() && h.fixings.is_empty() && h.ends.is_empty() && h.parts.is_empty());
     assert!(run(&mut s, "set_harness_fixing", json!({ "harness": "-WH9", "id": "F1" })).unwrap_err().contains("No harness"));
+}
+
+#[test]
+fn the_harness_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let on = |tag: &str, prj: &Project| prj.harnesses.iter().find(|h| h.tag == tag).unwrap().clone();
+    let prj = step(&p, &prj, "store_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
+    let prj = step(&p, &prj, "set_harness_node", json!({ "harness": "-WH1", "id": "NX", "x": 10.0, "y": 20.0, "z": 30.0, "bend_radius": 25.0 }), true, &[]);
+    let end = on("-WH1", &prj).nodes[0].id.clone();
+    let prj = step(&p, &prj, "set_harness_segment", json!({ "harness": "-WH1", "id": "SX", "start": "NX", "end": end, "points": "10,20,100; 50,20,100" }), true, &[]);
+    let prj = step(&p, &prj, "set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "kind": "corrugated_tube", "part": "NW10", "start": 0.1 }), true, &[]);
+    let prj = step(&p, &prj, "set_harness_fixing", json!({ "harness": "-WH1", "id": "F1", "kind": "cable_tie", "segment": "SX" }), true, &[]);
+    let prj = step(&p, &prj, "set_harness_end", json!({ "harness": "-WH1", "device": "-S1", "terminal": "RING-M4", "strip": 6.0, "usage": "ring terminal" }), true, &[]);
+    let prj = step(&p, &prj, "set_harness_part", json!({ "harness": "-WH1", "part": "BAG-1", "kind": "co_pack", "count": 3 }), true, &[]);
+    let prj = step(&p, &prj, "clear_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
+    step(&p, &prj, "set_harness_node", json!({ "harness": "-WH1", "id": "NY", "x": 1.0 }), true, &[]);
 }

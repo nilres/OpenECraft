@@ -5,22 +5,31 @@ use super::*;
 use crate::workspaces::{self, Layout};
 
 impl App {
-    fn current_layout(&mut self, name: &str) -> Layout {
+    pub(super) fn current_layout(&mut self, name: &str) -> Layout {
         let left_tab = crate::dock::active_tab(&self.dock).unwrap_or(LeftTab::Pages).key().to_string();
         let ribbon = if self.ribbon.custom == crate::ribbon::Custom::default() { String::new() } else { self.ribbon.custom.to_json() };
         let pane_windows = if self.shell.windows.is_empty() { String::new() } else { self.shell.windows.to_json() };
-        Layout { name: name.into(), workspace: self.workspace.key().to_string(), left_tab, windows: Vec::new(), dock: crate::dock::to_json(&self.dock), pane_windows, ribbon }
+        Layout { name: name.into(), workspace: self.workspace.key().to_string(), left_tab, windows: Vec::new(), dock: crate::dock::to_json(&self.dock), pane_windows, ribbon, main_window: None, project_windows: self.shell.windows.project_places() }
     }
 
-    fn apply_layout(&mut self, layout: &Layout) {
+    /// The arrangement of the panes and the places of the windows of a layout, nothing
+    /// else (what a monitor setup brings back).
+    pub(super) fn apply_windows(&mut self, layout: &Layout) {
+        if let Some(tree) = crate::dock::from_json(&layout.dock) {
+            self.dock = tree;
+            let mut projects = self.shell.windows.take_projects();
+            crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
+            self.shell.windows = crate::pane_windows::PaneWindows::from_json(&layout.pane_windows, &self.dock);
+            self.shell.windows.adopt(projects);
+            self.window_placed.clear();
+        }
+    }
+
+    pub(super) fn apply_layout(&mut self, layout: &Layout) {
         if let Some(w) = Workspace::from_key(&layout.workspace) {
             self.set_workspace(w);
         }
-        if let Some(tree) = crate::dock::from_json(&layout.dock) {
-            self.dock = tree;
-            self.shell.windows = crate::pane_windows::PaneWindows::from_json(&layout.pane_windows, &self.dock);
-            self.window_placed.clear();
-        }
+        self.apply_windows(layout);
         if let Some(t) = LeftTab::from_key(&layout.left_tab) {
             self.show_tab(t);
         }

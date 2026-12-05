@@ -109,7 +109,7 @@ impl Draw for Wires {
 }
 
 fn drawn(prj: &Project) -> Wires {
-    let an = Analysis::with_builtin(prj);
+    let an = Analysis::build(prj);
     let mut d = Wires::default();
     draw_page(&mut d, prj, &an.index, &an, 0, &Opts::default());
     d

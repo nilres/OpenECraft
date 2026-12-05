@@ -69,7 +69,7 @@ fn eight_channels_remain_independent_and_configure_from_the_card() {
 #[test]
 fn channel_table_edits_target_one_channel_and_respect_released_pages() {
     let mut prj=module();let nl=Netlist::build(&prj,false);
-    crate::tables::set_cell(&mut prj,&nl,crate::tables::TableKind::Plc,"100:5",1,"I42.7").unwrap();
+    crate::tables::set_cell(&mut prj,&nl,crate::tables::TableKind::Plc,"100:5",1,"I42.7", &Default::default()).unwrap();
     assert_eq!(value(&prj.pages[0].symbols[0],"address",5),"I42.7");
     assert!(value(&prj.pages[0].symbols[0],"address",4).is_empty());
     prj.pages[0].locked=true;

@@ -500,17 +500,27 @@ pub fn print_html(html: &str) -> Result<(), String> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let path = std::env::temp_dir().join("openecraft_print.html");
+        let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+        let path = std::env::temp_dir().join(format!("openecraft_print_{stamp}.html"));
         std::fs::write(&path, html).map_err(|e| e.to_string())?;
         let file = path.to_string_lossy().to_string();
-        let status = if cfg!(target_os = "windows") {
-            std::process::Command::new("cmd").args(["/C", "start", "", &file]).spawn()
-        } else if cfg!(target_os = "macos") {
-            std::process::Command::new("open").arg(&file).spawn()
-        } else {
-            std::process::Command::new("xdg-open").arg(&file).spawn()
-        };
+        let (program, args) = open_command(&file);
+        let status = std::process::Command::new(program).args(args).spawn();
         status.map(|_| ()).map_err(|e| e.to_string())
+    }
+}
+
+/// The command that opens a file with the default application of the system: the
+/// browser for the print document, whose script opens the system print dialog.
+#[cfg(not(target_arch = "wasm32"))]
+fn open_command(file: &str) -> (&'static str, Vec<String>) {
+    if cfg!(target_os = "windows") {
+        // Not through cmd: it would read `&`, `^` and `%VAR%` of the path.
+        ("rundll32", vec!["url.dll,FileProtocolHandler".into(), file.into()])
+    } else if cfg!(target_os = "macos") {
+        ("open", vec![file.into()])
+    } else {
+        ("xdg-open", vec![file.into()])
     }
 }
 
@@ -1395,6 +1405,44 @@ mod web_worker {
 /// File name without directories, for window titles.
 pub fn short_name(path: &str) -> &str {
     path.rsplit(['/', '\\']).next().unwrap_or(path)
+}
+
+/// The monitors the system lists, as `[x, y, width, height]` in pixels (Windows only so
+/// far; elsewhere and in the browser none: the editor then has the monitor of its main
+/// window as the only one).
+pub fn monitors() -> Vec<[i32; 4]> {
+    #[cfg(target_os = "windows")]
+    {
+        use windows_sys::Win32::Foundation::{LPARAM, RECT};
+        use windows_sys::Win32::Graphics::Gdi::{EnumDisplayMonitors, HDC, HMONITOR};
+        unsafe extern "system" fn each(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {
+            let r = unsafe { &*r };
+            unsafe { &mut *(out as *mut Vec<[i32; 4]>) }.push([r.left, r.top, r.right - r.left, r.bottom - r.top]);
+            1
+        }
+        let mut out: Vec<[i32; 4]> = Vec::new();
+        unsafe { EnumDisplayMonitors(std::ptr::null_mut(), std::ptr::null(), Some(each), &mut out as *mut _ as LPARAM) };
+        out
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Vec::new()
+    }
+}
+
+/// A folder of the app's data for `name` (desktop only; the browser keeps one setup).
+pub fn data_folder(name: &str) -> Option<String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let dir = data_dir("OpenECraft").join(name);
+        std::fs::create_dir_all(&dir).ok()?;
+        Some(dir.display().to_string())
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = name;
+        None
+    }
 }
 
 #[cfg(test)]

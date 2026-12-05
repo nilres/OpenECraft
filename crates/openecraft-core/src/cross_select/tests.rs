@@ -22,7 +22,7 @@ fn placed_main(prj: &Project, an: &Analysis) -> (usize, u64, (usize, u64)) {
 #[test]
 fn a_device_is_its_item_in_the_layout_and_back() {
     let prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (page, sym, item) = placed_main(&prj, &an);
     let pick = in_layout(&prj, &an, page, &one(sym));
     assert_eq!(pick.items, vec![item]);
@@ -35,7 +35,7 @@ fn a_device_is_its_item_in_the_layout_and_back() {
 #[test]
 fn a_wire_is_the_wire_of_the_virtual_wiring_and_back() {
     let prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (c, key) = an
         .connections
         .iter()
@@ -53,7 +53,7 @@ fn a_wire_is_the_wire_of_the_virtual_wiring_and_back() {
 fn a_cable_is_its_route_and_its_cores() {
     let mut prj = sample::demo_project();
     crate::testkit::with_cable(&mut prj);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let cores: Vec<(usize, u64)> = prj.pages.iter().enumerate().flat_map(|(pi, p)| p.wires.iter().filter(|w| w.cable == "-W77").map(move |w| (pi, w.id))).collect();
     assert!(!cores.is_empty());
     let found = in_schematic(&prj, &an, &LayoutPick { cables: vec!["-W77".into()], ..Default::default() });
@@ -61,7 +61,7 @@ fn a_cable_is_its_route_and_its_cores() {
     // A cable definition on a page names the cable.
     let id = prj.new_id();
     prj.pages[cores[0].0].cable_defs.push(crate::model::CableDef { id, cable: "-W77".into(), ..Default::default() });
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert_eq!(in_layout(&prj, &an, cores[0].0, &one(id)).cables, vec!["-W77".to_string()]);
     assert_eq!(in_schematic(&prj, &an, &LayoutPick { cables: vec!["-W77".into()], ..Default::default() }).first(), Some(&(cores[0].0, id)));
 }
@@ -69,12 +69,12 @@ fn a_cable_is_its_route_and_its_cores() {
 #[test]
 fn a_deleted_device_has_no_counterpart() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (page, sym, item) = placed_main(&prj, &an);
     // Gone from the layout: the symbol has nothing to select there.
     let e = &mut prj.layout.enclosures[item.0];
     panel::remove_items(e, &[item.1]);
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     assert!(in_layout(&prj, &an, page, &one(sym)).items.is_empty());
     assert!(in_schematic(&prj, &an, &LayoutPick { items: vec![item], ..Default::default() }).is_empty());
 }
@@ -99,7 +99,7 @@ fn items_with_tag(prj: &Project, tag: &str) -> usize {
 #[test]
 fn a_device_deleted_completely_leaves_the_pages_the_layout_and_the_device_data() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (page, sym, item) = placed_main(&prj, &an);
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == sym).unwrap().tag.clone();
     let symbols = with_tag(&prj, &tag);
@@ -114,7 +114,7 @@ fn a_device_deleted_completely_leaves_the_pages_the_layout_and_the_device_data()
 #[test]
 fn a_function_on_a_page_deletes_its_whole_device() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (page, sym, _) = placed_main(&prj, &an);
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == sym).unwrap().tag.clone();
     let done = delete_completely(&mut prj, &[], &[(page, sym)]);
@@ -151,7 +151,7 @@ fn a_terminal_goes_alone() {
 #[test]
 fn pages_that_cannot_be_edited_keep_their_functions() {
     let mut prj = sample::demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let (page, sym, item) = placed_main(&prj, &an);
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == sym).unwrap().tag.clone();
     let on_page = prj.pages[page].symbols.iter().filter(|s| s.tag == tag).count();

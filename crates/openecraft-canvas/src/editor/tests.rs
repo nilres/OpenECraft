@@ -743,6 +743,35 @@ fn window_from_the_right_selects_what_it_crosses() {
 }
 
 #[test]
+fn window_and_crossing_selection_edge_cases() {
+    let window = R::from_points(p(10.0, 10.0), p(50.0, 50.0));
+    // A window larger than the item contains it; an item larger than the window is only crossed.
+    let big = R::from_points(p(0.0, 0.0), p(100.0, 100.0));
+    assert!(!box_selects(window, false, big) && box_selects(window, true, big));
+    assert!(box_selects(big, false, window));
+    // An item touching the edge counts as crossed, and an item above the window is not.
+    let touching = R::from_points(p(50.0, 20.0), p(70.0, 30.0));
+    assert!(box_selects(window, true, touching) && !box_selects(window, false, touching));
+    let above = R::from_points(p(20.0, 0.0), p(30.0, 9.0));
+    assert!(!box_selects(window, true, above));
+
+    // Shift adds the window to the selection, otherwise it replaces it.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(60.0, 60.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 6, a: p(40.0, 160.0), b: p(60.0, 160.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0));
+    assert_eq!(ed.selection, BTreeSet::from([5]));
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 140.0), p(70.0, 180.0));
+    assert_eq!(ed.selection, BTreeSet::from([6]));
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([5, 6]));
+}
+
+#[test]
 fn hints_name_the_device_and_the_users_keys() {
     let mut ed = Editor::default();
     ed.set_tool(Tool::Place("coil"));
@@ -1655,6 +1684,88 @@ fn devices_and_walls_are_dragged_on_an_installation_plan_page() {
     let (a, b) = (on_page(&prj, at), on_page(&prj, plant(&prj, [2000.0, 1500.0])));
     drag(&mut ed, &ctx, &mut prj, page, a, b);
     assert_eq!(socket_at(&prj), at);
+}
+
+/// Horizontal extent (min, max) of the text mesh drawn for `style`, in screen pixels.
+fn drawn_text_extent(style: &TextStyle) -> (f32, f32) {
+    let ctx = egui::Context::default();
+    let mut extent = (0.0, 0.0);
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1000., 700.))), ..Default::default() };
+    let run = |extent: &mut (f32, f32)| {
+        ctx.run_ui(input.clone(), |ui| {
+            let pal = Palette::new(false);
+            let painter = ui.painter().clone();
+            let mut d = EguiDraw { painter: &painter, origin: Pos2::ZERO, zoom: 4.0, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+            d.styled_text(p(100., 50.), "WIDE LETTERS", style, Ink::Line);
+            let layer = ui.layer_id();
+            let shapes: Vec<EShape> = ui.ctx().graphics(|g| g.get(layer).map(|l| l.all_entries().map(|c| c.shape.clone()).collect()).unwrap_or_default());
+            let mut bounds = Rect::NOTHING;
+            for shape in shapes {
+                if let EShape::Mesh(mesh) = shape {
+                    bounds = bounds.union(mesh.calc_bounds());
+                }
+            }
+            *extent = (bounds.min.x, bounds.max.x);
+        }).drop_without_applying_deltas();
+    };
+    // The first frame loads the fonts.
+    run(&mut extent);
+    run(&mut extent);
+    extent
+}
+
+#[test]
+fn width_factor_narrows_the_text_on_screen_around_its_anchor() {
+    for h in [Anchor::Left, Anchor::Center, Anchor::Right] {
+        let plain = TextStyle { width: 1.0, ..TextStyle::plain(5.0, h, VAnchor::Middle) };
+        let narrow = TextStyle { width: 0.5, ..plain };
+        // A plain text takes the mesh path only for an italic one: shear by 0 keeps the same layout.
+        let plain = TextStyle { italic: true, ..plain };
+        let narrow = TextStyle { italic: true, ..narrow };
+        let (a0, a1) = drawn_text_extent(&plain);
+        let (b0, b1) = drawn_text_extent(&narrow);
+        let anchor = 400.0;
+        assert!(((b1 - b0) / (a1 - a0) - 0.5).abs() < 0.05, "{h:?}: width {} against {}", b1 - b0, a1 - a0);
+        let at = |lo: f32, hi: f32| match h { Anchor::Left => lo, Anchor::Center => (lo + hi) / 2.0, Anchor::Right => hi };
+        assert!((at(a0, a1) - anchor).abs() < 8.0, "{h:?}: plain text anchored at {}", at(a0, a1));
+        assert!((at(b0, b1) - anchor).abs() < 8.0, "{h:?}: narrow text anchored at {}", at(b0, b1));
+    }
+}
+
+#[test]
+fn object_snaps_pull_the_pointer_onto_points_of_the_drawing_when_on() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor::default();
+    let grid_point = ed.snap_pointer(&prj, 0, 1, p(30.9, 40.1), None);
+    assert_eq!(grid_point, p(32.0, 40.0), "off by default: the grid");
+    assert_eq!(ed.snap_found, None);
+    ed.snap_kinds = ed.snap_kinds.toggled(SnapKind::Endpoint).toggled(SnapKind::Midpoint);
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(10.9, 21.1), None), p(10.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Endpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(30.0, 21.0), None), p(30.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Midpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(100.0, 100.0), None), p(100.0, 100.0), "nothing near: the grid");
+}
+
+#[test]
+fn hit_test_on_a_page_of_50000_objects_stays_under_1_ms() {
+    let mut prj = Project::default();
+    prj.pages[0].wires = (0..50_000u64).map(|i| {
+        let a = p((i % 250) as f32 * 8.0, (i / 250) as f32 * 8.0);
+        Wire { id: i + 1, a, b: a + p(4.0, 0.0), ..Default::default() }
+    }).collect();
+    let ed = Editor { index_analysis: Some(1), ..Default::default() };
+    assert_eq!(ed.hit(&prj, 0, p(2.0, 0.0)), Some(1));
+    let started = std::time::Instant::now();
+    let mut hits = 0;
+    for i in 0..1000u64 {
+        hits += ed.hit(&prj, 0, p((i % 250) as f32 * 8.0 + 2.0, (i / 250) as f32 * 8.0 + 0.2)).is_some() as usize;
+    }
+    let each = started.elapsed().as_secs_f64(); // 1000 hits: seconds in total are ms each
+    assert_eq!(hits, 1000);
+    let limit = if cfg!(debug_assertions) { 25.0 } else { 1.0 };
+    assert!(each < limit, "{each} ms per hit test");
 }
 
 #[test]

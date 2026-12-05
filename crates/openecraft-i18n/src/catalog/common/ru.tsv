@@ -60,11 +60,13 @@ Cable tag, e.g. -W20	Обозначение кабеля, напр. -W20
 Cables	Кабели
 Cancel	Отмена
 Cannot read {}: {}	Не удаётся прочитать {}: {}
+Cannot start {}: {}	Не удаётся запустить {}: {}
 Cannot write {}: {}	Не удаётся записать {}: {}
 Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
 Category, e.g. Motors	Категория, напр. Двигатели
+Centre	По центру
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
@@ -139,6 +141,7 @@ Dark	Тёмная
 Data portal	Портал данных
 Data type	Тип данных
 Date	Дата
+Default value	Значение по умолчанию
 Delete	Удалить
 Deny	Запретить
 Depth	Глубина
@@ -218,6 +221,8 @@ Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
 Format	Формат
+Frame	Рамка
+Frequency	Частота
 Frequency converter	Преобразователь частоты
 From	От
 Full page name	Полное имя листа
@@ -289,6 +294,7 @@ Languages	Языки
 Last change	Последнее изменение
 Last changed	Последнее изменение
 Last changed by	Последнее изменение внёс
+Layer	Слой
 Layers	Слои
 Leave out stored baselines and wiring marks	Не включать сохранённые базовые версии и отметки проводки
 Left	Слева
@@ -306,6 +312,7 @@ Limit (%)	Предел (%)
 Limits	Пределы
 Line	Линия
 Linear motor	Линейный двигатель
+Lines	Линии
 Link	Связь
 Linked	Связано
 Load	Нагрузка
@@ -399,6 +406,7 @@ No such section	Нет такого раздела
 No symbol with id {}	Нет символа с ID {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
+No user defined property {}	Нет пользовательского свойства {}
 Nominal size	Условный проход
 None	Нет
 Not OK	Не OK
@@ -455,7 +463,6 @@ Page properties	Свойства листа
 Page templates	Шаблоны листов
 Page type	Тип листа
 Page {}	Страница {}
-Page {} is locked	Лист {} заблокирован
 Page {} of {}	Страница {} из {}
 Page {}: {}	Лист {}: {}
 Pages	Листы
@@ -464,6 +471,7 @@ Panel layout	Компоновка шкафа
 Parameter {} has the wrong type	Параметр {} имеет неверный тип
 Part	Изделие
 Part data	Данные изделия
+Part data is maintained in the parts management	Данные изделий ведутся в управлении изделиями
 Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
 Part picture	Изображение изделия
@@ -550,6 +558,7 @@ Range	Диапазон
 Rated current	Номинальный ток
 Rated power	Номинальная мощность
 Rated voltage	Номинальное напряжение
+Read only	Только чтение
 Rear wall	Задняя стенка
 Reason for the test	Причина испытания
 Rectangle	Прямоугольник
@@ -621,6 +630,7 @@ Section	Раздел
 Segment	Участок
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
+Selection list	Список выбора
 Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, выключатели, кнопки
 Server	Сервер
@@ -705,7 +715,6 @@ The freestanding PV array {} stands outside the plot boundary	Наземное �
 The identifier must not be empty	Идентификатор не может быть пустым
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
-The page is released	Лист выпущен
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The sign-in was cancelled	Вход отменён
@@ -713,6 +722,7 @@ The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 Thermal	Тепловой режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Этот проект записан более новой версией (формат {}) и не может быть сохранён: откройте его в этой версии
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
 Title block	Основная надпись
@@ -730,6 +740,7 @@ Undo	Отменить
 Unexpected argument: {}	Непредвиденный аргумент: {}
 Unit	Единица
 Unknown column: {}	Неизвестный столбец: {}
+Unknown command: {}	Неизвестная команда: {}
 Unknown connector: {}	Неизвестный коннектор: {}
 Unknown device: {}	Неизвестное устройство: {}
 Unknown enclosure system: {}	Неизвестная система корпусов: {}
@@ -813,9 +824,11 @@ yes	да
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} mm	{} мм
+{} must not be negative	{} не может быть отрицательным
 {} parts	Изделий: {}
 {} symbols	Символов: {}
 {} users	Пользователей: {}
+{} was written by a newer version (format {}): open it with that version	{} записан более новой версией (формат {}): откройте его в этой версии
 {} wires	Проводов: {}
 {}, together with the wire to {}	{}, вместе с проводом к {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не устанавливается на пол, выберите напольное изделие

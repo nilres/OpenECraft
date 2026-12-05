@@ -18,7 +18,7 @@ pub use crate::catalog::AREAS;
 pub fn area_of_member(member: &str) -> &'static str {
     match member.trim_matches('/') {
         "openecraft" | "crates/openecraft-session" | "crates/openecraft-shell" | "crates/openecraft-canvas" | "crates/openecraft-assistant" => "editor",
-        "crates/openecraft-core" | "crates/openecraft-view" | "crates/openecraft-scan" => "core",
+        "crates/openecraft-core" | "crates/openecraft-analysis" | "crates/openecraft-base" | "crates/openecraft-formats" |"crates/openecraft-view" | "crates/openecraft-scan" => "core",
         "crates/openecraft-api" => "plugins",
         "cli" => "cli",
         "crates/openecraft-ui" => "ui",

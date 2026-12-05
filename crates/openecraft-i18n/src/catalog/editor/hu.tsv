@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl.
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
 A project definition based on this one, with its own defaults and scheme	Erre épülő projektdefiníció saját alapértékekkel és sémával
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Ehelyett a fájlkezelőből megnyitott projektfájl nyílik meg. Az utolsó munkamenet nem mentett módosításait soha nem veti el kérdés nélkül.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	A projektmappa egy fájlokat tartalmazó mappa: a böngésző nem tudja megnyitni. Először alakítsa projektfájllá (.oec).
 A reference point at the origin of the plant	Referenciapont a létesítmény origójában
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	A kimutatásblokk létrehozza egy kimutatás oldalait, pl. lécenként egy sorkapocstervet, és frissíti őket.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	A forgatókönyv készülékeket működtet, időt hagy eltelni, és megadja, mi az elvárt; a projektellenőrzés minden forgatókönyvet lejátszik.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Mégse / eszköz kiválasztása / kijelö
 Card	Kártya
 Cards without station: {}	Állomás nélküli kártyák: {}
 Cell temperatures of the strings	A stringek cellahőmérsékletei
-Centre	Közép
 Chain: outgoing points to the next page, incoming points to the previous one	Lánc: kimenő pontok a következő oldalra, bejövők az előzőre
 Change project properties of the selected projects	A kijelölt projektek projekttulajdonságainak módosítása
 Change request	Módosítási kérelem
@@ -586,11 +586,11 @@ Dashed	Szaggatott
 Dead	Feszültségmentes
 Decimals	Tizedesjegyek
 Default	Alapértelmezett
-Default (part data or definition)	Alapértelmezés (alkatrészadatok vagy definíció)
 Default ({})	Alapértelmezett ({})
 Default for new projects	Alapértelmezés új projektekhez
 Default label	Alapértelmezett felirat
 Default medium	Alapértelmezett közeg
+Default of the definition	A definíció alapértelmezése
 Default rules	Alapértelmezett szabályok
 Default values	Alapértelmezett értékek
 Define	Definiálás
@@ -938,7 +938,6 @@ Formula	Képlet
 Formulas	Képletek
 Form…	Űrlap…
 Forward	Előre
-Frame	Keret
 Frame of all pages that do not choose one	Az összes olyan oldal kerete, amely nem választ sajátot
 Free air	Szabad vezetés
 Free air factor	Szabad vezetés tényezője
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	{} szabadföldi PV-mező: {} modul,
 Freestanding PV arrays	Szabadföldi PV-mezők
 Freeze all routes	Összes nyomvonal rögzítése
 Freeze route	Nyomvonal rögzítése
-Frequency	Frekvencia
 From / to	Forrás / cél
 From a template file…	Sablonfájlból…
 From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmentes
 From the 3D routing	A 3D-nyomvonalból
 From the function definition	A funkciódefinícióból
 From the left end	A bal végtől
+From the part data	Az alkatrészadatokból
 From the top left corner of the drawing area	A rajzterület bal felső sarkától
 From – to	Tól – ig
 Full screen	Teljes képernyő
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	A projektszerver által utoljára 
 Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
 Latitude, longitude	Szélesség, hosszúság
-Layer	Réteg
 Layer {}	{} réteg
 Layer: {}	Réteg: {}
 Layers of graphics, texts, dimensions and images	Grafikák, szövegek, méretezések és képek rétegei
@@ -1535,7 +1533,7 @@ Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 Not a page template file: {}	Nem oldalsablonfájl: {}
-Not a point: type x y or @dx dy	Nem pont: írja be: x y vagy @dx dy
+Not a point: type x y, @dx dy or @length<angle	Nem pont: írja be: x y, @dx dy vagy @length<angle
 Not a symbol library: {}	Nem szimbólumkönyvtár: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nem módosult, a zárolást elutasították: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not changed: {}	Nem módosult: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ah
 Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Itt két vezetéknek kell derékszögben találkoznia. Bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, vagy @dx dy az utolsó ponthoz képest; úgy működik, mint az aktuális eszközzel végzett kattintás
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, @dx dy az utolsó ponthoz képest vagy @length<angle (fokban); úgy működik, mint az aktuális eszközzel végzett kattintás
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	A felület mérete
 Understood	Értem
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
 Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writing…	Írás…
+Written by a newer version (format {}): open read-only	Újabb verzió írta (formátum: {}): csak olvasásra megnyitva
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 You may only view this project.	Ezt a projektet csak megtekintheti.

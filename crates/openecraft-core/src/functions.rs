@@ -312,8 +312,11 @@ pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
     for k in d.defaults.keys() {
-        if crate::properties::valid_key(prj, k).is_none() {
+        let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));
+        };
+        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
+            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
     }
     let d = FunctionDef { builtin: false, ..d };

@@ -171,6 +171,21 @@ type ProcessingRow = (f32, String, (String, String, String, String), f32, Vec<St
 /// The wire processing list: one row per wire for cutting, stripping and crimping
 /// machines, in processing order (cross-section, colour, terminals, longest first).
 pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
+    let mut out = PROCESSING_COLUMNS.join(";") + "\n";
+    for (i, row) in processing_rows(prj, an, tag)?.iter().enumerate() {
+        out.push_str(&(i + 1).to_string());
+        for f in row {
+            out.push(';');
+            out.push_str(&openecraft_parts::csv_escape(f));
+        }
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+/// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing
+/// order; the wire machine formats ([`crate::wire_machines`]) are built on them.
+pub fn processing_rows(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<Vec<String>>, String> {
     let mut rows: Vec<ProcessingRow> = Vec::new();
     for h in selected(prj, tag)? {
         for w in harness::wires(prj, an, &h.tag) {
@@ -201,16 +216,7 @@ pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
         }
     }
     rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
-    let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in rows.iter().enumerate() {
-        out.push_str(&(i + 1).to_string());
-        for f in &row.4 {
-            out.push(';');
-            out.push_str(&openecraft_parts::csv_escape(f));
-        }
-        out.push('\n');
-    }
-    Ok(out)
+    Ok(rows.into_iter().map(|r| r.4).collect())
 }
 
 // ---------------------------------------------------------------------- 3D
@@ -310,23 +316,9 @@ pub fn solids(prj: &Project, an: &Analysis, h: &Harness) -> Vec<Solid> {
     out
 }
 
-fn scenes(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<EnclosureScene>, String> {
+/// The harnesses (all, or the one `tag`) as scenes for the 3D exports of `openecraft-formats`.
+pub fn scenes(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<EnclosureScene>, String> {
     Ok(selected(prj, tag)?.into_iter().map(|h| EnclosureScene { name: h.tag.clone(), offset: [0.0; 3], solids: solids(prj, an, h) }).collect())
-}
-
-/// The harnesses in 3D as glTF.
-pub fn gltf(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    Ok(crate::export3d::gltf_of(&prj.info.name, &scenes(prj, an, tag)?))
-}
-
-/// The harnesses in 3D as JT.
-pub fn jt(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, String> {
-    Ok(crate::export3d::jt_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
-}
-
-/// The harnesses in 3D as a SolidCraft design.
-pub fn solidcraft(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<u8>, String> {
-    Ok(crate::export3d::solidcraft_of(if prj.info.name.is_empty() { "Harnesses" } else { &prj.info.name }, &scenes(prj, an, tag)?))
 }
 
 #[cfg(test)]

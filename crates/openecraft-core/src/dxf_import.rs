@@ -348,15 +348,18 @@ fn entities(d: &Drawing, ents: &[Entity], tf: Tf, depth: usize, out: &mut Vec<Ge
 }
 
 /// How the drawing is put on the page.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct DxfOptions {
     /// Scale down drawings that do not fit into the drawing area (keeps 1:1 otherwise).
     pub fit: bool,
+    /// Blocks become symbols, their references placed symbols and the attributes the
+    /// mapping names their tag and properties (`None`: everything is graphics).
+    pub symbols: Option<AttMap>,
 }
 
 impl Default for DxfOptions {
     fn default() -> Self {
-        DxfOptions { fit: true }
+        DxfOptions { fit: true, symbols: None }
     }
 }
 
@@ -366,6 +369,8 @@ pub struct DxfImport {
     pub page: usize,
     pub lines: usize,
     pub texts: usize,
+    /// Placed symbols (with `DxfOptions::symbols`).
+    pub symbols: usize,
     /// Scale from drawing millimetres to the page.
     pub scale: f32,
     /// Bounds of the decoded geometry in drawing millimetres (y up).
@@ -384,7 +389,16 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
     let mut geo = Vec::new();
     let mut skipped = BTreeSet::new();
     let unit = Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0));
-    entities(&d, &d.entities, unit, 0, &mut geo, &mut skipped);
+    let (rest, inserts) = match &opts.symbols {
+        Some(map) => symbols::split(&d, map),
+        None => (d.entities.clone(), Vec::new()),
+    };
+    entities(&d, &rest, unit, 0, &mut geo, &mut skipped);
+    // The references count for the bounds and the scale, though they are no graphics.
+    let flat = geo.len();
+    for ins in &inserts {
+        entities(&d, std::slice::from_ref(&ins.ent), unit, 0, &mut geo, &mut skipped);
+    }
     if geo.is_empty() {
         return Err(tr("The DXF file contains nothing that can be imported").into());
     }
@@ -413,7 +427,7 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
     let at = crate::ops::add_page(prj, PageKind::Schematic, after + 1);
     prj.pages[at].description = description.to_string();
     let (mut lines, mut texts) = (0, 0);
-    for g in geo {
+    for g in geo.into_iter().take(flat) {
         let id = prj.new_id();
         match g {
             Geo::Line(a, b, dashed) => {
@@ -430,9 +444,13 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
             }
         }
     }
-    Ok(DxfImport { page: at, lines, texts, scale, source_min: min, source_max: max,
+    let symbols = symbols::place(prj, at, &d, &inserts, scale, to_page);
+    Ok(DxfImport { page: at, lines, texts, symbols, scale, source_min: min, source_max: max,
         page_origin: p(area.0, area.1), skipped: skipped.into_iter().collect() })
 }
+
+mod symbols;
+pub use symbols::{AttMap, AttTarget};
 
 #[cfg(test)]
 mod tests;

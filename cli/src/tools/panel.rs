@@ -41,7 +41,7 @@ fn import_floor_plan(s: &mut Session, a: &Args) -> Result<Value, String> {
     let sheets = openecraft_scan::read(&name, &bytes)?;
     let page = a.int("page").unwrap_or(1);
     let sheet = usize::try_from(page - 1).ok().and_then(|k| sheets.get(k)).ok_or_else(|| tr_fmt!("The file has {} pages", sheets.len()))?;
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     let key = a.req("building");
     let bi = bld::building_index(&prj.layout, key).ok_or_else(|| tr_fmt!("No building named {}", key))?;
     let b = &prj.layout.buildings[bi];

@@ -236,7 +236,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Licenc
 Licenses	Licencek
 Limit	Határérték
-Lines	Vonalak
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF- és DWG-rajzok vonalai, vonalláncai, körei, ívei, ellipszisei, spline-jai, szövegei és blokkjai.
 Link copied	Hivatkozás másolva
 Live demo	Élő bemutató
@@ -481,7 +480,6 @@ Two bayed enclosures with rails, ducts and busbars	Két sorolt szekrény sínekk
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Két ingyenes, nyílt forráskódú program villamos kapcsolási rajzokhoz: miről ismert a QElectroTech, és mit tesz hozzá az OpenECraft a kimutatásokkal, a 3D-s szekrényelrendezéssel és az ellenőrzésekkel.
 Type a command, or help	Írjon be egy parancsot, vagy: help
 Type help for the commands, or pick one on the right.	A parancsokhoz írja be: help, vagy válasszon egyet jobbra.
-Unknown command: {}	Ismeretlen parancs: {}
 Use the tools	Az eszközök használata
 Uses	Felhasználási területek
 Voltage drop calculator	Feszültségesés-kalkulátor

@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	En bild som sparas i formulär
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil mappar de neutrala fälten till kolumnnamnen i ett visst system (t.ex. MATNR för ERP-numret i SAP). Utan mappning identifieras vanliga engelska och tyska namn.
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baserad på den här, med egna standardvärden och schema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	En projektfil som öppnas från filhanteraren öppnas i stället. Osparade ändringar från senaste sessionen förkastas aldrig utan att fråga.
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	En projektmapp är en mapp med filer: webbläsaren kan inte öppna den. Konvertera den först till en projektfil (.oec).
 A reference point at the origin of the plant	En referenspunkt i anläggningens origo
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Ett rapportblock genererar sidorna i en rapport, t.ex. ett plintschema per plintrad, och uppdaterar dem.
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Ett scenario manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp varje scenario.
@@ -323,7 +324,6 @@ Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Card	Kort
 Cards without station: {}	Kort utan station: {}
 Cell temperatures of the strings	Celltemperaturer för strängarna
-Centre	Mitten
 Chain: outgoing points to the next page, incoming points to the previous one	Kedja: utgående punkter till nästa sida, inkommande till föregående
 Change project properties of the selected projects	Ändra projektegenskaper för de markerade projekten
 Change request	Ändringsbegäran
@@ -586,11 +586,11 @@ Dashed	Streckad
 Dead	Spänningslös
 Decimals	Decimaler
 Default	Standard
-Default (part data or definition)	Standard (artikeldata eller definition)
 Default ({})	Standard ({})
 Default for new projects	Standard för nya projekt
 Default label	Standardetikett
 Default medium	Standardmedium
+Default of the definition	Definitionens standard
 Default rules	Standardregler
 Default values	Standardvärden
 Define	Definiera
@@ -938,7 +938,6 @@ Formula	Formel
 Formulas	Formler
 Form…	Formulär…
 Forward	Framåt
-Frame	Ram
 Frame of all pages that do not choose one	Ram för alla sidor som inte väljer någon
 Free air	Fri förläggning
 Free air factor	Faktor för fri förläggning
@@ -951,13 +950,13 @@ Freestanding PV array {}: {} modules, {} kWp	Markmonterat solcellsfält {}: {} m
 Freestanding PV arrays	Markmonterade solcellsfält
 Freeze all routes	Frys alla dragningar
 Freeze route	Frys dragning
-Frequency	Frekvens
 From / to	Från / till
 From a template file…	Från en mallfil…
 From row to row; 0: free of shade in winter	Från rad till rad; 0: skuggfritt på vintern
 From the 3D routing	Från 3D-dragningen
 From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
+From the part data	Från artikeldata
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
 From – to	Från – till
 Full screen	Helskärm
@@ -1204,7 +1203,6 @@ Last save confirmed by the project server: {}	Senaste sparning som projektserver
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
-Layer	Lager
 Layer {}	Lager {}
 Layer: {}	Lager: {}
 Layers of graphics, texts, dimensions and images	Lager för grafik, texter, måttsättningar och bilder
@@ -1535,7 +1533,7 @@ Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 Not a page template file: {}	Inte en sidmallsfil: {}
-Not a point: type x y or @dx dy	Ingen punkt: skriv x y eller @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ingen punkt: skriv x y, @dx dy eller @length<angle
 Not a symbol library: {}	Inte ett symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Inte ändrad, låset nekades: {}. Din version sparas i fönstret Projektserver.
 Not changed: {}	Inte ändrad: {}
@@ -2611,7 +2609,7 @@ Twin ferrules where two wires share a connection point	Dubbla ändhylsor där tv
 Two fingers	Två fingrar
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Två blad, vart och ett med gångjärn i sin ytterkant; utrustning på dörren följer bladet under dess mitt
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Här måste två ledare mötas i rät vinkel. Med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, eller @dx dy relativt till den senaste punkten; det fungerar som ett klick med det aktuella verktyget
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, @dx dy relativt till den senaste punkten eller @length<angle (grader); det fungerar som ett klick med det aktuella verktyget
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Gränssnittets skala
 Understood	Uppfattat
@@ -2776,6 +2774,7 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writing…	Skriver…
+Written by a newer version (format {}): open read-only	Skrivet av en nyare version (format {}): öppnat skrivskyddat
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du får endast visa det här projektet.

@@ -159,9 +159,7 @@ estructura elige los niveles de las páginas agrupadas por estructura (p. ej. `=
 `&`) para el navegador, la página web del servidor de proyectos, los marcadores PDF y el
 índice (una columna por nivel); los números de página pueden contar por designación, de
 modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* ordena las
-páginas según ella. Los archivos sin tipo de documento mantienen el formato de archivo 2;
-las versiones anteriores abren los archivos que lo tienen y avisan de que se pierde al
-guardar. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
+páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
 
 ## Referencias cruzadas en vivo
@@ -292,7 +290,7 @@ el hilo y arrastre el tirador cuadrado de ese extremo: solo se mueve ese extremo
 conecta a aquello sobre lo que se suelta y el hilo sigue ortogonal. Comandos:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Ayudas de edición: tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
+Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
 los puntos de conexión y los extremos de hilo fuera de esa rejilla (dibujos importados,
 cajas de dispositivo de cualquier tamaño) añaden líneas de rejilla invisibles que pasan
 por ellos, de modo que el puntero se ajusta a ellos donde están más cerca que la
@@ -301,7 +299,7 @@ hilos; un símbolo que se coloca o se mueve se ajusta desde sus propios puntos d
 conexión (y un hilo movido desde sus extremos), de modo que caen sobre tales líneas y la
 autoconexión los une; un
 campo de coordenadas en la barra de herramientas (`x y` absoluto o `@dx dy` relativo al
-último punto, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
+último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
@@ -330,8 +328,9 @@ MCP: `add_text`, `update_text`.
 Líneas, rectángulos, círculos, elipses, arcos, polilíneas y
 polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
-**Capas** (navegador › Capas): visible, bloqueada, impresa, color; exportación DXF / DWG
-por capa. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+**Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
+negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
+predeterminada de su tipo; exportación DXF / DWG por capa. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al

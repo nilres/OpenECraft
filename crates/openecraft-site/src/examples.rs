@@ -5,7 +5,6 @@
 
 use crate::frame::{attribute, escape, files, hero, shortened, File, Kind, Langs, Page, Place, DESCRIPTION};
 use openecraft_api::{params, Plugins};
-use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::sample::{Example, EXAMPLES};
 use openecraft_core::svg::page_svg_with;
@@ -132,7 +131,7 @@ pub fn drawings(example: &Example, plugins: &Plugins) -> Vec<File> {
     openecraft_i18n::with_lang(Lang::En, || {
         let folder = format!("{FOLDER}/{}", slug(example));
         let project = (example.build)();
-        let analysis = Analysis::with_builtin(&project);
+        let analysis = openecraft_analysis::builtin_analysis(&project);
         let mut out: Vec<File> = (0..sheets(&project)).map(|i| File::text(format!("{folder}/page-{}.svg", i + 1), page_svg_with(&project, &analysis, i))).collect();
         let pdf = plugins.exporter("pdf").and_then(|exporter| (exporter.run)(&project, &analysis, &params::Args(&serde_json::Map::new())).ok());
         if let Some(pdf) = pdf {

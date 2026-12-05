@@ -21,7 +21,7 @@ impl App {
         let problems = config::problems(&self.session.prj.configuration, &self.macro_lib);
         let generated = self.session.prj.pages.iter().filter(|p| p.generated).count();
         let mut generate = false;
-        let cfg = &mut self.session.prj.configuration;
+        let cfg = &mut self.session.prj.legacy_mut().configuration;
         ui.scope(|ui| {
             ui.weak(tr("Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders."));
             ui.separator();
@@ -110,7 +110,7 @@ impl App {
             });
         });
         if generate {
-            match config::generate(&mut self.session.prj, &self.macro_lib) {
+            match config::generate(self.session.prj.legacy_mut(), &self.macro_lib) {
                 Ok(g) => self.notify(ctx, tr_fmt!("{} pages removed, {} pages generated", g.removed, g.pages.len())),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Generation failed: {}", e)),
             }

@@ -236,7 +236,6 @@ Lengths along the installation zones after DIN 18015-3 and the voltage drop from
 License	Licença
 Licenses	Licenças
 Limit	Limite
-Lines	Linhas
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	Linhas, polilinhas, círculos, arcos, elipses, splines, textos e blocos de desenhos DXF e DWG.
 Link copied	Link copiado
 Live demo	Demonstração ao vivo
@@ -481,7 +480,6 @@ Two bayed enclosures with rails, ducts and busbars	Dois gabinetes acoplados com 
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Dois programas livres e de código aberto para esquemas elétricos: pelo que o QElectroTech é conhecido e o que o OpenECraft acrescenta com relatórios, layout do painel em 3D e verificações.
 Type a command, or help	Digite um comando, ou help
 Type help for the commands, or pick one on the right.	Digite help para ver os comandos, ou escolha um à direita.
-Unknown command: {}	Comando desconhecido: {}
 Use the tools	Usar as ferramentas
 Uses	Aplicações
 Voltage drop calculator	Calculadora de queda de tensão
