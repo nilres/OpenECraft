@@ -77,9 +77,23 @@ fn a_folder_of_others_is_not_taken() {
 fn a_newer_layout_is_refused() {
     let dir = temp_dir("newer");
     let manifest = dir.join("a.oecproj");
-    std::fs::write(&manifest, format!("{{\"layout\": {}}}", FOLDER_LAYOUT + 1)).unwrap();
-    assert!(ProjectFolder::open(&manifest).is_err());
+    std::fs::write(&manifest, format!("{{\"layout\": {}}}", FOLDER_LAYOUT + 2)).unwrap();
+    let err = ProjectFolder::open(&manifest).unwrap_err();
+    assert!(!err.contains("oecdb"), "a newer layout is not taken for a database folder: {err}");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_database_folder_of_a_develop_build_is_refused_with_its_backup() {
+    let base = temp_dir("db-layout");
+    let dir = base.join("plant");
+    std::fs::create_dir_all(&dir).unwrap();
+    let manifest = dir.join("plant.oecproj");
+    std::fs::write(&manifest, format!("{{\"layout\": {DB_LAYOUT}}}")).unwrap();
+    std::fs::write(dir.join("project.oecdb"), b"x").unwrap();
+    let error = ProjectFolder::open(&manifest).err().unwrap();
+    assert!(error.contains("project.oecdb") && error.contains(&format!("{}.split.bak", dir.display())), "{error}");
+    let _ = std::fs::remove_dir_all(&base);
 }
 
 #[test]
@@ -229,15 +243,15 @@ fn a_folder_round_trips_through_an_archive() {
     let bytes = folder.archive_with(&prj, &opts, Vec::new()).unwrap();
     let info = archive::manifest(&bytes).unwrap();
     assert_eq!((info.version, info.name.as_str(), info.pages), (archive::ARCHIVE_VERSION, prj.info.name.as_str(), prj.pages.len()));
-    for gone in [".lock", ".tmp", "journal", ".cache", "output/", "history/"] {
+    for gone in [".lock", ".tmp", "journal", ".cache", "output/"] {
         assert!(!info.files.iter().any(|f| f.contains(gone)), "{gone}");
     }
-    for kept in ["project.json", "library/macro.json", "models/part.stl", ".gitignore", "project.pdf"] {
+    for kept in ["project.json", "library/macro.json", "models/part.stl", ".gitignore", "project.pdf", "history/h.json"] {
         assert!(info.files.iter().any(|f| f == kept), "{kept}");
     }
     assert!(info.files.iter().any(|f| f.starts_with("documents/")) && !info.files.iter().any(|f| f.starts_with("files/")));
     let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
-    assert!(!names.iter().any(|n| n.contains(".lock") || n.contains(".tmp") || n.contains("history/")));
+    assert!(!names.iter().any(|n| n.contains(".lock") || n.contains(".tmp")));
 
     let copy = base.join("copy");
     let (unpacked, conv) = ProjectFolder::unpack(&bytes, &copy).unwrap();
@@ -245,6 +259,7 @@ fn a_folder_round_trips_through_an_archive() {
     assert_eq!(unpacked.manifest, folder.manifest);
     assert!(unpacked.load().unwrap().project == prj);
     assert_eq!(std::fs::read(copy.join("library/macro.json")).unwrap(), b"{}");
+    assert_eq!(std::fs::read(copy.join("history/h.json")).unwrap(), b"x");
     assert!(!copy.join(".lock").exists() && !copy.join("output").exists() && !copy.join("manifest.json").exists() && !copy.join("project.pdf").exists());
     // The archive is read as a project too.
     let (back, m, _) = archive::restore(&bytes).unwrap();
@@ -575,7 +590,7 @@ fn a_new_project_writes_no_database() {
     assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
     let ignored: Vec<&str> = ignore.lines().filter(|l| !l.starts_with('#')).collect();
-    for entry in ["journal/", ".cache/", ".session/", ".save/", ".lock", "output/", "backup.oecz"] {
+    for entry in ["/journal/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
         assert!(ignored.contains(&entry), "{entry} is ignored");
     }
     assert!(ignored.iter().all(|l| !l.contains("history")), "history/ is committed");
@@ -739,4 +754,17 @@ fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
     assert_eq!(std::fs::read_to_string(&page).unwrap(), merged);
     assert_eq!(std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap(), "{");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
+    for line in IGNORE.lines().filter(|l| !l.starts_with('#')) {
+        let sample = match line {
+            "*.tmp" => "pages/p.json.tmp".to_string(),
+            _ => line.trim_start_matches('/').to_string() + if line.ends_with('/') { "x" } else { "" },
+        };
+        assert!(volatile(&sample), "{line}");
+    }
+    assert!(!volatile("history/x") && in_folder("history/x"));
+    assert!(!volatile("models/output/x.step") && !volatile("models/backup.oecz"));
 }
