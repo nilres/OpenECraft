@@ -47,15 +47,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
-  `project.oecdb` (las páginas y los datos en una base de datos SQLite) y las carpetas `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe y macro en `library/general/<kind>/`). Indique un
+  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe y macro en `library/general/<kind>/`). Indique un
   archivo `.oecproj` como `--project` o `path`: cada comando que cambia el proyecto escribe
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
   extensión crea una carpeta de proyecto. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
-  mezcla, a diferencia de un proyecto dividido); el almacén SQLite
-  (`openecraft-store-sqlite`) aún no lo usa la carpeta.
+  mezcla, a diferencia de un proyecto dividido).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de

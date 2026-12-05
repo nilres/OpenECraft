@@ -6,16 +6,11 @@
 //! `.oecp`, `.oecz`) become a folder with [`ProjectFolder::import`].
 //! A save writes and removes only files that still hold what the project read from
 //! them: what another program changed meanwhile (a pull) is kept and counted
-//! ([`Saved::foreign`]).
-//! With a database registered (`super::database`: the desktop editor, the command line)
-//! the rows of the project (the index, `pages/`, `data/`) live in `project.oecdb` and a
-//! save is one transaction; `library/`, `documents/` and `models/` stay files. A folder
-//! of split files converts on its first open, after a backup of it
-//! (`<folder>.split.bak`); [`ProjectFolder::export_split`] writes the split files again.
-//! shortcut: no journal over several files and no `.lock`; the rows are safe in the database, `library/` files are written before its transaction, so a kill between the two mixes old library items with the old rows
+//! ([`Saved::foreign`]). There is no database: the files are the project (ADR 0015).
+//! shortcut: no journal over several files and no `.lock` yet, the operation journal (roadmap 3.26) takes over the crash safety
 
 use super::split_folder::{self, Saved};
-use super::{database, Changeset, Loaded, Meta, ProjectStore, Revision, RowDb};
+use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
 use crate::model::{Page, Project};
 use crate::storage::{self, library, Files, EMBEDDED, FILE_REF};
@@ -29,16 +24,13 @@ use std::sync::Mutex;
 pub const EXT: &str = "oecproj";
 const DOCUMENTS: &str = "documents";
 const MODELS: &str = "models";
-/// The database of the rows.
-const DB_FILE: &str = "project.oecdb";
-const BACKUP_SUFFIX: &str = ".split.bak";
 /// The index of the split format on disk.
 const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\n*.oecdb binary\n";
-const IGNORE: &str = "# OpenECraft: lock and files of a save in progress\n.lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
+const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\njournal/\n.cache/\n.session/\n.save/\n.lock\n*.tmp\noutput/\nbackup.oecz\n";
 
 /// Hashes of the files of a folder as they were when its project was read or last
 /// saved, by path in the folder (`documents/` files by their name: no hash).
@@ -144,7 +136,7 @@ impl ProjectFolder {
     pub fn open(manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
-        if data.layout > DB_LAYOUT {
+        if data.layout > FOLDER_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
         Ok(ProjectFolder { manifest_path: manifest.to_path_buf(), manifest: data })
@@ -165,110 +157,12 @@ impl ProjectFolder {
         folder_of(&self.manifest_path)
     }
 
-    fn db_path(&self) -> PathBuf {
-        self.dir().join(DB_FILE)
-    }
-
-    /// A folder with a database needs an application that registered one: reading
-    /// the split files beside it (or writing them) would lose the project.
-    fn refuse_database(&self) -> Result<(), String> {
-        if self.db_path().is_file() {
-            return Err(tr_fmt!("The project folder {} keeps its project in the database {}, which this program cannot open", self.dir().display(), DB_FILE));
-        }
-        Ok(())
-    }
-
-    /// Makes sure the database exists when a folder of split files is opened: it is
-    /// converted. A new folder has none until its first save (`creating`).
-    fn ready(&self, db: &dyn RowDb, creating: bool) -> Result<(), String> {
-        if self.db_path().is_file() {
-            Ok(())
-        } else if self.dir().join(INDEX_FILE).is_file() {
-            self.convert(db, true)
-        } else if creating {
-            Ok(())
-        } else {
-            Err(tr_fmt!("The folder {} holds no project", self.dir().display()))
-        }
-    }
-
-    /// Writes the database under a temporary name and moves it into place, so that
-    /// a stopped write never leaves a database without its rows.
-    fn create_db(&self, db: &dyn RowDb, rows: &Files) -> Result<usize, String> {
-        let path = self.db_path();
-        let mut name = path.as_os_str().to_owned();
-        name.push(".tmp");
-        let tmp = PathBuf::from(name);
-        for end in ["", "-wal", "-shm"] {
-            let mut stale = tmp.as_os_str().to_owned();
-            stale.push(end);
-            let _ = std::fs::remove_file(stale);
-        }
-        let (changed, _) = db.replace(&tmp, rows)?;
-        db.close(&tmp);
-        std::fs::rename(&tmp, &path).map_err(|e| cannot_write(&path, &e))?;
-        Ok(changed)
-    }
-
-    fn write_rows(&self, db: &dyn RowDb, rows: &Files) -> Result<(usize, usize), String> {
-        if self.db_path().is_file() {
-            db.replace(&self.db_path(), rows)
-        } else {
-            self.create_db(db, rows).map(|changed| (changed, 0))
-        }
-    }
-
-    /// Moves the rows of the split files into the database. With `backup` the folder
-    /// is copied first (`<folder>.split.bak`, an earlier copy stays); the split files
-    /// go once the database is in place.
-    fn convert(&self, db: &dyn RowDb, backup: bool) -> Result<(), String> {
-        let dir = self.dir();
-        let (mut rows, mut seen) = (Files::new(), Seen::new());
-        read_rows(dir, &mut rows, &mut seen)?;
-        if backup {
-            backup_split(dir)?;
-        }
-        // The layout first: after a stop in between an older version refuses the folder, this one converts again.
-        self.stamp(DB_LAYOUT)?;
-        self.create_db(db, &rows)?;
-        for rel in seen.keys() {
-            let _ = std::fs::remove_file(dir.join(rel));
-        }
-        for top in ["pages", "data"] {
-            remove_empty_dirs(&dir.join(top));
-        }
-        Ok(())
-    }
-
-    /// Writes the project as split files (the index `project.oecp` and its folders), an
-    /// export for git and other tools; the folder keeps its database.
-    pub fn export_split(&self, index: &Path) -> Result<(), String> {
-        let prj = self.load()?.project;
-        split_folder::save(index, &prj).map(|_| ())
-    }
-
     /// The project of the folder; the files it was read from are remembered for
     /// [`ProjectFolder::save`]. Of `documents/` only the files the project names are read.
     pub fn load(&self) -> Result<Loaded, String> {
         let dir = self.dir();
         let (mut files, mut seen) = (Files::new(), Seen::new());
-        match database() {
-            Some(db) => match self.ready(db, false) {
-                Ok(()) => {
-                    files = db.read(&self.db_path())?;
-                    if !files.contains_key(storage::INDEX) {
-                        return Err(tr_fmt!("The project database {} holds no project", self.db_path().display()));
-                    }
-                }
-                // A folder that cannot be converted (read-only) is read as split files; the next save converts it.
-                Err(_) if !self.db_path().is_file() && dir.join(INDEX_FILE).is_file() => read_rows(dir, &mut files, &mut seen)?,
-                Err(e) => return Err(e),
-            },
-            None => {
-                self.refuse_database()?;
-                read_rows(dir, &mut files, &mut seen)?;
-            }
-        }
+        read_rows(dir, &mut files, &mut seen)?;
         let mut items = Files::new();
         for path in walk(&dir.join(LIBRARY)) {
             let rel = rel_path(dir, &path);
@@ -310,18 +204,12 @@ impl ProjectFolder {
         prj.format = prj.file_format();
         let mut files = storage::split(&prj)?;
         library::extract(&mut files)?;
-        let db = database();
-        match db {
-            Some(db) => self.ready(db, true)?,
-            None => self.refuse_database()?,
-        }
-        let rows = if db.is_some() { take_rows(&mut files) } else { Files::new() };
         let dir = self.dir();
         make_dir(&dir.join(MODELS))?;
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.manifest_path).cloned()).unwrap_or_else(|| hash_disk(dir));
         let mut saved = Saved::default();
-        let layout = layout_of(files.keys()).max(if db.is_some() { DB_LAYOUT } else { 0 });
+        let layout = layout_of(files.keys());
         if layout > self.manifest.layout {
             self.stamp(layout)?;
         }
@@ -329,15 +217,9 @@ impl ProjectFolder {
         for (name, content) in write_order(files.iter()) {
             write_file(dir, name, content, &mut seen, &mut saved)?;
         }
-        if let Some(db) = db {
-            let (changed, foreign) = self.write_rows(db, &rows)?;
-            saved.changed += changed;
-            saved.foreign += foreign;
-        }
         // Pages and records the project dropped, and embedded files it replaced: only
         // those it read itself; the others came from elsewhere.
-        let tops: &[&str] = if db.is_some() { &[DOCUMENTS, LIBRARY] } else { &["pages", "data", DOCUMENTS, LIBRARY] };
-        for top in tops.iter().copied() {
+        for top in ["pages", "data", DOCUMENTS, LIBRARY] {
             for path in walk(&dir.join(top)) {
                 let rel = rel_path(dir, &path);
                 if top == LIBRARY && !library::is_file(&rel) {
@@ -382,11 +264,6 @@ impl ProjectFolder {
     /// full save. Needs the project read through [`ProjectFolder::load`] in this process
     /// (otherwise the files are taken as they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
-        let db = database();
-        match db {
-            Some(db) => self.ready(db, false)?,
-            None => self.refuse_database()?,
-        }
         let dir = self.dir();
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.manifest_path).cloned()).unwrap_or_else(|| hash_disk(dir));
         let mut saved = Saved::default();
@@ -398,27 +275,14 @@ impl ProjectFolder {
         removed.extend(library::removals(&changes.removed));
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.keys()));
         let all = [&changes.pages, &records, &changes.files];
-        let layout = layout_of(all.iter().flat_map(|set| set.keys())).max(if db.is_some() { DB_LAYOUT } else { 0 });
+        let layout = layout_of(all.iter().flat_map(|set| set.keys()));
         if layout > self.manifest.layout {
             self.stamp(layout)?;
         }
-        // With a database the rows go into it, the other files stay files.
-        let rows = Changeset {
-            pages: changes.pages.clone(),
-            records: records.iter().filter(|(n, _)| is_row(n)).map(|(n, c)| (n.clone(), c.clone())).collect(),
-            removed: removed.iter().filter(|n| is_row(n)).cloned().collect(),
-            files: Files::new(),
-        };
-        let in_files = |name: &String| db.is_none() || !is_row(name);
-        for (name, content) in write_order(all.iter().flat_map(|set| set.iter()).filter(|(n, _)| in_files(n))) {
+        for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             write_file(dir, name, content, &mut seen, &mut saved)?;
         }
-        if let (Some(db), false) = (db, rows.is_empty()) {
-            let (changed, foreign) = db.apply(&self.db_path(), &rows)?;
-            saved.changed += changed;
-            saved.foreign += foreign;
-        }
-        for name in removed.iter().filter(|n| in_files(n)) {
+        for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
             let known = match (seen.get(&rel), std::fs::read(&path)) {
@@ -537,11 +401,6 @@ impl ProjectFolder {
         if let Some((_, content)) = entries.iter().find(|(n, _)| *n == manifest) {
             write_atomic(&manifest_path, content)?;
         }
-        let folder = ProjectFolder::open(&manifest_path)?;
-        // The archive is the original: no backup of it.
-        if let Some(db) = database() {
-            folder.convert(db, false)?;
-        }
         Ok((ProjectFolder::open(&manifest_path)?, conv))
     }
 
@@ -565,21 +424,6 @@ fn volatile(rel: &str) -> bool {
     rel.split('/').any(|c| matches!(c, ".cache" | "output" | "history")) || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
-/// Version of the folder with a database: an older version refuses it instead of
-/// reading split files that no longer hold the project.
-const DB_LAYOUT: u32 = 3;
-
-/// The rows of the project as the split format names them: the index, pages and
-/// records (the other files of a project folder are files).
-fn is_row(name: &str) -> bool {
-    name == storage::INDEX || name.starts_with("pages/") || name.starts_with("data/")
-}
-
-fn take_rows(files: &mut Files) -> Files {
-    let names: Vec<String> = files.keys().filter(|n| is_row(n)).cloned().collect();
-    names.into_iter().filter_map(|n| files.remove(&n).map(|c| (n, c))).collect()
-}
-
 /// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their hashes.
 fn read_rows(dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
     let index = dir.join(INDEX_FILE);
@@ -595,27 +439,6 @@ fn read_rows(dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), Strin
         }
     }
     Ok(())
-}
-
-/// A copy of the whole folder as `<folder>.split.bak` beside it.
-fn backup_split(dir: &Path) -> Result<PathBuf, String> {
-    let dir = dir.canonicalize().map_err(|e| cannot_read(dir, &e))?;
-    let mut name = dir.file_name().unwrap_or_default().to_owned();
-    name.push(BACKUP_SUFFIX);
-    let backup = dir.with_file_name(name);
-    if !backup.exists() {
-        copy_dir(&dir, &backup)?;
-    }
-    Ok(backup)
-}
-
-fn remove_empty_dirs(dir: &Path) {
-    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
-        if entry.path().is_dir() {
-            remove_empty_dirs(&entry.path());
-        }
-    }
-    let _ = std::fs::remove_dir(dir);
 }
 
 /// Version of the folder format: 2 once `library/` holds files (an older version
@@ -765,9 +588,9 @@ fn new_id(dir: &Path, name: &str) -> String {
     storage::sha256(format!("{name}|{}|{nanos}|{}", dir.display(), std::process::id()).as_bytes())[..32].to_string()
 }
 
-/// A project folder as a [`ProjectStore`]: the same trait the memory and database
+/// A project folder as a [`ProjectStore`]: the same trait the memory and split folder
 /// stores implement, so the engine and the conformance suite reach a folder like any
-/// store. Reads go to the rows (database or split files) and `documents/`.
+/// store. Reads go to the files of the folder.
 pub struct ProjectFolderStore {
     folder: ProjectFolder,
     revision: Revision,
@@ -841,11 +664,7 @@ impl ProjectStore for ProjectFolderStore {
         let found = walk(&self.folder.dir().join(DOCUMENTS)).into_iter().find(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&prefix)));
         found.map(|p| std::fs::read(&p).map_err(|e| cannot_read(&p, &e))).transpose()
     }
-    // shortcut: reads the whole database for one row, until single rows are read (roadmap 3.3)
     fn read_file(&self, path: &str) -> Result<Option<Vec<u8>>, String> {
-        if let (true, Some(db)) = (is_row(path) && self.folder.db_path().is_file(), database()) {
-            return Ok(db.read(&self.folder.db_path())?.remove(path));
-        }
         let file = self.folder.dir().join(disk_name(path));
         match std::fs::read(&file) {
             Ok(bytes) => Ok(Some(bytes)),

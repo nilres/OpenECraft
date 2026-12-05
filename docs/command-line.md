@@ -46,14 +46,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
-  `Name.oecproj` (name, file format, project ID, standards), `project.oecdb` (the pages and data in a SQLite database), and the folders `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme and macro in `library/general/<kind>/`). Give a `.oecproj` file as
+  `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
+  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme and macro in `library/general/<kind>/`). Give a `.oecproj` file as
   `--project` or `path`: every command that changes the project writes the changed files
   at once, so there is nothing to save. `convert_project --format oecproj` writes one,
   `--format oecz` packs it with its `library` files, `--format oec` exports it. A
   `new_project` with a path without extension makes a project folder. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
-  crash in between can leave a mix, unlike a split project); the SQLite store
-  (`openecraft-store-sqlite`) is not used by the folder yet.
+  crash in between can leave a mix, unlike a split project).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind

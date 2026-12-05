@@ -2,7 +2,6 @@ use super::*;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
 use crate::sample::demo_project;
-use crate::store::conformance;
 use crate::zip::ZipWriter;
 
 fn temp_dir(name: &str) -> PathBuf {
@@ -78,7 +77,7 @@ fn a_folder_of_others_is_not_taken() {
 fn a_newer_layout_is_refused() {
     let dir = temp_dir("newer");
     let manifest = dir.join("a.oecproj");
-    std::fs::write(&manifest, format!("{{\"layout\": {}}}", DB_LAYOUT + 1)).unwrap();
+    std::fs::write(&manifest, format!("{{\"layout\": {}}}", FOLDER_LAYOUT + 1)).unwrap();
     assert!(ProjectFolder::open(&manifest).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -560,43 +559,27 @@ fn removing_the_only_arrangement_removes_its_library_file() {
 }
 
 #[test]
-fn a_database_folder_is_refused_without_a_database() {
-    // No database is registered in the tests of core: split files beside `project.oecdb`
-    // are not the project, and nothing may be written next to it.
-    let dir = temp_dir("database-refused").join("plant");
+fn a_new_project_writes_no_database() {
+    let dir = temp_dir("no-database").join("plant");
     let prj = demo_project();
-    let folder = ProjectFolder::create(&dir, &prj).unwrap();
-    std::fs::write(dir.join(DB_FILE), b"SQLite format 3").unwrap();
-    std::fs::remove_file(dir.join("project.json")).unwrap();
-    assert!(folder.load().err().unwrap().contains("project.oecdb"));
-    assert!(folder.save(&prj).unwrap_err().contains("project.oecdb"));
-    assert!(folder.commit(&Changeset::between(None, &prj).unwrap()).unwrap_err().contains("project.oecdb"));
-    assert!(!dir.join("project.json").exists());
-}
-
-/// No database is registered in this test binary: the folder keeps split files.
-#[test]
-fn the_project_folder_store_conforms_on_split_files() {
-    assert!(database().is_none());
-    let dir = temp_dir("store-split");
-    let demo = demo_project();
-    let (count, path) = (std::cell::Cell::new(0), |n: usize| dir.join(n.to_string()).join("Plant.oecproj"));
-    conformance::suite(
-        &demo,
-        |prj| {
-            count.set(count.get() + 1);
-            ProjectFolderStore::create(&path(count.get()), prj).unwrap()
-        },
-        |_| ProjectFolderStore::open(&path(count.get())).unwrap(),
-    );
-    count.set(100);
-    conformance::foreign_change(
-        &demo,
-        |prj| {
-            count.set(count.get() + 1);
-            ProjectFolderStore::create(&path(count.get()), prj).unwrap()
-        },
-        |_, page, theirs| std::fs::write(path(count.get()).parent().unwrap().join(page), theirs).unwrap(),
-    );
-    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("Plant.oecproj");
+    let mut store = ProjectFolderStore::create(&manifest, &prj).unwrap();
+    store.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    store.save(&edited).unwrap();
+    let all: Vec<String> = walk(&dir).iter().map(|p| rel_path(&dir, p)).collect();
+    assert!(all.iter().all(|f| !f.contains("oecdb") && !f.ends_with(".split.bak")), "{all:?}");
+    assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
+    let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
+    let ignored: Vec<&str> = ignore.lines().filter(|l| !l.starts_with('#')).collect();
+    for entry in ["journal/", ".cache/", ".session/", ".save/", ".lock", "output/", "backup.oecz"] {
+        assert!(ignored.contains(&entry), "{entry} is ignored");
+    }
+    assert!(ignored.iter().all(|l| !l.contains("history")), "history/ is committed");
+    let attributes = std::fs::read_to_string(dir.join(".gitattributes")).unwrap();
+    assert!(attributes.lines().any(|l| l == "history/** -text") && attributes.lines().any(|l| l == "*.jsonl -text"));
+    assert!(!attributes.contains("oecdb") && !ignore.contains("oecdb"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
