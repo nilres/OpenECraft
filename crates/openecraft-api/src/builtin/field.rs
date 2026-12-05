@@ -310,6 +310,7 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             kind,
             part: a.str("part").map(String::from).unwrap_or_default(),
             count: int_in(a, "count", 1, u32::MAX.into())?.unwrap_or(1) as u32,
+            at_device: Default::default(),
         };
         let out = serde_json::to_value(&acc).unwrap_or(Value::Null);
         prj.field.accessories.push(acc);

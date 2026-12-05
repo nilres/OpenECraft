@@ -141,7 +141,7 @@ pub(super) fn harness_pane(session: &mut Session, st: &mut HarnessUi, ui: &mut e
             let stale = harness::stale(&session.prj, an);
             ui.collapsing(tr_fmt!("Connections ({})", session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.len()).unwrap_or(0)), |ui| {
                 egui::ScrollArea::vertical().id_salt("hlist").max_height(160.0).show(ui, |ui| {
-                    for k in session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.clone()).unwrap_or_default() {
+                    for k in session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.iter().map(harness::texts).collect()).unwrap_or_else(Vec::new) {
                         ui.horizontal(|ui| {
                             ui.monospace(format!("{} – {}", k[0], k[1]));
                             if stale.iter().any(|(t, c)| *t == tag && *c == k) {

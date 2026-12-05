@@ -1,0 +1,22 @@
+# Writes of `x.device` and `x.at` outside tests, per file (checked by openecraft/src/conventions/tests.rs; the counts may only fall).
+# The device of a harness end and the end of a cable accessory are set with `End::set_device` and `Accessory::set_at` (plan 2.2b PR 3);
+# the names are common, so the other holders of a `device` or an `at` are counted too.
+crates/openecraft-api/src/builtin/buildings.rs 1
+crates/openecraft-api/src/builtin/pages.rs 1
+crates/openecraft-api/src/builtin/plc.rs 1
+crates/openecraft-canvas/src/panel_ui.rs 1
+crates/openecraft-canvas/src/panel_ui/view3d.rs 1
+crates/openecraft-client/src/vault.rs 1
+crates/openecraft-core/src/aml.rs 2
+crates/openecraft-core/src/engine/object.rs 1
+crates/openecraft-core/src/identity.rs 3
+crates/openecraft-core/src/model.rs 1
+crates/openecraft-core/src/model/device_ref.rs 1
+crates/openecraft-core/src/model/field.rs 1
+crates/openecraft-core/src/model/harness.rs 1
+crates/openecraft-core/src/model/panel.rs 2
+crates/openecraft-core/src/panel/assembly.rs 2
+crates/openecraft-core/src/routing3d/bundles.rs 1
+crates/openecraft-core/src/storage/merge.rs 2
+crates/openecraft-scan/src/pdf.rs 3
+openecraft/src/app/installation_ui.rs 9

@@ -242,7 +242,7 @@ fn dressed() -> Project {
     h.protections.push(Protection { id: "P1".into(), kind: ProtectionKind::Tape, part: "TAPE-19".into(), segment: String::new(), start: 0.0, end: 1.0 });
     h.protections.push(Protection { id: "P2".into(), kind: ProtectionKind::CorrugatedTube, part: String::new(), segment: seg.clone(), start: 0.2, end: 0.8 });
     h.fixings.push(Fixing { id: "F1".into(), kind: FixingKind::CableTie, part: "TIE-200".into(), segment: seg, location: 0.5 });
-    let device = h.nodes.iter().find(|n| !n.connectors.is_empty()).unwrap().connectors[0].clone();
+    let device = h.nodes.iter().find(|n| !n.connectors.is_empty()).unwrap().connectors[0].to_string();
     h.ends.push(End { device: device.clone(), terminal: "CRIMP-1".into(), seal: "SEAL-1".into(), cavity_plug: "PLUG-1".into(), strip: 5.0, usage: "dangler".into(), ..Default::default() });
     for (kind, part) in [(PartKind::Accessory, "LABEL-1"), (PartKind::CoPack, "BAG-1"), (PartKind::Assembly, "BRK-1"), (PartKind::Component, "DIODE-1")] {
         h.parts.push(ExtraPart { kind, part: part.into(), count: 2, description: "extra".into(), node: node.clone() });

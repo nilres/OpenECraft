@@ -36,6 +36,7 @@ A device name names row {}, which the file lacks	Ein Betriebsmittelname nennt di
 A device tag must not be empty	Ein Betriebsmittelkennzeichen darf nicht leer sein	Un repère d'appareil ne doit pas être vide	Una designación de dispositivo no debe estar vacía
 A fax image of the PDF file cannot be read	Ein Faxbild der PDF-Datei kann nicht gelesen werden	Une image fax du fichier PDF ne peut pas être lue	No se puede leer una imagen de fax del archivo PDF
 A global replacement table has no next level to fall back to	Eine globale Ersetzungstabelle hat keine nächste Ebene, auf die sie zurückfallen könnte	Une table de remplacement globale n'a pas de niveau suivant vers lequel se replier	Una tabla de sustitución global no tiene un nivel siguiente al que recurrir
+A harness or a cable accessory shows a tag other than the name of its device	Ein Kabelbaum oder ein Kabelzubehör zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Un faisceau ou un accessoire de câble affiche un repère autre que le nom de son appareil	Un mazo o un accesorio de cable muestra una designación distinta del nombre de su aparato
 A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	Una capa necesita un nombre
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
@@ -839,6 +840,7 @@ Harness {}: the id {} is used more than once	Kabelbaum {}: die ID {} wird mehrfa
 Harness {}: the location of {} is outside the segment (0 … 1)	Kabelbaum {}: die Position von {} liegt außerhalb des Segments (0 … 1)	Faisceau {} : la position de {} est hors du segment (0 … 1)	Mazo {}: la posición de {} está fuera del segmento (0 … 1)
 Harness {}: wire {} ({} – {}) has no way through the segments	Kabelbaum {}: Leitung {} ({} – {}) hat keinen Weg durch die Segmente	Faisceau {} : le fil {} ({} – {}) n'a aucun chemin à travers les segments	Mazo {}: el cable {} ({} – {}) no tiene camino por los segmentos
 Harness {}: {} lies on segment {}, which does not exist	Kabelbaum {}: {} liegt auf Segment {}, das nicht existiert	Faisceau {} : {} se trouve sur le segment {}, qui n'existe pas	Mazo {}: {} está en el segmento {}, que no existe
+Harnesses and cable accessories bound to the device of their tag	Kabelbäume und Kabelzubehör an das Betriebsmittel ihres Kennzeichens gebunden	Faisceaux et accessoires de câble liés à l'appareil de leur repère	Mazos y accesorios de cable vinculados al aparato de su designación
 Harnesses in 3D (JT)	Kabelbäume in 3D (JT)	Faisceaux en 3D (JT)	Mazos en 3D (JT)
 Harnesses in 3D (SolidCraft)	Kabelbäume in 3D (SolidCraft)	Faisceaux en 3D (SolidCraft)	Mazos en 3D (SolidCraft)
 Harnesses in 3D (glTF)	Kabelbäume in 3D (glTF)	Faisceaux en 3D (glTF)	Mazos en 3D (glTF)

@@ -181,7 +181,7 @@ pub fn store(prj: &mut Project, an: &Analysis, tag: &str) -> Option<(usize, usiz
     let ws = super::wires(prj, an, tag);
     let t = derive(prj, an, &ws);
     let h = prj.harnesses.iter_mut().find(|h| h.tag == tag)?;
-    h.nodes = t.nodes.iter().map(|n| StoredNode { id: n.id.clone(), pos: n.pos.map(round), connectors: n.connectors.clone(), bend_radius: n.bend_radius }).collect();
+    h.nodes = t.nodes.iter().map(|n| StoredNode { id: n.id.clone(), pos: n.pos.map(round), connectors: n.connectors.iter().map(|d| d.as_str().into()).collect(), bend_radius: n.bend_radius }).collect();
     h.segments = t
         .segments
         .iter()
@@ -223,7 +223,7 @@ fn finish(source: Source, nodes: Vec<Node>, mut segments: Vec<Segment>, routes: 
 }
 
 fn stored(h: &Harness, wires: &[HarnessWire]) -> Topology {
-    let nodes: Vec<Node> = h.nodes.iter().map(|n| Node { id: n.id.clone(), pos: n.pos, connectors: n.connectors.clone(), bend_radius: n.bend_radius }).collect();
+    let nodes: Vec<Node> = h.nodes.iter().map(|n| Node { id: n.id.clone(), pos: n.pos, connectors: n.connectors.iter().map(|d| d.to_string()).collect(), bend_radius: n.bend_radius }).collect();
     let at = |id: &str| nodes.iter().position(|n| n.id == id);
     let segments: Vec<Segment> = h
         .segments

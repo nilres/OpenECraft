@@ -77,10 +77,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Cable, &mut h.tag);
         for c in &mut h.connections {
             for end in c.iter_mut() {
-                f(Kind::Pin, end);
+                f(Kind::Pin, end.parts_mut().0);
             }
         }
-        h.nodes.iter_mut().flat_map(|n| n.connectors.iter_mut()).for_each(|t| f(Kind::Device, t));
+        h.nodes.iter_mut().flat_map(|n| n.connectors.iter_mut()).for_each(|t| f(Kind::Device, t.parts_mut().0));
         for e in &mut h.ends {
             f(Kind::Device, &mut e.device);
         }

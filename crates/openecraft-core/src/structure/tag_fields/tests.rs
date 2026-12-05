@@ -62,6 +62,7 @@ const VISITED: &[&str] = &[
     "PvString.inverter",
     "Electrode.busbar",
     "Node.connectors",
+    "Harness.connections",
     "Enclosure.device_tag",
     "Enclosure.owner_device",
     "PanelItem.tag",
@@ -358,7 +359,7 @@ fn candidates() -> Vec<(String, String)> {
             } else if let Some(rest) = line.strip_prefix("pub ") {
                 let Some((name, ty)) = rest.split_once(':') else { continue };
                 let speaks = comment.split(|c: char| !c.is_alphanumeric()).any(|w| w == "tag" || w == "tags") || comment.contains("Device (");
-                if (ty.contains("String") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
+                if (ty.contains("String") || ty.contains("DeviceText") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
                     found.push((file.rsplit(['/', '\\']).next().unwrap().to_string(), format!("{current}.{name}")));
                 }
             }
