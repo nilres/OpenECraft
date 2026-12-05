@@ -1204,6 +1204,7 @@ Freestanding PV array {}: {} modules, {} kWp	Freiflächenanlage {}: {} Module, {
 Freestanding PV arrays	Freiflächenanlagen	Champs photovoltaïques au sol	Campos fotovoltaicos sobre suelo
 Freeze all routes	Alle Verlegungen einfrieren	Figer tous les tracés	Congelar todos los recorridos
 Freeze route	Verlegung einfrieren	Figer le tracé	Congelar el recorrido
+Freeze the value of the format as a value of its own	Wert des Formats als eigenen Wert einfrieren	Figer la valeur du format comme valeur propre	Congelar el valor del formato como valor propio
 From / to	Von / nach	De / à	De / a
 From a template file…	Aus einer Vorlagendatei…	À partir d'un fichier modèle…	Desde un archivo de plantilla…
 From image…	Aus Bild…	Depuis une image…	Desde imagen…
