@@ -258,7 +258,8 @@ potentiel.
 
 Sélectionner / sélectionner par fenêtre / déplacer avec des fils qui suivent et restent
 orthogonaux, pivoter, refléter, copier / couper / coller (par le presse-papiers, les
-appareils reçoivent de nouveaux repères), annuler / rétablir, textes, accrochage à la
+appareils reçoivent de nouveaux repères ; sur une autre page aux coordonnées d'où ils ont
+été copiés, sur leur propre page au pointeur), annuler / rétablir, textes, accrochage à la
 grille, déplacement de la vue et zoom. Un fil attaché à quelque chose qui se déplace
 garde sa direction : un coin ou une jonction à son extrémité éloignée y glisse le long du
 fil (une jonction sur un rail de potentiel reste sur le rail), sinon le fil reçoit un
@@ -400,7 +401,8 @@ l'autre côté, au-dessus ou au-dessous, selon ce qui est le premier dégagé de
 de fils avec toutes ses lignes, renvois compris. Le repère d'une fonction située juste à
 côté d'une fonction du même appareil dans la même rangée (comme des parafoudres dessinés
 pôle par pôle) est montré une seule fois, à la première d'entre elles, comme le repère de
-bornier d'une rangée de bornes. Un bloc de repère placé à la main reste où il est.
+bornier d'une rangée de bornes et le repère de connecteur d'une rangée de broches et de
+douilles. Un bloc de repère placé à la main reste où il est.
 
 ## Rechercher
 

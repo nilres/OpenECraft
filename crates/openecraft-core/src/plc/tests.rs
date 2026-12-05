@@ -357,6 +357,47 @@ fn plcnext_export_matches_the_expected_file() {
 }
 
 #[test]
+fn plcnext_data_types_are_plcopen_elements() {
+    assert_eq!(plcopen_type("Int"), "<INT/>");
+    assert_eq!(plcopen_type(" real "), "<REAL/>");
+    assert_eq!(plcopen_type("String"), "<string/>");
+    assert_eq!(plcopen_type("WString"), "<wstring/>");
+    assert_eq!(plcopen_type("Time_of_day"), "<TOD/>");
+    assert_eq!(plcopen_type("Int 16"), "<derived name=\"Int 16\"/>");
+    assert_eq!(plcopen_type("ARRAY[0..3] OF INT"), "<derived name=\"ARRAY[0..3] OF INT\"/>");
+    assert_eq!(plcopen_type("Int<16>"), "<derived name=\"Int&lt;16&gt;\"/>");
+    // A free-text data type of a channel (the PLC table's Data type column).
+    let mut prj = Project::default();
+    prj.symbols.push(crate::symlib::UserSymbol {
+        key: "user:ai".into(),
+        func: crate::symbols::Func::Plc,
+        plc_channels: vec![crate::symbols::PlcChannelDef {
+            key: "ai".into(),
+            input: Some(true),
+            analog: true,
+            data_type: "Int".into(),
+            designation: "0".into(),
+            pins: vec![0],
+            signal_pin: Some(0),
+            ..Default::default()
+        }],
+        pins: vec![crate::symlib::UserPin { pos: crate::geom::p(0.0, 0.0), label: "1".into(), internal: false }],
+        ..Default::default()
+    });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:ai".into(), tag: "-A1".into(), pos: crate::geom::p(40.0, 20.0), pins: vec!["1".into()], ..Default::default() });
+    channels::set(&mut prj, 1, 0, "address", "%IW64").unwrap();
+    channels::set(&mut prj, 1, 0, "symbol", "Pressure").unwrap();
+    for (ty, element) in [("Int", "<INT/>"), ("Int 16", "<derived name=\"Int 16\"/>"), ("Int<16>", "<derived name=\"Int&lt;16&gt;\"/>"), ("String", "<string/>")] {
+        channels::set(&mut prj, 1, 0, "data_type", ty).unwrap();
+        let xml = plcnext_xml(&prj, &nl(&prj));
+        assert!(well_formed(&xml), "{xml}");
+        assert!(xml.contains(&format!("address=\"%IW64\">
+            <type>{element}</type>
+")), "{ty}: {xml}");
+    }
+}
+
+#[test]
 fn plcnext_registered_as_exporter() {
     assert!(crate::exporters::builtin().iter().any(|e| e.name == "plc_plcnext"));
 }

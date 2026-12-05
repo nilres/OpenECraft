@@ -163,6 +163,30 @@ los muestran.
   interruptores y fusibles (el lado de salida cuando ese es el que comparten los demás
   dispositivos: un regletero de entrada), cada borne como un conductor, y sigue los
   conductores a través de los primarios de los transformadores de corriente.
+- Las **pletinas de cobre** dobladas y taladradas (`add_copper_bar`, véase el informe
+  *Pletinas de cobre*) se colocan en su armario con `place_copper_bar`: el centro del
+  inicio de la pletina en una cara (`x`, `y` y `z`, la distancia a la cara; por defecto
+  la pletina se apoya en ella) o en un punto de conexión de un aparato (`to=-Q1:2`, en
+  la cara del aparato), la dirección de su primer tramo (`along`, por defecto `x`) y de
+  su anchura (`across`, por defecto aquella con la que un doblado hacia arriba gira la
+  pletina hacia el interior del armario: hacia arriba para una pletina a lo largo de x
+  en la placa de montaje) y, para una cantidad de varias pletinas iguales, el
+  desplazamiento de una a la siguiente (`pitch`; por defecto una junto a otra a lo ancho
+  de la pletina, a la distancia de las reglas de clase entre embarrados, si no a un
+  ancho; se colocan como máximo 16 pletinas). A qué están unidos sus extremos, la
+  identificación de un aparato o el nombre de otra pletina, se indica con `start_joint`
+  y `end_joint` (`to` une el inicio a su aparato). La distribución de montaje dibuja las
+  pletinas colocadas en su cara, la vista 3D y las exportaciones 3D (glTF, STEP, IFC, …)
+  las muestran dobladas como se fabrican, y las comprobaciones las toman como elementos
+  de la clase de colisión *Sistema de pletinas*: colisiones con los elementos, con las
+  demás pletinas y entre las pletinas iguales de una cantidad, con las paredes, el
+  espacio libre de la puerta, la placa de montaje y las chapas de los planos de montaje,
+  las distancias de las reglas de clases, las distancias de ventilación y el espacio de
+  servicio de los dispositivos. Un extremo unido no se comprueba frente a aquello a lo
+  que está unido en la longitud de su unión (hasta el borde lejano de sus agujeros de
+  extremo y de los agujeros de su tramo a menos de tres anchuras del extremo, como
+  mínimo la anchura de la pletina), ni la pletina frente a las holguras y las distancias
+  de clases de aquello a lo que está unida.
 - Páginas de distribución de montaje (vista de modelo 2D a escala con cotas) para
   impresión / SVG; las canaletas, los carriles de montaje y los sistemas de barras llevan
   una etiqueta con su sección y su longitud de corte (*60 × 100 mm, L = 940 mm*) en el
@@ -185,7 +209,8 @@ Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida
 holgura de puerta, montado sobre un recorte, dentro de la distancia que un dispositivo
 necesita por encima y por debajo según sus datos de artículo (`Clearance: 25 mm`); cuando
 un dispositivo tiene un modelo 3D, se comprueba la penetración de los **modelos**, no
-solo de sus cajas.
+solo de sus cajas. Las pletinas de cobre colocadas también se comprueban frente a los
+elementos y entre sí, un extremo unido no frente a aquello a lo que está unido.
 
 ## Puerta del armario
 
@@ -198,6 +223,24 @@ dispositivo (se notifica un recorte que lo sobrepasa) y, en 3D, frente al equipa
 la placa de montaje; sus hilos se tienden por encima de la bisagra; la página de
 distribución de montaje muestra la placa y cada cara con elementos (puerta, paredes
 laterales, pared trasera, techo, fondo) una junto a otra.
+
+Un dispositivo en la placa de montaje cuyo artículo tiene un recorte frontal (datos de
+artículo `Front cutout`, el primer patrón de taladrado adicional solo de recortes de un
+artículo de EPLAN) lo recibe en la puerta delante de él, donde el artículo lo tiene y
+girado con el dispositivo: el frente de un interruptor automático, un contador o un
+guardamotor que atraviesa la puerta. Figura en los patrones de taladrado, los planes de
+mecanizado y los datos CN de la puerta como los recortes de los dispositivos de puerta.
+El recorte de puerta de un artículo (`Door cutout`) es su recorte cuando se monta en la
+puerta, no delante de él en la placa.
+
+Un dispositivo cuyo artículo tiene otros patrones de taladrado (los de un artículo de
+EPLAN para conexión trasera o girado 90°) se monta con uno de ellos en *Patrón de
+taladrado* en sus propiedades (`pattern` de `set_panel_item`; el elemento lista los
+`patterns` de su artículo): sus taladros y recortes sustituyen a los del artículo en la
+cara, con el tamaño de taladro del artículo donde el patrón no tiene; un dispositivo en
+la puerta conserva su recorte de puerta cuando el patrón no tiene recortes. Un patrón que
+su artículo no tiene (o ya no tiene) se taladra con el propio del artículo, y las
+comprobaciones de fabricación lo advierten.
 
 La puerta lleva las bisagras a la izquierda o a la derecha (*Bisagras de la puerta* en
 las propiedades de la envolvente, `door_hinge` de `add_enclosure` / `set_enclosure`, dato
@@ -237,9 +280,14 @@ tamaño), donde se añaden, se modifican y se quitan.
 ## Modelos de envolventes de fabricante
 
 Una envolvente cuyo artículo es de un fabricante (no uno del catálogo integrado) con un
-modelo 3D de la anchura y la altura de la envolvente, como lo aportan los paquetes de
+modelo 3D del tamaño de la envolvente, como lo aportan los paquetes de
 envolventes del configurador de Rittal, muestra ese modelo en la vista 3D y en las
-exportaciones 3D en lugar del cuerpo, las paredes, la puerta y las placas genéricos. La
+exportaciones 3D en lugar del cuerpo, las paredes, la puerta y las placas genéricos. Un
+modelo mayor que la envolvente porque hay piezas que sobresalen de su cuerpo (pestañas de
+fijación, bisagras, manetas, cerraduras) también se usa: desplazado, nunca escalado, de
+modo que su cuerpo, reconocido por sus paredes exteriores, coincide con la envolvente; un
+modelo de otro tamaño no se usa: la comprobación *Modelos de envolventes de fabricante*
+avisa, y `add_enclosure` / `set_enclosure` lo indican (`model_not_used`). La
 puerta y lo que va montado en ella (hojas de bisagra, cerraduras, juntas), tal como los
 marca la macro del fabricante, son translúcidos y se abren con la puerta; un modelo sin
 esa marca abre su frente 20 mm. Los demás triángulos acompañan a la pared en cuyo plano
@@ -265,7 +313,9 @@ agujeros alargados de un carril perforado, la vista 3D muestra en ellos las cabe
 los tornillos o remaches y la lista de materiales los tornillos, tuercas o remaches
 ciegos. El informe *Patrón de taladrado* lista cada taladro y cada recorte de cada cara
 con su letra, sus cotas desde la esquina inferior izquierda de la cara (como los datos
-NC), su tamaño, su rosca y su operación. Una página *Patrón de taladrado* de una
+NC), su tamaño, su rosca y su operación; un taladro de diámetro liso
+(`Mounting holes: Ø6: …`) donde la placa lleva agujeros roscados es un *Agujero
+pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes

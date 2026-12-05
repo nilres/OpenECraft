@@ -307,7 +307,10 @@ without overwriting local catalog records. `Part.symbol` follows renamed definit
 Macro previews resolve bundled definitions before consulting the destination project.
 The
 `insert_macro` command accepts a native macro as a JSON string plus `page`, `x`
-and `y`. The editor, CLI and MCP expose the same command. Large CLI parameter
+and `y`. A macro with `autoconnect` (an EPLAN window macro, which holds no wires)
+draws the automatic connections between its own items, which belong to its macro box;
+the result counts them in `wires`.
+The editor, CLI and MCP expose the same command. Large CLI parameter
 objects can be supplied as `--json @parameters.json` to avoid shell argument limits.
 A macro may carry `properties`, the user defined property definitions its values use
 (optional; older macros have none). When a macro is inserted, the project setting
@@ -415,7 +418,9 @@ and parameter defaults remain unchanged.
 
 ### EPLAN window macros
 
-The drawing plugin accepts PXF window macro XML with `import_ema` (parameter `xml`). Its result lists native symbol definitions, function types, variant IDs, multi-device macros, and unresolved references. Reimport preserves locally edited definitions. The `place_part` command accepts an optional `variant` symbol key. The CLI and MCP file tool `import_eplan_symbols` reads an EMA, an EDZ, a companion article XML, or a vendor folder with a selected part number.
+The drawing plugin accepts PXF window macro XML with `import_ema` (parameter `xml`). Its result lists native symbol definitions, function types, variant IDs, multi-device macros, and unresolved references. Reimport preserves locally edited definitions. The `place_part` command accepts an optional `variant` symbol key. The CLI and MCP file tool `import_eplan_symbols` reads an EMA, an EDZ, a companion article XML, or a vendor folder with a selected part number; without a part number it imports every window macro below the folder, with one report per file. The symbol library holds no 3D models: a 3D window macro on its own gives its model to the project part named with `part`, otherwise its size is only reported. A 2D window macro does not use `part`.
+
+`import_eplan_symbol_definitions` (drawing plugin) reads the symbol definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` of an EPLAN project export (parameter `xml`, the PXF text). `symbols` names them (`IEC_symbol/20/0`, `IEC_symbol/20` for all variants); without it the command reads the masters the project's parts' macros could not map that have no definition yet, and with `refresh` also the project's definitions. Its result lists the `keys` read, the `added` count, the `replaced` keys and the symbols `not_found`. `import_eplan_symbols` passes a project export file to it.
 
 `product_designation_fields` advertises `Prim::Field` kind `{"Product":N}`. It displays the final N product designation levels of the current instance tag, excluding function and location aspects; zero behaves as one. The field updates after renaming and survives symbol-library and project serialization. The symbol editor exposes the level count; plugins use the same serialized primitive through symbol definitions. Hosts without this feature cannot load these field variants.
 
@@ -752,13 +757,15 @@ with a base64 PNG or JPEG fitted into the rectangle `a`..`b` keeping its aspect 
 Without `picture` the element shows `info.logo` (same shape as `picture`), the project
 logo that the cover page also shows: above the project name, or fitted into
 `info.cover_logo` (`x`, `y`, `width`, `height` in mm from the top left corner of the
-drawing area; command `set_cover_logo`). `Text` elements take optional `bold`, `italic` and
-`angle` (degrees, counter-clockwise). Placeholders `{page.previous}`, `{page.next}` and
+drawing area; command `set_cover_logo`). `Text` elements take optional `bold`, `italic`,
+`angle` (degrees, counter-clockwise) and `width_factor` (0.1 … 10, left out: 1). Placeholders `{page.previous}`, `{page.next}` and
 `{rev.N.name|date|author|description}` (N-th last released revision) are filled like the
 others. The shared commands `list_title_blocks`, `set_title_block` (elements as
-`items: {"items": [...]}`), `delete_title_block`, `set_default_title_block` and
-`set_page` (`title_block`) edit them; the command line adds `add_title_block_image`
-and `set_project_info` (`logo`) for image files.
+`items: {"items": [...]}`), `delete_title_block`, `set_default_title_block`,
+`title_block_from_dxf` (read from the `content` of a DXF drawing) and `set_page`
+(`title_block`) edit them; the command line adds `add_title_block_image` and
+`set_project_info` (`logo`) for image files and `title_block_from_file` for a title
+block read from a DXF or DWG file.
 
 ### Form conditions, styles, QR codes and stamps
 
@@ -776,6 +783,11 @@ Hosts advertising `form_customization` accept these further fields of
   own title block, else the one of its type, of its frame, the project default, Standard.
   `forms.frames[].title_height` is the height the frame keeps for its title block in mm
   on a 400 mm wide border (left out or 0: 32 mm), e.g. 16 for a one-row title block.
+  `forms.frames[].margin_y` is the distance of the border from the top and bottom
+  paper edges (left out: `margin`, then the distance on all sides); `right_strip` and
+  `bottom_strip` repeat the row labels right of the drawing area and the column labels
+  below it (left out: false). `set_frame` stores no `margin_y` for null or the value of
+  `margin`, and `list_frames` gives null for a frame without one.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   is a text drawn across every page by the state of the revision workflow; placeholders
   `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` and
@@ -785,7 +797,7 @@ Hosts advertising `form_customization` accept these further fields of
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`, `title_height`); `set_title_block` takes the new element fields. The form library
+(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`); `set_title_block` takes the new element fields. The form library
 (file and the parts server library `forms`, `GET` / `PUT /api/v1/libraries/forms`)
 also carries `frames`; the command line loads and publishes it with
 `parts_company_forms` (with `publish`).

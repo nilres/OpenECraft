@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Käännä vetämällä, zoomaa vierittämällä.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Piirrä piirikaavio ja anna potentiaaleille johdon väri ja poikkipinta-ala kohdassa Yhteydet › Potentiaalit.
 Drawing (DXF or DWG)	Piirustus (DXF tai DWG)
 Drawing electrical schematics with a collection of symbols	Sähköpiirikaavioiden piirtäminen symbolikokoelman avulla
+Drawing elements	Piirustuselementit
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Piirustukset: DXF- ja DWG-tiedostot tuodaan grafiikkana piirikaaviosivulle, ja jokaisen sivun voi viedä DXF- tai DWG-muodossa.
 Drawn by the SVG export of OpenECraft, as the project comes.	Piirretty OpenECraftin SVG-viennillä, sellaisena kuin projekti toimitetaan.
 EDZ and parts file viewer	EDZ- ja osatiedostojen katseluohjelma

@@ -60,6 +60,8 @@ Filter criteria	Suodatusehdot
 Fits these parts	Sopii näihin osiin
 Floor mounting	Lattia-asennus
 Forget saved token	Poista tallennettu tunniste
+Front cutout	Etuaukko
+Front cutouts	Etuaukot
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Osan tarjoamat toiminnot. Käytetään laitevalintaan, kosketinkuvaan (varakoskettimet), projektin tarkistukseen ja liitäntämerkintöjen määrittämiseen. Merkinnät luetellaan symbolin liitäntäjärjestyksessä välilyönneillä erotettuina.
 Generate from function template	Luo toimintomallista
 Group by	Ryhmittelyperuste
@@ -68,6 +70,7 @@ Identifying letter of devices using this part (K, Q, S …)	Tätä osaa käyttä
 Import STL / OBJ / STEP / IGES / IFC / JT…	Tuo STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Tuo SVG…
 Import its model…	Tuo sen malli…
+In the door in front of the part when it is mounted on the mounting plate	Ovessa osan edessä, kun se on asennettu asennuslevylle
 In the door, when they differ from the cutouts	Ovessa, kun ne poikkeavat aukoista
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN-osasiirron sisäiset arvot (0: määrittelemätön)
 Isometric view, everything shown	Isometrinen näkymä, kaikki näkyvissä

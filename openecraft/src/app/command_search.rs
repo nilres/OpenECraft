@@ -232,18 +232,29 @@ impl App {
         }
     }
 
-    /// The command line of the status bar: a name or an alias, Enter runs the best command.
+    /// The command line of the status bar: a name or an alias, Enter runs the best
+    /// command of the editor or of a plugin.
     pub(super) fn command_line_field(&mut self, ui: &mut egui::Ui) {
+        use openecraft_shell::command_line::{self, Hit};
         let ctx = ui.ctx().clone();
-        let best = openecraft_shell::command_line::best(&self.search.line, |d| tr(d.title).to_string());
+        let plugin_cmds: Vec<openecraft_api::Command> = if self.search.line.trim().is_empty() { Vec::new() } else { self.plugin_groups().into_iter().flat_map(|(_, c)| c).collect() };
+        let names: Vec<&str> = plugin_cmds.iter().map(|c| c.name.as_str()).collect();
+        let title = |hit: Hit| match hit {
+            Hit::Cmd(c) => tr(commands::def(c).title).to_string(),
+            Hit::Plugin(i) => super::ribbon_ui::humanize(&plugin_cmds[i].name),
+        };
+        let best = command_line::best(&self.search.line, |d| tr(d.title).to_string(), &names);
         let r = ui
             .add(egui::TextEdit::singleline(&mut self.search.line).desired_width(110.0).hint_text(tr("Command…")))
-            .on_hover_text(tr(commands::def(Cmd::CommandLine).tip));
+            .on_hover_text(match self.editor.shortcuts.cmd_text(Cmd::CommandLine) {
+                keys if keys.is_empty() => tr(commands::def(Cmd::CommandLine).tip).to_string(),
+                keys => format!("{} ({keys})", tr(commands::def(Cmd::CommandLine).tip)),
+            });
         if std::mem::take(&mut self.search.line_focus) {
             r.request_focus();
         }
-        if let Some(c) = best.filter(|_| r.has_focus()) {
-            ui.weak(format!("> {}", tr(commands::def(c).title)));
+        if let Some(hit) = best.filter(|_| r.has_focus()) {
+            ui.weak(format!("> {}", title(hit)));
         }
         // egui drops the focus on Esc before the field runs, so it shows as a lost focus.
         if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
@@ -252,10 +263,13 @@ impl App {
         if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
             let text = std::mem::take(&mut self.search.line);
             // The text may have changed in this frame, after `best` was computed.
-            let best = openecraft_shell::command_line::best(&text, |d| tr(d.title).to_string());
-            match best {
-                Some(c) if self.cmd_enabled(c) => self.run(&ctx, c),
-                Some(c) => self.notify(&ctx, tr_fmt!("{} is not available now", tr(commands::def(c).title))),
+            let plugin_cmds: Vec<openecraft_api::Command> = self.plugin_groups().into_iter().flat_map(|(_, c)| c).collect();
+            let names: Vec<&str> = plugin_cmds.iter().map(|c| c.name.as_str()).collect();
+            match command_line::best(&text, |d| tr(d.title).to_string(), &names) {
+                Some(Hit::Cmd(c)) if self.cmd_enabled(c) => self.run(&ctx, c),
+                Some(Hit::Cmd(c)) => self.notify(&ctx, tr_fmt!("{} is not available now", tr(commands::def(c).title))),
+                Some(Hit::Plugin(i)) if self.plugin_commands_enabled() => self.start_plugin_command(plugin_cmds[i].clone()),
+                Some(Hit::Plugin(i)) => self.notify(&ctx, tr_fmt!("{} is not available now", super::ribbon_ui::humanize(&plugin_cmds[i].name))),
                 None if text.trim().is_empty() => {}
                 None => self.notify(&ctx, tr_fmt!("Unknown command: {}", text.trim())),
             }
