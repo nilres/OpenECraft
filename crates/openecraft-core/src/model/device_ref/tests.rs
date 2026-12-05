@@ -465,6 +465,20 @@ fn renaming_a_cable_that_shares_its_tag_with_a_device_leaves_the_device() {
 }
 
 #[test]
+fn two_cables_with_one_id_keep_the_texts_of_their_holders() {
+    let mut prj = cabled_project();
+    let w1 = cable_id(&prj, "-WT1");
+    prj.cables.iter_mut().find(|c| c.tag == "-WT2").unwrap().id = w1;
+    let texts = |prj: &Project| cable_holders(prj).into_iter().map(|h| h.1).collect::<Vec<_>>();
+    let before = texts(&prj);
+    prj.sync_device_ids();
+    prj.settle_device_refs();
+    assert_eq!(texts(&prj), before);
+    assert!(cable_holders(&prj).iter().filter(|h| h.1.starts_with("-WT")).all(|h| h.2.is_none()));
+    assert!(prj.refs_agree().1);
+}
+
+#[test]
 fn entering_an_existing_cable_tag_joins_that_cable_and_a_new_tag_stays_unbound() {
     let mut prj = cabled_project();
     let w2 = cable_id(&prj, "-WT2");

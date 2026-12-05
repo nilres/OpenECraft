@@ -329,9 +329,16 @@ impl<'a> Cables<'a> {
         self.maps.get_or_init(|| {
             let mut by_tag = std::collections::HashMap::with_capacity(self.cables.len());
             let mut by_id = std::collections::HashMap::with_capacity(self.cables.len());
+            let mut shared = std::collections::HashSet::new();
             for c in self.cables.iter().filter(|c| c.id != 0) {
+                if by_id.insert(c.id, c.tag.as_str()).is_some() {
+                    shared.insert(c.id);
+                }
+            }
+            // An id of two cables binds no holder: they stay with their texts.
+            by_id.retain(|id, _| !shared.contains(id));
+            for c in self.cables.iter().filter(|c| by_id.contains_key(&c.id)) {
                 by_tag.entry(c.tag.as_str()).or_insert(c.id);
-                by_id.insert(c.id, c.tag.as_str());
             }
             (by_tag, by_id)
         })
