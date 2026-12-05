@@ -92,6 +92,23 @@ fn closing_the_last_pane_of_a_window_closes_it() {
 }
 
 #[test]
+fn the_close_button_of_a_window_closes_its_panes() {
+    // #469: the symbol editor came back as a tab of the main window.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Tool(ToolPane::SymbolEditor)).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::Reports), a);
+    let b = w.open(&mut main, Pane::Navigator(LeftTab::Devices)).unwrap();
+    w.discard(a);
+    assert_eq!(w.ids(), vec![b], "the other window stays");
+    for p in [Pane::Tool(ToolPane::SymbolEditor), Pane::Tool(ToolPane::Reports)] {
+        assert!(dock::find(&main, p).is_none(), "{p:?} closed, not docked");
+        assert_eq!(w.find(p), None);
+    }
+    assert_once(&main, &w);
+}
+
+#[test]
 fn saved_windows_are_read_and_tidied() {
     let mut main = default_tree_for(Workspace::Panel);
     let mut w = PaneWindows::default();
