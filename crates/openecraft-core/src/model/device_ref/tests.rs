@@ -448,6 +448,23 @@ fn a_device_and_a_cable_sharing_one_tag_stay_apart() {
 }
 
 #[test]
+fn renaming_a_cable_that_shares_its_tag_with_a_device_leaves_the_device() {
+    let mut prj = cabled_project();
+    let mut s = symbols(&prj).find(|s| !s.tag.is_empty() && !s.is_cable_symbol()).unwrap().clone();
+    s.id = prj.new_id();
+    s.set_tag("-WT1");
+    prj.pages[0].symbols.push(s);
+    prj.sync_device_ids();
+    let device = prj.names["-WT1"];
+    let cable = cable_id(&prj, "-WT1");
+    crate::ops::rename_project_cable(&mut prj, cable, "-WT1C").unwrap();
+    assert!(all_agree(&prj));
+    assert_eq!(prj.names.get("-WT1"), Some(&device));
+    assert!(symbols(&prj).any(|s| s.tag == "-WT1" && s.device.id() == Some(device)));
+    assert!(!symbols(&prj).any(|s| s.tag == "-WT1C" && !s.is_cable_symbol()));
+}
+
+#[test]
 fn entering_an_existing_cable_tag_joins_that_cable_and_a_new_tag_stays_unbound() {
     let mut prj = cabled_project();
     let w2 = cable_id(&prj, "-WT2");
