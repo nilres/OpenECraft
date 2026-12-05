@@ -830,6 +830,41 @@ fn the_layout_text_guard_counts_writes_only() {
     assert_eq!(field_text_writes("e.device_tag = x;\nif a.device_tag == b {}\nlet d = &mut e.device_tag;\nf.device_tag.clear();", ".device_tag", false), 2);
 }
 
+/// The ratchet of the device texts of the harnesses and the cable accessories
+/// (`harness_text.txt`, plan 2.2b PR 3): the device of a harness end (`End::device`) and the end
+/// of a cable accessory (`Accessory::at`) are derived from the name rows of their devices, set
+/// through `End::set_device` and `Accessory::set_at`; assignments and `clear()` of any `.device`
+/// and `.at` are counted per file, as the names are common. The connectors and connection points
+/// of a harness are `DeviceText`s, whose text is private.
+const HARNESS_TEXT_WRITES: &str = include_str!("harness_text.txt");
+
+#[test]
+fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            (display(&p), field_text_writes(&text, ".device", false) + field_text_writes(&text, ".at", false))
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES));
+    assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:
+{}", problems.join("
+"));
+}
+
+#[test]
+fn the_harness_text_guard_counts_writes_only() {
+    assert_eq!(field_text_writes("e.device = x;
+if a.at == b {}
+let d = &mut e.at;
+f.at.clear();
+g.device_ref = r;", ".at", false) + field_text_writes("e.device = x;
+g.device_ref = r;", ".device", false), 2);
+}
+
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
 /// without `Report::reads` is wrapped and counts as reading everything. One that is not
 /// on the list fails the test, so does one on the list that declares its reads now.

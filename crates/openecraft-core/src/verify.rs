@@ -145,7 +145,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     if !prj.device_tables_agree() {
         push(Severity::Warning, tr("Rows of the device tables are not kept under the ids of their device names").to_string(), None, true);
     }
-    let (devices_agree, cables_agree, layout_agrees) = prj.refs_agree();
+    let (devices_agree, cables_agree, layout_agrees, harnesses_agree) = prj.refs_agree();
     if !devices_agree {
         push(Severity::Warning, tr("A symbol shows a tag other than the name of its device").to_string(), None, true);
     }
@@ -154,6 +154,9 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     }
     if !layout_agrees {
         push(Severity::Warning, tr("An enclosure or panel item shows a tag other than the name of its device").to_string(), None, true);
+    }
+    if !harnesses_agree {
+        push(Severity::Warning, tr("A harness or a cable accessory shows a tag other than the name of its device").to_string(), None, true);
     }
 
     // Device data.
@@ -254,8 +257,8 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         prj.adopt_device_ids();
         done.push(tr("Rows of the device tables moved under the ids of their device names").to_string());
     }
-    let (devices, cables, layout) = prj.refs_agree();
-    if !devices || !cables || !layout {
+    let (devices, cables, layout, harnesses) = prj.refs_agree();
+    if !devices || !cables || !layout || !harnesses {
         prj.bind_devices();
     }
     if !devices {
@@ -266,6 +269,9 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     }
     if !layout {
         done.push(tr("Enclosures and panel items bound to the device of their tag").to_string());
+    }
+    if !harnesses {
+        done.push(tr("Harnesses and cable accessories bound to the device of their tag").to_string());
     }
 
     let tags = used_tags(prj);

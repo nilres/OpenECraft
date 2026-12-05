@@ -718,12 +718,16 @@ impl App {
                         }
                     });
                     let shown = if a.at.is_empty() { tr("both ends").to_string() } else { a.at.clone() };
+                    let mut at = a.at.clone();
                     egui::ComboBox::from_id_salt(("fae", i)).width(90.0).selected_text(shown).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut a.at, String::new(), tr("both ends"));
+                        ui.selectable_value(&mut at, String::new(), tr("both ends"));
                         for e in ends(&a.cable).into_iter().flatten() {
-                            ui.selectable_value(&mut a.at, e.clone(), e);
+                            ui.selectable_value(&mut at, e.clone(), e);
                         }
                     });
+                    if at != a.at {
+                        a.set_at(at);
+                    }
                     egui::ComboBox::from_id_salt(("fak", i)).selected_text(a.kind.title()).show_ui(ui, |ui| {
                         for k in AccessoryKind::ALL {
                             ui.selectable_value(&mut a.kind, k, k.title());
