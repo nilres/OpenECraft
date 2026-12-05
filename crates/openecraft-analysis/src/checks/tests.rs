@@ -285,7 +285,6 @@ fn terminal_clamps_go_by_the_place_of_their_pins() {
 fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> {
     match name {
         "devices" => check(prj, &an.index, &an.netlist),
-        "cable_sizing" => openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections),
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
         "structure" => {
@@ -320,7 +319,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "twin_ferrules", "structure", "devices", "single_line"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
