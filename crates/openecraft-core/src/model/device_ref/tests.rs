@@ -506,7 +506,7 @@ fn a_cable_text_that_bypassed_the_setter_is_repaired() {
     assert!(!prj.refs_agree().1);
     let done = crate::verify::repair(&mut prj);
     assert!(prj.refs_agree().1);
-    assert!(done.iter().any(|d| d == "Wires and cable definitions bound to the cable of their tag"), "{done:?}");
+    assert!(done.iter().any(|d| d == "Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag"), "{done:?}");
 }
 
 #[test]

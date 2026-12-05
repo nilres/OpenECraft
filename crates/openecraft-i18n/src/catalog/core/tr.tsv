@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	Programın sonunda bir değer bekleniyor
 A value expected instead of {}	{} yerine bir değer bekleniyor
 A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı veya kablo tanımı kablosunun adından farklı bir etiket gösteriyor
 A0 landscape	A0 yatay
 A1 landscape	A1 yatay
 A2 landscape	A2 yatay
@@ -2121,6 +2122,7 @@ Wire no.	Tel no.
 Wire number {} is used for {} different potentials	Tel numarası {}, {} farklı potansiyel için kullanılıyor
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları ve kablo tanımları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler
 Wiring machine	Kablo işleme makinesi
 Wiring machine job list (CSV)	Kablo işleme makinesi iş listesi (CSV)

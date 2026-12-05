@@ -35,6 +35,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
 A whole number expected instead of {}	{} ではなく整数が必要です
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -2074,6 +2075,7 @@ Wire no.	電線番号
 Wire number {} is used for {} different potentials	電線番号 {} が {} 個の異なる電位に使用されています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)

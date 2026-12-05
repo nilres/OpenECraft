@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	A program végén érték várható
 A value expected instead of {}	{} helyett érték várható
 A whole number expected instead of {}	{} helyett egész szám várható
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Egy vezeték, kábelszimbólum, összeköttetés-definíció vagy kábeldefiníció a kábele nevétől eltérő azonosítót mutat
 A0 landscape	A0 fekvő
 A1 landscape	A1 fekvő
 A2 landscape	A2 fekvő
@@ -2122,6 +2123,7 @@ Wire no.	Vezetékszám
 Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} különböző potenciálhoz használják
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók és kábeldefiníciók az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek
 Wiring machine	Huzalfeldolgozó automata
 Wiring machine job list (CSV)	Huzalfeldolgozó automata feladatlistája (CSV)
