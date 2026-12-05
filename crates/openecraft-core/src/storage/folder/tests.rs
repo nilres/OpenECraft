@@ -53,7 +53,7 @@ fn projects_round_trip_through_a_folder() {
     std::fs::write(&attributes, "# mine\n").unwrap();
     save(&index, &back).unwrap();
     assert_eq!(std::fs::read_to_string(&attributes).unwrap(), "# mine\n");
-    assert!(list(&index).unwrap().1.is_empty() && !dir.join("plant").join(JOURNAL).exists());
+    assert!(list(&fsys::Native, &index).unwrap().1.is_empty() && !dir.join("plant").join(JOURNAL).exists());
 }
 
 #[test]
@@ -181,7 +181,7 @@ fn a_save_keeps_what_another_program_changed() {
         change(&dir.join(&name), &files[&name]);
     }
     change(&index, &files[INDEX]);
-    let device = list(&index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && !files.contains_key(&file.name)).unwrap();
+    let device = list(&fsys::Native, &index).unwrap().0.into_iter().find(|file| file.name.starts_with("data/devices/") && !files.contains_key(&file.name)).unwrap();
     std::fs::remove_file(&device.path).unwrap();
 
     // We changed another page and removed the document page with its file.
@@ -263,7 +263,7 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
     assert!(reads_as(&index, &old));
     // The next save clears what was left.
     assert_eq!(save(&index, &old).unwrap(), 0);
-    assert!(list(&index).unwrap().1.is_empty());
+    assert!(list(&fsys::Native, &index).unwrap().1.is_empty());
 
     // Stopped after the journal: the save is finished by the next access, also
     // when some files had taken their places already.
@@ -273,7 +273,7 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
     let first = file_path(&dir, &index, changed[0]);
     std::fs::rename(tmp_path(&first), &first).unwrap();
     assert!(reads_as(&index, &new));
-    assert!(!dir.join(JOURNAL).exists() && list(&index).unwrap().1.is_empty());
+    assert!(!dir.join(JOURNAL).exists() && list(&fsys::Native, &index).unwrap().1.is_empty());
     assert!(!dir.join(format!("pages/{}.json", removed.id)).exists());
     assert!(read(&index).unwrap() == wanted);
     // A journal that cannot be read is dropped.

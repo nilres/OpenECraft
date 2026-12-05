@@ -102,6 +102,48 @@ fn names_project_folder(text: &str) -> bool {
     text.lines().any(|l| !l.trim_start().starts_with("//") && names_it(l))
 }
 
+/// The modules of the project store read and write files through the file system layer
+/// (`fsys`, roadmap 3.30), so that every store runs on every implementation of it (the
+/// desktop, memory, later the browser's private file system and the phone apps).
+const STORE_MODULES: &[&str] = &[
+    "crates/openecraft-core/src/store.rs",
+    "crates/openecraft-core/src/store/",
+    "crates/openecraft-core/src/storage/folder.rs",
+    "crates/openecraft-core/src/working_copy.rs",
+];
+
+/// The file calls of the standard library a store module must not make: `std::fs`, and the
+/// methods of `Path` that ask the file system.
+fn file_calls(text: &str) -> Vec<String> {
+    const CALLS: &[&str] = &["std::fs", "fs::read", "fs::write", "File::", "OpenOptions", ".is_file()", ".is_dir()", ".exists()", ".try_exists(", ".metadata()", ".read_dir()", ".canonicalize()"];
+    text.lines()
+        .filter(|l| !l.trim_start().starts_with("//"))
+        .flat_map(|l| CALLS.iter().filter(move |c| l.contains(**c)).map(move |c| format!("{c} in `{}`", l.trim())))
+        .collect()
+}
+
+#[test]
+fn store_modules_call_files_only_through_the_file_system_layer() {
+    let mut found = Vec::new();
+    for file in all_rust_files() {
+        let name = display(&file);
+        if is_test_file(&file) || !STORE_MODULES.iter().any(|m| if m.ends_with('/') { name.starts_with(m) } else { name == *m }) {
+            continue;
+        }
+        let text = std::fs::read_to_string(&file).unwrap();
+        found.extend(file_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
+    }
+    assert!(found.is_empty(), "call files through `fs: &dyn FileSystem` (openecraft_core::fsys) instead:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_file_call_guard_finds_std_and_path_calls() {
+    assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 2);
+    assert_eq!(file_calls("if path.is_file() {").len(), 1);
+    assert!(file_calls("fs.read(&p)?; fs.is_file(&p); fsys::native();").is_empty(), "calls through the layer pass");
+    assert!(file_calls("    // std::fs::read").is_empty(), "comments pass");
+}
+
 /// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
 fn assert_pins_in_use(pins: &[&str], uses: impl Fn(&str) -> bool) {
     let stale: Vec<_> = pins.iter().filter(|name| !uses(&std::fs::read_to_string(root().join(name)).unwrap())).collect();
@@ -388,14 +430,14 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "model", "parallel"]),
-    ("store", &["archive", "model", "storage", "zip"]),
+    ("storage", &["archive", "document", "fsys", "model", "parallel"]),
+    ("store", &["archive", "fsys", "model", "storage", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["config", "formula", "model", "parts", "potentials", "sample", "structure"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
-    ("working_copy", &["model", "objectid"]),
+    ("working_copy", &["fsys", "model", "objectid"]),
     ("sample", &["electrofluid", "geom", "harness", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 

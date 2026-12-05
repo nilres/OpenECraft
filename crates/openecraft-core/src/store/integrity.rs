@@ -7,6 +7,7 @@
 //! on them. shortcut: SHA-256 as the rest of the folder code, not BLAKE3 yet (ADR 0015)
 
 use crate::archive;
+use crate::fsys::FileSystem;
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -27,8 +28,8 @@ pub struct Folded {
 }
 
 /// The hashes recorded in the folder, if any.
-pub fn read_hashes(dir: &Path) -> Option<BTreeMap<String, String>> {
-    let bytes = std::fs::read(dir.join(HASHES)).ok()?;
+pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<BTreeMap<String, String>> {
+    let bytes = fs.read(&dir.join(HASHES)).ok()?;
     serde_json::from_slice::<Folded>(&bytes).ok().map(|f| f.hashes)
 }
 

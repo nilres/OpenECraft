@@ -134,7 +134,7 @@ fn a_folder_exports_to_an_oec_file_that_still_opens() {
 }
 
 fn page_files(dir: &Path) -> Vec<PathBuf> {
-    walk(&dir.join("pages"))
+    walk(&fsys::Native, &dir.join("pages"))
 }
 
 #[test]
@@ -317,12 +317,12 @@ fn with_items() -> Project {
 }
 
 fn library_files(dir: &Path) -> Vec<String> {
-    walk(&dir.join("library")).iter().map(|p| rel_path(dir, p)).collect()
+    walk(&fsys::Native, &dir.join("library")).iter().map(|p| rel_path(dir, p)).collect()
 }
 
 fn disk(dir: &Path) -> BTreeMap<String, Vec<u8>> {
     // The daily backup is no file of the project.
-    walk(dir).iter().map(|p| (rel_path(dir, p), std::fs::read(p).unwrap())).filter(|(rel, _)| rel != integrity::BACKUP).collect()
+    walk(&fsys::Native, dir).iter().map(|p| (rel_path(dir, p), std::fs::read(p).unwrap())).filter(|(rel, _)| rel != integrity::BACKUP).collect()
 }
 
 /// Makes the folder look as an older version wrote it: the items in the data files.
@@ -387,7 +387,7 @@ fn a_folder_without_a_library_opens_and_migrates_on_save() {
     assert!(reopened.load().unwrap().project == prj);
     let saved = reopened.save(&prj).unwrap();
     assert!(saved.changed > 0 && saved.foreign == 0);
-    assert!(walk(&dir.join("data/parts")).is_empty() && library_files(&dir).len() > 3);
+    assert!(walk(&fsys::Native, &dir.join("data/parts")).is_empty() && library_files(&dir).len() > 3);
     assert!(folder.load().unwrap().project == prj);
     assert_eq!(folder.save(&prj).unwrap().changed, 0);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
@@ -570,7 +570,7 @@ fn a_new_project_writes_no_database() {
     edited.pages[0].name.push_str(" (edited)");
     store.commit(&Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
     store.save(&edited).unwrap();
-    let all: Vec<String> = walk(&dir).iter().map(|p| rel_path(&dir, p)).collect();
+    let all: Vec<String> = walk(&fsys::Native, &dir).iter().map(|p| rel_path(&dir, p)).collect();
     assert!(all.iter().all(|f| !f.contains("oecdb") && !f.ends_with(".split.bak")), "{all:?}");
     assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
@@ -583,6 +583,25 @@ fn a_new_project_writes_no_database() {
     assert!(attributes.lines().any(|l| l == "history/** -text") && attributes.lines().any(|l| l == "*.jsonl -text"));
     assert!(!attributes.contains("oecdb") && !ignore.contains("oecdb"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_store_on_a_memory_file_system_writes_nothing_to_disk() {
+    let memory = fsys::MemoryFs::shared();
+    let mem: Fs = memory.clone();
+    let dir = std::env::temp_dir().join(format!("openecraft-layout-{}-memory-only", std::process::id())).join("plant");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    let manifest = dir.join("Plant.oecproj");
+    let prj = demo_project();
+    let mut store = ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+    store.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let files = memory.files();
+    assert!(files.contains(&manifest) && files.contains(&dir.join("project.json")), "{files:?}");
+    assert!(ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project == edited);
+    assert!(!manifest.exists() && !dir.exists() && !dir.parent().unwrap().exists());
 }
 
 /// Seconds of noon on a day of December 2026.

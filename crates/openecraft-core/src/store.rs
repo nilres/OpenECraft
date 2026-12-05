@@ -7,6 +7,7 @@
 //! [`conformance`] suite.
 
 use crate::archive::Conversion;
+use crate::fsys::{self, Fs};
 use crate::model::{Page, Project};
 use crate::storage::{self, folder, Files};
 use openecraft_i18n::tr_fmt;
@@ -232,6 +233,7 @@ impl MemoryStore {
 /// A store backed by a split project folder: every commit makes the folder hold
 /// the files of the store (`storage::folder::write` writes only what differs).
 pub struct FolderStore {
+    fs: Fs,
     index: PathBuf,
     core: Core,
 }
@@ -239,14 +241,24 @@ pub struct FolderStore {
 impl FolderStore {
     /// Opens the project of an index file.
     pub fn open(index: &Path) -> Result<FolderStore, String> {
-        Ok(FolderStore { index: index.to_path_buf(), core: Core { files: folder::read(index)?, ..Default::default() } })
+        FolderStore::open_in(&fsys::native(), index)
+    }
+
+    /// [`FolderStore::open`] on the file system `fs`.
+    pub fn open_in(fs: &Fs, index: &Path) -> Result<FolderStore, String> {
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core: Core { files: folder::read_in(&**fs, index)?, ..Default::default() } })
     }
 
     /// Writes the project into the folder of the index file and opens it.
     pub fn create(index: &Path, prj: &Project) -> Result<FolderStore, String> {
+        FolderStore::create_in(&fsys::native(), index, prj)
+    }
+
+    /// [`FolderStore::create`] on the file system `fs`.
+    pub fn create_in(fs: &Fs, index: &Path, prj: &Project) -> Result<FolderStore, String> {
         let core = Core::from_project(prj)?;
-        folder::write(index, &core.files)?;
-        Ok(FolderStore { index: index.to_path_buf(), core })
+        folder::write_in(&**fs, index, &core.files)?;
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core })
     }
 }
 
@@ -290,7 +302,7 @@ impl ProjectStore for FolderStore {
         let mut next = Core { files: self.core.files.clone(), revision: self.core.revision, last: Saved::default() };
         let revision = next.apply(changes);
         self.core.last = Saved::default();
-        folder::write(&self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
+        folder::write_in(&*self.fs, &self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
         self.core = next;
         Ok(revision)
     }
