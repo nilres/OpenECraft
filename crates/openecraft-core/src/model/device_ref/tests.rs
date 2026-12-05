@@ -614,13 +614,25 @@ fn a_macro_inserted_from_another_project_binds_the_cable_holders_to_the_cables_o
 #[test]
 fn a_macro_fills_the_placeholders_of_the_cables_through_the_setters() {
     let (_, other) = cabled_clip();
+    use crate::model::{CableDef, ConnDef};
     let mut m = crate::macros::from_page(&other.pages[with_wires(&other)], "m");
+    m.clip.conn_defs.push(ConnDef::default());
+    m.clip.cable_defs.push(CableDef::default());
+    // Bound ids the text no longer names: filling the placeholders has to clear them.
     for w in m.clip.wires.iter_mut().filter(|w| !w.cable.is_empty()) {
-        w.set_cable("-WT{n}");
+        w.cable = "-WT{n}".into();
+        w.cable_ref = CableRef(99);
+    }
+    for (cable, r) in m.clip.conn_defs.iter_mut().map(|c| (&mut c.cable, &mut c.cable_ref)).chain(m.clip.cable_defs.iter_mut().map(|c| (&mut c.cable, &mut c.cable_ref))) {
+        *cable = "-WT{n}".into();
+        *r = CableRef(99);
     }
     assert!(m.placeholders().contains(&"n".to_string()));
     let clip = m.resolve(&[("n".to_string(), "7".to_string())].into());
-    assert!(clip.wires.iter().filter(|w| !w.cable.is_empty()).all(|w| w.cable == "-WT7" && w.cable_ref.id().is_none()));
+    let filled = |cable: &str, r: CableRef| cable == "-WT7" && r.id().is_none();
+    assert!(clip.wires.iter().filter(|w| !w.cable.is_empty()).all(|w| filled(&w.cable, w.cable_ref)));
+    assert!(!clip.conn_defs.is_empty() && clip.conn_defs.iter().all(|c| filled(&c.cable, c.cable_ref)));
+    assert!(!clip.cable_defs.is_empty() && clip.cable_defs.iter().all(|c| filled(&c.cable, c.cable_ref)));
 }
 
 #[test]
