@@ -116,8 +116,137 @@ fn a_report_asked_for_by_a_report_does_not_lock_up() {
         keywords: Vec::new(),
         run: Arc::new(move |prj, an| Ok((*an.report(prj, ReportId::new(&asked)).unwrap()).clone())),
         reads: None,
+        areas: Vec::new(),
+        stamp: None,
     });
     let prj = example("conveyor");
     let an = analysis(&prj, &mut QueryDb::default(), &reports);
     assert_eq!(*an.report(&prj, ReportId::new("outer")).unwrap(), *an.report(&prj, ReportId::new(&inner)).unwrap());
+}
+
+const DIAGRAMS: [ReportKind; 3] = [ReportKind::TerminalDiagram, ReportKind::TerminalStripOverview, ReportKind::DeviceConnections];
+
+/// An example with strips: the terminal diagram has rows.
+fn with_strips() -> (&'static str, Project) {
+    let e = openecraft_core::sample::EXAMPLES
+        .iter()
+        .find(|e| {
+            let prj = (e.build)();
+            let an = analysis(&prj, &mut QueryDb::default(), &builtin());
+            !an.report(&prj, ReportKind::TerminalDiagram).unwrap().rows.is_empty() && !an.report(&prj, ReportKind::DeviceConnections).unwrap().rows.is_empty()
+        })
+        .expect("an example with terminal strips");
+    (e.key, (e.build)())
+}
+
+#[test]
+fn the_diagram_reports_declare_their_reads_and_are_kept_by_what_they_do_not_read() {
+    let reports = builtin();
+    for k in DIAGRAMS {
+        assert!(reports.iter().find(|r| r.name == k.name()).unwrap().reads.is_some(), "{k:?} declares its reads");
+    }
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    let before: Vec<_> = DIAGRAMS.iter().map(|k| first.report(&prj, *k).unwrap()).collect();
+    assert_eq!(first.reports_computed(), 3);
+
+    // The info, the forms, the revisions, the report blocks and the counter of ids are not read; neither is
+    // another analysis of the same project.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.next_id += 10;
+    for _ in 0..2 {
+        let an = analysis(&prj, &mut cache, &reports);
+        for (k, old) in DIAGRAMS.iter().zip(&before) {
+            assert!(Arc::ptr_eq(old, &an.report(&prj, *k).unwrap()), "{k:?}");
+        }
+        assert_eq!(an.reports_computed(), 3);
+        assert!(an.reports_undeclared().is_empty());
+    }
+
+    // A page is read by all three.
+    prj.pages[0].description.push('x');
+    let an = analysis(&prj, &mut cache, &reports);
+    for k in DIAGRAMS {
+        an.report(&prj, k).unwrap();
+    }
+    assert_eq!(an.reports_computed(), 6);
+
+    // The project outside the pages (the strips with their spares) is read by the diagram and the overview.
+    let strip = openecraft_core::strips::strip_tags(&prj).into_iter().next().expect("a strip");
+    prj.strips.entry(strip.clone()).or_default().spares += 3;
+    let an = analysis(&prj, &mut cache, &reports);
+    let overview = an.report(&prj, ReportKind::TerminalStripOverview).unwrap();
+    assert!(overview.rows.iter().any(|r| r[0] == strip && r[4] == prj.strips.get(&strip).unwrap().spares.to_string()));
+    assert_eq!(an.reports_computed(), 7, "only the report that was asked for ran");
+    assert!(an.reports_undeclared().is_empty());
+}
+
+#[test]
+fn a_change_of_the_connections_recomputes_the_reports_that_read_them() {
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    let before = first.report(&prj, ReportKind::DeviceConnections).unwrap();
+    // A wire that connects two pins changes the connections and the table of the device connections.
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportKind::DeviceConnections).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+    assert_ne!(before.rows, after.rows);
+    assert_eq!(*after, (reports.iter().find(|r| r.name == ReportKind::DeviceConnections.name()).unwrap().run)(&prj, &an).unwrap());
+}
+
+/// A report that counts the connections, declaring `areas`.
+fn counting(name: &str, areas: Vec<openecraft_core::report_queries::Area>) -> Report {
+    use openecraft_core::table::Table;
+    Report {
+        name: name.into(),
+        title: openecraft_core::params::Text::Borrowed("Counting"),
+        keywords: Vec::new(),
+        run: Arc::new(|_, an| Ok(Table { rows: vec![vec![an.connections.len().to_string()]], ..Default::default() })),
+        reads: Some(Arc::new(|rd| Ok(Table { rows: vec![vec![rd.connections().len().to_string()]], ..Default::default() }))),
+        areas,
+        stamp: None,
+    }
+}
+
+#[test]
+fn a_report_that_reads_an_area_it_did_not_declare_is_never_stale_even_when_another_report_synced_it() {
+    use openecraft_core::report_queries::Area;
+    let mut reports = builtin();
+    reports.push(counting("wrong", vec![Area::Layout]));
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    // Another report syncs the connections first, so the read of "wrong" finds the input.
+    first.report(&prj, ReportKind::DeviceConnections).unwrap();
+    let before = first.report(&prj, ReportId::new("wrong")).unwrap();
+    assert!(first.reports_undeclared().iter().any(|(n, a)| n == "wrong" && *a == Area::Connections));
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    let an = analysis(&prj, &mut cache, &reports);
+    // Asked for alone after the edit: the table follows.
+    let after = an.report(&prj, ReportId::new("wrong")).unwrap();
+    assert_ne!(before.rows, after.rows);
+    assert_eq!(*after, (reports.last().unwrap().run)(&prj, &an).unwrap());
+    assert!(!an.reports_undeclared().is_empty());
+}
+
+#[test]
+fn a_report_that_declares_reads_without_areas_is_computed_again_with_every_analysis() {
+    let mut reports = builtin();
+    reports.push(counting("no_areas", Vec::new()));
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let before = analysis(&prj, &mut cache, &reports).report(&prj, ReportId::new("no_areas")).unwrap();
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportId::new("no_areas")).unwrap();
+    assert_ne!(before.rows, after.rows);
 }

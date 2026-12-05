@@ -99,10 +99,15 @@ name or one keyword, ignoring case, spaces and punctuation (`Report::matches`), 
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
-everything, so its table is computed again for every analysis, as before. A built-in
-report can set `Report::reads` (a function of a `Reader`, which gives the project through
-`project(&[Area::Layout, Area::Parts])`) to declare what it reads; its table is then kept
-while those areas do not change. Checks are queries the same way: `reg.check(…)` reads
+everything, so its table is computed again for every analysis, as before. A report can
+declare what it reads: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)`
+(or `Report::reads` and `Report::areas` of a built-in one) gives a function of a
+`Reader`, whose `view(&[Area::Pages, Area::Rest])` is the project with only those areas
+(the rest is empty), and `netlist()`, `open()`, `connections()` and `index()` are what the
+analysis derived; its table is then kept while those areas, the language and the optional
+`stamp` (a number for what the report reads beside them, such as the device models of the
+simulation) do not change. A read of an area that was not declared is named by
+`Analysis::reports_undeclared`, which the tests of the reports check to be empty. Checks are queries the same way: `reg.check(…)` reads
 everything and runs for every analysis, `Check::declared` names what it reads and its issues
 are kept in the `CheckQueries` of the session's `QueryDb` until that changes. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. The external
