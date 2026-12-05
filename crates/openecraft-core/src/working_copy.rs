@@ -11,6 +11,7 @@
 //! that no id is given twice, also after a branch switch or a reclone that lost
 //! objects never pushed. The record is written before the files that hold new ids.
 //! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
+//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
 
 use crate::model::Project;
 use crate::objectid::{Client, Clients};

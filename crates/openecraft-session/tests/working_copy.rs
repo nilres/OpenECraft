@@ -31,6 +31,7 @@ fn a_session_registers_its_client_number_with_the_first_write_and_keeps_its_coun
     let file = dir.join("plant/data/clients").join(format!("{client}.json"));
     assert_ne!(client, 0);
     assert!(!file.exists() && written.lock().unwrap().is_none(), "opening writes nothing");
+    assert!(!s.dirty(), "opening changes nothing");
     // The first change takes the client file along, and the record is written before.
     let id = s.prj.legacy_mut().new_id();
     s.prj.legacy_mut().pages.push(Page::new(id, "9", "New", PageKind::Schematic));
