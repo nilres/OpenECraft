@@ -117,9 +117,9 @@ impl Project {
         for e in &mut self.layout.enclosures {
             held(&mut e.device_tag, &mut e.device);
             held(&mut e.owner_device, &mut e.owner);
-            for it in &mut e.items {
-                held(&mut it.tag, &mut it.device);
-                held(&mut it.owner_device, &mut it.owner);
+            for crate::model::panel::PanelItem { tag, device, owner_device, owner, .. } in &mut e.items {
+                held(tag, device);
+                held(owner_device, owner);
             }
         }
         for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
