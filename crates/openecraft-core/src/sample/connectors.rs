@@ -74,7 +74,7 @@ pub(super) fn project() -> Project {
     ] {
         let pi = prj.pages.iter().position(|p| p.name == page).expect("page");
         if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.a == p(x, 104.0) || w.b == p(x, 104.0)) {
-            w.cable = cable.into();
+            w.set_cable(cable);
             w.core = core.into();
         }
     }

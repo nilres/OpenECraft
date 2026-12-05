@@ -647,12 +647,12 @@ impl App {
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {
                 if ui.selectable_label(cd.cable.is_empty(), "(none)").clicked() {
-                    cd.cable.clear();
+                    cd.set_cable("");
                     cd.core.clear();
                 }
                 for (tag, _) in cables {
                     if ui.selectable_label(cd.cable == *tag, tag).clicked() && cd.cable != *tag {
-                        cd.cable = tag.clone();
+                        cd.set_cable(tag.clone());
                         cd.core.clear();
                     }
                 }
@@ -696,7 +696,7 @@ impl App {
             egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
                 for (tag, _) in cables {
                     if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
-                        def.cable = tag.clone();
+                        def.set_cable(tag.clone());
                         apply = true;
                     }
                 }

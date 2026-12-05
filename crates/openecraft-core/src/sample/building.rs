@@ -366,7 +366,7 @@ impl Pg<'_> {
     fn core(&mut self, x1: f32, y1: f32, x2: f32, y2: f32, cable: &str, core: &str) -> &mut Self {
         self.w(x1, y1, x2, y2);
         if let Some(w) = self.prj.pages[self.page].wires.last_mut() {
-            w.cable = cable.into();
+            w.set_cable(cable);
             w.core = core.into();
         }
         self

@@ -59,9 +59,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         match &mut p.item {
             Item::Page(pg) => page(pg, f),
             Item::Symbol(s) => symbol(s, f),
-            Item::Wire(w) => f(Kind::Cable, &mut w.cable),
-            Item::ConnDef(c) => f(Kind::Cable, &mut c.cable),
-            Item::CableDef(c) => f(Kind::Cable, &mut c.cable),
+            Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
+            Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+            Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
             Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
         }
     }
@@ -192,16 +192,30 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
 
 fn page(pg: &mut Page, f: &mut dyn FnMut(Kind, &mut String)) {
     pg.symbols.iter_mut().for_each(|s| symbol(s, f));
-    pg.wires.iter_mut().for_each(|w| f(Kind::Cable, &mut w.cable));
-    pg.conn_defs.iter_mut().for_each(|c| f(Kind::Cable, &mut c.cable));
-    pg.cable_defs.iter_mut().for_each(|c| f(Kind::Cable, &mut c.cable));
+    pg.wires.iter_mut().for_each(|w| cable(f, &mut w.cable, &mut w.cable_ref));
+    pg.conn_defs.iter_mut().for_each(|c| cable(f, &mut c.cable, &mut c.cable_ref));
+    pg.cable_defs.iter_mut().for_each(|c| cable(f, &mut c.cable, &mut c.cable_ref));
+}
+
+/// A cable text of a wire, connection definition or cable definition: one that `f` changed is not
+/// bound to its cable any more (the cable row moves with it, and the commit binds it again).
+fn cable(f: &mut dyn FnMut(Kind, &mut String), text: &mut String, r: &mut crate::model::device_ref::CableRef) {
+    let before = (!text.is_empty()).then(|| text.clone());
+    f(Kind::Cable, text);
+    if before.is_some_and(|b| b != *text) {
+        *r = Default::default();
+    }
 }
 
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(Kind, &mut String)) {
     let cable = s.values.get("function.cable").is_some_and(|v| *v == s.tag);
+    let before = cable.then(|| s.tag.clone());
     f(if cable { Kind::Cable } else { Kind::Device }, &mut s.tag);
     if let Some(v) = s.values.get_mut("function.cable") {
         f(Kind::Cable, v);
+    }
+    if before.is_some_and(|b| b != s.tag) {
+        s.cable_ref = Default::default();
     }
 }
 

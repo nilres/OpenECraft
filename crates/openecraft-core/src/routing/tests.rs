@@ -781,7 +781,7 @@ fn a_cable_line_that_crosses_nothing_stays() {
     let Stack { mut prj, sel, .. } = stack();
     let tag = crate::ops::add_cable(&mut prj, "");
     let cd = prj.new_id();
-    prj.pages[0].cable_defs.push(CableDef { id: cd, a: p(80.0, 200.0), b: p(120.0, 200.0), cable: tag, shield: false });
+    prj.pages[0].cable_defs.push(CableDef { id: cd, a: p(80.0, 200.0), b: p(120.0, 200.0), cable: tag, shield: false, ..Default::default() });
     move_selection(&mut prj, 0, &sel, p(-80.0, 8.0));
     assert_eq!(line_ends(&prj, cd), (p(80.0, 200.0), p(120.0, 200.0)));
 }

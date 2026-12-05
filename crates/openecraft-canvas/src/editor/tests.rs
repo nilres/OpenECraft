@@ -47,7 +47,7 @@ fn cable_definition_labels_are_selectable_in_both_directions_and_orientations() 
     prj.cables.push(Cable { id: 10, tag: "=A+CC-W1".into(), cores: "BN BU GNYE".into(), cable_type: "NYM-J".into(), cross_section: "1.5".into(), ..Default::default() });
     let ed = Editor { zoom: 8., ..Default::default() };
     for (a, b) in [(p(40., 60.), p(80., 60.)), (p(80., 60.), p(40., 60.)), (p(60., 40.), p(60., 80.)), (p(60., 80.), p(60., 40.))] {
-        prj.pages[0].cable_defs = vec![CableDef { id: 30, a, b, cable: "=A+CC-W1".into(), shield: false }];
+        prj.pages[0].cable_defs = vec![CableDef { id: 30, a, b, cable: "=A+CC-W1".into(), shield: false, ..Default::default() }];
         let bounds = render::cable_def_text_bounds(&prj, &prj.pages[0], &prj.pages[0].cable_defs[0]);
         assert_eq!(bounds.len(), 3);
         for r in bounds { assert_eq!(ed.hit(&prj, 0, r.center()), Some(30)); }
