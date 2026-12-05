@@ -1798,6 +1798,7 @@ The pages were changed after the submission; submit the revision again	提交后
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
+The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project has no panel layout	项目没有安装板布局
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
@@ -2150,11 +2151,13 @@ yellow	黄色
 {} has no input {}	{} 没有输入 {}
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目
 {} is a built-in function definition	{} 是内置功能定义
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is above the last step	{} 超出最后一级
+{} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备

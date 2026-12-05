@@ -1844,6 +1844,7 @@ The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project file {} is missing	Soubor projektu {} chybí
+The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
@@ -2199,11 +2200,13 @@ yellow	žlutá
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} obsahuje obě strany konfliktu sloučení: vyřešte konflikt v gitu a pak projekt otevřete znovu
 {} is a built-in function definition	{} je vestavěná definice funkce
 {} is a built-in property	{} je vestavěná vlastnost
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is above the last step	{} je nad posledním stupněm
+{} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}

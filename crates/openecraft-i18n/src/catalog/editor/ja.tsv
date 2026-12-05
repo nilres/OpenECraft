@@ -2929,6 +2929,7 @@ x y	x y
 {} example catalog parts refreshed	{} 個のサンプルカタログ部品を更新しました
 {} favorites added	お気に入りを {} 件追加しました
 {} field wiring problems (see Check)	フィールド配線の問題が {} 件あります (チェックを参照)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	ここで最後に保存してから、プロジェクトの {} 個のファイルが変更され (マージ?)、プロジェクト データのチェックで {} 件のエラーが見つかりました。プロジェクトを検証して確認し、修復してください
 {} fits neither this enclosure nor a device in it	{} はこのエンクロージャーにも中のデバイスにも適合しません
 {} fits on another face of this enclosure: {}	{0} はこのエンクロージャーの別の面に適合します: {1}
 {} follows the PLC again	{} は再び PLC に従います

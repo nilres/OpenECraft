@@ -2978,6 +2978,7 @@ x y	x y
 {} example catalog parts refreshed	Odświeżono artykuły katalogu przykładowego: {}
 {} favorites added	Dodano ulubione: {}
 {} field wiring problems (see Check)	Problemy okablowania obiektowego: {} (zobacz Kontrola)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} plików projektu zmieniło się od ostatniego zapisu tutaj (scalenie?), a sprawdzenie danych projektu wykryło {} błędów: zweryfikuj projekt, aby je zobaczyć i naprawić
 {} fits neither this enclosure nor a device in it	{} nie pasuje ani do tej obudowy, ani do urządzenia w niej
 {} fits on another face of this enclosure: {}	{} pasuje na inną ścianę tej obudowy: {}
 {} follows the PLC again	{} znów podąża za PLC

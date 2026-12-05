@@ -2976,6 +2976,7 @@ x y	x y
 {} example catalog parts refreshed	{} örnek katalog parçası yenilendi
 {} favorites added	{} favori eklendi
 {} field wiring problems (see Check)	{} saha kablolaması sorunu (bkz. Kontrol)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	Projenin {} dosyası burada son kaydedildiğinden beri değişti (bir birleştirme mi?) ve proje verisi denetimi {} hata buldu: görmek ve onarmak için projeyi doğrulayın
 {} fits neither this enclosure nor a device in it	{} ne bu panoya ne de içindeki bir cihaza uyar
 {} fits on another face of this enclosure: {}	{} bu panonun başka bir yüzüne uyar: {}
 {} follows the PLC again	{} yeniden PLC'yi izliyor

@@ -52,6 +52,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `new_project` with a path without extension makes a project folder. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
+- **Integrity and backups of a project folder:** every write records the hashes of the
+  files in `journal/folded.json` (kept out of git). `open_project` checks the files that
+  differ from them: a file git merged as text with both versions in it, or one that is
+  no valid JSON, is named and the project is not opened. When files changed since the
+  last write (a merge, a pull), the answer lists them (`changed_files`) and holds the
+  result of `check_project_data` (`data_check`); `--repair` renumbers ids used twice.
+  Before the first change of a day the folder gets one backup of itself, `backup.oecz`,
+  replaced the next day; the backup taken when a newer version first changes the project
+  is kept for seven days. It opens like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind

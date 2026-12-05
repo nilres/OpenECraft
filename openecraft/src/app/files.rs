@@ -764,7 +764,8 @@ impl App {
             return;
         }
         match io::open_project(&loaded.name, &loaded.bytes) {
-            Ok((prj, conv, is_archive, tracked)) => {
+            Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
+                let merged = io::changed_note(&prj, &changed);
                 self.opened = tracked;
                 self.opened_newer = conv.newer().then_some(conv.from);
                 let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
@@ -781,6 +782,9 @@ impl App {
                     self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
                 }
                 self.notify_ok(ctx, note);
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
         }

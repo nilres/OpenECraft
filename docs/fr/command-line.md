@@ -53,6 +53,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   extension crée un dossier de projet. Limites : les fichiers d'une modification sont
   écrits l'un après l'autre et pas encore journalisés d'un fichier à l'autre (un plantage
   entre deux peut laisser un mélange, contrairement à un projet fractionné).
+- **Intégrité et sauvegardes d'un dossier de projet :** chaque écriture note les hachages
+  des fichiers dans `journal/folded.json` (hors de git). `open_project` vérifie les fichiers
+  qui en diffèrent : un fichier que git a fusionné comme texte avec les deux versions, ou un
+  fichier qui n'est pas du JSON valide, est nommé et le projet n'est pas ouvert. Si des
+  fichiers ont changé depuis la dernière écriture (une fusion, un pull), la réponse les
+  liste (`changed_files`) et contient le résultat de `check_project_data` (`data_check`) ;
+  `--repair` renumérote les ID utilisés deux fois. Avant la première modification d'un jour,
+  le dossier reçoit une sauvegarde de lui-même, `backup.oecz`, remplacée le lendemain ; la sauvegarde
+  prise quand une version plus récente modifie le projet pour la première fois est gardée sept jours. Elle s'ouvre comme toute archive (`open_project`).
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page), `data` (un fichier par appareil, article, câble … et par domaine

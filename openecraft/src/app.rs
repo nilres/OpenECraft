@@ -887,8 +887,16 @@ impl App {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
             if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
-                if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                    app.session.attach_store_to(loaded.project);
+                match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+                    Ok(loaded) => {
+                        let merged = io::changed_note(&loaded.project, &loaded.changed);
+                        app.session.attach_store_to(loaded.project);
+                        if let Some(merged) = merged {
+                            app.notify_warning(&cc.egui_ctx, merged);
+                        }
+                    }
+                    // A damaged or half-merged file: named, and nothing is written into the folder.
+                    Err(e) => app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e),
                 }
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
@@ -897,8 +905,15 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
             // A project folder is read again, so that it is saved per operation from the start.
-            if let Ok(loaded) = openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
-                app.session.replace(loaded.project, Some(path), None);
+            match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+                Ok(loaded) => {
+                    let merged = io::changed_note(&loaded.project, &loaded.changed);
+                    app.session.replace(loaded.project, Some(path), None);
+                    if let Some(merged) = merged {
+                        app.notify_warning(&cc.egui_ctx, merged);
+                    }
+                }
+                Err(e) => app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e),
             }
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
