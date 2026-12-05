@@ -978,6 +978,22 @@ fn the_workspace_has_no_sqlite_project_store() {
         if krate.ends_with("parts-server") {
             continue;
         }
-        assert!(!manifest.lines().any(|l| l.trim_start().starts_with("rusqlite")), "{} depends on rusqlite", krate.display());
+        assert!(!manifest.lines().any(sqlite_dependency), "{} depends on SQLite", krate.display());
+    }
+}
+
+/// A manifest line outside comments that names `rusqlite` or `libsqlite3-sys`.
+fn sqlite_dependency(line: &str) -> bool {
+    let code = line.split('#').next().unwrap_or_default();
+    code.contains("rusqlite") || code.contains("libsqlite3-sys")
+}
+
+#[test]
+fn sqlite_dependencies_are_found_in_every_manifest_form() {
+    for line in ["rusqlite = \"0.32\"", "  rusqlite = { version = \"0.32\" }", "[dependencies.rusqlite]", "[target.'cfg(unix)'.dependencies.rusqlite]", "db = { package = \"rusqlite\", version = \"0.32\" }", "libsqlite3-sys = \"0.30\""] {
+        assert!(sqlite_dependency(line), "{line}");
+    }
+    for line in ["# rusqlite was removed", "serde = \"1\"", "name = \"x\" # no rusqlite here"] {
+        assert!(!sqlite_dependency(line), "{line}");
     }
 }

@@ -30,7 +30,12 @@ const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
 const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nhistory/** -text\n*.jsonl -text\n";
-const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\njournal/\n.cache/\n.session/\n.save/\n.lock\n*.tmp\noutput/\nbackup.oecz\n";
+/// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
+const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
+const NON_PROJECT_FILE: &str = "backup.oecz";
+/// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
+const DB_LAYOUT: u32 = 3;
+const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
 
 /// Hashes of the files of a folder as they were when its project was read or last
 /// saved, by path in the folder (`documents/` files by their name: no hash).
@@ -136,6 +141,12 @@ impl ProjectFolder {
     pub fn open(manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
+        if data.layout == DB_LAYOUT && folder_of(manifest).join("project.oecdb").exists() {
+            let dir = folder_of(manifest);
+            let mut bak = dir.as_os_str().to_os_string();
+            bak.push(".split.bak");
+            return Err(tr_fmt!("{} holds its project in project.oecdb, which this version no longer reads. The JSON files from before the conversion are in {}.", dir.display(), PathBuf::from(bak).display()));
+        }
         if data.layout > FOLDER_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
@@ -324,9 +335,8 @@ impl ProjectFolder {
 
     /// The archive (`.oecz`, version 3) of this folder with `prj` as its project: the
     /// files the folder would hold after a save (the manifest with the project's name,
-    /// `project.json`, `pages/`, `data/`, `documents/`) and the `models/` and `library/`
-    /// files of the disk, never locks, temporary files, journals, `.cache/`, `output/` or
-    /// `history/`. The `manifest.json` and the optional PDF are those of other archives.
+    /// `project.json`, `pages/`, `data/`, `documents/`) and the `models/`, `library/` and
+    /// `history/` files of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
     /// The PDF is drawn with the reports of a registry (built-in and of plugins), as
     /// `archive::archive_with`.
     pub fn archive_with(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
@@ -345,7 +355,7 @@ impl ProjectFolder {
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
         entries.extend([(".gitattributes".to_string(), ATTRIBUTES.as_bytes().to_vec()), (".gitignore".to_string(), IGNORE.as_bytes().to_vec())]);
-        for top in [MODELS, LIBRARY] {
+        for top in [MODELS, LIBRARY, "history"] {
             for path in walk(&self.dir().join(top)) {
                 let rel = rel_path(self.dir(), &path);
                 if !volatile(&rel) && !library::is_file(&rel) {
@@ -413,7 +423,7 @@ impl ProjectFolder {
 
 /// Files of an archive that belong into a project folder.
 fn in_folder(name: &str) -> bool {
-    let top = ["pages/", "data/", "documents/", "models/", "library/"].iter().any(|t| name.starts_with(t));
+    let top = ["pages/", "data/", "documents/", "models/", "library/", "history/"].iter().any(|t| name.starts_with(t));
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
 }
 
@@ -421,7 +431,7 @@ fn in_folder(name: &str) -> bool {
 /// caches of the folder.
 fn volatile(rel: &str) -> bool {
     let file = rel.rsplit('/').next().unwrap_or(rel);
-    rel.split('/').any(|c| matches!(c, ".cache" | "output" | "history")) || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
+    rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
 
 /// Reads the split files of the rows (`project.json`, `pages/`, `data/`) with their hashes.
