@@ -64,7 +64,7 @@ Catalog	目录
 Catalog id	目录 ID
 Category	类别
 Category, e.g. Motors	类别，例如电机
-Centre	中心
+Centre point	圆心
 Centred	居中
 Certificates	证书
 Change	更改
@@ -115,6 +115,7 @@ Control voltage	控制电压
 Controller	控制器
 Cooling	冷却
 Copper	铜
+Copper bars	铜排
 Core	芯线
 Cores	芯线
 Corner	角
@@ -775,6 +776,7 @@ Warning	警告
 Warnings	警告
 Weight	重量
 Width	宽度
+Width and height must be greater than 0	宽度和高度必须大于 0
 Width in mm	宽度 (mm)
 Window	窗
 Wire	导线

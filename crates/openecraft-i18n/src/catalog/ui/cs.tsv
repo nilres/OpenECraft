@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Filtr (číslo, typ, výrobce, tex
 Filter criteria	Kritéria filtru
 Fits these parts	Hodí se k těmto dílům
 Floor mounting	Montáž na podlahu
+Front cutout	Čelní výřez
+Front cutouts	Čelní výřezy
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funkce, které artikl poskytuje. Používají se pro výběr přístroje, zrcadlo kontaktů (rezervní kontakty), kontrolu projektu a přidělování označení přípojů. Označení se uvádějí v pořadí přípojů symbolu, oddělená mezerami.
 Generate from function template	Vytvořit ze šablony funkce
 Group by	Seskupit podle
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Kódové písmeno p�
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importovat STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Importovat SVG…
 Import its model…	Importovat její model…
+In the door in front of the part when it is mounted on the mounting plate	Ve dveřích před dílem, když je namontován na montážní desce
 In the door, when they differ from the cutouts	Ve dveřích, pokud se liší od výřezů
 Internal values of the EPLAN part exchange (0: undefined)	Interní hodnoty výměny artiklů EPLAN (0: nedefinováno)
 Isometric view, everything shown	Izometrický pohled, vše viditelné

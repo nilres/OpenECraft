@@ -260,7 +260,8 @@ potencial.
 
 Seleccionar / seleccionar por ventana / mover con hilos que siguen y se mantienen
 ortogonales, girar, reflejar, copiar / cortar / pegar (a través del portapapeles, los
-dispositivos reciben identificadores nuevos), deshacer / rehacer, textos, ajuste a la
+dispositivos reciben identificadores nuevos; en otra página en las coordenadas de donde
+se copiaron, en su propia página en el puntero), deshacer / rehacer, textos, ajuste a la
 rejilla, desplazamiento y zoom. Un hilo unido a algo que se mueve conserva su dirección:
 una esquina o una derivación en su extremo lejano se desliza allí a lo largo del hilo
 (una derivación sobre una barra se queda en la barra); en otro caso el hilo recibe un
@@ -398,7 +399,8 @@ otro lado, encima o debajo, lo primero que quede libre de símbolos y de hilos c
 sus líneas, incluidas las referencias cruzadas. El identificador de
 una función situada justo al lado de otra del mismo dispositivo en la misma fila (como
 los descargadores de sobretensiones dibujados polo a polo) se muestra una vez, en la
-primera de ellas, como el identificador de regleta de una fila de bornes. Un bloque de
+primera de ellas, como el identificador de regleta de una fila de bornes y el
+identificador de conector de una fila de clavijas y casquillos. Un bloque de
 identificador colocado a mano se queda donde está.
 
 ## Buscar

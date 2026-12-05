@@ -66,7 +66,7 @@ Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
 Category, e.g. Motors	Categoria, p. ex. Motores
-Centre	Centro
+Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
@@ -118,6 +118,7 @@ Control voltage	Tensão de comando
 Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
+Copper bars	Barras de cobre
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -780,6 +781,7 @@ Warning	Aviso
 Warnings	Avisos
 Weight	Peso
 Width	Largura
+Width and height must be greater than 0	Largura e altura devem ser maiores que 0
 Width in mm	Largura em mm
 Window	Janela
 Wire	Fio

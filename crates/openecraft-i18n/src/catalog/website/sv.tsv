@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Dra för att vrida, rulla för att zooma.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Rita kretsschemat och ge potentialerna deras ledarfärg och tvärsnitt i Förbindelser › Potentialer.
 Drawing (DXF or DWG)	Ritning (DXF eller DWG)
 Drawing electrical schematics with a collection of symbols	Rita elscheman med en symbolsamling
+Drawing elements	Ritelement
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Ritningar: DXF- och DWG-filer importeras som grafik på en schemasida, och varje sida kan exporteras som DXF eller DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Ritade av SVG-exporten i OpenECraft, så som projektet levereras.
 EDZ and parts file viewer	Visare för EDZ- och artikelfiler

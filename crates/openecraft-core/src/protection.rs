@@ -20,6 +20,10 @@ use serde::{Deserialize, Serialize};
 /// The device does not trip.
 pub const NO_TRIP: f32 = f32::INFINITY;
 
+/// Shortest time of the fuse bands, s: at higher currents a fuse limits the current
+/// and disconnects faster than its band shows.
+pub const FUSE_MIN_TIME: f32 = 0.004;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Characteristic {
     B,
@@ -250,15 +254,19 @@ impl Protection {
     /// Band of the standard at `m` times the rated current.
     fn band(&self, m: f32) -> (f32, f32) {
         let curve = |t: f32, m0: f32, m: f32, cap: f32| if m > m0 { (t * ((2.55 - m0) / (m - m0)).powi(2)).min(cap) } else { NO_TRIP };
+        // Beyond the band of a fuse its longest time is the band's end and its shortest
+        // one is unknown (0: no selectivity is counted there).
+        let fuse_min = |t: f32| if t < FUSE_MIN_TIME { 0.0 } else { t.min(3600.0) };
+        let fuse_max = |t: f32| t.clamp(FUSE_MIN_TIME, 3600.0);
         let (lo, hi) = self.instantaneous;
         match self.characteristic {
             Characteristic::Gg => (
-                if m > 1.25 { (10.0 * (2.06 / m).powf(4.87)).min(3600.0) } else { NO_TRIP },
-                if m > 1.6 { (5.0 * (4.06 / m).powf(4.66)).min(3600.0) } else { NO_TRIP },
+                if m > 1.25 { fuse_min(10.0 * (2.06 / m).powf(4.87)) } else { NO_TRIP },
+                if m > 1.6 { fuse_max(5.0 * (4.06 / m).powf(4.66)) } else { NO_TRIP },
             ),
             Characteristic::Am => (
-                if m > 4.0 { (10.0 * (4.0 / m).powf(4.87)).min(3600.0) } else { NO_TRIP },
-                if m > 6.3 { (5.0 * (8.0 / m).powf(4.66)).min(3600.0) } else { NO_TRIP },
+                if m > 4.0 { fuse_min(10.0 * (4.0 / m).powf(4.87)) } else { NO_TRIP },
+                if m > 6.3 { fuse_max(5.0 * (8.0 / m).powf(4.66)) } else { NO_TRIP },
             ),
             Characteristic::Motor => {
                 let thermal = |t: f32, m0: f32| if m > m0 { (t * ((7.2 - m0) / (m - m0)).powi(2)).min(7200.0) } else { NO_TRIP };
@@ -277,6 +285,19 @@ impl Protection {
             // 2.55 In: 1 … 60 s by IEC 60898-1; the lower band of real devices is about 5 s.
             _ => (if m >= lo { 0.0 } else { curve(5.0, 1.13, m, 3600.0) }, if m >= hi { 0.1 } else { curve(60.0, 1.45, m, 3600.0) }),
         }
+    }
+
+    /// Shortest time of the curve of a fuse (`None`: not a fuse): the band's
+    /// [`FUSE_MIN_TIME`] or the last time of the manufacturer's curve.
+    pub fn shortest_time(&self) -> Option<f32> {
+        self.characteristic.is_fuse().then(|| self.curve_max.iter().map(|p| p.1).reduce(f32::min).unwrap_or(FUSE_MIN_TIME))
+    }
+
+    /// The current `i` lies beyond the curve of a fuse: it disconnects in less than
+    /// the [`shortest_time`](Self::shortest_time) that [`trip_time`](Self::trip_time)
+    /// gives there.
+    pub fn beyond_curve(&self, i: f32) -> bool {
+        self.shortest_time().is_some_and(|t| self.trip_time(i).1 <= t)
     }
 
     /// Smallest current that trips the device within `t` seconds at the latest.
@@ -308,7 +329,7 @@ impl Protection {
             return None;
         }
         if self.characteristic.is_fuse() {
-            return Some(i * i * t.max(0.004));
+            return Some(i * i * t.max(FUSE_MIN_TIME));
         }
         if t >= 0.1 && i < self.instantaneous.1 * self.rated {
             Some(i * i * t)

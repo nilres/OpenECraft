@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Húzással forgatható, görgetéssel nagyítható
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Rajzolja meg a kapcsolási rajzot, és az Összeköttetések › Potenciálok alatt adja meg a potenciálok vezetékszínét és keresztmetszetét.
 Drawing (DXF or DWG)	Rajz (DXF vagy DWG)
 Drawing electrical schematics with a collection of symbols	Villamos kapcsolási rajzok rajzolása szimbólumgyűjteménnyel
+Drawing elements	Rajzelemek
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Rajzok: a DXF- és DWG-fájlok grafikaként kerülnek importálásra egy kapcsolási rajz oldalra, és minden oldal exportálható DXF vagy DWG formátumban.
 Drawn by the SVG export of OpenECraft, as the project comes.	Az OpenECraft SVG-exportja rajzolta, úgy, ahogy a projekt a programmal érkezik.
 EDZ and parts file viewer	EDZ- és alkatrészfájl-megjelenítő

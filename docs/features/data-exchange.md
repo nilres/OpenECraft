@@ -9,8 +9,13 @@ also for the HTML print document; *File › Print* opens all or the current page
 browser with its print dialog) with bookmarks per page, clickable cross
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
-and copyable, **DXF** (R12, layers by kind) and **DWG** (AutoCAD 2004,
-the same drawing) per page or all pages side by side, SVG per page, printable HTML, production wire list (CSV with wire numbers,
+and copyable, **DXF** and **DWG** (AutoCAD 2004 in
+millimetres, the same drawing: layers by kind, solid and dashed line types, the text
+style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
+*Sheets*, `sheets`): a paper space layout per page, named after the page, with its
+paper size, in a DXF or DWG of AutoCAD 2004; every symbol is a block reference with its device
+tag, function text and connection point designations as attributes (export option
+*Explode*, `explode`: single lines and texts instead), SVG per page, printable HTML, production wire list (CSV with wire numbers,
 ends, colour, cross-section, routed length, stripping length and termination of
 both ends (ferrule per DIN 46228-4, twin ferrule, ring, fork, pin, flat plug or
 receptacle terminal) with their parts, a twin ferrule named with the other wire and
@@ -34,7 +39,13 @@ their parts.
 **DXF / DWG import** (*File › Import › Import DXF / DWG as page…*): old drawings as graphics
 on a new schematic page – lines, polylines, circles, arcs, ellipses, splines, texts,
 MTEXT, block references and dimensions, in their units, scaled down to the drawing
-area when they are larger. DWG files of AutoCAD R12 … 2018 are read (and written)
+area when they are larger. Circles, arcs and full ellipses stay such shapes, a
+polyline one polyline (its bulges arcs), splines and parts of ellipses polylines along
+the curve; the layers of the drawing become layers of the project with their state
+(off or frozen: hidden, locked, not plotted) and colour, layer 0 the default layer;
+elements on layer 0 of a block take the layer of the block reference, and a layer of
+the project of the same name in another case takes its elements. A drawing exported by
+OpenECraft brings its elements back to the layers of the project they came from. DWG files of AutoCAD R12 … 2018 are read (and written)
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.

@@ -66,7 +66,7 @@ Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
 Category, e.g. Motors	Luokka, esim. Moottorit
-Centre	Keskikohta
+Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
@@ -118,6 +118,7 @@ Control voltage	Ohjausjännite
 Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
+Copper bars	Kuparikiskot
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
@@ -781,6 +782,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weight	Paino
 Width	Leveys
+Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
 Width in mm	Leveys millimetreinä
 Window	Ikkuna
 Wire	Johto

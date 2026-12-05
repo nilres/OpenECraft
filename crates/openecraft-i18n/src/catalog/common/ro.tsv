@@ -66,7 +66,7 @@ Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
 Category, e.g. Motors	Categorie, de ex. Motoare
-Centre	Centru
+Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
@@ -118,6 +118,7 @@ Control voltage	Tensiune de comandă
 Controller	Controler
 Cooling	Răcire
 Copper	Cupru
+Copper bars	Bare de cupru
 Core	Fir
 Cores	Fire
 Corner	Colț
@@ -780,6 +781,7 @@ Warning	Avertisment
 Warnings	Avertismente
 Weight	Greutate
 Width	Lățime
+Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Width in mm	Lățime în mm
 Window	Fereastră
 Wire	Conductor

@@ -64,7 +64,7 @@ Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
 Category, e.g. Motors	カテゴリ、例: モーター
-Centre	中央
+Centre point	中心
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -115,6 +115,7 @@ Control voltage	制御電圧
 Controller	コントローラー
 Cooling	冷却
 Copper	銅
+Copper bars	銅バー
 Core	心線
 Cores	心線
 Corner	コーナー
@@ -775,6 +776,7 @@ Warning	警告
 Warnings	警告
 Weight	重量
 Width	幅
+Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
 Width in mm	幅 (mm)
 Wire	電線
 Wire colours	電線色

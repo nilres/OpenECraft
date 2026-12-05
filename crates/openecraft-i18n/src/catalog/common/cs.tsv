@@ -66,7 +66,7 @@ Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
 Category, e.g. Motors	Kategorie, např. Motory
-Centre	Střed
+Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
@@ -118,6 +118,7 @@ Control voltage	Řídicí napětí
 Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
+Copper bars	Měděné přípojnice
 Core	Žíla
 Cores	Žíly
 Corner	Roh
@@ -780,6 +781,7 @@ Warning	Upozornění
 Warnings	Upozornění
 Weight	Hmotnost
 Width	Šířka
+Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Width in mm	Šířka v mm
 Window	Okno
 Wire	Vodič

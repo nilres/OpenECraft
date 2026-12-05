@@ -66,7 +66,7 @@ Catalog	Catalogo
 Catalog id	ID catalogo
 Category	Categoria
 Category, e.g. Motors	Categoria, ad es. Motori
-Centre	Centro
+Centre point	Centro
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
@@ -118,6 +118,7 @@ Control voltage	Tensione di comando
 Controller	Controllore
 Cooling	Raffreddamento
 Copper	Rame
+Copper bars	Barre di rame
 Core	Anima
 Cores	Anime
 Corner	Angolo
@@ -780,6 +781,7 @@ Warning	Avviso
 Warnings	Avvisi
 Weight	Peso
 Width	Larghezza
+Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
 Width in mm	Larghezza in mm
 Window	Finestra
 Wire	Conduttore

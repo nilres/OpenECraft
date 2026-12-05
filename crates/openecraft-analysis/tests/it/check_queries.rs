@@ -82,7 +82,7 @@ fn declared_checks_give_the_same_issues_as_their_function_on_the_examples() {
     let mut q = CheckQueries::default();
     for e in EXAMPLES {
         let prj = (e.build)();
-        for name in ["mounting_marks", "integration", "irregular_tags"] {
+        for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models"] {
             let check = declared(name);
             let direct = (check.run)(&prj, &Analysis::default()).unwrap();
             assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct, "{} on {}", name, e.key);

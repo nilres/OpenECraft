@@ -66,7 +66,7 @@ Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
 Category, e.g. Motors	Categorie, bijv. Motoren
-Centre	Midden
+Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
 Change	Wijziging
@@ -118,6 +118,7 @@ Control voltage	Stuurspanning
 Controller	Controller
 Cooling	Koeling
 Copper	Koper
+Copper bars	Koperrails
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -779,6 +780,7 @@ Warning	Waarschuwing
 Warnings	Waarschuwingen
 Weight	Gewicht
 Width	Breedte
+Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
 Width in mm	Breedte in mm
 Window	Raam
 Wire	Draad

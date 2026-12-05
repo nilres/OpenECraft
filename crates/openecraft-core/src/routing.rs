@@ -112,6 +112,12 @@ fn unobstructed(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P,
 /// of the selected connection symbols) with free connection points or arms lying
 /// straight ahead and facing them.
 pub fn autoconnect(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, max_len: f32) -> Vec<(P, P)> {
+    autoconnect_to(symbols, page, sel, None, max_len)
+}
+
+/// [`autoconnect`] with the other ends at the items `targets` only (`None`: any item of
+/// the page).
+pub fn autoconnect_to(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, targets: Option<&BTreeSet<u64>>, max_len: f32) -> Vec<(P, P)> {
     let all = pins(symbols, page);
     let mut out: Vec<(P, P)> = Vec::new();
     // (position, direction) of the points wired already.
@@ -123,7 +129,7 @@ pub fn autoconnect(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, max_len:
         }
         let mut best: Option<(f32, u64, P, P)> = None;
         for (osym, o, odir) in &all {
-            if osym == sym || !(odir.x == -dir.x && odir.y == -dir.y) || is_taken(&taken, *o, *odir) {
+            if osym == sym || targets.is_some_and(|t| !t.contains(osym)) || !(odir.x == -dir.x && odir.y == -dir.y) || is_taken(&taken, *o, *odir) {
                 continue;
             }
             let d = *o - *q;
@@ -164,12 +170,63 @@ pub fn autoconnect_placed(symbols: &Symbols, page: &Page, inst: SymbolInst) -> V
 
 /// Adds the wires found by [`autoconnect`]. Returns their number.
 pub fn apply_autoconnect(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) -> usize {
-    let segs = autoconnect(&prj.symbol_table(), &prj.pages[page], sel, AUTOCONNECT_REACH);
-    for (a, b) in &segs {
+    apply_autoconnect_to(prj, page, sel, None).len()
+}
+
+/// Adds the wires found by [`autoconnect_to`]. Returns their ids.
+pub fn apply_autoconnect_to(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, targets: Option<&BTreeSet<u64>>) -> Vec<u64> {
+    let segs = autoconnect_to(&prj.symbol_table(), &prj.pages[page], sel, targets, AUTOCONNECT_REACH);
+    let mut ids = Vec::new();
+    for (a, b) in segs {
         let id = prj.new_id();
-        prj.pages[page].wires.push(Wire { id, a: *a, b: *b, ..Default::default() });
+        prj.pages[page].wires.push(Wire { id, a, b, ..Default::default() });
+        ids.push(id);
     }
-    segs.len()
+    ids
+}
+
+/// The wires [`autoconnect`] would draw for the connection symbol `j` once placed on
+/// `page`.
+pub fn autoconnect_junction(symbols: &Symbols, page: &Page, j: &Junction) -> Vec<(P, P)> {
+    let mut page = page.clone();
+    // An id no item has: the symbol is not on the page yet.
+    page.junctions.push(Junction { id: u64::MAX, ..j.clone() });
+    autoconnect(symbols, &page, &BTreeSet::from([u64::MAX]), AUTOCONNECT_REACH)
+}
+
+/// A T-junction or a corner placed as `j`, turned so that its arms take the wires
+/// already at its point and, with `connect`, the most connection points facing its
+/// free arms ([`autoconnect`]). It stays as it is where no turn takes the wires, and
+/// among turns that connect as many; crossings and bridges stay as they are.
+pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: bool) -> Junction {
+    let Some(have) = crate::netlist::junctions::arms(page, j.pos) else { return j };
+    let mut turns = vec![j.clone()];
+    for _ in 0..3 {
+        let mut c = turns.last().cloned().unwrap_or_default();
+        match c.kind {
+            // The stem turns; the source and the order of the targets stay as chosen.
+            JunctionKind::Tee => c.dir = c.dir.turned(),
+            JunctionKind::Corner => c.turn(),
+            JunctionKind::Crossing | JunctionKind::Bridge => return j,
+        }
+        turns.push(c);
+    }
+    let mut trial = page.clone();
+    trial.junctions.push(Junction { id: u64::MAX, ..j.clone() });
+    let mut best: Option<(usize, Junction)> = None;
+    for c in turns.into_iter().filter(|c| have.iter().all(|d| c.arms().contains(d))) {
+        let mut n = 0;
+        if connect {
+            if let Some(last) = trial.junctions.last_mut() {
+                *last = Junction { id: u64::MAX, ..c.clone() };
+            }
+            n = autoconnect(symbols, &trial, &BTreeSet::from([u64::MAX]), AUTOCONNECT_REACH).len();
+        }
+        if best.as_ref().is_none_or(|(m, _)| n > *m) {
+            best = Some((n, c));
+        }
+    }
+    best.map_or(j, |(_, c)| c)
 }
 
 /// A connection definition point on a wire: where it is and how far along the wire,
