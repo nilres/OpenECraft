@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted 2026-12-03 (proposed 2026-12-02); no SQLite project store is built ([JSON store only](../roadmap/progress/README.md#json-store-only-decision-018)) |
+| **Status** | Accepted 2026-12-03 (proposed 2026-12-02); no SQLite project store is built ([what is not built](#what-is-not-built)) |
 | **Roadmap item** | [0.18](../roadmap/phase-0-decisions.md#0-18) |
 
 ## Context
@@ -104,6 +104,29 @@ What a database would add was checked against the code (upstream `984c1f4`, 2026
   [speed.md](../architecture/speed.md) (5,000 pages under 1 s) in the benchmark of item [0.12](../roadmap/phase-0-decisions.md#0-12).
 - Rules out: SQLite or Postgres as the store of record; storing derived data (connections, netlists, report tables)
   in the project files.
+
+## What is not built
+
+Do not claim these; a running pull request stops and says so on the pull request:
+
+- New code, schema or migrations in `openecraft-store-sqlite`, and new callers of `SqliteStore` or `rusqlite` outside
+  the parts server. The crate stays built and tested until 3.24 cuts it down to the conversion of `.oecdb` folders;
+  fixes that keep it compiling are allowed.
+- Follow-ups of 3.1 PR 10 (`.oecz` version 3 with an online backup of the database, the `export_split` command).
+- Anything on the `ops` or `snapshots` tables or on `backup.oecdb`. History (3.15), backups (3.17), revision
+  snapshots (3.19) and branches (3.12) are built on the operation journal and the files, as their rows say.
+- WAL, a database writer or SQLite on OPFS (3.14), Postgres (5.9), store capabilities or "SQLite only" features.
+
+**Rules of the store** (reviews check them):
+
+1. Nothing above `ProjectStore` names a store: no `rusqlite`, no SQL, no file paths of the split format outside
+   `storage`, `store` and `openecraft-store-sqlite`.
+2. A store holds the current state and the operations not yet folded into it, keyed by ObjectId. History,
+   revisions, branches and locks are designed on operations and IDs, never on files.
+3. A feature that seems to need a database is built on the files, the journal and in-memory indexes; if it cannot
+   be, write down why on the pull request and stop. SQLite may only be a rebuildable cache or index in `.cache/`.
+4. Derived data (connections, netlists, report tables, full tags) is never stored.
+5. Every store passes the same conformance suite; a new store test goes into the suite, not into one store.
 
 ## Alternatives considered
 

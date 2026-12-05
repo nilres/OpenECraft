@@ -2,11 +2,11 @@
 
 Roadmap item [3.25](../phase-3-project-file.md#3-25) (readable split files). Design:
 [ADR 0015](../../adr/0015-json-project-store.md) (accepted 2026-12-03), [storage.md](../../architecture/storage.md#storage),
-[ADR 0001](../../adr/0001-object-ids.md). Lane C. Cited code is `arch/next` at `0f05c9ad`, read and not run.
+[ADR 0001](../../adr/0001-object-ids.md). Cited code is `arch/next` at `0f05c9ad`, read and not run.
 **Assumption** marks what was not verified in code.
 
 **Decided:** the JSON files are the one store (decision [0.18](../decisions.md#d-0-18), accepted 2026-12-03;
-[JSON store only](../progress/README.md#json-store-only-decision-018)). 3.25 comes after 3.24 (the folder back on its
+[JSON store only](../../adr/0015-json-project-store.md#what-is-not-built)). 3.25 comes after 3.24 (the folder back on its
 files) and before 3.26 (operation journal).
 
 ## Goal and done-when

@@ -4,7 +4,7 @@ Foundations: the project folder, the storage layer, library items, standards and
 
 **One store: JSON files** (decision [0.18](decisions.md#d-0-18), accepted 2026-12-03). The storage items below build
 the project folder on its split JSON files; nothing is built on SQLite
-([JSON store only](progress/README.md#json-store-only-decision-018)). The order of the storage items: 3.24, then the benchmark of
+([JSON store only](../adr/0015-json-project-store.md#what-is-not-built)). The order of the storage items: 3.24, then the benchmark of
 plan 3.25 PR 6, 3.28, 3.30, 3.25a, then 3.26 (after 2.3), 3.3 with 3.27, 3.14; 3.25b after 2.2b. The **Needs** of an
 item decide when it can start, not its phase ([roadmap](README.md)).
 
