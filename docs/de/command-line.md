@@ -45,15 +45,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
-  `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.oecdb` (die Seiten und Daten in einer SQLite-Datenbank) und die Ordner `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Geben Sie eine
+  `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
+  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Geben Sie eine
   `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
   `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
   Endung erzeugt einen Projektordner. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
-  eine Mischung hinterlassen, anders als bei einem geteilten Projekt); der SQLite-Speicher
-  (`openecraft-store-sqlite`) wird vom Ordner noch nicht genutzt.
+  eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der

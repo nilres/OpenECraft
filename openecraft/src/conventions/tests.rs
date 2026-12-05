@@ -965,3 +965,18 @@ fn the_servers_of_a_web_editor_are_set_the_same_way_everywhere() {
         assert!(docs.contains(name) && docs.contains(variable), "docs/installation.md: {name}");
     }
 }
+
+/// JSON files are the one project store (ADR 0015, roadmap 3.24): no member keeps a
+/// project in SQLite; only the parts server has a SQLite storage of its own.
+#[test]
+fn the_workspace_has_no_sqlite_project_store() {
+    for src in source_dirs() {
+        let krate = src.parent().unwrap();
+        let manifest = std::fs::read_to_string(krate.join("Cargo.toml")).unwrap();
+        assert!(!manifest.contains("openecraft-store-sqlite"), "{}", krate.display());
+        if krate.ends_with("parts-server") {
+            continue;
+        }
+        assert!(!manifest.lines().any(|l| l.trim_start().starts_with("rusqlite")), "{} depends on rusqlite", krate.display());
+    }
+}
