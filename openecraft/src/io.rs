@@ -145,6 +145,18 @@ pub type Loaded = openecraft_ui::io::Loaded<Purpose>;
 pub const PROJECT_EXT: &str = "oec";
 pub use openecraft_core::storage::INDEX_EXT;
 
+/// Puts the record of this computer's working copies in place
+/// ([`openecraft_core::working_copy`]), made with a new computer ID the first time.
+pub fn install_computer() {
+    use openecraft_core::working_copy::{self, Computer, FILE};
+    let computer = Computer::parse(openecraft_ui::io::read_setting(FILE).as_deref()).unwrap_or_else(|| {
+        let new = Computer::new(openecraft_ui::io::random);
+        openecraft_ui::io::write_setting(FILE, &new.to_json());
+        new
+    });
+    working_copy::install(computer, Box::new(|c| openecraft_ui::io::write_setting(FILE, &c.merged(openecraft_ui::io::read_setting(FILE).as_deref()))));
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))

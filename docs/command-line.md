@@ -98,22 +98,22 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   the files as text and writes both versions into them; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
-- **Ids of new objects.** Every copy of a split project starts the ids of its new
-  objects at a random place above the ids in use, so that two people who add objects
-  on their branches do not give them the same ids (ids therefore grow in steps, by up
-  to 67 million per editing session that adds objects). This is a safeguard with
-  limits, not a guarantee:
-  - The chance of about 1 in 30 000 for two copies edited at the same time holds while
-    each adds fewer than 1 024 objects. A session that imports a large macro or copies
-    many pages spans many of the places ids start at: two copies that each add about
-    50 000 objects meet roughly 1 time in 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` reports ids used more than
-    once and `--repair` renumbers them: run it after a merge. A reference to such an id
-    (a connection to an object) cannot tell which of the two objects it meant and may
-    end up on the wrong one, so look at what the repair names.
-  - Only the session that edits a project starts its ids anew; reading one (the
-    comparison, a template, the project database) does not, and a project made from a
-    template counts on.
+- **Ids of new objects.** Every computer that edits a split project or project folder
+  creates its objects under a client number of its own, so two people who add objects
+  on their branches never give them the same ids. The number is picked at random among
+  the unused ones the first time a computer edits the project and is registered in
+  `data/clients/<n>.json` with a random ID of the computer, so a new clone on the same
+  computer takes it again. The counter of the ids is not part of the project: each
+  computer keeps it in `computer.json` in the data folder of the editor, which the
+  command line shares, so no id is given twice, also after a branch switch or an undo.
+  - Two computers that picked the same number before either pushed (about 1 in 65 000
+    for two copies) meet in a merge conflict of `data/clients/<n>.json`. The local copy
+    is not renumbered yet: abort the merge (`git merge --abort`), reset the branch to the
+    one pulled and make the local changes again; the computer then takes another
+    number.
+  - Only the session that edits a project takes a number; reading one (the comparison,
+    a template, the project database) does not, a project made from a template counts
+    on as client 0, and so does a single project file.
 - **Changes of another program while the project is open** (a `git pull`, a second
   editor): saving writes only the files this side changed and keeps the others; the
   editor and an MCP session then read the project again, so that it shows both. A

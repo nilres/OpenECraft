@@ -112,6 +112,8 @@ fn project_files_of_earlier_versions_are_converted() {
     let store = Store::open(&dir).unwrap();
     let entry = store.get("Plant").unwrap();
     assert_eq!((entry.revision, entry.next_id), (7, 5_000_000));
+    // The counter of the project is the one of the state file.
+    prj.next_id = 5_000_000;
     assert!(entry.project == prj);
     assert!(dir.join("Plant").join("Plant.oecp").is_file());
     // The project file is kept, but no longer read.

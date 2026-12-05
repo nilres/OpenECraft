@@ -295,12 +295,21 @@ impl History {
 
     /// Puts `prj` back to the committed project, dropping what was changed since.
     pub fn revert(&self, prj: &mut Project) {
-        let (floor, cache) = (prj.id_floor, prj.symbol_cache.clone());
+        // Undo takes objects away, not their ids: the counter goes on after them.
+        let floor = crate::model::IdFloor(prj.id_floor.0.max(prj.next_id));
+        let (cache, client, clients) = (prj.symbol_cache.clone(), prj.client, std::mem::take(&mut prj.clients));
         *prj = self.engine.project().clone();
-        (prj.id_floor, prj.symbol_cache) = (floor, cache);
+        (prj.id_floor, prj.symbol_cache, prj.client) = (floor, cache, client);
+        // A client number taken is never given back: the working copy keeps creating its
+        // objects as it (`crate::working_copy`).
+        for c in clients.0 {
+            if prj.clients.get(c.number).is_none() {
+                prj.clients.add(c);
+            }
+        }
     }
 
-    /// Sets `prj` to the committed project, keeping the two fields that take no part in comparison.
+    /// Sets `prj` to the committed project, keeping the fields that take no part in comparison and the client of the working copy.
     fn restore(&mut self, prj: &mut Project) {
         self.revert(prj);
         // Ops put texts back; a symbol whose device row came back later is bound again.

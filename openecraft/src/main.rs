@@ -35,6 +35,7 @@ use openecraft_shell::{commands, dock, gestures, monitors, pane_windows, project
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
     env_logger::init();
+    io::install_computer();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
@@ -70,6 +71,7 @@ fn icon() -> egui::IconData {
 fn main() {
     use wasm_bindgen::JsCast;
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+    io::install_computer();
     openecraft_ui::io::send_site_cookies();
     // The language chosen before (as `App` stores it), otherwise the one of the browser.
     let stored = web_sys::window()

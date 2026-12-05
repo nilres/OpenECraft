@@ -68,6 +68,19 @@ pub fn is_manifest(path: &Path) -> bool {
     path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(EXT))
 }
 
+/// What the computer's record of working copies keys the project at `path` by
+/// ([`crate::working_copy::Computer`]): the ID of a project folder, which follows it
+/// through copies, moves and reclones; none for a single project file. A split project
+/// names no ID (nor does a folder whose manifest cannot be read, as in the browser):
+/// all of them share one key, so two clones of one on a computer never give an id twice.
+pub fn project_key(path: &Path) -> Option<String> {
+    let id = is_manifest(path).then(|| ProjectFolder::open(path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
+    id.or_else(|| (is_manifest(path) || super::split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+}
+
+/// The key of the projects that name no ID ([`project_key`]).
+pub const SHARED_KEY: &str = "*";
+
 /// Where a project folder saved as `chosen` goes: there, if the folder is empty or holds
 /// a project folder already, otherwise into a new folder named like the file.
 pub fn place(chosen: &Path) -> PathBuf {
@@ -546,10 +559,11 @@ fn read_rows(dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), Strin
     Ok(())
 }
 
-/// Version of the folder format: 2 once `library/` holds files (an older version
-/// would ignore them and overwrite their items with stale ones); `storage::LAYOUT`,
-/// which the split and archive formats of released versions share, stays 1.
-const FOLDER_LAYOUT: u32 = 2;
+/// Version of the folder format: `storage::LAYOUT`, which the split and archive formats
+/// share, and one more once `library/` holds files (an older version would ignore them
+/// and overwrite their items with stale ones). Layout 1 had no library files, 2 had
+/// them before the client files of `storage::LAYOUT` 2 (roadmap 3.28).
+const FOLDER_LAYOUT: u32 = storage::LAYOUT + 1;
 
 fn layout_of<'a>(names: impl IntoIterator<Item = &'a String>) -> u32 {
     if names.into_iter().any(|n| library::is_file(n)) { FOLDER_LAYOUT } else { storage::LAYOUT }

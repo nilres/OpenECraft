@@ -31,7 +31,15 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
 - **Working copies without a server** (git clones, copies on a share): each computer picks a random unused client
   number, one of the 65,536 the 16-bit client number allows, and records it in `data/clients/<n>.json`, mapped to a
   random computer ID in the user's settings folder, so a reclone on the same computer reuses it
-  ([ADR 0001](../adr/0001-object-ids.md), item [3.28](../roadmap/phase-3-project-file.md#3-28)).
+  ([ADR 0001](../adr/0001-object-ids.md), item [3.28](../roadmap/phase-3-project-file.md#3-28)). Built in
+  `openecraft_core::working_copy`: the record is `computer.json` in the editor's data folder, which the command line
+  shares (the browser's local storage for the web editor); it is written before the files that hold new IDs. A
+  working copy never takes client 0, so two computers that open a project from before 3.28 do not clash; a single
+  project file stays client 0. The open block of each kind is added with kind blocks (3.25a), the renumbering of a
+  clash with the second pull request of 3.28; until then a clash shows as a conflict of the client file in the merge.
+  Copies on one computer share its number and counter: two copies edited at the same time (two worktrees open in
+  two editors) each go on from the counter the record held when they were opened, so their new objects can get the
+  same IDs; this too waits for the second pull request.
 - **A clash** (two working copies picked the same number before either pushed) is found when a pull or merge brings
   in a `data/clients/<n>.json` with another computer ID. Before merging, the editor, `openecraft-cli` or the merge
   driver gives the local copy a new client number and renumbers its objects that were not pushed yet, with every

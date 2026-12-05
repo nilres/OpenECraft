@@ -108,24 +108,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   beide Fassungen hinein; eine solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
-- **IDs neuer Objekte.** Jede Kopie eines geteilten Projekts beginnt die IDs ihrer neuen
-  Objekte an einer zufälligen Stelle oberhalb der verwendeten IDs, damit zwei Personen,
-  die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben IDs geben (IDs wachsen
-  daher in Sprüngen, um bis zu 67 Millionen je Bearbeitungssitzung, die Objekte
-  hinzufügt). Dies ist eine Absicherung mit Grenzen, keine Garantie:
-  - Die Wahrscheinlichkeit von etwa 1 zu 30 000 für zwei gleichzeitig bearbeitete Kopien
-    gilt, solange jede weniger als 1 024 Objekte hinzufügt. Eine Sitzung, die ein großes
-    Makro importiert oder viele Seiten kopiert, überspannt viele der Stellen, an denen
-    IDs beginnen: Zwei Kopien, die je etwa 50 000 Objekte hinzufügen, treffen sich
-    ungefähr 1 Mal in 650.
-  - `openecraft-cli -p plant/plant.oecp check_project_data` meldet mehrfach verwendete
-    IDs und `--repair` nummeriert sie neu: Führen Sie es nach einem Merge aus. Ein
-    Verweis auf eine solche ID (eine Verbindung zu einem Objekt) kann nicht erkennen,
-    welches der beiden Objekte gemeint war, und kann am falschen landen; sehen Sie sich
-    daher an, was die Reparatur nennt.
-  - Nur die Sitzung, die ein Projekt bearbeitet, beginnt ihre IDs neu; das Lesen (der
-    Vergleich, eine Vorlage, die Projektdatenbank) tut es nicht, und ein aus einer
-    Vorlage erstelltes Projekt zählt weiter.
+- **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
+  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
+  sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nie dieselben
+  IDs geben. Die Nummer wird beim ersten Bearbeiten durch einen Computer zufällig unter
+  den unbenutzten gewählt und in `data/clients/<n>.json` mit einer zufälligen ID des
+  Computers eingetragen, sodass ein neuer Klon auf demselben Computer sie wieder nimmt.
+  Der Zähler der IDs gehört nicht zum Projekt: Jeder Computer führt ihn in
+  `computer.json` im Datenordner des Editors, den die Befehlszeile mitbenutzt, sodass
+  keine ID zweimal vergeben wird, auch nicht nach einem Zweigwechsel oder einem Rückgängig.
+  - Zwei Computer, die dieselbe Nummer gewählt haben, bevor einer von beiden gepusht hat
+    (etwa 1 zu 65 000 für zwei Kopien), treffen sich in einem Merge-Konflikt von
+    `data/clients/<n>.json`. Die lokale Kopie wird noch nicht umnummeriert: Brechen Sie
+    den Merge ab (`git merge --abort`), setzen Sie den Zweig auf den geholten zurück und
+    nehmen Sie die lokalen Änderungen erneut vor; der Computer nimmt dann eine andere
+    Nummer.
+  - Nur die Sitzung, die ein Projekt bearbeitet, nimmt eine Nummer; das Lesen (der
+    Vergleich, eine Vorlage, die Projektdatenbank) tut es nicht, ein aus einer Vorlage
+    erstelltes Projekt zählt als Client 0 weiter, ebenso eine einzelne Projektdatei.
 - **Änderungen eines anderen Programms, während das Projekt geöffnet ist**
   (ein `git pull`, ein zweiter Editor): Das Speichern schreibt nur die Dateien, die diese Seite
   geändert hat, und behält die anderen; der Editor und eine MCP-Sitzung lesen das

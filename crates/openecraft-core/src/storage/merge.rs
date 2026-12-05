@@ -365,5 +365,34 @@ fn by_text(list: &[Node]) -> Option<Entries<'_>> {
         .collect()
 }
 
+/// Merges every file of two split projects that come from `base`, like git with the
+/// merge driver: files only one side changed are taken from it. Returns the files and
+/// the conflicts (`<file>: <place>`).
+#[cfg(test)]
+pub(crate) fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
+    let mut out = super::Files::new();
+    let mut conflicts = Vec::new();
+    let names: BTreeSet<&String> = ours.keys().chain(theirs.keys()).collect();
+    for name in names {
+        let content = match (base.get(name), ours.get(name), theirs.get(name)) {
+            (_, Some(o), Some(t)) if o == t => Some(o.clone()),
+            (Some(b), Some(o), Some(t)) if b == o => Some(t.clone()),
+            (Some(b), Some(o), Some(t)) if b == t => Some(o.clone()),
+            (b, Some(o), Some(t)) => {
+                let m = merge_file(name, b.map(Vec::as_slice).unwrap_or_default(), o, t).unwrap();
+                conflicts.extend(m.conflicts.iter().map(|c| format!("{name}: {c}")));
+                Some(m.content)
+            }
+            (None, o, t) => o.or(t).cloned(),
+            // Removed by one side.
+            (Some(_), _, _) => None,
+        };
+        if let Some(content) = content {
+            out.insert(name.clone(), content);
+        }
+    }
+    (out, conflicts)
+}
+
 #[cfg(test)]
 mod tests;
