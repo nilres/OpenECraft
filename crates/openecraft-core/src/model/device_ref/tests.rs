@@ -1171,7 +1171,7 @@ fn a_harness_text_that_bypassed_the_setter_is_repaired() {
 }
 
 /// A device renamed only in its row by a patch of the names alone, forward and back, and by
-/// whole-field ops of the harnesses or the field and the names in either order.
+/// whole-field ops of the pages, the layout, the harnesses or the field and the names in either order.
 #[test]
 fn a_harness_field_or_names_change_decides_the_text_forward_and_back() {
     use crate::engine::{FieldValue, Op, Patch, TypedOp};
@@ -1199,9 +1199,17 @@ fn a_harness_field_or_names_change_decides_the_text_forward_and_back() {
     let mut both = before.clone();
     crate::ops::rename_device(&mut both, "-S1", "-S1Y");
     crate::ops::rename_device(&mut both, "-M1", "-M1Y");
-    for field in ["harnesses", "field"] {
+    // Each field the ops put binds its own holders only: the holders of the fields no op sets, whose
+    // texts are behind the names op of the step, keep their ids (all four were unbound when the
+    // whole project was bound by text after a names op).
+    for field in ["pages", "layout", "harnesses", "field"] {
         for order in [[true, false], [false, true]] {
-            let value = |p: &Project| if field == "harnesses" { FieldValue::harnesses(p.harnesses.clone()) } else { FieldValue::field(p.field.clone()) };
+            let value = |p: &Project| match field {
+                "pages" => FieldValue::pages(p.pages.clone()),
+                "layout" => FieldValue::layout(p.layout.clone()),
+                "harnesses" => FieldValue::harnesses(p.harnesses.clone()),
+                _ => FieldValue::field(p.field.clone()),
+            };
             let ops: Vec<TypedOp> = order
                 .iter()
                 .map(|first| {
