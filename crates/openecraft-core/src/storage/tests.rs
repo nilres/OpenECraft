@@ -53,10 +53,13 @@ fn pages_and_records_are_files_of_one_line() {
     assert_eq!(index["pages"].as_array().unwrap().len(), prj.pages.len());
     assert_eq!(index["project"]["format"], crate::model::FORMAT);
     assert_eq!(index["project"]["info"]["name"], prj.info.name.as_str());
-    for field in ["pages", "devices", "parts", "layout", "next_id"] {
+    for field in ["pages", "devices", "parts", "layout", "next_id", "clients"] {
         assert!(index["project"].get(field).is_none(), "{field}");
     }
-    assert_eq!(text(&files, "data/next_id.json"), format!("{}\n", prj.next_id));
+    // The id counter is kept outside the files (`crate::working_copy`), the client table
+    // is a file per number.
+    assert!(!files.keys().any(|f| f.contains("next_id")));
+    assert_eq!(text(&files, "data/clients/0.json"), "{\"number\":0,\"name\":\"local\"}\n");
     assert!(files.contains_key("data/layout.json"));
 
     // One file per device and part; the order of the parts is a file of its own.
@@ -280,12 +283,20 @@ fn the_rules_belong_to_the_layout() {
     // rule would read the project without the field and remove its files. Raise
     // LAYOUT with every change of RULES, and add the rules of the new layout here.
     let rules: Vec<String> = RULES.iter().map(|(field, rule)| format!("{field}:{rule:?}")).collect();
-    let layouts = [(
-        1,
-        "baselines:List(\"name\") cables:List(\"id\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map languages:Whole layout:Whole \
-         mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole report_blocks:Whole review:Whole \
-         revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
-    )];
+    let layouts = [
+        (
+            1,
+            "baselines:List(\"name\") cables:List(\"id\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map languages:Whole layout:Whole \
+             mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole report_blocks:Whole review:Whole \
+             revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        (
+            2,
+            "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+    ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
     assert_eq!(rules.join(" "), expected.split_whitespace().collect::<Vec<_>>().join(" "), "RULES changed: raise LAYOUT");
@@ -374,4 +385,26 @@ fn older_project_formats_are_converted() {
     let (prj, conv) = join(&files).unwrap();
     assert_eq!((conv.from, prj.format), (1, crate::model::FORMAT));
     assert!(conv.converted());
+}
+
+#[test]
+fn a_folder_of_layout_1_is_read_with_its_counter_and_client_table() {
+    let mut prj = demo_project();
+    prj.clients.add(crate::objectid::Client { number: 7, name: "laptop".into(), computer: String::new() });
+    prj.clients.add(crate::objectid::Client { number: 12, name: String::new(), computer: "c0ffee".into() });
+    let mut files = split(&prj).unwrap();
+    // Layout 1: the client table in the index, the counter in a file of its own.
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 1.into();
+    index["project"]["clients"] = serde_json::to_value(&prj.clients).unwrap();
+    files.insert(INDEX.into(), line(&index).unwrap());
+    files.retain(|name, _| !name.starts_with("data/clients/"));
+    files.insert("data/next_id.json".into(), b"500\n".to_vec());
+    let (read, _) = join(&files).unwrap();
+    assert_eq!(read.clients, prj.clients);
+    assert_eq!(read.next_id, 500, "client 0 goes on from the counter it had");
+    // Written again: a file per client, sorted by number when read, and no counter.
+    let again = split(&read).unwrap();
+    assert!(again.contains_key("data/clients/7.json") && !again.contains_key("data/next_id.json"));
+    assert_eq!(join(&again).unwrap().0.clients, prj.clients);
 }

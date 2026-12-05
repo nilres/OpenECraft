@@ -225,8 +225,8 @@ system.
 
 **PR 1 (M). Canonical writer.** `storage::canonical` replaces `line` for every split file; the `skip_serializing_if`
 audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest; whole numbers without `.0`; IDs written as
-`"client.counter"` strings; the tracking hashes change from SHA-256 to BLAKE3. `LAYOUT` 2;
-layout 1 still reads. Tests: same bytes after a second save, a default object writes only its keys, every example
+`"client.counter"` strings; the tracking hashes change from SHA-256 to BLAKE3. `LAYOUT` 3 (3.28 took 2 for the
+client files); layouts 1 and 2 still read. Tests: same bytes after a second save, a default object writes only its keys, every example
 project round-trips, a one-symbol move is a one-line diff.
 
 **PR 2 (M). Engineering and graphics apart.** The reader list of every `Page` field (above), the split in `split` and

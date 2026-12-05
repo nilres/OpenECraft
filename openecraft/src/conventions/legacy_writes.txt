@@ -1,6 +1,6 @@
 # Writes that bypass an operation: `&mut Project` parameters and `legacy_mut()` calls per file.
 # Checked by openecraft/src/conventions/tests.rs; the counts may only fall (plans 2-3). One line per file, sorted.
-cli/src/session.rs 6
+cli/src/session.rs 4
 cli/src/tools/config.rs 8
 cli/src/tools/devices.rs 1
 cli/src/tools/integration.rs 3
@@ -215,7 +215,7 @@ openecraft/src/app/drawing_ui.rs 23
 openecraft/src/app/electrical_ui.rs 13
 openecraft/src/app/engineering.rs 15
 openecraft/src/app/field_ui.rs 24
-openecraft/src/app/files.rs 22
+openecraft/src/app/files.rs 20
 openecraft/src/app/floor_plan_ui.rs 4
 openecraft/src/app/forms_ui.rs 8
 openecraft/src/app/harness_ui.rs 8

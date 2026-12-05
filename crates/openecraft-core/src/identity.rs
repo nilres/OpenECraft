@@ -211,7 +211,8 @@ impl Project {
     /// Makes this working copy create its objects as client `number`.
     pub fn use_client(&mut self, number: u16) {
         self.client = number;
-        self.next_id = 1;
+        self.next_id = u64::from(number == 0);
+        self.id_floor = Default::default();
         self.fix_next_id();
     }
 

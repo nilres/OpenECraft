@@ -34,6 +34,8 @@ impl App {
         if let Err(e) = self.session.refuse_write() {
             return self.notify_warning(ctx, e);
         }
+        // The record of the counter before the files that hold the new ids.
+        self.session.keep_counter();
         // The server and the vault belong to the main project.
         let main = self.current == crate::projects::MAIN;
         if main && self.remote.shared.is_some() && !save_as {
@@ -173,11 +175,10 @@ impl App {
             Ok(Some((path, foreign))) => {
                 self.remember_recent(&path);
                 let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
-                if io::is_split(&path) || folder {
-                    // Other copies of the folder may be edited from now on.
-                    self.session.prj.legacy_mut().scatter_ids();
-                }
                 self.session.file_name = Some(path.clone());
+                // Other copies of a folder may be edited from now on: this one creates its
+                // objects as the computer's client number.
+                self.session.work_on_copy();
                 self.session.mark_saved();
                 // A project folder takes every change from now on.
                 self.session.attach_store();
@@ -749,7 +750,7 @@ impl App {
                     self.replace_project(prj, None);
                     if target.is_some() {
                         self.session.file_name = Some(io::short_name(&loaded.name).to_string());
-                        self.session.prj.legacy_mut().scatter_ids();
+                        self.session.work_on_copy();
                         self.session.mark_saved();
                     }
                     self.web_target = target;
