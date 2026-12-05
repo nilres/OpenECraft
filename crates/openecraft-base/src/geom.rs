@@ -167,14 +167,19 @@ impl R {
         self.min.x < o.max.x && o.min.x < self.max.x && self.min.y < o.max.y && o.min.y < self.max.y
     }
 
-    /// Does the segment `a`-`b` run through the rectangle (Liang–Barsky clipping)?
+    /// Does the segment `a`-`b` run through the rectangle?
     pub fn crosses(&self, a: P, b: P) -> bool {
+        self.clip(a, b).is_some()
+    }
+
+    /// The part of the segment `a`-`b` inside the rectangle (Liang–Barsky clipping).
+    pub fn clip(&self, a: P, b: P) -> Option<(P, P)> {
         let d = b - a;
         let (mut t0, mut t1) = (0.0f32, 1.0f32);
         for (pp, q) in [(-d.x, a.x - self.min.x), (d.x, self.max.x - a.x), (-d.y, a.y - self.min.y), (d.y, self.max.y - a.y)] {
             if pp == 0.0 {
                 if q < 0.0 {
-                    return false;
+                    return None;
                 }
             } else {
                 let t = q / pp;
@@ -184,11 +189,11 @@ impl R {
                     t1 = t1.min(t);
                 }
                 if t0 > t1 {
-                    return false;
+                    return None;
                 }
             }
         }
-        true
+        Some((a + d * t0, a + d * t1))
     }
 }
 

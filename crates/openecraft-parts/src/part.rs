@@ -625,6 +625,12 @@ impl Part {
         rail
     }
 
+    /// Whether [`Self::eplan_variants`] holds a representation (a symbol), not only
+    /// diagnostics such as a missing macro.
+    pub fn has_eplan_representations(&self) -> bool {
+        self.eplan_variants.iter().any(|v| v["symbol"].is_object())
+    }
+
     /// Width, height and depth: the mounting data, or the size of the 3D model when
     /// the part has no mounting data. `None` without either.
     pub fn size(&self) -> Option<[f32; 3]> {

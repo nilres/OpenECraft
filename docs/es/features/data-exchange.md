@@ -10,9 +10,14 @@ o la actual en el navegador con su diálogo de impresión) con marcadores por p�
 referencias cruzadas y filas de informes en las que se puede hacer clic (los enlaces a
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
-Ubuntu, de modo que se pueden buscar y copiar, **DXF** (R12, capas por tipo) y **DWG**
-(AutoCAD 2004, el mismo dibujo) por página o todas las páginas una junto a otra, SVG por
-página, HTML imprimible, lista de hilos para producción (CSV con números de hilo,
+Ubuntu, de modo que se pueden buscar y copiar, **DXF** y **DWG**
+(AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
+discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
+hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
+página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004;
+cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
+función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
+`explode`: líneas y textos sueltos en su lugar), SVG por página, HTML imprimible, lista de hilos para producción (CSV con números de hilo,
 extremos, color, sección, longitud tendida, longitud de pelado y terminación de
 ambos extremos (puntera según DIN 46228-4, puntera doble, terminal de anillo, de
 horquilla, de punta, faston macho o faston hembra) con sus artículos, una puntera doble
@@ -38,7 +43,14 @@ modelos 3D de sus artículos.
 **Importación DXF / DWG** (*Archivo › Importación › Importar DXF / DWG como página…*): dibujos antiguos como gráficos
 en una nueva página de esquema – líneas, polilíneas, círculos, arcos, elipses, splines,
 textos, MTEXT, referencias de bloque y cotas, en sus unidades, reducidos a escala hasta
-el área de dibujo cuando son más grandes. Los archivos DWG de AutoCAD R12 … 2018 se leen
+el área de dibujo cuando son más grandes. Los círculos, los arcos y las elipses enteras
+siguen siendo tales formas, una polilínea una polilínea (sus abultamientos arcos), las
+splines y las partes de elipses se convierten en polilíneas a lo largo de la curva; las
+capas del dibujo pasan a ser capas del proyecto con su estado (desactivada o congelada:
+oculta, bloqueada, sin trazar) y su color, la capa 0 la capa predeterminada; los
+elementos en la capa 0 de un bloque toman la capa de la referencia de bloque, y una capa
+del proyecto con el mismo nombre en otras mayúsculas y minúsculas recibe sus elementos. Un dibujo exportado por OpenECraft devuelve sus elementos a
+las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 2018 se leen
 (y se escriben) con el crate [acadrust](https://crates.io/crates/acadrust), escrito en
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.

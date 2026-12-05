@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Döndürmek için sürükleyin, yakınlaştırmak 
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Şemayı çizin ve Bağlantılar › Potansiyeller içinde potansiyellere tel rengini ve kesitini verin.
 Drawing (DXF or DWG)	Çizim (DXF veya DWG)
 Drawing electrical schematics with a collection of symbols	Bir sembol koleksiyonuyla elektrik şemaları çizme
+Drawing elements	Çizim öğeleri
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Çizimler: DXF ve DWG dosyaları bir şema sayfasına grafik olarak içe aktarılır ve her sayfa DXF veya DWG olarak dışa aktarılabilir.
 Drawn by the SVG export of OpenECraft, as the project comes.	OpenECraft'ın SVG dışa aktarımıyla, proje geldiği haliyle çizilmiştir.
 EDZ and parts file viewer	EDZ ve parça dosyası görüntüleyici

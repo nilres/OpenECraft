@@ -444,3 +444,42 @@ fn reimport_updates_source_graphics_and_preserves_changed_endpoints() {
     install(&mut symbols, &moved);
     assert_eq!(symbols[0], newer[0].symbol);
 }
+
+const SINGLE_LINE: &str = r#"<EplanPxfRoot Name="Breaker" Type="WindowMacro">
+<MacroVariant MacroFuncType="2" VariantId="0" ReferencePoint="0/0/0">
+<ESymLib ID="3" Name="SINGLE"/><O4><O26>
+<O17 A185="1;2;3;4;5;6" A1261="3" A1262="7" A1263="0"><S40x1201 A762="10/20"/></O17>
+</O26></O4></MacroVariant></EplanPxfRoot>"#;
+
+fn two_point_mapping() -> UserSymbol {
+    UserSymbol {
+        key: "user:eplan-lib:SINGLE:7:0".into(),
+        pins: vec![UserPin { pos: p(0., 4.), label: "a".into(), internal: false }, UserPin { pos: p(0., -4.), label: "b".into(), internal: false }],
+        bridges: vec![(0, 1)],
+        ..Default::default()
+    }
+}
+
+#[test]
+fn single_line_placements_stack_their_poles_on_the_drawn_points() {
+    let v = decode_with_library(SINGLE_LINE, &[two_point_mapping()]).unwrap();
+    let s = &v[0].symbol;
+    assert!(v[0].unresolved.is_empty(), "{:?}", v[0].unresolved);
+    assert_eq!(s.func, crate::symbols::Func::Overview);
+    let (top, bottom) = (p(10., -16.), p(10., -24.));
+    assert_eq!(s.pins.iter().map(|pin| pin.pos).collect::<Vec<_>>(), [top, bottom, top, bottom, top, bottom]);
+    assert_eq!(s.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), ["1", "2", "3", "4", "5", "6"]);
+    assert_eq!(s.bridges, [(0, 1), (2, 3), (4, 5)]);
+    let v = decode_with_library(&SINGLE_LINE.replace("1;2;3;4;5;6", ";;;"), &[two_point_mapping()]).unwrap();
+    assert_eq!(v[0].symbol.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), ["a", "b", "a", "b"]);
+}
+
+#[test]
+fn designations_that_are_no_multiple_of_the_points_or_stacked_in_a_multi_line_drawing_stay_unresolved() {
+    let drawing = |kind: &str| SINGLE_LINE.replace("MacroFuncType=\"2\"", &format!("MacroFuncType=\"{kind}\""));
+    for text in [SINGLE_LINE.replace("1;2;3;4;5;6", "1;2;3"), drawing("1"), drawing("4"), drawing("6")] {
+        let v = decode_with_library(&text, &[two_point_mapping()]).unwrap();
+        assert!(v[0].symbol.pins.is_empty());
+        assert_eq!(v[0].unresolved[0].reason, "supplied mapping has a different pin count");
+    }
+}

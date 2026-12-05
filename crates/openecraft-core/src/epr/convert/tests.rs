@@ -291,8 +291,9 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
     let FormItem::Text { pos, text, size, anchor, max_width, .. } = &form.items[1] else { panic!() };
     assert_eq!((text.as_str(), *anchor), ("{project}", Anchor::Center));
     assert!((size - 7.5 / scale * TITLE_FILL).abs() < 0.001 && (pos.x - 100.0).abs() < 0.001, "{size} {pos:?}");
-    // The text keeps a part of the width of its rectangle free: the font of the editor is wide.
-    assert!(*max_width < 180.0 && *max_width > 170.0, "{max_width}");
+    // The text fills its rectangle but for the space kept free to its sides: forms
+    // measure it as wide as the exports draw it.
+    assert!((max_width - (200.0 - 2.0 * TITLE_PAD / scale)).abs() < 0.001, "{max_width}");
     // Forms draw a text about the middle of its line: the middle of its rectangle.
     assert!((pos.y - (top + 3.75 / scale)).abs() < 0.001, "{pos:?}");
     let FormItem::Text { pos, text, anchor, .. } = &form.items[2] else { panic!() };

@@ -15,7 +15,7 @@ pub mod machines;
 pub mod post;
 pub mod strategy;
 
-pub use bars::{BarRules, Bend, CopperBar};
+pub use bars::{BarPlace, BarRules, Bend, CopperBar};
 pub use feedback::Feedback;
 pub use handoff::Job;
 pub use machines::{Dialect, Machine, MachineKind, Tool, ToolKind};

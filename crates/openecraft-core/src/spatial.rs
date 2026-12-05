@@ -82,7 +82,7 @@ impl SnapKind {
             SnapKind::Intersection => tr_const!("Intersection"),
             SnapKind::Perpendicular => tr_const!("Perpendicular"),
             SnapKind::Tangent => tr_const!("Tangent"),
-            SnapKind::Centre => tr_const!("Centre"),
+            SnapKind::Centre => tr_const!("Centre point"),
         }
     }
 

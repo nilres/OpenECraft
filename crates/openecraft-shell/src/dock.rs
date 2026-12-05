@@ -531,6 +531,17 @@ pub fn show(tree: &mut Tree<Pane>, pane: Pane) {
     tree.make_active(|_, tile| matches!(tile, Tile::Pane(p) if *p == pane));
 }
 
+/// The panes the pane menu's Add pane offers, in the sections of `menu_groups` (empty
+/// sections left out): every pane but the page that is neither among `tiles` (the tree
+/// drawn, which is not in the app's dock while it is drawn) nor `shown` elsewhere.
+pub fn closed_groups(tiles: &Tiles<Pane>, shown: impl Fn(Pane) -> bool) -> Vec<(&'static str, Vec<Pane>)> {
+    menu_groups()
+        .into_iter()
+        .map(|(title, panes)| (title, panes.into_iter().filter(|p| *p != Pane::Page && tiles.find_pane(p).is_none() && !shown(*p)).collect::<Vec<_>>()))
+        .filter(|(_, panes)| !panes.is_empty())
+        .collect()
+}
+
 /// Adds a closed pane as a tab of the tabs `anchor` is one of, and makes it active
 /// (the pane menu's Add New). `false` if `pane` is open already or `anchor` is not in
 /// a tab bar of the tree.

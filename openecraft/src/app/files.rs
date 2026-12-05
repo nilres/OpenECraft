@@ -109,7 +109,9 @@ impl App {
                     *known = files;
                 }
                 self.session.mark_saved_at(state);
-                self.recovery = None;
+                if self.current == crate::projects::MAIN {
+                    self.recovery = None;
+                }
                 let name = self.session.file_name.clone().unwrap_or_default();
                 self.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&name)));
             }
@@ -168,7 +170,7 @@ impl App {
     /// The project was saved to a file (none: the user cancelled). With files of a
     /// split project that another program changed meanwhile (git), the project is
     /// read again: it then holds their changes next to those just saved.
-    fn saved(&mut self, ctx: &egui::Context, result: Result<Option<(String, usize)>, String>) {
+    pub(super) fn saved(&mut self, ctx: &egui::Context, result: Result<Option<(String, usize)>, String>) {
         match result {
             Ok(Some((path, foreign))) => {
                 self.remember_recent(&path);
@@ -187,7 +189,9 @@ impl App {
                 self.web_saving = None;
                 self.release_handles();
                 // Saved locally: no longer a copy of the server project.
-                self.recovery = None;
+                if self.current == crate::projects::MAIN {
+                    self.recovery = None;
+                }
                 if foreign == 0 {
                     self.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
                     return;
@@ -300,11 +304,9 @@ impl App {
             });
         });
         if run {
-            let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
-            let shown: Vec<String> = e.params.iter().zip(&texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-            match super::plugins_ui::form_args(&params, &shown) {
-                Ok(args) => {
-                    self.run_exporter_with(ctx, &e, lang.as_deref(), args);
+            match self.export_form_args(&e, lang.as_deref(), &texts) {
+                Ok((name, args)) => {
+                    self.start_export(ctx, &e, lang.as_deref(), name, args);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
@@ -318,8 +320,21 @@ impl App {
     /// Runs an export on another thread (with an analysis of its own, so that the
     /// editor goes on); the file is saved once it is ready.
     pub(super) fn run_exporter_with(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) {
+        let (name, args) = self.export_args(e, lang, extra, true);
+        self.start_export(ctx, e, lang, name, args);
+    }
+
+    /// File name and arguments of an export from the texts of its form; a page left
+    /// empty there stays empty (all pages where the page is optional).
+    fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
+        let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
+        let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
+        let args = super::plugins_ui::form_args(&params, &shown)?;
+        Ok(self.export_args(e, lang, args, false))
+    }
+
+    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
         let (title, extension) = (text(&e.title).to_string(), e.extension.clone());
-        let (name, args) = self.export_args(e, lang, extra);
         let mut snapshot = self.session.snapshot(&self.plugins);
         let (e, lang) = (e.clone(), lang.map(String::from));
         let label = tr_fmt!("Exporting {}", name);
@@ -353,7 +368,7 @@ impl App {
         if lang.is_none() {
             self.session.analysis_now(&self.plugins);
         }
-        let (name, args) = self.export_args(e, lang, extra);
+        let (name, args) = self.export_args(e, lang, extra, true);
         let result = match lang {
             Some(l) => export_in(&self.session.prj, self.plugins.reports().cloned().collect(), e, l, &args),
             None => (e.run)(&self.session.prj, &self.session.analysis, &Args(&args)),
@@ -405,13 +420,17 @@ impl App {
     }
 
     /// File name and arguments of an export; exporters that take a page get the current
-    /// one.
-    fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> (String, Map<String, serde_json::Value>) {
+    /// one when `current_page` and none is given. The file name names the page exported.
+    fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
         let takes = |n: &str| e.params.iter().any(|p| p.name == n);
-        let page = self.session.prj.pages[self.session.page].name.clone();
+        let mut args = extra;
+        if current_page && takes("page") && !args.contains_key("page") {
+            args.insert("page".into(), self.session.prj.pages[self.session.page].name.clone().into());
+        }
         let base = self.suggested_name("x");
         let base = base.trim_end_matches(".x");
-        let mut stem = if takes("page") {
+        let page = args.get("page").filter(|_| takes("page")).map(|p| p.as_str().map_or_else(|| p.to_string(), String::from));
+        let mut stem = if let Some(page) = page {
             format!("{base}_page_{page}")
         } else if e.extension == "csv" {
             format!("{base}_{}", e.name)
@@ -422,10 +441,6 @@ impl App {
             stem = format!("{stem}_{l}");
         }
         let name = format!("{stem}.{}", e.extension);
-        let mut args = extra;
-        if takes("page") && !args.contains_key("page") {
-            args.insert("page".into(), page.into());
-        }
         if takes("file") {
             args.insert("file".into(), name.clone().into());
         }
@@ -580,6 +595,7 @@ impl App {
             Purpose::Document => self.load_document(ctx, &loaded),
             Purpose::Image => self.load_image(ctx, &loaded),
             Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
+            Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
                 Ok(lib) => {
                     let n = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
@@ -775,10 +791,10 @@ impl App {
                     self.open_project_window(prj, file);
                 } else {
                     self.replace_project(prj, file);
-                }
-                if let Some(handle) = loaded.handle {
-                    self.session.file_name = Some(loaded.name.clone());
-                    self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                    if let Some(handle) = loaded.handle {
+                        self.session.file_name = Some(loaded.name.clone());
+                        self.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                    }
                 }
                 self.notify_ok(ctx, note);
             }
@@ -862,10 +878,10 @@ impl App {
                 self.goto(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
                 let msg = match (is_dwg, r.skipped.is_empty()) {
-                    (false, true) => tr_fmt!("DXF imported as page {}: {} lines, {} texts", page, r.lines, r.texts),
-                    (false, false) => tr_fmt!("DXF imported as page {}: {} lines, {} texts (not imported: {})", page, r.lines, r.texts, r.skipped.join(", ")),
-                    (true, true) => tr_fmt!("DWG imported as page {}: {} lines, {} texts", page, r.lines, r.texts),
-                    (true, false) => tr_fmt!("DWG imported as page {}: {} lines, {} texts (not imported: {})", page, r.lines, r.texts, r.skipped.join(", ")),
+                    (false, true) => tr_fmt!("DXF imported as page {}: {} drawing elements, {} texts", page, r.shapes, r.texts),
+                    (false, false) => tr_fmt!("DXF imported as page {}: {} drawing elements, {} texts (not imported: {})", page, r.shapes, r.texts, r.skipped.join(", ")),
+                    (true, true) => tr_fmt!("DWG imported as page {}: {} drawing elements, {} texts", page, r.shapes, r.texts),
+                    (true, false) => tr_fmt!("DWG imported as page {}: {} drawing elements, {} texts (not imported: {})", page, r.shapes, r.texts, r.skipped.join(", ")),
                 };
                 self.notify(ctx, msg);
             }
@@ -936,3 +952,5 @@ pub(super) fn save_ext(file_name: Option<&str>, in_place: bool) -> &'static str 
     let folder = file_name.is_none_or(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)));
     if folder && in_place { openecraft_core::store::layout::EXT } else { PROJECT_EXT }
 }
+#[cfg(test)]
+mod tests;
