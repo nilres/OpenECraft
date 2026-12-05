@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Filtru (număr, tip, producător, 
 Filter criteria	Criterii de filtrare
 Fits these parts	Compatibil cu aceste articole
 Floor mounting	Montaj pe pardoseală
+Front cutout	Decupaj frontal
+Front cutouts	Decupaje frontale
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funcțiile pe care le oferă articolul. Folosite pentru selecția dispozitivului, imaginea contactelor (contacte de rezervă), verificarea proiectului și atribuirea denumirilor de conexiuni. Denumirile se listează în ordinea conexiunilor simbolului, separate prin spații.
 Generate from function template	Generare din șablonul de funcție
 Group by	Grupare după
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Litera de identifica
 Import STL / OBJ / STEP / IGES / IFC / JT…	Import STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Import SVG…
 Import its model…	Importă modelul ei…
+In the door in front of the part when it is mounted on the mounting plate	În ușă, în fața articolului, când este montat pe placa de montaj
 In the door, when they differ from the cutouts	În ușă, când diferă de decupaje
 Internal values of the EPLAN part exchange (0: undefined)	Valori interne ale schimbului de articole EPLAN (0: nedefinit)
 Isometric view, everything shown	Vedere izometrică, totul vizibil

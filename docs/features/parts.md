@@ -40,7 +40,7 @@ in the app storage (desktop) / local storage (browser).
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved, priced as included).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
-  right, front, EMC, service space), mounting holes with thread, door and face cutouts
+  right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
   front view, a turn and a corner radius: table and preview in the tab, text form
   `197 x 141 @ 0/-6.5 R3 15°; Ø16 @ 80/60`), power loss, how far an accessory sticks out, fastening, faces, collision class and
@@ -131,7 +131,12 @@ the device. Floor-standing parts stand upright on the floor of a room.
   position or a hole larger than a screw is a cutout of the part, with its place and
   turn (an HMI panel's `197 x 141`, 6.5 mm above the middle of its front); the drilling
   records are kept with the part as they are (their subtype and third dimension are not
-  interpreted yet). EPLAN's rail data (snap height, centre offset) or a text naming the rail
+  interpreted yet). Of the further drilling patterns a part lists (each with its own
+  offset), the first of cutouts only is the part's **front cutout**, the opening in the
+  door in front of it on the mounting plate (the front of a circuit breaker); the others
+  (rear connection, turned by 90°, further cutouts) are kept with the part's mounting
+  data as its other drilling patterns, which a placed device can be fitted with.
+  EPLAN's rail data (snap height, centre offset) or a text naming the rail
   (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*, *35 x 15*, *G 32*) make the part one for
   a mounting rail of that size (*Mounting rail 35 mm*).
 - **EDZ** (EPLAN Data Portal archives, 7-Zip or ZIP as ABB publishes them): the parts XML inside is read as above,
@@ -141,8 +146,8 @@ the device. Floor-standing parts stand upright on the floor of a room.
   (mounting, holes, cutout, clearances) and the wires its connection points take.
   A 3D macro of the part (EPLAN Pro Panel, `…_3D.ema`, `P_ARTICLE_MACRO`) gives it
   its 3D model when it has none, also for the parts XML of an unpacked EDZ file or a
-  vendor folder; a macro whose bodies are in a form this version does not read is
-  reported in the part's EPLAN diagnostics.
+  vendor folder; a macro whose bodies are in a form this version does not read, or
+  one that is not found, is reported in the part's EPLAN diagnostics.
   Parts Manager and `parts_import` also store the original files as attachments. The
   project and server part records carry the converted definitions and diagnostics.
   The part XML of an unpacked EDZ file (`items/partxml/…part.xml`) is read the same
@@ -190,8 +195,12 @@ Open **Import parts** and select the EDZ or the vendor's article XML; a dialog t
 
 The decoder reads PXF window macros, embedded drawing blocks, affine transforms, basic vector graphics, text and selected property fields. Its built-in SPECIAL mappings cover PLC and device contacts 13, 17 and 20, plug and bus contact forms 34, 35 and 37, two-sided form 22 with a common designation, and overview form 40. These forms use the contact drawings in the 2007 EPLAN IEC symbol overview, pp. 1–2. Physical XYZ connection points continue to belong to the panel model.
 
+Connection symbols of a window macro become native objects: T-nodes (SPECIAL 64, 67 and 72), angles (70) and double junctions (69) become T-junctions, corners and crossings, interruption points (8) the interruption point symbol with their name, turned towards the connection point in line with them, connection definition points without graphic (45) connection definition points, and structure boxes (2) structure boxes with their rectangle and aspects. The arms of a connection symbol are the directions of the connection points of its definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (from a project export), turned with the placement; their order gives the source and the two targets of a T-junction. Without that definition a connection symbol stays an unresolved placement. A macro with such objects is a window macro, also with a single device, and inserting it draws the automatic connections between its items, so its wires appear; they belong to its macro box, so updating the box draws them again and saving it back keeps them. With *Auto-connect* on, the editor also connects the connection points still free with the rest of the page.
+
 The importer reads local pin-slot and quoted plug/designation potential-transfer references. Reciprocal, unambiguous references between mapped static contacts on the same device create native bridges. One-way rules, missing targets, uncertain device identities and unsupported device behavior remain diagnostics. The importer keeps autoconnect breaks, cable/shield metadata, and connection definition points separately from wire segments. The source XML does not necessarily contain a routed source-to-target wire list. [EPLAN connection point logic](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-Expand **Unresolved placements** for a part variant to view the master, source object, plug and terminal designations. For a file or a whole vendor folder, `cargo run -p openecraft-edz --example inspect -- PATH --references` streams JSON lines with native pins, outstanding references, connection controls and transfer status per representation. Coordinates on unresolved placements are insertion points. A verified native definition with key `user:eplan-lib:LIBRARY:NUMBER:VARIANT` supplies explicit pin anchors. Unregistered PDF artwork can be kept under `user:pdf-review:LIBRARY:NUMBER` for comparison and does not participate in mapping.
+Expand **Unresolved placements** for a part variant to view the master, source object, plug and terminal designations. For a file or a whole vendor folder, `cargo run -p openecraft-edz --example inspect -- PATH --references` streams JSON lines with native pins, outstanding references, connection controls and transfer status per representation. Coordinates on unresolved placements are insertion points. A verified native definition with key `user:eplan-lib:LIBRARY:NUMBER:VARIANT` supplies explicit pin anchors. A single-line placement with one designation per pole on each point of the definition (`1;2;3;4;5;6` for three poles on two points) gets one pin per pole on every point, in the order of its designations: `1` on the first point, `2` on the second, `3` on the first again; the designations on one point are written as `1/3/5`. Unregistered PDF artwork can be kept under `user:pdf-review:LIBRARY:NUMBER` for comparison and does not participate in mapping.
 
 Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision.
+
+The definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` need not be drawn by hand: `import_eplan_symbols --path <export.epj>` reads them from a project export (PXF) of EPLAN (known by its content, whatever the extension of the file), which carries the symbol libraries of the project's master data: the connection points (with their directions) and graphics of each variant. `--symbols` names the symbols to read (`IEC_symbol/20/0`, or `IEC_symbol/20` for all variants); without it the tool reads the masters its parts' macros could not map that the project has no definition of, so definitions drawn or corrected by hand stay; `--refresh` reads the project's definitions again too. A definition of the same key is replaced, so a changed library symbol is refreshed, and the result lists the replaced keys. The same import is the command `import_eplan_symbol_definitions` of the drawing plugin, which takes the text of the export (`xml`). Only the symbols asked for are parsed, so a large export is read in seconds. Window macros and parts imported before keep their unresolved placements: import them again to map them with the new definitions.

@@ -103,7 +103,10 @@ fn direction(c: P, q: P) -> f32 {
 
 /// Where the designation of pin `i` of a placed symbol is drawn.
 fn pin_place(prj: &Project, idx: &Index, page_i: usize, s: &SymbolInst, i: usize) -> Option<render::PinLabelPlace> {
-    prj.symbol(&s.sym).and_then(|def| render::pin_label_places(prj, idx, page_i, &def, s).into_iter().find(|l| l.pin == i))
+    prj.symbol(&s.sym).and_then(|def| {
+        let head = render::stack_head(&def, s, i);
+        render::pin_label_places(prj, idx, page_i, &def, s).into_iter().find(|l| l.pin == head)
+    })
 }
 
 /// Part of a symbol that can be dragged on its own.
@@ -173,7 +176,7 @@ enum Drag {
     Turn { turning: grips::Turning, start: f32, deg: f32 },
 }
 
-type PageIndexKey = (u64, u64, [usize; 10]);
+type PageIndexKey = (u64, u64, Option<u64>, [usize; 10]);
 
 struct SnapCache {
     page: usize,
@@ -714,6 +717,10 @@ pub struct Editor {
     pub snap_found: Option<Snap>,
     /// Analysis of the frame shown last: tells when `page_index` is out of date.
     index_analysis: Option<u64>,
+    /// The frame shown last while an edit may not be committed yet (pointer down, a
+    /// field with the focus, a drag): the analysis stays the same then, so `page_index`
+    /// is built afresh once a frame.
+    index_frame: Option<u64>,
     page_index: Mutex<Option<(PageIndexKey, Arc<PageIndex>)>>,
     /// The user's keyboard shortcuts.
     pub shortcuts: crate::shortcuts::Shortcuts,
@@ -723,6 +730,37 @@ pub struct Editor {
     pub keys_active: bool,
     /// The items copied or cut last (Home › Paste).
     pub clip: Option<Clip>,
+    /// The text of that clip as put on the clipboard.
+    pub clip_text: String,
+    /// The page (id) the clip was copied or cut from.
+    pub clip_page: Option<u64>,
+}
+
+/// True when `page` holds an item of `clip` where the clip has it: pasted at its own
+/// coordinates, the clip would lie on top of that copy.
+fn holds_copy(page: &Page, clip: &Clip) -> bool {
+    let same_ends = |a: (P, P), b: (P, P)| a == b || a == (b.1, b.0);
+    clip.symbols.iter().any(|c| page.symbols.iter().any(|s| (&s.sym, s.pos, s.rot, s.mirror) == (&c.sym, c.pos, c.rot, c.mirror)))
+        || clip.wires.iter().any(|c| page.wires.iter().any(|w| same_ends((w.a, w.b), (c.a, c.b))))
+        || clip.texts.iter().any(|c| page.texts.iter().any(|t| (t.pos, &t.text) == (c.pos, &c.text)))
+        || clip.shapes.iter().any(|c| page.shapes.iter().any(|s| s.kind == c.kind && (s.a, s.b, &s.pts) == (c.a, c.b, &c.pts)))
+        || clip.dimensions.iter().any(|c| page.dimensions.iter().any(|d| (d.a, d.b) == (c.a, c.b)))
+        || clip.images.iter().any(|c| page.images.iter().any(|i| (i.a, i.b) == (c.a, c.b)))
+}
+
+/// The extent of `clip` with the graphics of its symbols, not only their insertion
+/// points ([`Clip::bounds`]).
+fn drawing_extent(prj: &Project, clip: &Clip) -> R {
+    let mut r = clip.bounds();
+    for s in &clip.symbols {
+        if let Some(def) = clip.symbol(prj, &s.sym) {
+            let b = def.bounds;
+            for q in [b.min, p(b.max.x, b.min.y), b.max, p(b.min.x, b.max.y)] {
+                r.extend(s.pos + q.transform(s.rot, s.mirror));
+            }
+        }
+    }
+    r
 }
 
 impl Default for Editor {
@@ -787,11 +825,14 @@ impl Default for Editor {
             snap_kinds: SnapKinds::default(),
             snap_found: None,
             index_analysis: None,
+            index_frame: None,
             page_index: Mutex::new(None),
             text_proto: None,
             place_once: None,
             keys_active: true,
             clip: None,
+            clip_text: String::new(),
+            clip_page: None,
         }
     }
 }
@@ -981,6 +1022,49 @@ impl Editor {
     /// point clicked, else near the top left corner of the drawing area.
     pub fn paste_point(&self) -> P {
         self.hover.map(|q| q.snap(self.grid)).or(self.last_point).unwrap_or(self.frame.area().min + p(20.0, 20.0))
+    }
+
+    /// Notes `clip`, put on the clipboard as `text`, as copied from the page `page_id`.
+    pub fn copied(&mut self, clip: Clip, text: String, page_id: u64) {
+        (self.clip, self.clip_text, self.clip_page) = (Some(clip), text, Some(page_id));
+    }
+
+    /// Another project was opened: its pages are not the page the clip was copied
+    /// from, even where their ids are the same.
+    pub fn project_replaced(&mut self) {
+        self.clip_page = None;
+    }
+
+    /// True when `text` is the clip copied last (line ends and surrounding space aside).
+    fn is_copied(&self, text: &str) -> bool {
+        let plain = |t: &str| t.trim().replace("\r\n", "\n");
+        !self.clip_text.is_empty() && plain(&self.clip_text) == plain(text)
+    }
+
+    /// Where Paste puts `clip` (clipboard text `text`) on page `page_i`: at its own
+    /// coordinates when its drawing lies in the drawing area of that page; on the page
+    /// it was copied or cut from, on a page holding a copy of it at those coordinates,
+    /// or where it does not fit, at the paste point.
+    pub fn paste_at(&self, prj: &Project, page_i: usize, clip: &Clip, text: &str) -> P {
+        let page = &prj.pages[page_i];
+        let here = (self.is_copied(text) && self.clip_page == Some(page.id)) || holds_copy(page, clip);
+        let b = drawing_extent(prj, clip);
+        let area = openecraft_core::frame::of_page(prj, page_i).area();
+        if clip.anchor.is_none() && !here && area.contains(b.min) && area.contains(b.max) {
+            clip.bounds().min
+        } else {
+            self.paste_point()
+        }
+    }
+
+    /// Pastes `clip` (clipboard text `text`) on a page ([`Editor::paste_at`]); a clip
+    /// of another program becomes the clip of Home › Paste.
+    pub fn paste(&mut self, prj: &mut Project, page_i: usize, clip: &Clip, text: &str) -> BTreeSet<u64> {
+        let at = self.paste_at(prj, page_i, clip, text);
+        if !self.is_copied(text) {
+            (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
+        }
+        ops::paste(prj, page_i, clip, at)
     }
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
@@ -1218,14 +1302,15 @@ impl Editor {
     }
 
     /// The spatial index of page `page_i`: kept while the analysis of the project, the
-    /// page and the number of its items stay the same, built afresh for every call
-    /// when no analysis is known.
+    /// page and the number of its items stay the same (and, while an edit may not be
+    /// committed yet, the frame), built afresh for every call when no analysis is known.
     fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
         let page = &prj.pages[page_i];
         let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
         let key = (
             page.id,
             analysis,
+            self.index_frame,
             [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), page.dimensions.len(), page.shapes.len(), page.structure_boxes.len(), page.images.len()],
         );
         let mut cache = self.page_index.lock().unwrap_or_else(|e| e.into_inner());
@@ -1281,23 +1366,12 @@ impl Editor {
         pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
     }
 
-    /// The connection symbol the tool would place at `q`: a T-junction with its stem
-    /// after the wires meeting there (and the tool's routing), a corner with the arms
-    /// of the two wires there, else in the tool's direction.
-    fn junction_at(&self, page: &Page, q: P, kind: JunctionKind) -> Junction {
-        let arms = junctions::arms(page, q);
+    /// The connection symbol the tool would place at `q`: a T-junction or a corner
+    /// turned to take the wires there and, with Auto-connect on, the most facing
+    /// connection points; else (and among equal turns) in the tool's direction.
+    fn junction_at(&self, prj: &Project, page: &Page, q: P, kind: JunctionKind) -> Junction {
         let proto = if self.symbol_proto.kind == kind { self.symbol_proto.clone() } else { Junction::new(kind, q) };
-        match kind {
-            JunctionKind::Tee => match arms.as_deref().and_then(junctions::stem_of) {
-                Some(dir) => Junction { pos: q, dir, ..proto },
-                None => Junction { pos: q, ..proto },
-            },
-            JunctionKind::Corner => match arms.as_deref().and_then(junctions::corner_of) {
-                Some((v, h)) => Junction::corner(q, v, h),
-                None => Junction { pos: q, ..proto },
-            },
-            JunctionKind::Crossing | JunctionKind::Bridge => Junction { pos: q, ..proto },
-        }
+        routing::orient_junction(&prj.symbol_table(), page, Junction { pos: q, ..proto }, self.autoconnect)
     }
 
     fn wire_path(&mut self, prj: &Project, page: &Page, a: P, b: P) -> Vec<P> {
@@ -1430,10 +1504,15 @@ impl Editor {
         });
         let drop_hover = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
         self.index_analysis = Some(an.id);
+        // The front ends commit an edit (and analyse it) only when the pointer is up and
+        // no field has the focus; until then the items may change under the same analysis.
+        let editing = ui.input(|i| i.pointer.any_down()) || ui.memory(|m| m.focused().is_some()) || self.busy();
+        self.index_frame = editing.then(|| ui.ctx().cumulative_pass_nr());
         self.snap_found = None;
         let needs_snap = !self.tool.is_review() && (self.tool != Tool::Select || resp.clicked_by(PointerButton::Primary) || drop_hover);
         let snapped = if needs_snap {
-            world.map(|w| self.snap_pointer(prj, page_i, an.id, w, placing))
+            // A part dragged in is placed at its origin: no object snaps either.
+            world.map(|w| if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
         } else {
             None
         };
@@ -1831,7 +1910,7 @@ impl Editor {
                 }
             }
             Tool::Junction(kind) => {
-                let j = self.junction_at(page, sn, kind);
+                let j = self.junction_at(prj, page, sn, kind);
                 // The arms themselves where no wires are there yet.
                 if junctions::arms(page, sn).is_none_or(|a| a.is_empty()) {
                     for (a, b) in render::junction_arms(&j, render::JUNCTION_R * 2.0) {
@@ -1839,6 +1918,9 @@ impl Editor {
                     }
                 }
                 render::junction_symbol(g, &j, Ink::Ghost, !j.is_corner(), true);
+                if self.autoconnect && !page.junctions.iter().any(|o| o.pos.same(sn)) {
+                    draw_hints(g, &routing::autoconnect_junction(&prj.symbol_table(), page, &j));
+                }
             }
             Tool::Comment | Tool::Markup(..) => {}
             Tool::Insert => {
@@ -2016,8 +2098,9 @@ impl Editor {
         for ev in &events {
             if matches!(ev, egui::Event::Copy) && !self.selection.is_empty() {
                 let clip = ops::copy(&prj.pages[page_i], &self.items(prj, page_i));
-                ui.ctx().copy_text(clip.to_text());
-                self.clip = Some(clip);
+                let text = clip.to_text();
+                ui.ctx().copy_text(text.clone());
+                self.copied(clip, text, prj.pages[page_i].id);
             }
         }
         if !editable {
@@ -2084,16 +2167,16 @@ impl Editor {
                     let items = self.items(prj, page_i);
                     let page = &mut prj.pages[page_i];
                     let clip = ops::copy(page, &items);
-                    ui.ctx().copy_text(clip.to_text());
-                    self.clip = Some(clip);
+                    let text = clip.to_text();
+                    ui.ctx().copy_text(text.clone());
+                    self.copied(clip, text, page.id);
                     ops::delete(page, &items);
                     self.selection.clear();
                 }
                 egui::Event::Paste(text) => {
                     if let Some(clip) = Clip::from_text(&text) {
                         if !clip.is_empty() {
-                            let at = self.paste_point();
-                            self.selection = ops::paste(prj, page_i, &clip, at);
+                            self.selection = self.paste(prj, page_i, &clip, &text);
                             self.set_tool(Tool::Select);
                             out.message = Some(if self.selection.len() == 1 { tr("1 object pasted").to_string() } else { tr_fmt!("{} objects pasted", self.selection.len()) });
                         }
@@ -2260,10 +2343,11 @@ impl Editor {
     /// Where the pointer at `w` snaps: to the grid or an invisible grid line. A symbol
     /// being `placing` (by the tool, or dragged in unturned) snaps from its connection
     /// points instead, so they land on such lines; a device connection point snaps
-    /// itself, onto the outline of its box.
+    /// itself, onto the outline of its box. Otherwise the object snaps that are on
+    /// come first; a symbol being placed keeps the snap of its pins.
     fn snap_pointer(&mut self, prj: &Project, page_i: usize, analysis: u64, w: P, placing: Option<(&str, bool)>) -> P {
         let grid_point = self.grid_snap_pointer(prj, page_i, analysis, w, placing);
-        if self.snap_kinds.is_empty() {
+        if self.snap_kinds.is_empty() || placing.is_some() {
             return grid_point;
         }
         let from = self.wire_start.or(self.pts.last().copied());
@@ -2331,7 +2415,7 @@ impl Editor {
             out.message = Some(tr("There is a connection symbol at this point already").to_string());
             return;
         }
-        let mut j = self.junction_at(&prj.pages[page_i], sn, kind);
+        let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
         j.id = prj.new_id();
         let id = j.id;
         prj.pages[page_i].junctions.push(j);
@@ -2341,10 +2425,12 @@ impl Editor {
             if drawn == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", drawn) }
         } else if junctions::fits(prj, &prj.pages[page_i], &j) {
             String::new()
+        } else if self.autoconnect {
+            tr("Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points").to_string()
         } else {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
-                JunctionKind::Tee => tr("Draw the three wires of the T-junction to it: one in its direction and two across").to_string(),
+                JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })
@@ -2430,7 +2516,8 @@ impl Editor {
                 if let (Some(sn), Some(clip)) = (click, click.and_then(|_| self.insert.take())) {
                     let ids = ops::paste(prj, page_i, &clip, sn);
                     if let Some((m, values)) = self.insert_macro.take() {
-                        openecraft_core::macro_boxes::record(prj, page_i, &m, &values, &ids);
+                        let id = openecraft_core::macro_boxes::record(prj, page_i, &m, &values, &ids);
+                        openecraft_core::macro_boxes::connect(prj, page_i, id, &m, &ids, self.autoconnect);
                     }
                     self.set_tool(Tool::Select);
                     self.selection = ids;

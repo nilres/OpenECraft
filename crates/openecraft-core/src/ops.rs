@@ -680,6 +680,74 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
 }
 
 impl Clip {
+    /// Turns the content by `rot` quarter turns clockwise around its origin after
+    /// mirroring it at the vertical axis through the origin (as [`P::transform`]); the
+    /// turns of symbols and connection symbols add to their own.
+    pub fn transform(&mut self, rot: u8, mirror: bool) {
+        if rot.is_multiple_of(4) && !mirror {
+            return;
+        }
+        let f = |q: P| q.transform(rot, mirror);
+        self.anchor = self.anchor.map(f);
+        for s in &mut self.symbols {
+            s.pos = f(s.pos);
+            // Mirroring reverses the turn the symbol had.
+            let own = if mirror { (4 - s.rot % 4) % 4 } else { s.rot % 4 };
+            s.rot = (own + rot) % 4;
+            s.mirror ^= mirror;
+        }
+        let angle = |a: f32| (a - 90.0 * f32::from(rot % 4)).rem_euclid(360.0);
+        for w in &mut self.wires {
+            w.a = f(w.a);
+            w.b = f(w.b);
+            if let Some(c) = &mut w.bend {
+                *c = c.map(f);
+            }
+            for label in &mut w.labels {
+                label.offset = f(label.offset);
+                label.angle = angle(label.angle);
+            }
+        }
+        for t in &mut self.texts {
+            t.pos = f(t.pos);
+            t.angle = angle(t.angle);
+        }
+        for s in &mut self.shapes {
+            crate::graphics::map_shape(s, f);
+        }
+        for d in &mut self.dimensions {
+            d.a = f(d.a);
+            d.b = f(d.b);
+        }
+        // Images keep their size and turn: their middle goes round.
+        for i in &mut self.images {
+            let half = (i.b - i.a) * 0.5;
+            let mid = f(i.a + half);
+            (i.a, i.b) = (mid - half, mid + half);
+            i.angle = angle(i.angle);
+        }
+        for c in &mut self.conn_defs {
+            c.pos = f(c.pos);
+        }
+        for c in &mut self.cable_defs {
+            c.a = f(c.a);
+            c.b = f(c.b);
+        }
+        for j in &mut self.junctions {
+            j.pos = f(j.pos);
+            if mirror {
+                j.mirror();
+            }
+            for _ in 0..rot % 4 {
+                j.turn();
+            }
+        }
+        for b in &mut self.structure_boxes {
+            let r = R::from_points(f(b.a), f(b.b));
+            (b.a, b.b) = (r.min, r.max);
+        }
+    }
+
     /// Resolve a portable definition before consulting the destination project.
     pub fn symbol(&self, project: &Project, key: &str) -> Option<crate::symbols::SymbolRef> {
         self.symbol_cache.table(&self.symbol_defs).get(key).or_else(|| project.symbol(key))

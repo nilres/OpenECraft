@@ -114,12 +114,17 @@ fn definition(d: &Drawing, name: &str, scale: f32) -> UserSymbol {
     let (base, ents) = &d.blocks[name];
     let tf = Tf { at: p(-base.x, -base.y), ..Tf::ID }.then(&Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0)));
     let mut geo = Vec::new();
-    entities(d, ents, tf, 0, &mut geo, &mut BTreeSet::new());
+    entities(d, ents, tf, 0, "0", &mut geo, &mut BTreeSet::new());
     let local = |q: P| p(q.x * scale, -q.y * scale);
     let prims = geo
         .into_iter()
-        .map(|g| match g {
+        .map(|(_, g)| match g {
             Geo::Line(a, b, dashed) => Prim::Line { a: local(a), b: local(b), dashed },
+            // shortcut: curves of a block become straight segments without their dashes; a symbol primitive per kind when blocks need them.
+            Geo::Poly(pts, closed, _) => Prim::Poly { pts: pts.into_iter().map(local).collect(), closed, fill: false },
+            Geo::Circle(c, r, _) => Prim::Circle { c: local(c), r: r * scale, fill: false, color: None },
+            Geo::Arc(c, r, start, sweep, _) => Prim::Poly { pts: super::arc_points(c, r, start, start + sweep).into_iter().map(local).collect(), closed: false, fill: false },
+            Geo::Ellipse(c, m, ratio, _) => Prim::Poly { pts: super::ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU).into_iter().map(local).collect(), closed: true, fill: false },
             Geo::Text { pos, text, height, angle, align } => {
                 Prim::Text { pos: local(pos), text, size: (height * scale).max(1.0), anchor: align, angle: Some(-angle).filter(|a| *a != 0.0), color: None }
             }

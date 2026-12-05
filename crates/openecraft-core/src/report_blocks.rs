@@ -87,6 +87,9 @@ pub fn rows_per_page(kind: impl Into<ReportId>, form: Option<&ReportForm>) -> us
 
 /// Rows per page of a report page drawn graphically or as a table.
 pub fn page_rows(kind: ReportId, form: Option<&ReportForm>, graphic: bool) -> usize {
+    if let Some(rows) = fixed_rows(kind, graphic) {
+        return rows;
+    }
     let default = if graphic {
         GRAPHIC_ROWS_PER_PAGE
     } else if kind == ReportId::from(ReportKind::TerminalLineup) {
@@ -97,20 +100,29 @@ pub fn page_rows(kind: ReportId, form: Option<&ReportForm>, graphic: bool) -> us
     form.map(|f| f.rows).filter(|r| *r > 0).unwrap_or(default)
 }
 
-/// Rows per page of graphical report pages.
-pub const GRAPHIC_ROWS_PER_PAGE: usize = 26;
-
-/// The report has a graphical form (terminal diagrams, cable and plug diagrams, PLC
-/// assignment).
-pub fn has_graphic(kind: impl Into<ReportId>) -> bool {
-    let kind = kind.into();
-    [ReportKind::TerminalDiagram, ReportKind::CableDiagram, ReportKind::PlugDiagram, ReportKind::PlcAssignment].into_iter().any(|k| kind == ReportId::from(k))
+/// Rows per page no report form changes: the drawing of the copper bars has room for
+/// [`BAR_DRAWINGS_PER_PAGE`] bars.
+pub fn fixed_rows(kind: ReportId, graphic: bool) -> Option<usize> {
+    (graphic && kind == ReportId::from(ReportKind::CopperBars)).then_some(BAR_DRAWINGS_PER_PAGE)
 }
 
-/// The report is drawn in its graphical form: as its form asks.
+/// Rows per page of graphical report pages.
+pub const GRAPHIC_ROWS_PER_PAGE: usize = 26;
+/// Bars per page of the drawing of the copper bars.
+pub const BAR_DRAWINGS_PER_PAGE: usize = 2;
+
+/// The report has a graphical form (terminal diagrams, cable and plug diagrams, PLC
+/// assignment, the drawing of the copper bars).
+pub fn has_graphic(kind: impl Into<ReportId>) -> bool {
+    let kind = kind.into();
+    [ReportKind::TerminalDiagram, ReportKind::CableDiagram, ReportKind::PlugDiagram, ReportKind::PlcAssignment, ReportKind::CopperBars].into_iter().any(|k| kind == ReportId::from(k))
+}
+
+/// The report is drawn in its graphical form: as its form asks; the copper bars are
+/// drawn without a form too.
 pub fn is_graphic(kind: impl Into<ReportId>, form: Option<&ReportForm>) -> bool {
     let kind = kind.into();
-    form.is_some_and(|f| f.graphic) && has_graphic(kind)
+    form.map_or(kind == ReportId::from(ReportKind::CopperBars), |f| f.graphic) && has_graphic(kind)
 }
 
 /// A page with `view` is drawn graphically: as the view says, else as [`is_graphic`].
@@ -129,11 +141,14 @@ pub fn graphic_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
 }
 
 /// The columns of a report only its graphic reads (the jumper kind and conductor as
-/// codes, the devices wired directly): the table form leaves them out unless its report
-/// form names them.
+/// codes, the devices wired directly, the geometry of a copper bar): the table form
+/// leaves them out unless its report form names them.
 pub fn helper_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
-    if kind.into() == ReportId::from(ReportKind::TerminalDiagram) {
+    let kind = kind.into();
+    if kind == ReportId::from(ReportKind::TerminalDiagram) {
         &["Jumper kind", "Conductor kind", "External wired", "Internal wired"]
+    } else if kind == ReportId::from(ReportKind::CopperBars) {
+        &["Geometry"]
     } else {
         &[]
     }
@@ -553,6 +568,8 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         r.scheme = b.scheme.clone();
         r.groups = if b.per_group { String::new() } else { b.groups.clone() };
     }
+    // Pages that went take their PDM links with them.
+    prj.integration.drop_deleted_pages(&prj.pages);
     Ok(want.len())
 }
 

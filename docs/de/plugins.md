@@ -317,7 +317,9 @@ umbenannten Definitionen. Makrovorschauen lösen mitgelieferte Definitionen auf,
 sie das Zielprojekt befragen.
 Der
 Befehl `insert_macro` nimmt ein natives Makro als JSON-Zeichenkette sowie `page`, `x`
-und `y` an. Editor, CLI und MCP stellen denselben Befehl bereit. Große
+und `y` an. Ein Makro mit `autoconnect` (ein EPLAN-Fenstermakro, das keine Verbindungen
+enthält) zeichnet die automatischen Verbindungen zwischen seinen eigenen Objekten, die zu
+seinem Makrokasten gehören; das Ergebnis zählt sie in `wires`. Editor, CLI und MCP stellen denselben Befehl bereit. Große
 CLI-Parameterobjekte können als `--json @parameters.json` übergeben werden, um die
 Grenzen für Shell-Argumente zu umgehen.
 Ein Makro kann `properties` tragen, die benutzerdefinierten Eigenschaftsdefinitionen,
@@ -439,7 +441,9 @@ bestehende Seitenplatzierung und die Standardwerte der Parameter bleiben unverä
 
 ### EPLAN-Fenstermakros
 
-Das Zeichnungs-Plugin nimmt PXF-Fenstermakro-XML mit `import_ema` an (Parameter `xml`). Sein Ergebnis listet native Symboldefinitionen, Funktionstypen, Varianten-IDs, Makros mit mehreren Betriebsmitteln und nicht aufgelöste Verweise. Ein erneuter Import erhält lokal bearbeitete Definitionen. Der Befehl `place_part` nimmt einen optionalen Symbolschlüssel `variant` an. Das Dateiwerkzeug `import_eplan_symbols` von CLI und MCP liest ein EMA, ein EDZ, ein begleitendes Artikel-XML oder einen Herstellerordner mit einer gewählten Artikelnummer.
+Das Zeichnungs-Plugin nimmt PXF-Fenstermakro-XML mit `import_ema` an (Parameter `xml`). Sein Ergebnis listet native Symboldefinitionen, Funktionstypen, Varianten-IDs, Makros mit mehreren Betriebsmitteln und nicht aufgelöste Verweise. Ein erneuter Import erhält lokal bearbeitete Definitionen. Der Befehl `place_part` nimmt einen optionalen Symbolschlüssel `variant` an. Das Dateiwerkzeug `import_eplan_symbols` von CLI und MCP liest ein EMA, ein EDZ, ein begleitendes Artikel-XML oder einen Herstellerordner mit einer gewählten Artikelnummer; ohne Artikelnummer importiert es jedes Fenstermakro unterhalb des Ordners, mit einem Bericht je Datei. Die Symbolbibliothek enthält keine 3D-Modelle: Ein 3D-Fenstermakro allein gibt sein Modell dem mit `part` genannten Projektartikel, sonst wird nur seine Größe gemeldet. Ein 2D-Fenstermakro verwendet `part` nicht.
+
+`import_eplan_symbol_definitions` (Zeichnungs-Plugin) liest die Symboldefinitionen `user:eplan-lib:LIBRARY:NUMBER:VARIANT` eines EPLAN-Projektexports (Parameter `xml`, der PXF-Text). `symbols` nennt sie (`IEC_symbol/20/0`, `IEC_symbol/20` für alle Varianten); ohne Angabe liest der Befehl die Master, die die Makros der Artikel des Projekts nicht zuordnen konnten und die noch keine Definition haben, und mit `refresh` auch die Definitionen des Projekts. Sein Ergebnis nennt die gelesenen `keys`, die Anzahl `added`, die ersetzten Schlüssel `replaced` und die nicht gefundenen Symbole `not_found`. `import_eplan_symbols` gibt ihm eine Projektexportdatei weiter.
 
 `product_designation_fields` gibt die Art `{"Product":N}` von `Prim::Field` bekannt. Sie zeigt die letzten N Ebenen der Produktkennzeichnung des aktuellen Instanzkennzeichens, ohne Funktions- und Ortsaspekt; null verhält sich wie eins. Das Feld aktualisiert sich nach dem Umbenennen und übersteht die Serialisierung von Symbolbibliothek und Projekt. Der Symboleditor stellt die Anzahl der Ebenen bereit; Plugins verwenden dasselbe serialisierte Primitiv über Symboldefinitionen. Hosts ohne dieses Merkmal können diese Feldvarianten nicht laden.
 
@@ -824,14 +828,16 @@ Seitenverhältnisses in das Rechteck `a`..`b` eingepasst wird. Ohne `picture` ze
 Element `info.logo` (gleiche Form wie `picture`), das Projektlogo, das auch das
 Deckblatt zeigt: über dem Projektnamen oder eingepasst in `info.cover_logo` (`x`, `y`,
 `width`, `height` in mm von der oberen linken Ecke der Zeichenfläche; Befehl
-`set_cover_logo`). Elemente `Text` nehmen optional `bold`, `italic` und `angle` an
-(Grad, gegen den Uhrzeigersinn). Die Platzhalter `{page.previous}`, `{page.next}` und
+`set_cover_logo`). Elemente `Text` nehmen optional `bold`, `italic`, `angle` (Grad,
+gegen den Uhrzeigersinn) und `width_factor` an (0,1 … 10, weggelassen: 1). Die Platzhalter `{page.previous}`, `{page.next}` und
 `{rev.N.name|date|author|description}` (N-letzte freigegebene Revision) werden wie die
 anderen gefüllt. Die gemeinsamen Befehle `list_title_blocks`, `set_title_block`
 (Elemente als `items: {"items": [...]}`), `delete_title_block`,
-`set_default_title_block` und `set_page` (`title_block`) bearbeiten sie; die
-Kommandozeile fügt `add_title_block_image` und `set_project_info` (`logo`) für
-Bilddateien hinzu.
+`set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
+DXF-Zeichnung) und `set_page` (`title_block`) bearbeiten sie; die Kommandozeile fügt
+`add_title_block_image` und `set_project_info` (`logo`) für Bilddateien und
+`title_block_from_file` für ein aus einer DXF- oder DWG-Datei gelesenes Schriftfeld
+hinzu.
 
 ### Formularbedingungen, Stile, QR-Codes und Stempel
 
@@ -852,6 +858,11 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
   `forms.frames[].title_height` ist die Höhe, die der Rahmen für sein Schriftfeld
   freihält, in mm bei 400 mm Rahmenbreite (fehlt oder 0: 32 mm), z. B. 16 für ein
   einzeiliges Schriftfeld.
+  `forms.frames[].margin_y` ist der Abstand des Rahmens vom oberen und unteren
+  Papierrand (fehlt: `margin`, dann der Abstand auf allen Seiten); `right_strip` und
+  `bottom_strip` wiederholen die Zeilenbeschriftung rechts der Zeichenfläche und die
+  Spaltenbeschriftung darunter (fehlt: false). `set_frame` speichert für null oder den
+  Wert von `margin` kein `margin_y`, und `list_frames` gibt für einen Rahmen ohne es null an.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   ist ein Text, der je nach Zustand des Revisionsablaufs quer über jede Seite gezeichnet
   wird; die Platzhalter `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` und
@@ -862,7 +873,7 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
   Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
 
 Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`, `title_height`); `set_title_block` nimmt die neuen Elementfelder an. Die
+(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`); `set_title_block` nimmt die neuen Elementfelder an. Die
 Formularbibliothek (Datei und die Bibliothek `forms` des Artikelservers, `GET` /
 `PUT /api/v1/libraries/forms`) trägt auch `frames`; die Kommandozeile lädt und
 veröffentlicht sie mit `parts_company_forms` (mit `publish`).

@@ -177,7 +177,7 @@ fn layer_settings_change_the_drawing_and_the_exports() {
     prj.pages[0].shapes[0].width = 1.9;
     assert!(crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0).contains("stroke-width=\"1.90\""));
 
-    let dxf = crate::dxf::pages_dxf_with(&project_with_styled_items("Styled"), &crate::analysis::Analysis::build(&project_with_styled_items("Styled")), &[0]);
+    let dxf = crate::dxf::pages_dxf_with(&project_with_styled_items("Styled"), &crate::analysis::Analysis::build(&project_with_styled_items("Styled")), &[0], true);
     let table = &dxf[dxf.find("USER_STYLED").unwrap()..];
     let record = &table[..table.find("\n0\nENDTAB").unwrap()];
     assert_eq!(record.replace('\n', " "), "USER_STYLED 70 0 62 7 6 DASHED 420 13107200 370 80 440 33554559");

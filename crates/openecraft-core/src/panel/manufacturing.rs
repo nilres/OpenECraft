@@ -73,6 +73,21 @@ fn restricted_cutouts(prj: &Project, e: &Enclosure, face: Face, opens: &[Opening
     }
 }
 
+/// Items fitted with a drilling pattern their part does not have (anymore): they are
+/// drilled with the part's own.
+pub(super) fn missing_patterns(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
+    for it in e.items.iter().filter(|i| !i.pattern.is_empty()) {
+        if part_by_number(prj, &it.part).and_then(|p| p.drilling_pattern(&it.pattern)).is_none() {
+            push(
+                CheckKind::Manufacturing,
+                Severity::Warning,
+                vec![it.id],
+                tr_fmt!("{}: {} is fitted with drilling pattern {}, which its part {} does not have; it is drilled with the part's own", e.name, item_name(e, it.id), it.pattern, it.part),
+            );
+        }
+    }
+}
+
 pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
     let rules = &prj.layout.checks;
     let name = |id: u64| item_name(e, id);
@@ -82,13 +97,14 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
     let mut faces: Vec<Face> = crate::production::sheets(e).into_iter().map(|s| s.face).collect();
     faces.dedup();
     for face in faces {
-        if !e.items.iter().any(|i| i.face == face || matches!((i.face, face), (Face::Plane(a, _), Face::Plane(b, _)) if a == b)) {
+        // A door with nothing in it is still cut for the devices on the plate behind it.
+        let opens = openings(e, &prj.parts, face);
+        if opens.is_empty() && !e.items.iter().any(|i| i.face == face || matches!((i.face, face), (Face::Plane(a, _), Face::Plane(b, _)) if a == b)) {
             continue;
         }
         let title = super::plane_of(e, face).map_or_else(|| face.title().to_string(), |pl| pl.name.clone());
         let (fw, fh) = e.face_size(face);
         let holes = holes_on(e, &prj.parts, face);
-        let opens = openings(e, &prj.parts, face);
         let edge = |q: crate::geom::P| q.x.min(q.y).min(fw - q.x).min(fh - q.y);
         let mut reported = BTreeSet::new();
         for (i, h) in holes.iter().enumerate() {
@@ -153,10 +169,11 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                     tr_fmt!("{}: cutout of {} on the {} is {} mm from the edge, at least {} mm required", e.name, name(o.item), title, mm(d.max(0.0)), mm(edge_web)),
                 );
             }
-            // The front of a device or accessory covers its cutout.
+            // The front of a device or accessory covers its cutout (seen in the door, one on the plate).
             if let Some(it) = e.item(o.item).filter(|it| matches!(it.kind, ItemKind::Device | ItemKind::Accessory)) {
                 let b = o.bounds();
-                let beyond = (it.x - b.min.x).max(it.y - b.min.y).max(b.max.x - (it.x + it.w)).max(b.max.y - (it.y + it.h));
+                let (x, y) = if face == Face::Door && it.face == Face::Plate { (it.x + e.face_offset(Face::Plate).x - e.face_offset(Face::Door).x, it.y + e.face_offset(Face::Plate).y - e.face_offset(Face::Door).y) } else { (it.x, it.y) };
+                let beyond = (x - b.min.x).max(y - b.min.y).max(b.max.x - (x + it.w)).max(b.max.y - (y + it.h));
                 if beyond > 0.05 {
                     push(
                         m,

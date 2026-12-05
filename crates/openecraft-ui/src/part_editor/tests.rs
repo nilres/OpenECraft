@@ -171,3 +171,13 @@ fn wire_and_clearance_summaries() {
         assert_eq!(clearance_summary(&MountingData::default()), "");
     });
 }
+
+#[test]
+fn the_preview_shows_the_front_cutouts() {
+    let mut part = Part { number: "MCCB".into(), width: 105.0, height: 161.0, ..Default::default() };
+    part.mounting_data.front_cutouts = vec![PlacedCutout { offset: [0.0, -10.0], ..PlacedCutout::centered(Cutout::Rect { w: 95.0, h: 77.0 }) }];
+    let lists = preview_cutouts(&part, Color32::BLUE);
+    let front = lists.iter().find(|(_, c, _)| *c == FRONT_CUTOUT).unwrap();
+    assert_eq!(front.0, part.mounting_data.front_cutouts);
+    assert_ne!(FRONT_CUTOUT, DOOR_CUTOUT);
+}
