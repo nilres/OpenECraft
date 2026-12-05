@@ -228,8 +228,9 @@ pub enum FormItem {
         show: Show,
     },
     /// Text with placeholders. `label` texts are drawn in the frame colour;
-    /// `max_width` > 0 shrinks long values to fit; `angle` in degrees,
-    /// counter-clockwise.
+    /// `max_width` > 0 shrinks long values to fit (by the widths of the letters as
+    /// the exports draw them); `width_factor` narrows or widens the letters; `angle`
+    /// in degrees, counter-clockwise.
     Text {
         pos: P,
         text: String,
@@ -239,6 +240,8 @@ pub enum FormItem {
         label: bool,
         #[serde(default)]
         max_width: f32,
+        #[serde(default = "super::unit", skip_serializing_if = "super::is_unit")]
+        width_factor: f32,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         bold: bool,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]

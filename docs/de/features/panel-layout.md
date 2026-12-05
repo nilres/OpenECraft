@@ -167,6 +167,29 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Schaltern und Sicherungen (die Abgangsseite, wo das diejenige ist, die die anderen
   Betriebsmittel gemeinsam haben: eine Einspeiseleiste), jede Klemme als einen Leiter,
   und folgt den Leitern durch die Primärseiten von Stromwandlern.
+- Gebogene und gebohrte **Kupferschienen** (`add_copper_bar`, siehe die Auswertung
+  *Kupferschienen*) werden mit `place_copper_bar` in ihr Gehäuse gesetzt: die Mitte des
+  Schienenanfangs auf einer Fläche (`x`, `y` und `z`, der Abstand von der Fläche;
+  standardmäßig liegt die Schiene darauf) oder an einem Anschlusspunkt eines Geräts
+  (`to=-Q1:2`, auf der Fläche des Geräts), die Richtung ihres ersten Abschnitts
+  (`along`, Standard `x`) und ihrer Breite (`across`, standardmäßig die, bei der eine
+  Biegung nach oben die Schiene ins Gehäuse dreht: nach oben für eine Schiene längs x
+  auf der Montageplatte) und bei mehreren gleichen Schienen der Versatz von einer zur
+  nächsten (`pitch`; standardmäßig nebeneinander quer zur Schiene, im Abstand der
+  Klassenregel für Sammelschienen, sonst eine Breite; höchstens 16 Schienen werden
+  platziert). Womit ihre Enden verbunden sind, ein Gerätekennzeichen oder der Name einer
+  anderen Schiene, wird mit `start_joint` und `end_joint` angegeben (`to` verbindet den
+  Anfang mit seinem Gerät). Der Montageplan zeichnet die auf seiner Fläche platzierten
+  Schienen, die 3D-Ansicht und die 3D-Exporte (glTF, STEP, IFC, …) zeigen sie so
+  gebogen, wie sie gefertigt werden, und die Prüfungen nehmen sie als Elemente der
+  Kollisionsklasse *Sammelschienensystem*: Kollisionen mit den Elementen und den anderen
+  Schienen und zwischen den gleichen Schienen einer Anzahl, mit den Wänden, dem
+  Türfreiraum, der Montageplatte und den Blechen der Montageebenen, die Abstände der
+  Klassenregeln, die Lüftungsabstände und der Serviceraum der Geräte. Ein verbundenes
+  Ende wird über seine Verbindungsstelle (bis zum fernen Rand seiner Endbohrungen und
+  der Bohrungen seines Abschnitts innerhalb von drei Breiten vom Ende, mindestens die
+  Breite der Schiene) nicht gegen das geprüft, womit es verbunden ist, und die Schiene
+  nicht gegen die Freiräume und die Klassenabstände dessen, womit sie verbunden ist.
 - Montageplan-Seiten (maßstäbliche 2D-Modellansicht mit Bemaßungen) zum Drucken / für
   SVG; Kabelkanäle, Tragschienen und Sammelschienensysteme tragen eine Beschriftung mit
   ihrem Querschnitt und ihrer Zuschnittlänge (*60 × 100 mm, L = 940 mm*) auf dem
@@ -190,7 +213,9 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 Türabstands, über einem Ausschnitt montiert, innerhalb des Abstands, den ein
 Betriebsmittel laut seinen Artikeldaten oben und unten benötigt (`Clearance: 25 mm`);
 wo ein Betriebsmittel ein 3D-Modell hat, werden die **Modelle** auf Durchdringung
-geprüft, nicht nur ihre Hüllquader.
+geprüft, nicht nur ihre Hüllquader. Platzierte Kupferschienen werden ebenfalls gegen
+die Elemente und gegeneinander geprüft, ein verbundenes Ende nicht gegen das, womit es
+verbunden ist.
 
 ## Gehäusetür
 
@@ -203,6 +228,24 @@ darüber hinausragender Ausschnitt wird gemeldet) und in 3D gegen die Bestückun
 Montageplatte; ihre Drähte werden über das Scharnier geführt; die Montageplan-Seite
 zeigt die Platte und jede Fläche mit Elementen (Tür, Seitenwände, Rückwand, Dach,
 Boden) nebeneinander.
+
+Ein Betriebsmittel auf der Montageplatte, dessen Artikel einen Frontausschnitt hat
+(Artikeldaten `Front cutout`, das erste weitere Bohrbild nur aus Ausschnitten eines
+EPLAN-Artikels), erhält ihn in der Tür vor sich, dort, wo der Artikel ihn hat, und mit
+dem Betriebsmittel gedreht: die Front eines Leistungsschalters, eines Zählers oder eines
+Motorschutzschalters, die durch die Tür reicht. Er steht in den Bohrbildern, den
+Bearbeitungsplänen und den NC-Daten der Tür wie die Ausschnitte der Türgeräte. Der
+Türausschnitt eines Artikels (`Door cutout`) ist sein Ausschnitt, wenn er in die Tür
+eingebaut wird, nicht vor ihm auf der Platte.
+
+Ein Betriebsmittel, dessen Artikel weitere Bohrbilder hat (die Bohrbilder eines
+EPLAN-Artikels für Anschluss von hinten oder um 90° gedreht), wird unter *Bohrbild* in
+seinen Eigenschaften mit einem davon montiert (`pattern` von `set_panel_item`; das
+Element listet die `patterns` seines Artikels): seine Bohrungen und Ausschnitte ersetzen
+die eigenen des Artikels in der Fläche, mit der Bohrungsgröße des Artikels, wo das
+Bohrbild keine hat; ein Betriebsmittel in der Tür behält seinen Türausschnitt, wenn das
+Bohrbild keine Ausschnitte hat. Ein Bohrbild, das sein Artikel nicht (mehr) hat, wird mit
+dem eigenen des Artikels gebohrt, und die Fertigungsprüfungen warnen davor.
 
 Die Tür ist links oder rechts angeschlagen (*Türanschlag* in den Eigenschaften des
 Gehäuses, `door_hinge` von `add_enclosure` / `set_enclosure`, Artikeldaten
@@ -243,9 +286,14 @@ und Größe), wo sie hinzugefügt, geändert und entfernt werden.
 ## Gehäusemodelle des Herstellers
 
 Ein Gehäuse, dessen Artikel ein Herstellerartikel ist (keiner des eingebauten Katalogs)
-mit einem 3D-Modell in der Breite und Höhe des Gehäuses, wie es die Gehäusepakete des
+mit einem 3D-Modell in der Größe des Gehäuses, wie es die Gehäusepakete des
 Rittal-Konfigurators mitbringen, zeigt in der 3D-Ansicht und den 3D-Exporten dieses
-Modell statt des generischen Korpus, der Wände, der Tür und der Platten. Die Tür und
+Modell statt des generischen Korpus, der Wände, der Tür und der Platten. Ein Modell, das
+größer als das Gehäuse ist, weil Teile aus seinem Korpus herausragen (Befestigungslaschen,
+Scharniere, Griffe, Schlösser), wird ebenfalls verwendet: verschoben, nie skaliert, sodass
+sein Korpus, an seinen Außenwänden erkannt, mit dem Gehäuse übereinstimmt; ein Modell
+anderer Größe wird nicht verwendet: Die Prüfung *Gehäusemodelle des Herstellers* warnt,
+und `add_enclosure` / `set_enclosure` sagen es (`model_not_used`). Die Tür und
 das, was auf ihr montiert ist (Scharnierflügel, Schlösser, Dichtungen), wie das Makro
 des Herstellers sie kennzeichnet, sind durchscheinend und öffnen sich mit der Tür; ein
 Modell ohne diese Kennzeichnung öffnet seine Front um 20 mm. Die übrigen Dreiecke gehen
@@ -271,7 +319,9 @@ den Langlöchern einer gelochten Schiene, die 3D-Ansicht zeigt die Schrauben- od
 Nietköpfe darin und die Stückliste die Schrauben, Muttern oder Blindniete. Die
 Auswertung *Bohrbild* listet jede Bohrung und jeden Ausschnitt jeder Fläche mit seinem
 Buchstaben, seinen Maßen von der linken unteren Ecke der Fläche (wie die NC-Daten),
-Größe, Gewinde und Bearbeitung. Eine Seite *Bohrbild* eines Gehäuses (*Neue
+Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
+(`Mounting holes: Ø6: …`), wo die Platte Gewindebohrungen bekommt, ist eine
+*Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
 Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.

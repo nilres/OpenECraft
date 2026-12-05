@@ -72,3 +72,58 @@ fn pages_use_their_frame_or_the_project_default() {
     prj.forms.default_frame = String::new();
     assert_eq!(reference(&prj, 0, p(60.0, 50.0)), "/3.2");
 }
+
+#[test]
+fn strips_on_all_sides_and_margins_of_their_own() {
+    // A 400 x 280 mm border on A3: 10 mm left and right, 8.5 mm top and bottom.
+    let f = PlotFrame { margin_y: Some(8.5), right_strip: true, bottom_strip: true, ..Default::default() };
+    let (b, a) = (f.border(), f.area());
+    assert_eq!((b.min, b.max), (p(10.0, 8.5), p(410.0, 288.5)));
+    assert_eq!(f.title_origin(), p(10.0, 256.5));
+    assert_eq!((a.min, a.max), (p(15.0, 13.5), p(405.0, 251.5)));
+    // Columns and rows divide the area between the strips.
+    assert_eq!(f.column_width(), 39.0);
+    assert_eq!(f.column_of(p(16.0, 50.0)), "1");
+    assert_eq!(f.column_of(p(404.0, 50.0)), "10");
+    assert_eq!(f.row_of(p(100.0, 14.0)), "A");
+    assert_eq!(f.row_of(p(100.0, 251.0)), "F");
+    // Without strips nothing is kept free for them.
+    let none = PlotFrame { strips: false, ..f.clone() };
+    assert_eq!((none.area().min, none.area().max), (p(10.0, 8.5), p(410.0, 256.5)));
+    // Old files keep one margin and the strips on the top and left; the new fields
+    // are written only when they are used.
+    let old: PlotFrame = serde_json::from_str(r#"{"name":"Old","margin":12.0}"#).unwrap();
+    assert_eq!((old.border().min, old.right_strip, old.bottom_strip), (p(12.0, 12.0), false, false));
+    let json = serde_json::to_string(&PlotFrame::default()).unwrap();
+    assert!(!json.contains("margin_y") && !json.contains("right_strip") && !json.contains("bottom_strip"), "{json}");
+    let back: PlotFrame = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+    assert_eq!(back, f);
+}
+
+#[test]
+fn top_and_bottom_follow_the_margin_again_when_set_back_to_it() {
+    let mut f = PlotFrame::default();
+    f.set_margin_y(Some(10.5));
+    assert_eq!(f.margin_y, Some(10.5));
+    f.set_margin_y(Some(10.0));
+    assert_eq!(f.margin_y, None);
+    f.margin = 12.0;
+    assert_eq!(f.border().min, p(12.0, 12.0));
+    f.set_margin_y(Some(8.5));
+    f.set_margin_y(None);
+    assert_eq!(f.margin_y, None);
+}
+
+#[test]
+fn cross_references_follow_the_strips() {
+    let mut prj = Project::default();
+    prj.pages[0].name = "3".into();
+    prj.xref.row = true;
+    set(&mut prj, PlotFrame { name: "Company".into(), margin_y: Some(8.5), right_strip: true, bottom_strip: true, ..Default::default() });
+    prj.forms.default_frame = "Company".into();
+    // Column 2 starts at 15 + 39 mm, row B at 13.5 + 39.67 mm.
+    assert_eq!(reference(&prj, 0, p(55.0, 54.0)), format!("/3{}2{}B", prj.xref.separator, prj.xref.separator));
+    assert_eq!(reference(&prj, 0, p(53.5, 52.0)), format!("/3{}1{}A", prj.xref.separator, prj.xref.separator));
+    // In the right strip the last column still counts.
+    assert_eq!(reference(&prj, 0, p(407.0, 250.0)), format!("/3{}10{}F", prj.xref.separator, prj.xref.separator));
+}

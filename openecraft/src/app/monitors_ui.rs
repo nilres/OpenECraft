@@ -79,7 +79,18 @@ impl App {
     /// Puts the places of a setup back: only the windows, the workspace, ribbon and
     /// navigator tab stay as they are. Returns the commands for the main window.
     pub(super) fn restore_setup(&mut self, layout: &openecraft_shell::workspaces::Layout, monitors: &[Monitor], ppp: f32) -> Vec<egui::ViewportCommand> {
-        self.apply_windows(layout);
+        if layout.workspace == self.workspace.key() {
+            self.apply_windows(layout);
+        } else {
+            // Written in another workspace: its arrangement goes to that workspace, and
+            // only the windows of the projects, open in every workspace, are placed here.
+            if let (Some(w), Some(tree)) = (Workspace::from_key(&layout.workspace), crate::dock::from_json(&layout.dock)) {
+                self.docks.insert(w, tree);
+            }
+            let mut projects = self.shell.windows.take_projects();
+            crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
+            self.shell.windows.adopt(projects);
+        }
         self.shell.windows.clamp(monitors);
         let Some(place) = layout.main_window else { return Vec::new() };
         self.monitor_setups.normal = place.geometry;

@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Filter (nummer, type, producent, t
 Filter criteria	Filterkriterier
 Fits these parts	Passer til disse artikler
 Floor mounting	Gulvmontage
+Front cutout	Frontudskæring
+Front cutouts	Frontudskæringer
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktioner, som artiklen leverer. Bruges til valg af enhed, kontaktbilledet (reservekontakter), projektkontrollen og til tildeling af tilslutningsbetegnelser. Betegnelser angives i symbolets tilslutningsrækkefølge, adskilt af mellemrum.
 Generate from function template	Generer fra funktionsskabelon
 Group by	Gruppér efter
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Kendebogstav for enh
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importér STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Importér SVG…
 Import its model…	Importér dens model…
+In the door in front of the part when it is mounted on the mounting plate	I døren foran artiklen, når den er monteret på monteringspladen
 In the door, when they differ from the cutouts	I døren, når de afviger fra udskæringerne
 Internal values of the EPLAN part exchange (0: undefined)	Interne værdier for EPLAN-artikeludvekslingen (0: udefineret)
 Isometric view, everything shown	Isometrisk visning, alt vist

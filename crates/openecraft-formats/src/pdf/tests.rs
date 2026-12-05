@@ -67,7 +67,9 @@ fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("a(b)\\"), "a\\(b\\)\\\\");
     assert_eq!(pdf_string("1.5 mm² – x"), "1.5 mm\\262 \\226 x");
     assert_eq!(pdf_string("Ω"), "?");
-    assert!((text_width("A", 10.0) - 6.67).abs() < 0.01);
+    // Helvetica at 1.25 times the size, other WinAnsi letters as wide as a digit.
+    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 6.67).abs() < 0.01);
+    assert!((openecraft_core::text::drawn_width("1.5 mm² – x", 8.0, false) - openecraft_core::text::drawn_width("1.5 mm0 0 x", 8.0, false)).abs() < 1e-4);
     // Text strings (bookmarks, title, file names): literals for ASCII, else UTF-16BE.
     assert_eq!(text_string("=A1/1 (Main)"), "(=A1/1 \\(Main\\))");
     assert_eq!(text_string("Łódź – Ω"), "<FEFF014100F30064017A00202013002003A9>");
@@ -488,4 +490,20 @@ fn placed_property_texts_use_the_width_factor_and_the_mono_font() {
     let line = pdf.lines().find(|l| l.contains("(Main contactor) Tj")).expect("placed text");
     assert!(line.contains("80.0 Tz") && line.contains("/FM1 "), "{line}");
     assert!(pdf.contains("/BaseFont /Courier ") && pdf.contains("/FM1 "), "the page lists the mono fonts");
+}
+
+#[test]
+fn bold_texts_are_aligned_by_the_widths_of_the_bold_font() {
+    // Right-aligned: the baseline starts the width of the text before the anchor.
+    let start = |bold: bool| {
+        let mut d = PdfDraw::default();
+        let st = TextStyle { bold, ..TextStyle::plain(2.0, Anchor::Right, VAnchor::Middle) };
+        d.styled_text(p(100.0, 0.0), "little", &st, Ink::Text);
+        let ops: Vec<&str> = d.ops.split_whitespace().collect();
+        let td = ops.iter().position(|o| *o == "Td").unwrap();
+        ops[td - 2].parse::<f32>().unwrap() / K
+    };
+    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2.5 mm.
+    assert!((start(true) - (100.0 - 5.14)).abs() < 0.01, "{}", start(true));
+    assert!((start(false) - (100.0 - 4.445)).abs() < 0.01, "{}", start(false));
 }

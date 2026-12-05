@@ -35,18 +35,20 @@ circuit breaker, not the breaker).
   tech data `Characteristic`, `Breaking capacity`, `Making capacity`, `Instantaneous
   trip`, `Let-through energy`, `Pre-arcing energy`), replaced by the manufacturer's
   curves where given (`Trip curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01`
-  in multiples of In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Checked: breaking
-  capacity against the short-circuit current and making capacity against its peak
-  (κ from R/X), disconnection at the lowest fault current at the end of each circuit
-  within the times of table 41.1 by U0 (TN 0.8 / 0.4 / 0.2 / 0.1 s, TT 0.3 / 0.2 /
-  0.07 / 0.04 s, distribution circuits 5 s / 1 s; TT: residual current device needed;
-  IT: the second fault, at U or with a distributed neutral at U0), k²S² withstand of
-  the cables, selectivity with the device upstream (total / partial up to a current)
-  from the manufacturer's coordination table, gG fuses at a ratio of 1.6, the
+  in multiples of In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). The bands of the
+  fuses end at 4 ms, a manufacturer's curve at its last time: a fault current beyond
+  them disconnects faster (`< 0.004` s), the let-through energy is taken at that time.
+  Checked: breaking capacity against the short-circuit current and making capacity
+  against its peak (κ from R/X), disconnection at the lowest fault current at the end of
+  each circuit within the times of table 41.1 by U0 (TN 0.8 / 0.4 / 0.2 / 0.1 s, TT 0.3
+  / 0.2 / 0.07 / 0.04 s, distribution circuits 5 s / 1 s; TT: residual current device
+  needed; IT: the second fault, at U or with a distributed neutral at U0), k²S²
+  withstand of the cables, selectivity with the device upstream (total / partial up to a
+  current) from the manufacturer's coordination table, gG fuses at a ratio of 1.6, the
   pre-arcing energy of a fuse upstream or the time-current bands; back-up protection
   from the coordination table covers a too low breaking capacity. The coordination
-  tables (selectivity and back-up limits in kA by part number) are edited in the
-  window and with `coordination_table`. Reports *Short circuit and disconnection*,
+  tables (selectivity and back-up limits in kA by part number) are edited in the window
+  and with `coordination_table`. Reports *Short circuit and disconnection*,
   *Selectivity* (with its basis);
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,

@@ -49,6 +49,13 @@ fn the_page_opens_in_a_window_and_the_main_window_keeps_a_document() {
         w.close(&mut main, id);
     }
     assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_none());
+    // Another window closing while the page is away keeps the start page for the page.
+    w.open(&mut main, Pane::Page).unwrap();
+    let other = w.open(&mut main, Pane::Properties).unwrap();
+    w.close(&mut main, other);
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_some());
+    w.back(&mut main, Pane::Page);
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_none(), "the page came back, the start page goes");
     // A start page the user opened stays.
     dock::show(&mut main, Pane::Tool(ToolPane::Start));
     let id = w.open(&mut main, Pane::Page).unwrap();

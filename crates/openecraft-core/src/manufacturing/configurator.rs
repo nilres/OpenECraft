@@ -11,7 +11,7 @@
 //! cut on both).
 
 use crate::model::Project;
-use crate::panel::{self, doors, Enclosure, Face, ItemKind, PanelItem, Sheet, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z, SYSTEMS};
+use crate::panel::{self, doors, Enclosure, Face, Fastening, ItemKind, PanelItem, Sheet, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z, SYSTEMS};
 use crate::production::{sheet_from_key, sheet_holes, sheet_openings, sheets};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Map, Value};
@@ -57,7 +57,7 @@ pub fn export(prj: &Project, enc: usize) -> Value {
             machining.push(v);
         };
         for h in sheet_holes(e, &prj.parts, s) {
-            put(json!({ "kind": "hole", "y": r(fh - h.pos.y), "diameter": r(h.diameter), "thread": h.thread, "fastening": h.fastening.key() }), h.pos.x);
+            put(json!({ "kind": "hole", "y": r(fh - h.pos.y), "diameter": r(h.diameter), "thread": h.thread, "fastening": if h.only_drilled() { Fastening::Through.key() } else { h.fastening.key() } }), h.pos.x);
         }
         for o in sheet_openings(e, &prj.parts, s) {
             let y = r(fh - o.center.y);

@@ -66,7 +66,8 @@ impl App {
 
     /// The quick access row, the tabs and the groups of the active tab.
     pub(super) fn ribbon_bar(&mut self, ui: &mut egui::Ui) {
-        if !self.tab_visible(self.ribbon.tab) {
+        // A Plugins tab without plugin groups is not drawn either.
+        if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
         self.quick_access(ui);
@@ -185,7 +186,7 @@ impl App {
             if file.on_hover_text(tr(commands::def(Cmd::Backstage).tip)).clicked() {
                 self.run(&ui.ctx().clone(), Cmd::Backstage);
             }
-            for t in TABS.iter().filter(|t| shown.contains(&t.id)) {
+            for t in shown.iter().map(|id| ribbon::tab(*id)) {
                 let selected = self.ribbon.tab == t.id && self.backstage.is_none();
                 let mut text = RichText::new(tr(t.title));
                 if t.context {
@@ -564,6 +565,7 @@ impl App {
             };
             return;
         }
+        let shown = self.shown_tabs();
         let arrow = keys.iter().find_map(|k| match k {
             Key::ArrowLeft => Some(-1),
             Key::ArrowRight => Some(1),
@@ -571,7 +573,6 @@ impl App {
         });
         if let Some(step) = arrow {
             ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. })));
-            let shown = self.shown_tabs();
             let current = match tips {
                 Tips::Commands(id) => id,
                 Tips::Tabs => self.ribbon.tab,
@@ -593,7 +594,7 @@ impl App {
                 if letter == 'F' {
                     self.backstage = Some(crate::ribbon::Page::Start);
                     self.ribbon.tips = None;
-                } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && self.shown_tabs().contains(&t.id)) {
+                } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;
                     self.backstage = None;
                     self.ribbon.tips = Some(Tips::Commands(t.id));

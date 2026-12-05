@@ -156,6 +156,95 @@ fn the_makers_model_goes_with_walls_door_and_inside() {
 }
 
 #[test]
+fn a_makers_model_with_fixing_lugs_is_placed_by_its_body() {
+    // A wall-mounted enclosure of 600 × 1750 × 260 mm whose model is 1820 mm high: its
+    // body (600 × 1750 × 250) with fixing lugs standing 35 mm out at the top and the
+    // bottom of its rear.
+    use crate::parts::vec3::box_triangles;
+    let mut prj = crate::model::Project::default();
+    let mut part = crate::parts::Part { number: "MAKER.WALL-1".into(), width: 600.0, height: 1750.0, depth: 260.0, ..Default::default() };
+    part.tech_data = "Enclosure system: compact".into();
+    let mut mesh = crate::parts::Mesh3d::default();
+    let body = box_triangles([0.0, 35.0, 0.0], [600.0, 1785.0, 250.0]);
+    let lugs = [0.0, 1785.0].iter().flat_map(|&y| [20.0, 540.0].map(|x| box_triangles([x, y, 0.0], [x + 40.0, y + 35.0, 3.0]))).flatten();
+    for tri in body.into_iter().chain(lugs) {
+        let base = mesh.vertices.len() as u32;
+        mesh.vertices.extend(tri);
+        mesh.triangles.push([base, base + 1, base + 2]);
+    }
+    part.model_3d = Some(mesh.into());
+    prj.parts.push(part);
+    let mut e = new_enclosure(&mut prj, "MAKER.WALL-1", "+CAB1");
+    assert_eq!((e.width, e.height, e.depth), (600.0, 1750.0, 260.0));
+    let model = maker_model(&prj, &e).expect("the maker's model");
+    // Moved, not scaled: the body from 0 to the enclosure's height, the lugs beyond.
+    let (low, high) = model.iter().flat_map(|(_, t)| t.iter().map(|v| v[1])).fold((f32::MAX, f32::MIN), |(l, h), y| (l.min(y), h.max(y)));
+    assert_eq!((low, high), (-35.0, 1785.0));
+    let count = |f: Option<Face>| model.iter().filter(|(g, _)| *g == f).count();
+    assert_eq!((count(Some(Face::Bottom)), count(Some(Face::Roof)), count(Some(Face::Left)), count(Some(Face::Right))), (2, 2, 2, 2));
+    assert_eq!(unused_model_size(&prj, &e), None);
+    // A model whose body is another size stays unused.
+    e.height = 1650.0;
+    assert!(maker_model(&prj, &e).is_none());
+    assert_eq!(unused_model_size(&prj, &e), Some([600.0, 1820.0, 250.0]));
+    e.height = 1900.0;
+    assert!(maker_model(&prj, &e).is_none());
+    // Lugs of 15 mm, within the 2 % the model may differ: still placed by its body.
+    let mut small = prj.parts[0].clone();
+    small.number = "MAKER.WALL-2".into();
+    let mut mesh = crate::parts::Mesh3d::default();
+    let body = box_triangles([0.0, 15.0, 0.0], [600.0, 1765.0, 250.0]);
+    let lugs = [0.0, 1765.0].iter().flat_map(|&y| [20.0, 540.0].map(|x| box_triangles([x, y, 0.0], [x + 40.0, y + 15.0, 3.0]))).flatten();
+    for tri in body.into_iter().chain(lugs) {
+        let base = mesh.vertices.len() as u32;
+        mesh.vertices.extend(tri);
+        mesh.triangles.push([base, base + 1, base + 2]);
+    }
+    small.model_3d = Some(mesh.into());
+    prj.parts.push(small);
+    let e = new_enclosure(&mut prj, "MAKER.WALL-2", "+CAB2");
+    let model = maker_model(&prj, &e).expect("the maker's model");
+    let (low, high) = model.iter().flat_map(|(_, t)| t.iter().map(|v| v[1])).fold((f32::MAX, f32::MIN), |(l, h), y| (l.min(y), h.max(y)));
+    assert_eq!((low, high), (-15.0, 1765.0));
+}
+
+#[test]
+fn a_makers_mounting_plate_is_no_wall_of_its_body() {
+    // A model 20 mm deeper than its enclosure (600 × 1750 × 260 mm, within the 10 % of
+    // the depth) with the rear wall at 0, the mounting plate at 18 and the door at 278.5:
+    // the plate and the door are 260 mm apart, but the body starts at its rear wall.
+    use crate::parts::vec3::box_triangles;
+    let mut prj = crate::model::Project::default();
+    let mut part = crate::parts::Part { number: "MAKER.PLATE".into(), width: 600.0, height: 1750.0, depth: 260.0, ..Default::default() };
+    part.tech_data = "Enclosure system: compact".into();
+    let mesh = |plate: f32, depth: f32| {
+        let mut mesh = crate::parts::Mesh3d::default();
+        let rear = box_triangles([0.0; 3], [600.0, 1750.0, 1.5]);
+        let plate = box_triangles([25.0, 25.0, plate - 2.0], [575.0, 1725.0, plate]);
+        let door = box_triangles([0.0, 0.0, depth - 1.5], [600.0, 1750.0, depth]);
+        for tri in rear.into_iter().chain(plate).chain(door) {
+            let base = mesh.vertices.len() as u32;
+            mesh.vertices.extend(tri);
+            mesh.triangles.push([base, base + 1, base + 2]);
+        }
+        mesh
+    };
+    part.model_3d = Some(mesh(20.0, 280.0).into());
+    prj.parts.push(part);
+    let mut e = new_enclosure(&mut prj, "MAKER.PLATE", "+CAB1");
+    let model = maker_model(&prj, &e).expect("the maker's model");
+    let (low, high) = model.iter().flat_map(|(_, t)| t.iter().map(|v| v[2])).fold((f32::MAX, f32::MIN), |(l, h), z| (l.min(z), h.max(z)));
+    assert_eq!((low, high), (0.0, 280.0));
+    assert!(model[12..24].iter().all(|(f, _)| f.is_none()), "the plate lies inside");
+    assert!(model[..12].iter().any(|(f, _)| *f == Some(Face::Rear)));
+    // A model 40 mm deeper whose plate front is 210 mm from the door stays unused.
+    prj.parts[0].model_3d = Some(mesh(40.0, 250.0).into());
+    e.depth = 210.0;
+    assert!(maker_model(&prj, &e).is_none());
+    assert_eq!(unused_model_size(&prj, &e), Some([600.0, 1750.0, 250.0]));
+}
+
+#[test]
 fn a_painted_door_goes_with_the_door_only() {
     // The model marks its door: the wall's front edge stays with the wall.
     let mut prj = maker_project();
