@@ -39,20 +39,23 @@ interruptor automático, no el interruptor).
   `Breaking capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`,
   `Pre-arcing energy`), sustituidas por las curvas del fabricante cuando se indican
   (`Trip curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01` en múltiplos de In,
-  `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Se comprueba: el poder de corte frente
-  a la corriente de cortocircuito y el poder de cierre frente a su valor de cresta (κ a
-  partir de R/X), la desconexión con la corriente de defecto mínima al final de cada
-  circuito dentro de los tiempos de la tabla 41.1 según U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s,
-  TT 0,3 / 0,2 / 0,07 / 0,04 s, circuitos de distribución 5 s / 1 s; TT: se necesita un
-  dispositivo diferencial; IT: el segundo defecto, a U o, con neutro distribuido, a U0),
-  la resistencia k²S² de los cables, la selectividad con el dispositivo aguas arriba
-  (total / parcial hasta una corriente) a partir de la tabla de coordinación del
-  fabricante, fusibles gG con una relación de 1,6, la energía de prearco de un fusible
-  aguas arriba o las bandas tiempo-corriente; la protección de acompañamiento de la tabla
-  de coordinación cubre un poder de corte demasiado bajo. Las tablas de coordinación
-  (límites de selectividad y de protección de acompañamiento en kA por número de
-  artículo) se editan en la ventana y con `coordination_table`. Informes *Cortocircuito y
-  desconexión*, *Selectividad* (con su fundamento);
+  `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Las bandas de los fusibles terminan en
+  4 ms, una curva del fabricante en su último tiempo: una corriente de defecto más allá
+  desconecta más rápido (`< 0.004` s), la energía de paso se toma en ese tiempo. Se
+  comprueba: el poder de corte frente a la corriente de cortocircuito y el poder de
+  cierre frente a su valor de cresta (κ a partir de R/X), la desconexión con la
+  corriente de defecto mínima al final de cada circuito dentro de los tiempos de la
+  tabla 41.1 según U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
+  circuitos de distribución 5 s / 1 s; TT: se necesita un dispositivo diferencial; IT:
+  el segundo defecto, a U o, con neutro distribuido, a U0), la resistencia k²S² de los
+  cables, la selectividad con el dispositivo aguas arriba (total / parcial hasta una
+  corriente) a partir de la tabla de coordinación del fabricante, fusibles gG con una
+  relación de 1,6, la energía de prearco de un fusible aguas arriba o las bandas
+  tiempo-corriente; la protección de acompañamiento de la tabla de coordinación cubre un
+  poder de corte demasiado bajo. Las tablas de coordinación (límites de selectividad y
+  de protección de acompañamiento en kA por número de artículo) se editan en la ventana
+  y con `coordination_table`. Informes *Cortocircuito y desconexión*, *Selectividad*
+  (con su fundamento);
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
   `Current`, `Power factor`, `Efficiency`), la carga de cada dispositivo de protección, la

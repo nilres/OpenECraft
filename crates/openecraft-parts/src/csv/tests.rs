@@ -61,7 +61,10 @@ fn typed_mounting_data_in_csv() {
     part.mounting_data.power_loss = 7.5;
     part.mounting_data.set("Mounting holes", "M5: 9,12; 69,72");
     part.mounting_data.set("Door cutout", "Ø30.5");
+    assert!(part.mounting_data.set("Front cutout", "45 x 60 @ 0/-10"));
+    assert_eq!(part.mounting_data.front_cutouts.len(), 1);
     let csv = to_csv(std::slice::from_ref(&part));
+    assert!(csv.lines().next().unwrap().contains(";Front cutout;"), "{csv}");
     let back = from_csv(&csv).unwrap();
     assert_eq!(back[0].mounting_data, part.mounting_data);
     // Values that cannot be read stay in the technical data.

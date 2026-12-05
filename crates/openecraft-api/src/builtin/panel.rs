@@ -299,6 +299,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_x", Kind::Str, ANCHOR),
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
+            optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -537,6 +538,8 @@ fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "x": it.x, "y": it.y, "w": it.w, "h": it.h, "z": it.z, "d": it.d,
         "rotation":it.rotation,"effective_rotation":panel::device_rotation(prj,it).degrees(),
         "fastening": Fastening::resolve(it, part).key(),
+        "pattern": it.pattern,
+        "patterns": part.map(|p| p.mounting_data.patterns.iter().map(|d| d.name.as_str()).collect::<Vec<_>>()).unwrap_or_default(),
         "anchor": [it.anchor.x.text(), it.anchor.y.text()],
         "group": it.group,
         "mounted_on":it.mounted_on,"mounting_explicit":it.mounting_explicit,"rail_mount_override":it.rail_mount_override,"rail_mount":it.rail_mount,"rail_vertical":it.rail_vertical,
@@ -567,6 +570,9 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         })
         .collect();
     let ei = prj.layout.enclosures.iter().position(|x| std::ptr::eq(x, e)).unwrap_or(0);
+    let mm = |s: [f32; 3]| format!("{:.0} x {:.0} x {:.0}", s[0], s[1], s[2]);
+    let unused = panel::unused_model_size(prj, e)
+        .map(|s| tr_fmt!("The 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls", e.part, mm(s), mm([e.width, e.height, e.depth])));
     json!({
         "name": e.name,
         "kind":format!("{:?}",e.kind).to_lowercase(),
@@ -582,6 +588,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         "device_tag":e.device_tag,
         "owner_device":e.owner_device,"bom_excluded":e.bom_excluded,
         "size": [e.width, e.height, e.depth],
+        "model_not_used": unused,
         "plinth": e.build.plinth,
         "bayed": [e.build.left_open, e.build.right_open],
         "gland_plate": e.build.gland_plate,
@@ -997,6 +1004,16 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(tr("A mounting rail is screwed or riveted: auto, tapped, through, rivet_nut, rivet or stud").into());
             }
             it.fastening = f;
+        }
+        // The drilling pattern: one of the item's part; a new part without it drops it.
+        let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
+        if let Some(name) = a.str("pattern").map(str::trim) {
+            if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
+                return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));
+            }
+            it.pattern = name.into();
+        } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
+            it.pattern.clear();
         }
         if moved && ax.is_none() && ay.is_none() {
             it.anchor = it.anchor.capture(&it, e.face_size(it.face));

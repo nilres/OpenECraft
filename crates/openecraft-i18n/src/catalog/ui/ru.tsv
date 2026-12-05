@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Фильтр (номер, тип, 
 Filter criteria	Критерии фильтра
 Fits these parts	Подходит к этим изделиям
 Floor mounting	Напольный монтаж
+Front cutout	Фронтальный вырез
+Front cutouts	Фронтальные вырезы
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Функции, которые предоставляет изделие. Используются для выбора устройства, зеркала контактов (резервные контакты), проверки проекта и назначения обозначений подключений. Обозначения перечисляются в порядке подключений символа через пробел.
 Generate from function template	Создать из шаблона функций
 Group by	Группировать по
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Буквенный �
 Import STL / OBJ / STEP / IGES / IFC / JT…	Импортировать STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Импортировать SVG…
 Import its model…	Импортировать её модель…
+In the door in front of the part when it is mounted on the mounting plate	В двери перед изделием, когда оно установлено на монтажной панели
 In the door, when they differ from the cutouts	В двери, если они отличаются от вырезов
 Internal values of the EPLAN part exchange (0: undefined)	Внутренние значения обмена изделиями EPLAN (0: не определено)
 Isometric view, everything shown	Изометрический вид, всё видно

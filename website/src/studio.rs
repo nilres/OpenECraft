@@ -93,6 +93,7 @@ impl Studio {
         self.sim.stop();
         self.example = example.key;
         self.editor.selection.clear();
+        self.editor.project_replaced();
         self.editor.set_tool(Tool::Select);
         self.editor.fit_pending = true;
         let view = self.panel.view;

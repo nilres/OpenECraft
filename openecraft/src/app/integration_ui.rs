@@ -245,7 +245,7 @@ impl App {
 
     fn integration_linked(&mut self, ui: &mut egui::Ui) {
         let i = &self.session.prj.integration;
-        if i.items.is_empty() && i.documents.is_empty() && i.project.is_default() {
+        if i.items.is_empty() && i.page_links.is_empty() && i.documents.is_empty() && i.project.is_default() {
             ui.label(tr("No data of other systems imported yet."));
             return;
         }
@@ -278,15 +278,26 @@ impl App {
                 });
                 ui.add_space(8.0);
             }
-            if !i.documents.is_empty() || !i.project.is_default() {
+            if !i.page_links.is_empty() || !i.documents.is_empty() || !i.project.is_default() {
                 ui.label(RichText::new(tr("Documents")).strong());
                 egui::Grid::new("integration_docs").striped(true).num_columns(4).show(ui, |ui| {
                     for f in [Field::Document, Field::DocumentNumber, Field::Revision, Field::State] {
                         ui.label(RichText::new(f.title()).strong());
                     }
                     ui.end_row();
-                    let project = (self.session.prj.info.name.clone(), &i.project);
-                    for (name, d) in std::iter::once(project).chain(i.documents.iter().map(|(k, v)| (k.clone(), v))) {
+                    let prj = &self.session.prj;
+                    let project = (prj.info.name.clone(), &i.project);
+                    // Pages in project order, then the links of older files that belong to no page.
+                    let pages = prj.pages.iter().zip(i.links_of_pages(&prj.pages)).filter_map(|(p, d)| d.map(|d| (openecraft_core::structure::page_full_name(p), d)));
+                    let unplaced = i.unplaced_links(&prj.pages).into_iter().map(|(k, v, why)| {
+                        let name = match why {
+                            integration::Unplaced::NoPage => tr_fmt!("{} (no page)", k),
+                            integration::Unplaced::SeveralPages => tr_fmt!("{} (several pages)", k),
+                            integration::Unplaced::Replaced => tr_fmt!("{} (older link)", k),
+                        };
+                        (name, v)
+                    });
+                    for (name, d) in std::iter::once(project).chain(pages).chain(unplaced) {
                         if d.is_default() {
                             continue;
                         }

@@ -1,10 +1,12 @@
 //! Sheet commands: plot frames (paper format, orientation, columns / rows), title
-//! blocks, page templates and document pages with embedded files.
+//! blocks (also read from DXF drawings), page templates and document pages with
+//! embedded files.
 
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use openecraft_core::dxf_import::title_block;
 use openecraft_core::forms::{self, Form};
 use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
 use openecraft_core::issue::{Issue, Severity};
@@ -83,11 +85,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("width", Kind::Num, tr_const!("Paper width in mm (custom paper)")),
             optional("height", Kind::Num, tr_const!("Paper height in mm (custom paper)")),
             optional("margin", Kind::Num, tr_const!("Distance of the border from the paper edge in mm")),
+            optional("margin_y", Kind::Num, tr_const!("Distance of the border from the top and bottom paper edges in mm; null or equal to margin: margin on all sides")),
             optional("columns", Kind::Int, tr_const!("Number of columns")),
             optional("rows", Kind::Int, tr_const!("Number of rows")),
             optional("column_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("row_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("strips", Kind::Bool, tr_const!("Column and row strips")),
+            optional("right_strip", Kind::Bool, tr_const!("Row labels also on the right of the drawing area")),
+            optional("bottom_strip", Kind::Bool, tr_const!("Column labels also below the drawing area")),
             optional("artwork", Kind::Object, tr_const!("Frame drawing primitives in paper millimetres in an items array")),
             optional("title_block", Kind::Str, tr_const!("Title block of the pages with this frame that do not choose one; empty: the project default")),
             optional("title_height", Kind::Num, tr_const!("Height of the title block in mm on a 400 mm wide border; 0: the standard 32 mm")),
@@ -115,6 +120,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("items", Kind::Object, tr_const!("Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array")),
         ],
         run: set_title_block,
+    },
+    CtxSpec {
+        name: "title_block_from_dxf",
+        help: tr_const!("Makes a title block of the project from a DXF drawing: the lines and texts of a block (or of the drawing) inside a rectangle, attributes as placeholders, layers not plotted left out; a rectangle lower than the title block area sits at its bottom, a higher one needs the height as title_height of the plot frames (set_frame)"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the title block (one of the project's own is replaced)")),
+            param("content", Kind::Str, tr_const!("The DXF drawing: the content of a .dxf file")),
+            optional("block", Kind::Str, tr_const!("Block of the drawing that holds the title block (default: the drawing itself)")),
+            optional("map", Kind::Str, tr_const!("Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)")),
+            optional("area", Kind::Str, tr_const!("Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)")),
+        ],
+        run: |c, a| c.edit(|p| title_block_from_dxf(p, a)),
     },
     CtxSpec {
         name: "delete_title_block",
@@ -181,11 +198,14 @@ fn frame_json(f: &PlotFrame) -> Value {
         "width": w,
         "height": h,
         "margin": f.margin,
+        "margin_y": f.margin_y,
         "columns": f.columns,
         "rows": f.rows,
         "column_labels": snake(f.column_labels),
         "row_labels": snake(f.row_labels),
         "strips": f.strips,
+        "right_strip": f.right_strip,
+        "bottom_strip": f.bottom_strip,
         "artwork": f.artwork,
         "title_block": f.title_block,
         "title_height": f.title_height(),
@@ -235,6 +255,10 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(m) = num_in(a, "margin", 0.0, 50.0)? {
             f.margin = m;
         }
+        let margin_y = num_in(a, "margin_y", 0.0, 50.0)?;
+        if margin_y.is_some() || a.value("margin_y").is_some_and(Value::is_null) {
+            f.set_margin_y(margin_y);
+        }
         if let Some(c) = int_in(a, "columns", 1, 60)? {
             f.columns = c as usize;
         }
@@ -249,6 +273,12 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(st) = a.value("strips").and_then(Value::as_bool) {
             f.strips = st;
+        }
+        if let Some(st) = a.value("right_strip").and_then(Value::as_bool) {
+            f.right_strip = st;
+        }
+        if let Some(st) = a.value("bottom_strip").and_then(Value::as_bool) {
+            f.bottom_strip = st;
         }
         if let Some(t) = a.str("title_block") {
             if !t.is_empty() && !forms::names(prj).iter().any(|n| n == t) {
@@ -315,7 +345,11 @@ fn list_title_blocks(prj: &mut Project, _: &Args) -> Result<Value, String> {
 }
 
 fn set_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    ctx.edit(|prj| set_title_block_in(prj, a))
+}
+
+fn set_title_block_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    {
         let name = a.req("name").trim();
         if name.is_empty() {
             return Err(tr("The name must not be empty").into());
@@ -349,7 +383,22 @@ fn set_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         };
         Ok(title_block_json(prj, &prj.forms.title_blocks[i]))
-    })
+    }
+}
+
+/// A title block read from a DXF drawing goes in through `set_title_block`, which
+/// checks its name; the answer adds the size of the area and what was left out.
+pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let area = a.str("area").filter(|x| !x.trim().is_empty()).map(title_block::area).transpose()?;
+    let block = a.str("block").filter(|b| !b.trim().is_empty());
+    let tb = title_block::read(a.req("content"), block, &title_block::mapping(a.str("map").unwrap_or_default()), area)?;
+    let args = json!({ "name": a.req("name"), "items": { "items": tb.items } });
+    let mut v = set_title_block_in(prj, &Args(args.as_object().expect("an object")))?;
+    v["width"] = json!(tb.width);
+    v["height"] = json!(tb.height);
+    v["unmapped"] = json!(tb.unmapped);
+    v["not_imported"] = json!(tb.skipped);
+    Ok(v)
 }
 
 fn delete_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

@@ -545,10 +545,10 @@ pub fn plcnext_xml(prj: &Project, nl: &Netlist) -> String {
     for (name, p) in tags(prj, nl) {
         let (ty, addr) = match &p.analog_type {
             Some(t) if t.is_empty() => continue,
-            Some(t) => (t.to_uppercase(), iec_word(&p.address)),
+            Some(t) => (plcopen_type(t), iec_word(&p.address)),
             None => {
                 let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
-                ("BOOL".to_string(), Some(format!("%{}X{byte}.{bit}", if input { 'I' } else { 'Q' })))
+                ("<BOOL/>".to_string(), Some(format!("%{}X{byte}.{bit}", if input { 'I' } else { 'Q' })))
             }
         };
         let addr = addr.map(|a| format!(" address=\"{a}\"")).unwrap_or_default();
@@ -557,7 +557,7 @@ pub fn plcnext_xml(prj: &Project, nl: &Netlist) -> String {
 ", xml_attr(&comment)) };
         groups.entry(crate::plc_hw::card_domain(prj, &p.card)).or_default().push_str(&format!(
             "          <variable name=\"{}\"{addr}>
-            <type><{ty}/></type>
+            <type>{ty}</type>
 {doc}          </variable>
 ", xml_attr(&name)));
     }
@@ -591,6 +591,28 @@ pub fn plcnext_xml(prj: &Project, nl: &Netlist) -> String {
 </project>
 ");
     out
+}
+
+/// The PLCopen XML element of a data type: an elementary type of `tc6_0201` (`<INT/>`,
+/// `<string/>`), anything else a derived (user) type by its name.
+fn plcopen_type(ty: &str) -> String {
+    const ELEMENTARY: [&str; 19] = [
+        "BOOL", "BYTE", "WORD", "DWORD", "LWORD", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT",
+        "REAL", "LREAL", "TIME", "DATE", "DT", "TOD",
+    ];
+    let ty = ty.trim();
+    let upper = ty.to_ascii_uppercase();
+    let element = match upper.as_str() {
+        "STRING" => "string",
+        "WSTRING" => "wstring",
+        "DATE_AND_TIME" => "DT",
+        "TIME_OF_DAY" => "TOD",
+        u => match ELEMENTARY.iter().find(|e| **e == u) {
+            Some(e) => e,
+            None => return format!("<derived name=\"{}\"/>", xml_attr(ty)),
+        },
+    };
+    format!("<{element}/>")
 }
 
 /// Takes the comments (or names) of a PLC symbol table as function texts of the

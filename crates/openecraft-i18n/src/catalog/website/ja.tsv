@@ -74,6 +74,7 @@ Drag to turn, pinch with two fingers to zoom.	ドラッグで回転、2 本指�
 Drag to turn, scroll to zoom.	ドラッグで回転、スクロールでズーム。
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	回路図を描き、「接続 › 電位」で電位に電線の色と断面積を設定します。
 Drawing (DXF or DWG)	図面 (DXF または DWG)
+Drawing elements	図形要素
 Drawn by the SVG export of OpenECraft, as the project comes.	プロジェクトをそのまま、OpenECraft の SVG エクスポートで描画しています。
 EDZ and parts file viewer	EDZ と部品ファイルのビューアー
 EDZ archives as manufacturers offer them for download, with the data of their parts.	メーカーがダウンロード用に提供している、部品データ入りの EDZ アーカイブ。

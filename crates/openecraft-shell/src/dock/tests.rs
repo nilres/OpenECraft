@@ -316,6 +316,25 @@ fn add_beside_puts_a_closed_pane_into_the_tabs_of_another() {
     assert!(!add_beside(&mut closed, Pane::Properties, tool));
 }
 
+/// Review of #427: a tool docked in the tree being drawn is not offered by Add pane,
+/// although the app's dock is swapped out (`shown` is false for it).
+#[test]
+fn add_pane_leaves_out_the_panes_of_the_tree_drawn() {
+    let mut tree = default_tree_for(Workspace::Schematic);
+    let reports = Pane::Tool(ToolPane::Reports);
+    assert!(add_beside(&mut tree, Pane::Page, reports));
+    let offered = |groups: Vec<(&str, Vec<Pane>)>| groups.into_iter().flat_map(|(_, p)| p).collect::<Vec<_>>();
+    let all = offered(closed_groups(&tree.tiles, |_| false));
+    assert!(!all.contains(&reports), "docked in the tree drawn");
+    assert!(!all.contains(&Pane::Page), "the page is never added");
+    assert!(all.contains(&Pane::Tool(ToolPane::Cables)));
+    // Shown elsewhere (floating or in a window of panes): left out too.
+    let cables = Pane::Tool(ToolPane::Cables);
+    assert!(!offered(closed_groups(&tree.tiles, |p| p == cables)).contains(&cables));
+    // A section without closed panes is left out.
+    assert!(closed_groups(&tree.tiles, |_| true).is_empty());
+}
+
 /// Review R14 (N13): the page properties open docked, a tab beside the properties at the right.
 #[test]
 fn page_properties_open_as_a_tab_at_the_right() {

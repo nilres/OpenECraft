@@ -168,9 +168,10 @@ impl PaneWindows {
     /// A document is back in the main window: the start page that took its place goes.
     fn drop_start(&mut self, main: &mut Tree<Pane>) {
         let start = Pane::Tool(ToolPane::Start);
-        if let (true, Some(id)) = (std::mem::take(&mut self.start_for_page), dock::find(main, start)) {
+        if let (true, Some(id)) = (self.start_for_page, dock::find(main, start)) {
             if dock::panes(main).iter().any(|p| p.is_document() && *p != start) {
                 main.remove_recursively(id);
+                self.start_for_page = false;
             }
         }
     }

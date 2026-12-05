@@ -83,4 +83,12 @@ fn typed_points() {
     assert_eq!(parse_point("@10<30", None), None);
     assert_eq!(parse_point("12", None), None);
     assert_eq!(parse_point("a b", None), None);
+    // Review of #428: `nan` and `inf` parse as numbers but give no point (a NaN point
+    // would be saved as null and the project could not be read again).
+    assert_eq!(parse_point("inf<0", None), None);
+    assert_eq!(parse_point("@nan<30", Some(p(0.0, 0.0))), None);
+    assert_eq!(parse_point("10<inf", None), None);
+    assert_eq!(parse_point("nan 1", None), None);
+    assert_eq!(parse_point("@1 infinity", Some(p(0.0, 0.0))), None);
+    assert_eq!(parse_point("@1e38 0", Some(p(f32::MAX, 0.0))), None, "an overflow too");
 }
