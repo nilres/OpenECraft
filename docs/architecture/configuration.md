@@ -174,7 +174,7 @@ generated pages of [domain-model.md](domain-model.md#page-kinds) use; those two 
 
 - **Macros are classes** (proposed in [ADR 0017](../adr/0017-macros-as-component-classes.md)). One kind covers the
   range: a macro with one symbol and no parameters is a plain symbol macro; a few parameters and a table of allowed
-  combinations make a device family (a socket outlet: single to quadruple, USB, IP44); rules, children and generated
+  combinations make a socket outlet macro (single to quadruple, USB, IP44); rules, children and generated
   pages make a motor starter, a loop or a bay. There are no window, symbol or page macros: what a macro holds (part of a
   page, one device, whole pages, a layout space) decides how it inserts. Users see the word *macro* only. Variants are values of a choice
   parameter, so their number has no limit; value sets become the combinations table; placeholders become parameter

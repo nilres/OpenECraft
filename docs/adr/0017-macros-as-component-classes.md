@@ -16,7 +16,7 @@ Several requests ask for the same thing in different words:
   Variants are limited to the letters A to Z, and a value set is a fixed list with no rules.
 - EPLAN's move from symbols to symbol macros ([E-05-027](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/05-symbols.md)):
   users insert a macro that wraps the symbol, and the symbol library stays underneath.
-- Device families for residential installations ([#277](https://github.com/nilres/OpenECraft/issues/277)): one device with variants, options and drawings that can still
+- Residential installations ([#277](https://github.com/nilres/OpenECraft/issues/277), where they are called device families): one device with variants, options and drawings that can still
   be changed after placing.
 - Component classes with parameters, rules and generation ([ADR 0010](0010-configuration-layer.md),
   [configuration.md](../architecture/configuration.md)), already accepted.
@@ -39,7 +39,7 @@ instance underneath.
 | Part | Everyone, as data | What is ordered |
 
 1. **One range, one kind.** A macro with one symbol and no parameters is a plain symbol or symbol macro of today.
-   A few parameters and a table of allowed combinations make a device family. Rules, child macros and generated pages
+   A few parameters and a table of allowed combinations make a macro such as a socket outlet with its variants and options. Rules, child macros and generated pages
    make a motor starter, a loop or a bay. A symbol can be placed on its own: placing it makes the smallest macro for it
    automatically (its function, device and connection points, as the editor creates today), which can later get
    parameters, a part, or be saved as a macro of its own.
@@ -82,19 +82,19 @@ instance underneath.
 ## Consequences
 
 - Positive: one concept to place, learn, document, import, check and report, from one device to a whole plant. No limit
-  on variants. Families, macros and typicals share one editor.
+  on variants. Every macro, from one device to a plant typical, uses one editor.
 - Positive: symbol conditions are small and also serve multi-pole contacts and optional PE pins everywhere.
 - Negative: live re-resolution needs the format language (2.7) and the operations (2.3) first. Until then, features on
   master keep today's model and migrate later.
 - Negative: rules can grow complex. Rules are declarative expressions only, with no scripts and no side effects.
-- Rules out: a family kind for one trade, a separate macro-parameter model, separate window, symbol and page macro
+- Rules out: a separate kind for one trade (such as device families), a separate macro-parameter model, separate window, symbol and page macro
   types, symbols as classes, and a fixed number of variants.
 
 ## Alternatives considered
 
 - **A. EPLAN's model as it is** (variants A to Z, placeholders, value sets): proven and imports directly, but limited,
   without rules, and options that only change a drawing need extra variants.
-- **B. Families as their own library kind** beside classes (the first shape in [#277](https://github.com/nilres/OpenECraft/issues/277)): quick for residential work, but a
+- **B. Device families as their own library kind** beside classes (the first shape in [#277](https://github.com/nilres/OpenECraft/issues/277)): quick for residential work, but a
   second parameter mechanism next to ADR 0010.
 - **C. One kind for everything, symbols included:** simple on paper, but it ties one drawing to one meaning, makes a
   change of standard touch logic and breaks the one-to-one import of EPLAN symbol libraries.
@@ -111,7 +111,7 @@ instance underneath.
 | Macros with parameters, combinations and presets; placing makes an instance ([2.49](../roadmap/phase-2-object-model.md#2-49)) | 2.3, 2.7, 3.4 |
 | Re-resolve on value change, stable keys, refused point removal | the step before |
 | Insert center presets, bare symbols as smallest macros, parameter fields in Properties | the step before |
-| EPLAN macro import onto classes; migrate today's macros and the #277 families | the step before |
+| EPLAN macro import onto classes; migrate today's macros and the macros of [#277](https://github.com/nilres/OpenECraft/issues/277) | the step before |
 | Inheritance, slots and generation of pages (rest of ADR 0010, [2.24](../roadmap/phase-2-object-model.md#2-24)) | the step before |
 
 ## Links
