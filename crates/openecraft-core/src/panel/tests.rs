@@ -189,6 +189,23 @@ fn routing_follows_the_ducts() {
 }
 
 #[test]
+fn wire_list_shows_the_number_of_open_wires() {
+    // #465: a wire not routed (device not placed) lost its wire number in the wire list.
+    let mut prj = demo_project();
+    let an = Analysis::checked(&prj);
+    crate::wirenum::renumber(&mut prj, &an.open, &an.netlist, true);
+    let an = Analysis::checked(&prj);
+    for w in &an.open_wires {
+        let c = an.connections.iter().find(|c| crate::netlist::pin_designation(&prj, c.a) == w.from && crate::netlist::pin_designation(&prj, c.b) == w.to).unwrap();
+        assert_eq!(w.number, c.number, "{} - {}", w.from, w.to);
+    }
+    assert!(an.open_wires.iter().any(|w| !w.number.is_empty()));
+    let report = an.report(&prj, crate::model::ReportKind::PanelWiring).unwrap();
+    let open: Vec<&str> = report.rows.iter().skip(report.rows.len() - an.open_wires.len()).map(|r| r[1].as_str()).collect();
+    assert_eq!(open, an.open_wires.iter().map(|w| w.number.as_str()).collect::<Vec<_>>());
+}
+
+#[test]
 fn virtual_wiring_of_demo() {
     let prj = demo_project();
     let an = Analysis::checked(&prj);

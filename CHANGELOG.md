@@ -558,6 +558,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   own; a page after the first is named after it (`S3`, `S3.1`, `S3.2` …). Report blocks can follow the project the same way (*Follows the project*): they
   are generated again after every change that changes their pages, in the undo step of
   that change, and their pages stay where the user moved them.
+- **Wire list (panel routing) shows every wire number**
+  ([#465](https://github.com/nilres/OpenECraft/issues/465)): the connections not routed
+  (device not placed, no way into the other enclosure) kept an empty *Wire no.* column.
 
 ## [0.1.4] - 2026-11-29
 

@@ -2400,6 +2400,8 @@ pub struct OpenWire {
     pub from: String,
     pub to: String,
     pub net: String,
+    /// Wire number of the connection.
+    pub number: String,
     pub reason: &'static str,
 }
 
@@ -2422,7 +2424,7 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
             continue; // internal connection (e.g. bridged on the device)
         }
         let (Some((ea, ia)), Some((eb, ib))) = (locate_symbol(prj, sa), locate_symbol(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), reason: "device not placed" });
+            open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason: "device not placed" });
             continue;
         };
         if sa.tag==sb.tag && ia.id==ib.id {continue;}
@@ -2472,7 +2474,7 @@ pub fn virtual_wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, 
                     (r, plate + la + lb, (ra, rb), legs)
                 }
                 Err(reason) => {
-                    open.push(OpenWire { from, to, net: c.net.clone(), reason });
+                    open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason });
                     continue;
                 }
             },
