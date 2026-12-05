@@ -71,6 +71,32 @@ pub trait Draw {
     }
     /// Layer of the following elements (DXF layers); None = by ink.
     fn layer(&mut self, _name: Option<&str>) {}
+    /// The following elements up to [`Draw::end_symbol`] draw the placed symbol `s`
+    /// with its texts (DXF / DWG: a block reference).
+    fn begin_symbol(&mut self, _def: &SymbolDef, _s: &SymbolInst) {}
+    fn end_symbol(&mut self) {}
+    /// The following texts show the field `name` of the symbol, such as `TAG` or
+    /// `PIN_1` (DXF / DWG: attributes); None = plain texts.
+    fn field(&mut self, _name: Option<&str>) {}
+}
+
+/// Draws a text of the field `name` of a symbol (see [`Draw::field`]).
+fn with_field(d: &mut dyn Draw, name: &str, f: impl FnOnce(&mut dyn Draw)) {
+    d.field(Some(name));
+    f(d);
+    d.field(None);
+}
+
+/// Name of the field of a symbol a field of its definition shows.
+fn field_name(kind: FieldKind) -> String {
+    match kind {
+        FieldKind::Label => "LABEL".into(),
+        FieldKind::FunctionText => "FUNCTION_TEXT".into(),
+        FieldKind::Tag => "TAG".into(),
+        FieldKind::TagName => "TAG_NAME".into(),
+        FieldKind::Product(_) => "PRODUCT".into(),
+        FieldKind::Pin(i) => format!("PIN_{}", i + 1),
+    }
 }
 
 /// Frame with crossed diagonals and the file name in place of a bitmap.
@@ -554,12 +580,14 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     let property = |key: &str| if key == references::PROPERTY { references::text(&reference_lines) }
         else { crate::props::symbol_property_text(prj, page_i, s, key) };
     let picture = |source| part_picture::of(prj, s, source);
+    d.begin_symbol(def, s);
     if tag != s.tag {
         draw_symbol_resolved(d, def, &SymbolInst { tag, ..s.clone() }, ink, &property, &reference_lines, Some(&picture));
     } else {
         draw_symbol_resolved(d, def, s, ink, &property, &reference_lines, Some(&picture));
     }
     draw_annotations(d, prj, idx, page_i, def, s, ink);
+    d.end_symbol();
 }
 
 /// The cross references a symbol of a page draws: their areas and the pages they lead to.
@@ -706,17 +734,17 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                     }
                 };
                 if !t.is_empty() {
-                    if *kind == FieldKind::FunctionText {
-                        draw_symbol_text(d, s, *pos, t, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink);
-                        continue;
-                    }
-                    if let Some(angle) = angle {
-                        let mut style = TextStyle::plain(*size, *anchor, VAnchor::Middle);
-                        style.angle = (if s.mirror { 180. - angle } else { *angle }) - 90. * s.rot as f32;
-                        d.styled_text(tf(*pos), t, &style, text_ink);
-                    } else {
-                        d.text(tf(*pos), t, *size, rotated_anchor(*anchor, s), VAnchor::Middle, text_ink);
-                    }
+                    with_field(d, &field_name(*kind), |d| {
+                        if *kind == FieldKind::FunctionText {
+                            draw_symbol_text(d, s, *pos, t, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink);
+                        } else if let Some(angle) = angle {
+                            let mut style = TextStyle::plain(*size, *anchor, VAnchor::Middle);
+                            style.angle = (if s.mirror { 180. - angle } else { *angle }) - 90. * s.rot as f32;
+                            d.styled_text(tf(*pos), t, &style, text_ink);
+                        } else {
+                            d.text(tf(*pos), t, *size, rotated_anchor(*anchor, s), VAnchor::Middle, text_ink);
+                        }
+                    });
                 }
             }
         }
@@ -724,25 +752,28 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
 }
 
 fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference]) {
-    let mut lines: Vec<(String, Option<usize>)> = Vec::new();
+    // Text, page of a cross reference, field.
+    let mut lines: Vec<(String, Option<usize>, Option<String>)> = Vec::new();
     for row in &block.rows {
         if matches!(row, BlockRow::Property(key) if key == references::PROPERTY) {
-            lines.extend(refs.iter().map(|r| (r.text.clone(), r.page)));
+            lines.extend(refs.iter().map(|r| (r.text.clone(), r.page, None)));
             continue;
         }
-        let value = match row {
-            BlockRow::Property(key) => property(key),
-            BlockRow::Field(kind) => field_text(s, *kind),
-            BlockRow::Text(text) => text.clone(),
+        let (value, field) = match row {
+            BlockRow::Property(key) => (property(key), Some(key.clone())),
+            BlockRow::Field(kind) => (field_text(s, *kind), Some(field_name(*kind))),
+            BlockRow::Text(text) => (text.clone(), None),
         };
-        if !value.is_empty() { lines.extend(value.split('\n').map(|line| (line.trim_end_matches('\r').to_owned(), None))); }
+        if !value.is_empty() { lines.extend(value.split('\n').map(|line| (line.trim_end_matches('\r').to_owned(), None, field.clone()))); }
     }
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     let pen = if matches!(ink, Ink::Line | Ink::Frame) { block.color.map(Ink::Color).unwrap_or(text_ink) } else { ink };
     let style = TextStyle::plain(block.size, block.anchor, VAnchor::Middle);
-    for (i, (line, target)) in lines.iter().enumerate() {
+    for (i, (line, target, field)) in lines.iter().enumerate() {
         let pos = block.row_pos(i, lines.len());
+        d.field(field.as_deref());
         draw_symbol_text(d, s, pos, line, &style, Some(block.angle), pen);
+        d.field(None);
         if let Some(page) = target {
             let actual = symbol_text_style(s, style, block.angle);
             let item = TextItem { pos:s.pos + pos.transform(s.rot, s.mirror), size:actual.size,
@@ -1156,7 +1187,7 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     // Connection point designations
     for l in pin_labels::pin_label_places(prj, idx, page_i, def, s) {
-        d.text(l.pos, &l.text, SMALL_SIZE, l.anchor, l.v, text_ink);
+        with_field(d, &format!("PIN_{}", l.pin + 1), |d| d.text(l.pos, &l.text, SMALL_SIZE, l.anchor, l.v, text_ink));
     }
 
     // Cross reference of an interruption point, beside it
@@ -1175,7 +1206,9 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
                 (true, "?") => Ink::Error,
                 (true, _) => Ink::CrossRef,
             };
+            d.field(l.field);
             d.text(q, &l.text, l.size, anchor, VAnchor::Middle, ink);
+            d.field(None);
             if let Some(page) = l.page {
                 link_text(d, q, &l.text, l.size, anchor, page);
             }
@@ -1190,7 +1223,7 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
         }
         let t = crate::props::text(prj, page_i, s, pp);
         if !t.is_empty() {
-            d.text(s.pos + pp.offset, &t, pp.size, pp.anchor, VAnchor::Middle, text_ink);
+            with_field(d, &pp.key, |d| d.text(s.pos + pp.offset, &t, pp.size, pp.anchor, VAnchor::Middle, text_ink));
         }
     }
 
@@ -1294,11 +1327,13 @@ struct TagLine {
     size: f32,
     reference: bool,
     page: Option<usize>,
+    /// Field of the symbol the line shows (see [`Draw::field`]).
+    field: Option<&'static str>,
 }
 
 impl TagLine {
-    fn text(text: String, size: f32) -> TagLine {
-        TagLine { text, size, reference: false, page: None }
+    fn text(text: String, size: f32, field: &'static str) -> TagLine {
+        TagLine { text, size, reference: false, page: None, field: Some(field) }
     }
 }
 
@@ -1375,9 +1410,9 @@ fn neighbours<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst) -> Vec<(&'a S
 /// clear of symbols and wires, else it stays. Blocks placed by hand stay where they
 /// are.
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
-    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { s.function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0)).collect() };
-    lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page }));
-    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s)).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE));
+    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { s.function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
+    lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page, field: None }));
+    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s)).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
         lines.splice(0..0, tag);

@@ -1114,6 +1114,35 @@ fn the_junction_tool_takes_its_direction_from_the_wires() {
 }
 
 #[test]
+fn the_tee_tool_turns_to_a_rail_and_the_pin_facing_it() {
+    // Regression (#395): on a rail the T-junction kept its stem down, so a contact
+    // above got no wire and the T did not fit the rail.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(20.0, 80.0), b: p(120.0, 80.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Tee));
+    assert_eq!(ed.symbol_proto.dir, TeeDir::Down);
+    ed.typed = Some(p(60.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let j = &prj.pages[0].junctions[0];
+    assert_eq!((j.dir, j.variant), (TeeDir::Up, 3), "the stem turns to the contact, the routing stays");
+    assert_eq!(out.message.as_deref(), Some("1 connection drawn automatically"));
+    assert!(junctions::fits(&prj, &prj.pages[0], j));
+    assert_eq!(ed.symbol_proto.dir, TeeDir::Down, "the tool keeps its direction");
+    // Nothing faces a T on a vertical wire: it still turns across the wire, and the
+    // message says Auto-connect found nothing.
+    prj.pages[0].wires.push(Wire { id: 6, a: p(200.0, 20.0), b: p(200.0, 140.0), ..Default::default() });
+    ed.typed = Some(p(200.0, 100.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert_eq!(prj.pages[0].junctions[1].dir, TeeDir::Left);
+    assert!(out.message.is_some_and(|m| m.starts_with("Auto-connect found no free connection point")));
+}
+
+#[test]
 fn the_corner_tool_wires_facing_pins_in_with_autoconnect() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });

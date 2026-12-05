@@ -210,10 +210,11 @@ fn wires(prj: &Project, an: &Analysis) -> Vec<Row> {
 fn documents(prj: &Project) -> Vec<Row> {
     prj.pages
         .iter()
-        .map(|p| {
-            let link = prj.integration.documents.get(&p.name).cloned().unwrap_or_default();
+        .zip(prj.integration.links_of_pages(&prj.pages))
+        .map(|(p, link)| {
+            let link = link.cloned().unwrap_or_default();
             vec![
-                (Field::Document, p.name.clone()),
+                (Field::Document, crate::structure::page_full_name(p)),
                 (Field::Description, p.description.clone()),
                 (Field::State, link.state),
                 (Field::DocumentNumber, link.number),

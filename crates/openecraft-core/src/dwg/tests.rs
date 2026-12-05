@@ -129,7 +129,7 @@ fn pages_as_sheets() {
     let demo = demo_project();
     let an = crate::analysis::Analysis::with_builtin(&demo);
     let pages = [0, k1_page(&demo)];
-    let doc = sheets(&demo, &an, &pages).unwrap();
+    let doc = sheets(&demo, &an, &pages, true).unwrap();
     // A layout per page with its paper and the entities of the page; model space empty.
     let names: Vec<String> = pages.iter().map(|i| layout_name(&crate::structure::page_full_name(&demo.pages[*i]), &[])).collect();
     let got = layouts(&doc);
@@ -143,13 +143,13 @@ fn pages_as_sheets() {
     assert_eq!(doc.model_space_entities().count(), 0);
     assert!(doc.layers.contains("OEC_WIRES") && doc.layers.contains("OEC_FRAME"));
     // Written as DXF and DWG of AutoCAD 2004, the layouts come back.
-    let dxf = sheets_dxf(&demo, &an, &pages).unwrap();
+    let dxf = sheets_dxf(&demo, &an, &pages, true).unwrap();
     assert!(dxf.contains("AC1018") && dxf.contains("AcDbLayout"));
     let back = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap();
     assert_eq!(layouts(&back).iter().map(|l| (l.0.clone(), l.1)).collect::<Vec<_>>(), got.iter().map(|l| (l.0.clone(), l.1)).collect::<Vec<_>>());
     // Millimetres, metric, opened on the first layout.
     assert_eq!((back.header.insertion_units, back.header.measurement, back.header.show_model_space), (4, 1, false));
-    let dwg = sheets_dwg(&demo, &an, &pages).unwrap();
+    let dwg = sheets_dwg(&demo, &an, &pages, true).unwrap();
     assert!(dwg.starts_with(b"AC1018"));
     let back = DwgReader::from_stream(Cursor::new(dwg)).read().unwrap();
     assert_eq!(layouts(&back).iter().map(|l| l.0.clone()).collect::<Vec<_>>(), names);
@@ -166,7 +166,7 @@ fn the_exports_write_sheets_on_request() {
         (e.run)(&demo, &an, &crate::params::Args(args.as_object().unwrap())).unwrap()
     };
     let (crate::ext::Export::Text(sheets), crate::ext::Export::Text(side_by_side)) = (export("dxf", true), export("dxf", false)) else { panic!() };
-    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1009"));
+    assert!(sheets.contains("AC1018") && side_by_side.contains("AC1018"));
     assert!(matches!(export("dwg", true), crate::ext::Export::Binary(b) if b.starts_with(b"AC1018")));
 }
 
@@ -184,8 +184,95 @@ fn sheets_keep_characters_beyond_ascii() {
     let an = crate::analysis::Analysis::with_builtin(&demo);
     let page = (0..demo.pages.len()).find(|&i| crate::dxf::pages_dxf(&demo, &[i]).contains(r"mm\U+00B2")).expect("a page with mm²");
     // In the DXF as \U+XXXX, which means the same in any code page.
-    let dxf = sheets_dxf(&demo, &an, &[page]).unwrap();
+    let dxf = sheets_dxf(&demo, &an, &[page], true).unwrap();
     assert!(dxf.is_ascii() && dxf.contains(r"mm\U+00B2") && !dxf.contains("U+FFFD"));
     // In the DWG in its code page: read back, the characters are there.
-    assert!(to_dxf(&sheets_dwg(&demo, &an, &[page]).unwrap()).unwrap().contains("mm²"));
+    assert!(to_dxf(&sheets_dwg(&demo, &an, &[page], true).unwrap()).unwrap().contains("mm²"));
+}
+
+/// The block references of a drawing with their attributes (tag, value), sorted.
+fn references(doc: &CadDocument) -> Vec<(String, Vec<(String, String)>)> {
+    let mut out: Vec<_> = doc
+        .entities()
+        .filter_map(|e| match e {
+            EntityType::Insert(i) => Some((i.block_name.clone(), i.attributes.iter().map(|a| (a.tag.clone(), a.value.clone())).collect())),
+            _ => None,
+        })
+        .collect();
+    out.sort();
+    out
+}
+
+#[test]
+fn sheets_keep_symbols_as_blocks() {
+    let demo = demo_project();
+    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let page = k1_page(&demo);
+    let doc = sheets(&demo, &an, &[page], true).unwrap();
+    let refs = references(&doc);
+    assert_eq!(refs.len(), demo.pages[page].symbols.iter().filter(|s| demo.symbol(&s.sym).is_some()).count());
+    let k1 = refs.iter().find(|r| r.1.contains(&(crate::dxf::TAG_ATTRIBUTE.into(), "-K1".into()))).expect("-K1");
+    assert!(k1.1.iter().any(|(tag, value)| tag == "TAG" && value.ends_with("K1")), "{k1:?}");
+    // The blocks are defined with the attributes, and the references are in the layout.
+    let definition = doc.entities_in_block(&k1.0).filter(|e| matches!(e, EntityType::AttributeDefinition(_))).count();
+    assert_eq!(definition, k1.1.len());
+    assert!(doc.block_records.get(&k1.0).is_some_and(|b| b.flags.has_attributes));
+    assert_eq!(doc.model_space_entities().count(), 0);
+    // Written as DXF and as DWG, they come back.
+    let dxf = sheets_dxf(&demo, &an, &[page], true).unwrap();
+    assert_eq!(references(&DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap()), refs);
+    let dwg = sheets_dwg(&demo, &an, &[page], true).unwrap();
+    assert_eq!(references(&DwgReader::from_stream(Cursor::new(dwg)).read().unwrap()), refs);
+    // Side by side in model space too.
+    let side_by_side = pages_dwg_with(&demo, &an, &[page], true).unwrap();
+    assert_eq!(references(&DwgReader::from_stream(Cursor::new(side_by_side)).read().unwrap()), refs);
+    // Exploded, there are none.
+    assert!(references(&sheets(&demo, &an, &[page], false).unwrap()).is_empty());
+}
+
+#[test]
+fn the_exports_explode_symbols_on_request() {
+    let demo = demo_project();
+    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let page = demo.pages[k1_page(&demo)].name.clone();
+    let dxf = |options: serde_json::Value| {
+        let e = crate::exporters::builtin().into_iter().find(|e| e.name == "dxf").unwrap();
+        let mut args = options.as_object().unwrap().clone();
+        args.insert("page".into(), page.clone().into());
+        let crate::ext::Export::Text(t) = (e.run)(&demo, &an, &crate::params::Args(&args)).unwrap() else { panic!() };
+        t
+    };
+    for sheets in [false, true] {
+        assert!(dxf(serde_json::json!({ "sheets": sheets })).contains("\nINSERT\n"));
+        assert!(!dxf(serde_json::json!({ "sheets": sheets, "explode": true })).contains("\nINSERT\n"));
+    }
+}
+
+#[test]
+fn pages_as_a_drawing_of_autocad_2004() {
+    let demo = demo_project();
+    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let pages = [0, k1_page(&demo)];
+    let dxf = pages_dxf_2004(&demo, &an, &pages, true).unwrap();
+    assert!(dxf.is_ascii());
+    let back = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap();
+    assert_eq!(back.version, DxfVersion::AC1018);
+    // Millimetres, metric; the pages side by side in model space as the R12 drawing has them.
+    assert_eq!((back.header.insertion_units, back.header.measurement), (4, 1));
+    let r12 = DxfReader::from_reader(Cursor::new(crate::dxf::pages_dxf_with(&demo, &an, &pages, true).into_bytes())).unwrap().read().unwrap();
+    assert_eq!(back.model_space_entities().count(), r12.model_space_entities().count());
+    // OpenECraft's layers, line types and text style, used by every text.
+    assert!(back.layers.contains("OEC_WIRES") && back.line_types.contains("DASHED"));
+    assert!(back.text_styles.get(crate::dxf::TEXT_STYLE).is_some_and(|s| s.font_file == "arial.ttf"));
+    let texts: Vec<&str> = back.entities().filter_map(|e| match e {
+        EntityType::Text(t) => Some(t.style.as_str()),
+        _ => None,
+    }).collect();
+    assert!(texts.len() > 20 && texts.iter().all(|s| *s == crate::dxf::TEXT_STYLE), "{texts:?}");
+    // The DWG is the same drawing.
+    let dwg = DwgReader::from_stream(Cursor::new(pages_dwg_with(&demo, &an, &pages, true).unwrap())).read().unwrap();
+    assert_eq!(dwg.model_space_entities().count(), back.model_space_entities().count());
+    assert!(dwg.text_styles.get(crate::dxf::TEXT_STYLE).is_some());
+    // Sheets have the text style too.
+    assert!(sheets(&demo, &an, &pages, true).unwrap().text_styles.get(crate::dxf::TEXT_STYLE).is_some());
 }

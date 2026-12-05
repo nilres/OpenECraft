@@ -174,8 +174,12 @@ Mientras está activa una herramienta de símbolo de conexión, el panel Propied
 la herramienta vuelve a mostrar si estaba cerrado) contiene los encaminamientos del
 siguiente símbolo para elegir, Tab los recorre y R (Girar) gira el símbolo. Un símbolo
 recién colocado no queda seleccionado, de modo que estas elecciones solo afectan a los
-símbolos aún por colocar; uno colocado se cambia seleccionándolo. Donde ya se encuentran
-tres hilos, una pieza en T toma de ellos su dirección y el encaminamiento elegido.
+símbolos aún por colocar; uno colocado se cambia seleccionándolo. Una pieza en T o una
+esquina gira hacia los hilos que ya están en su punto (sobre un hilo que lo atraviesa,
+transversal a él) y, con la *Autoconexión* activada, hacia el mayor número de puntos de
+conexión que tiene enfrente; la vista previa muestra los hilos que recibirá. El
+encaminamiento elegido se mantiene, y donde varias direcciones sirven igual, vale la
+dirección de R.
 
 Una **esquina** (*Insertar › Conexiones › Esquina*) es el segundo símbolo de conexión:
 dos hilos que se encuentran en ángulo recto, con cuatro orientaciones (Tab o R elige la

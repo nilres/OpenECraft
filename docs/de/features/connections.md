@@ -187,9 +187,11 @@ Solange ein Werkzeug für Verbindungssymbole aktiv ist, enthält das Fenster Eig
 wenn es geschlossen war) die Verlegungen des nächsten Symbols zur Auswahl, Tab schaltet sie durch und R (Drehen) dreht das Symbol. Ein gerade
 platziertes Symbol ist nicht ausgewählt, diese Auswahl wirkt also nur auf die noch zu
 platzierenden Symbole; ein
-platziertes wird geändert, indem man es auswählt. Wo bereits drei Leitungen
-zusammentreffen, übernimmt ein T-Stück
-seine Richtung von ihnen und der gewählten Verlegung.
+platziertes wird geändert, indem man es auswählt. Ein T-Stück oder eine Ecke dreht sich
+zu den Leitungen, die schon an seinem Punkt sind (auf einer durchgehenden Leitung quer
+zu ihr), und bei eingeschaltetem *Autoverbinden* zu den meisten Anschlusspunkten, die
+ihm gegenüberliegen; die Vorschau zeigt die Leitungen, die es bekommt. Die gewählte
+Verlegung bleibt, und wo mehrere Richtungen gleich gut passen, gilt die Richtung von R.
 
 Eine **Ecke** (*Einfügen › Verbindungen › Ecke*) ist das zweite Verbindungssymbol: zwei
 Leitungen, die sich im rechten Winkel treffen, mit vier Ausrichtungen (Tab oder R wählt

@@ -6,7 +6,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
-use openecraft_core::integration::{self, Profile};
+use openecraft_core::integration::{self, Profile, Unplaced};
 use openecraft_core::kicad;
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -99,9 +99,30 @@ fn set_profile(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn status(prj: &mut Project, _: &Args) -> Result<Value, String> {
     let i = &prj.integration;
+    // In page order with the id (full names of pages may be the same); links of older
+    // files by page name that belong to no page stay apart.
+    let documents: Vec<Value> = prj
+        .pages
+        .iter()
+        .zip(i.links_of_pages(&prj.pages))
+        .filter_map(|(p, d)| d.map(|d| json!({"page": openecraft_core::structure::page_full_name(p), "page_id": p.id, "number": d.number, "revision": d.revision, "state": d.state})))
+        .collect();
+    let unplaced: Vec<Value> = i
+        .unplaced_links(&prj.pages)
+        .into_iter()
+        .map(|(name, d, why)| {
+            let reason = match why {
+                Unplaced::NoPage => "no_page",
+                Unplaced::SeveralPages => "several_pages",
+                Unplaced::Replaced => "replaced",
+            };
+            json!({"name": name, "reason": reason, "number": d.number, "revision": d.revision, "state": d.state})
+        })
+        .collect();
     Ok(json!({
         "items": i.items,
-        "documents": i.documents,
+        "documents": documents,
+        "unplaced_documents": unplaced,
         "project": i.project,
         "profiles": i.profiles,
         "log": i.log,

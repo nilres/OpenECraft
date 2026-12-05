@@ -971,6 +971,10 @@ pub struct PanelItem {
     pub face: Face,
     #[serde(skip_serializing_if = "Fastening::is_auto")]
     pub fastening: Fastening,
+    /// The further drilling pattern of its part it is fitted with (rear connection,
+    /// turned); empty: the part's own holes and cutouts.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub pattern: String,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,

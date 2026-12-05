@@ -158,7 +158,8 @@ una sala.
   su propio desplazamiento), el primero solo de recortes es el **recorte frontal** del
   artículo, la abertura en la puerta delante de él en la placa de montaje (el frente de
   un interruptor automático); los demás (conexión trasera, girado 90°, otros recortes) se
-  conservan en sus datos de montaje como sus otros patrones de taladrado.
+  conservan en sus datos de montaje como sus otros patrones de taladrado, con los que se
+  puede montar un dispositivo colocado.
   Los datos de carril de EPLAN (altura de encaje, desplazamiento del
   centro) o un texto que nombre el carril (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*,
   *35 x 15*, *G 32*) hacen del artículo uno para un carril de montaje de ese tamaño

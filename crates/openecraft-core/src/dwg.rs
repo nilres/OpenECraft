@@ -1,14 +1,17 @@
 //! DWG export and import (AutoCAD 2004 binary drawings, read: R12 … 2018) through the
 //! DXF code: the drawing is converted with `acadrust`, so pages, NC data and imported
-//! drawings look exactly like their DXF counterparts. Pages can also be written as
-//! sheets: a paper space layout per page in one DXF or DWG drawing ([`sheets`]).
+//! drawings look exactly like their DXF counterparts. The DXF export of the pages is
+//! converted the same way into a DXF of AutoCAD 2004 ([`pages_dxf_2004`]), with the
+//! layers, line types and text style of [`crate::dxf`]. Pages can also be written as
+//! sheets: a paper space layout per page in one DXF or DWG drawing ([`sheets`]). The
+//! symbols are block references with their fields as attributes, unless exploded.
 
 use crate::dxf_import::{self, DxfImport, DxfOptions};
 use crate::model::Project;
 use acadrust::io::dxf::code_page::{self, LegacyEncoding};
 use acadrust::objects::ObjectType;
 use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfReader, DxfWriter, Layer};
+use acadrust::{BlockRecord, CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType, Layer};
 use openecraft_i18n::{tr, tr_fmt};
 use std::borrow::Cow;
 use std::io::Cursor;
@@ -101,14 +104,64 @@ fn written_dxf(doc: &CadDocument) -> Result<String, acadrust::DxfError> {
     Ok(decode(&bytes, legacy_encoding(doc.version, &doc.header.code_page)).replace("\r\n", "\n"))
 }
 
-/// Pages as one DWG drawing, side by side like [`crate::dxf::pages_dxf`].
-pub fn pages_dwg(prj: &Project, pages: &[usize]) -> Result<Vec<u8>, String> {
-    from_dxf(&crate::dxf::pages_dxf(prj, pages))
+/// Pages as one drawing of AutoCAD 2004 in millimetres, side by side in model space as
+/// [`crate::dxf::pages_dxf_with`] draws them (`blocks`: the symbols as block references).
+pub fn pages_drawing(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<CadDocument, String> {
+    let dxf = crate::dxf::pages_dxf_with(prj, an, pages, blocks);
+    let mut doc = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).and_then(|r| r.read()).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
+    doc.version = VERSION;
+    (doc.header.insertion_units, doc.header.measurement) = (4, 1);
+    Ok(doc)
 }
 
-/// Pages as one DWG drawing, drawn with the host's analysis.
-pub fn pages_dwg_with(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) -> Result<Vec<u8>, String> {
-    from_dxf(&crate::dxf::pages_dxf_with(prj, an, pages))
+/// [`pages_drawing`] as an ASCII DXF drawing of AutoCAD 2004.
+pub fn pages_dxf_2004(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
+    ascii_dxf(&pages_drawing(prj, an, pages, blocks)?)
+}
+
+/// Pages as one DWG drawing, side by side like [`crate::dxf::pages_dxf`].
+pub fn pages_dwg(prj: &Project, pages: &[usize]) -> Result<Vec<u8>, String> {
+    pages_dwg_with(prj, &crate::analysis::Analysis::with_builtin(prj), pages, true)
+}
+
+/// [`pages_drawing`] as a DWG drawing.
+pub fn pages_dwg_with(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<Vec<u8>, String> {
+    DwgWriter::write_to_vec(&pages_drawing(prj, an, pages, blocks)?).map_err(|e| tr_fmt!("DWG export failed: {}", e))
+}
+
+/// An entity of another drawing, to be added to this one: without its handles.
+fn detached(e: &EntityType) -> EntityType {
+    let mut e = e.clone();
+    let c = e.common_mut();
+    (c.handle, c.owner_handle, c.layer_handle, c.linetype_handle) = (Handle::NULL, Handle::NULL, None, None);
+    if let EntityType::Insert(insert) = &mut e {
+        insert.seqend_handle = None;
+        for a in &mut insert.attributes {
+            (a.common.handle, a.common.owner_handle, a.common.layer_handle, a.common.linetype_handle) = (Handle::NULL, Handle::NULL, None, None);
+        }
+    }
+    e
+}
+
+/// The block definitions of `page` that `doc` does not have yet (equal names mean
+/// equal blocks, [`crate::dxf`] names them after their content).
+fn copy_blocks(doc: &mut CadDocument, page: &CadDocument) -> Result<(), String> {
+    for record in page.block_records.iter().filter(|b| !b.name.starts_with('*')) {
+        if doc.block_records.get(&record.name).is_some() {
+            continue;
+        }
+        let mut own = BlockRecord::new(record.name.clone());
+        (own.handle, own.block_entity_handle, own.block_end_handle) = (doc.allocate_handle(), doc.allocate_handle(), doc.allocate_handle());
+        (own.flags.has_attributes, own.base_point) = (record.flags.has_attributes, record.base_point);
+        let owner = own.handle;
+        doc.block_records.add(own)?;
+        for e in page.entities_in_block(&record.name).filter(|e| !matches!(e, EntityType::Block(_) | EntityType::BlockEnd(_))) {
+            let mut e = detached(e);
+            e.common_mut().owner_handle = owner;
+            doc.add_entity(e).map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(())
 }
 
 /// Name of a layout: the characters layout names cannot have replaced, unique.
@@ -126,15 +179,16 @@ fn layout_name(name: &str, taken: &[String]) -> String {
 
 /// Pages as one drawing with a paper space layout per page, named after the page
 /// (AutoCAD 2004): each layout holds its page at 1:1 in millimetres on its paper, as
-/// [`crate::dxf::pages_dxf`] draws it and on the same layers; model space stays empty.
-pub fn sheets(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) -> Result<CadDocument, String> {
+/// [`crate::dxf::pages_dxf`] draws it and on the same layers, the symbols as block
+/// references unless `blocks` is off; model space stays empty.
+pub fn sheets(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<CadDocument, String> {
     let failed = |e: acadrust::DxfError| tr_fmt!("DXF export failed: {}", e);
     let mut doc = CadDocument::with_version(VERSION);
     // Millimetres, metric; opened on the first layout.
     (doc.header.insertion_units, doc.header.measurement, doc.header.show_model_space) = (4, 1, false);
     let mut names: Vec<String> = Vec::new();
     for &i in pages {
-        let page = DxfReader::from_reader(Cursor::new(crate::dxf::pages_dxf_with(prj, an, &[i]).into_bytes())).and_then(|r| r.read()).map_err(failed)?;
+        let page = DxfReader::from_reader(Cursor::new(crate::dxf::pages_dxf_with(prj, an, &[i], blocks).into_bytes())).and_then(|r| r.read()).map_err(failed)?;
         for l in page.layers.iter() {
             if doc.layers.contains(&l.name) {
                 continue;
@@ -151,7 +205,16 @@ pub fn sheets(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) ->
             own.handle = Handle::NULL;
             doc.line_types.add_or_replace(own);
         }
+        for t in page.text_styles.iter() {
+            if doc.text_styles.contains(&t.name) {
+                continue;
+            }
+            let mut own = t.clone();
+            own.handle = Handle::NULL;
+            doc.text_styles.add_or_replace(own);
+        }
         doc.assign_table_entry_handles();
+        copy_blocks(&mut doc, &page).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
         let name = layout_name(&crate::structure::page_full_name(&prj.pages[i]), &names);
         if names.is_empty() {
             // The first page takes the layout every drawing has.
@@ -167,10 +230,7 @@ pub fn sheets(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) ->
             (l.min_extents, l.max_extents) = ((0.0, 0.0, 0.0), (w, h, 0.0));
         }
         for e in page.model_space_entities() {
-            let mut e = e.clone();
-            let c = e.common_mut();
-            (c.handle, c.owner_handle, c.layer_handle, c.linetype_handle) = (Handle::NULL, Handle::NULL, None, None);
-            doc.add_entity_to_layout(e, &name).map_err(failed)?;
+            doc.add_entity_to_layout(detached(e), &name).map_err(failed)?;
         }
         names.push(name);
     }
@@ -191,10 +251,15 @@ fn rename_layout(doc: &mut CadDocument, old: &str, new: &str) {
     }
 }
 
-/// [`sheets`] as an ASCII DXF drawing: characters beyond ASCII as `\U+XXXX`, so the
-/// text means the same in the code page the drawing names.
-pub fn sheets_dxf(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) -> Result<String, String> {
-    let dxf = written_dxf(&sheets(prj, an, pages)?).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
+/// [`sheets`] as an ASCII DXF drawing.
+pub fn sheets_dxf(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
+    ascii_dxf(&sheets(prj, an, pages, blocks)?)
+}
+
+/// A drawing as an ASCII DXF file: characters beyond ASCII as `\U+XXXX`, so the text
+/// means the same in the code page the drawing names.
+fn ascii_dxf(doc: &CadDocument) -> Result<String, String> {
+    let dxf = written_dxf(doc).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
     let mut out = String::with_capacity(dxf.len());
     for c in dxf.chars() {
         if c.is_ascii() {
@@ -209,8 +274,8 @@ pub fn sheets_dxf(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]
 }
 
 /// [`sheets`] as a DWG drawing.
-pub fn sheets_dwg(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize]) -> Result<Vec<u8>, String> {
-    DwgWriter::write_to_vec(&sheets(prj, an, pages)?).map_err(|e| tr_fmt!("DWG export failed: {}", e))
+pub fn sheets_dwg(prj: &Project, an: &crate::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<Vec<u8>, String> {
+    DwgWriter::write_to_vec(&sheets(prj, an, pages, blocks)?).map_err(|e| tr_fmt!("DWG export failed: {}", e))
 }
 
 /// NC data of a sheet of an enclosure (face or leaf of the door) as DWG, like

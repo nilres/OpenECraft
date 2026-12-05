@@ -299,7 +299,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
     ("solidcraft", &["zip"]),
-    ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "wiring"]),
+    ("integration", &["analysis", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "model", "pdf", "reports", "storage", "zip"]),

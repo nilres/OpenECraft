@@ -168,7 +168,16 @@ fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
         }
         ItemKind::Device | ItemKind::Accessory | ItemKind::MountingPlate => {
             let part = parts.iter().find(|x| x.number == it.part).or_else(|| crate::parts::catalog().iter().find(|x| x.number == it.part));
-            match part.and_then(part_holes) {
+            // The drilling pattern the device is fitted with (it may have no holes),
+            // otherwise the part's own.
+            let spec = match part.and_then(|pd| pd.drilling_pattern(&it.pattern).map(|dp| (pd, dp))) {
+                Some((pd, dp)) => {
+                    let thread = if dp.hole_thread.is_empty() { &pd.mounting_data.hole_thread } else { &dp.hole_thread };
+                    Some((thread.clone(), dp.holes.iter().map(|[x, y]| p(*x, *y)).collect()))
+                }
+                None => part.and_then(part_holes),
+            };
+            match spec {
                 Some((thread, pts)) => {
                     // Turned devices (width and height swapped) turn their pattern.
                     let pd = part.unwrap();
@@ -372,6 +381,18 @@ pub fn door_cutouts(part: Option<&Part>, it: &PanelItem) -> Vec<PlacedCutout> {
     vec![PlacedCutout::centered(Cutout::Rect { w: (w - 4.0).max(1.0), h: (h - 4.0).max(1.0) })]
 }
 
+/// The cutouts of a device or accessory in the face it is mounted on: those of the
+/// drilling pattern it is fitted with, otherwise its part's; a device in the door keeps
+/// its [`door_cutouts`] unless its pattern has cutouts.
+fn item_cutouts(part: Option<&Part>, it: &PanelItem) -> Vec<PlacedCutout> {
+    let door = it.kind == ItemKind::Device && it.face == Face::Door;
+    match part.and_then(|p| p.drilling_pattern(&it.pattern)) {
+        Some(dp) if !door || !dp.cutouts.is_empty() => dp.cutouts.clone(),
+        _ if door => door_cutouts(part, it),
+        _ => part.map(|p| p.cutouts(false)).unwrap_or_default(),
+    }
+}
+
 /// The cutouts in the door in front of a device on the mounting plate: the front cutouts
 /// of its part (typed, otherwise `Front cutout` of the technical data), none for most.
 /// Not its door cutouts: those are its cutout when it is mounted in the door.
@@ -401,8 +422,7 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
             continue;
         }
         let part = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
-        let cutouts = if it.kind == ItemKind::Device && face == Face::Door { door_cutouts(part, it) } else { part.map(|p| p.cutouts(false)).unwrap_or_default() };
-        v.extend(cutouts.iter().map(|c| place_cutout(it, part, c)));
+        v.extend(item_cutouts(part, it).iter().map(|c| place_cutout(it, part, c)));
     }
     // An assembly has no door.
     if face == Face::Door && e.faces().contains(&Face::Door) {

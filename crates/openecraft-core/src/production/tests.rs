@@ -73,6 +73,45 @@ fn device_holes_from_part_data() {
 }
 
 #[test]
+fn a_device_is_drilled_with_the_pattern_it_is_fitted_with() {
+    // A circuit breaker for front connection (two fixing holes), rear connection (four
+    // fixing holes and three stud holes) and turned (one hole of its own size).
+    let mut part = Part { number: "X.CB".into(), width: 90.0, height: 150.0, ..Default::default() };
+    part.mounting_data.hole_thread = "Ø5.5".into();
+    part.mounting_data.holes = vec![[15.0, 10.0], [75.0, 140.0]];
+    let stud = |x: f32| PlacedCutout { offset: [x, 0.0], ..PlacedCutout::centered(Cutout::Round { d: 12.0 }) };
+    part.mounting_data.patterns = vec![
+        crate::parts::DrillingPattern { name: "REAR".into(), holes: vec![[15.0, 10.0], [75.0, 10.0], [15.0, 140.0], [75.0, 140.0]], cutouts: vec![stud(-30.0), stud(0.0), stud(30.0)], ..Default::default() },
+        crate::parts::DrillingPattern { name: "TURNED".into(), hole_thread: "M5".into(), holes: vec![[10.0, 75.0]], ..Default::default() },
+    ];
+    let parts = [part];
+    let mut dev = PanelItem { part: "X.CB".into(), tag: "-Q1".into(), ..item(1, ItemKind::Device, 100.0, 200.0, 90.0, 150.0) };
+    let at = |dev: &PanelItem| item_holes(dev, &parts).iter().map(|h| h.pos).collect::<Vec<_>>();
+    let plate = |dev: &PanelItem| openings(&Enclosure { items: vec![dev.clone()], ..Default::default() }, &parts, dev.face).iter().map(|o| (o.center, o.w)).collect::<Vec<_>>();
+    // The part's own pattern, also for a name the part does not have.
+    assert_eq!(at(&dev), [p(115.0, 210.0), p(175.0, 340.0)]);
+    dev.pattern = "FRONT".into();
+    assert_eq!(at(&dev), [p(115.0, 210.0), p(175.0, 340.0)]);
+    assert!(plate(&dev).is_empty());
+    // Rear connection: the fixing holes of the part's size and the stud holes.
+    dev.pattern = "REAR".into();
+    let hs = item_holes(&dev, &parts);
+    assert_eq!(hs.iter().map(|h| h.pos).collect::<Vec<_>>(), [p(115.0, 210.0), p(175.0, 210.0), p(115.0, 340.0), p(175.0, 340.0)]);
+    assert!(hs.iter().all(|h| h.thread_size.is_empty() && (h.diameter - 5.5).abs() < 1e-3), "{hs:?}");
+    assert_eq!(plate(&dev), [(p(115.0, 275.0), 12.0), (p(145.0, 275.0), 12.0), (p(175.0, 275.0), 12.0)]);
+    // Turned: its own hole size, no cutouts.
+    dev.pattern = "TURNED".into();
+    let hs = item_holes(&dev, &parts);
+    assert_eq!((hs.len(), hs[0].pos, hs[0].thread_size.as_str()), (1, p(110.0, 275.0), "M5"));
+    assert!(plate(&dev).is_empty());
+    // In the door a pattern without cutouts keeps the device's door cutout.
+    dev.face = Face::Door;
+    assert_eq!(plate(&dev), [(p(145.0, 275.0), 86.0)]);
+    dev.pattern = "REAR".into();
+    assert_eq!(plate(&dev).len(), 3);
+}
+
+#[test]
 fn plain_holes_are_listed_as_through_holes() {
     let mut prj = demo_project();
     let plain = Part { number: "X.PLAIN".into(), width: 60.0, height: 100.0, tech_data: "Mounting holes: Ø6: 10,10; 50,90".into(), ..Default::default() };

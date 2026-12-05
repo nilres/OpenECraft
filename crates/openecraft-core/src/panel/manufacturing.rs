@@ -73,6 +73,21 @@ fn restricted_cutouts(prj: &Project, e: &Enclosure, face: Face, opens: &[Opening
     }
 }
 
+/// Items fitted with a drilling pattern their part does not have (anymore): they are
+/// drilled with the part's own.
+pub(super) fn missing_patterns(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
+    for it in e.items.iter().filter(|i| !i.pattern.is_empty()) {
+        if part_by_number(prj, &it.part).and_then(|p| p.drilling_pattern(&it.pattern)).is_none() {
+            push(
+                CheckKind::Manufacturing,
+                Severity::Warning,
+                vec![it.id],
+                tr_fmt!("{}: {} is fitted with drilling pattern {}, which its part {} does not have; it is drilled with the part's own", e.name, item_name(e, it.id), it.pattern, it.part),
+            );
+        }
+    }
+}
+
 pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
     let rules = &prj.layout.checks;
     let name = |id: u64| item_name(e, id);

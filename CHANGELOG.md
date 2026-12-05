@@ -76,6 +76,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   which has no door), and the manufacturing checks cover them also in a door with
   nothing mounted in it; a part's door cutout stays its cutout when it is mounted in the
   door. The part editor draws the front cutouts in its preview and has a table of them.
+- **A device fitted with a further drilling pattern of its part** (#417): a device or
+  accessory takes one of the further drilling patterns of its part instead of the
+  part's own (*Drilling pattern* in its properties, `pattern` of `set_panel_item`, the
+  item lists the `patterns` of its part): a circuit breaker for rear connection gets the
+  holes and the stud cutouts of that pattern in the plate, its hole size where the
+  pattern has none. A device in the door keeps its door cutout when the pattern has no
+  cutouts. A part that does not have the pattern (anymore) is drilled with its own, and
+  the manufacturing checks warn about it; changing the part of the item drops a pattern
+  the new part lacks.
 - **EPLAN connection symbols in window macros** (#419): T-nodes, angles and double
   junctions of an EPLAN window macro become T-junctions, corners and crossings of the
   page, interruption points the interruption point symbol with their name (turned
@@ -120,8 +129,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   page, with its paper size and on the layers of the export, in a DXF or DWG of
   AutoCAD 2004 (AC1018) in millimetres that opens on the first page; model space stays
   empty. Texts keep characters beyond ASCII (`mm²`). Without it the pages stand side by
-  side in model space as before (DXF R12). In the editor the export asks for both: a
+  side in model space as before. In the editor the export asks for both: a
   page left empty exports every page.
+- **Symbols as blocks in DXF and DWG** (#401): the DXF and DWG exports write every placed
+  symbol as a block reference, so a device is picked as one object in AutoCAD. Its
+  device tag, function text, connection point designations, label and placed
+  properties are attributes (`TAG`, `FUNCTION_TEXT`, `PIN_1` …) that can be read and
+  edited as data, with the full device tag and the symbol as hidden attributes
+  (`OEC_TAG`, `OEC_SYMBOL`). Equal symbols share a block named after its content, the
+  same in every export; on sheets the blocks are defined once for all layouts. The
+  option *Explode* (`explode`) writes single lines and texts as before. The DXF import
+  leaves hidden attributes out.
+- **DXF of AutoCAD 2004** (#401): the DXF export is a drawing of AutoCAD 2004 (AC1018)
+  instead of R12, like the DWG export, in millimetres and ASCII (characters beyond it as
+  `\U+XXXX`), with OpenECraft's layers by kind, its solid and dashed line types and
+  the text style `OEC` (Arial) that every text and attribute uses, also on sheets.
   drawing names (`$DWGCODEPAGE`), characters beyond it included. The same holds for
   DXF files of AutoCAD 2004 and older that are not UTF-8, and the DXF file the website
   converts a DWG drawing to keeps its texts in the code page it declares.
@@ -342,6 +364,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   accepted when the language changes, and the commands that check a project on their
   own (harnesses, wiring, project figures) apply its check settings like the editor;
   the summary of a project on the command line counts only the open messages.
+- **T-junctions turn to their wires when placed** (#395): a T-junction placed on a
+  straight wire kept the direction of the tool (stem down), so a connection point
+  above a horizontal wire got no wire, and on a vertical wire the T did not fit the
+  wire through it. The T-junction and corner tools now turn the symbol so that its arms
+  take the wires already there and, with Auto-connect on, the most connection points
+  facing it (the tool's own direction where several turns do as well); the preview
+  shows the wires Auto-connect will draw. Without anything to connect, the message
+  says that Auto-connect found nothing instead of asking for the three wires by hand,
+  and "1 connection drawn automatically" is translated into all languages.
 
 ## [0.1.5] - 2026-12-04
 
@@ -611,6 +642,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder without value drops
   its separator; a point can have its own text in its property *Cross reference text*.
   Command `set_cross_references --interruption_text`.
+- **PDM document links stay with their page:** the document number, revision and state
+  a PDM system gives a page belong to the page itself, no longer to its name, so pages
+  of different structures with the same name (`=A1/1`, `=A2/1`) each keep their own and
+  a page keeps its link when it is renamed or moved to another structure or document
+  kind. Report and configurator pages generated again keep the links of the pages they
+  replace. Exchange files name pages by their full name; an import also finds a page
+  renamed or moved since the export. A link of an older file belongs to the one page
+  with its name and moves to it when an import changes it; links no page or several
+  pages have are kept and the check names them. Projects with links by page are saved
+  in file format 3.
 - **Letter codes of the project's own** (#358): *Structure management › Letter codes ›
   Codes of the classes* lists every letter-code class with the letters of its symbols
   and its code, and the codes can be changed there (`-QA1` for a contactor, `-SJ1` for a

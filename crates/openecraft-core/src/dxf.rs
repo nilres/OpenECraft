@@ -1,12 +1,15 @@
 //! DXF export (AutoCAD R12, millimetres): lines, polylines, circles and texts on
-//! layers by kind (lines, wires, texts, frame, cross references …). Several pages
-//! are placed side by side.
+//! layers by kind (lines, wires, texts, frame, cross references …) in the text style
+//! `OEC`. Several pages are placed side by side. The exports write it as a drawing of
+//! AutoCAD 2004 ([`crate::dwg`]). Every placed symbol is a block reference whose fields
+//! (device tag, function text, connection point designations, properties) are
+//! attributes; exploded, its elements stand alone.
 
 use crate::geom::P;
-use crate::model::Project;
+use crate::model::{Project, SymbolInst};
 use crate::render::{draw_page, Draw, Ink, Opts, TextStyle, VAnchor};
 use crate::analysis::Analysis;
-use crate::symbols::Anchor;
+use crate::symbols::{Anchor, SymbolDef};
 use std::collections::HashMap;
 use std::fmt::Write;
 
@@ -20,6 +23,14 @@ const LAYERS: [(&str, u8); 7] = [
     ("OEC_ERROR", 1),
     ("OEC_FILL", 9),
 ];
+
+/// Text style of all texts and its font.
+pub const TEXT_STYLE: &str = "OEC";
+const FONT: &str = "arial.ttf";
+
+/// Invisible attributes of every symbol block: the full device tag and the symbol.
+pub const TAG_ATTRIBUTE: &str = "OEC_TAG";
+pub const SYMBOL_ATTRIBUTE: &str = "OEC_SYMBOL";
 
 fn layer(ink: Ink) -> &'static str {
     match ink {
@@ -49,6 +60,49 @@ fn dxf_text(s: &str) -> String {
     out
 }
 
+/// A name of blocks and attribute tags: letters, digits, `-` and `_`, upper case.
+fn dxf_name(name: &str) -> String {
+    name.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c.to_ascii_uppercase() } else { '_' }).collect()
+}
+
+/// A coordinate with three decimals, without a negative zero.
+fn num(v: f32) -> String {
+    let s = format!("{v:.3}");
+    if s == "-0.000" { "0.000".into() } else { s }
+}
+
+/// FNV-1a hash of a block definition, folded to 32 bits (its name).
+fn fingerprint(text: &str) -> u32 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in text.bytes() {
+        h = (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
+    }
+    (h ^ (h >> 32)) as u32
+}
+
+/// Where the elements drawn go.
+#[derive(Clone, Copy, PartialEq)]
+enum Sink {
+    /// The entities of the drawing.
+    Out,
+    /// The definition of the block of the symbol drawn now (relative to its position).
+    Def,
+    /// The attributes of its block reference.
+    Attribs,
+}
+
+/// A placed symbol while it is drawn.
+struct Symbol {
+    /// Name of the symbol (the block's name begins with it).
+    name: String,
+    /// Insertion point on the page.
+    pos: P,
+    def: String,
+    attribs: String,
+    /// Attribute tags given out.
+    tags: Vec<String>,
+}
+
 pub struct DxfDraw {
     out: String,
     /// Horizontal offset of the current page.
@@ -59,12 +113,19 @@ pub struct DxfDraw {
     user_layer: Option<String>,
     /// DXF layer of each project layer (unique, see [`user_layers`]).
     user_layers: HashMap<String, String>,
+    /// Placed symbols as block references; otherwise exploded.
+    blocks: bool,
+    /// Block definitions in the order of their first use: name and entities.
+    defs: Vec<(String, String)>,
+    symbol: Option<Symbol>,
+    sink: Sink,
+    /// Field of the symbol the following texts show.
+    field: Option<String>,
 }
 
 /// DXF layer of a project layer (the default layer has none of its own).
 fn user_layer_name(name: &str) -> String {
-    let clean: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c.to_ascii_uppercase() } else { '_' }).collect();
-    format!("USER_{clean}")
+    format!("USER_{}", dxf_name(name))
 }
 
 /// DXF layers of the project layers, added to `layers`: names that become equal (DXF
@@ -95,25 +156,171 @@ pub(crate) fn exported_layers(prj: &Project) -> HashMap<String, String> {
 }
 
 impl DxfDraw {
+    fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
+        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None }
+    }
+
+    fn target(&mut self) -> &mut String {
+        match (self.sink, &mut self.symbol) {
+            (Sink::Def, Some(s)) => &mut s.def,
+            (Sink::Attribs, Some(s)) => &mut s.attribs,
+            _ => &mut self.out,
+        }
+    }
+
     fn pt(&mut self, code: u16, q: P) {
-        let _ = write!(self.out, "{}\n{:.3}\n{}\n{:.3}\n{}\n0.0\n", code, q.x + self.dx, code + 10, self.h - q.y, code + 20);
+        let (x, y) = match (&self.symbol, self.sink) {
+            (Some(s), Sink::Def) => (q.x - s.pos.x, s.pos.y - q.y),
+            _ => (q.x + self.dx, self.h - q.y),
+        };
+        let _ = write!(self.target(), "{}\n{}\n{}\n{}\n{}\n0.0\n", code, num(x), code + 10, num(y), code + 20);
+    }
+
+    fn layer_name(&self, ink: Ink) -> String {
+        match &self.user_layer {
+            Some(l) => self.user_layers.get(l).cloned().unwrap_or_else(|| user_layer_name(l)),
+            None => layer(ink).to_string(),
+        }
     }
 
     fn entity(&mut self, kind: &str, ink: Ink, dashed: bool) {
-        let name = match &self.user_layer {
-            Some(l) => self.user_layers.get(l).cloned().unwrap_or_else(|| user_layer_name(l)),
-            None => layer(ink).to_string(),
-        };
-        let _ = write!(self.out, "0\n{kind}\n8\n{name}\n");
+        let name = self.layer_name(ink);
+        let out = self.target();
+        let _ = write!(out, "0\n{kind}\n8\n{name}\n");
         if dashed {
-            self.out.push_str("6\nDASHED\n");
+            out.push_str("6\nDASHED\n");
         }
+    }
+
+    /// A TEXT, or with `attribute` (tag, flags) an ATTDEF of the block drawn now and
+    /// an ATTRIB of its reference.
+    fn text_entity(&mut self, pos: P, text: &str, st: &TextStyle, ink: Ink, attribute: Option<(&str, u8)>) {
+        let kind = match (attribute, self.sink) {
+            (None, _) => "TEXT",
+            (Some(_), Sink::Def) => "ATTDEF",
+            (Some(_), _) => "ATTRIB",
+        };
+        self.entity(kind, ink, false);
+        self.pt(10, pos);
+        // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
+        let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
+        let out = self.target();
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{TEXT_STYLE}\n", st.size * 0.9, shown);
+        if let Some((tag, flags)) = attribute {
+            if kind == "ATTDEF" {
+                let _ = write!(out, "3\n{tag}\n");
+            }
+            let _ = write!(out, "2\n{tag}\n70\n{flags}\n");
+        }
+        if st.width != 1.0 {
+            let _ = write!(out, "41\n{:.3}\n", st.width);
+        }
+        if st.angle != 0.0 {
+            let _ = write!(out, "50\n{:.3}\n", st.angle);
+        }
+        if st.italic {
+            out.push_str("51\n15.0\n");
+        }
+        let h = match st.h {
+            Anchor::Left => 0,
+            Anchor::Center => 1,
+            Anchor::Right => 2,
+        };
+        let v = match st.v {
+            VAnchor::Top => 3,
+            VAnchor::Middle => 2,
+            VAnchor::Bottom => 1,
+        };
+        // Attributes keep the vertical alignment in 74 (73 is their field length).
+        let _ = write!(out, "72\n{h}\n{}\n{v}\n", if attribute.is_some() { 74 } else { 73 });
+        self.pt(11, pos);
+    }
+
+    /// An attribute of the symbol drawn now: its definition and its value.
+    fn attribute(&mut self, field: &str, pos: P, text: &str, st: &TextStyle, ink: Ink, flags: u8) {
+        let Some(s) = &mut self.symbol else { return };
+        let base = match dxf_name(field) {
+            n if n.is_empty() => "FIELD".to_string(),
+            n => n,
+        };
+        let mut tag = base.clone();
+        let mut k = 2;
+        while s.tags.contains(&tag) {
+            tag = format!("{base}_{k}");
+            k += 1;
+        }
+        s.tags.push(tag.clone());
+        for sink in [Sink::Def, Sink::Attribs] {
+            self.sink = sink;
+            self.text_entity(pos, text, st, ink, Some((&tag, flags)));
+        }
+        self.sink = Sink::Def;
+    }
+
+    /// The drawing: header, block definitions and entities.
+    fn finish(self, layers: &[(String, u8)]) -> String {
+        let mut out = String::new();
+        header(&mut out, layers);
+        if !self.defs.is_empty() {
+            out.push_str("0\nSECTION\n2\nBLOCKS\n");
+            for (name, def) in &self.defs {
+                let _ = write!(out, "0\nBLOCK\n8\n0\n2\n{name}\n70\n2\n10\n0.0\n20\n0.0\n30\n0.0\n3\n{name}\n{def}0\nENDBLK\n8\n0\n");
+            }
+            out.push_str("0\nENDSEC\n");
+        }
+        out.push_str("0\nSECTION\n2\nENTITIES\n");
+        out.push_str(&self.out);
+        out.push_str("0\nENDSEC\n0\nEOF\n");
+        out
     }
 }
 
 impl Draw for DxfDraw {
     fn layer(&mut self, name: Option<&str>) {
         self.user_layer = name.filter(|n| !n.is_empty()).map(String::from);
+    }
+
+    fn begin_symbol(&mut self, def: &SymbolDef, s: &SymbolInst) {
+        if !self.blocks || self.symbol.is_some() {
+            return;
+        }
+        self.symbol = Some(Symbol { name: def.key.to_string(), pos: s.pos, def: String::new(), attribs: String::new(), tags: Vec::new() });
+        self.sink = Sink::Def;
+        let st = TextStyle::plain(2.5, Anchor::Left, VAnchor::Bottom);
+        self.attribute(TAG_ATTRIBUTE, s.pos, &s.tag, &st, Ink::Text, 1);
+        self.attribute(SYMBOL_ATTRIBUTE, s.pos, def.key, &st, Ink::Text, 1);
+    }
+
+    fn end_symbol(&mut self) {
+        let Some(s) = self.symbol.take() else { return };
+        self.sink = Sink::Out;
+        // Equal definitions share a block; the name follows from the definition.
+        let short: String = dxf_name(&s.name).chars().take(18).collect();
+        let base = format!("OEC_{short}_{:08X}", fingerprint(&s.def));
+        let mut name = base.clone();
+        let mut k = 2;
+        loop {
+            match self.defs.iter().find(|(n, _)| *n == name) {
+                Some((_, def)) if *def == s.def => break,
+                Some(_) => {
+                    name = format!("{base}_{k}");
+                    k += 1;
+                }
+                None => {
+                    self.defs.push((name.clone(), s.def));
+                    break;
+                }
+            }
+        }
+        let layer = self.layer_name(Ink::Line);
+        let _ = write!(self.out, "0\nINSERT\n8\n{layer}\n66\n1\n2\n{name}\n");
+        self.pt(10, s.pos);
+        self.out.push_str(&s.attribs);
+        let _ = write!(self.out, "0\nSEQEND\n8\n{layer}\n");
+    }
+
+    fn field(&mut self, name: Option<&str>) {
+        self.field = name.map(String::from);
     }
 
     fn line(&mut self, a: P, b: P, _width: f32, ink: Ink, dashed: bool) {
@@ -133,7 +340,7 @@ impl Draw for DxfDraw {
             return;
         }
         self.entity("POLYLINE", ink, false);
-        let _ = write!(self.out, "66\n1\n70\n{}\n10\n0.0\n20\n0.0\n30\n0.0\n", if closed || fill { 1 } else { 0 });
+        let _ = write!(self.target(), "66\n1\n70\n{}\n10\n0.0\n20\n0.0\n30\n0.0\n", if closed || fill { 1 } else { 0 });
         for q in pts {
             self.entity("VERTEX", ink, false);
             self.pt(10, *q);
@@ -144,7 +351,7 @@ impl Draw for DxfDraw {
     fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, _fill: bool) {
         self.entity("CIRCLE", ink, false);
         self.pt(10, c);
-        let _ = write!(self.out, "40\n{r:.3}\n");
+        let _ = write!(self.target(), "40\n{r:.3}\n");
     }
 
     fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
@@ -155,36 +362,15 @@ impl Draw for DxfDraw {
         if text.is_empty() {
             return;
         }
-        self.entity("TEXT", ink, false);
-        self.pt(10, pos);
-        // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
-        let shown = format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text));
-        let _ = write!(self.out, "40\n{:.3}\n1\n{}\n", st.size * 0.9, shown);
-        if st.width != 1.0 {
-            let _ = write!(self.out, "41\n{:.3}\n", st.width);
+        match (self.symbol.is_some(), self.field.clone()) {
+            (true, Some(field)) => self.attribute(&field, pos, text, st, ink, 0),
+            _ => self.text_entity(pos, text, st, ink, None),
         }
-        if st.angle != 0.0 {
-            let _ = write!(self.out, "50\n{:.3}\n", st.angle);
-        }
-        if st.italic {
-            self.out.push_str("51\n15.0\n");
-        }
-        let h = match st.h {
-            Anchor::Left => 0,
-            Anchor::Center => 1,
-            Anchor::Right => 2,
-        };
-        let v = match st.v {
-            VAnchor::Top => 3,
-            VAnchor::Middle => 2,
-            VAnchor::Bottom => 1,
-        };
-        let _ = write!(self.out, "72\n{h}\n73\n{v}\n");
-        self.pt(11, pos);
     }
 }
 
-/// DXF header with line types and the given layers (name, AutoCAD colour index).
+/// DXF header with line types, the text style and the given layers (name, AutoCAD
+/// colour index).
 pub fn header(out: &mut String, layers: &[(String, u8)]) {
     out.push_str("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n");
     out.push_str("0\nSECTION\n2\nTABLES\n");
@@ -192,6 +378,7 @@ pub fn header(out: &mut String, layers: &[(String, u8)]) {
     out.push_str("0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n");
     out.push_str("0\nLTYPE\n2\nDASHED\n70\n0\n3\nDashed\n72\n65\n73\n2\n40\n2.5\n49\n1.5\n49\n-1.0\n");
     out.push_str("0\nENDTAB\n");
+    let _ = write!(out, "0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\n{TEXT_STYLE}\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\n{FONT}\n4\n\n0\nENDTAB\n");
     let _ = write!(out, "0\nTABLE\n2\nLAYER\n70\n{}\n", layers.len());
     for (name, color) in layers {
         let _ = write!(out, "0\nLAYER\n2\n{name}\n70\n0\n62\n{color}\n6\nCONTINUOUS\n");
@@ -203,43 +390,30 @@ pub fn header(out: &mut String, layers: &[(String, u8)]) {
 /// as [`crate::svg::drawing_svg`] draws it as a picture.
 pub fn drawing_dxf(h: f32, f: impl FnOnce(&mut DxfDraw)) -> String {
     let layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
-    let mut d = DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers: HashMap::new() };
-    header(&mut d.out, &layers);
-    d.out.push_str("0
-SECTION
-2
-ENTITIES
-");
+    let mut d = DxfDraw::new(HashMap::new(), h, false);
     f(&mut d);
-    d.out.push_str("0
-ENDSEC
-0
-EOF
-");
-    d.out
+    d.finish(&layers)
 }
 
 /// Pages as one DXF drawing, side by side with 20 mm gap.
 pub fn pages_dxf(prj: &Project, pages: &[usize]) -> String {
-    pages_dxf_with(prj, &Analysis::with_builtin(prj), pages)
+    pages_dxf_with(prj, &Analysis::with_builtin(prj), pages, true)
 }
 
-/// Pages as one DXF drawing, drawn with the host's analysis.
-pub fn pages_dxf_with(prj: &Project, an: &Analysis, pages: &[usize]) -> String {
+/// Pages as one DXF drawing, drawn with the host's analysis; `blocks`: the symbols as
+/// block references with their fields as attributes, else exploded.
+pub fn pages_dxf_with(prj: &Project, an: &Analysis, pages: &[usize], blocks: bool) -> String {
     let idx = &an.index;
     let mut layers: Vec<(String, u8)> = LAYERS.iter().map(|(n, c)| (n.to_string(), *c)).collect();
     let user_layers = user_layers(prj, &mut layers);
-    let mut d = DxfDraw { out: String::new(), dx: 0.0, h: 0.0, user_layer: None, user_layers };
-    header(&mut d.out, &layers);
-    d.out.push_str("0\nSECTION\n2\nENTITIES\n");
+    let mut d = DxfDraw::new(user_layers, 0.0, blocks);
     for &i in pages {
         let (w, h) = crate::frame::of_page(prj, i).size();
         d.h = h;
         draw_page(&mut d, prj, idx, an, i, &Opts::default());
         d.dx += w + 20.0;
     }
-    d.out.push_str("0\nENDSEC\n0\nEOF\n");
-    d.out
+    d.finish(&layers)
 }
 
 #[cfg(test)]

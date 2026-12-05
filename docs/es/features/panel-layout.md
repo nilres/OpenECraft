@@ -233,6 +233,15 @@ mecanizado y los datos CN de la puerta como los recortes de los dispositivos de 
 El recorte de puerta de un artículo (`Door cutout`) es su recorte cuando se monta en la
 puerta, no delante de él en la placa.
 
+Un dispositivo cuyo artículo tiene otros patrones de taladrado (los de un artículo de
+EPLAN para conexión trasera o girado 90°) se monta con uno de ellos en *Patrón de
+taladrado* en sus propiedades (`pattern` de `set_panel_item`; el elemento lista los
+`patterns` de su artículo): sus taladros y recortes sustituyen a los del artículo en la
+cara, con el tamaño de taladro del artículo donde el patrón no tiene; un dispositivo en
+la puerta conserva su recorte de puerta cuando el patrón no tiene recortes. Un patrón que
+su artículo no tiene (o ya no tiene) se taladra con el propio del artículo, y las
+comprobaciones de fabricación lo advierten.
+
 La puerta lleva las bisagras a la izquierda o a la derecha (*Bisagras de la puerta* en
 las propiedades de la envolvente, `door_hinge` de `add_enclosure` / `set_enclosure`, dato
 de artículo `Door hinge: right` del artículo de envolvente de un fabricante): la vista de
