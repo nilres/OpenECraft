@@ -14,100 +14,31 @@ cargo clippy --workspace --all-targets
 cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown
 ```
 
-- Speed budgets: `cargo bench -p openecraft-analysis --bench speed` measures open, edit + analysis
-  refresh, drawing and switching a page and the full checks on the generated 1,000-page project and exits
-  with an error over a limit (`-- all` or `-- 5000` adds the 5,000-page one, minutes and several
-  GB of memory); CI's job `bench` runs the 1,000-page one, `bench.yml` both nightly and on the
-  label `bench-5000` (`docs/architecture.md`, "Benchmarks")
-- Desktop: `cargo run --release -p openecraft`
-- Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
-- Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;
-  `--web` serves its web page: projects read only, administration)
-- Both servers also take `--config <file.toml>` with the settings of their options
-  (`parts-server/parts-server.example.toml`, `project-server/project-server.example.toml`);
-  a new option gets a key in the server's `settings.rs` `File` too
-- Parts manager: `cargo run -p openecraft-parts-manager`; web: `cd parts-manager && trunk serve` (http://127.0.0.1:8082)
-- Command line / MCP server: `cargo run -p openecraft-cli -- help`, `cargo run -p openecraft-cli -- mcp`
-- Web: `cd openecraft && trunk serve` (dev server on http://127.0.0.1:8080), `cd openecraft && trunk build --release`
-  (a release build of a page – editor, parts manager, website – uses the cargo profile
-  `web`, optimised for size: `data-cargo-profile-release` in its `index.html`; the
-  desktop builds keep `release`, optimised for speed)
-- Website: `cd website && trunk serve --release` (http://127.0.0.1:8084), `cd website && trunk build --release`
-  (`docs/website.md`); `cargo run -p openecraft-website` shows its demos in a window
-- Windows installer: `powershell -ExecutionPolicy Bypass -File installer/windows/build.ps1`
-  (Inno Setup 6, script `installer/windows/openecraft.iss`, output `target/installer/`);
-  installer texts are in all four languages too (`[CustomMessages]`)
-- Linux packages: `bash installer/linux/build.sh [tar.gz] [deb] [rpm] [appimage] [flatpak] [snap]`
-  (desktop entries, MIME types and AppStream metainfo in `installer/linux/`, translated
-  into all four languages; a new version needs a `<release>` in the metainfo)
-- macOS disk image: `bash installer/macos/build.sh` (universal app bundles, output
-  `target/installer/`)
-- MCP bundle and registry entry: `python installer/mcp/build.py bundle` (the MCP
-  server of the build machine as `target/installer/OpenECraft-MCP-<version>-<platform>.mcpb`,
-  manifest `installer/mcp/manifest.json`); a published release enters its bundles in
-  the official MCP Registry (`installer/mcp/server.json`, `.github/workflows/mcp-registry.yml`,
-  `docs/releasing.md`); `.github/workflows/mcp-bundles.yml` builds the three bundles
-  alone, started by hand
-- Docker images of the servers and the web editor: `docker build -f
-  installer/docker/Dockerfile --target parts-server|project-server|editor-web|website .`
-  (the servers' settings in `installer/docker/*.toml`, the nginx sites of the editor and
-  the website in `installer/docker/editor-web.conf` and `website.conf`; CI pushes them
-  to ghcr.io on master and for release tags; `.github/workflows/docker-parts-server.yml`,
-  `docker-project-server.yml`, `docker-web.yml` and `docker-website.yml` rebuild one
-  image alone, started by hand: they only name their image and call `docker-image.yml`,
-  and every image has a check script `installer/docker/check-*.sh` that CI runs too)
-- The installer scripts and `trunk build --release` need cargo-about for the third-party
-  licenses (`cargo install cargo-about@0.9.3 --locked --features cli`, configuration
-  `installer/about.toml`); the installer scripts take the version from
-  `[workspace.package]` of the root `Cargo.toml`, which every crate inherits
-  (`version.workspace = true`)
-- CI (`.github/workflows/ci.yml`) compiles the programs once per platform and the web
-  pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
-  the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
-- Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
-  `CHANGELOG.md` gets an entry for user-visible changes
-- The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.
+- Run: desktop `cargo run --release -p openecraft`, command line and MCP server
+  `cargo run -p openecraft-cli -- help`, web `cd openecraft && trunk serve` (needs
+  `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`).
+- Faster test loop: `cargo nextest run --workspace --profile quick` skips the slow tests
+  listed in `.config/nextest.toml`; it never replaces `cargo test --workspace` as the
+  gate above.
+- Servers, the parts manager, the website, speed budgets, installers, Docker, CI and
+  releases: [docs/agents/packaging.md](docs/agents/packaging.md).
 
-## Workspace layout
+## Area rules
 
-| Crate | Path | Purpose |
-| --- | --- | --- |
-| `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`) |
-| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, raster, wallscan), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
-| `openecraft-core` | `crates/openecraft-core` | Headless project model: pages, symbols, devices, netlist, checks, reports, panel layout, SVG / PDF / DXF / DWG export, SolidCraft designs (`solidcraft`: read and written) |
-| `openecraft-parts` | `crates/openecraft-parts` | Shared library: part model, function templates, CSV/JSON, catalog, EPLAN product groups, parts server API types, data portal rules (faceted search, lifecycle, update check), role based access control of both servers (`access`), the legal notice of who runs a web editor or a server (`legal`), the version history of `CHANGELOG.md` (`changelog`: editor and website) |
-| `openecraft-analysis` | `crates/openecraft-analysis` | The built-in check and report registries (`checks::builtin`, `reports::builtin`), the analysis built with them (`builtin_analysis`, `checked_analysis`), the exports and `verify` that need them (`page_svg`, `pages_dxf`, `archive`), the speed benchmark (`benches/speed.rs`) and the tests that need them (`tests/it`); core takes the analysis and the reports from its callers and never names them; depends on core, i18n and parts only |
-| `openecraft-formats` | `crates/openecraft-formats` | The output and exchange formats with heavy dependencies, read from `openecraft-core`: PDF (fonts, PNG), DWG (`acadrust`), the glTF / STEP / IGES / IFC / JT / Parasolid exports of the panel layout and the harnesses, and the registry entries of these exports (`exporters::builtin()` is core's list with them inserted); the server side builds without it |
-| `openecraft-i18n` | `crates/openecraft-i18n` | Languages and UI translations (English, German, French, Spanish and 16 further languages); no dependencies |
-| `openecraft-fonts` | `crates/openecraft-fonts` | Bundled Chinese, Japanese and Korean fonts (Noto Sans subsets, `subset.py`) and the order of the fallback fonts, used on screen (`openecraft-ui`) and in PDF exports (`openecraft-core`); no dependencies |
-| `openecraft-step` | `crates/openecraft-step` | STEP, IGES, Parasolid and SolidCraft import (B-rep → part mesh) with the `monstertruck` CAD kernel (Parasolid parsed by `parasolid-core`, SolidCraft designs read by `openecraft_core::solidcraft`); kept out of `openecraft-parts` because of its size |
-| `openecraft-scan` | `crates/openecraft-scan` | Floor plans on paper: pictures (PNG, JPEG, TIFF, …) and PDF pages (scans with their fax masks, drawings without text) read as grey images to put under a level; kept out of `openecraft-core` because of the picture decoders |
-| `openecraft-edz` | `crates/openecraft-edz` | EDZ import (EPLAN Data Portal archives): unpacks the 7-Zip archive and reads its parts XML with `openecraft-parts`; kept out of `openecraft-parts` because of the 7-Zip dependency |
-| `openecraft-jt` | `crates/openecraft-jt` | JT writer (panel layout export) and reader (part models) for triangle meshes |
-| `openecraft-xt` | `crates/openecraft-xt` | Parasolid XT writer (panel layout export): meshes as faceted B-rep bodies; no dependencies |
-| `openecraft-query` | `crates/openecraft-query` | Incremental query engine (roadmap 2.4): input keys with a fixed hash, recorded reads, memo with early cut-off, durability levels, cancellation token, recompute counters; no dependencies, no callers yet |
-| `openecraft-jobs` | `crates/openecraft-jobs` | Jobs API (roadmap 2.5): `Runner` (injected spawn and notify, `inline()` without threads), `Ctx` (cancel check, progress, partial results), `Handle` (cancel, progress, partials, `Outcome`), `Slots` (a newer job of a key cancels the older); no dependencies, no UI code; `openecraft-canvas` `jobs` runs it on the editor's thread |
-| `openecraft-store-sqlite` | `crates/openecraft-store-sqlite` | SQLite backend of `ProjectStore` (`project.oecdb`: pages, records, files as raw JSON rows, WAL, one writer thread); native only, not built for wasm; depends on `openecraft-core` and `openecraft-i18n` only |
-| `openecraft-api` | `crates/openecraft-api` | Extension API: `Plugin` trait, registry of commands, checks, reports, exporters and importers, external (process) plugins, built-in plugins, shared command parameters |
-| `openecraft-auth` | `crates/openecraft-auth` | Access control of the servers: password hashes (Argon2), session tokens, throttled sign-in, JSON error answers, Active Directory / LDAP sign-in, access settings file (roles and grants: `openecraft_parts::access`), configuration files of the servers (`server_config`, TOML) |
-| `openecraft-client` | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (`vault`) and decoding of their answers (ehttp), shared by the UI client and the command line; `eplan` wraps the EPLAN Data Portal API as a read-only parts server |
-| `openecraft-ui` | `crates/openecraft-ui` | Shared egui library: part tree / editor / previews, parts server client, file dialogs, language menu |
-| `openecraft-shell` | `crates/openecraft-shell` | The shell of the editor as tables without UI code: commands, ribbon, panes (`dock`), workspaces, keys, mouse gestures, state colours; read by the editor and by the views of `openecraft-canvas` |
-| `openecraft-assistant` | `crates/openecraft-assistant` | The AI assistant without UI: model providers (Anthropic, OpenAI and compatible services) and their streamed answers, the agent loop with approvals, the tools a host offers AI agents (`Host`; the editor's open project, the command line's file) and the MCP protocol of both; the editor's MCP endpoint for agents on this computer (`endpoint`); the agent programs of subscriptions (Claude Code, Codex, Gemini CLI) that run a request with the editor's tools (`program`) |
-| `openecraft-session` | `crates/openecraft-session` | The open project of an application (`Session`): undo history, analysis with the checks and reports of the plugins, device index, saved state; no UI |
-| `openecraft-canvas` | `crates/openecraft-canvas` | The drawing views of the editor: page editor (`editor`), panel layout in 2D and 3D (`panel_ui`), background jobs; shared by the editor and the website |
-| `openecraft-site` | `crates/openecraft-site` | The pages of the website its build writes: symbol library with a page for every symbol, example projects with their sheets, documentation (Markdown of `docs/` and its translations), release notes with their feed, the content files of `website/content` (questions, guides, tools, reference tables, videos, comparisons), each in the frame of the site and in its languages, the pictures of links to the pages of the symbols and the examples, the page for a missing address, `llms.txt` and the days the pages last changed (`pages.tsv`); no UI (`docs/website.md`) |
-| `openecraft-view` | `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page (pages by structure, devices and their places, page icons, `ProjectView`); no UI |
-| `openecraft-web` | `crates/openecraft-web` | What the web pages of both servers share: `common.js` (texts, requests, sign-in, rights), `access.js` (roles, grants, directories), `web.css`, logo, `WebTexts` |
-| `openecraft-parts-server` | `parts-server/` | Data portal server (axum; SQLite or JSON storage, users and roles, catalogs, files, history, web page) |
-| `openecraft-project-server` | `project-server/` | Project server: shared projects, page locks for several users (axum, project files) |
-| `openecraft-cli` | `cli/` | Command line and MCP server (AI agents) on top of `openecraft-core` |
-| `openecraft-parts-manager` | `parts-manager/` | Standalone parts server maintenance app (desktop + web, own `index.html` / `Trunk.toml`) |
-| `openecraft-website` | `website/` | The website of the project (`index.html`, `site.css`, `site.js`, built by trunk): live demos that run the views, checks, reports, commands and exports of the crates above in the browser (`docs/website.md`) |
+Rules that apply to one part of the code are in [docs/agents/](docs/agents/). Claude Code
+loads each of them when it works on those files (`.claude/rules/`); other agents read the
+one of the area they change: [crates](docs/agents/crates.md), [languages in
+detail](docs/agents/i18n.md), [demo and examples](docs/agents/samples.md), [editor
+shell](docs/agents/editor-shell.md), [translated documentation](docs/agents/docs.md),
+[website](docs/agents/website.md), [parts manager](docs/agents/parts-manager.md),
+[packaging](docs/agents/packaging.md).
+
+## Where code goes
 
 - `docs/architecture.md` describes the crate graph, the layers inside `openecraft-core`
   and where a new feature goes; `openecraft/src/conventions/tests.rs` enforces the layer
-  rules (`CORE_RULES`). Extend the table when you add or layer a module.
+  rules (`CORE_RULES`). Extend the table of [docs/agents/crates.md](docs/agents/crates.md)
+  when you add or layer a crate.
 - Code needed by more than one executable belongs in a library crate under `crates/`,
   never duplicated.
   - `openecraft-parts` stays free of UI and platform dependencies (only `serde` /
@@ -163,19 +94,8 @@ The app is available in **English, German, French and Spanish**. All four are re
 a feature, menu entry, dialog, message, tooltip, report heading or placeholder text is
 not done until it is available in all of them.
 
-It is also available in 16 further languages (`Lang::ALL`): Portuguese (Brazil), Italian,
-Dutch, Polish, Czech, Russian, Ukrainian, Turkish, Swedish, Danish, Finnish, Hungarian,
-Romanian, Chinese (Simplified), Japanese and Korean. Each has a catalog file in every
-area folder, `crates/openecraft-i18n/src/catalog/<area>/<code>.tsv`
-(`English<TAB>translation`); a text without a line there is shown in English. Add the
-new texts of a feature to them too when you can (same placeholders and leading /
-trailing spaces; the tests check this). Chinese, Japanese and Korean use the bundled
-fonts of `openecraft-fonts`: after a translation into one of them gained characters,
-run `crates/openecraft-fonts/subset.py` (see its header) or
-`openecraft/src/glyphs/tests.rs` fails. A new language is a `Lang` variant, a
-`<code>.tsv` in every area folder listed in `catalog.rs` and, for a script the bundled
-fonts lack, a font in `openecraft-fonts`. Scripts written right to left or needing
-complex shaping (Arabic, Hebrew, Indic scripts, Thai) cannot be drawn by egui.
+The 16 further languages, the catalog files and the web editor's catalogs:
+[docs/agents/i18n.md](docs/agents/i18n.md).
 
 - Write texts in English in the code and pass them through `openecraft_i18n`:
   `tr("Open")` for plain texts, `tr_fmt!("Saved {}", name)` for texts with `{}`
@@ -187,18 +107,9 @@ complex shaping (Arabic, Hebrew, Indic scripts, Thai) cannot be drawn by egui.
   Never build sentences from translated fragments (`"Macro " + tr("saved")`); translate
   the whole sentence, one catalog entry per variant.
 - Every English text needs a line in `crates/openecraft-i18n/src/catalog/<area>/required.tsv`
-  (`English<TAB>Deutsch<TAB>Français<TAB>Español`; `\n` and `\"` as in Rust source;
-  `{}` placeholders must appear in every translation). The catalog is split by area,
-  the crate group that shows the text (`editor`, `core`, `plugins`, `cli`, `ui`, `parts`,
-  `website`; `common` for texts shown by several, see `openecraft_i18n::scan`), and every file is
-  sorted by its English text, so that branches seldom change the same lines. Do not
-  place or sort by hand: add the lines to any catalog file and run
-  `cargo run -p openecraft-i18n --example tidy`, which moves each text to the file of
-  its area and sorts the files (also the way to resolve a merge conflict in them). The
-  catalog is checked by `cargo test`: all four languages present, placeholders equal,
-  files sorted and texts in the file of their area, every literal passed to `tr` /
-  `tr_fmt!` / `tr_const!` / `issue!` and every built-in symbol name is in the catalog,
-  and all translated characters exist in the bundled fonts.
+  (`English<TAB>Deutsch<TAB>Français<TAB>Español`). Add the lines to any catalog file and
+  run `cargo run -p openecraft-i18n --example tidy`, which moves each text to the file of
+  its area and sorts the files (also the way to resolve a merge conflict in them).
 - `openecraft/src/conventions/tests.rs` fails for plain string literals passed to widgets
   (`ui.button("…")`, `.label("…")`, `.on_hover_text("…")`, `Window::new("…")`, …).
 - Translate at the point where the text is shown, so that switching the language in
@@ -208,43 +119,15 @@ complex shaping (Arabic, Hebrew, Indic scripts, Thai) cannot be drawn by egui.
   generated, `App` regenerates it when the language changes.
 - Do not translate file formats, CSV headers of machine readable exports, JSON keys,
   part data and log messages.
-- Language choice: stored by the apps (`language` key), otherwise the OS / browser
-  language if supported, otherwise English (`openecraft_i18n::init`).
-- The web editor is built without the catalogs of the 16 further languages (feature
-  `lazy` of `openecraft-i18n`) and fetches the file of a language when it is used
-  (`i18n/<code>.tsv` beside the page, written by a hook of `openecraft/Trunk.toml`;
-  `openecraft_ui::io::load_language`); until then `lang()` stays the language before.
-  Code that generates text in another language than the editor's (`with_lang`) has
-  to ask for its catalog first.
 
 ## Unit tests – mandatory layout
 
-**Unit tests never live inline in a module file.** Each module keeps its tests in a
-separate file next to it:
-
-```
-openecraft/src/geom.rs        ← module code, ends with:
-                            #[cfg(test)]
-                            mod tests;
-openecraft/src/geom/tests.rs  ← the tests, starting with `use super::*;`
-```
-
-Rules (for every crate of the workspace):
-
-1. No `#[test]` functions and no `mod tests { … }` blocks in module files.
-2. The module file declares its tests exactly as `#[cfg(test)]` followed by `mod tests;`
-   (at the end of the file).
-3. The test file is `src/<module>/tests.rs` and starts with `use super::*;` (it is a
-   child module, so private items stay testable).
-4. Test-only modules (e.g. `glyphs`, `conventions`) are declared in `main.rs` with
-   `#[cfg(test)]` and follow the same layout: helpers in `src/<module>.rs`, tests in
-   `src/<module>/tests.rs`.
-5. When adding a new module with tests, create `src/<module>/tests.rs` right away – do
-   not add an inline block "for now".
-6. New behaviour gets a test. Bug fixes get a regression test.
-
-These rules are enforced by `openecraft/src/conventions/tests.rs` – `cargo test` fails on
-violations. Do not weaken or delete that test to make a change pass.
+**Unit tests never live inline in a module file**, not even "for now". A module
+`src/geom.rs` ends with `#[cfg(test)]` followed by `mod tests;`, and its tests are in
+`src/geom/tests.rs`, starting with `use super::*;`. Test-only modules (`glyphs`, `conventions`) are declared in `main.rs`
+with `#[cfg(test)]` and follow the same layout. New behaviour gets a test; bug fixes get a
+regression test. `openecraft/src/conventions/tests.rs` enforces the layout; do not weaken
+or delete that test to make a change pass.
 
 ## Other conventions
 
@@ -254,15 +137,6 @@ violations. Do not weaken or delete that test to make a change pass.
   every workspace member; if
   it fails, pick a character the fonts contain instead of disabling the check. Keep
   the egui feature `monochrome_emoji_fonts` enabled.
-- **eframe features:** default features are disabled in both app manifests; when changing
-  the feature list keep `clipboard` (desktop copy/paste), `persistence`,
-  `default_fonts` and `glow`.
-- **Demo and example projects:** `crates/openecraft-core/src/sample.rs` (demo) and the
-  example projects of `sample::EXAMPLES` (`sample/<example>.rs`, simplest first) are
-  checked by `sample/tests.rs` (no check errors, no warnings). Keep them consistent when
-  changing symbols, parts or checks. A new example gets the next level, an entry in
-  `EXAMPLES` (title and description in the catalogs), a test of the features it shows
-  and a row in the README table.
 - **Rendering:** draw through the `render::Draw` trait so the canvas and SVG / print
   export stay identical.
 - **Project folder:** a project opened from or saved to a `.oecproj` folder is saved on
@@ -284,29 +158,6 @@ violations. Do not weaken or delete that test to make a change pass.
   undo, exports to files, the parts server, plugins) are `Tool`s in
   `cli/src/tools/<area>.rs`. Help texts use `tr_const!` and need catalog entries; MCP
   clients get them in English.
-- **Editor shell:** every function of the editor is a command of
-  `crates/openecraft-shell/src/commands.rs` with a place in the ribbon, the backstage or View › Panes
-  (`crates/openecraft-shell/src/ribbon.rs`); a tool is a pane (`ToolPane` in `crates/openecraft-shell/src/dock.rs`)
-  shown by a command. The tests of both modules fail for a command without a place
-  or a pane without a command. Icons are vector paths in `openecraft_ui::icons`
-  (no new glyphs); state colours come from `crates/openecraft-shell/src/style.rs`.
-- **Translated documentation:** the documents the website shows (`DOCUMENTS` of
-  `crates/openecraft-site/src/docs.rs`: tutorial, installation, features, command
-  line, plugins, servers) have a translation in `docs/de/`, `docs/fr/` and `docs/es/`
-  (same path one folder deeper). Change the three translations with the document:
-  same headings, code blocks, table rows, pictures and links (the tests of
-  `openecraft-site` compare them and follow the links to sections), the names of the
-  user interface as the catalog of the language has them (`docs/website.md`).
-- **Website:** the demos of `website/` run the code of the library crates; never copy
-  a view, a check or an export into it. Pages beside the main one are written by its
-  build (`crates/openecraft-site`: symbols, examples, documentation, news) or are
-  content files of `website/content/` with their texts in `openecraft-site`'s
-  `texts.rs`; a tool of the site is a function of `website/src/tools.rs`. Texts of the page are written in English in
-  `index.html` / `site.js` and listed in `website/src/texts.rs` (the tests compare
-  both); what the page shows of the project comes from `Studio::call`
-  (`website/src/studio.rs`, no UI code, unit tested).
-- **Parts manager:** keep its editing rules (drafts, renames, unsaved changes) in
-  `parts-manager/src/session.rs` (no UI code, unit tested); `app.rs` only draws.
 - **Style:** match the surrounding code; keep comments as sparse as the existing ones.
 
 ## Working together
@@ -339,9 +190,6 @@ Several contributors run AI agents on several computers at once. These rules kee
 - A user-visible change adds a fragment `changelog.d/<branch-key>.md` instead of editing
   `CHANGELOG.md`; `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md`
   before a release (`changelog.d/README.md`).
-- Faster test loop: `cargo nextest run --workspace --profile quick` skips the slow tests
-  listed in `.config/nextest.toml`; it never replaces `cargo test --workspace` as the
-  gate above.
 - Merging the base branch into a branch: when `CHANGELOG.md` is the only file with
   conflicts, keep the entries of both sides, commit and push; the tests and clippy do
   not have to run again for it. A conflict in any other file gets the checks above.
