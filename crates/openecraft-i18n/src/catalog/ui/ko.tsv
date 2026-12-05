@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	필터(번호, 유형, 제조업�
 Filter criteria	필터 조건
 Fits these parts	이 부품들과 호환
 Floor mounting	바닥 설치
+Front cutout	전면 컷아웃
+Front cutouts	전면 컷아웃
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	부품이 제공하는 기능입니다. 장치 선택, 접점 이미지(예비 접점), 프로젝트 검사 및 연결 명칭 지정에 사용됩니다. 명칭은 심볼의 연결 순서대로 공백으로 구분하여 나열됩니다.
 Generate from function template	기능 템플릿에서 생성
 Group by	그룹화 기준
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	이 부품을 사용
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT 가져오기…
 Import SVG…	SVG 가져오기…
 Import its model…	모델 가져오기…
+In the door in front of the part when it is mounted on the mounting plate	장착 플레이트에 장착될 때 그 앞의 도어에서
 In the door, when they differ from the cutouts	도어에서, 컷아웃과 다를 때
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN 부품 교환의 내부 값(0: 정의되지 않음)
 Isometric view, everything shown	등각 뷰, 모두 표시

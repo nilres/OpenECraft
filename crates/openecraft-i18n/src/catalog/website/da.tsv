@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Træk for at dreje, rul for at zoome.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Tegn diagrammet, og giv potentialerne deres lederfarve og tværsnit i Forbindelser › Potentialer.
 Drawing (DXF or DWG)	Tegning (DXF eller DWG)
 Drawing electrical schematics with a collection of symbols	Tegning af eldiagrammer med en symbolsamling
+Drawing elements	Tegneelementer
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Tegninger: DXF- og DWG-filer importeres som grafik på en diagramside, og hver side kan eksporteres som DXF eller DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Tegnet af SVG-eksporten i OpenECraft, sådan som projektet leveres.
 EDZ and parts file viewer	Fremviser til EDZ- og artikelfiler

@@ -562,7 +562,7 @@ fn a_scheme_keeps_docked_texts_with_the_text_they_are_docked_to() {
 
 #[test]
 fn the_width_factor_reaches_the_dxf_export() {
-    let dxf = |factor: f32| crate::dxf::pages_dxf_with(&project(vec![placed(|pp| pp.text.width_factor = factor)]), &crate::analysis::Analysis::build(&project(vec![placed(|pp| pp.text.width_factor = factor)])), &[0]);
+    let dxf = |factor: f32| crate::dxf::pages_dxf_with(&project(vec![placed(|pp| pp.text.width_factor = factor)]), &crate::analysis::Analysis::build(&project(vec![placed(|pp| pp.text.width_factor = factor)])), &[0], true);
     assert!(dxf(0.8).contains("41
 0.800
 "));
@@ -573,7 +573,7 @@ fn the_width_factor_reaches_the_dxf_export() {
 
 #[test]
 fn the_mono_font_reaches_the_dxf_export() {
-    let dxf = |font| crate::dxf::pages_dxf_with(&project(vec![placed(|pp| pp.text.font = font)]), &crate::analysis::Analysis::build(&project(vec![placed(|pp| pp.text.font = font)])), &[0]);
+    let dxf = |font| crate::dxf::pages_dxf_with(&project(vec![placed(|pp| pp.text.font = font)]), &crate::analysis::Analysis::build(&project(vec![placed(|pp| pp.text.font = font)])), &[0], true);
     assert!(dxf(PropFont::Mono).contains("7\nMONO\n"));
     assert!(!dxf(PropFont::Default).contains("7\nMONO\n"));
 }

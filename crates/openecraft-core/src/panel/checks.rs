@@ -260,6 +260,31 @@ fn zone_box(e: &Enclosure, it: &PanelItem, [x, y, w, h]: [f32; 4], (z, d): (f32,
     item_box(e, &PanelItem { x, y, w, h, z, d, face: it.face, ..Default::default() })
 }
 
+/// A box in enclosure coordinates: its lowest and highest corner.
+pub(super) type Zone = ([f32; 3], [f32; 3]);
+
+/// The ventilation clearances of an item: above, below and in front.
+pub(super) fn ventilation_zones(e: &Enclosure, a: &PanelItem, c: &Clearances) -> Vec<Zone> {
+    let mut zones = Vec::new();
+    if c.top > 0.0 {
+        zones.push(zone_box(e, a, [a.x, a.y - c.top, a.w, c.top], (a.z, a.d)));
+    }
+    if c.bottom > 0.0 {
+        zones.push(zone_box(e, a, [a.x, a.y + a.h, a.w, c.bottom], (a.z, a.d)));
+    }
+    if c.front > 0.0 {
+        zones.push(zone_box(e, a, [a.x, a.y, a.w, a.h], (a.z + a.d, c.front)));
+    }
+    zones
+}
+
+/// The service space in front of a device on the plate (its depth and box), if it needs
+/// one.
+pub(super) fn service_zone(rules: &PanelRules, e: &Enclosure, a: &PanelItem, c: &Clearances) -> Option<(f32, Zone)> {
+    let service = if a.kind == ItemKind::Device && a.face == Face::Plate { c.service.max(rules.service_space) } else { 0.0 };
+    (service > 0.0).then(|| (service, zone_box(e, a, [a.x, a.y, a.w, a.h], (a.z + a.d, service))))
+}
+
 fn same_group(a: &PanelItem, b: &PanelItem) -> bool {
     a.group != 0 && a.group == b.group
 }
@@ -339,17 +364,8 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
             continue;
         }
         let c = part_by_number(prj, &a.part).map(clearances).unwrap_or_default();
-        // Ventilation: above, below and in front; rails and cutouts do not block the air.
-        let mut zones = Vec::new();
-        if c.top > 0.0 {
-            zones.push(zone_box(e, a, [a.x, a.y - c.top, a.w, c.top], (a.z, a.d)));
-        }
-        if c.bottom > 0.0 {
-            zones.push(zone_box(e, a, [a.x, a.y + a.h, a.w, c.bottom], (a.z, a.d)));
-        }
-        if c.front > 0.0 {
-            zones.push(zone_box(e, a, [a.x, a.y, a.w, a.h], (a.z + a.d, c.front)));
-        }
+        // Rails and cutouts do not block the air.
+        let zones = ventilation_zones(e, a, &c);
         let gap_side = |v: f32| v.max(if a.kind == ItemKind::Device { rules.device_gap } else { 0.0 });
         let (left, right) = (gap_side(c.left), gap_side(c.right));
         let sides = [
@@ -412,9 +428,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
         }
         // Service space in front of devices on the plate: up to the door, free of items
         // and of the sheets of the mounting planes.
-        let service = if a.kind == ItemKind::Device && a.face == Face::Plate { c.service.max(rules.service_space) } else { 0.0 };
-        if service > 0.0 {
-            let zone = zone_box(e, a, [a.x, a.y, a.w, a.h], (a.z + a.d, service));
+        if let Some((service, zone)) = service_zone(rules, e, a, &c) {
             let door = e.depth - e.wall();
             let blocker = e.items.iter().enumerate().find(|(bi, b)| *bi != ai && !same_group(a, b) && b.kind != ItemKind::Cutout && boxes_overlap(&zone, &boxes[*bi]));
             let sheet = e.planes.iter().find(|pl| boxes_overlap(&zone, &super::sheet_box(e, pl)));
@@ -454,6 +468,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
             }
         }
     }
+    super::copper::check(prj, e, &mut push);
     if e.is_room() {
         // No heights of machinery, no climate and no sheet metal work in a room.
         super::rooms::check(prj, e, &mut push);
@@ -503,6 +518,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
         );
     }
     super::manufacturing::check(prj, e, &mut push);
+    super::manufacturing::missing_patterns(prj, e, &mut push);
     // Pairs that need a mounting clearance from each other are reported once.
     let mut seen = BTreeSet::new();
     out.retain(|f| {

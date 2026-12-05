@@ -201,6 +201,34 @@ fn the_places_an_accessory_fits() {
 }
 
 #[test]
+fn a_device_is_fitted_with_a_drilling_pattern_of_its_part() {
+    use openecraft_core::parts::{DrillingPattern, Part};
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    let mut part = Part { number: "X.CB".into(), width: 90.0, height: 150.0, ..Default::default() };
+    part.mounting_data.patterns = vec![DrillingPattern { name: "REAR".into(), holes: vec![[15.0, 10.0]], ..Default::default() }];
+    prj.parts.push(Part { number: "X.OTHER".into(), ..part.clone() });
+    prj.parts.push(Part { number: "X.PLAIN".into(), mounting_data: Default::default(), ..part.clone() });
+    prj.parts.push(part);
+    let id = prj.new_id();
+    let name = prj.layout.enclosures[0].name.clone();
+    prj.layout.enclosures[0].items.push(PanelItem { id, kind: panel::ItemKind::Device, part: "X.CB".into(), x: 100.0, y: 100.0, w: 90.0, h: 150.0, d: 80.0, ..Default::default() });
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "REAR" })).unwrap();
+    assert_eq!((it["pattern"].as_str(), &it["patterns"]), (Some("REAR"), &json!(["REAR"])));
+    let before = s.project().unwrap().to_json();
+    assert!(run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "TURNED" })).unwrap_err().contains("no drilling pattern TURNED"));
+    assert_eq!(s.project().unwrap().to_json(), before);
+    // Another part with the pattern keeps it, one without drops it.
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.OTHER" })).unwrap();
+    assert_eq!(it["pattern"], "REAR");
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.PLAIN" })).unwrap();
+    assert_eq!((&it["pattern"], &it["patterns"]), (&json!(""), &json!([])));
+    run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.CB", "pattern": "REAR" })).unwrap();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "" })).unwrap();
+    assert_eq!(it["pattern"], "");
+}
+
+#[test]
 fn accessories_items_and_arranging() {
     let mut s = demo();
     let g = run(&mut s, "place_accessory", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25", "face": "bottom", "anchor_x": "center:0", "y": 60 })).unwrap();
@@ -364,4 +392,24 @@ fn mounting_planes_are_added_changed_listed_and_removed() {
     // A room has none.
     run(&mut s, "add_room", json!({ "name": "+R1", "width": 4000, "depth": 3000 })).unwrap();
     assert!(run(&mut s, "add_mounting_plane", json!({ "enclosure": "+R1" })).is_err());
+}
+
+#[test]
+fn an_enclosure_says_when_the_model_of_its_part_is_not_used() {
+    // A maker's enclosure of 400 × 500 × 200 mm whose 3D model is 600 mm high.
+    let mut s = demo();
+    let mut part = openecraft_core::parts::Part { number: "MAKER.BOX".into(), width: 400.0, height: 500.0, depth: 200.0, ..Default::default() };
+    part.tech_data = "Enclosure system: compact".into();
+    let mut mesh = openecraft_core::parts::Mesh3d::default();
+    for tri in openecraft_core::parts::vec3::box_triangles([0.0; 3], [400.0, 600.0, 200.0]) {
+        let base = mesh.vertices.len() as u32;
+        mesh.vertices.extend(tri);
+        mesh.triangles.push([base, base + 1, base + 2]);
+    }
+    part.model_3d = Some(mesh.into());
+    s.project_mut().unwrap().parts.push(part);
+    let e = run(&mut s, "add_enclosure", json!({ "name": "+BOX", "part": "MAKER.BOX" })).unwrap();
+    assert_eq!(e["model_not_used"], "The 3D model of MAKER.BOX is 400 x 600 x 200 mm, the enclosure 400 x 500 x 200 mm: it is not used, the 3D view shows plain walls");
+    let e = run(&mut s, "set_enclosure", json!({ "enclosure": "+BOX", "height": 600 })).unwrap();
+    assert!(e["model_not_used"].is_null());
 }

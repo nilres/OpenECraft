@@ -111,3 +111,29 @@ fn electronic_trip_unit() {
     let p = Protection::of_part(&part("X.MCCB", "", "250 A", "Short-time pickup: 8"), FnKind::Breaker3).unwrap();
     assert_eq!((p.characteristic, p.trip_unit.map(|u| u.long_delay)), (Characteristic::Electronic, Some(10.0)));
 }
+
+#[test]
+fn fuse_times_stay_within_their_curves() {
+    // Far beyond the band a gG fuse gives the shortest time of the band as its longest
+    // time, not an extrapolated nanosecond value; its shortest time is unknown there.
+    let f = Protection::of_part(&part("X.F", "", "10 A", ""), FnKind::Fuse).unwrap();
+    assert_eq!(f.trip_time(3958.9), (0.0, FUSE_MIN_TIME));
+    assert!(f.beyond_curve(3958.9) && !f.beyond_curve(100.0));
+    assert!(f.trip_time(100.0).1 > FUSE_MIN_TIME);
+    assert_eq!(f.shortest_time(), Some(FUSE_MIN_TIME));
+    assert_eq!(f.energy(3958.9), Some(3958.9 * 3958.9 * FUSE_MIN_TIME));
+    let am = Protection::of_part(&part("X.F", "Fuse 63 A aM", "63 A", ""), FnKind::Fuse3).unwrap();
+    assert_eq!(am.trip_time(63.0 * 500.0), (0.0, FUSE_MIN_TIME));
+    // Within the band the shortest time is the band's.
+    let (lo, hi) = f.trip_time(100.0);
+    assert!(lo > FUSE_MIN_TIME && lo < hi, "{lo} {hi}");
+    // A fault current beyond the band still disconnects within the limits.
+    assert!(f.current_for(0.4) < 3958.9 && f.current_for(5.0) < f.current_for(0.4));
+    // The manufacturer's curve ends at its last time.
+    let v = Protection::of_part(&part("X.F", "", "10 A", "Trip curve max: 2: 100; 10: 0.5; 50: 0.01"), FnKind::Fuse).unwrap();
+    assert_eq!((v.shortest_time(), v.trip_time(5000.0).1), (Some(0.01), 0.01));
+    assert!(v.beyond_curve(5000.0) && !v.beyond_curve(200.0));
+    // Circuit breakers have no such end.
+    assert_eq!(mcb("C", 16.0).shortest_time(), None);
+    assert!(!mcb("C", 16.0).beyond_curve(10000.0));
+}

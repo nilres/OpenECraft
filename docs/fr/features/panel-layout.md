@@ -165,6 +165,30 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   c'est celui que partagent les autres appareils : une réglette d'arrivée), chaque
   borne comme un conducteur, et suit les conducteurs à travers les primaires des
   transformateurs de courant.
+- Les **barres de cuivre** pliées et percées (`add_copper_bar`, voir le rapport *Barres
+  de cuivre*) sont placées dans leur armoire avec `place_copper_bar` : le milieu du
+  début de la barre sur une face (`x`, `y` et `z`, la distance à la face ; par défaut la
+  barre est posée dessus) ou à un point de connexion d'un appareil (`to=-Q1:2`, sur la
+  face de l'appareil), la direction de son premier segment (`along`, par défaut `x`) et
+  de sa largeur (`across`, par défaut celle pour laquelle un pliage vers le haut tourne
+  la barre vers l'intérieur de l'armoire : vers le haut pour une barre le long de x sur
+  la plaque de montage) et, pour un nombre de plusieurs barres égales, le décalage de
+  l'une à la suivante (`pitch` ; par défaut côte à côte en travers de la barre, à la
+  distance des règles de classe entre jeux de barres, sinon à une largeur ; au plus 16
+  barres sont placées). Ce à quoi ses extrémités sont raccordées, le repère d'un
+  appareil ou le nom d'une autre barre, est indiqué avec `start_joint` et `end_joint`
+  (`to` raccorde le début à son appareil). Le plan d'implantation dessine les barres
+  placées sur sa face, la vue 3D et les exports 3D (glTF, STEP, IFC, …) les montrent
+  pliées comme elles sont fabriquées, et les contrôles les prennent comme éléments de la
+  classe de collision *Système de barres* : collisions avec les éléments, les autres
+  barres et entre les barres égales d'un nombre, avec les parois, le dégagement de
+  porte, la plaque de montage et les tôles des plans de montage, distances des règles de
+  classes, distances de ventilation et espace de service des appareils. Une extrémité
+  raccordée n'est pas contrôlée par rapport à ce à quoi elle est raccordée sur la
+  longueur de sa jonction (jusqu'au bord éloigné de ses trous d'extrémité et des trous
+  de son segment à moins de trois largeurs de l'extrémité, au moins la largeur de la
+  barre), ni la barre par rapport aux dégagements et aux distances de classes de ce à
+  quoi elle est raccordée.
 - Pages d'implantation (vue de modèle 2D à l'échelle avec cotes) pour l'impression /
   SVG ; les goulottes, rails de montage et jeux de barres portent une étiquette avec
   leur section et leur longueur de coupe (*60 × 100 mm, L = 940 mm*) sur le plus long
@@ -187,7 +211,9 @@ Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un
 dégagement de porte, monté sur une découpe, à l'intérieur du dégagement dont un
 appareil a besoin au-dessus et au-dessous d'après ses données d'article
 (`Clearance: 25 mm`) ; lorsqu'un appareil a un modèle 3D, ce sont les **modèles** dont
-on vérifie la pénétration, et pas seulement leurs boîtes englobantes.
+on vérifie la pénétration, et pas seulement leurs boîtes englobantes. Les barres de
+cuivre placées sont aussi contrôlées par rapport aux éléments et entre elles, une
+extrémité raccordée pas par rapport à ce à quoi elle est raccordée.
 
 ## Porte de l'armoire
 
@@ -200,6 +226,24 @@ de l'appareil (une découpe qui la dépasse est signalée) et, en 3D, par rappor
 équipements de la plaque de montage ; leurs fils sont routés par la charnière ; la
 page d'implantation montre côte à côte la plaque et chaque face portant des éléments
 (porte, parois latérales, paroi arrière, toit, fond).
+
+Un appareil sur la plaque de montage dont l'article a une découpe frontale (données
+d'article `Front cutout`, le premier autre plan de perçage fait de découpes seulement
+d'un article EPLAN) la reçoit dans la porte devant lui, là où l'article l'a et tournée
+avec l'appareil : la face avant d'un disjoncteur, d'un compteur ou d'un
+disjoncteur-moteur qui passe à travers la porte. Elle figure dans les plans de perçage,
+les plans d'usinage et les données CN de la porte comme les découpes des appareils de
+porte. La découpe de porte d'un article (`Door cutout`) est sa découpe lorsqu'il est
+monté dans la porte, pas devant lui sur la plaque.
+
+Un appareil dont l'article a d'autres plans de perçage (ceux d'un article EPLAN pour le
+raccordement arrière ou tourné de 90°) est monté avec l'un d'eux sous *Plan de perçage*
+dans ses propriétés (`pattern` de `set_panel_item` ; l'élément liste les `patterns` de
+son article) : ses perçages et découpes remplacent ceux de l'article dans la face, avec
+la taille de perçage de l'article là où le plan n'en a pas ; un appareil dans la porte
+garde sa découpe de porte lorsque le plan n'a pas de découpes. Un plan que son article
+n'a pas (ou plus) est percé avec celui de l'article, et les contrôles de fabrication le
+signalent.
 
 La porte est articulée à gauche ou à droite (*Charnières de la porte* dans les
 propriétés de l'armoire, `door_hinge` de `add_enclosure` / `set_enclosure`, donnée
@@ -240,10 +284,15 @@ permis. L'éditeur d'article les liste sous *Données de montage › Zones inter
 ## Modèles d'armoires des fabricants
 
 Une armoire dont l'article est celui d'un fabricant (et non l'un de ceux du catalogue
-intégré) avec un modèle 3D à la largeur et à la hauteur de l'armoire, tel que
+intégré) avec un modèle 3D à la taille de l'armoire, tel que
 l'apportent les paquets d'armoires du configurateur Rittal, montre ce modèle dans la
 vue 3D et les exports 3D à la place du corps, des parois, de la porte et des plaques
-génériques. La porte et ce qui y est monté (lames de charnières, serrures, joints),
+génériques. Un modèle plus grand que l'armoire parce que des pièces dépassent de son
+corps (pattes de fixation, charnières, poignées, serrures) est utilisé aussi : déplacé,
+jamais mis à l'échelle, pour que son corps, reconnu à ses parois extérieures, coïncide
+avec l'armoire ; un modèle d'une autre taille n'est pas utilisé : la vérification
+*Modèles d'armoires des fabricants* avertit, et `add_enclosure` / `set_enclosure` le
+disent (`model_not_used`). La porte et ce qui y est monté (lames de charnières, serrures, joints),
 tels que la macro du fabricant les marque, sont translucides et s'ouvrent avec la
 porte ; un modèle sans cette marque ouvre sa face avant de 20 mm. Les autres triangles
 accompagnent la paroi dans le plan de laquelle ils se trouvent (masqués avec elle
@@ -268,7 +317,8 @@ oblongs d'un rail perforé, la vue 3D y montre les têtes des vis ou des rivets 
 nomenclature les vis, écrous ou rivets aveugles. Le rapport *Plan de perçage* liste
 chaque trou et chaque découpe de chaque face avec sa lettre, ses cotes depuis le coin
 inférieur gauche de la face (comme les données CN), sa taille, son filetage et son
-opération. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
+opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où la plaque
+reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
 de découpes et leur nombre.

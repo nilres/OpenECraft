@@ -126,7 +126,7 @@ pause of SQLite work that held from 2026-12-03 while 0.18 was open is now a stan
 5. [3.3](../phase-3-project-file.md#3-3) with [3.27](../phase-3-project-file.md#3-27) (beside 3.26: both need only
    3.25a), then [3.14](../phase-3-project-file.md#3-14).
 
-**Enforced by `git lanes`** ([../tools/lanes.py](../tools/lanes.py) `storage_pause`, while this section's heading is
+**Enforced by `git lanes`** ([../tools/lanes.py](https://github.com/Wildness7471/OpenECraft/blob/docs/architecture-first/docs/roadmap/tools/lanes.py) `storage_pause`, while this section's heading is
 here): `git lanes ready` refuses, and the train sends back, a branch that adds SQL statements, a new file of
 `openecraft-store-sqlite` (its tests excepted) or a new use of `rusqlite`, `SqliteStore` or the crate outside the crate
 and the parts server. Removing SQLite code passes (the check counts what a branch adds). A fix that only keeps the
@@ -175,7 +175,7 @@ owns merging them, because most conflicts are in its code.
    `wip:` commit, before any agent starts. Check the open pull requests first (`gh pr list --repo
    Wildness7471/OpenECraft --state open`): an item with an open pull request belongs to that lane. Never build an
    item another lane owns; ask on its pull request instead.
-2. **One pull request per item**, built with [../tools/phase-items.js](../tools/phase-items.js) (Workflow tool;
+2. **One pull request per item**, built with [../tools/phase-items.js](https://github.com/Wildness7471/OpenECraft/blob/docs/architecture-first/docs/roadmap/tools/phase-items.js) (Workflow tool;
    args `[{key, branch, item, spec, size}]`): a Sonnet build in an agent-owned worktree, then an **Opus review**. M,
    L and XL items get a Sonnet fix after it; S items are reviewed and fixed by the same Opus agent, one round less.
    Opus reviews because a missed bug costs a train: every finding it catches saves a full gate run later.
@@ -198,7 +198,7 @@ owns merging them, because most conflicts are in its code.
 
 ## Coordination: `git lanes`
 
-[../tools/lanes.py](../tools/lanes.py) (tests: `python docs/roadmap/tools/test_lanes.py`). Its state is one file on
+[../tools/lanes.py](https://github.com/Wildness7471/OpenECraft/blob/docs/architecture-first/docs/roadmap/tools/lanes.py) (tests: `python docs/roadmap/tools/test_lanes.py`). Its state is one file on
 branch `lane-coord`, changed by plain fast-forward pushes only, so two computers can never both win. The fork is
 public: the state holds no computer names, paths or logs.
 
