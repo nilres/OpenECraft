@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Filtro (número, tipo, fabricante,
 Filter criteria	Critérios de filtro
 Fits these parts	Serve nestas peças
 Floor mounting	Montagem no piso
+Front cutout	Recorte frontal
+Front cutouts	Recortes frontais
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funções que a peça oferece. Usadas para a seleção de dispositivo, a imagem de contatos (contatos de reserva), a verificação do projeto e para atribuir designações de conexão. As designações são listadas na ordem de conexões do símbolo, separadas por espaços.
 Generate from function template	Gerar a partir do modelo de função
 Group by	Agrupar por
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Letra de identifica�
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importar STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Importar SVG…
 Import its model…	Importar o seu modelo…
+In the door in front of the part when it is mounted on the mounting plate	Na porta à frente da peça, quando ela está montada na placa de montagem
 In the door, when they differ from the cutouts	Na porta, quando diferem dos recortes
 Internal values of the EPLAN part exchange (0: undefined)	Valores internos do intercâmbio de peças EPLAN (0: indefinido)
 Isometric view, everything shown	Vista isométrica, tudo visível

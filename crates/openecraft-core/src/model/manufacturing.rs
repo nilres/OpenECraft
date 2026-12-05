@@ -77,6 +77,35 @@ pub struct CopperBar {
     pub holes: Vec<BarHole>,
     /// Diameter of a hole at both ends (0: none).
     pub end_holes: f32,
+    /// Where the bar is in its enclosure; none: not placed (only made).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub place: Option<BarPlace>,
+}
+
+/// The place of a copper bar in its enclosure, in the coordinates of a face (face x,
+/// face y, distance into the enclosure), mm.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BarPlace {
+    pub face: Face,
+    /// Centre of the start of the bar (middle of its width and thickness).
+    pub at: [f32; 3],
+    /// Direction of the first segment.
+    pub along: [f32; 3],
+    /// Direction across the width at the start, towards the edge that positive
+    /// [`BarHole::across`] and edgewise bends turn to; flat-wise bends of a positive angle
+    /// turn towards across × along (into the enclosure for
+    /// `crate::panel::copper::default_across`).
+    pub across: [f32; 3],
+    /// Offset of each further bar of the count from the one before.
+    pub pitch: [f32; 3],
+    /// What the start of the bar is joined to: a device tag or the name of another bar
+    /// of the enclosure; empty: nothing.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub start_joint: String,
+    /// What the end of the bar is joined to.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub end_joint: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -87,6 +116,14 @@ pub struct BarHole {
     /// Distance from the start of the segment (outer dimension), mm.
     pub at: f32,
     pub diameter: f32,
+    /// Distance of the centre from the middle of the bar across its width, mm: positive
+    /// towards the upper edge of the flat bar drawn from its start to the right.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub across: f32,
+    /// Length of a slot along the bar (end to end; its width is the diameter), mm; 0 for
+    /// a round hole.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub slot: f32,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -255,6 +292,9 @@ pub struct BarRules {
     pub kerf: f32,
     /// Centre of the end holes from the bar end, multiple of the width (0.5 … 2).
     pub end_distance: f32,
+    /// Smallest web from a hole to the edges of the bar and between two holes, multiple
+    /// of the thickness (at least 1 mm).
+    pub min_web: f32,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

@@ -6,7 +6,7 @@ use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Registry, Table};
 use crate::{Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production;
 use openecraft_core::panel::{self, Face};
@@ -97,10 +97,29 @@ impl Plugin for PanelManufacturing {
                     optional("width", Kind::Num, tr_const!("Bar width, mm (default 20)")),
                     optional("thickness", Kind::Num, tr_const!("Bar thickness, mm (default 5)")),
                     optional("count", Kind::Int, tr_const!("Number of equal bars")),
-                    optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11")),
+                    optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30")),
                     optional("end_holes", Kind::Num, tr_const!("Diameter of a hole at both ends (0: none)")),
                 ],
                 add_bar,
+            )
+            .command(
+                "place_copper_bar",
+                tr_const!("Places a copper bar in its enclosure: the start of the bar on a face or at a connection point of a device, the direction of its first segment and of its width"),
+                vec![
+                    param("id", Kind::Int, tr_const!("Bar id")),
+                    optional("face", Kind::Str, FACE),
+                    optional("x", Kind::Num, tr_const!("x of the start (the middle of the bar's end) on the face, mm")),
+                    optional("y", Kind::Num, tr_const!("y of the start on the face, mm")),
+                    optional("z", Kind::Num, tr_const!("Distance of the start from the face, mm (default: half the thickness, lying on the face)")),
+                    optional("to", Kind::Str, tr_const!("Start at a connection point of a device instead, on the device's face, joined to the device: tag:point, e.g. -Q1:2")),
+                    optional("along", Kind::Str, tr_const!("Direction of the first segment on the face: x, -x, y, -y, z (into the enclosure), -z or three numbers (default x)")),
+                    optional("across", Kind::Str, tr_const!("Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)")),
+                    optional("pitch", Kind::Str, tr_const!("Offset of each further bar of the count on the face: three numbers, mm (default: side by side across the bar, the busbar distance of the class rules apart, otherwise the bar's width; at most 16 bars are placed)")),
+                    optional("start_joint", Kind::Str, tr_const!("What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)")),
+                    optional("end_joint", Kind::Str, tr_const!("What the end of the bar is joined to: a device tag or another copper bar's name")),
+                    optional("clear", Kind::Bool, tr_const!("Removes the place: the bar is only made")),
+                ],
+                place_bar,
             )
             .command("remove_copper_bar", tr_const!("Removes a copper bar"), vec![param("id", Kind::Int, tr_const!("Bar id"))], |prj, a| {
                 let id = a.int("id").unwrap_or(0) as u64;
@@ -122,6 +141,7 @@ impl Plugin for PanelManufacturing {
                     optional("stock_length", Kind::Num, tr_const!("Stock length of the bars")),
                     optional("kerf", Kind::Num, tr_const!("Saw cut")),
                     optional("end_distance", Kind::Num, tr_const!("End holes from the bar end as a multiple of the width")),
+                    optional("min_web", Kind::Num, tr_const!("Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)")),
                     optional("reset", Kind::Bool, tr_const!("Back to the default rules first")),
                 ],
                 bar_rules,
@@ -436,7 +456,9 @@ fn add_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(i) => prj.layout.manufacturing.bars[i].id,
         None => prj.new_id(),
     };
-    let out = bar_json(&b, &prj.layout.manufacturing.bar_rules);
+    // A bar made anew stays where it was placed.
+    b.place = existing.and_then(|i| prj.layout.manufacturing.bars[i].place.clone());
+    let out = bar_json(prj, &b);
     match existing {
         Some(i) => prj.layout.manufacturing.bars[i] = b,
         None => prj.layout.manufacturing.bars.push(b),
@@ -444,8 +466,83 @@ fn add_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-fn bar_json(b: &CopperBar, rules: &BarRules) -> Value {
-    let f = b.flat(rules);
+/// A direction (or offset) on the command line: `x`, `-y`, `z`, … or three numbers.
+fn direction(s: &str, zero: bool) -> Result<[f32; 3], String> {
+    let t = s.trim().to_ascii_lowercase();
+    let (sign, axis) = match t.strip_prefix('-') {
+        Some(rest) => (-1.0, rest),
+        None => (1.0, t.strip_prefix('+').unwrap_or(&t)),
+    };
+    if let Some(k) = ["x", "y", "z"].iter().position(|n| *n == axis) {
+        let mut v = [0.0; 3];
+        v[k] = sign;
+        return Ok(v);
+    }
+    let v: Vec<f32> = t.split(',').map(|c| c.trim().parse::<f32>()).collect::<Result<_, _>>().map_err(|_| tr_fmt!("Not a direction: {}", s))?;
+    match v.as_slice() {
+        [x, y, z] if [x, y, z].iter().all(|c| c.is_finite()) && (zero || x * x + y * y + z * z > 1e-6) => Ok([*x, *y, *z]),
+        _ => Err(tr_fmt!("Not a direction: {}", s)),
+    }
+}
+
+fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or(0) as u64;
+    let bi = prj.layout.manufacturing.bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
+    if a.flag("clear") {
+        prj.layout.manufacturing.bars[bi].place = None;
+        return Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]));
+    }
+    let bar = &prj.layout.manufacturing.bars[bi];
+    let e = &prj.layout.enclosures[mf::enclosure_index(prj, &bar.enclosure).ok_or_else(|| tr_fmt!("No enclosure named {}", bar.enclosure))?];
+    let along = direction(a.str("along").unwrap_or("x"), false)?;
+    let pitch = a.str("pitch").map(|s| direction(s, true)).transpose()?;
+    if bar.count > 1 && pitch.is_some_and(|p| p.iter().all(|c| c.abs() < 1e-3)) {
+        return Err(tr("The bars of a count need a pitch").to_string());
+    }
+    let mut start_joint = String::new();
+    let (face, at) = match a.str("to") {
+        // Snapped to a connection point of a device: on the device's face, joined to it.
+        Some(to) => {
+            let (tag, pin) = to.rsplit_once(':').ok_or_else(|| tr_fmt!("No connection point {}", to))?;
+            start_joint = tag.trim().to_string();
+            e.items
+                .iter()
+                .filter(|i| i.kind == panel::ItemKind::Device && i.tag == tag.trim())
+                .find_map(|it| panel::device_points(prj, it).into_iter().find(|q| q.pin == pin.trim()).map(|q| (it.face, q.pos)))
+                .ok_or_else(|| tr_fmt!("No connection point {}", to))?
+        }
+        None => {
+            let face = match a.str("face") {
+                Some(f) => e.face_from_key(f).ok_or_else(|| tr_fmt!("Unknown face: {}", f))?,
+                None => Face::Plate,
+            };
+            let (Some(x), Some(y)) = (a.num("x"), a.num("y")) else { return Err(tr("Give x and y or a connection point (to)").to_string()) };
+            let z = num_in(a, "z", 0.0, NO_MAX)?.unwrap_or(bar.thickness / 2.0);
+            (face, [x, y, z])
+        }
+    };
+    let across = match a.str("across") {
+        Some(s) => direction(s, false)?,
+        None => panel::copper::default_across(e, face, along),
+    };
+    let unit = |v: [f32; 3]| (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    if (along[0] * across[0] + along[1] * across[1] + along[2] * across[2]).abs() > 0.01 * unit(along) * unit(across) {
+        return Err(tr("Along and across must be at right angles").to_string());
+    }
+    let pitch = pitch.unwrap_or_else(|| panel::copper::default_pitch(&prj.layout.checks, bar, across));
+    let joint = |k: &str, or: String| a.str(k).map_or(or, |s| s.trim().to_string());
+    let (start_joint, end_joint) = (joint("start_joint", start_joint), joint("end_joint", String::new()));
+    let bar = &mut prj.layout.manufacturing.bars[bi];
+    bar.place = Some(BarPlace { face, at, along, across, pitch, start_joint, end_joint });
+    Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]))
+}
+
+fn bar_json(prj: &Project, b: &CopperBar) -> Value {
+    let f = b.flat(&prj.layout.manufacturing.bar_rules);
+    let place = b.place.as_ref().map(|pl| {
+        let face = mf::enclosure_index(prj, &b.enclosure).map_or_else(|| pl.face.key().to_string(), |i| prj.layout.enclosures[i].face_key(pl.face));
+        json!({ "face": face, "at": pl.at, "along": pl.along, "across": pl.across, "pitch": pl.pitch, "start_joint": pl.start_joint, "end_joint": pl.end_joint })
+    });
     json!({
         "id": b.id,
         "enclosure": b.enclosure,
@@ -457,8 +554,9 @@ fn bar_json(b: &CopperBar, rules: &BarRules) -> Value {
             let x = &f.bends[i];
             json!({ "bend": x.index + 1, "at": r1(x.at), "angle": x.angle, "set_angle": r1(x.set_angle), "radius": r1(x.radius), "edgewise": x.edgewise })
         }).collect::<Vec<_>>(),
-        "holes": f.holes.iter().map(|(x, d)| json!({ "at": r1(*x), "diameter": d })).collect::<Vec<_>>(),
+        "holes": f.holes.iter().map(|h| json!({ "at": r1(h.at), "across": r1(h.across), "diameter": h.diameter, "slot": r1(h.slot) })).collect::<Vec<_>>(),
         "problems": f.problems,
+        "place": place,
     })
 }
 
@@ -466,7 +564,7 @@ fn bars_json(prj: &Project) -> Value {
     let m = &prj.layout.manufacturing;
     let (stock, too_long) = bars::cutting(&bars::pieces(prj), &m.bar_rules);
     json!({
-        "bars": m.bars.iter().map(|b| bar_json(b, &m.bar_rules)).collect::<Vec<_>>(),
+        "bars": m.bars.iter().map(|b| bar_json(prj, b)).collect::<Vec<_>>(),
         "stock_bars": stock.iter().map(|s| json!({
             "profile": format!("{}x{}", mf::num(s.width), mf::num(s.thickness)),
             "pieces": s.pieces.iter().map(|p| json!({ "bar": p.label, "length": r1(p.length) })).collect::<Vec<_>>(),
@@ -490,6 +588,7 @@ fn bar_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
         ("stock_length", &mut r.stock_length),
         ("kerf", &mut r.kerf),
         ("end_distance", &mut r.end_distance),
+        ("min_web", &mut r.min_web),
     ] {
         if let Some(v) = num_in(a, name, 0.0, NO_MAX)? {
             *field = v;
@@ -498,7 +597,7 @@ fn bar_rules(prj: &mut Project, a: &Args) -> Result<Value, String> {
     r.k_factor = r.k_factor.min(1.0);
     Ok(json!({
         "k_factor": r.k_factor, "radius": r.radius, "min_radius": r.min_radius, "min_flange": r.min_flange,
-        "springback": r.springback, "stock_length": r.stock_length, "kerf": r.kerf, "end_distance": r.end_distance,
+        "springback": r.springback, "stock_length": r.stock_length, "kerf": r.kerf, "end_distance": r.end_distance, "min_web": r.min_web,
     }))
 }
 

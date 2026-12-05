@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra; a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
 Copper bar cutting list	Rézsínek szabási listája
-Copper bars	Rézsínek
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Correction of the time estimate	Az időbecslés korrekciója
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Legmagasabb környezeti hőmérséklet °C-ba
 Highest device above the floor (0: not checked)	A legmagasabb készülék a padló felett (0: nincs ellenőrzés)
 Highest inside temperature in °C	Legmagasabb belső hőmérséklet °C-ban
 Highest three-phase short-circuit current at the supply in kA	Legnagyobb háromfázisú zárlati áram a betáplálásnál kA-ben
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Furatok: szakasz:távolság:átmérő, pl. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Vízszintes igazítás: left, center vagy right
 Horizontal pitch of the pattern in mm	A minta vízszintes osztása mm-ben
 Hose colour	Tömlőszín

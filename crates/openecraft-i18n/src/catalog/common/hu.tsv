@@ -66,6 +66,7 @@ Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
 Category, e.g. Motors	Kategória, pl. Motorok
+Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -116,6 +117,7 @@ Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
+Copper bars	Rézsínek
 Core	Ér
 Cores	Erek
 Corner	Sarok
@@ -219,6 +221,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Frequency	Frekvencia
 Frequency converter	Frekvenciaváltó
 From	Forrás
 Full page name	Teljes oldalnév
@@ -731,6 +734,7 @@ Undo	Visszavonás
 Unexpected argument: {}	Váratlan argumentum: {}
 Unit	Egység
 Unknown column: {}	Ismeretlen oszlop: {}
+Unknown command: {}	Ismeretlen parancs: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
 Unknown device: {}	Ismeretlen készülék: {}
 Unknown enclosure system: {}	Ismeretlen szekrényrendszer: {}
@@ -769,6 +773,7 @@ Warning	Figyelmeztetés
 Warnings	Figyelmeztetések
 Weight	Tömeg
 Width	Szélesség
+Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
 Width in mm	Szélesség mm-ben
 Window	Ablak
 Wire	Vezeték

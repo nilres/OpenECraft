@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand; enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
 Copper bar cutting list	Tilskæringsliste for kobberskinner
-Copper bars	Kobberskinner
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Correction of the time estimate	Korrektion af tidsestimatet
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Højeste omgivelsestemperatur i °C
 Highest device above the floor (0: not checked)	Højeste enhed over gulvet (0: kontrolleres ikke)
 Highest inside temperature in °C	Højeste indvendige temperatur i °C
 Highest three-phase short-circuit current at the supply in kA	Højeste trefasede kortslutningsstrøm ved forsyningen i kA
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Huller: afsnit:afstand:diameter, f.eks. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Vandret justering: left, center eller right
 Horizontal pitch of the pattern in mm	Mønstrets vandrette afstand i mm
 Hose colour	Slangefarve

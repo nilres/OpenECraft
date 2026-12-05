@@ -290,7 +290,8 @@ const DOOR_ZONE: f32 = 20.0;
 
 /// The maker's model of an enclosure: the 3D model of its part (imported with the
 /// enclosure packages of the Rittal configurator), when the part is no part of the
-/// built-in catalog and its model has the enclosure's width and height. Triangles in
+/// built-in catalog and its model has the enclosure's size, or its body has it and parts
+/// stand out of it ([`model_shift`]). Triangles in
 /// the 3D view's coordinates (x right, y up, z towards the door), each with the wall it
 /// belongs to: [`Face::Door`] for the door (painted [`crate::parts::DOOR_PAINT`],
 /// otherwise the front [`DOOR_ZONE`]), the face whose plane it lies in, `None` inside
@@ -300,11 +301,7 @@ pub fn maker_model(prj: &crate::model::Project, e: &Enclosure) -> Option<Vec<(Op
         return None;
     }
     let mesh = super::part_by_number(prj, &e.part)?.model_3d.as_ref()?;
-    let size = mesh.size();
-    let close = |a: f32, b: f32, tolerance: f32| (a - b).abs() <= tolerance.max(b * 0.02);
-    if !close(size[0], e.width, 2.0) || !close(size[1], e.height, 2.0) || !close(size[2], e.depth, e.depth * 0.1) {
-        return None;
-    }
+    let shift = model_shift(mesh, [e.width, e.height, e.depth])?;
     let (w, h, d) = (e.width, e.height, e.depth);
     let wall = e.wall() + 3.0;
     // The door as the model marks it (its bodies), otherwise the front.
@@ -332,11 +329,78 @@ pub fn maker_model(prj: &crate::model::Project, e: &Enclosure) -> Option<Vec<(Op
     Some(
         mesh.triangles
             .iter()
-            .map(|t| t.map(|k| mesh.vertices[k as usize]))
+            .map(|t| t.map(|k| crate::parts::vec3::add(mesh.vertices[k as usize], shift)))
             .enumerate()
             .map(|(i, t)| (face_of(i, &t), t))
             .collect(),
     )
+}
+
+/// The size of the 3D model of an enclosure's maker's part when [`maker_model`] does not
+/// use it (another size than the enclosure); `None` when it is used or there is none.
+pub fn unused_model_size(prj: &crate::model::Project, e: &Enclosure) -> Option<V3> {
+    if e.is_room() || e.is_assembly() || is_catalog_body(&e.part) {
+        return None;
+    }
+    let mesh = super::part_by_number(prj, &e.part)?.model_3d.as_ref()?;
+    model_shift(mesh, [e.width, e.height, e.depth]).is_none().then(|| mesh.size())
+}
+
+/// Where the maker's model of an enclosure of `size` (width, height, depth) goes, never
+/// scaled: per axis, where the model is more than 2 mm larger, the shift that puts its
+/// body there, with the fixing lugs, hinges, handles or locks standing out of it
+/// ([`body_start`]); otherwise, where it has the size (within 2 %, the depth within
+/// 10 %), the shift that puts its start at 0. `None` for a model of another size.
+fn model_shift(mesh: &crate::parts::Mesh3d, size: [f32; 3]) -> Option<V3> {
+    let (min, max) = mesh.bounds();
+    let mut shift = [0.0; 3];
+    for k in 0..3 {
+        let (extent, nominal) = (max[k] - min[k], size[k]);
+        let tolerance = if k == 2 { nominal * 0.1 } else { (nominal * 0.02).max(2.0) };
+        // Small lugs stay within the tolerance: the body is looked for first.
+        let body = if extent - nominal > 2.0 { body_start(mesh, k, nominal, tolerance, size[(k + 1) % 3] * size[(k + 2) % 3]) } else { None };
+        let start = match body {
+            Some(start) => start,
+            None if (extent - nominal).abs() <= tolerance => min[k],
+            None => return None,
+        };
+        shift[k] = -start;
+    }
+    Some(shift)
+}
+
+/// Triangles this close to a plane across an axis lie in it, mm.
+const FLAT: f32 = 0.5;
+
+/// Where the body of a model starts along axis `k`: of the planes across the axis that
+/// flat triangles cover over at least a quarter of the cross-section `section` (walls,
+/// roof and floor, rear and door), the first, when the outermost two are `length` apart
+/// (within `tolerance`).
+fn body_start(mesh: &crate::parts::Mesh3d, k: usize, length: f32, tolerance: f32, section: f32) -> Option<f32> {
+    use crate::parts::vec3::{cross, sub};
+    // The area of the flat triangles by their place on the axis, in steps of 0.1 mm.
+    let mut steps: std::collections::BTreeMap<i64, f32> = std::collections::BTreeMap::new();
+    for t in &mesh.triangles {
+        let [a, b, c] = t.map(|i| mesh.vertices[i as usize]);
+        if (a[k] - b[k]).abs() > FLAT || (a[k] - c[k]).abs() > FLAT {
+            continue;
+        }
+        let area = crate::parts::vec3::length(cross(sub(b, a), sub(c, a))) / 2.0;
+        *steps.entry(((a[k] + b[k] + c[k]) / 3.0 * 10.0).round() as i64).or_default() += area;
+    }
+    let mut planes: Vec<(f32, f32)> = Vec::new();
+    for (step, area) in steps {
+        let at = step as f32 / 10.0;
+        match planes.last_mut() {
+            Some(last) if at - last.0 <= FLAT => last.1 += area,
+            _ => planes.push((at, area)),
+        }
+    }
+    // The body's walls are the outermost ones: an inner plane (the mounting plate) is none.
+    let mut walls = planes.into_iter().filter(|p| p.1 >= section / 4.0).map(|p| p.0);
+    let first = walls.next()?;
+    let last = walls.next_back()?;
+    ((last - first - length).abs() <= tolerance).then_some(first)
 }
 
 /// The system of an enclosure part (part data `Enclosure system: baying`).

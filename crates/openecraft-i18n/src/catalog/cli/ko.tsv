@@ -293,7 +293,6 @@ Values to set (name: value; an empty value removes a property)	설정할 값(이
 Variant (default A): another variant of a macro of this name	변형(기본값 A): 이 이름을 가진 매크로의 다른 변형
 Vault user name (signs in)	Vault 사용자 이름(로그인)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
-Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	프로젝트를 시작하지 않고 주어진 매개 변수에 대한 프로젝트 템플릿의 값(정격 전류, 설정 범위, 부품)을 계산합니다
 Write the table as CSV to this file	이 파일에 표를 CSV로 쓰기
 Writes the check scheme of the project (checks switched off, message levels) to a file	프로젝트의 검사 스키마(꺼진 검사, 메시지 수준)를 파일에 씁니다

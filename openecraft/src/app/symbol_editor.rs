@@ -76,7 +76,18 @@ impl Default for SymbolEditor {
     }
 }
 
+/// Size of the drawing canvas in pixels.
+const CANVAS: egui::Vec2 = vec2(400.0, 340.0);
+
 impl SymbolEditor {
+    /// Zooms and pans the canvas so that the symbol `u` fills most of it.
+    fn fit(&mut self, u: &UserSymbol) {
+        let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));
+        let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
+        self.zoom = (CANVAS.x * 0.8 / w.max(1.0)).min(CANVAS.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
+        self.pan = -vec2(b.min.x + b.max.x, b.min.y + b.max.y) * 0.5 * self.zoom;
+    }
+
     /// True while a drag is running (the symbol is registered when it ends).
     pub fn busy(&self) -> bool {
         self.drag.is_some() || self.grip.is_some() || self.turning.is_some()
@@ -110,6 +121,8 @@ enum Action {
     Delete(usize),
     /// Choose the fallback image of the selected part picture.
     FallbackImage,
+    /// Choose a picture or SVG drawing to make a new symbol of.
+    FromImage,
 }
 
 impl App {
@@ -157,6 +170,9 @@ impl App {
                                 }
                             });
                         });
+                        if icons::text_button(ui, Icon::Image, tr("From image…")).on_hover_text(tr("New symbol showing a picture (PNG, JPEG) or an SVG drawing, named after the file; its connection points are added afterwards")).clicked() {
+                            action = Some(Action::FromImage);
+                        }
                     });
                     ui.horizontal(|ui| {
                         if icons::text_button(ui, Icon::Upload, tr("Import…")).on_hover_text(tr("Merge a symbol library file")).clicked() {
@@ -279,6 +295,7 @@ impl App {
                 self.symed.hit = None;
             }
             Some(Action::FallbackImage) => self.io.open(ctx, Purpose::SymbolPicture),
+            Some(Action::FromImage) => self.io.open(ctx, Purpose::SymbolImage),
             None => {}
         }
     }
@@ -291,6 +308,20 @@ impl App {
         if let Some(Prim::PartPicture { name, data, .. }) = se.selected(u).and_then(|i| u.prims.get_mut(i)) {
             *name = file.name;
             *data = file.data;
+        }
+    }
+
+    /// Adds a symbol showing the picture or SVG drawing `file`, named after it, and
+    /// selects it, shown whole; its connection points are added in the symbol editor.
+    pub(super) fn symbol_image_loaded(&mut self, ctx: &egui::Context, file: &str, bytes: &[u8]) {
+        let name = file.rsplit_once('.').map_or(file, |(stem, _)| stem);
+        match openecraft_core::symbol_image::symbol(&self.session.prj.symbols, name, file, bytes, openecraft_core::symbol_image::WIDTH, None, Vec::new()) {
+            Ok(u) => {
+                self.symed.sel = Some(u.key.clone());
+                self.symed.fit(&u);
+                self.session.prj.symbols.push(u);
+            }
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 }
@@ -768,7 +799,7 @@ fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2) -> 
 
 fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
     let pal = Palette::new(ui.visuals().dark_mode);
-    let (resp, painter) = ui.allocate_painter(vec2(400.0, 340.0), Sense::click_and_drag());
+    let (resp, painter) = ui.allocate_painter(CANVAS, Sense::click_and_drag());
     let rect = resp.rect;
     painter.rect_filled(rect, 4.0, pal.paper);
     let navigating = navigate(ui, se, &resp);
@@ -974,3 +1005,6 @@ fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
         se.hit = Some(Hit::Pin(u.pins.len() - 1));
     }
 }
+
+#[cfg(test)]
+mod tests;

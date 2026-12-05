@@ -66,6 +66,7 @@ Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
 Category, e.g. Motors	Kategori, f.eks. Motorer
+Centre point	Centrum
 Centred	Centreret
 Certificates	Certifikater
 Change	Ændring
@@ -116,6 +117,7 @@ Control voltage	Styrespænding
 Controller	Controller
 Cooling	Køling
 Copper	Kobber
+Copper bars	Kobberskinner
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
@@ -219,6 +221,7 @@ Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Format	Format
+Frequency	Frekvens
 Frequency converter	Frekvensomformer
 From	Fra
 Full page name	Fuldt sidenavn
@@ -730,6 +733,7 @@ Undo	Fortryd
 Unexpected argument: {}	Uventet argument: {}
 Unit	Enhed
 Unknown column: {}	Ukendt kolonne: {}
+Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
 Unknown device: {}	Ukendt enhed: {}
 Unknown enclosure system: {}	Ukendt kapslingssystem: {}
@@ -768,6 +772,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weight	Vægt
 Width	Bredde
+Width and height must be greater than 0	Bredde og højde skal være større end 0
 Width in mm	Bredde i mm
 Window	Vindue
 Wire	Ledning

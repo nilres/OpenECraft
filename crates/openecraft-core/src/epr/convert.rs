@@ -305,11 +305,10 @@ const TITLE_HEIGHT: f32 = 15.0;
 /// Font size of a text of a title block for the height of its line: letters four
 /// fifths of the line high.
 const TITLE_FILL: f32 = 0.64;
-/// What a text of a title block keeps free to the sides of its rectangle, in mm.
+/// What a text of a title block keeps free to the sides of its rectangle, in mm: forms
+/// measure a text by the letters the exports draw, the font of the editor is up to a
+/// few hundredths wider.
 const TITLE_PAD: f32 = 0.8;
-/// The part of the width of its rectangle a text may fill by the width forms reckon
-/// with: the font of the editor is wider than that, digits and capitals most of all.
-const TITLE_WIDTH: f32 = 0.9;
 const TITLE_LINE: f32 = 0.25;
 
 /// A text of a title block with the placeholders of this program; `plant` is what
@@ -654,7 +653,8 @@ impl<'a> Converter<'a> {
                         size,
                         anchor,
                         label: false,
-                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0) * TITLE_WIDTH,
+                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0),
+                        width_factor: 1.0,
                         bold: false,
                         italic: false,
                         angle: 0.0,

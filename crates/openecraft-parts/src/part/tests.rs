@@ -76,3 +76,13 @@ fn the_stored_database_is_read_back() {
     assert_eq!(PartsDb::from_json(""), None);
     assert_eq!(PartsDb::from_json("(parts:[])"), None, "not JSON");
 }
+
+#[test]
+fn eplan_representations_are_told_from_diagnostics() {
+    let mut part = Part::default();
+    assert!(!part.has_eplan_representations());
+    part.eplan_variants.push(serde_json::json!({"source": "x_3D.ema", "error": "Missing EMA x_3D.ema"}).into());
+    assert!(!part.has_eplan_representations(), "a note alone is no representation");
+    part.eplan_variants.push(serde_json::json!({"symbol": {"key": "user:ema:x:1:0"}}).into());
+    assert!(part.has_eplan_representations());
+}

@@ -247,3 +247,28 @@ fn terminal_clamps_go_by_the_place_of_their_pins() {
     let two = prj.symbol("term").unwrap();
     assert_eq!((0..2).map(|p| clamp_name(&two, p)).collect::<Vec<_>>(), ["1", "2"]);
 }
+
+#[test]
+fn a_makers_enclosure_model_of_another_size_is_reported() {
+    // A maker's enclosure of 400 × 500 × 200 mm whose 3D model is 600 mm high.
+    let mut prj = Project::default();
+    let mut part = crate::parts::Part { number: "MAKER.BOX".into(), width: 400.0, height: 500.0, depth: 200.0, ..Default::default() };
+    part.tech_data = "Enclosure system: compact".into();
+    let mut mesh = crate::parts::Mesh3d::default();
+    for tri in crate::parts::vec3::box_triangles([0.0; 3], [400.0, 600.0, 200.0]) {
+        let base = mesh.vertices.len() as u32;
+        mesh.vertices.extend(tri);
+        mesh.triangles.push([base, base + 1, base + 2]);
+    }
+    part.model_3d = Some(mesh.into());
+    prj.parts.push(part);
+    let e = panel::new_enclosure(&mut prj, "MAKER.BOX", "+BOX");
+    prj.layout.enclosures.push(e);
+    let issues = check_enclosure_models(&prj);
+    assert_eq!(issues.len(), 1);
+    assert_eq!(issues[0].severity, Severity::Warning);
+    assert_eq!(issues[0].message(), "+BOX: the 3D model of MAKER.BOX is 400 x 600 x 200 mm, the enclosure 400 x 500 x 200 mm: it is not used, the 3D view shows plain walls");
+    prj.layout.enclosures[0].height = 600.0;
+    assert!(check_enclosure_models(&prj).is_empty());
+    assert!(builtin().iter().any(|c| c.name == "enclosure_models"));
+}

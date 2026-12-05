@@ -293,7 +293,6 @@ Values to set (name: value; an empty value removes a property)	要设置的值�
 Variant (default A): another variant of a macro of this name	变体（默认 A）：同名宏的另一个变体
 Vault user name (signs in)	Vault 用户名（用于登录）
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
-Width and height must be greater than 0	宽度和高度必须大于 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目
 Write the table as CSV to this file	将表格以 CSV 格式写入此文件
 Writes the check scheme of the project (checks switched off, message levels) to a file	将项目的检查方案（已关闭的检查、消息级别）写入文件

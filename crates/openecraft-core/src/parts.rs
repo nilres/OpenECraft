@@ -125,8 +125,15 @@ pub fn refresh_in_project(prj: &mut Project, new: &Part) -> bool {
     if !new.components.is_empty() {
         old.components.clone_from(&new.components);
     }
-    if !new.eplan_variants.is_empty() {
+    if new.has_eplan_representations() {
         old.eplan_variants.clone_from(&new.eplan_variants);
+    } else {
+        // Diagnostics alone (a missing 3D macro) keep the representations of before.
+        for note in &new.eplan_variants {
+            if !old.eplan_variants.contains(note) {
+                old.eplan_variants.push(note.clone());
+            }
+        }
     }
     true
 }

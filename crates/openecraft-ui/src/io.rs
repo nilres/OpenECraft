@@ -1397,5 +1397,43 @@ pub fn short_name(path: &str) -> &str {
     path.rsplit(['/', '\\']).next().unwrap_or(path)
 }
 
+/// The monitors the system lists, as `[x, y, width, height]` in pixels (Windows only so
+/// far; elsewhere and in the browser none: the editor then has the monitor of its main
+/// window as the only one).
+pub fn monitors() -> Vec<[i32; 4]> {
+    #[cfg(target_os = "windows")]
+    {
+        use windows_sys::Win32::Foundation::{LPARAM, RECT};
+        use windows_sys::Win32::Graphics::Gdi::{EnumDisplayMonitors, HDC, HMONITOR};
+        unsafe extern "system" fn each(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {
+            let r = unsafe { &*r };
+            unsafe { &mut *(out as *mut Vec<[i32; 4]>) }.push([r.left, r.top, r.right - r.left, r.bottom - r.top]);
+            1
+        }
+        let mut out: Vec<[i32; 4]> = Vec::new();
+        unsafe { EnumDisplayMonitors(std::ptr::null_mut(), std::ptr::null(), Some(each), &mut out as *mut _ as LPARAM) };
+        out
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Vec::new()
+    }
+}
+
+/// A folder of the app's data for `name` (desktop only; the browser keeps one setup).
+pub fn data_folder(name: &str) -> Option<String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let dir = data_dir("OpenECraft").join(name);
+        std::fs::create_dir_all(&dir).ok()?;
+        Some(dir.display().to_string())
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = name;
+        None
+    }
+}
+
 #[cfg(test)]
 mod tests;

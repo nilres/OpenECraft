@@ -66,6 +66,7 @@ Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
 Category, e.g. Motors	Categoria, p. ex. Motores
+Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
@@ -116,6 +117,7 @@ Control voltage	Tensão de comando
 Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
+Copper bars	Barras de cobre
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -219,6 +221,7 @@ Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Format	Formato
+Frequency	Frequência
 Frequency converter	Inversor de frequência
 From	De
 Full page name	Nome completo da página
@@ -731,6 +734,7 @@ Undo	Desfazer
 Unexpected argument: {}	Argumento inesperado: {}
 Unit	Unidade
 Unknown column: {}	Coluna desconhecida: {}
+Unknown command: {}	Comando desconhecido: {}
 Unknown connector: {}	Conector desconhecido: {}
 Unknown device: {}	Dispositivo desconhecido: {}
 Unknown enclosure system: {}	Sistema de gabinete desconhecido: {}
@@ -769,6 +773,7 @@ Warning	Aviso
 Warnings	Avisos
 Weight	Peso
 Width	Largura
+Width and height must be greater than 0	Largura e altura devem ser maiores que 0
 Width in mm	Largura em mm
 Window	Janela
 Wire	Fio

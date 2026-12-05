@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	筛选（编号、类型、制造�
 Filter criteria	筛选条件
 Fits these parts	适配这些部件
 Floor mounting	落地安装
+Front cutout	前面板开孔
+Front cutouts	前面板开孔
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部件提供的功能。用于设备选择、触点映像（备用触点）、项目检查以及分配连接点标识。标识按符号连接点顺序列出，以空格分隔。
 Generate from function template	从功能模板生成
 Group by	分组依据
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	使用此部件的�
 Import STL / OBJ / STEP / IGES / IFC / JT…	导入 STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	导入 SVG…
 Import its model…	导入其模型…
+In the door in front of the part when it is mounted on the mounting plate	安装在安装板上时，柜门上位于其前方的开孔
 In the door, when they differ from the cutouts	在柜门上，当与开孔不同时
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN 部件交换的内部值（0：未定义）
 Isometric view, everything shown	等轴测视图，显示全部

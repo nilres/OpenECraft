@@ -376,6 +376,11 @@ pub(super) struct Scene3d {
     /// Boxes (min, max) of the equipment, and which of them are ducts.
     pub objects: Vec<(V3, V3)>,
     pub ducts: Vec<bool>,
+    /// The boxes of `objects` widened to the faces of their objects (a model may stick
+    /// out of the box of its item, see [`reach`]); empty: the same as `objects`.
+    pub reach: Vec<(V3, V3)>,
+    /// A tree over `reach` that finds the objects in view (see [`super::view3d::project`]).
+    pub bvh: openecraft_core::parts::bvh::Bvh,
     /// Front edges of the enclosures.
     pub outlines: Vec<(V3, V3)>,
     /// The boundary of the plot on the ground and the reference point.
@@ -1677,9 +1682,33 @@ impl PanelUi {
                     s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(base, normal), layer: EQUIPMENT, side: None, obj, item: Some((k, d.machine)), outline: false, decal: false, pv: None });
                 }
             }
+            // The copper bars placed in the enclosure, bent as they are made.
+            let bar_rules = &prj.layout.manufacturing.bar_rules;
+            for b in prj.layout.manufacturing.bars.iter().filter(|b| b.enclosure == e.name) {
+                let tris = panel::copper::mesh(e, b, bar_rules);
+                if tris.is_empty() {
+                    continue;
+                }
+                let pts: Vec<V3> = tris.iter().flat_map(|t| t.map(|q| pose.apply(up(q)))).collect();
+                s.objects.push(bounds(&pts));
+                s.ducts.push(false);
+                exact.push(false);
+                let obj = Some(s.objects.len() - 1);
+                let [r, g, bl] = panel::busbars::COPPER;
+                for tri in tris {
+                    let w = tri.map(up);
+                    let n = norm(cross(sub(w[1], w[0]), sub(w[2], w[0])));
+                    if n == [0.0; 3] {
+                        continue;
+                    }
+                    let normal = pose.turn(n);
+                    let w = w.map(|q| pose.apply(q));
+                    s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(Color32::from_rgb(r, g, bl), normal), layer: EQUIPMENT, side: None, obj, item: None, outline: false, decal: false, pv: None });
+                }
+            }
             // Wires inside the ducts; the selected one is drawn on top of everything.
             // Wires routed in 3D are drawn with the routing below, cores of a cable routed
-            // in 3D with their cable.
+            // in 3D with their cable; links of one device only when selected.
             let routed_3d = |w: &panel::RoutedWire| openecraft_core::routing3d::wire_in_3d(&prj.layout, w);
             // What stands on the plate in the way of the wires along it (by item), down to
             // the plate: no wire passes behind a device on its rail.
@@ -1694,7 +1723,7 @@ impl PanelUi {
                 .collect();
             let in_cable = |w: &panel::RoutedWire| !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
             let duct_boxes: Vec<(V3, V3)> = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).map(|i| up_box(panel::item_box(e, i))).collect();
-            for (wi, wire) in an.wiring.iter().enumerate().filter(|(_, wire)| wire.in_enclosure(k) && !routed_3d(wire)) {
+            for (wi, wire) in an.wiring.iter().enumerate().filter(|(wi, wire)| wire.in_enclosure(k) && !routed_3d(wire) && (!wire.links_one_device() || Some(*wi) == selected_wire)) {
                 let selected = Some(wi) == selected_wire;
                 if in_cable(wire) && !selected {
                     continue;
@@ -2118,7 +2147,33 @@ impl PanelUi {
         }
         let pts: Vec<V3> = s.faces.iter().flat_map(|f| f.pts).chain(s.wires.iter().flat_map(|w| [w.line.a, w.line.b])).chain(s.lines.iter().flat_map(|l| [l.a, l.b])).collect();
         s.bounds = if pts.is_empty() { ([0.0; 3], [0.0; 3]) } else { bounds(&pts) };
+        s.reach = reach(&s.objects, &s.faces);
+        s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
         s
+    }
+}
+
+/// The boxes of the objects widened to their faces: a model may stick out of the box of
+/// its item. The culling and the pairs of the paint order use them.
+pub(super) fn reach(objects: &[(V3, V3)], faces: &[SceneFace]) -> Vec<(V3, V3)> {
+    let mut reach = objects.to_vec();
+    for f in faces {
+        if let Some(o) = f.obj {
+            for q in &f.pts[..f.n as usize] {
+                for (k, &c) in q.iter().enumerate() {
+                    reach[o].0[k] = reach[o].0[k].min(c);
+                    reach[o].1[k] = reach[o].1[k].max(c);
+                }
+            }
+        }
+    }
+    reach
+}
+
+impl Scene3d {
+    /// The box of object `i` widened to its faces ([`Scene3d::reach`]).
+    pub fn reach_of(&self, i: usize) -> (V3, V3) {
+        self.reach.get(i).copied().unwrap_or(self.objects[i])
     }
 }
 

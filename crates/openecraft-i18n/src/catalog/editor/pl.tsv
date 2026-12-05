@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = wartość typowa dla mocy znamionowej
 0: no wrapping	0: bez zawijania
 1 cable duct	1 korytko kablowe
+1 connection drawn automatically	Automatycznie narysowano 1 połączenie
 1 device	1 urządzenie
 1 door	1 drzwi
 1 project on the server	1 projekt na serwerze
@@ -112,6 +113,7 @@ Add filter	Dodaj filtr
 Add folder…	Dodaj folder…
 Add group	Dodaj grupę
 Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu przykładowego
+Add pane	Dodaj panel
 Add part…	Dodaj artykuł…
 Add profile for this connector	Dodaj profil dla tego konektora
 Add rule	Dodaj regułę
@@ -238,6 +240,7 @@ At the top level	Na najwyższym poziomie
 Attach an enclosure here	Dołącz tu obudowę
 Author	Autor
 Auto-connect	Autołączenie
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autołączenie nie znalazło wolnego punktu przyłączenia naprzeciw jego ramion: narysuj do niego brakujące przewody lub umieść go w linii z wolnymi punktami przyłączenia
 Auto-connect selection	Autołączenie zaznaczenia
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatycznie (z definicji potencjału)
@@ -469,6 +472,8 @@ Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
 Columns: {}	Kolumny: {}
 Comma	Przecinek
+Command line	Wiersz poleceń
+Command…	Polecenie…
 Comment #{} – {} {}	Komentarz nr {} – {} {}
 Comment on the current page	Komentarz na bieżącej stronie
 Comments ({} open)	Komentarze (otwarte: {})
@@ -576,11 +581,11 @@ DC leads	Przewody DC
 DRAFT	PROJEKT
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	PROJEKT, DO ZATWIERDZENIA i ZATWIERDZONO w bieżącym języku; nic po wydaniu
 DWG import failed: {}	Import DWG nie powiódł się: {}
-DWG imported as page {}: {} lines, {} texts	Zaimportowano DWG jako stronę {}: linie: {}, teksty: {}
-DWG imported as page {}: {} lines, {} texts (not imported: {})	Zaimportowano DWG jako stronę {}: linie: {}, teksty: {} (nie zaimportowano: {})
+DWG imported as page {}: {} drawing elements, {} texts	Zaimportowano DWG jako stronę {}: elementy rysunku: {}, teksty: {}
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	Zaimportowano DWG jako stronę {}: elementy rysunku: {}, teksty: {} (nie zaimportowano: {})
 DXF import failed: {}	Import DXF nie powiódł się: {}
-DXF imported as page {}: {} lines, {} texts	Zaimportowano DXF jako stronę {}: linie: {}, teksty: {}
-DXF imported as page {}: {} lines, {} texts (not imported: {})	Zaimportowano DXF jako stronę {}: linie: {}, teksty: {} (nie zaimportowano: {})
+DXF imported as page {}: {} drawing elements, {} texts	Zaimportowano DXF jako stronę {}: elementy rysunku: {}, teksty: {}
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	Zaimportowano DXF jako stronę {}: elementy rysunku: {}, teksty: {} (nie zaimportowano: {})
 Dash-dot	Kreska-kropka
 Dashed	Kreskowana
 Dead	Bez napięcia
@@ -757,7 +762,7 @@ Draw inner walls	Rysuj ściany wewnętrzne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym: kliknij narożniki, pierwszy lub Enter, aby zamknąć; wszystkie budynki muszą pozostać w jej obrębie
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym; wszystkie budynki muszą pozostać w jej obrębie
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Narysuj stronę samodzielnie: grafika dla każdej strony i rysunek wiersza powtarzany dla każdego wiersza; teksty używają kolumn jako symboli zastępczych
-Draw the three wires of the T-junction to it: one in its direction and two across	Narysuj trzy przewody trójnika do niego: jeden w jego kierunku i dwa poprzeczne
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Narysuj trzy przewody trójnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Narysuj dwa przewody narożnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
 Draw walls	Rysuj ściany
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Narysuj do niego przewody we wszystkich czterech kierunkach lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
@@ -767,7 +772,7 @@ Drawing area {} x {} mm, column width {} mm	Obszar rysunku {} x {} mm, szerokoś
 Drawing as new page	Rysunek jako nowa strona
 Drawn as a connection dot; the routing stays	Rysowany jako punkt połączenia; prowadzenie pozostaje
 Drawn form	Formularz rysowany
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Rysuje listwę z zaciskami i mostkami lub kable z ich żyłami zamiast tabeli; kolumny formularza nie są używane
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Rysuje listwę z zaciskami i mostkami, kable z ich żyłami lub szyny miedziane dla warsztatu zamiast tabeli; kolumny formularza nie są używane
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Rysuje symbol większy lub mniejszy; jego teksty zachowują rozmiar, a podłączone przewody podążają za nim
 Drilling list (CSV)	Lista otworów (CSV)
 Drilling list of this face (CSV)	Lista otworów tej ściany (CSV)
@@ -951,7 +956,6 @@ Freestanding PV array {}: {} modules, {} kWp	Naziemne pole PV {}: {} modułów, 
 Freestanding PV arrays	Naziemne pola PV
 Freeze all routes	Zamroź wszystkie trasy
 Freeze route	Zamroź trasę
-Frequency	Częstotliwość
 From / to	Od / do
 From a template file…	Z pliku szablonu…
 From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienienia zimą
@@ -1536,7 +1540,7 @@ Node	Węzeł
 None – draw it with the redline / greenline tools of the toolbar.	Brak – narysuj je narzędziami redline / greenline z paska narzędzi.
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 Not a page template file: {}	To nie jest plik szablonów stron: {}
-Not a point: type x y or @dx dy	To nie jest punkt: wpisz x y lub @dx dy
+Not a point: type x y, @dx dy or @length<angle	To nie jest punkt: wpisz x y, @dx dy lub @długość<kąt
 Not a symbol library: {}	To nie jest biblioteka symboli: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nie zmieniono, blokada została odrzucona: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Not changed: {}	Nie zmieniono: {}
@@ -2613,7 +2617,8 @@ Twin ferrules where two wires share a connection point	Tulejki podwójne tam, gd
 Two fingers	Dwa palce
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dwa skrzydła, każde na zawiasach przy zewnętrznej krawędzi; urządzenia na drzwiach poruszają się ze skrzydłem pod ich środkiem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tutaj muszą spotkać się dwa przewody pod kątem prostym. Przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Wpisz punkt i naciśnij Enter: x y w mm lub @dx dy względem ostatniego punktu; działa jak kliknięcie bieżącym narzędziem
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Wpisz na pasku stanu polecenie edytora lub wtyczki, podając jego nazwę lub krótki alias (l linia, rec prostokąt, sa zapisz), i naciśnij Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Wpisz punkt i naciśnij Enter: x y w mm, @dx dy względem ostatniego punktu lub @długość<kąt (stopnie); działa jak kliknięcie bieżącym narzędziem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skala interfejsu
 Understood	Rozumiem
@@ -2907,10 +2912,13 @@ x y	x y
 {} (first column)	{} (pierwsza kolumna)
 {} (in development)	{} (w przygotowaniu)
 {} (locked by {})	{} (zablokowane przez {})
+{} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)
+{} (older link)	{} (starsze powiązanie)
 {} (project server, revision {})	{} (serwer projektów, rewizja {})
 {} (revision {})	{} (rewizja {})
+{} (several pages)	{} (kilka stron)
 {} (spare)	{} (rezerwa)
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (szablon użytkownika)
@@ -2997,6 +3005,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów
 {} is not an enclosure: only enclosures can be dropped here	{} nie jest obudową: tutaj można upuszczać tylko obudowy
+{} is not available now	{} nie jest teraz dostępne
 {} is not in the disk image	{} nie ma w obrazie dysku
 {} is not in the parts database yet: import it, then drag it here	{} nie ma jeszcze w bazie części: zaimportuj go, a potem przeciągnij tutaj
 {} is not made for wall mounting: place it on a mounting rail	{} nie jest przeznaczony do montażu naściennego: umieść go na szynie

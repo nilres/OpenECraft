@@ -45,7 +45,7 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
-  links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür- und
+  links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
   der Mitte der Frontansicht, einer Drehung und einem Eckenradius: Tabelle und Vorschau
   in der Registerkarte, Textform
@@ -151,7 +151,13 @@ dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden ein
   Drehung (`197 x 141` eines HMI-Panels, 6,5 mm über der Mitte seiner Front); die
   Bohrdatensätze werden unverändert mit dem Artikel aufbewahrt (ihr Untertyp und ihre
   dritte Dimension werden noch nicht
-  ausgewertet). Die Schienendaten von EPLAN (Rasthöhe, Mittenversatz) oder ein Text, der
+  ausgewertet). Von den weiteren Bohrbildern, die ein Artikel aufführt (jedes mit seinem
+  eigenen Versatz), ist das erste nur aus Ausschnitten der **Frontausschnitt** des
+  Artikels, die Öffnung in der Tür vor ihm auf der Montageplatte (die Front eines
+  Leistungsschalters); die anderen (Anschluss von hinten, um 90° gedreht, weitere
+  Ausschnitte) werden als seine weiteren Bohrbilder in seinen Montagedaten aufbewahrt,
+  mit denen ein platziertes Betriebsmittel montiert werden kann.
+  Die Schienendaten von EPLAN (Rasthöhe, Mittenversatz) oder ein Text, der
   die Schiene nennt
   (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*, *35 x 15*, *G 32*), machen den Artikel zu
   einem für
@@ -167,7 +173,7 @@ dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden ein
   sein 3D-Modell, wenn er keines hat, auch für das Artikel-XML einer entpackten EDZ-Datei
   oder eines
   Herstellerordners; ein Makro, dessen Körper in einer Form vorliegen, die diese Version
-  nicht liest, wird
+  nicht liest, oder eines, das nicht gefunden wird, wird
   in der EPLAN-Diagnose des Artikels gemeldet.
   Parts Manager und `parts_import` speichern auch die Originaldateien als Anhänge. Die
   Artikeldatensätze des Projekts und des Servers tragen die umgewandelten Definitionen
@@ -224,8 +230,12 @@ dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden ein
 
 Der Decoder liest PXF-Fenstermakros, eingebettete Zeichnungsblöcke, affine Transformationen, einfache Vektorgrafik, Text und ausgewählte Eigenschaftsfelder. Seine eingebauten SPECIAL-Zuordnungen decken die SPS- und Gerätekontakte 13, 17 und 20, die Stecker- und Buskontaktformen 34, 35 und 37, die zweiseitige Form 22 mit gemeinsamer Bezeichnung und die Übersichtsform 40 ab. Diese Formen verwenden die Kontaktzeichnungen der EPLAN-IEC-Symbolübersicht von 2007, S. 1–2. Physische XYZ-Anschlusspunkte gehören weiterhin zum Schaltschrankmodell.
 
+Verbindungssymbole eines Fenstermakros werden zu nativen Objekten: T-Knoten (SPECIAL 64, 67 und 72), Winkel (70) und Doppelabzweige (69) werden zu T-Abzweigen, Ecken und Kreuzungen, Unterbrechungsstellen (8) zum Symbol der Unterbrechungsstelle mit ihrem Namen, zum Anschlusspunkt in ihrer Linie gedreht, Verbindungsdefinitionspunkte ohne Grafik (45) zu Verbindungsdefinitionspunkten und Strukturkästen (2) zu Strukturkästen mit ihrem Rechteck und ihren Aspekten. Die Arme eines Verbindungssymbols sind die Richtungen der Anschlusspunkte seiner Definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (aus einem Projektexport), mit der Platzierung gedreht; ihre Reihenfolge ergibt die Quelle und die beiden Ziele eines T-Abzweigs. Ohne diese Definition bleibt ein Verbindungssymbol eine nicht aufgelöste Platzierung. Ein Makro mit solchen Objekten ist ein Fenstermakro, auch mit nur einem Betriebsmittel, und sein Einfügen zeichnet die automatischen Verbindungen zwischen seinen Objekten, sodass seine Verbindungen erscheinen; sie gehören zu seinem Makrokasten, sodass das Aktualisieren des Kastens sie neu zeichnet und das Zurückspeichern sie behält. Mit *Autoverbinden* verbindet der Editor auch die noch freien Anschlusspunkte mit dem Rest der Seite.
+
 Der Importer liest lokale Pin-Slot-Verweise und in Anführungszeichen gesetzte Verweise zur Potenzialweiterleitung über Stecker/Bezeichnung. Wechselseitige, eindeutige Verweise zwischen zugeordneten statischen Kontakten desselben Betriebsmittels erzeugen native Brücken. Einseitige Regeln, fehlende Ziele, unsichere Betriebsmittelidentitäten und nicht unterstütztes Betriebsmittelverhalten bleiben Diagnosen. Der Importer hält Autoverbinden-Unterbrechungen, Kabel-/Schirm-Metadaten und Verbindungsdefinitionspunkte getrennt von Leitungsstücken. Das Quell-XML enthält nicht unbedingt eine verlegte Drahtliste von Quelle zu Ziel. [EPLAN-Anschlusslogik](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-**Nicht aufgelöste Platzierungen** einer Artikelvariante aufklappen, um den Master, das Quellobjekt sowie die Stecker- und Klemmenbezeichnungen zu sehen. Für eine Datei oder einen ganzen Herstellerordner gibt `cargo run -p openecraft-edz --example inspect -- PATH --references` JSON-Zeilen mit nativen Pins, offenen Verweisen, Verbindungssteuerungen und dem Weiterleitungsstatus je Darstellung aus. Koordinaten an nicht aufgelösten Platzierungen sind Einfügepunkte. Eine geprüfte native Definition mit dem Schlüssel `user:eplan-lib:LIBRARY:NUMBER:VARIANT` liefert ausdrückliche Pin-Anker. Nicht registrierte PDF-Grafik kann zum Vergleich unter `user:pdf-review:LIBRARY:NUMBER` aufbewahrt werden und nimmt nicht an der Zuordnung teil.
+**Nicht aufgelöste Platzierungen** einer Artikelvariante aufklappen, um den Master, das Quellobjekt sowie die Stecker- und Klemmenbezeichnungen zu sehen. Für eine Datei oder einen ganzen Herstellerordner gibt `cargo run -p openecraft-edz --example inspect -- PATH --references` JSON-Zeilen mit nativen Pins, offenen Verweisen, Verbindungssteuerungen und dem Weiterleitungsstatus je Darstellung aus. Koordinaten an nicht aufgelösten Platzierungen sind Einfügepunkte. Eine geprüfte native Definition mit dem Schlüssel `user:eplan-lib:LIBRARY:NUMBER:VARIANT` liefert ausdrückliche Pin-Anker. Eine Platzierung in einpoliger Darstellung mit einer Bezeichnung je Pol an jedem Punkt der Definition (`1;2;3;4;5;6` für drei Pole an zwei Punkten) erhält an jedem Punkt einen Pin je Pol, in der Reihenfolge ihrer Bezeichnungen: `1` am ersten Punkt, `2` am zweiten, `3` wieder am ersten; die Bezeichnungen an einem Punkt werden als `1/3/5` geschrieben. Nicht registrierte PDF-Grafik kann zum Vergleich unter `user:pdf-review:LIBRARY:NUMBER` aufbewahrt werden und nimmt nicht an der Zuordnung teil.
 
 Unvollständige Varianten lassen sich prüfen und platzieren. Fehlende Mastersymbole, nicht unterstützte Eigenschaften, Platzhalterzustände und andere nicht behandelte Objekte werden gemeldet. Eingebettete Ebeneneinstellungen sowie ausdrückliche Stiftbreiten und vordefinierte Farben werden übernommen. Eigene Paletten, exakte Strichmuster und Füllungen können von EPLAN abweichen. Die automatische Rekonstruktion der Verdrahtung eines vollständigen EPLAN-Projekts und die Umwandlung von 3D-Modellen liegen außerhalb des 2D-Decoders. Ein erneuter Import aktualisiert unbearbeitete Grafik mit kompatiblen Endpunkten. Lokale Änderungen und vorhandene Pin-Geometrien haben Vorrang vor einer widersprechenden Revision.
+
+Die Definitionen `user:eplan-lib:LIBRARY:NUMBER:VARIANT` müssen nicht von Hand gezeichnet werden: `import_eplan_symbols --path <export.epj>` liest sie aus einem Projektexport (PXF) von EPLAN (am Inhalt erkannt, gleich welche Endung die Datei hat), der die Symbolbibliotheken der Stammdaten des Projekts enthält: die Anschlusspunkte (mit ihren Richtungen) und die Grafik jeder Variante. `--symbols` nennt die zu lesenden Symbole (`IEC_symbol/20/0` oder `IEC_symbol/20` für alle Varianten); ohne Angabe liest das Werkzeug die Master, die die Makros seiner Artikel nicht zuordnen konnten und für die das Projekt keine Definition hat, sodass von Hand gezeichnete oder korrigierte Definitionen bleiben; `--refresh` liest auch die Definitionen des Projekts erneut. Eine Definition mit demselben Schlüssel wird ersetzt, sodass ein geändertes Bibliothekssymbol aktualisiert wird, und das Ergebnis nennt die ersetzten Schlüssel. Derselbe Import ist der Befehl `import_eplan_symbol_definitions` des Zeichnungs-Plugins, der den Text des Exports annimmt (`xml`). Nur die gewünschten Symbole werden gelesen, sodass auch ein großer Export in Sekunden eingelesen ist. Zuvor importierte Fenstermakros und Artikel behalten ihre nicht aufgelösten Platzierungen: Importieren Sie sie erneut, um sie mit den neuen Definitionen abzubilden.

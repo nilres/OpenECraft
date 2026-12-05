@@ -205,10 +205,12 @@ impl App {
             return;
         }
         let saving = self.discard.saving();
+        let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
+        let names = self.unsaved_projects(close).iter().filter_map(|n| self.session_of(*n)).map(|s| s.prj.info.name.clone()).collect::<Vec<_>>().join(", ");
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm_discard")).show(ctx, |ui| {
             ui.set_width(380.0);
-            ui.label(tr_fmt!("{} has unsaved changes. Discard them?", self.session.prj.info.name));
+            ui.label(tr_fmt!("{} has unsaved changes. Discard them?", names));
             if saving {
                 ui.weak(tr("Saving…"));
             } else if self.discard.not_saved {
@@ -235,7 +237,12 @@ impl App {
         match answer {
             Some(Some(true)) => {
                 self.discard.save();
-                self.run(ctx, Cmd::Save);
+                let before = self.current;
+                for n in self.unsaved_projects(close) {
+                    self.activate(n);
+                    self.run(ctx, Cmd::Save);
+                }
+                self.activate(before);
             }
             Some(Some(false)) => {
                 if let Some(r) = self.discard.discard() {

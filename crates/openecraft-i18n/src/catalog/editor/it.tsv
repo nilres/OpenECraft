@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = valore tipico della potenza nominale
 0: no wrapping	0: nessun a capo
 1 cable duct	1 canalina
+1 connection drawn automatically	1 collegamento disegnato automaticamente
 1 device	1 dispositivo
 1 door	1 porta
 1 project on the server	1 progetto sul server
@@ -112,6 +113,7 @@ Add filter	Aggiungi filtro
 Add folder…	Aggiungi cartella…
 Add group	Aggiungi gruppo
 Add missing parts of the example catalog	Aggiungi gli articoli mancanti del catalogo di esempio
+Add pane	Aggiungi riquadro
 Add part…	Aggiungi articolo…
 Add profile for this connector	Aggiungi profilo per questo connettore
 Add rule	Aggiungi regola
@@ -238,6 +240,7 @@ At the top level	Al livello superiore
 Attach an enclosure here	Affianca qui un involucro
 Author	Autore
 Auto-connect	Collegamento automatico
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Il collegamento automatico non ha trovato alcun punto di collegamento libero di fronte ai suoi bracci: disegna i conduttori mancanti fino a esso, oppure collocalo in linea con punti di collegamento liberi
 Auto-connect selection	Collega automaticamente la selezione
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatico (dalla definizione del potenziale)
@@ -469,6 +472,8 @@ Columns × rows	Colonne × righe
 Columns, filter, sort order and rows of the report pages	Colonne, filtro, ordinamento e righe delle pagine di report
 Columns: {}	Colonne: {}
 Comma	Virgola
+Command line	Riga di comando
+Command…	Comando…
 Comment #{} – {} {}	Commento #{} – {} {}
 Comment on the current page	Commento sulla pagina corrente
 Comments ({} open)	Commenti ({} aperti)
@@ -576,11 +581,11 @@ DC leads	Cavi DC
 DRAFT	BOZZA
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	BOZZA, PER APPROVAZIONE e APPROVATO nella lingua corrente; nulla una volta rilasciato
 DWG import failed: {}	Importazione DWG non riuscita: {}
-DWG imported as page {}: {} lines, {} texts	DWG importato come pagina {}: {} linee, {} testi
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG importato come pagina {}: {} linee, {} testi (non importati: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG importato come pagina {}: {} elementi di disegno, {} testi
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importato come pagina {}: {} elementi di disegno, {} testi (non importati: {})
 DXF import failed: {}	Importazione DXF non riuscita: {}
-DXF imported as page {}: {} lines, {} texts	DXF importato come pagina {}: {} linee, {} testi
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importato come pagina {}: {} linee, {} testi (non importati: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF importato come pagina {}: {} elementi di disegno, {} testi
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importato come pagina {}: {} elementi di disegno, {} testi (non importati: {})
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
 Dead	Fuori tensione
@@ -757,7 +762,7 @@ Draw inner walls	Disegna pareti interne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria: clicca sui vertici, sul primo o premi Invio per chiudere; tutti gli edifici devono restare all'interno
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria; tutti gli edifici devono restare all'interno
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Disegna tu la pagina: grafica per ogni pagina e un disegno di riga ripetuto per ogni riga; i testi usano le colonne come segnaposto
-Draw the three wires of the T-junction to it: one in its direction and two across	Disegna i tre conduttori del pezzo a T fino a esso: uno nella sua direzione e due trasversali
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Disegna i tre conduttori del pezzo a T fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Disegna i due conduttori dell'angolo fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
 Draw walls	Disegna pareti
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Disegna conduttori nelle quattro direzioni fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
@@ -767,7 +772,7 @@ Drawing area {} x {} mm, column width {} mm	Area di disegno {} x {} mm, larghezz
 Drawing as new page	Disegno come nuova pagina
 Drawn as a connection dot; the routing stays	Disegnato come punto di collegamento; l'instradamento resta
 Drawn form	Modulo disegnato
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Disegna la morsettiera con i morsetti e i ponticelli, o i cavi con le loro anime, invece di una tabella; le colonne del modulo non vengono utilizzate
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Disegna la morsettiera con i morsetti e i ponticelli, i cavi con le loro anime, o le barre di rame per l'officina, invece di una tabella; le colonne del modulo non vengono utilizzate
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Disegna il simbolo più grande o più piccolo; i suoi testi mantengono la dimensione e i conduttori collegati lo seguono
 Drilling list (CSV)	Elenco forature (CSV)
 Drilling list of this face (CSV)	Lista fori di questa faccia (CSV)
@@ -951,7 +956,6 @@ Freestanding PV array {}: {} modules, {} kWp	Campo FV a terra {}: {} moduli, {} 
 Freestanding PV arrays	Campi FV a terra
 Freeze all routes	Congela tutti i percorsi
 Freeze route	Congela percorso
-Frequency	Frequenza
 From / to	Da / a
 From a template file…	Da un file modello…
 From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in inverno
@@ -1535,7 +1539,7 @@ Node	Nodo
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
 Not a page template file: {}	Non è un file di modelli di pagina: {}
-Not a point: type x y or @dx dy	Non è un punto: digita x y o @dx dy
+Not a point: type x y, @dx dy or @length<angle	Non è un punto: digita x y, @dx dy o @lunghezza<angolo
 Not a symbol library: {}	Non è una libreria di simboli: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Non modificato, il blocco è stato rifiutato: {}. La tua versione resta nel pannello Server di progetto.
 Not changed: {}	Non modificato: {}
@@ -2611,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Puntalini doppi dove due 
 Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm o @dx dy rispetto all'ultimo punto; agisce come un clic dello strumento corrente
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Digita nella barra di stato un comando dell'editor o di un plugin con il suo nome o un alias breve (l linea, rec rettangolo, sa salva) e premi Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm, @dx dy rispetto all'ultimo punto o @lunghezza<angolo (gradi); agisce come un clic dello strumento corrente
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scala dell'interfaccia
 Understood	Capito
@@ -2995,6 +3000,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} è nello schema: cavo {} da {}
 {} is neither in the parts database nor on the parts server	{} non è né nel database articoli né sul server articoli
 {} is not an enclosure: only enclosures can be dropped here	{} non è un armadio: qui si possono rilasciare solo armadi
+{} is not available now	{} non è disponibile ora
 {} is not in the disk image	{} non è nell'immagine disco
 {} is not in the parts database yet: import it, then drag it here	{} non è ancora nel database articoli: importalo, poi trascinalo qui
 {} is not made for wall mounting: place it on a mounting rail	{} non è previsto per il montaggio a parete: posizionarlo su una guida

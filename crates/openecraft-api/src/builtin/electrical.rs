@@ -278,6 +278,7 @@ fn short_circuit(prj: &mut Project, _: &Args) -> Result<Value, String> {
                 "second_fault": f.second_fault,
                 "backup_by": f.backup,
                 "disconnection_s": finite(f.time),
+                "disconnection_below_curve": f.beyond_curve,
                 "permitted_s": f.limit,
                 "trip_current_a": finite(f.trip_current),
                 "residual_ma": f.residual,

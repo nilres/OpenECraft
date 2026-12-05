@@ -10,11 +10,11 @@ use crate::model::Project;
 use crate::panel::ItemKind;
 use openecraft_i18n::tr_fmt;
 use std::fmt::Write;
-pub use crate::model::manufacturing::{BarHole, BarRules, Bend, CopperBar};
+pub use crate::model::manufacturing::{BarHole, BarPlace, BarRules, Bend, CopperBar};
 
 impl Default for BarRules {
     fn default() -> Self {
-        BarRules { k_factor: 0.0, radius: 1.0, min_radius: 1.0, min_flange: 25.0, springback: 2.0, stock_length: 4000.0, kerf: 3.0, end_distance: 1.0 }
+        BarRules { k_factor: 0.0, radius: 1.0, min_radius: 1.0, min_flange: 25.0, springback: 2.0, stock_length: 4000.0, kerf: 3.0, end_distance: 1.0, min_web: 0.5 }
     }
 }
 
@@ -34,13 +34,32 @@ pub struct FlatBend {
     pub edgewise: bool,
 }
 
+/// A hole or slot on the flat bar.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct FlatHole {
+    /// Centre from the start of the flat bar, mm.
+    pub at: f32,
+    /// Centre from the middle of the bar across its width ([`BarHole::across`]), mm.
+    pub across: f32,
+    pub diameter: f32,
+    /// Length of a slot along the bar, 0 for a round hole, mm.
+    pub slot: f32,
+}
+
+impl FlatHole {
+    /// How long it is along the bar.
+    pub fn length(&self) -> f32 {
+        self.slot.max(self.diameter)
+    }
+}
+
 /// A copper bar developed flat.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Flat {
     pub length: f32,
     pub bends: Vec<FlatBend>,
-    /// Hole positions from the start of the flat bar and diameters.
-    pub holes: Vec<(f32, f32)>,
+    /// Holes and slots, by their place along the bar.
+    pub holes: Vec<FlatHole>,
     /// Order of the bends (indices into `bends`).
     pub sequence: Vec<usize>,
     pub problems: Vec<String>,
@@ -60,16 +79,14 @@ pub fn bend_allowance(r: f32, s: f32, deg: f32, k_factor: f32) -> (f32, f32) {
     let beta = deg.abs().min(179.0);
     let k = if k_factor > 0.0 { 2.0 * k_factor } else { din_factor(r, s) };
     let allowance = std::f32::consts::PI * (r + s / 2.0 * k) * beta / 180.0;
-    let setback = (r + s) * (beta.to_radians() / 2.0).tan();
+    let setback = crate::panel::copper::setback(r, s, deg);
     (allowance, setback)
 }
 
 impl CopperBar {
     /// Thickness in the bending plane and inner radius of a bend.
     fn bend_geometry(&self, b: &Bend, rules: &BarRules) -> (f32, f32) {
-        let s = if b.edgewise { self.width } else { self.thickness };
-        let r = if b.radius > 0.0 { b.radius } else { rules.radius * s };
-        (s, r)
+        crate::panel::copper::bend_shape(self, b, rules)
     }
 
     /// The bar developed flat with its bends, holes and bending order.
@@ -120,29 +137,57 @@ impl CopperBar {
             // Outer dimensions start at the virtual sharp, before the bending zone.
             x - if seg > 0 && seg - 1 < n { geo[seg - 1].3 } else { 0.0 }
         };
-        let mut holes: Vec<(f32, f32)> = self.holes.iter().filter(|h| h.segment < self.segments.len()).map(|h| (start_of(h.segment) + h.at, h.diameter)).collect();
+        let mut holes: Vec<FlatHole> = self
+            .holes
+            .iter()
+            .filter(|h| h.segment < self.segments.len())
+            .map(|h| FlatHole { at: start_of(h.segment) + h.at, across: h.across, diameter: h.diameter, slot: h.slot })
+            .collect();
         if self.end_holes > 0.0 {
-            let d = (rules.end_distance.clamp(0.5, 2.0) * self.width).min(length / 2.0);
-            holes.push((d, self.end_holes));
-            holes.push((length - d, self.end_holes));
+            let d = crate::panel::copper::end_hole_distance(self, rules).min(length / 2.0);
+            holes.push(FlatHole { at: d, diameter: self.end_holes, ..Default::default() });
+            holes.push(FlatHole { at: length - d, diameter: self.end_holes, ..Default::default() });
         }
-        holes.sort_by(|a, b| a.0.total_cmp(&b.0));
-        for (x, d) in &holes {
-            if *x - d / 2.0 < 0.0 || *x + d / 2.0 > length {
-                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is outside the bar", self.name, num(*d), num(*x)));
+        holes.sort_by(|a, b| a.at.total_cmp(&b.at).then(a.across.total_cmp(&b.across)));
+        // The web to the edges and between the holes ([`BarRules::min_web`]).
+        let web = (rules.min_web * self.thickness).max(1.0);
+        for h in &holes {
+            let (x, d, half) = (h.at, h.diameter, h.length() / 2.0);
+            if x - half < 0.0 || x + half > length {
+                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is outside the bar", self.name, num(d), num(x)));
                 continue;
             }
-            if d + 2.0 > self.width {
-                problems.push(tr_fmt!("Copper bar {}: hole Ø{} is too large for a {} mm wide bar", self.name, num(*d), num(self.width)));
+            if h.across.abs() + d / 2.0 + web > self.width / 2.0 + 1e-3 {
+                problems.push(if h.across == 0.0 {
+                    tr_fmt!("Copper bar {}: hole Ø{} is too large for a {} mm wide bar", self.name, num(d), num(self.width))
+                } else {
+                    tr_fmt!("Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar", self.name, num(d), num(x), num(h.across), num(self.width))
+                });
             }
             // Holes deform within the bending zone and one thickness next to it.
-            if let Some(b) = bends.iter().find(|b| (x - b.at).abs() < b.zone / 2.0 + self.thickness + d / 2.0) {
-                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is too close to bend {}", self.name, num(*d), num(*x), b.index + 1));
+            if let Some(b) = bends.iter().find(|b| (x - b.at).abs() < b.zone / 2.0 + self.thickness + half) {
+                problems.push(tr_fmt!("Copper bar {}: hole Ø{} at {} mm is too close to bend {}", self.name, num(d), num(x), b.index + 1));
+            }
+        }
+        for (i, a) in holes.iter().enumerate() {
+            for b in &holes[i + 1..] {
+                if hole_gap(a, b) < web - 1e-3 {
+                    problems.push(tr_fmt!("Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart", self.name, num(a.at), num(b.at), num(web)));
+                }
             }
         }
         let sequence = bend_sequence(&bends, length);
         Flat { length, bends, holes, sequence, problems }
     }
+}
+
+/// Web between two holes or slots of a flat bar (negative where they overlap).
+fn hole_gap(a: &FlatHole, b: &FlatHole) -> f32 {
+    // A slot is its width swept along the bar: the distance of the two swept lines less
+    // the two radii.
+    let dx = ((a.at - b.at).abs() - (a.length() - a.diameter) / 2.0 - (b.length() - b.diameter) / 2.0).max(0.0);
+    let dy = a.across - b.across;
+    (dx * dx + dy * dy).sqrt() - (a.diameter + b.diameter) / 2.0
 }
 
 /// Order of the bends: from the bar ends inwards (the long remaining part stays straight
@@ -242,8 +287,12 @@ pub fn cutting(pieces: &[Piece], rules: &BarRules) -> (Vec<StockBar>, Vec<Piece>
 }
 
 /// Program of the busbar machine (all enclosures or one): per copper bar the cut, the
-/// punched holes (tool of the diameter) and the bends in their order, then the cuts of
-/// the busbar systems' bars; one row per operation.
+/// punched holes (tool of the diameter) with their place along and across the bar, the
+/// slots (a rectangular punch of their size, otherwise hits of the round punch of
+/// their width at most half of it apart) and the bends in their order, then the cuts of
+/// the busbar systems' bars; one row per operation (per hit). The column `Across` is
+/// only written when a hole is off the middle of its bar, so that programs without such
+/// holes stay as they were.
 pub fn program(prj: &Project, m: &Machine, enclosure: Option<&str>) -> (String, Vec<String>) {
     let mine = |name: &str| enclosure.is_none_or(|e| e == name);
     let mf = &prj.layout.manufacturing;
@@ -251,7 +300,10 @@ pub fn program(prj: &Project, m: &Machine, enclosure: Option<&str>) -> (String, 
     if m.kind != MachineKind::Busbar {
         problems.push(tr_fmt!("{} is not a busbar machine", m.name));
     }
-    let mut out = String::from("Bar;Enclosure;Profile;Count;Operation;Position;Value;Tool;Edgewise\n");
+    // `Across`: the place of a hole across the bar, mm from its middle.
+    let with_across = mf.bars.iter().filter(|b| mine(&b.enclosure)).any(|b| b.holes.iter().any(|h| h.across != 0.0));
+    let mut out = String::from("Bar;Enclosure;Profile;Count;Operation;Position;Value;Tool;Edgewise");
+    out.push_str(if with_across { ";Across\n" } else { "\n" });
     for b in mf.bars.iter().filter(|b| mine(&b.enclosure)) {
         let f = b.flat(&mf.bar_rules);
         problems.extend(f.problems.iter().cloned());
@@ -259,30 +311,58 @@ pub fn program(prj: &Project, m: &Machine, enclosure: Option<&str>) -> (String, 
             problems.push(tr_fmt!("Copper bar {}: {} mm are too thick for {}", b.name, num(b.thickness), m.name));
         }
         let profile = format!("{}x{}", num(b.width), num(b.thickness));
-        let row = |out: &mut String, op: &str, pos: f32, value: String, tool: String, edge: &str| {
-            let _ = writeln!(out, "{};{};{profile};{};{op};{};{value};{tool};{edge}", b.name, b.enclosure, b.count.max(1), num(pos));
+        let row = |out: &mut String, op: &str, pos: f32, value: String, tool: String, edge: &str, across: String| {
+            let _ = write!(out, "{};{};{profile};{};{op};{};{value};{tool};{edge}", b.name, b.enclosure, b.count.max(1), num(pos));
+            let _ = if with_across { writeln!(out, ";{across}") } else { writeln!(out) };
         };
-        row(&mut out, "cut", f.length, String::new(), String::new(), "");
-        for (x, d) in &f.holes {
-            let tool = match m.tool(ToolKind::PunchRound, *d, 0.1) {
-                Some(t) => format!("T{}", t.number),
-                None => {
-                    problems.push(tr_fmt!("Copper bar {}: no punch Ø{} on {}, drill by hand", b.name, num(*d), m.name));
-                    String::new()
+        row(&mut out, "cut", f.length, String::new(), String::new(), "", String::new());
+        for h in &f.holes {
+            let (d, across) = (h.diameter, num(h.across));
+            let round = m.tool(ToolKind::PunchRound, d, 0.1).map(|t| format!("T{}", t.number));
+            if h.slot > d {
+                let size = |t: &&super::machines::Tool| [(t.diameter, t.height), (t.height, t.diameter)].iter().any(|&(w, l)| (w - d).abs() <= 0.1 && (l - h.slot).abs() <= 0.1);
+                if let Some(t) = m.tools.iter().filter(|t| t.kind == ToolKind::PunchRect).find(size) {
+                    row(&mut out, "punch", h.at, format!("{}x{}", num(d), num(h.slot)), format!("T{}", t.number), "", across);
+                    continue;
                 }
-            };
-            row(&mut out, "punch", *x, num(*d), tool, "");
+                // A slot outside the bar (reported by `flat`) gets no hits.
+                if !(h.at - h.length() / 2.0 >= 0.0 && h.at + h.length() / 2.0 <= f.length) {
+                    row(&mut out, "punch", h.at, format!("{}x{}", num(d), num(h.slot)), String::new(), "", across);
+                    continue;
+                }
+                // Hits from end to end, at most half the width apart.
+                let run = h.slot - d;
+                let hits = (run / (d / 2.0)).ceil().max(1.0);
+                let (Some(tool), true) = (round, hits <= MAX_HITS) else {
+                    problems.push(tr_fmt!("Copper bar {}: no punch for the slot {} x {} mm on {}, cut it by hand", b.name, num(d), num(h.slot), m.name));
+                    row(&mut out, "punch", h.at, format!("{}x{}", num(d), num(h.slot)), String::new(), "", across);
+                    continue;
+                };
+                let hits = hits as usize;
+                for k in 0..=hits {
+                    row(&mut out, "punch", h.at - run / 2.0 + run * k as f32 / hits as f32, num(d), tool.clone(), "", across.clone());
+                }
+                continue;
+            }
+            let tool = round.unwrap_or_else(|| {
+                problems.push(tr_fmt!("Copper bar {}: no punch Ø{} on {}, drill by hand", b.name, num(d), m.name));
+                String::new()
+            });
+            row(&mut out, "punch", h.at, num(d), tool, "", across);
         }
         for &i in &f.sequence {
             let fb = &f.bends[i];
-            row(&mut out, "bend", fb.at, num(fb.set_angle), format!("R{}", num(fb.radius)), if fb.edgewise { "1" } else { "0" });
+            row(&mut out, "bend", fb.at, num(fb.set_angle), format!("R{}", num(fb.radius)), if fb.edgewise { "1" } else { "0" }, String::new());
         }
     }
     for p in pieces(prj).iter().filter(|p| p.system && mine(&p.enclosure)) {
-        let _ = writeln!(out, "{};{};{}x{};1;cut;{};;;", p.label, p.enclosure, num(p.width), num(p.thickness), num(p.length));
+        let _ = writeln!(out, "{};{};{}x{};1;cut;{};;;{}", p.label, p.enclosure, num(p.width), num(p.thickness), num(p.length), if with_across { ";" } else { "" });
     }
     (out, problems)
 }
+
+/// Most hits of the round punch for one slot; a longer slot is cut by hand.
+const MAX_HITS: f32 = 1000.0;
 
 /// Problems of all copper bars (project check).
 pub fn problems(prj: &Project) -> Vec<String> {
@@ -293,9 +373,24 @@ pub fn problems(prj: &Project) -> Vec<String> {
     v
 }
 
+/// A bar with the rules it is developed by, as one text (JSON): the copper bars report
+/// carries it for its drawing, so that a page output to another project draws the bars
+/// of the project it comes from.
+pub fn geometry_text(bar: &CopperBar, rules: &BarRules) -> String {
+    serde_json::json!({ "bar": bar, "rules": rules }).to_string()
+}
+
+/// The bar and its rules of a [`geometry_text`].
+pub fn from_geometry_text(text: &str) -> Option<(CopperBar, BarRules)> {
+    let mut v: serde_json::Value = serde_json::from_str(text).ok()?;
+    let bar = serde_json::from_value(v.get_mut("bar")?.take()).ok()?;
+    let rules = serde_json::from_value(v.get_mut("rules")?.take()).ok()?;
+    Some((bar, rules))
+}
+
 /// Parses segment lengths: `200, 150, 300`.
 pub fn parse_segments(text: &str) -> Result<Vec<f32>, String> {
-    text.split([',', ';']).map(str::trim).filter(|s| !s.is_empty()).map(|s| s.parse::<f32>().ok().filter(|v| *v > 0.0).ok_or_else(|| tr_fmt!("Invalid length {}", s))).collect()
+    text.split([',', ';']).map(str::trim).filter(|s| !s.is_empty()).map(|s| s.parse::<f32>().ok().filter(|v| *v > 0.0 && v.is_finite()).ok_or_else(|| tr_fmt!("Invalid length {}", s))).collect()
 }
 
 /// Parses bends: `90; -90 e; 45 r10` (angle, `e` edgewise, `r` inner radius).
@@ -309,7 +404,7 @@ pub fn parse_bends(text: &str) -> Result<Vec<Bend>, String> {
             let w = w.to_ascii_lowercase();
             if w == "e" {
                 b.edgewise = true;
-            } else if let Some(r) = w.strip_prefix('r').and_then(|r| r.parse().ok()) {
+            } else if let Some(r) = w.strip_prefix('r').and_then(|r| r.parse().ok()).filter(|r: &f32| r.is_finite()) {
                 b.radius = r;
             } else {
                 return Err(tr_fmt!("Invalid bend {}", entry));
@@ -320,16 +415,30 @@ pub fn parse_bends(text: &str) -> Result<Vec<Bend>, String> {
     Ok(v)
 }
 
-/// Parses holes: `0:20:9; 2:30:11` (segment, distance from its start, diameter).
+/// Parses holes: `0:20:9; 2:30:11 a-25 s30` (segment, distance from its start,
+/// diameter; `a` the distance from the middle across the bar, `s` the length of a slot).
 pub fn parse_holes(text: &str) -> Result<Vec<BarHole>, String> {
+    let finite = |v: &str| v.parse::<f32>().ok().filter(|v| v.is_finite());
     text.split(';')
         .map(str::trim)
         .filter(|s| !s.is_empty())
         .map(|s| {
-            let v: Vec<&str> = s.split(':').map(str::trim).collect();
-            let hole = || match v[..] {
-                [seg, at, d] => Some(BarHole { segment: seg.parse().ok()?, at: at.parse().ok()?, diameter: d.parse().ok().filter(|d: &f32| *d > 0.0)? }),
-                _ => None,
+            let mut words = s.split_whitespace();
+            let v: Vec<&str> = words.next().unwrap_or("").split(':').map(str::trim).collect();
+            let hole = || {
+                let mut h = match v[..] {
+                    [seg, at, d] => BarHole { segment: seg.parse().ok()?, at: finite(at)?, diameter: finite(d).filter(|d| *d > 0.0)?, ..Default::default() },
+                    _ => return None,
+                };
+                for w in words {
+                    let w = w.to_ascii_lowercase();
+                    if let Some(v) = w.strip_prefix('a') {
+                        h.across = finite(v)?;
+                    } else {
+                        h.slot = finite(w.strip_prefix('s')?).filter(|l| *l > h.diameter)?;
+                    }
+                }
+                Some(h)
             };
             hole().ok_or_else(|| tr_fmt!("Invalid hole {}", s))
         })

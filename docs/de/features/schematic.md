@@ -260,7 +260,8 @@ Potenzial hervor.
 
 Auswählen / Fensterauswahl / Verschieben mit Leitungen, die folgen und rechtwinklig
 bleiben, Drehen, Spiegeln, Kopieren / Ausschneiden / Einfügen (über die Zwischenablage,
-Betriebsmittel erhalten neue Kennzeichen), Rückgängig / Wiederholen, Texte, Fangen am
+Betriebsmittel erhalten neue Kennzeichen; auf einer anderen Seite an den Koordinaten, von
+denen kopiert wurde, auf der eigenen Seite am Mauszeiger), Rückgängig / Wiederholen, Texte, Fangen am
 Raster, Verschieben und Zoomen. Eine Leitung, die an etwas hängt, das sich bewegt,
 behält ihre Richtung: Eine Ecke oder ein Abzweig an ihrem fernen Ende gleitet dort an der
 Leitung entlang (ein Abzweig auf einer Schiene bleibt auf der Schiene), sonst erhält die
@@ -291,7 +292,7 @@ quadratischen Griff an diesem Ende ziehen: Nur dieses Ende bewegt sich, es verbi
 mit dem, worauf es abgelegt wird, und die Leitung bleibt rechtwinklig. Befehle:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Bearbeitungshilfen: Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
+Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
 Anschlusspunkte und Leitungsenden abseits dieses Rasters (importierte Zeichnungen,
 Geräteboxen beliebiger Größe) fügen unsichtbare Rasterlinien durch sie hinzu, sodass der
 Mauszeiger dort an ihnen fängt, wo sie näher sind als das Raster, Leitungen an solchen
@@ -301,7 +302,7 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 Autoverbinden sie
 verbindet; ein
 Koordinatenfeld in der Werkzeugleiste (`x y` absolut oder `@dx dy` relativ zum letzten
-Punkt, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
+Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
 Kennzeichen und Klemmennummern);
@@ -402,7 +403,8 @@ einschließlich der Querverweise, frei von Symbolen und Leitungen ist. Das Kennz
 einer Funktion direkt neben einer desselben Betriebsmittels in derselben Zeile (wie
 Überspannungsableiter, die Pol für Pol gezeichnet sind) wird einmal gezeigt, an der
 ersten von ihnen, wie das Leistenkennzeichen
-einer Reihe von Klemmen. Ein von Hand platzierter Kennzeichenblock bleibt, wo er ist.
+einer Reihe von Klemmen und das Steckerkennzeichen einer Reihe von Steckerstiften und
+-buchsen. Ein von Hand platzierter Kennzeichenblock bleibt, wo er ist.
 
 ## Suchen
 

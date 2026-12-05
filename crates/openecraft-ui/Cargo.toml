@@ -28,7 +28,7 @@ zbus = { version = "5.19", default-features = false, features = ["async-io", "bl
 
 # The version of Windows in bug reports (`io::platform`).
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_System_SystemInformation"] }
+windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_Foundation", "Win32_Graphics_Gdi"] }
 
 # Settings stored before version 0.1.3 (`io::stored`); the version eframe has.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

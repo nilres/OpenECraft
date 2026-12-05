@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Toate dispozitivele paginii 
 All symbols of the library instead of those the project uses	Toate simbolurile bibliotecii în locul celor folosite de proiect
 Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
+Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
@@ -84,6 +85,7 @@ Analysis	Analiză
 Another section here has this number	O altă secțiune de aici are deja acest număr
 Antenna outlet	Priză de antenă
 Anticlockwise	Sens antiorar
+Apparent power	Putere aparentă
 Apparent power (kVA)	Putere aparentă (kVA)
 Applied directives	Directive aplicate
 Approval date	Data aprobării
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Funcție auxiliară: contact principal
 Auxiliary relay coil R (JIS)	Bobină de releu auxiliar R (JIS)
 B10d	B10d
 Ball valve	Robinet cu bilă
+Bar	Bar
 Bare conductor	Conductor dezizolat
 Bars needed	Bare necesare
 Basis	Bază
@@ -211,6 +214,7 @@ Capacitor	Condensator
 Capacitor, polarized	Condensator, polarizat
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
+Centimetre	Centimetru
 Centre horizontally	Centrare pe orizontală
 Centre vertically	Centrare pe verticală
 Centrifugal pump	Pompă centrifugă
@@ -326,6 +330,7 @@ Conveyors	Transportoare
 Coolant	Agent de răcire
 Cooler	Răcitor
 Cooling method	Metodă de răcire
+Copper bar	Bară de cupru
 Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Bara de cupru {}: îndoirea {} are o rază de {} mm, cel puțin {} mm
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Bara de cupru {}: gaura Ø{} la {} mm se află în afara barei
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Bara de cupru {}: gaura Ø{} la {} mm este prea aproape de îndoirea {}
@@ -355,6 +360,8 @@ Creation date	Data creării
 Cross-section of the motor circuit	Secțiunea circuitului motorului
 Cross-section {} carries {} A, less than the {} A of {}	Secțiunea {} suportă {} A, mai puțin decât cei {} A ai lui {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Încrucișarea de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în toate cele patru direcții și niciun punct de conexiune acolo
+Cubic metre per hour	Metru cub pe oră
+Cubic metre per second	Metru cub pe secundă
 Current capacity (A)	Capacitate de curent (A)
 Current consumption	Consum de curent
 Current of the mains and delta contactor	Curentul contactorului de rețea și al celui de triunghi
@@ -390,6 +397,9 @@ Data sheet	Fișă tehnică
 Date of the approval of the last revision	Data aprobării ultimei revizii
 Date of the last revision	Data ultimei revizii
 Default {} ({})	Implicit {} ({})
+Degree	Grad
+Degree Celsius	Grad Celsius
+Degree Fahrenheit	Grad Fahrenheit
 Degree of protection	Grad de protecție
 Delete projects	Ștergere proiecte
 Delivery date	Data livrării
@@ -538,6 +548,7 @@ End of a suite, wall mounted	Capăt de rând, montat pe perete
 End plate	Placă de capăt
 End sleeve	Manșon de capăt
 End treatment	Tratarea capetelor
+Energy	Energie
 Energy limitation class	Clasă de limitare a energiei
 Engineered	Proiectat
 Engineering unit	Unitate fizică
@@ -691,6 +702,8 @@ Generic digital module 8 inputs / 8 outputs	Modul digital generic, 8 intrări / 
 Generic digital output module 16 channels	Modul de ieșiri digitale generic, 16 canale
 Generic digital output module 8 channels	Modul de ieșiri digitale generic, 8 canale
 Generic function	Funcție generică
+Geometry	Geometrie
+Gram	Gram
 Graphics A4 portrait	Grafică A4 portret
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Releu de protecție a rețelei și instalației (tensiune și frecvență)
@@ -713,6 +726,7 @@ Heating (W)	Încălzire (W)
 Heating element	Element de încălzire
 Heating element three-phase	Element de încălzire trifazat
 Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
+Hertz	Hertz
 Higher-level product (-)	Produs de nivel superior (-)
 Higher-level product of the page	Produsul de nivel superior al paginii
 Highest (°C)	Maxim (°C)
@@ -730,6 +744,7 @@ Horn / buzzer	Claxon / sonerie
 Horn / buzzer HA (GB)	Claxon / buzer HA (GB)
 Horn / buzzer HA (GOST)	Claxon / buzer HA (GOST)
 Horn, buzzer, bell	Claxon, buzer, sonerie
+Horsepower	Cal-putere (mecanic)
 Hose	Furtun
 Hose configuration	Configurație furtunuri
 Hose defaults	Valori implicite ale furtunurilor
@@ -741,6 +756,7 @@ Hose {}: different nominal sizes on its wires ({})	Furtunul {}: diametre nominal
 Hose {}: length {} m shorter than its 3D route of {} m	Furtunul {}: lungimea de {} m este mai mică decât traseul său 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Furtunul {}: conducta de presiune {} este conectată la returul / evacuarea {}
 Hose {}: rated for {} bar, operating pressure {} bar	Furtunul {}: dimensionat pentru {} bar, presiune de lucru {} bar
+Hour	Oră
 Hour meter	Contor de ore de funcționare
 House connection box	Cutie de branșament
 Housing colour	Culoarea carcasei
@@ -771,6 +787,7 @@ In engineering	În proiectare
 In production	În producție
 In the ceiling, along the walls	În tavan, de-a lungul pereților
 In the floor, along the walls	În pardoseală, de-a lungul pereților
+Inch	Țol
 Incoming supply	Alimentare
 Indicator lamp	Lampă de semnalizare
 Indicator lamp HL (GB)	Lampă de semnalizare HL (GB)
@@ -814,6 +831,7 @@ Intermediate relay coil KA (GB)	Bobină de releu intermediar KA (GB)
 Intermediate switch, manually operated	Comutator cruce, acționat manual
 Internal	Intern
 Internal target	Țintă internă
+International foot	Picior internațional
 Interruption point '{}' has no counterpart	Punctul de întrerupere '{}' nu are corespondent
 Invalid bend {}	Îndoire nevalidă {}
 Invalid configuration: {}	Configurație nevalidă: {}
@@ -829,9 +847,11 @@ Item	Element
 Item ID	ID articol
 Items	Elemente
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
 Keep free	Păstrare liber
+Kelvin	Kelvin
 Key switch NC	Comutator cu cheie NÎ
 Key switch NC, latching	Comutator cu cheie NÎ, cu reținere
 Key switch NO	Comutator cu cheie ND
@@ -840,6 +860,17 @@ Keywords	Cuvinte cheie
 KiCad netlist (.net)	Listă de conexiuni KiCad (.net)
 KiCad netlist of the devices and potentials (.net)	Listă de conexiuni KiCad a dispozitivelor și potențialelor (.net)
 KiCad symbol library (.kicad_sym)	Bibliotecă de simboluri KiCad (.kicad_sym)
+Kiloampere	Kiloamper
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometru
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltamper
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowatt-oră
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Lamp voltage	Tensiunea lămpii
@@ -875,6 +906,8 @@ Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
 Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
 Literal braces	Acolade literale
+Litre per minute	Litru pe minut
+Litre per second	Litru pe secundă
 Load calculation	Calculul sarcinii
 Loads and power supplies	Consumatori și surse de alimentare
 Loads behind it: {}	Consumatori în aval: {}
@@ -922,6 +955,7 @@ Mains frequency	Frecvența rețelei
 Mains voltage	Tensiunea rețelei
 Maintenance	Întreținere
 Maintenance interval	Interval de întreținere
+Maker's enclosure models	Modelele de carcase ale producătorului
 Manage project access	Gestionare acces la proiect
 Manifold	Bloc distribuitor
 Manual	Manual
@@ -934,6 +968,7 @@ Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
+Mass	Masă
 Mating faces	Fețe de cuplare
 Max. pressure (bar)	Presiune max. (bar)
 Maximum ambient temperature	Temperatură ambiantă maximă
@@ -955,15 +990,28 @@ Mechanical endurance (operating cycles)	Durabilitate mecanică (cicluri de comut
 Medium temperature range	Domeniu de temperatură a mediului
 Medium voltage	Medie tensiune
 Medium voltage switchgear	Aparataj de medie tensiune
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltamper
+Megawatt	Megawatt
+Megawatt-hour	Megawatt-oră
 Message levels	Niveluri de mesaj
 Metal cable carrier	Suport metalic de cabluri
 Meter	Contor
 Meters, current transformers and drives in the main circuit	Aparate de măsură, transformatoare de curent și acționări în circuitul principal
+Metre	Metru
+Metric horsepower	Cal-putere (metric)
+Milliampere	Miliamper
+Millibar	Milibar
+Millimetre	Milimetru
+Millisecond	Milisecundă
+Millivolt	Milivolt
 Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
 Minimum conductor cross-section	Secțiune minimă a conductorului
 Minimum operating temperature	Temperatură minimă de funcționare
+Minute	Minut
 Mirror contacts	Contacte oglindă
 Mirrored	Oglindit
 Mission time	Durată de misiune
@@ -1114,6 +1162,7 @@ Number of switch positions	Număr de poziții de comutare
 Number of symbols	Număr de simboluri
 Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
+Ohm	Ohm
 Ohmmeter	Ohmmetru
 Oil resistant	Rezistent la ulei
 One number per connection (shared by its wires)	Un număr pe conexiune (comun conductoarelor sale)
@@ -1207,6 +1256,7 @@ PLC symbol table (CSV)	Tabel de simboluri PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabel de simboluri PLC pentru Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabel de variabile PLC pentru Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Taguri PLC pentru Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Variabile PLC pentru Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Variabile PLC pentru Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	Listă de materiale de proiectare PLM (JSON)
@@ -1251,6 +1301,7 @@ Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul P
 Partial	Parțial
 Partition {}	Perete despărțitor {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Articolele necesită date de putere disipată pentru verificarea încălzirii (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
 Passing NO contact, on release	Contact ND de trecere, la revenire
@@ -1327,6 +1378,8 @@ Potential {} defined {} times	Potențialul {} este definit de {} ori
 Potentials / Connectors	Potențiale / conectori
 Potentials, interruption points	Potențiale, puncte de întrerupere
 Potentiometer	Potențiometru
+Pound	Livră
+Pound per square inch	Livră pe țol pătrat
 Power (kWp)	Putere (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Circuit de forță și de comandă pe mai multe pagini: întrerupător general, protecția motorului, trei contactoare cu interblocări, releu de timp cu întârziere la anclanșare, puncte de întrerupere, potențiale cu culori de fire, cablul motorului și rapoarte de cabluri.
 Power circuit {}	Circuit de putere {}
@@ -1373,6 +1426,7 @@ Production line 1	Linia de producție 1
 Production of {}{} failed: {}	Producția {}{} a eșuat: {}
 Production wire list (CSV)	Listă de conductoare pentru producție (CSV)
 Project description	Descrierea proiectului
+Project description on one line	Descrierea proiectului pe un singur rând
 Project number	Număr proiect
 Project property of the property database (by key)	Proprietate de proiect din baza de date de proprietăți (după cheie)
 Project revision	Revizia proiectului
@@ -1427,6 +1481,7 @@ Pyramid roof	Acoperiș piramidal
 QR code	Cod QR
 Qty	Cant.
 RCD {} mA	RCD {} mA
+Radian	Radian
 Radiation	Radiație
 Rails, ducts and busbars	Șine, canale și bare colectoare
 Ramp-down time	Timp de decelerare
@@ -1484,6 +1539,7 @@ Residual current device 2-pole	Dispozitiv diferențial rezidual bipolar
 Residual current device 3-pole	Dispozitiv diferențial rezidual tripolar
 Residual current device 4-pole	Dispozitiv diferențial rezidual tetrapolar
 Residual current type	Tip de curent rezidual
+Resistance	Rezistență
 Response time	Timp de răspuns
 Return / exhaust line	Conductă de retur / evacuare
 Revision overview (changes)	Prezentare revizii (modificări)
@@ -1547,6 +1603,7 @@ Scenario	Scenariu
 Scenario step	Pas de scenariu
 Schematic (multi-line)	Schemă (multifilar)
 Schematic A4 portrait	Schemă A4 portret
+Second	Secundă
 Second end only	Doar al doilea capăt
 Secondary voltage	Tensiune secundară
 Segregation: {} run together with power conductors over {} mm	Separare: {} trec împreună cu conductoare de putere pe {} mm
@@ -1670,6 +1727,9 @@ Spare part	Piesă de schimb
 Spare terminal	Bornă de rezervă
 Speed	Turație
 Spiral	În spirală
+Square centimetre	Centimetru pătrat
+Square metre	Metru pătrat
+Square millimetre	Milimetru pătrat
 Stainless steel	Oțel inoxidabil
 Stainless steel V4A	Oțel inoxidabil V4A
 Star	Stea
@@ -1729,6 +1789,7 @@ Supply network	Tip de rețea
 Supply voltage	Tensiune de alimentare
 Supply {} V / 50 Hz, TN-S	Alimentare {} V / 50 Hz, TN-S
 Surface (m²)	Suprafață (m²)
+Surface area	Suprafață
 Surface-mounted	Aparent
 Surge protection type	Tip de protecție la supratensiune
 Surge protection where required	Protecție la supratensiuni unde este cerută
@@ -1747,6 +1808,7 @@ Switches / Sensors	Comutatoare / senzori
 Switches, pushbuttons	Comutatoare, butoane
 Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboluri ca linii și texte separate în loc de blocuri cu identificatorii echipamentelor și punctele de conexiune ca atribute
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
 Tabloid landscape	Tabloid vedere
@@ -1805,6 +1867,7 @@ The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie
 The configuration is not a JSON object	Configurația nu este un obiect JSON
+The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
 The coordinates of the reference point {} are not valid	Coordonatele punctului de referință {} nu sunt valide
@@ -1877,6 +1940,7 @@ Thermometer / pyrometer	Termometru / pirometru
 This format needs a page	Acest format necesită o pagină
 This is subproject {} of {}	Acesta este subproiectul {} al {}
 This project is not a subproject	Acest proiect nu este un subproiect
+Through hole	Gaură de trecere
 Through hole with nut	Gaură de trecere cu piuliță
 Through-beam receiver, 3-wire	Receptor barieră unidirecțională, 3 fire
 Through-beam receiver, 4-wire	Receptor barieră unidirecțională, 4 fire
@@ -1904,6 +1968,7 @@ Timer relay coil, off-delay	Bobină releu de timp, temporizare la revenire
 Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title blocks and report forms	Cartușe și formulare de raport
 To order	De comandat
+Tonne	Tonă
 Total length (m)	Lungime totală (m)
 Total length (mm)	Lungime totală (mm)
 Total price	Preț total
@@ -1949,6 +2014,7 @@ Twin ferrule with (from)	Manșon dublu cu (de la)
 Twin ferrule with (to)	Manșon dublu cu (spre)
 Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
+Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
 Two-way switch (installation)	Comutator cap-scară (instalații)
 Type designation (%)	Denumire de tip (%)
@@ -2003,6 +2069,8 @@ Vibration	Vibrație
 Vibration resistance	Rezistență la vibrații
 View projects	Vizualizare proiecte
 Violations	Încălcări
+Volt	Volt
+Volt-ampere	Voltamper
 Voltage drop (V)	Cădere de tensiune (V)
 Voltage protection level	Nivel de protecție la tensiune
 Voltage range	Domeniu de tensiune
@@ -2015,6 +2083,8 @@ Wall {} is shorter than {} mm	Peretele {} este mai scurt de {} mm
 Walls {} and {} cross	Pereții {} și {} se intersectează
 Warranty until	Garanție până la
 Water	Apă
+Watt	Watt
+Watt-hour	Watt-oră
 Watt-hour meter	Contor de energie activă
 Watt-hour meter with maximum demand indicator	Contor de energie activă cu indicator de putere maximă
 Watt-hour meter with maximum demand recorder	Contor de energie activă cu înregistrator de putere maximă
@@ -2373,6 +2443,7 @@ yellow	galben
 {}: terminal {} is on level {}, but no terminal block is before it	{}: borna {} se află pe nivelul {}, dar înaintea ei nu există niciun bloc de borne
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
+{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: modelul 3D al {} are {} mm, carcasa {} mm: nu este folosit, vederea 3D arată pereți simpli
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: sistemul de bare cu {} bare unește {} conductoare ({}): scurtcircuit
 {}: the busbar {} of earth electrode {} does not exist	{}: bara {} a prizei de pământ {} nu există
 {}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}

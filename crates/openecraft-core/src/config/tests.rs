@@ -57,11 +57,17 @@ fn generation_follows_the_options_and_replaces_its_pages() {
     assert!(prj.pages[1].generated && prj.pages[2].generated && !prj.pages[0].generated);
     assert!(!prj.pages[1].symbols.is_empty());
 
-    // Other option: the generated pages are replaced, the own page stays.
+    // Other option: the generated pages are replaced, the own page stays; a page
+    // generated again under its name keeps its PDM link.
+    let control = prj.pages[2].name.clone();
+    let link = crate::model::integration::DocLink { number: "DOC-C".into(), ..Default::default() };
+    prj.integration.page_links.insert(prj.pages[2].id, link.clone());
     prj.configuration.options[0].value = "SD".into();
     let g = generate(&mut prj, &lib).unwrap();
     assert_eq!((g.removed, g.pages.len()), (2, 2));
     assert_eq!(prj.pages.len(), 3);
+    let again = prj.pages.iter().find(|p| p.name == control).unwrap();
+    assert_eq!(prj.integration.page_links.iter().collect::<Vec<_>>(), [(&again.id, &link)]);
     assert_eq!(prj.pages[1].description, "Star-delta Conveyor L3");
     // Device tags stay unique over the generated pages.
     let an = crate::analysis::Analysis::checked(&prj);

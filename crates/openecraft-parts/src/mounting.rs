@@ -10,7 +10,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 
 /// Keys of the typed values (also the column names of the CSV export and the keys of
 /// the technical data they replace).
-pub const MOUNTING_KEYS: [&str; 19] = [
+pub const MOUNTING_KEYS: [&str; 20] = [
     "Clearance top",
     "Clearance bottom",
     "Clearance left",
@@ -22,6 +22,7 @@ pub const MOUNTING_KEYS: [&str; 19] = [
     "Power loss",
     "Mounting holes",
     "Door cutout",
+    "Front cutout",
     "Cutout",
     "Fastening",
     "Faces",
@@ -352,6 +353,10 @@ pub struct MountingData {
     /// Cutouts in the door for a door device, when they differ from [`Self::cutouts`].
     #[serde(alias = "door_cutout", deserialize_with = "cutout_list", skip_serializing_if = "Vec::is_empty")]
     pub door_cutouts: Vec<PlacedCutout>,
+    /// The opening in the door in front of the part when it is mounted on the mounting
+    /// plate (the front of a circuit breaker reaching through the door).
+    #[serde(deserialize_with = "cutout_list", skip_serializing_if = "Vec::is_empty")]
+    pub front_cutouts: Vec<PlacedCutout>,
     /// Cutouts in the face the part is mounted on (fans, glands, lights, panels).
     #[serde(alias = "cutout", deserialize_with = "cutout_list", skip_serializing_if = "Vec::is_empty")]
     pub cutouts: Vec<PlacedCutout>,
@@ -376,6 +381,24 @@ pub struct MountingData {
     /// Enclosures: areas of their faces kept free of devices or of cutouts.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub restricted: Vec<RestrictedArea>,
+    /// Further drilling patterns besides the holes and cutouts above (EPLAN parts:
+    /// for rear connection, turned by 90°, further cutouts).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<DrillingPattern>,
+}
+
+/// A further drilling pattern of a part: its name, the size and places of its holes and
+/// its cutouts, as [`MountingData`] has them for the part's own.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DrillingPattern {
+    pub name: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub hole_thread: String,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub holes: Vec<[f32; 2]>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub cutouts: Vec<PlacedCutout>,
 }
 
 /// `yes` / `no` of a flag (also `true`, `1`, `x`); `None` for other texts.
@@ -445,6 +468,7 @@ impl MountingData {
                 Some(format!("{}: {}", self.hole_thread, pts.join("; ")))
             }
             "door cutout" if !self.door_cutouts.is_empty() => Some(cutouts_text(&self.door_cutouts)),
+            "front cutout" if !self.front_cutouts.is_empty() => Some(cutouts_text(&self.front_cutouts)),
             "cutout" if !self.cutouts.is_empty() => Some(cutouts_text(&self.cutouts)),
             "restricted areas" if !self.restricted.is_empty() => Some(self.restricted.iter().map(RestrictedArea::text).collect::<Vec<_>>().join("; ")),
             "wall mounting" => self.wall_mount.then(|| "yes".to_string()),
@@ -504,9 +528,13 @@ impl MountingData {
                     _ => false,
                 }
             }
-            "door cutout" | "cutout" => {
+            "door cutout" | "front cutout" | "cutout" => {
                 let Some(list) = parse_cutouts(value) else { return false };
-                *if key == "cutout" { &mut self.cutouts } else { &mut self.door_cutouts } = list;
+                *match key.as_str() {
+                    "cutout" => &mut self.cutouts,
+                    "front cutout" => &mut self.front_cutouts,
+                    _ => &mut self.door_cutouts,
+                } = list;
                 true
             }
             "restricted areas" => {
@@ -568,6 +596,12 @@ impl Part {
                 self.tech_value(k).and_then(parse_cutouts).filter(|l| !l.is_empty())
             })
             .unwrap_or_default()
+    }
+
+    /// The further drilling pattern of the part named `name`; none for an empty name.
+    pub fn drilling_pattern(&self, name: &str) -> Option<&DrillingPattern> {
+        let name = name.trim();
+        self.mounting_data.patterns.iter().find(|p| !name.is_empty() && p.name == name)
     }
 
     /// A mounting / placement value: the typed one, otherwise the line of the technical

@@ -140,7 +140,13 @@ impl App {
                         }
                         ui.end_row();
                         ui.label(tr("Border distance (mm)"));
-                        ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5));
+                        ui.horizontal(|ui| {
+                            ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Left and right"));
+                            let mut y = f.margin_y.unwrap_or(f.margin);
+                            if ui.add(egui::DragValue::new(&mut y).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Top and bottom")).changed() {
+                                f.set_margin_y(Some(y));
+                            }
+                        });
                         ui.end_row();
                         ui.label(if f.artwork.is_empty() {tr("Show generated frame")} else {tr("Show frame artwork")});
                         ui.checkbox(&mut f.visible, "");
@@ -149,6 +155,12 @@ impl App {
                         ui.horizontal(|ui| {
                             ui.checkbox(&mut f.strips, "");
                             ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
+                        });
+                        ui.end_row();
+                        ui.label("");
+                        ui.add_enabled_ui(f.strips, |ui| {
+                            ui.checkbox(&mut f.right_strip, tr("Row labels also on the right"));
+                            ui.checkbox(&mut f.bottom_strip, tr("Column labels also at the bottom"));
                         });
                         ui.end_row();
                         ui.label(tr("Columns / rows"));

@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	Valori de setat (
 Variant (default A): another variant of a macro of this name	Variantă (implicit A): o altă variantă a unui macro cu acest nume
 Vault user name (signs in)	Nume de utilizator Vault (pentru conectare)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
-Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
 Writes the check scheme of the project (checks switched off, message levels) to a file	Scrie schema de verificare a proiectului (verificări dezactivate, niveluri de mesaj) într-un fișier

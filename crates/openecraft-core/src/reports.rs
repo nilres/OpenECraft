@@ -98,6 +98,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::CableTotals => totals::cable_totals(prj),
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
+        ReportKind::CopperBars => copper_bars(prj),
     }
 }
 
@@ -142,8 +143,47 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
+        K::CopperBars => &["Busbar", "Flat pattern", "Copper unfolding", "Kupferschiene", "Abwicklung"],
         _ => &[],
     }
+}
+
+/// The copper bars: profile, count, developed length, the number of bends, holes and
+/// slots, and the problems of each; its graphical form draws each bar from its geometry
+/// (the bar and the rules it is developed by, the last column).
+fn copper_bars(prj: &Project) -> Table {
+    use crate::manufacturing::num;
+    let mut t = Table::with_widths(&[
+        (tr_const!("Copper bar"), 1.0),
+        (tr_const!("Enclosure"), 0.7),
+        (tr_const!("Profile (mm)"), 0.7),
+        (tr_const!("Count"), 0.4),
+        (tr_const!("Developed length (mm)"), 0.8),
+        (tr_const!("Bends"), 0.4),
+        (tr_const!("Holes"), 0.4),
+        (tr_const!("Slotted holes"), 0.5),
+        (tr_const!("Problems"), 2.6),
+        (tr_const!("Geometry"), 1.0),
+    ]);
+    let mf = &prj.layout.manufacturing;
+    for b in &mf.bars {
+        let f = b.flat(&mf.bar_rules);
+        let slots = f.holes.iter().filter(|h| h.slot > h.diameter).count();
+        let row = vec![
+            b.name.clone(),
+            b.enclosure.clone(),
+            format!("{} x {}", num(b.width), num(b.thickness)),
+            b.count.max(1).to_string(),
+            num(f.length),
+            f.bends.len().to_string(),
+            (f.holes.len() - slots).to_string(),
+            slots.to_string(),
+            f.problems.join("; "),
+            crate::manufacturing::bars::geometry_text(b, &mf.bar_rules),
+        ];
+        t.push(row, None);
+    }
+    t
 }
 
 /// Every hole and cutout of the faces of the enclosures: its kind (the letter of the

@@ -301,7 +301,6 @@ Values to set (name: value; an empty value removes a property)	Asetettavat arvot
 Variant (default A): another variant of a macro of this name	Muunnelma (oletus A): toinen muunnelma samannimisestä makrosta
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
-Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Laskee projektimallin arvot annetuille parametreille (mitoitusvirta, asettelualueet, osat) aloittamatta projektia
 Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
 Writes the check scheme of the project (checks switched off, message levels) to a file	Kirjoittaa projektin tarkistusskeeman (käytöstä poistetut tarkistukset, ilmoitustasot) tiedostoon

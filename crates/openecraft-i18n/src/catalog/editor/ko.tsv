@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = 정격 용량의 일반값
 0: no wrapping	0: 줄 바꿈 없음
 1 cable duct	케이블 덕트 1개
+1 connection drawn automatically	연결 1개가 자동으로 그려짐
 1 device	장치 1개
 1 door	문 1개
 1 project on the server	서버에 프로젝트 1개
@@ -111,6 +112,7 @@ Add filter	필터 추가
 Add folder…	폴더 추가…
 Add group	그룹 추가
 Add missing parts of the example catalog	예제 카탈로그의 누락된 부품 추가
+Add pane	창 추가
 Add part…	부품 추가…
 Add profile for this connector	이 커넥터에 대한 프로필 추가
 Add rule	규칙 추가
@@ -236,6 +238,7 @@ At the top level	최상위 수준
 Attach an enclosure here	여기에 외함 연결
 Author	작성자
 Auto-connect	자동 연결
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	자동 연결이 그 분기와 마주하는 빈 접속점을 찾지 못했습니다: 빠진 연결선을 여기까지 그리거나, 빈 접속점과 일직선 위에 배치하십시오
 Auto-connect selection	선택 항목 자동 연결
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	자동(전위 정의에서)
@@ -461,6 +464,8 @@ Columns × rows	열 × 행
 Columns, filter, sort order and rows of the report pages	보고서 페이지의 열, 필터, 정렬 순서 및 행
 Columns: {}	열: {}
 Comma	쉼표
+Command line	명령줄
+Command…	명령…
 Comment #{} – {} {}	주석 #{} – {} {}
 Comment on the current page	현재 페이지에 주석
 Comments ({} open)	주석(미해결 {}개)
@@ -568,11 +573,11 @@ DC leads	직류 케이블
 DRAFT	초안
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	현재 언어의 '초안', '승인 대기', '승인됨'. 릴리스 후에는 없음
 DWG import failed: {}	DWG 가져오기 실패: {}
-DWG imported as page {}: {} lines, {} texts	DWG를 {} 페이지로 가져왔습니다: 선 {}개, 텍스트 {}개
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG를 {} 페이지로 가져왔습니다: 선 {}개, 텍스트 {}개(가져오지 않음: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG를 {} 페이지로 가져왔습니다: 도면 요소 {}개, 텍스트 {}개
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG를 {} 페이지로 가져왔습니다: 도면 요소 {}개, 텍스트 {}개(가져오지 않음: {})
 DXF import failed: {}	DXF 가져오기 실패: {}
-DXF imported as page {}: {} lines, {} texts	DXF를 페이지 {}(으)로 가져옴: 선 {}개, 텍스트 {}개
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF를 페이지 {}(으)로 가져옴: 선 {}개, 텍스트 {}개(가져오지 않음: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개(가져오지 않음: {})
 Dash-dot	일점쇄선
 Dashed	파선
 Dead	무전압
@@ -744,7 +749,7 @@ Draw inner walls	내벽 그리기
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	배치도에 부지 경계를 그립니다: 꼭짓점을 클릭하고 첫 번째를 클릭하거나 Enter로 닫습니다. 모든 건물은 그 안에 있어야 합니다
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	배치도에 부지 경계를 그립니다. 모든 건물은 그 안에 있어야 합니다
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	페이지를 직접 그립니다: 모든 페이지에 표시할 그래픽과 각 행마다 반복되는 행 도면. 텍스트는 열을 자리 표시자로 사용합니다
-Draw the three wires of the T-junction to it: one in its direction and two across	T분기점의 세 연결선을 여기까지 그리십시오: 하나는 그 방향으로, 둘은 가로로
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T분기점의 세 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	모서리의 두 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
 Draw walls	벽 그리기
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	네 방향 모두에서 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
@@ -754,7 +759,7 @@ Drawing area {} x {} mm, column width {} mm	도면 영역 {} x {} mm, 열 너비
 Drawing as new page	도면을 새 페이지로
 Drawn as a connection dot; the routing stays	연결점으로 그려집니다. 경로는 유지됩니다
 Drawn form	그린 양식
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대 또는 심선이 있는 케이블을 그립니다. 양식의 열은 사용되지 않습니다
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대, 심선이 있는 케이블 또는 작업장용 동바를 그립니다. 양식의 열은 사용되지 않습니다
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	기호를 크게 또는 작게 그립니다. 텍스트 크기는 유지되고 연결된 전선이 따라갑니다
 Drilling list (CSV)	드릴 목록 (CSV)
 Drilling list of this face (CSV)	이 면의 드릴링 목록(CSV)
@@ -936,7 +941,6 @@ Freestanding PV array {}: {} modules, {} kWp	지상형 태양광 어레이 {}: �
 Freestanding PV arrays	지상형 태양광 어레이
 Freeze all routes	모든 경로 고정
 Freeze route	경로 고정
-Frequency	주파수
 From / to	시작 / 끝
 From a template file…	템플릿 파일에서…
 From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 그늘 없음
@@ -1508,7 +1512,7 @@ Node	노드
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
-Not a point: type x y or @dx dy	점이 아닙니다. x y 또는 @dx dy를 입력하세요
+Not a point: type x y, @dx dy or @length<angle	점이 아닙니다. x y, @dx dy 또는 @길이<각도를 입력하세요
 Not a symbol library: {}	심볼 라이브러리가 아님: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	잠금이 거부되어 변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not changed: {}	변경되지 않음: {}
@@ -2567,7 +2571,8 @@ Twin ferrules where two wires share a connection point	두 전선이 연결 지�
 Two fingers	두 손가락
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	두 날개, 각각 바깥쪽 가장자리에 경첩. 도어의 장치는 중심 아래의 날개와 함께 움직입니다
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	여기에서 두 연결선이 직각으로 만나야 합니다. 자동 연결이 켜져 있으면 그 가지를 마주하는 접속점이 여기에 배선됩니다.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	점을 입력하고 Enter 키를 누르세요: x y(mm) 또는 마지막 점 기준 상대 좌표 @dx dy. 현재 도구로 클릭한 것과 같이 동작합니다
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	상태 표시줄에 편집기 또는 플러그인의 명령을 이름이나 짧은 별칭(l 선, rec 사각형, sa 저장)으로 입력하고 Enter 키를 누르세요
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	점을 입력하고 Enter 키를 누르세요: x y(mm), 마지막 점 기준 상대 좌표 @dx dy 또는 @길이<각도(도). 현재 도구로 클릭한 것과 같이 동작합니다
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	UI 배율
 Understood	확인
@@ -2943,6 +2948,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{}은(는) 회로도에 있습니다: 케이블 {}, 시작점 {}
 {} is neither in the parts database nor on the parts server	{}은(는) 부품 데이터베이스와 부품 서버 어디에도 없습니다
 {} is not an enclosure: only enclosures can be dropped here	{}은(는) 외함이 아닙니다. 여기에는 외함만 놓을 수 있습니다
+{} is not available now	{}은(는) 지금 사용할 수 없습니다
 {} is not in the disk image	디스크 이미지에 {}이(가) 없습니다
 {} is not in the parts database yet: import it, then drag it here	{}이(가) 아직 부품 데이터베이스에 없습니다. 가져온 후 여기로 드래그하세요
 {} is set off by hand; the next click lets it go	{}이(가) 수동으로 꺼짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다

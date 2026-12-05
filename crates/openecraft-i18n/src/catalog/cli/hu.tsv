@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	Beállítandó é
 Variant (default A): another variant of a macro of this name	Változat (alapértelmezés A): egy ilyen nevű makró további változata
 Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
-Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Kiszámítja egy projektsablon értékeit a megadott paraméterekhez (névleges áram, beállítási tartományok, cikkek) projekt indítása nélkül
 Write the table as CSV to this file	A táblázat írása CSV-ként ebbe a fájlba
 Writes the check scheme of the project (checks switched off, message levels) to a file	Fájlba írja a projekt ellenőrzési sémáját (kikapcsolt ellenőrzések, üzenetszintek)

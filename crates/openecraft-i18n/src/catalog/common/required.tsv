@@ -35,11 +35,13 @@ Approvers	Genehmiger	Approbateurs	Aprobadores
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Wie bei jeder Website erhält der Server, der diese Seite ausliefert, die IP-Adresse Ihres Geräts, um antworten zu können.	Comme pour tout site web, le serveur qui délivre cette page reçoit l'adresse IP de votre appareil afin de pouvoir répondre.	Como en cualquier sitio web, el servidor que entrega esta página recibe la dirección IP de su dispositivo para poder responder.
 Aspect	Aspekt	Aspect	Aspecto
 At rest	In Ruhe	Au repos	En reposo
+Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attributnamen oder Texte mit ihren Platzhaltern: TAG={placeholder};… (Attribute ohne einen werden ausgelassen)	Étiquettes d'attribut ou textes avec leurs espaces réservés : TAG={placeholder};… (les attributs sans espace réservé sont omis)	Etiquetas de atributo o textos con sus marcadores de posición: TAG={placeholder};… (los atributos sin uno se omiten)
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
 Below	Unterhalb	En dessous	Abajo
 Bill of materials	Stückliste	Nomenclature	Lista de materiales
+Block of the drawing that holds the title block (default: the drawing itself)	Block der Zeichnung, der das Schriftfeld enthält (Vorgabe: die Zeichnung selbst)	Bloc du dessin qui contient le cartouche (par défaut : le dessin lui-même)	Bloque del dibujo que contiene el cajetín (por defecto: el propio dibujo)
 Bold	Fett	Gras	Negrita
 Bottom	Boden	Fond	Fondo
 Bottom with removable gland plate	Boden mit abnehmbarer Flanschplatte	Fond avec plaque passe-câbles amovible	Fondo con placa pasacables desmontable
@@ -70,6 +72,7 @@ Catalog	Katalog	Catalogue	Catálogo
 Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
 Category, e.g. Motors	Kategorie, z. B. Motoren	Catégorie, p. ex. Moteurs	Categoría, p. ej. Motores
+Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
 Change	Änderung	Modification	Cambio
@@ -121,6 +124,7 @@ Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Controller	Steuerung	Contrôleur	Controlador
 Cooling	Kühlung	Refroidissement	Refrigeración
 Copper	Kupfer	Cuivre	Cobre
+Copper bars	Kupferschienen	Barres de cuivre	Pletinas de cobre
 Core	Ader	Âme	Núcleo
 Cores	Adern	Âmes	Núcleos
 Corner	Ecke	Coin	Esquina
@@ -184,6 +188,7 @@ Download the report as an Excel workbook	Das Protokoll als Excel-Arbeitsmappe he
 Downloading {}…	{} wird heruntergeladen…	Téléchargement de {}…	Descargando {}…
 Drag to turn the model	Ziehen, um das Modell zu drehen	Faites glisser pour tourner le modèle	Arrastre para girar el modelo
 Drawings	Zeichnungen	Dessins	Dibujos
+Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drilling pattern {}	Bohrbild {}	Plan de perçage {}	Patrón de taladrado {}
 EMC clearance	EMV-Abstand	Distance CEM	Distancia CEM
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal und andere Namen sind Marken ihrer Inhaber. OpenECraft ist ein unabhängiges Projekt.	EPLAN, TIA Portal et les autres noms sont des marques de leurs propriétaires. OpenECraft est un projet indépendant.	EPLAN, TIA Portal y otros nombres son marcas de sus propietarios. OpenECraft es un proyecto independiente.
@@ -197,6 +202,7 @@ Emergency stop	Not-Halt	Arrêt d'urgence	Parada de emergencia
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Leer: die Vorgabe. Andere Werte setzen, wo die Ausgabe der Norm, nach der die Anlage geprüft wird, abweicht.	Vide : la valeur par défaut. Indiquez d'autres valeurs là où l'édition de la norme selon laquelle l'installation est vérifiée diffère.	Vacío: el valor por defecto. Indique otros valores donde difiera la edición de la norma con la que se verifica la instalación.
 Enclosure	Gehäuse	Enveloppe	Envolvente
 Enclosures	Gehäuse	Enveloppes	Envolventes
+Endpoint	Endpunkt	Extrémité	Punto final
 Engineering	Engineering	Ingénierie	Ingeniería
 Enterprise integration	Unternehmensintegration	Intégration d'entreprise	Integración empresarial
 Equipotential bonding	Potentialausgleich	Liaison équipotentielle	Conexión equipotencial
@@ -231,6 +237,7 @@ Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Format	Format	Format	Formato
+Frequency	Frequenz	Fréquence	Frecuencia
 Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia
 From	Von	De	De
 Front	Vorne	Avant	Frente
@@ -292,6 +299,7 @@ Insulation test voltage (V)	Messspannung Isolation (V)	Tension d'essai d'isoleme
 Integration	Integration	Intégration	Integración
 Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
+Intersection	Schnittpunkt	Intersection	Intersección
 Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
@@ -360,6 +368,7 @@ Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repèr
 Measured at the origin	Am Speisepunkt gemessen	Mesuré à l'origine	Medido en el origen
 Medium	Medium	Fluide	Medio
 Metal carriers meeting at a node are connected	Metallische Kabelträger, die sich an einem Knoten treffen, sind verbunden	Les supports métalliques qui se rejoignent à un nœud sont reliés	Los soportes metálicos que se unen en un nodo están conectados
+Midpoint	Mittelpunkt	Milieu	Punto medio
 Miniature circuit breaker	Leitungsschutzschalter	Disjoncteur divisionnaire	Interruptor magnetotérmico
 Minimum digits of the counter (leading zeros)	Mindestanzahl Stellen des Zählers (führende Nullen)	Nombre minimal de chiffres du compteur (zéros en tête)	Número mínimo de dígitos del contador (ceros a la izquierda)
 Missing parameter: {}	Fehlender Parameter: {}	Paramètre manquant : {}	Falta el parámetro: {}
@@ -387,6 +396,7 @@ Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flu
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
 Name of the scheme	Name des Schemas	Nom du schéma	Nombre del esquema
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
+Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
 Net	Netz	Réseau	Red
 Never	Nie	Jamais	Nunca
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
@@ -509,6 +519,7 @@ Parts	Artikel	Articles	Artículos
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
 Passed	Bestanden	Conforme	Aprobado
 Password	Passwort	Mot de passe	Contraseña
+Perpendicular	Senkrecht	Perpendiculaire	Perpendicular
 Phase sequence	Drehfeld	Ordre des phases	Secuencia de fases
 Phases	Phasen	Phases	Fases
 Phone	Telefon	Téléphone	Teléfono
@@ -590,6 +601,7 @@ Rated voltage	Bemessungsspannung	Tension assignée	Tensión nominal
 Rear wall	Rückwand	Paroi arrière	Pared trasera
 Reason for the test	Anlass der Prüfung	Motif de la vérification	Motivo del ensayo
 Rectangle	Rechteck	Rectangle	Rectángulo
+Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Rechteck des Schriftfelds in Zeichnungseinheiten: x1,y1,x2,y2 (Vorgabe: die Ausdehnung des Gelesenen)	Rectangle du cartouche en unités du dessin : x1,y1,x2,y2 (par défaut : l'étendue de ce qui est lu)	Rectángulo del cajetín en unidades del dibujo: x1,y1,x2,y2 (por defecto: la extensión de lo leído)
 Rectangular	Rechteckig	Rectangulaire	Rectangular
 Redo	Wiederholen	Rétablir	Rehacer
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenzen (J1) oder Referenzpräfixe (J) der Bauteile, deren Pins Anschlusspunkte werden, durch Kommas getrennt (Standard: die Steckverbinder)	Références (J1) ou préfixes de référence (J) des composants dont les broches deviennent des points de connexion, séparés par des virgules (par défaut : les connecteurs)	Referencias (J1) o prefijos de referencia (J) de los componentes cuyos pines se convierten en puntos de conexión, separados por comas (por defecto: los conectores)
@@ -727,6 +739,7 @@ T-junction	T-Stück	Pièce en T	Pieza en T
 Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
 Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
+Tangent	Tangente	Tangente	Tangente
 Technical data	Technische Daten	Caractéristiques techniques	Datos técnicos
 Terminal	Klemme	Borne	Borne
 Terminal diagram	Klemmenplan	Plan de bornes	Diagrama de bornes
@@ -774,6 +787,7 @@ Unexpected argument: {}	Unerwartetes Argument: {}	Argument inattendu : {}	Argume
 Unit	Einheit	Unité	Unidad
 Unknown	Unbekannt	Inconnu	Desconocido
 Unknown column: {}	Unbekannte Spalte: {}	Colonne inconnue : {}	Columna desconocida: {}
+Unknown command: {}	Unbekannter Befehl: {}	Commande inconnue : {}	Comando desconocido: {}
 Unknown connector: {}	Unbekannter Konnektor: {}	Connecteur inconnu : {}	Conector desconocido: {}
 Unknown device or part: {}	Unbekanntes Gerät oder unbekannter Artikel: {}	Appareil ou article inconnu : {}	Equipo o artículo desconocido: {}
 Unknown device: {}	Unbekanntes Gerät: {}	Appareil inconnu : {}	Equipo desconocido: {}
@@ -815,6 +829,7 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weight	Gewicht	Poids	Peso
 Width	Breite	Largeur	Ancho
+Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0
 Width in mm	Breite in mm	Largeur en mm	Ancho en mm
 Window	Fenster	Fenêtre	Ventana
 Wire	Leitung	Fil	Hilo

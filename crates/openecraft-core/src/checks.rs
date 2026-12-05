@@ -35,6 +35,7 @@ pub fn builtin() -> Vec<Check> {
         entry("plc_hardware", tr_const!("PLC hardware"), |prj, _| crate::plc_hw::problems(prj)),
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)),
+        entry("enclosure_models", tr_const!("Maker's enclosure models"), |prj, _| check_enclosure_models(prj)),
         entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| crate::conndef::problems(prj, &an.open)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| crate::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| crate::cabledef::problems(prj)),
@@ -635,6 +636,21 @@ fn check_climate(prj: &Project) -> Vec<Issue> {
         }
     }
     v
+}
+
+/// Enclosures whose maker's part has a 3D model of another size, which the 3D view does
+/// not use ([`panel::unused_model_size`]); at the enclosure's mounting layout page.
+fn check_enclosure_models(prj: &Project) -> Vec<Issue> {
+    let mm = |s: [f32; 3]| format!("{:.0} x {:.0} x {:.0}", s[0], s[1], s[2]);
+    prj.layout
+        .enclosures
+        .iter()
+        .filter_map(|e| {
+            let size = panel::unused_model_size(prj, e)?;
+            let target = prj.pages.iter().position(|pg| pg.kind.enclosure() == Some(e.id)).map(|pi| (pi, 0));
+            Some(crate::issue!(Severity::Warning, target, "{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls", e.name, e.part, mm(size), mm([e.width, e.height, e.depth])))
+        })
+        .collect()
 }
 
 /// Hoses, fluid device groups, electro-fluid links, P&ID instruments and PCT loops of

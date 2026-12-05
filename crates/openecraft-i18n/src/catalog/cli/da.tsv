@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	Værdier, der ska
 Variant (default A): another variant of a macro of this name	Variant (standard A): en anden variant af en makro med dette navn
 Vault user name (signs in)	Vault-brugernavn (logger på)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Hvad der skrives: oec (projektfil), oecp (opdelt projekt i sin egen mappe) eller oecz (arkiv); standard: efter outputfilens filendelse
-Width and height must be greater than 0	Bredde og højde skal være større end 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beregner værdierne i en projektskabelon for de angivne parametre (mærkestrøm, indstillingsområder, artikler) uden at starte et projekt
 Write the table as CSV to this file	Skriv tabellen som CSV til denne fil
 Writes the check scheme of the project (checks switched off, message levels) to a file	Skriver projektets kontrolskema (kontroller, der er slået fra, meddelelsesniveauer) til en fil

@@ -300,7 +300,6 @@ Values to set (name: value; an empty value removes a property)	Задаваем�
 Variant (default A): another variant of a macro of this name	Вариант (по умолчанию A): ещё один вариант макроса с этим именем
 Vault user name (signs in)	Имя пользователя Vault (выполняет вход)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
-Width and height must be greater than 0	Ширина и высота должны быть больше 0
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект
 Write the table as CSV to this file	Записать таблицу в этот файл в формате CSV
 Writes the check scheme of the project (checks switched off, message levels) to a file	Записывает схему проверки проекта (отключённые проверки, уровни сообщений) в файл

@@ -10,11 +10,14 @@
 //! Connection points on a plug (`terminalNr` / `devicetag` `X10`) are named
 //! `X10.1`, so that the designations of a part stay unique; they keep the wires their
 //! clamps take. Drilling patterns give the mounting holes (through or tapped) and the
-//! cutout of the part; rail data or texts naming a rail give its mounting on a rail.
+//! cutout of the part; of the further patterns a part lists (`constructionPosition`
+//! with a name), the first of cutouts only is its front cutout (the opening in the door
+//! in front of it on the mounting plate), the others are kept as its other drilling
+//! patterns. Rail data or texts naming a rail give its mounting on a rail.
 
 use crate::productgroups::{self, Classification};
 use crate::xml::{self, Element};
-use crate::{ConnectionPoint, Cutout, Exit, FnKind, FunctionTemplate, Part, PlacedCutout};
+use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, Part, PlacedCutout};
 use std::collections::HashMap;
 use std::fmt::Write;
 
@@ -212,6 +215,33 @@ fn drill_holes(el: &Element) -> (Vec<Drill>, Vec<serde_json::Value>) {
     (drills, records)
 }
 
+/// The name of a `constructionPosition`: the drilling pattern it places; an empty name
+/// is no name (the part's own pattern).
+fn position_name(c: &Element) -> Option<&str> {
+    attr(c, "name").filter(|n| !n.trim().is_empty())
+}
+
+/// A drilling pattern placed on a part `width` × `height` with its offset (EPLAN
+/// coordinates): its holes from the upper left corner, their size (the thread of tapped
+/// ones, otherwise the diameter of the through holes) and its cutouts from the middle.
+fn place_pattern(drills: &[Drill], offset: [f32; 2], width: f32, height: f32) -> (Vec<[f32; 2]>, Option<String>, Vec<PlacedCutout>) {
+    let at = |p: &[f32; 2]| [p[0] + offset[0], height - (p[1] + offset[1])];
+    let holes = drills.iter().filter_map(|h| match h { Drill::Hole(p, _) | Drill::Thread(p, _) => Some(at(p)), Drill::Cutout(..) => None }).collect();
+    let thread = drills.iter().find_map(|h| match h { Drill::Thread(_, d) if *d > 0.0 => Some(format!("M{d}")), _ => None });
+    let hole = drills.iter().find_map(|h| match h { Drill::Hole(_, d) if *d > 0.0 => Some(format!("Ø{d}")), _ => None });
+    let cutouts = drills
+        .iter()
+        .filter_map(|h| match h {
+            Drill::Cutout(p, shape, angle) => {
+                let [x, y] = at(p);
+                Some(PlacedCutout { shape: *shape, offset: [x - width / 2.0, y - height / 2.0], angle: *angle, radius: 0.0 })
+            }
+            _ => None,
+        })
+        .collect();
+    (holes, thread.or(hole), cutouts)
+}
+
 /// Texts that say a part snaps onto a mounting rail.
 const RAIL_WORDS: [&str; 9] = ["din rail", "din-rail", "top hat rail", "top-hat rail", "mounting rail", "rail mount", "hutschiene", "tragschiene", "en 60715"];
 
@@ -399,9 +429,14 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
             let variants: Vec<&Element> = el.all("variant").collect();
             let read: Vec<Part> = if variants.is_empty() { part_of(el, None).into_iter().collect() } else { variants.into_iter().filter_map(|v| part_of(el, Some(v))).collect() };
             let points = attr(el, "P_ARTICLE_REF_TERMINAL_NAME").and_then(|n| terminals.get(n));
-            let holes = attr(el, "P_ARTICLE_REF_CONSTRUCTION_NAME").and_then(|n| constructions.get(n));
-            // Where the drilling pattern sits on the part.
-            let offset = el.child("constructionPosition").map(|c| [num(attr(c, "offsetx")), num(attr(c, "offsety"))]).unwrap_or_default();
+            let own = attr(el, "P_ARTICLE_REF_CONSTRUCTION_NAME");
+            let holes = own.and_then(|n| constructions.get(n));
+            // Where each drilling pattern sits on the part: the part's own (the position
+            // without a name), then the further ones by their names.
+            let offset_of = |c: &Element| [num(attr(c, "offsetx")), num(attr(c, "offsety"))];
+            let positions: Vec<&Element> = el.all("constructionPosition").collect();
+            let offset = positions.iter().find(|c| position_name(c).is_none_or(|n| Some(n) == own)).map(|c| offset_of(c)).unwrap_or_default();
+            let further: Vec<(&str, [f32; 2])> = positions.iter().filter_map(|c| Some((position_name(c).filter(|n| Some(*n) != own)?, offset_of(c)))).collect();
             for mut part in read {
                 if let Some(points) = points {
                     part.connection_points = connection_points(points, part.height);
@@ -414,32 +449,29 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
                             part.source_data = Some(data.into());
                         }
                     }
-                    let (width, height) = (part.width, part.height);
                     let md = &mut part.mounting_data;
-                    let at = |p: &[f32; 2]| [p[0] + offset[0], height - (p[1] + offset[1])];
-                    let found: Vec<[f32; 2]> = holes.iter().filter_map(|h| match h { Drill::Hole(p, _) | Drill::Thread(p, _) => Some(at(p)), Drill::Cutout(..) => None }).collect();
+                    let (found, size, cutouts) = place_pattern(holes, offset, part.width, part.height);
                     if !found.is_empty() {
                         md.holes = found;
                     }
-                    // One size for all holes: the thread of tapped ones, otherwise the
-                    // diameter of the through holes.
-                    let thread = holes.iter().find_map(|h| match h { Drill::Thread(_, d) if *d > 0.0 => Some(format!("M{d}")), _ => None });
-                    let hole = holes.iter().find_map(|h| match h { Drill::Hole(_, d) if *d > 0.0 => Some(format!("Ø{d}")), _ => None });
-                    if let Some(size) = thread.or(hole) {
+                    if let Some(size) = size {
                         md.hole_thread = size;
                     }
-                    let cutouts: Vec<PlacedCutout> = holes
-                        .iter()
-                        .filter_map(|h| match h {
-                            Drill::Cutout(p, shape, angle) => {
-                                let [x, y] = at(p);
-                                Some(PlacedCutout { shape: *shape, offset: [x - width / 2.0, y - height / 2.0], angle: *angle, radius: 0.0 })
-                            }
-                            _ => None,
-                        })
-                        .collect();
                     if !cutouts.is_empty() {
                         md.cutouts = cutouts;
+                    }
+                }
+                for (name, offset) in &further {
+                    let Some((drills, _)) = constructions.get(*name) else { continue };
+                    let (holes, size, cutouts) = place_pattern(drills, *offset, part.width, part.height);
+                    let md = &mut part.mounting_data;
+                    // The first of cutouts only: the opening in the door in front of the
+                    // part on the mounting plate (the front of a circuit breaker; not its
+                    // cutout when it is mounted in the door). The others are kept.
+                    if holes.is_empty() && !cutouts.is_empty() && md.front_cutouts.is_empty() {
+                        md.front_cutouts = cutouts;
+                    } else if !holes.is_empty() || !cutouts.is_empty() {
+                        md.patterns.push(DrillingPattern { name: name.to_string(), hole_thread: size.unwrap_or_default(), holes, cutouts });
                     }
                 }
                 parts.push(part);

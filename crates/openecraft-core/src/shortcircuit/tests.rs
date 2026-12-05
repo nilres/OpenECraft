@@ -274,6 +274,16 @@ fn selectivity_of_breakers_and_fuses() {
 }
 
 #[test]
+fn no_selectivity_beyond_the_band_of_a_fuse_upstream() {
+    // The breaker's curve goes below the 4 ms where the band of the fuse ends: the
+    // fuse's shortest time there is unknown, so it is not selective.
+    let g63 = protection("63 A", "", FnKind::Fuse);
+    let c16 = protection("16 A", "Characteristic: C\nTrip curve max: 1.45: 3600; 5: 10; 10: 0.01; 50: 0.003", FnKind::Breaker1);
+    let limit = selectivity_limit(&g63, &c16, 6000.0);
+    assert!(limit > 2.0 * 16.0 && limit < 1000.0, "{limit}");
+}
+
+#[test]
 fn selectivity_with_the_device_upstream() {
     let mut k = Kit::new();
     let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
@@ -330,4 +340,29 @@ fn the_currents_behind_a_cable_are_those_of_a_circuit() {
     assert!((end.ik_max - f.ik_max_end).abs() < 1.0, "{} / {}", end.ik_max, f.ik_max_end);
     assert!((end.ik_min - f.ik_min_end).abs() < 1.0, "{} / {}", end.ik_min, f.ik_min_end);
     assert!(end.ik_max < at_supply.ik_max && end.ik_min < end.ik_max && end.ip > end.ik_max);
+}
+
+#[test]
+fn fuses_beyond_their_curve_disconnect_faster_than_its_shortest_time() {
+    let k = feeder((FnKind::Fuse, "10 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "16 mm²", 2.0);
+    let f = &faults_of(&k)[0];
+    assert!(f.ik_min_end > 2000.0, "{}", f.ik_min_end);
+    assert_eq!((f.time, f.beyond_curve), (crate::protection::FUSE_MIN_TIME, true));
+    // The checks compare the shortest time: within the limit, the energy at 4 ms.
+    assert!(f.disconnects() && f.withstands());
+    let (e, _) = f.energy.unwrap();
+    assert!((e - f.ik_max_end * f.ik_max_end * crate::protection::FUSE_MIN_TIME).abs() < 1e-3 * e);
+    let an = Analysis::checked(&k.prj);
+    let row = &an.report(&k.prj, ReportKind::ShortCircuit).unwrap().rows[0];
+    assert!(row.contains(&"< 0.004".to_string()), "{row:?}");
+    // A manufacturer's curve ending below 0.5 ms is rounded up, not shown as 0.
+    let k = feeder((FnKind::Fuse, "10 A", "Breaking capacity: 100 kA\nTrip curve max: 2: 100; 10: 0.5; 100: 0.0003"), "16 mm²", 2.0);
+    let f = &faults_of(&k)[0];
+    assert_eq!((f.time, f.beyond_curve), (0.0003, true));
+    let row = &Analysis::checked(&k.prj).report(&k.prj, ReportKind::ShortCircuit).unwrap().rows[0];
+    assert!(row.contains(&"< 0.001".to_string()), "{row:?}");
+    // Within the curve the time is shown as before.
+    let k = feeder((FnKind::Fuse, "10 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "1.5 mm²", 60.0);
+    let f = &faults_of(&k)[0];
+    assert!(!f.beyond_curve && f.time > crate::protection::FUSE_MIN_TIME, "{}", f.time);
 }

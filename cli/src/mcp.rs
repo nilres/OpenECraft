@@ -45,8 +45,9 @@ const PATH_PARAMS: [&str; 12] = ["path", "output", "folder", "database", "target
 /// Parameters of the tools that name several files, separated by `;`.
 const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
-/// Parameters that are ids of the vault or a format, not files (tool, parameter).
-const NOT_PATHS: [(&str, &str); 3] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format")];
+/// Parameters that are ids of the vault, a format or the content of a file, not files
+/// (tool, parameter).
+const NOT_PATHS: [(&str, &str); 4] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {

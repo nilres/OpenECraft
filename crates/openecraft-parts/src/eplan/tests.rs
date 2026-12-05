@@ -192,6 +192,53 @@ fn tapped_and_through_holes() {
     assert_eq!((through.hole_thread.as_str(), through.holes.len()), ("Ø4", 2));
 }
 
+/// A circuit breaker of 90 × 150 mm with three drilling patterns: its fixing holes
+/// (its own pattern), the same with three stud holes for rear connection, and the
+/// cutout for its front in the door, at an offset of its own.
+const BREAKER: &str = r#"<partsmanagement>
+ <part P_ARTICLE_PARTNR="ACME.CB" P_ARTICLE_WIDTH="90" P_ARTICLE_HEIGHT="150" P_ARTICLE_REF_CONSTRUCTION_NAME="ACME-CB-FIX">
+  <constructionPosition offsetx="0" offsety="0" pos="1"/>
+  <constructionPosition name="ACME-CB-REAR" offsetx="0" offsety="0" pos="2"/>
+  <constructionPosition name="ACME-CB-DOOR" offsetx="-1" offsety="2" pos="3"/>
+ </part>
+ <construction P_PART_CONSTRUCTION_NAME="ACME-CB-FIX"><drillingPosition dimension1="5.5" type="1" xpos="15" ypos="10"/><drillingPosition dimension1="5.5" type="1" xpos="75" ypos="140"/></construction>
+ <construction P_PART_CONSTRUCTION_NAME="ACME-CB-REAR"><drillingPosition dimension1="5.5" type="1" xpos="15" ypos="10"/><drillingPosition dimension1="5.5" type="1" xpos="75" ypos="140"/>
+  <drillingPosition dimension1="20" type="1" xpos="15" ypos="75"/><drillingPosition dimension1="20" type="1" xpos="45" ypos="75"/><drillingPosition dimension1="20" type="1" xpos="75" ypos="75"/></construction>
+ <construction P_PART_CONSTRUCTION_NAME="ACME-CB-DOOR"><drillingPosition dimension1="45" dimension2="60" type="3" xpos="45" ypos="70"/></construction>
+</partsmanagement>"#;
+
+#[test]
+fn every_drilling_pattern_of_a_part_is_read() {
+    let md = from_eplan_xml(BREAKER).unwrap().remove(0).mounting_data;
+    // Its own pattern stays the default.
+    assert_eq!((md.holes.clone(), md.hole_thread.as_str()), (vec![[15.0, 140.0], [75.0, 10.0]], "Ø5.5"));
+    assert!(md.cutouts.is_empty());
+    // The pattern for rear connection: the fixing holes and the openings for the studs.
+    let round = |x: f32| crate::PlacedCutout { shape: crate::Cutout::Round { d: 20.0 }, offset: [x, 0.0], angle: 0.0, radius: 0.0 };
+    let rear = crate::DrillingPattern { name: "ACME-CB-REAR".into(), hole_thread: "Ø5.5".into(), holes: vec![[15.0, 140.0], [75.0, 10.0]], cutouts: vec![round(-30.0), round(0.0), round(30.0)] };
+    assert_eq!(md.patterns, [rear]);
+    // Cutouts only: the opening in the door in front of the breaker, at its offset; not
+    // the cutout of the part mounted in the door.
+    assert_eq!(md.front_cutouts, [crate::PlacedCutout { shape: crate::Cutout::Rect { w: 60.0, h: 45.0 }, offset: [-1.0, 3.0], angle: 0.0, radius: 0.0 }]);
+    assert!(md.door_cutouts.is_empty());
+}
+
+#[test]
+fn further_cutout_patterns_are_kept_and_empty_names_are_none() {
+    // A second pattern of cutouts only (another cutout) is kept with the others; a
+    // position with an empty name is the part's own.
+    let text = BREAKER
+        .replace(r#"<constructionPosition offsetx="0" offsety="0" pos="1"/>"#, r#"<constructionPosition name="" offsetx="0" offsety="0" pos="1"/>"#)
+        .replace(r#"pos="3"/>"#, r#"pos="3"/><constructionPosition name="ACME-CB-ROUND" offsetx="0" offsety="0" pos="4"/>"#)
+        .replace("</partsmanagement>", r#"<construction P_PART_CONSTRUCTION_NAME="ACME-CB-ROUND"><drillingPosition dimension1="22.5" type="1" xpos="45" ypos="75"/></construction></partsmanagement>"#);
+    let md = from_eplan_xml(&text).unwrap().remove(0).mounting_data;
+    assert_eq!(md.holes, [[15.0, 140.0], [75.0, 10.0]]);
+    assert_eq!(md.front_cutouts.len(), 1);
+    let names: Vec<&str> = md.patterns.iter().map(|p| p.name.as_str()).collect();
+    assert_eq!(names, ["ACME-CB-REAR", "ACME-CB-ROUND"]);
+    assert_eq!(md.patterns[1].cutouts.len(), 1);
+}
+
 #[test]
 fn rail_mounting_from_rail_data_and_texts() {
     let rail = |snap, offset, description: &str, other: &str| rail_mounting(snap, offset, description, &[other]);

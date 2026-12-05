@@ -156,7 +156,6 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopieert elementen met de daarop gemonteerde elementen naar x / y op een vlak, ook van een andere behuizing; apparaten worden weggelaten (een apparaat wordt maar één keer geplaatst)
 Copper bar cutting list	Zaaglijst koperrails
-Copper bars	Koperrails
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Correction of the time estimate	Correctie van de tijdschatting
@@ -380,7 +379,6 @@ Highest ambient temperature in °C	Hoogste omgevingstemperatuur in °C
 Highest device above the floor (0: not checked)	Hoogste apparaat boven de vloer (0: niet gecontroleerd)
 Highest inside temperature in °C	Hoogste binnentemperatuur in °C
 Highest three-phase short-circuit current at the supply in kA	Hoogste driefasige kortsluitstroom bij de voeding in kA
-Holes: segment:distance:diameter, e.g. 0:20:9; 2:30:11	Boringen: segment:afstand:diameter, bijv. 0:20:9; 2:30:11
 Horizontal alignment: left, center or right	Horizontale uitlijning: left, center of right
 Horizontal pitch of the pattern in mm	Horizontale steek van het patroon in mm
 Hose colour	Slangkleur

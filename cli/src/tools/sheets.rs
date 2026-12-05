@@ -1,9 +1,10 @@
-//! Sheet tools: document pages with embedded files and pictures of title blocks.
+//! Sheet tools: document pages with embedded files, pictures of title blocks and title
+//! blocks from DXF or DWG files.
 
 use super::common::*;
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::document;
+use openecraft_core::{document, dwg};
 use openecraft_core::forms::{self, FormItem, Picture};
 use openecraft_core::geom::p;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -42,6 +43,19 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         run: add_title_block_image,
     },
+    Tool {
+        name: "title_block_from_file",
+        help: tr_const!("Makes a title block of the project from a DXF or DWG file (as title_block_from_dxf, which takes the content of a DXF file)"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the title block (one of the project's own is replaced)")),
+            param("path", Kind::Str, tr_const!("DXF or DWG file")),
+            optional("block", Kind::Str, tr_const!("Block of the drawing that holds the title block (default: the drawing itself)")),
+            optional("map", Kind::Str, tr_const!("Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)")),
+            optional("area", Kind::Str, tr_const!("Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)")),
+        ],
+        needs_project: true,
+        run: title_block_from_file,
+    },
 ];
 
 /// A PNG or JPEG file as a picture of a title block or the project logo.
@@ -66,6 +80,18 @@ fn add_title_block_image(s: &mut Session, a: &Args) -> Result<Value, String> {
     let file = picture.as_ref().map(|p| p.file.name.clone());
     f.items.push(FormItem::image(p(x, y), p(x + w, y + h), picture));
     Ok(json!({ "title_block": name, "items": f.items.len(), "file": file }))
+}
+
+/// A DXF or DWG file by its content: the command of the sheets plugin takes the
+/// content of a DXF file, this tool the file.
+fn title_block_from_file(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("path");
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    let text = if dwg::is_dwg(&bytes) { dwg::to_dxf(&bytes)? } else { String::from_utf8_lossy(&bytes).into_owned() };
+    let mut args = a.0.clone();
+    args.remove("path");
+    args.insert("content".into(), json!(text));
+    openecraft_api::builtin::sheets::title_block_from_dxf(s.project_mut()?, &Args(&args))
 }
 
 fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {

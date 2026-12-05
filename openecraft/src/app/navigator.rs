@@ -327,7 +327,7 @@ impl App {
                     }
                 });
             }
-            if self.remote.shared.is_some() {
+            if self.front_shared().is_some() {
                 ui.separator();
                 if let Some((t, release)) = self.page_lock_menu(ui, pg.id) {
                     action = PageAction::Lock(t, release);

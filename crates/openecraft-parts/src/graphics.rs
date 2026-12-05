@@ -598,6 +598,12 @@ const NOT_DRAWN: [&str; 6] = ["defs", "clipPath", "mask", "pattern", "marker", "
 /// drawing exported from a CAD program lies somewhere on a sheet). Elements that are
 /// not visible are left out: without a stroke and without a fill, or with a white one.
 pub fn parse_svg(text: &str) -> Result<Model2d, String> {
+    parse_svg_with(text, |_| true)
+}
+
+/// [`parse_svg`], keeping only the fills whose paint (lower case, as written: `#eee`,
+/// `black`, `rgb(…)`) `solid` accepts; the other filled shapes become their outlines.
+pub fn parse_svg_with(text: &str, solid: impl Fn(&str) -> bool) -> Result<Model2d, String> {
     let svg_start = text.find("<svg").ok_or("not an SVG file")?;
     let svg_end = text[svg_start..].find('>').ok_or("broken <svg> element")? + svg_start;
     let root = attributes(&text[svg_start + 1..svg_end]);
@@ -657,6 +663,7 @@ pub fn parse_svg(text: &str) -> Result<Model2d, String> {
         if stroke.as_deref() == Some("none") && !filled {
             continue;
         }
+        let filled = filled && fill.as_deref().is_some_and(&solid);
         let at = |x: f32, y: f32| apply(&m, [x, y]);
         // Lengths along the axes of the element; equal ones at a right angle keep circles round.
         let (scale_x, scale_y) = (m[0].hypot(m[1]), m[2].hypot(m[3]));
