@@ -20,7 +20,6 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
-openecraft-core ─► openecraft-store-sqlite (ProjectStore in SQLite, native only; also i18n for its error texts)
 openecraft-core ─► openecraft-view (read-only project views) ─► editor, project-server
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
@@ -214,12 +213,13 @@ Layers, bottom up (a module may use its own layer and the layers below):
    project's library, one pretty JSON file each), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
-   manifest with name, format, layout, project ID and standards, `project.oecdb` (the rows: index, pages and records, through `store::database`, which an application registers; `openecraft-store-sqlite` implements it, the browser keeps its files), `documents/`, `models/` and `library/general/<kind>/<stem>.json`
+   manifest with name, format, layout, project ID and standards, `project.json`,
+   `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
    for parts, symbols, title blocks, plot frames, report schemes and macros, `FOLDER_LAYOUT` 2 once library files
    exist; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 3, versions 1 and 2 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;
-   the SQLite backend lives in `openecraft-store-sqlite`; the desktop editor and the command line register it, a folder of split files converts on open after a backup, `.oecz` still holds the split rows),
+   there is no database store: the files are the project, ADR 0015),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
