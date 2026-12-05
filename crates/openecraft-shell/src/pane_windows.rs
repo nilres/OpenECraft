@@ -267,6 +267,12 @@ impl PaneWindows {
         }
     }
 
+    /// Closes the window `id` with its panes (the close button of the window), like the
+    /// close buttons of its tabs: none of them goes back into the main window.
+    pub fn discard(&mut self, id: u32) {
+        self.list.retain(|w| w.id != id);
+    }
+
     /// Closes every window (Reset pane layout, Gather windows of a missing monitor).
     pub fn close_all(&mut self, main: &mut Tree<Pane>) {
         for id in self.ids() {
