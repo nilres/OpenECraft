@@ -1746,6 +1746,7 @@ Switches / Sensors	开关 / 传感器
 Switches, pushbuttons	开关、按钮
 Switching frequency	开关频率
 Switching output	开关输出
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	符号作为单独的线条和文字，而不是以设备标识和连接点为属性的块
 Syntax error in the formula at {}	公式在 {} 处有语法错误
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
 Tabloid landscape	Tabloid 横向

@@ -1808,6 +1808,7 @@ Switches / Sensors	Kapcsolók / érzékelők
 Switches, pushbuttons	Kapcsolók, nyomógombok
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
 Tabloid landscape	Tabloid fekvő

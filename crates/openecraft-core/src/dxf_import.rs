@@ -513,6 +513,8 @@ fn entities(d: &Drawing, ents: &[Entity], tf: Tf, depth: usize, layer0: &str, ou
                 let pts = [point(e, 10), point(e, 11), point(e, 13), point(e, 12)];
                 polyline(&mut geo, &pts, true, dash);
             }
+            // Invisible attributes are data, not drawing.
+            "ATTRIB" if num(e, 70, 0.0) as i32 & 1 != 0 => {}
             "TEXT" | "ATTRIB" => {
                 let h = num(e, 40, 2.5);
                 let aligned = num(e, 72, 0.0) != 0.0 || num(e, 73, 0.0) != 0.0;

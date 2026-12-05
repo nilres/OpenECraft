@@ -1773,6 +1773,7 @@ Switches / Sensors	スイッチ / センサー
 Switches, pushbuttons	スイッチ、押しボタン
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	記号を、機器記号と接続点を属性として持つブロックではなく、個別の線とテキストとして出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
 Tabloid landscape	Tabloid 横

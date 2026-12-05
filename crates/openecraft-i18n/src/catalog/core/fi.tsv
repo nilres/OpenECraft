@@ -1808,6 +1808,7 @@ Switches / Sensors	Kytkimet / anturit
 Switches, pushbuttons	Kytkimet, painikkeet
 Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolit erillisinä viivoina ja teksteinä lohkojen sijaan, joissa laitetunnukset ja liitäntäpisteet ovat attribuutteja
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
 Tabloid landscape	Tabloid vaaka

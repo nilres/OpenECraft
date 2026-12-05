@@ -12,7 +12,10 @@ Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift 
 geschrieben, durchsuchbar und kopierbar, **DXF** (R12, Layer nach Art) und **DWG**
 (AutoCAD 2004, dieselbe Zeichnung) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
-Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, SVG je Seite, druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
+Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004; jedes Symbol
+ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
+Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
+Linien und Texte stattdessen), SVG je Seite, druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,
 Stiftkabelschuh, Flachstecker oder Flachsteckhülse) mit ihren Artikeln, eine

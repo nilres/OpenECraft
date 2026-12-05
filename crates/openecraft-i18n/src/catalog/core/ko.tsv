@@ -1752,6 +1752,7 @@ Switches / Sensors	스위치 / 센서
 Switches, pushbuttons	스위치, 푸시버튼
 Switching frequency	개폐 빈도
 Switching output	스위칭 출력
+Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	기호를 장치 태그와 연결점을 속성으로 가진 블록 대신 개별 선과 텍스트로 내보내기
 Syntax error in the formula at {}	수식의 {}에 구문 오류가 있습니다
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	페이지 {}의 T분기점이 연결선과 맞지 않습니다: 그 방향으로 하나, 가로로 둘의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Tabloid landscape	Tabloid 가로

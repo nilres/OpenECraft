@@ -321,3 +321,33 @@ fn layers_of_an_own_export_come_back() {
         assert!(prj.pages[r.page].texts.iter().all(|t| t.layer.is_empty()));
     }
 }
+
+#[test]
+fn symbols_as_blocks_come_back_like_exploded_ones() {
+    let demo = demo_project();
+    let an = crate::analysis::Analysis::with_builtin(&demo);
+    let page = demo.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+    let (blocks, a) = import(&crate::dxf::pages_dxf_with(&demo, &an, &[page], true), true);
+    let (exploded, b) = import(&crate::dxf::pages_dxf_with(&demo, &an, &[page], false), true);
+    assert_eq!((a.lines, a.shapes, a.texts), (b.lines, b.shapes, b.texts));
+    let texts = |prj: &Project, page: usize| {
+        let mut t: Vec<String> = prj.pages[page].texts.iter().map(|t| format!("{} {:.1} {:.1}", t.text, t.pos.x, t.pos.y)).collect();
+        t.sort();
+        t
+    };
+    // The hidden attributes (full tag, symbol) are no texts of the page.
+    assert_eq!(texts(&blocks, a.page), texts(&exploded, b.page));
+}
+
+#[test]
+fn invisible_attributes_are_left_out() {
+    let text = dxf(
+        "",
+        "0 BLOCK\n8 0\n2 B\n70 2\n10 0\n20 0\n0 LINE\n8 0\n10 0\n20 0\n11 10\n21 0\n0 ENDBLK",
+        "0 INSERT\n8 0\n66 1\n2 B\n10 0\n20 0\n0 ATTRIB\n8 0\n10 0\n20 5\n40 2.5\n1 shown\n2 A\n70 0\n0 ATTRIB\n8 0\n10 0\n20 8\n40 2.5\n1 hidden\n2 H\n70 1\n0 SEQEND\n8 0",
+    );
+    let (prj, r) = import(&text, false);
+    let texts: Vec<&str> = prj.pages[r.page].texts.iter().map(|t| t.text.as_str()).collect();
+    assert_eq!(texts, ["shown"]);
+    assert_eq!(r.lines, 1);
+}

@@ -14,7 +14,10 @@ un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibl
 **DXF** (R12, calques par type) et **DWG** (AutoCAD 2004, le même dessin) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
 présentation de l'espace papier par page, nommée d'après la page, avec son format de
-papier, dans un DXF ou un DWG d'AutoCAD 2004, SVG par page, HTML imprimable, liste de fils pour la
+papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
+avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
+attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
+place), SVG par page, HTML imprimable, liste de fils pour la
 production (CSV avec numéros de fil, extrémités, couleur, section, longueur routée,
 longueur de dénudage et terminaison des deux extrémités (embout selon DIN 46228-4,
 embout double, cosse à oeil, à fourche, à broche, languette mâle ou clip femelle)
