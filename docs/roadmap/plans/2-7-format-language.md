@@ -2,7 +2,7 @@
 
 Roadmap item [2.7](../phase-2-object-model.md#2-7) (size L, needs 0.14 and 2.6). Decision:
 [ADR 0007](../../adr/0007-format-language.md). Design: [properties.md](../../architecture/properties.md#block-properties-and-formats),
-[queries.md](../../architecture/queries.md#evaluating-block-properties). Lane B owns it ([progress](../progress/README.md)).
+[queries.md](../../architecture/queries.md#evaluating-block-properties).
 Cited code is `arch/next` at `249fa02e`. Address functions, `error()` and freeze to literal are item
 [2.32](../phase-2-object-model.md#2-32), not this plan.
 
@@ -25,7 +25,7 @@ edits the same tree. Roadmap done-when, made concrete:
 **State on `arch/next` `0f05c9ad` (2026-12-03).** PR 1 is merged (#84): the language core is
 `crates/openecraft-base/src/format_lang/` (`lex`, `parse`, `eval`, `print`, `value`, `suite.txt`, about 3,000 lines),
 with the step budget, and `formula.rs` is now the template dialect on top of it (`Dialect`, `Resolve`). PR 2 (#90,
-`FormatDef` on `PropDef`) is reviewed and waits in lane B. The list below is the state before PR 1 (`249fa02e`), kept
+`FormatDef` on `PropDef`) is reviewed and waits to be merged. The list below is the state before PR 1 (`249fa02e`), kept
 for the steps that still cite it.
 
 - `crates/openecraft-base/src/formula.rs` (362 lines, tests in `formula/tests.rs`): the formulas of project templates.
@@ -98,8 +98,8 @@ for the steps that still cite it.
     project (`property_db`) and local (a table literal in the format). `replace(value, "colours")` looks local,
     project, global; a table may say it falls back to the next level.
 12. **Incremental recompute uses `openecraft-query`,** not a second reverse index. The evaluator records reads as
-    `(ObjectId, PropId, index)` and set keys from PR 2 on. PR 7 turns them into query inputs together with lane A
-    (2.4 D2).
+    `(ObjectId, PropId, index)` and set keys from PR 2 on. PR 7 turns them into query inputs together with
+    2.4 D2.
 13. **Where formats live and what wins:** on the definition (library or project) in this item. For a property with
     a format, an own value wins only where its `override_levels` allow one at that object (2.32 freeze relies on
     that); otherwise the format gives the value and the device, symbol, part, page and default levels are not asked.
@@ -107,7 +107,7 @@ for the steps that still cite it.
     own levels.
 14. **Plugin functions** need a new extension point (`Registry`, `external.rs`, `docs/plugins.md`, `API_VERSION`
     review). Base keeps a function table from PR 1 so this is an addition later; the extension point is deferred to
-    2.12 (lane A) unless the maintainer wants it here (open question 3).
+    2.12 unless the maintainer wants it here (open question 3).
 
 ## Pull requests
 
@@ -185,7 +185,7 @@ Each PR is mergeable alone and keeps every existing test green.
   compile time; local, project and global lookup order and fall-through; size of the web build noted in the PR.
 - Done when: regex and replacement suite cases pass on native and wasm.
 
-### PR 7: Incremental recompute (M, with lane A as 2.4 D2)
+### PR 7: Incremental recompute (M, with 2.4 D2)
 - Scope: a query `block_value(ObjectId, PropId)` in the session's `Db`; the reads recorded since PR 2 become
   property-level and set inputs; edits mark exactly the dependents; early cut-off when a value is unchanged; cancelled
   when a newer edit arrives. Visible-first and large changes as a job wait for 1.3 and 2.5.
@@ -210,7 +210,7 @@ Each PR is mergeable alone and keeps every existing test green.
 ## Order and parallelism
 
 PR 1, then PR 2 (the done-whens land here). PRs 3, 4, 5 and 6 can go in any order after 2, one at a time to avoid
-conflicts in `suite.txt` and `block_format.rs`. PR 7 waits for lane A (2.4 C3, D1). PR 8 after 3 (cost shown) and
+conflicts in `suite.txt` and `block_format.rs`. PR 7 waits for 2.4 C3 and D1. PR 8 after 3 (cost shown) and
 can start after 2. Per category, symbol and object formats follow once 2.14 (#62) is merged, as a small PR on
 override levels. 2.32 (address functions, `error()`, freeze) follows PR 4. 2.24 and the report, numbering and
 label consumers move to formats in their own items.
@@ -230,7 +230,7 @@ label consumers move to formats in their own items.
 
 - **Scope:** the function list is long. PR 4 may split by area if it grows past M; PR 2 is the most likely to reach
   L and then splits off the API command.
-- **Hot files:** `properties.rs`, `schema.rs`, `model/properties.rs` are also touched by 2.8, 2.14 and 2.45 (lane A
+- **Hot files:** `properties.rs`, `schema.rs`, `model/properties.rs` are also touched by 2.8, 2.14 and 2.45 (which
   splits core). Rebase daily; take 2.45's moves before starting PR 2.
 - **Speed:** evaluating formats inside `properties::get` before PR 7 recomputes on every read. Mitigate with the program
   cache of PR 3 and a per-analysis memo; measure with `cargo bench -p openecraft-core --bench speed`.

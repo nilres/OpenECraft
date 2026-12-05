@@ -2,12 +2,12 @@
 
 Roadmap item [2.2](../phase-2-object-model.md#2-2) (size M there, needs 2.1). Design:
 [standards.md](../../architecture/standards.md#structure-identifiers), [object-model.md](../../architecture/object-model.md),
-[versions.md](../../architecture/versions.md). Lane B owns it ([progress](../progress/README.md)). Cited code is
+[versions.md](../../architecture/versions.md). Cited code is
 `arch/next` at `2fb973b5`, read and not run. **Assumption** marks what was not verified in code.
 
 ## Result in short: split it
 
-2.2 is not M. The structure part is M; the tag part is L to XL and collides with running work of lane A.
+2.2 is not M. The structure part is M; the tag part is L to XL and collides with the running work on 2.3.
 
 - **2.2a, now (4 pull requests):** the identifiers become rows with hidden IDs; pages, boxes and settings refer to them.
 - **2.2b, after the last pull request of 2.3 (5 pull requests):** device tags become identifier IDs plus the own name.
@@ -50,7 +50,7 @@ Paths are in `crates/openecraft-core/src/` unless a crate is named.
   classifies by tag; `device_boxes.rs` joins functions by equal tag; `page_tree.rs` reads `Dt::of_page`.
 - **Operations:** `TypedOp::Device` is keyed by tag; `PropRef::SymbolTag` and the page aspects carry text; `Structures`
   goes through `SetField`. `rename_device`, `rename_structure`, `set_page` and structure boxes use `legacy_edit`.
-  [Lane A](../progress/lane-a.md) notes that the last three "wait on id-keyed device ops".
+  The last three wait on id-keyed device ops.
 - **Stores:** in `RULES` of `storage.rs` `structures` is one file; `devices`, `strips`, `plugs`, `plc_cards` are
   `Rule::Map`, one record per tag. The SQLite store of 3.1 PR 10 holds the same records (`records(field, key, json)`)
   until 3.24 converts it back to files.
@@ -69,7 +69,7 @@ levels, references instead of text, a device key other than the tag.
   `combiner` of the solar arrays. After a rename these point to a device that is gone.
 - `ops::check_tag` refuses a tag starting with `#`, and `structure::parse_designation` such a designation.
 - `PropRef::PAGE` (`engine/object.rs`) has no `==` and no `#`: a changed `Page.assignment` or `Page.other` falls back to
-  a whole-field `SetField` (`Op::Legacy` is gone since 2.3 PR 16), or is an error in `Ctx::edit`. Lane A's file: tell lane A.
+  a whole-field `SetField` (`Op::Legacy` is gone since 2.3 PR 16), or is an error in `Ctx::edit`. A file of 2.3: tell its author.
 - `Dt::parse` keeps the last of a repeated aspect (`=A1=B2` gives `=B2`): such a tag cannot be rebuilt from its parts.
 
 ## Size: counts
@@ -161,15 +161,15 @@ within its limits and opening 1,000 pages is at most 3 % slower; measured in PR 
 
 ## Pull requests
 
-Each merges alone, with the gates of the [fast loop](../progress/README.md). Lane B builds. "With A" or "with C": that
-lane owns a file named there and reviews that part.
+Each merges alone, after the full checks. "With A" (2.3, 2.4) or "with C" (storage): the author of that work owns a
+file named there and reviews that part.
 
 ### 2.2a: identifiers, now
 
 **PR 1 (S). List of tag fields, missed renames.** `structure/tag_fields.rs` (new): one function visits every model field
 that holds a tag, a `tag:pin` key, a structure identifier or a pattern of one. `rename_device` uses it. Files:
 `structure.rs`, `ops.rs` (with A). Tests: rename every device and every level of every example, then no text outside the
-exceptions names the old tag; `#` tags pass. Done when: the four defects are fixed or handed to lane A. No format change.
+exceptions names the old tag; `#` tags pass. Done when: the four defects are fixed or handed to the author of 2.3. No format change.
 
 **PR 2 (M). Segment rows.** `model/structure.rs`, `structure/segments.rs` (new), `identity.rs`, `collab.rs`, `verify.rs`,
 `archive.rs` (next free `FORMAT`, 5 today, fixture `format4.oec`). Rows replace `entries` and are synced from the texts as
@@ -214,15 +214,15 @@ entry of the list of 2.2a PR 1 is an ID, a pattern or a named exception.
 
 ## Order and what waits
 
-- **Now:** 2.2a PR 1 and PR 2. The pushed branches of #85 and #86 do not touch `ops.rs`; PR 1 still tells lane A first.
+- **Now:** 2.2a PR 1 and PR 2. The pushed branches of #85 and #86 do not touch `ops.rs`; PR 1 still tells the author of 2.3 first.
 - **After #87** (2.4 C1b, change sets into the query databases): 2.2a PR 3, then PR 4.
 - **After the last pull request of 2.3: all of 2.2b.** The area pull requests rewrite the same functions, and text and ID
   stay equal only when every write is an op. 2.2b PR 5 also needs 3.2 (one suite over every store).
-- **Lane A, inside 2.3:** id-keyed device ops (`RenameDevice { id, before, after }`) over today's `device_ids`. They do not
+- **Inside 2.3:** id-keyed device ops (`RenameDevice { id, before, after }`) over today's `device_ids`. They do not
   need 2.2, 2.3 waits for them, and 2.2b builds on them. Neither item may wait for the other here.
 - **Before a persisted operation log** (3.26 journal, 3.15 history): a log with tag texts would break the done-when.
 - **Before 2.19**, which needs the device ID on a function: 2.2b PR 3 is its first step. 2.2b is no item "from 2.19 on", so
-  the spine rule does not block it; it runs beside 2.4 C2 and C3 only if lane A agrees.
+  the spine rule does not block it; it runs beside 2.4 C2 and C3 only if the author of 2.4 agrees.
 
 ## Risks
 
@@ -237,12 +237,12 @@ entry of the list of 2.2a PR 1 is an ID, a pattern or a named exception.
 
 ## Open questions for the maintainer
 
-The recommended option is first; lane B builds with it until answered.
+The recommended option is first; the work goes on with it until answered.
 
 1. "No tag stored as text": the persisted forms, with readable text derived in memory (keeps about 1,000 read sites), or
    also no text field in memory (much more work, and 2.19 changes the same readers again)?
 2. Older versions: no text copy, so they open the file read-only without structure, or a copy for them, which breaks the
-   done-when? Related: the `BASE_FORMAT` question of [lane A](../progress/lane-a.md).
+   done-when? Related: the open `BASE_FORMAT` question.
 3. Page codes such as `&EFS`: text until 4.6, as they are no part of a device tag, or segments now?
 4. 2.2b: a step of its own right after 2.3, or part of 2.19, with tags as text until then?
 5. Roadmap: 2.2 stays for 2.2a (M) and 2.2b gets an item of its own (L), or one row with size L? This plan changes no row.
