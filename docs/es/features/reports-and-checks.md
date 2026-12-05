@@ -42,6 +42,18 @@ también los sistemas de pletinas. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 
+**Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
+de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su
+número, su longitud desarrollada, el número de pliegues, taladros y agujeros rasgados, y
+sus problemas. En una página de informe es un dibujo para el taller, dos pletinas por
+página: de cada pletina su desarrollo con el contorno, las líneas de pliegue, los
+taladros y agujeros rasgados con sus tamaños, acotados desde el inicio de la pletina y
+desde su borde inferior, la forma doblada con la longitud exterior de cada tramo, y los pliegues con su ángulo, su sentido
+(hacia arriba o abajo, de canto hacia el borde superior o inferior), su radio y su
+posición en el orden en que se hacen; un formulario de informe sin *graphic* muestra la
+lista en su lugar. La página figura en las exportaciones PDF y DXF como toda página de
+informe.
+
 El cable vendido por metros necesita una longitud positiva para su cantidad de material.
 Una longitud que falta se muestra como `?`; si otros cables de ese artículo tienen
 longitudes, la fila muestra la cantidad conocida más `?`. Los precios y la suma del
@@ -114,7 +126,19 @@ tablas de revisiones con `{rev.1.name}`, `{rev.2.name}` …, propiedades de usua
 `{prop:Name}` …) e imágenes, editados en el editor de cajetines y compartidos como
 archivos; uno por proyecto con una sustitución por página (integrados: Standard,
 Compact, None). Los textos pueden estar en negrita, en cursiva y girados (p. ej. 90°
-para textos que van hacia arriba). Un elemento de imagen conserva su propia imagen
+para textos que van hacia arriba) y tener un factor de anchura (0,8: la letra estrecha de
+los cajetines de CAD); una anchura máxima reduce los valores más largos, medidos con las
+anchuras de las letras tal como las dibujan las exportaciones PDF y SVG. Un cajetín
+puede leerse de un dibujo DXF o DWG (`title_block_from_dxf` con el contenido de un
+archivo DXF, `title_block_from_file` en la línea de comandos): las líneas (con sus
+grosores), polilíneas y textos (alineación, altura, factor de anchura) de un bloque o del
+dibujo dentro de un rectángulo, las líneas que lo sobrepasan cortadas en sus bordes, los
+atributos como los marcadores de posición dados para sus etiquetas
+(`DRAWINGTITLE1={page.description}`), los bloques anidados descompuestos y las capas que
+no se trazan omitidas. Un rectángulo más bajo que el área del cajetín se coloca abajo a
+la derecha de ella; uno más alto necesita su altura como altura del cajetín del marco
+(`set_frame title_height=…`). Un elemento de
+imagen conserva su propia imagen
 (PNG, JPEG, p. ej. el logotipo de la empresa, que viaja con el archivo de cajetines) o
 muestra el logotipo del proyecto de *Propiedades del proyecto › Logotipo* (p. ej. el del
 cliente, distinto en cada proyecto), ajustado a su rectángulo con su relación de
@@ -136,6 +160,11 @@ propio, si no el de su tipo de página (*Cajetín por tipo de página*), el de s
 (p. ej. uno más estrecho para A4 vertical) o el predeterminado del proyecto.
 `{rev.status}`, `{rev.approved_by}` y `{rev.approved_date}` muestran el estado del flujo
 de trabajo de revisiones y quién aprobó la última revisión.
+**Marcos de impresión**: fijan el papel, la distancia del marco al borde del papel
+(izquierda y derecha, arriba y abajo por separado si hace falta), las columnas y filas de
+las referencias cruzadas y sus bandas, también repetidas a la derecha del área de dibujo
+y debajo de ella (*Rótulos de filas también a la derecha*, *Rótulos de columnas también
+abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`).
 **Sello**: un texto grande que cruza cada página y sigue el flujo de trabajo de
 revisiones, p. ej. BORRADOR mientras se prepara una revisión, PARA APROBACIÓN en
 revisión, nada (o SEGÚN CONSTRUCCIÓN) cuando está liberada (*Formularios › Cajetines ›

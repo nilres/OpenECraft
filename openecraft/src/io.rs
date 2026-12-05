@@ -61,6 +61,8 @@ pub enum Purpose {
     FormImage,
     /// The fallback image of the part picture selected in the symbol editor.
     SymbolPicture,
+    /// A picture or SVG drawing to make a new user symbol of in the symbol editor.
+    SymbolImage,
     /// The logo of the project.
     Logo,
     /// Page templates (JSON) to add to the project.
@@ -121,6 +123,7 @@ impl FileKind for Purpose {
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),
             Purpose::Image | Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
+            Purpose::SymbolImage => (tr("Images (PNG, JPEG, SVG)"), &["png", "jpg", "jpeg", "svg"]),
             Purpose::Document => (tr("Documents"), &["pdf", "docx", "doc", "xlsx", "xls", "pptx", "odt", "ods", "png", "jpg", "jpeg", "txt", "*"]),
             Purpose::Table(_) => (tr("CSV or Excel"), &["csv", "txt", "xlsx"]),
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),

@@ -50,7 +50,7 @@ This file is the history up to 2026-12-01, when the work split into three lanes;
 
 Work continues on three computers, one lane each. State, claims, rules and the waiting questions are in
 [progress/README.md](progress/README.md) and the lane files there. The workflow script is
-[tools/phase-items.js](tools/phase-items.js).
+[tools/phase-items.js](https://github.com/Wildness7471/OpenECraft/blob/docs/architecture-first/docs/roadmap/tools/phase-items.js).
 
 ## How the work runs
 

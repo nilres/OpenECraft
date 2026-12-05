@@ -79,8 +79,10 @@ fn import_drawing(s: &mut Session, a: &Args) -> Result<Value, String> {
     let r = dwg::import_drawing(prj, &bytes, &description, after, dxf_import::DxfOptions { fit, symbols })?;
     let mut v = page_json(&prj.pages[r.page]);
     v["lines"] = json!(r.lines);
+    v["shapes"] = json!(r.shapes);
     v["texts"] = json!(r.texts);
     v["symbols"] = json!(r.symbols);
+    v["layers"] = json!(r.layers);
     v["scale"] = json!(r.scale);
     v["source_bounds"] = json!({ "min": r.source_min, "max": r.source_max });
     v["page_origin"] = json!(r.page_origin);

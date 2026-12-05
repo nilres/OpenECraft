@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Tažením otáčíte, posouváním přibližujete.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Nakreslete schéma a v nabídce Spojení › Potenciály přidělte potenciálům barvu a průřez vodiče.
 Drawing (DXF or DWG)	Výkres (DXF nebo DWG)
 Drawing electrical schematics with a collection of symbols	Kreslení elektrických schémat se sbírkou symbolů
+Drawing elements	Prvky výkresu
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Výkresy: soubory DXF a DWG se importují jako grafika na stránku schématu a každou stránku lze exportovat jako DXF nebo DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Nakresleno exportem SVG programu OpenECraft, tak jak je projekt dodáván.
 EDZ and parts file viewer	Prohlížeč souborů EDZ a souborů artiklů

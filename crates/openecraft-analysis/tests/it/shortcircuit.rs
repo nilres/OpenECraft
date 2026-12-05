@@ -214,3 +214,28 @@ fn tt_systems_need_a_residual_current_device() {
     assert!((f.limit.unwrap() - 0.2).abs() < 1e-6);
     assert!(messages(&k).contains(&"-F1: a TT system needs a residual current device".to_string()));
 }
+
+#[test]
+fn fuses_beyond_their_curve_disconnect_faster_than_its_shortest_time() {
+    let k = feeder((FnKind::Fuse, "10 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "16 mm²", 2.0);
+    let f = &faults_of(&k)[0];
+    assert!(f.ik_min_end > 2000.0, "{}", f.ik_min_end);
+    assert_eq!((f.time, f.beyond_curve), (openecraft_core::protection::FUSE_MIN_TIME, true));
+    // The checks compare the shortest time: within the limit, the energy at 4 ms.
+    assert!(f.disconnects() && f.withstands());
+    let (e, _) = f.energy.unwrap();
+    assert!((e - f.ik_max_end * f.ik_max_end * openecraft_core::protection::FUSE_MIN_TIME).abs() < 1e-3 * e);
+    let an = openecraft_analysis::checked_analysis(&k.prj);
+    let row = &an.report(&k.prj, ReportKind::ShortCircuit).unwrap().rows[0];
+    assert!(row.contains(&"< 0.004".to_string()), "{row:?}");
+    // A manufacturer's curve ending below 0.5 ms is rounded up, not shown as 0.
+    let k = feeder((FnKind::Fuse, "10 A", "Breaking capacity: 100 kA\nTrip curve max: 2: 100; 10: 0.5; 100: 0.0003"), "16 mm²", 2.0);
+    let f = &faults_of(&k)[0];
+    assert_eq!((f.time, f.beyond_curve), (0.0003, true));
+    let row = &openecraft_analysis::checked_analysis(&k.prj).report(&k.prj, ReportKind::ShortCircuit).unwrap().rows[0];
+    assert!(row.contains(&"< 0.001".to_string()), "{row:?}");
+    // Within the curve the time is shown as before.
+    let k = feeder((FnKind::Fuse, "10 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "1.5 mm²", 60.0);
+    let f = &faults_of(&k)[0];
+    assert!(!f.beyond_curve && f.time > openecraft_core::protection::FUSE_MIN_TIME, "{}", f.time);
+}

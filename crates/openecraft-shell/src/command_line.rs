@@ -52,17 +52,27 @@ pub fn aliases(cmd: Cmd) -> Vec<&'static str> {
     ALIASES.iter().filter(|(_, c)| *c == cmd).map(|(a, _)| *a).collect()
 }
 
+/// What a typed text names: a command of the editor or the command of a plugin with
+/// this index in the names handed to [`matches`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Hit {
+    Cmd(Cmd),
+    Plugin(usize),
+}
+
 /// The commands for the typed `text`, the best first: an alias, then the id (`new_page`,
 /// also typed `new page`), then the start of an id, of an alias or of the title, then a
 /// word of the title or the id, then any text of it. `label` gives the translated
-/// title. Equal matches keep the order of the table.
-pub fn matches(text: &str, label: impl Fn(&Def) -> String) -> Vec<Cmd> {
+/// title; `plugins` are the names of the commands of the plugins (`align_items`), matched
+/// by name the same way after the commands of the editor. Equal matches keep the order of
+/// the tables.
+pub fn matches(text: &str, label: impl Fn(&Def) -> String, plugins: &[&str]) -> Vec<Hit> {
     let q = text.trim().to_lowercase();
     if q.is_empty() {
         return Vec::new();
     }
     let id_q = q.replace(' ', "_");
-    let mut scored: Vec<(u32, Cmd)> = Vec::new();
+    let mut scored: Vec<(u32, Hit)> = Vec::new();
     for d in commands::ALL {
         let title = label(d).to_lowercase();
         let words = || d.id.split('_').chain(title.split(|c: char| !c.is_alphanumeric()));
@@ -83,15 +93,30 @@ pub fn matches(text: &str, label: impl Fn(&Def) -> String) -> Vec<Cmd> {
         } else {
             continue;
         };
-        scored.push((score, d.cmd));
+        scored.push((score, Hit::Cmd(d.cmd)));
+    }
+    for (i, name) in plugins.iter().enumerate() {
+        let name = name.to_lowercase();
+        let score = if name == id_q {
+            950
+        } else if name.starts_with(&id_q) {
+            500
+        } else if name.split('_').any(|w| w.starts_with(&q)) {
+            300
+        } else if name.contains(&id_q) {
+            100
+        } else {
+            continue;
+        };
+        scored.push((score, Hit::Plugin(i)));
     }
     scored.sort_by_key(|(s, _)| std::cmp::Reverse(*s));
     scored.into_iter().map(|(_, c)| c).collect()
 }
 
 /// The command a typed text runs: the best of [`matches`].
-pub fn best(text: &str, label: impl Fn(&Def) -> String) -> Option<Cmd> {
-    matches(text, label).first().copied()
+pub fn best(text: &str, label: impl Fn(&Def) -> String, plugins: &[&str]) -> Option<Hit> {
+    matches(text, label, plugins).first().copied()
 }
 
 #[cfg(test)]

@@ -66,7 +66,7 @@ Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
 Category, e.g. Motors	Kategori, f.eks. Motorer
-Centre	Midte
+Centre point	Centrum
 Centred	Centreret
 Certificates	Certifikater
 Change	Ændring
@@ -117,6 +117,7 @@ Control voltage	Styrespænding
 Controller	Controller
 Cooling	Køling
 Copper	Kobber
+Copper bars	Kobberskinner
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
@@ -778,6 +779,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weight	Vægt
 Width	Bredde
+Width and height must be greater than 0	Bredde og højde skal være større end 0
 Width in mm	Bredde i mm
 Window	Vindue
 Wire	Ledning
