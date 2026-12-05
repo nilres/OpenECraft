@@ -236,6 +236,15 @@ les plans d'usinage et les données CN de la porte comme les découpes des appar
 porte. La découpe de porte d'un article (`Door cutout`) est sa découpe lorsqu'il est
 monté dans la porte, pas devant lui sur la plaque.
 
+Un appareil dont l'article a d'autres plans de perçage (ceux d'un article EPLAN pour le
+raccordement arrière ou tourné de 90°) est monté avec l'un d'eux sous *Plan de perçage*
+dans ses propriétés (`pattern` de `set_panel_item` ; l'élément liste les `patterns` de
+son article) : ses perçages et découpes remplacent ceux de l'article dans la face, avec
+la taille de perçage de l'article là où le plan n'en a pas ; un appareil dans la porte
+garde sa découpe de porte lorsque le plan n'a pas de découpes. Un plan que son article
+n'a pas (ou plus) est percé avec celui de l'article, et les contrôles de fabrication le
+signalent.
+
 La porte est articulée à gauche ou à droite (*Charnières de la porte* dans les
 propriétés de l'armoire, `door_hinge` de `add_enclosure` / `set_enclosure`, donnée
 d'article `Door hinge: right` de l'article d'armoire d'un fabricant) : la vue de la

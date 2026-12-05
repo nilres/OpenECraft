@@ -598,6 +598,12 @@ impl Part {
             .unwrap_or_default()
     }
 
+    /// The further drilling pattern of the part named `name`; none for an empty name.
+    pub fn drilling_pattern(&self, name: &str) -> Option<&DrillingPattern> {
+        let name = name.trim();
+        self.mounting_data.patterns.iter().find(|p| !name.is_empty() && p.name == name)
+    }
+
     /// A mounting / placement value: the typed one, otherwise the line of the technical
     /// data with that key (older parts).
     pub fn data_value(&self, key: &str) -> Option<String> {

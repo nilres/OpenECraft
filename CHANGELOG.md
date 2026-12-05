@@ -76,6 +76,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   which has no door), and the manufacturing checks cover them also in a door with
   nothing mounted in it; a part's door cutout stays its cutout when it is mounted in the
   door. The part editor draws the front cutouts in its preview and has a table of them.
+- **A device fitted with a further drilling pattern of its part** (#417): a device or
+  accessory takes one of the further drilling patterns of its part instead of the
+  part's own (*Drilling pattern* in its properties, `pattern` of `set_panel_item`, the
+  item lists the `patterns` of its part): a circuit breaker for rear connection gets the
+  holes and the stud cutouts of that pattern in the plate, its hole size where the
+  pattern has none. A device in the door keeps its door cutout when the pattern has no
+  cutouts. A part that does not have the pattern (anymore) is drilled with its own, and
+  the manufacturing checks warn about it; changing the part of the item drops a pattern
+  the new part lacks.
 - **EPLAN connection symbols in window macros** (#419): T-nodes, angles and double
   junctions of an EPLAN window macro become T-junctions, corners and crossings of the
   page, interruption points the interruption point symbol with their name (turned

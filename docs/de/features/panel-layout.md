@@ -238,6 +238,15 @@ Bearbeitungsplänen und den NC-Daten der Tür wie die Ausschnitte der Türgerät
 Türausschnitt eines Artikels (`Door cutout`) ist sein Ausschnitt, wenn er in die Tür
 eingebaut wird, nicht vor ihm auf der Platte.
 
+Ein Betriebsmittel, dessen Artikel weitere Bohrbilder hat (die Bohrbilder eines
+EPLAN-Artikels für Anschluss von hinten oder um 90° gedreht), wird unter *Bohrbild* in
+seinen Eigenschaften mit einem davon montiert (`pattern` von `set_panel_item`; das
+Element listet die `patterns` seines Artikels): seine Bohrungen und Ausschnitte ersetzen
+die eigenen des Artikels in der Fläche, mit der Bohrungsgröße des Artikels, wo das
+Bohrbild keine hat; ein Betriebsmittel in der Tür behält seinen Türausschnitt, wenn das
+Bohrbild keine Ausschnitte hat. Ein Bohrbild, das sein Artikel nicht (mehr) hat, wird mit
+dem eigenen des Artikels gebohrt, und die Fertigungsprüfungen warnen davor.
+
 Die Tür ist links oder rechts angeschlagen (*Türanschlag* in den Eigenschaften des
 Gehäuses, `door_hinge` von `add_enclosure` / `set_enclosure`, Artikeldaten
 `Door hinge: right` eines Hersteller-Gehäuseartikels): Die Türansicht zeigt die

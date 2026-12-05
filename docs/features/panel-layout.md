@@ -203,6 +203,14 @@ drilling patterns, the machining plans and the NC data of the door like the cuto
 the door devices. A part's door cutout (`Door cutout`) is its cutout when it is mounted
 in the door, not in front of it on the plate.
 
+A device whose part has further drilling patterns (an EPLAN part's patterns for rear
+connection or turned by 90°) is fitted with one of them under *Drilling pattern* in its
+properties (`pattern` of `set_panel_item`; the item lists the `patterns` of its part):
+its holes and cutouts replace the part's own in the face, with the part's hole size
+where the pattern has none; a device in the door keeps its door cutout when the pattern
+has no cutouts. A pattern its part does not have (anymore) is drilled with the part's
+own, and the manufacturing checks warn about it.
+
 The door is hinged on the left or the right (*Door hinge* in the enclosure's
 properties, `door_hinge` of `add_enclosure` / `set_enclosure`, part data
 `Door hinge: right` of a maker's enclosure part): the door view shows the hinges and

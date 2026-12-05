@@ -201,6 +201,34 @@ fn the_places_an_accessory_fits() {
 }
 
 #[test]
+fn a_device_is_fitted_with_a_drilling_pattern_of_its_part() {
+    use openecraft_core::parts::{DrillingPattern, Part};
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    let mut part = Part { number: "X.CB".into(), width: 90.0, height: 150.0, ..Default::default() };
+    part.mounting_data.patterns = vec![DrillingPattern { name: "REAR".into(), holes: vec![[15.0, 10.0]], ..Default::default() }];
+    prj.parts.push(Part { number: "X.OTHER".into(), ..part.clone() });
+    prj.parts.push(Part { number: "X.PLAIN".into(), mounting_data: Default::default(), ..part.clone() });
+    prj.parts.push(part);
+    let id = prj.new_id();
+    let name = prj.layout.enclosures[0].name.clone();
+    prj.layout.enclosures[0].items.push(PanelItem { id, kind: panel::ItemKind::Device, part: "X.CB".into(), x: 100.0, y: 100.0, w: 90.0, h: 150.0, d: 80.0, ..Default::default() });
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "REAR" })).unwrap();
+    assert_eq!((it["pattern"].as_str(), &it["patterns"]), (Some("REAR"), &json!(["REAR"])));
+    let before = s.project().unwrap().to_json();
+    assert!(run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "TURNED" })).unwrap_err().contains("no drilling pattern TURNED"));
+    assert_eq!(s.project().unwrap().to_json(), before);
+    // Another part with the pattern keeps it, one without drops it.
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.OTHER" })).unwrap();
+    assert_eq!(it["pattern"], "REAR");
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.PLAIN" })).unwrap();
+    assert_eq!((&it["pattern"], &it["patterns"]), (&json!(""), &json!([])));
+    run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.CB", "pattern": "REAR" })).unwrap();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "" })).unwrap();
+    assert_eq!(it["pattern"], "");
+}
+
+#[test]
 fn accessories_items_and_arranging() {
     let mut s = demo();
     let g = run(&mut s, "place_accessory", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25", "face": "bottom", "anchor_x": "center:0", "y": 60 })).unwrap();

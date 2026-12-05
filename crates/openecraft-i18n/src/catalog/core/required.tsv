@@ -566,7 +566,6 @@ Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
 Drill	Bohrer	Foret	Broca
 Drilling	Bohren	Perçage	Taladrado
 Drilling and milling centre	Bohr- und Fräszentrum	Centre de perçage et de fraisage	Centro de taladrado y fresado
-Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drive	Antrieb	Variateur	Accionamiento
 Drive type	Antriebsart	Type d'entraînement	Tipo de transmisión
 Driven by	Angetrieben von	Entraîné par	Accionado por
@@ -2862,6 +2861,7 @@ yellow	gelb	jaune	amarillo
 {}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} ist näher als {} mm am Rand der Montageebene {}	{} : {} est à moins de {} mm du bord du plan de montage {}	{}: {} está a menos de {} mm del borde del plano de montaje {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} ist näher als {} mm am Rand der Montageplatte	{} : {} est à moins de {} mm du bord de la plaque de montage	{}: {} está a menos de {} mm del borde de la placa de montaje
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} liegt näher an {} als dessen Montageabstand von {} mm	{} : {} est plus proche de {} que sa distance de montage de {} mm	{}: {} está más cerca de {} que su distancia de montaje de {} mm
+{}: {} is fitted with drilling pattern {}, which its part {} does not have; it is drilled with the part's own	{}: {} ist mit Bohrbild {} montiert, das sein Artikel {} nicht hat; es wird mit dem eigenen des Artikels gebohrt	{} : {} est monté avec le plan de perçage {}, que son article {} n'a pas ; il est percé avec celui de l'article	{}: {} se monta con el patrón de taladrado {}, que su artículo {} no tiene; se taladra con el propio del artículo
 {}: {} is higher than the ceiling	{}: {} ist höher als die Decke	{} : {} est plus haut que le plafond	{}: {} es más alto que el techo
 {}: {} is higher than the sloped ceiling at its place	{}: {} ist höher als die Dachschräge an seinem Platz	{} : {} est plus haut que le plafond rampant à son emplacement	{}: {} es más alto que el techo inclinado en su lugar
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} liegt im EMV-Abstand von {} ({} mm)	{} : {} se trouve dans la distance CEM de {} ({} mm)	{}: {} está dentro de la distancia CEM de {} ({} mm)

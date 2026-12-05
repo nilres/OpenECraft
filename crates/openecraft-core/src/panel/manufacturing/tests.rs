@@ -38,6 +38,15 @@ fn holes_near_the_edge_and_each_other() {
 }
 
 #[test]
+fn a_drilling_pattern_the_part_does_not_have() {
+    let mut prj = project(vec![PanelItem { part: SCREWED.into(), pattern: "REAR".into(), ..item(1, ItemKind::Device, 100.0, 100.0, 40.0, 40.0) }]);
+    let f = findings(&prj);
+    assert!(f.len() == 1 && f[0].items == [1] && f[0].message.contains("REAR"), "{f:#?}");
+    prj.parts[0].mounting_data.patterns.push(crate::parts::DrillingPattern { name: "REAR".into(), holes: vec![[20.0, 20.0]], ..Default::default() });
+    assert!(findings(&prj).is_empty());
+}
+
+#[test]
 fn cutouts_and_holes() {
     let mut cut = item(1, ItemKind::Cutout, 100.0, 100.0, 50.0, 50.0);
     cut.round = true;
