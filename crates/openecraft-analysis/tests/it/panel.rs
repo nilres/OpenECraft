@@ -51,3 +51,12 @@ fn virtual_wiring_of_demo() {
     let (t, q) = (w.terminals.0.expect("terminal"), w.route.points[0]);
     assert!((t[0] - PLATE_MARGIN - q.x).abs() < 0.01 && (t[1] - PLATE_MARGIN - q.y).abs() < 0.01 && t[2] > PLATE_Z, "{t:?} {q:?}");
 }
+
+#[test]
+fn the_panel_wiring_lists_a_link_between_two_points_of_one_device() {
+    // The conveyor feeds the auxiliary contacts -K1:53 and -K1:83 from 24 V.
+    let prj = openecraft_core::sample::example("conveyor").unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let report = an.report(&prj, openecraft_core::model::ReportKind::PanelWiring).unwrap();
+    assert!(report.rows.iter().any(|r| r.iter().any(|c| c == "-K1:53") && r.iter().any(|c| c == "-K1:83")));
+}

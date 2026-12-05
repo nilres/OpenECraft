@@ -330,15 +330,17 @@ impl App {
                 let items = self.editor.items(&self.session.prj, page);
                 let mut clip = ops::copy(&self.session.prj.pages[page], &items);
                 clip.include_project_data(&self.session.prj);
-                ctx.copy_text(clip.to_text());
-                self.editor.clip = Some(clip);
+                let text = clip.to_text();
+                ctx.copy_text(text.clone());
+                self.editor.copied(clip, text, self.session.prj.pages[page].id);
                 if cmd == Cmd::Cut {
                     self.delete_items(page, &items, "cut");
                 }
             }
             Cmd::Paste => {
                 if let Some(clip) = self.editor.clip.clone() {
-                    let at = self.editor.paste_point();
+                    let text = self.editor.clip_text.clone();
+                    let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
                     self.editor.selection = self.paste_items(page, &clip, at);
                     self.editor.set_tool(Tool::Select);
                     let n = self.editor.selection.len();

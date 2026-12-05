@@ -38,6 +38,16 @@ with the panel rule *Busbar systems in the duct and rail totals*
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 
+**Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
+copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
+number of bends, holes and slotted holes, and their problems. On a report page it is a
+drawing for the workshop, two bars a page: per bar its flat pattern with the outline,
+the bend lines, the holes and slots with their sizes, dimensioned from the start of the
+bar and from its lower edge, the bent shape with the outer length of each segment, and the bends with angle, direction (up or
+down, edgewise to the upper or lower edge), radius and place in the order they are made;
+a report form without *graphic* shows the list instead. The page is in the PDF and DXF
+exports like every report page.
+
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row
 shows the known quantity plus `?`. Prices and the report sum also indicate the
@@ -101,7 +111,18 @@ Title blocks are lists of lines, rectangles, texts with placeholders
 revision tables with `{rev.1.name}`, `{rev.2.name}` …, user properties `{prop:Name}` …)
 and images, edited in the title block editor and shared as files; one per project with an
 override per page (built-in: Standard, Compact, None). Texts can be bold, italic and
-rotated (e.g. 90° for texts running upwards). An image element keeps its own picture
+rotated (e.g. 90° for texts running upwards) and have a width factor (0.8: the narrow
+lettering of CAD title blocks); a maximum width shrinks longer values, measured with
+the widths of the letters as the PDF and SVG exports draw them. A title block can be
+read from a DXF or DWG drawing (`title_block_from_dxf` with the content of a DXF file,
+`title_block_from_file` on the command line): the lines (with their weights), polylines
+and texts (alignment, height, width factor) of a block or of the drawing inside a
+rectangle, lines running over it cut at its edges, attributes as the placeholders given
+for their tags (`DRAWINGTITLE1={page.description}`), nested blocks exploded, layers that
+are not plotted left out. A rectangle lower than the title block area sits at its bottom
+right; a higher one needs its height as the title block height of the plot frame
+(`set_frame title_height=…`). An image element keeps
+its own picture
 (PNG, JPEG, e.g. the company logo, travelling with the title block file) or shows the
 project logo of *Project properties › Logo* (e.g. the customer's, different in every
 project), fitted into its rectangle with its aspect ratio; the cover page shows the
@@ -120,6 +141,11 @@ own, else the one of its page type (*Title block by page type*), of its plot fra
 (e.g. a narrower one for A4 portrait), the project default. `{rev.status}`,
 `{rev.approved_by}` and `{rev.approved_date}` show the state of the revision workflow
 and who approved the last revision.
+**Plot frames** set the paper, the distance of the border from the paper edge (left and
+right, top and bottom on their own if needed), the columns and rows of the cross
+references and their strips, also repeated right of the drawing area and below it
+(*Row labels also on the right*, *Column labels also at the bottom*; `set_frame` with
+`margin_y`, `right_strip`, `bottom_strip`).
 **Stamp**: a large text across every page that follows the revision workflow, e.g.
 DRAFT while a revision is prepared, FOR APPROVAL in review, nothing (or AS BUILT) when
 released (*Forms › Title blocks › Stamp*, `set_stamp`).

@@ -74,6 +74,7 @@ Drag to turn, pinch with two fingers to zoom.	拖动旋转，双指捏合缩放�
 Drag to turn, scroll to zoom.	拖动旋转，滚动缩放。
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	绘制原理图，并在“连接 › 电位”中为电位指定导线颜色和截面积。
 Drawing (DXF or DWG)	图纸 (DXF 或 DWG)
+Drawing elements	图形元素
 Drawn by the SVG export of OpenECraft, as the project comes.	由 OpenECraft 的 SVG 导出绘制，与项目随附时的状态一致。
 EDZ and parts file viewer	EDZ 和部件文件查看器
 EDZ archives as manufacturers offer them for download, with the data of their parts.	制造商提供下载的 EDZ 归档，包含其部件的数据。

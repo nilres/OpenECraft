@@ -34,6 +34,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
         terminals: (None, None),
         axes: (None, None),
         legs: Vec::new(),
+        link: false,
     }
 }
 

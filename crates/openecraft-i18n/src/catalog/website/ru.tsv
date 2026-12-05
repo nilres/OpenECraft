@@ -97,6 +97,7 @@ Drag to turn, scroll to zoom.	Перетаскивание поворачива�
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Начертите схему и задайте потенциалам цвет и сечение провода в Соединения › Потенциалы.
 Drawing (DXF or DWG)	Чертёж (DXF или DWG)
 Drawing electrical schematics with a collection of symbols	Рисование электрических схем с набором символов
+Drawing elements	Элементы чертежа
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Чертежи: файлы DXF и DWG импортируются как графика на страницу схемы, и каждую страницу можно экспортировать в DXF или DWG.
 Drawn by the SVG export of OpenECraft, as the project comes.	Нарисовано экспортом SVG программы OpenECraft, в том виде, в каком поставляется проект.
 EDZ and parts file viewer	Просмотр файлов EDZ и файлов изделий

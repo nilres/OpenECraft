@@ -119,3 +119,67 @@ fn updates_keep_the_content_in_place() {
         assert_eq!(prj.pages[pi].symbols[0].pos, before, "update {n}");
     }
 }
+
+/// A macro without wires whose inserting connects two of its three pins (facing right,
+/// facing left, facing right); the third faces an item of the page at (180, 140).
+fn wireless() -> (Project, Macro) {
+    use crate::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:right".into(), pins: vec![UserPin::default()], pin_directions: [(0, 2)].into(), ..Default::default() });
+    let at = |id: u64, x: f32, y: f32, mirror: bool| crate::model::SymbolInst { id, sym: "user:right".into(), pos: p(x, y), mirror, ..Default::default() };
+    prj.pages[0].symbols.push(at(1, 180.0, 140.0, true));
+    prj.next_id = 10;
+    let mut clip = Clip::new();
+    clip.symbols = vec![at(1, 0.0, 0.0, false), at(2, 40.0, 0.0, true), at(3, 0.0, 40.0, false)];
+    (prj, Macro { name: "Window".into(), clip, autoconnect: true, ..Default::default() })
+}
+
+#[test]
+fn automatic_connections_of_a_macro_belong_to_its_box() {
+    let (mut prj, m) = wireless();
+    let ids = place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    // Only the macro's own pins are connected, not the one facing the page's item.
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(wires.len(), 1);
+    assert_eq!((wires[0].a, wires[0].b), (p(100.0, 100.0), p(140.0, 100.0)));
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(b.items.contains(&wires[0].id) && !ids.contains(&wires[0].id));
+    // With the page: the free pin is connected too, outside the box.
+    let (mut prj, m) = wireless();
+    let ids = ops::paste(&mut prj, 0, &m.resolve(&BTreeMap::new()), p(100.0, 100.0));
+    let id = record(&mut prj, 0, &m, &BTreeMap::new(), &ids);
+    assert_eq!(connect(&mut prj, 0, id, &m, &ids, true), 2);
+    let outer = prj.pages[0].wires.iter().find(|w| w.a.x == 180.0 || w.b.x == 180.0).unwrap().id;
+    assert!(!prj.pages[0].macro_boxes[0].items.contains(&outer));
+    // A macro without automatic connections draws none.
+    let mut plain = m.clone();
+    plain.autoconnect = false;
+    let ids = ops::paste(&mut prj, 0, &plain.resolve(&BTreeMap::new()), p(300.0, 300.0));
+    assert_eq!(connect(&mut prj, 0, id, &plain, &ids, true), 0);
+}
+
+#[test]
+fn boxes_with_automatic_connections_are_updated_and_saved_with_their_wires() {
+    let (mut prj, m) = wireless();
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0));
+    // The library moves the left facing pin: the old wire goes, the new one is the box's.
+    let mut moved = m.clone();
+    moved.clip.symbols[1].pos = p(60.0, 0.0);
+    lib.upsert(moved);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(wires.len(), 1);
+    assert_eq!((wires[0].a, wires[0].b), (p(100.0, 100.0), p(160.0, 100.0)));
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(b.items.contains(&wires[0].id));
+    // Saved back, the macro keeps the wire and its automatic connections.
+    save_to_library(&mut prj, 0, b.id, &mut lib).unwrap();
+    let saved = lib.get("Window").unwrap().clone();
+    assert!(saved.autoconnect);
+    assert_eq!(saved.clip.wires.len(), 1);
+    let id = prj.new_id();
+    prj.pages.push(crate::model::Page::new(id, "2", "Copy", crate::model::PageKind::Schematic));
+    place(&mut prj, 1, &saved, &BTreeMap::new(), p(100.0, 100.0));
+    assert_eq!(prj.pages[1].wires.len(), 1, "no second wire beside the saved one");
+}

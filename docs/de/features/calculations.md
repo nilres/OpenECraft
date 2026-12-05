@@ -38,20 +38,22 @@ Schalter).
   `Breaking capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`,
   `Pre-arcing energy`), ersetzt durch die Kennlinien des Herstellers, wo sie angegeben
   sind (`Trip curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01` in Vielfachen
-  von In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Geprüft werden:
-  Ausschaltvermögen gegen den Kurzschlussstrom und Einschaltvermögen gegen dessen
-  Stoßwert (κ aus R/X), Abschaltung beim kleinsten Fehlerstrom am Ende jedes
-  Stromkreises innerhalb der Zeiten der Tabelle 41.1 nach U0 (TN 0,8 / 0,4 / 0,2 /
-  0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s, Verteilerstromkreise 5 s / 1 s; TT:
-  Fehlerstrom-Schutzeinrichtung erforderlich; IT: der zweite Fehler, bei U oder mit
-  verteiltem Neutralleiter bei U0), k²S²-Festigkeit der Kabel, Selektivität zur
+  von In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Die Bänder der Sicherungen
+  enden bei 4 ms, eine Herstellerkurve bei ihrer letzten Zeit: ein Fehlerstrom
+  jenseits davon schaltet schneller ab (`< 0.004` s), die Durchlassenergie wird bei
+  dieser Zeit angesetzt. Geprüft werden: Ausschaltvermögen gegen den Kurzschlussstrom
+  und Einschaltvermögen gegen dessen Stoßwert (κ aus R/X), Abschaltung beim kleinsten
+  Fehlerstrom am Ende jedes Stromkreises innerhalb der Zeiten der Tabelle 41.1 nach U0
+  (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s, Verteilerstromkreise 5 s /
+  1 s; TT: Fehlerstrom-Schutzeinrichtung erforderlich; IT: der zweite Fehler, bei U oder
+  mit verteiltem Neutralleiter bei U0), k²S²-Festigkeit der Kabel, Selektivität zur
   vorgelagerten Einrichtung (voll / teilweise bis zu einem Strom) aus der
   Koordinationstabelle des Herstellers, gG-Sicherungen im Verhältnis 1,6, der
   Schmelzenergie einer vorgelagerten Sicherung oder den Zeit-Strom-Bändern;
   Back-up-Schutz aus der Koordinationstabelle deckt ein zu geringes Ausschaltvermögen
   ab. Die Koordinationstabellen (Selektivitäts- und Back-up-Grenzen in kA nach
-  Artikelnummer) werden im Fenster und mit `coordination_table` bearbeitet.
-  Auswertungen *Kurzschluss und Abschaltung*, *Selektivität* (mit ihrer Grundlage);
+  Artikelnummer) werden im Fenster und mit `coordination_table` bearbeitet. Auswertungen
+  *Kurzschluss und Abschaltung*, *Selektivität* (mit ihrer Grundlage);
 - *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`), die Last jeder Schutzeinrichtung, Bedarf mit dem

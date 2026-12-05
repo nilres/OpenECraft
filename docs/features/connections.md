@@ -153,8 +153,11 @@ moves the junction moves with it.
 While a connection symbol tool is active, the Properties pane (shown again by the tool
 when it was closed) holds the routings of the next symbol to pick from, Tab cycles them and R (Rotate) turns the symbol. A symbol just
 placed is not selected, so these choices only affect the symbols still to place; a
-placed one is changed by selecting it. Where three wires meet already, a T-junction
-takes its direction from them and the chosen routing.
+placed one is changed by selecting it. A T-junction or a corner turns to the wires
+already at its point (on a wire running through it, across that wire) and, with
+*Auto-connect* on, to the most connection points facing it; the preview shows the wires
+it will get. The chosen routing stays, and where several directions do as well, the
+direction of R.
 
 A **corner** (*Insert › Connections › Corner*) is the second connection symbol: two
 wires meeting at a right angle, with four orientations (Tab or R picks the next one while

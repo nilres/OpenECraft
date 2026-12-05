@@ -296,6 +296,7 @@ fn mounting_data(ui: &mut egui::Ui, part: &mut Part) {
         num_row(ui, tr("Power loss"), &mut m.power_loss, " W");
         typed_text_row(ui, &number, tr("Mounting holes"), m, "Mounting holes", HOLES_HINT);
         typed_text_row(ui, &number, tr("Door cutout"), m, "Door cutout", CUTOUT_HINT);
+        typed_text_row(ui, &number, tr("Front cutout"), m, "Front cutout", CUTOUT_HINT);
         typed_text_row(ui, &number, tr("Cutout"), m, "Cutout", CUTOUT_HINT);
         text_row(ui, tr("Fastening"), &mut m.fastening);
         text_row(ui, tr("Faces"), &mut m.faces);
@@ -326,6 +327,8 @@ fn mounting_data(ui: &mut egui::Ui, part: &mut Part) {
     cutout_table(ui, "pcut", &mut part.mounting_data.cutouts);
     ui.label(RichText::new(tr("Door cutouts")).strong().color(DOOR_CUTOUT)).on_hover_text(tr("In the door, when they differ from the cutouts"));
     cutout_table(ui, "pdcut", &mut part.mounting_data.door_cutouts);
+    ui.label(RichText::new(tr("Front cutouts")).strong().color(FRONT_CUTOUT)).on_hover_text(tr("In the door in front of the part when it is mounted on the mounting plate"));
+    cutout_table(ui, "pfcut", &mut part.mounting_data.front_cutouts);
     if openecraft_parts::is_enclosure_body(part) || !part.mounting_data.restricted.is_empty() {
         restricted_table(ui, &mut part.mounting_data.restricted);
     }
@@ -453,12 +456,21 @@ fn cutout_table(ui: &mut egui::Ui, id: &str, list: &mut Vec<PlacedCutout>) {
 /// Colour of the door cutouts in the previews.
 const DOOR_CUTOUT: Color32 = Color32::from_rgb(220, 120, 30);
 
-/// The cutouts of a part (dashed) and its own door cutouts (dotted, orange) in a front
-/// view drawn with `map` (part mm to screen).
+/// Colour of the front cutouts (in the door in front of a part on the plate) in the previews.
+const FRONT_CUTOUT: Color32 = Color32::from_rgb(40, 160, 90);
+
+/// The cutouts the previews draw with their colour and dash length: the part's cutouts
+/// (dashed, `color`), its own door cutouts (dotted, orange) and its front cutouts (long
+/// dashes, green).
+fn preview_cutouts(part: &Part, color: Color32) -> [(Vec<PlacedCutout>, Color32, f32); 3] {
+    let md = &part.mounting_data;
+    [(part.cutouts(false), color, 5.0), (md.door_cutouts.clone(), DOOR_CUTOUT, 2.0), (md.front_cutouts.clone(), FRONT_CUTOUT, 9.0)]
+}
+
+/// The cutouts of [`preview_cutouts`] in a front view drawn with `map` (part mm to screen).
 fn paint_cutouts(painter: &egui::Painter, part: &Part, map: &dyn Fn([f32; 2]) -> Pos2, color: Color32) {
     let (w, h) = (part.width, part.height);
-    let lists = [(part.cutouts(false), color, 5.0), (part.mounting_data.door_cutouts.clone(), DOOR_CUTOUT, 2.0)];
-    for (list, color, dash) in lists {
+    for (list, color, dash) in preview_cutouts(part, color) {
         for c in list {
             let mut pts: Vec<Pos2> = c.outline(w, h).into_iter().map(map).collect();
             if let Some(first) = pts.first().copied() {
@@ -488,7 +500,7 @@ fn mounting_preview(ui: &mut egui::Ui, part: &Part, size: egui::Vec2) {
         }
     };
     part.mounting_data.holes.iter().for_each(|q| include(*q));
-    part.cutouts(false).iter().chain(&part.mounting_data.door_cutouts).flat_map(|c| c.outline(w, h)).for_each(&mut include);
+    preview_cutouts(part, Color32::TRANSPARENT).into_iter().flat_map(|(list, ..)| list).flat_map(|c| c.outline(w, h)).for_each(&mut include);
     let zoom = ((size.x - 24.0) / (hi[0] - lo[0])).min((size.y - 24.0) / (hi[1] - lo[1]));
     let origin = resp.rect.center() - vec2(lo[0] + hi[0], lo[1] + hi[1]) * zoom / 2.0;
     let map = |q: [f32; 2]| origin + vec2(q[0], q[1]) * zoom;
@@ -1560,6 +1572,7 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
             (tr("Mounting holes"), p.data_value("Mounting holes").unwrap_or_default()),
             (tr("Cutout"), p.data_value("Cutout").unwrap_or_default()),
             (tr("Door cutout"), p.data_value("Door cutout").unwrap_or_default()),
+            (tr("Front cutout"), p.data_value("Front cutout").unwrap_or_default()),
             (tr("Clearances"), clearance_summary(&p.mounting_data)),
             (tr("Wire connection"), wire_summary(p)),
         ] {

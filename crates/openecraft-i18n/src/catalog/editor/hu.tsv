@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = a névleges teljesítményhez tartozó tipikus érték
 0: no wrapping	0: nincs tördelés
 1 cable duct	1 kábelcsatorna
+1 connection drawn automatically	1 összeköttetés automatikusan megrajzolva
 1 device	1 készülék
 1 door	1 ajtó
 1 project on the server	1 projekt a kiszolgálón
@@ -113,6 +114,7 @@ Add filter	Szűrő hozzáadása
 Add folder…	Mappa hozzáadása…
 Add group	Csoport hozzáadása
 Add missing parts of the example catalog	A példakatalógus hiányzó alkatrészeinek hozzáadása
+Add pane	Panel hozzáadása
 Add part…	Alkatrész hozzáadása…
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add rule	Szabály hozzáadása
@@ -239,6 +241,7 @@ At the top level	A legfelső szinten
 Attach an enclosure here	Szekrény sorolása ide
 Author	Szerző
 Auto-connect	Automatikus összekötés
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Az automatikus összekötés nem talált szabad csatlakozási pontot a karjaival szemben: rajzolja hozzá a hiányzó vezetékeket, vagy helyezze egy vonalba szabad csatlakozási pontokkal
 Auto-connect selection	Kijelölés automatikus összekötése
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatikus (a potenciáldefinícióból)
@@ -324,6 +327,7 @@ Cancel / select tool / clear selection	Mégse / eszköz kiválasztása / kijelö
 Card	Kártya
 Cards without station: {}	Állomás nélküli kártyák: {}
 Cell temperatures of the strings	A stringek cellahőmérsékletei
+Centre	Közép
 Chain: outgoing points to the next page, incoming points to the previous one	Lánc: kimenő pontok a következő oldalra, bejövők az előzőre
 Change project properties of the selected projects	A kijelölt projektek projekttulajdonságainak módosítása
 Change request	Módosítási kérelem
@@ -469,6 +473,8 @@ Columns × rows	Oszlopok × sorok
 Columns, filter, sort order and rows of the report pages	A kimutatásoldalak oszlopai, szűrője, rendezése és sorai
 Columns: {}	Oszlopok: {}
 Comma	Vessző
+Command line	Parancssor
+Command…	Parancs…
 Comment #{} – {} {}	#{} megjegyzés – {} {}
 Comment on the current page	Megjegyzés az aktuális oldalon
 Comments ({} open)	Megjegyzések ({} nyitott)
@@ -576,11 +582,11 @@ DC leads	DC vezetékek
 DRAFT	TERVEZET
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	TERVEZET, JÓVÁHAGYÁSRA és JÓVÁHAGYVA az aktuális nyelven; kiadás után semmi
 DWG import failed: {}	A DWG-importálás sikertelen: {}
-DWG imported as page {}: {} lines, {} texts	DWG importálva {} oldalként: {} vonal, {} szöveg
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG importálva {} oldalként: {} vonal, {} szöveg (nem importált: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG importálva {} oldalként: {} rajzelem, {} szöveg
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importálva {} oldalként: {} rajzelem, {} szöveg (nem importált: {})
 DXF import failed: {}	Sikertelen DXF-importálás: {}
-DXF imported as page {}: {} lines, {} texts	DXF importálva {}. oldalként: {} vonal, {} szöveg
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importálva {}. oldalként: {} vonal, {} szöveg (nem importált: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF importálva {}. oldalként: {} rajzelem, {} szöveg
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importálva {}. oldalként: {} rajzelem, {} szöveg (nem importált: {})
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
 Dead	Feszültségmentes
@@ -757,7 +763,7 @@ Draw inner walls	Belső falak rajzolása
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon: kattintson a sarkokra, lezáráshoz az elsőre vagy nyomja meg az Entert; minden épületnek belül kell maradnia
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon; minden épületnek belül kell maradnia
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rajzolja meg saját maga az oldalt: grafika minden oldalhoz és egy sorrajz, amely minden sornál ismétlődik; a szövegek az oszlopokat helyőrzőként használják
-Draw the three wires of the T-junction to it: one in its direction and two across	Rajzolja a T-elem három vezetékét hozzá: egyet az irányában és kettőt keresztben
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a T-elem három vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a sarok két vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
 Draw walls	Falak rajzolása
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Rajzoljon hozzá vezetékeket mind a négy irányban, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
@@ -767,7 +773,7 @@ Drawing area {} x {} mm, column width {} mm	Rajzterület {} x {} mm, oszlopszél
 Drawing as new page	Rajz új oldalként
 Drawn as a connection dot; the routing stays	Csatlakozási pontként rajzolva; az útvonal megmarad
 Drawn form	Rajzolt űrlap
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Táblázat helyett megrajzolja a lécet a sorkapcsokkal és áthidalásokkal, illetve a kábeleket az ereikkel; az űrlap oszlopai nem használatosak
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Táblázat helyett megrajzolja a lécet a sorkapcsokkal és áthidalásokkal, a kábeleket az ereikkel, illetve a rézsíneket a műhely számára; az űrlap oszlopai nem használatosak
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Nagyobbra vagy kisebbre rajzolja a szimbólumot; szövegei megtartják méretüket, a csatlakozó vezetékek követik
 Drilling list (CSV)	Furatlista (CSV)
 Drilling list of this face (CSV)	A felület furatlistája (CSV)
@@ -1533,7 +1539,7 @@ Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 Not a page template file: {}	Nem oldalsablonfájl: {}
-Not a point: type x y, @dx dy or @length<angle	Nem pont: írja be: x y, @dx dy vagy @length<angle
+Not a point: type x y, @dx dy or @length<angle	Nem pont: írja be: x y, @dx dy vagy @hossz<szög
 Not a symbol library: {}	Nem szimbólumkönyvtár: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nem módosult, a zárolást elutasították: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not changed: {}	Nem módosult: {}
@@ -2609,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ah
 Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Itt két vezetéknek kell derékszögben találkoznia. Bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek.
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, @dx dy az utolsó ponthoz képest vagy @length<angle (fokban); úgy működik, mint az aktuális eszközzel végzett kattintás
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Írja be az állapotsorba a szerkesztő vagy egy bővítmény parancsát a nevével vagy egy rövid álnévvel (l vonal, rec téglalap, sa mentés), és nyomja le az Enter billentyűt
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, @dx dy az utolsó ponthoz képest, vagy @hossz<szög (fok); úgy működik, mint az aktuális eszközzel végzett kattintás
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	A felület mérete
 Understood	Értem
@@ -2995,6 +3002,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található
 {} is not an enclosure: only enclosures can be dropped here	{} nem szekrény: ide csak szekrényeket lehet ejteni
+{} is not available now	{} most nem érhető el
 {} is not in the disk image	A(z) {} nincs a lemezképben
 {} is not in the parts database yet: import it, then drag it here	{} még nincs az alkatrész-adatbázisban: importálja, majd húzza ide
 {} is not made for wall mounting: place it on a mounting rail	{} nem falra szerelésre készült: helyezze szerelősínre
