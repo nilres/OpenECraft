@@ -1302,7 +1302,7 @@ fn the_symbol_table_and_cable_commands_make_only_typed_ops() {
     let mut prj = step(&p, &prj, "add_cable_definition", json!({"page": pg, "points": [[70, 100], [140, 100]]}), true, &[page]);
     let id = prj.pages[0].cable_defs.last().unwrap().id;
     prj.cables[0].cores = "BN BK GY BU GNYE".into();
-    prj.pages[0].wires.iter_mut().for_each(|w| (w.cable, w.core) = Default::default());
+    prj.pages[0].wires.iter_mut().for_each(|w| { w.set_cable(""); w.core.clear(); });
     let prj = step(&p, &prj, "apply_cable_definition", json!({"page": pg, "id": id}), true, &[page]);
     let _ = step(&p, &prj, "align_core_labels", json!({"page": pg, "id": id, "gap": 2.0}), true, &[page]);
 }

@@ -735,12 +735,18 @@ const TAG_TEXT_WRITES: &str = include_str!("structure_text.txt");
 /// Writes to `x.tag` of a source text, not counting comments: assignments, `&mut x.tag`
 /// (a reference that is written through) and `x.tag.clear()` / `push_str(…)` / `push(…)`.
 fn tag_text_writes(text: &str) -> usize {
+    field_text_writes(text, ".tag", true)
+}
+
+/// Writes to the text field `field` (`.tag`, `.cable`) of a source text; `&mut x.field` counts
+/// when `count_borrowed` is set.
+fn field_text_writes(text: &str, field: &str, count_borrowed: bool) -> usize {
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
         let mut at = 0;
-        while let Some(i) = line[at..].find(".tag") {
+        while let Some(i) = line[at..].find(field) {
             let i = at + i;
-            at = i + 4;
+            at = i + field.len();
             let after = &line[at..];
             if after.starts_with(|c: char| c.is_alphanumeric() || c == '_') {
                 continue;
@@ -748,7 +754,7 @@ fn tag_text_writes(text: &str) -> usize {
             let after = after.trim_start_matches(' ');
             let holder = line[..i].trim_end_matches(|c: char| c.is_alphanumeric() || "_.[]".contains(c));
             let assigned = after.starts_with('=') && !after.starts_with("==");
-            let borrowed = holder.ends_with("&mut ");
+            let borrowed = count_borrowed && holder.ends_with("&mut ");
             let edited = [".clear(", ".push_str(", ".push(", ".insert("].iter().any(|m| after.starts_with(m));
             n += usize::from(assigned || borrowed || edited);
         }
@@ -771,6 +777,30 @@ fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 #[test]
 fn the_tag_text_guard_counts_assignments_only() {
     assert_eq!(tag_text_writes("s.tag = x;\nif a.tag == b {}\n// c.tag = 1\nlet d = e.tag.clone();\nf.tag=g;"), 2);
+}
+
+/// The ratchet of the cable texts (`cable_text.txt`, plan 2.2b PR 3): the cable a wire, a connection
+/// definition or a cable definition names is derived from the row of its cable (`Cable::id`), set
+/// through `set_cable`; `.cable = …` and `x.cable.clear()` are counted per file. What is left are
+/// the setters themselves and the side tables of the next pull request (routes, accessories, bus
+/// connections).
+const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
+
+#[test]
+fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", false)))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES));
+    assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_cable_text_guard_counts_assignments_only() {
+    assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();", ".cable", false), 2);
 }
 
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report

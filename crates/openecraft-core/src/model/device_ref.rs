@@ -30,5 +30,29 @@ impl PartialEq for DeviceRef {
 
 impl Eq for DeviceRef {}
 
+/// The id of the cable (`Cable::id` in `Project::cables`) a wire, a connection definition or a
+/// cable definition names, 0 when it is not bound. It works as [`DeviceRef`]: derived from the
+/// text, no part of `==` or of a written form, set to 0 by the setters of the holder
+/// (`Wire::set_cable`, `ConnDef::set_cable`, `CableDef::set_cable`) and looked up again by
+/// [`crate::Project::bind_devices`]. It never names a device, so a device and a cable that
+/// share one tag stay apart.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct CableRef(pub u64);
+
+impl CableRef {
+    /// The id, `None` when not bound.
+    pub fn id(self) -> Option<u64> {
+        (self.0 != 0).then_some(self.0)
+    }
+}
+
+impl PartialEq for CableRef {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for CableRef {}
+
 #[cfg(test)]
 mod tests;
