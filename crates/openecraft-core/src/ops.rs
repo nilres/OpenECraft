@@ -1553,8 +1553,8 @@ fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
         if device.values.get("device.material_owner").is_some_and(|value|value==old) {device.values.insert("device.material_owner".into(),new.into());}
     }
     for enclosure in &mut prj.layout.enclosures {
-        if enclosure.owner_device==old {enclosure.owner_device=new.into();}
-        for item in &mut enclosure.items {if item.owner_device==old {item.owner_device=new.into();}}
+        if enclosure.owner_device==old {enclosure.set_owner_device(new);}
+        for item in &mut enclosure.items {if item.owner_device==old {item.set_owner_device(new);}}
     }
 }
 

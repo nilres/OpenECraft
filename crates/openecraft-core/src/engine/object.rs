@@ -554,7 +554,7 @@ impl TypedOp {
                 // one bound to a row that changed keeps its id, and [`Project::settle_device_refs`] at the
                 // end of the step makes the row decide the text.
                 match after.name() {
-                    "pages" => p.bind_devices(),
+                    "pages" | "layout" => p.bind_devices(),
                     "names" | "cables" => p.bind_unbound_devices(),
                     _ => {}
                 }

@@ -802,6 +802,34 @@ fn the_cable_text_guard_counts_assignments_only() {
     assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();", ".cable", false), 2);
 }
 
+/// The ratchet of the device texts of the cabinet layouts (`layout_text.txt`, plan 2.2b PR 3): the
+/// device and the owner of an enclosure (`device_tag`, `owner_device`) and the owner of a panel item
+/// are derived from the name rows of their devices, set through `set_device_tag` and
+/// `set_owner_device`; assignments and `clear()` are counted per file (the walks of `identity.rs`
+/// and `tag_fields.rs` borrow them). The tag of a panel
+/// item is counted with the other tags (`structure_text.txt`). What is left are the setters.
+const LAYOUT_TEXT_WRITES: &str = include_str!("layout_text.txt");
+
+#[test]
+fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            (display(&p), field_text_writes(&text, ".device_tag", false) + field_text_writes(&text, ".owner_device", false))
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES));
+    assert!(problems.is_empty(), "layout text guard (openecraft/src/conventions/layout_text.txt): set the device and owner of an enclosure or panel item with `set_device_tag` / `set_owner_device`:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_layout_text_guard_counts_writes_only() {
+    assert_eq!(field_text_writes("e.device_tag = x;\nif a.device_tag == b {}\nlet d = &mut e.device_tag;\nf.device_tag.clear();", ".device_tag", false), 2);
+}
+
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
 /// without `Report::reads` is wrapped and counts as reading everything. One that is not
 /// on the list fails the test, so does one on the list that declares its reads now.

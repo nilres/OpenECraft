@@ -372,6 +372,8 @@ impl Default for Enclosure {
             part: String::new(),
             device_tag:String::new(),
             owner_device:String::new(),
+            device: Default::default(),
+            owner: Default::default(),
             bom_excluded:false,
             width: 600.0,
             height: 800.0,
