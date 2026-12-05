@@ -25,9 +25,10 @@ pub enum Area {
     Parts,
     /// The pages and the sections of the project.
     Pages,
-    /// The project without its pages and sections, without what only presents it (info, forms, report
-    /// blocks, revisions, review, baselines, workflow, templates, layers, subprojects, imported
-    /// sources, check settings) and without the counter of new ids: [`Reader::view`] gives these empty.
+    /// The project without its pages and sections, without what only presents it (info, the forms but
+    /// the plot frames and the default frame, report blocks, revisions, review, baselines, workflow,
+    /// templates, layers, subprojects, imported sources, check settings) and without the counter of new
+    /// ids: [`Reader::view`] gives these empty. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
     Netlist,
@@ -47,7 +48,8 @@ fn rest(prj: &Project) -> Project {
     let mut r = prj.without_pages();
     r.sections.clear();
     r.info = Default::default();
-    r.forms = Default::default();
+    // The frames give the columns of a cross reference (`frame::reference`).
+    r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();

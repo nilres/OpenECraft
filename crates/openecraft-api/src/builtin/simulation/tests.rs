@@ -328,19 +328,36 @@ fn the_simulation_reports_declare_their_reads_and_follow_their_edits() {
     assert!(third.reports_undeclared().is_empty());
 }
 
-/// Every example: the slowest test of this file (minutes in a debug build), so the quick profile skips it.
+/// Every declared report of the plugins (the diagrams and the simulation) gives through its reader what its
+/// function gives on the whole project: on every example, the demo and an example with strips on a frame of its own
+/// (the cross references take the columns of the frame). The slowest test of this file (minutes in a debug build),
+/// so the quick profile skips it.
 #[test]
-fn the_declared_simulation_reports_give_the_tables_of_their_functions_on_every_example() {
-    for e in sample::EXAMPLES.iter() {
-        let mut s = with_project((e.build)());
+fn every_declared_report_gives_the_table_of_its_function_on_the_examples_the_demo_and_a_project_with_frames() {
+    let mut projects: Vec<(String, Project)> = sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    projects.push(("demo".into(), sample::demo_project()));
+    let (key, mut framed) = projects.iter().find(|(_, p)| !openecraft_core::strips::strip_tags(p).is_empty()).cloned().expect("an example with strips");
+    let mut frame = openecraft_core::frame::find(&framed, openecraft_core::frame::DEFAULT);
+    (frame.name, frame.columns, frame.rows) = ("Plant 3x2".into(), 3, 2);
+    framed.forms.frames.push(frame);
+    framed.forms.default_frame = "Plant 3x2".into();
+    for pg in &mut framed.pages {
+        pg.frame.clear();
+    }
+    projects.push((format!("{key} on its own frame"), framed));
+    for (key, prj) in projects {
+        let mut s = with_project(prj);
         let prj = s.project_mut().unwrap();
         prj.simulation.scenarios.push(Scenario { name: "Rest".into(), ..Default::default() });
         let an = analysed(&s, &mut openecraft_core::analysis::QueryDb::default());
-        for (name, table) in SIMULATION_REPORTS.iter().zip(tables(&s, &an)) {
-            let direct = (s.plugins.report(name).unwrap().run)(s.project().unwrap(), &an).unwrap();
-            assert_eq!(*table, direct, "{name} in {}", e.key);
+        let prj = s.project().unwrap();
+        let declared: Vec<_> = s.plugins.reports().filter(|r| r.reads.is_some()).collect();
+        assert!(declared.len() >= 8, "the diagrams, the layout reports and the simulation");
+        for r in declared {
+            let direct = (r.run)(prj, &an).unwrap();
+            assert_eq!(*an.report(prj, openecraft_core::model::ReportId::new(&r.name)).unwrap(), direct, "{} in {key}", r.name);
         }
-        assert!(an.reports_undeclared().is_empty(), "{}: {:?}", e.key, an.reports_undeclared());
+        assert!(an.reports_undeclared().is_empty(), "{key}: {:?}", an.reports_undeclared());
     }
 }
 
