@@ -803,8 +803,9 @@ fn ratchet_shape_problems(list: &str) -> Vec<String> {
             problems.push(format!("{} {}: listed twice", e.0, e.1));
         }
     }
+    // A line without a time has its own problem above; the order is of the lines with times.
     for w in entries.windows(2) {
-        if w[0].2 < w[1].2 {
+        if matches!((w[0].2, w[1].2), (Some(a), Some(b)) if a < b) {
             problems.push(format!("{} {} is listed before the slower {} {}: slowest first", w[0].0, w[0].1, w[1].0, w[1].1));
         }
     }
@@ -833,8 +834,9 @@ fn the_ratchet_reads_times_and_wants_them_slowest_first() {
     assert_eq!(listed_wrapped(list, "report"), BTreeSet::from(["a".to_string(), "c".to_string()]));
     assert!(ratchet_shape_problems(list).is_empty());
     let problems = ratchet_shape_problems("report a 1.0\ncheck b 3.0\nreport a 0.5\ncheck c\nother d 1\n");
-    assert_eq!(problems.len(), 5, "{problems:?}");
-    assert!(problems.iter().any(|p| p.starts_with("report a: listed twice")) && problems.iter().any(|p| p.contains("slowest first")));
+    assert_eq!(problems.len(), 4, "{problems:?}");
+    assert!(problems.iter().any(|p| p.starts_with("report a: listed twice")));
+    assert_eq!(problems.iter().filter(|p| p.contains("slowest first")).count(), 1, "only `report a 1.0` before `check b 3.0`: {problems:?}");
 }
 
 #[test]
@@ -854,7 +856,8 @@ fn listed_reads(list: &str, kind: &str) -> Vec<String> {
     ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }
 
-/// The lines of the checks that read everything, sorted.
+/// The lines of the checks that read everything (`check <name>`, without times), for the comparison with the
+/// list; `built_in_reports_that_read_everything_are_on_the_list` checks the shape of the list.
 fn wrapped_checks() -> Vec<String> {
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let mut found: Vec<String> = plugins.checks().filter(|c| matches!(c.reads, openecraft_api::Reads::Everything)).map(|c| format!("check {}", c.name)).collect();
@@ -871,13 +874,9 @@ fn reads_everything_problems(found: &[String], listed: &[String]) -> Vec<String>
 #[test]
 fn checks_that_read_everything_are_on_the_list() {
     let (found, listed) = (wrapped_checks(), listed_reads(READS_EVERYTHING, "check"));
-    assert!(ratchet_shape_problems(READS_EVERYTHING).is_empty(), "reads_everything.txt: one line for each check, slowest first");
     let problems = reads_everything_problems(&found, &listed);
-    assert!(problems.is_empty(), "reads_everything.txt (openecraft/src/conventions):
-{}
-list:
+    assert!(problems.is_empty(), "reads_everything.txt (openecraft/src/conventions; a line is `check <name> <milliseconds>`, slowest first, the times from `cargo bench -p openecraft-analysis --bench reads`):
 {}", problems.join("
-"), found.join("
 "));
 }
 

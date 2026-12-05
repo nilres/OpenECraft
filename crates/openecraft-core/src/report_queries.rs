@@ -18,11 +18,12 @@ use crate::production::Ends;
 use crate::table::Table;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::cell::Cell;
+use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex};
 
 /// A part of the project or of its analysis a report or a check can declare to read ([`Report::areas`],
 /// [`crate::ext::Declared::areas`]).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Area {
     /// The panel layout (`Project::layout`).
     Layout,
@@ -30,9 +31,10 @@ pub enum Area {
     Parts,
     /// The pages and the sections of the project.
     Pages,
-    /// The project without its pages and sections, without what only presents it (info, forms, report
-    /// blocks, revisions, review, baselines, workflow, templates, layers, subprojects, imported
-    /// sources, check settings) and without the counter of new ids: [`Reader::view`] gives these empty.
+    /// The project without its pages and sections, without what only presents it (info, the forms but
+    /// the plot frames and the default frame, report blocks, revisions, review, baselines, workflow,
+    /// templates, layers, subprojects, imported sources, check settings) and without the counter of new
+    /// ids: [`Reader::view`] gives these empty. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
     Netlist,
@@ -61,7 +63,8 @@ fn rest(prj: &Project) -> Project {
     let mut r = prj.without_pages();
     r.sections.clear();
     r.info = Default::default();
-    r.forms = Default::default();
+    // The frames give the columns of a cross reference (`frame::reference`).
+    r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
@@ -98,8 +101,8 @@ thread_local! {
 }
 
 impl<'a> Reader<'a> {
-    /// A reader that records nothing, for a report run apart from the queries.
-    pub fn plain(prj: &'a Project, an: &'a Analysis) -> Reader<'a> {
+    /// A reader that records nothing, for a check run apart from the queries ([`crate::ext::Check::reading`]).
+    pub(crate) fn plain(prj: &'a Project, an: &'a Analysis) -> Reader<'a> {
         Reader { prj, an, db: None, areas: &[], slice: None }
     }
 
@@ -259,18 +262,21 @@ fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl F
 pub(crate) struct Areas {
     copies: Copies,
     numbers: [u64; AREAS],
-    /// The analysis each derived copy (netlist, open netlist, connections, index, ends) was last compared for.
-    derived: [u64; 5],
+    /// The analysis each copy (in the order of [`Area`]) was last compared for.
+    compared: [u64; AREAS],
 }
 
 impl Areas {
-    /// Compares the copies of `areas` with `prj` and `an`, raising the number of each that changed.
+    /// Compares the copies of `areas` with `prj` and `an`, raising the number of each that changed. Each
+    /// area is compared once for each analysis (always for an analysis that was not built): the tables and
+    /// issues of an analysis stay those of the project it was built from, also while report pages are
+    /// generated into the project (`report_blocks::follow`).
     pub(crate) fn sync(&mut self, prj: &Project, an: &Analysis, areas: &[Area]) {
         let c = &mut self.copies;
-        // What the analysis derived is compared once for each analysis, not for each call (always for an
-        // analysis that was not built).
-        let mut changed = |slot: usize| an.id == 0 || std::mem::replace(&mut self.derived[slot], an.id) != an.id;
         for area in areas {
+            if an.id != 0 && std::mem::replace(&mut self.compared[*area as usize], an.id) == an.id {
+                continue;
+            }
             let new = match area {
                 Area::Layout => keep(&mut c.layout, |l| *l == prj.layout, || prj.layout.clone()),
                 Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
@@ -282,11 +288,11 @@ impl Areas {
                 }
                 Area::Forms => keep(&mut c.forms, |f| *f == prj.forms, || prj.forms.clone()),
                 Area::Template => keep(&mut c.template, |t| *t == prj.template, || prj.template.clone()),
-                Area::Netlist => keep(&mut c.netlist, |v| !changed(0) || *v == an.netlist, || an.netlist.clone()),
-                Area::Open => keep(&mut c.open, |v| !changed(1) || *v == an.open, || an.open.clone()),
-                Area::Connections => keep(&mut c.connections, |v| !changed(2) || *v == an.connections, || an.connections.clone()),
-                Area::Index => keep(&mut c.index, |v| !changed(3) || *v == an.index, || an.index.clone()),
-                Area::Ends => keep(&mut c.ends, |v| !changed(4) || *v == an.ends, || an.ends.clone()),
+                Area::Netlist => keep(&mut c.netlist, |v| *v == an.netlist, || an.netlist.clone()),
+                Area::Open => keep(&mut c.open, |v| *v == an.open, || an.open.clone()),
+                Area::Connections => keep(&mut c.connections, |v| *v == an.connections, || an.connections.clone()),
+                Area::Index => keep(&mut c.index, |v| *v == an.index, || an.index.clone()),
+                Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
             };
             if new {
                 self.numbers[*area as usize] += 1;
@@ -302,6 +308,28 @@ impl Areas {
     }
 }
 
+/// What was read without being declared: each name with each area once, however often it was read.
+#[derive(Debug)]
+pub struct Undeclared<A: Ord>(BTreeSet<(String, A)>);
+
+impl<A: Ord> Default for Undeclared<A> {
+    fn default() -> Self {
+        Self(BTreeSet::new())
+    }
+}
+
+impl<A: Ord + Clone> Undeclared<A> {
+    /// Notes that `name` read `area`.
+    pub fn record(&mut self, name: &str, area: A) {
+        self.0.insert((name.to_string(), area));
+    }
+
+    /// The names and areas, sorted.
+    pub fn list(&self) -> Vec<(String, A)> {
+        self.0.iter().cloned().collect()
+    }
+}
+
 #[derive(Default)]
 struct Inner {
     db: Db,
@@ -309,17 +337,18 @@ struct Inner {
     synced: u64,
     areas: Areas,
     /// Areas declared reports read without declaring them, for tests.
-    undeclared: Vec<(String, Area)>,
+    undeclared: Undeclared<Area>,
 }
 
 /// The report queries of a project, shared by the analyses built one after the other
-/// with the same [`crate::analysis::QueryDb`]. A clone starts cold.
+/// with the same [`crate::analysis::QueryDb`]. A clone is a handle to the same queries: a table one
+/// analysis computed is kept for the analyses built on a copy of its `QueryDb` (beside the window).
 #[derive(Default)]
 pub struct ReportDb(Arc<Mutex<Inner>>);
 
 impl Clone for ReportDb {
     fn clone(&self) -> Self {
-        Self::default()
+        self.share()
     }
 }
 
@@ -355,7 +384,9 @@ impl ReportDb {
             s.synced = an.id;
             s.db.set_input("analysis", &(), an.id, Durability::Low);
         }
-        // Every call: the report reads `prj`, which may be newer than the analysis.
+        // The function of the report as it is now (a job of a registry before may have set another).
+        let reads = r.reads.as_ref().map_or(0, address);
+        s.db.set_input("report_fn", &r.name, (address(&r.run), reads), Durability::High);
         s.areas.sync(prj, an, &r.areas);
         s.areas.set(&mut s.db, &r.areas);
         if let Some(stamp) = &r.stamp {
@@ -365,7 +396,9 @@ impl ReportDb {
         CONTEXT.with(|c| c.set(Some((prj, an))));
         let table = s.db.get(&REPORT, r.name.clone());
         CONTEXT.with(|c| c.set(None));
-        s.undeclared.extend(UNDECLARED.take().into_iter().map(|a| (r.name.clone(), a)));
+        for a in UNDECLARED.take() {
+            s.undeclared.record(&r.name, a);
+        }
         table.ok()
     }
 
@@ -374,8 +407,9 @@ impl ReportDb {
         self.0.lock().map_or(0, |s| s.db.recomputed("report"))
     }
 
-    /// The reports that read an area they did not declare, with the area (for tests: none is a bug).
+    /// The reports that read an area they did not declare, with the area, each once (for tests: every
+    /// entry is a bug of the report, the list must be empty).
     pub fn undeclared(&self) -> Vec<(String, Area)> {
-        self.0.lock().map_or_else(|_| Vec::new(), |s| s.undeclared.clone())
+        self.0.lock().map_or_else(|_| Vec::new(), |s| s.undeclared.list())
     }
 }
