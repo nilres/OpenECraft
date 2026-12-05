@@ -1844,6 +1844,7 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project file {} is missing	Файл проекта {} отсутствует
+The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project has no panel layout	В проекте нет компоновки шкафа
 The project was written by a newer version (file layout {})	Проект записан более новой версией (структура файлов {})
 The property needs a name	Для свойства требуется имя
@@ -2199,11 +2200,13 @@ yellow	жёлтый
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} содержит обе стороны конфликта слияния: разрешите конфликт в git, затем снова откройте проект
 {} is a built-in function definition	{} – встроенное определение функции
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is above the last step	{} выше последней ступени
+{} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}

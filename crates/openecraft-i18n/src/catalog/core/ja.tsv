@@ -1800,6 +1800,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
+The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
@@ -2152,11 +2153,13 @@ yellow	黄
 {} has no input {}	{} に入力 {} がありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
 {} is a built-in function definition	{} は組み込みの機能定義です
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is above the last step	{} が最後の段階を超えています
+{} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません

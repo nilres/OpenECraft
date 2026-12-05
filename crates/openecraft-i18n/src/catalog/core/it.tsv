@@ -1844,6 +1844,7 @@ The plot boundary encloses no area	Il confine del lotto non racchiude alcuna sup
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project file {} is missing	Il file di progetto {} è mancante
+The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
@@ -2199,11 +2200,13 @@ yellow	giallo
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has three phases: it needs a three-phase protective device	{} ha tre fasi: richiede un dispositivo di protezione tripolare
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contiene un conflitto di merge di git non risolto: il file è stato unito come testo. Prendere una versione del file (git checkout --ours o --theirs), quindi configurare il driver di merge per i progetti suddivisi (merge_project_file) prima di unire di nuovo
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} contiene entrambe le parti di un conflitto di merge: risolvi il conflitto in git, poi riapri il progetto
 {} is a built-in function definition	{} è una definizione di funzione predefinita
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is above the last step	{} è oltre l'ultimo gradino
+{} is damaged: {}	{} è danneggiato: {}
 {} is declared twice	{} è dichiarato due volte
 {} is defined twice	{} è definito due volte
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}

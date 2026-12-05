@@ -150,3 +150,42 @@ fn new_project_from_the_wizard() {
     assert_eq!(s.project().unwrap().layout.enclosures.len(), 1);
     assert!(run(&mut s, "new_project", json!({ "wizard": { "units": "many" }, "discard": true })).unwrap_err().contains("wizard"));
 }
+
+#[test]
+fn opening_a_merged_project_folder_checks_the_project_data() {
+    let dir = temp_dir("project-merged");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.to_str().unwrap();
+    run(&mut s, "new_project", json!({ "demo": true, "path": path })).unwrap();
+    let quiet = run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    assert!(quiet.get("changed_files").is_none() && quiet.get("data_check").is_none(), "{quiet}");
+    // A merge gives a page the id of another one.
+    let mut pages: Vec<_> = walk_files(&dir.join("plant").join("pages"));
+    pages.sort();
+    let id = |text: &str| text.split(',').next().unwrap().to_string();
+    let (first, second) = (std::fs::read_to_string(&pages[0]).unwrap(), std::fs::read_to_string(&pages[1]).unwrap());
+    std::fs::write(&pages[1], second.replacen(&id(&second), &id(&first), 1)).unwrap();
+    let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
+    assert_eq!(out["changed_files"].as_array().map(Vec::len), Some(1), "{out}");
+    assert_eq!(out["data_check"]["passed"], false, "{out}");
+    assert!(out["data_check"]["findings"].as_array().unwrap().iter().any(|f| f["repairable"] == true), "{out}");
+    // The open project has no changes: the check repaired nothing.
+    assert_eq!(run(&mut s, "project_info", json!({})).unwrap()["unsaved"], false);
+    // A half-merged file is named and the project is not opened.
+    std::fs::write(&pages[1], format!("<<<<<<< HEAD\n{first}\n=======\n{second}\n>>>>>>> theirs\n")).unwrap();
+    let e = run(&mut s, "open_project", json!({ "path": path })).unwrap_err();
+    assert!(e.contains("merge conflict"), "{e}");
+}
+
+fn walk_files(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
+    let mut found = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        if entry.path().is_dir() {
+            found.extend(walk_files(&entry.path()));
+        } else {
+            found.push(entry.path());
+        }
+    }
+    found
+}

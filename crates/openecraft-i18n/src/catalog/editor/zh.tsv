@@ -2928,6 +2928,7 @@ x y	x y
 {} example catalog parts refreshed	已刷新 {} 个示例目录部件
 {} favorites added	已添加 {} 个收藏
 {} field wiring problems (see Check)	{} 个现场接线问题（请参阅检查）
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	自上次在此保存以来，项目有 {} 个文件已更改（合并？），项目数据检查发现 {} 个错误：请验证项目以查看并修复它们
 {} fits neither this enclosure nor a device in it	{} 既不适合此机柜，也不适合其中的设备
 {} fits on another face of this enclosure: {}	{0} 适合此机柜的另一面：{1}
 {} follows the PLC again	{} 重新跟随 PLC

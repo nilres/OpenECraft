@@ -2221,6 +2221,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
 The project cannot be written as files: {}	Das Projekt kann nicht als Dateien geschrieben werden: {}	Le projet ne peut pas être écrit sous forme de fichiers : {}	El proyecto no se puede escribir como archivos: {}
 The project file {} is missing	Die Projektdatei {} fehlt	Le fichier de projet {} est manquant	Falta el archivo de proyecto {}
+The project folder holds a backup of {}: {}	Der Projektordner enthält eine Sicherung vom {}: {}	Le dossier du projet contient une sauvegarde du {} : {}	La carpeta del proyecto contiene una copia de seguridad del {}: {}
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
 The project has several harnesses: {}	Das Projekt hat mehrere Kabelbäume: {}	Le projet a plusieurs faisceaux : {}	El proyecto tiene varios mazos: {}
@@ -2667,6 +2668,7 @@ yellow	gelb	jaune	amarillo
 {} has three phases: it needs a three-phase protective device	{} hat drei Phasen: es braucht ein dreipoliges Schutzorgan	{} a trois phases : il lui faut un appareil de protection triphasé	{} tiene tres fases: necesita un dispositivo de protección trifásico
 {} has values: remove them before changing its unit group or type	{} hat Werte: Sie vor dem Ändern von Einheitengruppe oder Typ entfernen	{} a des valeurs : les supprimer avant de changer le groupe d’unités ou le type	{} tiene valores: elimínelos antes de cambiar el grupo de unidades o el tipo
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} enthält einen ungelösten Merge-Konflikt von git: die Datei wurde als Text zusammengeführt. Übernehmen Sie eine Version der Datei (git checkout --ours oder --theirs) und richten Sie dann den Merge-Treiber für geteilte Projekte ein (merge_project_file), bevor Sie erneut zusammenführen	{} contient un conflit de fusion git non résolu : le fichier a été fusionné comme du texte. Reprenez une version du fichier (git checkout --ours ou --theirs), puis configurez le pilote de fusion des projets fractionnés (merge_project_file) avant de fusionner à nouveau	{} contiene un conflicto de fusión de git sin resolver: el archivo se fusionó como texto. Tome una versión del archivo (git checkout --ours o --theirs) y configure después el controlador de fusión para proyectos divididos (merge_project_file) antes de volver a fusionar
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} enthält beide Seiten eines Merge-Konflikts: Lösen Sie den Konflikt in git und öffnen Sie das Projekt dann erneut	{} contient les deux côtés d'un conflit de fusion : résolvez le conflit dans git, puis rouvrez le projet	{} contiene ambos lados de un conflicto de fusión: resuelva el conflicto en git y vuelva a abrir el proyecto
 {} in all	{} insgesamt	{} au total	{} en total
 {} is a built-in function definition	{} ist eine eingebaute Funktionsdefinition	{} est une définition de fonction intégrée	{} es una definición de función integrada
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
@@ -2677,6 +2679,7 @@ yellow	gelb	jaune	amarillo
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
 {} is computed by its format and cannot be changed for a single object	{} wird von seinem Format berechnet und lässt sich nicht für ein einzelnes Objekt ändern	{} est calculé par son format et ne peut pas être modifié pour un seul objet	{} se calcula con su formato y no se puede cambiar para un solo objeto
+{} is damaged: {}	{} ist beschädigt: {}	{} est endommagé : {}	{} está dañado: {}
 {} is declared twice	{} ist doppelt deklariert	{} est déclaré deux fois	{} está declarado dos veces
 {} is defined twice	{} ist doppelt definiert	{} est défini deux fois	{} está definido dos veces
 {} is device {} already	{} ist schon das Betriebsmittel {}	{} est déjà l'appareil {}	{} ya es el dispositivo {}

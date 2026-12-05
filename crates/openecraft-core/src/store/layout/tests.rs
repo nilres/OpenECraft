@@ -321,7 +321,8 @@ fn library_files(dir: &Path) -> Vec<String> {
 }
 
 fn disk(dir: &Path) -> BTreeMap<String, Vec<u8>> {
-    walk(dir).iter().map(|p| (rel_path(dir, p), std::fs::read(p).unwrap())).collect()
+    // The daily backup is no file of the project.
+    walk(dir).iter().map(|p| (rel_path(dir, p), std::fs::read(p).unwrap())).filter(|(rel, _)| rel != integrity::BACKUP).collect()
 }
 
 /// Makes the folder look as an older version wrote it: the items in the data files.
@@ -581,5 +582,135 @@ fn a_new_project_writes_no_database() {
     let attributes = std::fs::read_to_string(dir.join(".gitattributes")).unwrap();
     assert!(attributes.lines().any(|l| l == "history/** -text") && attributes.lines().any(|l| l == "*.jsonl -text"));
     assert!(!attributes.contains("oecdb") && !ignore.contains("oecdb"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// Seconds of noon on a day of December 2026.
+fn december(day: u64) -> u64 {
+    // 2026-12-01T12:00:00Z
+    1_796_126_400 + (day - 1) * 86_400
+}
+
+#[test]
+fn a_damaged_or_half_merged_file_is_named_on_open() {
+    let dir = temp_dir("damaged").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    assert!(dir.join(integrity::HASHES).is_file(), "the save records the hashes");
+    let page = page_files(&dir)[0].clone();
+    let rel = rel_path(&dir, &page);
+    let good = std::fs::read_to_string(&page).unwrap();
+    // A git merge that left both versions in the page.
+    let theirs = good.replacen("\"name\":\"", "\"name\":\"theirs ", 1);
+    assert_ne!(theirs, good);
+    std::fs::write(&page, format!("<<<<<<< HEAD
+{good}
+=======
+{theirs}
+>>>>>>> theirs
+")).unwrap();
+    let e = folder.load().err().unwrap();
+    assert!(e.contains(&rel) && e.contains("merge conflict"), "{e}");
+    // A file cut short (a full disk, a copy that broke off).
+    std::fs::write(&page, &good[..good.len() / 2]).unwrap();
+    let e = folder.load().err().unwrap();
+    assert!(e.contains(&rel) && e.contains("damaged"), "{e}");
+    // A damaged manifest is named as well.
+    let manifest = dir.join(format!("{}.oecproj", file_stem(&prj.info.name)));
+    let text = std::fs::read_to_string(&manifest).unwrap();
+    std::fs::write(&manifest, format!("<<<<<<< HEAD\n{text}=======\n{text}>>>>>>> theirs\n")).unwrap();
+    assert!(ProjectFolder::open(&manifest).unwrap_err().contains("merge conflict"));
+    std::fs::write(&manifest, text).unwrap();
+    // Repaired, it opens; the backup of the day is named with a damaged file.
+    std::fs::write(&page, &good).unwrap();
+    assert!(folder.load().unwrap().project == prj);
+    assert!(folder.backup_at(december(3)).unwrap());
+    std::fs::write(&page, "{").unwrap();
+    let e = folder.load().err().unwrap();
+    assert!(e.contains("2026-12-03") && e.contains(integrity::BACKUP), "{e}");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn files_changed_since_the_last_save_are_listed_on_open() {
+    let dir = temp_dir("changed").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    assert!(folder.load().unwrap().changed.is_empty());
+    // A merge brings a page of another branch with an id this project uses already.
+    let pages = page_files(&dir);
+    let id = |text: &str| text.split(',').next().unwrap().to_string();
+    let (first, second) = (std::fs::read_to_string(&pages[0]).unwrap(), std::fs::read_to_string(&pages[1]).unwrap());
+    assert!(id(&first).starts_with("{\"id\":"), "{first}");
+    std::fs::write(&pages[1], second.replacen(&id(&second), &id(&first), 1)).unwrap();
+    let loaded = folder.load().unwrap();
+    assert_eq!(loaded.changed, [rel_path(&dir, &pages[1])]);
+    let found = crate::verify::verify_with(&loaded.project, &crate::analysis::Analysis::default());
+    assert!(!found.passed(), "the project data check finds the id used twice");
+    // Saved here, the files are this app's again.
+    folder.save(&loaded.project).unwrap();
+    assert!(folder.load().unwrap().changed.is_empty());
+    // A folder without a record (a fresh clone) lists nothing.
+    std::fs::remove_file(dir.join(integrity::HASHES)).unwrap();
+    assert!(folder.load().unwrap().changed.is_empty());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// The manifest of the backup of a folder.
+fn backup_of(dir: &Path) -> archive::Manifest {
+    archive::manifest(&std::fs::read(dir.join(integrity::BACKUP)).unwrap()).unwrap()
+}
+
+#[test]
+fn one_daily_backup_is_kept_and_old_ones_are_pruned() {
+    let base = temp_dir("daily-backup");
+    let dir = base.join("plant");
+    let prj = with_document();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    assert!(folder.backup_at(december(1)).unwrap());
+    let first = backup_of(&dir);
+    assert_eq!((first.archived.as_str(), first.keep_until.as_str()), ("2026-12-01", ""));
+    assert!(!first.files.iter().any(|f| f.contains("journal/") || f == integrity::BACKUP));
+    // The backup is the project: it unpacks to the same project.
+    let (copy, _) = ProjectFolder::unpack(&std::fs::read(dir.join(integrity::BACKUP)).unwrap(), &base.join("copy")).unwrap();
+    assert!(copy.load().unwrap().project == prj);
+    // Once a day: the same day again writes nothing, the next day replaces it.
+    assert!(!folder.backup_at(december(1) + 3_600).unwrap());
+    assert!(folder.backup_at(december(2)).unwrap());
+    assert_eq!(backup_of(&dir).archived, "2026-12-02");
+    assert_eq!(std::fs::read_dir(&dir).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().ends_with(".oecz")).count(), 1);
+    // A backup of another version: the state before the upgrade is taken and kept a week.
+    let mut old = backup_of(&dir);
+    old.generator = "OpenECraft 0.0.1".into();
+    std::fs::write(dir.join(integrity::BACKUP), zip_of(&[("manifest.json", serde_json::to_string(&old).unwrap().as_bytes())])).unwrap();
+    assert!(folder.backup_at(december(3)).unwrap());
+    let held = backup_of(&dir);
+    assert_eq!((held.archived.as_str(), held.keep_until.as_str(), held.generator), ("2026-12-03", "2026-12-10", integrity::generator()));
+    for day in [4, 6, 9] {
+        assert!(!folder.backup_at(december(day)).unwrap(), "day {day}");
+        assert_eq!(backup_of(&dir).archived, "2026-12-03");
+    }
+    // After the week the daily backup takes its place again.
+    assert!(folder.backup_at(december(10)).unwrap());
+    assert_eq!((backup_of(&dir).archived.as_str(), backup_of(&dir).keep_until.as_str()), ("2026-12-10", ""));
+    // A damaged file keeps the backup there is.
+    std::fs::write(page_files(&dir)[0].clone(), "{").unwrap();
+    assert!(folder.backup_at(december(11)).is_err());
+    assert_eq!(backup_of(&dir).archived, "2026-12-10");
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn a_save_takes_the_backup_of_the_day_first() {
+    let dir = temp_dir("backup-save").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    assert!(!dir.join(integrity::BACKUP).exists(), "a new folder has nothing to back up");
+    let mut edited = prj.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    folder.save(&edited).unwrap();
+    // The backup holds the project as it was before the first save of the day.
+    let (copy, _) = ProjectFolder::unpack(&std::fs::read(dir.join(integrity::BACKUP)).unwrap(), &dir.with_file_name("copy")).unwrap();
+    assert!(copy.load().unwrap().project == prj);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

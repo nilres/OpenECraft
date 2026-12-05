@@ -2976,6 +2976,7 @@ x y	x y
 {} example catalog parts refreshed	{} artikelen van de voorbeeldcatalogus vernieuwd
 {} favorites added	{} favorieten toegevoegd
 {} field wiring problems (see Check)	{} problemen met de veldbedrading (zie Controle)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} bestanden van het project zijn gewijzigd sinds het hier voor het laatst is opgeslagen (een merge?) en de controle van de projectgegevens vond {} fouten: controleer het project om ze te zien en te herstellen
 {} fits neither this enclosure nor a device in it	{} past niet bij deze behuizing en niet bij een apparaat erin
 {} fits on another face of this enclosure: {}	{} past op een andere zijde van deze behuizing: {}
 {} follows the PLC again	{} volgt weer de PLC

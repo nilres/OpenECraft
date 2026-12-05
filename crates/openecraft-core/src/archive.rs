@@ -55,6 +55,10 @@ pub struct Manifest {
     pub comment: String,
     pub pages: usize,
     pub files: Vec<String>,
+    /// The daily backup of a project folder taken at an upgrade is kept until this date
+    /// (`YYYY-MM-DD`, `store::integrity`); empty for every other archive.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub keep_until: String,
 }
 
 /// What opening a file converted.
@@ -255,6 +259,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         comment: opts.comment.clone(),
         pages: prj.pages.len(),
         files,
+        keep_until: String::new(),
     };
     zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&manifest).unwrap_or_default().as_bytes());
     zip.finish()

@@ -54,6 +54,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   Endung erzeugt einen Projektordner. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
+- **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
+  Dateien in `journal/folded.json` fest (nicht in git). `open_project` prüft die Dateien, die
+  davon abweichen: Eine Datei, die git als Text mit beiden Fassungen zusammengeführt hat, oder
+  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Haben sich seit dem
+  letzten Schreiben Dateien geändert (ein Merge, ein Pull), nennt die Antwort sie
+  (`changed_files`) und enthält das Ergebnis von `check_project_data` (`data_check`);
+  `--repair` nummeriert doppelt verwendete IDs neu. Vor der ersten Änderung eines Tages
+  erhält der Ordner eine Sicherung seiner selbst, `backup.oecz`, die am nächsten Tag ersetzt wird; die Sicherung, die eine neuere
+  Version bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Sie öffnet sich wie jedes Archiv (`open_project`).
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite), `data` (eine Datei je Betriebsmittel, Artikel, Kabel … und je Bereich der

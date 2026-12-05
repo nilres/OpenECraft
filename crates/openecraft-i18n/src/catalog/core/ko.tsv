@@ -1801,6 +1801,7 @@ The pages were changed after the submission; submit the revision again	제출 �
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
 The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않습니다
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
+The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
@@ -2153,11 +2154,13 @@ yellow	노랑
 {} has no input {}	{}에 입력 {}이(가) 없습니다
 {} has nothing to manufacture	{}에는 제작할 항목이 없습니다
 {} has three phases: it needs a three-phase protective device	{}은(는) 3상입니다: 3상 보호 장치가 필요합니다
+{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{}에 병합 충돌의 양쪽 버전이 모두 들어 있습니다. git에서 충돌을 해결한 다음 프로젝트를 다시 여십시오
 {} is a built-in function definition	{}은(는) 기본 제공 기능 정의입니다
 {} is a built-in property	{}은(는) 기본 제공 속성입니다
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
+{} is damaged: {}	{}이(가) 손상되었습니다: {}
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다

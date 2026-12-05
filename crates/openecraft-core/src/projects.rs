@@ -68,13 +68,13 @@ impl Entry {
         let failed = |error: String| Entry { path: path.into(), error, ..Default::default() };
         if is_split_index(file) {
             return match FolderStore::open(file).and_then(|s| s.load()) {
-                Ok(Loaded { project: prj, conversion: conv }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
+                Ok(Loaded { project: prj, conversion: conv, .. }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
                 Err(error) => failed(error),
             };
         }
         if crate::store::layout::is_manifest(file) {
             return match ProjectFolderStore::open(file).and_then(|f| f.load()) {
-                Ok(Loaded { project: prj, conversion: conv }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
+                Ok(Loaded { project: prj, conversion: conv, .. }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
                 Err(error) => failed(error),
             };
         }

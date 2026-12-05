@@ -2975,6 +2975,7 @@ x y	x y
 {} example catalog parts refreshed	Обновлено изделий примера каталога: {}
 {} favorites added	Добавлено в избранное: {}
 {} field wiring problems (see Check)	Проблем полевого монтажа: {} (см. «Проверка»)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} файлов проекта изменились с момента его последнего сохранения здесь (слияние?), и проверка данных проекта нашла {} ошибок: проверьте проект, чтобы увидеть и исправить их
 {} fits neither this enclosure nor a device in it	{} не подходит ни к этому корпусу, ни к устройству в нём
 {} fits on another face of this enclosure: {}	{} подходит к другой стороне этого корпуса: {}
 {} follows the PLC again	{} снова управляется ПЛК

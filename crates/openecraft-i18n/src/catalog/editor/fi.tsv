@@ -3021,6 +3021,7 @@ x y	x y
 {} example catalog parts refreshed	{} esimerkkiluettelon osaa päivitetty
 {} favorites added	Suosikkeja lisätty: {}
 {} field wiring problems (see Check)	{} kenttäjohdotuksen ongelmaa (katso Tarkistus)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	Projektin {} tiedostoa on muuttunut sen jälkeen, kun se viimeksi tallennettiin tässä (yhdistäminen?), ja projektitietojen tarkistus löysi {} virhettä: tarkista projekti nähdäksesi ja korjataksesi ne
 {} fits neither this enclosure nor a device in it	{} ei sovi tähän koteloon eikä sen laitteeseen
 {} fits on another face of this enclosure: {}	{} sopii tämän kotelon toiselle sivulle: {}
 {} follows the PLC again	{} seuraa jälleen PLC:tä

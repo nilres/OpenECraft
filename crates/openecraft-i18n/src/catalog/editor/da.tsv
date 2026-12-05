@@ -2976,6 +2976,7 @@ x y	x y
 {} example catalog parts refreshed	{} artikler fra eksempelkataloget opdateret
 {} favorites added	{} favoritter tilføjet
 {} field wiring problems (see Check)	{} problemer med feltledningsføringen (se Kontrol)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} filer i projektet er ændret siden det sidst blev gemt her (en fletning?), og kontrollen af projektdata fandt {} fejl: verificer projektet for at se og reparere dem
 {} fits neither this enclosure nor a device in it	{} passer hverken til denne kapsling eller til en enhed i den
 {} fits on another face of this enclosure: {}	{} passer på en anden side af denne kapsling: {}
 {} follows the PLC again	{} følger PLC'en igen

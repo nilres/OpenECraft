@@ -2976,6 +2976,7 @@ x y	x y
 {} example catalog parts refreshed	{} articoli del catalogo di esempio aggiornati
 {} favorites added	{} preferiti aggiunti
 {} field wiring problems (see Check)	{} problemi della cablatura di campo (vedi Verifica)
+{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} file del progetto sono cambiati dall'ultimo salvataggio qui (un merge?) e il controllo dei dati del progetto ha trovato {} errori: verifica il progetto per vederli e ripararli
 {} fits neither this enclosure nor a device in it	{} non si adatta né a questo armadio né a un apparecchio al suo interno
 {} fits on another face of this enclosure: {}	{} va su un'altra faccia di questo armadio: {}
 {} follows the PLC again	{} segue di nuovo il PLC

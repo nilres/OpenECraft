@@ -174,6 +174,14 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }
+    // Files changed since the last write of this app (a merge, a pull): the project data
+    // check runs at once, as `check_project_data`.
+    if !s.changed.is_empty() {
+        out["changed_files"] = json!(s.changed);
+        if let Some(check) = crate::tools::lookup(s, "check_project_data") {
+            out["data_check"] = crate::tools::call(s, check, &serde_json::Map::new())?;
+        }
+    }
     Ok(out)
 }
 

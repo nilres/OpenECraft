@@ -7,8 +7,12 @@
 //! A save writes and removes only files that still hold what the project read from
 //! them: what another program changed meanwhile (a pull) is kept and counted
 //! ([`Saved::foreign`]). There is no database: the files are the project (ADR 0015).
+//! Every save and commit records the hashes of the files and, before its first write of
+//! the day, takes the daily backup; opening checks the files that changed since
+//! ([`integrity`]).
 //! shortcut: no journal over several files and no `.lock` yet, the operation journal (roadmap 3.26) takes over the crash safety
 
+use super::integrity::{self, BACKUP};
 use super::split_folder::{self, Saved};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
@@ -39,6 +43,10 @@ type Seen = BTreeMap<String, String>;
 /// `Seen` of every opened manifest. A front end opens the folder again for every
 /// save, so the files read must outlive a `ProjectFolder`.
 static SEEN: Mutex<BTreeMap<PathBuf, Seen>> = Mutex::new(BTreeMap::new());
+
+/// The day the daily backup of each manifest was last looked at, so a commit opens the
+/// backup once a day at most.
+static BACKED: Mutex<BTreeMap<PathBuf, String>> = Mutex::new(BTreeMap::new());
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -135,6 +143,7 @@ impl ProjectFolder {
     /// Opens the folder of a manifest.
     pub fn open(manifest: &Path) -> Result<ProjectFolder, String> {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
+        integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes)?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
         if data.layout > FOLDER_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
@@ -172,6 +181,15 @@ impl ProjectFolder {
                 items.insert(rel, content);
             }
         }
+        // Files this app did not write as they are now (all of them without a record): a
+        // merge may have left both versions in one, a disk or a copy may have damaged it.
+        let recorded = integrity::read_hashes(dir);
+        let changed = integrity::changed(recorded.as_ref(), &seen);
+        for (rel, content) in files.iter().map(|(n, c)| (disk_name(n), c)).chain(items.iter().map(|(n, c)| (n.clone(), c))) {
+            if rel.ends_with(".json") && (recorded.is_none() || changed.binary_search(&rel).is_ok()) {
+                integrity::check_file(&rel, content).map_err(|e| self.with_backup(e))?;
+            }
+        }
         library::restore(&mut files, &items)?;
         let named = format!("\"{FILE_REF}{EMBEDDED}");
         let mut wanted = BTreeSet::new();
@@ -192,7 +210,88 @@ impl ProjectFolder {
             }
         }
         remember(&self.manifest_path, seen);
-        storage::join(&files).map(|(project, conversion)| Loaded { project, conversion })
+        storage::join(&files).map(|(project, conversion)| Loaded { project, conversion, changed })
+    }
+
+    /// An error of opening, with the date of the daily backup when there is one.
+    fn with_backup(&self, error: String) -> String {
+        let backup = std::fs::read(self.dir().join(BACKUP)).ok().and_then(|b| archive::manifest(&b).ok());
+        match backup {
+            Some(m) => format!("{error}\n{}", tr_fmt!("The project folder holds a backup of {}: {}", m.archived, BACKUP)),
+            None => error,
+        }
+    }
+
+    /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
+    /// they are, before a save or commit of the day changes them. A folder with a damaged
+    /// file keeps the backup it has. Returns whether a backup was written.
+    /// shortcut: on the calling thread, from the disk; the target writes it from memory while people keep working
+    fn backup_at(&self, now: u64) -> Result<bool, String> {
+        let today = openecraft_parts::date_from_unix(now);
+        let looked = BACKED.lock().ok().and_then(|b| b.get(&self.manifest_path).cloned());
+        if looked.as_deref() == Some(today.as_str()) || !self.manifest_path.is_file() {
+            return Ok(false);
+        }
+        if let Ok(mut b) = BACKED.lock() {
+            b.insert(self.manifest_path.clone(), today.clone());
+        }
+        let path = self.dir().join(BACKUP);
+        let existing = std::fs::read(&path).ok().and_then(|b| archive::manifest(&b).ok());
+        let Some(held) = integrity::backup_due(existing.as_ref(), &today, &integrity::generator()) else { return Ok(false) };
+        let keep_until = if held { openecraft_parts::date_from_unix(now + integrity::KEEP_DAYS * 86_400) } else { String::new() };
+        write_atomic(&path, &self.backup_archive(&today, keep_until)?)?;
+        Ok(true)
+    }
+
+    /// The archive (`.oecz`) of the files of the folder as they are, as [`ProjectFolder::unpack`] reads it.
+    fn backup_archive(&self, today: &str, keep_until: String) -> Result<Vec<u8>, String> {
+        let dir = self.dir();
+        let top = std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_file());
+        let mut paths: Vec<PathBuf> = top.collect();
+        paths.sort();
+        for sub in ["pages", "data", DOCUMENTS, MODELS, LIBRARY] {
+            paths.extend(walk(&dir.join(sub)));
+        }
+        let mut zip = ZipWriter::new(today);
+        let (mut files, mut pages) = (Vec::new(), 0);
+        for path in paths {
+            let rel = rel_path(dir, &path);
+            if rel == BACKUP || !in_folder(&rel) {
+                continue;
+            }
+            let content = std::fs::read(&path).map_err(|e| cannot_read(&path, &e))?;
+            if rel.ends_with(".json") || is_manifest(Path::new(&rel)) {
+                integrity::check_file(&rel, &content)?;
+            }
+            if rel.starts_with("pages/") && !rel.ends_with(".graphics.json") {
+                pages += 1;
+            }
+            zip.add(&rel, &content);
+            files.push(rel);
+        }
+        let info = archive::Manifest {
+            generator: integrity::generator(),
+            version: archive::ARCHIVE_VERSION,
+            format: self.manifest.format,
+            name: self.manifest.name.clone(),
+            archived: today.into(),
+            pages,
+            files,
+            keep_until,
+            ..Default::default()
+        };
+        zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&info).unwrap_or_default().as_bytes());
+        Ok(zip.finish())
+    }
+
+    /// Records the hashes of the files as this save or commit left them.
+    fn record(&self, seen: &Seen) -> Result<(), String> {
+        let path = self.dir().join(integrity::HASHES);
+        let json = integrity::hashes_json(seen);
+        if std::fs::read(&path).map_or(true, |old| old != json.as_bytes()) {
+            write_atomic(&path, json.as_bytes())?;
+        }
+        Ok(())
     }
 
     /// Makes the folder hold `prj`. A file another program changed since the project
@@ -204,6 +303,8 @@ impl ProjectFolder {
         prj.format = prj.file_format();
         let mut files = storage::split(&prj)?;
         library::extract(&mut files)?;
+        // A backup that fails (a damaged file, a full disk) does not stop the save.
+        let _ = self.backup_at(now());
         let dir = self.dir();
         make_dir(&dir.join(MODELS))?;
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
@@ -254,6 +355,7 @@ impl ProjectFolder {
             write_atomic(&self.manifest_path, json.as_bytes())?;
             saved.changed += 1;
         }
+        self.record(&seen)?;
         remember(&self.manifest_path, seen);
         Ok(saved)
     }
@@ -264,6 +366,7 @@ impl ProjectFolder {
     /// full save. Needs the project read through [`ProjectFolder::load`] in this process
     /// (otherwise the files are taken as they are now).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
+        let _ = self.backup_at(now());
         let dir = self.dir();
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.manifest_path).cloned()).unwrap_or_else(|| hash_disk(dir));
         let mut saved = Saved::default();
@@ -296,6 +399,7 @@ impl ProjectFolder {
                 saved.foreign += 1;
             }
         }
+        self.record(&seen)?;
         remember(&self.manifest_path, seen);
         Ok(saved)
     }
@@ -373,6 +477,7 @@ impl ProjectFolder {
             comment: opts.comment.clone(),
             pages: prj.pages.len(),
             files,
+            keep_until: String::new(),
         };
         zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&info).unwrap_or_default().as_bytes());
         Ok(zip.finish())
@@ -580,6 +685,11 @@ fn file_stem(name: &str) -> String {
     } else {
         stem.into()
     }
+}
+
+/// Seconds since 1970 (the day of the daily backup).
+fn now() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
 /// shortcut: derived from name, folder and time, not unique across machines; the ID of 2.1 / 3.18 replaces it

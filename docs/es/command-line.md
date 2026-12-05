@@ -53,6 +53,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   extensión crea una carpeta de proyecto. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
+- **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
+  hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
+  los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
+  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Si hay
+  archivos cambiados desde la última escritura (una fusión, un pull), la respuesta los
+  enumera (`changed_files`) y contiene el resultado de `check_project_data` (`data_check`);
+  `--repair` renumera los ID usados dos veces. Antes del primer cambio de un día la carpeta
+  recibe una copia de seguridad de sí misma, `backup.oecz`, sustituida al día siguiente; la copia
+  hecha cuando una versión más reciente cambia el proyecto por primera vez se guarda siete días. Se abre como cualquier archivo comprimido (`open_project`).
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página), `data` (un archivo por dispositivo, artículo, cable … y por área de
