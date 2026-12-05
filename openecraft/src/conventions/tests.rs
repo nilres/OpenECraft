@@ -359,7 +359,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
     ("checks", &["issue", "model"]),
     ("ext", &["analysis", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "model", "parts", "table"]),
+    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "table"]),
     ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
@@ -777,8 +777,37 @@ fn the_tag_text_guard_counts_assignments_only() {
 /// on the list fails the test, so does one on the list that declares its reads now.
 const READS_EVERYTHING: &str = include_str!("reads_everything.txt");
 
+/// The entries of the list: kind, name and the measured time in milliseconds (`check cable_sizing 1199.6`).
+fn ratchet_entries(list: &str) -> Vec<(String, String, Option<f64>)> {
+    let words = |l: &str| l.split_whitespace().map(str::to_string).collect::<Vec<_>>();
+    list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(words).map(|w| (w[0].clone(), w.get(1).cloned().unwrap_or_default(), w.get(2).and_then(|t| t.parse().ok()))).collect()
+}
+
 fn listed_wrapped(list: &str, kind: &str) -> BTreeSet<String> {
-    list.lines().map(str::trim).filter_map(|l| l.strip_prefix(kind)?.strip_prefix(' ')).map(str::to_string).collect()
+    ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| e.1).collect()
+}
+
+/// What is wrong with the shape of the list: a line that is not `check|report <name> <ms>`, an entry twice, a
+/// faster entry before a slower one.
+fn ratchet_shape_problems(list: &str) -> Vec<String> {
+    let entries = ratchet_entries(list);
+    let mut problems = Vec::new();
+    for (kind, name, ms) in &entries {
+        if !matches!(kind.as_str(), "check" | "report") || name.is_empty() || ms.is_none_or(|t| t < 0.0 || !t.is_finite()) {
+            problems.push(format!("{kind} {name}: a line is `check <name> <milliseconds>` or `report <name> <milliseconds>`"));
+        }
+    }
+    for (i, e) in entries.iter().enumerate() {
+        if entries[..i].iter().any(|o| o.0 == e.0 && o.1 == e.1) {
+            problems.push(format!("{} {}: listed twice", e.0, e.1));
+        }
+    }
+    for w in entries.windows(2) {
+        if w[0].2 < w[1].2 {
+            problems.push(format!("{} {} is listed before the slower {} {}: slowest first", w[0].0, w[0].1, w[1].0, w[1].1));
+        }
+    }
+    problems
 }
 
 fn wrapped_problems(found: &BTreeSet<String>, listed: &BTreeSet<String>, kind: &str) -> Vec<String> {
@@ -793,8 +822,18 @@ fn built_in_reports_that_read_everything_are_on_the_list() {
     let found: BTreeSet<String> = plugins.reports().filter(|r| r.reads.is_none()).map(|r| r.name.clone()).collect();
     let problems = wrapped_problems(&found, &listed_wrapped(READS_EVERYTHING, "report"), "report");
     assert!(problems.is_empty(), "reads-everything ratchet (openecraft/src/conventions/reads_everything.txt):\n{}", problems.join("\n"));
-    let lines: Vec<&str> = READS_EVERYTHING.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).collect();
-    assert!(lines.windows(2).all(|w| w[0] <= w[1]), "reads_everything.txt is not sorted");
+    let shape = ratchet_shape_problems(READS_EVERYTHING);
+    assert!(shape.is_empty(), "reads_everything.txt:\n{}", shape.join("\n"));
+}
+
+#[test]
+fn the_ratchet_reads_times_and_wants_them_slowest_first() {
+    let list = "# c\nreport a 12.5\ncheck b 3\nreport c 3.0\n";
+    assert_eq!(listed_wrapped(list, "report"), BTreeSet::from(["a".to_string(), "c".to_string()]));
+    assert!(ratchet_shape_problems(list).is_empty());
+    let problems = ratchet_shape_problems("report a 1.0\ncheck b 3.0\nreport a 0.5\ncheck c\nother d 1\n");
+    assert_eq!(problems.len(), 5, "{problems:?}");
+    assert!(problems.iter().any(|p| p.starts_with("report a: listed twice")) && problems.iter().any(|p| p.contains("slowest first")));
 }
 
 #[test]
@@ -811,7 +850,7 @@ fn the_reads_everything_ratchet_fails_a_new_wrapper_and_a_migrated_report() {
 /// everything and runs again after every change; one that declares what it reads
 /// (`Check::declared`) leaves the list.
 fn listed_reads(list: &str, kind: &str) -> Vec<String> {
-    list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).filter(|l| l.split(' ').next() == Some(kind)).map(String::from).collect()
+    ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }
 
 /// The lines of the checks that read everything, sorted.
@@ -831,7 +870,7 @@ fn reads_everything_problems(found: &[String], listed: &[String]) -> Vec<String>
 #[test]
 fn checks_that_read_everything_are_on_the_list() {
     let (found, listed) = (wrapped_checks(), listed_reads(READS_EVERYTHING, "check"));
-    assert!(listed.windows(2).all(|w| w[0] < w[1]), "reads_everything.txt: the `check` lines are sorted and unique");
+    assert!(ratchet_shape_problems(READS_EVERYTHING).is_empty(), "reads_everything.txt: one line for each check, slowest first");
     let problems = reads_everything_problems(&found, &listed);
     assert!(problems.is_empty(), "reads_everything.txt (openecraft/src/conventions):
 {}

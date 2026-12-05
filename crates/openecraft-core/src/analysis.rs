@@ -297,6 +297,11 @@ impl Analysis {
         self.report_db.recomputed()
     }
 
+    /// The reports that read an area of the project or the analysis they did not declare, for tests (none is a bug).
+    pub fn reports_undeclared(&self) -> Vec<(String, crate::report_queries::Area)> {
+        self.report_db.undeclared()
+    }
+
     /// Forgets the findings of the layout checks. The report tables follow the language
     /// and the project as queries and need no clearing.
     pub fn clear_reports(&self) {

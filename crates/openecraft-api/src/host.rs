@@ -106,7 +106,7 @@ impl Plugins {
     /// Hands the device models of the enabled plugins to the built-in simulation.
     fn share_models(&self) {
         if let Ok(mut models) = self.models.write() {
-            *models = self.device_models().cloned().collect();
+            models.set(self.device_models().cloned().collect());
         }
     }
 
