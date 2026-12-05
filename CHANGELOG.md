@@ -339,6 +339,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   shows the wires Auto-connect will draw. Without anything to connect, the message
   says that Auto-connect found nothing instead of asking for the three wires by hand,
   and "1 connection drawn automatically" is translated into all languages.
+- **Updates on macOS that cannot replace the app** (#506): an app the editor cannot
+  write (started from the disk image, from the read-only copy macOS starts of an app
+  not moved to Applications with the Finder, or in an Applications folder of a
+  standard user) is only told of a new release instead of failing to replace it. When
+  macOS refuses the replacement, the downloaded disk image is kept: *Install OpenECraft
+  … by hand* in the status bar opens it to drag the new app into Applications, the
+  message names the setting that allows it (System Settings › Privacy & Security ›
+  App Management) and *Install update* tries again without downloading it again.
 
 ## [0.1.5] - 2026-12-04
 

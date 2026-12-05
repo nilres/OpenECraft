@@ -21,7 +21,15 @@ impl App {
                 self.notify_ok(ctx, text);
             }
             State::Failed { error, page } if manual || !page.is_empty() => self.notify_failure(ctx, tr("The update failed"), error),
+            State::Downloaded { version, error, .. } => self.notify_failure(ctx, tr_fmt!("OpenECraft {} is downloaded but could not be installed", version), error),
             _ => {}
+        }
+    }
+
+    /// Opens the disk image of an update macOS did not let install.
+    fn open_update_download(&mut self, ctx: &egui::Context) {
+        if let Err(error) = self.updater.open_download() {
+            self.notify_failure(ctx, tr("The disk image could not be opened"), error);
         }
     }
 
@@ -51,9 +59,9 @@ impl App {
     }
 
     /// Install update: downloads the offered release and installs it as automatic
-    /// updates do; a skip of it ends.
+    /// updates do (again, after macOS refused it); a skip of it ends.
     pub(super) fn download_update(&mut self, ctx: &egui::Context) {
-        if let State::Offered { version, .. } = self.updater.state() {
+        if let State::Offered { version, .. } | State::Downloaded { version, .. } = self.updater.state() {
             if self.shell.skipped_version == version {
                 self.shell.skipped_version.clear();
             }
@@ -110,6 +118,16 @@ impl App {
                 let label = ui.add(egui::Button::new(RichText::new(tr_fmt!("Install OpenECraft {}", version)).small()).frame(false));
                 if r.clicked() || label.on_hover_text(tr(commands::def(Cmd::DownloadUpdate).tip)).clicked() {
                     self.download_update(&ctx);
+                }
+                ui.separator();
+            }
+            State::Downloaded { version, error, .. } => {
+                let color = crate::style::Level::Error.color(self.dark, ui.visuals().text_color());
+                let hint = format!("{}\n\n{error}", tr("Opens the downloaded disk image: drag OpenECraft into Applications"));
+                let r = icons::button(ui, Icon::Download, &hint);
+                let label = ui.add(egui::Button::new(RichText::new(tr_fmt!("Install OpenECraft {} by hand", version)).small().color(color)).frame(false)).on_hover_text(&hint);
+                if r.clicked() || label.clicked() {
+                    self.open_update_download(&ui.ctx().clone());
                 }
                 ui.separator();
             }
@@ -195,6 +213,15 @@ impl App {
                     if self.updater.skippable().is_some() {
                         self.cmd_button(ui, Cmd::SkipUpdate);
                     }
+                }
+                State::Downloaded { version, page, error, .. } => {
+                    ui.colored_label(crate::style::Level::Error.color(self.dark, ui.visuals().text_color()), tr_fmt!("OpenECraft {} is downloaded but could not be installed", version)).on_hover_text(&error);
+                    if ui.button(tr("Open the disk image")).on_hover_text(tr("Opens the downloaded disk image: drag OpenECraft into Applications")).clicked() {
+                        self.open_update_download(&ui.ctx().clone());
+                    }
+                    self.cmd_button(ui, Cmd::DownloadUpdate);
+                    ui.hyperlink_to(tr("Release page"), page);
+                    self.cmd_button(ui, Cmd::SkipUpdate);
                 }
                 State::Failed { error, page } => {
                     ui.colored_label(crate::style::Level::Error.color(self.dark, ui.visuals().text_color()), tr("The update failed")).on_hover_text(&error);
