@@ -51,7 +51,7 @@ fn pages_and_records_are_canonical_files() {
     let files = split(&prj).unwrap();
     for pg in &prj.pages {
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert_eq!(page, graphics::engineering(pg));
+        assert!(graphics::engineering_eq(&page, pg) && Graphics::of(&page).is_empty(), "{}", pg.id);
         assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();

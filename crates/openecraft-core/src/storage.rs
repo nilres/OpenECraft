@@ -351,11 +351,11 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        let (own, gfx) = (graphics::engineering(pg), Graphics::of(pg));
-                        if was.is_some_and(|was| graphics::engineering(was) == own && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
+                        let gfx = Graphics::of(pg);
+                        if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
-                            files.insert(name, structure_refs::pages_scope(|| canonical(&own))?);
+                            files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
                         }
                         if was.is_some_and(|was| Graphics::of(was) == gfx) {
                             kept.pages.insert(drawn);

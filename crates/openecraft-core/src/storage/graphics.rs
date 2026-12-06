@@ -11,11 +11,6 @@ use std::borrow::Cow;
 /// Ending of the graphics file of a page.
 pub const EXT: &str = ".graphics.json";
 
-/// The fields of [`Page`] in the graphics file. Free texts stay in the page file: the check
-/// of the translations reads them, and a path function text gives the functions of its column
-/// their function text.
-pub const FIELDS: [&str; 4] = ["document", "shapes", "dimensions", "images"];
-
 /// The graphics file of a page (path as in [`super::Files`]).
 pub fn path(id: u64) -> String {
     format!("{}/{id}{EXT}", super::PAGES)
@@ -55,9 +50,14 @@ impl<'a> Graphics<'a> {
     }
 }
 
-/// The page without what [`Graphics`] holds: the content of its engineering file. Every
-/// field is named, so a new field of [`Page`] does not compile until it has a side.
-pub(crate) fn engineering(pg: &Page) -> Page {
+/// The engineering file of a page: the page without what [`Graphics`] holds.
+pub(crate) fn engineering_file(pg: &Page) -> Result<Vec<u8>, String> {
+    crate::model::graphics_apart(|| super::canonical(pg))
+}
+
+/// Whether the engineering of two pages is the same. Every field is named, so a new field
+/// of [`Page`] does not compile until it has a side.
+pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
     let Page {
         id,
         name,
@@ -95,51 +95,44 @@ pub(crate) fn engineering(pg: &Page) -> Page {
         structure_boxes,
         moved_lines,
         extra,
-    } = pg;
-    Page {
-        id: *id,
-        name: name.clone(),
-        description: description.clone(),
-        section: *section,
-        assignment: assignment.clone(),
-        function: function.clone(),
-        installation: installation.clone(),
-        location: location.clone(),
-        other: other.clone(),
-        product: product.clone(),
-        designation: designation.clone(),
-        locked: *locked,
-        generated: *generated,
-        condition: condition.clone(),
-        title_block: title_block.clone(),
-        frame: frame.clone(),
-        scale: *scale,
-        document: None,
-        kind: *kind,
-        plan: plan.clone(),
-        model: model.clone(),
-        report: report.clone(),
-        symbols: symbols.clone(),
-        wires: wires.clone(),
-        texts: texts.clone(),
-        shapes: Vec::new(),
-        dimensions: Vec::new(),
-        images: Vec::new(),
-        conn_defs: conn_defs.clone(),
-        cable_defs: cable_defs.clone(),
-        junctions: junctions.clone(),
-        values: values.clone(),
-        macro_boxes: macro_boxes.clone(),
-        structure_boxes: structure_boxes.clone(),
-        moved_lines: moved_lines.clone(),
-        extra: extra.clone(),
-    }
+    } = a;
+    *id == b.id
+        && *name == b.name
+        && *description == b.description
+        && *section == b.section
+        && *assignment == b.assignment
+        && *function == b.function
+        && *installation == b.installation
+        && *location == b.location
+        && *other == b.other
+        && *product == b.product
+        && *designation == b.designation
+        && *locked == b.locked
+        && *generated == b.generated
+        && *condition == b.condition
+        && *title_block == b.title_block
+        && *frame == b.frame
+        && *scale == b.scale
+        && *kind == b.kind
+        && *plan == b.plan
+        && *model == b.model
+        && *report == b.report
+        && *symbols == b.symbols
+        && *wires == b.wires
+        && *texts == b.texts
+        && *conn_defs == b.conn_defs
+        && *cable_defs == b.cable_defs
+        && *junctions == b.junctions
+        && *values == b.values
+        && *macro_boxes == b.macro_boxes
+        && *structure_boxes == b.structure_boxes
+        && *moved_lines == b.moved_lines
+        && *extra == b.extra
 }
 
 /// The page of `own` (its engineering) with the graphics of `drawn`.
 pub(crate) fn combined(own: &Page, drawn: &Page) -> Page {
-    let Graphics { document, shapes, dimensions, images } = Graphics::of(drawn);
-    Page { document: document.map(Cow::into_owned), shapes: shapes.into_owned(), dimensions: dimensions.into_owned(), images: images.into_owned(), ..engineering(own) }
+    Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ..own.clone() }
 }
 
 #[cfg(test)]
