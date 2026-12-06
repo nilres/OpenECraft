@@ -493,6 +493,7 @@ fn newer_aspects_are_stored_where_older_versions_do_not_read_them() {
     plain.pages[0].other.clear();
     plain.structures.letters = Some(crate::letter_codes::LetterScheme { name: "iec_81346_2019".into(), ..Default::default() });
     assert_eq!(plain.file_format(), crate::model::FORMAT);
+}
 
 #[test]
 fn tags_leave_out_the_enclosure() {
