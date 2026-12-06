@@ -35,7 +35,7 @@ pub(crate) struct Graphics<'a> {
     images: Cow<'a, [ImageItem]>,
 }
 
-fn none<T: Clone>(list: &Cow<'_, [T]>) -> bool {
+fn none<T>(list: &[T]) -> bool {
     list.is_empty()
 }
 
