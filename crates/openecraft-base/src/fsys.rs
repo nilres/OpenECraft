@@ -68,6 +68,13 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         0
     }
 
+    /// Holds the lock of the operating system on the file `path` (made if missing) until
+    /// the guard is dropped: the programs of a computer wait for each other. In memory
+    /// there is no other program, so nothing is held.
+    fn hold(&self, _path: &Path) -> io::Result<Box<dyn Send>> {
+        Ok(Box::new(()))
+    }
+
     fn is_file(&self, path: &Path) -> bool {
         self.stat(path).is_ok_and(|s| !s.is_dir)
     }
@@ -155,10 +162,9 @@ impl FileSystem for Native {
 
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         use std::io::Write;
-        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
-        let written = file.write_all(bytes);
+        // The file is closed before it is removed.
+        let written = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?.write_all(bytes);
         if written.is_err() {
-            drop(file);
             let _ = std::fs::remove_file(path);
         }
         written
@@ -205,6 +211,12 @@ impl FileSystem for Native {
 
     fn copy(&self, from: &Path, to: &Path) -> io::Result<u64> {
         std::fs::copy(from, to)
+    }
+
+    fn hold(&self, path: &Path) -> io::Result<Box<dyn Send>> {
+        let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
+        file.lock()?;
+        Ok(Box::new(file))
     }
 
     fn flush(&self, path: &Path) -> io::Result<()> {

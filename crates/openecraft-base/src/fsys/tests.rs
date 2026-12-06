@@ -97,6 +97,29 @@ fn memory_keeps_the_contract() {
 }
 
 #[test]
+fn a_held_file_waits_for_its_holder() {
+    let dir = disk_folder("native-hold");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join("record.lock");
+    let held = Native.hold(&path).unwrap();
+    assert!(Native.is_file(&path), "the lock file is made");
+    let (sent, got) = std::sync::mpsc::channel();
+    let waiting = {
+        let path = path.clone();
+        std::thread::spawn(move || {
+            let _again = Native.hold(&path).unwrap();
+            sent.send(()).unwrap();
+        })
+    };
+    assert!(got.recv_timeout(Duration::from_millis(200)).is_err(), "a second holder waits");
+    drop(held);
+    got.recv_timeout(Duration::from_secs(10)).unwrap();
+    waiting.join().unwrap();
+    let _ = std::fs::remove_dir_all(dir);
+    assert!(MemoryFs::new().hold(Path::new("/mem/record.lock")).is_ok());
+}
+
+#[test]
 fn every_memory_file_system_has_an_id_of_its_own() {
     let (a, b) = (MemoryFs::new(), MemoryFs::new());
     assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());

@@ -548,9 +548,8 @@ impl Session {
         if !self.dirty() || self.store_failed == Some(self.history.state()) {
             return;
         }
-        let folder = self.file_name.as_deref().map(std::path::Path::new).ok_or_else(String::new).and_then(ProjectFolderStore::open);
-        // The record of the counter before the files that hold the new ids.
-        self.keep_counter();
+        // The record of the counter before the files that hold the new ids: without it they are not written.
+        let folder = self.keep_counter().and_then(|()| self.file_name.as_deref().map(std::path::Path::new).ok_or_else(String::new)).and_then(ProjectFolderStore::open);
         let checked = self.stored_checked;
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let write = |mut store: ProjectFolderStore| {
@@ -576,17 +575,28 @@ impl Session {
     }
 
     /// The project became a working copy of the folder it was saved to or opened from
-    /// (`file_name`): it creates its objects as this computer's client number.
+    /// (`file_name`): it creates its objects as this computer's client number. The number
+    /// is no change of the project: the committed project and the undo steps take it too.
     pub fn work_on_copy(&mut self) {
-        let file_name = self.file_name.clone();
-        self.working = work(self.prj.legacy_mut(), file_name.as_deref());
+        self.working = work(&mut self.prj.project, self.file_name.as_deref());
+        let committed = self.history.committed();
+        if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
+            let copy = self.prj.working_copy();
+            self.history.rebase(&mut self.prj.project, |p| {
+                let mut p = p.clone();
+                p.go_on_as(&copy);
+                p
+            });
+        }
     }
 
     /// Keeps the counter of a working copy in the computer's record; done before every
-    /// write of the files ([`openecraft_core::working_copy`]).
-    pub fn keep_counter(&self) {
-        if let Some((key, _)) = &self.working {
-            working_copy::keep_here(&self.prj, key);
+    /// write of the files, which must not be written after an error
+    /// ([`openecraft_core::working_copy`]).
+    pub fn keep_counter(&self) -> Result<(), String> {
+        match &self.working {
+            Some((key, _)) => working_copy::keep_here(&self.prj, key),
+            None => Ok(()),
         }
     }
 

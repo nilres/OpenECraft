@@ -431,7 +431,8 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                             k.extend(old.shapes.iter().map(|s| s.id));
                             k
                         }
-                        // A new page keeps the ids that are free.
+                        // A new page keeps the ids that are free and that `to` will not give
+                        // later: of another client, or below the counter of its own.
                         None => {
                             let used = used_ids(to);
                             let mut k: BTreeSet<u64> = [page.id].into();
@@ -439,7 +440,8 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                             k.extend(page.wires.iter().map(|s| s.id));
                             k.extend(page.texts.iter().map(|s| s.id));
                             k.extend(page.shapes.iter().map(|s| s.id));
-                            k.into_iter().filter(|id| !used.contains(id) && *id < to.next_id).collect()
+                            let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
+                            k.into_iter().filter(|id| !used.contains(id) && given(*id)).collect()
                         }
                     };
                     renumber_page(to, &mut page, &keep);

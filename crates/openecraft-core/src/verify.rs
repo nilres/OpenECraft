@@ -91,16 +91,17 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
 
     // Ids.
     let mut seen = BTreeMap::new();
-    let mut max = 0;
+    // The highest counter of this working copy's client in use (none: it has no object yet).
+    let mut max = None;
     for (id, pi) in ids(prj) {
         if crate::objectid::client_of(id) == prj.client {
-            max = max.max(crate::objectid::counter_of(id));
+            max = max.max(Some(crate::objectid::counter_of(id)));
         }
         if seen.insert(id, pi).is_some() {
             push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
         }
     }
-    if prj.next_id <= max {
+    if max.is_some_and(|max| prj.next_id.max(prj.id_floor.0) <= max) {
         push(Severity::Error, tr("The next free id is already in use").into(), None, true);
     }
 
@@ -230,7 +231,8 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
                 renumbered += 1;
             }
         };
-        let mut next = prj.next_id;
+        // Not below the floor: the ids under it were given before (another branch, an undo).
+        let mut next = prj.next_id.max(prj.id_floor.0);
         let pg = &mut prj.pages[pi];
         fresh(&mut pg.id, &mut next);
         macro_rules! renumber {

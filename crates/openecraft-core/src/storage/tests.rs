@@ -56,10 +56,12 @@ fn pages_and_records_are_files_of_one_line() {
     for field in ["pages", "devices", "parts", "layout", "next_id", "clients"] {
         assert!(index["project"].get(field).is_none(), "{field}");
     }
-    // The id counter is kept outside the files (`crate::working_copy`), the client table
-    // is a file per number.
-    assert!(!files.keys().any(|f| f.contains("next_id")));
+    // The client table is a file per number. The id counter of client 0 is a file; a
+    // working copy keeps that of its client outside the files (`crate::working_copy`).
+    assert_eq!(text(&files, "data/next_id.json"), format!("{}\n", prj.next_id));
     assert_eq!(text(&files, "data/clients/0.json"), "{\"number\":0,\"name\":\"local\"}\n");
+    let copy = Project { client: 5, ..prj.clone() };
+    assert!(!split(&copy).unwrap().keys().any(|f| f.contains("next_id")));
     assert!(files.contains_key("data/layout.json"));
 
     // One file per device and part; the order of the parts is a file of its own.
@@ -293,7 +295,7 @@ fn the_rules_belong_to_the_layout() {
         (
             2,
             "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
-             languages:Whole layout:Whole mounting_marks:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
     ];
@@ -403,8 +405,21 @@ fn a_folder_of_layout_1_is_read_with_its_counter_and_client_table() {
     let (read, _) = join(&files).unwrap();
     assert_eq!(read.clients, prj.clients);
     assert_eq!(read.next_id, 500, "client 0 goes on from the counter it had");
-    // Written again: a file per client, sorted by number when read, and no counter.
+    // Written again: a file per client, sorted by number when read; client 0 keeps its counter.
     let again = split(&read).unwrap();
-    assert!(again.contains_key("data/clients/7.json") && !again.contains_key("data/next_id.json"));
+    assert!(again.contains_key("data/clients/7.json") && again.contains_key("data/next_id.json"));
     assert_eq!(join(&again).unwrap().0.clients, prj.clients);
+}
+
+#[test]
+fn files_taken_over_without_the_client_file_keep_the_number_of_the_working_copy() {
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    let own = format!("data/clients/{}.json", prj.client);
+    // Another program removed the client file (a checkout of a branch without it).
+    let disk = demo_project();
+    let out = take_over(&prj, &disk, &[own.clone()].into());
+    assert_eq!(out.client, prj.client);
+    assert_eq!(out.clients.get(prj.client), prj.clients.get(prj.client));
+    assert!(split(&out).unwrap().contains_key(&own), "the next save writes it again");
 }
