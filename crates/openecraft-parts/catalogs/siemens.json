@@ -3,9 +3,20 @@
     "id": "siemens",
     "name": "Siemens",
     "manufacturer": "Siemens",
-    "version": "2026.2",
+    "version": "2026.3",
     "description": "SIRIUS contactors, overload relays and motor starter protectors, SENTRON miniature circuit breakers, selective main circuit breakers (characteristic E) for the connection room before the meter. Curated from public data sheets; check against the manufacturer data before ordering."
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://sieportal.siemens.com/en-ww/products-services/detail/{order_number}"
+    },
+    {
+      "kind": "Downloads",
+      "url": "https://support.industry.siemens.com/cs/ww/en/pv/{order_number}",
+      "title": "Siemens Industry Online Support"
+    }
+  ],
   "parts": [
     {
       "number": "SIE.3RT2015-1BB41",

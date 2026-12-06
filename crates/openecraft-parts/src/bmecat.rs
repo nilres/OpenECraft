@@ -5,7 +5,7 @@
 //! into their fields where the feature names (or the ETIM codes) are known.
 
 use crate::xml::{self, Element};
-use crate::{Part, TopGroup};
+use crate::{LinkKind, Part, PartLink, TopGroup};
 
 /// UN/ECE unit codes used in catalogs and their symbols.
 const UNITS: [(&str, &str); 14] = [
@@ -184,8 +184,25 @@ fn product(p: &Element, supplier: &str, currency: &str) -> Option<Part> {
         if let Some(m) = sheet {
             part.datasheet = m.text_of("MIME_SOURCE").to_string();
         }
+        for m in docs.iter().filter(|m| !sheet.is_some_and(|s| std::ptr::eq(*s, **m))) {
+            if let Some(l) = mime_link(m) {
+                part.add_link(l);
+            }
+        }
     }
     Some(part)
+}
+
+/// A document of a product with a web address as a link; pictures are left out.
+fn mime_link(m: &Element) -> Option<PartLink> {
+    let url = m.text_of("MIME_SOURCE").trim();
+    let purpose = m.text_of("MIME_PURPOSE").trim().to_ascii_lowercase();
+    if !crate::api::is_web_link(url) || matches!(purpose.as_str(), "normal" | "thumbnail" | "detail" | "logo") {
+        return None;
+    }
+    let title = m.text_of("MIME_DESCR").trim();
+    let kind = if purpose == "data_sheet" { LinkKind::Datasheet } else { LinkKind::guess_named(url, title) };
+    Some(PartLink::new(kind, url).titled(title))
 }
 
 /// Supplier ids of the products a product refers to as its accessories

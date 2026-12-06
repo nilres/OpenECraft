@@ -12,7 +12,7 @@ use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, Aspect, Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 pub struct StructureUi {
     pub open: bool,
@@ -61,6 +61,8 @@ enum Action {
     DefineUsed,
     RemoveUnused,
     Rename(Aspect, String, String),
+    /// Moves an identifier before another one of its level (None: to its end).
+    Move(Aspect, String, Option<String>),
     /// Chooses the letter codes (none: the letters of the symbols); `true` renames the devices.
     Letters(Option<LetterScheme>, bool),
     /// Sets the code of a letter-code class (empty: none).
@@ -186,6 +188,12 @@ impl App {
                     ui.end_row();
                     // The identifiers as a tree of their levels (A1 › .P2); a filter lists the matches flat.
                     let tree = structure::tree_rows(&rows);
+                    // The identifiers of each level in their order, for moving one among them.
+                    let parent = |a: Aspect, id: &str| structure::levels(a, id).into_iter().rev().nth(1);
+                    let mut siblings: HashMap<(Aspect, Option<String>), Vec<&String>> = HashMap::new();
+                    for (_, a, id, _) in &tree {
+                        siblings.entry((*a, parent(*a, id))).or_default().push(id);
+                    }
                     let mut hidden: Option<(Aspect, usize)> = None;
                     for (i, (depth, aspect, id, own)) in tree.iter().enumerate() {
                         let (aspect, depth) = (*aspect, *depth);
@@ -267,6 +275,16 @@ impl App {
                             } else {
                                 if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
                                     st.renaming = Some((aspect, id.clone(), id.clone()));
+                                }
+                                let level = siblings.get(&(aspect, parent(aspect, id))).map_or(&[][..], Vec::as_slice);
+                                let at = level.iter().position(|s| *s == id).unwrap_or(0);
+                                // Among the rows of the level, which a filter hides.
+                                let movable = f.is_empty() && structures.segment(aspect, id).is_some();
+                                if ui.add_enabled_ui(movable && at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                                    action = Some(Action::Move(aspect, id.clone(), Some(level[at - 1].clone())));
+                                }
+                                if ui.add_enabled_ui(movable && at + 1 < level.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                                    action = Some(Action::Move(aspect, id.clone(), level.get(at + 2).map(|s| s.to_string())));
                                 }
                                 if structures.entry(aspect, id).is_none() {
                                     if icons::button(ui, Icon::Plus, tr("Define")).clicked() {
@@ -361,6 +379,19 @@ impl App {
                 self.notify(ctx, tr_fmt!("{} unused structure identifiers removed", n));
             }
             Some(Action::Rename(a, old, new)) => self.rename_level(ctx, a, old, new),
+            Some(Action::Move(a, id, before)) => {
+                let mut args = serde_json::Map::new();
+                args.insert("aspect".into(), a.key().into());
+                args.insert("id".into(), id.into());
+                if let Some(b) = before {
+                    args.insert("before".into(), b.into());
+                }
+                if let Some(command) = self.plugins.command("move_structure") {
+                    if let Err(e) = self.session.run_command(&self.plugins, command, Origin::Editor, &args) {
+                        self.notify_error(ctx, e);
+                    }
+                }
+            }
             Some(Action::Letters(None, _)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = None),
             Some(Action::Letters(Some(s), false)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = Some(letter_codes::stored(&s))),
             Some(Action::Letters(Some(s), true)) => self.convert_letter_codes(ctx, s),

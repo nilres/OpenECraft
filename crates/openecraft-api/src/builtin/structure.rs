@@ -103,6 +103,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: rename_structure,
     },
     CtxSpec {
+        name: "move_structure",
+        help: tr_const!("Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered"),
+        params: &[
+            ASPECT,
+            param("id", Kind::Str, tr_const!("Identifier")),
+            optional("before", Kind::Str, tr_const!("Identifier or code of the same level to put it before; empty: at the end")),
+        ],
+        run: move_structure,
+    },
+    CtxSpec {
         name: "tidy_structure",
         help: tr_const!("Defines all identifiers in use and / or removes the definitions nobody uses"),
         params: &[
@@ -352,6 +362,28 @@ fn remove_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("{} is not defined", aspect.format(&id)));
         }
         Ok(json!({ "removed": aspect.format(&id) }))
+    })
+}
+
+fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let before = a.str("before").filter(|b| !b.trim().is_empty());
+        if let Level::Page(kind) = level(a)? {
+            let id = structure::check_code(kind, a.req("id"))?;
+            let before = before.map(|b| structure::check_code(kind, b)).transpose()?;
+            if let Some(c) = std::iter::once(&id).chain(&before).find(|c| prj.structures.code(kind.key, c).is_none()) {
+                return Err(tr_fmt!("{} is not defined", kind.format(c)));
+            }
+            if before.as_deref() != Some(id.as_str()) {
+                prj.structures.move_code(kind.key, &id, before.as_deref());
+            }
+            return Ok(json!({ "moved": kind.format(&id), "before": before.map(|b| kind.format(&b)) }));
+        }
+        let aspect = aspect(a)?;
+        let id = structure::check_identifier(aspect, a.req("id"))?;
+        let before = before.map(|b| structure::check_identifier(aspect, b)).transpose()?;
+        prj.structures.move_segment(aspect, &id, before.as_deref())?;
+        Ok(json!({ "moved": aspect.format(&id), "before": before.map(|b| aspect.format(&b)) }))
     })
 }
 

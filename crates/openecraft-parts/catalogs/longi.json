@@ -3,8 +3,15 @@
     "id": "longi",
     "name": "LONGi",
     "manufacturer": "LONGi",
-    "version": "2026.1",
-    "description": "PV modules Hi-MO X6 Explorer LR5-54HTH (108 half-cut HPBC cells, 1722 x 1134 x 30 mm, black frame) for roofs. Electrical values at STC from the manufacturer's data sheet LR5-54HTH 420~440M; check against the current manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "PV modules Hi-MO X6 Explorer LR5-54HTH (108 half-cut HPBC cells, 1722 x 1134 x 30 mm, black frame) for roofs. Electrical values at STC from the manufacturer's data sheet LR5-54HTH 420~440M; check against the current manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.longi.com/en/download/",
+        "title": "LONGi downloads"
+      }
+    ]
   },
   "parts": [
     {

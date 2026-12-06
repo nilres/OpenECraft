@@ -222,6 +222,39 @@ impl App {
         }
     }
 
+    /// Gives the project folder a new project ID (File › Project information, the
+    /// question about a folder copied by hand).
+    pub(super) fn new_project_id(&mut self, ctx: &egui::Context) {
+        match self.session.new_project_id() {
+            Ok(_) => self.notify_ok(ctx, tr("The project folder has a new project ID")),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Asks, without stopping the work, whether a project folder copied by hand gets a
+    /// project ID of its own.
+    pub(super) fn copied_folder_window(&mut self, ctx: &egui::Context) {
+        let Some(of) = self.session.copy_of() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Copied project folder"), "copied_folder", None);
+        let mut open = !esc;
+        let (mut renew, mut keep) = (false, false);
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.label(tr_fmt!("This project folder looks like a copy of {}. Give it a new project ID?", of));
+            ui.label(egui::RichText::new(tr("A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.")).weak());
+            ui.horizontal(|ui| {
+                renew = ui.button(tr("Give new ID")).clicked();
+                keep = ui.button(tr("Keep")).clicked();
+            });
+        });
+        if renew {
+            self.new_project_id(ctx);
+        } else if keep {
+            self.session.keep_project_id();
+        } else if !open {
+            self.session.dismiss_copy();
+        }
+    }
+
     pub(super) fn export(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: String) {
         self.export_bytes(ctx, name, filter, content.as_bytes());
     }

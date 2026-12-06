@@ -135,6 +135,7 @@ Delete parts	Ta bort artiklar
 Delete user {}? Their open projects are closed.	Vill du ta bort användaren {}? Användarens öppna projekt stängs.
 Delete user {}? Their sessions and favorites are removed.	Vill du ta bort användaren {}? Användarens sessioner och favoriter tas bort.
 Deleted	Borttagen
+Device description (GSD, ESI)	Enhetsbeskrivning (GSD, ESI)
 Digital sensor, general	Digital givare, allmän
 Directional control valves	Riktningsventiler
 Directional control valves, coaxial	Riktningsventiler, koaxiala
@@ -149,6 +150,7 @@ Discontinued	Utgått
 Display device	Indikeringsenhet
 Document holder	Dokumentficka
 Door handle	Dörrhandtag
+Download page	Nedladdningssida
 Drawings box	Ritningsfack
 Drilling pattern: {} holes	Borrmönster: {} hål
 Dryer	Tork
@@ -158,6 +160,7 @@ Duration	Varaktighet
 EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
 EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-data (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} representationer, varav {} för kretsschemat
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigera katalogen {}
@@ -184,6 +187,7 @@ Engine	Drivmaskin
 Enter the address of an openecraft-parts-server and click Connect.	Ange adressen till en openecraft-parts-server och klicka på Anslut.
 Environment variable with the password of the service account	Miljövariabel med tjänstekontots lösenord
 Evaporator	Förångare
+Every link needs a web address (http, https)	Varje länk behöver en webbadress (http, https)
 Everybody who may read the parts sees it.	Alla som får läsa artiklarna ser den.
 Excel	Excel
 Exhaust valves	Avluftningsventiler
@@ -338,6 +342,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projektserver
 Other file	Annan fil
 Other labels	Övriga skyltar
+Other link	Annan länk
 Others	Övriga
 Outlet	Utlopp
 Outlet filter	Utloppsfilter
@@ -394,6 +399,7 @@ Pressure intensifiers	Tryckförstärkare
 Pressure switches	Tryckvakter
 Pressure valves	Tryckventiler
 Previous	Föregående
+Product page	Produktsida
 Progressive feeders	Progressiva fördelare
 Project {} not found	Projektet {} hittades inte
 Projects	Projekt
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Grupperna skulle inte lämna nå
 The last administrator cannot lose the right to manage users	Den sista administratören kan inte förlora rätten att hantera användare
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Företagets logotyp: PNG, JPEG, GIF, WebP eller SVG, högst 512 kB
 The macro {} was not read completely: {}	Makrot {} lästes inte fullständigt: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Tillverkarens nedladdningssidor, onlinekatalog och EPLAN-data för katalogens artiklar
 The password needs at least {} characters	Lösenordet måste ha minst {} tecken
 The passwords do not match	Lösenorden matchar inte
 The project has no devices	Projektet har inga apparater

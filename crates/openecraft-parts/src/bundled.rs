@@ -4,7 +4,7 @@
 //! them.
 
 use crate::portal::Catalog;
-use crate::{add_generated_models, Part};
+use crate::{add_generated_models, Part, PartLink};
 use serde::Deserialize;
 
 /// Catalog id and file content, one entry per file in `catalogs/`.
@@ -71,6 +71,10 @@ const LOGOS: &[(&str, &str)] = &[
 pub struct Bundle {
     pub catalog: Catalog,
     pub parts: Vec<Part>,
+    /// Links every part of the catalog gets, with its fields put in
+    /// ([`PartLink::expand`]: `{order_number}`, `{type_number}`, `{number}`): the
+    /// manufacturer's product page of each part.
+    pub part_links: Vec<PartLink>,
     /// The logo (SVG) the server gives the catalog while it has none.
     #[serde(skip)]
     pub logo: Option<&'static str>,
@@ -85,7 +89,8 @@ pub fn ids() -> Vec<&'static str> {
     FILES.iter().map(|(id, _)| *id).collect()
 }
 
-/// A bundled catalog; its parts refer to it and get generated models where they have none.
+/// A bundled catalog; its parts refer to it, get the links of the catalog's
+/// templates and generated models where they have none.
 pub fn load(id: &str) -> Result<Bundle, String> {
     let (_, text) = FILES.iter().find(|(i, _)| i.eq_ignore_ascii_case(id)).ok_or_else(|| format!("unknown catalog {id} (bundled: {})", ids().join(", ")))?;
     let mut bundle: Bundle = serde_json::from_str(text).map_err(|e| format!("catalog {id}: {e}"))?;
@@ -93,6 +98,12 @@ pub fn load(id: &str) -> Result<Bundle, String> {
         p.catalog = bundle.catalog.id.clone();
         p.revision = 0;
         p.modified = 0;
+        for t in &bundle.part_links {
+            if !t.misses_field(p) {
+                let link = t.expand(p);
+                p.add_link(link);
+            }
+        }
         add_generated_models(p);
     }
     bundle.catalog.logo = None;

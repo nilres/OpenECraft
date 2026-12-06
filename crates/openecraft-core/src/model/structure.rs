@@ -50,6 +50,9 @@ pub struct StructureSegment {
     /// In the structure management with a description; else only in use or above a
     /// level in use.
     pub defined: bool,
+    /// Place among the identifiers of its level, a key of `sort_key`; empty: after the
+    /// ones with a key, by text. Given at the first move in the level.
+    pub sort_key: String,
 }
 
 /// [`Structures`] as the file holds it. `segments` has a row per level; `entries`,
@@ -98,6 +101,8 @@ struct Row {
     description: String,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     defined: bool,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    sort_key: String,
 }
 
 fn is_zero(n: &u64) -> bool {
@@ -140,6 +145,9 @@ struct OldEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    /// The manual place (template files and external plugins); none before 2.15.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    sort_key: String,
 }
 
 /// An identifier of an aspect named by its key (the versions before format 5 wrote the
@@ -151,6 +159,8 @@ struct KeyedEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    sort_key: String,
 }
 
 /// The aspects the first versions did not know, stored by their key in a template file.
@@ -191,6 +201,98 @@ pub fn split_level(aspect: Aspect, id: &str) -> Option<(&str, char, &str)> {
     Some((&id[..at], c, &id[at + c.len_utf8()..]))
 }
 
+/// Where an identifier stands among those of its aspect: for each of its levels whether
+/// the level has no key, its key and its text.
+pub(crate) type Place = (Aspect, Vec<(bool, String, String)>);
+
+impl Structures {
+    /// The places of identifiers, with the keys of the rows of their levels.
+    pub(crate) fn places<'a>(&self, items: impl Iterator<Item = (Aspect, &'a str)>) -> Vec<Place> {
+        let order = self.identifier_order();
+        items.map(|(aspect, id)| order.place(aspect, id)).collect()
+    }
+
+    /// The order of the identifiers in the structure management (by their manual place,
+    /// else by text), also for identifiers without a row: build it once, then rank or
+    /// compare many identifiers with it.
+    pub fn identifier_order(&self) -> IdentifierOrder<'_> {
+        IdentifierOrder(self.segments.iter().filter(|s| !s.sort_key.is_empty()).map(|s| ((s.aspect, s.identifier.as_str()), s.sort_key.as_str())).collect())
+    }
+}
+
+/// The place of an identifier, ordered as the structure management orders them; a key
+/// for `sort_by_cached_key`.
+#[derive(Clone, Debug)]
+pub struct Rank(Place);
+
+impl Ord for Rank {
+    fn cmp(&self, other: &Rank) -> std::cmp::Ordering {
+        cmp_place(&self.0, &other.0)
+    }
+}
+
+impl PartialOrd for Rank {
+    fn partial_cmp(&self, other: &Rank) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl PartialEq for Rank {
+    fn eq(&self, other: &Rank) -> bool {
+        self.cmp(other).is_eq()
+    }
+}
+
+impl Eq for Rank {}
+
+/// The keys of the rows of a structure management, by aspect and identifier.
+pub struct IdentifierOrder<'a>(HashMap<(Aspect, &'a str), &'a str>);
+
+impl IdentifierOrder<'_> {
+    fn place(&self, aspect: Aspect, id: &str) -> Place {
+        let mut levels = Vec::new();
+        let mut up = Some(id).filter(|id| !id.is_empty());
+        while let Some(level) = up {
+            let key = self.0.get(&(aspect, level)).copied().unwrap_or_default();
+            levels.push((key.is_empty(), key.to_string(), level.to_string()));
+            up = split_level(aspect, level).map(|(above, _, _)| above);
+        }
+        levels.reverse();
+        (aspect, levels)
+    }
+
+    /// The rank of `id` of `aspect`.
+    pub fn rank(&self, aspect: Aspect, id: &str) -> Rank {
+        Rank(self.place(aspect, id))
+    }
+
+    /// The order of two identifiers of `aspect` (allocates: rank many with [`Self::rank`]).
+    pub fn cmp(&self, aspect: Aspect, a: &str, b: &str) -> std::cmp::Ordering {
+        cmp_place(&self.place(aspect, a), &self.place(aspect, b))
+    }
+}
+
+/// The order of the structure management: by aspect, then level by level (those with a key
+/// first, by key, then by text), each level before the levels below it.
+pub(crate) fn cmp_place(a: &Place, b: &Place) -> std::cmp::Ordering {
+    a.0.cmp(&b.0).then_with(|| {
+        for (x, y) in a.1.iter().zip(&b.1) {
+            let o = x.0.cmp(&y.0).then_with(|| x.1.cmp(&y.1)).then_with(|| super::natural_cmp(&x.2, &y.2));
+            if o.is_ne() {
+                return o;
+            }
+        }
+        a.1.len().cmp(&b.1.len())
+    })
+}
+
+/// `items` sorted by their places (stable).
+pub(crate) fn in_places<T>(places: Vec<Place>, items: Vec<T>) -> Vec<T> {
+    let mut v: Vec<(Place, T)> = places.into_iter().zip(items).collect();
+    v.sort_by(|a, b| cmp_place(&a.0, &b.0));
+    v.into_iter().map(|x| x.1).collect()
+}
+
 /// The rows of the segments. A level refers to the row above it when that has an id;
 /// else the row holds the whole identifier, so that any state is written without loss.
 fn write_rows(mut segments: Vec<StructureSegment>) -> Vec<Row> {
@@ -205,7 +307,7 @@ fn write_rows(mut segments: Vec<StructureSegment>) -> Vec<Row> {
         .map(|s| {
             let above = split_level(s.aspect, &s.identifier).and_then(|(up, join, text)| Some((*ids.get(&(s.aspect, up.to_string()))?, join, text.to_string())));
             let (parent, join, text) = above.unwrap_or_else(|| (0, '.', s.identifier.clone()));
-            Row { id: s.id, aspect: AspectRef::Id(s.aspect.reserved_id()), parent, text, join: if join == '.' { String::new() } else { join.to_string() }, description: s.description, defined: s.defined }
+            Row { id: s.id, aspect: AspectRef::Id(s.aspect.reserved_id()), parent, text, join: if join == '.' { String::new() } else { join.to_string() }, description: s.description, defined: s.defined, sort_key: s.sort_key }
         })
         .collect()
 }
@@ -249,7 +351,7 @@ fn read_rows(rows: Vec<Row>) -> Vec<StructureSegment> {
     rows.into_iter()
         .zip(aspects)
         .zip(text)
-        .filter_map(|((r, aspect), identifier)| Some(StructureSegment { id: r.id, aspect: aspect?, identifier: identifier?, description: r.description, defined: r.defined }))
+        .filter_map(|((r, aspect), identifier)| Some(StructureSegment { id: r.id, aspect: aspect?, identifier: identifier?, description: r.description, defined: r.defined, sort_key: r.sort_key }))
         .collect()
 }
 
@@ -261,15 +363,18 @@ impl From<Stored> for Structures {
         aspects.dedup();
         let mut segments = read_rows(s.segments);
         if !s.entries.is_empty() || !s.more_entries.is_empty() {
-            let old = s.entries.into_iter().filter_map(|e| Some((e.aspect?, e.id, e.description)));
-            let keyed = s.more_entries.into_iter().filter_map(|e| Some((more_aspect(&e.aspect)?, e.id, e.description)));
-            for (aspect, identifier, description) in old.chain(keyed) {
+            let old = s.entries.into_iter().filter_map(|e| Some((e.aspect?, e.id, e.description, e.sort_key)));
+            let keyed = s.more_entries.into_iter().filter_map(|e| Some((more_aspect(&e.aspect)?, e.id, e.description, e.sort_key)));
+            for (aspect, identifier, description, sort_key) in old.chain(keyed) {
                 match segments.iter_mut().find(|x| x.aspect == aspect && x.identifier == identifier) {
                     Some(x) => {
                         x.defined = true;
                         x.description = description;
+                        if !sort_key.is_empty() {
+                            x.sort_key = sort_key;
+                        }
                     }
-                    None => segments.push(StructureSegment { id: 0, aspect, identifier, description, defined: true }),
+                    None => segments.push(StructureSegment { id: 0, aspect, identifier, description, defined: true, sort_key }),
                 }
             }
             // Back in the order of the aspects, as the structure management keeps them.
@@ -309,8 +414,11 @@ impl Structures {
         Stored {
             aspects,
             more_aspects: more.into_iter().filter_map(more_key).map(String::from).collect(),
-            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone() }).collect(),
-            more_entries: more_entries.into_iter().map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone() }).collect(),
+            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() }).collect(),
+            more_entries: more_entries
+                .into_iter()
+                .map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() })
+                .collect(),
             work_areas: self.work_areas.clone(),
             letters: self.letters.clone(),
             page_aspects: self.page_aspects.clone(),

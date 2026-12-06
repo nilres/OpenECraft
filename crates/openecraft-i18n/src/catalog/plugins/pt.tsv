@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Id da porta ou janela (como l
 Id of the panel item (from mounting_list)	ID do item do painel (de mounting_list)
 Id of the path or reservation	ID do caminho ou da reserva
 Id of the text	ID do texto
+Identifier or code of the same level to put it before; empty: at the end	Identificador ou código do mesmo nível antes do qual colocá-lo; vazio: no final
 Identifier, e.g. A1 or CAB1	Identificador, por exemplo, A1 ou CAB1
 Ids of interruption points	IDs dos pontos de interrupção
 Ids of page items	IDs de itens de página
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Plano de 
 Mounting plate size as width and height; empty object restores the centred plate	Tamanho da placa de montagem como largura e altura; um objeto vazio restaura a placa centralizada
 Mounting size must contain a positive width and height	O tamanho de montagem deve conter largura e altura positivas
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Move um ponto de passagem da rota de um fio, cabo ou tubo; o roteamento informa um erro onde a rota não pode passar por ele
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Move um identificador de estrutura entre os identificadores do seu nível, ou um código de um aspecto de página entre os códigos; nada é renumerado
 Moves an air-termination rod, changes its height, renames or removes it	Move um captor tipo haste, altera a sua altura, renomeia-o ou remove-o
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Move um gabinete ou uma sala na ordem da árvore de gabinetes e salas: antes ou depois de outro (um gabinete acoplado dentro da sua fileira, acoplado de novo, ou com a sua fileira; uma sala entre as salas, para o pavimento da outra)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Move uma extremidade de um fio: ela deixa aquilo a que está conectada e se conecta ao que encontra; o fio continua ortogonal
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is not a language of the project	{} não é um idioma do projeto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} não é um código de mensagem como o mostrado por check (por exemplo, wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} não é uma impressão digital de mensagem como a mostrada por check (code:hash:item)
-{} is not defined	{} não está definido
 {} is not in that section	{} não está nessa seção
 {} is the source language	{} é o idioma de origem
 {} must be at least {}	{} deve ser pelo menos {}

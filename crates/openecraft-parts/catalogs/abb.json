@@ -3,9 +3,22 @@
     "id": "abb",
     "name": "ABB",
     "manufacturer": "ABB",
-    "version": "2026.2",
-    "description": "Miniature circuit breakers S200, residual current circuit breakers F200, contactors AF and manual motor starters MS132, selective main circuit breakers (characteristic E) for the connection room before the meter. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.3",
+    "description": "Miniature circuit breakers S200, residual current circuit breakers F200, contactors AF and manual motor starters MS132, selective main circuit breakers (characteristic E) for the connection room before the meter. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://library.abb.com/",
+        "title": "ABB Library"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://new.abb.com/products/{order_number}"
+    }
+  ],
   "parts": [
     {
       "number": "ABB.2CDS251001R0064",

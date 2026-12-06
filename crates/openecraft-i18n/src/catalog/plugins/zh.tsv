@@ -392,6 +392,7 @@ Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_ro
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the text	文本的 ID
+Identifier or code of the same level to put it before; empty: at the end	要放在其前面的同一层级的标识符或代码；空：放在末尾
 Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
@@ -555,6 +556,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	安装平
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	移动导线、电缆或管子布线的一个控制点；布线无法经过该点时会报告错误
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
 Moves an air-termination rod, changes its height, renames or removes it	移动接闪杆，更改其高度，重命名或删除
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	在机柜和房间树的顺序中，将机柜或房间移到另一个之前或之后（并柜的机柜在其并柜排列内重新排列，或随排列一起移动；房间在房间之间移动，并放到另一个房间的楼层）
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
@@ -1274,7 +1276,6 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is not a language of the project	{} 不是项目语言
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} 不是 check 显示的消息代码（例如 wires.3f9a1c）
 {} is not a message fingerprint as shown by check (code:hash:item)	{} 不是 check 显示的消息指纹（code:hash:item）
-{} is not defined	{} 未定义
 {} is not in that section	{} 不在该分节中
 {} is the source language	{} 是源语言
 {} must be at least {}	{} 必须至少为 {}

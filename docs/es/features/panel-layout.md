@@ -201,6 +201,16 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
+  *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
+  sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
+  página lleva varias vistas una junto a otra a una misma escala (la de la página o la
+  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior o isométrica, cada
+  una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
+  totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
+  página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
+  manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
 ## Comprobaciones de colisión y de límites

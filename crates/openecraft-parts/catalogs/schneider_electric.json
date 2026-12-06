@@ -3,9 +3,22 @@
     "id": "schneider_electric",
     "name": "Schneider electric",
     "manufacturer": "Schneider electric",
-    "version": "2026.1",
-    "description": "Electric and automation"
+    "version": "2026.2",
+    "description": "Electric and automation",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.se.com/ww/en/download/",
+        "title": "Schneider Electric downloads"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.se.com/uk/en/product/{order_number}/"
+    }
+  ],
   "parts": [
     {
       "number": "SCH.TM251MESE",

@@ -535,10 +535,48 @@ fn model_view_pages_take_view_section_explosion_and_dimensions() {
     let m = &s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model;
     assert_eq!(m.section.map(|p| (p.axis, p.at)), Some((Axis3::Z, depth / 2.0)));
     // A wrong value leaves the page as it was; other pages are no model views.
-    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "left", "explode": 2 })).is_err());
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "sideways", "explode": 2 })).is_err());
     assert_eq!(s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.explode, 0.5);
     assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "dimension": "1,2,3" })).is_err());
     assert!(run(&mut s, "set_page", serde_json::json!({ "page": "1", "view": "top" })).is_err());
+}
+
+#[test]
+fn model_view_pages_take_further_views_with_doors_dimensions_and_places() {
+    use crate::builtin::testing::*;
+    use openecraft_core::model::{PageKind, ViewDir, ViewPlace};
+    let mut s = with_project(demo_project());
+    let id = s.project().unwrap().layout.enclosures[0].id;
+    let pid = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(pid, "MV1", "", PageKind::Model(id)));
+    let model = |s: &Session| s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.clone();
+    run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "back", "lineup": true })).unwrap();
+    let v = run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 1, "overall_dimensions": true, "doors": true })).unwrap();
+    assert_eq!(v["views"], serde_json::json!([{ "dir": "back", "doors": true, "overall_dimensions": true, "at": null }]));
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "dir": "iso", "at": "300, 120" })).unwrap();
+    let m = model(&s);
+    assert!(m.lineup && m.doors && m.overall && m.dir == ViewDir::Back);
+    assert_eq!(m.views, vec![ViewPlace { dir: ViewDir::Iso, at: Some([300.0, 120.0]), ..ViewPlace::default() }]);
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 2, "dir": "left", "at": "auto" })).unwrap();
+    assert_eq!(model(&s).views, vec![ViewPlace { dir: ViewDir::Left, ..ViewPlace::default() }]);
+    let v = run(&mut s, "get_page", serde_json::json!({ "page": "MV1" })).unwrap();
+    assert_eq!(v["model"]["views"].as_array().map(Vec::len), Some(2));
+    assert_eq!(v["model"]["lineup"], true);
+    // Wrong values change nothing.
+    for bad in [
+        serde_json::json!({ "page": "MV1" }),
+        serde_json::json!({ "page": "MV1", "dir": "sideways" }),
+        serde_json::json!({ "page": "MV1", "view": 5, "dir": "top" }),
+        serde_json::json!({ "page": "MV1", "view": 2, "at": "1,2,3" }),
+        serde_json::json!({ "page": "MV1", "view": 1, "remove": true }),
+        serde_json::json!({ "page": "MV1", "remove": true }),
+        serde_json::json!({ "page": "1", "dir": "top" }),
+    ] {
+        assert!(run(&mut s, "set_model_view", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(model(&s).views.len(), 1);
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 2, "remove": true })).unwrap();
+    assert!(model(&s).views.is_empty());
 }
 
 /// Runs `command` on the demo project as a transaction and checks the history: a failure

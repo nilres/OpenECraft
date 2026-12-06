@@ -361,7 +361,7 @@ fn storage_kind_from_the_file_name() {
 
 fn bundle(version: &str, parts: Vec<Part>) -> Bundle {
     let catalog = Catalog { id: "acme".into(), name: "ACME".into(), manufacturer: "ACME".into(), version: version.into(), ..Default::default() };
-    Bundle { parts: parts.into_iter().map(|p| Part { catalog: "acme".into(), ..p }).collect(), catalog, logo: None }
+    Bundle { parts: parts.into_iter().map(|p| Part { catalog: "acme".into(), ..p }).collect(), catalog, part_links: Vec::new(), logo: None }
 }
 
 #[test]

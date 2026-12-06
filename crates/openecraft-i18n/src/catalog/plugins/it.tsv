@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Id della porta o della finest
 Id of the panel item (from mounting_list)	ID dell'elemento del layout (da mounting_list)
 Id of the path or reservation	ID del percorso o dello spazio riservato
 Id of the text	ID del testo
+Identifier or code of the same level to put it before; empty: at the end	Identificatore o codice dello stesso livello prima del quale inserirlo; vuoto: alla fine
 Identifier, e.g. A1 or CAB1	Identificatore, ad es. A1 o CAB1
 Ids of interruption points	ID dei punti di interruzione
 Ids of page items	ID degli elementi di pagina
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di 
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Sposta un punto di passaggio del percorso di un conduttore, cavo o tubo; l'instradamento segnala un errore dove il percorso non può passarvi
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Sposta un identificatore di struttura tra gli identificatori del suo livello, o un codice di un aspetto di pagina tra i codici; nulla viene rinumerato
 Moves an air-termination rod, changes its height, renames or removes it	Sposta un'asta di captazione, ne modifica l'altezza, la rinomina o la rimuove
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Sposta un armadio o un locale nell'ordine dell'albero di armadi e locali: prima o dopo un altro (un armadio affiancato nel suo affiancamento, affiancato di nuovo, o con il suo affiancamento; un locale tra i locali, sul piano dell'altro)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Sposta un'estremità di un conduttore: lascia ciò a cui è collegata e si collega a ciò che incontra; il conduttore resta ortogonale
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} non è un'impronta di messaggio come mostrata da check (code:hash:item)
-{} is not defined	{} non è definito
 {} is not in that section	{} non è in quella sezione
 {} is the source language	{} è la lingua di origine
 {} must be at least {}	{} deve essere almeno {}

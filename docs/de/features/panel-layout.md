@@ -204,6 +204,17 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Die Schaltschranklegende listet nach den Betriebsmitteln jede Schiene, jeden Kanal
   und jedes Sammelschienensystem mit Artikelnummer, Querschnitt (Breite × Höhe) und
   Zuschnittlänge auf.
+- Seiten mit Modellansicht (*Neue Seite mit Modellansicht*): das Gehäuse, oder mit *Ganze
+  Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
+  gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite
+  trägt mehrere Ansichten nebeneinander in einem Maßstab (dem der Seite oder dem
+  größten, der passt): vorne, hinten, linke oder rechte Seite, oben oder isometrisch,
+  jede mit geschlossenen oder weggelassenen Türen (*Türen geschlossen*), bemaßter
+  Gesamtbreite und -höhe (*Gesamtmaße*) und, falls gewünscht, an einen Punkt der Seite
+  gesetzt (*Platziert*). Die erste Ansicht kann geschnitten, explodiert und mit
+  Handbemaßungen versehen werden. Befehle: `add_page --kind model_view`,
+  `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 

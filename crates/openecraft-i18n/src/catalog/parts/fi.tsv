@@ -138,6 +138,7 @@ Delete parts	Poista osia
 Delete user {}? Their open projects are closed.	Poistetaanko käyttäjä {}? Käyttäjän avoimet projektit suljetaan.
 Delete user {}? Their sessions and favorites are removed.	Poistetaanko käyttäjä {}? Käyttäjän istunnot ja suosikit poistetaan.
 Deleted	Poistettu
+Device description (GSD, ESI)	Laitekuvaus (GSD, ESI)
 Digital sensor, general	Digitaalinen anturi, yleinen
 Directional control valves	Suuntaventtiilit
 Directional control valves, coaxial	Koaksiaaliset suuntaventtiilit
@@ -152,6 +153,7 @@ Discontinued	Poistunut valikoimasta
 Display device	Näyttölaite
 Document holder	Asiakirjatasku
 Door handle	Ovenkahva
+Download page	Lataussivu
 Drawings box	Piirustustasku
 Drilling pattern: {} holes	Porauskuvio: {} reikää
 Dryer	Kuivain
@@ -161,6 +163,7 @@ Duration	Kesto
 EDZ archive (7-Zip)	EDZ-arkisto (7-Zip)
 EDZ archive (ZIP)	EDZ-arkisto (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-tiedot (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} esitystapaa, joista {} piirikaaviota varten
 EPLAN parts XML	EPLAN-osien XML
 Edit catalog {}	Muokkaa luetteloa {}
@@ -187,6 +190,7 @@ Engine	Käyttökone
 Enter the address of an openecraft-parts-server and click Connect.	Kirjoita openecraft-parts-server-palvelimen osoite ja napsauta Yhdistä.
 Environment variable with the password of the service account	Ympäristömuuttuja, jossa on palvelutilin salasana
 Evaporator	Höyrystin
+Every link needs a web address (http, https)	Jokainen linkki tarvitsee verkko-osoitteen (http, https)
 Everybody who may read the parts sees it.	Sen näkevät kaikki, jotka saavat lukea osia.
 Excel	Excel
 Exhaust valves	Ilmanpoistoventtiilit
@@ -341,6 +345,7 @@ OpenECraft parts server	OpenECraft-osapalvelin
 OpenECraft project server	OpenECraft-projektipalvelin
 Other file	Muu tiedosto
 Other labels	Muut kilvet
+Other link	Muu linkki
 Others	Muut
 Outlet	Poistoaukko
 Outlet filter	Poistosuodatin
@@ -397,6 +402,7 @@ Pressure intensifiers	Paineenkorottimet
 Pressure switches	Painekytkimet
 Pressure valves	Paineventtiilit
 Previous	Edellinen
+Product page	Tuotesivu
 Progressive feeders	Progressiiviset jakajat
 Project {} not found	Projektia {} ei löytynyt
 Projects	Projektit
@@ -549,6 +555,7 @@ The groups would leave nobody who manages users	Ryhmien jälkeen kukaan ei halli
 The last administrator cannot lose the right to manage users	Viimeinen järjestelmänvalvoja ei voi menettää oikeutta hallita käyttäjiä
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Yrityksen logo: PNG, JPEG, GIF, WebP tai SVG, enintään 512 kt
 The macro {} was not read completely: {}	Makroa {} ei luettu kokonaan: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Valmistajan lataussivut, verkkoluettelo ja EPLAN-tiedot luettelon osille
 The password needs at least {} characters	Salasanassa on oltava vähintään {} merkkiä
 The passwords do not match	Salasanat eivät täsmää
 The project has no devices	Projektissa ei ole laitteita

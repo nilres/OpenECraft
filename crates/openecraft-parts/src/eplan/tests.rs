@@ -84,6 +84,23 @@ fn round_trip_through_eplan_xml() {
 }
 
 #[test]
+fn external_documents_are_the_datasheet_and_the_links() {
+    let xml = r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.1"
+        P_ARTICLE_EXTERNAL_DOCUMENT_1="https://example.com/acme1.edz&#10;en_US@en@@EPLAN macro;"
+        P_ARTICLE_EXTERNAL_DOCUMENT_2="https://example.com/acme1.pdf&#10;de_DE@de@@Datenblatt;en_US@en@@Datasheet;"
+        P_ARTICLE_EXTERNAL_DOCUMENT_3="https://example.com/p/acme1&#10;en_US@@Product page;"
+        P_ARTICLE_EXTERNAL_DOCUMENT_4="C:\docs\local.pdf&#10;en_US@@Local file;"/></partsmanagement>"#;
+    let p = &from_eplan_xml(xml).unwrap()[0];
+    assert_eq!(p.datasheet, "https://example.com/acme1.pdf");
+    assert_eq!(p.links.len(), 2);
+    assert_eq!(p.links[0], PartLink::new(LinkKind::Edz, "https://example.com/acme1.edz").titled("EPLAN macro"));
+    // A name that only repeats the kind is left out.
+    assert_eq!((p.links[1].url.as_str(), p.links[1].title.as_str()), ("https://example.com/p/acme1", "Product page"));
+    let back = &from_eplan_xml(&to_eplan_xml(std::slice::from_ref(p))).unwrap()[0];
+    assert_eq!((&back.datasheet, &back.links), (&p.datasheet, &p.links));
+}
+
+#[test]
 fn language_neutral_texts() {
     assert_eq!(language_text("??_??@{{LOGO! 24 CE}};//??_??@LOGO! 24 CE;"), "LOGO! 24 CE");
     assert_eq!(language_text("??_??@{{Neutral}};de_DE@Deutsch;"), "Deutsch", "German comes before neutral texts");

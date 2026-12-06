@@ -21,6 +21,7 @@ Add	Ekle
 Add a PDF of all pages	Tüm sayfaların PDF'ini ekle
 Add an item	Madde ekle
 Add cable glands for new cables	Yeni kablolar için kablo rakorları ekle
+Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
@@ -321,6 +322,8 @@ Linear motor	Lineer motor
 Lines	Çizgiler
 Link	Bağlantı
 Linked	İlişkilendirilmiş
+Links	Bağlantılar
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Üreticinin sayfa ve dosyalarına bağlantılar: ürün sayfası, kılavuzlar, sertifikalar, 3D modeller, EPLAN verileri (EDZ), cihaz açıklamaları. Dosyalar üreticinin sitesinde kalır ve her zaman günceldir.
 Load	Yük
 Loaded circuits bunched together	Bir arada gruplanmış yüklü devreler
 Loading…	Yükleniyor…
@@ -437,6 +440,7 @@ OK	Tamam
 Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
+Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
 Operating pressure	Çalışma basıncı
@@ -566,6 +570,7 @@ Rated diversity factor	Anma eş zamanlılık faktörü
 Rated power	Anma gücü
 Rated voltage	Anma gerilimi
 Read only	Salt okunur
+Rear	Arka
 Rear wall	Arka duvar
 Reason for the test	Test nedeni
 Rectangle	Dikdörtgen
@@ -720,10 +725,12 @@ Text	Metin
 Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
+The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The identifier must not be empty	Tanımlayıcı boş olamaz
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Toplam genişlik ve yükseklik ölçülendirilir (üstten görünüşte derinlik; izometrik görünüşte değil)
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The sign-in was cancelled	Oturum açma iptal edildi
@@ -833,6 +840,7 @@ yes	evet
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
+{} is not defined	{} tanımlı değil
 {} mm	{} mm
 {} must not be negative	{} negatif olamaz
 {} parts	{} parça

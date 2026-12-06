@@ -21,6 +21,7 @@ Add	添加
 Add a PDF of all pages	添加所有页的 PDF
 Add an item	添加项目
 Add cable glands for new cables	为新电缆添加电缆密封接头
+Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
@@ -315,6 +316,8 @@ Linear motor	直线电机
 Lines	直线
 Link	链接
 Linked	已关联
+Links	链接
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	指向制造商页面和文件的链接：产品页面、手册、证书、3D 模型、EPLAN 数据 (EDZ)、设备描述。文件保留在制造商网站上，始终保持最新。
 Load	负载
 Loaded circuits bunched together	成束敷设的带负载回路数
 Loading…	正在加载…
@@ -431,6 +434,7 @@ OK	OK
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
+Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Operating pressure	工作压力
@@ -560,6 +564,7 @@ Rated diversity factor	额定分散系数
 Rated power	额定功率
 Rated voltage	额定电压
 Read only	只读
+Rear	后
 Rear wall	后板
 Reason for the test	测试原因
 Rectangle	矩形
@@ -713,10 +718,12 @@ Text	文本
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
+The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The sign-in was cancelled	登录已取消
@@ -825,6 +832,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not defined	{} 未定义
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
 {} parts	{} 个部件

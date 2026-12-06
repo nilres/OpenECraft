@@ -21,6 +21,7 @@ Add	Tilføj
 Add a PDF of all pages	Tilføj en PDF med alle sider
 Add an item	Tilføj et punkt
 Add cable glands for new cables	Tilføj kabelforskruninger til nye kabler
+Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
@@ -321,6 +322,8 @@ Linear motor	Lineærmotor
 Lines	Linjer
 Link	Link
 Linked	Tilknyttet
+Links	Links
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Links til producentens sider og filer: produktside, manualer, certifikater, 3D-modeller, EPLAN-data (EDZ), enhedsbeskrivelser. Filerne bliver på producentens websted og er altid aktuelle.
 Load	Belastning
 Loaded circuits bunched together	Belastede kredse samlet i bundt
 Loading…	Indlæser…
@@ -437,6 +440,7 @@ OK	OK
 Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
 Operating pressure	Driftstryk
@@ -566,6 +570,7 @@ Rated diversity factor	Mærkesamtidighedsfaktor
 Rated power	Mærkeeffekt
 Rated voltage	Mærkespænding
 Read only	Skrivebeskyttet
+Rear	Bagside
 Rear wall	Bagvæg
 Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
@@ -720,10 +725,12 @@ Text	Tekst
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
+The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The sign-in was cancelled	Login blev annulleret
@@ -832,6 +839,7 @@ yes	ja
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not defined	{} er ikke defineret
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} parts	{} artikler

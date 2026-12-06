@@ -9,7 +9,7 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     default_connection_points, distinct_values, parse_mesh, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    Component, Cutout, Mesh3d, Model2d, MountingData, Part, PartFilter, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
@@ -76,6 +76,7 @@ pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
 pub enum PartTab {
     General,
     Commercial,
+    Links,
     Technical,
     Mounting,
     Functions,
@@ -544,6 +545,7 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
         for (t, name) in [
             (PartTab::General, tr("General")),
             (PartTab::Commercial, tr("Prices / other")),
+            (PartTab::Links, tr("Links")),
             (PartTab::Technical, tr("Technical data")),
             (PartTab::Mounting, tr("Mounting data")),
             (PartTab::Functions, tr("Function template")),
@@ -632,11 +634,19 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.add(egui::TextEdit::singleline(&mut part.quantity_unit).desired_width(60.0));
                 ui.end_row();
                 text_row(ui, tr("Certificates"), &mut part.certificates);
+            });
+        }
+        PartTab::Links => {
+            ui.weak(tr("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current."));
+            ui.add_space(4.0);
+            egui::Grid::new("pl").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 text_row(ui, tr("Datasheet (URL)"), &mut part.datasheet);
             });
             if openecraft_parts::api::is_web_link(&part.datasheet) {
-                ui.hyperlink_to(tr("Open datasheet"), &part.datasheet);
+                ui.hyperlink_to(tr("Open datasheet"), part.datasheet.trim());
             }
+            ui.add_space(6.0);
+            links_editor(ui, "plinks", &mut part.links);
         }
         PartTab::Technical => {
             egui::Grid::new("pt").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
@@ -1547,6 +1557,61 @@ fn clearance_summary(md: &MountingData) -> String {
     sides.join(", ")
 }
 
+/// The links of a part or a catalog to edit: kind, address and name; a new address
+/// without a kind gets the kind it suggests ([`LinkKind::guess`]).
+pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
+    let hint = "https://…";
+    let mut remove = None;
+    if !links.is_empty() {
+        egui::Grid::new(id).num_columns(4).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            ui.label(RichText::new(tr("Kind")).strong());
+            ui.label(RichText::new(tr("Address")).strong());
+            ui.label(RichText::new(tr("Name")).strong());
+            ui.label("");
+            ui.end_row();
+            for (i, l) in links.iter_mut().enumerate() {
+                egui::ComboBox::from_id_salt((id, i)).selected_text(tr(l.kind.title())).width(190.0).show_ui(ui, |ui| {
+                    for k in LinkKind::ALL {
+                        ui.selectable_value(&mut l.kind, k, tr(k.title()));
+                    }
+                });
+                if ui.add(egui::TextEdit::singleline(&mut l.url).desired_width(280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
+                    l.kind = LinkKind::guess(&l.url);
+                }
+                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(150.0).hint_text(tr(l.kind.title())));
+                ui.horizontal(|ui| {
+                    if l.is_web() {
+                        ui.hyperlink_to("🔗", l.url.trim()).on_hover_text(tr("Open in the browser"));
+                    } else if !l.url.trim().is_empty() {
+                        ui.colored_label(ui.visuals().warn_fg_color, "⚠").on_hover_text(tr("Only web and e-mail addresses (http, https, mailto) are links"));
+                    }
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        remove = Some(i);
+                    }
+                });
+                ui.end_row();
+            }
+        });
+    }
+    if let Some(i) = remove {
+        links.remove(i);
+    }
+    if icons::text_button(ui, Icon::Plus, tr("Add link")).clicked() {
+        links.push(PartLink::default());
+    }
+}
+
+/// Links to open in the browser: kind, then the name or the site of each.
+pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
+    for l in links.iter().filter(|l| l.is_web()) {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(tr(l.kind.title())).weak());
+            let text = if l.title.trim().is_empty() { l.site().to_string() } else { l.title.trim().to_string() };
+            ui.hyperlink_to(text, l.url.trim()).on_hover_text(l.url.trim());
+        });
+    }
+}
+
 /// Read only summary of a part.
 pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
     ui.label(RichText::new(&p.number).monospace().strong());
@@ -1583,6 +1648,12 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
             }
         }
     });
+    let links = p.all_links();
+    if links.iter().any(PartLink::is_web) {
+        ui.add_space(4.0);
+        ui.strong(tr("Links"));
+        links_list(ui, &links);
+    }
 }
 
 #[cfg(test)]

@@ -481,7 +481,7 @@ impl Store {
     /// same number, are kept.
     pub fn install(&mut self, bundle: Bundle) -> io::Result<Installed> {
         let mut result = Installed::default();
-        let Bundle { catalog, parts, logo } = bundle;
+        let Bundle { catalog, parts, logo, .. } = bundle;
         if self.catalog(&catalog.id)?.is_none_or(|c| c.version != catalog.version) {
             self.put_catalog(catalog.clone())?;
         }

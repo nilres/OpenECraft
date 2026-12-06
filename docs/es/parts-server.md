@@ -188,7 +188,9 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   potencia y las líneas `Name: value` de los datos técnicos), ordenada y paginada, con
   facetas que cuentan los artículos coincidentes por valor.
 - Página web: `http://<server>:8090/`: panel, búsqueda con facetas, detalles de los
-  artículos con archivos e historial, catálogos, inicio de sesión y favoritos, en inglés,
+  artículos con archivos, enlaces a las páginas y archivos del fabricante (página del
+  producto, manuales, EDZ, modelos 3D, …) e historial, catálogos con las páginas de
+  descarga del fabricante, inicio de sesión y favoritos, en inglés,
   alemán, francés y español. El logotipo y el título de arriba a la izquierda llevan de
   vuelta a la página de inicio (todos los artículos, sin filtros). La lista muestra 10, 25,
   50, 100 o 200 artículos por página (*Por página*, lo recuerda el navegador). La dirección
