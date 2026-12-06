@@ -135,6 +135,17 @@ impl Project {
         });
     }
 
+    /// Binds every symbol whose tag `id_of` gives an id to that device: a names op that gives a tag
+    /// another device takes along the symbols whose text was set earlier in the step, which were
+    /// bound against the names as they were then (two tags swapped in one step).
+    pub(crate) fn bind_shown(&mut self, id_of: impl Fn(&str) -> Option<u64>) {
+        self.each_symbol_mut(|_, s| {
+            if let Some(id) = id_of(&s.tag).filter(|_| !s.is_cable_symbol()) {
+                s.device = crate::model::device_ref::DeviceRef(id);
+            }
+        });
+    }
+
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
     /// device decides the text of the symbols bound to it, then every symbol is bound by its text.
     pub fn settle_device_refs(&mut self) {

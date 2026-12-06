@@ -537,8 +537,16 @@ impl TypedOp {
                 relocate(p, *object, at, Place { parent: *parent, index: *to })
             }
             TypedOp::Device { tag, before, after } => super::tables::set_device(p, tag, before, after),
-            TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| p.adopt_device_id(tag)),
-            TypedOp::RenameDevice { id, before, after } => super::tables::rename_device(&mut p.devices, &mut p.names, *id, before, after).map(|()| p.adopt_device_id(after)),
+            TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| {
+                p.adopt_device_id(tag);
+                if let Some(id) = *after {
+                    p.bind_shown(|t| (t == tag).then_some(id));
+                }
+            }),
+            TypedOp::RenameDevice { id, before, after } => super::tables::rename_device(&mut p.devices, &mut p.names, *id, before, after).map(|()| {
+                p.adopt_device_id(after);
+                p.bind_shown(|t| (t == after).then_some(*id));
+            }),
             TypedOp::PartRow { at, before, after } => super::tables::set_part(p, *at, before, after),
             TypedOp::SetField { before, after } => {
                 if before.name() != after.name() {
@@ -552,10 +560,14 @@ impl TypedOp {
                 // The texts of the pages are not touched by a names op (the ops of a step are checked one
                 // after the other against the texts they captured): a symbol set by text binds to its row,
                 // one bound to a row that changed keeps its id, and [`Project::settle_device_refs`] at the
-                // end of the step makes the row decide the text.
-                match after.name() {
-                    "pages" => p.bind_devices(),
-                    "names" => p.bind_unbound_devices(),
+                // end of the step makes the row decide the text. A tag that gets another id takes the
+                // symbols that show it along (the pages came first and were bound against the old names).
+                match (&**before, &**after) {
+                    (_, FieldValue::pages(_)) => p.bind_devices(),
+                    (FieldValue::names(old), FieldValue::names(new)) => {
+                        p.bind_shown(|t| new.get(t).copied().filter(|id| old.get(t) != Some(id)));
+                        p.bind_unbound_devices();
+                    }
                     _ => {}
                 }
                 if matches!(after.name(), "devices" | "strips" | "plugs" | "plc_cards" | "names") {

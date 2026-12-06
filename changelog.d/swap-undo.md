@@ -1,0 +1,1 @@
+- **Undoing a device swap:** undoing a renumbering that swaps two device tags (or gives one device the old tag of another) works again, and redo brings the swap back.
