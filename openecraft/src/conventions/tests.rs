@@ -658,13 +658,9 @@ fn write_sites(text: &str) -> usize {
                 n += line.matches(&format!("{name}(")).count();
             }
         }
-        // `Session::edit` (editor, website, command line): its first argument is the origin or the
-        // name of the step. `Ctx::edit` takes the function alone and is an engine step.
-        let ctx = |rest: &&str| {
-            let rest = rest.trim_start();
-            rest.starts_with('|') || rest.starts_with("move ") || rest.starts_with("move|")
-        };
-        n += line.split(".edit(").skip(1).filter(|rest| !ctx(rest)).count();
+        // `Session::edit` (editor, website, command line) takes the origin or the name of the step
+        // first. `Ctx::edit` takes the function alone and is an engine step.
+        n += line.split(".edit(").skip(1).filter(|args| more_than_one_argument(args)).count();
         // The comparisons: the change of everything written before is found by them.
         n += [".track(", ".track_as(", ".amend("].iter().map(|m| line.matches(m).count()).sum::<usize>();
         n += commands_without_context(line);
@@ -687,22 +683,39 @@ fn commands_without_context(line: &str) -> usize {
         }
     }
     if !line.contains("fn command") {
-        for args in line.split(".command(").skip(1) {
-            let mut depth = 0i32;
-            let mut comma = args.trim().is_empty();
-            for c in args.chars() {
-                match c {
-                    '(' | '[' | '{' => depth += 1,
-                    ')' | ']' | '}' if depth == 0 => break,
-                    ')' | ']' | '}' => depth -= 1,
-                    ',' if depth == 0 => comma = true,
-                    _ => {}
-                }
-            }
-            n += usize::from(comma);
-        }
+        n += line.split(".command(").skip(1).filter(|args| more_than_one_argument(args)).count();
     }
     n
+}
+
+/// Whether the arguments after an opening parenthesis hold a comma outside brackets, or continue
+/// on the next line (taken as more than one).
+fn more_than_one_argument(args: &str) -> bool {
+    let mut depth = 0i32;
+    for c in args.chars() {
+        match c {
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' if depth == 0 => return false,
+            ')' | ']' | '}' => depth -= 1,
+            ',' if depth == 0 => return true,
+            _ => {}
+        }
+    }
+    args.trim().is_empty()
+}
+
+/// The files that own the open project hand it out for writing only through the handouts the
+/// write guard counts: a new one (`fn project_mut(&mut self) -> &mut Project`) would bypass it.
+#[test]
+fn the_open_project_is_handed_out_only_through_counted_functions() {
+    let counted = ["legacy_mut", "edit", "edit_in_next_revision", "plugins_and_project"];
+    for path in ["crates/openecraft-session/src/session.rs", "cli/src/session.rs"] {
+        let text = std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
+        for line in text.lines().map(str::trim_start).filter(|l| l.starts_with("pub fn ") && l.contains("mut Project")) {
+            let name = line["pub fn ".len()..].split(['<', '(']).next().unwrap_or_default();
+            assert!(counted.contains(&name), "{path}: `{name}` hands out the open project; write through an operation or count it in `write_sites`");
+        }
+    }
 }
 
 fn listed_writes(list: &str) -> BTreeMap<String, usize> {
@@ -721,7 +734,7 @@ fn legacy_write_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<Stri
     let mut problems = Vec::new();
     for (path, &n) in found {
         match listed.get(path) {
-            None => problems.push(format!("{path}: {n} write(s) that bypass an operation, not on the list: change the project through an operation (`Session::edit`) instead")),
+            None => problems.push(format!("{path}: {n} write(s) that bypass an operation, not on the list: write through typed ops (`Session::edit_ops`) or a command with a context body (`CtxSpec`, `Ctx::edit`) instead")),
             Some(&l) if n > l => problems.push(format!("{path}: {n} write sites, {l} listed: do not add writes that bypass an operation")),
             Some(&l) if n < l => problems.push(format!("{path}: only {n} write sites, {l} listed: lower the count in legacy_writes.txt to {n}")),
             _ => {}
@@ -765,7 +778,7 @@ fn the_write_guard_counts_every_command_without_a_context_body() {
 #[test]
 fn the_write_guard_fails_a_new_site_and_a_stale_count() {
     // Parameters, `Ctx::edit`, typed ops and lookups are no bypass.
-    let plumbing = "fn a(p: &mut Project) {}\nfn e<'a>(p: &'a mut Project) {}\nctx.edit(|p| f(p))?;\nc.on_pages(&x).edit(move |p| g(p))?;\nsession.edit_ops(Origin::Editor, \"x\", ops)?;\npub static CTX: &[CtxSpec] = &[CtxSpec { name: \"x\" }];\nlet c = plugins.command(name);\nh.track_ops(prj, ops, \"x\");";
+    let plumbing = "fn a(p: &mut Project) {}\nfn e<'a>(p: &'a mut Project) {}\nctx.edit(|p| f(p, 1))?;\nctx.edit(core_fn)?;\nctx.edit(|p| {\nc.on_pages(&x).edit(move |p| g(p))?;\nsession.edit_ops(Origin::Editor, \"x\", ops)?;\npub static CTX: &[CtxSpec] = &[CtxSpec { name: \"x\" }];\nlet c = plugins.command(name);\nh.track_ops(prj, ops, \"x\");";
     assert_eq!(write_sites(plumbing), 0);
     let definitions = "pub fn legacy_mut(&mut self) -> &mut Project {\npub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {\npub struct Spec {\npub fn command(&mut self, name: impl Into<String>, help: Text, params: Vec<Param>, run: F) -> &mut Self {\npub fn edit_in_next_revision<R>(&mut self, origin: Origin) -> R {";
     assert_eq!(write_sites(definitions), 0);
