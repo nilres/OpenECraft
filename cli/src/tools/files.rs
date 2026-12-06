@@ -8,8 +8,8 @@ use crate::session::Session;
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
-use openecraft_core::storage::{self, folder, library, merge};
-use openecraft_core::store::{is_split_index, layout, ProjectFolder};
+use openecraft_core::storage::{self, library, merge};
+use openecraft_core::store::{is_split_index, layout, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::{BTreeSet, HashMap};
@@ -123,9 +123,9 @@ impl OnDisk {
     /// The project, read without taking part in the saves of a session that has it open.
     fn open(&self) -> Result<Project, String> {
         if layout::is_manifest(&self.opener) {
-            Ok(ProjectFolder::open(&self.opener)?.peek()?.project)
+            Ok(ProjectFolderStore::open(&self.opener)?.peek()?.project)
         } else {
-            Ok(folder::open(&self.opener)?.0)
+            Ok(FolderStore::open(&self.opener)?.load()?.project)
         }
     }
 
@@ -133,7 +133,7 @@ impl OnDisk {
     /// version by the rules of this one nor upgrades half of an older one.
     fn check_current(&self) -> Result<(), String> {
         let index = storage::is_current(&read(&self.dir.join(&self.index))?)?;
-        let manifest = !layout::is_manifest(&self.opener) || ProjectFolder::open(&self.opener)?.is_current();
+        let manifest = !layout::is_manifest(&self.opener) || ProjectFolderStore::open(&self.opener)?.is_current();
         if index && manifest {
             return Ok(());
         }

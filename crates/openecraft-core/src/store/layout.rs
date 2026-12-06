@@ -1019,6 +1019,17 @@ impl ProjectFolderStore {
         }
     }
 
+    /// The project as [`ProjectStore::load`] reads it, without remembering its files for the
+    /// saves of the folder: for tools that only read ([`ProjectFolder::peek`]).
+    pub fn peek(&self) -> Result<Loaded, String> {
+        self.folder.peek()
+    }
+
+    /// Whether the folder is of the layout this version writes.
+    pub fn is_current(&self) -> bool {
+        self.folder.is_current()
+    }
+
     /// A save or commit that kept files of another program is refused as the trait says:
     /// the other files are written, the caller reads the project again and saves what is left.
     fn finished(&mut self) -> Result<Revision, String> {
