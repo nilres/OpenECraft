@@ -267,3 +267,122 @@ fn the_page_opens_in_a_window_with_the_ribbon_and_goes_back() {
     assert!(app.shell.windows.is_empty());
     assert!(dock::find(&app.dock, Pane::Page).is_some());
 }
+
+#[test]
+fn the_cycle_key_visits_every_pane() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    // A pane in a window of its own, one floating, one hidden to an edge, tabs behind others.
+    app.run(&ctx, Cmd::View3dInWindow);
+    app.open_in_window(Pane::Library);
+    app.show_pane(Pane::Tool(ToolPane::Reports));
+    assert!(app.floating.contains(&Pane::Tool(ToolPane::Reports)));
+    app.active_pane = Some(Pane::Properties);
+    app.run(&ctx, Cmd::HidePane);
+    assert!(app.shell.hidden.contains(Pane::Properties));
+
+    let mut open: Vec<Pane> = dock::panes(&app.dock);
+    open.extend(app.floating.iter().copied());
+    open.extend(app.shell.windows.panes());
+    open.extend(app.shell.hidden.panes());
+    let mut seen = Vec::new();
+    for _ in 0..open.len() {
+        app.run(&ctx, Cmd::NextOpenPane);
+        let pane = app.active_pane.unwrap();
+        assert_eq!(app.focus_pane, Some(pane));
+        if !seen.contains(&pane) {
+            seen.push(pane);
+        }
+        // A hidden pane peeks while the key is on it and goes when it moves on.
+        assert_eq!(app.peek.pane().is_some(), app.shell.hidden.contains(pane), "{pane:?}");
+    }
+    for p in &open {
+        assert!(seen.contains(p), "{p:?} not visited");
+    }
+    assert_eq!(seen.len(), open.len());
+    assert!(seen.contains(&Pane::Navigator(LeftTab::Review)), "a tab behind others");
+    assert!(seen.contains(&Pane::Library) && seen.contains(&Pane::Properties) && seen.contains(&Pane::Tool(ToolPane::Reports)));
+
+    // Back again: the pane before.
+    let at = app.active_pane;
+    app.run(&ctx, Cmd::NextOpenPane);
+    app.run(&ctx, Cmd::PreviousOpenPane);
+    assert_eq!(app.active_pane, at);
+}
+
+#[test]
+fn the_tab_keys_switch_the_tabs_of_the_pane_in_use() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    app.show_pane(Pane::Navigator(LeftTab::Pages));
+    assert!(app.cmd_enabled(Cmd::NextTab));
+    app.run(&ctx, Cmd::NextTab);
+    assert_eq!(app.active_pane, Some(Pane::Navigator(LeftTab::Devices)));
+    assert_eq!(crate::dock::active_tab(&app.dock), Some(LeftTab::Devices));
+    app.run(&ctx, Cmd::PreviousTab);
+    app.run(&ctx, Cmd::PreviousTab);
+    assert_eq!(app.active_pane, Some(Pane::Navigator(LeftTab::Review)), "round to the last tab");
+
+    // The properties are alone in their tabs.
+    app.active_pane = Some(Pane::Properties);
+    assert!(!app.cmd_enabled(Cmd::NextTab));
+    app.run(&ctx, Cmd::NextTab);
+    assert_eq!(app.active_pane, Some(Pane::Properties));
+
+    // In a window of its own the tabs of that window switch.
+    app.run(&ctx, Cmd::PageInWindow);
+    let id = app.shell.windows.find(Pane::Page).unwrap();
+    let reports = Pane::Tool(ToolPane::Reports);
+    assert!(app.shell.windows.move_to(&mut app.dock, reports, id));
+    app.active_pane = Some(Pane::Page);
+    app.run(&ctx, Cmd::NextTab);
+    assert_eq!(app.active_pane, Some(reports));
+    assert_eq!(app.shell.windows.find(reports), Some(id), "stays in its window");
+    assert!(dock::find(&app.dock, reports).is_none());
+    assert_eq!(dock::visible(&app.shell.windows.get(id).unwrap().tree), vec![reports]);
+}
+
+#[test]
+fn a_page_opened_with_open_in_new_window_lands_in_the_window_marked_as_main() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    let view = app.shell.windows.find(Pane::LayoutView).unwrap();
+    // The 3D view's window, in use, is marked as main working window.
+    app.active_pane = Some(Pane::LayoutView);
+    assert_eq!(app.window_in_use(), view);
+    assert!(app.cmd_enabled(Cmd::MainWorkingWindow));
+    assert_eq!(app.cmd_checked(Cmd::MainWorkingWindow), Some(false));
+    app.run(&ctx, Cmd::MainWorkingWindow);
+    assert_eq!(app.cmd_checked(Cmd::MainWorkingWindow), Some(true));
+
+    app.set_workspace(Workspace::Schematic);
+    app.set_workspace(Workspace::Panel);
+    assert!(app.shell.windows.is_main(view), "kept with the workspace");
+    assert!(app.cmd_enabled(Cmd::PageInWindow));
+    app.run(&ctx, Cmd::PageInWindow);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(view), "no new window: the marked one");
+    assert_eq!(app.shell.windows.list.len(), 1);
+    assert!(!app.cmd_enabled(Cmd::PageInWindow), "the page is there already");
+    frame(&mut app, &ctx);
+
+    // A page opened from the navigator goes there too, also after the page went back.
+    app.run(&ctx, Cmd::PageToMainWindow);
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+    app.goto(0, 0);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
+    // Turning pages keeps the page where the user put it.
+    app.run(&ctx, Cmd::PageToMainWindow);
+    app.session.page = 0;
+    app.run(&ctx, Cmd::NextPage);
+    assert!(dock::find(&app.dock, Pane::Page).is_some(), "the page keys do not move the page");
+    app.goto(0, 0);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
+
+    // The main window marked: opened pages come back to it.
+    app.focused_window = Some(crate::pane_windows::MAIN_WINDOW);
+    app.run(&ctx, Cmd::MainWorkingWindow);
+    assert!(app.shell.windows.is_main(crate::pane_windows::MAIN_WINDOW));
+    app.goto(0, 0);
+    assert!(app.shell.windows.find(Pane::Page).is_none());
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+}

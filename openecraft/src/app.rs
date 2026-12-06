@@ -574,6 +574,8 @@ pub struct App {
     /// Part to add to the device placed next (Insert center › Devices).
     /// The pane F6 moved to (drawn with a frame until the next click).
     focus_pane: Option<Pane>,
+    /// The window that had the focus this frame (`App::window_in_use`).
+    focused_window: Option<u32>,
     /// The dark theme is shown.
     dark: bool,
     /// The selection changed: navigators scroll to it (this frame).
@@ -877,6 +879,7 @@ impl App {
             props_at: egui::Pos2::ZERO,
             props_tab: Default::default(),
             focus_pane: None,
+            focused_window: None,
             scroll_nav: false,
             last_selection: (0, Vec::new()),
             tablet_applied: None,
@@ -1248,6 +1251,12 @@ impl App {
     }
 
     fn goto(&mut self, page: usize, id: u64) {
+        self.show_page(page, id, true);
+    }
+
+    /// Shows a page; `opened` (a page opened, not turned to with the page keys): in the
+    /// window marked as main working window.
+    fn show_page(&mut self, page: usize, id: u64, opened: bool) {
         if page >= self.session.prj.pages.len() {
             return;
         }
@@ -1261,6 +1270,10 @@ impl App {
         self.editor.selection.clear();
         if self.workspace.is_workshop() || !self.pane_shown(Pane::Page) {
             self.set_workspace(Workspace::Schematic);
+        }
+        // An opened page goes to the window marked as main working window.
+        if opened && self.shell.windows.page_to_main(&mut self.dock) {
+            self.floating.retain(|p| *p != Pane::Page);
         }
         self.show_pane(Pane::Page);
         self.editor.show_item(&self.session.prj, page, id);
@@ -1628,6 +1641,7 @@ impl eframe::App for App {
             self.closing_window(ui);
             return;
         }
+        self.follow_focused_window(&ctx);
         self.follow_front_window(&ctx);
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);

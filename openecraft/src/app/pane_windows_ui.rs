@@ -86,13 +86,44 @@ impl App {
             return;
         }
         self.floating.retain(|p| *p != pane);
-        if let Some(id) = self.shell.windows.open(&mut self.dock, pane) {
+        // The page goes to the window marked as main working window, if there is one.
+        let marked = (pane == Pane::Page).then(|| self.shell.windows.main_window()).flatten();
+        let opened = match marked {
+            Some(id) => (self.shell.windows.move_to(&mut self.dock, pane, id) || self.shell.windows.find(pane) == Some(id)).then_some(id),
+            None => self.shell.windows.open(&mut self.dock, pane),
+        };
+        if let Some(id) = opened {
             self.raise_window = Some(id);
             if pane.is_document() {
                 self.active_doc = pane;
             }
             self.active_pane = Some(pane);
         }
+    }
+
+    /// The window with the focus: `MAIN_WINDOW` or a window of panes; without one (no
+    /// window of the system has it) the window of the pane in use.
+    pub(super) fn window_in_use(&self) -> u32 {
+        self.focused_window.or_else(|| self.active_pane.and_then(|p| self.shell.windows.find(p))).unwrap_or(crate::pane_windows::MAIN_WINDOW)
+    }
+
+    /// The window in use can be marked as main working window: the main window or a
+    /// window of panes that is not the window of a project.
+    pub(super) fn can_mark_window(&self) -> bool {
+        let id = self.window_in_use();
+        id == crate::pane_windows::MAIN_WINDOW || self.shell.windows.get(id).is_some_and(|w| w.project().is_none())
+    }
+
+    /// Notes the window that has the focus, for `window_in_use`.
+    pub(super) fn follow_focused_window(&mut self, ctx: &egui::Context) {
+        let focused = ctx.input(|i| i.raw.viewports.iter().find(|(_, v)| v.focused == Some(true)).map(|(id, _)| *id));
+        self.focused_window = focused.and_then(|v| {
+            if v == egui::ViewportId::ROOT {
+                Some(crate::pane_windows::MAIN_WINDOW)
+            } else {
+                self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == v)
+            }
+        });
     }
 
     /// The title of a window of panes: the panes it shows.

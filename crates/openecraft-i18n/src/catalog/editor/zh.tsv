@@ -989,6 +989,7 @@ Go back to before this request: the project and the chat	回到此请求之前�
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
 Go to page	转到页
 Goes back by itself while nothing moves it forward	没有设备使其前进时自行返回
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	转到所有打开窗格中的下一个：其他标签后面的标签、浮动窗格、单独窗口中的窗格以及隐藏到边缘的窗格
 Graphic line	图形线
 Graphic rectangle	图形矩形
 Graphical form	图形表格
@@ -1287,6 +1288,7 @@ Macros ({})	宏 ({})
 Macro…	宏…
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
+Main working window	主工作窗口
 Make the selected elements of this project equal to the compared ones	使此项目中的所选元素与比较对象一致
 Maker	制造商
 Makes the current page content of the option	将当前页设为该选项的内容
@@ -1303,6 +1305,7 @@ Markers	标记
 Marking…	标记…
 Marks of items that no longer exist	已不存在的元件的标记
 Marks of wires that no longer exist	已不存在的导线的标记
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	将正在使用的窗口标记为主工作窗口：您打开的页面（包括通过在新窗口中打开页面）都会进入该窗口
 Markup	标记
 Markup on this page	此页上的标记
 Markup text	标记文本
@@ -1452,9 +1455,11 @@ New, empty placement scheme	新的空放置方案
 Newer version: {}	较新版本：{}
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next item	下一个元件
+Next open pane	下一个打开的窗格
 Next page tab	下一个页选项卡
 Next pane	下一个窗格
 Next row	下一行
+Next tab	下一个标签
 Next wire	下一条导线
 No PLC cards in the project.	项目中没有 PLC 卡件。
 No PLC inputs / outputs placed.	未放置 PLC 输入 / 输出。
@@ -1834,8 +1839,10 @@ Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
 Preview	预览
 Previous item	上一个元件
+Previous open pane	上一个打开的窗格
 Previous page tab	上一个页选项卡
 Previous pane	上一个窗格
+Previous tab	上一个标签
 Previous wire	上一条导线
 Print	打印
 Print all pages…	打印所有页…
@@ -2265,6 +2272,7 @@ Shows	显示
 Shows it in the other view: the panel layout or the schematic	在另一个视图中显示：安装板布局或原理图
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	在单独的窗口中显示机柜布置的 3D 视图，可移到另一台显示器并最大化
 Shows the differences of your version to the open project; selected ones can be taken over	显示你的版本与打开的项目之间的差异；可以接受所选的差异
+Shows the next tab of the tabs the pane in use is one of	显示正在使用的窗格所在标签组中的下一个标签
 Shows the page and the 3D view side by side in this workspace	在此工作区中并排显示页面和 3D 视图
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	显示项目服务器上保存的属性；如果您有权限且没有人锁定项目数据，可在此处更改
 Shows the window in use full screen; F11 again ends it	以全屏显示正在使用的窗口；再按 F11 退出
