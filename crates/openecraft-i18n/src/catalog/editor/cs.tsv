@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	Vrátit se do stavu př
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
 Go to page	Přejít na stránku
 Goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Přejde na další ze všech otevřených panelů: karty za jinými, plovoucí panely, panely ve vlastních oknech a panely skryté u okraje
 Graphic line	Grafická čára
 Graphic rectangle	Grafický obdélník
 Graphical form	Grafický formulář
@@ -1312,6 +1313,7 @@ Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
+Main working window	Hlavní pracovní okno
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
 Makes the current page content of the option	Udělá z aktuální stránky obsah volby
@@ -1328,6 +1330,7 @@ Markers	Popisy
 Marking…	Značení…
 Marks of items that no longer exist	Značky prvků, které již neexistují
 Marks of wires that no longer exist	Značky vodičů, které již neexistují
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Označí používané okno jako hlavní pracovní okno: stránky, které otevřete, i pomocí Stránka v novém okně, se otevřou v něm
 Markup	Značky
 Markup on this page	Značky na této stránce
 Markup text	Text značky
@@ -1480,9 +1483,11 @@ New, empty placement scheme	Nové prázdné schéma umístění
 Newer version: {}	Novější verze: {}
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next item	Další prvek
+Next open pane	Další otevřený panel
 Next page tab	Další karta stránky
 Next pane	Další panel
 Next row	Další řádek
+Next tab	Další karta
 Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
@@ -1866,8 +1871,10 @@ Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
 Preview	Náhled
 Previous item	Předchozí prvek
+Previous open pane	Předchozí otevřený panel
 Previous page tab	Předchozí karta stránky
 Previous pane	Předchozí panel
+Previous tab	Předchozí karta
 Previous wire	Předchozí vodič
 Print	Tisknout
 Print all pages…	Tisknout všechny stránky…
@@ -2306,6 +2313,7 @@ Shows	Zobrazuje
 Shows it in the other view: the panel layout or the schematic	Zobrazí jej v druhém pohledu: v rozvržení rozváděče nebo ve schématu
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Zobrazí 3D pohled rozvaděče ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Shows the differences of your version to the open project; selected ones can be taken over	Zobrazí rozdíly vaší verze oproti otevřenému projektu; vybrané lze převzít
+Shows the next tab of the tabs the pane in use is one of	Zobrazí další kartu z karet, k nimž patří používaný panel
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the window in use full screen; F11 again ends it	Zobrazí používané okno na celou obrazovku; opětovné F11 to ukončí

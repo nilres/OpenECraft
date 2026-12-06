@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	Bu istekten önceki dur
 Go on working locally; Save saves to a local file	Yerel olarak çalışmaya devam et; Kaydet yerel bir dosyaya kaydeder
 Go to page	Sayfaya git
 Goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Tüm açık bölmelerin bir sonrakine geçer: diğerlerinin arkasındaki sekmeler, kayan bölmeler, kendi pencerelerindeki bölmeler ve bir kenara gizlenmiş bölmeler
 Graphic line	Grafik çizgi
 Graphic rectangle	Grafik dikdörtgen
 Graphical form	Grafik form
@@ -1312,6 +1313,7 @@ Macros ({})	Makrolar ({})
 Macro…	Makro…
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
+Main working window	Ana çalışma penceresi
 Make the selected elements of this project equal to the compared ones	Bu projenin seçili öğelerini karşılaştırılanlarla aynı yap
 Maker	Üretici
 Makes the current page content of the option	Geçerli sayfayı seçeneğin içeriği yapar
@@ -1328,6 +1330,7 @@ Markers	İşaretleyiciler
 Marking…	İşaretleme…
 Marks of items that no longer exist	Artık mevcut olmayan öğelerin işaretleri
 Marks of wires that no longer exist	Artık var olmayan tellerin işaretleri
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Kullanılan pencereyi ana çalışma penceresi olarak işaretler: açtığınız sayfalar, Yeni pencerede sayfa ile de, oraya gider
 Markup	İşaretleme
 Markup on this page	Bu sayfadaki düzeltme işaretleri
 Markup text	Düzeltme metni
@@ -1480,9 +1483,11 @@ New, empty placement scheme	Yeni, boş yerleştirme şeması
 Newer version: {}	Daha yeni sürüm: {}
 Next free contact numbers on this device	Bu cihazdaki sonraki boş kontak numaraları
 Next item	Sonraki öğe
+Next open pane	Sonraki açık bölme
 Next page tab	Sonraki sayfa sekmesi
 Next pane	Sonraki panel
 Next row	Sonraki satır
+Next tab	Sonraki sekme
 Next wire	Sonraki tel
 No PLC cards in the project.	Projede PLC kartı yok.
 No PLC inputs / outputs placed.	Yerleştirilmiş PLC girişi / çıkışı yok.
@@ -1866,8 +1871,10 @@ Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
 Previous item	Önceki öğe
+Previous open pane	Önceki açık bölme
 Previous page tab	Önceki sayfa sekmesi
 Previous pane	Önceki panel
+Previous tab	Önceki sekme
 Previous wire	Önceki tel
 Print	Yazdır
 Print all pages…	Tüm sayfaları yazdır…
@@ -2306,6 +2313,7 @@ Shows	Gösterir
 Shows it in the other view: the panel layout or the schematic	Onu diğer görünümde gösterir: pano yerleşimi veya şema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Pano yerleşiminin 3B görünümünü başka bir monitöre taşınıp büyütülebilen ayrı bir pencerede gösterir
 Shows the differences of your version to the open project; selected ones can be taken over	Sürümünüzün açık projeden farklarını gösterir; seçilenler alınabilir
+Shows the next tab of the tabs the pane in use is one of	Kullanılan bölmenin ait olduğu sekmelerin bir sonrakini gösterir
 Shows the page and the 3D view side by side in this workspace	Bu çalışma alanında sayfayı ve 3B görünümü yan yana gösterir
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Proje sunucusunda kayıtlı özellikleri gösterir; yetkiniz varsa ve kimse proje verilerini kilitlememişse bunları burada değiştirirsiniz
 Shows the window in use full screen; F11 again ends it	Kullanılan pencereyi tam ekran gösterir; tekrar F11 bunu sonlandırır

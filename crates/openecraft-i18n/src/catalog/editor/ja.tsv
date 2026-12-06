@@ -990,6 +990,7 @@ Go back to before this request: the project and the chat	このリクエスト�
 Go on working locally; Save saves to a local file	ローカルで作業を続ける。「保存」はローカルファイルに保存します
 Go to page	ページへ移動
 Goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻る
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	開いているすべてのペインの次へ移動します: ほかのタブの後ろにあるタブ、フローティングペイン、独自のウィンドウにあるペイン、端に隠したペイン
 Graphic line	図形線
 Graphic rectangle	図形四角形
 Graphical form	グラフィカルフォーム
@@ -1288,6 +1289,7 @@ Macros ({})	マクロ ({})
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
 Main part of the device	機器の主部品
+Main working window	メイン作業ウィンドウ
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
 Makes the current page content of the option	現在のページをオプションの内容にします
@@ -1304,6 +1306,7 @@ Markers	マーカー
 Marking…	マーキング…
 Marks of items that no longer exist	存在しなくなったアイテムのマーク
 Marks of wires that no longer exist	存在しなくなった電線のマーク
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	使用中のウィンドウをメイン作業ウィンドウとしてマークします: 開いたページは、新しいウィンドウでページを開いた場合も、そこに表示されます
 Markup	マークアップ
 Markup on this page	このページのマークアップ
 Markup text	マークアップテキスト
@@ -1453,9 +1456,11 @@ New, empty placement scheme	新しい空の配置スキーム
 Newer version: {}	新しいバージョン：{}
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next item	次のアイテム
+Next open pane	次の開いているペイン
 Next page tab	次のページタブ
 Next pane	次のペイン
 Next row	次の行
+Next tab	次のタブ
 Next wire	次の電線
 No PLC cards in the project.	プロジェクトに PLC カードがありません。
 No PLC inputs / outputs placed.	PLC 入力 / 出力が配置されていません。
@@ -1835,8 +1840,10 @@ Press a key…	キーを押してください…
 Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
 Previous item	前のアイテム
+Previous open pane	前の開いているペイン
 Previous page tab	前のページタブ
 Previous pane	前のペイン
+Previous tab	前のタブ
 Previous wire	前の電線
 Print	印刷
 Print all pages…	すべてのページを印刷…
@@ -2267,6 +2274,7 @@ Shows	表示
 Shows it in the other view: the panel layout or the schematic	もう一方のビューで表示：盤レイアウトまたは回路図
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	盤レイアウトの 3D ビューを独立したウィンドウで表示し、別のモニターに移して最大化できます
 Shows the differences of your version to the open project; selected ones can be taken over	あなたの版と開いているプロジェクトの差分を表示します。選択したものを取り込めます
+Shows the next tab of the tabs the pane in use is one of	使用中のペインが属するタブの次のタブを表示します
 Shows the page and the 3D view side by side in this workspace	このワークスペースでページと 3D ビューを並べて表示します
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	プロジェクトサーバーに保存されているプロパティを表示します。権限があり、誰もプロジェクトデータをロックしていなければ、ここで変更できます
 Shows the window in use full screen; F11 again ends it	使用中のウィンドウを全画面表示します。もう一度 F11 で終了します

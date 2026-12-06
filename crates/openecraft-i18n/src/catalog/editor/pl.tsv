@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	Wróć do stanu sprzed 
 Go on working locally; Save saves to a local file	Pracuj dalej lokalnie; Zapisz zapisuje do pliku lokalnego
 Go to page	Przejdź do strony
 Goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Przechodzi do następnego ze wszystkich otwartych paneli: karty za innymi, panele pływające, panele we własnych oknach i panele ukryte przy krawędzi
 Graphic line	Linia graficzna
 Graphic rectangle	Prostokąt graficzny
 Graphical form	Formularz graficzny
@@ -1313,6 +1314,7 @@ Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Główna szyna uziemiająca
 Main part of the device	Główny artykuł urządzenia
+Main working window	Główne okno robocze
 Make the selected elements of this project equal to the compared ones	Ujednolić zaznaczone elementy tego projektu z porównywanymi
 Maker	Producent
 Makes the current page content of the option	Dodaje bieżącą stronę do zawartości opcji
@@ -1329,6 +1331,7 @@ Markers	Oznaczniki
 Marking…	Oznaczanie…
 Marks of items that no longer exist	Znaczniki elementów, które już nie istnieją
 Marks of wires that no longer exist	Znaczniki przewodów, które już nie istnieją
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Oznacza używane okno jako główne okno robocze: otwierane strony, także przez Strona w nowym oknie, trafiają do niego
 Markup	Oznaczenia
 Markup on this page	Adnotacje na tej stronie
 Markup text	Tekst adnotacji
@@ -1481,9 +1484,11 @@ New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
 Newer version: {}	Nowsza wersja: {}
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next item	Następny element
+Next open pane	Następny otwarty panel
 Next page tab	Następna karta strony
 Next pane	Następny panel
 Next row	Następny wiersz
+Next tab	Następna karta
 Next wire	Następny przewód
 No PLC cards in the project.	Brak kart PLC w projekcie.
 No PLC inputs / outputs placed.	Nie umieszczono wejść / wyjść PLC.
@@ -1867,8 +1872,10 @@ Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
 Previous item	Poprzedni element
+Previous open pane	Poprzedni otwarty panel
 Previous page tab	Poprzednia karta strony
 Previous pane	Poprzedni panel
+Previous tab	Poprzednia karta
 Previous wire	Poprzedni przewód
 Print	Drukuj
 Print all pages…	Drukuj wszystkie strony…
@@ -2307,6 +2314,7 @@ Shows	Pokazuje
 Shows it in the other view: the panel layout or the schematic	Pokazuje je w drugim widoku: w zabudowie szafy lub na schemacie
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Pokazuje widok 3D zabudowy szafy we własnym oknie, które można przenieść na inny monitor i zmaksymalizować
 Shows the differences of your version to the open project; selected ones can be taken over	Pokazuje różnice Twojej wersji względem otwartego projektu; wybrane można przejąć
+Shows the next tab of the tabs the pane in use is one of	Pokazuje następną kartę spośród kart, do których należy używany panel
 Shows the page and the 3D view side by side in this workspace	Pokazuje stronę i widok 3D obok siebie w tym obszarze roboczym
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Pokazuje właściwości zapisane na serwerze projektów; zmieniasz je tutaj, jeśli masz do tego prawo i nikt nie zablokował danych projektu
 Shows the window in use full screen; F11 again ends it	Pokazuje używane okno na pełnym ekranie; ponowne F11 to kończy

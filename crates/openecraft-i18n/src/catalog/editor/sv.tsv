@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	Gå tillbaka till läge
 Go on working locally; Save saves to a local file	Fortsätt arbeta lokalt; Spara sparar till en lokal fil
 Go to page	Gå till sidan
 Goes back by itself while nothing moves it forward	Går tillbaka av sig själv så länge ingenting flyttar den framåt
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går till nästa av alla öppna fönsterrutor: flikar bakom andra, flytande fönsterrutor, fönsterrutor i egna fönster och fönsterrutor dolda vid en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
 Graphical form	Grafiskt formulär
@@ -1312,6 +1313,7 @@ Macros ({})	Makron ({})
 Macro…	Makro…
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
+Main working window	Huvudarbetsfönster
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
 Makes the current page content of the option	Gör den aktuella sidan till innehåll i alternativet
@@ -1328,6 +1330,7 @@ Markers	Märkningar
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
 Marks of wires that no longer exist	Markeringar för ledningar som inte längre finns
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Markerar fönstret som används som huvudarbetsfönster: sidorna du öppnar, även med Sida i nytt fönster, hamnar där
 Markup	Markering
 Markup on this page	Markeringar på den här sidan
 Markup text	Markeringstext
@@ -1480,9 +1483,11 @@ New, empty placement scheme	Nytt, tomt placeringsschema
 Newer version: {}	Nyare version: {}
 Next free contact numbers on this device	Nästa lediga kontaktnummer på den här apparaten
 Next item	Nästa objekt
+Next open pane	Nästa öppna fönsterruta
 Next page tab	Nästa sidflik
 Next pane	Nästa panel
 Next row	Nästa rad
+Next tab	Nästa flik
 Next wire	Nästa ledning
 No PLC cards in the project.	Inga PLC-kort i projektet.
 No PLC inputs / outputs placed.	Inga PLC-ingångar / -utgångar placerade.
@@ -1866,8 +1871,10 @@ Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
 Previous item	Föregående objekt
+Previous open pane	Föregående öppna fönsterruta
 Previous page tab	Föregående sidflik
 Previous pane	Föregående panel
+Previous tab	Föregående flik
 Previous wire	Föregående ledning
 Print	Skriv ut
 Print all pages…	Skriv ut alla sidor…
@@ -2306,6 +2313,7 @@ Shows	Visar
 Shows it in the other view: the panel layout or the schematic	Visar den i den andra vyn: skåplayouten eller schemat
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Visar 3D-vyn av skåpslayouten i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Shows the differences of your version to the open project; selected ones can be taken over	Visar skillnaderna mellan din version och det öppna projektet; valda kan tas över
+Shows the next tab of the tabs the pane in use is one of	Visar nästa flik bland flikarna som fönsterrutan som används hör till
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det

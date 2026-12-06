@@ -53,7 +53,16 @@ impl App {
             Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
-            Cmd::PageInWindow => self.own_windows && self.shell.windows.find(Pane::Page).is_none(),
+            Cmd::PageInWindow => {
+                self.own_windows
+                    && match self.shell.windows.main_window() {
+                        Some(id) => self.shell.windows.find(Pane::Page) != Some(id),
+                        None => self.shell.windows.find(Pane::Page).is_none(),
+                    }
+            }
+            Cmd::MainWorkingWindow => self.can_mark_window(),
+            Cmd::NextOpenPane | Cmd::PreviousOpenPane => !self.closed,
+            Cmd::NextTab | Cmd::PreviousTab => self.tab_group_pane().is_some_and(|(p, id)| self.pane_tree(id).and_then(|t| crate::dock::next_tab(t, p, true)).is_some()),
             Cmd::PageToMainWindow => self.shell.windows.find(Pane::Page).is_some(),
             Cmd::OpenInNewWindow | Cmd::NewInNewWindow => self.own_windows && !self.closed,
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
@@ -179,6 +188,7 @@ impl App {
             Cmd::MountingMode => self.mounting_ui.active,
             Cmd::TabletMode => self.shell.tablet(),
             Cmd::CrossSelect => self.shell.cross_select,
+            Cmd::MainWorkingWindow => self.shell.windows.is_main(self.window_in_use()),
             Cmd::ModelViewSection => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.section.is_some()),
             Cmd::ModelViewExplode => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.explode != 0.0),
             _ => return None,
@@ -509,9 +519,11 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
-            Cmd::PreviousPage => self.goto(page - 1, 0),
-            Cmd::NextPage => self.goto(page + 1, 0),
+            Cmd::PreviousPage => self.show_page(page - 1, 0, false),
+            Cmd::NextPage => self.show_page(page + 1, 0, false),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
+            Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
+            Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),
             Cmd::HidePane => {
                 if let Some(p) = self.hide_target() {
                     self.hide_pane(p);
@@ -555,6 +567,10 @@ impl App {
             Cmd::PageToMainWindow => {
                 self.shell.windows.back(&mut self.dock, Pane::Page);
                 self.show_pane(Pane::Page);
+            }
+            Cmd::MainWorkingWindow => {
+                let id = self.window_in_use();
+                self.shell.windows.toggle_main(id);
             }
             Cmd::PageBeside3d => {
                 if self.workspace.is_workshop() {
@@ -1092,6 +1108,49 @@ impl App {
         self.focus_pane = Some(pane);
     }
 
+    /// Ctrl+F6: the next of all open panes becomes the active one, wherever it is: a
+    /// tab behind others, a floating pane, a pane in a window of its own, a hidden one.
+    fn cycle_open_panes(&mut self, forward: bool) {
+        if self.closed {
+            return;
+        }
+        let order = crate::dock::cycle_order(&self.dock, &self.floating, &self.shell.windows, &self.shell.hidden);
+        let Some(pane) = crate::dock::step(&order, self.active_pane, forward) else { return };
+        // A hidden pane shown by the key goes when the key moves on.
+        if self.peek.pane().is_some_and(|p| p != pane) {
+            self.peek.close();
+        }
+        self.show_pane(pane);
+        self.focus_pane = Some(pane);
+    }
+
+    /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
+    /// for the main one): the pane in use, else the document worked in.
+    fn tab_group_pane(&self) -> Option<(Pane, u32)> {
+        let place = |p: Pane| match self.shell.windows.find(p) {
+            Some(id) => Some((p, id)),
+            None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
+        };
+        self.active_pane.and_then(place).or_else(|| place(self.active_doc))
+    }
+
+    /// The tree of the main window or of a window of panes.
+    fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
+        if window == crate::pane_windows::MAIN_WINDOW {
+            Some(&self.dock)
+        } else {
+            self.shell.windows.get(window).map(|w| &w.tree)
+        }
+    }
+
+    /// Ctrl+PageDown: the next tab of the tabs the pane in use is one of.
+    fn switch_tab(&mut self, forward: bool) {
+        let Some((pane, window)) = self.tab_group_pane() else { return };
+        let Some(next) = self.pane_tree(window).and_then(|t| crate::dock::next_tab(t, pane, forward)) else { return };
+        self.show_pane(next);
+        self.focus_pane = Some(next);
+    }
+
     /// Ctrl+Tab: the next page tab.
     fn cycle_page_tab(&mut self, forward: bool) {
         let Some(cur) = self.session.prj.pages.get(self.session.page).map(|p| p.id) else { return };
@@ -1099,7 +1158,7 @@ impl App {
         let n = self.page_tabs.len();
         let next = self.page_tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
         if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-            self.goto(i, 0);
+            self.show_page(i, 0, false);
         }
     }
 

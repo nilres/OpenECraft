@@ -988,6 +988,7 @@ Go back to before this request: the project and the chat	이 요청 이전으로
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
 Go to page	페이지로 이동
 Goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아감
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	열려 있는 모든 창 중 다음 창으로 이동합니다: 다른 탭 뒤의 탭, 분리된 창, 자체 창에 있는 창, 가장자리에 숨긴 창
 Graphic line	그래픽 선
 Graphic rectangle	그래픽 사각형
 Graphical form	그래픽 양식
@@ -1286,6 +1287,7 @@ Macros ({})	매크로 ({})
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
+Main working window	주 작업 창
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
 Maker	제조업체
 Makes the current page content of the option	현재 페이지를 옵션의 내용으로 지정합니다
@@ -1302,6 +1304,7 @@ Markers	마커
 Marking…	마킹…
 Marks of items that no longer exist	더 이상 존재하지 않는 항목의 표시
 Marks of wires that no longer exist	더 이상 없는 전선의 표시
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	사용 중인 창을 주 작업 창으로 표시합니다: 여는 페이지는 새 창에서 페이지 열기로 열어도 그 창으로 갑니다
 Markup	마크업
 Markup on this page	이 페이지의 마크업
 Markup text	마크업 텍스트
@@ -1451,9 +1454,11 @@ New, empty placement scheme	새 빈 배치 스키마
 Newer version: {}	최신 버전: {}
 Next free contact numbers on this device	이 장치의 다음 빈 접점 번호
 Next item	다음 항목
+Next open pane	다음 열린 창
 Next page tab	다음 페이지 탭
 Next pane	다음 창
 Next row	다음 행
+Next tab	다음 탭
 Next wire	다음 전선
 No PLC cards in the project.	프로젝트에 PLC 카드가 없습니다.
 No PLC inputs / outputs placed.	배치된 PLC 입력 / 출력이 없습니다.
@@ -1832,8 +1837,10 @@ Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
 Previous item	이전 항목
+Previous open pane	이전 열린 창
 Previous page tab	이전 페이지 탭
 Previous pane	이전 창
+Previous tab	이전 탭
 Previous wire	이전 전선
 Print	인쇄
 Print all pages…	모든 페이지 인쇄…
@@ -2264,6 +2271,7 @@ Shows	표시
 Shows it in the other view: the panel layout or the schematic	다른 뷰에서 표시: 패널 레이아웃 또는 회로도
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	패널 레이아웃의 3D 보기를 별도 창에 표시하여 다른 모니터로 옮기고 최대화할 수 있습니다
 Shows the differences of your version to the open project; selected ones can be taken over	내 버전과 열린 프로젝트의 차이를 표시합니다. 선택한 항목을 가져올 수 있습니다
+Shows the next tab of the tabs the pane in use is one of	사용 중인 창이 속한 탭 중 다음 탭을 표시합니다
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the window in use full screen; F11 again ends it	사용 중인 창을 전체 화면으로 표시합니다. F11을 다시 누르면 끝납니다

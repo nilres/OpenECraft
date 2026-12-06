@@ -1005,6 +1005,7 @@ Go back to before this request: the project and the chat	Gå tilbage til før de
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
 Goes back by itself while nothing moves it forward	Går selv tilbage, så længe intet bevæger den fremad
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går til den næste af alle åbne ruder: faner bag andre, flydende ruder, ruder i egne vinduer og ruder skjult ved en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
 Graphical form	Grafisk formular
@@ -1312,6 +1313,7 @@ Macros ({})	Makroer ({})
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
+Main working window	Hovedarbejdsvindue
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
@@ -1328,6 +1330,7 @@ Markers	Mærkater
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
+Marks the window in use as the main working window: the pages you open, also with Page in new window, go to it	Markerer det anvendte vindue som hovedarbejdsvindue: de sider, du åbner, også med Side i nyt vindue, kommer dertil
 Markup	Markering
 Markup on this page	Markeringer på denne side
 Markup text	Markeringstekst
@@ -1480,9 +1483,11 @@ New, empty placement scheme	Nyt, tomt placeringsskema
 Newer version: {}	Nyere version: {}
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
 Next item	Næste element
+Next open pane	Næste åbne rude
 Next page tab	Næste sidefane
 Next pane	Næste panel
 Next row	Næste række
+Next tab	Næste fane
 Next wire	Næste ledning
 No PLC cards in the project.	Ingen PLC-kort i projektet.
 No PLC inputs / outputs placed.	Ingen PLC-indgange / -udgange placeret.
@@ -1866,8 +1871,10 @@ Press a key…	Tryk på en tast…
 Pressure: {} bar	Tryk: {} bar
 Preview	Forhåndsvisning
 Previous item	Forrige element
+Previous open pane	Forrige åbne rude
 Previous page tab	Forrige sidefane
 Previous pane	Forrige panel
+Previous tab	Forrige fane
 Previous wire	Forrige ledning
 Print	Udskriv
 Print all pages…	Udskriv alle sider…
@@ -2306,6 +2313,7 @@ Shows	Viser
 Shows it in the other view: the panel layout or the schematic	Viser den i den anden visning: tavlelayoutet eller diagrammet
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Viser 3D-visningen af tavlelayoutet i sit eget vindue, der kan flyttes til en anden skærm og maksimeres
 Shows the differences of your version to the open project; selected ones can be taken over	Viser forskellene mellem din version og det åbne projekt; de valgte kan overtages
+Shows the next tab of the tabs the pane in use is one of	Viser den næste fane af de faner, som den anvendte rude hører til
 Shows the page and the 3D view side by side in this workspace	Viser siden og 3D-visningen side om side i dette arbejdsområde
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Viser de egenskaber, der er gemt på projektserveren; du ændrer dem her, hvis du må, og ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Viser vinduet i brug i fuld skærm; F11 igen afslutter det
