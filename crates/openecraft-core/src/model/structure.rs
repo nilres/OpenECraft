@@ -432,10 +432,12 @@ pub struct WorkArea {
 pub struct StructureBox {
     pub id: u64,
     /// Corners: `a` top left, `b` bottom right.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub a: crate::geom::P,
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub b: crate::geom::P,
     /// Aspects the box sets (without prefix signs); `name` is not used.
-    #[serde(with = "super::structure_refs::box_structure")]
+    #[serde(skip_serializing_if = "crate::model::stored_default", with = "super::structure_refs::box_structure")]
     pub structure: Dt,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,

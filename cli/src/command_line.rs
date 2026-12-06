@@ -97,11 +97,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
             // A folder copied by hand, unless the command gave it an ID or kept it.
             tools::project::add_copy(&session, &mut changed);
             session.write_back()?;
-            if let (Some(found), serde_json::Value::Object(out)) = (changed.as_object().filter(|c| !c.is_empty()), &mut result) {
-                out.extend(found.clone());
-            } else if changed.as_object().is_some_and(|c| !c.is_empty()) {
-                eprintln!("{changed}");
-            }
+            add_found_changes(&mut result, changed);
             tools::tidy(&mut result);
             Ok(match result {
                 serde_json::Value::String(text) => format!("{text}\n"),
@@ -139,6 +135,23 @@ fn usage(session: &Session) -> String {
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
     }
     out
+}
+
+/// Adds the changed files and the data check found when the project was opened
+/// (`changed`) to the answer of a one-shot command; an answer that holds them already
+/// (`save_project` after it read changes in) keeps its own, the newer ones. An answer that
+/// is no object gets them on stderr.
+fn add_found_changes(result: &mut serde_json::Value, changed: serde_json::Value) {
+    let serde_json::Value::Object(found) = changed else { return };
+    if found.is_empty() {
+        return;
+    }
+    match result {
+        // The files and their check go together: the command's own pair stays whole.
+        serde_json::Value::Object(out) if out.contains_key("changed_files") => {}
+        serde_json::Value::Object(out) => out.extend(found),
+        _ => eprintln!("{}", serde_json::Value::Object(found)),
+    }
 }
 
 #[cfg(test)]

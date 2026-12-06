@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Додає кабельний прохід до сусіда праворуч: круглі вирізи один навпроти одного в обох бічних стінках; проводи між корпусами проходять крізь нього
 Adds a configurator rule: insert a page macro when the condition holds	Додає правило конфігуратора: вставити макрос сторінки, коли умова виконується
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Додає опорну точку до траси проводу, кабелю або трубки там, де вона проходить найближче до заданої точки: траса проходить через опорні точки, зберігає радіус згину й оминає все
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Додає до шафи монтажну площину: панель на стійках, перегородку або поворотну раму, що несе з обох боків пристрої, рейки та кабельні канали (поверхні plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Додає до шафи монтажну площину: панель на стійках, перегородку, огородження або поворотну раму, що несе з обох боків пристрої, рейки та кабельні канали (поверхні plane1a, plane1b, ...); перегородки та огородження ділять її на відсіки
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Додає вузол мережі трас (відгалуження, прохід, точка підходу до шафи чи пристрою)
 Adds a page	Додає сторінку
 Adds a planned device to a segment or changes it	Додає запланований пристрій до сегмента або змінює його
@@ -70,6 +70,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Призначає визначення функції розміщеному символу (позначення та схема переносяться)
 Asynchronous motors add to the short-circuit current	Асинхронні двигуни збільшують струм короткого замикання
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Автоматична апаратна конфігурація: станції для CPU і шинних з’єднувачів, шинні системи, плати до станцій, слоти, початкові адреси, адреси точок, IP-адреси та лінійна топологія
+AutomationML content	Вміст AutomationML
 Back to the default rules first	Спочатку повернутися до стандартних правил
 Back to the default strategy first	Спочатку повернутися до стандартної стратегії
 Back to the place above the project name	Повернути на місце над назвою проєкту
@@ -122,7 +123,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Змінює назву, положення, розмір, вид або артикули монтажної площини; усе, що на ній змонтовано, переміщується разом із нею
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
-Check {} failed: {}	Помилка перевірки {}: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Перевіряє компонування шафи: колізії, відстані (монтажні, для вентиляції, ЕМС), простір для обслуговування, висоти над підлогою, класи колізій, температури та технологічність
 Checks the project (errors, warnings, hints)	Перевіряє проєкт (помилки, попередження, підказки)
 Checks the project and explains its errors and warnings	Перевіряє проєкт і пояснює його помилки та попередження
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers або letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на покрівельних гаках), tilted (з нахилом) або east_west (схід-захід, пласкі дахи); наземне поле: ground (на стійках)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (за замовчуванням: номер один раз на розділ) або per_designation (&EFS/1 і &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (на стійках), partition або swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (на стійках), partition, barrier або swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof або bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom або сторона монтажної площини (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle або wire

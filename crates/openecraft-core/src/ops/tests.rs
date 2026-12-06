@@ -30,6 +30,15 @@ fn controlled_temporary_renames_keep_cables_consistent_during_batch_operations()
     assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W2");
 }
 
+/// A `:` separates the pin of a connection point (`-A1:3`), so a tag must not hold one: a
+/// device `-A1:B` beside `-A1` would make the harness end `-A1:B:3` name the wrong device.
+#[test]
+fn a_device_tag_must_not_hold_the_pin_separator() {
+    assert!(check_tag("-A1").is_ok());
+    assert!(check_tag("-A1:B").unwrap_err().contains(':'));
+    assert!(check_renamed_tag("-A1", "-A1:B").is_err());
+}
+
 #[test]
 fn renaming_preserves_an_imported_prefix_without_allowing_new_spaced_names() {
     let old="+A1 TEST UNIT-W1.01.1";

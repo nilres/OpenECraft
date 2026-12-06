@@ -6,10 +6,12 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::io::Purpose;
-use openecraft_core::model::PlcCard;
-use openecraft_core::plc_hw::{self, BusKind, BusSystem, PortRef, Scheme, Station, StationKind};
+use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
+use openecraft_core::model::{ByDevice, PlcCard};
+use openecraft_core::plc_hw::{self, BusKind, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
 use openecraft_core::{aml, plc};
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
+use serde_json::json;
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 enum Tab {
@@ -201,7 +203,9 @@ impl App {
                 actions.push(Action::Scheme(si, st.scheme));
                 st.scheme = old_scheme;
             }
-            self.session.prj.legacy_mut().plc.stations[si] = st.clone();
+            let mut hw = self.session.prj.plc.clone();
+            hw.stations[si] = st.clone();
+            self.plc_open_edit(hw);
         }
         ui.horizontal(|ui| {
             if icons::text_button(ui, Icon::Delete, tr("Remove station")).clicked() {
@@ -296,7 +300,8 @@ impl App {
             }
         });
         if nets != self.session.prj.plc.networks {
-            self.session.prj.legacy_mut().plc.networks = nets;
+            let hw = Hardware { networks: nets, ..self.session.prj.plc.clone() };
+            self.plc_open_edit(hw);
         }
         ui.separator();
         ui.horizontal(|ui| {
@@ -428,11 +433,39 @@ impl App {
         });
     }
 
+    /// The hardware `hw` instead of the project's, as an edit that stays open while the user types
+    /// or drags: one undo step at the commit after the gesture.
+    fn plc_open_edit(&mut self, hw: Hardware) {
+        if hw != self.session.prj.plc {
+            // Made from the project's own hardware: the op fits.
+            _ = self.session.apply_ops(vec![plc_op(&self.session.prj.plc, hw)]);
+        }
+    }
+
+    /// Runs the PLC command `name` as one undo step (for what changes more than the PLC hardware);
+    /// an edit still open is committed first.
+    fn plc_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+        if self.session.has_open_ops() {
+            self.session.commit(true);
+        }
+        let command = self.plugins.command(name).ok_or_else(|| tr("The PLC plugin is switched off").to_string())?;
+        let args = args.as_object().cloned().unwrap_or_default();
+        self.session.run_command(&self.plugins, command, Origin::Editor, &args)
+    }
+
+    /// Runs `name` and shows its error.
+    fn plc_run(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
+        self.plc_command(name, args).map_err(|e| self.notify_error(ctx, e)).ok()
+    }
+
     fn plc_action(&mut self, ctx: &egui::Context, a: Action) {
+        let count = |v: &serde_json::Value, key: &str| v[key].as_u64().unwrap_or(0);
         match a {
             Action::Auto => {
-                let r = plc_hw::auto_configure(self.session.prj.legacy_mut(), !self.plc_ui.no_cables);
-                self.notify(ctx, tr_fmt!("{} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables", r.stations, r.networks, r.assigned, r.addresses, r.connections, r.cables));
+                if let Some(v) = self.plc_run(ctx, "configure_plc_hardware", json!({ "cables": !self.plc_ui.no_cables })) {
+                    let r = &v["created"];
+                    self.notify(ctx, tr_fmt!("{} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables", count(r, "stations"), count(r, "bus_systems"), count(r, "cards_assigned"), count(r, "addresses_changed"), count(r, "connections"), count(r, "cables")));
+                }
             }
             Action::ExportAml => {
                 self.session.analysis_now(&self.plugins);
@@ -448,67 +481,94 @@ impl App {
             Action::ImportDescriptions => self.io.open(ctx, Purpose::DeviceDescription),
             Action::AddStation => {
                 let name = (1..).map(|i| format!("PLC{i}")).find(|n| self.session.prj.plc.station(n).is_none()).unwrap();
-                self.session.prj.legacy_mut().plc.stations.push(Station { name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() });
+                self.plc_step("set_station", |hw, _| hw.stations.push(Station { name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() }));
                 self.plc_ui.station = name.clone();
                 self.plc_ui.rename = name;
             }
-            Action::RemoveStation(name) => plc_hw::remove_station(self.session.prj.legacy_mut(), &name),
+            Action::RemoveStation(name) => self.plc_step("remove_station", |hw, cards| hw.remove_station(cards, &name)),
             Action::Rename(old, new) => {
-                plc_hw::rename_station(self.session.prj.legacy_mut(), &old, &new);
+                self.plc_step("set_station", |hw, cards| hw.rename_station(cards, &old, &new));
                 self.plc_ui.station = new;
             }
             Action::Scheme(i, scheme) => {
-                self.session.prj.legacy_mut().plc.stations[i].scheme = scheme;
-                let n = plc_hw::convert_addresses(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} addresses changed", n));
+                let Some(name) = self.session.prj.plc.stations.get(i).map(|s| s.name.clone()) else { return };
+                if let Some(v) = self.plc_run(ctx, "set_station", json!({ "name": name, "scheme": scheme.key() })) {
+                    self.notify(ctx, tr_fmt!("{} addresses changed", count(&v, "addresses_changed")));
+                }
             }
             Action::AddCard(card) => {
                 let station = self.plc_ui.station.clone();
                 let slot = plc_hw::modules(&self.session.prj, &station).iter().map(|m| m.slot + 1).max();
                 let first = self.session.prj.plc.station(&station).map(|s| plc_hw::head_slot(s) + 1).unwrap_or(1);
-                let c = self.session.prj.legacy_mut().plc_cards.entry(card.clone()).or_default();
-                c.station = station;
-                c.rack = "0".into();
-                c.slot = slot.unwrap_or(first).to_string();
-                plc::readdress(self.session.prj.legacy_mut(), &card);
+                _ = self.plc_run(ctx, "set_plc_card", json!({ "card": card, "station": station, "rack": 0, "slot": slot.unwrap_or(first), "readdress": true }));
             }
             Action::Card(card, data) => {
                 plc::set_card(self.session.prj.legacy_mut(), &card, data);
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();
-                self.session.prj.legacy_mut().plc.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() });
+                self.plc_step("set_bus_system", |hw, _| hw.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() }));
             }
-            Action::RemoveNetwork(name) => plc_hw::remove_network(self.session.prj.legacy_mut(), &name),
+            Action::RemoveNetwork(name) => self.plc_step("set_bus_system", |hw, _| hw.remove_network(&name)),
             Action::Connect => {
                 let (a, b, cable) = (self.plc_ui.new_a.clone(), self.plc_ui.new_b.clone(), self.plc_ui.new_cable.clone());
-                if let Err(e) = plc_hw::connect(self.session.prj.legacy_mut(), a, b, &cable) {
+                let mut connected = Ok(());
+                self.plc_step("connect_ports", |hw, _| connected = hw.connect(a, b, &cable));
+                if let Err(e) = connected {
                     self.notify(ctx, e);
                 }
             }
             Action::CreateCables => {
-                let n = plc_hw::create_cables(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} bus cables created", n));
+                if let Some(v) = self.plc_run(ctx, "create_bus_cables", json!({})) {
+                    self.notify(ctx, tr_fmt!("{} bus cables created", count(&v, "created")));
+                }
             }
             Action::Disconnect(i) => {
                 if i < self.session.prj.plc.connections.len() {
-                    self.session.prj.legacy_mut().plc.connections.remove(i);
+                    self.plc_step("disconnect_port", |hw, _| _ = hw.connections.remove(i));
                 }
             }
+        }
+    }
+
+    /// Changes the PLC hardware and the card settings by `f` as one undo step named `command`, with
+    /// no command of the plugin: the pane keeps working with the plugin switched off. An edit still
+    /// open is committed first.
+    fn plc_step(&mut self, command: &str, f: impl FnOnce(&mut Hardware, &mut ByDevice<PlcCard>)) {
+        if self.session.has_open_ops() {
+            self.session.commit(true);
+        }
+        let prj = &self.session.prj;
+        let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
+        f(&mut hw, &mut cards);
+        let mut ops = Vec::new();
+        if cards != prj.plc_cards {
+            ops.push(field_op(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards)));
+        }
+        if hw != prj.plc {
+            ops.push(plc_op(&prj.plc, hw));
+        }
+        if !ops.is_empty() {
+            // Made from the project's own fields: the ops fit.
+            _ = self.session.edit_ops(Origin::Editor, command, ops);
         }
     }
 
     /// Loaded AutomationML or device description file.
     pub(super) fn plc_file_loaded(&mut self, ctx: &egui::Context, purpose: Purpose, name: &str, text: &str) {
         match purpose {
-            Purpose::Aml => match aml::import(self.session.prj.legacy_mut(), text) {
-                Ok(r) => self.notify(ctx, tr_fmt!("Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed", r.stations, r.modules, r.networks, r.connections, r.addresses, r.texts)),
+            Purpose::Aml => match self.plc_command("import_automationml", json!({ "text": text })) {
+                Ok(v) => {
+                    let r = &v["imported"];
+                    let n = |key: &str| r[key].as_u64().unwrap_or(0);
+                    self.notify(ctx, tr_fmt!("Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed", n("stations"), n("modules"), n("bus_systems"), n("connections"), n("addresses_changed"), n("texts_changed")));
+                }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
             },
             _ => match openecraft_core::devdesc::import(text, crate::io::short_name(name)) {
                 Ok(list) => {
                     let n = list.len();
-                    self.session.prj.legacy_mut().plc.add_descriptions(list);
+                    self.plc_step("import_plc_descriptions", |hw, _| _ = hw.add_descriptions(list));
                     self.notify(ctx, tr_fmt!("{} device descriptions imported", n));
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
@@ -516,3 +576,16 @@ impl App {
         }
     }
 }
+
+/// The op that sets the PLC hardware of the project, now `before`, to `after`.
+fn plc_op(before: &Hardware, after: Hardware) -> Op {
+    field_op(FieldValue::plc(before.clone()), FieldValue::plc(after))
+}
+
+/// The op that sets a field of the project, now `before`, to `after`.
+fn field_op(before: FieldValue, after: FieldValue) -> Op {
+    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) })
+}
+
+#[cfg(test)]
+mod tests;

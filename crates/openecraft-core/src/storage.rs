@@ -167,15 +167,16 @@ impl Kept {
     }
 }
 
-/// Whether the page files of a store may name other rows than `base` has: their format is older
-/// (the identifiers are texts), or the rows in `structures` (the file of the store, if any) are not
-/// the rows of `base` (loading joined a row away, gave ids). The first commit against such a base
-/// writes the pages that hold identifiers again ([`split_since_as`] with `upgrade`). A store whose
-/// files cannot be read counts as stale.
+/// Whether the files of a store are not those this version writes for `base`: their layout is older
+/// (one line, defaults written out), their format is older (the identifiers are texts), or the rows
+/// in `structures` (the file of the store, if any) are not the rows of `base` (loading joined a row
+/// away, gave ids). The first commit against such a base writes every file again
+/// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
+        layout: u32,
         project: HeadProject,
     }
     #[derive(Default, Deserialize)]
@@ -184,7 +185,7 @@ pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Proje
         format: u32,
     }
     let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return true };
-    if head.project.format < crate::model::FORMAT {
+    if head.layout < LAYOUT || head.project.format < crate::model::FORMAT {
         return true;
     }
     let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
@@ -198,7 +199,7 @@ pub fn split(prj: &Project) -> Result<Files, String> {
 
 /// The project cannot be written as files (nothing is written then: an empty set
 /// of files would take the place of the project).
-fn unwritable(e: serde_json::Error) -> String {
+fn unwritable(e: impl std::fmt::Display) -> String {
     tr_fmt!("The project cannot be written as files: {}", e)
 }
 
@@ -209,19 +210,18 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
     split_since_as(prj, last, false)
 }
 
-/// [`split_since`]; with `upgrade` the pages that hold structure identifiers are written even
-/// when they equal those of `last`, and so are the structure rows: the files `last` was read
-/// from name the identifiers by text (an older format) or by rows that loading joined away
-/// ([`pages_stale`]).
+/// [`split_since`]; with `upgrade` every file is written, also where `last` equals `prj`: the
+/// files `last` was read from are of an older layout or format, or name the identifiers by rows
+/// that loading joined away ([`pages_stale`]).
 pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> Result<(Files, Kept), String> {
+    let last = last.filter(|_| !upgrade);
+    crate::model::split_form(|| split_files(prj, last)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+}
+
+fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
-    if upgrade {
-        // The rows of the files are not those of `last`: written again, joined rows included, and
-        // so are the files of the report blocks and pre-planning, which name them too.
-        kept.fields.retain(|field| !matches!(*field, "structures" | "report_blocks" | "preplanning"));
-    }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
     let rows = Rows::of_project(prj);
@@ -237,7 +237,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
     let unique = |pages: &[Page]| pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() == pages.len();
     let own_pages = unique(&prj.pages);
     let before: BTreeMap<u64, &Page> = last.filter(|last| unique(&last.pages)).map(|last| last.pages.iter().map(|pg| (pg.id, pg)).collect()).unwrap_or_default();
-    let unchanged = |pg: &Page, was: &Page| pg == was && !(upgrade && structure_refs::held_on(pg) > 0) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
+    let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
             if own_pages {
@@ -625,6 +625,10 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     out.pages = pages;
     // The working copy goes on as the client it is, after the ids of its client it now holds.
     (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor);
+    // Client 0 (a subproject) keeps its counter in the files: one another program raised stays.
+    if prj.client == 0 && theirs(NEXT_ID) {
+        out.next_id = out.next_id.max(from.next_id);
+    }
     out.fix_next_id();
     // Its number stays registered when the files taken over lost the client file: the
     // next save writes it again.

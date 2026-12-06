@@ -113,8 +113,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
-  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen und schreibt
-  beide Fassungen hinein; eine solche Datei wird genannt, wenn das Projekt geöffnet
+  die Datei aus. Ohne den Treiber führt git die Dateien als Text zusammen, Zeile für
+  Zeile: Änderungen auf getrennten Zeilen werden stillschweigend zusammengeführt, auch
+  wenn sie zusammen falsch sind (zwei Objekte mit derselben ID), und Änderungen auf
+  derselben oder benachbarten Zeilen hinterlassen beide Fassungen in der Datei; eine
+  solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen

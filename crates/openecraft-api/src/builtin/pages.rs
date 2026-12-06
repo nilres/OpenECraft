@@ -3,7 +3,7 @@
 use crate::builtin::common::*;
 use crate::params::{optional, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::{PropRef, Value as Prop};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
@@ -21,44 +21,41 @@ impl Plugin for Pages {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands that work through a [`Ctx`]: the list commands read through `ctx.project()`, what the
+/// others change in the pages and in the section table is typed ops.
+/// All are listed in `builtin::TYPED`.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_pages",
         help: tr_const!("Lists the pages of the project"),
         params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)"))],
-        run: list_pages,
+        run: |c, a| list_pages(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_page",
         help: tr_const!("Shows the content of a page: symbols with their connection point positions, wires and texts"),
         params: &[PAGE],
-        run: get_page,
+        run: |c, a| get_page(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_cross_references",
         help: tr_const!("Cross references"),
         params: &[
             optional("id", Kind::Int, tr_const!("Symbol ID")),
             optional("page", Kind::Str, tr_const!("Page")),
         ],
-        run: list_cross_references,
+        run: |c, a| list_cross_references(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_sections",
         help: tr_const!("Lists the page sections in tree order; the page names start with the section number"),
         params: &[],
-        run: list_sections,
+        run: |c, a| list_sections(c.project(), a),
     },
-];
-
-/// The commands that work through a [`Ctx`]: what they change in the pages and in the section table is typed ops.
-/// All are listed in `builtin::TYPED`.
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_cross_references",
         help: tr_const!("Sets how cross references are shown (only the given settings) and shows the settings"),
@@ -195,7 +192,7 @@ fn sort_pages(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(structure::page_full_name).collect::<Vec<_>>() }))
 }
 
-fn list_sections(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_sections(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(sections::tree(prj).into_iter().map(|(id, _)| section_json(prj, id)).collect())
 }
 
@@ -272,7 +269,7 @@ fn delete_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
     let area = match a.str("work_area") {
         Some(name) => Some(prj.structures.work_area(name).ok_or_else(|| tr_fmt!("No work area named {}", name))?),
         None => None,
@@ -288,7 +285,7 @@ fn list_pages(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(pages.collect()))
 }
 
-fn get_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let pg = &prj.pages[page_index(prj, a.req("page"))?];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let mut v = page_json(pg);
@@ -595,7 +592,7 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
     let selected_page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let selected_id = a.int("id").map(|id| u64::try_from(id).map_err(|_| tr_fmt!("Not a symbol id: {}", id))).transpose()?;
     let idx = openecraft_core::index::Index::build(prj);

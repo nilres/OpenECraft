@@ -122,3 +122,18 @@ fn a_command_on_a_merged_folder_reports_the_changed_files_it_writes() {
     let next: serde_json::Value = serde_json::from_str(&cli(&["--project", path, "project_info"]).unwrap()).unwrap();
     assert!(next.get("changed_files").is_none(), "{next}");
 }
+
+#[test]
+fn the_changes_found_on_open_do_not_replace_those_the_command_reports() {
+    let found = json!({ "changed_files": ["pages/a.json"], "data_check": { "passed": false } });
+    let own = json!({ "path": "p.oecproj", "changed_files": ["pages/b.json"], "data_check": { "passed": true } });
+    let mut saved = own.clone();
+    add_found_changes(&mut saved, found.clone());
+    assert_eq!(saved, own);
+    let mut info = json!({ "pages": 3 });
+    add_found_changes(&mut info, found);
+    assert_eq!(info["changed_files"], json!(["pages/a.json"]));
+    let mut text = json!("done");
+    add_found_changes(&mut text, json!({}));
+    assert_eq!(text, json!("done"));
+}

@@ -3,7 +3,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::pinout::{self, Side};
@@ -20,34 +20,31 @@ impl Plugin for Plugs {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_plugs",
         help: tr_const!("Lists the plugs with the number of pins used, the pin count of their parts and the parts"),
         params: &[],
-        run: list_plugs,
+        run: |c, a| list_plugs(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_plug",
         help: tr_const!("Shows the pins of a plug in plug order: what is connected on the socket side and on the pin side, potential, unused pins"),
         params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
-        run: get_plug,
+        run: |c, a| get_plug(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_pinout",
         help: tr_const!("Shows the mating face of a plug: pin layout of its part, the position of each pin on the face (mm, seen on the pin side) with potential, wire colour and cable core of both sides"),
         params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
-        run: get_pinout,
+        run: |c, a| get_pinout(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "connect_flat_cable",
         help: tr_const!("Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors"),
@@ -60,7 +57,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-fn list_plugs(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_plugs(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(plugs::plug_tags(prj)
         .into_iter()
         .map(|tag| {
@@ -75,7 +72,7 @@ fn list_plugs(prj: &mut Project, _: &Args) -> Result<Value, String> {
         .collect())
 }
 
-fn get_plug(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_plug(prj: &Project, a: &Args) -> Result<Value, String> {
     let plug = a.req("plug");
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
@@ -105,7 +102,7 @@ fn require_plug(prj: &Project, plug: &str) -> Result<(), String> {
     if plugs::plug_tags(prj).iter().any(|t| t == plug) { Ok(()) } else { Err(tr_fmt!("No plug {}", plug)) }
 }
 
-fn get_pinout(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_pinout(prj: &Project, a: &Args) -> Result<Value, String> {
     let plug = a.req("plug");
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));

@@ -10,6 +10,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::Project;
 use crate::panel::{Enclosure, ItemKind};
+pub mod rise;
 pub use crate::model::climate::{Climate, Installation, Material};
 
 impl Installation {
@@ -86,6 +87,9 @@ impl Default for Climate {
             altitude: 0.0,
             sealed: false,
             humidity: 0.0,
+            partitions: 0,
+            inlet: 0.0,
+            outlet: 0.0,
         }
     }
 }

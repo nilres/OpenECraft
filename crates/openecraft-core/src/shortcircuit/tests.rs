@@ -178,3 +178,192 @@ fn the_currents_behind_a_cable_are_those_of_a_circuit() {
     assert!((end.ik_min - f.ik_min_end).abs() < 1.0, "{} / {}", end.ik_min, f.ik_min_end);
     assert!(end.ik_max < at_supply.ik_max && end.ik_min < end.ik_max && end.ip > end.ik_max);
 }
+
+/// The bridged netlist and the connections of a project.
+fn netlist(prj: &Project) -> (Netlist, Vec<Connection>) {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let conns = crate::netlist::connections(prj, &nl, &open);
+    (nl, conns)
+}
+
+/// The messages of the busbar ratings check.
+fn busbar_messages(prj: &Project) -> Vec<String> {
+    let (nl, conns) = netlist(prj);
+    busbar_problems(prj, &nl, &conns, &busbar_systems(prj, &nl)).iter().map(|i| i.message()).collect()
+}
+
+/// The industrial main distribution with the busbar system under `device` made of `part`.
+fn distribution_with(device: &str, part: &str) -> Project {
+    example_with("industrial_main_distribution", device, part)
+}
+
+/// The example `key` with the busbar system under `device` made of `part`.
+fn example_with(key: &str, device: &str, part: &str) -> Project {
+    let mut prj = crate::sample::example(key).unwrap();
+    let nl = Netlist::build(&prj, true);
+    let u = crate::panel::busbars::uses(&prj, &nl).into_iter().find(|u| u.devices.iter().any(|d| d == device)).unwrap();
+    prj.layout.enclosures[u.enclosure].items.iter_mut().find(|i| i.id == u.busbar).unwrap().part = part.into();
+    prj
+}
+
+#[test]
+fn busbar_ratings_come_from_the_part_data() {
+    let mut p = Part { tech_data: "Rated current: 800 A\nRated short-time withstand current: 25 kA 1 s\nRated peak withstand current: 52.5 kA".into(), ..Part::default() };
+    assert_eq!(BarRatings::of(&p), BarRatings { current: Some(800.0), icw: Some((25000.0, 1.0)), ipk: Some(52500.0) });
+    p.tech_data = "Icw: 30 kA 3 s\nIpk: 63 kA".into();
+    p.current = "630 A".into();
+    assert_eq!(BarRatings::of(&p), BarRatings { current: Some(630.0), icw: Some((30000.0, 3.0)), ipk: Some(63000.0) });
+    // Without a time the short-time withstand current is the one of 1 s.
+    p.tech_data = "Icw: 30 kA".into();
+    assert_eq!(BarRatings::of(&p).icw, Some((30000.0, 1.0)));
+    assert_eq!(BarRatings::of(&Part::default()), BarRatings::default());
+    // The busbar systems of the catalog have them.
+    let bars: Vec<&Part> = crate::parts::catalog().iter().filter(|p| p.subgroup == "Busbar system" && p.number.starts_with("GEN.")).collect();
+    assert!(bars.len() >= 6);
+    for p in bars {
+        let r = BarRatings::of(p);
+        assert!(r.current.is_some() && r.icw.is_some() && r.ipk.is_some(), "{}: {r:?}", p.number);
+    }
+}
+
+#[test]
+fn the_short_circuit_currents_at_the_bars() {
+    let prj = crate::sample::example("industrial_main_distribution").unwrap();
+    let (nl, conns) = netlist(&prj);
+    let bars = busbar_systems(&prj, &nl);
+    let at = at_bars(&prj, &nl, &conns, &bars);
+    let on = |device: &str| at[bars.iter().position(|b| b.devices.iter().any(|d| d == device)).unwrap()].clone();
+    // The supply busbar: the currents at the fuse of the measuring voltages fed from
+    // it, behind the house connection fuses.
+    let supply = on("=MS+HV1-F10").unwrap();
+    let f11 = faults(&prj, &nl, &conns).into_iter().find(|f| f.device == "=MS+HV1-F11").unwrap();
+    assert_eq!((supply.ik_max, supply.ip), (f11.ik_max, f11.ip));
+    assert_eq!(supply.upstream.map(|u| u.0).as_deref(), Some("=GRID+HAK1-F1"));
+    // The distribution busbar behind the strips and the transformers of the metering:
+    // the currents at its strips, behind the house connection fuses too.
+    let dist = on("=DIST+HV2-Q21").unwrap();
+    let q21 = faults(&prj, &nl, &conns).into_iter().find(|f| f.device == "=DIST+HV2-Q21").unwrap();
+    assert_eq!((dist.ik_max, dist.ip), (q21.ik_max, q21.ip));
+    assert!(dist.ik_max < prj.electrical.supply.ik_max * 1000.0 && dist.ip > dist.ik_max * 2f32.sqrt(), "{dist:?}");
+    assert_eq!(dist.upstream.map(|u| u.0).as_deref(), Some("=GRID+HAK1-F1"));
+    // The PEN bar carries no phase.
+    assert_eq!(on("=GRID+HV1-X1"), None);
+    assert!(busbar_messages(&prj).is_empty(), "{:?}", busbar_messages(&prj));
+}
+
+#[test]
+fn busbars_withstand_the_short_circuit_currents_at_them() {
+    // 18.6 kA behind the supply cable at the busbar of the inverters of the metering
+    // example, which withstands 15 kA for 1 s and 30 kA peak; the coupling switch before
+    // it states no energy it lets through, so the current counts. The 30 x 10 mm systems
+    // withstand 25 kA and 52.5 kA.
+    let mut prj = example_with("pv_transformer_metering", "=PV+HV-Q41", "GEN.BB-3X12X5");
+    prj.electrical.supply.ik_max = 21.0;
+    let messages = busbar_messages(&prj);
+    assert_eq!(messages.len(), 2, "{messages:#?}");
+    assert_eq!(messages[0], "+HV: short-circuit current 18.57 kA at the busbar system GEN.BB-3X12X5 above its rated short-time withstand current 15.00 kA");
+    assert!(messages[1].starts_with("+HV: peak short-circuit current 38.") && messages[1].ends_with("at the busbar system GEN.BB-3X12X5 above its rated peak withstand current 30.00 kA"), "{}", messages[1]);
+    // The distribution busbar of the industrial example lies behind the supply cable and
+    // the house connection fuses: 17.7 kA and their energy stay within its ratings.
+    let mut prj = distribution_with("=DIST+HV2-Q21", "GEN.BB-3X20X5");
+    prj.electrical.supply.ik_max = 21.0;
+    prj.electrical.diversity = 0.6;
+    assert!(busbar_messages(&prj).is_empty(), "{:#?}", busbar_messages(&prj));
+    // The supply busbar of 12 x 5 mm takes more than its 15 kA too, but the house
+    // connection fuses limit the energy far below 15 kA for 1 s; the peak stays.
+    let mut prj = distribution_with("=MS+HV1-F10", "GEN.BB-3X12X5");
+    prj.electrical.supply.ik_max = 21.0;
+    let (nl, conns) = netlist(&prj);
+    let bars = busbar_systems(&prj, &nl);
+    let at = at_bars(&prj, &nl, &conns, &bars);
+    let supply = bars.iter().position(|b| b.part == "GEN.BB-3X12X5").unwrap();
+    assert!(at[supply].as_ref().unwrap().ik_max > 15000.0, "{:?}", at[supply]);
+    let messages = busbar_messages(&prj);
+    assert_eq!(messages.len(), 1, "{messages:#?}");
+    assert!(messages[0].starts_with("+HV1: peak short-circuit current"), "{}", messages[0]);
+    // A system rated for a short time only: the energy the fuse lets through counts.
+    let mut prj = crate::sample::example("industrial_main_distribution").unwrap();
+    let mut bar = crate::sizing::part(&prj, "GEN.BB-3X30X10-185").unwrap().clone();
+    bar.tech_data = "Bars: 3\nCentre distance: 185 mm\nRated current: 800 A\nIcw: 5 kA 0.01 s".into();
+    prj.parts.retain(|p| p.number != bar.number);
+    prj.parts.push(bar);
+    let messages = busbar_messages(&prj);
+    assert!(
+        messages.iter().any(|m| m.starts_with("+HV1: =GRID+HAK1-F1 lets through ") && m.ends_with(" A²s at 9.19 kA, the busbar system GEN.BB-3X30X10-185 withstands 250000 A²s")),
+        "{messages:#?}"
+    );
+    assert!(messages.iter().any(|m| m.starts_with("+HV2: =GRID+HAK1-F1 lets through ")), "{messages:#?}");
+    // Behind the coupling switch, which states no energy, the current is compared.
+    assert!(messages.contains(&"+HV1: short-circuit current 9.19 kA at the busbar system GEN.BB-3X30X10-185 above its rated short-time withstand current 5.00 kA".to_string()), "{messages:#?}");
+    // No data: one note.
+    let mut prj = crate::sample::example("industrial_main_distribution").unwrap();
+    for p in prj.parts.iter_mut().filter(|p| p.number.starts_with("GEN.BB-")) {
+        p.tech_data = p.tech_data.lines().filter(|l| !l.contains("withstand")).collect::<Vec<_>>().join("\n");
+    }
+    assert_eq!(busbar_messages(&prj), ["4 busbar systems have no short-circuit withstand data"]);
+}
+
+#[test]
+fn busbars_carry_the_devices_they_feed() {
+    // Six strips, 486 A, with the rated diversity factor of six circuits 0.7: 340 A on
+    // a system of 200 A.
+    let mut prj = distribution_with("=DIST+HV2-Q21", "GEN.BB-3X12X5");
+    let messages = busbar_messages(&prj);
+    let overload = "+HV2: the devices on the busbar system GEN.BB-3X12X5 take 340 A with the diversity factor 0.7, above its rated current 200 A";
+    assert!(messages.contains(&overload.to_string()), "{messages:#?}");
+    // The project's diversity factor replaces the rated one.
+    prj.electrical.diversity = 0.4;
+    assert!(busbar_messages(&prj).iter().all(|m| !m.contains("diversity")));
+}
+
+#[test]
+fn faults_are_traced_through_fuse_switches_and_current_transformers() {
+    // The strips and breakers of the industrial main distribution sit behind the
+    // fuse switch disconnectors and the transformers of the metering: their currents
+    // come through the supply cable, behind the house connection fuses.
+    let prj = crate::sample::example("industrial_main_distribution").unwrap();
+    let (nl, conns) = netlist(&prj);
+    let cs = circuits(&prj, &nl);
+    let all = faults(&prj, &nl, &conns);
+    let f11 = all.iter().find(|f| f.device == "=MS+HV1-F11").unwrap();
+    let dist: Vec<(&Circuit, &Fault)> = cs.iter().zip(&all).filter(|(c, _)| c.device.starts_with("=DIST+HV2-")).collect();
+    assert_eq!(dist.len(), 10);
+    for (c, f) in dist {
+        assert_eq!(c.parent.map(|p| cs[p].device.as_str()), Some("=GRID+HAK1-F1"), "{}", c.device);
+        assert_eq!(f.feeders, ["=GRID-W2"], "{}", c.device);
+        assert_eq!(f.ik_max, f11.ik_max, "{}", c.device);
+    }
+    assert!(selectivity(&prj, &nl, &conns).iter().any(|s| s.upstream == "=GRID+HAK1-F1" && s.downstream == "=DIST+HV2-Q21"));
+}
+
+#[test]
+fn faults_reach_the_devices_behind_a_switch_fed_at_its_even_connection_points() {
+    // The fuse switch before the consumption meter and the switch after it are fed at
+    // 2, 4, 6: the distribution busbar behind them, the coupling switch and the busbar
+    // of the inverters behind it take their currents through the supply cable.
+    let prj = crate::sample::example("pv_transformer_metering").unwrap();
+    let (nl, conns) = netlist(&prj);
+    let cs = circuits(&prj, &nl);
+    let all = faults(&prj, &nl, &conns);
+    let parent = |device: &str| {
+        let c = cs.iter().position(|c| c.device == device).unwrap_or_else(|| panic!("{device}"));
+        assert_eq!(all[c].feeders, ["=GRID-W1"], "{device}");
+        cs[c].parent.map(|p| cs[p].device.clone()).unwrap_or_default()
+    };
+    assert_eq!(parent("=MS1+HV-F10"), "=GRID+HAK-F1");
+    for device in ["=DIST+HV-Q21", "=DIST+HV-Q22", "=NA+HV-Q30", "=MS1+HV-F11"] {
+        assert_eq!(parent(device), "=MS1+HV-F10");
+    }
+    for device in ["=PV+HV-Q41", "=PV+HV-Q42", "=MS2+HV-F41"] {
+        assert_eq!(parent(device), "=NA+HV-Q30");
+    }
+    let sel = selectivity(&prj, &nl, &conns);
+    let limit = |up: &str, down: &str| sel.iter().find(|s| s.upstream == up && s.downstream == down).map(|s| (s.limit, s.ik));
+    let (limit, ik) = limit("=MS1+HV-F10", "=DIST+HV-Q22").unwrap();
+    assert_eq!(limit, ik, "125 A over 63 A gG");
+    // The fuse switch on the supply busbar takes its current from the bars at 2, 4, 6:
+    // only the terminals of the supply cable feed them.
+    let uses = crate::panel::busbars::uses(&prj, &nl);
+    let supply = uses.iter().find(|u| u.devices.iter().any(|d| d == "=MS1+HV-F10")).unwrap();
+    assert!(supply.incoming.is_empty(), "{:?}", supply.incoming);
+}

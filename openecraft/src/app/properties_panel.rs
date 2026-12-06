@@ -124,7 +124,8 @@ impl App {
     /// The Properties pane with the routing of the next connection symbol, shown again
     /// when it was closed, without taking the keyboard from the page.
     pub(super) fn show_symbol_tool_properties(&mut self) {
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) {
+        // Hidden to an edge it stays there: the user shows it from its tab.
+        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.hidden.contains(Pane::Properties) {
             return;
         }
         let active = self.active_pane;
@@ -301,7 +302,7 @@ impl App {
                     .on_hover_text(tr("The wires get the free cores of the cable in order (left to right)"));
                     if ui.button(tr("Remove from cable")).clicked() {
                         for w in self.session.prj.legacy_mut().pages[pi].wires.iter_mut().filter(|w| wires.contains(&w.id)) {
-                            w.cable.clear();
+                            w.set_cable("");
                             w.core.clear();
                         }
                     }
@@ -426,13 +427,13 @@ impl App {
                 let shown = if w.cable.is_empty() { "(none)".to_string() } else { here.relative(&w.cable) };
                 egui::ComboBox::from_id_salt("wcable").selected_text(shown).show_ui(ui, |ui| {
                     if ui.selectable_label(w.cable.is_empty(), "(none)").clicked() {
-                        w.cable.clear();
+                        w.set_cable("");
                         w.core.clear();
                         (w.core_offset, w.cable_offset) = (None, None);
                     }
                     for (tag, _) in &cables {
                         if ui.selectable_label(w.cable == *tag, tag).clicked() && w.cable != *tag {
-                            w.cable = tag.clone();
+                            w.set_cable(tag.clone());
                             w.core.clear();
                             (w.core_offset, w.cable_offset) = (None, None);
                         }

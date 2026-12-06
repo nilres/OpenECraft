@@ -1121,7 +1121,7 @@ fn adopt(prj: &mut Project, tag: &str, id: u64, old: Option<(usize, u64)>) -> Re
     let part = prj.layout.enclosures[ri].item(id).map(|it| it.part.clone()).unwrap_or_default();
     if let Some(it) = prj.layout.enclosures[ri].items.iter_mut().find(|i| i.id == id) {
         it.kind = ItemKind::Device;
-        it.tag = tag.to_string();
+        it.set_tag(tag);
     }
     if !prj.parts.iter().any(|x| x.number == part) {
         if let Some(x) = find_part(prj, &part).cloned() {

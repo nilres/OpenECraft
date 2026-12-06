@@ -184,6 +184,7 @@ Always allowed:	Завжди дозволено:
 An AI agent asks to change the project: see the AI assistant.	ШІ-агент просить змінити проєкт: див. ШІ-помічник.
 An AI agent connected over MCP wants to change the project: {}	ШІ-агент, підключений через MCP, хоче змінити проєкт: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Архів (.oecz) – це ZIP-файл із проєктом, маніфестом і вбудованими документами та зображеннями як окремими файлами.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Оцінка для підбору вентиляторів і холодильних агрегатів (лінійний тепловий баланс), а не перевірка перевищення температури за IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Вхід або вихід залишається таким, яким його задано, доки його не звільнять, зокрема клацанням по його символу на сторінці; змінна програми записується один раз.
 An interruption point can have its own in its property Cross reference text	Точка розриву може мати власний текст у властивості Текст перехресного посилання
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старе креслення як графіка на новій сторінці схеми (лінії, дуги, тексти, блоки)
@@ -445,7 +446,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Клацання під час переміщення
 Click, or drag it into the page	Клацніть або перетягніть на сторінку
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Клацання в точці x {} мм, z {} мм на плані будівлі: туди потрапляє нове мансардне вікно або нове фотоелектричне поле.
-Climate (IEC 60890)	Тепловий режим (IEC 60890)
 Clipboard	Буфер обміну
 Close door	Закрити двері
 Close page tab	Закрити вкладку сторінки
@@ -486,6 +486,7 @@ Compare	Порівняти
 Compare and baselines	Порівняння та базові версії
 Compare with	Порівняти з
 Compare with a baseline, a revision or another project file and take differences over	Порівняти з базовою версією, ревізією або іншим файлом проєкту та перенести відмінності
+Compartments: {}	Відсіки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Повне позначення: {}\nАспекти, яких тут бракує, беруться зі сторінки (=функція +розташування) або з рамки структури, у якій лежить символ.
 Concrete base	Бетонна основа
 Condition	Умова
@@ -520,6 +521,7 @@ Context	Контекст
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
 Control point {} of {} moved: routing again…	Опорну точку {} для {} переміщено: повторне прокладання…
 Control points: {}	Опорні точки: {}
+Cooling estimate (IEC 60890)	Оцінка охолодження (IEC 60890)
 Coordinate reference system	Система координат
 Copied project folder	Скопійована папка проєкту
 Copies	Копії
@@ -712,6 +714,7 @@ Divider	Розділювальна перегородка
 Do not look for updates	Не шукати оновлення
 Do the gesture…	Виконайте жест…
 Dock	Закріпити
+Dock pane	Закріпити панель
 Document {} embedded ({})	Документ {} вбудовано ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не встановлює завантажене оновлення під час цього закриття OpenECraft; його буде знову запропоновано під час наступного запуску
 Does not offer this release of OpenECraft again; a newer one is offered as before	Більше не пропонує цю версію OpenECraft; новіша пропонується як раніше
@@ -1038,10 +1041,12 @@ Heights above floor (IEC 60204-1)	Висоти над підлогою (IEC 6020
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Утримується під час клацання, переміщення чи прокручування. Ctrl у macOS — Cmd.
 Help	Довідка
 Hide PV modules	Сховати модулі ФЕ
+Hide pane to edge	Сховати панель до краю
 Hide the Discord button (shown again in Settings › Appearance)	Сховати кнопку Discord (повернути: Параметри › Вигляд інтерфейсу)
 Hide the details, the buttons and the note	Сховати подробиці, кнопки та нотатку
 Hide the groups you do not need and put the commands you use most into own groups.	Сховайте непотрібні групи й розмістіть найуживаніші команди у власних групах.
 Hide the levels below	Приховати нижчі рівні
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Ховає активну панель у вкладку біля її краю вікна; панель показується, поки вказівник над вкладкою
 Highest phase unbalance	Найбільша несиметрія фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Найбільша напруга (холостого ходу за найнижчої температури), середня та найменша напруга (за максимальної потужності за середньої та найвищої температури), струм за максимальної потужності, пікова потужність
 Highest: the lowest voltage	Найвища: найменша напруга
@@ -1146,6 +1151,7 @@ Inserted {}	Вставлено {}
 Inside temperature	Внутрішня температура
 Inside without cooling	Усередині без охолодження
 Install OpenECraft {}	Встановити OpenECraft {}
+Install OpenECraft {} by hand	Встановити OpenECraft {} вручну
 Install update	Встановити оновлення
 Install updates automatically	Встановлювати оновлення автоматично
 Installation conditions of the conductors	Умови прокладання провідників
@@ -1418,6 +1424,7 @@ Named copy of this form, for report blocks	Іменована копія ціє�
 Navigators	Навігатори
 Neutral exchange file…	Нейтральний файл обміну…
 New	Новий
+New barrier	Нове огородження
 New block	Новий блок
 New building	Нова будівля
 New cable	Новий кабель
@@ -1549,6 +1556,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Не змінено: {}
 Not changed: {}. Your version is kept in the Project server pane.	Не змінено: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ще не підключено: немає пристрою, немає кабелю. Виберіть захисний пристрій його кола.
+Not declared	Не вказано
 Not found: {}	Не знайдено: {}
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
@@ -1614,6 +1622,7 @@ Open or create a project first	Спочатку відкрийте або ств
 Open project	Відкрити проєкт
 Open project server	Відкрити сервер проєктів
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Відкривати проєкти й файли з Autodesk Vault, поміщати проєкт, експорти та 3D-моделі у сховище
+Open the disk image	Відкрити образ диска
 Open the project	Відкрити проєкт
 Open the selection: its properties, in the floor plan its face	Відкрити вибране: його властивості, на плані приміщення його бік
 Open to {}: wires cross beside the mounting plates	Відкрито до {}: проводи проходять поруч із монтажними панелями
@@ -1641,6 +1650,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft о�
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft оновлено до версії {}. Ось нові функції версій, що вийшли після тієї, якою ви користувалися востаннє:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	Доступна версія OpenECraft {}
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} завантажено, але його не вдалося встановити
 OpenECraft {} is installed and starts next time	OpenECraft {} встановлено, він запуститься наступного разу
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} буде встановлено після закриття OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} не буде встановлено під час цього закриття OpenECraft
@@ -1655,6 +1665,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Відкриття {}…
 Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
+Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
 Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
@@ -1908,6 +1919,7 @@ Put into the schematic	Додати на схему
 Put into the vault	Помістити у сховище
 Put the pane back into the main window	Повернути панель у головне вікно
 Put the pane back into the workspace	Повернути панель у робочий простір
+Puts a pane hidden to an edge back into the workspace	Повертає сховану до краю панель у робочий простір
 Puts every device of the simulation back to rest and its time to zero	Повертає всі пристрої симуляції у стан спокою та обнулює її час
 Puts the project into the folder it was opened from	Поміщає проєкт у папку, з якої його відкрито
 Quick guide	Короткий посібник
@@ -2486,6 +2498,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
+The disk image could not be opened	Не вдалося відкрити образ диска
 The door seen from the front: door devices and cutouts	Двері спереду: пристрої на дверях і вирізи
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Двері зсередини (дзеркально): кабельні канали та монтаж проводів за дверима
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
@@ -2853,6 +2866,7 @@ inherited: {}	успадковується: {}
 kW	kW
 known	відома
 low side at the rear	низький бік ззаду
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS не дозволяє OpenECraft замінити {}: дозвольте OpenECraft у Системних параметрах › Приватність і безпека › Керування програмами або встановіть завантажену версію вручну
 male	штир
 manual	вручну
 max. {} °C	макс. {} °C

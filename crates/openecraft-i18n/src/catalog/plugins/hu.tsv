@@ -24,7 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Kábelátvezetést ad hozzá a jobb oldali szomszédhoz: egymással szemben lévő kerek kivágások mindkét oldalfalban; a szekrények közötti vezetékek ezen át futnak
 Adds a configurator rule: insert a page macro when the condition holds	Konfigurátorszabályt ad hozzá: oldalmakró beszúrása, ha a feltétel teljesül
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Támpontot ad egy vezeték, kábel vagy cső nyomvonalához ott, ahol az a legközelebb halad a megadott ponthoz: a nyomvonal áthalad a támpontjain, megtartja hajlítási sugarát és mindentől távol marad
-Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Szerelősíkot ad a szekrényhez: távtartókon álló lapot, válaszfalat vagy lengőkeretet, amely mindkét oldalán készülékeket, síneket és kábelcsatornákat hordoz (felületek plane1a, plane1b, ...)
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Szerelősíkot ad a szekrényhez: távtartókon álló lapot, válaszfalat, takarást vagy lengőkeretet, amely mindkét oldalán készülékeket, síneket és kábelcsatornákat hordoz (felületek plane1a, plane1b, ...); a válaszfalak és takarások rekeszekre osztják
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Csomópontot ad a terepi nyomvonalhálózathoz (elágazás, átvezetés, szekrény vagy készülék elérési pontja)
 Adds a page	Oldalt ad hozzá
 Adds a planned device to a segment or changes it	Tervezett készüléket ad hozzá egy szegmenshez, vagy módosítja
@@ -70,6 +70,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Funkciódefiníciót rendel egy elhelyezett szimbólumhoz (a megnevezések és a séma átvételre kerülnek)
 Asynchronous motors add to the short-circuit current	Az aszinkronmotorok hozzájárulnak a zárlati áramhoz
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatikus hardverkonfiguráció: állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, kártyák állomásokhoz rendelése, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
+AutomationML content	AutomationML-tartalom
 Back to the default rules first	Előbb visszaállítás az alapértelmezett szabályokra
 Back to the default strategy first	Előbb visszaállítás az alapértelmezett stratégiára
 Back to the place above the project name	Vissza a projekt neve fölötti helyre
@@ -122,7 +123,6 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Módosítja a szerelősík nevét, helyét, méretét, fajtáját vagy cikkeit; ami rá van szerelve, vele együtt mozog
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
-Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints)	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások)
 Checks the project and explains its errors and warnings	Ellenőrzi a projektet, és elmagyarázza a hibáit és figyelmeztetéseit
@@ -1242,7 +1242,7 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (alapértelmezett: szakaszonként egyszer egy szám) vagy per_designation (&EFS/1 és &EMA/1)
-plate (on stand-offs), partition or swing_frame	plate (távtartókon), partition vagy swing_frame
+plate (on stand-offs), partition, barrier or swing_frame	plate (távtartókon), partition, barrier vagy swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof vagy bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom vagy egy szerelősík egyik oldala (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle vagy wire

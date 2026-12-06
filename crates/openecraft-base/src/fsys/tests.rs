@@ -50,6 +50,8 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.flush(&dir).unwrap();
 
     let moved = dir.join("moved");
+    assert!(fs.rename(&dir.join("pages"), &sub.join("inner")).is_err(), "a folder never moves into itself");
+    assert_eq!(fs.read(&sub.join("p.json")).unwrap(), b"p", "a refused move leaves the folder as it was");
     fs.rename(&dir.join("pages"), &moved).unwrap();
     assert_eq!(fs.read(&moved.join("deep").join("p.json")).unwrap(), b"p", "a folder moves with its content");
 
@@ -124,6 +126,63 @@ fn every_memory_file_system_has_an_id_of_its_own() {
     let (a, b) = (MemoryFs::new(), MemoryFs::new());
     assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());
     assert_eq!(Native.id(), native().id(), "all of the disk is one file system");
+}
+
+/// A file system shared with other pages draws its own nonces; a lock never removes the
+/// file of a holder whose line is not its own.
+#[derive(Debug, Default)]
+struct Shared(MemoryFs, AtomicU64);
+
+impl FileSystem for Shared {
+    fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.0.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.0.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+        self.0.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> io::Result<()> {
+        self.0.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> io::Result<()> {
+        self.0.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+        self.0.list(dir)
+    }
+    fn stat(&self, path: &Path) -> io::Result<Stat> {
+        self.0.stat(path)
+    }
+    fn flush(&self, path: &Path) -> io::Result<()> {
+        self.0.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        self.0.canonicalize(path)
+    }
+    fn nonce(&self) -> u64 {
+        self.1.fetch_add(1, Ordering::Relaxed) + 1000
+    }
+}
+
+#[test]
+fn a_lock_takes_its_nonce_from_the_file_system() {
+    let fs: Fs = Arc::new(Shared::default());
+    let path = Path::new("/mem/.lock");
+    fs.create_dir_all(path.parent().unwrap()).unwrap();
+    let lock = Lock::take(&fs, path, "page").unwrap();
+    let line = String::from_utf8(fs.read(path).unwrap()).unwrap();
+    assert!(line.starts_with(&format!("page
+{:016x}-", 1000)), "{line}");
+    drop(lock);
+    assert!(!fs.exists(path));
 }
 
 #[test]

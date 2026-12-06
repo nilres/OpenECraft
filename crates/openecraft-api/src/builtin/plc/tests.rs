@@ -74,6 +74,30 @@ fn hardware_is_configured_and_changed() {
 }
 
 #[test]
+fn stations_and_bus_systems_named_with_spaces_are_changed_not_duplicated() {
+    use openecraft_core::plc_hw::{BusSystem, Station};
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station { name: "PLC_1 ".into(), ..Default::default() });
+    prj.plc.networks.push(BusSystem { name: "PN 1 ".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    let hw = run(&mut s, "set_station", json!({ "name": "PLC_1 ", "scheme": "iec" })).unwrap();
+    assert_eq!(hw["stations"].as_array().unwrap().len(), 1);
+    assert_eq!((hw["stations"][0]["name"].as_str(), hw["stations"][0]["scheme"].as_str()), (Some("PLC_1 "), Some("iec")));
+    let hw = run(&mut s, "set_station", json!({ "name": "PLC_1 ", "new_name": "PLC_1" })).unwrap();
+    assert_eq!(hw["stations"][0]["name"], "PLC_1");
+    let hw = run(&mut s, "set_bus_system", json!({ "name": "PN 1 ", "remove": true })).unwrap();
+    assert_eq!(hw["bus_systems"], json!([]));
+    assert!(run(&mut s, "set_station", json!({ "name": " " })).is_err(), "no new station without a name");
+    assert!(run(&mut s, "set_bus_system", json!({ "name": " " })).is_err(), "no new bus system without a name");
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station::default());
+    let mut s = with_project(prj);
+    let hw = run(&mut s, "set_station", json!({ "name": "", "scheme": "iec" })).unwrap();
+    assert_eq!(hw["stations"].as_array().unwrap().len(), 1);
+    assert_eq!((hw["stations"][0]["name"].as_str(), hw["stations"][0]["scheme"].as_str()), (Some(""), Some("iec")));
+}
+
+#[test]
 fn the_plc_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     use openecraft_core::model::SymbolInst;
@@ -97,4 +121,18 @@ fn the_plc_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "create_bus_cables", json!({}), true, &[]);
     let prj = step(&p, &prj, "set_bus_system", json!({ "name": "BUS_1", "remove": true }), true, &[]);
     step(&p, &prj, "remove_station", json!({ "name": "ET1" }), true, &[]);
+}
+
+#[test]
+fn automationml_is_imported_as_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let configured = step(&p, &prj, "configure_plc_hardware", json!({}), true, &[]);
+    let aml = openecraft_core::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
+    let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
+    assert_eq!(after.plc.stations.len(), 1);
+    let mut s = with_project(prj);
+    let hw = run(&mut s, "import_automationml", json!({ "text": aml })).unwrap();
+    assert_eq!((hw["imported"]["stations"].as_u64(), hw["stations"][0]["modules"].as_array().map(Vec::len)), (Some(1), Some(2)));
+    assert!(run(&mut s, "import_automationml", json!({ "text": "<x/>" })).is_err());
 }

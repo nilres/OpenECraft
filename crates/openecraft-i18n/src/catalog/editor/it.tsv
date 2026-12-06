@@ -184,6 +184,7 @@ Always allowed:	Sempre consentito:
 An AI agent asks to change the project: see the AI assistant.	Un agente IA chiede di modificare il progetto: vedi l'assistente IA.
 An AI agent connected over MCP wants to change the project: {}	Un agente IA connesso tramite MCP vuole modificare il progetto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Un archivio (.oecz) è un file ZIP con il progetto, un manifest e i documenti e le immagini incorporati come file separati.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Una stima per dimensionare ventilatori e condizionatori (bilancio termico lineare), non la verifica della sovratemperatura secondo IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Un ingresso o un'uscita resta come è stato impostato finché non viene rilasciato, anche con un clic sul suo simbolo nella pagina; una variabile del programma viene scritta una volta.
 An interruption point can have its own in its property Cross reference text	Un punto di interruzione può avere il proprio nella proprietà Testo del riferimento incrociato
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un vecchio disegno come grafica su una nuova pagina di schema (linee, archi, testi, blocchi)
@@ -445,7 +446,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Clic durante lo spostamento
 Click, or drag it into the page	Fai clic o trascinalo nella pagina
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Clic in x {} mm, z {} mm nella pianta dell'edificio: lì va una nuova finestra da tetto o un nuovo campo FV.
-Climate (IEC 60890)	Climatizzazione (IEC 60890)
 Clipboard	Appunti
 Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
@@ -487,6 +487,7 @@ Compare	Confronta
 Compare and baselines	Confronto e baseline
 Compare with	Confronta con
 Compare with a baseline, a revision or another project file and take differences over	Confronta con una baseline, una revisione o un altro file di progetto e acquisisci le differenze
+Compartments: {}	Scomparti: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Sigla completa: {}\nGli aspetti mancanti qui vengono presi dalla pagina (=funzione +luogo) o dal riquadro di struttura in cui si trova il simbolo.
 Concrete base	Base in calcestruzzo
 Condition	Condizione
@@ -521,6 +522,7 @@ Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
 Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spostato: nuovo instradamento…
 Control points: {}	Punti di passaggio: {}
+Cooling estimate (IEC 60890)	Stima del raffreddamento (IEC 60890)
 Coordinate reference system	Sistema di riferimento delle coordinate
 Copied project folder	Cartella di progetto copiata
 Copies	Copie
@@ -713,6 +715,7 @@ Divider	Setto separatore
 Do not look for updates	Non cercare aggiornamenti
 Do the gesture…	Eseguire il gesto…
 Dock	Aggancia
+Dock pane	Aggancia riquadro
 Document {} embedded ({})	Documento {} incorporato ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Non installa l'aggiornamento scaricato quando chiudi OpenECraft questa volta; viene riproposto al prossimo avvio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Non propone più questa versione di OpenECraft; una più recente viene proposta come prima
@@ -1039,10 +1042,12 @@ Heights above floor (IEC 60204-1)	Altezze dal pavimento (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tenuto premuto mentre si fa clic, si sposta o si scorre. Ctrl è Cmd su macOS.
 Help	Guida
 Hide PV modules	Nascondi moduli FV
+Hide pane to edge	Nascondi riquadro sul bordo
 Hide the Discord button (shown again in Settings › Appearance)	Nascondi il pulsante Discord (di nuovo visibile in Impostazioni › Aspetto)
 Hide the details, the buttons and the note	Nascondi i dettagli, i pulsanti e la nota
 Hide the groups you do not need and put the commands you use most into own groups.	Nascondi i gruppi che non ti servono e metti i comandi più usati in gruppi propri.
 Hide the levels below	Nascondi i livelli sottostanti
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Nasconde il riquadro attivo in una scheda sul suo bordo della finestra; il riquadro appare mentre il puntatore è sulla scheda
 Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
@@ -1147,6 +1152,7 @@ Inserted {}	Inserito {}
 Inside temperature	Temperatura interna
 Inside without cooling	Interna senza raffreddamento
 Install OpenECraft {}	Installa OpenECraft {}
+Install OpenECraft {} by hand	Installa OpenECraft {} a mano
 Install update	Installa aggiornamento
 Install updates automatically	Installa gli aggiornamenti automaticamente
 Installation conditions of the conductors	Condizioni di posa dei conduttori
@@ -1419,6 +1425,7 @@ Named copy of this form, for report blocks	Copia con nome di questo modulo, per 
 Navigators	Navigatori
 Neutral exchange file…	File di scambio neutro…
 New	Nuovo
+New barrier	Nuova barriera
 New block	Nuovo blocco
 New building	Nuovo edificio
 New cable	Nuovo cavo
@@ -1550,6 +1557,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
+Not declared	Non dichiarata
 Not found: {}	Non trovato: {}
 Not in the project parts – synchronize in parts management	Non presente negli articoli del progetto – sincronizza in Gestione articoli
 Not led through its control points: see the messages	Non passa per i suoi punti di passaggio: vedere i messaggi
@@ -1615,6 +1623,7 @@ Open or create a project first	Apri o crea prima un progetto
 Open project	Apri progetto
 Open project server	Apri il server dei progetti
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Apri progetti e file da Autodesk Vault, inserisci il progetto, le esportazioni e i modelli 3D nel vault
+Open the disk image	Apri l'immagine disco
 Open the project	Apri il progetto
 Open the selection: its properties, in the floor plan its face	Aprire la selezione: le sue proprietà, nella pianta la sua faccia
 Open to {}: wires cross beside the mounting plates	Aperto verso {}: i conduttori passano accanto alle piastre di montaggio
@@ -1642,6 +1651,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft è 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft è stato aggiornato alla versione {}. Queste sono le nuove funzioni delle versioni successive a quella usata l'ultima volta:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} è disponibile
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} è stato scaricato ma non è stato possibile installarlo
 OpenECraft {} is installed and starts next time	OpenECraft {} è installato e partirà al prossimo avvio
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} verrà installato alla chiusura di OpenECraft
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} non viene installato quando chiudi OpenECraft questa volta
@@ -1656,6 +1666,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	Apertura di {}…
 Opens	Apertura
 Opens its properties (in the 3D view: turns the view to it)	Apre le sue proprietà (nella vista 3D: ruota la vista verso di esso)
+Opens the downloaded disk image: drag OpenECraft into Applications	Apre l'immagine disco scaricata: trascina OpenECraft in Applicazioni
 Opens the page of the release	Apre la pagina della versione
 Opens the pages for printing in the browser with its print dialog	Apre le pagine per la stampa nel browser con la relativa finestra di stampa
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Apre il file di progetto di un altro programma, come Elektroplanung (.epr), come nuovo progetto
@@ -1909,6 +1920,7 @@ Put into the schematic	Metti nello schema
 Put into the vault	Inserisci nel vault
 Put the pane back into the main window	Rimetti il riquadro nella finestra principale
 Put the pane back into the workspace	Riporta il riquadro nell'area di lavoro
+Puts a pane hidden to an edge back into the workspace	Riporta nell'area di lavoro un riquadro nascosto su un bordo
 Puts every device of the simulation back to rest and its time to zero	Riporta a riposo ogni dispositivo della simulazione e ne azzera il tempo
 Puts the project into the folder it was opened from	Inserisce il progetto nella cartella da cui è stato aperto
 Quick guide	Guida rapida
@@ -2487,6 +2499,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
 The dictionary is empty: collect the texts from the project.	Il dizionario è vuoto: raccogli i testi dal progetto.
+The disk image could not be opened	Impossibile aprire l'immagine disco
 The door seen from the front: door devices and cutouts	La porta vista dal fronte: dispositivi sulla porta e aperture
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	La porta vista dall'interno (specchiata): canaline e cablatura dietro la porta
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
@@ -2854,6 +2867,7 @@ inherited: {}	ereditato: {}
 kW	kW
 known	nota
 low side at the rear	lato basso dietro
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS non consente a OpenECraft di sostituire {}: consenti OpenECraft in Impostazioni di Sistema › Privacy e sicurezza › Gestione app oppure installa a mano la versione scaricata
 male	maschio
 manual	manuale
 max. {} °C	max. {} °C

@@ -36,6 +36,7 @@ At rest	В покое
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
+Barrier	Ограждение
 Below	Снизу
 Bill of materials	Спецификация
 Bold	Полужирный
@@ -74,6 +75,7 @@ Changing the data or the results afterwards takes the signature away.	После
 Channel	Канал
 Characteristic	Характеристика
 Check settings	Настройки проверки
+Check {} failed: {}	Сбой проверки {}: {}
 Checks	Проверки
 Circuit	Цепь
 Circuit breaker	Автоматический выключатель
@@ -143,6 +145,7 @@ Data portal	Портал данных
 Data type	Тип данных
 Date	Дата
 Default value	Значение по умолчанию
+Degree of protection	Степень защиты
 Delete	Удалить
 Deny	Запретить
 Depth	Глубина
@@ -260,6 +263,7 @@ Identifier	Идентификатор
 Identifying letter	Буквенный код
 Image	Изображение
 Import	Импорт
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Incomplete	Не завершено
 Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
@@ -278,6 +282,7 @@ Insulation resistance (MΩ)	Сопротивление изоляции (МОм)
 Insulation test voltage (V)	Испытательное напряжение изоляции (В)
 Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
+Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
@@ -557,6 +562,7 @@ Rack	Стойка
 Rail	Рейка
 Range	Диапазон
 Rated current	Номинальный ток
+Rated diversity factor	Номинальный коэффициент разновременности
 Rated power	Номинальная мощность
 Rated voltage	Номинальное напряжение
 Read only	Только чтение
@@ -698,6 +704,7 @@ Table of contents	Содержание
 Tables	Таблицы
 Tag	Обозначение
 Technical data	Технические данные
+Temperature-rise verification (IEC 61439-1)	Проверка превышения температуры (IEC 61439-1)
 Terminal	Клемма
 Terminal diagram	Схема клемм
 Terminal level	Ярус клеммы
@@ -712,6 +719,7 @@ Tested by	Проверил
 Text	Текст
 Text to find	Искомый текст
 Texts	Тексты
+The PLC plugin is switched off	Плагин ПЛК отключён
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The identifier must not be empty	Идентификатор не может быть пустым
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов

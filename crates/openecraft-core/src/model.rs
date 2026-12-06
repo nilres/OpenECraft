@@ -555,6 +555,9 @@ pub enum ReportKind {
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
     Climate,
+    /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
+    /// 10.10.4: permissible power loss, IEC/TR 60890).
+    TemperatureRise,
     Marking,
     HoseList,
     PctLoops,
@@ -593,10 +596,12 @@ pub enum ReportKind {
     BoardOverview,
     /// The copper bars developed flat; its graphical form draws each bar.
     CopperBars,
+    /// The ratings of each assembly (IEC 61439) with what it is built into.
+    AssemblyRatings,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 53] = [
+    pub const ALL: [ReportKind; 55] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -625,6 +630,7 @@ impl ReportKind {
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
         ReportKind::Climate,
+        ReportKind::TemperatureRise,
         ReportKind::Marking,
         ReportKind::HoseList,
         ReportKind::PctLoops,
@@ -650,6 +656,7 @@ impl ReportKind {
         ReportKind::PvStrings,
         ReportKind::InstallationCircuits,
         ReportKind::BoardOverview,
+        ReportKind::AssemblyRatings,
     ];
 
     /// English catalog key of the title.
@@ -679,6 +686,7 @@ impl ReportKind {
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
+            ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
             ReportKind::HoseList => tr_const!("Hose list"),
             ReportKind::PctLoops => tr_const!("PCT loop overview"),
@@ -708,6 +716,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
             ReportKind::CopperBars => tr_const!("Copper bars"),
+            ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
         }
     }
 
@@ -743,6 +752,7 @@ impl ReportKind {
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
             ReportKind::Climate => "climate",
+            ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
             ReportKind::HoseList => "hose_list",
             ReportKind::PctLoops => "pct_loops",
@@ -772,6 +782,7 @@ impl ReportKind {
             ReportKind::DuctsRailsTotals => "ducts_rails_totals",
             ReportKind::BoardOverview => "board_overview",
             ReportKind::CopperBars => "copper_bars",
+            ReportKind::AssemblyRatings => "assembly_ratings",
         }
     }
 
@@ -972,8 +983,10 @@ pub struct Page {
 
 /// An end of a wire that a move left where it was.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MovedLine {
     pub wire: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub at: P,
 }
 
@@ -1359,6 +1372,10 @@ pub struct SymbolInst {
     /// The hidden id of the device of `tag`, in memory only (roadmap 2.2b PR 3).
     #[serde(skip)]
     pub device: device_ref::DeviceRef,
+    /// The hidden id of the cable of a cable symbol ([`SymbolInst::is_cable_symbol`]), in memory
+    /// only; a cable symbol has no device.
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Symbol specific designation: terminal number, potential name, PLC address,
     /// interruption point name, ...
     #[serde(skip_serializing_if = "stored_default")]
@@ -1471,6 +1488,7 @@ impl SymbolInst {
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
         self.device = Default::default();
+        self.cable_ref = Default::default();
     }
 
     /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
@@ -1598,6 +1616,7 @@ impl Default for SymbolInst {
             mirror: false,
             tag: String::new(),
             device: Default::default(),
+            cable_ref: Default::default(),
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
@@ -1941,6 +1960,9 @@ pub struct Wire {
     /// Tag of the cable this wire is a core of, and the core designation.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`Wire::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     /// Core designation placed by hand: offset from its automatic position.
@@ -1956,6 +1978,13 @@ pub struct Wire {
 }
 
 impl Wire {
+    /// Sets the cable tag. The wire is unbound until [`Project::bind_devices`] (which every
+    /// commit runs) looks the tag up: a tag that is a cable joins that cable.
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+
     /// Cubic handle vectors relative to the corresponding sheet endpoints.
     pub fn bezier_offsets(&self) -> [P; 2] {
         self.bend.unwrap_or([(self.b - self.a) * (1.0 / 3.0), (self.a - self.b) * (1.0 / 3.0)])
@@ -2588,31 +2617,49 @@ fn is_unit(v: &f32) -> bool {
     *v == 1.0
 }
 
-/// `skip_serializing_if` of a value at its default that the project files leave out
-/// (plan 3.25), written in the store form only: the exchange form of plugins and tools
-/// keeps it, as before.
+thread_local! {
+    /// Writing the split files ([`split_form`]): values at their default are left out.
+    static SPLIT_FORM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `work` with the values at their default left out, as the split files write them
+/// (plan 3.25). The project file (`.oec`) and the exchange form of plugins and tools
+/// keep them; baselines in the split files leave them out too.
+pub(crate) fn split_form<R>(work: impl FnOnce() -> R) -> R {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SPLIT_FORM.with(|f| f.set(self.0));
+        }
+    }
+    let _restore = Restore(SPLIT_FORM.with(|f| f.replace(true)));
+    work()
+}
+
+/// `skip_serializing_if` of a value at its default that the split files leave out
+/// ([`split_form`]).
 pub(crate) fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
-    structure_refs::storing() && *v == T::default()
+    SPLIT_FORM.with(|f| f.get()) && *v == T::default()
 }
 
 /// [`stored_default`] of a scale of 1.
 fn is_stored_unit(v: &f32) -> bool {
-    structure_refs::storing() && *v == 1.0
+    stored_default(&()) && *v == 1.0
 }
 
 /// [`stored_default`] of the size of a new text ([`TextItem::default`]).
 fn is_text_size(v: &f32) -> bool {
-    structure_refs::storing() && *v == TextItem::default().size
+    stored_default(&()) && *v == TextItem::default().size
 }
 
 /// [`stored_default`] of the offset of a new dimension ([`Dimension::default`]).
 fn is_dimension_offset(v: &f32) -> bool {
-    structure_refs::storing() && *v == Dimension::default().offset
+    stored_default(&()) && *v == Dimension::default().offset
 }
 
 /// [`stored_default`] of the kind of a page read without one ([`Page::default`]).
 fn is_schematic(kind: &PageKind) -> bool {
-    structure_refs::storing() && *kind == PageKind::Schematic
+    stored_default(&()) && *kind == PageKind::Schematic
 }
 
 fn unit() -> f32 {
@@ -2735,6 +2782,7 @@ pub struct ImageItem {
     pub a: P,
     #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
+    #[serde(skip_serializing_if = "stored_default")]
     pub file: document::Document,
     /// Pixel size of the bitmap (keeps the aspect ratio when resized).
     #[serde(skip_serializing_if = "stored_default")]
@@ -2762,6 +2810,9 @@ pub struct ConnDef {
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`ConnDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub core: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -2873,15 +2924,18 @@ pub enum JunctionKind {
 #[serde(default)]
 pub struct Junction {
     pub id: u64,
+    #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
     #[serde(skip_serializing_if = "is_zero")]
     pub kind: JunctionKind,
+    #[serde(skip_serializing_if = "stored_default")]
     pub dir: TeeDir,
     /// T-junction: 1: from the first arm straight to the second arm, then to the stem;
     /// 2: from the second arm straight to the first arm, then to the stem;
     /// 3: from the stem to the first arm, then to the second arm;
     /// 4: from the stem to the second arm, then to the first arm.
     /// The first arm is the left or upper one. Corner: 1 left, 2 right.
+    #[serde(skip_serializing_if = "stored_default")]
     pub variant: u8,
     /// Drawn as a connection dot instead of the directional symbol.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3043,9 +3097,28 @@ pub struct CableDef {
     /// Complete tag of the cable.
     #[serde(skip_serializing_if = "stored_default")]
     pub cable: String,
+    /// The cable of `cable` by id, in memory only (set the text with [`CableDef::set_cable`]).
+    #[serde(skip)]
+    pub cable_ref: device_ref::CableRef,
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+}
+
+impl ConnDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
+}
+
+impl CableDef {
+    /// Sets the cable tag (see [`Wire::set_cable`]).
+    pub fn set_cable(&mut self, tag: impl Into<String>) {
+        self.cable = tag.into();
+        self.cable_ref = Default::default();
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -3218,10 +3291,16 @@ impl Project {
         }
     }
 
-    /// Makes `next_id` larger than the counter of every id of this client in use.
+    /// Makes `next_id` larger than the counter of every id of this client in use (and,
+    /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
         let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
+        // Client 0 skips the ids reserved for subprojects: a working copy that took one
+        // out keeps no counter of client 0 in the files.
+        if self.client == 0 {
+            self.next_id = self.next_id.max(self.subprojects.reserved_end());
+        }
     }
 
     /// Converts single part assignments of older files to part lists; old generic

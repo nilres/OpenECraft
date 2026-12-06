@@ -146,10 +146,22 @@ pub struct Accessory {
     pub cable: String,
     /// Device tag of the end; empty = at both ends.
     pub at: String,
+    /// The device of `at` by id, in memory only (set the text with [`Accessory::set_at`]).
+    #[serde(skip)]
+    pub at_device: super::device_ref::DeviceRef,
     pub kind: AccessoryKind,
     pub part: String,
     /// Quantity per end.
     pub count: u32,
+}
+
+impl Accessory {
+    /// Sets the device tag of the end (empty: both ends). The accessory is unbound until
+    /// [`crate::Project::bind_devices`] (which every commit runs) looks the tag up.
+    pub fn set_at(&mut self, tag: impl Into<String>) {
+        self.at = tag.into();
+        self.at_device = Default::default();
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

@@ -25,6 +25,7 @@
 
 mod compile;
 mod cost;
+mod elements;
 mod eval;
 mod functions;
 mod lex;
@@ -37,6 +38,7 @@ mod value;
 
 pub use compile::{compile, Program};
 pub use cost::estimate;
+pub use elements::{Element, ElementKind, Elements, Form, List};
 pub use eval::{evaluate, Elem, Options, Outcome, Resolve, ResolveError, Step, DEFAULT_BUDGET, LAZY_FUNCTIONS, MAX_SIZE};
 pub use sets::element_arguments;
 pub use functions::{find as find_function, functions, Builtin, Function};

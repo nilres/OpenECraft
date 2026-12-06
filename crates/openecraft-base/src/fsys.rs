@@ -85,6 +85,14 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         Ok(Box::new(()))
     }
 
+    /// A number no other program using this file system draws, for the line of a
+    /// [`Lock`]. The default is the hash seed of the process: random on the desktop; in
+    /// the browser std has no entropy and every page draws the same, so a file system
+    /// shared between pages gives its own (`crypto.getRandomValues`).
+    fn nonce(&self) -> u64 {
+        std::collections::hash_map::RandomState::new().build_hasher().finish()
+    }
+
     fn is_file(&self, path: &Path) -> bool {
         self.stat(path).is_ok_and(|s| !s.is_dir)
     }
@@ -131,8 +139,8 @@ impl Lock {
     /// Creates the lock file with `holder` (who holds it, for the message of the next one)
     /// and a line of its own: dropping the lock never removes another holder's file.
     pub fn take(fs: &Fs, path: &Path, holder: &str) -> io::Result<Lock> {
-        // Random per process (the browser has no process id), counted within it.
-        let nonce = std::collections::hash_map::RandomState::new().build_hasher().finish();
+        // Drawn from the file system (the browser has no process id), counted within the process.
+        let nonce = fs.nonce();
         let content = format!("{holder}\n{nonce:016x}-{}", LOCKS.fetch_add(1, Ordering::Relaxed));
         fs.create_new(path, content.as_bytes())?;
         Ok(Lock { fs: fs.clone(), path: path.to_path_buf(), content })
@@ -355,6 +363,9 @@ impl FileSystem for MemoryFs {
             }
             if from == to {
                 return Ok(());
+            }
+            if to.starts_with(from) {
+                return Err(io::Error::new(ErrorKind::InvalidInput, format!("{}: is inside {}", to.display(), from.display())));
             }
             let moved: Vec<PathBuf> = nodes.keys().filter(|p| p.starts_with(from)).cloned().collect();
             for old in moved {

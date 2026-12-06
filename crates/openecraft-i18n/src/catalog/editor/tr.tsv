@@ -184,6 +184,7 @@ Always allowed:	Her zaman izinli:
 An AI agent asks to change the project: see the AI assistant.	Bir yapay zeka ajanı projeyi değiştirmek istiyor: yapay zeka asistanına bakın.
 An AI agent connected over MCP wants to change the project: {}	MCP üzerinden bağlı bir yapay zeka ajanı projeyi değiştirmek istiyor: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arşiv (.oecz); projeyi, bir manifestoyu ve gömülü belgeleri ve görüntüleri ayrı dosyalar olarak içeren bir ZIP dosyasıdır.
+An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Fanların ve soğutucuların boyutlandırılması için bir tahmin (doğrusal ısı dengesi), IEC 61439-1, 10.10 sıcaklık artışı doğrulaması değildir
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Bir giriş veya çıkış, serbest bırakılana kadar ayarlandığı gibi kalır; bu, sayfadaki sembolüne tıklanarak da yapılabilir; programın bir değişkeni ise bir kez yazılır.
 An interruption point can have its own in its property Cross reference text	Bir kesinti noktası, Çapraz referans metni özelliğinde kendi metnine sahip olabilir
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
@@ -445,7 +446,6 @@ Click where two wires meet at a right angle, or where connection points face eac
 Click while moving	Taşırken tıklama
 Click, or drag it into the page	Tıklayın veya sayfaya sürükleyin
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Bina planında x {} mm, z {} mm konumuna tıklandı: yeni bir çatı penceresi veya PV dizisi oraya gelir.
-Climate (IEC 60890)	İklimlendirme (IEC 60890)
 Clipboard	Pano
 Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
@@ -487,6 +487,7 @@ Compare	Karşılaştır
 Compare and baselines	Karşılaştırma ve referans sürümler
 Compare with	Karşılaştır
 Compare with a baseline, a revision or another project file and take differences over	Bir referans sürümle, bir revizyonla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
 Concrete base	Beton taban
 Condition	Koşul
@@ -521,6 +522,7 @@ Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
 Control point {} of {} moved: routing again…	Ara nokta {} ({}) taşındı: yeniden döşeniyor…
 Control points: {}	Ara noktalar: {}
+Cooling estimate (IEC 60890)	Soğutma tahmini (IEC 60890)
 Coordinate reference system	Koordinat referans sistemi
 Copied project folder	Kopyalanmış proje klasörü
 Copies	Kopya sayısı
@@ -713,6 +715,7 @@ Divider	Ayırıcı
 Do not look for updates	Güncelleme arama
 Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
+Dock pane	Paneli yerleştir
 Document {} embedded ({})	{} belgesi gömüldü ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
 Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
@@ -1039,10 +1042,12 @@ Heights above floor (IEC 60204-1)	Zeminden yükseklikler (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tıklarken, taşırken veya kaydırırken basılı tutulur. macOS'ta Ctrl, Cmd'dir.
 Help	Yardım
 Hide PV modules	PV modüllerini gizle
+Hide pane to edge	Paneli kenara gizle
 Hide the Discord button (shown again in Settings › Appearance)	Discord düğmesini gizle (Ayarlar › Görünüş altında yeniden gösterilir)
 Hide the details, the buttons and the note	Ayrıntıları, düğmeleri ve notu gizle
 Hide the groups you do not need and put the commands you use most into own groups.	İhtiyacınız olmayan grupları gizleyin, en çok kullandığınız komutları kendi gruplarınıza koyun.
 Hide the levels below	Alt seviyeleri gizle
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Etkin paneli penceredeki kendi kenarında bir sekmeye gizler; işaretçi sekmenin üzerindeyken panel görünür
 Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
@@ -1147,6 +1152,7 @@ Inserted {}	Eklendi {}
 Inside temperature	İç sıcaklık
 Inside without cooling	Soğutmasız iç sıcaklık
 Install OpenECraft {}	OpenECraft {} sürümünü yükle
+Install OpenECraft {} by hand	OpenECraft {} sürümünü elle yükle
 Install update	Güncellemeyi yükle
 Install updates automatically	Güncellemeleri otomatik yükle
 Installation conditions of the conductors	İletkenlerin kurulum koşulları
@@ -1419,6 +1425,7 @@ Named copy of this form, for report blocks	Rapor blokları için bu formun adlan
 Navigators	Gezginler
 Neutral exchange file…	Nötr değişim dosyası…
 New	Yeni
+New barrier	Yeni bariyer
 New block	Yeni blok
 New building	Yeni bina
 New cable	Yeni kablo
@@ -1550,6 +1557,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Değiştirilmedi: {}
 Not changed: {}. Your version is kept in the Project server pane.	Değiştirilmedi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
+Not declared	Belirtilmedi
 Not found: {}	Bulunamadı: {}
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
@@ -1615,6 +1623,7 @@ Open or create a project first	Önce bir proje açın veya oluşturun
 Open project	Proje aç
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
+Open the disk image	Disk görüntüsünü aç
 Open the project	Projeyi aç
 Open the selection: its properties, in the floor plan its face	Seçimi aç: özellikleri, kat planında yüzü
 Open to {}: wires cross beside the mounting plates	{} tarafına açık: teller montaj plakalarının yanından geçer
@@ -1642,6 +1651,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft {} 
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft {} sürümüne güncellendi. En son kullandığınız sürümden bu yana çıkan sürümlerin yeni özellikleri şunlardır:
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} kullanılabilir
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} indirildi ancak yüklenemedi
 OpenECraft {} is installed and starts next time	OpenECraft {} yüklendi ve bir sonraki başlatmada açılacak
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {}, OpenECraft'ı kapattığınızda yüklenecek
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}, OpenECraft'ı bu sefer kapattığınızda yüklenmez
@@ -1656,6 +1666,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} açılıyor…
 Opens	Açılış
 Opens its properties (in the 3D view: turns the view to it)	Özelliklerini açar (3B görünümde: görünümü ona çevirir)
+Opens the downloaded disk image: drag OpenECraft into Applications	İndirilen disk görüntüsünü açar: OpenECraft'ı Uygulamalar'a sürükleyin
 Opens the page of the release	Sürümün sayfasını açar
 Opens the pages for printing in the browser with its print dialog	Sayfaları yazdırmak için tarayıcıda yazdırma iletişim kutusuyla açar
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) gibi başka bir programın proje dosyasını yeni proje olarak açar
@@ -1909,6 +1920,7 @@ Put into the schematic	Şemaya ekle
 Put into the vault	Kasaya koy
 Put the pane back into the main window	Paneli ana pencereye geri koy
 Put the pane back into the workspace	Paneli çalışma alanına geri koy
+Puts a pane hidden to an edge back into the workspace	Kenara gizlenmiş bir paneli çalışma alanına geri koyar
 Puts every device of the simulation back to rest and its time to zero	Simülasyonun tüm cihazlarını durağan duruma, zamanını da sıfıra döndürür
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Quick guide	Hızlı kılavuz
@@ -2487,6 +2499,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Cihazlar raya sığmıyor
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simülasyonun cihazları durum, gerilim ve akımlarıyla birlikte ve projenin senaryoları
 The dictionary is empty: collect the texts from the project.	Sözlük boş: metinleri projeden toplayın.
+The disk image could not be opened	Disk görüntüsü açılamadı
 The door seen from the front: door devices and cutouts	Önden görülen kapı: kapı cihazları ve kesimler
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	İçeriden görülen kapı (aynalanmış): kablo kanalları ve kapının arkasındaki kablolama
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Öğe yalnızca yer tutucularıyla bu metin boş değilse çizilir, ör. bir revizyon tablosunun satırları
@@ -2854,6 +2867,7 @@ inherited: {}	devralınır: {}
 kW	kW
 known	biliniyor
 low side at the rear	alçak taraf arkada
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS, OpenECraft'ın {} öğesini değiştirmesine izin vermiyor: Sistem Ayarları › Gizlilik ve Güvenlik › Uygulama Yönetimi'nde OpenECraft'a izin verin veya indirilen sürümü elle yükleyin
 male	erkek
 manual	manuel
 max. {} °C	maks. {} °C

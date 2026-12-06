@@ -267,6 +267,311 @@ impl Pane {
     pub fn floats(self) -> bool {
         matches!(self, Pane::Tool(t) if t.floats())
     }
+
+    /// The edge a side pane hides to (`Hidden`): the edge of its area. Documents stay.
+    pub fn edge(self) -> Option<Edge> {
+        match self.area() {
+            Area::Left => Some(Edge::Left),
+            Area::Right => Some(Edge::Right),
+            Area::Bottom => Some(Edge::Bottom),
+            Area::Center => None,
+        }
+    }
+}
+
+/// An edge of the dock where hidden panes keep their tabs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Edge {
+    Left,
+    Right,
+    Bottom,
+}
+
+/// Panes hidden to an edge of the dock (auto hide): out of the tree, a tab on the edge
+/// they sat at shows them over the dock (`Peek`) until the pointer leaves them; docked
+/// again they go back where they were.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Hidden(Vec<HiddenPane>);
+
+/// A pane hidden to an edge and where it was in the tree.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct HiddenPane {
+    pub pane: Pane,
+    pub edge: Edge,
+    /// Where it goes back; `None`: where it opens (`show`).
+    #[serde(default)]
+    pub place: Option<Place>,
+}
+
+/// Where a hidden pane was in the tree.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Place {
+    /// A tab beside this pane.
+    Tab(Pane),
+    /// Tabs of its own beside the tabs of this pane, in this direction: after them (on
+    /// their right, below them) or before them.
+    Beside(Pane, LinearDir, bool),
+}
+
+/// The edge of the dock a pane sits at: the outermost row it is first or last in (or
+/// last in a column), otherwise the edge of its area.
+pub fn edge_at(tree: &Tree<Pane>, pane: Pane) -> Option<Edge> {
+    let mut id = find(tree, pane)?;
+    let mut path = Vec::new();
+    while let Some(parent) = tree.tiles.parent_of(id) {
+        if let Some(Tile::Container(Container::Linear(l))) = tree.tiles.get(parent) {
+            if let Some(i) = l.children.iter().position(|c| *c == id) {
+                path.push((l.dir, i, l.children.len()));
+            }
+        }
+        id = parent;
+    }
+    for (dir, i, n) in path.into_iter().rev().filter(|(_, _, n)| *n > 1) {
+        match dir {
+            LinearDir::Horizontal if i == 0 => return Some(Edge::Left),
+            LinearDir::Horizontal if i + 1 == n => return Some(Edge::Right),
+            LinearDir::Vertical if i + 1 == n => return Some(Edge::Bottom),
+            _ => {}
+        }
+    }
+    pane.edge()
+}
+
+/// The first pane of a tile.
+fn first_pane(tree: &Tree<Pane>, id: TileId) -> Option<Pane> {
+    match tree.tiles.get(id)? {
+        Tile::Pane(p) => Some(*p),
+        Tile::Container(c) => c.children_vec().into_iter().find_map(|c| first_pane(tree, c)),
+    }
+}
+
+/// Where a pane is: a tab beside another pane, else beside the tiles next to its tabs.
+fn place_of(tree: &Tree<Pane>, pane: Pane) -> Option<Place> {
+    let id = find(tree, pane)?;
+    let tabs = tree.tiles.parent_of(id)?;
+    if let Some(Tile::Container(c)) = tree.tiles.get(tabs) {
+        let other = c.children_vec().into_iter().filter(|c| *c != id).find_map(|c| match tree.tiles.get(c) {
+            Some(Tile::Pane(p)) => Some(*p),
+            _ => None,
+        });
+        if let Some(p) = other {
+            return Some(Place::Tab(p));
+        }
+    }
+    let parent = tree.tiles.parent_of(tabs)?;
+    let Some(Tile::Container(Container::Linear(l))) = tree.tiles.get(parent) else { return None };
+    let i = l.children.iter().position(|c| *c == tabs)?;
+    let before = i.checked_sub(1).and_then(|j| l.children.get(j)).and_then(|c| first_pane(tree, *c));
+    match before {
+        Some(p) => Some(Place::Beside(p, l.dir, true)),
+        None => l.children.get(i + 1).and_then(|c| first_pane(tree, *c)).map(|p| Place::Beside(p, l.dir, false)),
+    }
+}
+
+/// Puts the tile `new` beside `anchor`, after it (on its right or below) or before it.
+fn insert_next_to(tree: &mut Tree<Pane>, anchor: TileId, new: TileId, dir: LinearDir, after: bool) {
+    let parent = tree.tiles.parent_of(anchor);
+    match parent.and_then(|g| tree.tiles.get_mut(g)) {
+        Some(Tile::Container(Container::Linear(l))) if l.dir == dir => {
+            let i = l.children.iter().position(|c| *c == anchor).unwrap_or(l.children.len());
+            l.children.insert(if after { (i + 1).min(l.children.len()) } else { i }, new);
+            // The two share the room of the anchor.
+            let half = l.shares[anchor] / 2.0;
+            l.shares.set_share(anchor, half);
+            l.shares.set_share(new, half);
+        }
+        _ => {
+            let children = if after { vec![anchor, new] } else { vec![new, anchor] };
+            let linear = tree.tiles.insert_container(Linear::new(dir, children));
+            match parent.and_then(|g| tree.tiles.get_mut(g)) {
+                Some(Tile::Container(g)) => {
+                    let _ = g.replace_child(anchor, linear);
+                }
+                _ => tree.root = Some(linear),
+            }
+        }
+    }
+}
+
+impl Hidden {
+    /// Takes a pane out of the tree to the edge it sits at; `false` for a document, a
+    /// pane not in the tree or one that cannot be closed.
+    pub fn hide(&mut self, tree: &mut Tree<Pane>, pane: Pane) -> bool {
+        let (Some(edge), Some(id)) = (edge_at(tree, pane), find(tree, pane)) else { return false };
+        if pane.is_document() || !can_close(tree, pane) {
+            return false;
+        }
+        let place = place_of(tree, pane);
+        tree.remove_recursively(id);
+        self.remove(pane);
+        self.0.push(HiddenPane { pane, edge, place });
+        true
+    }
+
+    /// Puts a hidden pane back where it was, or where it opens (`show`) when that place
+    /// is gone; `false` if it was not hidden.
+    pub fn restore(&mut self, tree: &mut Tree<Pane>, pane: Pane) -> bool {
+        let Some(at) = self.0.iter().position(|h| h.pane == pane) else { return false };
+        let place = self.0.remove(at).place;
+        if find(tree, pane).is_none() {
+            match place {
+                Some(Place::Tab(beside)) if add_beside(tree, beside, pane) => {}
+                Some(Place::Beside(beside, dir, after)) if find(tree, beside).is_some() => {
+                    let anchor = find(tree, beside).map(|id| match tree.tiles.parent_of(id) {
+                        Some(t) if matches!(tree.tiles.get(t), Some(Tile::Container(Container::Tabs(_)))) => t,
+                        _ => id,
+                    });
+                    if let Some(anchor) = anchor {
+                        let id = tree.tiles.insert_pane(pane);
+                        let new = tree.tiles.insert_tab_tile(vec![id]);
+                        insert_next_to(tree, anchor, new, dir, after);
+                    }
+                }
+                _ => {}
+            }
+        }
+        show(tree, pane);
+        true
+    }
+
+    /// Forgets a hidden pane (closed from View › Panes).
+    pub fn remove(&mut self, pane: Pane) -> bool {
+        let before = self.0.len();
+        self.0.retain(|h| h.pane != pane);
+        self.0.len() != before
+    }
+
+    pub fn contains(&self, pane: Pane) -> bool {
+        self.0.iter().any(|h| h.pane == pane)
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    /// The hidden panes of an edge, in the order they were hidden.
+    pub fn on(&self, edge: Edge) -> Vec<Pane> {
+        self.0.iter().filter(|h| h.edge == edge).map(|h| h.pane).collect()
+    }
+
+    /// The edge a pane is hidden to.
+    pub fn edge_of(&self, pane: Pane) -> Option<Edge> {
+        self.0.iter().find(|h| h.pane == pane).map(|h| h.edge)
+    }
+
+    /// The pane hidden last.
+    pub fn last(&self) -> Option<Pane> {
+        self.0.last().map(|h| h.pane)
+    }
+
+    pub fn panes(&self) -> impl Iterator<Item = Pane> + '_ {
+        self.0.iter().map(|h| h.pane)
+    }
+
+    /// Drops the panes that are in `tree` again (an arrangement restored).
+    pub fn tidy(&mut self, tree: &Tree<Pane>) {
+        self.0.retain(|h| find(tree, h.pane).is_none());
+    }
+}
+
+/// The hidden pane shown over the dock. Hovering its edge tab shows it until the pointer
+/// has left the tab and the pane for `Peek::DELAY` seconds; a click on the tab, a click
+/// into the pane or a command (`open`) keeps it until a click elsewhere or Escape.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Peek {
+    pane: Option<Pane>,
+    pinned: bool,
+    away: Option<f64>,
+    /// The tab clicked to hide its pane: hovering it shows the pane again only after
+    /// the pointer left it.
+    shut: Option<Pane>,
+    /// A pane started to show: it goes above the windows once (`take_raise`).
+    raise: bool,
+}
+
+/// What the pointer did in a frame, for `Peek::frame`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct PeekInput {
+    /// The hidden pane whose edge tab is hovered.
+    pub tab: Option<Pane>,
+    /// The hidden pane whose edge tab was clicked.
+    pub clicked: Option<Pane>,
+    /// The pointer is over the pane shown.
+    pub inside: bool,
+    /// A button was pressed (not on an edge tab).
+    pub pressed: bool,
+    /// The pane must stay (a menu is open, a button held since an earlier frame).
+    pub busy: bool,
+    /// Seconds.
+    pub now: f64,
+}
+
+impl Peek {
+    pub const DELAY: f64 = 0.4;
+
+    pub fn pane(&self) -> Option<Pane> {
+        self.pane
+    }
+
+    /// Shows a hidden pane until a click elsewhere or Escape.
+    pub fn open(&mut self, pane: Pane) {
+        *self = Peek { pane: Some(pane), pinned: true, away: None, shut: None, raise: true };
+    }
+
+    pub fn close(&mut self) {
+        *self = Peek::default();
+    }
+
+    /// `true` once after a pane started to show (opened, hovered, clicked): it goes
+    /// above the windows then, and windows opened from it later come above it.
+    pub fn take_raise(&mut self) -> bool {
+        std::mem::take(&mut self.raise)
+    }
+
+    /// Follows the pointer; `true` while the pane waits to hide (repaint to see it go).
+    pub fn frame(&mut self, input: PeekInput) -> bool {
+        if let Some(p) = input.clicked {
+            if self.pane == Some(p) && self.pinned {
+                self.close();
+                self.shut = Some(p);
+            } else {
+                self.open(p);
+            }
+            return false;
+        }
+        if input.tab != self.shut {
+            self.shut = None;
+        }
+        if let Some(p) = input.tab.filter(|p| self.shut != Some(*p)) {
+            if self.pane != Some(p) {
+                *self = Peek { pane: Some(p), pinned: false, away: None, shut: None, raise: true };
+            }
+            self.away = None;
+            return false;
+        }
+        if self.pane.is_none() {
+            return false;
+        }
+        if input.inside || input.busy {
+            self.pinned |= input.inside && input.pressed;
+            self.away = None;
+            return false;
+        }
+        if input.pressed {
+            self.close();
+            return false;
+        }
+        if self.pinned {
+            return false;
+        }
+        let since = *self.away.get_or_insert(input.now);
+        if input.now - since >= Peek::DELAY {
+            self.close();
+            return false;
+        }
+        true
+    }
 }
 
 /// The sections of View › Panes (title, panes): every pane is in one of them, so the menu
@@ -330,6 +635,8 @@ pub struct Side {
     #[serde(skip)]
     pub floating: Vec<Pane>,
     pub windows: crate::pane_windows::PaneWindows,
+    /// Panes hidden to an edge.
+    pub hidden: Hidden,
 }
 
 /// The `Side` of every workspace not shown (workspace key → side).
@@ -593,26 +900,7 @@ pub fn split(tree: &mut Tree<Pane>, pane: Pane, dir: LinearDir) -> bool {
         }
     }
     let new = tree.tiles.insert_tab_tile(vec![id]);
-    let grandparent = tree.tiles.parent_of(parent);
-    match grandparent.and_then(|g| tree.tiles.get_mut(g)) {
-        Some(Tile::Container(Container::Linear(l))) if l.dir == dir => {
-            let at = l.children.iter().position(|c| *c == parent).map_or(l.children.len(), |i| i + 1);
-            l.children.insert(at, new);
-            // The two halves share the room of the tabs split.
-            let half = l.shares[parent] / 2.0;
-            l.shares.set_share(parent, half);
-            l.shares.set_share(new, half);
-        }
-        _ => {
-            let linear = tree.tiles.insert_container(Linear::new(dir, vec![parent, new]));
-            match grandparent.and_then(|g| tree.tiles.get_mut(g)) {
-                Some(Tile::Container(g)) => {
-                    let _ = g.replace_child(parent, linear);
-                }
-                _ => tree.root = Some(linear),
-            }
-        }
-    }
+    insert_next_to(tree, parent, new, dir, true);
     tree.make_active(|_, tile| matches!(tile, Tile::Pane(p) if *p == pane));
     true
 }
