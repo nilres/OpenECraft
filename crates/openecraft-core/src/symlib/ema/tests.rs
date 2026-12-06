@@ -466,6 +466,8 @@ fn single_line_placements_stack_their_poles_on_the_drawn_points() {
     let s = &v[0].symbol;
     assert!(v[0].unresolved.is_empty(), "{:?}", v[0].unresolved);
     assert_eq!(s.func, crate::symbols::Func::Overview);
+    assert!(s.single_line);
+    assert_eq!(super::super::to_def(s).category, crate::symbols::Category::SingleLine);
     let (top, bottom) = (p(10., -16.), p(10., -24.));
     assert_eq!(s.pins.iter().map(|pin| pin.pos).collect::<Vec<_>>(), [top, bottom, top, bottom, top, bottom]);
     assert_eq!(s.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), ["1", "2", "3", "4", "5", "6"]);
@@ -479,6 +481,7 @@ fn designations_that_are_no_multiple_of_the_points_or_stacked_in_a_multi_line_dr
     let drawing = |kind: &str| SINGLE_LINE.replace("MacroFuncType=\"2\"", &format!("MacroFuncType=\"{kind}\""));
     for text in [SINGLE_LINE.replace("1;2;3;4;5;6", "1;2;3"), drawing("1"), drawing("4"), drawing("6")] {
         let v = decode_with_library(&text, &[two_point_mapping()]).unwrap();
+        assert_eq!(v[0].symbol.single_line, v[0].function_type == 2);
         assert!(v[0].symbol.pins.is_empty());
         assert_eq!(v[0].unresolved[0].reason, "supplied mapping has a different pin count");
     }

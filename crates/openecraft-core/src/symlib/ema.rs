@@ -690,6 +690,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
             key: format!("user:ema:{identity}:{function_type}:{variant_id}"),
             name: format!("{name} ({function_type}/{variant_id})"),
             func,
+            single_line: function_type == 2,
             library: "EPLAN".into(),
             ..Default::default()
         };
@@ -767,6 +768,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
                 pin.pos = pin.pos - device.position;
             }
             device.symbol.func = func;
+            device.symbol.single_line = function_type == 2;
             device.symbol.ema_revision = Some(revision(&device.symbol));
         }
         if !r.result.devices.is_empty() && r.result.symbol.pins.is_empty() {
