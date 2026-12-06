@@ -132,7 +132,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    subsetter for PDF fonts), `params` (typed parameters and
    `Text`), `table` (report tables), `parallel` (work spread over the threads), `format_lang`
    (the format language of block properties: lexer, parser, printer, values with units,
-   tree evaluator (the test oracle), compiler to a flat program (`compile`) with constant folding and a cost estimate (`cost`), step budget, `libm` mathematics; knows no model, see "Format
+   tree evaluator (the test oracle), compiler to a flat program (`compile`) with constant folding and a cost estimate (`cost`), step budget, `libm` mathematics, the elements of a format for the visual editor (`elements`: its `let` variables and the parts of its result, edited and given back as text with the unchanged spans copied); knows no model, see "Format
    language on the web target") and `formula`
    (the formulas of project templates, a dialect of `format_lang`: numbers, texts, names,
    operators, functions such as `step`), `issue` (`Issue`, `Severity`; a built-in check's
