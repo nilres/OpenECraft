@@ -1384,7 +1384,14 @@ impl Session {
         self.stale = true;
     }
 
+    /// Takes back the last step and drops the edit still open. With no step to take back the open
+    /// edit alone is dropped: the project goes back to the committed one.
     pub fn undo(&mut self) {
+        if !self.open.is_empty() && !self.history.can_undo() {
+            self.open.clear();
+            self.history.revert(&mut self.prj.project);
+            return;
+        }
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
         self.history.undo(&mut self.prj.project);
