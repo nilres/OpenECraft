@@ -740,7 +740,7 @@ fn values_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi) {
 // ------------------------------------------------------------- property grid
 
 /// All properties of an object, grouped, with editors for the changeable ones.
-pub(super) fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut GridState, salt: &str) {
+pub(super) fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut GridState, id_source: &str) {
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(110.0));
         ui.checkbox(&mut st.filled, tr("With values only"));
@@ -763,8 +763,8 @@ pub(super) fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, 
             continue;
         }
         let open = !f.is_empty() || st.filled || matches!(g, Group::General);
-        egui::CollapsingHeader::new(format!("{} ({})", g.title(), rows.len())).id_salt((salt, g)).open(if !f.is_empty() || st.filled { Some(true) } else { None }).default_open(open).show(ui, |ui| {
-            egui::Grid::new((salt, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
+        egui::CollapsingHeader::new(format!("{} ({})", g.title(), rows.len())).id_salt((id_source, g)).open(if !f.is_empty() || st.filled { Some(true) } else { None }).default_open(open).show(ui, |ui| {
+            egui::Grid::new((id_source, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
                 for (k, d) in rows {
                     property_row(ui, prj, obj, st, k, d);
                     ui.end_row();
@@ -774,7 +774,7 @@ pub(super) fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, 
     }
     let other = properties::undefined_values(prj, obj);
     if !other.is_empty() {
-        egui::CollapsingHeader::new(tr_fmt!("Other values ({})", other.len())).id_salt((salt, "other")).show(ui, |ui| {
+        egui::CollapsingHeader::new(tr_fmt!("Other values ({})", other.len())).id_salt((id_source, "other")).show(ui, |ui| {
             ui.weak(tr("Values without a property definition (free project properties, removed definitions)"));
             for (k, v) in other {
                 ui.horizontal(|ui| {

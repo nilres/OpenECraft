@@ -64,9 +64,9 @@ fn junction_preview(ui: &mut egui::Ui, j: &Junction, selected: bool) -> egui::Re
 }
 
 /// Selection of the layer of an item ("" is the default layer).
-fn layer_combo(ui: &mut egui::Ui, salt: &str, layer: &mut String, names: &[String]) {
+fn layer_combo(ui: &mut egui::Ui, id_source: &str, layer: &mut String, names: &[String]) {
     let shown = if layer.is_empty() { tr("(default)").to_string() } else { layer.clone() };
-    egui::ComboBox::from_id_salt(salt).selected_text(shown).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id_source).selected_text(shown).show_ui(ui, |ui| {
         ui.selectable_value(layer, String::new(), tr("(default)"));
         for n in names.iter().filter(|n| !n.is_empty()) {
             ui.selectable_value(layer, n.clone(), n);

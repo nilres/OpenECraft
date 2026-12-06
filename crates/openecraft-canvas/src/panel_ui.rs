@@ -273,8 +273,8 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
 }
 
 /// Collision class chooser: any class, the built-in classes and the project's own.
-fn class_combo(ui: &mut egui::Ui, salt: &str, value: &mut String, custom: &[String]) {
-    egui::ComboBox::from_id_salt(salt).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
+fn class_combo(ui: &mut egui::Ui, id_source: &str, value: &mut String, custom: &[String]) {
+    egui::ComboBox::from_id_salt(id_source).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
         ui.selectable_value(value, "*".to_string(), panel::class_title("*"));
         for (k, _) in panel::CLASSES {
             ui.selectable_value(value, k.to_string(), panel::class_title(k));
@@ -438,9 +438,9 @@ fn accessory_parts(db: &PartsDb, prj: &Project) -> Vec<parts::Part> {
 
 /// Choice of the part for a rail, duct or busbar system: generic parts, then those of
 /// the parts store and the project. Returns the part picked.
-fn profile_part_combo(ui: &mut egui::Ui, salt: &str, choices: &[panel::ProfileChoice], current: &str) -> Option<String> {
+fn profile_part_combo(ui: &mut egui::Ui, id_source: &str, choices: &[panel::ProfileChoice], current: &str) -> Option<String> {
     let mut picked = None;
-    egui::ComboBox::from_id_salt(salt)
+    egui::ComboBox::from_id_salt(id_source)
         .selected_text(current.trim_start_matches("GEN."))
         .width(150.0)
         .show_ui(ui, |ui| {
@@ -472,9 +472,9 @@ fn with_group(e: &Enclosure, id: u64) -> Vec<u64> {
 }
 
 /// Placement along one axis: kind and distances.
-fn align_editor(ui: &mut egui::Ui, salt: &str, a: &mut Align) {
+fn align_editor(ui: &mut egui::Ui, id_source: &str, a: &mut Align) {
     ui.horizontal(|ui| {
-        egui::ComboBox::from_id_salt(salt).selected_text(a.title()).width(90.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt(id_source).selected_text(a.title()).width(90.0).show_ui(ui, |ui| {
             for k in Align::KINDS {
                 if ui.selectable_label(a.same_kind(k), k.title()).clicked() && !a.same_kind(k) {
                     *a = k;

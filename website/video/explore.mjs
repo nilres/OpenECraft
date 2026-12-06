@@ -3,14 +3,17 @@
 //
 //   node explore.mjs <url> <folder for screenshots> [1280x720]
 //
-// Then POST the body of an async function to http://127.0.0.1:9345/ ; it gets the
-// helpers below as `h` and its result comes back as JSON:
-//   curl --data-binary 'await h.click(269, 307); return await h.shot("new-project")' http://127.0.0.1:9345/
-// http://127.0.0.1:9345/quit ends it.
+// Then POST the body of an async function to http://127.0.0.1:9345/ with the token it
+// prints in the header X-Driver-Token; it gets the helpers below as `h` and its result
+// comes back as JSON:
+//   curl -H "X-Driver-Token: <token>" --data-binary 'await h.click(269, 307); return await h.shot("new-project")' http://127.0.0.1:9345/
+// http://127.0.0.1:9345/quit (with the token too) ends it. Without the token a web page
+// open in any browser of this computer could send it code to run.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createServer } from "node:http";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 
 const site = process.argv[2] || "http://localhost:8083/";
 // The browser takes its profile folder only by its whole path.
@@ -19,6 +22,11 @@ const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 9344;
 const [W, H] = (process.argv[4] || "1280x720").split("x").map(Number);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const TOKEN = randomBytes(16).toString("hex");
+const authorised = req => {
+    const given = Buffer.from(String(req.headers["x-driver-token"] || ""));
+    return given.length === TOKEN.length && timingSafeEqual(given, Buffer.from(TOKEN));
+};
 
 const profile = join(dir, "edge-profile");
 rmSync(profile, { recursive: true, force: true });
@@ -106,6 +114,9 @@ const h = {
     },
 };
 createServer(async (req, res) => {
+    // A browser sends a header of its own only after asking (CORS), which this server
+    // never allows, so a request from a web page cannot have it.
+    if (!authorised(req)) { res.statusCode = 403; res.end("no token"); return; }
     let body = "";
     for await (const chunk of req) body += chunk;
     if (req.url === "/quit") { res.end("bye"); try { edge.kill(); } catch (e) { /* gone */ } process.exit(0); }
@@ -116,4 +127,4 @@ createServer(async (req, res) => {
         res.statusCode = 500;
         res.end(String(e.stack || e));
     }
-}).listen(9345, "127.0.0.1", () => console.log("driver ready"));
+}).listen(9345, "127.0.0.1", () => console.log("driver ready, X-Driver-Token: " + TOKEN));
