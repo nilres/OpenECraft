@@ -62,6 +62,8 @@ pub const INDEX: &str = "project.oecp";
 /// 4: the graphics of a page in a file of its own ([`graphics`]); a page file of layout 3
 /// holds the whole page and is read as before.
 pub const LAYOUT: u32 = 4;
+/// The layout that put the graphics of a page in a file of its own.
+const GRAPHICS_LAYOUT: u32 = 4;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -208,6 +210,14 @@ fn other_rows(structures: Option<&[u8]>, base: &Project) -> bool {
 /// of them left as it was does not fit the others written again.
 pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
     head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
+}
+
+/// Whether the file `name`, as this version writes it of files of an older layout (`index`),
+/// holds what the file of that layout does ([`form_only`]). Not the page files and the index
+/// of a layout before 4: such a page file holds the graphics of the page too, and the builds
+/// of such an index read a graphics file as a page.
+pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
+    head(index).is_some_and(|(layout, _)| layout >= GRAPHICS_LAYOUT) || !(name == INDEX || name.starts_with("pages/"))
 }
 
 /// Whether the index is of an older layout or format than this version writes (or cannot be read).

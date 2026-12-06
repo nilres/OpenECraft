@@ -133,7 +133,11 @@ pub fn reformed(files: &Files) -> Files {
         return Files::new();
     }
     match join(files) {
-        Ok((prj, _)) if super::form_only(index, structures, &prj) => split(&prj).unwrap_or_default(),
+        Ok((prj, _)) if super::form_only(index, structures, &prj) => {
+            let mut files = split(&prj).unwrap_or_default();
+            files.retain(|name, _| super::only_reformed(index, name));
+            files
+        }
         _ => Files::new(),
     }
 }
@@ -246,8 +250,9 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
         read_file(fs, index)?;
     }
     let (prj, conv) = join(&files)?;
-    let reformed = if super::form_only(files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice), &prj) {
-        split(&prj)?.iter().map(|(name, content)| (name.clone(), hash(name, content))).collect()
+    let index_file = files.get(INDEX).map(Vec::as_slice);
+    let reformed = if super::form_only(index_file, files.get(STRUCTURES).map(Vec::as_slice), &prj) {
+        split(&prj)?.iter().filter(|(name, _)| super::only_reformed(index_file, name)).map(|(name, content)| (name.clone(), hash(name, content))).collect()
     } else {
         BTreeMap::new()
     };

@@ -646,23 +646,32 @@ fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed
     write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
     let (opened, _, tracked) = open_tracked(&index).unwrap();
     let mut tracked = Some(tracked);
-    // Another program changes a page we do not touch (a git pull).
-    let mut theirs = opened.clone();
-    theirs.pages[2].description = "Theirs".into();
-    let other = format!("pages/{}.json", theirs.pages[2].id);
+    // Another program changes a record we do not touch (a git pull).
+    let (theirs, other) = their_device(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
     let mut ours = opened.clone();
     ours.pages[1].description = "Ours".into();
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
-    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
-    // Their page stays as they wrote it, every other file is written in the form of this layout.
+    assert_eq!(now.pages[1].description, "Ours");
+    assert!(now.devices == theirs.devices);
+    // Their file stays as they wrote it, every other file is written in the form of this layout.
     let files = read(&index).unwrap();
     for (name, content) in split(&ours).unwrap() {
         assert!(name == other || files[&name] == content, "{name}");
     }
     assert!(files[&other] == crate::storage::layout_2_files(&theirs)[&other]);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// `prj` with the description of a device changed, and the file of the device.
+fn their_device(prj: &Project) -> (Project, String) {
+    let mut theirs = prj.clone();
+    theirs.devices.values_mut().next().unwrap().description = "Theirs".into();
+    let (before, after) = (crate::storage::layout_2_files(prj), crate::storage::layout_2_files(&theirs));
+    let other = after.keys().find(|name| before.get(*name) != after.get(*name)).unwrap().clone();
+    assert!(other.starts_with("data/"), "{other}");
+    (theirs, other)
 }
 
 /// Files of layout 2 whose index names the format before this one: opening them is a conversion.
@@ -679,7 +688,10 @@ fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
     let prj = with_document();
     let old = crate::storage::layout_2_files(&prj);
     let (read, _) = join(&old).unwrap();
-    assert!(!reformed(&old).is_empty() && reformed(&old) == split(&read).unwrap());
+    // Not the pages and the index: a page file before layout 4 holds the graphics of the page too.
+    let mut records = split(&read).unwrap();
+    records.retain(|name, _| !name.starts_with("pages/") && name != INDEX);
+    assert!(!reformed(&old).is_empty() && reformed(&old) == records);
     // Files of this layout are in their form.
     assert!(reformed(&split(&prj).unwrap()).is_empty());
     // An older format is converted: its files name each other by what the conversion changed
@@ -721,18 +733,17 @@ fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
     // The editor is closed before the first save ...
     let (opened, _, read) = open_tracked(&index).unwrap();
     let stored = serde_json::to_string(&read).unwrap();
-    // ... a pull changes a page meanwhile ...
-    let mut theirs = opened.clone();
-    theirs.pages[2].description = "Theirs".into();
-    let other = format!("pages/{}.json", theirs.pages[2].id);
+    // ... a pull changes a record meanwhile ...
+    let (theirs, other) = their_device(&opened);
     change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
-    // ... and the next run saves: the page we only wrote in another form is theirs.
+    // ... and the next run saves: the file we only wrote in another form is theirs.
     let mut tracked: Option<Tracked> = Some(serde_json::from_str(&stored).unwrap());
     let mut ours = opened.clone();
     ours.pages[1].description = "Ours".into();
     assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
     let (now, _) = open(&index).unwrap();
-    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
+    assert_eq!(now.pages[1].description, "Ours");
+    assert!(now.devices == theirs.devices);
     // Files of this layout have no other form to store.
     let (_, _, read) = open_tracked(&index).unwrap();
     assert!(!serde_json::to_string(&read).unwrap().contains("\"reformed\""));
@@ -759,4 +770,33 @@ fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
     // Also without what was read: a new place over the folder.
     assert!(save_tracked(&index, &ours, &mut None).unwrap_err().contains("newer version"));
     assert_eq!(texts(&dir), before);
+}
+
+#[test]
+fn a_page_file_of_layout_3_another_program_changed_is_not_hidden_by_a_graphics_file() {
+    use crate::model::Shape;
+    let dir = temp_dir("folder-layout-3-page");
+    let index = dir.join("p.oecp");
+    let mut prj = with_document();
+    let id = prj.new_id();
+    prj.pages[1].shapes.push(Shape { id, ..Default::default() });
+    write(&index, &crate::storage::layout_3_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    assert!(opened == prj);
+    let mut tracked = Some(tracked);
+    // Another program changes the drawing of a page we do not touch, in the page file of layout 3.
+    let mut theirs = opened.clone();
+    theirs.pages[1].shapes[0].dashed = true;
+    let other = format!("pages/{}.json", theirs.pages[1].id);
+    let their_page = crate::storage::layout_3_files(&theirs)[&other].clone();
+    change(&dir.join(&other), &their_page);
+    let mut ours = opened.clone();
+    ours.pages[2].description = "Ours".into();
+    // The page file is written whole, not only in another form: changed by both.
+    let err = save_tracked(&index, &ours, &mut tracked).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    let files = read(&index).unwrap();
+    assert!(files[&other] == their_page && !files.contains_key(&crate::storage::graphics::path(theirs.pages[1].id)), "nothing was written");
+    assert!(open(&index).unwrap().0.pages[1].shapes[0].dashed);
+    let _ = std::fs::remove_dir_all(&dir);
 }
