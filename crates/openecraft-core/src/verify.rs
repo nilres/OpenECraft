@@ -84,6 +84,13 @@ fn unused<'a, V>(map: &'a ByDevice<V>, tags: &BTreeSet<String>, field: &str) -> 
 /// The analysis with the reports and checks of the host, the check results of a verification come from.
 pub type Analyse = fn(&Project) -> Analysis;
 
+/// The data check alone (ids, references, options, subprojects), without the issues of
+/// the other checks: what opening a project folder that changed since this app wrote it
+/// (a merge, a pull) runs, in the editor and on the command line.
+pub fn verify_data(prj: &Project) -> Verification {
+    verify_with(prj, &Analysis::default())
+}
+
 /// The verification with the issues of the analysis `an` (its checks have run).
 pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut v = Vec::new();

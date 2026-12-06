@@ -200,7 +200,7 @@ pub fn changed_note(prj: &Project, changed: &[String]) -> Option<String> {
     if changed.is_empty() {
         return None;
     }
-    let found = verify::verify_with(prj, &openecraft_core::analysis::Analysis::default()).count(openecraft_core::issue::Severity::Error);
+    let found = verify::verify_data(prj).count(openecraft_core::issue::Severity::Error);
     (found > 0).then(|| tr_fmt!("{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them", changed.len(), found))
 }
 
