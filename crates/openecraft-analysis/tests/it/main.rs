@@ -1,6 +1,7 @@
 //! Tests of core that need the built-in checks and reports.
 
 mod archive;
+mod bar_drawing;
 mod building_services;
 mod by_device;
 mod check_queries;

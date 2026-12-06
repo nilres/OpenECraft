@@ -198,10 +198,17 @@ impl Database {
     }
 }
 
-/// A file is a project file or archive by its extension.
+/// A file is a project file or archive by its extension; the daily backup of a project
+/// folder is none of its own.
 pub fn is_project_file(path: &str) -> bool {
     let lower = path.to_lowercase();
-    EXTENSIONS.iter().any(|ext| lower.ends_with(&format!(".{ext}")))
+    EXTENSIONS.iter().any(|ext| lower.ends_with(&format!(".{ext}"))) && !is_folder_backup(std::path::Path::new(path))
+}
+
+/// `backup.oecz` beside the manifest of a project folder (`store::integrity::BACKUP`).
+fn is_folder_backup(path: &std::path::Path) -> bool {
+    path.file_name().is_some_and(|n| n == crate::store::integrity::BACKUP)
+        && path.parent().and_then(|dir| std::fs::read_dir(dir).ok()).is_some_and(|entries| entries.flatten().any(|e| crate::store::layout::is_manifest(&e.path())))
 }
 
 // ------------------------------------------------------------------ batch

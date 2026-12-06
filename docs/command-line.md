@@ -24,6 +24,8 @@ openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --pa
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path drive.edz
 openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part BEC.EK1100
+openecraft-cli --project drawing.oec import_eplan_symbols --path Macros
+openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --part ACME.RELAY
 ```
 
 - On the command line every change is written back to `--project` at once. In an MCP
@@ -49,18 +51,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   `--project` or `path`: every command that changes the project writes the changed files
   at once, so there is nothing to save. `convert_project --format oecproj` writes one,
   `--format oecz` packs it with its `library` files, `--format oec` exports it. A
-  `new_project` with a path without extension makes a project folder. Limits: the files
+  `new_project` with a path without extension makes a project folder. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/` and `data/`. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
 - **Integrity and backups of a project folder:** every write records the hashes of the
   files in `journal/folded.json` (kept out of git). `open_project` checks the files that
   differ from them: a file git merged as text with both versions in it, or one that is
-  no valid JSON, is named and the project is not opened. When files changed since the
-  last write (a merge, a pull), the answer lists them (`changed_files`) and holds the
-  result of `check_project_data` (`data_check`); `--repair` renumbers ids used twice.
-  Before the first change of a day the folder gets one backup of itself, `backup.oecz`,
-  replaced the next day; the backup taken when a newer version first changes the project
-  is kept for seven days. It opens like any archive (`open_project`).
+  no valid JSON, is named and the project is not opened. When files changed since this
+  app last wrote the folder (a merge, a pull), the answer of `open_project`, of
+  `save_project` that read them in and of a command run with `--project` lists them
+  (`changed_files`) and holds the data check of `check_project_data` (`data_check`: ids,
+  references, options, subprojects, without the other checks; nothing is written); they
+  are listed on every open until the folder is written again. `--repair` renumbers ids
+  used twice. Before the first change of a day the folder gets one backup of its project
+  files, `backup.oecz`, replaced at the first change of a later day; the backup taken when
+  another version (an upgrade or a step back) or the first version with backups changes
+  the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
+  like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind
@@ -139,7 +146,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`
-  ([public parts server](parts-server.md#public-parts-server)). `parts_connect` with `kind: Eplan` reads the EPLAN
+  ([public parts server](parts-server.md#public-parts-server)), for reading only: changes
+  (`parts_import`, `parts_save`, `parts_attach`, …) go only to a server named with
+  `--server`, `OPENECRAFT_SERVER` or `parts_connect` / `parts_sign_in_access` with its `url`, so that a company's
+  parts file never ends up on the public server by mistake. Sign-in data (`--token`,
+  `parts_connect` with `user` or `token`) go there only too. `parts_connect` with `kind: Eplan` reads the EPLAN
   Data Portal instead (the token is the personal access token; searching, `parts_get`,
   `parts_file` and `parts_check_updates` only). The data portal tools search with facets
   (`parts_search`), manage catalogs, files, favorites and users (`parts_catalog_save`,

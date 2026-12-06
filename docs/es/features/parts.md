@@ -49,7 +49,7 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   incluido).
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
-  rosca, recortes de puerta y de cara (varios por artículo, cada uno redondo o
+  rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
   rectangular con su centro desde el medio de la vista frontal, un giro y un radio de
   esquina: tabla y vista previa en la pestaña, forma de texto
   `197 x 141 @ 0/-6.5 R3 15°; Ø16 @ 80/60`), potencia disipada, cuánto sobresale un
@@ -154,7 +154,13 @@ una sala.
   que un tornillo es un recorte del artículo, con su lugar y su giro (el `197 x 141` de
   un panel HMI, 6,5 mm por encima del medio de su frente); los registros de taladrado se
   conservan con el artículo tal como son (su subtipo y su tercera dimensión aún no se
-  interpretan). Los datos de carril de EPLAN (altura de encaje, desplazamiento del
+  interpretan). De los demás patrones de taladrado que enumera un artículo (cada uno con
+  su propio desplazamiento), el primero solo de recortes es el **recorte frontal** del
+  artículo, la abertura en la puerta delante de él en la placa de montaje (el frente de
+  un interruptor automático); los demás (conexión trasera, girado 90°, otros recortes) se
+  conservan en sus datos de montaje como sus otros patrones de taladrado, con los que se
+  puede montar un dispositivo colocado.
+  Los datos de carril de EPLAN (altura de encaje, desplazamiento del
   centro) o un texto que nombre el carril (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*,
   *35 x 15*, *G 32*) hacen del artículo uno para un carril de montaje de ese tamaño
   (*Carril de montaje 35 mm*).
@@ -167,7 +173,8 @@ una sala.
   Una macro 3D del artículo (EPLAN Pro Panel, `…_3D.ema`, `P_ARTICLE_MACRO`) le da su
   modelo 3D cuando no tiene ninguno, también para el XML de artículos de un archivo EDZ
   desempaquetado o de una carpeta de proveedor; una macro cuyos cuerpos están en una
-  forma que esta versión no lee se notifica en los diagnósticos de EPLAN del artículo.
+  forma que esta versión no lee, o una que no se encuentra, se notifica en los
+  diagnósticos de EPLAN del artículo.
   Parts Manager y `parts_import` guardan también los archivos originales como adjuntos.
   Los registros de artículo del proyecto y del servidor llevan las definiciones
   convertidas y los diagnósticos.
@@ -221,8 +228,12 @@ Abra **Importar artículos** y seleccione el EDZ o el XML de artículo del prove
 
 El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
 
+Los símbolos de conexión de una macro de ventana se convierten en objetos nativos: los nodos en T (SPECIAL 64, 67 y 72), los ángulos (70) y las derivaciones dobles (69) se convierten en uniones en T, esquinas y cruces, los puntos de interrupción (8) en el símbolo de punto de interrupción con su nombre, girado hacia el punto de conexión alineado con él, los puntos de definición de conexión sin gráfica (45) en puntos de definición de conexión, y los recuadros de estructura (2) en recuadros de estructura con su rectángulo y sus aspectos. Los brazos de un símbolo de conexión son las direcciones de los puntos de conexión de su definición `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (de una exportación de proyecto), giradas con la colocación; su orden da la fuente y los dos destinos de una unión en T. Sin esa definición, un símbolo de conexión sigue siendo una colocación sin resolver. Una macro con tales objetos es una macro de ventana, también con un solo dispositivo, y al insertarla se trazan las conexiones automáticas entre sus objetos, de modo que aparecen sus cables; pertenecen a su caja de macro, de modo que actualizar la caja los vuelve a trazar y guardarla en la biblioteca los conserva. Con *Autoconexión*, el editor también conecta los puntos de conexión aún libres con el resto de la página.
+
 El importador lee las referencias locales de ranura de pin y las referencias entrecomilladas de transferencia de potencial de conector/designación. Las referencias recíprocas e inequívocas entre contactos estáticos asignados del mismo dispositivo crean puentes nativos. Las reglas unidireccionales, los destinos que faltan, las identidades de dispositivo inciertas y el comportamiento de dispositivo no compatible quedan como diagnósticos. El importador mantiene las interrupciones de autoconexión, los metadatos de cable/pantalla y los puntos de definición de conexión separados de los segmentos de hilo. El XML de origen no contiene necesariamente una lista de hilos tendidos de origen a destino. [Lógica de puntos de conexión de EPLAN](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-Despliegue **Colocaciones sin resolver** en una variante de artículo para ver el maestro, el objeto de origen y las designaciones de conector y de borne. Para un archivo o una carpeta de proveedor entera, `cargo run -p openecraft-edz --example inspect -- PATH --references` emite líneas JSON con los pines nativos, las referencias pendientes, los controles de conexión y el estado de transferencia por representación. Las coordenadas de las colocaciones sin resolver son puntos de inserción. Una definición nativa verificada con la clave `user:eplan-lib:LIBRARY:NUMBER:VARIANT` proporciona anclajes de pin explícitos. El material gráfico PDF no registrado se puede conservar bajo `user:pdf-review:LIBRARY:NUMBER` para comparar y no participa en la asignación.
+Despliegue **Colocaciones sin resolver** en una variante de artículo para ver el maestro, el objeto de origen y las designaciones de conector y de borne. Para un archivo o una carpeta de proveedor entera, `cargo run -p openecraft-edz --example inspect -- PATH --references` emite líneas JSON con los pines nativos, las referencias pendientes, los controles de conexión y el estado de transferencia por representación. Las coordenadas de las colocaciones sin resolver son puntos de inserción. Una definición nativa verificada con la clave `user:eplan-lib:LIBRARY:NUMBER:VARIANT` proporciona anclajes de pin explícitos. Una colocación unifilar con una designación por polo en cada punto de la definición (`1;2;3;4;5;6` para tres polos en dos puntos) recibe un pin por polo en cada punto, en el orden de sus designaciones: `1` en el primer punto, `2` en el segundo, `3` de nuevo en el primero; las designaciones de un mismo punto se escriben como `1/3/5`. El material gráfico PDF no registrado se puede conservar bajo `user:pdf-review:LIBRARY:NUMBER` para comparar y no participa en la asignación.
 
 Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto.
+
+Las definiciones `user:eplan-lib:LIBRARY:NUMBER:VARIANT` no tienen que dibujarse a mano: `import_eplan_symbols --path <export.epj>` las lee de una exportación de proyecto (PXF) de EPLAN (reconocida por su contenido, sea cual sea la extensión del archivo), que contiene las bibliotecas de símbolos de los datos maestros del proyecto: los puntos de conexión (con sus direcciones) y la gráfica de cada variante. `--symbols` indica los símbolos que se leerán (`IEC_symbol/20/0`, o `IEC_symbol/20` para todas las variantes); sin ello, la herramienta lee los maestros que las macros de sus artículos no pudieron asignar y de los que el proyecto no tiene definición, de modo que las definiciones dibujadas o corregidas a mano se conservan; `--refresh` vuelve a leer también las definiciones del proyecto. Una definición con la misma clave se sustituye, de modo que un símbolo de biblioteca modificado se actualiza, y el resultado lista las claves sustituidas. La misma importación es el comando `import_eplan_symbol_definitions` del plugin de dibujo, que toma el texto de la exportación (`xml`). Solo se analizan los símbolos pedidos, por lo que una exportación grande se lee en segundos. Las macros de ventana y los artículos importados antes conservan sus colocaciones sin resolver: impórtelos de nuevo para asignarlos con las nuevas definiciones.

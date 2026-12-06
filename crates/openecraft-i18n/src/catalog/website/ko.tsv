@@ -74,6 +74,7 @@ Drag to turn, pinch with two fingers to zoom.	드래그하여 회전, 두 손가
 Drag to turn, scroll to zoom.	드래그하여 회전, 스크롤하여 확대/축소.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	회로도를 그리고 연결 › 전위에서 전위에 전선 색상과 단면적을 지정합니다.
 Drawing (DXF or DWG)	도면(DXF 또는 DWG)
+Drawing elements	도면 요소
 Drawn by the SVG export of OpenECraft, as the project comes.	프로젝트를 있는 그대로 OpenECraft의 SVG 내보내기로 그렸습니다.
 EDZ and parts file viewer	EDZ 및 부품 파일 뷰어
 EDZ archives as manufacturers offer them for download, with the data of their parts.	제조업체가 다운로드용으로 제공하는, 부품 데이터가 담긴 EDZ 아카이브.

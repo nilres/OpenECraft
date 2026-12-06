@@ -41,19 +41,21 @@ disjoncteur).
   capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`,
   `Pre-arcing energy`), remplacées par les courbes du fabricant lorsqu'elles sont
   données (`Trip curve min` / `Trip curve max` : `1.5: 600; 3: 20; 10: 0.01` en
-  multiples de In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Sont vérifiés : le
-  pouvoir de coupure par rapport au courant de court-circuit et le pouvoir de fermeture
-  par rapport à sa valeur de crête (κ d'après R/X), la coupure au courant de défaut
-  minimal à l'extrémité de chaque circuit dans les temps du tableau 41.1 selon U0
-  (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s, circuits de distribution
-  5 s / 1 s ; TT : dispositif différentiel nécessaire ; IT : le second défaut, sous U
-  ou, avec un neutre distribué, sous U0), la tenue k²S² des câbles, la sélectivité
-  avec l'appareil amont (totale / partielle jusqu'à un courant) d'après la table de
-  coordination du fabricant, les fusibles gG dans un rapport de 1,6, l'énergie de
-  préarc d'un fusible amont ou les bandes temps-courant ; la protection
-  d'accompagnement de la table de coordination couvre un pouvoir de coupure trop
-  faible. Les tables de coordination (limites de sélectivité et d'accompagnement en kA
-  par référence d'article) se modifient dans la fenêtre et avec `coordination_table`.
+  multiples de In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Les bandes des
+  fusibles s'arrêtent à 4 ms, une courbe du fabricant à son dernier temps : un courant
+  de défaut au-delà coupe plus vite (`< 0.004` s), l'énergie traversante est prise à ce
+  temps. Sont vérifiés : le pouvoir de coupure par rapport au courant de court-circuit
+  et le pouvoir de fermeture par rapport à sa valeur de crête (κ d'après R/X), la
+  coupure au courant de défaut minimal à l'extrémité de chaque circuit dans les temps du
+  tableau 41.1 selon U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
+  circuits de distribution 5 s / 1 s ; TT : dispositif différentiel nécessaire ; IT : le
+  second défaut, sous U ou, avec un neutre distribué, sous U0), la tenue k²S² des
+  câbles, la sélectivité avec l'appareil amont (totale / partielle jusqu'à un courant)
+  d'après la table de coordination du fabricant, les fusibles gG dans un rapport de 1,6,
+  l'énergie de préarc d'un fusible amont ou les bandes temps-courant ; la protection
+  d'accompagnement de la table de coordination couvre un pouvoir de coupure trop faible.
+  Les tables de coordination (limites de sélectivité et d'accompagnement en kA par
+  référence d'article) se modifient dans la fenêtre et avec `coordination_table`.
   Rapports *Court-circuit et coupure*, *Sélectivité* (avec sa base) ;
 - *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
   transformateurs du réseau avec puissance active / apparente et courant (`Power`,

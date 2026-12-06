@@ -5,6 +5,7 @@
 use crate::session::Session;
 use crate::{args, mcp, parts_server, tools, vault};
 use openecraft_i18n::{tr, tr_fmt, Lang};
+use serde_json::json;
 
 /// Tools that only make sense in an MCP session, which keeps the project in memory.
 const SESSION_ONLY: [&str; 2] = ["undo", "redo"];
@@ -88,8 +89,17 @@ pub fn run(argv: &[String]) -> Result<String, String> {
                 let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
                 session.open(path)?;
             }
+            // A folder changed since this app wrote it (a merge, a pull): the files and
+            // the data check as read, before the command writes the folder.
+            let mut changed = json!({});
+            tools::project::add_changed(&session, &mut changed)?;
             let mut result = tools::call(&mut session, tool, &params)?;
             session.write_back()?;
+            if let (Some(found), serde_json::Value::Object(out)) = (changed.as_object().filter(|c| !c.is_empty()), &mut result) {
+                out.extend(found.clone());
+            } else if changed.as_object().is_some_and(|c| !c.is_empty()) {
+                eprintln!("{changed}");
+            }
             tools::tidy(&mut result);
             Ok(match result {
                 serde_json::Value::String(text) => format!("{text}\n"),

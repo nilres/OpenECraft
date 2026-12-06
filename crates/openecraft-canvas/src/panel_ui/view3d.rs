@@ -950,15 +950,15 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
     let in_view = visible_objects(scene, camera, rect);
     let shown: Vec<usize> = (0..scene.objects.len()).filter(|&i| in_view[i]).collect();
     let boxes: Vec<(V3, V3)> = shown.iter().map(|&i| scene.objects[i]).collect();
-    // Screen rectangles of the objects; `None` when a corner is behind the eye.
-    let rects: Vec<Option<Rect>> = scene
-        .objects
-        .iter()
-        .zip(&in_view)
-        .map(|(&(lo, hi), &seen)| {
-            if !seen {
+    // Screen rectangles of the objects, of the boxes widened to their faces like the
+    // culling (a model sticking out of its box may cover a neighbour); `None` when a
+    // corner is behind the eye.
+    let rects: Vec<Option<Rect>> = (0..scene.objects.len())
+        .map(|i| {
+            if !in_view[i] {
                 return Some(Rect::NOTHING); // touches no cell, hides nothing
             }
+            let (lo, hi) = scene.reach_of(i);
             screen_rect(camera, rect, lo, hi)
         })
         .collect();

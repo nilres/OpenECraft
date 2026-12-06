@@ -35,6 +35,7 @@
 0 = typical value of the rated power	0 = typiskt värde för märkeffekten
 0: no wrapping	0: ingen radbrytning
 1 cable duct	1 kabelkanal
+1 connection drawn automatically	1 förbindelse ritad automatiskt
 1 device	1 enhet
 1 door	1 dörr
 1 project on the server	1 projekt på servern
@@ -113,6 +114,7 @@ Add filter	Lägg till filter
 Add folder…	Lägg till mapp…
 Add group	Lägg till grupp
 Add missing parts of the example catalog	Lägg till saknade artiklar från exempelkatalogen
+Add pane	Lägg till panel
 Add part…	Lägg till artikel…
 Add profile for this connector	Lägg till profil för den här anslutningen
 Add rule	Lägg till regel
@@ -239,6 +241,7 @@ At the top level	På översta nivån
 Attach an enclosure here	Bygg ihop en kapsling här
 Author	Författare
 Auto-connect	Autoanslut
+Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autoanslut hittade ingen fri anslutningspunkt mitt emot dess armar: rita de saknade ledarna till det, eller placera det i linje med fria anslutningspunkter
 Auto-connect selection	Autoanslut markering
 Autodesk Vault	Autodesk Vault
 Automatic (from the potential definition)	Automatisk (från potentialdefinitionen)
@@ -324,6 +327,7 @@ Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Card	Kort
 Cards without station: {}	Kort utan station: {}
 Cell temperatures of the strings	Celltemperaturer för strängarna
+Centre	Mitten
 Chain: outgoing points to the next page, incoming points to the previous one	Kedja: utgående punkter till nästa sida, inkommande till föregående
 Change project properties of the selected projects	Ändra projektegenskaper för de markerade projekten
 Change request	Ändringsbegäran
@@ -469,6 +473,8 @@ Columns × rows	Kolumner × rader
 Columns, filter, sort order and rows of the report pages	Kolumner, filter, sorteringsordning och rader på rapportsidorna
 Columns: {}	Kolumner: {}
 Comma	Kommatecken
+Command line	Kommandorad
+Command…	Kommando…
 Comment #{} – {} {}	Kommentar #{} – {} {}
 Comment on the current page	Kommentera aktuell sida
 Comments ({} open)	Kommentarer ({} öppna)
@@ -576,11 +582,11 @@ DC leads	DC-ledare
 DRAFT	UTKAST
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	UTKAST, FÖR GODKÄNNANDE och GODKÄND på det aktuella språket; inget när det har släppts
 DWG import failed: {}	DWG-importen misslyckades: {}
-DWG imported as page {}: {} lines, {} texts	DWG importerad som sida {}: {} linjer, {} texter
-DWG imported as page {}: {} lines, {} texts (not imported: {})	DWG importerad som sida {}: {} linjer, {} texter (inte importerat: {})
+DWG imported as page {}: {} drawing elements, {} texts	DWG importerad som sida {}: {} ritelement, {} texter
+DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importerad som sida {}: {} ritelement, {} texter (inte importerat: {})
 DXF import failed: {}	DXF-importen misslyckades: {}
-DXF imported as page {}: {} lines, {} texts	DXF importerad som sida {}: {} linjer, {} texter
-DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importerad som sida {}: {} linjer, {} texter (inte importerat: {})
+DXF imported as page {}: {} drawing elements, {} texts	DXF importerad som sida {}: {} ritelement, {} texter
+DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importerad som sida {}: {} ritelement, {} texter (inte importerat: {})
 Dash-dot	Streckprickad
 Dashed	Streckad
 Dead	Spänningslös
@@ -757,7 +763,7 @@ Draw inner walls	Rita innerväggar
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen: klicka på hörnen, på det första eller tryck Enter för att stänga; alla byggnader måste ligga innanför
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen; alla byggnader måste ligga innanför
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rita sidan själv: grafik för varje sida och en radritning som upprepas för varje rad; texter använder kolumnerna som platshållare
-Draw the three wires of the T-junction to it: one in its direction and two across	Rita T-styckets tre ledare till det: en i dess riktning och två tvärs över
+Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rita T-styckets tre ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rita hörnets två ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter
 Draw walls	Rita väggar
 Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points	Rita ledare i alla fyra riktningar till den, eller slå på automatisk anslutning och placera den vänd mot fria anslutningspunkter
@@ -767,7 +773,7 @@ Drawing area {} x {} mm, column width {} mm	Ritområde {} x {} mm, kolumnbredd {
 Drawing as new page	Ritning som ny sida
 Drawn as a connection dot; the routing stays	Ritas som en förbindelsepunkt; dragningen behålls
 Drawn form	Ritat formulär
-Draws the strip with its terminals and jumpers, or the cables with their cores, instead of a table; the columns of the form are not used	Ritar plintraden med dess plintar och byglar, eller kablarna med deras ledare, i stället för en tabell; formulärets kolumner används inte
+Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Ritar plintraden med dess plintar och byglar, kablarna med deras ledare, eller kopparskenorna för verkstaden, i stället för en tabell; formulärets kolumner används inte
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Ritar symbolen större eller mindre; dess texter behåller sin storlek och anslutna ledningar följer med
 Drilling list (CSV)	Borrlista (CSV)
 Drilling list of this face (CSV)	Borrlista för den här ytan (CSV)
@@ -1533,7 +1539,7 @@ Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 Not a page template file: {}	Inte en sidmallsfil: {}
-Not a point: type x y, @dx dy or @length<angle	Ingen punkt: skriv x y, @dx dy eller @length<angle
+Not a point: type x y, @dx dy or @length<angle	Ingen punkt: skriv x y, @dx dy eller @längd<vinkel
 Not a symbol library: {}	Inte ett symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Inte ändrad, låset nekades: {}. Din version sparas i fönstret Projektserver.
 Not changed: {}	Inte ändrad: {}
@@ -2609,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Dubbla ändhylsor där tv
 Two fingers	Två fingrar
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Två blad, vart och ett med gångjärn i sin ytterkant; utrustning på dörren följer bladet under dess mitt
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Här måste två ledare mötas i rät vinkel. Med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det.
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, @dx dy relativt till den senaste punkten eller @length<angle (grader); det fungerar som ett klick med det aktuella verktyget
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Skriv ett kommando från redigeraren eller en plugin med dess namn eller ett kort alias (l linje, rec rektangel, sa spara) i statusfältet och tryck på Retur
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, @dx dy relativt till den senaste punkten eller @längd<vinkel (grader); det fungerar som ett klick med det aktuella verktyget
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Gränssnittets skala
 Understood	Uppfattat
@@ -2995,6 +3002,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern
 {} is not an enclosure: only enclosures can be dropped here	{} är ingen kapsling: här kan bara kapslingar släppas
+{} is not available now	{} är inte tillgängligt nu
 {} is not in the disk image	{} finns inte i skivavbilden
 {} is not in the parts database yet: import it, then drag it here	{} finns inte i artikeldatabasen än: importera den och dra den sedan hit
 {} is not made for wall mounting: place it on a mounting rail	{} är inte avsedd för väggmontage: placera den på en skena

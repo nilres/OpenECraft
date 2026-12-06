@@ -177,6 +177,9 @@ pub struct Fault {
     pub trip_current: f32,
     /// Longest disconnection time at the lowest fault current, s.
     pub time: f32,
+    /// The lowest fault current lies beyond the curve of a fuse: it disconnects in
+    /// less than `time`, the shortest time of the curve.
+    pub beyond_curve: bool,
     /// Rated residual current of a residual current device protecting the circuit, mA.
     pub residual: Option<f32>,
     /// TT system without a residual current device: the earth fault loop is unknown.
@@ -438,6 +441,7 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
                 limit: Some(limit),
                 trip_current,
                 time,
+                beyond_curve: p.beyond_curve(ik_min_end),
                 residual: c.residual,
                 needs_rcd: tt && c.residual.is_none(),
                 energy,

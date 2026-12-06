@@ -11,8 +11,14 @@ avec des signets par page, des références croisées et des lignes de rapport c
 (les liens vers des pages non incluses sont supprimés) ; les textes au-delà du Latin-1
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles,
-**DXF** (R12, calques par type) et **DWG** (AutoCAD 2004, le même dessin) par page ou
-toutes les pages côte à côte, SVG par page, HTML imprimable, liste de fils pour la
+**DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
+types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
+toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
+présentation de l'espace papier par page, nommée d'après la page, avec son format de
+papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
+avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
+attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
+place), SVG par page, HTML imprimable, liste de fils pour la
 production (CSV avec numéros de fil, extrémités, couleur, section, longueur routée,
 longueur de dénudage et terminaison des deux extrémités (embout selon DIN 46228-4,
 embout double, cosse à oeil, à fourche, à broche, languette mâle ou clip femelle)
@@ -40,7 +46,15 @@ les modèles 3D de leurs articles.
 **Import DXF / DWG** (*Fichier › Import › Importer un DXF / DWG comme page…*) : les anciens dessins comme graphiques
 sur une nouvelle page de schéma – lignes, polylignes, cercles, arcs, ellipses,
 splines, textes, MTEXT, références de blocs et cotes, dans leurs unités, réduits à la
-zone de dessin lorsqu'ils sont plus grands. Les fichiers DWG d'AutoCAD R12 … 2018 sont
+zone de dessin lorsqu'ils sont plus grands. Les cercles, les arcs et les ellipses
+entières restent de telles formes, une polyligne une polyligne (ses renflements des
+arcs), les splines et les parties d'ellipses deviennent des polylignes le long de la
+courbe ; les calques du dessin deviennent des calques du projet avec leur état
+(désactivé ou gelé : masqué, verrouillé, non tracé) et leur couleur, le calque 0 le
+calque par défaut ; les éléments sur le calque 0 d'un bloc prennent le calque de la
+référence de bloc, et un calque du projet du même nom dans une autre casse reçoit ses
+éléments. Un dessin exporté par OpenECraft ramène ses éléments sur les calques du
+projet dont ils viennent. Les fichiers DWG d'AutoCAD R12 … 2018 sont
 lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/acadrust),
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.

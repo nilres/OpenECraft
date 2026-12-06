@@ -94,3 +94,12 @@ fn windows_of_projects_stay_when_the_workspace_changes_and_do_not_come_back_at_s
     assert_eq!(next.list.len(), 1);
     assert_eq!(next.list[0].project(), Some(a));
 }
+
+#[test]
+fn the_project_server_and_the_vault_show_the_main_project() {
+    let (mut projects, windows, _main, a) = two_projects();
+    projects.focus(&windows, windows.of_project(a));
+    assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::Reports)), a);
+    assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::ProjectServer)), MAIN, "they save and check in the main project");
+    assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::Vault)), MAIN);
+}

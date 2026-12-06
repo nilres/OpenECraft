@@ -76,7 +76,7 @@ impl App {
                 self.command_line_field(ui);
                 ui.separator();
             } else {
-                // Narrow windows: the field opens from a button, also for Ctrl + Space.
+                // Narrow windows: the field opens from a button, also for Ctrl + Shift + K.
                 let r = icons::button(ui, Icon::Terminal, tr("Command…"));
                 if self.search.line_focus {
                     egui::Popup::open_id(ui.ctx(), egui::Popup::default_response_id(&r));

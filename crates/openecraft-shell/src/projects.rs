@@ -5,7 +5,7 @@
 //! the window in front, so they follow it. No UI code: `app/project_windows_ui.rs`
 //! keeps the state of each project.
 
-use crate::dock::Pane;
+use crate::dock::{Pane, ToolPane};
 use crate::pane_windows::PaneWindows;
 
 /// The project of the main window.
@@ -51,12 +51,13 @@ impl Projects {
     }
 
     /// The project a pane shows. The page is the main project's, the page of a project
-    /// window that project's; a pane in a window of a project shows it, any other pane
-    /// the project in front.
+    /// window that project's; the project server and the vault belong to the main
+    /// project; a pane in a window of a project shows it, any other pane the project in
+    /// front.
     pub fn shown(&self, windows: &PaneWindows, pane: Pane) -> u32 {
         match pane {
             Pane::Project(n) => n,
-            Pane::Page => MAIN,
+            Pane::Page | Pane::Tool(ToolPane::ProjectServer | ToolPane::Vault) => MAIN,
             _ => windows.find(pane).and_then(|id| windows.get(id)).and_then(|w| w.project()).unwrap_or(self.front),
         }
     }

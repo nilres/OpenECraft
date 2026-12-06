@@ -792,7 +792,7 @@ fn wires_go_into_the_openings_of_generated_connection_points() {
     // The generated connection points of the demo lie on the upper and lower edges of
     // their devices: the wire drawn to one starts in its opening and leaves it along its
     // axis, up or down at its height (its first millimetres out of the device), not
-    // straight back to the plate along the device.
+    // straight back to the plate along the device. Links of one device are not drawn.
     use openecraft_core::parts::vec3::{dist, dot, scale, sub};
     let prj = openecraft_core::sample::demo_project();
     let an = Analysis::build(&prj);
@@ -801,7 +801,7 @@ fn wires_go_into_the_openings_of_generated_connection_points() {
     let shown = ui.shown_3d(&prj, 0);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
     let mut checked = 0;
-    for (wi, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.enclosure == 0 && w.door == (None, None)) {
+    for (wi, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.enclosure == 0 && w.door == (None, None) && !w.links_one_device()) {
         let segs: Vec<([f32; 3], [f32; 3])> = scene.picks.iter().filter(|p| matches!(p.2, routing_ui::RouteRef::Wire(i) if i == wi)).map(|p| (p.0, p.1)).collect();
         for (t, axis, kind) in [(w.terminals.0, w.axes.0, w.ends.0), (w.terminals.1, w.axes.1, w.ends.1)] {
             let Some(t) = t.filter(|_| kind == panel::EndKind::Generated) else { continue };
@@ -3068,7 +3068,8 @@ pub(super) fn field_of_boxes(n: usize) -> scene3d::Scene3d {
             s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None });
         }
     }
-    s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.objects);
+    s.reach = scene3d::reach(&s.objects, &s.faces);
+    s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
     s.index_picks();
     s
 }
@@ -3449,4 +3450,57 @@ fn the_tool_of_a_mounting_plane_outlines_it_under_the_pointer_and_a_click_places
     click(&mut ui, &mut prj, at);
     assert_eq!((ui.selected_plane, frame(&mut ui, &mut prj, vec![])), (Some(id), 13));
     assert_eq!(prj.layout.enclosures[0].planes.len(), 1);
+}
+
+#[test]
+fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
+    // Object 0 is long along the view and nearer to the eye; its far centre puts it first
+    // by distance. Its model sticks out in front of object 1: the item boxes are apart on
+    // the screen, the faces of 0 are not.
+    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace {
+        pts,
+        n: 4,
+        normal: [0.0, 0.0, -1.0],
+        color: egui::Color32::GRAY,
+        layer: scene3d::EQUIPMENT,
+        side: None,
+        obj: Some(obj),
+        item: Some((0, obj as u64)),
+        outline: true,
+        decal: false,
+        pv: None,
+    };
+    let front = |x0: f32, x1: f32, y0: f32, y1: f32, z: f32| [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+    let mut scene = scene3d::Scene3d::default();
+    scene.objects = vec![([0.0, 0.0, 0.0], [20.0, 20.0, 400.0]), ([60.0, 0.0, 40.0], [80.0, 20.0, 60.0])];
+    scene.ducts = vec![false, false];
+    scene.faces = vec![face(front(0.0, 20.0, 0.0, 20.0, 0.0), 0), face(front(20.0, 70.0, 5.0, 15.0, 30.0), 0), face(front(60.0, 80.0, 0.0, 20.0, 40.0), 1)];
+    scene.reach = scene3d::reach(&scene.objects, &scene.faces);
+    scene.bvh = openecraft_core::parts::bvh::Bvh::build(&scene.reach);
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    let camera = gpu3d::Camera { eye: [10.0, 10.0, -200.0], right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f: 1000.0 };
+    let screen = |(lo, hi): (vec3::V3, vec3::V3)| view3d::screen_rect(&camera, rect, lo, hi).unwrap();
+    assert!(!screen(scene.objects[0]).intersects(screen(scene.objects[1])), "the item boxes are apart");
+    assert!(screen(scene.reach[0]).intersects(screen(scene.objects[1])));
+    let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+    let at = |obj: u64| prims.iter().position(|p| matches!(p, view3d::Prim::Face { item: Some((0, o)), .. } if *o == obj)).unwrap();
+    assert!(at(1) < at(0), "object 1 is painted before the model of object 0 that covers it");
+}
+
+#[test]
+fn a_link_of_one_device_is_drawn_in_3d_only_when_selected() {
+    // The conveyor's link between the auxiliary contacts -K1:53 and -K1:83 is not
+    // drawn in the ducts; selected in the wire list or the checklist it is, and can be
+    // picked there.
+    let prj = openecraft_core::sample::example("conveyor").unwrap();
+    let an = Analysis::build(&prj);
+    let link = an.wiring.iter().position(|w| w.links_one_device()).expect("a link of one device");
+    let k = an.wiring[link].enclosure;
+    let mut ui = PanelUi { enclosure: k, show_wires: true, ..Default::default() };
+    let ctx = egui::Context::default();
+    let shown = ui.shown_3d(&prj, k);
+    let picked = |scene: &scene3d::Scene3d| scene.picks.iter().any(|(_, _, t)| matches!(t, routing_ui::RouteRef::Wire(i) if *i == link));
+    assert!(!picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));
+    ui.selected_wire = Some((an.wiring[link].from.clone(), an.wiring[link].to.clone()));
+    assert!(picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));
 }

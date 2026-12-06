@@ -1,7 +1,7 @@
 use super::*;
 use crate::parts_server::Server;
 use openecraft_client::{ehttp, Endpoint, PortalKind};
-use crate::testing::{part, run, session_with, temp_dir, FakeServer, URL};
+use crate::testing::{new_session, part, run, session_with, temp_dir, FakeServer, URL};
 use openecraft_parts::to_csv;
 
 fn server() -> FakeServer {
@@ -52,8 +52,48 @@ fn changes_need_the_token() {
 }
 
 #[test]
+fn changes_go_only_to_a_server_the_user_chose() {
+    let dir = temp_dir("parts-chosen");
+    let srv = server();
+    let mut s = session_with(&srv);
+    s.server.chosen = false;
+    let file = dir.join("company.csv");
+    std::fs::write(&file, to_csv(&[part("ACME.N1", "New")])).unwrap();
+    let path = file.to_str().unwrap();
+    let err = run(&mut s, "parts_import", json!({ "path": path })).unwrap_err();
+    assert!(err.starts_with("No parts server chosen") && err.contains(URL), "{err}");
+    assert!(run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X1" } })).unwrap_err().starts_with("No parts server chosen"));
+    assert!(run(&mut s, "parts_delete", json!({ "number": "ACME.K1" })).unwrap_err().starts_with("No parts server chosen"));
+    assert!(run(&mut s, "parts_catalog_save", json!({ "catalog": { "name": "ACME 2026" } })).unwrap_err().starts_with("No parts server chosen"));
+    assert!(run(&mut s, "parts_compact", json!({ "keep": 1 })).unwrap_err().starts_with("No parts server chosen"));
+    assert_eq!(srv.parts.borrow().len(), 3, "nothing was sent");
+    assert!(srv.catalogs.borrow().is_empty());
+    // Reading keeps the preset server; neither a password nor a token is sent to it.
+    assert_eq!(run(&mut s, "parts_search", json!({ "group": "Fuses" })).unwrap()["source"], "server");
+    let token = s.server.endpoint.token.clone();
+    let err = run(&mut s, "parts_connect", json!({ "user": "admin", "password": "secret" })).unwrap_err();
+    assert!(err.starts_with("No parts server chosen: sign-in data") && err.contains(URL), "{err}");
+    assert!(run(&mut s, "parts_connect", json!({ "token": "other" })).unwrap_err().starts_with("No parts server chosen: sign-in data"));
+    assert_eq!(s.server.endpoint.token, token);
+    run(&mut s, "parts_connect", json!({ "url": URL })).unwrap();
+    assert_eq!(run(&mut s, "parts_import", json!({ "path": path })).unwrap()["imported"], 1);
+    assert_eq!(srv.parts.borrow().len(), 4);
+}
+
+#[test]
+fn the_url_of_a_sign_in_with_cloudflare_access_names_the_server() {
+    let srv = server();
+    let mut s = session_with(&srv);
+    s.server.chosen = false;
+    assert!(run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X6" } })).unwrap_err().starts_with("No parts server chosen"));
+    run(&mut s, "parts_sign_out_access", json!({ "url": URL })).unwrap();
+    run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X6" } })).unwrap();
+    assert!(srv.parts.borrow().iter().any(|p| p.number == "ACME.X6"));
+}
+
+#[test]
 fn unreachable_server() {
-    let mut s = Session::new(Server { endpoint: Endpoint { url: "http://elsewhere".into(), token: String::new() }, kind: PortalKind::OpenECraft, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(server()) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: "http://elsewhere".into(), token: String::new() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(server()) });
     // Without the server the parts of the project and the built-in catalog are searched.
     let hits = run(&mut s, "parts_search", json!({ "query": "CBL 4G1.5" })).unwrap();
     assert_eq!(hits["source"], "local");
@@ -283,7 +323,7 @@ impl crate::parts_server::Transport for Portal {
 
 #[test]
 fn eplan_data_portal() {
-    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "admin".into() }, kind: PortalKind::OpenECraft, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(Portal) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "admin".into() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(Portal) });
     assert!(run(&mut s, "parts_connect", json!({ "kind": "Eplan" })).is_err(), "no token");
     let v = run(&mut s, "parts_connect", json!({ "kind": "eplan", "token": "secret" })).unwrap();
     assert_eq!((v["kind"].as_str(), v["url"].as_str(), v["info"]["parts"].as_u64()), (Some("Eplan"), Some("https://dataportal.eplan.com/api"), Some(1)));
@@ -344,7 +384,7 @@ fn eplan_uses_shared_pat_without_caching_it_or_requiring_a_token_argument() {
         fn forget(&self, _: &str) -> Result<bool, openecraft_client::credentials::CredentialError> { panic!("MCP must not delete credentials") }
     }
     let saved = std::sync::Arc::new(std::sync::Mutex::new("secret".to_string()));
-    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: String::new() }, kind: PortalKind::OpenECraft, transport: Box::new(Portal), credentials: Box::new(SharedCredentials(saved.clone())) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: String::new() }, kind: PortalKind::OpenECraft, chosen: true, transport: Box::new(Portal), credentials: Box::new(SharedCredentials(saved.clone())) });
     run(&mut s, "parts_connect", json!({ "kind": "Eplan" })).unwrap();
     assert!(s.server.endpoint.token.is_empty(), "the shared PAT is not cached as an explicit override");
     *saved.lock().unwrap() = "rotated-invalid-pat".into();
@@ -355,6 +395,104 @@ fn eplan_uses_shared_pat_without_caching_it_or_requiring_a_token_argument() {
     assert!(run(&mut s, "parts_connect", json!({})).is_err());
     run(&mut s, "parts_connect", json!({ "token": "secret" })).unwrap();
     assert!(saved.lock().unwrap().is_empty(), "MCP does not persist explicit session credentials");
+}
+
+#[test]
+fn symbol_definitions_of_a_project_export_are_added_and_refreshed() {
+    let dir = temp_dir("eplan-definitions");
+    let export = |y: &str| {
+        format!(
+            r#"<EplanPxfRoot Name="Plant" Type="Project"><ESymLib Name="LAMPS" ID="0"/>
+<O46 A1="46/1"><O20 A1="20/1" A241="LMP" A242="5"><O45 A1="45/1"><S48x823 A861="0" A862="0/{y}" A863="1"/><S48x823 A861="1" A862="0/-4" A863="4"/></O45></O20></O46></EplanPxfRoot>"#
+        )
+    };
+    let file = dir.join("plant.epj");
+    std::fs::write(&file, export("4")).unwrap();
+    let mut s = new_session();
+    let path = file.to_str().unwrap();
+    // Without a list: the symbols the project names, here none.
+    assert!(run(&mut s, "import_eplan_symbols", json!({ "path": path })).is_err());
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": path, "symbols": "LAMPS/5,LAMPS/9" })).unwrap();
+    assert_eq!((r["added"].clone(), r["replaced"].clone()), (json!(1), json!([])));
+    assert_eq!(r["keys"], json!(["user:eplan-lib:LAMPS:5:0"]));
+    assert_eq!(r["not_found"], json!(["LAMPS/9"]));
+    // The definitions of the project are kept unless they are read again on request; a
+    // changed definition then replaces the one of its key.
+    std::fs::write(&file, export("6")).unwrap();
+    assert!(run(&mut s, "import_eplan_symbols", json!({ "path": path })).is_err());
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": path, "refresh": true })).unwrap();
+    assert_eq!((r["added"].clone(), r["replaced"].clone()), (json!(0), json!(["user:eplan-lib:LAMPS:5:0"])));
+    let symbols = &s.legacy_mut().unwrap().symbols;
+    let lamp: Vec<_> = symbols.iter().filter(|d| d.key == "user:eplan-lib:LAMPS:5:0").collect();
+    assert_eq!(lamp.len(), 1);
+    assert_eq!(lamp[0].pins[0].pos, openecraft_core::geom::p(0.0, -6.0));
+    assert!(run(&mut s, "import_eplan_symbols", json!({ "path": path, "symbols": "LAMPS" })).is_err());
+    // Known by its content: the same export saved as XML, in UTF-16 as EPLAN writes it.
+    let xml = dir.join("plant.xml");
+    let utf16: Vec<u8> = [0xFF, 0xFE].into_iter().chain(export("4").encode_utf16().flat_map(u16::to_le_bytes)).collect();
+    std::fs::write(&xml, utf16).unwrap();
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": xml.to_str().unwrap(), "symbols": "LAMPS/5" })).unwrap();
+    assert_eq!((r["replaced"].clone(), r["keys"].clone()), (json!(["user:eplan-lib:LAMPS:5:0"]), json!(["user:eplan-lib:LAMPS:5:0"])));
+}
+
+#[test]
+fn a_folder_of_eplan_macros_is_imported_file_by_file() {
+    struct Remove(Vec<std::path::PathBuf>);
+    impl Drop for Remove {
+        fn drop(&mut self) {
+            for dir in &self.0 {
+                let _ = std::fs::remove_dir_all(dir);
+            }
+        }
+    }
+    let dir = temp_dir("eplan-macros");
+    let empty = temp_dir("eplan-no-macros");
+    let _remove = Remove(vec![dir.clone(), empty.clone()]);
+    let write = |name: &str, text: &str| {
+        let file = dir.join(name);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    };
+    let coil = r#"<EplanPxfRoot Name="Coil" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><O4><O26><S31x5 A532="4/0"/></O26></O4></MacroVariant></EplanPxfRoot>"#;
+    write("a/coil.ema", coil);
+    // A body of 214 x 158 x 40 mm.
+    let stream = "#,1,1{20,2,16,1>{}{}9,4,0/0/-36,214/0/-36,214/158/4,0/158/4,0,1,84,2,16842751,*,2,0,3,1,4,2,5,0,3,2,5,3,6,2,0,0,0,0,0,0,0,0,0,0,0,0,0}";
+    let box_3d = format!(r#"<EplanPxfRoot Name="Box_3D" Type="WindowMacro"><MacroVariant MacroFuncType="10" VariantId="0" ReferencePoint="0/0/0"><O161 A1="161/1"><Stream Id="62491">{stream}</Stream></O161><O180 A1="180/2" R9="161/1" A2482="0/0/0" A2483="1/0/0" A2484="0/1/0"/></MacroVariant></EplanPxfRoot>"#);
+    write("b/box_3D.ema", &box_3d);
+    // A macro of the same name in another folder is a symbol of its own.
+    write("z/coil.ema", &coil.replace("A532=\"4/0\"", "A532=\"8/0\""));
+    write("bad.ema", "not a macro");
+    // Above 64 MiB a file is not read (a sparse file: nothing is written).
+    std::fs::File::create(dir.join("big.ema")).unwrap().set_len(65 << 20).unwrap();
+    let mut s = new_session();
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": dir.to_str().unwrap() })).unwrap();
+    assert_eq!(r["added"], 2);
+    let files = r["files"].as_array().unwrap();
+    assert_eq!(files.iter().map(|f| f["file"].as_str().unwrap()).collect::<Vec<_>>(), ["a/coil.ema", "b/box_3D.ema", "bad.ema", "big.ema", "z/coil.ema"]);
+    assert_eq!((files[0]["added"].clone(), files[0]["variants"][0]["graphics"].clone()), (json!(1), json!(1)));
+    assert_eq!(files[1]["model_3d"]["size"], json!([214.0, 158.0, 40.0]));
+    assert!(files[2]["error"].is_string());
+    assert!(files[3]["error"].as_str().unwrap().contains("64 MiB"));
+    assert_eq!(files[4]["added"], 1);
+    let keys = [&files[0], &files[4]].map(|f| f["variants"][0]["key"].as_str().unwrap().to_owned());
+    assert_ne!(keys[0], keys[1]);
+    let symbols = &s.legacy_mut().unwrap().symbols;
+    assert!(keys.iter().all(|key| symbols.iter().any(|sym| &sym.key == key && sym.name.starts_with("Coil"))));
+    // A single macro above 64 MiB is not read either.
+    let big = dir.join("big.ema");
+    let error = run(&mut s, "import_eplan_symbols", json!({ "path": big.to_str().unwrap() })).unwrap_err();
+    assert!(error.contains("64 MiB"));
+    // On its own with a part of the project, the 3D macro gives the part its model.
+    s.legacy_mut().unwrap().parts.push(part("ACME.BOX", "Enclosures"));
+    let path = dir.join("b/box_3D.ema");
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": path.to_str().unwrap(), "part": "ACME.BOX" })).unwrap();
+    assert_eq!(r["model_3d"]["part"], "ACME.BOX");
+    let model = s.legacy_mut().unwrap().parts[0].model_3d.clone().expect("the part has the model");
+    assert_eq!(model.size(), [214.0, 158.0, 40.0]);
+    assert!(run(&mut s, "import_eplan_symbols", json!({ "path": path.to_str().unwrap(), "part": "ACME.OTHER" })).is_err());
+    // A folder without window macros says so.
+    let error = run(&mut s, "import_eplan_symbols", json!({ "path": empty.to_str().unwrap() })).unwrap_err();
+    assert_eq!(error, "The folder has no EPLAN window macros");
 }
 
 #[test]
@@ -371,7 +509,7 @@ fn changes_use_the_sign_in_saved_by_the_editor() {
         fn save_sign_in(&self, _: &str, _: &str) -> Result<bool, openecraft_client::credentials::CredentialError> { panic!("MCP must not save credentials") }
     }
     let srv = server();
-    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: String::new() }, kind: PortalKind::OpenECraft, credentials: Box::new(SavedSignIn), transport: Box::new(srv.clone()) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: String::new() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(SavedSignIn), transport: Box::new(srv.clone()) });
     run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X2", "description": "Saved sign-in" } })).unwrap();
     assert!(srv.parts.borrow().iter().any(|p| p.number == "ACME.X2"));
     assert!(s.server.endpoint.token.is_empty(), "the saved sign-in is not cached as an explicit token");
@@ -401,7 +539,7 @@ fn requests_use_the_sign_in_with_cloudflare_access() {
     let store = AccessGrant(std::sync::Mutex::new(Some(serde_json::to_string(&grant).unwrap())));
     let srv = server();
     // A token of the server itself (OPENECRAFT_TOKEN) gives way to the sign-in.
-    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, credentials: Box::new(store), transport: Box::new(srv.clone()) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(store), transport: Box::new(srv.clone()) });
     run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X3", "description": "Cloudflare Access" } })).unwrap();
     assert!(srv.parts.borrow().iter().any(|p| p.number == "ACME.X3"));
     assert_eq!(run(&mut s, "parts_sign_out_access", json!({})).unwrap()["removed"], true);
@@ -418,25 +556,27 @@ fn a_refusal_of_cloudflare_access_says_how_to_sign_in() {
             Ok(ehttp::Response { url: request.url.clone(), ok: false, status: 401, status_text: String::new(), headers, bytes: b"Missing or invalid access token".to_vec() })
         }
     }
-    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(Access) });
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(Access) });
     let err = run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X5" } })).unwrap_err();
     assert!(err.contains("parts_sign_in_access"), "{err}");
     let found = run(&mut s, "parts_search", json!({ "query": "x" })).unwrap();
     assert!(found["server_error"].as_str().unwrap_or_default().contains("parts_sign_in_access"), "{found}");
 }
 
+/// An EPLAN macro of one symbol.
+fn ema(name: &str) -> String {
+    format!(
+        r#"<EplanPxfRoot Name="{name}" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+        <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
+        </O26></O4></MacroVariant></EplanPxfRoot>"#
+    )
+}
+
 /// A folder with an EPLAN parts XML of several parts, each with its macro (two share
 /// one): `known` (order number, manufacturer) is a part of a shipped catalog under
 /// another number, one number is listed twice.
 fn article(dir: &std::path::Path, known: (&str, &str)) -> std::path::PathBuf {
-    let ema = |name: &str| {
-        format!(
-            r#"<EplanPxfRoot Name="{name}" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
-            <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
-            <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
-            </O26></O4></MacroVariant></EplanPxfRoot>"#
-        )
-    };
     for name in ["a", "b", "c"] {
         std::fs::write(dir.join(format!("{name}.ema")), ema(name)).unwrap();
     }
@@ -500,4 +640,28 @@ fn an_article_is_imported_in_pieces_as_it_was_at_once() {
     assert_eq!((&pieces["imported"], &pieces["merged"], &pieces["renamed"]), (&whole["imported"], &whole["merged"], &whole["renamed"]));
     assert_eq!(in_pieces, parts);
     assert_eq!(pieces_files, files);
+}
+
+#[test]
+fn a_catalog_of_many_small_parts_is_imported_with_few_requests() {
+    // A family of parts sharing one macro, as vendor catalogs list them.
+    let dir = temp_dir("parts-family");
+    // 100 kB: the macros of the family come to more than a piece of the parts.
+    std::fs::write(dir.join("family.ema"), ema("family") + &format!("<!--{}-->", "x".repeat(100_000))).unwrap();
+    let xml: String = (0..300)
+        .map(|i| format!(r#"<part P_ARTICLE_PARTNR="FAM.{i:03}" P_ARTICLE_ORDERNR="FAMILY-{i:03}" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\family.ema"/>"#))
+        .collect();
+    let file = std::path::absolute(dir.join("Article_Data.xml")).unwrap();
+    std::fs::write(&file, format!(r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot><partsmanagement>{xml}</partsmanagement></EplanPxfRoot>"#)).unwrap();
+    let srv = server();
+    let mut s = session_with(&srv);
+    let article = openecraft_edz::folder::Article::new(&file, &std::fs::read(&file).unwrap()).unwrap();
+    let r = import_article(&mut s, article, PIECE).unwrap();
+    assert_eq!(r["imported"], 300);
+    let requests = srv.requests.borrow();
+    let count = |what: &str| requests.iter().filter(|r| r.contains(what)).count();
+    // One search for the server's copies, one upload of the parts, a file for each part.
+    assert_eq!((count("POST /search"), count("POST /import"), count("GET /parts")), (1, 1, 0), "{requests:?}");
+    assert_eq!(count("/attachments"), 300);
+    assert_eq!(requests.len(), 302);
 }

@@ -47,6 +47,32 @@ fn a_kicad_board_is_added_as_a_device() {
 }
 
 #[test]
+fn the_status_lists_page_links_by_page_and_older_links_apart() {
+    use openecraft_core::integration::DocLink;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let id = prj.new_id();
+    let mut pg = openecraft_core::model::Page::new(id, &prj.pages[0].name.clone(), "", openecraft_core::model::PageKind::Schematic);
+    pg.function = "A2".into();
+    prj.pages.push(pg);
+    let (first, name) = (prj.pages[0].id, prj.pages[0].name.clone());
+    let doc = |n: &str| DocLink { number: n.into(), ..Default::default() };
+    prj.integration.page_links.insert(first, doc("DOC-1"));
+    prj.integration.page_links.insert(id, doc("DOC-2"));
+    prj.integration.documents.insert(name.clone(), doc("OLD"));
+    prj.integration.documents.insert("99".into(), doc("GONE"));
+    let r = run(&mut s, "integration_status", json!({})).unwrap();
+    assert_eq!(r["documents"], json!([
+        {"page": name, "page_id": first, "number": "DOC-1", "revision": "", "state": ""},
+        {"page": format!("=A2/{name}"), "page_id": id, "number": "DOC-2", "revision": "", "state": ""},
+    ]));
+    assert_eq!(r["unplaced_documents"], json!([
+        {"name": name, "reason": "several_pages", "number": "OLD", "revision": "", "state": ""},
+        {"name": "99", "reason": "no_page", "number": "GONE", "revision": "", "state": ""},
+    ]));
+}
+
+#[test]
 fn kicad_symbols_are_added_and_replaced() {
     let mut s = new_session();
     let r = run(&mut s, "import_kicad_symbols", json!({ "symbols": SYMBOLS, "library": "Device" })).unwrap();

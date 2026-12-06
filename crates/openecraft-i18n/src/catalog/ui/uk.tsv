@@ -58,6 +58,8 @@ Filter (number, type, manufacturer, text …)	Фільтр (номер, тип, 
 Filter criteria	Критерії фільтра
 Fits these parts	Підходить до цих виробів
 Floor mounting	Монтаж на підлогу
+Front cutout	Фронтальний виріз
+Front cutouts	Фронтальні вирізи
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Функції, які надає виріб. Використовуються для вибору пристрою, зображення контактів (резервні контакти), перевірки проєкту та призначення позначень підключень. Позначення перелічуються в порядку підключень символу, розділені пробілами.
 Generate from function template	Створити із шаблону функцій
 Group by	Групувати за
@@ -66,6 +68,7 @@ Identifying letter of devices using this part (K, Q, S …)	Літерний к�
 Import STL / OBJ / STEP / IGES / IFC / JT…	Імпортувати STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG…	Імпортувати SVG…
 Import its model…	Імпортувати її модель…
+In the door in front of the part when it is mounted on the mounting plate	У дверцятах перед виробом, коли його встановлено на монтажній панелі
 In the door, when they differ from the cutouts	У дверцятах, якщо вони відрізняються від вирізів
 Internal values of the EPLAN part exchange (0: undefined)	Внутрішні значення обміну виробами EPLAN (0: не визначено)
 Isometric view, everything shown	Ізометричний вигляд, усе видно
