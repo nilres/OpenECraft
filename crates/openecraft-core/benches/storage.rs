@@ -11,9 +11,9 @@
 //! the first save and a save after a macro-sized edit with the writer of the storage layer
 //! (`storage::folder::write`), an open (`storage::folder::read` and every file parsed on all
 //! threads; the operating system's cache is warm, a cold open needs a reboot or a fresh
-//! share), and, when `git` is on the path, a commit, a `git status` on the clean tree and
-//! after the macro save, and a `git clone` of the folder. It measures and prints; it sets no
-//! limit. The prototypes reformat today's files: they are not the canonical writer of PR 1.
+//! share), and, when `git` is on the path, a commit, a `git gc`, a `git status` on the clean
+//! tree and after the macro save, and a `git clone` of the folder. It measures and prints; it
+//! sets no limit. The prototypes reformat today's files: they are not the canonical writer of PR 1.
 
 use openecraft_core::model::Project;
 use openecraft_core::parallel::{par_map, threads};
@@ -183,8 +183,11 @@ fn open(index: &Path) -> usize {
 fn git(dir: &Path, hooks: &Path, args: &[&str]) -> Result<f64, ()> {
     let start = Instant::now();
     // The measurement must not depend on the user's configuration: a folder owned by
-    // another account (a share), commit signing, hooks.
-    let out = Command::new("git").args(["-c", "safe.directory=*", "-c", "commit.gpgsign=false", "-c"]).arg(format!("core.hooksPath={}", hooks.display())).args(args).current_dir(dir).output();
+    // another account (a share), commit signing, hooks. No automatic gc either: above
+    // 6,700 loose objects a commit packs the repository first (in the foreground on
+    // Windows), so the commit would time a gc in some forms and not in others.
+    let config = ["safe.directory=*", "commit.gpgsign=false", "gc.auto=0", "maintenance.auto=false"];
+    let out = Command::new("git").args(config.iter().flat_map(|c| ["-c", c])).arg("-c").arg(format!("core.hooksPath={}", hooks.display())).args(args).current_dir(dir).output();
     match out {
         Ok(out) if out.status.success() => Ok(ms(start)),
         Ok(out) => {
@@ -198,9 +201,10 @@ fn git(dir: &Path, hooks: &Path, args: &[&str]) -> Result<f64, ()> {
     }
 }
 
-/// What a macro inserted on a page does: eight symbols of a page moved, ten devices
-/// changed and ten new devices, with tags spread over the range of the existing ones (the
-/// first before all of them).
+/// What a macro inserted on a page does: eight symbols of a page moved, ten devices of
+/// that page changed (spread over the kind as their tags are, not ten neighbours) and ten
+/// new devices, with tags spread over the range of the existing ones (the first before all
+/// of them).
 fn macro_edit(prj: &Project) -> Project {
     let mut edited = prj.clone();
     let half = edited.pages.len() / 2;
@@ -208,8 +212,12 @@ fn macro_edit(prj: &Project) -> Project {
     for sym in edited.pages[page].symbols.iter_mut().take(8) {
         sym.pos.x += 4.0;
     }
-    for (_, device) in edited.devices.iter_mut().take(10) {
-        device.description.push_str(" (macro)");
+    let mut on_page: Vec<String> = edited.pages[page].symbols.iter().map(|sym| sym.tag.clone()).filter(|tag| edited.devices.contains_key(tag)).collect();
+    on_page.sort_unstable();
+    on_page.dedup();
+    assert!(on_page.len() >= 10, "the page holds ten devices");
+    for tag in on_page.iter().take(10) {
+        edited.devices.get_mut(tag).expect("a device of the page").description.push_str(" (macro)");
     }
     let tags: Vec<String> = edited.devices.keys().cloned().collect();
     let template = edited.devices.values().next().cloned().expect("a device");
@@ -242,8 +250,8 @@ fn measure(pages: usize, root: &Path, hooks: &Path, has_git: bool) {
     let made = order(&files);
     let edited = storage::split(&macro_edit(&prj)).expect("split");
     println!(
-        "{:<30} {:>8} {:>8} {:>11} {:>9} {:>16} {:>10} {:>9} {:>12} {:>9}",
-        "form", "files", "MB", "first save", "open", "macro save", "commit", "status", "status saved", "clone"
+        "{:<30} {:>8} {:>8} {:>11} {:>9} {:>16} {:>10} {:>10} {:>9} {:>12} {:>9}",
+        "form", "files", "MB", "first save", "open", "macro save", "commit", "gc", "status", "status saved", "clone"
     );
     let forms = [Form::Today, Form::Lines].into_iter().chain(GROUPS.map(Form::Blocks));
     for form in forms {
@@ -266,6 +274,9 @@ fn measure(pages: usize, root: &Path, hooks: &Path, has_git: bool) {
                 .all(|args| git(&dir, hooks, &args.split(' ').collect::<Vec<_>>()).is_ok());
         let run = |args: &[&str]| if ready { git(&dir, hooks, args) } else { Err(()) };
         let commit = run(&["commit", "-q", "-m", "bench"]);
+        // Packed, as a repository is after its first maintenance: the clone below then
+        // starts from a pack in every form.
+        let gc = run(&["gc", "-q"]);
         let status = run(&["status", "--porcelain"]);
         let next = shape(&edited, form, &made);
         let changed = next.iter().filter(|(p, c)| shaped.get(*p) != Some(*c)).count() + shaped.keys().filter(|p| !next.contains_key(*p)).count();
@@ -285,7 +296,7 @@ fn measure(pages: usize, root: &Path, hooks: &Path, has_git: bool) {
             Err(())
         };
         println!(
-            "{:<30} {:>8} {:>8.1} {:>8.0} ms {:>6.0} ms {:>4} files {:>5.0} ms {:>10} {:>9} {:>12} {:>9}",
+            "{:<30} {:>8} {:>8.1} {:>8.0} ms {:>6.0} ms {:>4} files {:>5.0} ms {:>10} {:>10} {:>9} {:>12} {:>9}",
             form.name(),
             shaped.len(),
             bytes as f64 / 1e6,
@@ -294,6 +305,7 @@ fn measure(pages: usize, root: &Path, hooks: &Path, has_git: bool) {
             changed,
             save,
             cell(has_git, commit),
+            cell(has_git, gc),
             cell(has_git, status),
             cell(has_git, status_saved),
             cell(has_git, clone)

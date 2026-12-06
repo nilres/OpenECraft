@@ -22,6 +22,9 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 - `cargo bench -p openecraft-analysis --bench reads` times every built-in check and report that still reads
   everything on the 2,000-page project: the lines of `openecraft/src/conventions/reads_everything.txt`,
   slowest first
+- `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` measures the project files on disk
+  (today's split format, the line format, kind blocks) saved, opened and committed to git; no limits,
+  not run by CI, over an hour at all three sizes (`docs/architecture/storage.md`)
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;

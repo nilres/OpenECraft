@@ -462,8 +462,8 @@ is checked nightly and on request, not on every pull request. Switching to anoth
 
 `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`)
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks
-of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with git on the path, committed, cloned and
-its `git status` taken. It writes up to 70,000 files per form into the temporary folder, or into
+of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with git on the path, committed, packed
+(`git gc`), cloned and its `git status` taken. It writes up to 70,000 files per form into the temporary folder, or into
 `OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; it only
 prints and has no limits, and CI does not run it. Results and what follows from them:
 [storage.md](architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6).

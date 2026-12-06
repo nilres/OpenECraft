@@ -388,12 +388,18 @@ What is timed:
   project that was not opened from the folder; the editor's tracked save skips the comparison).
 - *Open* is `storage::folder::read` (every file read on all threads) and every file parsed as JSON on all threads,
   with a warm cache.
-- The *macro* moves 8 symbols of one page, changes 10 devices and adds 10 devices whose tags are spread over the
-  range of the existing ones (the first before all of them).
-- git runs without the user's hooks and signing; *commit* is after `git add -A`, *status* is `git status --porcelain`
-  on the clean tree / after the macro save, and *clone* is `git clone --no-local`.
+- The *macro* moves 8 symbols of one page, changes 10 devices of that page (spread over the kind as their tags are)
+  and adds 10 devices whose tags are spread over the range of the existing ones (the first before all of them).
+- git runs without the user's hooks and signing and without its automatic gc (above 6,700 loose objects a commit
+  packs the repository first, in the foreground on Windows, so it would time a gc in some forms and not in others);
+  *commit* is after `git add -A`, *gc* is `git gc` after it, *status* is `git status --porcelain` on the clean tree /
+  after the macro save, and *clone* is `git clone --no-local` of the packed repository.
 
-One run on 2026-12-06, Windows 11 on NTFS with Defender on, 24 threads, git 2.56:
+One run on 2026-12-06, Windows 11 on NTFS with Defender on, 24 threads, git 2.56, recorded before the bench turned
+off git's automatic gc and changed the devices of the macro's page: the commit of a form over 6,700 files (today's,
+the line format and blocks of 1 at 2,000 and 5,000 pages, blocks of 16 at 5,000) includes a gc, its clone starts
+from a pack and the others' from loose objects, and the ten changed devices of the macro were neighbours in one block.
+A new run fills the *gc* column and corrects these numbers:
 
 | Pages | Form | Files | MB | First save | Open | Macro save | git commit | git status clean / saved | git clone |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -424,20 +430,21 @@ One run on 2026-12-06, Windows 11 on NTFS with Defender on, 24 threads, git 2.56
   blocks of 16, and by another 1.3 to 1.8 times at 64 or 256. With reads on all threads a file still costs about
   0.5 ms to open and parse on this machine (37 s for 69,888 files), presumably mostly the virus scanner's (the Linux
   container above: 20 to 70 µs).
-- Blocks no longer shift: the ten new devices go into the last block of the kind, so a macro writes 5 to 7 files in
-  blocks against 23 files in one file per record. The macro save above is dominated by comparing the unchanged files
+- Blocks no longer shift: the ten new devices go into the last block of the kind, so a macro wrote 5 to 7 files in
+  blocks against 23 files in one file per record; with the changed devices of the macro's own page, spread over the
+  kind, a macro writes a few more blocks. The macro save above is dominated by comparing the unchanged files
   (it grows with the number of files: 37 s for today's format at 5,000 pages); the tracked save and the operation
   journal (3.26) leave only the writes.
 - git: `status` stays below 0.35 s in every form but blocks of 1 at 5,000 pages (0.6 s clean, 0.7 s after the
-  save). A commit of tens of thousands of files takes minutes on Windows (381 s for today's format at 5,000 pages),
-  of a few thousand files under half a second, with one exception: blocks of 16 at 5,000 pages took 28 s, as in the
-  run of 2026-12-05, so it is no single-run noise but is not explained yet. Clones of blocks take 2 to 20 s against
-  16 to 64 s; the clones of blocks of 64 and 256 at 5,000 pages (20 and 18 s, slower than blocks of
-  16 at the same size) were slower in the run of 2026-12-05 too and are not explained either.
+  save). A commit of tens of thousands of files takes minutes on Windows (381 s for today's format at 5,000 pages,
+  gc included), of a few thousand files under half a second. The 28 s of blocks of 16 at 5,000 pages (in the run of
+  2026-12-05 too) is git's automatic gc: its 9,062 files are the only block form over the 6,700 loose objects of
+  `gc.auto`, and `git commit` then packs the repository, in the foreground on Windows (9,062 small files: 11 s with
+  the gc, 1.2 s without, git 2.45). The same gc made its clone faster (9.8 s from a pack) than those of blocks of 64
+  and 256 (20 and 18 s from loose objects). Clones of blocks take 2 to 20 s against 16 to 64 s.
 - The canonical writer (plan PR 1) goes ahead. Blocks of 16 still take about 95 % of the gain of blocks of 256 in
   files and open (4.7 s against 2.8 s at 5,000 pages, from 37 s) and stay small enough to read in a diff, so PR 3 keeps
-  16 as planned; the 28 s commit at 5,000 pages has to be understood before PR 3 lands, and 64 is the fallback if it
-  holds. Cold opens (after a reboot), records filled with properties and a network share (`OEC_STORAGE_DIR`) are not
+  16 as planned: the 28 s commit was a gc, not a cost of the form. Cold opens (after a reboot), records filled with properties and a network share (`OEC_STORAGE_DIR`) are not
   measured yet.
 
 | Decision | Why |
