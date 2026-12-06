@@ -485,6 +485,7 @@ Compare	Sammenlign
 Compare and baselines	Sammenligning og baselines
 Compare with	Sammenlign med
 Compare with a baseline, a revision or another project file and take differences over	Sammenlign med en baseline, en revision eller en anden projektfil, og overtag forskelle
+Compartments: {}	Rum: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fuldstændig mærkning: {}\nAspekter, der mangler her, overtages fra siden (=funktion +placering) eller fra den strukturboks, symbolet ligger i.
 Concrete base	Betonfod
 Condition	Betingelse
@@ -1416,6 +1417,7 @@ Named copy of this form, for report blocks	Navngiven kopi af denne formular til 
 Navigators	Navigatorer
 Neutral exchange file…	Neutral udvekslingsfil…
 New	Ny
+New barrier	Ny afskærmning
 New block	Ny blok
 New building	Ny bygning
 New cable	Nyt kabel
@@ -1546,6 +1548,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ikke ændret: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ikke ændret: {}. Din version gemmes i ruden Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ikke tilsluttet endnu: ingen enhed, intet kabel. Vælg beskyttelsesenheden for dens gruppe.
+Not declared	Ikke angivet
 Not found: {}	Ikke fundet: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne

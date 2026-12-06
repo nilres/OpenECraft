@@ -330,6 +330,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   database with large models could not afford; the server was stopped by the system
   and the page answered with an error. The dashboard now counts the parts one at a
   time.
+- **Internal separation of assemblies** (#416): partitions and the new **barriers**
+  (covers of insulating material; *Layout space › Draw › Barrier*, `add_mounting_plane
+  kind=barrier`) divide a cabinet into compartments, drawn edge on as solid strips in
+  the front views and a barrier in amber in the 3D view. Each cabinet takes a form of
+  internal separation to IEC 61439-2, 8.101 (1, 2a, 2b, 3a, 3b, 4a, 4b; the section
+  *Mounting planes* of its properties, `set_enclosure separation=2b`), and the check
+  *Internal separation* reports busbar systems, devices of functional units and
+  terminals in a compartment the form does not allow; the functional units come from
+  the main circuits of the schematic at the busbar systems. `list_compartments` lists
+  the compartments with what is in them. A device on a busbar system may reach through
+  a partition or a barrier. The industrial main distribution example declares form 2b
+  for its distribution cabinet.
 - **Busbar ratings** (#416): the check *Busbar ratings* compares each busbar system of
   the panel layout with the short-circuit currents at its bars: the rated short-time
   withstand current (`Rated short-time withstand current: 25 kA 1 s`, `Icw`; above it

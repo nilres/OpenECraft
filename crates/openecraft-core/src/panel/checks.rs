@@ -475,7 +475,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
         return out;
     }
     super::rack::check(e, &mut push);
-    super::planes::check(e, &mut push);
+    super::planes::check(prj, e, &mut push);
     height_checks(e, &kinds, rules, &mut push);
     let map = super::thermal::heat_map(prj, e);
     for t in super::thermal::device_temperatures(prj, e, &map) {

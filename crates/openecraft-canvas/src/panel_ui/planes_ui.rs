@@ -180,12 +180,37 @@ impl PanelUi {
     }
 }
 
+/// The form of internal separation of a cabinet and the number of compartments its
+/// partitions and barriers divide it into.
+fn separation_row(ui: &mut egui::Ui, e: &mut panel::Enclosure) {
+    use panel::separation::Separation;
+    let title = |f: Option<Separation>| f.map_or_else(|| tr("Not declared").to_string(), |f| f.title());
+    ui.horizontal(|ui| {
+        ui.label(tr("Internal separation"));
+        let mut form = e.separation;
+        egui::ComboBox::from_id_salt("separation").selected_text(title(form)).show_ui(ui, |ui| {
+            ui.selectable_value(&mut form, None, title(None));
+            for f in Separation::ALL {
+                ui.selectable_value(&mut form, Some(f), title(Some(f))).on_hover_text(f.description());
+            }
+        })
+        .response
+        .on_hover_text(tr("Form of internal separation (IEC 61439-2): which parts the partitions and barriers have to keep in different compartments; the check Internal separation verifies it"));
+        if form != e.separation {
+            e.separation = form;
+        }
+        let n = panel::separation::compartments(e).count;
+        ui.weak(tr_fmt!("Compartments: {}", n));
+    });
+}
+
 /// Title of the button that adds a plane of a kind.
 fn new_title(kind: PlaneKind) -> &'static str {
     match kind {
         PlaneKind::Plate => tr("New plate on stand-offs"),
         PlaneKind::Partition => tr("New partition"),
         PlaneKind::SwingFrame => tr("New swing frame"),
+        PlaneKind::Barrier => tr("New barrier"),
     }
 }
 
@@ -199,6 +224,7 @@ impl PanelUi {
         let base = match (kind, self.face) {
             (PlaneKind::Partition, f) if f != Face::Plate && PLANE_BASES.contains(&f) => f,
             (PlaneKind::Partition, _) => Face::Left,
+            (PlaneKind::Barrier, f) if PLANE_BASES.contains(&f) => f,
             (PlaneKind::Plate, f) if PLANE_BASES.contains(&f) => f,
             _ => Face::Plate,
         };
@@ -272,6 +298,7 @@ impl PanelUi {
             return;
         }
         egui::CollapsingHeader::new(tr("Mounting planes")).id_salt("planes").show(ui, |ui| {
+            separation_row(ui, &mut prj.layout.enclosures[ei]);
             let mut remove = None;
             let mut show = None;
             for k in 0..prj.layout.enclosures[ei].planes.len() {
