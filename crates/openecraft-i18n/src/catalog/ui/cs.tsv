@@ -75,6 +75,7 @@ Isometric view, everything shown	Izometrický pohled, vše viditelné
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Připojuje se pouze k serveru artiklů, který zadáte; ten obdrží vaše požadavky, vaše přihlášení a artikly, které uložíte. Jeho provozovatel má vlastní zásady ochrany osobních údajů.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Funguje jen připevněné k jednomu z dílů, ke kterým se hodí; kontrola projektu je hlásí u přístroje bez takového dílu
 Largest conductor the clamp takes (0: not known)	Největší vodič, který svorka pojme (0: neznámý)
+Links of the catalog {}	Odkazy katalogu {}
 Loaded the library {}	Knihovna {} načtena
 Loaded {} parts (revision {})	Načteno artiklů: {} (revize {})
 Loading catalogs…	Načítání katalogů…

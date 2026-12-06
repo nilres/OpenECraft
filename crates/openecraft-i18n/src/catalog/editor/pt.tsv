@@ -1058,6 +1058,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
+Highlight device	Destacar dispositivo
 Hinge	Dobradiça
 Holder distance	Distância dos suportes
 Holders on the roof	Suportes no telhado
@@ -1617,7 +1618,6 @@ Only messages of the current page	Somente mensagens da página atual
 Only on pages of these types (none ticked: on all)	Somente em páginas destes tipos (nenhum marcado: em todas)
 Only parts whose function template provides the device's main function	Apenas peças cujo modelo de função oferece a função principal do dispositivo
 Only rows that pass all filters are shown	Apenas as linhas que passam por todos os filtros são exibidas
-Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Only when filled	Somente se preenchido
 Open a specific project	Abrir um projeto específico
 Open and save shared projects, lock pages	Abrir e salvar projetos compartilhados, bloquear páginas
@@ -2598,6 +2598,7 @@ The report as tables and report pages	O relatório como tabelas e páginas de re
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A faixa de opções com a guia Arquivo substitui os menus; Ctrl+Shift+P encontra qualquer comando.
 The rooms of the level side by side; click the level again for all of the plant	As salas do pavimento lado a lado; clique de novo no pavimento para toda a instalação
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda
 The service answered with an error ({}): {}	O serviço respondeu com um erro ({}): {}
 The service answered with an error: {}	O serviço respondeu com um erro: {}

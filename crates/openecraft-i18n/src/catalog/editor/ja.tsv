@@ -1043,6 +1043,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
+Highlight device	デバイスを強調表示
 Hinge	ヒンジ
 Holder distance	支持金具の間隔
 Holders on the roof	屋根の支持金具
@@ -1588,7 +1589,6 @@ Only messages of the current page	現在のページのメッセージのみ
 Only on pages of these types (none ticked: on all)	これらの種類のページのみ（未選択 = すべて）
 Only parts whose function template provides the device's main function	機能テンプレートがデバイスの主機能を提供する部品のみ
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
-Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Only when filled	入力時のみ
 Open a specific project	特定のプロジェクトを開く
 Open and save shared projects, lock pages	共有プロジェクトを開いて保存し、ページをロックします
@@ -2555,6 +2555,7 @@ The report as tables and report pages	表とレポートページとしてのレ
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します
 The service answered with an error ({}): {}	サービスがエラーを返しました ({}): {}
 The service answered with an error: {}	サービスがエラーを返しました: {}

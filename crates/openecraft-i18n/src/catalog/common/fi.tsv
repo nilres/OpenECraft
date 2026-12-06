@@ -21,6 +21,7 @@ Add	Lisää
 Add a PDF of all pages	Lisää kaikista sivuista PDF
 Add an item	Lisää kohta
 Add cable glands for new cables	Lisää kaapeliläpiviennit uusille kaapeleille
+Add link	Lisää linkki
 Add to favorites	Lisää suosikkeihin
 Address	Osoite
 Administrator	Järjestelmänvalvoja
@@ -321,6 +322,8 @@ Linear motor	Lineaarimoottori
 Lines	Viivat
 Link	Linkki
 Linked	Linkitetty
+Links	Linkit
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Linkit valmistajan sivuille ja tiedostoihin: tuotesivu, käyttöohjeet, sertifikaatit, 3D-mallit, EPLAN-tiedot (EDZ), laitekuvaukset. Tiedostot pysyvät valmistajan sivustolla ja ovat aina ajan tasalla.
 Load	Kuorma
 Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
@@ -437,6 +440,7 @@ OK	OK
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft toimitetaan ilman takuuta. Sen laskelmat ja tarkistukset tukevat suunnittelua; pätevän henkilön on varmistettava tulokset sovellettavien standardien ja määräysten mukaan.
 Operating pressure	Käyttöpaine

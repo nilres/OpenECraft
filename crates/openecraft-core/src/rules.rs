@@ -379,10 +379,10 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                     ("voltage", &p.voltage),
                     ("current", &p.current),
                     ("power", &p.power),
-                    ("datasheet", &p.datasheet),
                 ] {
                     it.set(k, v.clone());
                 }
+                it.set("datasheet", p.datasheet_url());
                 for l in p.tech_data.lines() {
                     if let Some((k, v)) = l.split_once(':') {
                         it.set(&format!("tech:{}", k.trim()), v.trim());

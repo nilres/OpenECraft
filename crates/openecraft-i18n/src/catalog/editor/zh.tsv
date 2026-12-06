@@ -1044,6 +1044,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
+Highlight device	突出显示设备
 Hinge	铰链
 Holder distance	支架间距
 Holders on the roof	屋顶上的支架
@@ -1589,7 +1590,6 @@ Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
-Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Only when filled	仅在填写时
 Open a specific project	打开指定项目
 Open and save shared projects, lock pages	打开和保存共享项目，锁定页
@@ -2555,6 +2555,7 @@ The report as tables and report pages	以表格和报表页显示报告
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
 The service answered with an error ({}): {}	服务返回错误（{}）：{}
 The service answered with an error: {}	服务返回错误：{}

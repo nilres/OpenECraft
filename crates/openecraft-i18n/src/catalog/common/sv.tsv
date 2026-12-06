@@ -21,6 +21,7 @@ Add	Lägg till
 Add a PDF of all pages	Lägg till en PDF med alla sidor
 Add an item	Lägg till en punkt
 Add cable glands for new cables	Lägg till kabelförskruvningar för nya kablar
+Add link	Lägg till länk
 Add to favorites	Lägg till i favoriter
 Address	Adress
 Administrator	Administratör
@@ -321,6 +322,8 @@ Linear motor	Linjärmotor
 Lines	Linjer
 Link	Länk
 Linked	Länkad
+Links	Länkar
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Länkar till tillverkarens sidor och filer: produktsida, manualer, certifikat, 3D-modeller, EPLAN-data (EDZ), enhetsbeskrivningar. Filerna ligger kvar på tillverkarens webbplats och är alltid aktuella.
 Load	Last
 Loaded circuits bunched together	Belastade kretsar förlagda tillsammans
 Loading…	Läser in…
@@ -437,6 +440,7 @@ OK	OK
 Off	Av
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
+Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft levereras utan garanti. Dess beräkningar och kontroller stöder projekteringen; en kvalificerad person måste kontrollera resultaten mot gällande standarder och föreskrifter.
 Operating pressure	Drifttryck

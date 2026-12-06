@@ -1069,6 +1069,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
+Highlight device	Korosta laite
 Hinge	Sarana
 Holder distance	Pidikeväli
 Holders on the roof	Pidikkeet katolla
@@ -1634,7 +1635,6 @@ Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
-Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Only when filled	Vain kun täytetty
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
@@ -2638,6 +2638,7 @@ The saved sign-in could not be checked. Check the connection or sign in with you
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
 The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Valittu laite korostetaan kaikilla sivuilla: kela kaikkine koskettimineen, laitteen muut toiminnot
 The selected devices side by side on the selected rail, from its left end	Valitut laitteet vierekkäin valitulla kiskolla sen vasemmasta päästä alkaen
 The service answered with an error ({}): {}	Palvelu vastasi virheellä ({}): {}
 The service answered with an error: {}	Palvelu vastasi virheellä: {}

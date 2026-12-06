@@ -21,6 +21,7 @@ Add	Додати
 Add a PDF of all pages	Додати PDF усіх сторінок
 Add an item	Додати пункт
 Add cable glands for new cables	Додавати кабельні вводи для нових кабелів
+Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
@@ -321,6 +322,8 @@ Linear motor	Лінійний двигун
 Lines	Лінії
 Link	Зв’язок
 Linked	Пов’язано
+Links	Посилання
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Посилання на сторінки та файли виробника: сторінка продукту, посібники, сертифікати, 3D-моделі, дані EPLAN (EDZ), описи пристроїв. Файли залишаються на сайті виробника й завжди актуальні.
 Load	Навантаження
 Loaded circuits bunched together	Навантажені кола, прокладені разом
 Loading…	Завантаження…
@@ -437,6 +440,7 @@ OK	OK
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
+Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
 Operating pressure	Робочий тиск

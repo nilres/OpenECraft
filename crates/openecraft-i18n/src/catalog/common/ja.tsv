@@ -21,6 +21,7 @@ Add	追加
 Add a PDF of all pages	全ページの PDF を追加
 Add an item	項目を追加
 Add cable glands for new cables	新しいケーブルにケーブルグランドを追加
+Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
@@ -315,6 +316,8 @@ Linear motor	リニアモーター
 Lines	線
 Link	リンク
 Linked	リンク済み
+Links	リンク
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	メーカーのページとファイルへのリンク: 製品ページ、マニュアル、証明書、3D モデル、EPLAN データ (EDZ)、デバイス記述。ファイルはメーカーのサイトに置かれたままで、常に最新です。
 Load	負荷
 Loaded circuits bunched together	束ねられた負荷回路数
 Loading…	読み込み中…
@@ -431,6 +434,7 @@ OK	OK
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Operating pressure	使用圧力

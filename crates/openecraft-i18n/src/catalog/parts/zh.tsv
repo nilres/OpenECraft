@@ -134,6 +134,7 @@ Delete parts	删除部件
 Delete user {}? Their open projects are closed.	是否删除用户 {}？其打开的项目将被关闭。
 Delete user {}? Their sessions and favorites are removed.	是否删除用户 {}？其会话和收藏夹将被删除。
 Deleted	已删除
+Device description (GSD, ESI)	设备描述 (GSD, ESI)
 Digital sensor, general	数字量传感器，通用
 Directional control valves	换向阀
 Directional control valves, coaxial	同轴换向阀
@@ -148,6 +149,7 @@ Discontinued	已停产
 Display device	显示设备
 Document holder	文件夹
 Door handle	门把手
+Download page	下载页面
 Drawings box	图纸盒
 Drilling pattern: {} holes	钻孔图：{} 个孔
 Dryer	干燥机
@@ -157,6 +159,7 @@ Duration	持续时间
 EDZ archive (7-Zip)	EDZ 存档 (7-Zip)
 EDZ archive (ZIP)	EDZ 存档 (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN 数据 (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN 宏：{} 种表示，其中 {} 种用于原理图
 EPLAN parts XML	EPLAN 部件 XML
 Edit catalog {}	编辑目录 {}
@@ -183,6 +186,7 @@ Engine	原动机
 Enter the address of an openecraft-parts-server and click Connect.	输入 openecraft-parts-server 的地址，然后单击“连接”。
 Environment variable with the password of the service account	包含服务帐户密码的环境变量
 Evaporator	蒸发器
+Every link needs a web address (http, https)	每个链接都需要网址 (http, https)
 Everybody who may read the parts sees it.	所有可以读取部件的人都能看到。
 Excel	Excel
 Exhaust valves	排气阀
@@ -337,6 +341,7 @@ OpenECraft parts server	OpenECraft 部件服务器
 OpenECraft project server	OpenECraft 项目服务器
 Other file	其他文件
 Other labels	其他标签
+Other link	其他链接
 Others	其他
 Outlet	出口
 Outlet filter	出风过滤器
@@ -393,6 +398,7 @@ Pressure intensifiers	增压器
 Pressure switches	压力开关
 Pressure valves	压力阀
 Previous	上一页
+Product page	产品页面
 Progressive feeders	递进式分配器
 Project {} not found	未找到项目 {}
 Projects	项目
@@ -545,6 +551,7 @@ The groups would leave nobody who manages users	这些组将不再留下任何�
 The last administrator cannot lose the right to manage users	最后一个管理员不能失去管理用户的权限
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	公司的标志：PNG、JPEG、GIF、WebP 或 SVG，最大 512 kB
 The macro {} was not read completely: {}	宏 {} 未完整读取：{}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	制造商为目录中部件提供的下载页面、在线目录和 EPLAN 数据
 The password needs at least {} characters	密码至少需要 {} 个字符
 The passwords do not match	两次输入的密码不一致
 The project has no devices	该项目没有设备

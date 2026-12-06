@@ -75,6 +75,7 @@ Isometric view, everything shown	등각 뷰, 모두 표시
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	사용자가 지정한 부품 서버에만 연결하며, 이 서버는 사용자의 요청, 로그인 정보 및 저장하는 부품을 받습니다. 해당 운영자는 자체 개인정보 처리방침을 두고 있습니다.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	호환되는 부품 중 하나에 장착된 경우에만 작동합니다. 해당 부품이 없는 장치에서는 프로젝트 검사가 보고합니다
 Largest conductor the clamp takes (0: not known)	단자가 받는 가장 큰 도체 (0: 알 수 없음)
+Links of the catalog {}	카탈로그 {}의 링크
 Loaded the library {}	라이브러리 {}을(를) 불러왔습니다
 Loaded {} parts (revision {})	부품 {}개 로드됨(개정 {})
 Loading catalogs…	카탈로그를 로드하는 중…
