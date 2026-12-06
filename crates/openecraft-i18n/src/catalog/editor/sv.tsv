@@ -1057,6 +1057,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
+Highlight device	Markera apparat
 Hinge	Gångjärn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
@@ -2586,6 +2587,7 @@ The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
 The service answered with an error ({}): {}	Tjänsten svarade med ett fel ({}): {}
 The service answered with an error: {}	Tjänsten svarade med ett fel: {}

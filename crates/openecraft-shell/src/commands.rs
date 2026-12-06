@@ -149,6 +149,7 @@ pub enum Cmd {
     RevisionMarks,
     MacroBoxes,
     WireColours,
+    HighlightDevice,
     Panes,
     WorkspaceSchematic,
     WorkspacePanel,
@@ -703,6 +704,9 @@ pub static ALL: &[Def] = &[
     d(C::WireColours, "wire_colours", tr_const!("Wire colours"), I::WireColours)
         .toggle()
         .tip(tr_const!("Draw wires in their colour (also in PDF and SVG); saved with the project")),
+    d(C::HighlightDevice, "highlight_device", tr_const!("Highlight device"), I::Eye)
+        .toggle()
+        .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
     d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),
