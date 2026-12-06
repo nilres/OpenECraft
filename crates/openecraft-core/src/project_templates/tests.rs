@@ -158,6 +158,12 @@ fn templates_are_kept_in_a_folder() {
     assert_eq!(found.len(), 1);
     assert_eq!(found[0].1.template, t.template, "parameters and formulas kept");
     assert!(errors[0].contains("broken.oec"), "{errors:?}");
+    // A template of a newer format is not offered.
+    let newer = t.to_json().replacen(&format!("\"format\": {},", crate::model::FORMAT), &format!("\"format\": {},", crate::model::FORMAT + 1), 1);
+    std::fs::write(dir.join("newer.oec"), newer).unwrap();
+    let (found, errors) = read_folder(&dir);
+    assert_eq!(found.len(), 1);
+    assert!(errors.iter().any(|e| e.contains("newer.oec") && e.contains("newer version")), "{errors:?}");
     let lib = library(found.into_iter().map(|(_, t)| t).collect());
     assert_eq!(lib.len(), BUILTIN.len(), "in the place of the bundled one");
     assert_eq!(remove_from_folder(&dir, "motor starter direct on line").unwrap(), path);

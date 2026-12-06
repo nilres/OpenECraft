@@ -1886,9 +1886,6 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
-The file was written by a newer version (format {}): data this version does not know is lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pierd la salvare
-The file was written by a newer version (format {}): data this version does not know may be lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pot pierde la salvare
-The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Fișierul a fost scris de o versiune mai nouă de OpenECraft (format {}) pe care această versiune nu o poate citi. Actualizați OpenECraft pentru a-l deschide. ({})
 The first column must be Key	Prima coloană trebuie să fie Key
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
@@ -1920,6 +1917,7 @@ The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
 The project has no panel layout	Proiectul nu are amplasare în tablou
+The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}

@@ -558,6 +558,7 @@ The passwords do not match	Паролі не збігаються
 The project has no devices	У проєкті немає пристроїв
 The project has no pages	У проєкті немає сторінок
 The project has no parts	Проєкт не має виробів
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Сервер проєктів ({}) приймає формати файлів до {}; проєкт у форматі {}. Оновіть сервер.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Проєкти, для яких діє роль (* і ? як символи підстановки), через кому; порожньо: усі
 The registration is closed	Реєстрацію закрито
 The registration is open	Реєстрацію відкрито

@@ -558,6 +558,7 @@ The passwords do not match	Parolele nu se potrivesc
 The project has no devices	Proiectul nu are dispozitive
 The project has no pages	Proiectul nu are pagini
 The project has no parts	Proiectul nu are articole
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Serverul de proiecte ({}) acceptă formate de fișier până la {}; proiectul este în formatul {}. Actualizați serverul.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Proiectele cărora li se aplică rolul (* și ? ca metacaractere), separate prin virgule; gol: toate
 The registration is closed	Înregistrarea este închisă
 The registration is open	Înregistrarea este deschisă

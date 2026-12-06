@@ -112,6 +112,23 @@ impl Reply {
             Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) => None,
         }
     }
+
+    /// A project of a newer format (D-R5) is not opened: its answer becomes a refusal,
+    /// before the connection, the rights and the status follow it.
+    fn refuse_newer(self) -> Reply {
+        let check = |opened: &Opened| openecraft_core::archive::refuse_newer(opened.snapshot.project.format);
+        match self {
+            Reply::Opened(name, Ok(opened)) => match check(&opened) {
+                Ok(()) => Reply::Opened(name, Ok(opened)),
+                Err(e) => Reply::Opened(name, Err(e)),
+            },
+            Reply::Reopened(s, Ok(opened)) => match check(&opened) {
+                Ok(()) => Reply::Reopened(s, Ok(opened)),
+                Err(error) => Reply::Reopened(s, Err(Failed { why: Failure::Refused, error })),
+            },
+            reply => reply,
+        }
+    }
 }
 
 /// Requests belong to the server/account selection that sent them. No Debug:
@@ -307,7 +324,7 @@ impl Remote {
         self.ctx = Some(ctx.clone());
         self.sign_in.attach(ctx);
         if self.kept_store.is_none() {
-            let store = Store::new("OpenECraft");
+            let store = crate::stored::app_store();
             store.load(ctx, KEPT_KEY);
             self.kept_store = Some(store);
         }
@@ -776,7 +793,8 @@ impl Remote {
                 continue;
             }
             if answer.counted { self.pending = self.pending.saturating_sub(1); }
-            let Some(mut reply) = self.take_draft(answer.reply) else { continue };
+            let Some(reply) = self.take_draft(answer.reply) else { continue };
+            let mut reply = reply.refuse_newer();
             let restored = matches!(reply, Reply::Restored(..));
             if let Reply::Restored(account, token, result) = reply {
                 reply = Reply::Login(self.finish_restore(account, token, result));

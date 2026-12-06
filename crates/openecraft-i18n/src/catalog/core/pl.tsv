@@ -1903,9 +1903,6 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
 The file is empty	Plik jest pusty
-The file was written by a newer version (format {}): data this version does not know is lost when saving	Plik został zapisany przez nowszą wersję (format {}): dane nieznane tej wersji zostaną utracone podczas zapisywania
-The file was written by a newer version (format {}): data this version does not know may be lost when saving	Plik został zapisany przez nowszą wersję (format {}): dane nieznane tej wersji mogą zostać utracone podczas zapisywania
-The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Plik został zapisany przez nowszą wersję OpenECraft (format {}), której ta wersja nie potrafi odczytać. Zaktualizuj OpenECraft, aby go otworzyć. ({})
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
@@ -1937,6 +1934,7 @@ The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
 The project has no panel layout	Projekt nie ma zabudowy szafy
+The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}

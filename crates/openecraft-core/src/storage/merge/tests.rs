@@ -145,6 +145,24 @@ fn an_index_of_a_newer_layout_is_not_merged() {
 }
 
 #[test]
+fn an_index_of_a_newer_format_is_not_merged() {
+    use crate::model::FORMAT;
+    let index = |format: u32, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let (base, ours) = (index(FORMAT, "A"), index(FORMAT, "B"));
+    let newer = index(FORMAT + 1, "C");
+    // The index of a split project and `project.json` of a project folder.
+    for file in ["p.oecp", "project.json"] {
+        assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), ours.as_bytes()).is_ok(), "{file}");
+        for (o, t) in [(&ours, &newer), (&newer, &ours)] {
+            let err = merge_file(file, base.as_bytes(), o.as_bytes(), t.as_bytes()).unwrap_err();
+            assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)), "{file}: {err}");
+        }
+    }
+    // The other files do not name the format of the project.
+    assert!(merge_file("pages/1.json", b"{}", br#"{"project":{"format":99}}"#, br#"{"project":{"format":99},"a":1}"#).is_ok());
+}
+
+#[test]
 fn projects_edited_on_two_branches_merge_file_by_file() {
     let base = demo_project();
     let (mut ours, mut theirs) = (base.clone(), base.clone());

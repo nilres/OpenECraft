@@ -1886,9 +1886,6 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
-The file was written by a newer version (format {}): data this version does not know is lost when saving	A fájlt egy újabb verzió írta ({} formátum): az ebben a verzióban ismeretlen adatok mentéskor elvesznek
-The file was written by a newer version (format {}): data this version does not know may be lost when saving	A fájlt egy újabb verzió írta ({} formátum): az ebben a verzióban ismeretlen adatok mentéskor elveszhetnek
-The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	A fájlt az OpenECraft újabb verziója írta ({} formátum), amelyet ez a verzió nem tud olvasni. A megnyitásához frissítse az OpenECraftot. ({})
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
 The folder {} already holds the project {}: a split project needs a folder of its own	A(z) {} mappa már tartalmazza a(z) {} projektet: a felosztott projektnek saját mappa kell
@@ -1920,6 +1917,7 @@ The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
 The project has no panel layout	A projektnek nincs szekrényelrendezése
+The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}

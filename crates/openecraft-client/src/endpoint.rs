@@ -232,11 +232,22 @@ impl Endpoint {
     }
 }
 
+/// Bodies from this size on are sent once the server has asked for them
+/// (`Expect: 100-continue`); smaller ones fit into the buffers of the connection.
+const ASK_FIRST: usize = 64 * 1024;
+
 /// Sets the content type. `Headers::insert` would add a second one next to the
 /// `text/plain` ehttp sets for requests with a body, and the server uses the first.
+/// A large body waits for the server ([`ASK_FIRST`]): a server that refuses the
+/// request (a wrong token, too large) answers before the body is sent, and its answer
+/// reaches the user instead of a failure to write the body ("Broken pipe").
 pub(crate) fn with_content_type(mut req: ehttp::Request, content_type: &str) -> ehttp::Request {
     req.headers.headers.retain(|(k, _)| !k.eq_ignore_ascii_case("content-type"));
     req.headers.insert("Content-Type", content_type);
+    // Browsers drop it (a forbidden request header) and handle the request themselves.
+    if req.body.len() >= ASK_FIRST {
+        req.headers.insert("Expect", "100-continue");
+    }
     req
 }
 

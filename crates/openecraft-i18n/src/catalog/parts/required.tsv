@@ -568,6 +568,7 @@ The project changed while loading. Its changes will be loaded again.	Das Projekt
 The project has no devices	Das Projekt hat keine Betriebsmittel	Le projet n'a aucun appareil	El proyecto no tiene dispositivos
 The project has no pages	Das Projekt hat keine Seiten	Le projet n'a aucune page	El proyecto no tiene páginas
 The project has no parts	Das Projekt hat keine Artikel	Le projet n'a pas d'articles	El proyecto no tiene artículos
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Der Projektserver ({}) akzeptiert Dateiformate bis {}; das Projekt liegt im Format {} vor. Aktualisieren Sie den Server.	Le serveur de projets ({}) accepte les formats de fichier jusqu'à {} ; le projet est au format {}. Mettez le serveur à jour.	El servidor de proyectos ({}) acepta formatos de archivo hasta el {}; el proyecto está en el formato {}. Actualice el servidor.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Die Projekte, für die die Rolle gilt (* und ? als Platzhalter), durch Kommas getrennt; leer: alle	Les projets auxquels le rôle s'applique (* et ? comme caractères génériques), séparés par des virgules ; vide : tous	Los proyectos a los que se aplica el rol (* y ? como comodines), separados por comas; vacío: todos
 The registration is closed	Die Registrierung ist geschlossen	L'inscription est fermée	El registro está cerrado
 The registration is open	Die Registrierung ist offen	L'inscription est ouverte	El registro está abierto

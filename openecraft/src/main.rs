@@ -36,6 +36,7 @@ use openecraft_shell::{commands, dock, gestures, monitors, page_views, pane_wind
 fn main() -> eframe::Result {
     env_logger::init();
     io::install_computer();
+    io::install_ids();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
@@ -72,6 +73,7 @@ fn main() {
     use wasm_bindgen::JsCast;
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
     io::install_computer();
+    io::install_ids();
     openecraft_ui::io::send_site_cookies();
     // The language chosen before (as `App` stores it), otherwise the one of the browser.
     let stored = web_sys::window()

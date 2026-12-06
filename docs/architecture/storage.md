@@ -110,6 +110,17 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Every file has the same envelope: hidden ID, key (the item number, or the name of a macro), kind, standard,
   format version, displayed name and content. Keys are written in a fixed order with one value per line, so a change
   shows as a small diff in git.
+- Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
+  property arrangements, function definitions, property definitions, global replacement tables, page templates and layers
+  as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
+  ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
+  follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
+  version) keeps the ID derived from standard, kind and key, also through a rename, so that the first edit does not
+  rewrite the other files. The IDs of a kind whose items stay in their record (an empty or a repeated key) stay in
+  `project.json`. A copied item file does not take over the ID of its original: the file of the key keeps it, the
+  other item gets one of its own. The folder is of layout 6: older builds refuse it, and the first save or commit
+  of a folder of layout 5 writes every file in the new form. Plot style tables, the forms of the report kinds,
+  report definitions, dictionaries, rule sets, views and scripts are not library files yet.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash
   is computed from the content (and kept in the open cache); the revisions, with their previous hash, date and
@@ -203,7 +214,9 @@ Free texts stay in the page file: the check of the translations reads the text o
 text gives the functions of its column their function text. The revision marks (`revision::pending`, a query of the
 analysis) compare whole pages with the released revision, drawing included: they are a comparison, not a reader of
 fields, and read both files (the open of 3.3 has to load the graphics files for them). A test lists every field
-with its side and does not compile for a new one (`storage::graphics`).
+with its side and does not compile for a new one (`storage::graphics`). The graphics files came with split layout 4
+and folder layout 7: older builds refuse them, and the first save or commit of an older folder or split project writes
+every page file in full, with the graphics files beside it.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

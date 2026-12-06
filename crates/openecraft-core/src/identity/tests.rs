@@ -144,7 +144,7 @@ fn files_of_the_formats_one_and_two_convert_on_open() {
     let prj = demo();
     for format in [1, 2] {
         let (opened, conv) = archive::convert(&old_file(&prj, format)).unwrap();
-        assert!(conv.converted() && !conv.newer(), "format {format}");
+        assert!(conv.converted(), "format {format}");
         assert_eq!(conv.from, format);
         assert_eq!(opened.format, FORMAT);
         assert!(conv.message().unwrap().contains("hidden ids"), "{:?}", conv.message());

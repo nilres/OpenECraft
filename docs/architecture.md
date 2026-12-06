@@ -125,7 +125,7 @@ exceptions, to be removed over time.
 Layers, bottom up (a module may use its own layer and the layers below):
 
 1. Foundations without dependencies (the crate `openecraft-base`, which `openecraft-core` re-exports module by module, so the paths stay `openecraft_core::geom`; the compiler keeps it free of core): `geom`, `xml`, `zip`, `sexpr` (S-expressions of KiCad's files), `xlsx` (Excel workbooks), `qr`
-   (QR codes), `units` (physical units: conversion, parsing, formatting), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
+   (QR codes), `units` (physical units: conversion, parsing, formatting), `uuid` (UUIDv7, the hidden IDs of library items), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
    windows and rooms found in a floor plan on paper; uses `raster`),
    `fsys` (the file system layer, roadmap 3.30: `FileSystem` with read, write, create
    exclusively, rename, list, flush, an operating system lock (`hold`) and `Lock`; `Native` for the desktop, `MemoryFs` in memory;
@@ -216,22 +216,26 @@ Layers, bottom up (a module may use its own layer and the layers below):
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
-   (split layout 3, plan 3.25; the first commit after reading files of an older layout writes
-   every file); `storage/library` writes the items of a project's library, one file each in
+   (split layout 4, plan 3.25; the first commit after reading files of an older layout writes
+   every file); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
+   pictures, the document of a document page) in `pages/<id>.graphics.json` beside the page
+   file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json`
-   for parts, symbols, title blocks, plot frames, report schemes and macros, `FOLDER_LAYOUT` 5, the files of
-   `storage::canonical`, with or without library files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 3, versions 1 and 2 still read; the files of
+   for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
+   property definitions, global replacement tables, page templates and layers, each with its hidden UUIDv7
+   (`Project::library_ids`), `FOLDER_LAYOUT` 7, the files of `storage::canonical`, with or without library
+   files; it saves every committed change, only the files that changed, and packs the
+   folder as an `.oecz` archive of version 4, versions 1 to 3 still read; the files of
    one save are not journaled across files, unlike the split project's `.oecp-save`;
    there is no database store: the files are the project, ADR 0015),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
-   conditions, the templates folder; the bundled motor starters are drawn with the
+   conditions, the templates folder, read through `archive::convert`; the bundled motor starters are drawn with the
    page builder of `sample`).
 
 Known upward edges (listed in `CORE_RULES`, to be removed): `structure`, `macros`,

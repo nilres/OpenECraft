@@ -147,3 +147,35 @@ fn origins_of_addresses() {
     assert!(!same_origin("http://vault.example.com/next", "https://vault.example.com"));
     assert!(!same_origin("https://vault.example.com:8443/", "https://vault.example.com"));
 }
+
+/// A server that answers the first request with 401 as soon as it has read its head,
+/// without reading its body, and closes the connection (as the parts server refuses a
+/// wrong token).
+fn refusing_server() -> String {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let (mut head, mut byte) = (Vec::new(), [0u8; 1]);
+        while !head.ends_with(b"\r\n\r\n") && stream.read(&mut byte).unwrap_or(0) == 1 {
+            head.push(byte[0]);
+        }
+        let body = r#"{"error":"missing or wrong access token"}"#;
+        let answer = format!("HTTP/1.1 401 Unauthorized\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}", body.len());
+        let _ = stream.write_all(answer.as_bytes());
+    });
+    url
+}
+
+#[test]
+fn a_refused_upload_gets_the_answer_of_the_server() {
+    // A body far larger than the buffers of the connection: sent at once, writing it
+    // failed ("Broken pipe") and the answer was lost.
+    let request = Endpoint { url: refusing_server(), token: "wrong".into() }.import(vec![b'x'; 16 << 20], "text/plain");
+    assert_eq!(request.headers.get("Expect"), Some("100-continue"));
+    let error = check(ehttp::fetch_blocking(&request)).unwrap_err();
+    assert!(error.contains("missing or wrong access token"), "{error}");
+    // A small body is sent at once.
+    assert_eq!(Endpoint::default().import(b"x".to_vec(), "text/plain").headers.get("Expect"), None);
+}

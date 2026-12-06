@@ -846,7 +846,6 @@ yes	sim
 {} parts	{} peças
 {} symbols	{} símbolos
 {} users	{} usuários
-{} was written by a newer version (format {}): open it with that version	{} foi escrito por uma versão mais recente (formato {}): abra-o com essa versão
 {} wires	{} fios
 {}, together with the wire to {}	{}, junto com o fio para {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} não fica no piso, escolha uma peça apoiada no piso
