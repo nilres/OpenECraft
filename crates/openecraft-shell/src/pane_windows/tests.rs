@@ -296,21 +296,21 @@ fn the_places_of_project_windows_come_back_onto_the_windows_taken_out() {
 fn an_opened_page_goes_to_the_window_marked_as_main() {
     let mut main = default_tree_for(Workspace::Panel);
     let mut w = PaneWindows::default();
-    assert!(!w.page_to_main(&mut main), "no mark: the page stays where it is");
+    assert!(!w.page_to_main(&mut main, Pane::Page), "no mark: the page stays where it is");
     let view = w.open(&mut main, Pane::LayoutView).unwrap();
     assert!(w.toggle_main(view));
     assert_eq!(w.main_window(), Some(view));
 
     // The page opened lands in the marked window, beside the view.
-    assert!(w.page_to_main(&mut main));
+    assert!(w.page_to_main(&mut main, Pane::Page));
     assert_eq!(w.find(Pane::Page), Some(view));
-    assert!(!w.page_to_main(&mut main), "already there");
+    assert!(!w.page_to_main(&mut main, Pane::Page), "already there");
     assert_once(&main, &w);
 
     // The main window marked: the page comes back to it.
     assert!(w.toggle_main(MAIN_WINDOW));
     assert_eq!(w.main_window(), None);
-    assert!(w.page_to_main(&mut main));
+    assert!(w.page_to_main(&mut main, Pane::Page));
     assert!(dock::find(&main, Pane::Page).is_some());
     assert!(!w.toggle_main(MAIN_WINDOW), "the mark comes off again");
     assert_eq!(w.main, None);

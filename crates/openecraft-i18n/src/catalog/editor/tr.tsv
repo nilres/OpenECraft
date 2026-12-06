@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Örnek kataloğun eksik parçalarını 
 Add pane	Panel ekle
 Add part…	Parça ekle…
 Add profile for this connector	Bu bağlayıcı için profil ekle
+Add property	Özellik ekle
 Add rule	Kural ekle
 Add sort key	Sıralama ölçütü ekle
 Add the facing cutout in {}	{} içine karşılıklı kesimi ekle
@@ -516,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Başlangıç bayt�
 Contact image	Kontak görüntüsü
 Contact image of coils and overload relays	Bobinlerin ve termik rölelerin kontak görüntüsü
 Contact image placed by hand	Kontak görüntüsü elle yerleştirildi
+Contacts with connection points	Bağlantı noktalı kontaklar
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Etkin olmayan bir seçeneğin içeriği gizlidir: çizilmez, değerlendirilmez, raporlanmaz veya dışa aktarılmaz.
 Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
@@ -540,6 +542,7 @@ Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
+Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
 Counter-clockwise, e.g. 90 for texts running upwards	Saat yönünün tersine, ör. yukarı doğru giden metinler için 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kapak sayfası, genel bakış, grafik, rapor, montaj yerleşimi veya bir sayfa şablonu
 Covers	Kapsar
@@ -559,6 +562,7 @@ Created {} as a copy of {} and opened it	{}, {} projesinin kopyası olarak oluş
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Bu projenin kayıtlı durumundan sunucuda yeni bir proje oluşturur; önce adını ve özelliklerini belirlersiniz
 Creating {} as a copy of {}…	{}, {} projesinin kopyası olarak oluşturuluyor…
 Cross references…	Çapraz referanslar…
+Cross with cross references	Çapraz referanslı haç
 Cross-select mode	Çapraz seçim modu
 Cross-select mode off	Çapraz seçim modu kapalı
 Cross-select mode on: the schematic and the panel layout select the same	Çapraz seçim modu açık: şema ve pano yerleşimi aynı şeyi seçer
@@ -819,11 +823,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Şablonu düzenle
 Editable copy of this plot frame	Bu çizim çerçevesinin düzenlenebilir kopyası
 Editable copy of this title block	Bu antetin düzenlenebilir kopyası
+Edits the format of a block property as text or as a list of elements	Bir blok özelliğinin biçimini metin veya öğe listesi olarak düzenler
 Effective surface	Etkin yüzey
 Electrical calculations	Elektrik hesaplamaları
 Electrical devices	Elektrik cihazları
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Bir akışkan cihazını tahrik eden veya izleyen elektrik cihazları (solenoid bobinleri, konum ve basınç şalterleri); her iki şema birbirine çapraz referans gösterir.
 Electro-fluid	Elektro-akışkan
+Elements	Öğeler
 Ellipse	Elips
 Embed as document page	Belge sayfası olarak göm
 Embeds a file (PDF, Word, Excel, image …) as a page	Bir dosyayı (PDF, Word, Excel, görüntü …) sayfa olarak gömer
@@ -880,6 +886,7 @@ Export the messages as CSV	Mesajları CSV olarak dışa aktar
 Exported {}	{} dışa aktarıldı
 Exporting {}	{} dışa aktarılıyor
 Export…	Dışa aktar…
+Expression	İfade
 Extend guides to canvas edges	Kılavuz çizgilerini tuval kenarlarına uzat
 Extras	Ekstralar
 FOR APPROVAL	ONAY İÇİN
@@ -941,6 +948,7 @@ For parts without Stock length; longer profiles have to be joined	Stock length d
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Sıcaklık verisi olmayan parçalar için (Max temperature, Operating temperature); 0: kontrol edilmez
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN parça yönetimine içe aktarma için (P_ARTICLE_* öznitelikleri, en_US metinler)
 Format of cross references, structure of the target page, interruption points, contact images	Çapraz referansların formatı, hedef sayfanın yapısı, kesme noktaları, kontak görüntüleri
+Format…	Biçim…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Kablo demetinin dal uzunlukları ve konnektörlerin pin tablolarıyla birlikte ölçekli çivili tahta çizimi
 Forms	Formlar
 Formula	Formül
@@ -958,6 +966,8 @@ Freestanding PV array {}: {} modules	Arazi tipi PV dizisi {}: {} modül
 Freestanding PV array {}: {} modules, {} kWp	Arazi tipi PV dizisi {}: {} modül, {} kWp
 Freestanding PV arrays	Arazi tipi PV dizileri
 Freeze all routes	Tüm güzergâhları dondur
+Freeze page	Sayfayı sabitle
+Freeze page: cross references and jumps from the navigators open their target in a second page	Sayfayı sabitle: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Freeze route	Güzergâhı dondur
 From / to	Başlangıç / hedef
 From a template file…	Bir şablon dosyasından…
@@ -1192,6 +1202,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
 Key tips of the ribbon	Şeridin erişim tuşları
 Key: {}	Anahtar: {}
@@ -1599,6 +1610,7 @@ One leaf	Tek kanat
 One level down	Bir seviye aşağı
 One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
+Only a join has separators	Yalnızca join ayırıcı içerir
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
@@ -2156,6 +2168,7 @@ Save file…	Dosyayı kaydet…
 Save locally	Yerel olarak kaydet
 Save locally to {}	Yerel olarak {} dosyasına kaydet
 Save locally; {} on the project server stays unchanged	Yerel olarak kaydet; proje sunucusundaki {} değişmez
+Save or cancel the changes to edit another property.	Başka bir özelliği düzenlemek için değişiklikleri kaydedin veya iptal edin.
 Save page as macro…	Sayfayı makro olarak kaydet…
 Save page as template	Sayfayı şablon olarak kaydet
 Save page as template…	Sayfayı şablon olarak kaydet…
@@ -2205,6 +2218,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Parç
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Parça sunucusunda katalog, ürün grubu ve teknik verilere göre arayın, parça ekleyin ve veritabanında güncellemeleri kontrol edin
 Search…	Ara…
 Second channel	İkinci kanal
+Second page	İkinci sayfa
+Second page below	Altta ikinci sayfa
+Second page in new window	Yeni pencerede ikinci sayfa
+Second page on the right	Sağda ikinci sayfa
 Seconds from a change to its automatic save (10 to 600)	Bir değişiklikten otomatik kaydına kadar geçen saniye (10 ile 600 arası)
 Section properties	Bölüm özellikleri
 Section properties…	Bölüm özellikleri…
@@ -2243,6 +2260,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Noktalı virgül
 Send	Gönder
 Separator	Ayırıcı
+Separator text	Ayırıcı metin
 Server URL	Sunucu URL'si
 Server address and sign-in	Sunucu adresi ve oturum açma
 Server project properties	Sunucu projesinin özellikleri
@@ -2311,11 +2329,15 @@ Shown instead of the measured value	Ölçülen değer yerine gösterilir
 Shown now: {}	Şu anda gösterilen: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Kapak sayfasında ve proje logosunu gösteren antetlerin görüntü öğelerinde gösterilir
 Shows	Gösterir
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Projenin ikinci bir sayfasını sayfanın altında kendi yakınlaştırmasıyla gösterir; şerit en son tıklanan sayfada çalışır
+Shows a second page of the project in a window of its own, to move to another monitor	Projenin ikinci bir sayfasını başka bir monitöre taşınabilen ayrı bir pencerede gösterir
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Projenin ikinci bir sayfasını sayfanın sağında kendi yakınlaştırmasıyla gösterir; şerit en son tıklanan sayfada çalışır
 Shows it in the other view: the panel layout or the schematic	Onu diğer görünümde gösterir: pano yerleşimi veya şema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Pano yerleşiminin 3B görünümünü başka bir monitöre taşınıp büyütülebilen ayrı bir pencerede gösterir
 Shows the differences of your version to the open project; selected ones can be taken over	Sürümünüzün açık projeden farklarını gösterir; seçilenler alınabilir
 Shows the next tab of the tabs the pane in use is one of	Kullanılan panelin ait olduğu sekmelerin bir sonrakini gösterir
 Shows the page and the 3D view side by side in this workspace	Bu çalışma alanında sayfayı ve 3B görünümü yan yana gösterir
+Shows the page as a second page in a window of its own, to move to another monitor	Sayfayı başka bir monitöre taşınabilen ayrı bir pencerede ikinci sayfa olarak gösterir
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Sayfayı şeritle birlikte ayrı bir pencerede gösterir, başka bir monitöre taşınabilir; düzenlemeler ana pencereyle uyumlu kalır
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Proje sunucusunda kayıtlı özellikleri gösterir; yetkiniz varsa ve kimse proje verilerini kilitlememişse bunları burada değiştirirsiniz
 Shows the window in use full screen; F11 again ends it	Kullanılan pencereyi tam ekran gösterir; tekrar F11 bunu sonlandırır
@@ -2515,10 +2537,13 @@ The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Dosya, parçaların okunduğu biçimlerden hiçbiri değil: CSV, JSON, BMEcat, EPLAN XML, EDZ veya bir pano yapılandırıcısının ZIP paketi.
+The format changed while this dialog was open. Reopen it to edit the format.	Bu pencere açıkken biçim değişti. Biçimi düzenlemek için pencereyi yeniden açın.
+The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The horizontal wire	Yatay tel
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The items selected on the page go along with the request	Sayfada seçili öğeler istekle birlikte gönderilir
+The key {} cannot be written in a format.	{} anahtarı bir biçimde yazılamaz.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
@@ -2548,6 +2573,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
+The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The point's coordinates in the coordinate reference system	Noktanın koordinat referans sistemindeki koordinatları
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
@@ -2583,6 +2609,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
 The symbol is placed in the project	Sembol projede kullanılıyor
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemens parçaları klemens stoperi veya uç kapağı belirtmiyor (End bracket, End plate teknik verileri).
+The text has an error: correct it on the Text tab to edit its elements.	Metinde bir hata var: öğelerini düzenlemek için Metin sekmesinde düzeltin.
 The timing diagram follows this value now	Zaman diyagramı artık bu değeri izliyor
 The update failed	Güncelleme başarısız oldu
 The vertical wire	Dikey tel
@@ -2595,6 +2622,7 @@ Theme	Tema
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:
 Thickness	Kalınlık
 Thinner air needs more air flow	Daha seyrek hava daha fazla hava debisi gerektirir
+This format is saved when the property is saved in the property database.	Bu biçim, özellik özellik veritabanında kaydedildiğinde kaydedilir.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Bu grafik sürücüsü, sistemin başlık çubuğu olmayan bir pencereyi fare işaretçisine göre kaydırılmış çizer: OpenECraft başlık çubuğunu korur
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Bu kurulum paket yöneticisiyle veya elle güncellenir: OpenECraft yalnızca yeni bir sürümü bildirir.
 This page	Bu sayfa
@@ -2686,6 +2714,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Valf adaları, şartlandırıcılar ve manifoldlar: yer sırasına göre, boşlukla ayrılmış akışkan cihazları.
 Variable	Değişken
 Variable of the program	Programın değişkeni
+Variables	Değişkenler
 Variant	Varyant
 Variant {} of macro {} replaced	{1} makrosunun {0} varyantı değiştirildi
 Variant {} of macro {} saved	{1} makrosunun {0} varyantı kaydedildi

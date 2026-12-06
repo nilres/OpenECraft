@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Додати відсутні виро�
 Add pane	Додати панель
 Add part…	Додати виріб…
 Add profile for this connector	Додати профіль для цього конектора
+Add property	Додати властивість
 Add rule	Додати правило
 Add sort key	Додати ключ сортування
 Add the facing cutout in {}	Додати протилежний виріз у {}
@@ -515,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Послідовн
 Contact image	Відображення контактів
 Contact image of coils and overload relays	Відображення контактів котушок і теплових реле
 Contact image placed by hand	Відображення контактів розміщено вручну
+Contacts with connection points	Контакти з точками підключення
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Вміст неактивної опції приховано: він не відображається, не обробляється, не потрапляє до звітів і не експортується.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
@@ -539,6 +541,7 @@ Core designations separated by blanks	Позначення жил, розділ�
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
+Correct the element in its field, or switch to the Text tab to drop it.	Виправте елемент у його полі або перейдіть на вкладку «Текст», щоб відкинути його.
 Counter-clockwise, e.g. 90 for texts running upwards	Проти годинникової стрілки, наприклад 90 для текстів, що йдуть угору
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульна сторінка, огляд, графіка, звіт, монтажне компонування або шаблон сторінки
 Covers	Накриває
@@ -558,6 +561,7 @@ Created {} as a copy of {} and opened it	{} створено як копію {} 
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Створює на сервері новий проєкт зі збереженого стану цього проєкту; спочатку ви задаєте його назву та властивості
 Creating {} as a copy of {}…	Створення {} як копії {}…
 Cross references…	Перехресні посилання…
+Cross with cross references	Хрест із перехресними посиланнями
 Cross-select mode	Режим перехресного вибору
 Cross-select mode off	Режим перехресного вибору вимкнено
 Cross-select mode on: the schematic and the panel layout select the same	Режим перехресного вибору ввімкнено: схема й компонування шафи вибирають те саме
@@ -818,11 +822,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Редагувати шаблон
 Editable copy of this plot frame	Редагована копія цієї рамки аркуша
 Editable copy of this title block	Редагована копія цього основного напису
+Edits the format of a block property as text or as a list of elements	Змінює формат блокової властивості як текст або як список елементів
 Effective surface	Ефективна поверхня
 Electrical calculations	Електричні розрахунки
 Electrical devices	Електричні пристрої
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Електричні пристрої, які приводять у дію або контролюють гідропневматичний пристрій (котушки, кінцеві вимикачі та реле тиску); обидві схеми показують перехресні посилання одна на одну.
 Electro-fluid	Електро-гідропневматика
+Elements	Елементи
 Ellipse	Еліпс
 Embed as document page	Вбудувати як сторінку документа
 Embeds a file (PDF, Word, Excel, image …) as a page	Вбудовує файл (PDF, Word, Excel, зображення …) як сторінку
@@ -879,6 +885,7 @@ Export the messages as CSV	Експортувати повідомлення я�
 Exported {}	Експортовано {}
 Exporting {}	Експорт {}
 Export…	Експортувати…
+Expression	Вираз
 Extend guides to canvas edges	Продовжити напрямні до країв полотна
 Extras	Додатково
 FOR APPROVAL	НА ЗАТВЕРДЖЕННЯ
@@ -940,6 +947,7 @@ For parts without Stock length; longer profiles have to be joined	Для вир�
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для виробів без даних про температуру (Max temperature, Operating temperature); 0: не перевіряється
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для імпорту в керування виробами EPLAN (атрибути P_ARTICLE_*, тексти в en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Формат перехресних посилань, структура цільової сторінки, точки розриву, відображення контактів
+Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Креслення шаблону джгута в масштабі з довжинами відгалужень і таблицями штирів роз’ємів
 Forms	Форми
 Formula	Формула
@@ -957,6 +965,8 @@ Freestanding PV array {}: {} modules	Наземне фотоелектричне
 Freestanding PV array {}: {} modules, {} kWp	Наземне фотоелектричне поле {}: {} модулів, {} кВт пік
 Freestanding PV arrays	Наземні фотоелектричні поля
 Freeze all routes	Зафіксувати всі траси
+Freeze page	Закріпити сторінку
+Freeze page: cross references and jumps from the navigators open their target in a second page	Закріпити сторінку: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Freeze route	Зафіксувати трасу
 From / to	Від / до
 From a template file…	Із файлу шаблону…
@@ -1191,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторі
 Keep the degree of protection	Зберігати ступінь захисту
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Kept changes	Збережені зміни
 Key tips of the ribbon	Клавіші доступу стрічки
 Key: {}	Ключ: {}
@@ -1598,6 +1609,7 @@ One leaf	Одна стулка
 One level down	На рівень нижче
 One level up	На рівень вище
 One row per label	Один рядок на кожну мітку
+Only a join has separators	Роздільники є лише в join
 Only devices on the current page	Лише пристрої на поточній сторінці
 Only frames no page uses can be deleted	Видаляти можна лише рамки, які не використовує жодна сторінка
 Only messages of the current page	Лише повідомлення поточної сторінки
@@ -2155,6 +2167,7 @@ Save file…	Зберегти файл…
 Save locally	Зберегти локально
 Save locally to {}	Зберегти локально в {}
 Save locally; {} on the project server stays unchanged	Зберегти локально; {} на сервері проєктів не зміниться
+Save or cancel the changes to edit another property.	Збережіть або скасуйте зміни, щоб змінити іншу властивість.
 Save page as macro…	Зберегти сторінку як макрос…
 Save page as template	Зберегти сторінку як шаблон
 Save page as template…	Зберегти сторінку як шаблон…
@@ -2204,6 +2217,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Зн�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Шукати на сервері виробів за каталогом, групою продуктів і технічними даними, додавати вироби та перевіряти базу даних на оновлення
 Search…	Пошук…
 Second channel	Другий канал
+Second page	Друга сторінка
+Second page below	Друга сторінка знизу
+Second page in new window	Друга сторінка в новому вікні
+Second page on the right	Друга сторінка праворуч
 Seconds from a change to its automatic save (10 to 600)	Секунди від зміни до її автоматичного збереження (від 10 до 600)
 Section properties	Властивості розділу
 Section properties…	Властивості розділу…
@@ -2242,6 +2259,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Крапка з комою
 Send	Надіслати
 Separator	Сепаратор
+Separator text	Текст-роздільник
 Server URL	URL-адреса сервера
 Server address and sign-in	Адреса сервера та вхід
 Server project properties	Властивості проєкту сервера
@@ -2310,11 +2328,15 @@ Shown instead of the measured value	Показується замість вим
 Shown now: {}	Зараз показується: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Показується на титульній сторінці та в елементах зображення основних написів, що показують логотип проєкту
 Shows	Показує
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Показує другу сторінку проєкту під сторінкою, з власним масштабом; стрічка працює зі сторінкою, на якій клацнули останньою
+Shows a second page of the project in a window of its own, to move to another monitor	Показує другу сторінку проєкту в окремому вікні, яке можна перенести на інший монітор
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Показує другу сторінку проєкту праворуч від сторінки, з власним масштабом; стрічка працює зі сторінкою, на якій клацнули останньою
 Shows it in the other view: the panel layout or the schematic	Показує його в іншому виді: у компонуванні шафи або на схемі
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Показує 3D-вигляд компонування шафи в окремому вікні, яке можна перенести на інший монітор і розгорнути
 Shows the differences of your version to the open project; selected ones can be taken over	Показує відмінності вашої версії від відкритого проєкту; вибрані можна перейняти
 Shows the next tab of the tabs the pane in use is one of	Показує наступну вкладку з вкладок, до яких належить панель, що використовується
 Shows the page and the 3D view side by side in this workspace	Показує сторінку та 3D-вигляд поруч у цій робочій області
+Shows the page as a second page in a window of its own, to move to another monitor	Показує сторінку як другу сторінку в окремому вікні, яке можна перенести на інший монітор
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показує сторінку в окремому вікні зі стрічкою, яке можна перенести на інший монітор; зміни залишаються узгодженими з головним вікном
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показує властивості, збережені на сервері проєктів; ви змінюєте їх тут, якщо маєте право і ніхто не заблокував дані проєкту
 Shows the window in use full screen; F11 again ends it	Показує вікно, з яким ви працюєте, на весь екран; повторне F11 вимикає режим
@@ -2514,10 +2536,13 @@ The endpoint cannot start: {}	Кінцева точка не може запус
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не належить до жодного з форматів, з яких читаються вироби: CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP-пакет конфігуратора корпусів.
+The format changed while this dialog was open. Reopen it to edit the format.	Формат змінився, поки це вікно було відкрите. Відкрийте його знову, щоб змінити формат.
+The format is empty: add its first part.	Формат порожній: додайте його першу частину.
 The horizontal wire	Горизонтальний провід
 The input reads its connection again, the output follows the program	Вхід знову зчитує своє підключення, вихід керується програмою
 The items are selected and moved together	Елементи вибираються й переміщуються разом
 The items selected on the page go along with the request	Виділені на сторінці елементи додаються до запиту
+The key {} cannot be written in a format.	Ключ {} не можна записати у форматі.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
@@ -2547,6 +2572,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
+The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The point's coordinates in the coordinate reference system	Координати точки в системі координат
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі
@@ -2582,6 +2608,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
 The symbol is placed in the project	Символ використовується в проєкті
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Вироби клем не вказують кінцевих фіксаторів або кінцевих кришок (технічні дані End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	У тексті помилка: виправте її на вкладці «Текст», щоб змінити його елементи.
 The timing diagram follows this value now	Часова діаграма тепер відстежує це значення
 The update failed	Не вдалося виконати оновлення
 The vertical wire	Вертикальний провід
@@ -2594,6 +2621,7 @@ Theme	Тема
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:
 Thickness	Товщина
 Thinner air needs more air flow	Розріджене повітря потребує більшої витрати повітря
+This format is saved when the property is saved in the property database.	Цей формат зберігається, коли властивість зберігається в базі даних властивостей.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Цей графічний драйвер малює вікно без системного заголовка зі зміщенням відносно вказівника миші: OpenECraft залишає заголовок
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ця інсталяція оновлюється менеджером пакетів або вручну: OpenECraft лише повідомляє про нову версію.
 This page	Ця сторінка
@@ -2685,6 +2713,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Клапанні острови, блоки підготовки повітря та розподільні плити: їхні гідропневматичні пристрої в порядку місць, розділені пробілами.
 Variable	Змінна
 Variable of the program	Змінна програми
+Variables	Змінні
 Variant	Варіант
 Variant {} of macro {} replaced	Варіант {} макросу {} замінено
 Variant {} of macro {} saved	Варіант {} макросу {} збережено

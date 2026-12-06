@@ -13,8 +13,9 @@
 //! files/<sha256>.<ext>          embedded documents and images as plain files
 //! ```
 //!
-//! Every JSON file is one line. The files of a project depend only on its content:
-//! splitting an unchanged project gives the same bytes. A list whose records have no
+//! Every JSON file is written by [`canonical`]: one property per line. The files of a
+//! project depend only on its content: splitting an unchanged project gives the same
+//! bytes. A list whose records have no
 //! unique key is kept in one file, and embedded files that cannot be decoded stay in
 //! the JSON, so every project can be stored.
 //!
@@ -22,9 +23,12 @@
 //! costs: [`split_since`] writes only the pages and data that differ from the
 //! project saved before.
 
+pub mod canonical;
 pub mod folder;
 pub mod library;
 pub mod merge;
+
+pub use canonical::canonical;
 
 use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
@@ -50,7 +54,9 @@ pub const INDEX: &str = "project.oecp";
 /// Version of the file layout.
 /// 2: the client table in `data/clients/`, no id counter in the files of a working copy
 /// (roadmap 3.28).
-pub const LAYOUT: u32 = 2;
+/// 3: the files written by [`canonical`], one property per line (plan 3.25); the
+/// one-line files of layouts 1 and 2 are read as before.
+pub const LAYOUT: u32 = 3;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -161,15 +167,41 @@ impl Kept {
     }
 }
 
-/// Whether the page files of a store may name other rows than `base` has: their format is older
-/// (the identifiers are texts), or the rows in `structures` (the file of the store, if any) are not
-/// the rows of `base` (loading joined a row away, gave ids). The first commit against such a base
-/// writes the pages that hold identifiers again ([`split_since_as`] with `upgrade`). A store whose
-/// files cannot be read counts as stale.
+/// Whether the files of a store are not those this version writes for `base`: their layout is older
+/// (one line, defaults written out), their format is older (the identifiers are texts), or the rows
+/// in `structures` (the file of the store, if any) are not the rows of `base` (loading joined a row
+/// away, gave ids). The first commit against such a base writes every file again
+/// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
+    older(index) || other_rows(structures, base)
+}
+
+/// Whether the rows in `structures` (the file of a store, if any) are not the rows of `base`.
+fn other_rows(structures: Option<&[u8]>, base: &Project) -> bool {
+    let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
+    stored.unwrap_or_default() != base.complete().structures.segments
+}
+
+/// Whether the files of a store differ from those this version writes for `base` (the project
+/// read from them) in their form only: an older layout of this format, with the rows of `base`.
+/// Each file then holds what this version writes of it. Not after a conversion (an older format,
+/// rows that loading joined or gave ids): its files name each other by what it changed, so one
+/// of them left as it was does not fit the others written again.
+pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
+    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
+}
+
+/// Whether the index is of an older layout or format than this version writes (or cannot be read).
+pub(crate) fn older(index: Option<&[u8]>) -> bool {
+    head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
+}
+
+/// The layout and the format an index names (none: it cannot be read).
+fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
+        layout: u32,
         project: HeadProject,
     }
     #[derive(Default, Deserialize)]
@@ -177,12 +209,8 @@ pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Proje
     struct HeadProject {
         format: u32,
     }
-    let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return true };
-    if head.project.format < crate::model::FORMAT {
-        return true;
-    }
-    let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
-    stored.unwrap_or_default() != base.complete().structures.segments
+    let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
+    Some((head.layout, head.project.format))
 }
 
 /// The files of the project.
@@ -192,7 +220,7 @@ pub fn split(prj: &Project) -> Result<Files, String> {
 
 /// The project cannot be written as files (nothing is written then: an empty set
 /// of files would take the place of the project).
-fn unwritable(e: serde_json::Error) -> String {
+fn unwritable(e: impl std::fmt::Display) -> String {
     tr_fmt!("The project cannot be written as files: {}", e)
 }
 
@@ -203,19 +231,45 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
     split_since_as(prj, last, false)
 }
 
-/// [`split_since`]; with `upgrade` the pages that hold structure identifiers are written even
-/// when they equal those of `last`, and so are the structure rows: the files `last` was read
-/// from name the identifiers by text (an older format) or by rows that loading joined away
-/// ([`pages_stale`]).
+/// [`split_since`]; with `upgrade` every file is written, also where `last` equals `prj`: the
+/// files `last` was read from are of an older layout or format, or name the identifiers by rows
+/// that loading joined away ([`pages_stale`]).
 pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> Result<(Files, Kept), String> {
+    let last = last.filter(|_| !upgrade);
+    crate::model::split_form(|| split_files(prj, last)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+}
+
+/// The files of the project as layout 2 wrote them: one line each, the values at their
+/// default written out, the whole numbers of floats with `.0`.
+#[cfg(test)]
+pub(crate) fn layout_2_files(prj: &Project) -> Files {
+    fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
+        format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
+    }
+    let (spelled, _) = split_files(prj, None).unwrap();
+    let rows = Rows::of_project(&prj.complete());
+    let mut old = Files::new();
+    for (path, content) in &spelled {
+        let content = if path.starts_with(EMBEDDED) {
+            content.clone()
+        } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("{PAGES}/{}.json", pg.id)) {
+            structure_refs::store_form(&rows, || structure_refs::pages_scope(|| line(pg)))
+        } else {
+            let mut node: serde_json::Value = serde_json::from_slice(content).unwrap();
+            if path == INDEX {
+                node["layout"] = 2.into();
+            }
+            line(&node)
+        };
+        old.insert(path.clone(), content);
+    }
+    old
+}
+
+fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
-    if upgrade {
-        // The rows of the files are not those of `last`: written again, joined rows included, and
-        // so are the files of the report blocks and pre-planning, which name them too.
-        kept.fields.retain(|field| !matches!(*field, "structures" | "report_blocks" | "preplanning"));
-    }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
     let rows = Rows::of_project(prj);
@@ -231,7 +285,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
     let unique = |pages: &[Page]| pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() == pages.len();
     let own_pages = unique(&prj.pages);
     let before: BTreeMap<u64, &Page> = last.filter(|last| unique(&last.pages)).map(|last| last.pages.iter().map(|pg| (pg.id, pg)).collect()).unwrap_or_default();
-    let unchanged = |pg: &Page, was: &Page| pg == was && !(upgrade && structure_refs::held_on(pg) > 0) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
+    let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
             if own_pages {
@@ -240,7 +294,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
                     if before.get(&pg.id).is_some_and(|was| unchanged(pg, was)) {
                         kept.pages.insert(name);
                     } else {
-                        files.insert(name, structure_refs::pages_scope(|| line(pg))?);
+                        files.insert(name, structure_refs::pages_scope(|| canonical(pg))?);
                     }
                     index.pages.push(pg.id.to_string());
                 }
@@ -264,7 +318,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
             Rule::List(key) => match split_list(&raw, key, &folder) {
                 Some((mut records, order)) => {
                     if !order.is_empty() {
-                        records.insert(format!("{folder}/{ORDER}.json"), line(&order)?);
+                        records.insert(format!("{folder}/{ORDER}.json"), canonical(&order)?);
                     }
                     Some(records)
                 }
@@ -276,12 +330,12 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
         match records {
             Some(records) => files.extend(records),
             None => {
-                files.insert(format!("{folder}.json"), line(&raw)?);
+                files.insert(format!("{folder}.json"), canonical(&raw)?);
             }
         }
     }
     index.project = project;
-    files.insert(INDEX.into(), line(&index)?);
+    files.insert(INDEX.into(), canonical(&index)?);
     files.append(&mut embedded.borrow_mut());
     Ok((files, kept))
 }
@@ -657,13 +711,6 @@ fn raw<T: Serialize>(value: &T) -> Raw {
     serde_json::value::to_raw_value(value).unwrap_or_default()
 }
 
-/// Content of a JSON file: one line.
-pub(crate) fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
-    let mut text = serde_json::to_string(value).map_err(unwritable)?;
-    text.push('\n');
-    Ok(text.into_bytes())
-}
-
 /// Record files of `folder` (sorted): directly in it or in one of its subfolders,
 /// without its order file.
 fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a String> {
@@ -708,7 +755,7 @@ fn split_map(raw: &RawValue, folder: &str) -> Option<Files> {
     let mut files = Files::new();
     for (key, value) in entries {
         let path = record_path(folder, &file_stem(&key), true);
-        if files.insert(path, line(&BTreeMap::from([(key, value)])).ok()?).is_some() {
+        if files.insert(path, canonical(&BTreeMap::from([(key, value)])).ok()?).is_some() {
             return None;
         }
     }
@@ -723,7 +770,7 @@ fn split_numbered(raw: &RawValue, key: &str, folder: &str) -> Option<Files> {
     for record in list {
         let fields: BTreeMap<String, &RawValue> = serde_json::from_str(record.get()).ok()?;
         let number: u64 = serde_json::from_str(fields.get(key)?.get()).ok()?;
-        if files.insert(record_path(folder, &number.to_string(), false), line(&record).ok()?).is_some() {
+        if files.insert(record_path(folder, &number.to_string(), false), canonical(&record).ok()?).is_some() {
             return None;
         }
     }
@@ -756,7 +803,7 @@ fn split_list(raw: &RawValue, key: &str, folder: &str) -> Option<(Files, Vec<Str
             Err(_) if !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) => value.to_string(),
             Err(_) => return None,
         };
-        if files.insert(record_path(folder, &stem, true), line(&record).ok()?).is_some() {
+        if files.insert(record_path(folder, &stem, true), canonical(&record).ok()?).is_some() {
             return None;
         }
         order.push(stem);

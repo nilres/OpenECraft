@@ -79,8 +79,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `convert_project --path plant.oec --format oecp` escribe `plant/plant.oecp`,
   `--format oec` o `--format oecz` lo convierten de vuelta, y `--project
   plant/plant.oecp` trabaja con él como con un archivo de proyecto: un cambio reescribe
-  solo los archivos a los que afecta. Cada archivo es una línea de JSON y depende solo del
-  contenido del proyecto, de modo que guardar un proyecto sin cambios no modifica nada. Un
+  solo los archivos a los que afecta. Cada archivo es JSON con una propiedad por línea (un
+  punto queda en una línea) y depende solo del contenido del proyecto, de modo que guardar un proyecto sin cambios no modifica nada. El primer
+  guardado o confirmación tras abrir una carpeta de proyecto o un proyecto dividido de
+  una versión anterior vuelve a escribir cada archivo en esta forma, y las versiones
+  anteriores no pueden abrir el resultado: actualice todas las copias a la vez, por
+  ejemplo en un solo commit en la rama principal. Un
   proyecto dividido necesita una carpeta propia; los demás archivos que haya en ella (un
   README, `.gitattributes`) no se tocan. Una carpeta que no tiene índice pero ya contiene
   archivos JSON en `pages`, `data` o `files` se rechaza: son de otro y se sustituirían o
@@ -108,7 +112,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
   proyecto, ponga lo que sea correcto y haga `git add` del archivo. Sin el controlador, git
-  fusiona los archivos como texto y escribe en ellos ambas versiones; un archivo así se
+  fusiona los archivos como texto, línea a línea: los cambios en líneas separadas se
+  fusionan sin aviso, también cuando juntos son incorrectos (dos objetos con el mismo
+  identificador), y los cambios en la misma línea o en líneas vecinas dejan ambas
+  versiones en el archivo; un archivo así se
   nombra al abrir el proyecto: tome una versión (`git checkout --ours` o `--theirs`) y
   configure el controlador.
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido

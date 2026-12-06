@@ -178,6 +178,19 @@ fn active() -> bool {
     SCOPE.with(Cell::get) > 0 && STORE.with(|s| s.borrow().is_some())
 }
 
+/// Rows that write the identifiers of a page read without its project as they stood in
+/// the file: each `{"id": n}` read as [`missing_row_text`] is written as `{"id": n}` again
+/// (the merge driver reads one file at a time).
+pub(crate) fn rows_of_file(pg: &Page) -> Rows {
+    let mut rows = Rows::default();
+    for id in missing_rows(pg) {
+        for map in rows.0.iter_mut() {
+            map.insert(missing_row_text(id), id);
+        }
+    }
+    rows
+}
+
 /// What stands in a file for a text with this row.
 fn id_of(aspect: Aspect, text: &str) -> Option<u64> {
     if text.is_empty() || SCOPE.with(Cell::get) == 0 {

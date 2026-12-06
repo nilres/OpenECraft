@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Prefixo dos números de mangueira, por exemplo, H
 Hoses / pipes: length in m	Mangueiras / tubulações: comprimento em m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Mangueiras / tubulações: meio (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; vazio = padrão do projeto)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Mangueiras, redes e grupos de fluidos, vínculos eletrofluídicos e malhas PCT
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Como os espelhos de contatos são desenhados: mirror (os contatos com seus pontos de conexão, padrão) ou cross (as referências cruzadas abaixo de um contato NA e um contato NF)
 Hyperlink (URL)	Hiperlink (URL)
 IP address or bus address	Endereço IP ou endereço de barramento
 IT system with distributed neutral	Sistema IT com neutro distribuído

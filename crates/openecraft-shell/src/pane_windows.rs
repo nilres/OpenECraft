@@ -176,15 +176,15 @@ impl PaneWindows {
         self.main.filter(|id| *id != MAIN_WINDOW && self.get(*id).is_some())
     }
 
-    /// Takes the page into the window marked as main working window when a page is
-    /// opened; whether it moved.
-    pub fn page_to_main(&mut self, main: &mut Tree<Pane>) -> bool {
+    /// Takes the page pane `page` (the page or a second page) into the window marked as
+    /// main working window when a page is opened in it; whether it moved.
+    pub fn page_to_main(&mut self, main: &mut Tree<Pane>, page: Pane) -> bool {
         match self.main {
-            Some(MAIN_WINDOW) if self.find(Pane::Page).is_some() => {
-                self.back(main, Pane::Page);
+            Some(MAIN_WINDOW) if self.find(page).is_some() => {
+                self.back(main, page);
                 true
             }
-            Some(id) if id != MAIN_WINDOW && self.find(Pane::Page) != Some(id) => self.move_to(main, Pane::Page, id),
+            Some(id) if id != MAIN_WINDOW && self.find(page) != Some(id) => self.move_to(main, page, id),
             _ => false,
         }
     }

@@ -80,8 +80,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `.oec` : `convert_project --path plant.oec --format oecp` écrit
   `plant/plant.oecp`, `--format oec` ou `--format oecz` reconvertissent, et `--project
   plant/plant.oecp` y travaille comme sur un fichier de projet – une modification ne réécrit
-  que les fichiers qu'elle concerne. Chaque fichier est une ligne de JSON et ne dépend que
-  du contenu du projet, de sorte qu'enregistrer un projet inchangé ne modifie rien. Un
+  que les fichiers qu'elle concerne. Chaque fichier est du JSON avec une propriété par
+  ligne (un point reste sur une ligne) et ne dépend que du contenu du projet, de sorte qu'enregistrer un projet inchangé ne modifie rien. Le premier
+  enregistrement ou la première validation après l'ouverture d'un dossier de projet ou
+  d'un projet fractionné d'une version antérieure réécrit chaque fichier sous cette
+  forme, et les versions antérieures ne peuvent plus ouvrir le résultat : mettez à jour
+  toutes les copies en une fois, par exemple dans un seul commit sur la branche
+  principale. Un
   projet fractionné a besoin d'un dossier à lui ; les autres fichiers qui s'y trouvent (un
   README, `.gitattributes`) ne sont pas touchés. Un dossier qui n'a pas d'index mais
   contient déjà des fichiers JSON dans `pages`, `data` ou `files` est refusé : ils
@@ -110,8 +115,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Lorsque les deux côtés ont modifié la même valeur, le fichier garde la valeur de la
   branche courante, la commande nomme les endroits et git marque le fichier comme étant en
   conflit : ouvrez le projet, réglez ce qui est juste et faites `git add` sur le fichier.
-  Sans le pilote, git fusionne les fichiers comme du texte et y écrit les deux versions ;
-  un tel fichier est nommé à l'ouverture du projet : prenez une version
+  Sans le pilote, git fusionne les fichiers comme du texte, ligne par ligne : des
+  modifications sur des lignes distinctes fusionnent sans avertissement, même quand
+  ensemble elles sont fausses (deux objets avec le même identifiant), et des
+  modifications sur la même ligne ou des lignes voisines laissent les deux versions
+  dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de

@@ -176,3 +176,27 @@ fn an_item_without_a_device_is_deleted_alone() {
     assert_eq!(delete_completely(&mut prj, &[(ei, id)], &[]), Deleted { items: 1, symbols: 0, kept: 0 });
     assert_eq!(prj.pages.iter().map(|p| p.symbols.len()).sum::<usize>(), symbols);
 }
+
+#[test]
+fn a_coil_selected_on_one_page_marks_its_contacts_on_another() {
+    let prj = sample::demo_project();
+    // A device with symbols on two pages (a contactor: its coil and its contacts).
+    let (page, sym, other) = prj
+        .pages
+        .iter()
+        .enumerate()
+        .flat_map(|(pi, p)| p.symbols.iter().filter(|s| !s.tag.is_empty()).map(move |s| (pi, s)))
+        .find_map(|(pi, s)| {
+            let other = prj.pages.iter().position(|q| !std::ptr::eq(q, &prj.pages[pi]) && q.symbols.iter().any(|t| t.tag == s.tag))?;
+            Some((pi, s.id, other))
+        })
+        .expect("the demo has a device on two pages");
+    let tag = &prj.pages[page].symbols.iter().find(|s| s.id == sym).unwrap().tag;
+    let marked = same_devices(&prj, page, &one(sym), other);
+    let expected: BTreeSet<u64> = prj.pages[other].symbols.iter().filter(|s| &s.tag == tag).map(|s| s.id).collect();
+    assert!(!marked.is_empty());
+    assert_eq!(marked, expected);
+    // Nothing selected, a page that is not there: nothing marked.
+    assert!(same_devices(&prj, page, &BTreeSet::new(), other).is_empty());
+    assert!(same_devices(&prj, page, &one(sym), prj.pages.len()).is_empty());
+}

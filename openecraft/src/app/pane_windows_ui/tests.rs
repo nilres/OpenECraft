@@ -424,7 +424,7 @@ fn page_tabs_turn_pages_without_moving_the_page_to_the_marked_window() {
     app.in_dock = true;
     app.show_page(0, 0, false);
     app.in_dock = false;
-    assert!(matches!(app.deferred.last(), Some(crate::app::Deferred::Goto(0, 0, false))));
+    assert!(matches!(app.deferred.last(), Some(crate::app::Deferred::GotoPage(0, 0, false))));
 }
 
 #[test]
@@ -459,4 +459,30 @@ fn a_mark_on_the_main_window_is_kept_in_a_saved_layout_without_windows() {
     app.shell.windows.main = None;
     app.apply_windows(&layout);
     assert!(app.shell.windows.is_main(crate::pane_windows::MAIN_WINDOW));
+}
+
+#[test]
+fn a_frozen_page_stays_and_the_page_pane_receiving_a_reference_goes_to_the_marked_window() {
+    let (mut app, ctx) = app();
+    app.set_workspace(Workspace::Schematic);
+    app.run(&ctx, Cmd::View3dInWindow);
+    let view = app.shell.windows.find(Pane::LayoutView).unwrap();
+    app.shell.windows.toggle_main(view);
+    app.turn_page(0, 0);
+    assert!(dock::find(&app.dock, Pane::Page).is_some(), "turning leaves the page in the main window");
+
+    // A cross reference from the frozen page opens a second page in the marked window.
+    app.run(&ctx, Cmd::FreezePage);
+    app.goto(2, 0);
+    assert_eq!(app.session.page, 0, "the frozen page keeps its page");
+    assert!(dock::find(&app.dock, Pane::Page).is_some(), "and its place");
+    assert_eq!(app.shell.windows.find(Pane::PageView(1)), Some(view));
+
+    // Unfrozen, Next page turns in place and a page opened from the navigator moves it.
+    app.run(&ctx, Cmd::FreezePage);
+    app.run(&ctx, Cmd::NextPage);
+    assert!(dock::find(&app.dock, Pane::Page).is_some());
+    app.goto_page(2, 0);
+    assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
+    assert_eq!(app.session.page, 2);
 }

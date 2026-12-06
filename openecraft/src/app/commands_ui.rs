@@ -47,6 +47,7 @@ impl App {
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
@@ -65,6 +66,9 @@ impl App {
             Cmd::NextTab | Cmd::PreviousTab => self.tab_group_pane().is_some_and(|(p, id)| self.pane_tree(id).and_then(|t| crate::dock::next_tab(t, p, true)).is_some()),
             Cmd::PageToMainWindow => self.shell.windows.find(Pane::Page).is_some(),
             Cmd::OpenInNewWindow | Cmd::NewInNewWindow => self.own_windows && !self.closed,
+            // The second pages are pages of the main project.
+            Cmd::SecondPageRight | Cmd::SecondPageBelow | Cmd::FreezePage => self.current == crate::projects::MAIN && pages > 0,
+            Cmd::SecondPageInWindow => self.own_windows && self.current == crate::projects::MAIN && pages > 0,
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
             Cmd::CheckForUpdates => crate::updater::supported() && !self.updater.busy(),
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
@@ -120,6 +124,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::Grid => self.editor.show_grid,
+            Cmd::FreezePage => self.page_frozen(),
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
@@ -372,7 +377,7 @@ impl App {
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
             Cmd::NewSubPage => {
                 let at = ops::add_subpage(self.session.prj.legacy_mut(), page);
-                self.goto(at, 0);
+                self.goto_page(at, 0);
             }
             Cmd::NewDocumentPage => {
                 self.pages_ui.replace_document = None;
@@ -493,6 +498,7 @@ impl App {
                 self.notify(ctx, tr_fmt!("{} wires changed", n));
             }
             Cmd::Properties => self.open_properties(ctx),
+            Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
@@ -525,8 +531,8 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
-            Cmd::PreviousPage => self.show_page(page - 1, 0, false),
-            Cmd::NextPage => self.show_page(page + 1, 0, false),
+            Cmd::PreviousPage => self.turn_page(page - 1, 0),
+            Cmd::NextPage => self.turn_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
             Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
             Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),
@@ -546,6 +552,7 @@ impl App {
                     self.close_page_tab(id);
                 }
             }
+            Cmd::FreezePage => self.toggle_freeze(),
             Cmd::Grid => self.editor.show_grid = !self.editor.show_grid,
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
@@ -584,6 +591,9 @@ impl App {
                 crate::dock::side_by_side(&mut self.dock, Pane::Page, Pane::LayoutView);
                 self.active_doc = Pane::Page;
             }
+            Cmd::SecondPageRight => self.second_page_command(crate::page_views::Place::Right),
+            Cmd::SecondPageBelow => self.second_page_command(crate::page_views::Place::Below),
+            Cmd::SecondPageInWindow => self.second_page_command(crate::page_views::Place::Window),
             Cmd::GatherWindows => self.gather_windows(ctx),
             Cmd::FullScreen => self.toggle_full_screen(ctx),
             Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
@@ -1046,7 +1056,7 @@ impl App {
         if self.ribbon.tips.is_some() {
             return;
         }
-        let page_active = self.active_doc == Pane::Page && self.backstage.is_none();
+        let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
         self.shortcut_commands(ctx, page_active);
@@ -1166,7 +1176,7 @@ impl App {
         let n = self.page_tabs.len();
         let next = self.page_tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
         if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-            self.show_page(i, 0, false);
+            self.turn_page(i, 0);
         }
     }
 
@@ -1179,7 +1189,7 @@ impl App {
         if self.session.prj.pages.get(self.session.page).map(|p| p.id) == Some(id) {
             let next = self.page_tabs[at.min(self.page_tabs.len() - 1)];
             if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-                self.show_page(i, 0, false);
+                self.turn_page(i, 0);
             }
         }
     }

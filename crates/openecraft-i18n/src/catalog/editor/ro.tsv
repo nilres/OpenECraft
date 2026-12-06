@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Adăugare articole lipsă din catalogul
 Add pane	Adăugare panou
 Add part…	Adăugare articol…
 Add profile for this connector	Adăugare profil pentru acest conector
+Add property	Adăugare proprietate
 Add rule	Adăugare regulă
 Add sort key	Adăugare cheie de sortare
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
@@ -516,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Adrese consecutive
 Contact image	Imaginea contactelor
 Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
 Contact image placed by hand	Imaginea contactelor plasată manual
+Contacts with connection points	Contacte cu puncte de conexiune
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
 Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
@@ -540,6 +542,7 @@ Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
+Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertă, prezentare generală, grafică, raport, amplasare de montaj sau un șablon de pagină
 Covers	Acoperă
@@ -559,6 +562,7 @@ Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și des
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Creează pe server un proiect nou din starea salvată a acestuia; mai întâi îi stabiliți numele și proprietățile
 Creating {} as a copy of {}…	Se creează {} ca o copie a {}…
 Cross references…	Referințe încrucișate…
+Cross with cross references	Cruce cu referințe încrucișate
 Cross-select mode	Mod de selecție încrucișată
 Cross-select mode off	Mod de selecție încrucișată dezactivat
 Cross-select mode on: the schematic and the panel layout select the same	Mod de selecție încrucișată activat: schema și amplasarea în tablou selectează același lucru
@@ -819,11 +823,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Editare șablon
 Editable copy of this plot frame	Copie editabilă a acestui chenar
 Editable copy of this title block	Copie editabilă a acestui cartuș
+Edits the format of a block property as text or as a list of elements	Editează formatul unei proprietăți de bloc ca text sau ca listă de elemente
 Effective surface	Suprafață efectivă
 Electrical calculations	Calcule electrice
 Electrical devices	Dispozitive electrice
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispozitive electrice care acționează sau monitorizează un dispozitiv de fluid (bobine de electrovalvă, limitatoare de cursă și presostate); ambele scheme afișează referințe încrucișate între ele.
 Electro-fluid	Electro-fluid
+Elements	Elemente
 Ellipse	Elipsă
 Embed as document page	Încorporare ca pagină de document
 Embeds a file (PDF, Word, Excel, image …) as a page	Încorporează un fișier (PDF, Word, Excel, imagine …) ca pagină
@@ -880,6 +886,7 @@ Export the messages as CSV	Export mesaje ca CSV
 Exported {}	S-a exportat {}
 Exporting {}	Se exportă {}
 Export…	Export…
+Expression	Expresie
 Extend guides to canvas edges	Extinde ghidajele până la marginile zonei de desen
 Extras	Extra
 FOR APPROVAL	PENTRU APROBARE
@@ -941,6 +948,7 @@ For parts without Stock length; longer profiles have to be joined	Pentru articol
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Formatul referințelor încrucișate, structura paginii țintă, puncte de întrerupere, imagini ale contactelor
+Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desen de planșetă al cablajului la scară, cu lungimile ramificațiilor și tabelele de pini ale conectorilor
 Forms	Formulare
 Formula	Formulă
@@ -958,6 +966,8 @@ Freestanding PV array {}: {} modules	Câmp PV la sol {}: {} module
 Freestanding PV array {}: {} modules, {} kWp	Câmp PV la sol {}: {} module, {} kWp
 Freestanding PV arrays	Câmpuri PV la sol
 Freeze all routes	Fixare toate traseele
+Freeze page	Fixează pagina
+Freeze page: cross references and jumps from the navigators open their target in a second page	Fixează pagina: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Freeze route	Fixare traseu
 From / to	De la / la
 From a template file…	Dintr-un fișier șablon…
@@ -1192,6 +1202,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1
 Keep the degree of protection	Menținerea gradului de protecție
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
@@ -1599,6 +1610,7 @@ One leaf	Un canat
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
+Only a join has separators	Doar un join are separatori
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only messages of the current page	Numai mesajele paginii curente
@@ -2156,6 +2168,7 @@ Save file…	Salvare fișier…
 Save locally	Salvează local
 Save locally to {}	Salvează local în {}
 Save locally; {} on the project server stays unchanged	Salvează local; {} de pe serverul de proiecte rămâne neschimbat
+Save or cancel the changes to edit another property.	Salvați sau anulați modificările pentru a edita o altă proprietate.
 Save page as macro…	Salvare pagină ca macro…
 Save page as template	Salvare pagină ca șablon
 Save page as template…	Salvare pagină ca șablon…
@@ -2205,6 +2218,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Căut
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Căutați în serverul de articole după catalog, grupă de produse și date tehnice, adăugați articole și verificați baza de date pentru actualizări
 Search…	Căutare…
 Second channel	Al doilea canal
+Second page	A doua pagină
+Second page below	A doua pagină dedesubt
+Second page in new window	A doua pagină în fereastră nouă
+Second page on the right	A doua pagină la dreapta
 Seconds from a change to its automatic save (10 to 600)	Secunde de la o modificare până la salvarea ei automată (de la 10 la 600)
 Section properties	Proprietățile secțiunii
 Section properties…	Proprietățile secțiunii…
@@ -2243,6 +2260,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Punct și virgulă
 Send	Trimite
 Separator	Separator
+Separator text	Text separator
 Server URL	URL server
 Server address and sign-in	Adresa serverului și autentificare
 Server project properties	Proprietățile proiectului de pe server
@@ -2311,11 +2329,15 @@ Shown instead of the measured value	Afișat în locul valorii măsurate
 Shown now: {}	Afișat acum: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Afișată pe copertă și de elementele imagine ale cartușelor care arată sigla proiectului
 Shows	Afișează
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Afișează o a doua pagină a proiectului sub pagină, cu propriul zoom; panglica lucrează pe pagina pe care s-a făcut clic ultima dată
+Shows a second page of the project in a window of its own, to move to another monitor	Afișează o a doua pagină a proiectului într-o fereastră proprie, de mutat pe alt monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Afișează o a doua pagină a proiectului la dreapta paginii, cu propriul zoom; panglica lucrează pe pagina pe care s-a făcut clic ultima dată
 Shows it in the other view: the panel layout or the schematic	Îl arată în cealaltă vedere: amplasarea în tablou sau schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Afișează vederea 3D a amplasării în dulap într-o fereastră proprie, de mutat pe alt monitor și maximizat
 Shows the differences of your version to the open project; selected ones can be taken over	Arată diferențele versiunii dvs. față de proiectul deschis; cele selectate pot fi preluate
 Shows the next tab of the tabs the pane in use is one of	Afișează fila următoare dintre filele din care face parte panoul folosit
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
+Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Afișează pagina într-o fereastră proprie cu panglica, de mutat pe alt monitor; modificările rămân în pas cu fereastra principală
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the window in use full screen; F11 again ends it	Afișează fereastra folosită pe tot ecranul; F11 din nou îl încheie
@@ -2515,10 +2537,13 @@ The endpoint cannot start: {}	Punctul final nu poate porni: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
+The format changed while this dialog was open. Reopen it to edit the format.	Formatul s-a schimbat cât timp această fereastră era deschisă. Redeschideți-o pentru a edita formatul.
+The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
 The horizontal wire	Firul orizontal
 The input reads its connection again, the output follows the program	Intrarea își citește din nou conexiunea, ieșirea urmează programul
 The items are selected and moved together	Elementele se selectează și se mută împreună
 The items selected on the page go along with the request	Elementele selectate pe pagină însoțesc cererea
+The key {} cannot be written in a format.	Cheia {} nu poate fi scrisă într-un format.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
@@ -2548,6 +2573,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
 The plastic covers of all panels of the field grids of every enclosure	Capacele din plastic ale tuturor câmpurilor grilelor fiecărei carcase
+The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The point's coordinates in the coordinate reference system	Coordonatele punctului în sistemul de coordonate de referință
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
@@ -2583,6 +2609,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The symbol is placed in the project	Simbolul este plasat în proiect
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Articolele de bornă nu indică opritoare de capăt sau plăci de capăt (date tehnice End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Textul are o eroare: corectați-o în fila Text pentru a-i edita elementele.
 The timing diagram follows this value now	Diagrama de timp urmărește acum această valoare
 The update failed	Actualizarea a eșuat
 The vertical wire	Firul vertical
@@ -2595,6 +2622,7 @@ Theme	Temă
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 Thickness	Grosime
 Thinner air needs more air flow	Aerul mai rarefiat necesită un debit de aer mai mare
+This format is saved when the property is saved in the property database.	Acest format este salvat când proprietatea este salvată în baza de date de proprietăți.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Acest driver grafic desenează o fereastră fără bara de titlu a sistemului deplasată față de cursorul mouse-ului: OpenECraft o păstrează
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Această instalare este actualizată de managerul ei de pachete sau manual: OpenECraft doar anunță o versiune nouă.
 This page	Această pagină
@@ -2686,6 +2714,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Insule de ventile, unități de preparare a aerului și blocuri distribuitoare: dispozitivele lor de fluid în ordinea locurilor, separate prin spații.
 Variable	Variabilă
 Variable of the program	Variabilă a programului
+Variables	Variabile
 Variant	Variantă
 Variant {} of macro {} replaced	Varianta {} a macro-ului {} a fost înlocuită
 Variant {} of macro {} saved	Varianta {} a macro-ului {} a fost salvată

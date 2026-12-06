@@ -218,6 +218,9 @@ pub enum Pane {
     /// The page of the project `n` (not the first one) in a window of its own; closing the
     /// window closes the project (`crate::projects`).
     Project(u32),
+    /// A second page of the project, number `n` (from 1), beside the page or in a window
+    /// of its own, with its own page, zoom and selection (`crate::page_views`).
+    PageView(u32),
 }
 
 /// Where a pane opens when it is shown.
@@ -266,6 +269,11 @@ impl Pane {
     /// The pane opens as a window unless the user docked it.
     pub fn floats(self) -> bool {
         matches!(self, Pane::Tool(t) if t.floats())
+    }
+
+    /// The page or a second page: a page of the project in front, edited there.
+    pub fn is_page(self) -> bool {
+        matches!(self, Pane::Page | Pane::PageView(_))
     }
 
     /// The edge a side pane hides to (`Hidden`): the edge of its area. Documents stay.
@@ -655,6 +663,11 @@ impl Sides {
             *current = self.0.remove(i).1;
         }
     }
+
+    /// The panes in the windows of the workspaces not shown.
+    pub fn window_panes(&self) -> Vec<Pane> {
+        self.0.iter().flat_map(|(_, s)| s.windows.panes()).collect()
+    }
 }
 
 fn tabs(tiles: &mut Tiles<Pane>, panes: &[Pane]) -> TileId {
@@ -903,6 +916,13 @@ pub fn split(tree: &mut Tree<Pane>, pane: Pane, dir: LinearDir) -> bool {
     insert_next_to(tree, parent, new, dir, true);
     tree.make_active(|_, tile| matches!(tile, Tile::Pane(p) if *p == pane));
     true
+}
+
+/// Opens a closed pane beside `anchor`: on its right (`Horizontal`) or below it, so that
+/// both are seen (a second page beside the page). `false` if `pane` is open already or
+/// `anchor` is not in a tab bar of the tree.
+pub fn split_beside(tree: &mut Tree<Pane>, anchor: Pane, pane: Pane, dir: LinearDir) -> bool {
+    add_beside(tree, anchor, pane) && split(tree, pane, dir)
 }
 
 /// Shows two panes side by side, `right` on the right of `left` when they were tabs of

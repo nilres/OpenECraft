@@ -152,6 +152,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("zoom", tr_const!("Zoom"), &[L(C::FitPage), S(C::ZoomActual), S(C::ZoomIn), S(C::ZoomOut)]),
             g("pages", tr_const!("Pages"), &[S(C::PreviousPage), S(C::NextPage), S(C::NextPageTab), S(C::ClosePageTab)]),
+            g("second_page", tr_const!("Second page"), &[S(C::SecondPageRight), S(C::SecondPageBelow), S(C::SecondPageInWindow), S(C::FreezePage)]),
             g("show", tr_const!("Show"), &[S(C::Grid), S(C::GridSize), S(C::ConnectionPoints), S(C::RevisionMarks), S(C::MacroBoxes), S(C::WireColours)]),
             g("panes", tr_const!("Panes"), &[L(C::Panes), S(C::NextPane), S(C::PreviousPane), S(C::NextOpenPane), S(C::PreviousOpenPane), S(C::NextTab), S(C::PreviousTab), S(C::HidePane), S(C::DockPane), S(C::ResetLayout)]),
             g("windows", tr_const!("Windows"), &[S(C::View3dInWindow), S(C::PageInWindow), S(C::PageToMainWindow), S(C::MainWorkingWindow), S(C::OpenInNewWindow), S(C::NewInNewWindow), S(C::PageBeside3d), S(C::CrossSelect), S(C::GatherWindows), S(C::FullScreen)]),
@@ -254,7 +255,7 @@ pub static TABS: &[Tab] = &[
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts)]),
-            g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase)]),
+            g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase), S(C::EditFormat)]),
             g("templates", tr_const!("Templates"), &[L(C::SaveAsProjectTemplate), S(C::ProjectTemplate), S(C::SavePageAsTemplate)]),
         ],
     },
