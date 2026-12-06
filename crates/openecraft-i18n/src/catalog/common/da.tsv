@@ -832,6 +832,7 @@ yes	ja
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not defined	{} er ikke defineret
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} parts	{} artikler

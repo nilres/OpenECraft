@@ -2305,6 +2305,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet
 {} is not connected to the mains: place it without a protective device	{} ansluts inte till nätet: placera den utan skyddsdon
+{} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan
 {} is placed at the missing node {}	{} är placerad vid den saknade noden {}
@@ -2545,4 +2546,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 … {} more rows – see Reports window / CSV export	… {} rader till – se rapportfönstret / CSV-export
-{} is not on the same level as {}	{} är inte på samma nivå som {}

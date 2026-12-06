@@ -3,7 +3,7 @@
 //! A key never ends in `0`, so there is always a key between two others.
 
 // shortcut: keys are never rebalanced; repeated inserts at one place make them longer by
-// about one digit per 6 inserts; rebalance when a key passes ~32 chars.
+// about one digit per 5 inserts; rebalance when a key passes ~32 chars.
 
 const DIGITS: &[u8] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
@@ -27,7 +27,7 @@ pub fn between(a: &str, b: &str) -> String {
         let da = a.first().map_or(0, |&c| digit(c));
         let db = b.and_then(|b| b.first()).map_or(DIGITS.len(), |&c| digit(c));
         if db > da + 1 {
-            out.push(DIGITS[(da + db + 1) / 2] as char);
+            out.push(DIGITS[(da + db).div_ceil(2)] as char);
             return out;
         }
         match b {

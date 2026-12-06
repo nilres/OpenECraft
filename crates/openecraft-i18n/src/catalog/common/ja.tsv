@@ -824,6 +824,7 @@ yes	はい
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
+{} is not defined	{} は定義されていません
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} parts	{} 個の部品

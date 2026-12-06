@@ -2304,6 +2304,7 @@ yellow	sarı
 {} is not a variable for whole numbers	{} bir tam sayı değişkeni değil
 {} is not an approver of this project	{} bu projenin onaylayıcısı değil
 {} is not connected to the mains: place it without a protective device	{} şebekeye bağlanmaz: koruma cihazı olmadan yerleştirin
+{} is not on the same level as {}	{0}, {1} ile aynı seviyede değil
 {} is not placed in the plant layout	{} tesis yerleşiminde yerleştirilmemiş
 {} is on page {}, which is released: renaming it would change the page	{}, yayımlanmış {} sayfasında: yeniden adlandırmak sayfayı değiştirir
 {} is placed at the missing node {}	{}, mevcut olmayan {} düğümüne yerleştirilmiş
@@ -2544,4 +2545,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
-{} is not on the same level as {}	{0}, {1} ile aynı seviyede değil

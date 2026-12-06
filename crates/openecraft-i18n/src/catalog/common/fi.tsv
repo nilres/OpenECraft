@@ -834,6 +834,7 @@ yes	kyllä
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not defined	{} ei ole määritetty
 {} mm	{} mm
 {} must not be negative	{} ei saa olla negatiivinen
 {} parts	{} osaa

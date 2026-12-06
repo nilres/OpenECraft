@@ -833,6 +833,7 @@ yes	da
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not defined	{} nu este definit
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} parts	{} articole

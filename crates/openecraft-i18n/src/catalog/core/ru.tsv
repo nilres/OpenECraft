@@ -2305,6 +2305,7 @@ yellow	жёлтый
 {} is not a variable for whole numbers	{} не является целочисленной переменной
 {} is not an approver of this project	{} не является утверждающим в этом проекте
 {} is not connected to the mains: place it without a protective device	{} не подключается к сети: разместите его без защитного устройства
+{} is not on the same level as {}	{} находится не на том же уровне, что {}
 {} is not placed in the plant layout	{} не размещён на плане установки
 {} is on page {}, which is released: renaming it would change the page	{} находится на листе {}, который выпущен: переименование изменило бы лист
 {} is placed at the missing node {}	{} размещён в отсутствующем узле {}
@@ -2545,4 +2546,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
-{} is not on the same level as {}	{} находится не на том же уровне, что {}

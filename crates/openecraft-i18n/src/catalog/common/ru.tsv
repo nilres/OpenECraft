@@ -833,6 +833,7 @@ yes	да
 {} exists already	{} уже существует
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
+{} is not defined	{} не определён
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
 {} parts	Изделий: {}

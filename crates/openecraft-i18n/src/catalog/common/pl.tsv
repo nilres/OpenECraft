@@ -837,6 +837,7 @@ yes	tak
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
+{} is not defined	{} nie jest zdefiniowany
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
 {} parts	Artykuły: {}

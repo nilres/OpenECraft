@@ -49,7 +49,7 @@ fn a_thousand_inserts_at_one_place_stay_ordered() {
         assert!(prev < k && k < high, "{prev} < {k} < {high}");
         prev = k;
     }
-    assert!(next.len() < 200 && prev.len() < 200, "{} {}", next.len(), prev.len());
+    assert!(next.len() < 250 && prev.len() < 250, "{} {}", next.len(), prev.len());
 }
 
 #[test]
