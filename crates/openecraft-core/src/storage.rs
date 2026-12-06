@@ -62,6 +62,8 @@ pub const INDEX: &str = "project.oecp";
 /// 4: the graphics of a page in a file of its own ([`graphics`]); a page file of layout 3
 /// holds the whole page and is read as before.
 pub const LAYOUT: u32 = 4;
+/// The layout that put the graphics of a page in a file of its own.
+const GRAPHICS_LAYOUT: u32 = 4;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -210,6 +212,14 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
     head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
 }
 
+/// Whether the file `name`, as this version writes it of files of an older layout (`index`),
+/// holds what the file of that layout does ([`form_only`]). Not the page files and the index
+/// of a layout before 4: such a page file holds the graphics of the page too, and the builds
+/// of such an index read a graphics file as a page.
+pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
+    head(index).is_some_and(|(layout, _)| layout >= GRAPHICS_LAYOUT) || !(name == INDEX || name.starts_with("pages/"))
+}
+
 /// Whether the index is of an older layout or format than this version writes (or cannot be read).
 pub(crate) fn older(index: Option<&[u8]>) -> bool {
     head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
@@ -351,15 +361,16 @@ fn split_files(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), S
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        let (own, gfx) = (graphics::engineering(pg), Graphics::of(pg));
-                        if was.is_some_and(|was| graphics::engineering(was) == own && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
+                        let gfx = Graphics::of(pg);
+                        if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
-                            files.insert(name, structure_refs::pages_scope(|| canonical(&own))?);
+                            files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
                         }
                         if was.is_some_and(|was| Graphics::of(was) == gfx) {
                             kept.pages.insert(drawn);
-                        } else if !gfx.is_empty() {
+                        } else if !gfx.is_empty() || was.is_some() {
+                            // A page that had drawn content keeps its file ([`graphics::stay`]).
                             files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
                         }
                     }
@@ -904,7 +915,7 @@ fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
             continue;
         }
         let mut page: Fields = parse(files, &path)?;
-        page.extend(parse::<Fields>(files, &drawn)?);
+        graphics::join_into(&mut page, parse(files, &drawn)?, &path, &drawn)?;
         pages.push(raw(&page));
     }
     Ok(pages)

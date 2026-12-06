@@ -74,7 +74,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes
-  et images d'une page qui en a), `data` (un fichier par appareil, article, câble … et par domaine
+  et images et le document d'une page de document, dès que la page en a), `data` (un fichier par appareil, article, câble … et par domaine
   des données communes au projet ; les fichiers d'un même type sont répartis sur 16
   dossiers, afin qu'aucun ne devienne trop grand) et `files` (les documents et images
   intégrés comme fichiers ordinaires). Il contient le même projet que le fichier
@@ -116,6 +116,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Lorsque les deux côtés ont modifié la même valeur, le fichier garde la valeur de la
   branche courante, la commande nomme les endroits et git marque le fichier comme étant en
   conflit : ouvrez le projet, réglez ce qui est juste et faites `git add` sur le fichier.
+  Les premières lignes dessinées sur une même page dans deux branches sont un tel conflit :
+  chacune ajoute le `<id>.graphics.json` de la page.
   Sans le pilote, git fusionne les fichiers comme du texte, ligne par ligne : des
   modifications sur des lignes distinctes fusionnent sans avertissement, même quand
   ensemble elles sont fausses (deux objets avec le même identifiant), et des

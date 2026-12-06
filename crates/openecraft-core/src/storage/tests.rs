@@ -51,7 +51,7 @@ fn pages_and_records_are_canonical_files() {
     let files = split(&prj).unwrap();
     for pg in &prj.pages {
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert_eq!(page, graphics::engineering(pg));
+        assert!(graphics::engineering_eq(&page, pg) && Graphics::of(&page).is_empty(), "{}", pg.id);
         assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
@@ -613,16 +613,10 @@ fn a_page_without_drawn_content_has_no_graphics_file() {
     let mut prj = demo_project();
     let id = prj.new_id();
     prj.pages.push(Page::new(id, "9", "Nothing drawn", PageKind::Schematic));
+    // A free text is engineering.
+    prj.pages.last_mut().unwrap().texts.push(TextItem { id: 1 << 40, text: "Note".into(), ..Default::default() });
     let files = split(&prj).unwrap();
     assert!(files.contains_key(&format!("pages/{id}.json")) && !files.contains_key(&graphics::path(id)));
-    // A line drawn: the graphics file; the line removed again: the file goes.
-    let mut drawn = prj.clone();
-    let line = drawn.new_id();
-    drawn.pages.last_mut().unwrap().shapes.push(Shape { id: line, ..Default::default() });
-    assert!(split(&drawn).unwrap().contains_key(&graphics::path(id)));
-    let set = crate::store::Changeset::between(Some(&drawn), &prj).unwrap();
-    assert!(set.removed.contains(&graphics::path(id)), "{:?}", set.removed);
-    assert!(!set.pages.contains_key(&format!("pages/{id}.json")), "the page file is the same");
     // The demo's pages without anything drawn have none either.
     for pg in &prj.pages {
         assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
@@ -664,4 +658,37 @@ fn their_drawing_is_taken_over_with_our_engineering_of_the_page() {
     let names = BTreeSet::from([format!("pages/{id}.json")]);
     let merged = take_over(&theirs, &ours, &names);
     assert_eq!((merged.pages[0].description.as_str(), merged.pages[0].shapes.last().unwrap().dashed), ("Ours", true));
+}
+
+#[test]
+fn a_graphics_file_stays_until_its_page_goes() {
+    use crate::store::Changeset;
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "9", "Drawn", PageKind::Schematic));
+    let mut drawn = prj.clone();
+    let line = drawn.new_id();
+    drawn.pages.last_mut().unwrap().shapes.push(Shape { id: line, ..Default::default() });
+    let (page, path) = (format!("pages/{id}.json"), graphics::path(id));
+    assert!(split(&drawn).unwrap().contains_key(&path));
+    // The line erased: the file stays, empty; the page file is the same.
+    for upgrade in [false, true] {
+        let set = Changeset::between_as(Some(&drawn), &prj, upgrade).unwrap();
+        assert_eq!(set.pages.get(&path), Some(&graphics::empty_file()), "{upgrade}");
+        assert!(!set.removed.contains(&path) && (upgrade || !set.pages.contains_key(&page)), "{upgrade}");
+    }
+    let (files, _) = split_since(&prj, Some(&drawn)).unwrap();
+    assert_eq!(files.get(&path), Some(&graphics::empty_file()));
+    let mut on_disk = split(&drawn).unwrap();
+    on_disk.extend(files);
+    assert!(join(&on_disk).unwrap().0 == prj);
+    // An empty file stays empty, also in a whole save over the files of before.
+    assert_eq!(graphics::stay(on_disk.keys(), &split(&prj).unwrap()), Files::from([(path.clone(), graphics::empty_file())]));
+    assert!(Changeset::between(Some(&prj), &prj).unwrap().pages.is_empty());
+    // The page removed: both its files go.
+    let mut gone = prj.clone();
+    gone.pages.pop();
+    let set = Changeset::between(Some(&prj), &gone).unwrap();
+    assert!(set.removed.contains(&page) && set.removed.contains(&path), "{:?}", set.removed);
+    assert!(graphics::stay(on_disk.keys(), &split(&gone).unwrap()).is_empty());
 }

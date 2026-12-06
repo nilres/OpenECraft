@@ -70,8 +70,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
-  `<id>.graphics.json`, for the lines, shapes, dimensions and pictures of a page that
-  has any), `data` (one file per device, part, cable … and per area of the project-wide data; the files of a kind
+  `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
+  of a document page, once the page has any), `data` (one file per device, part, cable … and per area of the project-wide data; the files of a kind
   are spread over 16 folders, so that none grows too large) and `files` (embedded
   documents and images as plain files) next to it. It holds the same project as the
   `.oec` file: `convert_project --path plant.oec --format oecp` writes
@@ -105,7 +105,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   Where both sides changed the same value, the file keeps the value of the current
   branch, the command names the places and git marks the file as conflicted: open the
-  project, set what is right and `git add` the file. Without the driver git merges
+  project, set what is right and `git add` the file. The first lines drawn on one page
+  on two branches are such a conflict: each adds the page's `<id>.graphics.json`. Without the driver git merges
   the files as text, line by line: changes on lines apart merge without a word, also
   when together they are wrong (two objects with the same id), and changes on the same
   or neighbouring lines leave both versions in the file; such a file is named when the

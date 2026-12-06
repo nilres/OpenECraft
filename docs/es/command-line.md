@@ -73,7 +73,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
-  imágenes de una página que las tenga), `data` (un archivo por dispositivo, artículo, cable … y por área de
+  imágenes y el documento de una página de documento, en cuanto la página los tenga), `data` (un archivo por dispositivo, artículo, cable … y por área de
   los datos de todo el proyecto; los archivos de una clase se reparten en 16 carpetas, para
   que ninguna crezca demasiado) y `files` (los documentos e imágenes incrustados como
   archivos normales). Contiene el mismo proyecto que el archivo `.oec`:
@@ -112,7 +112,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
-  proyecto, ponga lo que sea correcto y haga `git add` del archivo. Sin el controlador, git
+  proyecto, ponga lo que sea correcto y haga `git add` del archivo. Las primeras líneas
+  dibujadas en una misma página en dos ramas son un conflicto así: cada una añade el
+  `<id>.graphics.json` de la página. Sin el controlador, git
   fusiona los archivos como texto, línea a línea: los cambios en líneas separadas se
   fusionan sin aviso, también cuando juntos son incorrectos (dos objetos con el mismo
   identificador), y los cambios en la misma línea o en líneas vecinas dejan ambas

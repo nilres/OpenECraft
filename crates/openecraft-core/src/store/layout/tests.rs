@@ -1151,6 +1151,42 @@ fn old_files_of_layout_3_are_converted_on_load_and_written_with_graphics_files()
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
+/// A folder of layout 6 whose page file another program changed while it was open: the first
+/// commit writes every file, but not the graphics file beside their page file of layout 3.
+#[test]
+fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
+    use crate::store::{Changeset, ProjectStore};
+    let dir = temp_dir("layout-3-theirs").join("plant");
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages[1].shapes.push(crate::model::Shape { id, ..Default::default() });
+    let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
+    let drawn = storage::graphics::path(prj.pages[1].id);
+    let old = storage::layout_3_files(&prj);
+    std::fs::remove_file(dir.join(&drawn)).unwrap();
+    for (name, content) in old.iter().filter(|(name, _)| name.starts_with("pages/") || *name == storage::INDEX) {
+        std::fs::write(dir.join(disk_name(name)), content).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 6}"#).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    // Another program changes the drawing of page 2, in its file of layout 3.
+    let mut theirs = base.clone();
+    theirs.pages[1].shapes[0].dashed = true;
+    let page = format!("pages/{}.json", prj.pages[1].id);
+    std::fs::write(dir.join(&page), &storage::layout_3_files(&theirs)[&page]).unwrap();
+    let mut edited = base.clone();
+    edited.pages[2].description = "Changed".into();
+    let saved = store.commit_counted(&Changeset::between_as(Some(&base), &edited, stale).unwrap()).unwrap();
+    assert!(saved.foreign >= 2, "their page file and the graphics file beside it: {saved:?}");
+    assert!(!dir.join(&drawn).exists());
+    let now = store.load().unwrap().project;
+    assert!(now.pages[1].shapes[0].dashed && now.pages[2].description == "Changed");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
 #[test]
 fn a_renamed_item_keeps_its_id_through_the_folder() {
     let dir = temp_dir("library-ids").join("plant");

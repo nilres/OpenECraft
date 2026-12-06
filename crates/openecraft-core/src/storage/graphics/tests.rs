@@ -1,14 +1,15 @@
 use super::*;
-use crate::model::{PageKind, Project, TextItem};
+use crate::model::{PageKind, TextItem};
 use crate::sample::demo_project;
 use crate::storage::{canonical, join, split};
 
 #[test]
 fn every_page_field_has_a_side() {
-    // A new field of `Page` does not compile here (nor in `engineering`): decide its side.
+    // A new field of `Page` does not compile here (nor in `engineering_eq`): decide its side.
     // Engineering is what any check, report, connection or cross-reference reads (the reader
     // list in docs/architecture/storage.md); graphics is what is only drawn. A graphics field
-    // goes into `FIELDS` and `Graphics`, and `engineering` leaves it out.
+    // goes into `Graphics`, is left out by `engineering_eq` and by the page's writer in
+    // `graphics_apart`.
     macro_rules! sides {
         ($($field:ident: $side:literal),* $(,)?) => {{
             let Page { $($field: _),* } = Page::default();
@@ -53,16 +54,20 @@ fn every_page_field_has_a_side() {
         moved_lines: "engineering",
         extra: "engineering",
     );
-    let drawn: Vec<&str> = sides.iter().filter(|(_, side)| *side == "graphics").map(|(field, _)| *field).collect();
-    assert_eq!(drawn, FIELDS);
+    let mut drawn: Vec<&str> = sides.iter().filter(|(_, side)| *side == "graphics").map(|(field, _)| *field).collect();
+    drawn.sort();
     // The files of a page with every graphics field hold each field on its side.
     let pg = drawn_page();
-    let own: serde_json::Value = serde_json::from_slice(&canonical(&engineering(&pg)).unwrap()).unwrap();
+    let own: serde_json::Value = serde_json::from_slice(&engineering_file(&pg).unwrap()).unwrap();
     let gfx: serde_json::Value = serde_json::from_slice(&canonical(&Graphics::of(&pg)).unwrap()).unwrap();
     let keys = |v: &serde_json::Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
-    assert_eq!(keys(&gfx), ["dimensions", "document", "images", "shapes"]);
-    assert!(keys(&own).iter().all(|key| !FIELDS.contains(&key.as_str())), "{own}");
+    assert_eq!(keys(&gfx), drawn);
+    assert!(keys(&own).iter().all(|key| !drawn.contains(&key.as_str())), "{own}");
     assert!(own.get("texts").is_some());
+    // The engineering of two pages that differ only in their drawing is the same.
+    let mut plain = pg.clone();
+    (plain.document, plain.shapes, plain.dimensions, plain.images) = (None, Vec::new(), Vec::new(), Vec::new());
+    assert!(engineering_eq(&pg, &plain) && !engineering_eq(&pg, &Page { description: "Other".into(), ..plain }));
 }
 
 /// A page with every kind of drawn content and a text.
@@ -89,12 +94,4 @@ fn a_page_comes_back_whole_from_both_files() {
     other.shapes.clear();
     let pg = combined(&other, &drawn_page());
     assert_eq!((pg.description.as_str(), pg.shapes.len(), pg.texts.len()), ("Other", 1, 1));
-}
-
-#[test]
-fn a_project_without_drawn_content_has_no_graphics_files() {
-    let mut prj = Project::default();
-    prj.pages.push(Page::new(1, "1", "", PageKind::Schematic));
-    prj.pages[0].texts.push(TextItem { id: 2, text: "Note".into(), ..Default::default() });
-    assert!(!split(&prj).unwrap().keys().any(|path| path.ends_with(EXT)));
 }

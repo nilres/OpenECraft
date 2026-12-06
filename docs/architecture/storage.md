@@ -216,7 +216,10 @@ analysis) compare whole pages with the released revision, drawing included: they
 fields, and read both files (the open of 3.3 has to load the graphics files for them). A test lists every field
 with its side and does not compile for a new one (`storage::graphics`). The graphics files came with split layout 4
 and folder layout 7: older builds refuse them, and the first save or commit of an older folder or split project writes
-every page file in full, with the graphics files beside it.
+every page file in full, with the graphics files beside it. A page keeps its graphics file, empty once its drawing is
+erased, until the page goes: git stops at a file one branch removed and the other changed. A page file that still holds
+graphics (layout 3, or a git merge of one with a file of layout 4) is joined with the graphics file by id; a document
+that differs between the two is reported and the project is not opened.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

@@ -57,7 +57,7 @@ pub struct Meta {
 /// The rows to change in one commit. Paths are those of the split format.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Changeset {
-    /// `pages/<id>.json`.
+    /// `pages/<id>.json` and `pages/<id>.graphics.json` (`storage::graphics`).
     pub pages: Files,
     /// The index and the `data/` files.
     pub records: Files,
@@ -78,12 +78,20 @@ impl Changeset {
     /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
     /// format, or with other rows (`storage::pages_stale`): every file is written.
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
-        let (changed, kept) = storage::split_since_as(new, old, upgrade)?;
+        let (mut changed, kept) = storage::split_since_as(new, old, upgrade)?;
         // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
-        let removed = match old {
+        let mut gone: BTreeSet<String> = match old {
             Some(old) => storage::split(old)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
             None => BTreeSet::new(),
         };
+        // A page removed takes its graphics file along, also an empty one the split of `old` does not name.
+        let ids: BTreeSet<u64> = new.pages.iter().map(|pg| pg.id).collect();
+        gone.extend(old.iter().flat_map(|old| &old.pages).filter(|pg| !ids.contains(&pg.id)).map(|pg| storage::graphics::path(pg.id)));
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let page_stays = |page: &String| changed.contains_key(page) || kept.covers(page);
+        let (stay, removed): (Vec<String>, Vec<String>) = gone.into_iter().partition(|name| storage::graphics::page_file(name).is_some_and(|page| page_stays(&page)));
+        changed.extend(stay.into_iter().map(|name| (name, storage::graphics::empty_file())));
+        let removed: BTreeSet<String> = removed.into_iter().collect();
         let mut set = Changeset { removed, ..Default::default() };
         for (path, content) in changed {
             set.file_set(&path).insert(path, content);

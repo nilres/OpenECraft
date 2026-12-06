@@ -93,8 +93,6 @@ pub struct Merged {
 pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result<Merged, String> {
     let parse = |side: &str, bytes: &[u8]| serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}")));
     let base_bytes = (!base.iter().all(u8::is_ascii_whitespace)).then_some(base);
-    // The graphics file of a page that had none: both sides drew on the same page.
-    let base_bytes = base_bytes.or(path.ends_with(graphics::EXT).then_some(b"{}".as_slice()));
     let mut base_node = base_bytes.map(|bytes| parse("base", bytes)).transpose()?;
     let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
     // A file of a model type is merged with its defaults written out: a side that left one
@@ -457,8 +455,11 @@ fn by_text(list: &[Node]) -> Option<Entries<'_>> {
 }
 
 /// Merges every file of two split projects that come from `base`, like git with the
-/// merge driver: files only one side changed are taken from it. Returns the files and
-/// the conflicts (`<file>: <place>`).
+/// merge driver: files only one side changed are taken from it, a file one side removed
+/// and the other changed is a conflict (the changed file is kept). The graphics file of a
+/// page of `base` that both sides drew on first is merged from an empty one (git cannot
+/// tell the driver, which takes such files for two objects). Returns the files and the
+/// conflicts (`<file>: <place>`).
 #[cfg(test)]
 pub(crate) fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
     let mut out = super::Files::new();
@@ -470,11 +471,17 @@ pub(crate) fn merge_files(base: &super::Files, ours: &super::Files, theirs: &sup
             (Some(b), Some(o), Some(t)) if b == o => Some(t.clone()),
             (Some(b), Some(o), Some(t)) if b == t => Some(o.clone()),
             (b, Some(o), Some(t)) => {
-                let m = merge_file(name, b.map(Vec::as_slice).unwrap_or_default(), o, t).unwrap();
+                let drawn_first = b.is_none() && graphics::page_file(name).is_some_and(|page| base.contains_key(&page));
+                let b = if drawn_first { b"{}".as_slice() } else { b.map(Vec::as_slice).unwrap_or_default() };
+                let m = merge_file(name, b, o, t).unwrap();
                 conflicts.extend(m.conflicts.iter().map(|c| format!("{name}: {c}")));
                 Some(m.content)
             }
             (None, o, t) => o.or(t).cloned(),
+            (Some(b), Some(kept), None) | (Some(b), None, Some(kept)) if b != kept => {
+                conflicts.push(format!("{name}: modify/delete"));
+                Some(kept.clone())
+            }
             // Removed by one side.
             (Some(_), _, _) => None,
         };

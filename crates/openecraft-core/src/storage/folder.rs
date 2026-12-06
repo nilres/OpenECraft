@@ -16,7 +16,7 @@
 //! - Files are found with the times and sizes the folder listing gives, and read
 //!   and written on all threads.
 
-use super::{join, sha256, split, split_since, Files, EMBEDDED, INDEX, INDEX_EXT};
+use super::{graphics, join, sha256, split, split_since, Files, EMBEDDED, INDEX, INDEX_EXT};
 use crate::archive::Conversion;
 use crate::fsys::{self, FileSystem};
 use crate::model::Project;
@@ -133,7 +133,11 @@ pub fn reformed(files: &Files) -> Files {
         return Files::new();
     }
     match join(files) {
-        Ok((prj, _)) if super::form_only(index, structures, &prj) => split(&prj).unwrap_or_default(),
+        Ok((prj, _)) if super::form_only(index, structures, &prj) => {
+            let mut files = split(&prj).unwrap_or_default();
+            files.retain(|name, _| super::only_reformed(index, name));
+            files
+        }
         _ => Files::new(),
     }
 }
@@ -246,8 +250,9 @@ fn open_tracked_in(fs: &dyn FileSystem, index: &Path) -> Result<(Project, Conver
         read_file(fs, index)?;
     }
     let (prj, conv) = join(&files)?;
-    let reformed = if super::form_only(files.get(INDEX).map(Vec::as_slice), files.get(STRUCTURES).map(Vec::as_slice), &prj) {
-        split(&prj)?.iter().map(|(name, content)| (name.clone(), hash(name, content))).collect()
+    let index_file = files.get(INDEX).map(Vec::as_slice);
+    let reformed = if super::form_only(index_file, files.get(STRUCTURES).map(Vec::as_slice), &prj) {
+        split(&prj)?.iter().filter(|(name, _)| super::only_reformed(index_file, name)).map(|(name, content)| (name.clone(), hash(name, content))).collect()
     } else {
         BTreeMap::new()
     };
@@ -309,6 +314,9 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
     let (new, kept) = split_since(prj, base.last.as_ref())?;
     let disk = on_disk(fs, index, Some(base))?;
     let names: BTreeSet<&String> = base.files.keys().chain(disk.keys()).chain(new.keys()).collect();
+    // The graphics file of a page that stays stays too ([`graphics::stay`]).
+    let empty = graphics::empty_file();
+    let stays = |name: &str| graphics::page_file(name).is_some_and(|page| new.contains_key(&page) || kept.covers(&page));
     // What to write (content) or remove (none), files of others, files of both.
     let (mut ours, mut foreign, mut both) = (Vec::new(), BTreeSet::new(), Vec::new());
     let mut files = BTreeMap::new();
@@ -317,7 +325,8 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         let is = disk.get(name).map(|s| &s.hash);
         // What was left out is as it was. An embedded file that is new is in the
         // split, although those of the pages left out are not.
-        let wanted = match new.get(name) {
+        let content = new.get(name).or_else(|| (!kept.covers(name) && was.is_some() && is.is_some() && stays(name)).then_some(&empty));
+        let wanted = match content {
             Some(content) => Some(hash(name, content)),
             None if kept.covers(name) => was.cloned(),
             None => None,
@@ -325,7 +334,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         // Written again in the form of this version only: another program's change is kept.
         let reformed = base.last.is_none() && wanted.is_some() && base.reformed.get(name) == wanted.as_ref();
         match (wanted.as_ref() != was, is != was) {
-            (true, false) => ours.push((name, new.get(name), wanted.clone())),
+            (true, false) => ours.push((name, content, wanted.clone())),
             (false, true) => {
                 foreign.insert(name.clone());
             }
@@ -405,10 +414,12 @@ pub(crate) fn write_in(fs: &dyn FileSystem, index: &Path, files: &Files) -> Resu
         Some(_) if embedded(name) => false,
         Some(file) => fs.read(&file.path).map_or(true, |old| old != **content),
     };
-    let candidates: Vec<(&String, &Vec<u8>)> = files.iter().collect();
+    // The graphics file of a page that stays stays too ([`graphics::stay`]).
+    let stay = graphics::stay(listed.iter().map(|file| &file.name), files);
+    let candidates: Vec<(&String, &Vec<u8>)> = files.iter().chain(&stay).collect();
     let changed = par_map(&candidates, differs);
     let writes: Vec<(&str, &[u8])> = candidates.iter().zip(changed).filter(|(_, changed)| *changed).map(|((name, content), _)| (name.as_str(), content.as_slice())).collect();
-    let removes: Vec<String> = listed.iter().filter(|file| !files.contains_key(&file.name)).map(|file| file.name.clone()).collect();
+    let removes: Vec<String> = listed.iter().filter(|file| !files.contains_key(&file.name) && !stay.contains_key(&file.name)).map(|file| file.name.clone()).collect();
     commit(fs, dir, index, &writes, &removes)?;
     if !removes.is_empty() {
         tidy(fs, dir);

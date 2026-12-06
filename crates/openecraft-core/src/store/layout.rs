@@ -532,6 +532,10 @@ impl ProjectFolder {
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
         make_dir(fs, &dir.join(MODELS))?;
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let pages: Vec<String> = walk(fs, &dir.join("pages")).iter().map(|path| rel_path(dir, path)).collect();
+        let stay = storage::graphics::stay(&pages, &files);
+        files.extend(stay);
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
@@ -540,6 +544,10 @@ impl ProjectFolder {
         }
         // The library files first (the record files lose their items), the index last.
         for (name, content) in write_order(files.iter()) {
+            if beside_their_page(fs, dir, name, &seen, |page| files.get(page)) {
+                saved.foreign += 1;
+                continue;
+            }
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
         }
         // Pages and records the project dropped, and embedded files it replaced: only
@@ -615,6 +623,10 @@ impl ProjectFolder {
             self.stamp(FOLDER_LAYOUT)?;
         }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
+            if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
+                saved.foreign += 1;
+                continue;
+            }
             write_file(fs, dir, name, content, &mut seen, &mut saved)?;
         }
         for name in &removed {
@@ -855,6 +867,15 @@ fn write_file(fs: &dyn FileSystem, dir: &Path, name: &str, content: &[u8], seen:
     }
     seen.insert(rel, new);
     Ok(())
+}
+
+/// Whether `name` is the graphics file of a page whose file another program changed (and the
+/// project does not write as they did): that page file stays theirs, and one of an older layout
+/// holds the graphics of the page too, so its graphics file is not written beside it.
+fn beside_their_page<'a>(fs: &dyn FileSystem, dir: &Path, name: &str, seen: &Seen, ours: impl Fn(&str) -> Option<&'a Vec<u8>>) -> bool {
+    let Some(page) = storage::graphics::page_file(name) else { return false };
+    let rel = disk_name(&page);
+    fs.read(&dir.join(&rel)).is_ok_and(|old| ours(&page) != Some(&old) && seen.get(&rel) != Some(&storage::sha256(&old)))
 }
 
 /// `files/<hash>.<ext>` is `documents/<hash>.<ext>` on disk, the index is `project.json`.

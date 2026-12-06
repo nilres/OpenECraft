@@ -537,3 +537,128 @@ fn two_branches_that_both_draw_on_a_page_without_graphics_merge() {
     assert!(conflicts.is_empty(), "{conflicts:?}");
     assert_eq!(merged.pages.last().unwrap().shapes.len(), 2);
 }
+
+/// Each page file of layout 3 holds the whole page; the index names layout 3.
+fn layout_3(prj: &Project) -> crate::storage::Files {
+    crate::storage::layout_3_files(prj)
+}
+
+#[test]
+fn a_page_file_of_layout_3_merged_with_the_files_of_layout_4_keeps_the_shapes_of_both() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let p = base.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    let first = base.new_id();
+    base.pages[p].shapes.push(Shape { id: first, ..Default::default() });
+    // Ours, with the version before: a shape more. Theirs, saved by this version: the page's description.
+    let mut ours = base.clone();
+    let added = ours.new_id();
+    ours.pages[p].shapes.push(Shape { id: added, dashed: true, ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.pages[p].description = "Theirs".into();
+    let (out, conflicts) = merge_files(&layout_3(&base), &layout_3(&ours), &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&out).unwrap().0;
+    let ids: Vec<u64> = merged.pages[p].shapes.iter().map(|s| s.id).collect();
+    assert_eq!(ids, [first, added]);
+    assert_eq!(merged.pages[p].description, "Theirs");
+}
+
+#[test]
+fn a_page_file_and_a_graphics_file_with_different_documents_are_a_conflict() {
+    use crate::document::Document;
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let mut doc = Page::new(id, "8", "Data sheet", crate::model::PageKind::Document);
+    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    prj.pages.push(doc);
+    let (old, new) = (layout_3(&prj), split(&prj).unwrap());
+    let (page, drawn) = (format!("pages/{id}.json"), crate::storage::graphics::path(id));
+    // The page file of layout 3 beside the graphics file: the same document is the page's.
+    let mut files = new.clone();
+    files.insert(page.clone(), old[&page].clone());
+    assert!(join(&files).unwrap().0 == prj);
+    // Another document in the page file: neither is taken.
+    let mut other = prj.clone();
+    other.pages.last_mut().unwrap().document = Some(Document::new("other.pdf", b"%PDF-1.4 other"));
+    let theirs = layout_3(&other);
+    files.insert(page.clone(), theirs[&page].clone());
+    files.extend(theirs.into_iter().filter(|(name, _)| name.starts_with(crate::storage::EMBEDDED)));
+    let err = join(&files).unwrap_err();
+    assert!(err.contains(&page) && err.contains(&drawn), "{err}");
+}
+
+#[test]
+fn an_emptied_list_of_a_graphics_file_merges_with_a_shape_the_other_side_added() {
+    use crate::model::{ImageItem, Shape};
+    let mut base = demo_project();
+    for _ in 0..2 {
+        let id = base.new_id();
+        base.pages[0].shapes.push(Shape { id, ..Default::default() });
+    }
+    let image = base.new_id();
+    base.pages[0].images.push(ImageItem { id: image, ..Default::default() });
+    let mut ours = base.clone();
+    ours.pages[0].shapes.clear();
+    let mut theirs = base.clone();
+    let added = theirs.new_id();
+    theirs.pages[0].shapes.push(Shape { id: added, ..Default::default() });
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.pages[0].shapes.iter().map(|s| s.id).collect::<Vec<_>>(), [added]);
+    assert_eq!(merged.pages[0].images.len(), 1);
+}
+
+#[test]
+fn erasing_the_last_line_of_a_page_and_drawing_on_it_merge() {
+    use crate::model::Shape;
+    let mut base = demo_project();
+    let line = base.new_id();
+    base.pages[0].shapes.push(Shape { id: line, ..Default::default() });
+    // Through the store, as a save writes it: the graphics file stays, empty.
+    let mut ours = base.clone();
+    ours.pages[0].shapes.clear();
+    let path = crate::storage::graphics::path(base.pages[0].id);
+    let mut ours_files = split(&base).unwrap();
+    let set = crate::store::Changeset::between(Some(&base), &ours).unwrap();
+    assert!(!set.removed.contains(&path));
+    ours_files.extend(set.pages.clone());
+    let mut theirs = base.clone();
+    let added = theirs.new_id();
+    theirs.pages[0].shapes.push(Shape { id: added, ..Default::default() });
+    let (out, conflicts) = merge_files(&split(&base).unwrap(), &ours_files, &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(join(&out).unwrap().0.pages[0].shapes.iter().map(|s| s.id).collect::<Vec<_>>(), [added]);
+    // A file one side removed and the other changed is a conflict, as in git.
+    let mut removed = split(&base).unwrap();
+    removed.remove(&path);
+    let (_, conflicts) = merge_files(&split(&base).unwrap(), &removed, &split(&theirs).unwrap());
+    assert_eq!(conflicts, [format!("{path}: modify/delete")]);
+}
+
+#[test]
+fn two_new_pages_with_the_same_id_conflict_in_both_their_files() {
+    use crate::model::{Dimension, Shape};
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    let id = ours.new_id();
+    assert_eq!(theirs.new_id(), id);
+    let mut wiring = Page::new(id, "91", "Wiring", crate::model::PageKind::Schematic);
+    wiring.shapes.push(Shape { id: 1 << 40, ..Default::default() });
+    let mut cover = Page::new(id, "91", "Cover", crate::model::PageKind::Schematic);
+    cover.shapes.push(Shape { id: 1 << 41, ..Default::default() });
+    cover.dimensions.push(Dimension { id: 1 << 42, ..Default::default() });
+    ours.pages.push(wiring.clone());
+    theirs.pages.push(cover);
+    let (page, drawn) = (format!("pages/{id}.json"), crate::storage::graphics::path(id));
+    let (_, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts, [format!("{drawn}: /"), format!("{page}: /")]);
+    // The driver too: a graphics file new on both sides is two objects.
+    let (o, t) = (split(&ours).unwrap(), split(&theirs).unwrap());
+    assert_eq!(merge_file(&drawn, b"", &o[&drawn], &t[&drawn]).unwrap().conflicts, ["/"]);
+    // Only one of them drawn: the page file conflicts.
+    let mut plain = base.clone();
+    plain.pages.push(Page { shapes: Vec::new(), ..wiring });
+    let (_, conflicts) = merge_projects(&base, &plain, &theirs);
+    assert_eq!(conflicts, [format!("{page}: /")]);
+}
