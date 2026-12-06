@@ -438,7 +438,7 @@ impl App {
     fn plc_open_edit(&mut self, hw: Hardware) {
         if hw != self.session.prj.plc {
             // Made from the project's own hardware: the op fits.
-            _ = self.session.apply_ops(vec![plc_op(&self.session.prj.plc, hw)]);
+            _ = self.session.apply_ops(vec![Op::Typed(plc_op(&self.session.prj.plc, hw))]);
         }
     }
 
@@ -533,23 +533,19 @@ impl App {
     /// no command of the plugin: the pane keeps working with the plugin switched off. An edit still
     /// open is committed first.
     fn plc_step(&mut self, command: &str, f: impl FnOnce(&mut Hardware, &mut ByDevice<PlcCard>)) {
-        if self.session.has_open_ops() {
-            self.session.commit(true);
-        }
-        let prj = &self.session.prj;
-        let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
-        f(&mut hw, &mut cards);
-        let mut ops = Vec::new();
-        if cards != prj.plc_cards {
-            ops.push(Op::Typed(TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards))));
-        }
-        if hw != prj.plc {
-            ops.push(plc_op(&prj.plc, hw));
-        }
-        if !ops.is_empty() {
-            // Made from the project's own fields: the ops fit.
-            _ = self.session.edit_ops(Origin::Editor, command, ops);
-        }
+        // Made from the project's own fields: the ops fit.
+        _ = self.session.edit_typed(Origin::Editor, command, |prj| {
+            let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
+            f(&mut hw, &mut cards);
+            let mut ops = Vec::new();
+            if cards != prj.plc_cards {
+                ops.push(TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards)));
+            }
+            if hw != prj.plc {
+                ops.push(plc_op(&prj.plc, hw));
+            }
+            Ok(ops)
+        });
     }
 
     /// Loaded AutomationML or device description file.
@@ -576,8 +572,8 @@ impl App {
 }
 
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
-fn plc_op(before: &Hardware, after: Hardware) -> Op {
-    Op::Typed(TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after)))
+fn plc_op(before: &Hardware, after: Hardware) -> TypedOp {
+    TypedOp::set_field(FieldValue::plc(before.clone()), FieldValue::plc(after))
 }
 
 #[cfg(test)]

@@ -244,13 +244,11 @@ impl App {
         if d.format.text != draft.text {
             d.format = FormatDef { text: draft.text.clone(), ..Default::default() };
         }
-        if self.session.has_open_ops() {
-            self.session.commit(true);
-        }
-        let mut next = Project::clone(&self.session.prj);
-        properties::define(&mut next, d)?;
-        let ops = engine::diff(&self.session.prj, &next).into_iter().map(engine::Op::Typed).collect();
-        self.session.edit_ops(engine::Origin::Editor, "define_property", ops).map_err(|e| e.to_string())?;
+        self.session.edit_typed(engine::Origin::Editor, "define_property", |prj| {
+            let mut next = Project::clone(prj);
+            properties::define(&mut next, d)?;
+            Ok(engine::diff(prj, &next))
+        })?;
         // A draft of the same definition of this project in the property database must not save
         // the old text back.
         if self.properties_ui.draft_def(draft.project).is_some_and(|d| d.key == *key) {
