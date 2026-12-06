@@ -87,8 +87,10 @@ fn a_refused_step_changes_nothing() {
     let i = revision::open_revision(&session.prj).unwrap();
     revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Submit));
     let (before, rev) = (project(&session), session.history.rev);
+    st.note = "later".into();
     let notice = revisions_step(&mut session, &mut st, "Bob", Step::Revision(i, Action::Decide(true)));
     assert_eq!(notice, Some(Err(tr_fmt!("{} is not an approver of this project", "Bob"))));
+    assert_eq!(st.note, "later", "the note stays for another try");
     assert!(matches!(revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Release)), Some(Err(_))));
     assert_eq!((project(&session), session.history.rev), (before, rev));
     // Discarding the draft is one step that removes it.
@@ -111,4 +113,28 @@ fn locking_pages_is_one_step() {
     let rev = session.history.rev;
     revisions_step(&mut session, &mut st, "tester", Step::LockAll(false));
     assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn a_decision_after_an_open_edit_is_recorded() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi { name: "Z".into(), ..Default::default() };
+    revisions_step(&mut session, &mut st, "Ann", Step::Workflow(revision::Workflow { approvers: vec!["Ann".into()], ..Default::default() }));
+    revisions_step(&mut session, &mut st, "Ann", Step::Create);
+    let i = revision::open_revision(&session.prj).unwrap();
+    revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Submit));
+    // An edit still open that names a new device: the commit before the decision gives it an id.
+    let id = session.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty()).unwrap().id;
+    let op = TypedOp::set(&session.prj, id, PropRef::SymbolTag, Value::Text("-QNEW99".into())).unwrap();
+    session.apply_ops(vec![Op::Typed(op)]).unwrap();
+    st.note = "fine".into();
+    let notice = revisions_step(&mut session, &mut st, "Ann", Step::Revision(i, Action::Decide(true)));
+    assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} approved by {}", "Z", "Ann"))));
+    assert_eq!(revision::decisions(&session.prj, i)[0].note, "fine");
+    assert!(st.note.is_empty());
+    // The decision is a step of its own after the edit.
+    session.undo();
+    assert!(revision::decisions(&session.prj, i).is_empty());
+    assert!(session.prj.all_tags().iter().any(|t| t == "-QNEW99"));
 }

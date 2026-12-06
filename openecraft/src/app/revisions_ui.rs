@@ -4,8 +4,8 @@
 
 use openecraft_ui::icons::{self, Icon};
 use crate::session::Session;
-use openecraft_core::engine::{self, FieldValue, Op, Origin, PropRef, TypedOp, Value};
-use openecraft_core::model::Project;
+use openecraft_core::engine::{self, FieldValue, Origin, PropRef, TypedOp, Value};
+use openecraft_core::model::{Page, Project};
 use openecraft_core::revision::{self, Status};
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
@@ -300,31 +300,27 @@ pub(super) fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: 
 }
 
 /// Does what the user asked for in the pane, as one undo step; gives the message of a revision step or the
-/// reason it failed (nothing changed then).
+/// reason a step failed (nothing changed then).
 pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, step: Step) -> Option<Result<String, String>> {
     match step {
-        Step::Workflow(wf) => {
-            if wf != session.prj.workflow {
-                let before = FieldValue::workflow(session.prj.workflow.clone());
-                apply(session, "edit_workflow", vec![TypedOp::set_field(before, FieldValue::workflow(wf))]);
-            }
-            None
-        }
-        Step::LockPage(page, locked) => {
-            let ops = session.prj.pages.get(page).and_then(|pg| TypedOp::set(&session.prj, pg.id, PropRef::PageLocked, Value::Flag(locked)));
-            apply(session, "lock_page", ops.into_iter().collect());
-            None
-        }
-        Step::LockAll(locked) => {
-            let ops = session.prj.pages.iter().filter(|pg| pg.locked != locked).filter_map(|pg| TypedOp::set(&session.prj, pg.id, PropRef::PageLocked, Value::Flag(locked))).collect();
-            apply(session, "lock_pages", ops);
-            None
-        }
+        Step::Workflow(wf) => session
+            .edit_typed(Origin::Editor, "edit_workflow", |prj| {
+                Ok(if wf == prj.workflow { Vec::new() } else { vec![TypedOp::set_field(FieldValue::workflow(prj.workflow.clone()), FieldValue::workflow(wf))] })
+            })
+            .err()
+            .map(Err),
+        Step::LockPage(page, locked) => session
+            .edit_typed(Origin::Editor, "lock_page", |prj| Ok(prj.pages.get(page).and_then(|pg| lock_op(prj, pg, locked)).into_iter().collect()))
+            .err()
+            .map(Err),
+        Step::LockAll(locked) => session
+            .edit_typed(Origin::Editor, "lock_pages", |prj| Ok(prj.pages.iter().filter_map(|pg| lock_op(prj, pg, locked)).collect()))
+            .err()
+            .map(Err),
         Step::Create => {
             let name = st.name.trim().to_string();
-            let (date, author, description, lock) = (st.date.clone(), st.author.clone(), st.description.clone(), st.lock);
             let result = edit(session, "create_revision", |prj| {
-                revision::create(prj, &name, &date, &author, &description, lock);
+                revision::create(prj, &name, &st.date, &st.author, &st.description, st.lock);
                 Ok(())
             });
             Some(result.map(|_| {
@@ -351,10 +347,13 @@ pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: 
                     tr_fmt!("Draft of revision {} discarded", name)
                 }),
                 Action::Decide(approved) => {
-                    let note = std::mem::take(&mut st.note);
                     let date = openecraft_ui::io::today();
-                    edit(session, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, note.trim()))
-                        .map(|_| if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) })
+                    let result = edit(session, "decide_revision", |prj| revision::decide(prj, i, user, &date, approved, st.note.trim()));
+                    // The note is kept for another try when the decision was not recorded.
+                    result.map(|_| {
+                        st.note.clear();
+                        if approved { tr_fmt!("Revision {} approved by {}", name, user) } else { tr_fmt!("Revision {} rejected by {}", name, user) }
+                    })
                 }
                 Action::Release => edit(session, "release_revision", |prj| revision::release(prj, i, st.lock)).map(|_| tr_fmt!("Revision {} released", name)),
             })
@@ -362,28 +361,22 @@ pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: 
     }
 }
 
-/// Applies `ops` as one undo step named `command`; an edit still open is committed first.
-fn apply(session: &mut Session, command: &str, ops: Vec<TypedOp>) {
-    if ops.is_empty() {
-        return;
-    }
-    if session.has_open_ops() {
-        session.commit(true);
-    }
-    // Made from the project's own fields: the ops fit.
-    _ = session.edit_ops(Origin::Editor, command, ops.into_iter().map(Op::Typed).collect());
+/// The op that locks or unlocks page `pg`; `None` when it is so already.
+fn lock_op(prj: &Project, pg: &Page, locked: bool) -> Option<TypedOp> {
+    (pg.locked != locked).then(|| TypedOp::set(prj, pg.id, PropRef::PageLocked, Value::Flag(locked))).flatten()
 }
 
 /// Changes the project by `f` as one undo step named `command`, made of the typed ops of what it did; when `f`
-/// fails nothing changes.
+/// fails or the ops do not fit nothing changes and the error is given.
 fn edit(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    let mut next = Project::clone(&session.prj);
-    f(&mut next)?;
-    let ops = engine::diff(&session.prj, &next);
-    // A revision step changes the lists beside the pages and page properties only, never gives ids that repeat.
-    debug_assert!(!ops.iter().any(TypedOp::is_whole_objects), "{command} set the pages, devices or parts whole");
-    apply(session, command, ops);
-    Ok(())
+    session.edit_typed(Origin::Editor, command, |prj| {
+        let mut next = prj.clone();
+        f(&mut next)?;
+        let ops = engine::diff(prj, &next);
+        // A revision step changes the lists beside the pages and page properties only, never gives ids that repeat.
+        debug_assert!(!ops.iter().any(TypedOp::is_whole_objects), "{command} set the pages, devices or parts whole");
+        Ok(ops)
+    })
 }
 
 #[cfg(test)]
