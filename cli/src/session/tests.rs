@@ -208,6 +208,24 @@ fn a_file_project_stays_unsaved_after_a_commit() {
 }
 
 #[test]
+fn a_save_over_a_project_file_another_version_rewrote_is_refused() {
+    let dir = temp_dir("session-save-newer");
+    let file = dir.join("plant.oec");
+    let mut s = session();
+    s.replace(Project::default(), None);
+    s.save(Some(file.to_str().unwrap())).unwrap();
+    // A pull brings the file upgraded by a newer version.
+    let mut value: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    value["format"] = serde_json::json!(openecraft_core::model::FORMAT + 1);
+    let text = value.to_string();
+    std::fs::write(&file, &text).unwrap();
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    let err = s.save(None).unwrap_err();
+    assert!(err.contains("newer version"), "{err}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), text);
+}
+
+#[test]
 fn a_project_of_a_newer_format_is_not_opened() {
     use serde_json::json;
     let dir = temp_dir("session-newer");

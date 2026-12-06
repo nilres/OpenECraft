@@ -564,3 +564,23 @@ fn the_reconnect_dialog_waits_for_a_user_name() {
     assert_eq!(app.reconnect, Some(Reconnect { project, state: ReconnectState::Connecting, ask_name: true }));
     assert!(app.remote.busy());
 }
+
+#[test]
+fn a_project_of_a_newer_format_from_the_server_is_not_opened() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(project(), None);
+    let before = app.session.prj.clone();
+    let mut newer = project();
+    newer.format = openecraft_core::model::FORMAT + 1;
+    let opened = Opened { snapshot: Snapshot { project: newer, ..Default::default() }, ..Default::default() };
+    app.take_opened(&ctx, "Plant", opened.clone());
+    assert!(app.session.prj == before && app.remote.shared.is_none());
+    let message = app.messages.last().unwrap();
+    assert!(message.level == crate::style::Level::Error && message.detail.contains("newer version"), "{}", message.detail);
+    // The project of the start: the reconnect dialog says why.
+    app.reconnect = Some(Reconnect { project: ServerProject { url: String::new(), name: "Plant".into() }, state: ReconnectState::Connecting, ask_name: false });
+    app.take_opened(&ctx, "Plant", opened);
+    assert!(matches!(&app.reconnect.as_ref().unwrap().state, ReconnectState::Failed(e) if e.contains("newer version")));
+    assert!(app.session.prj == before && app.remote.shared.is_none());
+}

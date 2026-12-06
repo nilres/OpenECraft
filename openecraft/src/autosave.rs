@@ -26,6 +26,11 @@ pub struct Autosave {
     /// The stored copy could not be read (a newer version's): it is not replaced while
     /// the session is untouched ([`Autosave::keeps_stored`]).
     pub foreign_copy: bool,
+    /// Why a stored copy could not be read, until the app tells it.
+    pub refused: Option<String>,
+    /// History revision of the session when the start-up was done (`Autosave::started`):
+    /// replacements of the start-up are not changes of the user.
+    start_rev: u64,
 }
 
 impl Autosave {
@@ -39,7 +44,7 @@ impl Autosave {
     pub fn start(store: Store, ctx: &egui::Context, parts: &PartsDb) -> Autosave {
         store.load(ctx, PROJECT);
         store.load(ctx, PARTS);
-        Autosave { store, awaiting_project: true, awaiting_parts: Some(parts.clone()), writing: None, handed: None, backup: None, foreign_copy: false }
+        Autosave { store, awaiting_project: true, awaiting_parts: Some(parts.clone()), writing: None, handed: None, backup: None, foreign_copy: false, refused: None, start_rev: 1 }
     }
 
     /// Takes values that finished loading. Returns true if the project was replaced.
@@ -51,8 +56,9 @@ impl Autosave {
                 PROJECT => {
                     let waited = std::mem::take(&mut self.awaiting_project);
                     let value = value.filter(|v| !v.is_empty());
-                    let prj = value.as_ref().and_then(|v| openecraft_core::archive::unpack(&String::from_utf8_lossy(v)).ok());
-                    let unreadable = value.is_some() && prj.is_none();
+                    let unpacked = value.as_ref().map(|v| openecraft_core::archive::unpack(&String::from_utf8_lossy(v)));
+                    let unreadable = unpacked.as_ref().and_then(|r| r.as_ref().err().cloned());
+                    let prj = unpacked.and_then(Result::ok);
                     if let Some(prj) = prj.filter(|_| waited && session.untouched()) {
                         // Unsaved changes at the last close stay unsaved.
                         let unsaved = session.dirty();
@@ -62,12 +68,15 @@ impl Autosave {
                         }
                         // The copy is ours (the eframe copy App::new could not read is replaced by it).
                         self.foreign_copy = false;
+                        self.started(session);
                         replaced = true;
-                    } else if unreadable && waited {
+                    } else if let Some(error) = unreadable.filter(|_| waited) {
                         self.foreign_copy = true;
-                        if session.untouched() {
+                        self.refused.get_or_insert(error);
+                        if self.untouched(session) {
                             // Saving the start-up project must not replace the file of the copy.
                             *session = Session::new(session.prj.clone(), None);
+                            self.started(session);
                             replaced = true;
                         }
                     }
@@ -120,7 +129,16 @@ impl Autosave {
     /// The stored copy, which could not be read, stays: nothing replaced or changed the
     /// start-up project yet. Its file name stays stored too.
     pub fn keeps_stored(&self, session: &Session) -> bool {
-        self.foreign_copy && session.untouched()
+        self.foreign_copy && self.untouched(session)
+    }
+
+    /// The start-up is done: what it opened or replaced is no change of the user.
+    pub fn started(&mut self, session: &Session) {
+        self.start_rev = session.history.rev;
+    }
+
+    fn untouched(&self, session: &Session) -> bool {
+        session.history.rev == self.start_rev
     }
 
     /// The history state and the time of the last project that was actually written to

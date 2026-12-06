@@ -298,6 +298,11 @@ fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, File
     let mut guards = vec![Guard { path: format!("{dir}{}", folder::JOURNAL), was: None }];
     // An embedded file is named by its content: any file of its name is the same.
     guards.extend(writes.iter().chain(&removes).filter(|name| !name.starts_with(EMBEDDED)).map(|name| Guard { path: path(name), was: old.get(name).cloned() }));
+    // The index names the format: nothing is written beside one another program rewrote
+    // (a newer version's, D-R5), as on the desktop.
+    if !writes.iter().any(|name| name == INDEX) {
+        guards.push(Guard { path: path(INDEX), was: old.get(INDEX).cloned() });
+    }
     let write = Write::Folder { writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(), removes: removes.iter().map(|name| path(name)).collect(), guards };
     let mut after = new;
     for name in unchanged {
@@ -342,6 +347,10 @@ pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Optio
     } else if is_split(path) {
         folder::save_tracked(Path::new(path), prj, tracked).map(|saved| saved.foreign)
     } else {
+        // A file another program rewrote in a newer format is kept (D-R5).
+        if let Ok(bytes) = std::fs::read(path) {
+            openecraft_core::archive::refuse_newer_file(&bytes)?;
+        }
         io.save_to(path, &prj.to_json()).map(|_| 0)
     }
 }

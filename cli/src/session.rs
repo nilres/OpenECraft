@@ -247,6 +247,10 @@ impl Session {
             return Ok(path);
         }
         if !folder::is_index(&path) {
+            // A file another program rewrote in a newer format is kept (D-R5).
+            if let Ok(bytes) = std::fs::read(&path) {
+                archive::refuse_newer_file(&bytes)?;
+            }
             std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.saved = Some(prj.clone());
             self.path = Some(path.clone());

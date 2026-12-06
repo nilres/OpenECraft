@@ -203,6 +203,7 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let newer = Project { format: FORMAT + 1, ..Default::default() };
     let err = store.create("Plant", newer.clone(), "anna", 100, None).unwrap_err();
     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+    assert!(err.to_string().contains("Update the server"), "{err}");
     assert!(store.get("Plant").is_none() && !dir.join("Plant").exists());
     store.create("Plant", Project::default(), "anna", 100, None).unwrap();
     assert_eq!(store.save("Plant", newer, "anna", 200).unwrap_err().kind(), io::ErrorKind::InvalidInput);

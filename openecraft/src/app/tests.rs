@@ -247,6 +247,8 @@ fn a_stored_project_that_cannot_be_read_leaves_the_demo_without_the_file() {
     let app = App::new(&cc);
     // Saving the demo must not replace the file the copy belonged to.
     assert_eq!(app.session.file_name, None);
+    // The user learns why the copy is not shown.
+    assert!(app.messages.iter().any(|m| m.text.starts_with("The recovery copy of the last session") && m.level == crate::style::Level::Error));
     assert_eq!(app.session.prj.info.name, openecraft_core::sample::demo_project().info.name);
     // A readable copy is shown and keeps its file.
     let mut prj = Project::default();
@@ -301,4 +303,18 @@ fn a_split_project_of_a_newer_format_is_not_reopened_at_start() {
     assert_eq!(app.session.file_name, None);
     assert!(app.messages.iter().any(|m| m.level == crate::style::Level::Error && m.detail.contains("newer version")), "{:?}", app.messages.iter().map(|m| &m.detail).collect::<Vec<_>>());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_stored_copy_that_cannot_be_read_and_its_file_stay_after_the_start_up() {
+    let mut storage = Memory::default();
+    let (packed, file_name) = ("oec-deflate-base64:a copy of a newer version".to_string(), serde_json::to_string(&Some("plant.oec")).unwrap());
+    storage.set_string("project_packed", packed.clone());
+    storage.set_string("file_name", file_name.clone());
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    // The default start-up (File › Start) closes the project: no change of the user.
+    let mut app = App::new(&cc).start(false, false, None);
+    eframe::App::save(&mut app, &mut storage);
+    assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed), Some(file_name)));
 }

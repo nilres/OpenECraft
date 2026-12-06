@@ -1235,7 +1235,8 @@ async fn a_save_of_a_newer_format_is_refused() {
     let req = SaveRequest { session: anna.session.clone(), project: newer, ..Default::default() };
     let (status, text) = call(&app, "PUT", "/api/v1/projects/Plant%201", None, serde_json::to_string(&req).unwrap()).await;
     assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{text}");
-    assert!(text.contains("newer version"), "{text}");
+    // The server names itself: it is the one to update.
+    assert!(text.contains("The project server (") && text.contains("Update the server"), "{text}");
     assert_eq!(properties(&app, "Plant%201").await.revision, anna.snapshot.revision);
 }
 

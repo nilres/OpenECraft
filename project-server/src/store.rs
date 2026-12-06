@@ -6,7 +6,7 @@
 //! each atomically.
 
 use openecraft_core::collab::{name_key, stored_name, CopySource, ProjectMeta, ID_BLOCK};
-use openecraft_core::model::Project;
+use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::store::split_folder::{self as folder, Tracked};
 use openecraft_core::storage::INDEX_EXT;
 use serde::{Deserialize, Serialize};
@@ -267,10 +267,15 @@ impl Store {
     }
 }
 
-/// A project of a newer file format is neither opened nor accepted: this server
-/// would stamp what it cannot upgrade with its own format.
+/// Why a project of the file format `format` is refused (D-R5): one of a newer format is
+/// neither opened nor accepted, this server would stamp what it cannot upgrade with its
+/// own format. The server names itself: the one to update.
+pub fn newer_refusal(format: u32) -> Option<String> {
+    (format > FORMAT).then(|| openecraft_i18n::tr_fmt!("The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.", env!("CARGO_PKG_VERSION"), FORMAT, format))
+}
+
 fn refuse_newer(project: &Project) -> io::Result<()> {
-    openecraft_core::archive::refuse_newer(project.format).map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e))
+    newer_refusal(project.format).map_or(Ok(()), |e| Err(io::Error::new(io::ErrorKind::InvalidInput, e)))
 }
 
 /// Index file of the project `name` in the data directory.

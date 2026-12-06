@@ -156,6 +156,24 @@ fn a_recovery_copy_that_cannot_be_read_is_not_restored_and_drops_the_file() {
     assert_eq!(session.prj.info.name, "start");
     // Saving the start-up project must not replace the file the copy belonged to.
     assert_eq!(session.file_name, None);
+    assert!(autosave.refused.is_some());
+}
+
+#[test]
+fn a_project_the_start_up_replaced_keeps_a_recovery_copy_that_cannot_be_read() {
+    let store = store("unreadable-start");
+    let ctx = egui::Context::default();
+    store.store(PROJECT, b"oec-deflate-base64:a copy of a newer version".to_vec());
+    let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), None);
+    // File › Start closes the project of the start: no change of the user.
+    session.replace(named("none"), None, None);
+    autosave.started(&session);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert!(autosave.keeps_stored(&session));
+    session.prj.legacy_mut().info.name = "edited".into();
+    session.commit(true);
+    assert!(!autosave.keeps_stored(&session));
 }
 
 #[test]

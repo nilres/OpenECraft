@@ -113,6 +113,17 @@ pub fn refuse_newer(format: u32) -> Result<(), String> {
     Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), FORMAT))
 }
 
+/// D-R5 for a project file that is written over: one another program rewrote in a
+/// newer format is kept. Only the top-level `format` is read (an archive has none).
+pub fn refuse_newer_file(bytes: &[u8]) -> Result<(), String> {
+    #[derive(Deserialize)]
+    struct Head {
+        #[serde(default)]
+        format: u32,
+    }
+    refuse_newer(serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format))
+}
+
 /// Reads a project file of this or an older format version.
 pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
     let v: Value = serde_json::from_str(text).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;

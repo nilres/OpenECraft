@@ -9,7 +9,7 @@ use super::App;
 use crate::server_save::{Facts, State};
 use crate::remote::{Blocked, Link, NameError, Remote, Reply, Sent};
 use egui::{Color32, RichText};
-use openecraft_core::collab::{restore, valid_name, CopySource, Failure, Grant, KeptReason, ProjectMeta, ProjectRight, Right, Shared, Snapshot, Subject, Target};
+use openecraft_core::collab::{restore, valid_name, CopySource, Failure, Grant, KeptReason, Opened, ProjectMeta, ProjectRight, Right, Shared, Snapshot, Subject, Target};
 use openecraft_parts::date_time_from_unix;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::startup::ReconnectState;
@@ -58,6 +58,31 @@ fn utc(secs: u64) -> String {
 }
 
 impl App {
+    /// The project `name` the server opened becomes the open project, unless it is of a
+    /// newer format (D-R5): this version would drop what it does not know and save that.
+    fn take_opened(&mut self, ctx: &egui::Context, name: &str, opened: Opened) {
+        if let Err(e) = openecraft_core::archive::refuse_newer(opened.snapshot.project.format) {
+            match self.reconnect.as_mut().filter(|r| r.project.name == name) {
+                Some(r) => r.state = ReconnectState::Failed(e),
+                None => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", name), e),
+            }
+            return;
+        }
+        let (shared, prj) = Shared::open(name, opened);
+        let next_id = prj.next_id;
+        self.replace_project(prj, None);
+        self.session.prj.legacy_mut().next_id = next_id;
+        // Undo must not go back to the project opened before.
+        self.session.history.replace(&self.session.prj, "open_remote");
+        let rev = self.session.history.rev;
+        self.session.mark_saved();
+        self.remote.checked_rev = rev;
+        self.remote.shared = Some(shared);
+        self.remote.window = false;
+        self.reconnect = None;
+        self.notify(ctx, self.remote.status.clone());
+    }
+
     /// Handles the answers of the project server.
     pub(super) fn poll_remote(&mut self, ctx: &egui::Context) {
         let link = self.remote.link;
@@ -67,21 +92,7 @@ impl App {
         }
         for reply in replies {
             match reply {
-                Reply::Opened(name, Ok(opened)) => {
-                    let (shared, prj) = Shared::open(&name, *opened);
-                    let next_id = prj.next_id;
-                    self.replace_project(prj, None);
-                    self.session.prj.legacy_mut().next_id = next_id;
-                    // Undo must not go back to the project opened before.
-                    self.session.history.replace(&self.session.prj, "open_remote");
-                    let rev = self.session.history.rev;
-                    self.session.mark_saved();
-                    self.remote.checked_rev = rev;
-                    self.remote.shared = Some(shared);
-                    self.remote.window = false;
-                    self.reconnect = None;
-                    self.notify(ctx, self.remote.status.clone());
-                }
+                Reply::Opened(name, Ok(opened)) => self.take_opened(ctx, &name, *opened),
                 // The project of the start: the dialog offers retry, another project, the local copy.
                 Reply::Opened(name, Err(e)) if self.reconnect.as_ref().is_some_and(|r| r.project.name == name) => {
                     if let Some(r) = &mut self.reconnect {
@@ -117,6 +128,12 @@ impl App {
                     }
                 }
                 Reply::Reopened(_, Ok(opened)) => {
+                    // A server of a newer version (D-R5): the project open stays as it is.
+                    if let Err(e) = openecraft_core::archive::refuse_newer(opened.snapshot.project.format) {
+                        let name = self.remote.project().map(|p| p.name).unwrap_or_default();
+                        self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", name), e);
+                        continue;
+                    }
                     let taken = self.remote.take_reopened(&mut self.session, *opened, openecraft_ui::io::now_text());
                     if taken.kept.is_empty() {
                         self.notify_ok(ctx, tr("The project is open on the project server again (a new session). Your changes are kept and lock again as needed."));

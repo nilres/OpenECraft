@@ -653,12 +653,15 @@ impl App {
         let mut recovery = None;
         let mut tracked = None;
         let mut foreign_copy = false;
+        let mut refused = None;
         if let Some(storage) = cc.storage {
             stored = storage.get_string("file_name").is_some();
             language = stored::get(storage, openecraft_ui::language::STORAGE_KEY);
             // Packed; stores written before have the plain project.
             let packed = storage.get_string("project_packed").filter(|s| !s.is_empty());
-            prj = packed.as_deref().and_then(|s| openecraft_core::archive::unpack(s).ok()).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
+            let unpacked = packed.as_deref().map(openecraft_core::archive::unpack);
+            refused = unpacked.as_ref().and_then(|r| r.as_ref().err().cloned());
+            prj = unpacked.and_then(Result::ok).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
             // A copy that cannot be read (a newer format) leaves the demo: saving it must not replace
             // the file, and the copy stays for the version that wrote it.
             foreign_copy = packed.is_some() && prj.is_none();
@@ -720,6 +723,7 @@ impl App {
         let parts_db = parts_db.unwrap_or_default();
         let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db);
         autosave.foreign_copy = foreign_copy;
+        autosave.refused = refused.filter(|_| foreign_copy);
         let mut parts_ui = PartsUi::default();
         if let Some(url) = server_url {
             parts_ui.server.set_url_of(PortalKind::OpenECraft, url);
@@ -952,7 +956,15 @@ impl App {
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
+        app.tell_refused_copy(&cc.egui_ctx);
         app
+    }
+
+    /// Tells that the recovery copy of the last session could not be read (`Autosave::refused`).
+    fn tell_refused_copy(&mut self, ctx: &egui::Context) {
+        if let Some(error) = self.autosave.refused.take() {
+            self.notify_failure(ctx, tr("The recovery copy of the last session could not be opened; it is kept until the open project changes."), error);
+        }
     }
 
     /// The server project of the address the editor was started with
@@ -989,6 +1001,7 @@ impl App {
             (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
             (None, None) => self.apply_startup(discarded),
         }
+        self.autosave.started(&self.session);
         self.remote.restore_sign_in();
         self
     }
@@ -1675,6 +1688,7 @@ impl eframe::App for App {
         });
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
+        self.tell_refused_copy(&ctx);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
         self.assistant_frame(&ctx);

@@ -557,6 +557,7 @@ The passwords do not match	암호가 일치하지 않습니다
 The project has no devices	프로젝트에 장치가 없습니다
 The project has no pages	프로젝트에 페이지가 없습니다
 The project has no parts	프로젝트에 부품이 없습니다
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	프로젝트 서버({})는 파일 형식 {}까지 받습니다. 이 프로젝트는 형식 {}입니다. 서버를 업데이트하세요.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	역할이 적용되는 프로젝트(* 및 ?는 와일드카드), 쉼표로 구분, 비어 있으면 전체
 The registration is closed	가입이 열려 있지 않습니다
 The registration is open	가입이 열려 있습니다
