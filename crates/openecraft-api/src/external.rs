@@ -141,6 +141,15 @@ struct CheckDesc {
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
     #[serde(default)]
     scope: openecraft_core::ext::Scope,
+    /// The parts of the project the check reads, as those of a report ([`ReportDesc::reads`]).
+    #[serde(default)]
+    reads: Vec<String>,
+}
+
+/// The issues of a `check` answer.
+fn check_issues(mut answer: Value, pages: usize) -> Result<Vec<Issue>, String> {
+    let found: Vec<IssueDesc> = decode(answer.get_mut("issues").map(Value::take).unwrap_or(json!([])))?;
+    Ok(found.into_iter().map(|d| issue(d, pages)).collect())
 }
 
 #[derive(Deserialize)]
@@ -400,12 +409,16 @@ impl Plugin for External {
         }
         for c in desc.checks {
             let (t, name) = (self.transport.clone(), c.name.clone());
-            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| {
-                let mut answer = ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?;
-                let found: Vec<IssueDesc> = decode(answer.get_mut("issues").map(Value::take).unwrap_or(json!([])))?;
-                Ok(found.into_iter().map(|d| issue(d, prj.pages.len())).collect())
-            })
-            .scope(c.scope);
+            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+                .scope(c.scope);
+            // Declared reads: the plugin gets the project with only those areas, and the issues are kept while they stay.
+            if let Some(areas) = project_areas(&c.reads) {
+                let (t, name, declared) = (self.transport.clone(), c.name.clone(), areas.clone());
+                reg.check_reads(&areas, move |rd| {
+                    let view = rd.view(&declared);
+                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                });
+            }
         }
         for r in desc.reports {
             let (t, name) = (self.transport.clone(), r.name.clone());
