@@ -3,7 +3,7 @@
 use crate::builtin::common::{num_in, NO_MAX};
 use crate::params::{optional, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::climate::{self, Cooling, Installation, Material};
 use openecraft_core::model::Project;
@@ -20,22 +20,18 @@ impl Plugin for Engineering {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "electrical_sizing",
         help: tr_const!("Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)"),
         params: &[],
-        run: electrical_sizing,
+        run: |c, a| electrical_sizing(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "enclosure_climate",
         help: tr_const!("Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one"),
@@ -152,7 +148,7 @@ fn size_wires(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     })
 }
 
-fn electrical_sizing(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let an = Analysis::build(prj);
     let overloads: Vec<Value> = sizing::overloads(prj, &nl, &open)

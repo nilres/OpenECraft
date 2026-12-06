@@ -70,7 +70,12 @@ impl Chain {
     }
 
     pub fn covers(&self, specs: &[crate::builtin::CtxSpec]) {
-        for s in specs {
+        self.covers_but(specs, &[]);
+    }
+
+    /// Like [`Chain::covers`], without the commands in `reads`: they only read the project and make no step.
+    pub fn covers_but(&self, specs: &[crate::builtin::CtxSpec], reads: &[&str]) {
+        for s in specs.iter().filter(|s| !reads.contains(&s.name)) {
             assert!(self.done.iter().any(|d| d == s.name), "{}: no typed step", s.name);
             assert!(crate::builtin::TYPED.contains(&s.name), "{}: not in TYPED", s.name);
         }

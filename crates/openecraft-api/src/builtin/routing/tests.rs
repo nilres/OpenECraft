@@ -181,7 +181,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
     c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
     c.step("apply_cable_part", json!({ "cable": "-W5", "part": "GEN.CBL-4G1.5" }));
-    c.covers(CTX_COMMANDS);
+    c.covers_but(CTX_COMMANDS, &["list_cable_parts", "list_routing", "list_cables"]);
 }
 
 #[test]

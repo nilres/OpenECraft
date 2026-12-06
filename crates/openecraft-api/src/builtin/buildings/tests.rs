@@ -432,5 +432,5 @@ fn the_building_commands_make_typed_steps_that_undo() {
     c.step("calibrate_floor_plan", json!({ "building": "+B1", "level": "L0", "points": [[50, 60], [550, 60]], "distance": 5000 }));
     c.step("detect_floor_plan", json!({ "building": "+B1", "level": "L0", "min_room": 0.5 }));
     c.step("trace_floor_plan", lvl);
-    c.covers(CTX_COMMANDS);
+    c.covers_but(CTX_COMMANDS, &["list_buildings", "plot", "locate", "measure"]);
 }
