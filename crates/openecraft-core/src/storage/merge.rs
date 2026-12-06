@@ -94,29 +94,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     let base_bytes = (!base.iter().all(u8::is_ascii_whitespace)).then_some(base);
     let mut base_node = base_bytes.map(|bytes| parse("base", bytes)).transpose()?;
     let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
-    // A file of a model type is merged with its defaults written out: a side that left one
-    // out (this version) and a side that wrote it (layout 2) hold the same value, and an
-    // emptied list is a list, not a field removed. Only if every side reads as the type and
-    // keeps every key: a side of a newer version may hold more. Otherwise every side is
-    // merged as the JSON it holds, without the values the type knows at their default.
     let through = through_of(path);
-    let mut typed = false;
-    if let Some(through) = through {
-        let mut sides: Vec<(&[u8], &mut Node)> = base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect();
-        let full: Vec<Option<Node>> = sides.iter().map(|(bytes, _)| through(bytes, false)).collect();
-        typed = sides.iter().zip(&full).all(|((_, raw), full)| full.as_ref().is_some_and(|full| holds(full, raw)));
-        for ((bytes, node), full) in sides.iter_mut().zip(full) {
-            match (full, typed) {
-                (Some(full), true) => **node = full,
-                (Some(full), false) => {
-                    if let Some(split) = through(bytes, true) {
-                        drop_defaults(node, &full, &split);
-                    }
-                }
-                (None, _) => {}
-            }
-        }
-    }
+    let typed = read_typed(through, base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect());
     let (base, ours, theirs) = (base_node, ours_node, theirs_node);
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
@@ -153,9 +132,48 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
-    // Written by the model type again: the defaults left out, the keys in the writer's order.
-    let merged = through.filter(|_| typed).and_then(|through| through(&written(&merged), true)).unwrap_or(merged);
-    Ok(Merged { content: written(&merged), conflicts: m.conflicts })
+    Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// A file of a split project (path as in [`merge_file`]) in the form the writer gives it, with
+/// the same meaning: keys in the writer's order, one property per line, the values at their
+/// default left out. For files edited by hand or by another program (`fmt` of the command line).
+pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Vec<u8>, String> {
+    let mut node = serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path}: {e}")))?;
+    let through = through_of(path);
+    let typed = read_typed(through, vec![(bytes, &mut node)]);
+    Ok(rewritten(through, typed, node))
+}
+
+/// A file of a model type is merged with its defaults written out: a side that left one
+/// out (this version) and a side that wrote it (layout 2) hold the same value, and an
+/// emptied list is a list, not a field removed. Only if every side reads as the type and
+/// keeps every key: a side of a newer version may hold more. Otherwise every side is
+/// merged as the JSON it holds, without the values the type knows at their default.
+/// Returns whether the sides were read as the type.
+fn read_typed(through: Option<Through>, mut sides: Vec<(&[u8], &mut Node)>) -> bool {
+    let Some(through) = through else { return false };
+    let full: Vec<Option<Node>> = sides.iter().map(|(bytes, _)| through(bytes, false)).collect();
+    let typed = sides.iter().zip(&full).all(|((_, raw), full)| full.as_ref().is_some_and(|full| holds(full, raw)));
+    for ((bytes, node), full) in sides.iter_mut().zip(full) {
+        match (full, typed) {
+            (Some(full), true) => **node = full,
+            (Some(full), false) => {
+                if let Some(split) = through(bytes, true) {
+                    drop_defaults(node, &full, &split);
+                }
+            }
+            (None, _) => {}
+        }
+    }
+    typed
+}
+
+/// The content of a file: written by the model type again if it was read as one (the defaults
+/// left out, the keys in the writer's order).
+fn rewritten(through: Option<Through>, typed: bool, node: Node) -> Vec<u8> {
+    let node = through.filter(|_| typed).and_then(|through| through(&written(&node), true)).unwrap_or(node);
+    written(&node)
 }
 
 /// The layout an index names.
