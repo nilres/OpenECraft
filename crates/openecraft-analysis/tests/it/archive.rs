@@ -62,7 +62,7 @@ fn page_aspects_are_written_only_when_used() {
     let text = prj.to_json();
     assert!(text.starts_with(&format!("{{\n  \"format\": {FORMAT},")), "{}", &text[..40]);
     let (back, conv) = convert(&text).unwrap();
-    assert!(!conv.converted() && !conv.newer() && conv.message().is_none());
+    assert!(!conv.converted() && conv.message().is_none());
     assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (FORMAT, "EFS"));
     assert_eq!(back.structures, prj.structures);
     // As the split files and in archives.

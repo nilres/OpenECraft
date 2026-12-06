@@ -94,7 +94,6 @@ impl App {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {
                     // Saving goes back to the vault (Check in project), not to a local file.
-                    self.opened_newer = conv.newer().then_some(conv.from);
                     self.replace_project(prj, None);
                     let folder = if file.parent_folder_id.is_empty() { self.vault.folder() } else { file.parent_folder_id.clone() };
                     self.vault.origin = Some(Origin { folder, name: file.name.clone() });

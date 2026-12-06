@@ -47,7 +47,8 @@ impl Autosave {
             match key.as_str() {
                 PROJECT => {
                     let waited = std::mem::take(&mut self.awaiting_project);
-                    let prj = value.and_then(|v| openecraft_core::archive::unpack(&String::from_utf8_lossy(&v)).ok());
+                    let value = value.filter(|v| !v.is_empty());
+                    let prj = value.as_ref().and_then(|v| openecraft_core::archive::unpack(&String::from_utf8_lossy(v)).ok());
                     if let Some(prj) = prj.filter(|_| waited && session.untouched()) {
                         // Unsaved changes at the last close stay unsaved.
                         let unsaved = session.dirty();
@@ -55,6 +56,10 @@ impl Autosave {
                         if unsaved {
                             session.mark_unsaved();
                         }
+                        replaced = true;
+                    } else if value.is_some() && waited && session.untouched() {
+                        // A copy that cannot be read (a newer format): saving the start-up project must not replace the file.
+                        *session = Session::new(session.prj.clone(), None);
                         replaced = true;
                     }
                 }
@@ -80,17 +85,15 @@ impl Autosave {
     /// Once it works, they are packed and written on another thread (after the write
     /// before has finished), so that the editor does not wait for it.
     pub fn save(&mut self, session: &Session, parts: &PartsDb) -> bool {
-        // A project of a newer format leaves no recovery copy: this version would stamp it with its own format.
-        let project = (!self.awaiting_project).then(|| session.newer_format().is_none().then(|| session.prj.clone()));
-        if matches!(project, Some(Some(_))) {
+        let project = (!self.awaiting_project).then(|| session.prj.clone());
+        if project.is_some() {
             self.handed = Some(session.history.state());
         }
         let parts = self.awaiting_parts.is_none().then(|| parts.clone());
         let store = self.store.clone();
         let write = move || {
             if let Some(prj) = project {
-                let prj = prj.map(|prj| openecraft_core::archive::pack(&prj).into_bytes()).unwrap_or_default();
-                store.store(PROJECT, prj);
+                store.store(PROJECT, openecraft_core::archive::pack(&prj).into_bytes());
             }
             if let Some(parts) = parts {
                 store.store(PARTS, parts.to_json().into_bytes());

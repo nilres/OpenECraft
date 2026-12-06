@@ -114,11 +114,13 @@ impl Store {
                 log::info!("converted {} to a split project in {}; the file is kept as {}", file.display(), path.parent().unwrap_or(dir).display(), Path::new(&kept).display());
                 project
             } else {
-                let (project, conv, files) = folder::open_tracked(&path).map_err(invalid)?;
-                if conv.newer() {
-                    log::error!("skipping {}: {}", path.display(), newer_message(conv.from));
+                // Peeked: reading it would refuse, and the error would stop the server.
+                let format = std::fs::read(&path).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()).and_then(|v| v["project"]["format"].as_u64()).unwrap_or(0) as u32;
+                if format > FORMAT {
+                    log::error!("skipping {}: {}", path.display(), newer_message(format));
                     continue;
                 }
+                let (project, _, files) = folder::open_tracked(&path).map_err(invalid)?;
                 tracked.insert(name.clone(), Some(files));
                 project
             };

@@ -125,6 +125,40 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
 }
 
 #[test]
+fn a_project_of_a_newer_format_is_not_opened() {
+    use openecraft_core::model::FORMAT;
+    let newer = FORMAT + 1;
+    let refused = |err: Option<String>| {
+        let err = err.expect("refused");
+        assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
+    };
+    let prj = demo_project();
+    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {newer},"), 1);
+    refused(open_project("plant.oec", text.as_bytes()).err());
+    // A project folder on disk.
+    let dir = temp_dir("io-newer");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    let index = dir.join("plant").join("project.json");
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = newer.into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    refused(open_project(&manifest.display().to_string(), &std::fs::read(&manifest).unwrap()).err());
+    // A folder picked in the browser.
+    let files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
+        .map(|(name, content)| {
+            if name != openecraft_core::storage::INDEX {
+                return (format!("plant/{name}"), content);
+            }
+            let mut index: serde_json::Value = serde_json::from_slice(&content).unwrap();
+            index["project"]["format"] = newer.into();
+            ("plant/plant.oecp".into(), serde_json::to_vec(&index).unwrap())
+        })
+        .collect();
+    refused(open_folder("plant.oecp", files).err());
+}
+
+#[test]
 fn a_folder_picked_in_the_browser_opens_its_split_project() {
     let prj = openecraft_core::sample::demo_project();
     let mut files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()

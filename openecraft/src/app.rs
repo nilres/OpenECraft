@@ -361,8 +361,6 @@ pub struct App {
     /// The files of the split project that was just read, until it becomes the open
     /// project (`replace_project`).
     opened: Option<openecraft_core::store::split_folder::Tracked>,
-    /// The format of the newer version that wrote the file just opened: the project it becomes is read only.
-    opened_newer: Option<u32>,
     editor: Editor,
     io: FileIo,
     /// Arrangement of the panes of the current workspace.
@@ -653,8 +651,10 @@ impl App {
             stored = storage.get_string("file_name").is_some();
             language = stored::get(storage, openecraft_ui::language::STORAGE_KEY);
             // Packed; stores written before have the plain project.
-            prj = storage.get_string("project_packed").and_then(|s| openecraft_core::archive::unpack(&s).ok()).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
-            file_name = stored::get(storage, "file_name").flatten();
+            let packed = storage.get_string("project_packed").filter(|s| !s.is_empty());
+            prj = packed.as_deref().and_then(|s| openecraft_core::archive::unpack(s).ok()).or_else(|| stored::get_as(storage, "project", |text| Project::from_json(text).ok()));
+            // A copy that cannot be read (a newer format) leaves the demo: saving it must not replace the file.
+            file_name = stored::get(storage, "file_name").flatten().filter(|_| prj.is_some() || packed.is_none());
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
             let default_parts = openecraft_client::Endpoint::default().url;
@@ -744,7 +744,6 @@ impl App {
             parked: Vec::new(),
             current: crate::projects::MAIN,
             opened: None,
-            opened_newer: None,
             editor: {
                 let mut editor = Editor::default();
                 editor.shortcuts = shortcuts;
@@ -1199,9 +1198,6 @@ impl App {
         self.web_target = None;
         self.web_saving = None;
         self.session.replace(prj, file_name, tracked);
-        if let Some(format) = self.opened_newer.take() {
-            self.session.mark_newer(format);
-        }
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));
@@ -1798,7 +1794,7 @@ impl eframe::App for App {
         if let Some(shutdown) = &self.shutdown {
             let Some(prepared) = &shutdown.prepared else { return };
             prepared.apply(storage);
-        } else if self.autosave.save(&self.session, &self.parts_db) || self.session.newer_format().is_some() {
+        } else if self.autosave.save(&self.session, &self.parts_db) {
             storage.set_string("project_packed", String::new());
             storage.set_string("parts_db", String::new());
         } else {
@@ -1806,7 +1802,7 @@ impl eframe::App for App {
             storage.set_string("parts_db", self.parts_db.to_json());
         }
         storage.set_string("project", String::new());
-        stored::set(storage, "file_name", &self.session.file_name.clone().filter(|_| self.session.newer_format().is_none()));
+        stored::set(storage, "file_name", &self.session.file_name);
         stored::set(storage, TRACKED_KEY, &self.session.tracked);
         stored::set(storage, "parts_server_url", &self.parts_ui.server.url_of(PortalKind::OpenECraft));
         stored::set(storage, "eplan_portal_url", &self.parts_ui.server.url_of(PortalKind::Eplan));

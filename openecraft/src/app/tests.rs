@@ -1,4 +1,5 @@
 use super::*;
+use eframe::Storage as _;
 
 #[test]
 fn tablet_mode_of_a_wiring_start_is_not_stored() {
@@ -213,4 +214,44 @@ fn a_folder_that_fails_to_open_at_the_start_is_detached() {
         assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
     }
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The storage of eframe in memory.
+#[derive(Default)]
+struct Memory(HashMap<String, String>);
+
+impl eframe::Storage for Memory {
+    fn get_string(&self, key: &str) -> Option<String> {
+        self.0.get(key).cloned()
+    }
+
+    fn set_string(&mut self, key: &str, value: String) {
+        self.0.insert(key.to_string(), value);
+    }
+
+    fn remove_string(&mut self, key: &str) {
+        self.0.remove(key);
+    }
+
+    fn flush(&mut self) {}
+}
+
+#[test]
+fn a_stored_project_that_cannot_be_read_leaves_the_demo_without_the_file() {
+    // As a copy of a newer format: `archive::unpack` refuses it (tested in core).
+    let mut storage = Memory::default();
+    storage.set_string("project_packed", "oec-deflate-base64:not a project".into());
+    storage.set_string("file_name", serde_json::to_string(&Some("plant.oec")).unwrap());
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    let app = App::new(&cc);
+    // Saving the demo must not replace the file the copy belonged to.
+    assert_eq!(app.session.file_name, None);
+    // A readable copy keeps its file. (The project shown may be the copy of the app's
+    // store, which `App::new` reads too.)
+    storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(&storage);
+    let app = App::new(&cc);
+    assert_eq!(app.session.file_name.as_deref(), Some("plant.oec"));
 }
