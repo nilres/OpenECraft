@@ -295,7 +295,8 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
     move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
-    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation.
+    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation,
+    // right before 1, the first listed terminal of its kind.
     let t = terminals(&theirs, "-X1")[0].clone();
     let mut new = theirs.pages[t.page].symbols[t.sym].clone();
     new.id = theirs.new_id();
@@ -304,7 +305,7 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     theirs.pages[t.page].symbols.push(new);
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
     assert!(conflicts.is_empty(), "{conflicts:?}");
-    assert_eq!(labels(&merged, "-X1"), ["0", "PE", "1"]);
+    assert_eq!(labels(&merged, "-X1"), ["PE", "0", "1"]);
     assert_eq!(labels(&merged, "-X2"), ["3", "2"]);
 }
 
@@ -321,6 +322,67 @@ fn two_moves_in_one_strip_conflict() {
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
     assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("order")), "{conflicts:?}");
     assert_eq!(merged.strips["-X1"].order, ours.strips["-X1"].order, "ours is kept");
+}
+
+/// The demo with layers A, B and C.
+fn demo_with_layers() -> Project {
+    let mut prj = demo_project();
+    for name in ["A", "B", "C"] {
+        prj.layers.push(crate::graphics::Layer::new(name));
+    }
+    prj
+}
+
+#[test]
+fn a_layer_move_on_one_side_merges_and_the_order_is_kept_on_reload() {
+    use crate::graphics::move_layer;
+    let base = demo_with_layers();
+    let (mut ours, theirs) = (base.clone(), base.clone());
+    move_layer(&mut ours, "C", Some("A")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let names: Vec<_> = merged.layers.iter().map(|l| l.name.as_str()).collect();
+    assert_eq!(names, ["C", "A", "B"]);
+}
+
+/// The known limit: layers have no ids, so two sides that each change the layer list
+/// (two moves here) conflict on the whole list; ours is kept.
+#[test]
+fn two_layer_moves_conflict() {
+    use crate::graphics::move_layer;
+    let base = demo_with_layers();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    move_layer(&mut ours, "C", Some("A")).unwrap();
+    move_layer(&mut theirs, "A", None).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("layers")), "{conflicts:?}");
+    assert_eq!(merged.layers, ours.layers, "ours is kept");
+}
+
+#[test]
+fn a_core_move_merges_with_another_edit_of_the_cable_and_is_kept_on_reload() {
+    use crate::ops::move_cable_core;
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    move_cable_core(&mut ours, "-W1", "GNYE", Some("BN")).unwrap();
+    theirs.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().cable_type = "Other".into();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let cable = merged.cable("-W1").unwrap();
+    assert_eq!((cable.cores.as_str(), cable.cable_type.as_str()), ("GNYE BN BK GY", "Other"));
+}
+
+/// Two sides that each move a core of one cable conflict at its cores; ours is kept.
+#[test]
+fn two_core_moves_in_one_cable_conflict() {
+    use crate::ops::move_cable_core;
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    move_cable_core(&mut ours, "-W1", "GNYE", Some("BN")).unwrap();
+    move_cable_core(&mut theirs, "-W1", "BN", None).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("cores")), "{conflicts:?}");
+    assert_eq!(merged.cable("-W1").unwrap().cores, ours.cable("-W1").unwrap().cores, "ours is kept");
 }
 
 /// A page of the demo as layout 2 wrote it: on one line, every value at its default spelled out.

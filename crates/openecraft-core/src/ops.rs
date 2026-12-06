@@ -1770,6 +1770,21 @@ pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
     changed
 }
 
+/// Moves core `core` of cable `tag` before core `before`, or to the end (`None`); wires
+/// keep their cores, the next free core is taken in the new order. Cores are found
+/// without the blanks around them; of two with one designation the first.
+pub fn move_cable_core(prj: &mut Project, tag: &str, core: &str, before: Option<&str>) -> Result<(), String> {
+    let cable = prj.cables.iter_mut().find(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
+    let mut cores = cable.core_list();
+    let index = |k: &str| cores.iter().position(|c| c == k.trim()).ok_or_else(|| tr_fmt!("No core {} on cable {}", k, tag));
+    let i = index(core)?;
+    let at = before.map(index).transpose()?;
+    if move_in_list(&mut cores, i, at) {
+        cable.cores = cores.join(" ");
+    }
+    Ok(())
+}
+
 /// Assigns wires of a page to the free cores of a cable in order (left to right,
 /// top to bottom). The wires of one connection (joined at their ends) share a core,
 /// also one they already have of the cable. Returns the number of wires that got a

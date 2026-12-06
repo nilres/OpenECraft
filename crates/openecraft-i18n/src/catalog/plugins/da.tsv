@@ -156,6 +156,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand; enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
 Copper bar cutting list	Tilskæringsliste for kobberskinner
+Core designation	Lederens betegnelse
+Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Correction of the time estimate	Korrektion af tidsestimatet
@@ -442,6 +444,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
 Larger round holes are milled, mm	Større runde huller fræses, mm
 Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
+Layer name	Lagnavn
+Layer to put it before; without it: at the end	Lag, det skal placeres foran; uden: til sidst
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Fløje på en dobbeltdør: deres bredder fra venstre, f.eks. 275 + 525 (med left eller right efter en bredde for dens hængsel), eller deres antal for lige brede fløje; tom eller 1 for én fløj
 Left edge from the left end of the wall (seen from inside) in mm	Venstre kant fra væggens venstre ende (set indefra) i mm
 Left edge in mm	Venstre kant i mm
@@ -564,6 +568,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montering
 Mounting plate size as width and height; empty object restores the centred plate	Monteringspladens størrelse som bredde og højde; et tomt objekt gendanner den centrerede plade
 Mounting size must contain a positive width and height	Monteringsstørrelsen skal indeholde en positiv bredde og højde
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flytter et støttepunkt i føringen af en ledning, et kabel eller et rør; føringen melder en fejl, hvor den ikke kan føres gennem det
+Moves a core of a cable before another core; wires keep their cores	Flytter en leder i et kabel foran en anden leder; ledningerne beholder deres ledere
+Moves a layer before another layer; the order is the one of the layer list	Flytter et lag foran et andet lag; rækkefølgen er lagslistens
 Moves a pin of a plug before another pin; nothing is renumbered	Flytter et ben i et stik foran et andet ben; intet omnummereres
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flytter en strukturbetegnelse blandt betegnelserne på dens niveau eller en kode for et sideaspekt blandt koderne; intet omnummereres
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flytter en klemme foran en anden klemme på dens klemrække; på en klemrække med etager på symbolerne flyttes hele blokken; intet omnummereres
@@ -848,6 +854,7 @@ Remove the scheme from the project	Fjern skemaet fra projektet
 Remove unused definitions (default: false)	Fjern ubrugte definitioner (standard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Fjerner et støttepunkt i føringen af en ledning, et kabel eller et rør, eller dem alle
 Removes a copper bar	Fjerner en kobberskinne
+Removes a layer; its items move to the default layer	Fjerner et lag; dets elementer flyttes til standardlaget
 Removes a mounting plane with everything mounted on it	Fjerner et monteringsplan med alt, hvad der er monteret på det
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Fjerner en knude (med dens afsnit og placeringer), et afsnit, en placering, et omrids, en udligningsleder eller tilbehør
 Removes a parameter or formula of the template	Fjerner en parameter eller formel i skabelonen
@@ -866,6 +873,7 @@ Removes the machine from the project	Fjerner maskinen fra projektet
 Removes the rule	Fjerner reglen
 Removes the wiring marks of wires that no longer exist	Fjerner ledningsføringsmarkeringer for ledninger, der ikke længere findes
 Renames a device with all its functions	Omdøber en enhed med alle dens funktioner
+Renames a layer together with the layer of its items	Omdøber et lag sammen med laget for dets elementer
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Omdøber en strukturbetegnelse i hele projektet: sider, enheder, kabler, definition og arbejdsområder
 Renames the station	Omdøber stationen
 Repair the repairable findings	Reparér de fund, der kan repareres

@@ -156,6 +156,8 @@ Copies function texts between the single-line diagram and the schematic where on
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti; přístroje dostanou nová označení, svorky nová čísla
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Zkopíruje prvky s prvky na nich namontovanými na x / y na ploše, i jiné skříně; přístroje se vynechají (přístroj se umisťuje jen jednou)
 Copper bar cutting list	Seznam dělení měděných přípojnic
+Core designation	Označení žíly
+Core designation to put it before; without it: at the end	Označení žíly, před kterou ji umístit; bez něj: na konec
 Corner points in metres	Rohové body v metrech
 Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Correction of the time estimate	Korekce odhadu času
@@ -442,6 +444,8 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
 Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
 Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
+Layer name	Název vrstvy
+Layer to put it before; without it: at the end	Vrstva, před kterou ji umístit; bez ní: na konec
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Křídla dvoukřídlých dveří: jejich šířky zleva, např. 275 + 525 (s left nebo right za šířkou pro jeho závěs), nebo jejich počet pro stejně široká křídla; prázdné nebo 1 pro jedno křídlo
 Left edge from the left end of the wall (seen from inside) in mm	Levá hrana od levého konce stěny (při pohledu zevnitř) v mm
 Left edge in mm	Levý okraj v mm
@@ -564,6 +568,8 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Montážn
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Přesune průchozí bod trasy vodiče, kabelu nebo trubky; vedení hlásí chybu, kde jím trasa nemůže vést
+Moves a core of a cable before another core; wires keep their cores	Přesune žílu kabelu před jinou žílu; vodiče si ponechají své žíly
+Moves a layer before another layer; the order is the one of the layer list	Přesune vrstvu před jinou vrstvu; pořadí je pořadí seznamu vrstev
 Moves a pin of a plug before another pin; nothing is renumbered	Přesune pin konektoru před jiný pin; nic se nepřečísluje
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Přesune identifikátor struktury mezi identifikátory jeho úrovně nebo kód aspektu stránky mezi kódy; nic se nepřečíslovává
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Přesune svorku před jinou svorku její svorkovnice; ve svorkovnici s patry na symbolech se přesune celý blok; nic se nepřečísluje
@@ -848,6 +854,7 @@ Remove the scheme from the project	Odebrat schéma z projektu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
+Removes a layer; its items move to the default layer	Odstraní vrstvu; její objekty se přesunou do výchozí vrstvy
 Removes a mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Odebere uzel (s jeho úseky a umístěními), úsek, umístění, obrys, vodič pospojování nebo příslušenství
 Removes a parameter or formula of the template	Odebere parametr nebo vzorec šablony
@@ -866,6 +873,7 @@ Removes the machine from the project	Odebere stroj z projektu
 Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
+Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
 Renames the station	Přejmenuje stanici
 Repair the repairable findings	Opravit opravitelné nálezy
