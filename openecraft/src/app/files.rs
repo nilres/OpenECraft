@@ -465,7 +465,7 @@ impl App {
     /// the web editor. Unsaved work of the last session is asked about first.
     pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
         match code.map(openecraft_core::share::project) {
-            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }

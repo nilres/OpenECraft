@@ -193,8 +193,9 @@ pub fn open_project(name: &str, bytes: &[u8]) -> Result<Opened, String> {
 }
 
 /// The note for a project folder whose files changed since this app last wrote them (a
-/// merge, a pull): the project data check ([`verify`]) runs on them, as
-/// `check_project_data`; none when it finds no error.
+/// merge, a pull): the data check of `check_project_data` ([`verify`] without the other
+/// checks) runs on them, as the command line's `open_project` (`data_check` of
+/// `openecraft_api::builtin::management`); none when it finds no error.
 pub fn changed_note(prj: &Project, changed: &[String]) -> Option<String> {
     if changed.is_empty() {
         return None;

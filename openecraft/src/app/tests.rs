@@ -172,3 +172,45 @@ fn a_new_desktop_project_is_saved_as_a_project_folder() {
     assert_eq!(files::save_ext(Some("plant.oec"), true), "oec", "a file stays a file");
     assert_eq!(files::save_ext(None, false), "oec", "the web editor downloads one file");
 }
+
+/// The editor with the demo project open.
+fn demo_app() -> (App, egui::Context) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    app.closed = false;
+    (app, ctx)
+}
+
+#[test]
+fn the_messages_of_an_opened_project_wait_for_the_unsaved_changes_question() {
+    let (mut app, ctx) = demo_app();
+    app.session.mark_unsaved();
+    let note = Message { text: "merged".into(), detail: String::new(), level: crate::style::Level::Warning };
+    app.request_replace(&ctx, Replace::Project(Box::new(openecraft_core::sample::demo_project()), None, vec![note]));
+    assert!(app.discard.pending().is_some());
+    assert!(!app.messages.iter().any(|m| m.text == "merged"));
+    let r = app.discard.discard().unwrap();
+    app.perform(&ctx, r);
+    assert!(app.messages.iter().any(|m| m.text == "merged" && m.level == crate::style::Level::Warning));
+}
+
+#[test]
+fn a_folder_that_fails_to_open_at_the_start_is_detached() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-reopen", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let prj = openecraft_core::sample::demo_project();
+    openecraft_core::store::layout::ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| openecraft_core::store::layout::is_manifest(p)).unwrap();
+    let page = std::fs::read_dir(dir.join("plant/pages")).unwrap().flatten().map(|e| e.path()).next().unwrap();
+    let good = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, format!("<<<<<<< HEAD\n{good}\n=======\n{good}\n>>>>>>> theirs\n")).unwrap();
+    for unsaved in [false, true] {
+        let (mut app, ctx) = demo_app();
+        app.session.file_name = Some(manifest.display().to_string());
+        app.reopen_folder(&ctx, manifest.display().to_string(), unsaved);
+        assert_eq!(app.session.file_name, None, "Save asks for a new place");
+        assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
