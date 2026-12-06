@@ -152,8 +152,8 @@ enum Action {
 }
 
 /// The op that sets the electrical data of the project, now `before`, to `after`.
-fn electrical_op(before: Electrical, after: Electrical) -> EngineOp {
-    EngineOp::Typed(TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after)))
+fn electrical_op(before: Electrical, after: Electrical) -> TypedOp {
+    TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after))
 }
 
 /// Customer rule sets `sets` in `el`: they replace those of the same name.
@@ -208,7 +208,7 @@ impl App {
     fn open_electrical(&mut self, after: Electrical) {
         if after != self.session.prj.electrical {
             // Made from the project's own field: the op fits.
-            _ = self.session.apply_ops(vec![electrical_op(self.session.prj.electrical.clone(), after)]);
+            _ = self.session.apply_ops(vec![EngineOp::Typed(electrical_op(self.session.prj.electrical.clone(), after))]);
         }
     }
 
@@ -219,7 +219,7 @@ impl App {
         _ = self.session.edit_typed(Origin::Editor, command, |prj| {
             let mut after = prj.electrical.clone();
             f(&mut after);
-            Ok(if after == prj.electrical { Vec::new() } else { vec![TypedOp::set_field(FieldValue::electrical(prj.electrical.clone()), FieldValue::electrical(after))] })
+            Ok(if after == prj.electrical { Vec::new() } else { vec![electrical_op(prj.electrical.clone(), after)] })
         });
     }
 
