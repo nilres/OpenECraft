@@ -34,7 +34,7 @@ impl App {
         let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
         let a = &mut self.assistant;
         let (changed, show) = {
-            let mut host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, selection.clone());
+            let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection.clone());
             let offer = editor_offer();
             a.agent.advance(&mut host, &offer, &a.settings.approvals);
             if a.agent.busy() && !a.agent.streaming() && a.agent.waiting().is_none() {
@@ -94,8 +94,7 @@ impl App {
         let incoming = self.assistant.endpoint.as_ref().map(|e| e.poll()).unwrap_or_default();
         for inc in incoming {
             let asks = mcp::called(&inc.message).and_then(|(tool, args)| {
-                let host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, Vec::new());
-                let effect = host.effect(&tool, &args).unwrap_or(Effect::Read);
+                let effect = self.tool_effect(&tool, &args);
                 let a = &self.assistant;
                 let allowed = effect == Effect::Read || a.settings.endpoint_trusted || a.settings.approvals.everything || a.settings.approvals.always.contains(&tool) || a.external_allowed.contains(&tool);
                 (!allowed).then_some((tool, args))
@@ -111,14 +110,19 @@ impl App {
         }
     }
 
+    /// What a tool of the editor's MCP offer does: read, or change the project.
+    fn tool_effect(&mut self, tool: &str, args: &serde_json::Map<String, serde_json::Value>) -> Effect {
+        let host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, Vec::new());
+        host.effect(tool, args).unwrap_or(Effect::Read)
+    }
+
     /// The calls of the agent program running a request: changes as those of the
     /// assistant (never in Ask mode, otherwise once allowed).
     fn program_frame(&mut self, ctx: &egui::Context, selection: &[u64]) {
         let incoming = self.assistant.program_endpoint.as_ref().map(|e| e.poll()).unwrap_or_default();
         for inc in incoming {
             let change = mcp::called(&inc.message).and_then(|(tool, args)| {
-                let host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, Vec::new());
-                (host.effect(&tool, &args).unwrap_or(Effect::Read) != Effect::Read).then_some((tool, args))
+                (self.tool_effect(&tool, &args) != Effect::Read).then_some((tool, args))
             });
             let a = &self.assistant;
             match change {
@@ -135,7 +139,7 @@ impl App {
 
     fn answer_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, selection: &[u64]) {
         let (reply, changed, show) = {
-            let mut host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, selection.to_vec());
+            let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection.to_vec());
             let reply = mcp::handle(&mut host, &editor_offer(), &inc.message);
             (reply, host.project.changed, host.show.take())
         };
@@ -233,11 +237,10 @@ impl App {
         self.assistant.stop();
         self.assistant.agent.truncate(at);
         self.assistant.checkpoints.truncate(pos);
-        self.session.prj = prj;
         // The restore is an undo step of its own.
         self.session.history.end_group();
+        self.session.edit(openecraft_core::engine::Origin::Editor, "restore_checkpoint", |p| *p = prj);
         self.assistant.running = false;
-        self.session.commit(true);
         self.find_ui.clear_results();
         self.unplaced_cache = Default::default();
         self.assistant.input = text;
@@ -286,7 +289,7 @@ impl App {
             let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
             let a = &mut self.assistant;
             let (changed, show) = {
-                let mut host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, selection);
+                let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection);
                 a.agent.decide(allow, &mut host, &editor_offer(), &mut a.settings.approvals);
                 (host.project.changed, host.show.take())
             };

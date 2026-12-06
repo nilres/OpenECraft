@@ -1,0 +1,2114 @@
+# The data-driven suite of the format language: it runs natively with `cargo test` and,
+# unchanged, on wasm32-wasip1 (docs/architecture.md). It is read with include_str!.
+#
+# A case starts with `## title`. Then, in any order before the format:
+#   in: name = expression    a name the format can read (`a.b[2]` for a path with an index)
+#   budget: n                the step budget (default 10000)
+#   type: kind               the kind of the result (number, text, bool, quantity, empty, list)
+#   elem: set f = v ; g = w  an element of the set `set` with fields (`f = @other` leads to the set `other`)
+# The lines up to `=>` are the format. `=> text` is the text of the result, `=> error: part`
+# an error value whose message contains `part`. `\n` in the expected text is a line break.
+
+## addition and multiplication
+1 + 2 * 3
+=> 7
+
+## parentheses
+(1 + 2) * 3
+=> 9
+
+## powers bind to the right
+2 ^ 3 ^ 2
+=> 512
+
+## a minus binds looser than a power
+-2 ^ 2
+=> -4
+
+## a power takes a minus in the exponent
+2 ^ -1
+=> 0.5
+
+## division
+10 / 4
+=> 2.5
+
+## modulo takes the sign of the divisor
+-7 mod 3
+=> 2
+
+## remainder takes the sign of the dividend
+-7 rem 3
+=> -1
+
+## integer division rounds down
+-7 div 2
+=> -4
+
+## division by zero is an error value
+1 / 0
+=> error: Division by zero
+
+## modulo by zero is an error value
+7 mod 0
+=> error: Division by zero
+
+## exponent notation and a leading point
+1.5e3 + .5
+=> 1500.5
+
+## an exponent without digits is not part of the number
+in: e = 2
+1e3 + e
+=> 1002
+
+## the constant e
+round(e, 3)
+=> 2.718
+
+## the constant pi
+pi > 3.14 and pi < 3.15
+=> true
+
+## a square root that has no result
+sqrt(-1)
+=> error: no finite result
+
+## round half away from zero
+round(2.345, 2) & " " & round(-2.5)
+=> 2.35 -3
+
+## round to tens
+round(1234.5678, -2)
+=> 1200
+
+## abs ceil floor
+abs(-3) & ceil(1.2) & floor(-1.2)
+=> 32-2
+
+## min and max
+max(1, 4, 2) - min(3, 1)
+=> 3
+
+## the join operator makes text of anything
+"a" & 1 & true & empty
+=> a1true
+
+## a rated current of a motor
+in: POWER_KW = 7.5
+in: VOLTAGE = 400
+in: COS_PHI = 0.85
+in: EFFICIENCY = 0.87
+round(POWER_KW * 1000 / (sqrt(3) * VOLTAGE * COS_PHI * EFFICIENCY), 1)
+=> 14.6
+
+## and is short circuit
+false and 1 / 0
+=> false
+
+## or is short circuit
+1 < 2 or 1 / 0 = 1
+=> true
+
+## xor
+true xor true
+=> false
+
+## not binds looser than a comparison
+not 1 = 2
+=> true
+
+## not of zero
+not 0
+=> true
+
+## empty has no text
+type: empty
+empty
+=>
+
+## is_empty
+is_empty(empty) & is_empty("") & is_empty(0)
+=> truetruefalse
+
+## text equality
+"a" = "a" and "a" <> "b" and "a" != "b"
+=> true
+
+## a number equals its text
+1 = "1"
+=> true
+
+## texts that read as numbers compare as numbers
+"2" < "10"
+=> true
+
+## a text that is no number cannot be compared by size
+"x" < 1
+=> error: x is not a number
+
+## between includes the limits
+(3 between 1 and 5) & (5 between 1 and 5) & (6 between 1 and 5)
+=> truetruefalse
+
+## in a list
+(3 in [1, 2, 3]) & (4 in [1, 2, 3]) & ("b" in ["a", "b"])
+=> truefalsetrue
+
+## a list has a text
+type: list
+[1, "a", 2.5]
+=> 1, a, 2.5
+
+## a quantity
+type: quantity
+10 A
+=> 10 A
+
+## a quantity with a space and a prefix
+type: quantity
+10 mA
+=> 10 mA
+
+## the unit after a number is read without a space too
+10A
+=> 10 A
+
+## a unit with an exponent as written
+2.5 mm²
+=> 2.5 mm2
+
+## a minute is a quantity after a number
+type: quantity
+5 min
+=> 5 min
+
+## min is a function before a bracket
+min(5, 3)
+=> 3
+
+## a quantity of an exponent number
+1e3 A
+=> 1000 A
+
+## degrees
+90 deg
+=> 90 deg
+
+## a unit with a slash
+10 l/min
+=> 10 l/min
+
+## a ratio is not a unit
+10 A / 2
+=> 5 A
+
+## a number followed by a word that is no unit is a syntax error
+10 Amp
+=> error: Syntax error in the formula at Amp
+
+## inch is a keyword, not a unit
+3 in
+=> error: ends too early
+
+## in is the keyword after a number
+3 in [1, 3]
+=> true
+
+## adding quantities keeps the unit of the first
+1 kW + 500 W
+=> 1.5 kW
+
+## adding quantities in the other order
+500 W + 1 kW
+=> 1500 W
+
+## a quantity times a number
+(2 * 10 A) & " " & (10 A * 2)
+=> 20 A 20 A
+
+## the ratio of two quantities is a number
+type: number
+10 A / 5 A
+=> 2
+
+## quantities of different groups do not mix
+10 A + 5 V
+=> error: Cannot calculate with 10 A and 5 V
+
+## a number does not add to a quantity
+10 A + 5
+=> error: Cannot calculate with 10 A and 5
+
+## quantities do not multiply
+10 A * 5 A
+=> error: Cannot calculate with 10 A and 5 A
+
+## quantities compare in SI
+(1 kA > 999 A) & (10 A = 10000 mA) & (500 mA < 1 A)
+=> truetruetrue
+
+## quantities of different groups do not compare
+10 A > 5 V
+=> error: Cannot calculate with
+
+## a quantity and a number do not compare
+10 A > 5
+=> error: Cannot calculate with
+
+## minutes and seconds
+5 min + 30 s
+=> 5.5 min
+
+## functions keep the unit
+abs(-3 A) & " " & floor(2.7 A) & " " & round(2.567 A, 1) & " " & max(1 A, 500 mA)
+=> 3 A 2 A 2.6 A 1 A
+
+## a negative quantity
+-5 A
+=> -5 A
+
+## sqrt of a quantity is not supported
+sqrt(4 A)
+=> error: is not a number
+
+## step with quantities
+step(12 A, 10 A, "small", 16 A, "medium", "large")
+=> medium
+
+## text of a quantity
+type: text
+text(10 A)
+=> 10 A
+
+## a quantity read from a name
+in: rated_current = 12 A
+if rated_current > 10 A { "high" } else { "low" }
+=> high
+
+## let
+let a = 2
+let b = a * 3
+a + b
+=> 8
+
+## let shadows
+let x = 1
+let x = x + 1
+x
+=> 2
+
+## if else
+let x = 5
+if x > 3 { "big" } else { "small" }
+=> big
+
+## else if
+let x = 5
+if x < 3 { "low" } else if x < 10 { "mid" } else { "high" }
+=> mid
+
+## if without else is empty
+type: empty
+if false { 1 }
+=>
+
+## if as a function
+if(1 < 2, "a", "b")
+=> a
+
+## the function if takes only the branch it needs
+if(false, 1 / 0, 2)
+=> 2
+
+## a condition in brackets and a block
+if (1 < 2) { "x" } else { "y" }
+=> x
+
+## a block with a let
+if true {
+  let y = 4
+  y * 2
+} else { 0 }
+=> 8
+
+## match with limits
+let v = 120 V
+match v {
+  < 50 V => "SELV",
+  < 400 V => "LV",
+  _ => "MV",
+}
+=> LV
+
+## match falls through to the wildcard
+match 1000 V {
+  < 50 V => "SELV",
+  < 400 V => "LV",
+  _ => "MV",
+}
+=> MV
+
+## match alternatives
+match 2 { 1 or 2 => "low", _ => "other" }
+=> low
+
+## match ranges
+match 7 { 0 .. 5 => "a", 6 .. 10 => "b" }
+=> b
+
+## match without a case is empty
+type: empty
+match 9 { 1 => "a" }
+=>
+
+## match on a text
+match "PE" { "PE" => "green-yellow", "N" => "blue", _ => "?" }
+=> green-yellow
+
+## match on a quantity range
+match 5 A { 1 A .. 10 A => "ok", _ => "no" }
+=> ok
+
+## match with a block body
+match 1 {
+  1 => {
+    let n = 10
+    n + 1
+  },
+  _ => 0,
+}
+=> 11
+
+## the example of the design
+in: rated_voltage = 230 V
+in: phases = 1
+in: name = "K1"
+let voltage = coalesce(rated_voltage, 400 V)
+let kind = match voltage {
+  < 50 V  => "SELV",
+  < 400 V => "LV",
+  _       => "MV",
+}
+if kind = "SELV" {
+  join(" ", name, voltage)
+} else {
+  join(" ", name, voltage, if(phases = 3, "3~", "1~"), kind)
+}
+=> K1 230 V 1~ LV
+
+## comments end at the line
+1 + -- one
+2 -- two
+=> 3
+
+## a comment marker inside a text is text
+"a -- b"
+=> a -- b
+
+## escapes in a text
+"a\"b\\c"
+=> a"b\c
+
+## a line break in a text
+"line\nbreak"
+=> line\nbreak
+
+## an unknown escape keeps the backslash
+"a\qb"
+=> a\qb
+
+## unicode
+"Überlast " & "α"
+=> Überlast α
+
+## a name that is read
+in: tag = "-K1"
+"=" & tag
+=> =-K1
+
+## a path with steps
+in: device.part.voltage = 24 V
+device.part.voltage
+=> 24 V
+
+## a path with an index
+in: points[2] = "PE"
+points[2]
+=> PE
+
+## an index is calculated
+in: points[2] = "PE"
+points[1 + 1]
+=> PE
+
+## an unknown name
+nothing
+=> error: Unknown name nothing in the formula
+
+## an unknown path
+a.b
+=> error: Unknown name a.b in the formula
+
+## a name that is a let variable wins over the model
+in: x = 1
+let x = 2
+x
+=> 2
+
+## join
+join(", ", "a", "b", "c")
+=> a, b, c
+
+## join drops what is not shown
+join("-", "a", "", empty, "c")
+=> a-c
+
+## join of one value
+join("/", "x")
+=> x
+
+## join with hide_if
+join(" ", "A", hide_if("B", true), "C")
+=> A C
+
+## hide_if keeps a value
+join(" ", "A", hide_if("B", false))
+=> A B
+
+## join takes the items of a list
+join("+", [1, 2, 3])
+=> 1+2+3
+
+## a separator between two shown values
+join("", "a", sep(" - "), "b")
+=> a - b
+
+## a separator needs a value after it
+join("", "a", sep(" - "), empty)
+=> a
+
+## a separator needs a value before it
+join("", empty, sep(" - "), "b")
+=> b
+
+## a separator that is not shown leaves the plain one
+join(",", "a", "", sep("|"), "c")
+=> a,c
+
+## a separator that looks at two values before it
+join(",", "a", "", sep("|", before: 2), "c")
+=> a|c
+
+## text of numbers and booleans
+text(12) & text(true)
+=> 12true
+
+## coalesce takes the first value that is set
+coalesce(empty, "", "x", "y")
+=> x
+
+## coalesce of nothing is empty
+type: empty
+coalesce(empty)
+=>
+
+## default
+default(empty, "fb") & default("v", 1 / 0)
+=> fbv
+
+## coalesce of a name that exists
+in: a = "A"
+coalesce(a, "B")
+=> A
+
+## step picks the first limit not exceeded
+step(14.6, 10, "a", 16, "b", "c")
+=> b
+
+## step at the limit
+step(10, 10, "a", 16, "b", "c")
+=> a
+
+## step with the otherwise
+step(40, 10, "a", 16, "b", "c")
+=> c
+
+## step above the last
+step(40, 10, 1.5, 16, 2.5)
+=> error: 40 is above the last step
+
+## a formula that ends too early
+1 +
+=> error: The formula ends too early
+
+## a bracket that is not closed
+(1 + 2
+=> error: The formula ends too early
+
+## two values in a row
+1 2
+=> error: Syntax error in the formula at 2
+
+## a character that is no token
+1 # 2
+=> error: Syntax error in the formula at #
+
+## a text that is not closed
+"open
+=> error: Syntax error in the formula at "
+
+## an unknown function
+cosine(1)
+=> error: Unknown function cosine in the formula
+
+## the wrong number of values
+sqrt(1, 2)
+=> error: Wrong number of values for sqrt
+
+## sep stands in a join
+sep("x")
+=> error: belongs inside join
+
+## named values only for sep
+abs(a: 1)
+=> error: takes no named values
+
+## a keyword is no name
+let if = 1
+if
+=> error: Syntax error
+
+## an empty format
+=> error: ends too early
+
+## over the budget
+in: a = 1
+budget: 4
+a + 2 + 3 + 4 + 5
+=> error: more than 4 steps
+
+## within the budget
+in: a = 1
+budget: 12
+a + 2 + 3 + 4 + 5
+=> 15
+
+## the budget stops a let that is not read
+in: b = 1
+budget: 3
+let a = b + 2 + 3
+7
+=> error: more than 3 steps
+
+## a negative temperature keeps its unit
+-5 degC
+=> -5 degC
+
+## the absolute value of a negative temperature
+abs(-5 degC)
+=> 5 degC
+
+## a temperature range with negative limits
+match 0 degC { -5 degC .. 40 degC => "in", _ => "out" }
+=> in
+
+## temperatures add in their own unit
+20 degC + 5 degC
+=> 25 degC
+
+## quantities in other units of one value are equal
+700 mA = 0.7 A
+=> true
+
+## quantities in other units compare at the limit
+2300 mA <= 2.3 A and 690 mA >= 0.69 A
+=> true
+
+## a number too large for a number is a syntax error
+1e999
+=> error: at 1e999
+
+# ----------------------------------------------------------------- the function library
+
+# Text
+
+## upper case
+upper("abc äö")
+=> ABC ÄÖ
+
+## lower case
+lower("ABC Ä")
+=> abc ä
+
+## title case
+title("hello wORLD-foo 2nd")
+=> Hello World-Foo 2nd
+
+## trim takes the white space at both ends
+"[" & trim("  a b  ") & "]"
+=> [a b]
+
+## length counts characters
+length("häuser")
+=> 6
+
+## the length of a number is the length of its text
+length(1.50)
+=> 3
+
+## part from a start with a length
+part("abcdef", 2, 3)
+=> bcd
+
+## part without a length goes to the end
+part("abcdef", 4)
+=> def
+
+## part beyond the end is empty
+part("abc", 5, 2) & "|"
+=> |
+
+## part starts at 1
+part("abc", 0)
+=> error: must be at least 1
+
+## left and right
+left("abcdef", 2) & right("abcdef", 2) & left("ab", 9) & right("ab", 9)
+=> abefabab
+
+## a count must not be negative
+left("abc", -1)
+=> error: must not be negative
+
+## a count must be a whole number
+left("abc", 1.5)
+=> error: not a whole number
+
+## pad fills a number with zeros
+pad(7, 3)
+=> 007
+
+## pad puts the zeros after the minus sign of a number
+pad(-5, 3) & "," & pad(5, 3) & "," & pad(-12345, 3)
+=> -005,005,-12345
+
+## pad takes another fill character
+pad("ab", 5, "*")
+=> ***ab
+
+## a text that is long enough is not padded
+pad("abcd", 2)
+=> abcd
+
+## pad_left and pad_right
+"|" & pad_left("ab", 4) & "|" & pad_right("ab", 4, ".") & "|"
+=> |  ab|ab..|
+
+## the fill is one character
+pad("a", 3, "xy")
+=> error: must be one character
+
+## a padded text is not longer than a value may be
+pad("x", 200000)
+=> error: longer than
+
+## repeat
+repeat("ab", 3) & "|" & repeat("ab", 0) & "|"
+=> ababab||
+
+## repeat does not make a text longer than a value may be
+repeat("ab", 100000)
+=> error: longer than
+
+## searching in a text
+starts_with("abc", "ab") & ends_with("abc", "bc") & contains("abc", "d") & contains("abc", "")
+=> truetruefalsetrue
+
+## the position of a text in another
+index_of("hello", "l") & "," & index_of("hello", "l", 4) & "," & index_of("hello", "z") & "," & index_of("hällo", "l") & "," & index_of("abc", "")
+=> 3,4,0,3,0
+
+## how often a text stands in another
+count_of("banana", "an") & "," & count_of("aaa", "aa") & "," & count_of("abc", "")
+=> 2,1,0
+
+## split gives a list
+split("a,b,c", ",")
+type: list
+=> a, b, c
+
+## split gives the nth part
+split("a,b,c", ",", 2) & split("a,b", ",", 5) & "|" & split("a,b", ",", 0) & "|"
+=> b||
+
+## split with an empty separator gives the characters
+split("abc", "", 3)
+=> c
+
+## a wildcard match
+like("OEC-123", "OEC-*") & like("abc", "a?c") & like("abc", "a?d") & like("abc", "*b*") & like("ab", "a") & like("", "*")
+=> truetruefalsetruefalsetrue
+
+## a wildcard match goes back to the last star
+like("aXbXXc", "a*X*c") & like("mississippi", "*iss*pi") & like("ab", "*a")
+=> truetruefalse
+
+## a wildcard match ignoring case
+ilike("ABC", "a*c") & like("ABC", "a*c")
+=> truefalse
+
+## numbers by a pattern
+format(1234.5, "#,##0.00") & "|" & format(0.5, "0.00") & "|" & format(0.5, "#.##") & "|" & format(7, "0000") & "|" & format(2.5, "0")
+=> 1,234.50|0.50|.5|0007|3
+
+## negative numbers and text around the places
+format(-1234.567, "#,##0.0") & "|" & format(12.3, "No. 000") & "|" & format(0.256, "0.0%") & "|" & format(-0.04, "0.0")
+=> -1,234.6|No. 012|25.6%|0.0
+
+## a number pattern with optional decimals
+format(1.5, "0.0#") & "|" & format(1.25, "0.0#") & "|" & format(1234567, "#,###")
+=> 1.5|1.25|1,234,567
+
+## a pattern without places is no pattern
+format(1, "abc")
+=> error: is not valid
+
+## a text is no number
+format("x", "0")
+=> error: is not a number
+
+## nothing to format is nothing
+format(empty, "0.00") & "|"
+=> |
+
+## a quantity by a pattern in another unit
+format(10 A, "0.00 mA") & "|" & format(1500 mA, "0.0 A") & "|" & format(1500 mA, "0.0")
+=> 10000.00 mA|1.5 A|1500.0 mA
+
+## a quantity in the unit it was written in, and a unit that is not its own
+format(10 A, "0.0 V")
+=> error: is not a unit of
+
+## a misspelled unit is an error, not a wrong label
+format(10 A, "0.0 Ma")
+=> error: is not a unit of
+
+## a date property comes as text
+in: r = "2026-12-01"
+in: t = "2026-12-01T10:30"
+format(r, "dd.MM.yyyy") & "," & format(t, "yyyy-MM-dd") & "," & format("2026-12-01", "d/M/yy")
+=> 01.12.2026,2026-12-01,1/12/26
+
+## digits of a quantity keep its unit
+digits(2.5 mA, 1) & "|" & digits(2.54 mA, 1)
+=> 2.5 mA|2.5 mA
+
+## digits
+digits(3.14159, 2) & "|" & digits(2, 3) & "|" & digits(2.5, 0) & "|" & digits(0.04, 1)
+=> 3.14|2|3|0
+
+## a multilingual text in one language
+lang("de_DE@Eingang;en_US@Input;", "en") & "," & lang("de_DE@Eingang;en_US@Input;", "de") & "," & lang("de_DE@Eingang;en_US@Input;", "en-GB") & "," & lang("de_DE@Eingang;en_US@Input;", "fr") & "|"
+=> Input,Eingang,Input,|
+
+## the text of a language of a country wins
+lang("en_GB@Lift;en_US@Elevator;", "en_US") & "," & lang("en_GB@Lift;en_US@Elevator;", "en")
+=> Elevator,Lift
+
+## the language neutral text and all languages
+lang("??_??@Q1;de_DE@Eingang;", "neutral") & "," & lang("de_DE@Eingang;en_US@Input;", "all")
+=> Q1,Eingang, Input
+
+## an EPLAN value with a double slash and braces
+lang("??_??@{{LOGO!}};//??_??@LOGO!;", "neutral") & "," & lang("{{x}}", "de")
+=> LOGO!,{{x}}
+
+## a text that is not multilingual is the same in every language
+lang("plain; text", "de")
+=> plain; text
+
+## a semicolon inside a text of a language
+lang("en_US@a;b;de_DE@c;", "en")
+=> a;b
+
+# Mathematics
+
+## the constants
+format(pi, "0.00000") & "|" & format(e, "0.00000")
+=> 3.14159|2.71828
+
+## exp and ln
+exp(0) & "," & exp(1) & "," & ln(1) & "," & ln(e)
+=> 1,2.718282,0,1
+
+## ln of zero is an error
+ln(0)
+=> error: no finite result
+
+## ln of a negative number is an error
+ln(-1)
+=> error: no finite result
+
+## log to the base 10, 2 and another
+log(1000) & "," & log(8, 2) & "," & log(81, 3) & "," & log(1)
+=> 3,3,4,0
+
+## log to the base 1 is an error
+log(10, 1)
+=> error: no finite result
+
+## trigonometry takes radians
+sin(0) & "," & format(sin(pi / 2), "0.0") & "," & format(cos(pi), "0.0") & "," & format(tan(pi / 4), "0.0")
+=> 0,1.0,-1.0,1.0
+
+## trigonometry takes angles
+format(sin(90 deg), "0.000") & "," & format(cos(60 deg), "0.000") & "," & format(sin(1.5707963267948966 rad), "0.000")
+=> 1.000,0.500,1.000
+
+## the inverse functions
+format(asin(1), "0.0000") & "," & format(acos(0.5), "0.0000") & "," & format(atan(1), "0.0000") & "," & format(atan2(1, 1), "0.0000") & "," & format(atan2(1, -1), "0.0000")
+=> 1.5708,1.0472,0.7854,0.7854,2.3562
+
+## asin outside its range is an error
+asin(2)
+=> error: no finite result
+
+## a current is no angle
+sin(5 A)
+=> error: is not an angle
+
+## degrees and radians
+deg(pi) & "," & format(rad(180), "0.00000") & "," & format(rad(90 deg), "0.00000") & "," & deg(rad(45)) & "," & deg(90 deg)
+=> 180,3.14159,1.57080,45,90
+
+## trunc goes toward zero
+trunc(-2.7) & "," & trunc(2.9) & "," & trunc(2.9 mm)
+=> -2,2,2 mm
+
+## rounding half to even
+round_even(2.5) & "," & round_even(3.5) & "," & round_even(-2.5) & "," & round_even(1.25, 1) & "," & round_even(2.675, 2)
+=> 2,4,-2,1.2,2.68
+
+## rounding half up
+round(2.5) & "," & round(-2.5) & "," & round(1.25, 1)
+=> 3,-3,1.3
+
+## rounding to a step
+round_to(7.3, 0.5) & "," & round_to(7.2, 0.5) & "," & round_to(23 mm, 5 mm) & "," & round_to(17, 5) & "," & round_to(-7.3, 0.5)
+=> 7.5,7,25 mm,15,-7.5
+
+## rounding to a step of zero is an error
+round_to(1, 0)
+=> error: Division by zero
+
+## rounding to a step of another kind is an error
+round_to(1 A, 1 V)
+=> error: Cannot calculate
+
+## clamp
+clamp(15, 0, 10) & "," & clamp(-1, 0, 10) & "," & clamp(5, 0, 10) & "," & clamp(12 A, 0 A, 10 A)
+=> 10,0,5,10 A
+
+## clamp with the limits the wrong way round
+clamp(1, 5, 0)
+=> error: is above the upper limit
+
+## the greatest common divisor
+gcd(12, 18) & "," & gcd(12, 18, 8) & "," & gcd(0, 0) & "," & gcd(-4, 6)
+=> 6,2,0,2
+
+## gcd takes at least two values
+gcd(7)
+=> error: Wrong number of values for gcd
+
+## gcd takes whole numbers
+gcd(1.5, 2)
+=> error: not a whole number
+
+## the least common multiple
+lcm(4, 6) & "," & lcm(4, 6, 10) & "," & lcm(0, 5)
+=> 12,60,0
+
+## a least common multiple that is too large is an error
+lcm(99999999999, 99999999998)
+=> error: no finite result
+
+## equal within a tolerance
+near(1.0, 1.04, 0.05) & near(1, 1.1, 0.05) & near(230 V, 232 V, 5 V) & near(230 V, 240 V, 5 V) & near(700 mA, 0.7 A, 0 A)
+=> truefalsetruefalsetrue
+
+## a tolerance is not negative
+near(1, 2, -1)
+=> error: must not be negative
+
+## a quantity is not near a number
+near(1 A, 1, 1)
+=> error: Cannot calculate
+
+## equal within a percentage
+near_percent(100, 104, 5) & near_percent(100, 110, 5) & near_percent(10 A, 10.4 A, 5)
+=> truefalsetrue
+
+## logic with every function
+nand(true, true) & nand(true, false) & nand(1, 1, 0) & nor(false, false) & nor(true, false) & xnor(true, true) & xnor(true, false) & implies(true, false) & implies(false, false) & implies(true, true)
+=> falsetruetruetruefalsetruefalsefalsetruetrue
+
+## logic on empty values and numbers
+nor(empty, 0) & xnor(0, "") & implies("", 1)
+=> truetruetrue
+
+## a table of pairs
+lookup([["PE", "green-yellow"], ["N", "blue"]], "N") & "," & lookup([[1, "a"], [2, "b"]], 2) & "," & lookup([[1, "a"]], 3, "other")
+=> blue,b,other
+
+## a lookup of a key that is not in the table is an error
+lookup([[1, "a"]], 3)
+=> error: is not in the table
+
+## a table is a list of pairs
+lookup("x", 1)
+=> error: list of pairs
+
+## a table of something else than pairs
+lookup([1, 2], 1)
+=> error: list of pairs
+
+## the first key that matches wins
+lookup([[1, "a"], [1, "b"]], 1)
+=> a
+
+# Errors
+
+## on_error gives the fallback of a failed calculation
+on_error(1 / 0, 5)
+=> 5
+
+## on_error gives the value of a calculation that works
+on_error(1 + 1, 5)
+=> 2
+
+## on_error catches an unknown name and a wrong call
+on_error(nothing, "none") & on_error(upper(), "x")
+=> nonex
+
+## on_error inside on_error
+on_error(on_error(1 / 0, 1 / 0), 7)
+=> 7
+
+## on_error does not evaluate the fallback of a value that works
+on_error(1, 1 / 0)
+=> 1
+
+## the fallback of on_error may fail too
+on_error(1 / 0, 1 / 0)
+=> error: Division by zero
+
+## on_error leaves the other values of a join alone
+join(",", "a", on_error(1 / 0, "b"), "c")
+=> a,b,c
+
+## on_error drops what a join had collected when its value fails
+"x" & on_error(join(",", "a", 1 / 0), "z") & "y"
+=> xzy
+
+## on_error reads a let variable in its fallback
+let a = 2
+on_error(a / 0, a)
+=> 2
+
+## on_error does not catch the step budget
+budget: 6
+on_error([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 0)
+=> error: more than 6 steps
+
+## on_error takes two values
+on_error(1)
+=> error: Wrong number of values for on_error
+
+# Units
+
+## convert to another unit of the group
+convert(10 A, "mA")
+type: quantity
+=> 10000 mA
+
+## convert back
+convert(1500 mA, "A") & "," & convert(1 m, "mm") & "," & convert(20 degC, "K")
+=> 1.5 A,1000 mm,293.15 K
+
+## a quantity of another group has no such unit
+convert(10 A, "V")
+=> error: is not a unit of
+
+## a number has no unit to convert
+convert(5, "A")
+=> error: has no unit
+
+## the unit of a quantity
+unit_of(10 mA) & "," & unit_of(2.5 mm²) & "," & unit_of(5) & "|"
+=> mA,mm2,|
+
+## the number of a quantity in its unit
+value_of(10 mA) & "," & value_of(2.5 mm²) & "," & value_of(7) & "," & value_of(convert(1 A, "mA"))
+=> 10,2.5,7,1000
+
+## calculating with a converted quantity
+convert(1 A, "mA") + 500 mA
+=> 1500 mA
+
+# Dates
+
+## a date from numbers
+date(2026, 12, 2)
+type: date
+=> 2026-12-02
+
+## a date from a text
+date("2026-12-02") = date(2026, 12, 2) and date("2026-12-02T10:30") = date(2026, 12, 2)
+=> true
+
+## a date that does not exist is an error
+date("2026-02-30")
+=> error: is not a date
+
+## a month that does not exist
+date(2026, 13, 1)
+=> error: is not a date
+
+## a leap day only exists in a leap year
+date(2024, 2, 29) & "," & date(1900, 2, 28) & "," & on_error(date(1900, 2, 29), "no")
+=> 2024-02-29,1900-02-28,no
+
+## the parts of a date
+year(date(2026, 12, 2)) & "," & month(date(2026, 12, 2)) & "," & day(date(2026, 12, 2))
+=> 2026,12,2
+
+## the weekday of a date, Monday is 1
+weekday(date(2026, 12, 2)) & "," & weekday(date(2026, 12, 6)) & "," & weekday(date(1970, 1, 1)) & "," & weekday(date(1969, 12, 31))
+=> 3,7,4,3
+
+## the day of the year
+day_of_year(date(2026, 12, 2)) & "," & day_of_year(date(2024, 12, 31)) & "," & day_of_year(date(2026, 1, 1))
+=> 336,366,1
+
+## the days between two dates
+days_between(date(2026, 1, 1), date(2026, 12, 2)) & "," & days_between(date(2026, 12, 2), date(2026, 1, 1)) & "," & days_between("2026-01-01", "2026-01-31")
+=> 335,-335,30
+
+## the difference of a text is no date
+days_between("soon", date(2026, 1, 1))
+=> error: is not a date
+
+## adding days
+add_days(date(2026, 12, 30), 3) & "," & add_days(date(2026, 3, 1), -1) & "," & add_days(date(2024, 2, 28), 1)
+=> 2027-01-02,2026-02-28,2024-02-29
+
+## adding months keeps the last day of a short month
+add_months(date(2026, 1, 31), 1) & "," & add_months(date(2024, 1, 31), 1) & "," & add_months(date(2026, 11, 15), 3) & "," & add_months(date(2026, 3, 31), -1) & "," & add_months(date(2026, 1, 15), -13)
+=> 2026-02-28,2024-02-29,2027-02-15,2026-02-28,2024-12-15
+
+## adding years
+add_years(date(2024, 2, 29), 1) & "," & add_years(date(2024, 2, 29), 4) & "," & add_years(date(2026, 6, 1), -1)
+=> 2025-02-28,2028-02-29,2025-06-01
+
+## a date outside the years of the calendar
+add_years(date(9999, 1, 1), 1)
+=> error: outside the years
+
+## dates compare
+in: a = date(2026, 1, 1)
+in: b = date(2026, 2, 1)
+a < b and min(b, a) = a and max(b, a) = b
+=> true
+
+## a date from the model
+in: d = date(2026, 12, 2)
+format(d, "dd.MM.yyyy") & "," & format(d, "d/M/yy") & "," & format(d, "yyyy-MM-dd 'week' E") & "," & format(d, "DDD") & "," & format(add_days(d, 40), "yyyy-MM-dd")
+=> 02.12.2026,2/12/26,2026-12-02 week 3,336,2027-01-11
+
+## a date pattern with a letter that has no meaning
+format(date(2026, 1, 1), "yyyy-MMM")
+=> error: is not part of a date pattern
+
+## a date pattern with an open quote
+format(date(2026, 1, 1), "yyyy 'x")
+=> error: is not closed
+
+## a date pattern with a quoted apostrophe
+format(date(2026, 1, 1), "yyyy ''yy")
+=> 2026 '26
+
+## functions know their number of values
+upper("a", "b")
+=> error: Wrong number of values for upper
+
+# ---------------------------------------------------------------------- sets
+# `elem: set field = value ; field = value` is an element of a set the format can read;
+# a field `@name` leads to the set of that name. The names of an element come first inside a filter.
+
+## a set read through is a list
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", points.name)
+=> L1,L2,PE
+
+## a set counts its elements
+type: number
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points)
+=> 3
+
+## a set hop and a property in one path
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sum(points.to.cs)
+=> 5.5 mm2
+
+## the sum of a set of quantities keeps the unit
+type: quantity
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sum(points.size)
+=> 9 mm2
+
+## a filter in a path
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[kind = "PE"])
+=> 1
+
+## a filter in a path and a property after it
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", points[kind = "L"].name)
+=> L1,L2
+
+## a filter in a path and a hop after it
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sum(points[kind = "L"].to.cs)
+=> 3 mm2
+
+## a filter in the middle of a path
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", points[kind = "PE"].to.name)
+=> X3
+
+## a filter with and
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[kind = "L" and size > 2 mm²])
+=> 2
+
+## a filter with not
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[not kind = "L"])
+=> 1
+
+## a filter with in
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", points[kind in ["PE", "N"]].name)
+=> PE
+
+## a filter with between
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[size between 2 mm² and 3 mm²])
+=> 2
+
+## an index picks one element
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+points[2].name
+=> L2
+
+## an index of a set in the middle
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+points[3].to.name
+=> X3
+
+## filter the function
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(filter(points, kind = "L"))
+=> 2
+
+## filter of a filter
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(filter(filter(points, kind = "L"), size > 2 mm²), name))
+=> L1,L2
+
+## map
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(points, name))
+=> L1,L2,PE
+
+## map reads the hop of an element
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(points, to.name))
+=> X1,X2,X3
+
+## map with a calculation
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(points, size * 2))
+=> 5 mm2,5 mm2,8 mm2
+
+## sum of a map of a filter
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sum(map(filter(points, kind = "L"), to.cs))
+=> 3 mm2
+
+## the average of a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+avg(points.size)
+=> 3 mm2
+
+## min and max of a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+min(points.size) & " " & max(points.size)
+=> 2.5 mm2 4 mm2
+
+## min and max of values and sets
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+max(1, [5, 3], 4)
+=> 5
+
+## the median of an odd and an even set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+median(points.size) & "|" & median(map(points[kind = "L"], size)) & "|" & median([1, 2, 3, 4])
+=> 2.5 mm2|2.5 mm2|2.5
+
+## the mode of a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+mode(points.size)
+=> 2.5 mm2
+
+## the mode of texts takes the first of equals
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+mode(["b", "a", "b", "a"])
+=> b
+
+## the standard deviation of a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+round(stddev(points.size), 3)
+=> 0.707 mm2
+
+## the standard deviation of numbers
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+stddev([2, 4, 4, 4, 5, 5, 7, 9])
+=> 2
+
+## distinct count
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+distinct_count(points.kind) & " " & distinct_count(points.size)
+=> 2 2
+
+## distinct
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", distinct(points.kind))
+=> L,PE
+
+## distinct of elements
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(distinct(points[kind = "L"]))
+=> 2
+
+## sort by a key
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(sort(points, size), name))
+=> L1,L2,PE
+
+## sort descending
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", map(sort(points, size, "desc"), name))
+=> PE,L1,L2
+
+## sort by the text of the elements
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", sort(points, name, "desc"))
+=> PE,L2,L1
+
+## sort a list
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+join(",", sort(["b", "c", "a"])) & "|" & join(",", sort([3, 1, 2], "desc"))
+=> a,b,c|3,2,1
+
+## first last and nth
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+first(map(points, name)) & last(map(points, name)) & nth(map(points, name), 2)
+=> L1PEL2
+
+## first of a set is its element
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+first(points) & "|" & last(sort(points, size))
+=> L1|PE
+
+## nth past the end is empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+is_empty(nth(points, 4))
+=> true
+
+## nth of a filtered set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+nth(points[kind = "L"].name, 2)
+=> L2
+
+## any all none
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+any(points, kind = "PE") & " " & all(points, kind = "L") & " " & none(points, kind = "N")
+=> true false true
+
+## any all none without a condition
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+any(points[kind = "N"]) & " " & all(points[kind = "N"]) & " " & none(points[kind = "N"])
+=> false true true
+
+## any all none of a list
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+any([0, 1]) & " " & all([1, 1]) & " " & none([0, 0])
+=> true true true
+
+## an empty set counts and sums to zero
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[kind = "N"]) & " " & sum(points[kind = "N"].size) & " " & distinct_count(points[kind = "N"].size)
+=> 0 0 0
+
+## an empty set has empty aggregates
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+avg(points[kind = "N"].size)
+=> 
+
+## an empty set has no minimum
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+min(points[kind = "N"].size)
+=> 
+
+## an empty set has no maximum
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+max(points[kind = "N"].size)
+=> 
+
+## an empty set has no median
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+median(points[kind = "N"].size)
+=> 
+
+## an empty set has no mode
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+mode(points[kind = "N"].size)
+=> 
+
+## an empty set has no deviation
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+stddev(points[kind = "N"].size)
+=> 
+
+## an empty set has no first
+type: empty
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+first(points[kind = "N"])
+=> 
+
+## a let variable inside a filter
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+let k = "PE"
+count(points[kind = k])
+=> 1
+
+## a name the element lacks is read outside
+in: limit = 3 mm²
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(filter(points, size > limit))
+=> 1
+
+## a set in a match
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+match count(points[kind = "PE"]) { 0 => "no earth", 1 => "earthed", _ => "several" }
+=> earthed
+
+## a set in a condition
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+if any(points, kind = "PE") { "PE: " & sum(points[kind = "PE"].size) } else { "no PE" }
+=> PE: 4 mm2
+
+## on_error around a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+on_error(sum(points.nothing), "none")
+=> none
+
+## a set function takes no named values
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+filter(points, x: 1)
+=> error: takes no named values
+
+## filter wants a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+filter(5, x)
+=> error: filter needs a set of objects
+
+## map wants a set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+map([1, 2], x)
+=> error: map needs a set of objects
+
+## sort wants a set or a list
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sort(5)
+=> error: sort needs a set or a list
+
+## a filter with a name nobody has
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points[nothing = 1])
+=> error: Unknown name nothing
+
+## a filter on something that is no set
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(size[kind = "L"])
+=> error: size does not lead to a set of objects
+
+## a position is a number from one
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+nth(points, 0)
+=> error: 0 is not a position
+
+## the number of values of a set function
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+first()
+=> error: Wrong number of values for first
+
+## the number of values of sort
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sort(points, name, "desc", 1)
+=> error: Wrong number of values for sort
+
+## sorting what cannot be ordered
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+sort(points, if(kind = "PE", "x", size))
+=> error: Cannot calculate
+
+## the elements of a set count in the budget
+budget: 5
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points)
+=> 3
+
+## a set over the budget gives an error value
+budget: 7
+elem: points name = "L1" ; kind = "L" ; size = 2.5 mm² ; to = @t1
+elem: points name = "L2" ; kind = "L" ; size = 2.5 mm² ; to = @t2
+elem: points name = "PE" ; kind = "PE" ; size = 4 mm² ; to = @t3
+elem: t1 name = "X1" ; cs = 1.5 mm²
+elem: t2 name = "X2" ; cs = 1.5 mm²
+elem: t3 name = "X3" ; cs = 2.5 mm²
+count(points.to.cs)
+=> error: The format needs more than 7 steps
+
+# ---------------------------------------------------------- regular expressions
+
+## regex_match is true when the pattern is found anywhere
+regex_match("K12-A", "\d+")
+=> true
+
+## regex_match with anchors tests the whole text
+regex_match("K12-A", "^K\d+$")
+=> false
+
+## a pattern with an escaped backslash reads the backslash literally
+regex_match("a\b", "a\\\\b")
+=> true
+
+## a word boundary is Unicode too
+regex_find_all("Größe größer Grö", "\bGr\w+\b")
+type: list
+=> Größe, Grö
+
+## Unicode classes match letters of every script
+regex_find_all("Größe 12 Ärger", "\p{Lu}\p{Ll}+")
+type: list
+=> Größe, Ärger
+
+## the word class is Unicode
+regex_find_all("größe 12 ärger", "\w+")
+type: list
+=> größe, 12, ärger
+
+## the digit class is Unicode too
+regex_find("x٣٤y", "\d+")
+=> ٣٤
+
+## a case insensitive flag
+regex_match("Terminal X1", "terminal", "i")
+=> true
+
+## without the flag the case matters
+regex_match("Terminal X1", "terminal")
+=> false
+
+## the multi line flag moves the anchors to every line
+regex_find_all("a1\nb2\nc3", "^\w", "m")
+type: list
+=> a, b, c
+
+## the dot matches a line break with the s flag only
+regex_match("a\nb", "a.b") & regex_match("a\nb", "a.b", "s")
+=> falsetrue
+
+## the extended flag ignores blanks and comments of the pattern
+regex_find("K 12", "K \s* \d+ # a comment", "x")
+=> K 12
+
+## flags may be combined
+regex_find_all("A\nb", "^[a-z]", "im")
+type: list
+=> A, b
+
+## an unknown flag is an error value
+regex_match("a", "a", "q")
+=> error: Unknown flag q
+
+## an inline flag of the pattern
+regex_match("ABC", "(?i)abc")
+=> true
+
+## regex_find gives the first match
+regex_find("Q1 Q22 Q333", "Q\d{2,}")
+=> Q22
+
+## regex_find without a match is blank
+type: empty
+regex_find("abc", "\d")
+=> 
+
+## regex_find_all gives every match
+regex_find_all("Q1 Q22 Q333", "Q\d+")
+type: list
+=> Q1, Q22, Q333
+
+## regex_find_all without a match is an empty list
+type: list
+regex_find_all("abc", "\d")
+=> 
+
+## a named group is replaced with its name
+regex_replace("2026-12-04", "(?P<y>\d+)-(?P<m>\d+)-(?P<d>\d+)", "${d}.${m}.${y}")
+=> 04.12.2026
+
+## regex_replace uses the groups with $1
+regex_replace("K12", "^(\D+)(\d+)$", "$1-$2")
+=> K-12
+
+## regex_replace replaces every match
+regex_replace("a1b22c", "\d+", "#")
+=> a#b#c
+
+## $$ is a dollar sign in a replacement
+regex_replace("5", "\d", "$$$0")
+=> $5
+
+## a replacement can be empty
+regex_replace("a-b-c", "-", "")
+=> abc
+
+## regex_replace takes flags last
+regex_replace("Abc aBC", "b", "_", "i")
+=> A_c a_C
+
+## regex_split cuts at every match
+regex_split("a, b;c", "\s*[,;]\s*")
+type: list
+=> a, b, c
+
+## regex_split without a match gives the text
+regex_split("abc", "\d")
+type: list
+=> abc
+
+## regex_captures lists the whole match and the groups
+regex_captures("K12", "^(\D+)(\d+)$")
+type: list
+=> K12, K, 12
+
+## a group that did not take part is blank
+regex_captures("b", "(a)?(b)")
+type: list
+=> b, , b
+
+## regex_captures without a match is blank
+type: empty
+regex_captures("x", "(\d)")
+=> 
+
+## a backreference finds a doubled letter
+regex_find("hello", "(\w)\1")
+=> ll
+
+## a backreference by name
+regex_match("abab", "^(?P<p>ab)\k<p>$")
+=> true
+
+## a look-ahead
+regex_find_all("10 EUR, 20 USD, 30 EUR", "\d+(?= EUR)")
+type: list
+=> 10, 30
+
+## a negative look-ahead
+regex_find_all("a1 a2 b3", "(?!b)\w\d")
+type: list
+=> a1, a2
+
+## a look-behind
+regex_find("price: 20 USD", "(?<=: )\d+")
+=> 20
+
+## a blank text gives a blank
+type: empty
+regex_match(empty, "a")
+=> 
+
+## a blank pattern gives a blank
+type: empty
+regex_find("abc", empty)
+=> 
+
+## a number is read as its text
+regex_match(120, "^\d{3}$")
+=> true
+
+## a bad computed pattern is an error value
+regex_match("a", "(" & "b")
+=> error: Invalid regular expression
+
+## a pattern that is longer than allowed is an error value
+regex_match("a", repeat("a", 1001))
+=> error: longer than 1000
+
+## a bad literal pattern does not parse
+regex_match("a", "(b")
+=> error: Invalid regular expression
+
+## a bad literal pattern of regex_replace does not parse
+regex_replace("a", "[z-a]", "")
+=> error: Invalid regular expression
+
+## a bad flag literal does not parse
+regex_find("a", "a", "z")
+=> error: Unknown flag
+
+## the budget stops a pattern that backtracks without end
+in: s = repeat("a", 40) & "c"
+regex_match(s, "^(a|aa)+\1$")
+=> error: needs more than 10000 steps
+
+## a pattern that backtracks and fits the budget works
+regex_match("aaaab", "^(a+)\1b")
+=> true
+
+## on_error does not catch the budget
+on_error(regex_match(repeat("a", 40) & "c", "^(a|aa)+\1$"), "caught")
+=> error: needs more than 10000 steps
+
+## a call pays for the size of its text
+budget: 20
+regex_find(repeat("ab", 1000), "b$")
+=> error: needs more than 20 steps
+
+## every match costs a step
+budget: 12
+regex_find_all("a a a a a a a a a a a a a a a a", "a")
+=> error: needs more than 12 steps
+
+# ---------------------------------------------------------- replacement tables
+
+## a table written in the format replaces a value
+replace("PE", [["PE", "green-yellow"], ["N", "blue"]])
+=> green-yellow
+
+## a value the table lacks stays as it is
+replace("L1", [["PE", "green-yellow"]])
+=> L1
+
+## a number key is matched by its text
+replace(3, [[1, "one"], [3, "three"]])
+=> three
+
+## a blank value stays blank
+type: empty
+replace(empty, [["PE", "green-yellow"]])
+=> 
+
+## a table of the model is asked by name
+table: colours = PE -> green-yellow ; N -> blue
+replace("N", "colours")
+=> blue
+
+## a value a table of the model lacks stays as it is
+table: colours = PE -> green-yellow
+replace("L1", "colours")
+=> L1
+
+## a table that does not exist is an error value
+replace("N", "nothing")
+=> error: No replacement table nothing
+
+## a local table falls back to the table of the model named third
+table: colours = PE -> green-yellow ; N -> blue
+replace("N", [["PE", "gn-ye"]], "colours")
+=> blue
+
+## the local table wins over the one it falls back to
+table: colours = PE -> green-yellow ; N -> blue
+replace("PE", [["PE", "gn-ye"]], "colours")
+=> gn-ye
+
+## a table that is neither a name nor a list is an error value
+replace("N", 5)
+=> error: must be the name of a table or a list of pairs
+
+## a list that is no list of pairs is an error value
+replace("N", [1, 2])
+=> error: list of pairs
+
+## replace gives a text
+type: text
+replace(1, [[1, 2]])
+=> 2
+
+## a blank table is a list without pairs: the value passes through
+replace("N", empty)
+=> N
+
+## a blank table name is the same
+replace("N", "")
+=> N
+
+## a blank table still asks the fallback table of the model
+table: colours = PE -> green-yellow ; N -> blue
+replace("N", empty, "colours")
+=> blue

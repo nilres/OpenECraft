@@ -6,7 +6,7 @@ fn app() -> (App, egui::Context) {
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
     app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     app.closed = false;
-    app.session.analysis = openecraft_core::analysis::Analysis::with_builtin(&app.session.prj);
+    app.session.analysis = openecraft_analysis::builtin_analysis(&app.session.prj);
     app.session.page = 1;
     (app, ctx)
 }
@@ -35,7 +35,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     };
     let all = run(&args);
     let pages: Vec<usize> = (0..app.session.prj.pages.len()).collect();
-    assert_eq!(layouts(&all), layouts(&openecraft_core::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true).unwrap()));
+    assert_eq!(layouts(&all), layouts(&openecraft_formats::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true).unwrap()));
     // With the page kept, that page alone, named in the file name.
     texts[field("page")] = current.clone();
     let (name, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();

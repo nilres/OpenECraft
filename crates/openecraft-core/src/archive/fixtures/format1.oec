@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "info": { "name": "Pump station (format 1)" },
+  "pages": [
+    { "id": 1, "name": "5", "kind": { "Report": "DeviceList" } }
+  ],
+  "report_blocks": [ { "name": "b", "kind": "TerminalDiagram" } ],
+  "forms": { "reports": { "BillOfMaterials": { "title": "BOM" } } },
+  "next_id": 2
+}

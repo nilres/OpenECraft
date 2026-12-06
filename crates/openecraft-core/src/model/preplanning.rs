@@ -30,10 +30,10 @@ pub struct Segment {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
     /// Function (`=` without the sign) of the devices; empty: the parent's.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "super::structure_refs::function")]
     pub function: String,
     /// Location (`+` without the sign); empty: the parent's.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", with = "super::structure_refs::location")]
     pub location: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub devices: Vec<PlannedDevice>,

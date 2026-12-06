@@ -133,9 +133,9 @@ continue sans message. Une version plus récente est téléchargée, vérifiée 
 
 | Installation | Mise à jour |
 | --- | --- |
-| Setup Windows | `OpenECraft-<version>-setup.exe` s'exécute en silence (`/SILENT`) quand l'éditeur est fermé, dans le dossier et avec les composants de l'installation ; *Redémarrer et mettre à jour* relance ensuite l'éditeur |
+| Setup Windows | `OpenECraft-<version>-setup.exe` s'exécute en silence (`/SILENT`) quand l'éditeur est fermé, dans le dossier et avec les composants de l'installation ; *Redémarrer et mettre à jour* relance ensuite l'éditeur. Les programmes de l'installation qui tournent encore (une autre fenêtre d'OpenECraft, la ligne de commande ou un serveur MCP d'un client d'IA) sont mis de côté et continuent jusqu'à leur fin ; le setup écrit son journal dans `%TEMP%\openecraft-update\setup.log` |
 | AppImage | le fichier AppImage est remplacé immédiatement ; la nouvelle version démarre la fois suivante (AppImageUpdate et les outils similaires le mettent aussi à jour) |
-| App macOS | `OpenECraft.app` (et `OpenECraft Parts Manager.app` à côté) sont remplacées immédiatement à partir de l'image disque |
+| App macOS | `OpenECraft.app` (et `OpenECraft Parts Manager.app` à côté) sont remplacées immédiatement à partir de l'image disque ; une app que l'éditeur ne peut pas écrire (lancée depuis l'image disque, non déplacée dans *Applications* avec le Finder, ou dans un dossier *Applications* d'un utilisateur standard) signale seulement la nouvelle version. Si macOS refuse le remplacement (*Réglages Système › Confidentialité et sécurité › Gestion des apps*), l'image disque est conservée : *Installer OpenECraft … à la main* l'ouvre pour faire glisser l'app dans *Applications*, *Installer la mise à jour* essaie de nouveau |
 | deb, rpm, Flatpak, Snap, tar.gz, compilation propre | la barre d'état signale seulement la nouvelle version et renvoie vers sa page de version |
 
 La barre d'état montre le téléchargement et *Redémarrer et mettre à jour* ; *Fichier ›

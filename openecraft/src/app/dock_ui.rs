@@ -3,7 +3,7 @@
 //! the panes floating as windows.
 
 use super::*;
-use crate::dock::{self, Pane};
+use crate::dock::{self, Pane, ToolPane};
 
 /// What the pane menu of a tab bar asked for.
 pub(super) enum PaneRequest {
@@ -134,7 +134,7 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
         let own_windows = self.app.own_windows;
         egui::Popup::menu(&r).show(|ui| {
             // Closed panes as tabs beside this one, in the sections of View › Panes.
-            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p));
+            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p) || self.app.floating.contains(&p) || self.app.shell.windows.find(p).is_some());
             if !groups.is_empty() {
                 ui.menu_button(tr("Add pane"), |ui| {
                     for (title, panes) in groups {
@@ -420,44 +420,232 @@ impl App {
         }
     }
 
+    #[allow(clippy::too_many_lines)]
     fn tool_pane(&mut self, ui: &mut egui::Ui, t: ToolPane) {
         use ToolPane as T;
         match t {
-            // Dropped from stored arrangements: File › Start took its place.
-            T::Start => {}
+            // Only the main window's stand-in while the page is in a window of its own
+            // (`PaneWindows::keep_document`); dropped from stored arrangements.
+            T::Start => self.start_page(ui),
             T::Help => self.help_pane(ui),
             T::Reports => self.reports_pane(ui),
-            T::Tables => self.tables_pane(ui),
-            T::Find => self.find_pane(ui),
+            T::Tables => {
+                let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some((name, csv)) = out.csv {
+                    self.export(&ctx, name, ("CSV", "csv"), csv);
+                }
+                if let Some((name, bytes)) = out.xlsx {
+                    self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
+                }
+                if let Some(kind) = out.import {
+                    self.io.open(&ctx, Purpose::Table(kind));
+                }
+                for n in out.notices {
+                    self.notify(&ctx, n);
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
+            T::Find => {
+                let out = super::find_ui::find_pane(&mut self.session, &mut self.find_ui, ui);
+                if let Some(n) = out.notice {
+                    self.notify(&ui.ctx().clone(), n);
+                }
+                if let Some((p, id)) = out.jump {
+                    self.goto(p, id);
+                }
+                if let Some(pane) = out.show {
+                    self.show_pane(pane);
+                }
+            }
             T::PageProperties => self.page_properties_pane(ui),
-            T::Cables => self.cables_pane(ui),
-            T::Potentials => self.potentials_pane(ui),
+            T::Cables => {
+                let out = super::cables_ui::cables_pane(&mut self.session, &self.parts_db, ui);
+                let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
+                if out.overview {
+                    self.report_kind = ReportKind::CableOverview.into();
+                    self.show_reports = true;
+                }
+            }
+            T::Potentials => {
+                if super::potentials_ui::potentials_pane(&mut self.session, ui) {
+                    self.report_kind = ReportKind::PotentialList.into();
+                    self.show_reports = true;
+                }
+            }
             T::TerminalStrips => self.strips_pane(ui),
-            T::Plugs => self.plugs_pane(ui),
+            T::Plugs => {
+                let out = super::plugs_ui::plugs_pane(&mut self.session, &mut self.plugs_ui, ui);
+                if out.diagram {
+                    self.report_kind = ReportKind::PlugDiagram.into();
+                    self.show_reports = true;
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::PlcOverview => self.plc_overview_pane(ui),
             T::PlcHardware => self.plc_hw_pane(ui),
             T::Macros => self.macros_pane(ui),
-            T::Harnesses => self.harness_pane(ui),
+            T::Harnesses => {
+                let mut out = super::harness_ui::harness_pane(&mut self.session, &mut self.harness_ui, ui);
+                let ctx = ui.ctx().clone();
+                if out.report {
+                    self.report_kind = openecraft_core::model::ReportKind::HarnessData.into();
+                    self.show_reports = true;
+                }
+                self.harness_outputs(&ctx, &mut out);
+                if let Some((name, tag)) = out.export {
+                    if let Some(e) = self.plugins.exporter(name).cloned() {
+                        let mut args = serde_json::Map::new();
+                        if let Some(tag) = tag {
+                            args.insert("harness".into(), tag.into());
+                        }
+                        self.run_exporter_with(&ctx, &e, None, args);
+                    }
+                }
+            }
             T::FieldWiring => self.field_pane(ui),
             T::Buildings => self.buildings_pane(ui),
-            T::Revisions => self.revisions_pane(ui),
-            T::Compare => self.compare_pane(ui),
-            T::ChangeRequests => self.requests_pane(ui),
-            T::Preplanning => self.preplanning_pane(ui),
-            T::SingleLine => self.singleline_pane(ui),
-            T::Process => self.process_pane(ui),
+            T::Revisions => {
+                let user = self.user_name();
+                let out = super::revisions_ui::revisions_pane(&mut self.session, &mut self.revisions_ui, &user, &mut self.editor.show_revision_marks, ui);
+                let ctx = ui.ctx().clone();
+                match out.notice {
+                    Some(Ok(msg)) => self.notify(&ctx, msg),
+                    Some(Err(e)) => self.notify_error(&ctx, e),
+                    None => {}
+                }
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
+                if out.overview {
+                    self.report_kind = ReportKind::RevisionOverview.into();
+                    self.show_reports = true;
+                }
+            }
+            T::Compare => {
+                let user = self.user_name();
+                let out = super::compare_ui::compare_pane(&mut self.session, &mut self.compare_ui, &user, ui);
+                let ctx = ui.ctx().clone();
+                if out.open_file {
+                    self.io.open(&ctx, Purpose::Compare);
+                }
+                if let Some(n) = out.notice {
+                    self.notify(&ctx, n);
+                }
+                if let Some(pi) = out.jump {
+                    self.goto(pi, 0);
+                }
+            }
+            T::ChangeRequests => {
+                let user = self.user_name();
+                let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);
+                let ctx = ui.ctx().clone();
+                if out.import {
+                    self.io.open(&ctx, Purpose::ChangeRequests);
+                }
+                if let Some((name, filter, content)) = out.export {
+                    self.export(&ctx, name, filter, content);
+                }
+                if let Some(pi) = out.jump {
+                    self.goto(pi, 0);
+                }
+                if let Some(hit) = out.review {
+                    self.review_ui.selected = Some(hit);
+                    self.show_tab(LeftTab::Review);
+                }
+            }
+            T::Preplanning => {
+                let out = super::preplanning_ui::preplanning_pane(&mut self.session, &mut self.preplanning_ui, &self.macro_lib, ui);
+                let ctx = ui.ctx().clone();
+                if out.import {
+                    self.io.open(&ctx, Purpose::Preplanning);
+                }
+                if let Some((name, filter, bytes)) = out.export {
+                    self.export_bytes(&ctx, name, filter, &bytes);
+                }
+            }
+            T::SingleLine => {
+                if let Some((page, id)) = super::singleline_ui::singleline_pane(&mut self.session, &mut self.singleline_ui, ui) {
+                    self.goto(page, id);
+                }
+            }
+            T::Process => {
+                let out = super::process_ui::process_pane(&mut self.session, &mut self.process_ui, ui);
+                if let Some(k) = out.report {
+                    self.report_kind = k;
+                    self.show_reports = true;
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Electrical => self.electrical_pane(ui),
-            T::Inspection => self.inspection_pane(ui),
+            T::Inspection => {
+                let user = self.user_name();
+                let out = super::inspection_ui::inspection_pane(&mut self.session, &mut self.inspection_ui, &user, ui);
+                if let Some((name, bytes)) = out.excel {
+                    self.export_bytes(&ui.ctx().clone(), name, ("Excel", "xlsx"), &bytes);
+                }
+                if out.reports {
+                    self.report_kind = ReportKind::InspectionSummary.into();
+                    self.show_reports = true;
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Integration => self.integration_pane(ui),
-            T::Languages => self.languages_pane(ui),
+            T::Languages => {
+                let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(csv) = out.csv {
+                    self.export(&ctx, "dictionary.csv".into(), ("CSV", "csv"), csv);
+                }
+                if out.import_csv {
+                    self.io.open(&ctx, Purpose::Dictionary);
+                }
+                if let Some(l) = out.pdf {
+                    self.export_pdf_in(&ctx, &l);
+                }
+                if let Some(n) = out.notice {
+                    self.notify(&ctx, n);
+                }
+            }
             T::Configurator => self.config_pane(ui),
-            T::ProjectTemplate => self.template_pane(ui),
+            T::ProjectTemplate => {
+                if super::templates_ui::template_pane(&mut self.session, ui) {
+                    self.save_as_template();
+                }
+            }
             T::Projects => self.projects_pane(ui),
             T::Structure => self.structure_pane(ui),
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::Forms => self.forms_pane(ui),
-            T::ReportBlocks => self.report_blocks_pane(ui),
+            T::ReportBlocks => {
+                let reports = self.report_list("");
+                let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
+                let ctx = ui.ctx().clone();
+                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i)));
+                match notice {
+                    Some(Ok(msg)) => self.notify(&ctx, msg),
+                    Some(Err(e)) => self.notify_error(&ctx, e),
+                    None => {}
+                }
+                if out.generate_all {
+                    self.generate_report_blocks(&ctx);
+                }
+                if out.output_target {
+                    self.io.open(&ctx, Purpose::OutputTarget);
+                }
+            }
             T::Parts => self.parts_pane(ui),
             T::DataPortal => self.portal_pane(ui),
             T::ProjectServer => self.remote_pane(ui),
@@ -511,16 +699,17 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        self.editor.read_only = locked_by.is_some() || self.remote.viewer();
+        let newer = self.session.read_only_reason();
+        self.editor.read_only = locked_by.is_some() || self.remote.viewer() || newer.is_some();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
-            None => String::new(),
+            None => newer.unwrap_or_default(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.simulation_on_page(page);
-        let out = self.editor.ui(ui, &mut self.session.prj, page, idx, &self.session.analysis);
+        let out = self.editor.ui(ui, self.session.prj.legacy_mut(), page, idx, &self.session.analysis);
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
@@ -543,7 +732,7 @@ impl App {
         } else if let Some(id) = out.placed {
             if let Some(s) = self.session.prj.pages[page].symbols.iter().find(|s| s.id == id && s.sym.starts_with("user:ema:")) {
                 let tag = s.tag.clone();
-                parts::link_unassigned_plc_parts(&mut self.session.prj, &self.parts_db, Some(&tag));
+                parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, Some(&tag));
             }
         }
         if let Some((number, at)) = out.dropped_part {
@@ -580,7 +769,7 @@ impl App {
     /// A symbol was placed with a part chosen in the Insert center: the part goes to
     /// its device.
     pub(super) fn placed(&mut self, page_i: usize, id: u64, number: &str) {
-        parts::assign_placed_function_part(&mut self.session.prj, &self.parts_db, page_i, id, number);
+        parts::assign_placed_function_part(self.session.prj.legacy_mut(), &self.parts_db, page_i, id, number);
     }
 
     /// Tabs of the pages opened lately; a click shows the page, the cross closes the tab.

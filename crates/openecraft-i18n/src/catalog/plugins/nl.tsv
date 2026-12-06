@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Datum (JJJJ-MM-DD)
 Date of the acceptance	Datum van de acceptatie
 Default property values	Standaardwaarden van de eigenschappen
 Default symbol key	Sleutel van het standaardsymbool
-Default value	Standaardwaarde
 Define the identifiers in use (default: true)	De gebruikte aanduidingen definiëren (standaard: true)
 Defines a reusable project function definition or changes it	Definieert een herbruikbare projectfunctiedefinitie of wijzigt deze
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definieert een structuuraanduiding of een code van een pagina-aspect (documentsoort) of wijzigt de beschrijving ervan
@@ -313,7 +312,7 @@ Figure	Kengetal
 File to write (xlsx)	Te schrijven bestand (xlsx)
 Files cannot be written here: leave out the path to get the content	Bestanden kunnen hier niet worden geschreven: laat het pad weg om de inhoud te krijgen
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Zoekt en vervangt tekst in een kolom van alle (gefilterde) rijen; zonder zoektekst wordt de kolom gevuld met de vervangende tekst
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Zoekt tekst in het hele project: pagina's, apparaataanduidingen, functieteksten, vrije teksten, draadnummers, klemmen, kabels, artikelen, beschrijvingen
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Zoekt tekst in het hele project: pagina's, apparaataanduidingen, functieteksten, vrije teksten, draadnummers, klemmen, kabels, artikelen, beschrijvingen en de waarden van gedefinieerde eigenschappen
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Zoekt de kleinste standaardmaat van een behuizingssysteem die plaats biedt aan de lay-out en past deze toe
 Fingerprint of the message as shown by check	Vingerafdruk van de melding zoals weergegeven door check
 First address of the subnet, e.g. 192.168.0.0	Eerste adres van het subnet, bijv. 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Toont alleen het pakket, er wordt gee
 Only shows what would change	Toont alleen wat er zou veranderen
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
 Only these pages (names separated by commas)	Alleen deze pagina's (namen gescheiden door komma's)
 Only this part number	Alleen dit artikelnummer
@@ -718,7 +717,6 @@ Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
 Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
-Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
 Panel layout checks	Controles van de kastlay-out
 Panel manufacturing	Kastbouw
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	De meldingstekst, bewaa
 The name must not be empty	De naam mag niet leeg zijn
 The number of copies must be between 1 and 100	Het aantal kopieën moet tussen 1 en 100 liggen
 The number of cores must be from 1 to 60	Het aantal aders moet tussen 1 en 60 liggen
+The page is released	De pagina is vrijgegeven
 The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
 The plugin program did not answer within {} s and was stopped	Het pluginprogramma heeft niet binnen {} s geantwoord en is gestopt
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc of xlpe
 sequential, page_column, potential or format	sequential, page_column, potential of format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium of plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date of link (standaard text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link of quantity (standaard text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt of it
 too long	te lang
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standaard), ladder, trunking, conduit, drag_chain, buried of free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is the source language	{} is de brontaal
 {} must be at least {}	{} moet minstens {} zijn
 {} must be between {} and {}	{} moet tussen {} en {} liggen
-{} must not be negative	{} mag niet negatief zijn
 {} of job {} changed since the hand-off	{} van opdracht {} is gewijzigd sinds de overdracht
 {} segments need {} bends	{} segmenten hebben {} buigingen nodig
 {} would stand outside the room {}	{} zou buiten ruimte {} staan

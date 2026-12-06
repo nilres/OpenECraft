@@ -198,7 +198,6 @@ Date (YYYY-MM-DD)	日付 (YYYY-MM-DD)
 Date of the acceptance	承認日
 Default property values	プロパティの既定値
 Default symbol key	既定シンボルのキー
-Default value	既定値
 Define the identifiers in use (default: true)	使用中の識別子を定義する (既定: true)
 Defines a reusable project function definition or changes it	再利用可能なプロジェクト機能定義を定義または変更します
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	構造識別子またはページアスペクトのコード (文書種別) を定義するか、その説明を変更します
@@ -311,7 +310,7 @@ Figure	指標
 File to write (xlsx)	書き込むファイル (xlsx)
 Files cannot be written here: leave out the path to get the content	ここではファイルを書き込めません: パスを省略すると内容を取得できます
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	すべての (フィルター処理された) 行の列内のテキストを検索して置換します。検索テキストがない場合、列は置換テキストで埋められます
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明、定義済みプロパティの値
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
 Fingerprint of the message as shown by check	check で表示されるメッセージのフィンガープリント
 First address of the subnet, e.g. 192.168.0.0	サブネットの先頭アドレス (例: 192.168.0.0)
@@ -677,7 +676,7 @@ Only shows the package, no job is recorded	パッケージを表示するだけ�
 Only shows what would change	変更内容の表示のみ
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description、property
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
 Only these pages (names separated by commas)	これらのページのみ (名前をカンマ区切りで指定)
 Only this part number	この部品番号のみ
@@ -711,7 +710,6 @@ Page name (default: all pages)	ページ名（既定：すべてのページ）
 Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page {} is generated and cannot be edited	ページ {} は生成されたページのため編集できません
-Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
 Panel layout checks	盤レイアウトチェック
 Panel manufacturing	盤製造
@@ -1057,6 +1055,7 @@ The message text, kept for the list of accepted messages	承認済みメッセ�
 The name must not be empty	名前は空にできません
 The number of copies must be between 1 and 100	コピー数は 1 から 100 の範囲である必要があります
 The number of cores must be from 1 to 60	心線数は 1 から 60 の間でなければなりません
+The page is released	ページはリリース済みです
 The plinth height must not be negative	台座の高さに負の値は指定できません
 The plot frame {} is in use	図枠 {} は使用中です
 The plugin program did not answer within {} s and was stopped	プラグインプログラムが {} 秒以内に応答しなかったため停止しました
@@ -1248,7 +1247,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc または xlpe
 sequential, page_column, potential or format	sequential、page_column、potential または format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium、または plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text、multiline、integer、number、bool、choice、date または link (既定は text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text、multiline、integer、number、bool、choice、date、link、または quantity (既定は text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt、または it
 too long	長すぎます
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (既定)、ladder、trunking、conduit、drag_chain、buried または free
@@ -1280,7 +1279,6 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is the source language	{} はソース言語です
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
-{} must not be negative	{} に負の値は指定できません
 {} of job {} changed since the hand-off	ジョブ {1} の {0} は引き渡し後に変更されました
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
 {} would stand outside the room {}	{} は部屋 {} の外に置かれてしまいます

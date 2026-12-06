@@ -145,8 +145,24 @@ impl App {
                     }
                 }
                 self.update_status(ui);
-                for label in self.jobs_running() {
-                    ui.label(RichText::new(label).small());
+                for job in self.jobs_running() {
+                    let progress = job.progress();
+                    let text = if progress.label.is_empty() { job.label.clone() } else { format!("{}: {}", job.label, progress.label) };
+                    ui.label(RichText::new(text).small());
+                    if progress.fraction > 0.0 {
+                        ui.add(egui::ProgressBar::new(progress.fraction).desired_width(60.0).desired_height(8.0));
+                    } else {
+                        ui.add(egui::Spinner::new().size(12.0));
+                    }
+                    if job.is_cancelled() {
+                        ui.label(RichText::new(tr("Cancelling")).small().weak());
+                    } else if job.cancellable && ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stop this job at its next step")).clicked() {
+                        job.cancel();
+                    }
+                    ui.separator();
+                }
+                if self.session.checking() {
+                    ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done."));
                     ui.add(egui::Spinner::new().size(12.0));
                     ui.separator();
                 }

@@ -111,23 +111,23 @@ pub fn parse_voltage(text: &str) -> Option<f32> {
     num.replace(',', ".").parse().ok()
 }
 
-pub(crate) fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+pub fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
     prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
 }
 
-pub(crate) fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<&'a Part> {
+pub fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<&'a Part> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| part(prj, &r.number)).collect()).unwrap_or_default()
 }
 
 pub(crate) const PROTECTIVE: [FnKind; 7] =
     [FnKind::Breaker1, FnKind::Breaker2, FnKind::Breaker3, FnKind::Breaker4, FnKind::MotorProtection, FnKind::Fuse, FnKind::Fuse3];
 
-pub(crate) fn is_protective(key: &str) -> bool {
+pub fn is_protective(key: &str) -> bool {
     kind_of_symbol(key).is_some_and(|k| PROTECTIVE.contains(&k))
 }
 
 /// The current passes through these from one designation to the next (1 → 2).
-pub(crate) fn passes_current(prj: &Project, s: &SymbolInst) -> bool {
+pub fn passes_current(prj: &Project, s: &SymbolInst) -> bool {
     matches!(
         kind_of_symbol(&s.sym),
         Some(FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact | FnKind::Overload | FnKind::Disconnector3 | FnKind::ResidualCurrent)
@@ -228,7 +228,7 @@ pub fn size_wires(prj: &mut Project) -> usize {
     changed
 }
 
-pub(crate) fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
+pub fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
     s.pins.get(pin)?.trim().parse().ok()
 }
 

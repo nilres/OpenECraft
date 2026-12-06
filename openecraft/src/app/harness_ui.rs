@@ -5,10 +5,10 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use crate::session::Session;
 use openecraft_core::harness::topology::{self, Source, Topology};
 use openecraft_core::harness::{self, Fixing, FixingKind, Harness, Protection, ProtectionKind};
 use openecraft_core::model::harness::End;
-use openecraft_core::model::ReportKind;
 use openecraft_core::structure;
 use egui::{Color32, RichText};
 
@@ -27,192 +27,206 @@ struct TopologyAction {
     store: bool,
     clear: bool,
 }
+/// What the pane asks of the app after drawing.
+#[derive(Default)]
+pub(super) struct HarnessOut {
+    /// Show the harness data report.
+    pub report: bool,
+    /// Harness whose nailboard is to be saved.
+    pub nailboard: Option<String>,
+    /// Harness whose derived topology is to be stored in it.
+    pub store: Option<String>,
+    /// Exporter to run (name of the registry entry) and the harness it is for.
+    pub export: Option<(&'static str, Option<String>)>,
+}
 
-impl App {
-    #[allow(clippy::too_many_lines)]
-    pub(super) fn harness_pane(&mut self, ui: &mut egui::Ui) {
-        let ctx = &ui.ctx().clone();
-        let mut renamed: Vec<(String, String)> = Vec::new();
-        let mut remove = None;
-        let mut unassign: Option<(String, [String; 2])> = None;
-        let mut report = false;
-        let mut export: Option<(&'static str, Option<String>)> = None;
-        let mut nailboard: Option<String> = None;
-        let mut action = TopologyAction::default();
-        let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
-        ui.scope(|ui| {
-            ui.horizontal_wrapped(|ui| {
-                if icons::text_button(ui, Icon::Plus, tr("New harness")).on_hover_text(tr("In the structure of the current page")).clicked() {
-                    let tag = self.session.prj.next_tag(&structure, "WH");
-                    let id = self.session.prj.new_id();
-                    self.harness_ui.sel = Some(tag.clone());
-                    self.session.prj.harnesses.push(Harness { id, tag, ..Default::default() });
+/// Draws the pane.
+#[allow(clippy::too_many_lines)]
+pub(super) fn harness_pane(session: &mut Session, st: &mut HarnessUi, ui: &mut egui::Ui) -> HarnessOut {
+    let mut renamed: Vec<(String, String)> = Vec::new();
+    let mut remove = None;
+    let mut unassign: Option<(String, [String; 2])> = None;
+    let mut report = false;
+    let mut export: Option<(&'static str, Option<String>)> = None;
+    let mut nailboard: Option<String> = None;
+    let mut action = TopologyAction::default();
+    let structure = structure::page_structure(&session.prj.pages[session.page]);
+    ui.scope(|ui| {
+        ui.horizontal_wrapped(|ui| {
+            if icons::text_button(ui, Icon::Plus, tr("New harness")).on_hover_text(tr("In the structure of the current page")).clicked() {
+                let tag = session.prj.next_tag(&structure, "WH");
+                let id = session.prj.legacy_mut().new_id();
+                st.sel = Some(tag.clone());
+                session.prj.legacy_mut().harnesses.push(Harness { id, tag, ..Default::default() });
+            }
+            report = icons::text_button(ui, Icon::Report, tr("Harness data")).on_hover_text(tr("Report with all harness wires")).clicked();
+            let any = !session.prj.harnesses.is_empty();
+            if ui.add_enabled_ui(any, |ui| icons::text_button(ui, Icon::Download, tr("All as KBL (ZIP)…"))).inner.on_hover_text(tr("One KBL file (VDA 4964) per harness")).clicked() {
+                export = Some(("kbl_zip", None));
+            }
+            if ui.add_enabled_ui(any, |ui| icons::text_button(ui, Icon::Download, tr("Wire processing list (CSV)…"))).inner.on_hover_text(tr("All harness wires in processing order for cutting, stripping and crimping machines")).clicked() {
+                export = Some(("harness_processing", None));
+            }
+            ui.weak(tr("Assign connections: select the wires between two devices in the schematic › Assign to harness."));
+        });
+        ui.separator();
+        let an = &session.analysis;
+        // Wires, connectors and bundle diameter per harness.
+        let stats: Vec<(usize, usize, f32)> = session
+            .prj
+            .harnesses
+            .iter()
+            .map(|h| {
+                let ws = harness::wires(&session.prj, an, &h.tag);
+                (ws.len(), harness::connectors(&ws).len(), harness::bundle_diameter(&ws))
+            })
+            .collect();
+        egui::Grid::new("harnesses").striped(true).num_columns(8).spacing([8.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Harness"), tr("Description"), tr("Field length"), tr("Part"), tr("Wires"), tr("Connectors"), tr("Bundle Ø"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, h) in session.prj.legacy_mut().harnesses.iter_mut().enumerate() {
+                let old = h.tag.clone();
+                let sel = st.sel.as_deref() == Some(old.as_str());
+                ui.horizontal(|ui| {
+                    if ui.selectable_label(sel, "▶").on_hover_text(tr("Show connectors")).clicked() {
+                        st.sel = Some(old.clone());
+                    }
+                    ui.add_sized([100.0, 20.0], egui::TextEdit::singleline(&mut h.tag).font(egui::TextStyle::Monospace));
+                });
+                if h.tag != old {
+                    renamed.push((old.clone(), h.tag.clone()));
                 }
-                report = icons::text_button(ui, Icon::Report, tr("Harness data")).on_hover_text(tr("Report with all harness wires")).clicked();
-                let any = !self.session.prj.harnesses.is_empty();
-                if ui.add_enabled_ui(any, |ui| icons::text_button(ui, Icon::Download, tr("All as KBL (ZIP)…"))).inner.on_hover_text(tr("One KBL file (VDA 4964) per harness")).clicked() {
-                    export = Some(("kbl_zip", None));
-                }
-                if ui.add_enabled_ui(any, |ui| icons::text_button(ui, Icon::Download, tr("Wire processing list (CSV)…"))).inner.on_hover_text(tr("All harness wires in processing order for cutting, stripping and crimping machines")).clicked() {
-                    export = Some(("harness_processing", None));
-                }
-                ui.weak(tr("Assign connections: select the wires between two devices in the schematic › Assign to harness."));
-            });
-            ui.separator();
-            let an = &self.session.analysis;
-            // Wires, connectors and bundle diameter per harness.
-            let stats: Vec<(usize, usize, f32)> = self
-                .session.prj
-                .harnesses
-                .iter()
-                .map(|h| {
-                    let ws = harness::wires(&self.session.prj, an, &h.tag);
-                    (ws.len(), harness::connectors(&ws).len(), harness::bundle_diameter(&ws))
-                })
-                .collect();
-            egui::Grid::new("harnesses").striped(true).num_columns(8).spacing([8.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Harness"), tr("Description"), tr("Field length"), tr("Part"), tr("Wires"), tr("Connectors"), tr("Bundle Ø"), ""] {
-                    ui.label(RichText::new(h).strong());
+                ui.add_sized([180.0, 20.0], egui::TextEdit::singleline(&mut h.description));
+                ui.add(egui::DragValue::new(&mut h.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"))
+                    .on_hover_text(tr("Length of wires that are not routed in the panel layout"));
+                ui.add_sized([110.0, 20.0], egui::TextEdit::singleline(&mut h.part).hint_text(tr("part number")));
+                let (n, c, dia) = stats[i];
+                ui.label(n.to_string());
+                ui.label(c.to_string());
+                ui.label(format!("{dia:.1} mm"));
+                if icons::button(ui, Icon::Delete, tr("Delete harness (its wires are removed from it)")).clicked() {
+                    remove = Some(i);
                 }
                 ui.end_row();
-                for (i, h) in self.session.prj.harnesses.iter_mut().enumerate() {
-                    let old = h.tag.clone();
-                    let sel = self.harness_ui.sel.as_deref() == Some(old.as_str());
-                    ui.horizontal(|ui| {
-                        if ui.selectable_label(sel, "▶").on_hover_text(tr("Show connectors")).clicked() {
-                            self.harness_ui.sel = Some(old.clone());
-                        }
-                        ui.add_sized([100.0, 20.0], egui::TextEdit::singleline(&mut h.tag).font(egui::TextStyle::Monospace));
-                    });
-                    if h.tag != old {
-                        renamed.push((old.clone(), h.tag.clone()));
-                    }
-                    ui.add_sized([180.0, 20.0], egui::TextEdit::singleline(&mut h.description));
-                    ui.add(egui::DragValue::new(&mut h.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"))
-                        .on_hover_text(tr("Length of wires that are not routed in the panel layout"));
-                    ui.add_sized([110.0, 20.0], egui::TextEdit::singleline(&mut h.part).hint_text(tr("part number")));
-                    let (n, c, dia) = stats[i];
-                    ui.label(n.to_string());
-                    ui.label(c.to_string());
-                    ui.label(format!("{dia:.1} mm"));
-                    if icons::button(ui, Icon::Delete, tr("Delete harness (its wires are removed from it)")).clicked() {
-                        remove = Some(i);
-                    }
-                    ui.end_row();
-                }
-            });
-            if self.session.prj.harnesses.is_empty() {
-                ui.weak(tr("No harnesses defined."));
-            }
-            // Connectors of the selected harness
-            if let Some(tag) = self.harness_ui.sel.clone().filter(|t| self.session.prj.harnesses.iter().any(|h| &h.tag == t)) {
-                ui.separator();
-                let ws = harness::wires(&self.session.prj, an, &tag);
-                let total: f32 = ws.iter().map(|w| w.length).sum();
-                ui.horizontal_wrapped(|ui| {
-                    ui.label(RichText::new(tr_fmt!("{}: {} wires, {} m wire in total", tag, ws.len(), format!("{:.2}", total / 1000.0))).strong());
-                    if ui.add_enabled_ui(!ws.is_empty(), |ui| icons::text_button(ui, Icon::Dimension, tr("Nailboard (SVG)…"))).inner.on_hover_text(tr("Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors")).clicked() {
-                        nailboard = Some(tag.clone());
-                    }
-                    for (name, label, hover) in [
-                        ("kbl", tr("⬇ KBL (XML)…"), tr("KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections and the 3D topology")),
-                        ("harness_json", tr("⬇ Harness interface (JSON)…"), tr("Complete harness data for machines and tools")),
-                        ("harness_gltf", tr("⬇ 3D (glTF)…"), tr("The bundle with protections, fixings and connectors in 3D")),
-                    ] {
-                        if ui.button(label).on_hover_text(hover).clicked() {
-                            export = Some((name, Some(tag.clone())));
-                        }
-                    }
-                });
-                if ws.iter().any(|w| w.length <= 0.0) {
-                    ui.colored_label(crate::style::lock(), tr("Some wires have no length: place their devices in the panel layout or set the field length."));
-                }
-                let stale = harness::stale(&self.session.prj, an);
-                ui.collapsing(tr_fmt!("Connections ({})", self.session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.len()).unwrap_or(0)), |ui| {
-                    egui::ScrollArea::vertical().id_salt("hlist").max_height(160.0).show(ui, |ui| {
-                        for k in self.session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.clone()).unwrap_or_default() {
-                            ui.horizontal(|ui| {
-                                ui.monospace(format!("{} – {}", k[0], k[1]));
-                                if stale.iter().any(|(t, c)| *t == tag && *c == k) {
-                                    ui.colored_label(crate::style::lock(), tr("not in the schematic"));
-                                }
-                                if icons::button(ui, Icon::Delete, tr("Remove from the harness")).clicked() {
-                                    unassign = Some((tag.clone(), k.clone()));
-                                }
-                            });
-                        }
-                    });
-                });
-                let hi = self.session.prj.harnesses.iter().position(|h| h.tag == tag).unwrap_or(0);
-                let t = topology::build(&self.session.prj, an, &self.session.prj.harnesses[hi], &ws);
-                let problems = topology::problems(&self.session.prj, an, &self.session.prj.harnesses[hi]).len();
-                let devices: Vec<String> = harness::connectors(&ws).into_iter().map(|c| c.device).collect();
-                let h = &mut self.session.prj.harnesses[hi];
-                ui.collapsing(tr("3D topology"), |ui| topology_section(ui, &mut self.harness_ui.view, h, &t, problems, &mut action));
-                ui.collapsing(tr_fmt!("Protections and fixings ({})", h.protections.len() + h.fixings.len()), |ui| protections_section(ui, h, &t));
-                ui.collapsing(tr("End treatment of the connectors"), |ui| ends_section(ui, h, &devices));
-                egui::ScrollArea::vertical().id_salt("hconn").max_height(220.0).show(ui, |ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        for c in harness::connectors(&ws) {
-                            ui.group(|ui| {
-                                ui.vertical(|ui| {
-                                    ui.label(RichText::new(&c.device).monospace().strong());
-                                    egui::Grid::new(("hpins", &c.device)).striped(true).show(ui, |ui| {
-                                        for (pin, number, other) in &c.pins {
-                                            ui.monospace(if pin.is_empty() { "–" } else { pin });
-                                            ui.monospace(number);
-                                            ui.label(format!("– {other}"));
-                                            ui.end_row();
-                                        }
-                                    });
-                                });
-                            });
-                        }
-                    });
-                });
             }
         });
-        for (old, new) in renamed {
-            if self.harness_ui.sel.as_deref() == Some(old.as_str()) {
-                self.harness_ui.sel = Some(new);
-            }
+        if session.prj.harnesses.is_empty() {
+            ui.weak(tr("No harnesses defined."));
         }
-        if let Some(i) = remove {
-            self.session.prj.harnesses.remove(i);
-        }
-        if let Some((tag, k)) = unassign {
-            if let Some(h) = self.session.prj.harnesses.iter_mut().find(|h| h.tag == tag) {
-                h.connections.retain(|c| *c != k);
-            }
-        }
-        if let Some(tag) = self.harness_ui.sel.clone() {
-            if action.store {
-                topology::store(&mut self.session.prj, &self.session.analysis, &tag);
-            }
-            if action.clear {
-                topology::clear(&mut self.session.prj, &tag);
-            }
-        }
-        if report {
-            self.report_kind = ReportKind::HarnessData.into();
-            self.show_reports = true;
-        }
-        if let Some(nb) = nailboard.and_then(|tag| openecraft_core::nailboard::layout(&self.session.prj, &self.session.analysis, &tag)) {
-            let name = format!("nailboard_{}.svg", nb.tag.trim_start_matches(['-', '=', '+']).replace(['/', '\\', ' '], "_"));
-            self.export(ctx, name, ("SVG", "svg"), openecraft_core::nailboard::svg(&nb));
-        }
-        if let Some((name, tag)) = export {
-            if let Some(e) = self.plugins.exporter(name).cloned() {
-                let mut args = serde_json::Map::new();
-                if let Some(tag) = tag {
-                    args.insert("harness".into(), tag.into());
+        // Connectors of the selected harness
+        if let Some(tag) = st.sel.clone().filter(|t| session.prj.harnesses.iter().any(|h| &h.tag == t)) {
+            ui.separator();
+            let ws = harness::wires(&session.prj, an, &tag);
+            let total: f32 = ws.iter().map(|w| w.length).sum();
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(tr_fmt!("{}: {} wires, {} m wire in total", tag, ws.len(), format!("{:.2}", total / 1000.0))).strong());
+                if ui.add_enabled_ui(!ws.is_empty(), |ui| icons::text_button(ui, Icon::Dimension, tr("Nailboard (SVG)…"))).inner.on_hover_text(tr("Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors")).clicked() {
+                    nailboard = Some(tag.clone());
                 }
-                self.run_exporter_with(ctx, &e, None, args);
+                for (name, label, hover) in [
+                    ("kbl", tr("⬇ KBL (XML)…"), tr("KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections and the 3D topology")),
+                    ("harness_json", tr("⬇ Harness interface (JSON)…"), tr("Complete harness data for machines and tools")),
+                    ("harness_gltf", tr("⬇ 3D (glTF)…"), tr("The bundle with protections, fixings and connectors in 3D")),
+                ] {
+                    if ui.button(label).on_hover_text(hover).clicked() {
+                        export = Some((name, Some(tag.clone())));
+                    }
+                }
+            });
+            if ws.iter().any(|w| w.length <= 0.0) {
+                ui.colored_label(crate::style::lock(), tr("Some wires have no length: place their devices in the panel layout or set the field length."));
             }
+            let stale = harness::stale(&session.prj, an);
+            ui.collapsing(tr_fmt!("Connections ({})", session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.len()).unwrap_or(0)), |ui| {
+                egui::ScrollArea::vertical().id_salt("hlist").max_height(160.0).show(ui, |ui| {
+                    for k in session.prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.connections.clone()).unwrap_or_default() {
+                        ui.horizontal(|ui| {
+                            ui.monospace(format!("{} – {}", k[0], k[1]));
+                            if stale.iter().any(|(t, c)| *t == tag && *c == k) {
+                                ui.colored_label(crate::style::lock(), tr("not in the schematic"));
+                            }
+                            if icons::button(ui, Icon::Delete, tr("Remove from the harness")).clicked() {
+                                unassign = Some((tag.clone(), k.clone()));
+                            }
+                        });
+                    }
+                });
+            });
+            let hi = session.prj.harnesses.iter().position(|h| h.tag == tag).unwrap_or(0);
+            let t = topology::build(&session.prj, an, &session.prj.harnesses[hi], &ws);
+            let problems = topology::problems(&session.prj, an, &session.prj.harnesses[hi]).len();
+            let devices: Vec<String> = harness::connectors(&ws).into_iter().map(|c| c.device).collect();
+            let h = &mut session.prj.legacy_mut().harnesses[hi];
+            ui.collapsing(tr("3D topology"), |ui| topology_section(ui, &mut st.view, h, &t, problems, &mut action));
+            ui.collapsing(tr_fmt!("Protections and fixings ({})", h.protections.len() + h.fixings.len()), |ui| protections_section(ui, h, &t));
+            ui.collapsing(tr("End treatment of the connectors"), |ui| ends_section(ui, h, &devices));
+            egui::ScrollArea::vertical().id_salt("hconn").max_height(220.0).show(ui, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    for c in harness::connectors(&ws) {
+                        ui.group(|ui| {
+                            ui.vertical(|ui| {
+                                ui.label(RichText::new(&c.device).monospace().strong());
+                                egui::Grid::new(("hpins", &c.device)).striped(true).show(ui, |ui| {
+                                    for (pin, number, other) in &c.pins {
+                                        ui.monospace(if pin.is_empty() { "–" } else { pin });
+                                        ui.monospace(number);
+                                        ui.label(format!("– {other}"));
+                                        ui.end_row();
+                                    }
+                                });
+                            });
+                        });
+                    }
+                });
+            });
+        }
+    });
+    for (old, new) in renamed {
+        if st.sel.as_deref() == Some(old.as_str()) {
+            st.sel = Some(new);
+        }
+    }
+    if let Some(i) = remove {
+        session.prj.legacy_mut().harnesses.remove(i);
+    }
+    if let Some((tag, k)) = unassign {
+        if let Some(h) = session.prj.legacy_mut().harnesses.iter_mut().find(|h| h.tag == tag) {
+            h.connections.retain(|c| *c != k);
+        }
+    }
+    let mut store = None;
+    if let Some(tag) = st.sel.clone() {
+        if action.store {
+            store = Some(tag.clone());
+        }
+        if action.clear {
+            topology::clear(session.prj.legacy_mut(), &tag);
+        }
+    }
+    HarnessOut { report, nailboard, export, store }
+}
+
+impl App {
+    /// The writes and files the harness pane asked for, from the analysis of the project as it is now.
+    pub(super) fn harness_outputs(&mut self, ctx: &egui::Context, out: &mut HarnessOut) {
+        if out.store.is_none() && out.nailboard.is_none() {
+            return;
+        }
+        self.session.analysis_now(&self.plugins);
+        if let Some(tag) = out.store.take() {
+            topology::store(self.session.prj.legacy_mut(), &self.session.analysis, &tag);
+        }
+        let nailboard = out.nailboard.take().and_then(|tag| openecraft_core::nailboard::layout(&self.session.prj, &self.session.analysis, &tag)).map(|nb| {
+            let name = format!("nailboard_{}.svg", nb.tag.trim_start_matches(['-', '=', '+']).replace(['/', '\\', ' '], "_"));
+            (name, openecraft_core::nailboard::svg(&nb))
+        });
+        if let Some((name, svg)) = nailboard {
+            self.export(ctx, name, ("SVG", "svg"), svg);
         }
     }
 }
-
 fn source_text(s: Source) -> &'static str {
     match s {
         Source::Stored => tr("Stored and edited in the harness"),
@@ -251,14 +265,14 @@ fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t: &To
                 ui.monospace(&n.id);
                 match h.nodes.get_mut(i).filter(|s| editable && s.id == n.id) {
                     Some(s) => {
-                        for k in 0..3 {
-                            ui.add(egui::DragValue::new(&mut s.pos[k]).speed(1.0).suffix(" mm"));
+                        for p in &mut s.pos {
+                            ui.add(egui::DragValue::new(p).speed(1.0).suffix(" mm"));
                         }
                         ui.add(egui::DragValue::new(&mut s.bend_radius).speed(1.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                     }
                     None => {
-                        for k in 0..3 {
-                            ui.label(format!("{:.0}", n.pos[k]));
+                        for p in n.pos {
+                            ui.label(format!("{p:.0}"));
                         }
                         ui.label(if n.bend_radius > 0.0 { format!("{:.0} mm", n.bend_radius) } else { "–".into() });
                     }
@@ -447,3 +461,6 @@ fn ends_section(ui: &mut egui::Ui, h: &mut Harness, devices: &[String]) {
     // Entries without any setting are not kept.
     h.ends.retain(|e| !e.pin.is_empty() || !(e.terminal.is_empty() && e.seal.is_empty() && e.cavity_plug.is_empty() && e.usage.is_empty() && e.strip == 0.0));
 }
+
+#[cfg(test)]
+mod tests;

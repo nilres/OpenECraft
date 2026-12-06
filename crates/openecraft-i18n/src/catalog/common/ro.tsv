@@ -142,6 +142,7 @@ Dark	Întunecat
 Data portal	Portal de date
 Data type	Tip de date
 Date	Dată
+Default value	Valoare implicită
 Delete	Ștergere
 Deny	Refuzare
 Depth	Adâncime
@@ -221,6 +222,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Frame	Cadru
 Frequency	Frecvență
 Frequency converter	Convertizor de frecvență
 From	De la
@@ -293,6 +295,7 @@ Languages	Limbi
 Last change	Ultima modificare
 Last changed	Ultima modificare
 Last changed by	Ultima modificare de
+Layer	Strat
 Layers	Straturi
 Leave out stored baselines and wiring marks	Omiterea versiunilor de referință salvate și a marcajelor de cablare
 Left	Stânga
@@ -310,6 +313,7 @@ Limit (%)	Limită (%)
 Limits	Limite
 Line	Linie
 Linear motor	Motor liniar
+Lines	Linii
 Link	Legătură
 Linked	Legat
 Load	Consumator
@@ -403,6 +407,7 @@ No such section	Secțiunea nu există
 No symbol with id {}	Niciun simbol cu ID-ul {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
+No user defined property {}	Nu există proprietatea definită de utilizator {}
 Nominal size	Diametru nominal
 None	Niciuna
 Not OK	Nu este OK
@@ -459,7 +464,6 @@ Page properties	Proprietăți pagină
 Page templates	Șabloane de pagină
 Page type	Tip pagină
 Page {}	Pagina {}
-Page {} is locked	Pagina {} este blocată
 Page {} of {}	Pagina {} din {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagini
@@ -468,6 +472,7 @@ Panel layout	Amplasare în tablou
 Parameter {} has the wrong type	Parametrul {} are tipul greșit
 Part	Articol
 Part data	Date articol
+Part data is maintained in the parts management	Datele articolelor sunt gestionate în administrarea articolelor
 Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
 Part picture	Imaginea articolului
@@ -554,6 +559,7 @@ Range	Domeniu
 Rated current	Curent nominal
 Rated power	Putere nominală
 Rated voltage	Tensiune nominală
+Read only	Doar citire
 Rear wall	Perete din spate
 Reason for the test	Motivul verificării
 Rectangle	Dreptunghi
@@ -625,6 +631,7 @@ Section	Secțiune
 Segment	Segment
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
+Selection list	Listă de selecție
 Sensor	Senzor
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol 
 The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
-The page is released	Pagina este aprobată
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The sign-in was cancelled	Autentificarea a fost anulată
@@ -717,6 +723,7 @@ The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Acest proiect a fost scris de o versiune mai nouă (format {}) și nu poate fi salvat: deschideți-l cu acea versiune
 Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
 Title block	Cartuș
@@ -819,9 +826,11 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} mm	{} mm
+{} must not be negative	{} nu trebuie să fie negativ
 {} parts	{} articole
 {} symbols	Simboluri: {}
 {} users	{} utilizatori
+{} was written by a newer version (format {}): open it with that version	{} a fost scris de o versiune mai nouă (format {}): deschideți-l cu acea versiune
 {} wires	{} conductoare
 {}, together with the wire to {}	{}, împreună cu conductorul spre {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nu stă pe pardoseală, alegeți un articol care stă pe pardoseală

@@ -6,7 +6,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::forms::{self, ReportForm};
 use crate::model::*;
-use crate::reports::Table;
+use crate::table::Table;
 use crate::analysis::Analysis;
 use std::collections::VecDeque;
 pub use crate::model::report_blocks::{LineupBox, PageTable, ReportBlock, ReportPart};
@@ -32,7 +32,7 @@ impl Default for ReportBlock {
     }
 }
 
-fn column(table: &Table, name: &str) -> Option<usize> {
+pub fn column(table: &Table, name: &str) -> Option<usize> {
     table.column(name)
 }
 
@@ -384,7 +384,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
 
 /// The page of the first schematic symbol of every device tag; with `parts`, also of
 /// the tag as the page shows it (when no other device is shown the same).
-fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
+pub fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
     let mut out = std::collections::BTreeMap::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
@@ -463,9 +463,14 @@ fn lineup_boxes(table: &Table, rows: &[usize]) -> Vec<LineupBox> {
 
 /// The pages of a block: (group, first row) per page.
 pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
+    block_pages_of(prj, an.report(prj, block.kind).as_deref(), block)
+}
+
+/// [`block_pages`] for a report table already made (none: the report is not there).
+pub fn block_pages_of(prj: &Project, table: Option<&Table>, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     let form = forms::report_form(prj, block.kind, &block.scheme);
-    let Some(table) = an.report(prj, block.kind) else { return vec![(None, 0)] };
-    let table = scheme_table(&table, form);
+    let Some(table) = table else { return vec![(None, 0)] };
+    let table = scheme_table(table, form);
     let per_page = page_rows(block.kind, form, form.is_none_or(|f| f.layout.is_none()) && view_graphic(block.kind, form, &block.view));
     let chunks = |n: usize| (0..n.div_ceil(per_page).max(1)).map(move |k| k * per_page);
     let gc = group_column(&table, form);
@@ -666,11 +671,6 @@ pub fn rename_block(prj: &mut Project, old: &str, new: &str) -> bool {
     true
 }
 
-/// Generates all report blocks with the built-in reports. Returns the number of pages.
-pub fn generate_all(prj: &mut Project) -> Result<usize, String> {
-    generate_all_with(prj, crate::reports::builtin())
-}
-
 /// Generates all report blocks with the reports of a registry (built-in and of plugins).
 pub fn generate_all_with(prj: &mut Project, reports: Vec<crate::ext::Report>) -> Result<usize, String> {
     let mut an = Analysis::build(prj);
@@ -723,7 +723,7 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
 /// [`output_to_project`] on a project file: returns the changed file content.
 pub fn output_to_file(src: &Project, an: &Analysis, pages: &[usize], target: &str) -> Result<(String, usize), String> {
     // Not `Project::from_json`: that registers the symbols of the other project.
-    let mut prj: Project = serde_json::from_str(target).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
+    let mut prj = Project::read_json(target)?;
     let n = output_to_project(src, an, pages, &mut prj)?;
     Ok((prj.to_json(), n))
 }

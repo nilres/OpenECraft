@@ -22,15 +22,17 @@
 //! project saved before.
 
 pub mod folder;
+pub mod library;
 pub mod merge;
 
 use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
+use crate::model::structure_refs::{self, Rows};
 use crate::model::{Page, Project};
 use openecraft_i18n::tr_fmt;
 use openecraft_parts::Shared;
-use serde::ser::{Impossible, SerializeStruct};
+use serde::ser::{Impossible, SerializeMap, SerializeStruct};
 use serde::{Deserialize, Serialize, Serializer};
 use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
@@ -53,7 +55,7 @@ const ORDER: &str = "order";
 pub const EMBEDDED: &str = "files/";
 /// Prefix of [`Document::data`] that names a file instead of holding its content
 /// (base64 has no colon).
-const FILE_REF: &str = "file:";
+pub(crate) const FILE_REF: &str = "file:";
 
 type Raw = Box<RawValue>;
 type Fields = BTreeMap<String, Raw>;
@@ -151,6 +153,30 @@ impl Kept {
     }
 }
 
+/// Whether the page files of a store may name other rows than `base` has: their format is older
+/// (the identifiers are texts), or the rows in `structures` (the file of the store, if any) are not
+/// the rows of `base` (loading joined a row away, gave ids). The first commit against such a base
+/// writes the pages that hold identifiers again ([`split_since_as`] with `upgrade`). A store whose
+/// files cannot be read counts as stale.
+pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        format: u32,
+    }
+    let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return true };
+    if head.project.format < crate::model::FORMAT {
+        return true;
+    }
+    let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
+    stored.unwrap_or_default() != base.complete().structures.segments
+}
+
 /// The files of the project.
 pub fn split(prj: &Project) -> Result<Files, String> {
     split_since(prj, None).map(|(files, _)| files)
@@ -166,7 +192,29 @@ fn unwritable(e: serde_json::Error) -> String {
 /// was saved before), and which were left out. The pages and each field stored on
 /// its own are compared, so the cost follows what changed. Without `last`: all files.
 pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept), String> {
+    split_since_as(prj, last, false)
+}
+
+/// [`split_since`]; with `upgrade` the pages that hold structure identifiers are written even
+/// when they equal those of `last`, and so are the structure rows: the files `last` was read
+/// from name the identifiers by text (an older format) or by rows that loading joined away
+/// ([`pages_stale`]).
+pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> Result<(Files, Kept), String> {
+    let completed = prj.complete();
+    let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
+    if upgrade {
+        // The rows of the files are not those of `last`: written again, joined rows included, and
+        // so are the files of the report blocks and pre-planning, which name them too.
+        kept.fields.retain(|field| !matches!(*field, "structures" | "report_blocks" | "preplanning"));
+    }
+    // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
+    // texts with other rows are another file, for the report blocks and pre-planning as for a page.
+    let rows = Rows::of_project(prj);
+    let last_rows = last.filter(|last| last.structures.segments != prj.structures.segments).map(|last| Rows::of(&last.structures));
+    if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
+        kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
+    }
     let embedded = Rc::new(RefCell::new(Files::new()));
     let sink = embedded.clone();
     let mut files = Files::new();
@@ -175,20 +223,23 @@ pub fn split_since(prj: &Project, last: Option<&Project>) -> Result<(Files, Kept
     let unique = |pages: &[Page]| pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() == pages.len();
     let own_pages = unique(&prj.pages);
     let before: BTreeMap<u64, &Page> = last.filter(|last| unique(&last.pages)).map(|last| last.pages.iter().map(|pg| (pg.id, pg)).collect()).unwrap_or_default();
-    let mut project = with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
-        if own_pages {
-            for pg in &prj.pages {
-                let name = format!("{PAGES}/{}.json", pg.id);
-                if before.get(&pg.id) == Some(&pg) {
-                    kept.pages.insert(name);
-                } else {
-                    files.insert(name, line(pg)?);
+    let unchanged = |pg: &Page, was: &Page| pg == was && !(upgrade && structure_refs::held_on(pg) > 0) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
+    let mut project = structure_refs::store_form(&rows, || {
+        with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
+            if own_pages {
+                for pg in &prj.pages {
+                    let name = format!("{PAGES}/{}.json", pg.id);
+                    if before.get(&pg.id).is_some_and(|was| unchanged(pg, was)) {
+                        kept.pages.insert(name);
+                    } else {
+                        files.insert(name, structure_refs::pages_scope(|| line(pg))?);
+                    }
+                    index.pages.push(pg.id.to_string());
                 }
-                index.pages.push(pg.id.to_string());
             }
-        }
-        let skip = |field: &str| (own_pages && field == PAGES) || kept.fields.contains(&field);
-        prj.serialize(Capture { skip: &skip }).map_err(unwritable)
+            let skip = |field: &str| (own_pages && field == PAGES) || kept.fields.contains(&field);
+            prj.serialize(Capture { skip: &skip }).map_err(unwritable)
+        })
     })?;
     project.insert("format".into(), raw(&prj.file_format()));
     for (field, rule) in RULES {
@@ -229,6 +280,8 @@ struct Capture<'a> {
 struct Captured<'a> {
     skip: &'a dyn Fn(&str) -> bool,
     fields: Fields,
+    /// Key of the entry whose value is next (a map).
+    key: String,
 }
 
 impl SerializeStruct for Captured<'_> {
@@ -244,6 +297,95 @@ impl SerializeStruct for Captured<'_> {
 
     fn end(self) -> Result<Fields, Self::Error> {
         Ok(self.fields)
+    }
+}
+
+macro_rules! key_unsupported {
+    ($($method:ident($($arg:ty),*))*) => {
+        $(fn $method(self $(, _: $arg)*) -> Result<String, Self::Error> {
+            not_a_project()
+        })*
+    };
+}
+
+/// A project with fields it does not know serializes as a map (`flatten`): the keys
+/// of its entries are text.
+impl SerializeMap for Captured<'_> {
+    type Ok = Fields;
+    type Error = serde_json::Error;
+
+    fn serialize_key<T: ?Sized + Serialize>(&mut self, key: &T) -> Result<(), Self::Error> {
+        self.key = key.serialize(KeyName)?;
+        Ok(())
+    }
+
+    fn serialize_value<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<(), Self::Error> {
+        if !(self.skip)(&self.key) {
+            self.fields.insert(std::mem::take(&mut self.key), serde_json::value::to_raw_value(value)?);
+        }
+        Ok(())
+    }
+
+    fn end(self) -> Result<Fields, Self::Error> {
+        Ok(self.fields)
+    }
+}
+
+/// Takes the text of a map key.
+struct KeyName;
+
+impl Serializer for KeyName {
+    type Ok = String;
+    type Error = serde_json::Error;
+    type SerializeSeq = Impossible<String, Self::Error>;
+    type SerializeTuple = Impossible<String, Self::Error>;
+    type SerializeTupleStruct = Impossible<String, Self::Error>;
+    type SerializeTupleVariant = Impossible<String, Self::Error>;
+    type SerializeMap = Impossible<String, Self::Error>;
+    type SerializeStruct = Impossible<String, Self::Error>;
+    type SerializeStructVariant = Impossible<String, Self::Error>;
+
+    fn serialize_str(self, v: &str) -> Result<String, Self::Error> {
+        Ok(v.into())
+    }
+    fn collect_str<T: ?Sized + std::fmt::Display>(self, v: &T) -> Result<String, Self::Error> {
+        Ok(v.to_string())
+    }
+    fn serialize_some<T: ?Sized + Serialize>(self, v: &T) -> Result<String, Self::Error> {
+        v.serialize(self)
+    }
+    fn serialize_newtype_struct<T: ?Sized + Serialize>(self, _: &'static str, v: &T) -> Result<String, Self::Error> {
+        v.serialize(self)
+    }
+    key_unsupported! {
+        serialize_bool(bool) serialize_i8(i8) serialize_i16(i16) serialize_i32(i32) serialize_i64(i64)
+        serialize_u8(u8) serialize_u16(u16) serialize_u32(u32) serialize_u64(u64) serialize_f32(f32) serialize_f64(f64)
+        serialize_char(char) serialize_bytes(&[u8]) serialize_none() serialize_unit()
+        serialize_unit_struct(&'static str) serialize_unit_variant(&'static str, u32, &'static str)
+    }
+    fn serialize_newtype_variant<T: ?Sized + Serialize>(self, _: &'static str, _: u32, _: &'static str, _: &T) -> Result<String, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_seq(self, _: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_tuple(self, _: usize) -> Result<Self::SerializeTuple, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_tuple_struct(self, _: &'static str, _: usize) -> Result<Self::SerializeTupleStruct, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_tuple_variant(self, _: &'static str, _: u32, _: &'static str, _: usize) -> Result<Self::SerializeTupleVariant, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_map(self, _: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_struct(self, _: &'static str, _: usize) -> Result<Self::SerializeStruct, Self::Error> {
+        not_a_project()
+    }
+    fn serialize_struct_variant(self, _: &'static str, _: u32, _: &'static str, _: usize) -> Result<Self::SerializeStructVariant, Self::Error> {
+        not_a_project()
     }
 }
 
@@ -267,12 +409,12 @@ impl<'a> Serializer for Capture<'a> {
     type SerializeTuple = Impossible<Fields, Self::Error>;
     type SerializeTupleStruct = Impossible<Fields, Self::Error>;
     type SerializeTupleVariant = Impossible<Fields, Self::Error>;
-    type SerializeMap = Impossible<Fields, Self::Error>;
+    type SerializeMap = Captured<'a>;
     type SerializeStruct = Captured<'a>;
     type SerializeStructVariant = Impossible<Fields, Self::Error>;
 
     fn serialize_struct(self, _: &'static str, _: usize) -> Result<Captured<'a>, Self::Error> {
-        Ok(Captured { skip: self.skip, fields: Fields::new() })
+        Ok(Captured { skip: self.skip, fields: Fields::new(), key: String::new() })
     }
 
     no_value! {
@@ -304,7 +446,7 @@ impl<'a> Serializer for Capture<'a> {
         not_a_project()
     }
     fn serialize_map(self, _: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        not_a_project()
+        Ok(Captured { skip: self.skip, fields: Fields::new(), key: String::new() })
     }
     fn serialize_struct_variant(self, _: &'static str, _: u32, _: &'static str, _: usize) -> Result<Self::SerializeStructVariant, Self::Error> {
         not_a_project()
@@ -417,15 +559,45 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     let foreign = |id: u64| names.contains(&format!("{PAGES}/{id}.json"));
     let of = |side: &Project, id: u64| side.pages.iter().find(|pg| pg.id == id).cloned();
     let mut pages: Vec<Page> = Vec::new();
+    // The pages of our side name their identifiers by the rows of `prj`: a rename made elsewhere
+    // is in the rows of `from` only, the pages follow it ([`structure_refs::carry`]).
+    let mut ours: BTreeSet<u64> = BTreeSet::new();
     for pg in if index { &from.pages } else { &prj.pages } {
-        let found = if foreign(pg.id) { of(from, pg.id) } else { of(prj, pg.id).or_else(|| of(from, pg.id)) };
+        let found = if foreign(pg.id) {
+            of(from, pg.id)
+        } else {
+            match of(prj, pg.id) {
+                Some(own) => {
+                    ours.insert(own.id);
+                    Some(own)
+                }
+                None => of(from, pg.id),
+            }
+        };
         pages.extend(found);
     }
     for (side, theirs) in [(prj, false), (from, true)] {
         for pg in &side.pages {
             if foreign(pg.id) == theirs && !pages.iter().any(|p| p.id == pg.id) {
+                if !theirs {
+                    ours.insert(pg.id);
+                }
                 pages.push(pg.clone());
             }
+        }
+    }
+    if theirs("structures") {
+        let own = prj.complete();
+        structure_refs::carry(&own.structures, &from.structures, pages.iter_mut().filter(|pg| ours.contains(&pg.id)));
+        if !index {
+            structure_refs::carry_parked(&own.structures, &from.structures, &mut out.model_options);
+        }
+        // The report blocks and pre-planning segments of our side follow the rename too.
+        if !theirs("report_blocks") {
+            structure_refs::carry_blocks(&own.structures, &from.structures, &mut out.report_blocks);
+        }
+        if !theirs("preplanning") {
+            structure_refs::carry_segments(&own.structures, &from.structures, &mut out.preplanning.segments);
         }
     }
     out.pages = pages;
@@ -459,7 +631,7 @@ fn raw<T: Serialize>(value: &T) -> Raw {
 }
 
 /// Content of a JSON file: one line.
-fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
+pub(crate) fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
     let mut text = serde_json::to_string(value).map_err(unwritable)?;
     text.push('\n');
     Ok(text.into_bytes())
@@ -479,7 +651,7 @@ fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a Strin
 /// part numbers and names: characters that are not safe in file names are replaced,
 /// the hash keeps the names of different keys apart (also on file systems that
 /// ignore case).
-fn file_stem(key: &str) -> String {
+pub(crate) fn file_stem(key: &str) -> String {
     let name: String = key.chars().take(48).map(|c| if c.is_ascii_alphanumeric() || "-_+=.".contains(c) { c } else { '_' }).collect();
     format!("{name}~{}", &sha256(key.as_bytes())[..8])
 }
@@ -487,7 +659,7 @@ fn file_stem(key: &str) -> String {
 /// Path of the record file `stem` of `folder`. A project has thousands of devices
 /// and parts: `spread` puts their files into 16 folders, by the first digit of the
 /// hash in the name or the last hex digit of an id.
-fn record_path(folder: &str, stem: &str, spread: bool) -> String {
+pub(crate) fn record_path(folder: &str, stem: &str, spread: bool) -> String {
     if !spread {
         return format!("{folder}/{stem}.json");
     }
@@ -498,7 +670,7 @@ fn record_path(folder: &str, stem: &str, spread: bool) -> String {
     format!("{folder}/{digit}/{stem}.json")
 }
 
-fn sha256(bytes: &[u8]) -> String {
+pub(crate) fn sha256(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
@@ -547,6 +719,14 @@ fn join_list(files: &Files, folder: &str, order: &[String], spread: bool) -> Res
     ordered.iter().chain(other).map(|path| parse(files, path)).collect()
 }
 
+/// The hash and the path (`files/<hash>.<ext>`) of an embedded file.
+pub fn embedded_path(ext: &str, bytes: &[u8]) -> (String, String) {
+    let ext: String = ext.chars().filter(char::is_ascii_alphanumeric).take(8).collect::<String>().to_ascii_lowercase();
+    let hash = sha256(bytes);
+    let path = format!("{EMBEDDED}{hash}.{}", if ext.is_empty() { "bin" } else { &ext });
+    (hash, path)
+}
+
 /// Moves the content of an embedded file into `files`; returns what the JSON holds
 /// in its place (none: the content, if it is empty or cannot be decoded).
 fn take_out(doc: &Document, files: &mut Files) -> Option<String> {
@@ -554,8 +734,7 @@ fn take_out(doc: &Document, files: &mut Files) -> Option<String> {
         return None;
     }
     let bytes = doc.bytes().ok()?;
-    let ext: String = doc.extension().chars().filter(char::is_ascii_alphanumeric).take(8).collect();
-    let path = format!("{EMBEDDED}{}.{}", sha256(&bytes), if ext.is_empty() { "bin" } else { &ext });
+    let path = embedded_path(&doc.extension(), &bytes).1;
     files.insert(path.clone(), bytes);
     Some(format!("{FILE_REF}{path}"))
 }

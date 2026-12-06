@@ -35,7 +35,7 @@ fn a_harness_outside_the_layout_is_a_star() {
 #[test]
 fn the_demo_harness_follows_the_panel_routes() {
     let prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let t = of(&prj, &an, "-WH1").unwrap();
     assert_eq!(t.source, Source::Layout);
     let ws = wires(&prj, &an, "-WH1");
@@ -68,7 +68,7 @@ fn the_demo_harness_follows_the_panel_routes() {
 #[test]
 fn stored_topology_is_edited_and_routed() {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let derived = of(&prj, &an, "-WH1").unwrap();
     assert_eq!(store(&mut prj, &an, "-WH1"), Some((derived.nodes.len(), derived.segments.len())));
     let t = of(&prj, &an, "-WH1").unwrap();
@@ -90,7 +90,7 @@ fn stored_topology_is_edited_and_routed() {
 #[test]
 fn problems_of_a_stored_topology() {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     store(&mut prj, &an, "-WH1").unwrap();
     let h = &mut prj.harnesses[0];
     let connector = h.nodes.iter().find(|n| !n.connectors.is_empty()).unwrap().connectors[0].clone();

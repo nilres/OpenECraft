@@ -20,7 +20,7 @@ use openecraft_core::routing3d::bundles::{self, Channel, Way};
 use openecraft_core::routing3d::RouteKind;
 use egui::Color32;
 use std::hash::{Hash, Hasher};
-use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
 /// Layer of the equipment (ducts, busbars, devices), painted in the order of its boxes.
@@ -381,6 +381,13 @@ pub(super) struct Scene3d {
     pub reach: Vec<(V3, V3)>,
     /// A tree over `reach` that finds the objects in view (see [`super::view3d::project`]).
     pub bvh: openecraft_core::parts::bvh::Bvh,
+    /// The item each of `objects` is (none: not pickable, like the drives).
+    pub object_item: Vec<Option<(usize, u64)>>,
+    /// The faces of each of `objects` that are an item's, for the exact hit in its box.
+    pub object_faces: Vec<Vec<u32>>,
+    /// Faces pickable that belong to no object (rails, cutouts, PV arrays), see
+    /// [`Scene3d::index_picks`].
+    pub loose_faces: Vec<usize>,
     /// Front edges of the enclosures.
     pub outlines: Vec<(V3, V3)>,
     /// The boundary of the plot on the ground and the reference point.
@@ -459,11 +466,9 @@ pub(super) struct Layouts {
     pub(super) wait: u32,
 }
 
-/// A layout being worked out: its key, the rounds done and of all, whether it is to stop.
+/// A layout being worked out: its key and its job (progress and stop).
 struct Laying {
     key: u64,
-    done: Arc<(AtomicUsize, AtomicUsize)>,
-    stop: Arc<AtomicBool>,
     job: crate::jobs::Job<Option<Vec<Vec<V3>>>>,
 }
 
@@ -500,9 +505,7 @@ impl Layouts {
 
     /// How far the layout being worked out is, 0 … 1; `None` without one.
     pub(super) fn progress(&self) -> Option<f32> {
-        let l = self.laying.as_ref()?;
-        let (done, total) = (l.done.0.load(Ordering::Relaxed), l.done.1.load(Ordering::Relaxed));
-        Some(if total > 0 { done as f32 / total as f32 } else { 0.0 })
+        Some(self.laying.as_ref()?.job.progress().fraction)
     }
 
     /// The ways of `input` laid out: kept, or worked out on another thread (`start`; one
@@ -517,22 +520,18 @@ impl Layouts {
         }
         if !self.running(key) && self.failed != Some(key) {
             if let Some(old) = self.laying.take() {
-                old.stop.store(true, Ordering::Relaxed);
+                old.job.cancel();
             }
             if !start {
                 return Err(key);
             }
-            let done = Arc::new((AtomicUsize::new(0), AtomicUsize::new(0)));
-            let stop = Arc::new(AtomicBool::new(false));
-            let (counter, halt) = (done.clone(), stop.clone());
-            let job = crate::jobs::Job::start(String::new(), ctx, move || {
+            let job = crate::jobs::Job::start_with(String::new(), ctx, move |c| {
                 input.lay_out(&|n, total| {
-                    counter.0.store(n, Ordering::Relaxed);
-                    counter.1.store(total, Ordering::Relaxed);
-                    !halt.load(Ordering::Relaxed)
+                    c.progress(if total > 0 { n as f32 / total as f32 } else { 0.0 }, "");
+                    !c.cancelled()
                 })
             });
-            self.laying = Some(Laying { key, done, stop, job });
+            self.laying = Some(Laying { key, job });
         }
         let mut waited = 0;
         loop {
@@ -2149,6 +2148,7 @@ impl PanelUi {
         s.bounds = if pts.is_empty() { ([0.0; 3], [0.0; 3]) } else { bounds(&pts) };
         s.reach = reach(&s.objects, &s.faces);
         s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
+        s.index_picks();
         s
     }
 }
@@ -2174,6 +2174,25 @@ impl Scene3d {
     /// The box of object `i` widened to its faces ([`Scene3d::reach`]).
     pub fn reach_of(&self, i: usize) -> (V3, V3) {
         self.reach.get(i).copied().unwrap_or(self.objects[i])
+    }
+
+    /// Fills `object_item`, `object_faces` and `loose_faces` from the faces, for [`super::view3d::pick_face`].
+    pub(super) fn index_picks(&mut self) {
+        self.object_item = vec![None; self.objects.len()];
+        self.object_faces = vec![Vec::new(); self.objects.len()];
+        self.loose_faces.clear();
+        for (i, f) in self.faces.iter().enumerate() {
+            match f.obj {
+                Some(o) => {
+                    self.object_item[o] = self.object_item[o].or(f.item);
+                    if f.item.is_some() {
+                        self.object_faces[o].push(i as u32);
+                    }
+                }
+                None if f.item.is_some() || f.pv.is_some() => self.loose_faces.push(i),
+                None => {}
+            }
+        }
     }
 }
 

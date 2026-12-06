@@ -208,6 +208,21 @@ impl App {
 
     /// The tools that hold further project settings, as links.
     fn project_tool_links(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::properties::AcceptProperties;
+        ui.strong(tr("Property definitions of inserted macros"));
+        let mut accept = self.session.prj.accept_properties_from_macros;
+        for a in AcceptProperties::ALL {
+            let title = match a {
+                AcceptProperties::Ask => tr("Ask"),
+                AcceptProperties::Always => tr("Take over"),
+                AcceptProperties::Never => tr("Do not take over"),
+            };
+            ui.radio_value(&mut accept, a, title);
+        }
+        if accept != self.session.prj.accept_properties_from_macros {
+            self.session.edit(openecraft_core::engine::Origin::Editor, "set_accept_properties_from_macros", |prj| prj.accept_properties_from_macros = accept);
+        }
+        ui.separator();
         ui.weak(tr("These settings are edited in their panes:"));
         for c in [Cmd::Potentials, Cmd::Structure, Cmd::PropertyDatabase, Cmd::ProjectLanguages, Cmd::Forms, Cmd::Process, Cmd::Configurator, Cmd::ProjectProperties] {
             let d = commands::def(c);

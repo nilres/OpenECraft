@@ -427,7 +427,7 @@ Device list	Lista dispositivi
 Device marker	Targhetta dispositivo
 Device model {}: the symbols or the paths are missing	Modello di dispositivo {}: mancano i simboli o i percorsi
 Device tag {} must not contain blanks or the separators ; | ,	La sigla {} non deve contenere spazi né i separatori ; | ,
-Device tag {} must start with -, = or +	La sigla {} deve iniziare con -, = o +
+Device tag {} must start with -, =, + or #	La sigla {} deve iniziare con -, =, + o #
 Device {} already exists	Il dispositivo {} esiste già
 Device {} does not exist	Il dispositivo {} non esiste
 Devices and connection points	Dispositivi e punti di connessione
@@ -1115,7 +1115,6 @@ No such object: {}	Oggetto inesistente: {}
 No surge protective device at the supply (IEC 60364-4-44)	Nessun limitatore di sovratensione sull'alimentazione (IEC 60364-4-44)
 No template of the user is named {}	Nessun modello dell'utente si chiama {}
 No terminal {}	Nessun morsetto {}
-No user defined property {}	Nessuna proprietà definita dall'utente {}
 No wires at the pins of {}	Nessun filo ai pin di {}
 Nominal discharge current	Corrente nominale di scarica
 Non-return valve	Valvola di non ritorno
@@ -1272,6 +1271,8 @@ Page order	Ordine delle pagine
 Page property of the property database (by key)	Proprietà di pagina del database delle proprietà (tramite la chiave)
 Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
+Page {} is locked	La pagina {} è bloccata
+Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
 Page {} shows an enclosure that no longer exists	La pagina {} mostra un armadio che non esiste più
 Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esiste più
@@ -1292,7 +1293,6 @@ Panel layout settings	Impostazioni layout quadro
 Panel legend	Legenda quadro
 Parallel to the roof on roof hooks	Parallelo al tetto su ganci da tetto
 Part accessories	Accessori degli articoli
-Part data is maintained in the parts management	I dati degli articoli vengono gestiti nella gestione articoli
 Part description	Descrizione articolo
 Part differs	Articolo diverso
 Part note	Nota articolo
@@ -1607,7 +1607,6 @@ Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
 Segregation: {} run together with power conductors over {} mm	Separazione: {} corrono insieme a conduttori di potenza per {} mm
-Selection list	Elenco di selezione
 Selective up to (A)	Selettivo fino a (A)
 Selectivity	Selettività
 Selector switch (NFPA)	Selettore (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Il documento incorporato {} è danneggiato
 The file is damaged or not a project of Elektroplanung	Il file è danneggiato o non è un progetto di Elektroplanung
 The file is empty	Il file è vuoto
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Il file è stato scritto da una versione più recente (formato {}): i dati che questa versione non conosce vanno persi al salvataggio
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Il file è stato scritto da una versione più recente (formato {}): i dati che questa versione non conosce possono andare persi al salvataggio
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Il file è stato scritto da una versione più recente di OpenECraft (formato {}) che questa versione non può leggere. Aggiornare OpenECraft per aprirlo. ({})
 The first column must be Key	La prima colonna deve essere Key
 The first value of a variable has to be a constant	Il valore iniziale di una variabile deve essere una costante

@@ -4,9 +4,8 @@
 
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
-use openecraft_core::analysis::Analysis;
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::harness::topology::{self, Problem};
 use openecraft_core::harness::{self, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 use openecraft_core::model::harness::{Node, Segment};
@@ -22,7 +21,8 @@ impl Plugin for Harnesses {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -38,9 +38,13 @@ pub static COMMANDS: &[Spec] = &[
         run: harness_data,
     },
     Spec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: harness_topology },
-    Spec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
-    Spec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
+    CtxSpec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
+    CtxSpec {
         name: "set_harness_node",
         help: tr_const!("Adds or changes a node of the stored topology (the derived one is stored first), or removes it"),
         params: &[
@@ -55,7 +59,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_node,
     },
-    Spec {
+    CtxSpec {
         name: "set_harness_segment",
         help: tr_const!("Adds or changes a segment of the stored topology (the derived one is stored first), or removes it"),
         params: &[
@@ -69,7 +73,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_segment,
     },
-    Spec {
+    CtxSpec {
         name: "set_harness_protection",
         help: tr_const!("Adds or changes a wire protection on a segment (or on all segments), or removes it"),
         params: &[
@@ -84,7 +88,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_protection,
     },
-    Spec {
+    CtxSpec {
         name: "set_harness_fixing",
         help: tr_const!("Adds or changes a fixing on a segment, or removes it"),
         params: &[
@@ -98,7 +102,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_fixing,
     },
-    Spec {
+    CtxSpec {
         name: "set_harness_end",
         help: tr_const!("Sets the end treatment of a connector or of one of its pins: terminal, seal, cavity plug, stripping length, KBL usage"),
         params: &[
@@ -114,7 +118,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_end,
     },
-    Spec {
+    CtxSpec {
         name: "set_harness_part",
         help: tr_const!("Adds or changes a further part of a harness (accessory, co-pack part, assembly, component), or removes it"),
         params: &[
@@ -139,7 +143,7 @@ fn round(v: f32) -> f64 {
 }
 
 fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let an = Analysis::checked(prj);
+    let an = openecraft_analysis::checked_analysis(prj);
     let list: Vec<Value> = prj
         .harnesses
         .iter()
@@ -159,7 +163,7 @@ fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
 }
 
 fn harness_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let an = Analysis::checked(prj);
+    let an = openecraft_analysis::checked_analysis(prj);
     openecraft_core::harness_export::document(prj, &an, a.str("harness"))
 }
 
@@ -177,7 +181,7 @@ fn problem_json(p: &Problem) -> Value {
 
 fn harness_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("harness").trim().to_string();
-    let an = Analysis::checked(prj);
+    let an = openecraft_analysis::checked_analysis(prj);
     let h = prj.harnesses.iter().find(|h| h.tag == tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;
     let ws = harness::wires(prj, &an, &tag);
     let t = topology::build(prj, &an, h, &ws);
@@ -209,23 +213,27 @@ fn harness_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "harness": tag, "source": t.source.key(), "length_mm": round(t.length()), "nodes": nodes, "segments": segments, "routes": routes, "problems": problems }))
 }
 
-fn store_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("harness").trim().to_string();
-    let an = Analysis::checked(prj);
-    let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;
-    Ok(json!({ "harness": tag, "nodes": nodes, "segments": segments }))
+fn store_topology(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("harness").trim().to_string();
+        let an = openecraft_analysis::checked_analysis(prj);
+        let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;
+        Ok(json!({ "harness": tag, "nodes": nodes, "segments": segments }))
+    })
 }
 
-fn clear_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let tag = a.req("harness").trim().to_string();
-    harness_mut(prj, &tag)?;
-    Ok(json!({ "harness": tag, "cleared": topology::clear(prj, &tag) }))
+fn clear_topology(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("harness").trim().to_string();
+        harness_mut(prj, &tag)?;
+        Ok(json!({ "harness": tag, "cleared": topology::clear(prj, &tag) }))
+    })
 }
 
 /// The harness with a stored topology (the derived one stored first).
 fn stored<'a>(prj: &'a mut Project, tag: &str) -> Result<&'a mut Harness, String> {
     if harness_mut(prj, tag)?.nodes.is_empty() {
-        let an = Analysis::checked(prj);
+        let an = openecraft_analysis::checked_analysis(prj);
         topology::store(prj, &an, tag.trim());
     }
     harness_mut(prj, tag)
@@ -246,41 +254,43 @@ fn fraction(a: &Args, name: &str) -> Result<Option<f32>, String> {
     }
 }
 
-fn set_node(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = id_of(a)?;
-    let h = stored(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.nodes.len();
-        h.nodes.retain(|n| n.id != id);
-        if h.nodes.len() == before {
-            return Err(tr_fmt!("No node {}", id));
+fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let h = stored(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.nodes.len();
+            h.nodes.retain(|n| n.id != id);
+            if h.nodes.len() == before {
+                return Err(tr_fmt!("No node {}", id));
+            }
+            h.segments.retain(|s| s.start != id && s.end != id);
+            return harness_topology(prj, a);
         }
-        h.segments.retain(|s| s.start != id && s.end != id);
-        return harness_topology(prj, a);
-    }
-    let n = match h.nodes.iter().position(|n| n.id == id) {
-        Some(i) => &mut h.nodes[i],
-        None => {
-            h.nodes.push(Node { id: id.clone(), ..Default::default() });
-            h.nodes.last_mut().unwrap()
+        let n = match h.nodes.iter().position(|n| n.id == id) {
+            Some(i) => &mut h.nodes[i],
+            None => {
+                h.nodes.push(Node { id: id.clone(), ..Default::default() });
+                h.nodes.last_mut().unwrap()
+            }
+        };
+        for (k, name) in ["x", "y", "z"].iter().enumerate() {
+            if let Some(v) = a.num(name) {
+                n.pos[k] = v;
+            }
         }
-    };
-    for (k, name) in ["x", "y", "z"].iter().enumerate() {
-        if let Some(v) = a.num(name) {
-            n.pos[k] = v;
+        if let Some(v) = num_in(a, "bend_radius", 0.0, NO_MAX)? {
+            n.bend_radius = v;
         }
-    }
-    if let Some(v) = num_in(a, "bend_radius", 0.0, NO_MAX)? {
-        n.bend_radius = v;
-    }
-    if let Some(list) = a.str("connectors") {
-        let connectors: Vec<String> = crate::builtin::common::words(list).into_iter().map(String::from).collect();
-        for other in h.nodes.iter_mut().filter(|n| n.id != id) {
-            other.connectors.retain(|c| !connectors.contains(c));
+        if let Some(list) = a.str("connectors") {
+            let connectors: Vec<String> = crate::builtin::common::words(list).into_iter().map(String::from).collect();
+            for other in h.nodes.iter_mut().filter(|n| n.id != id) {
+                other.connectors.retain(|c| !connectors.contains(c));
+            }
+            h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors;
         }
-        h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors;
-    }
-    harness_topology(prj, a)
+        harness_topology(prj, a)
+    })
 }
 
 fn parse_points(s: &str) -> Result<Vec<[f32; 3]>, String> {
@@ -298,190 +308,200 @@ fn parse_points(s: &str) -> Result<Vec<[f32; 3]>, String> {
         .collect()
 }
 
-fn set_segment(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = id_of(a)?;
-    let h = stored(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.segments.len();
-        h.segments.retain(|s| s.id != id);
-        if h.segments.len() == before {
-            return Err(tr_fmt!("No segment {}", id));
-        }
-        return harness_topology(prj, a);
-    }
-    let points = a.str("points").map(parse_points).transpose()?;
-    let known = |n: &str| h.nodes.iter().any(|x| x.id == n);
-    for end in ["start", "end"] {
-        if let Some(n) = a.str(end).map(str::trim).filter(|n| !known(n)) {
-            return Err(tr_fmt!("No node {}", n));
-        }
-    }
-    let i = match h.segments.iter().position(|s| s.id == id) {
-        Some(i) => i,
-        None => {
-            if a.str("start").is_none() || a.str("end").is_none() {
-                return Err(tr("A new segment needs its start and end node").into());
+fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let h = stored(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.segments.len();
+            h.segments.retain(|s| s.id != id);
+            if h.segments.len() == before {
+                return Err(tr_fmt!("No segment {}", id));
             }
-            h.segments.push(Segment { id: id.clone(), ..Default::default() });
-            h.segments.len() - 1
+            return harness_topology(prj, a);
         }
-    };
-    let s = &mut h.segments[i];
-    if let Some(n) = a.str("start") {
-        s.start = n.trim().into();
-    }
-    if let Some(n) = a.str("end") {
-        s.end = n.trim().into();
-    }
-    if let Some(p) = points {
-        s.points = p;
-    }
-    if let Some(l) = num_in(a, "length", 0.0, NO_MAX)? {
-        s.length = l;
-    }
-    harness_topology(prj, a)
+        let points = a.str("points").map(parse_points).transpose()?;
+        let known = |n: &str| h.nodes.iter().any(|x| x.id == n);
+        for end in ["start", "end"] {
+            if let Some(n) = a.str(end).map(str::trim).filter(|n| !known(n)) {
+                return Err(tr_fmt!("No node {}", n));
+            }
+        }
+        let i = match h.segments.iter().position(|s| s.id == id) {
+            Some(i) => i,
+            None => {
+                if a.str("start").is_none() || a.str("end").is_none() {
+                    return Err(tr("A new segment needs its start and end node").into());
+                }
+                h.segments.push(Segment { id: id.clone(), ..Default::default() });
+                h.segments.len() - 1
+            }
+        };
+        let s = &mut h.segments[i];
+        if let Some(n) = a.str("start") {
+            s.start = n.trim().into();
+        }
+        if let Some(n) = a.str("end") {
+            s.end = n.trim().into();
+        }
+        if let Some(p) = points {
+            s.points = p;
+        }
+        if let Some(l) = num_in(a, "length", 0.0, NO_MAX)? {
+            s.length = l;
+        }
+        harness_topology(prj, a)
+    })
 }
 
-fn set_protection(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = id_of(a)?;
-    let kind = a.str("kind").map(|k| ProtectionKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown protection: {}", k))).transpose()?;
-    let (start, end) = (fraction(a, "start")?, fraction(a, "end")?);
-    let h = harness_mut(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.protections.len();
-        h.protections.retain(|p| p.id != id);
-        if h.protections.len() == before {
-            return Err(tr_fmt!("No protection {}", id));
+fn set_protection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let kind = a.str("kind").map(|k| ProtectionKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown protection: {}", k))).transpose()?;
+        let (start, end) = (fraction(a, "start")?, fraction(a, "end")?);
+        let h = harness_mut(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.protections.len();
+            h.protections.retain(|p| p.id != id);
+            if h.protections.len() == before {
+                return Err(tr_fmt!("No protection {}", id));
+            }
+            return Ok(json!({ "removed": id }));
         }
-        return Ok(json!({ "removed": id }));
-    }
-    let p = match h.protections.iter().position(|p| p.id == id) {
-        Some(i) => &mut h.protections[i],
-        None => {
-            h.protections.push(Protection { id: id.clone(), end: 1.0, ..Default::default() });
-            h.protections.last_mut().unwrap()
+        let p = match h.protections.iter().position(|p| p.id == id) {
+            Some(i) => &mut h.protections[i],
+            None => {
+                h.protections.push(Protection { id: id.clone(), end: 1.0, ..Default::default() });
+                h.protections.last_mut().unwrap()
+            }
+        };
+        if let Some(k) = kind {
+            p.kind = k;
         }
-    };
-    if let Some(k) = kind {
-        p.kind = k;
-    }
-    if let Some(v) = a.str("part") {
-        p.part = v.trim().into();
-    }
-    if let Some(v) = a.str("segment") {
-        p.segment = v.trim().into();
-    }
-    if let Some(v) = start {
-        p.start = v;
-    }
-    if let Some(v) = end {
-        p.end = v;
-    }
-    Ok(json!({ "id": p.id, "kind": p.kind.key(), "part": p.part, "segment": p.segment, "start": p.start, "end": p.end }))
+        if let Some(v) = a.str("part") {
+            p.part = v.trim().into();
+        }
+        if let Some(v) = a.str("segment") {
+            p.segment = v.trim().into();
+        }
+        if let Some(v) = start {
+            p.start = v;
+        }
+        if let Some(v) = end {
+            p.end = v;
+        }
+        Ok(json!({ "id": p.id, "kind": p.kind.key(), "part": p.part, "segment": p.segment, "start": p.start, "end": p.end }))
+    })
 }
 
-fn set_fixing(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = id_of(a)?;
-    let kind = a.str("kind").map(|k| FixingKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown fixing: {}", k))).transpose()?;
-    let location = fraction(a, "location")?;
-    let h = harness_mut(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.fixings.len();
-        h.fixings.retain(|f| f.id != id);
-        if h.fixings.len() == before {
-            return Err(tr_fmt!("No fixing {}", id));
+fn set_fixing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let kind = a.str("kind").map(|k| FixingKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown fixing: {}", k))).transpose()?;
+        let location = fraction(a, "location")?;
+        let h = harness_mut(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.fixings.len();
+            h.fixings.retain(|f| f.id != id);
+            if h.fixings.len() == before {
+                return Err(tr_fmt!("No fixing {}", id));
+            }
+            return Ok(json!({ "removed": id }));
         }
-        return Ok(json!({ "removed": id }));
-    }
-    let f = match h.fixings.iter().position(|f| f.id == id) {
-        Some(i) => &mut h.fixings[i],
-        None => {
-            h.fixings.push(Fixing { id: id.clone(), location: 0.5, ..Default::default() });
-            h.fixings.last_mut().unwrap()
+        let f = match h.fixings.iter().position(|f| f.id == id) {
+            Some(i) => &mut h.fixings[i],
+            None => {
+                h.fixings.push(Fixing { id: id.clone(), location: 0.5, ..Default::default() });
+                h.fixings.last_mut().unwrap()
+            }
+        };
+        if let Some(k) = kind {
+            f.kind = k;
         }
-    };
-    if let Some(k) = kind {
-        f.kind = k;
-    }
-    if let Some(v) = a.str("part") {
-        f.part = v.trim().into();
-    }
-    if let Some(v) = a.str("segment") {
-        f.segment = v.trim().into();
-    }
-    if let Some(v) = location {
-        f.location = v;
-    }
-    Ok(json!({ "id": f.id, "kind": f.kind.key(), "part": f.part, "segment": f.segment, "location": f.location }))
+        if let Some(v) = a.str("part") {
+            f.part = v.trim().into();
+        }
+        if let Some(v) = a.str("segment") {
+            f.segment = v.trim().into();
+        }
+        if let Some(v) = location {
+            f.location = v;
+        }
+        Ok(json!({ "id": f.id, "kind": f.kind.key(), "part": f.part, "segment": f.segment, "location": f.location }))
+    })
 }
 
-fn set_end(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let device = a.req("device").trim().to_string();
-    let pin = a.str("pin").unwrap_or_default().trim().to_string();
-    let usage = a.str("usage").map(|u| u.trim().to_string());
-    if let Some(u) = usage.as_deref().filter(|u| !u.is_empty() && !harness::USAGES.contains(u)) {
-        return Err(tr_fmt!("Unknown usage: {}", u));
-    }
-    let h = harness_mut(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.ends.len();
-        h.ends.retain(|e| !(e.device == device && e.pin == pin));
-        return Ok(json!({ "removed": before - h.ends.len() }));
-    }
-    let e = match h.ends.iter().position(|e| e.device == device && e.pin == pin) {
-        Some(i) => &mut h.ends[i],
-        None => {
-            h.ends.push(End { device: device.clone(), pin: pin.clone(), ..Default::default() });
-            h.ends.last_mut().unwrap()
+fn set_end(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let device = a.req("device").trim().to_string();
+        let pin = a.str("pin").unwrap_or_default().trim().to_string();
+        let usage = a.str("usage").map(|u| u.trim().to_string());
+        if let Some(u) = usage.as_deref().filter(|u| !u.is_empty() && !harness::USAGES.contains(u)) {
+            return Err(tr_fmt!("Unknown usage: {}", u));
         }
-    };
-    if let Some(v) = a.str("terminal") {
-        e.terminal = v.trim().into();
-    }
-    if let Some(v) = a.str("seal") {
-        e.seal = v.trim().into();
-    }
-    if let Some(v) = a.str("cavity_plug") {
-        e.cavity_plug = v.trim().into();
-    }
-    if let Some(v) = num_in(a, "strip", 0.0, NO_MAX)? {
-        e.strip = v;
-    }
-    if let Some(u) = usage {
-        e.usage = u;
-    }
-    Ok(json!({ "device": e.device, "pin": e.pin, "terminal": e.terminal, "seal": e.seal, "cavity_plug": e.cavity_plug, "strip_mm": e.strip, "usage": e.usage }))
+        let h = harness_mut(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.ends.len();
+            h.ends.retain(|e| !(e.device == device && e.pin == pin));
+            return Ok(json!({ "removed": before - h.ends.len() }));
+        }
+        let e = match h.ends.iter().position(|e| e.device == device && e.pin == pin) {
+            Some(i) => &mut h.ends[i],
+            None => {
+                h.ends.push(End { device: device.clone(), pin: pin.clone(), ..Default::default() });
+                h.ends.last_mut().unwrap()
+            }
+        };
+        if let Some(v) = a.str("terminal") {
+            e.terminal = v.trim().into();
+        }
+        if let Some(v) = a.str("seal") {
+            e.seal = v.trim().into();
+        }
+        if let Some(v) = a.str("cavity_plug") {
+            e.cavity_plug = v.trim().into();
+        }
+        if let Some(v) = num_in(a, "strip", 0.0, NO_MAX)? {
+            e.strip = v;
+        }
+        if let Some(u) = usage {
+            e.usage = u;
+        }
+        Ok(json!({ "device": e.device, "pin": e.pin, "terminal": e.terminal, "seal": e.seal, "cavity_plug": e.cavity_plug, "strip_mm": e.strip, "usage": e.usage }))
+    })
 }
 
-fn set_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let part = a.req("part").trim().to_string();
-    let kind = match a.str("kind") {
-        Some(k) => PartKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown part kind: {}", k))?,
-        None => PartKind::Accessory,
-    };
-    let h = harness_mut(prj, a.req("harness"))?;
-    if a.flag("remove") {
-        let before = h.parts.len();
-        h.parts.retain(|p| !(p.part == part && p.kind == kind));
-        return Ok(json!({ "removed": before - h.parts.len() }));
-    }
-    let p = match h.parts.iter().position(|p| p.part == part && p.kind == kind) {
-        Some(i) => &mut h.parts[i],
-        None => {
-            h.parts.push(ExtraPart { kind, part: part.clone(), ..Default::default() });
-            h.parts.last_mut().unwrap()
+fn set_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let part = a.req("part").trim().to_string();
+        let kind = match a.str("kind") {
+            Some(k) => PartKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown part kind: {}", k))?,
+            None => PartKind::Accessory,
+        };
+        let h = harness_mut(prj, a.req("harness"))?;
+        if a.flag("remove") {
+            let before = h.parts.len();
+            h.parts.retain(|p| !(p.part == part && p.kind == kind));
+            return Ok(json!({ "removed": before - h.parts.len() }));
         }
-    };
-    if let Some(n) = int_in(a, "count", 1, u32::MAX.into())? {
-        p.count = n as u32;
-    }
-    if let Some(v) = a.str("description") {
-        p.description = v.trim().into();
-    }
-    if let Some(v) = a.str("node") {
-        p.node = v.trim().into();
-    }
-    Ok(json!({ "kind": p.kind.key(), "part": p.part, "count": p.count, "description": p.description, "node": p.node }))
+        let p = match h.parts.iter().position(|p| p.part == part && p.kind == kind) {
+            Some(i) => &mut h.parts[i],
+            None => {
+                h.parts.push(ExtraPart { kind, part: part.clone(), ..Default::default() });
+                h.parts.last_mut().unwrap()
+            }
+        };
+        if let Some(n) = int_in(a, "count", 1, u32::MAX.into())? {
+            p.count = n as u32;
+        }
+        if let Some(v) = a.str("description") {
+            p.description = v.trim().into();
+        }
+        if let Some(v) = a.str("node") {
+            p.node = v.trim().into();
+        }
+        Ok(json!({ "kind": p.kind.key(), "part": p.part, "count": p.count, "description": p.description, "node": p.node }))
+    })
 }
 
 #[cfg(test)]

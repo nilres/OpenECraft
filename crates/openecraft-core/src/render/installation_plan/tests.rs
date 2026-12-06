@@ -42,7 +42,7 @@ fn office() -> (Project, u64) {
 }
 
 fn draw(prj: &Project) -> Rec {
-    let an = Analysis::with_builtin(prj);
+    let an = Analysis::build(prj);
     let idx = crate::index::Index::build(prj);
     let mut rec = Rec::default();
     let i = prj.pages.len() - 1;
@@ -263,7 +263,7 @@ fn a_large_scale_is_kept_and_cut_off_at_the_edge() {
     let (mut prj, level) = office();
     let last = prj.pages.len() - 1;
     prj.pages[last].scale = 10.0;
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let frame = crate::frame::of_page(&prj, last);
     let mut pts = Pts::default();
     super::draw_page(&mut pts, &prj, &an, &prj.pages[last], level, &frame);
@@ -330,7 +330,7 @@ impl Draw for Texts {
 }
 
 fn texts(prj: &Project) -> Texts {
-    let an = Analysis::with_builtin(prj);
+    let an = Analysis::build(prj);
     let idx = crate::index::Index::build(prj);
     let mut t = Texts::default();
     super::super::draw_page(&mut t, prj, &idx, &an, prj.pages.len() - 1, &Opts::default());
@@ -345,7 +345,7 @@ fn office_with_circuit() -> Project {
     let b = panel::buildings::add_building(&mut prj, "+B9").expect("building");
     let level = prj.layout.buildings[b].levels[0].id;
     prj.layout.enclosures[ri].level = level;
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let f2 = installation::breakers(&prj, &an.netlist).into_iter().map(|b| b.tag).find(|t| t.ends_with("-F2")).expect("-F2");
     let w = panel::side(&prj.layout.enclosures[ri], crate::model::panel::Face::Wall(0)).expect("wall");
     let mid = [(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 200.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 200.0];
@@ -544,7 +544,7 @@ fn only_circuits_of_the_legend_are_coloured() {
     let last = prj.pages.len() - 1;
     for ri in panel::buildings::rooms_on(&prj.layout, level) {
         prj.pages[last].plan.rooms = vec![prj.layout.enclosures[ri].name.clone()];
-        let an = Analysis::with_builtin(&prj);
+        let an = Analysis::build(&prj);
         let frame = crate::frame::of_page(&prj, last);
         let mut c = Colours::default();
         super::draw_page(&mut c, &prj, &an, &prj.pages[last], level, &frame);
@@ -557,7 +557,7 @@ fn only_circuits_of_the_legend_are_coloured() {
 #[test]
 fn a_point_of_the_page_is_a_point_of_the_plant() {
     let (prj, level) = office();
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     let i = prj.pages.len() - 1;
     let map = page_map(&prj, &an, i).unwrap();
     // A corner of a room lies on the page where its wall is drawn, and back.
@@ -574,5 +574,5 @@ fn a_point_of_the_page_is_a_point_of_the_plant() {
     assert!(page_map(&prj, &an, 0).is_none() || matches!(prj.pages[0].kind, PageKind::InstallationPlan(_)));
     let mut empty = prj.clone();
     empty.layout.enclosures.retain(|e| e.level != level);
-    assert!(page_map(&empty, &Analysis::with_builtin(&empty), i).is_none());
+    assert!(page_map(&empty, &Analysis::build(&empty), i).is_none());
 }

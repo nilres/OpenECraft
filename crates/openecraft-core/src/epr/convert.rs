@@ -10,7 +10,7 @@ use crate::frame::{Labels, Paper, PlotFrame};
 use crate::geom::{p, P};
 use crate::model::document::Document;
 use crate::model::forms::{Form, FormItem, Show};
-use crate::model::structure::{Aspect, Entry};
+use crate::model::structure::Aspect;
 use crate::model::symlib::{UserPin, UserSymbol};
 use crate::model::*;
 use crate::structure;
@@ -1273,7 +1273,7 @@ impl<'a> Converter<'a> {
             let name = plant.name.trim();
             let description = name.strip_prefix('=').map_or(name, |rest| rest.split_once(char::is_whitespace).map_or("", |(_, d)| d.trim()));
             if !description.is_empty() {
-                self.prj.structures.entries.push(Entry { aspect: Aspect::Function, id: function.clone(), description: description.to_string() });
+                self.prj.structures.define(Aspect::Function, function, description);
             }
         }
         self.functions = functions;
@@ -1282,9 +1282,9 @@ impl<'a> Converter<'a> {
         }
         self.assign_roles();
         self.pair_references();
-        for pi in 0..file.plants.len() {
+        for (pi, plant) in file.plants.iter().enumerate() {
             let mut names = BTreeSet::new();
-            for si in 0..file.plants[pi].sheets.len() {
+            for si in 0..plant.sheets.len() {
                 if let Some(page) = self.page((pi, si), &mut names) {
                     self.prj.pages.push(page);
                 }

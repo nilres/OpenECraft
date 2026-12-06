@@ -200,7 +200,6 @@ Date (YYYY-MM-DD)	Data (AAAA-MM-DD)
 Date of the acceptance	Data da aceitação
 Default property values	Valores padrão das propriedades
 Default symbol key	Chave do símbolo padrão
-Default value	Valor padrão
 Define the identifiers in use (default: true)	Definir os identificadores em uso (padrão: true)
 Defines a reusable project function definition or changes it	Define uma definição de função de projeto reutilizável ou a altera
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Define um identificador de estrutura ou um código de um aspecto de página (tipo de documento) ou altera sua descrição
@@ -313,7 +312,7 @@ Figure	Indicador
 File to write (xlsx)	Arquivo a gravar (xlsx)
 Files cannot be written here: leave out the path to get the content	Não é possível gravar arquivos aqui: omita o caminho para obter o conteúdo
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Localiza e substitui texto em uma coluna de todas as linhas (filtradas); sem texto a localizar, a coluna é preenchida com a substituição
-Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions	Localiza texto em todo o projeto: páginas, identificadores de dispositivo, textos de função, textos livres, números de fio, bornes, cabos, peças, descrições
+Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Localiza texto em todo o projeto: páginas, identificadores de dispositivo, textos de função, textos livres, números de fio, bornes, cabos, peças, descrições e os valores das propriedades definidas
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Localiza o menor tamanho padrão de um sistema de gabinete que comporta o layout e o aplica
 Fingerprint of the message as shown by check	Impressão digital da mensagem conforme mostrada por check
 First address of the subnet, e.g. 192.168.0.0	Primeiro endereço da sub-rede, por exemplo, 192.168.0.0
@@ -683,7 +682,7 @@ Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma orde
 Only shows what would change	Somente mostra o que mudaria
 Only the pages of this work area (list_structure)	Apenas as páginas desta área de trabalho (list_structure)
 Only these identifying letters (separated by commas, e.g. K,Q)	Somente estas letras de identificação (separadas por vírgulas, por exemplo, K,Q)
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description	Somente estes tipos, separados por vírgulas: page, device, function_text, text, wire_number, terminal, cable, part, description
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Somente estes tipos, separados por vírgulas: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Somente estes tipos, separados por vírgulas: page, function_text, text, description
 Only these pages (names separated by commas)	Somente estas páginas (nomes separados por vírgulas)
 Only this part number	Somente este número de peça
@@ -718,7 +717,6 @@ Page name (default: next number)	Nome da página (padrão: próximo número)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Página do destino: full (padrão) ou local (número na seção se ambas as páginas estiverem na mesma seção)
 Page template (list_page_templates) instead of kind	Modelo de página (list_page_templates) em vez de kind
 Page {} is generated and cannot be edited	A página {} é gerada e não pode ser editada
-Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Páginas com sufixo (3.a) continuam subpáginas da página anterior (padrão true)
 Panel layout checks	Verificações do layout do painel
 Panel manufacturing	Fabricação de painéis
@@ -1064,6 +1062,7 @@ The message text, kept for the list of accepted messages	O texto da mensagem, ma
 The name must not be empty	O nome não pode ficar vazio
 The number of copies must be between 1 and 100	O número de cópias deve estar entre 1 e 100
 The number of cores must be from 1 to 60	O número de veias deve estar entre 1 e 60
+The page is released	A página está liberada
 The plinth height must not be negative	A altura da base não pode ser negativa
 The plot frame {} is in use	A moldura de plotagem {} está em uso
 The plugin program did not answer within {} s and was stopped	O programa do plug-in não respondeu em {} s e foi interrompido
@@ -1255,7 +1254,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc ou xlpe
 sequential, page_column, potential or format	sequential, page_column, potential ou format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium ou plastic
-text, multiline, integer, number, bool, choice, date or link (default text)	text, multiline, integer, number, bool, choice, date ou link (padrão text)
+text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link ou quantity (padrão text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt ou it
 too long	longo demais
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (padrão), ladder, trunking, conduit, drag_chain, buried ou free
@@ -1287,7 +1286,6 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is the source language	{} é o idioma de origem
 {} must be at least {}	{} deve ser pelo menos {}
 {} must be between {} and {}	{} deve estar entre {} e {}
-{} must not be negative	{} não pode ser negativo
 {} of job {} changed since the hand-off	{} da ordem {} foi alterado desde a entrega
 {} segments need {} bends	{} trechos precisam de {} dobras
 {} would stand outside the room {}	{} ficaria fora da sala {}

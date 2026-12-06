@@ -4,14 +4,16 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use openecraft_core::block_format;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
 use openecraft_core::model::*;
 use openecraft_core::parts::FnKind;
-use openecraft_core::properties::{self, DataType, Group, Library, Object, ObjectClass, Origin, PropDef};
+use openecraft_core::properties::{self, DataType, Group, Library, Object, ObjectClass, Origin, OverrideLevel, PropDef};
 use openecraft_core::props::{self, Scheme};
 use openecraft_core::symbols::{self, Anchor};
+use openecraft_core::units::UnitGroup;
 use egui::RichText;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -42,6 +44,8 @@ pub struct GridState {
     /// Value key and text being edited (taken over when the field loses focus).
     editing: Option<(String, String)>,
     error: Option<String>,
+    /// Unit symbol the value of a quantity property is shown and typed in, by value key.
+    units: std::collections::HashMap<String, String>,
 }
 
 #[derive(Default)]
@@ -51,8 +55,8 @@ pub struct PropertiesUi {
     filter: String,
     class: Option<ObjectClass>,
     group: Option<Group>,
-    /// User defined property being edited (new or existing) with its choices as text.
-    draft: Option<(PropDef, String)>,
+    /// User defined property being edited (new or existing).
+    draft: Option<Draft>,
     function: String,
     function_filter: String,
     scheme: String,
@@ -62,6 +66,16 @@ pub struct PropertiesUi {
     pub device_grid: GridState,
     pub function_grid: GridState,
     values_grid: GridState,
+}
+
+/// A definition being edited with the fields that are typed as text.
+#[derive(Clone, Default)]
+struct Draft {
+    def: PropDef,
+    /// Values of a selection list separated by commas.
+    choices: String,
+    /// `min..max`, either side may be empty.
+    bounds: String,
 }
 
 enum Action {
@@ -92,7 +106,7 @@ impl App {
                 }
             });
             ui.separator();
-            let prj = &mut self.session.prj;
+            let prj = self.session.prj.legacy_mut();
             match st.tab {
                 Tab::Definitions => definitions_tab(ui, prj, st, &mut action),
                 Tab::Functions => functions_tab(ui, prj, st, &mut action),
@@ -103,11 +117,12 @@ impl App {
         match action {
             Some(Action::Import) => self.io.open(ctx, Purpose::PropertyLibrary),
             Some(Action::Export) => {
-                let json = self.session.prj.property_db.to_json();
+                // The values set for this project stay with it, out of the shared file.
+                let json = self.session.prj.property_db.for_export().to_json();
                 self.export(ctx, "properties.json".into(), (tr("OpenECraft property library"), "json"), json);
             }
             Some(Action::Reapply(name)) => {
-                let n = props::reapply(&mut self.session.prj, &name);
+                let n = props::reapply(self.session.prj.legacy_mut(), &name);
                 self.notify(ctx, tr_fmt!("Scheme placed again at {} symbols", n));
             }
             Some(Action::Removed(n)) => self.notify(ctx, tr_fmt!("Property removed with {} values", n)),
@@ -119,7 +134,7 @@ impl App {
     pub(super) fn import_property_library(&mut self, ctx: &egui::Context, text: &str) {
         match Library::from_json(text) {
             Ok(lib) => {
-                let n = self.session.prj.property_db.merge(lib);
+                let n = properties::merge_library(self.session.prj.legacy_mut(), lib);
                 self.notify(ctx, tr_fmt!("Imported {} entries of the property library", n));
             }
             Err(e) => self.notify_error(ctx, e),
@@ -146,19 +161,18 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
         });
         if icons::text_button(ui, Icon::Plus, tr("User defined property")).clicked() {
             let class = st.class.filter(|c| *c != ObjectClass::Part).unwrap_or_default();
-            st.draft = Some((PropDef { key: "user.".into(), class, group: Group::User, ..Default::default() }, String::new()));
+            st.draft = Some(Draft { def: PropDef { key: "user.".into(), class, group: Group::User, kinds: vec![class], ..Default::default() }, ..Default::default() });
         }
     });
     let total: usize = properties::all_defs(prj).count();
     let values: usize = properties::all_defs(prj).map(|d| d.value_keys().len()).sum();
     ui.weak(tr_fmt!("{} property definitions with {} values including the indexed ones", total, values));
-    if let Some((draft, choices)) = &mut st.draft {
-        egui::Frame::group(ui.style()).show(ui, |ui| draft_editor(ui, prj, draft, choices));
-        let (draft, choices) = st.draft.clone().unwrap_or_default();
+    if let Some(draft) = &mut st.draft {
+        egui::Frame::group(ui.style()).show(ui, |ui| draft_editor(ui, prj, draft));
+        let draft = st.draft.clone().unwrap_or_default();
         ui.horizontal(|ui| {
             if ui.button(tr("Save")).clicked() {
-                let d = PropDef { choices: choices.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect(), ..draft };
-                match properties::define(prj, d) {
+                match draft_definition(draft).and_then(|d| properties::define(prj, d)) {
                     Ok(()) => st.draft = None,
                     Err(e) => *action = Some(Action::Error(e)),
                 }
@@ -209,9 +223,12 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
             }
         });
     });
-    if let Some(d) = edit {
-        let choices = d.choices.join(", ");
-        st.draft = Some((d, choices));
+    if let Some(mut d) = edit {
+        open_kinds(&mut d);
+        if d.ty == DataType::Quantity {
+            d.default = d.format(&d.default);
+        }
+        st.draft = Some(Draft { choices: d.choices.join(", "), bounds: d.bounds.map(|b| b.text()).unwrap_or_default(), def: d });
     }
     if let Some(key) = remove {
         match properties::undefine(prj, &key) {
@@ -221,8 +238,40 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
     }
 }
 
-fn draft_editor(ui: &mut egui::Ui, prj: &Project, d: &mut PropDef, choices: &mut String) {
+/// The definition a draft stands for: the typed fields parsed, a single kind left out.
+fn draft_definition(draft: Draft) -> Result<PropDef, String> {
+    let Draft { mut def, choices, bounds } = draft;
+    def.choices = choices.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect();
+    def.bounds = properties::parse_bounds(&bounds)?;
+    if def.kinds == [def.class] {
+        def.kinds.clear();
+    }
+    Ok(def)
+}
+
+/// A new object class takes the place of the old one among the kinds the property applies to.
+fn change_class(d: &mut PropDef, old: ObjectClass) {
+    if d.class != old {
+        if let Some(at) = d.kinds.iter().position(|k| *k == old) {
+            d.kinds.remove(at);
+            if !d.kinds.contains(&d.class) {
+                d.kinds.insert(at, d.class);
+            }
+        }
+    }
+}
+
+/// A draft shows the kinds as the checkboxes: an empty list means the class alone.
+fn open_kinds(d: &mut PropDef) {
+    if d.kinds.is_empty() {
+        d.kinds.push(d.class);
+    }
+}
+
+fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
+    let Draft { def: d, choices, bounds } = draft;
     let exists = prj.property_db.properties.iter().any(|x| x.key == d.key);
+    let class_before = d.class;
     egui::Grid::new("pdb_draft").num_columns(4).show(ui, |ui| {
         ui.label(tr("Key"));
         ui.add_enabled(!exists, egui::TextEdit::singleline(&mut d.key).desired_width(160.0).font(egui::TextStyle::Monospace));
@@ -235,6 +284,7 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, d: &mut PropDef, choices: &mut
                 ui.selectable_value(&mut d.class, c, c.title());
             }
         });
+        change_class(d, class_before);
         ui.label(tr("Group"));
         egui::ComboBox::from_id_salt("draft_group").selected_text(d.group.title()).show_ui(ui, |ui| {
             for g in Group::ALL {
@@ -242,14 +292,54 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, d: &mut PropDef, choices: &mut
             }
         });
         ui.end_row();
+        ui.label(tr("Applies to"));
+        ui.horizontal_wrapped(|ui| {
+            for c in ObjectClass::ALL.into_iter().filter(|c| *c != ObjectClass::Part) {
+                let mut on = d.kinds.contains(&c);
+                if ui.checkbox(&mut on, c.title()).changed() {
+                    if on {
+                        d.kinds.push(c);
+                    } else {
+                        d.kinds.retain(|k| *k != c);
+                    }
+                }
+            }
+        });
+        ui.end_row();
         ui.label(tr("Type"));
         egui::ComboBox::from_id_salt("draft_type").selected_text(d.ty.title()).show_ui(ui, |ui| {
-            for t in DataType::ALL {
+            for t in DataType::ALL.into_iter().chain([DataType::Quantity]) {
                 ui.selectable_value(&mut d.ty, t, t.title());
             }
         });
-        ui.label(tr("Unit"));
-        ui.add(egui::TextEdit::singleline(&mut d.unit).desired_width(60.0));
+        if d.ty == DataType::Quantity {
+            let group = d.unit_group();
+            ui.horizontal(|ui| {
+                egui::ComboBox::from_id_salt("draft_unit_group").selected_text(group.map_or("–", |g| g.name())).show_ui(ui, |ui| {
+                    for g in UnitGroup::ALL {
+                        if ui.selectable_label(group == Some(*g), g.name()).clicked() && group != Some(*g) {
+                            d.unit_group = g.key().to_string();
+                            d.unit = g.base().symbol.to_string();
+                        }
+                    }
+                });
+                if let Some(g) = group {
+                    egui::ComboBox::from_id_salt("draft_unit")
+                        .selected_text(d.unit.as_str())
+                        .width(60.0)
+                        .show_ui(ui, |ui| {
+                            for u in g.units() {
+                                ui.selectable_value(&mut d.unit, u.symbol.to_string(), u.symbol);
+                            }
+                        })
+                        .response
+                        .on_hover_text(tr("Display unit; values are stored in SI"));
+                }
+            });
+        } else {
+            ui.label(tr("Unit"));
+            ui.add(egui::TextEdit::singleline(&mut d.unit).desired_width(60.0));
+        }
         ui.end_row();
         ui.label(tr("Indices"));
         ui.add(egui::DragValue::new(&mut d.indices).range(0..=500).clamp_existing_to_range(false)).on_hover_text(tr("0 = a single value; otherwise values [1] … [n]"));
@@ -261,9 +351,63 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, d: &mut PropDef, choices: &mut
             ui.text_edit_singleline(choices).on_hover_text(tr("Values separated by commas"));
             ui.end_row();
         }
+        if matches!(d.ty, DataType::Integer | DataType::Real | DataType::Quantity) {
+            ui.label(tr("Bounds"));
+            ui.add(egui::TextEdit::singleline(bounds).hint_text(tr("min..max")).desired_width(120.0)).on_hover_text(tr("Smallest and largest value as min..max, either side may be left out"));
+            ui.end_row();
+        }
+        ui.label(tr("Pattern"));
+        ui.add(egui::TextEdit::singleline(&mut d.pattern).desired_width(160.0)).on_hover_text(tr("Regular expression a value has to match"));
         ui.label(tr("Description"));
         ui.text_edit_singleline(&mut d.description);
         ui.end_row();
+        ui.label(tr("Values may be set for")).on_hover_text(tr("The levels at which a value may be set: for the project, in a function definition, for a single object"));
+        ui.horizontal(|ui| {
+            let mut levels: Vec<OverrideLevel> = OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).collect();
+            let before = levels.clone();
+            for l in OverrideLevel::ALL {
+                let mut on = levels.contains(&l);
+                if ui.checkbox(&mut on, tr(l.title())).changed() {
+                    levels.retain(|x| *x != l);
+                    if on {
+                        levels.push(l);
+                    }
+                }
+            }
+            if levels != before {
+                d.override_levels = OverrideLevel::stored(levels.iter().map(|l| l.key().to_string()).collect());
+            }
+        });
+        ui.end_row();
+        // A block property keeps its format when it is saved here; the format is written
+        // through the command line and MCP until the format dialog exists.
+        if !d.format.is_empty() {
+            ui.label(tr("Format"));
+            ui.add(egui::Label::new(RichText::new(d.format.text.as_str()).monospace().weak()).truncate());
+            ui.end_row();
+            // The sizes of the sets scan the whole project: kept for a second, not per frame.
+            let sizes = {
+                let (now, id) = (ui.input(|i| i.time), egui::Id::unique("block_format_set_sizes"));
+                match ui.data(|m| m.get_temp::<(f64, block_format::SetSizes)>(id)).filter(|(at, _)| now - at < 1.0) {
+                    Some((_, sizes)) => sizes,
+                    None => {
+                        let sizes = block_format::SetSizes::of(prj);
+                        ui.data_mut(|m| m.insert_temp(id, (now, sizes)));
+                        sizes
+                    }
+                }
+            };
+            if let Some(steps) = block_format::cost_with(d, &sizes) {
+                ui.label(tr("Estimated steps"));
+                let mut text = RichText::new(steps.to_string());
+                if steps > block_format::EXPENSIVE_STEPS {
+                    text = text.color(ui.visuals().warn_fg_color);
+                }
+                let limits = (block_format::EXPENSIVE_STEPS, openecraft_core::format_lang::DEFAULT_BUDGET);
+                ui.label(text).on_hover_text(tr_fmt!("A format of more than {} steps is slow; one may take at most {}", limits.0, limits.1));
+                ui.end_row();
+            }
+        }
     });
 }
 
@@ -394,6 +538,8 @@ fn function_details(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi,
                 }
                 if pd.as_ref().is_some_and(|d| d.check(v).is_err()) {
                     r.on_hover_text(tr("Invalid value"));
+                } else if let Some(d) = pd.as_ref().filter(|d| !v.trim().is_empty() && !d.allows(OverrideLevel::Function)) {
+                    r.on_hover_text(tr_fmt!("{} cannot be changed for a function definition", d.title()));
                 }
             }
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -406,7 +552,7 @@ fn function_details(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi,
         def.defaults.remove(&k);
     }
     let d2 = def.clone();
-    if let Some(k) = key_picker(ui, prj, &classes, true, tr("➕ Default value")) {
+    if let Some(k) = key_picker_at(ui, prj, &classes, true, Some(OverrideLevel::Function), tr("➕ Default value")) {
         if let Some(def) = prj.property_db.functions.iter_mut().find(|f| f.key == d2.key) {
             def.defaults.entry(k).or_default();
         }
@@ -481,6 +627,7 @@ fn schemes_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, acti
         }
         let titles: Vec<String> = scheme.entries.iter().map(|e| properties::def(prj, &e.key).map(|d| d.title_of(&e.key)).unwrap_or_else(|| e.key.clone())).collect();
         let added = key_picker(ui, prj, &classes, false, tr("➕ Property"));
+        let layer_names: Vec<String> = prj.layers.iter().map(|l| l.name.clone()).collect();
         let Some(s) = prj.property_db.schemes.iter_mut().find(|s| s.name == scheme.name) else { return };
         ui.horizontal(|ui| {
             ui.label(tr("Description"));
@@ -510,6 +657,8 @@ fn schemes_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, acti
             let y = s.entries.iter().map(|e| e.offset.y + 2.8).fold(0.0, f32::max);
             s.entries.push(PlacedProp { key: k, offset: openecraft_core::geom::p(0.0, y), ..Default::default() });
         }
+        super::arrangement_ui::arranged(ui, "scheme_pin_labels", tr("Connection point designations"), &mut s.pin_labels, true, &layer_names);
+        super::arrangement_ui::arranged(ui, "scheme_contact_image", tr("Contact image"), &mut s.contact_image, false, &layer_names);
         ui.weak(tr("Positions are relative to the lower right corner of the symbol."));
         ui.horizontal(|ui| {
             if ui.button(tr("Place again at all symbols using it")).clicked() {
@@ -645,20 +794,27 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
     ui.label(&name).on_hover_text(&hover);
     let origin = properties::origin(prj, obj, k);
-    if d.read_only || d.class == ObjectClass::Part {
+    // A block property whose format gives the value: shown, with why it failed if it did.
+    if d.read_only || d.class == ObjectClass::Part || !d.editable() {
         let v = properties::display(prj, obj, k);
+        let failure = if d.format.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
         ui.horizontal(|ui| {
             ui.set_min_width(VALUE_WIDTH);
             if v.is_empty() {
                 ui.weak("–");
             } else {
-                ui.add(egui::Label::new(v).truncate());
+                let shown = ui.add(egui::Label::new(v).truncate());
+                if let Some(message) = failure {
+                    shown.on_hover_text(message);
+                }
             }
         });
         return;
     }
     let own = if d.field { properties::get(prj, obj, k) } else { properties::stored(prj, obj, k).unwrap_or_default().to_string() };
     let inherited = if own.is_empty() && !d.field { properties::display(prj, obj, k) } else { String::new() };
+    // A block property that may be overridden shows the failure of its format as the hint.
+    let failure = if d.format.is_empty() || !own.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
     let mut commit = None;
     ui.horizontal(|ui| {
         ui.set_min_width(VALUE_WIDTH);
@@ -692,11 +848,15 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
                 }
             }
             _ => {
+                let group = if d.ty == DataType::Quantity { d.unit_group() } else { None };
+                let unit = st.units.get(k).cloned().unwrap_or_default();
+                // A quantity is stored in SI: the field holds its number in the unit of the chooser.
+                let shown_own = if group.is_some() { d.edit_text(&own, &unit) } else { own.clone() };
                 let mut text = match &st.editing {
                     Some((ek, t)) if ek == k => t.clone(),
-                    _ => own.clone(),
+                    _ => shown_own.clone(),
                 };
-                let hint = if inherited.is_empty() { RichText::new(&d.unit) } else { RichText::new(&inherited) };
+                let hint = if inherited.is_empty() && group.is_none() { RichText::new(&d.unit) } else { RichText::new(&inherited) };
                 let edit = if d.ty == DataType::MultiLine {
                     egui::TextEdit::multiline(&mut text).desired_rows(2)
                 } else {
@@ -705,26 +865,49 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
                 let r = ui.add(edit.hint_text(hint).desired_width(150.0));
                 let r = match origin {
                     Origin::FunctionDefinition => r.on_hover_text(tr("From the function definition")),
-                    Origin::Default => r.on_hover_text(tr("Default (part data or definition)")),
+                    Origin::Part => r.on_hover_text(tr("From the part data")),
+                    Origin::Project => r.on_hover_text(tr("Set for the project")),
+                    Origin::Default => r.on_hover_text(tr("Default of the definition")),
                     _ => r,
+                };
+                let r = match &failure {
+                    Some(message) => r.on_hover_text(message.as_str()),
+                    None => r,
                 };
                 if r.changed() {
                     st.editing = Some((k.to_string(), text.clone()));
                 }
                 if r.lost_focus() {
                     if let Some((_, t)) = st.editing.take_if(|(ek, _)| ek == k) {
-                        if t != own {
-                            commit = Some(t);
+                        if t != shown_own {
+                            commit = Some(d.entry_text(&t, &unit));
                         }
                     }
                 }
+                if let Some(g) = group {
+                    let shown = d.view_unit(&unit).map_or("", |u| u.symbol);
+                    egui::ComboBox::from_id_salt(("pvunit", k)).selected_text(shown).width(54.0).show_ui(ui, |ui| {
+                        for u in g.units() {
+                            if ui.selectable_label(u.symbol == shown, u.symbol).clicked() {
+                                st.units.insert(k.to_string(), u.symbol.to_string());
+                            }
+                        }
+                    });
+                }
             }
         }
-        if !d.unit.is_empty() && !matches!(d.ty, DataType::Bool | DataType::Choice) {
+        if !d.unit.is_empty() && !matches!(d.ty, DataType::Bool | DataType::Choice) && d.unit_group().is_none() {
             ui.weak(&d.unit);
         }
-        if origin == Origin::Stored && !d.field && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
-            commit = Some(String::new());
+        if origin == Origin::Stored && !d.field {
+            if properties::overridden(prj, obj, k) {
+                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("Overridden: inherited value is {}", d.format(&properties::inherited(prj, obj, k).unwrap_or_default())));
+                if icons::button(ui, Icon::Undo, tr("Reset to inherited")).clicked() {
+                    commit = Some(String::new());
+                }
+            } else if icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
+                commit = Some(String::new());
+            }
         }
     });
     if let Some(v) = commit {
@@ -735,6 +918,11 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
 /// Menu that offers the property keys of some object classes; returns the chosen key.
 /// `editable`: only properties that can have values (function definition defaults).
 pub(super) fn key_picker(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], editable: bool, label: &str) -> Option<String> {
+    key_picker_at(ui, prj, classes, editable, None, label)
+}
+
+/// [`key_picker`] that offers only the properties whose value may be set at `level`.
+pub(super) fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], editable: bool, level: Option<OverrideLevel>, label: &str) -> Option<String> {
     let mut picked = None;
     // Stays open while the filter and index fields are used.
     let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
@@ -745,7 +933,7 @@ pub(super) fn key_picker(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClas
         let fl = f.to_lowercase();
         egui::ScrollArea::vertical().max_height(380.0).show(ui, |ui| {
             for c in classes {
-                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| d.class == *c && (!editable || (!d.read_only && !d.field)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
+                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| d.class == *c && (!editable || (!d.read_only && !d.field)) && level.is_none_or(|l| d.allows(l)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
                 if defs.is_empty() {
                     continue;
                 }
@@ -795,3 +983,6 @@ pub(super) fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id
         let _ = functions::assign(prj, symbol_id, &k);
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Voltage factors of IEC 60909-0 for low voltage (tolerance ±10 %).
 const C_MAX: f32 = 1.1;
-const C_MIN: f32 = 0.95;
+pub const C_MIN: f32 = 0.95;
 /// Reactance of a conductor, Ω/m.
 const X_CABLE: f32 = 0.08e-3;
 /// Locked-rotor to rated current and peak factor of low-voltage motors

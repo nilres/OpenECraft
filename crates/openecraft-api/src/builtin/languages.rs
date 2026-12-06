@@ -2,8 +2,8 @@
 //! translation dictionary. Output per language: `export` with `language`.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::model::Project;
 use openecraft_core::translation::{self, normalize_code};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -17,7 +17,8 @@ impl Plugin for Languages {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -29,15 +30,6 @@ pub static COMMANDS: &[Spec] = &[
         run: list_languages,
     },
     Spec {
-        name: "set_project_languages",
-        help: tr_const!("Sets the source language of the project texts and the target languages (ISO 639-1 codes)"),
-        params: &[
-            optional("source", Kind::Str, tr_const!("Language the project texts are written in, e.g. en")),
-            optional("targets", Kind::Str, tr_const!("Target languages separated by commas or blanks, e.g. de, fr")),
-        ],
-        run: set_languages,
-    },
-    Spec {
         name: "list_dictionary",
         help: tr_const!("Lists the translation dictionary of the project texts (source line and translations)"),
         params: &[
@@ -46,7 +38,20 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: list_dictionary,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "set_project_languages",
+        help: tr_const!("Sets the source language of the project texts and the target languages (ISO 639-1 codes)"),
+        params: &[
+            optional("source", Kind::Str, tr_const!("Language the project texts are written in, e.g. en")),
+            optional("targets", Kind::Str, tr_const!("Target languages separated by commas or blanks, e.g. de, fr")),
+        ],
+        run: set_languages,
+    },
+    CtxSpec {
         name: "set_translation",
         help: tr_const!("Sets the translation of a line of the project texts (empty removes it)"),
         params: &[
@@ -56,7 +61,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_translation,
     },
-    Spec {
+    CtxSpec {
         name: "collect_texts",
         help: tr_const!("Adds all lines of the project texts to the dictionary, optionally removing entries no longer used"),
         params: &[optional("remove_unused", Kind::Bool, tr_const!("Also remove entries the project no longer uses"))],
@@ -82,19 +87,21 @@ fn list_languages(prj: &mut Project, _: &Args) -> Result<Value, String> {
     list(prj)
 }
 
-fn set_languages(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let source = a.str("source").map(code).transpose()?;
-    let targets = a.str("targets").map(|t| crate::builtin::common::words(t).into_iter().map(code).collect::<Result<Vec<_>, _>>()).transpose()?;
-    if let Some(src) = source {
-        prj.languages.source = src;
-    }
-    if let Some(mut t) = targets {
-        t.dedup();
-        prj.languages.targets = t;
-    }
-    let src = prj.languages.source.clone();
-    prj.languages.targets.retain(|l| *l != src);
-    list(prj)
+fn set_languages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let source = a.str("source").map(code).transpose()?;
+        let targets = a.str("targets").map(|t| crate::builtin::common::words(t).into_iter().map(code).collect::<Result<Vec<_>, _>>()).transpose()?;
+        if let Some(src) = source {
+            prj.languages.source = src;
+        }
+        if let Some(mut t) = targets {
+            t.dedup();
+            prj.languages.targets = t;
+        }
+        let src = prj.languages.source.clone();
+        prj.languages.targets.retain(|l| *l != src);
+        list(prj)
+    })
 }
 
 fn list_dictionary(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -114,25 +121,29 @@ fn list_dictionary(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(entries))
 }
 
-fn set_translation(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let lang = code(a.req("language"))?;
-    if lang == prj.languages.source {
-        return Err(tr_fmt!("{} is the source language", lang));
-    }
-    if !prj.languages.targets.contains(&lang) {
-        prj.languages.targets.push(lang.clone());
-    }
-    translation::set(prj, a.req("text"), &lang, a.req("translation"));
-    list(prj)
+fn set_translation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let lang = code(a.req("language"))?;
+        if lang == prj.languages.source {
+            return Err(tr_fmt!("{} is the source language", lang));
+        }
+        if !prj.languages.targets.contains(&lang) {
+            prj.languages.targets.push(lang.clone());
+        }
+        translation::set(prj, a.req("text"), &lang, a.req("translation"));
+        list(prj)
+    })
 }
 
-fn collect_texts(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let added = translation::collect(prj);
-    let removed = if a.flag("remove_unused") { translation::remove_unused(prj) } else { 0 };
-    let mut v = list(prj)?;
-    v["added"] = added.into();
-    v["removed"] = removed.into();
-    Ok(v)
+fn collect_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let added = translation::collect(prj);
+        let removed = if a.flag("remove_unused") { translation::remove_unused(prj) } else { 0 };
+        let mut v = list(prj)?;
+        v["added"] = added.into();
+        v["removed"] = removed.into();
+        Ok(v)
+    })
 }
 
 #[cfg(test)]

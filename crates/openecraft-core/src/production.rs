@@ -1436,7 +1436,7 @@ pub struct Twin {
 
 /// The wires ending at each connection point, to tell which of them share a twin
 /// ferrule: the termination of a wire end with all it depends on.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,

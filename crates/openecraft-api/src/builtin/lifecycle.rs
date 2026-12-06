@@ -2,7 +2,7 @@
 //! as check, report and a command that changes devices over to the successors.
 
 use crate::params::{optional, Args, Kind};
-use crate::{Registry, Table};
+use crate::{Ctx, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
 use openecraft_core::issue::{Issue, Severity};
@@ -31,7 +31,7 @@ impl Plugin for PartLifecycle {
                 }
                 Ok(table)
             })
-            .command(
+            .command_ctx(
                 "use_successor_parts",
                 tr_const!("Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)"),
                 vec![optional("number", Kind::Str, tr_const!("Only this part number"))],
@@ -70,30 +70,32 @@ fn issues(prj: &Project) -> Vec<Issue> {
     out
 }
 
-fn use_successors(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let only = a.str("number");
-    let mut changed = Vec::new();
-    let mut missing = Vec::new();
-    for (number, _, successor, devices) in affected(prj) {
-        if only.is_some_and(|n| n != number) || successor.is_empty() {
-            continue;
-        }
-        if !prj.parts.iter().any(|p| p.number == successor) {
-            missing.push(successor);
-            continue;
-        }
-        for tag in devices {
-            if let Some(d) = prj.devices.get_mut(&tag) {
-                for r in d.parts.iter_mut().filter(|r| r.number == number) {
-                    r.number = successor.clone();
+fn use_successors(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let only = a.str("number");
+        let mut changed = Vec::new();
+        let mut missing = Vec::new();
+        for (number, _, successor, devices) in affected(prj) {
+            if only.is_some_and(|n| n != number) || successor.is_empty() {
+                continue;
+            }
+            if !prj.parts.iter().any(|p| p.number == successor) {
+                missing.push(successor);
+                continue;
+            }
+            for tag in devices {
+                if let Some(d) = prj.devices.get_mut(&tag) {
+                    for r in d.parts.iter_mut().filter(|r| r.number == number) {
+                        r.number = successor.clone();
+                    }
+                    changed.push(json!({ "device": tag, "old": number, "new": successor }));
                 }
-                changed.push(json!({ "device": tag, "old": number, "new": successor }));
             }
         }
-    }
-    missing.sort();
-    missing.dedup();
-    Ok(json!({ "changed": changed, "missing_successors": missing }))
+        missing.sort();
+        missing.dedup();
+        Ok(json!({ "changed": changed, "missing_successors": missing }))
+    })
 }
 
 #[cfg(test)]

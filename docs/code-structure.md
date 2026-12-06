@@ -44,7 +44,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-core/src/singleline.rs` | Single-line / multi-line engineering: device status, checks, transformation in both directions |
 | `crates/openecraft-core/src/netlist.rs` | Connectivity analysis (nets / potentials, junctions) |
 | `crates/openecraft-core/src/index.rs` | Device and cross-reference index |
-| `crates/openecraft-core/src/reports.rs` | Reports and project check |
+| `crates/openecraft-analysis/src/reports.rs` | Built-in reports; the built-in checks are in `checks.rs` beside it |
 | `crates/openecraft-core/src/render.rs` | Backend independent page renderer (used by canvas and SVG) |
 | `crates/openecraft-canvas/src/editor.rs` | Interactive canvas (tools, hit testing, pan/zoom) |
 | `openecraft/src/frame_stats.rs` | Frame time and frames per second for the title bar |
@@ -73,10 +73,12 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-core/src/revision.rs` | Revisions: page snapshots, change detection, revision names, approval workflow |
 | `crates/openecraft-core/src/compare.rs` | Baselines, project comparison and taking differences over |
 | `crates/openecraft-core/src/review.rs` | Comments, redline / greenline markup, approvals, change requests (merged without locks) |
-| `crates/openecraft-core/src/pdf.rs` / `dxf.rs` | PDF and DXF export (through the `render::Draw` trait) |
+| `crates/openecraft-formats/src/pdf.rs` / `crates/openecraft-core/src/dxf.rs` | PDF and DXF export (through the `render::Draw` trait) |
+| `crates/openecraft-formats/src/simulation.rs` | The pages of a running simulation with their live state as PDF (as SVG in `openecraft_core::simulation::snapshot`) |
 | `crates/openecraft-core/src/dxf_import.rs` | DXF import as a schematic page |
-| `crates/openecraft-core/src/dwg.rs` | DWG export and import (converted from / to DXF with `acadrust`) |
-| `crates/openecraft-core/src/export3d.rs` | 3D scene of the panel layout, glTF, STEP, IGES, IFC, JT, Parasolid and SolidCraft export |
+| `crates/openecraft-formats/src/dwg.rs` | DWG export and import (converted from / to DXF with `acadrust`) |
+| `crates/openecraft-core/src/export3d.rs` | 3D scene of the panel layout |
+| `crates/openecraft-formats/src/export3d.rs` | glTF, STEP, IGES, IFC, JT, Parasolid and SolidCraft export of the scene |
 | `crates/openecraft-core/src/solidcraft.rs` | SolidCraft designs (`.sc`): container, design JSON, meshes and the model cache read (bodies placed by their components), meshes written as a design |
 | `crates/openecraft-parts/src/ifc.rs` | IFC import of part models (small STEP physical file reader) |
 | `crates/openecraft-parts/src/bmecat.rs` | BMEcat catalog import with ETIM / eCl@ss features (small XML reader in `xml.rs`) |

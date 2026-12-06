@@ -44,3 +44,18 @@ fn the_pinout_and_flat_cables_are_commands() {
     assert!(run(&mut s, "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20", "side": "top" })).unwrap_err().contains("Unknown side"));
     assert!(run(&mut s, "get_pinout", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
 }
+
+#[test]
+fn connecting_a_flat_cable_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let mut s = new_session();
+    for (i, x) in [100, 120].into_iter().enumerate() {
+        let label = (i + 1).to_string();
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": x, "y": 100, "tag": "-X20", "label": label })).unwrap();
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 80], [x, 96]] })).unwrap();
+    }
+    s.project_mut().unwrap().devices.entry("-X20".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: "GEN.CON-IDC-10F".into(), count: 1, total: false });
+    s.project_mut().unwrap().cables.push(openecraft_core::model::Cable { id: 77, tag: "-W20".into(), cores: "1 2 3 4 5 6 7 8 9 10".into(), part: "GEN.CBL-FLAT-10".into(), ..Default::default() });
+    let (p, _) = setup();
+    step(&p, s.project().unwrap(), "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20" }), true, &[]);
+}

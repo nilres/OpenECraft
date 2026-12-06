@@ -91,3 +91,28 @@ fn bonding_outlines_and_accessories() {
     run(&mut s, "field_remove", json!({ "what": "outline", "id": "+M1" })).unwrap();
     assert!(s.project().unwrap().field.accessories.is_empty() && s.project().unwrap().field.outlines.is_empty());
 }
+
+#[test]
+fn the_field_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "field_add_node", json!({ "name": "CAB", "x": 0, "y": 0 }), true, &[]);
+    let prj = step(&p, &prj, "field_add_node", json!({ "name": "J1", "x": 20, "y": 0 }), true, &[]);
+    let prj = step(&p, &prj, "field_add_node", json!({ "name": "M", "x": 20, "y": 0, "z": 3 }), true, &[]);
+    let prj = step(&p, &prj, "field_add_node", json!({ "name": "D", "x": 0, "y": 20 }), true, &[]);
+    let prj = step(&p, &prj, "field_add_segment", json!({ "a": "CAB", "b": "J1", "name": "T1", "width": 200, "height": 60, "part": "TRAY-200" }), true, &[]);
+    let prj = step(&p, &prj, "field_add_segment", json!({ "a": "J1", "b": "M", "name": "F1", "kind": "free" }), true, &[]);
+    let prj = step(&p, &prj, "field_add_segment", json!({ "a": "CAB", "b": "D", "name": "L1", "kind": "ladder" }), true, &[]);
+    let prj = step(&p, &prj, "field_add_segment", json!({ "a": "D", "b": "J1", "name": "L2", "kind": "ladder" }), true, &[]);
+    let prj = step(&p, &prj, "field_place", json!({ "tag": "+CAB1", "node": "CAB" }), true, &[]);
+    let prj = step(&p, &prj, "field_place", json!({ "tag": "-M1", "node": "M", "drop": 1 }), true, &[]);
+    let prj = step(&p, &prj, "field_route", json!({ "cable": "-W1", "avoid": "T1" }), true, &[]);
+    let prj = step(&p, &prj, "field_rules", json!({ "reserve": 1, "cut": 1, "fill": 100 }), true, &[]);
+    let prj = step(&p, &prj, "field_add_outline", json!({ "name": "+M1", "points": [[18, -2], [22, -2], [22, 2]], "conductive": true }), true, &[]);
+    let prj = step(&p, &prj, "field_add_bond", json!({ "a": "MET", "b": "+CAB1", "cross_section": "16", "length": 5, "part": "H07V-K 16" }), true, &[]);
+    let prj = step(&p, &prj, "field_add_accessory", json!({ "cable": "-W1", "kind": "emc_gland", "part": "EMC-M25", "count": 2 }), true, &[]);
+    let id = prj.field.accessories[0].id.to_string();
+    step(&p, &prj, "field_remove", json!({ "what": "accessory", "id": id }), true, &[]);
+    step(&p, &prj, "field_remove", json!({ "what": "outline", "id": "+M1" }), true, &[]);
+    step(&p, &prj, "field_plan", json!({ "apply": true }), true, &[]);
+}

@@ -55,7 +55,7 @@ impl App {
         let hit = match input {
             ReviewInput::Comment(at) => {
                 self.editor.set_tool(Tool::Select);
-                Hit::Comment(review::add_comment(&mut self.session.prj, page, at, &user, &date, ""))
+                Hit::Comment(review::add_comment(self.session.prj.legacy_mut(), page, at, &user, &date, ""))
             }
             ReviewInput::Markup(kind, pen, a, b) => {
                 let text = if kind == MarkupKind::Text && self.review_ui.markup_text.trim().is_empty() {
@@ -64,7 +64,7 @@ impl App {
                     self.review_ui.markup_text.clone()
                 };
                 let text = if kind == MarkupKind::Text { text } else { String::new() };
-                Hit::Markup(review::add_markup(&mut self.session.prj, review::Markup { page, kind, pen, a, b, text, author: user, date, ..Default::default() }))
+                Hit::Markup(review::add_markup(self.session.prj.legacy_mut(), review::Markup { page, kind, pen, a, b, text, author: user, date, ..Default::default() }))
             }
         };
         self.review_ui.selected = Some(hit);
@@ -170,7 +170,7 @@ impl App {
 
     fn update_markup(&mut self, mut m: review::Markup) {
         m.bump();
-        if let Some(old) = self.session.prj.review.markups.iter_mut().find(|o| o.id == m.id) {
+        if let Some(old) = self.session.prj.legacy_mut().review.markups.iter_mut().find(|o| o.id == m.id) {
             *old = m;
         }
     }
@@ -218,7 +218,7 @@ impl App {
         }
         if edited != c {
             edited.bump();
-            if let Some(old) = self.session.prj.review.comments.iter_mut().find(|o| o.id == id) {
+            if let Some(old) = self.session.prj.legacy_mut().review.comments.iter_mut().find(|o| o.id == id) {
                 *old = edited;
             }
         }

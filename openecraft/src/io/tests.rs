@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectFolder;
 use openecraft_core::sample::demo_project;
 
 /// Empty directory for the files of one test.
@@ -50,7 +51,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     assert!(back == prj && !archive && !conv.converted());
     assert!(read_project(&dir.join("none.oecp").display().to_string(), b"").is_err());
 
-    let zip = openecraft_core::archive::archive(&prj, &Default::default());
+    let zip = openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new());
     let (back, _, archive) = read_project("demo.oecz", &zip).unwrap();
     assert!(back == prj && archive);
 }
@@ -101,6 +102,26 @@ fn the_worker_of_the_web_page_searches_with_the_module() {
     assert!(module.contains("let Some(window) = web_sys::window() else { return };"));
     // The routings of the examples come with a release build of the page.
     assert!(read("Trunk.toml").contains("command_arguments = [\"run\", \"--release\", \"-p\", \"openecraft-core\", \"--example\", \"routings\"]"));
+}
+
+#[test]
+fn project_folders_are_opened_and_saved_through_their_manifest() {
+    for purpose in [Purpose::Project, Purpose::ProjectTemplate, Purpose::Compare, Purpose::Subproject] {
+        assert!(purpose.filter().1.contains(&layout::EXT), "{purpose:?}");
+    }
+    let dir = temp_dir("io-oecproj");
+    let io = FileIo::default();
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let name = manifest.display().to_string();
+    let (back, conv, archive, tracked) = open_project(&name, &std::fs::read(&manifest).unwrap()).unwrap();
+    assert!(back == prj && !archive && !conv.converted() && tracked.is_none());
+    // Saving writes the folder, never the project over the manifest.
+    let mut ours = prj.clone();
+    ours.info.name = "Ours".into();
+    assert_eq!(write_project(&io, &name, &ours, &mut None), Ok(0));
+    assert!(ProjectFolder::open(&manifest).is_ok() && folder.load().unwrap().project.info.name == "Ours");
 }
 
 #[test]
@@ -157,7 +178,7 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert_eq!(changed, std::slice::from_ref(&page));
     assert!(folder_changed("plant/", &changed).contains(page.trim_start_matches("plant/")));
     assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
-    assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), openecraft_core::storage::folder::save_stopped());
+    assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), folder::save_stopped());
     // A project file is written whole, an archive as an archive.
     let file = WebTarget::File { handle, archive: false };
     assert!(matches!(file.write(&edited, Vec::new).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));

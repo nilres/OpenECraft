@@ -87,7 +87,7 @@ impl App {
     }
 
     fn run_plugin_command(&mut self, c: &Command, texts: &[String]) {
-        let result = form_args(&c.params, texts).and_then(|args| self.plugins.run(c, &mut self.session.prj, &args));
+        let result = form_args(&c.params, texts).and_then(|args| self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args));
         if result.is_ok() {
             self.find_ui.clear_results();
             self.unplaced_cache = Default::default();
@@ -100,6 +100,7 @@ impl App {
     }
 
     fn show_plugin_report(&mut self, name: String, title: String) {
+        self.session.analysis_now(&self.plugins);
         let table = match self.plugins.report(&name) {
             Some(r) => (r.run)(&self.session.prj, &self.session.analysis),
             None => return,

@@ -142,6 +142,7 @@ Dark	Tmavý
 Data portal	Datový portál
 Data type	Datový typ
 Date	Datum
+Default value	Výchozí hodnota
 Delete	Odstranit
 Deny	Odepřít
 Depth	Hloubka
@@ -221,6 +222,7 @@ Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Format	Formát
+Frame	Rámeček
 Frequency	Kmitočet
 Frequency converter	Frekvenční měnič
 From	Od
@@ -293,6 +295,7 @@ Languages	Jazyky
 Last change	Poslední změna
 Last changed	Poslední změna
 Last changed by	Naposledy změnil
+Layer	Vrstva
 Layers	Vrstvy
 Leave out stored baselines and wiring marks	Vynechat uložené základní verze a značky zapojení
 Left	Vlevo
@@ -310,6 +313,7 @@ Limit (%)	Mezní hodnota (%)
 Limits	Mezní hodnoty
 Line	Čára
 Linear motor	Lineární motor
+Lines	Čáry
 Link	Odkaz
 Linked	Propojeno
 Load	Spotřebič
@@ -403,6 +407,7 @@ No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
+No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 Nominal size	Jmenovitá světlost
 None	Žádné
 Not OK	Nevyhovuje
@@ -459,7 +464,6 @@ Page properties	Vlastnosti stránky
 Page templates	Šablony stránek
 Page type	Typ stránky
 Page {}	Stránka {}
-Page {} is locked	Stránka {} je uzamčena
 Page {} of {}	Stránka {} z {}
 Page {}: {}	Stránka {}: {}
 Pages	Stránky
@@ -468,6 +472,7 @@ Panel layout	Rozvržení rozváděče
 Parameter {} has the wrong type	Parametr {} má nesprávný typ
 Part	Artikl
 Part data	Data artiklu
+Part data is maintained in the parts management	Data artiklů se spravují ve správě artiklů
 Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part picture	Obrázek artiklu
@@ -554,6 +559,7 @@ Range	Rozsah
 Rated current	Jmenovitý proud
 Rated power	Jmenovitý výkon
 Rated voltage	Jmenovité napětí
+Read only	Jen pro čtení
 Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
@@ -625,6 +631,7 @@ Section	Oddíl
 Segment	Úsek
 Select	Vybrat
 Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vytvořte nový.
+Selection list	Výběrový seznam
 Sensor	Snímač
 Sensors, switches, pushbuttons	Senzory, spínače, tlačítka
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
-The page is released	Stránka je uvolněna
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The sign-in was cancelled	Přihlášení bylo zrušeno
@@ -717,6 +723,7 @@ The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Tento projekt zapsala novější verze (formát {}) a nelze jej uložit: otevřete jej v této verzi
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
 Title block	Rohové razítko
@@ -819,9 +826,11 @@ yes	ano
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
 {} mm	{} mm
+{} must not be negative	{} nesmí být záporné
 {} parts	Artikly: {}
 {} symbols	Symboly: {}
 {} users	Uživatelé: {}
+{} was written by a newer version (format {}): open it with that version	{} zapsala novější verze (formát {}): otevřete jej v této verzi
 {} wires	Vodiče: {}
 {}, together with the wire to {}	{}, společně s vodičem do {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nestojí na podlaze, zvolte artikl stojící na podlaze

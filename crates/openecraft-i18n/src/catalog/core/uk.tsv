@@ -427,7 +427,7 @@ Device list	Перелік пристроїв
 Device marker	Табличка пристрою
 Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
 Device tag {} must not contain blanks or the separators ; | ,	Позначення {} не повинно містити пробіли та роздільники ; | ,
-Device tag {} must start with -, = or +	Позначення {} має починатися з -, = або +
+Device tag {} must start with -, =, + or #	Позначення {} має починатися з -, =, + або #
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує
 Devices and connection points	Пристрої та точки підключення
@@ -1115,7 +1115,6 @@ No such object: {}	Немає такого об’єкта: {}
 No surge protective device at the supply (IEC 60364-4-44)	На вводі живлення немає пристрою захисту від перенапруг (IEC 60364-4-44)
 No template of the user is named {}	Немає шаблону користувача з назвою {}
 No terminal {}	Немає клеми {}
-No user defined property {}	Немає користувацької властивості {}
 No wires at the pins of {}	Немає проводів на контактах {}
 Nominal discharge current	Номінальний розрядний струм
 Non-return valve	Зворотний клапан
@@ -1272,6 +1271,8 @@ Page order	Порядок сторінок
 Page property of the property database (by key)	Властивість сторінки з бази даних властивостей (за ключем)
 Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
+Page {} is locked	Сторінку {} заблоковано
+Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
@@ -1292,7 +1293,6 @@ Panel layout settings	Параметри компонування шафи
 Panel legend	Легенда шафи
 Parallel to the roof on roof hooks	Паралельно даху на покрівельних гаках
 Part accessories	Приладдя виробів
-Part data is maintained in the parts management	Дані виробів ведуться в керуванні виробами
 Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
@@ -1607,7 +1607,6 @@ Second	Секунда
 Second end only	Лише другий кінець
 Secondary voltage	Вторинна напруга
 Segregation: {} run together with power conductors over {} mm	Розділення: {} проходять разом із силовими провідниками на відрізку {} мм
-Selection list	Список вибору
 Selective up to (A)	Селективний до (A)
 Selectivity	Селективність
 Selector switch (NFPA)	Перемикач режимів (NFPA)
@@ -1878,6 +1877,7 @@ The embedded document {} is damaged	Вбудований документ {} п�
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записано новішою версією (формат {}): дані, невідомі цій версії, буде втрачено під час збереження
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Файл записано новішою версією (формат {}): дані, невідомі цій версії, може бути втрачено під час збереження
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записано новішою версією OpenECraft (формат {}), яку ця версія не може прочитати. Оновіть OpenECraft, щоб відкрити його. ({})
 The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою

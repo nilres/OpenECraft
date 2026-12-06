@@ -119,7 +119,7 @@ impl Studio {
     /// the routings of the examples from its build, `routing/`).
     fn project(&self) -> Value {
         let example = (!self.session.history.can_undo()).then_some(self.example);
-        json!({ "search": self.search, "lang": openecraft_i18n::lang().code(), "example": example, "project": serde_json::to_string(&self.session.prj).unwrap_or_default() })
+        json!({ "search": self.search, "lang": openecraft_i18n::lang().code(), "example": example, "project": serde_json::to_string(&*self.session.prj).unwrap_or_default() })
     }
 
     /// The answer of the worker: the number of the search, then in a line of its own
@@ -433,7 +433,7 @@ impl Studio {
         // Renamed parameters are taken by their old names as well, as on the command line.
         let pairs: Vec<_> = pairs.into_iter().map(|(k, v)| (openecraft_api::builtin::renamed_param(&name, &k).map_or(k.clone(), String::from), v)).collect();
         let args = params::from_cli(&command.params, None, &pairs)?;
-        let answer = self.plugins.run(&command, &mut self.session.prj, &args)?;
+        let answer = self.session.run_command(&self.plugins, &command, openecraft_core::engine::Origin::Editor, &args)?;
         self.session.clamp_page();
         // The answers that follow (state, reports) are of the project as the command left it.
         self.settle();
@@ -537,7 +537,7 @@ impl Studio {
                 Ok(Value::Null)
             }
             "project" => Ok(self.project()),
-            "routing" => search_routing(&serde_json::to_string(&self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), "").map(Value::String),
+            "routing" => search_routing(&serde_json::to_string(&*self.session.prj).unwrap_or_default(), openecraft_i18n::lang().code(), "").map(Value::String),
             "routed" => {
                 self.routed(arg);
                 Ok(Value::Null)

@@ -4,8 +4,8 @@
 
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::dxf_import::title_block;
 use openecraft_core::forms::{self, Form};
 use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
@@ -24,7 +24,8 @@ impl Plugin for Sheets {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.check("title_blocks", tr_const!("Title blocks and plot frames"), |prj, _| Ok(title_block_issues(prj)));
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -58,6 +59,22 @@ pub static COMMANDS: &[Spec] = &[
         run: list_frames,
     },
     Spec {
+        name: "list_title_blocks",
+        help: tr_const!("Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders"),
+        params: &[],
+        run: list_title_blocks,
+    },
+    Spec {
+        name: "list_page_templates",
+        help: tr_const!("Lists the page templates (built-in and the project's own)"),
+        params: &[],
+        run: list_page_templates,
+    },
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "set_frame",
         help: tr_const!("Creates or changes a plot frame of the project (built-in frames are copied under a new name)"),
         params: &[
@@ -82,25 +99,19 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_frame,
     },
-    Spec {
+    CtxSpec {
         name: "delete_frame",
         help: tr_const!("Deletes a plot frame of the project that no page uses"),
         params: &[param("name", Kind::Str, tr_const!("Name of the frame"))],
         run: delete_frame,
     },
-    Spec {
+    CtxSpec {
         name: "set_default_frame",
         help: tr_const!("Sets the plot frame of all pages that do not choose one"),
         params: &[param("name", Kind::Str, tr_const!("Name of the frame"))],
         run: set_default_frame,
     },
-    Spec {
-        name: "list_title_blocks",
-        help: tr_const!("Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders"),
-        params: &[],
-        run: list_title_blocks,
-    },
-    Spec {
+    CtxSpec {
         name: "set_title_block",
         help: tr_const!("Creates or changes a title block of the project (built-in ones are copied under a new name)"),
         params: &[
@@ -110,7 +121,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_title_block,
     },
-    Spec {
+    CtxSpec {
         name: "title_block_from_dxf",
         help: tr_const!("Makes a title block of the project from a DXF drawing: the lines and texts of a block (or of the drawing) inside a rectangle, attributes as placeholders, layers not plotted left out; a rectangle lower than the title block area sits at its bottom, a higher one needs the height as title_height of the plot frames (set_frame)"),
         params: &[
@@ -120,15 +131,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("map", Kind::Str, tr_const!("Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)")),
             optional("area", Kind::Str, tr_const!("Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)")),
         ],
-        run: title_block_from_dxf,
+        run: |c, a| c.edit(|p| title_block_from_dxf(p, a)),
     },
-    Spec {
+    CtxSpec {
         name: "delete_title_block",
         help: tr_const!("Deletes a title block of the project; pages using it get the project default"),
         params: &[param("name", Kind::Str, tr_const!("Name of the title block"))],
         run: delete_title_block,
     },
-    Spec {
+    CtxSpec {
         name: "set_default_title_block",
         help: tr_const!("Sets the title block of all pages that do not choose one, or of the pages of one type"),
         params: &[
@@ -137,7 +148,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_default_title_block,
     },
-    Spec {
+    CtxSpec {
         name: "set_cover_logo",
         help: tr_const!("Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place"),
         params: &[
@@ -149,7 +160,7 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_cover_logo,
     },
-    Spec {
+    CtxSpec {
         name: "set_stamp",
         help: tr_const!("Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp"),
         params: &[
@@ -163,19 +174,13 @@ pub static COMMANDS: &[Spec] = &[
         ],
         run: set_stamp,
     },
-    Spec {
-        name: "list_page_templates",
-        help: tr_const!("Lists the page templates (built-in and the project's own)"),
-        params: &[],
-        run: list_page_templates,
-    },
-    Spec {
+    CtxSpec {
         name: "save_page_template",
         help: tr_const!("Saves a page (type, plot frame, title block, structure, description, content) as a page template"),
         params: &[PAGE, param("name", Kind::Str, tr_const!("Name of the template"))],
         run: save_page_template,
     },
-    Spec {
+    CtxSpec {
         name: "delete_page_template",
         help: tr_const!("Deletes a page template of the project"),
         params: &[param("name", Kind::Str, tr_const!("Name of the template"))],
@@ -220,96 +225,102 @@ fn list_frames(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "default": frame::project_default(prj).name, "frames": frames }))
 }
 
-fn set_frame(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim();
-    if name.is_empty() {
-        return Err(tr("The name must not be empty").into());
-    }
-    if frame::is_builtin(name) {
-        return Err(tr_fmt!("{} is a built-in frame; give the frame a new name", name));
-    }
-    let mut f = match prj.forms.frames.iter().find(|f| f.name == name) {
-        Some(f) => f.clone(),
-        None => frame::find(prj, a.str("based_on").unwrap_or(frame::DEFAULT)),
-    };
-    f.name = name.into();
-    if let Some(paper) = a.str("paper") {
-        f.paper = Paper::from_name(paper).ok_or_else(|| tr_fmt!("Unknown paper format: {}", paper))?;
-    }
-    if let Some(l) = a.value("landscape").and_then(Value::as_bool) {
-        f.landscape = l;
-    }
-    num_in(a, "width", 50.0, 5000.0)?;
-    num_in(a, "height", 50.0, 5000.0)?;
-    if a.num("width").is_some() || a.num("height").is_some() {
-        let (w, h) = f.size();
-        f.custom = [a.num("width").unwrap_or(w), a.num("height").unwrap_or(h)];
-        f.paper = Paper::Custom;
-    }
-    if let Some(m) = num_in(a, "margin", 0.0, 50.0)? {
-        f.margin = m;
-    }
-    let margin_y = num_in(a, "margin_y", 0.0, 50.0)?;
-    if margin_y.is_some() || a.value("margin_y").is_some_and(Value::is_null) {
-        f.set_margin_y(margin_y);
-    }
-    if let Some(c) = int_in(a, "columns", 1, 60)? {
-        f.columns = c as usize;
-    }
-    if let Some(r) = int_in(a, "rows", 1, 40)? {
-        f.rows = r as usize;
-    }
-    if let Some(l) = a.str("column_labels") {
-        f.column_labels = labels(l)?;
-    }
-    if let Some(l) = a.str("row_labels") {
-        f.row_labels = labels(l)?;
-    }
-    if let Some(st) = a.value("strips").and_then(Value::as_bool) {
-        f.strips = st;
-    }
-    if let Some(st) = a.value("right_strip").and_then(Value::as_bool) {
-        f.right_strip = st;
-    }
-    if let Some(st) = a.value("bottom_strip").and_then(Value::as_bool) {
-        f.bottom_strip = st;
-    }
-    if let Some(t) = a.str("title_block") {
-        if !t.is_empty() && !forms::names(prj).iter().any(|n| n == t) {
-            return Err(tr_fmt!("No title block named {}", t));
+fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim();
+        if name.is_empty() {
+            return Err(tr("The name must not be empty").into());
         }
-        f.title_block = t.into();
-    }
-    if let Some(h) = num_in(a, "title_height", 0.0, 100.0)? {
-        f.title_height = h;
-    }
-    if let Some(artwork) = a.value("artwork") {
-        f.artwork = serde_json::from_value(artwork.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid frame artwork: {}", e))?;
-    }
-    let v = frame_json(&f);
-    frame::set(prj, f);
-    Ok(v)
+        if frame::is_builtin(name) {
+            return Err(tr_fmt!("{} is a built-in frame; give the frame a new name", name));
+        }
+        let mut f = match prj.forms.frames.iter().find(|f| f.name == name) {
+            Some(f) => f.clone(),
+            None => frame::find(prj, a.str("based_on").unwrap_or(frame::DEFAULT)),
+        };
+        f.name = name.into();
+        if let Some(paper) = a.str("paper") {
+            f.paper = Paper::from_name(paper).ok_or_else(|| tr_fmt!("Unknown paper format: {}", paper))?;
+        }
+        if let Some(l) = a.value("landscape").and_then(Value::as_bool) {
+            f.landscape = l;
+        }
+        num_in(a, "width", 50.0, 5000.0)?;
+        num_in(a, "height", 50.0, 5000.0)?;
+        if a.num("width").is_some() || a.num("height").is_some() {
+            let (w, h) = f.size();
+            f.custom = [a.num("width").unwrap_or(w), a.num("height").unwrap_or(h)];
+            f.paper = Paper::Custom;
+        }
+        if let Some(m) = num_in(a, "margin", 0.0, 50.0)? {
+            f.margin = m;
+        }
+        let margin_y = num_in(a, "margin_y", 0.0, 50.0)?;
+        if margin_y.is_some() || a.value("margin_y").is_some_and(Value::is_null) {
+            f.set_margin_y(margin_y);
+        }
+        if let Some(c) = int_in(a, "columns", 1, 60)? {
+            f.columns = c as usize;
+        }
+        if let Some(r) = int_in(a, "rows", 1, 40)? {
+            f.rows = r as usize;
+        }
+        if let Some(l) = a.str("column_labels") {
+            f.column_labels = labels(l)?;
+        }
+        if let Some(l) = a.str("row_labels") {
+            f.row_labels = labels(l)?;
+        }
+        if let Some(st) = a.value("strips").and_then(Value::as_bool) {
+            f.strips = st;
+        }
+        if let Some(st) = a.value("right_strip").and_then(Value::as_bool) {
+            f.right_strip = st;
+        }
+        if let Some(st) = a.value("bottom_strip").and_then(Value::as_bool) {
+            f.bottom_strip = st;
+        }
+        if let Some(t) = a.str("title_block") {
+            if !t.is_empty() && !forms::names(prj).iter().any(|n| n == t) {
+                return Err(tr_fmt!("No title block named {}", t));
+            }
+            f.title_block = t.into();
+        }
+        if let Some(h) = num_in(a, "title_height", 0.0, 100.0)? {
+            f.title_height = h;
+        }
+        if let Some(artwork) = a.value("artwork") {
+            f.artwork = serde_json::from_value(artwork.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid frame artwork: {}", e))?;
+        }
+        let v = frame_json(&f);
+        frame::set(prj, f);
+        Ok(v)
+    })
 }
 
-fn delete_frame(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    let Some(i) = prj.forms.frames.iter().position(|f| f.name == name) else {
-        return Err(tr_fmt!("No plot frame named {}", name));
-    };
-    if prj.pages.iter().any(|p| p.frame == name) || prj.forms.default_frame == name {
-        return Err(tr_fmt!("The plot frame {} is in use", name));
-    }
-    prj.forms.frames.remove(i);
-    Ok(json!({ "deleted": name }))
+fn delete_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let Some(i) = prj.forms.frames.iter().position(|f| f.name == name) else {
+            return Err(tr_fmt!("No plot frame named {}", name));
+        };
+        if prj.pages.iter().any(|p| p.frame == name) || prj.forms.default_frame == name {
+            return Err(tr_fmt!("The plot frame {} is in use", name));
+        }
+        prj.forms.frames.remove(i);
+        Ok(json!({ "deleted": name }))
+    })
 }
 
-fn set_default_frame(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    if !frame::names(prj).iter().any(|n| n == name) {
-        return Err(tr_fmt!("No plot frame named {}", name));
-    }
-    prj.forms.default_frame = name.into();
-    Ok(frame_json(&frame::project_default(prj)))
+fn set_default_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        if !frame::names(prj).iter().any(|n| n == name) {
+            return Err(tr_fmt!("No plot frame named {}", name));
+        }
+        prj.forms.default_frame = name.into();
+        Ok(frame_json(&frame::project_default(prj)))
+    })
 }
 
 fn title_block_json(prj: &Project, f: &Form) -> Value {
@@ -333,40 +344,46 @@ fn list_title_blocks(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "default": default, "page_types": page_types, "area": [forms::AREA_W, forms::AREA_H], "frame_title_heights": frame_heights, "title_blocks": blocks, "placeholders": placeholders }))
 }
 
-fn set_title_block(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim();
-    if name.is_empty() {
-        return Err(tr("The name must not be empty").into());
-    }
-    let own = prj.forms.title_blocks.iter().position(|f| f.name == name);
-    if own.is_none() && forms::names(prj).iter().any(|n| n == name) {
-        return Err(tr_fmt!("{} is a built-in title block; give the title block a new name", name));
-    }
-    let mut f = match own {
-        Some(i) => prj.forms.title_blocks[i].clone(),
-        None => {
-            let base = a.str("based_on").unwrap_or(forms::STANDARD);
-            if !forms::names(prj).iter().any(|n| n == base) {
-                return Err(tr_fmt!("No title block named {}", base));
+fn set_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| set_title_block_in(prj, a))
+}
+
+fn set_title_block_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    {
+        let name = a.req("name").trim();
+        if name.is_empty() {
+            return Err(tr("The name must not be empty").into());
+        }
+        let own = prj.forms.title_blocks.iter().position(|f| f.name == name);
+        if own.is_none() && forms::names(prj).iter().any(|n| n == name) {
+            return Err(tr_fmt!("{} is a built-in title block; give the title block a new name", name));
+        }
+        let mut f = match own {
+            Some(i) => prj.forms.title_blocks[i].clone(),
+            None => {
+                let base = a.str("based_on").unwrap_or(forms::STANDARD);
+                if !forms::names(prj).iter().any(|n| n == base) {
+                    return Err(tr_fmt!("No title block named {}", base));
+                }
+                forms::find(prj, base).into_owned()
             }
-            forms::find(prj, base).into_owned()
+        };
+        f.name = name.into();
+        if let Some(items) = a.value("items") {
+            f.items = serde_json::from_value(items.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid title block elements: {}", e))?;
         }
-    };
-    f.name = name.into();
-    if let Some(items) = a.value("items") {
-        f.items = serde_json::from_value(items.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid title block elements: {}", e))?;
+        let i = match own {
+            Some(i) => {
+                prj.forms.title_blocks[i] = f;
+                i
+            }
+            None => {
+                prj.forms.title_blocks.push(f);
+                prj.forms.title_blocks.len() - 1
+            }
+        };
+        Ok(title_block_json(prj, &prj.forms.title_blocks[i]))
     }
-    let i = match own {
-        Some(i) => {
-            prj.forms.title_blocks[i] = f;
-            i
-        }
-        None => {
-            prj.forms.title_blocks.push(f);
-            prj.forms.title_blocks.len() - 1
-        }
-    };
-    Ok(title_block_json(prj, &prj.forms.title_blocks[i]))
 }
 
 /// A title block read from a DXF drawing goes in through `set_title_block`, which
@@ -376,7 +393,7 @@ pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String
     let block = a.str("block").filter(|b| !b.trim().is_empty());
     let tb = title_block::read(a.req("content"), block, &title_block::mapping(a.str("map").unwrap_or_default()), area)?;
     let args = json!({ "name": a.req("name"), "items": { "items": tb.items } });
-    let mut v = set_title_block(prj, &Args(args.as_object().expect("an object")))?;
+    let mut v = set_title_block_in(prj, &Args(args.as_object().expect("an object")))?;
     v["width"] = json!(tb.width);
     v["height"] = json!(tb.height);
     v["unmapped"] = json!(tb.unmapped);
@@ -384,70 +401,76 @@ pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String
     Ok(v)
 }
 
-fn delete_title_block(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else {
-        return Err(tr_fmt!("No title block of the project named {}", name));
-    };
-    prj.forms.title_blocks.remove(i);
-    let mut pages = 0;
-    for pg in prj.pages.iter_mut().filter(|pg| pg.title_block == name) {
-        pg.title_block.clear();
-        pages += 1;
-    }
-    if prj.forms.default_title_block == name {
-        prj.forms.default_title_block.clear();
-    }
-    Ok(json!({ "deleted": name, "pages": pages }))
+fn delete_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else {
+            return Err(tr_fmt!("No title block of the project named {}", name));
+        };
+        prj.forms.title_blocks.remove(i);
+        let mut pages = 0;
+        for pg in prj.pages.iter_mut().filter(|pg| pg.title_block == name) {
+            pg.title_block.clear();
+            pages += 1;
+        }
+        if prj.forms.default_title_block == name {
+            prj.forms.default_title_block.clear();
+        }
+        Ok(json!({ "deleted": name, "pages": pages }))
+    })
 }
 
-fn set_default_title_block(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name").trim();
-    let page_type = a.str("page_type").map(|t| t.trim().to_ascii_lowercase());
-    if let Some(t) = &page_type {
-        if !forms::PAGE_TYPES.iter().any(|(k, _)| k == t) {
-            return Err(tr_fmt!("Unknown page type: {}", t));
+fn set_default_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name").trim();
+        let page_type = a.str("page_type").map(|t| t.trim().to_ascii_lowercase());
+        if let Some(t) = &page_type {
+            if !forms::PAGE_TYPES.iter().any(|(k, _)| k == t) {
+                return Err(tr_fmt!("Unknown page type: {}", t));
+            }
         }
-    }
-    if (page_type.is_none() || !name.is_empty()) && !forms::names(prj).iter().any(|n| n == name) {
-        return Err(tr_fmt!("No title block named {}", name));
-    }
-    match page_type {
-        Some(t) if name.is_empty() => {
-            prj.forms.page_type_title_blocks.remove(&t);
-            return Ok(json!({ "page_type": t, "removed": true }));
+        if (page_type.is_none() || !name.is_empty()) && !forms::names(prj).iter().any(|n| n == name) {
+            return Err(tr_fmt!("No title block named {}", name));
         }
-        Some(t) => {
-            prj.forms.page_type_title_blocks.insert(t.clone(), name.into());
-            let mut v = title_block_json(prj, &forms::find(prj, name));
-            v["page_type"] = json!(t);
-            return Ok(v);
+        match page_type {
+            Some(t) if name.is_empty() => {
+                prj.forms.page_type_title_blocks.remove(&t);
+                return Ok(json!({ "page_type": t, "removed": true }));
+            }
+            Some(t) => {
+                prj.forms.page_type_title_blocks.insert(t.clone(), name.into());
+                let mut v = title_block_json(prj, &forms::find(prj, name));
+                v["page_type"] = json!(t);
+                return Ok(v);
+            }
+            None => prj.forms.default_title_block = if name == forms::STANDARD { String::new() } else { name.into() },
         }
-        None => prj.forms.default_title_block = if name == forms::STANDARD { String::new() } else { name.into() },
-    }
-    Ok(title_block_json(prj, &forms::find(prj, name)))
+        Ok(title_block_json(prj, &forms::find(prj, name)))
+    })
 }
 
-fn set_cover_logo(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Cover).unwrap_or(0);
-    let frame = frame::of_page(prj, page);
-    if a.flag("automatic") {
-        prj.info.cover_logo = None;
-    } else if ["x", "y", "width", "height"].iter().any(|k| a.num(k).is_some()) {
-        let mut place = openecraft_core::render::cover_logo_place(prj, &frame);
-        let area = frame.area();
-        place.x = num_in(a, "x", -50.0, area.width())?.unwrap_or(place.x);
-        place.y = num_in(a, "y", -50.0, area.height())?.unwrap_or(place.y);
-        place.width = num_in(a, "width", 1.0, area.width())?.unwrap_or(place.width);
-        place.height = num_in(a, "height", 1.0, area.height())?.unwrap_or(place.height);
-        prj.info.cover_logo = Some(place);
-    }
-    let place = openecraft_core::render::cover_logo_place(prj, &frame);
-    Ok(json!({
-        "automatic": prj.info.cover_logo.is_none(),
-        "x": place.x, "y": place.y, "width": place.width, "height": place.height,
-        "logo": prj.info.logo.as_ref().map(|l| l.file.name.clone()),
-    }))
+fn set_cover_logo(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Cover).unwrap_or(0);
+        let frame = frame::of_page(prj, page);
+        if a.flag("automatic") {
+            prj.info.cover_logo = None;
+        } else if ["x", "y", "width", "height"].iter().any(|k| a.num(k).is_some()) {
+            let mut place = openecraft_core::render::cover_logo_place(prj, &frame);
+            let area = frame.area();
+            place.x = num_in(a, "x", -50.0, area.width())?.unwrap_or(place.x);
+            place.y = num_in(a, "y", -50.0, area.height())?.unwrap_or(place.y);
+            place.width = num_in(a, "width", 1.0, area.width())?.unwrap_or(place.width);
+            place.height = num_in(a, "height", 1.0, area.height())?.unwrap_or(place.height);
+            prj.info.cover_logo = Some(place);
+        }
+        let place = openecraft_core::render::cover_logo_place(prj, &frame);
+        Ok(json!({
+            "automatic": prj.info.cover_logo.is_none(),
+            "x": place.x, "y": place.y, "width": place.width, "height": place.height,
+            "logo": prj.info.logo.as_ref().map(|l| l.file.name.clone()),
+        }))
+    })
 }
 
 fn hex_color(s: &str) -> Result<[u8; 3], String> {
@@ -459,31 +482,33 @@ fn hex_color(s: &str) -> Result<[u8; 3], String> {
     }
 }
 
-fn set_stamp(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let color = a.str("color").map(hex_color).transpose()?;
-    let size = num_in(a, "size", 0.0, 200.0)?;
-    let s = &mut prj.forms.stamp;
-    for (k, field) in [("draft", &mut s.draft), ("review", &mut s.review), ("approved", &mut s.approved), ("released", &mut s.released)] {
-        if let Some(v) = a.str(k) {
-            *field = v.into();
+fn set_stamp(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let color = a.str("color").map(hex_color).transpose()?;
+        let size = num_in(a, "size", 0.0, 200.0)?;
+        let s = &mut prj.forms.stamp;
+        for (k, field) in [("draft", &mut s.draft), ("review", &mut s.review), ("approved", &mut s.approved), ("released", &mut s.released)] {
+            if let Some(v) = a.str(k) {
+                *field = v.into();
+            }
         }
-    }
-    if let Some(v) = size {
-        s.size = v;
-    }
-    if let Some(v) = a.num("angle") {
-        s.angle = v;
-    }
-    if let Some(c) = color {
-        s.color = c;
-    }
-    let s = &prj.forms.stamp;
-    let color = format!("#{:02X}{:02X}{:02X}", s.color[0], s.color[1], s.color[2]);
-    Ok(json!({
-        "draft": s.draft, "review": s.review, "approved": s.approved, "released": s.released,
-        "size": s.size, "angle": s.angle, "color": color,
-        "shown": forms::stamp_text(prj),
-    }))
+        if let Some(v) = size {
+            s.size = v;
+        }
+        if let Some(v) = a.num("angle") {
+            s.angle = v;
+        }
+        if let Some(c) = color {
+            s.color = c;
+        }
+        let s = &prj.forms.stamp;
+        let color = format!("#{:02X}{:02X}{:02X}", s.color[0], s.color[1], s.color[2]);
+        Ok(json!({
+            "draft": s.draft, "review": s.review, "approved": s.approved, "released": s.released,
+            "size": s.size, "angle": s.angle, "color": color,
+            "shown": forms::stamp_text(prj),
+        }))
+    })
 }
 
 fn list_page_templates(prj: &mut Project, _: &Args) -> Result<Value, String> {
@@ -503,22 +528,29 @@ fn list_page_templates(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.collect()))
 }
 
-fn save_page_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = page_index(prj, a.req("page"))?;
-    let name = a.req("name").trim();
-    if name.is_empty() {
-        return Err(tr("The name must not be empty").into());
-    }
-    let t = page_templates::from_page(prj, i, name);
-    let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
-    page_templates::save(prj, t);
-    Ok(json!({ "name": name, "items": items }))
+fn save_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let i = page_index(prj, a.req("page"))?;
+        let name = a.req("name").trim();
+        if name.is_empty() {
+            return Err(tr("The name must not be empty").into());
+        }
+        let t = page_templates::from_page(prj, i, name);
+        let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
+        page_templates::save(prj, t);
+        Ok(json!({ "name": name, "items": items }))
+    })
 }
 
-fn delete_page_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let name = a.req("name");
-    if !page_templates::remove(prj, name) {
-        return Err(tr_fmt!("No page template named {}", name));
-    }
-    Ok(json!({ "deleted": name }))
+fn delete_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        if !page_templates::remove(prj, name) {
+            return Err(tr_fmt!("No page template named {}", name));
+        }
+        Ok(json!({ "deleted": name }))
+    })
 }
+
+#[cfg(test)]
+mod tests;

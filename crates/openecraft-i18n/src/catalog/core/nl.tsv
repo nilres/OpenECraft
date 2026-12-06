@@ -427,7 +427,7 @@ Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
 Device tag {} must not contain blanks or the separators ; | ,	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , bevatten
-Device tag {} must start with -, = or +	Apparaatcode {} moet beginnen met -, = of +
+Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
 Devices and connection points	Apparaten en aansluitpunten
@@ -1114,7 +1114,6 @@ No such object: {}	Object bestaat niet: {}
 No surge protective device at the supply (IEC 60364-4-44)	Geen overspanningsbeveiliging bij de voeding (IEC 60364-4-44)
 No template of the user is named {}	Geen sjabloon van de gebruiker heet {}
 No terminal {}	Geen klem {}
-No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
 No wires at the pins of {}	Geen draden aan de pinnen van {}
 Nominal discharge current	Nominale ontladingsstroom
 Non-return valve	Terugslagventiel
@@ -1273,6 +1272,8 @@ Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
+Page {} is locked	Pagina {} is vergrendeld
+Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
@@ -1293,7 +1294,6 @@ Panel layout settings	Instellingen kastlay-out
 Panel legend	Kastlegenda
 Parallel to the roof on roof hooks	Parallel aan het dak op dakhaken
 Part accessories	Artikeltoebehoren
-Part data is maintained in the parts management	Artikelgegevens worden in het artikelbeheer onderhouden
 Part description	Artikelbeschrijving
 Part differs	Artikel wijkt af
 Part note	Artikelopmerking
@@ -1608,7 +1608,6 @@ Second	Seconde
 Second end only	Alleen tweede uiteinde
 Secondary voltage	Secundaire spanning
 Segregation: {} run together with power conductors over {} mm	Scheiding: {} lopen over {} mm samen met vermogensgeleiders
-Selection list	Keuzelijst
 Selective up to (A)	Selectief tot (A)
 Selectivity	Selectiviteit
 Selector switch (NFPA)	Keuzeschakelaar (NFPA)
@@ -1879,6 +1878,7 @@ The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Het bestand is geschreven door een nieuwere versie (indeling {}): gegevens die deze versie niet kent, gaan bij het opslaan verloren
+The file was written by a newer version (format {}): data this version does not know may be lost when saving	Het bestand is geschreven door een nieuwere versie (indeling {}): gegevens die deze versie niet kent, kunnen bij het opslaan verloren gaan
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Het bestand is geschreven met een nieuwere versie van OpenECraft (formaat {}) die deze versie niet kan lezen. Werk OpenECraft bij om het te openen. ({})
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn

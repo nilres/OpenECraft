@@ -53,12 +53,17 @@ fn module_sources(src: &std::path::Path, module: &str) -> Vec<PathBuf> {
 /// First path segments after `crate::` in a source text: `openecraft_core::geom::P` → `geom`,
 /// `use crate::{model, netlist::Netlist}` → `model`, `netlist`.
 pub fn crate_references(text: &str) -> BTreeSet<String> {
+    path_references(text, "crate::")
+}
+
+/// First path segments after `prefix` (`crate::` or `openecraft_core::`) in a source text.
+pub fn path_references(text: &str, prefix: &str) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     // Comments (also doc links) are not dependencies.
     let code: String = text.lines().filter(|l| !l.trim_start().starts_with("//")).map(|l| format!("{l}\n")).collect();
     let mut rest = code.as_str();
-    while let Some(i) = rest.find("crate::") {
-        rest = &rest[i + "crate::".len()..];
+    while let Some(i) = rest.find(prefix) {
+        rest = &rest[i + prefix.len()..];
         if let Some(list) = rest.strip_prefix('{') {
             let end = list.find('}').unwrap_or(list.len());
             for item in list[..end].split(',') {
@@ -77,8 +82,16 @@ pub fn crate_references(text: &str) -> BTreeSet<String> {
     out
 }
 
+/// The foundation modules `openecraft-core` re-exports from `openecraft-base`
+/// (`pub use openecraft_base::{…};` in its `lib.rs`): they stay names core modules refer to.
+pub fn base_modules() -> Vec<String> {
+    let lib = std::fs::read_to_string(core_src().join("lib.rs")).unwrap();
+    let list = lib.split("pub use openecraft_base::{").nth(1).and_then(|r| r.split('}').next()).expect("openecraft_base re-export in lib.rs");
+    list.split(',').map(|m| m.trim().to_string()).filter(|m| !m.is_empty()).collect()
+}
+
 /// The modules of `openecraft-core` (declared in its `lib.rs`) with the modules each
-/// of them refers to through `crate::…` paths.
+/// of them refers to through `crate::…` paths, those of `openecraft-base` included.
 pub fn core_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
     let src = core_src();
     let lib = std::fs::read_to_string(src.join("lib.rs")).unwrap();
@@ -88,16 +101,65 @@ pub fn core_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
         .map(|m| m.trim_end_matches(';').to_string())
         .collect();
     assert!(modules.len() > 20, "core modules not found in lib.rs");
+    let known: Vec<String> = modules.iter().cloned().chain(base_modules()).collect();
     let mut out = BTreeMap::new();
     for module in &modules {
         let mut refs = BTreeSet::new();
         for file in module_sources(&src, module) {
             let text = std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{}: {e}", file.display()));
-            refs.extend(crate_references(&text).into_iter().filter(|r| modules.contains(r) && r != module));
+            refs.extend(crate_references(&text).into_iter().filter(|r| known.contains(r) && r != module));
         }
         out.insert(module.clone(), refs);
     }
     out
+}
+
+/// Source directory of `openecraft-base`.
+pub fn base_src() -> PathBuf {
+    root().join("crates/openecraft-base/src")
+}
+
+/// Source directory of `openecraft-formats`.
+pub fn formats_src() -> PathBuf {
+    root().join("crates/openecraft-formats/src")
+}
+
+/// The modules declared in a `lib.rs`.
+fn declared_modules(src: &std::path::Path) -> Vec<String> {
+    let lib = std::fs::read_to_string(src.join("lib.rs")).unwrap();
+    lib.lines().filter_map(|l| l.trim().strip_prefix("pub mod ").or_else(|| l.trim().strip_prefix("mod "))).map(|m| m.trim_end_matches(';').to_string()).collect()
+}
+
+/// The modules of `openecraft-base` with the modules each refers to through `crate::…`.
+pub fn base_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
+    let modules = declared_modules(&base_src());
+    modules
+        .iter()
+        .map(|m| {
+            let refs = module_sources(&base_src(), m).iter().flat_map(|f| crate_references(&std::fs::read_to_string(f).unwrap())).filter(|r| modules.contains(r) && r != m).collect();
+            (m.clone(), refs)
+        })
+        .collect()
+}
+
+/// The modules of `openecraft-formats` with what each refers to: the modules of
+/// `openecraft-core` (also its re-exports of `openecraft-base`) by name, its own
+/// modules as `crate::name`.
+pub fn formats_module_dependencies() -> BTreeMap<String, BTreeSet<String>> {
+    let modules = declared_modules(&formats_src());
+    let core: Vec<String> = declared_modules(&core_src()).into_iter().chain(base_modules()).collect();
+    modules
+        .iter()
+        .map(|m| {
+            let mut refs = BTreeSet::new();
+            for f in module_sources(&formats_src(), m) {
+                let text = std::fs::read_to_string(&f).unwrap();
+                refs.extend(path_references(&text, "openecraft_core::").into_iter().filter(|r| core.contains(r)));
+                refs.extend(crate_references(&text).into_iter().filter(|r| modules.contains(r) && r != m).map(|r| format!("crate::{r}")));
+            }
+            (m.clone(), refs)
+        })
+        .collect()
 }
 
 /// The methods called on every `DragValue::new(…)` of a source text, with the line it

@@ -9,4 +9,6 @@ license = "MIT OR Apache-2.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 openecraft-core = { path = "../openecraft-core" }
+openecraft-analysis = { path = "../openecraft-analysis" }
+openecraft-formats = { path = "../openecraft-formats" }
 openecraft-i18n = { path = "../openecraft-i18n" }

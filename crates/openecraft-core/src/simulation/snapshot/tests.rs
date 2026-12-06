@@ -7,7 +7,7 @@ fn hex(c: [u8; 3]) -> String {
 
 fn relay() -> (Project, Analysis) {
     let prj = crate::sample::example("self_holding_relay").unwrap();
-    let an = Analysis::with_builtin(&prj);
+    let an = Analysis::build(&prj);
     (prj, an)
 }
 
@@ -33,16 +33,6 @@ fn a_page_is_drawn_with_the_live_state() {
     let on = page_svg(&run, &prj, &an, page);
     assert!(actuated(&on) > actuated(&rest) && on.contains(&hex(live::WORKING)), "the relay and its contacts; the breaker is on at rest already");
     assert!(on.len() > rest.len(), "conducting paths and arrowheads are added");
-}
-
-#[test]
-fn the_pdf_has_the_pages_chosen_in_the_colours_of_the_live_state() {
-    let (prj, an) = relay();
-    let run = Run::new(Circuit::build(&prj, &an.netlist));
-    let page = page_of(&run, "-K1");
-    let pdf = pages_pdf(&run, &prj, &an, &[page]);
-    assert!(pdf.starts_with("%PDF-1.4") && pdf.contains("/Count 1"));
-    assert_ne!(pdf, crate::pdf::document_pages(&prj, &an, &[page]));
 }
 
 #[test]

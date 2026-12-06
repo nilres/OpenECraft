@@ -171,7 +171,7 @@ fn other_files_are_refused() {
 #[test]
 fn the_connector_takes_positions_over_from_freecad() {
     let mut prj = demo_project();
-    let an = Analysis::checked(&prj);
+    let an = Analysis::build(&prj);
     let c = integration::connector("freecad").unwrap();
     let exported = integration::export(&mut prj, &an, c, "2026-11-27");
     assert!(exported.contains("_add(group, "));

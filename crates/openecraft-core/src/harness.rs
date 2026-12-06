@@ -131,22 +131,6 @@ pub fn assign(prj: &mut Project, a: &str, b: &str, tag: &str) {
     }
 }
 
-/// Keeps the assignments when a device is renamed.
-pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
-    for h in &mut prj.harnesses {
-        for c in &mut h.connections {
-            for end in c.iter_mut() {
-                if end == old {
-                    *end = new.to_string();
-                } else if let Some(pin) = end.strip_prefix(old).and_then(|r| r.strip_prefix(':')) {
-                    *end = format!("{new}:{pin}");
-                }
-            }
-            *c = key(&c[0], &c[1]);
-        }
-    }
-}
-
 /// The connections assigned to any harness.
 pub fn assigned(prj: &Project) -> HashSet<[String; 2]> {
     prj.harnesses.iter().flat_map(|h| h.connections.iter().cloned()).collect()

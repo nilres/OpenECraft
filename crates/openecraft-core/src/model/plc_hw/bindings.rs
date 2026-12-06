@@ -1,6 +1,6 @@
 //! Shared instance values for logical PLC channels with several graphical views.
 use crate::model::{Project,SymbolInst};
-use openecraft_i18n::{tr,tr_fmt};
+use openecraft_i18n::tr_fmt;
 
 pub fn key(field:&str,index:usize)->String {format!("function.plc_{field}[{}]",index+1)}
 
@@ -92,7 +92,8 @@ pub fn set(prj:&mut Project,id:u64,index:usize,field:&str,value:&str)->Result<bo
     if !["address","symbol","comment","data_type"].contains(&field) {return Err(tr_fmt!("Unknown property: {}",field));}
     let references=references(prj,id,index);
     if references.is_empty() {return Err(tr_fmt!("No connection point {}",format!("{id}:{index}")));}
-    if references.iter().any(|(pi,_,_)|prj.pages[*pi].locked) {return Err(tr("The row lies on a released page").into());}
+    let released=crate::model::released::Refusal::of(prj,references.iter().map(|(pi,_,_)|prj.pages[*pi].id));
+    if !released.is_empty() {return Err(released.refuse());}
     let mut changed=false;
     for (pi,si,index) in references {
         changed|=set_value(&mut prj.pages[pi].symbols[si],field,index,value);

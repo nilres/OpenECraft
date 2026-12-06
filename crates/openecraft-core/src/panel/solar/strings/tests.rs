@@ -95,19 +95,6 @@ fn strings_beyond_the_inverter_are_reported() {
 }
 
 #[test]
-fn the_report_lists_every_string_with_its_values() {
-    let mut prj = plant(4, 2);
-    strings(&mut prj, &[(4, 1, "=PV-T1", 1), (4, 1, "=PV-T1", 2)]);
-    let an = crate::reports::Analysis::build(&prj);
-    let t = crate::reports::table(&prj, &an, crate::model::ReportKind::PvStrings);
-    assert_eq!(t.rows.len(), 4, "two strings, the total and the temperatures");
-    assert_eq!(t.rows[0][..7], ["+B1", "PV1", "S1", "4 × 1", "GEN.PV-430W", "=PV-T1", "1"]);
-    assert_eq!(t.rows[0][7..], ["171", "130", "113", "13.2", "14.2", "1.72"]);
-    assert_eq!((t.rows[2][0].as_str(), t.rows[2][12].as_str()), ("Total", "3.44"));
-    assert!(t.rows[3][0].contains("-10 °C"));
-}
-
-#[test]
 fn freestanding_arrays_have_strings_too() {
     let mut prj = plant(4, 2);
     crate::panel::solar::add_ground_array(&mut prj, Some([0.0, 40_000.0])).unwrap();

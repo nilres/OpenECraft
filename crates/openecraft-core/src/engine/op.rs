@@ -1,0 +1,231 @@
+//! Operations: typed ones (`object.rs`), and the changes of the whole project (rebase, replace).
+
+use std::collections::BTreeMap;
+use std::fmt;
+use std::sync::Arc;
+
+use serde::{Deserialize, Serialize};
+
+use crate::model::*;
+
+use super::object::TypedOp;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Op {
+    /// A change made to the project and to every step of the history alike (what other
+    /// users of a shared project did): the steps are rewritten, none is undone across it.
+    Rebase(Box<Patch>),
+    /// The whole project was replaced (opened, loaded again): nothing is undone across it,
+    /// so the log holds it as the first entry. It carries no patch (a diff of two whole
+    /// projects would cost time and keep the old one alive); nothing applies or undoes it.
+    ReplaceProject,
+    /// A typed operation over objects addressed by their hidden id.
+    Typed(TypedOp),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum EngineError {
+    /// The field is not what the op expects (changed by someone else).
+    Stale(String),
+    /// No object has this id.
+    Missing(u64),
+    /// The op cannot be applied to this project whatever it holds (a clash of ids, a place that is not there, a value of the wrong type).
+    Invalid(String),
+}
+
+impl fmt::Display for EngineError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            EngineError::Stale(n) => write!(f, "project field {n} changed meanwhile"),
+            EngineError::Missing(id) => write!(f, "object {id} does not exist"),
+            EngineError::Invalid(m) => write!(f, "{m}"),
+        }
+    }
+}
+
+impl std::error::Error for EngineError {}
+
+/// One changed top-level field of the project.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Change {
+    /// Shared, so that a transaction, its inverse and its log entries hold each value once.
+    pub before: Arc<FieldValue>,
+    pub after: Arc<FieldValue>,
+}
+
+impl Change {
+    /// Name of the changed project field.
+    pub fn field(&self) -> &'static str {
+        self.after.name()
+    }
+}
+
+/// The changed top-level fields of a project, with their old and new values.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Patch {
+    pub changes: Vec<Change>,
+}
+
+/// The one list of the fields of `Project` with their types (all but `id_floor` and
+/// `symbol_cache`, whose `PartialEq` is always true, as `history.rs` relies on). It makes
+/// `FieldValue`, a field's value with its own type: nothing passes through serde on the
+/// way, so runtime data such as `PageTable::targets` survives. The destructuring has no
+/// `..`, so a new model field does not compile until it is listed here.
+macro_rules! project_fields {
+    ($($f:ident: $t:ty),* $(,)?) => {
+        // Variants are the project's own fields, sized as they are; each value lives in a patch only.
+        #[allow(non_camel_case_types, clippy::large_enum_variant)]
+        #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+        pub enum FieldValue {
+            $($f($t)),*
+        }
+
+        impl FieldValue {
+            pub fn name(&self) -> &'static str {
+                match self { $(FieldValue::$f(_) => stringify!($f)),* }
+            }
+
+            /// The value of the same field of `p` now.
+            #[cfg(test)]
+            fn current(&self, p: &Project) -> FieldValue {
+                match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
+            }
+
+            pub(super) fn is_in(&self, p: &Project) -> bool {
+                match self { $(FieldValue::$f(v) => p.$f == *v),* }
+            }
+
+            pub(super) fn put(&self, p: &mut Project) {
+                match self { $(FieldValue::$f(v) => p.$f = v.clone()),* }
+            }
+        }
+
+        /// The changed fields of `b` against `a`, in the order of the list.
+        fn changed(a: &Project, b: &Project) -> Vec<Change> {
+            let Project { $($f: _,)* id_floor: _, symbol_cache: _, stored_names: _ } = a;
+            let mut out = Vec::new();
+            $(if a.$f != b.$f {
+                out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
+            })*
+            out
+        }
+
+        /// [`changed`] without the pages, device rows, device ids and parts (which [`TypedOp`] has ops of its own for):
+        /// their values are not cloned.
+        pub(super) fn changed_beside_objects(a: &Project, b: &Project) -> Vec<Change> {
+            let mut out = Vec::new();
+            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && a.$f != b.$f {
+                out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
+            })*
+            out
+        }
+    };
+}
+
+project_fields!(
+    format: u32,
+    info: ProjectInfo,
+    pages: Vec<Page>,
+    sections: Vec<Section>,
+    parts: Vec<Part>,
+    import_sources: BTreeMap<String, openecraft_parts::Shared<serde_json::Value>>,
+    devices: ByDevice<DeviceData>,
+    layout: Layout,
+    cables: Vec<Cable>,
+    wire_numbering: WireNumbering,
+    potentials: Vec<potentials::PotentialDef>,
+    wire_defaults: potentials::WireDefaults,
+    wire_colors: bool,
+    wire_settings: WireSettings,
+    strips: ByDevice<StripData>,
+    plugs: ByDevice<plugs::PlugData>,
+    plc_cards: ByDevice<PlcCard>,
+    plc: plc_hw::Hardware,
+    revisions: Vec<revision::Revision>,
+    harnesses: Vec<harness::Harness>,
+    symbols: symlib::SymbolList,
+    forms: forms::Forms,
+    report_blocks: Vec<report_blocks::ReportBlock>,
+    configuration: config::Configuration,
+    template: project_template::TemplateDefinition,
+    marking: marking::Settings,
+    fluid: fluid::FluidSettings,
+    pct_loops: Vec<process::PctLoop>,
+    languages: translation::Languages,
+    wiring_marks: Vec<wiring::WiringMark>,
+    mounting_marks: Vec<mounting::MountingMark>,
+    preplanning: preplanning::Preplanning,
+    structures: structure::Structures,
+    page_templates: Vec<page_templates::PageTemplate>,
+    layers: Vec<graphics::Layer>,
+    plot_table: Option<graphics::PlotTable>,
+    default_layers: graphics::DefaultLayers,
+    workflow: revision::Workflow,
+    baselines: Vec<compare::Baseline>,
+    review: review::Review,
+    inspection: inspection::Inspection,
+    electrical: electrical::Electrical,
+    grid: grid::Grid,
+    property_db: properties::Library,
+    accept_properties_from_macros: properties::AcceptProperties,
+    field: field::Field,
+    subprojects: subproject::Subprojects,
+    model_options: options::ModelOptions,
+    xref: CrossRefs,
+    check_settings: checks::CheckSettings,
+    integration: integration::Integration,
+    clients: crate::objectid::Clients,
+    names: crate::model::name_table::NameTable,
+    property_rows: crate::model::prop_rows::PropRows,
+    simulation: crate::model::simulation::Simulation,
+    extra: crate::model::extra::Extra,
+    next_id: u64,
+    client: u16,
+);
+
+impl Patch {
+    /// The patch from `before` to `after`; `None` exactly when the projects are equal.
+    pub fn between(before: &Project, after: &Project) -> Option<Patch> {
+        let changes = changed(before, after);
+        (!changes.is_empty()).then_some(Patch { changes })
+    }
+
+    pub fn inverse(&self) -> Patch {
+        Patch { changes: self.changes.iter().rev().map(|c| Change { before: Arc::clone(&c.after), after: Arc::clone(&c.before) }).collect() }
+    }
+
+    fn apply(&self, p: &mut Project) -> Result<(), EngineError> {
+        // Every field once (as `between` makes them): all are checked first, so a failure changes nothing.
+        if let Some(c) = self.changes.iter().find(|c| !c.before.is_in(p)) {
+            return Err(EngineError::Stale(c.field().into()));
+        }
+        self.changes.iter().for_each(|c| c.after.put(p));
+        if self.changes.iter().any(|c| matches!(c.field(), "pages" | "names")) {
+            p.settle_device_refs();
+        }
+        Ok(())
+    }
+}
+
+impl Op {
+    pub fn inverse(&self) -> Op {
+        match self {
+            Op::Rebase(p) => Op::Rebase(Box::new(p.inverse())),
+            Op::ReplaceProject => Op::ReplaceProject,
+            Op::Typed(t) => Op::Typed(t.inverse()),
+        }
+    }
+
+    pub fn apply(&self, p: &mut Project) -> Result<(), EngineError> {
+        match self {
+            Op::Rebase(patch) => patch.apply(p),
+            Op::ReplaceProject => Ok(()),
+            Op::Typed(t) => t.apply(p),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

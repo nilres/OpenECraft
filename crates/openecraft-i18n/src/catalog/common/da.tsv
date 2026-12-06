@@ -142,6 +142,7 @@ Dark	Mørk
 Data portal	Dataportal
 Data type	Datatype
 Date	Dato
+Default value	Standardværdi
 Delete	Slet
 Deny	Afvis
 Depth	Dybde
@@ -221,6 +222,7 @@ Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Format	Format
+Frame	Ramme
 Frequency	Frekvens
 Frequency converter	Frekvensomformer
 From	Fra
@@ -293,6 +295,7 @@ Languages	Sprog
 Last change	Seneste ændring
 Last changed	Sidst ændret
 Last changed by	Sidst ændret af
+Layer	Lag
 Layers	Lag
 Leave out stored baselines and wiring marks	Udelad gemte baselines og ledningsmarkeringer
 Left	Venstre
@@ -310,6 +313,7 @@ Limit (%)	Grænse (%)
 Limits	Grænser
 Line	Linje
 Linear motor	Lineærmotor
+Lines	Linjer
 Link	Link
 Linked	Tilknyttet
 Load	Belastning
@@ -403,6 +407,7 @@ No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
+No user defined property {}	Ingen brugerdefineret egenskab {}
 Nominal size	Nominel størrelse
 None	Ingen
 Not OK	Ikke OK
@@ -459,7 +464,6 @@ Page properties	Sideegenskaber
 Page templates	Sideskabeloner
 Page type	Sidetype
 Page {}	Side {}
-Page {} is locked	Side {} er låst
 Page {} of {}	Side {} af {}
 Page {}: {}	Side {}: {}
 Pages	Sider
@@ -468,6 +472,7 @@ Panel layout	Tavlelayout
 Parameter {} has the wrong type	Parameteren {} har den forkerte type
 Part	Artikel
 Part data	Artikeldata
+Part data is maintained in the parts management	Artikeldata vedligeholdes i artikelstyringen
 Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part picture	Artikelbillede
@@ -554,6 +559,7 @@ Range	Område
 Rated current	Mærkestrøm
 Rated power	Mærkeeffekt
 Rated voltage	Mærkespænding
+Read only	Skrivebeskyttet
 Rear wall	Bagvæg
 Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
@@ -625,6 +631,7 @@ Section	Afsnit
 Segment	Afsnit
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
+Selection list	Valgliste
 Sensor	Sensor
 Sensors, switches, pushbuttons	Sensorer, afbrydere, trykknapper
 Server	Server
@@ -709,7 +716,6 @@ The freestanding PV array {} stands outside the plot boundary	Det jordmonterede 
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
-The page is released	Siden er frigivet
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The sign-in was cancelled	Login blev annulleret
@@ -717,6 +723,7 @@ The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
+This project was written by a newer version (format {}) and cannot be saved: open it with that version	Dette projekt blev skrevet af en nyere version (format {}) og kan ikke gemmes: åbn det med den version
 Time	Tid
 Title block	Tegningshoved
 To	Til
@@ -818,9 +825,11 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
 {} mm	{} mm
+{} must not be negative	{} må ikke være negativ
 {} parts	{} artikler
 {} symbols	{} symboler
 {} users	{} brugere
+{} was written by a newer version (format {}): open it with that version	{} blev skrevet af en nyere version (format {}): åbn den med den version
 {} wires	{} ledninger
 {}, together with the wire to {}	{}, sammen med lederen til {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står ikke på gulvet, vælg en gulvstående artikel

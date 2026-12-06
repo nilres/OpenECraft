@@ -28,6 +28,7 @@ pub mod controls;
 pub mod flush;
 pub mod glands;
 pub mod grid;
+pub mod queries;
 pub mod room;
 pub mod shield;
 pub use bundles::{Branch, Bundle};
@@ -708,7 +709,7 @@ pub fn entries(prj: &Project, ei: usize) -> Vec<&PanelItem> {
 /// go through them; the places the cables and tubes took in the wall penetrations they
 /// pass (by item id: how far beside and below the middle of the opening, and how thick).
 #[derive(Default)]
-struct Glands {
+pub struct Glands {
     taken: HashMap<u64, usize>,
     through: HashMap<u64, Vec<V3>>,
     passed: HashMap<u64, Vec<([f32; 2], f32)>>,
@@ -1173,6 +1174,8 @@ pub struct Cache {
     last: Option<Box<Last>>,
     /// A routing searched elsewhere, for the next search here ([`Cache::adopt`]).
     searched: Option<Box<Searched>>,
+    /// The routing by components, for the routing that has to be searched ([`queries`]).
+    queries: queries::RouteQueries,
 }
 
 /// A routing as it is handed from one build of a project to another: the language it
@@ -1237,7 +1240,7 @@ pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connect
                     wiring.clone_from_slice(&searched.routed);
                     searched.routing
                 }
-                None => route_straight_out(prj, wiring, jobs.clone(), progress, crate::parallel::threads().min(ROUTING_THREADS)),
+                None => cache.queries.routing(prj, wiring, jobs.clone(), progress),
             };
             cache.last = Some(Box::new(Last { prj: rest, lang, jobs, wiring: before, routed: wiring.to_vec(), routing: routing.clone() }));
             routing
@@ -1462,10 +1465,16 @@ fn finish_ahead(space:&grid::Space, req:&grid::Request, area:f32, reuse_failed:b
 /// [`route`], again where the straight ways out of the ends ([`Job::straight`]) may
 /// have cost a route its way: the jobs at the items that route ends at do without them
 /// then, and if that does not do, all.
-fn route_straight_out(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, progress: &dyn Fn(usize, usize), workers: usize) -> Routing {
+fn route_straight_out(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, progress: &dyn Fn(usize, usize), workers: usize) -> Routing {
+    route_straight_out_reach(prj, wiring, jobs, progress, workers, 0.0)
+}
+
+/// [`route_straight_out`] for some of the jobs of a project, which keep `reach` apart from
+/// the routes after them, as the thickest of all of them does.
+fn route_straight_out_reach(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, progress: &dyn Fn(usize, usize), workers: usize, reach: f32) -> Routing {
     let start = wiring.to_vec();
     loop {
-        let routing = route(prj, wiring, jobs.clone(), Glands::default(), progress, workers, &[]);
+        let routing = route_reaching(prj, wiring, jobs.clone(), Glands::default(), progress, workers, &[], reach);
         let stuck: Vec<u64> = routing.items.iter().filter(|i| !i.routed()).flat_map(|i| i.ends.iter().filter_map(|e| e.item)).collect();
         if stuck.is_empty() || jobs.iter().all(|j| j.straight == [0.0; 2]) {
             return routing;
@@ -1547,8 +1556,15 @@ fn keep_around(space: &mut grid::Space, prj: &Project, wiring: &[RoutedWire], ei
 /// Routes the `jobs` one after the other, the searches of a class on up to `workers`
 /// threads at the same time (with the same routes), among the routes `around` of an
 /// earlier routing where they lie ([`rerouted`]).
+#[allow(clippy::too_many_arguments)]
+fn route(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, glands: Glands, progress: &dyn Fn(usize, usize), workers: usize, around: &[RoutedItem]) -> Routing {
+    route_reaching(prj, wiring, jobs, glands, progress, workers, around, 0.0)
+}
+
+/// [`route`] for some of the jobs of a project, keeping `reach_of_all` (at least) from the routes
+/// after them.
 #[allow(clippy::too_many_lines, clippy::too_many_arguments)]
-fn route(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut glands: Glands, progress: &dyn Fn(usize, usize), workers: usize, around: &[RoutedItem]) -> Routing {
+fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut glands: Glands, progress: &dyn Fn(usize, usize), workers: usize, around: &[RoutedItem], reach_of_all: f32) -> Routing {
     let rules = &prj.layout.routing;
     // The wiring the routes kept around were routed with.
     let wiring_then: Vec<RoutedWire> = if around.is_empty() { Vec::new() } else { wiring.to_vec() };
@@ -1595,7 +1611,7 @@ fn route(prj: &Project, wiring: &mut [RoutedWire], jobs: Vec<Job>, mut glands: G
     let total = jobs.len();
     // How far beyond its surface a cable or tube keeps the ones routed after it: half the
     // thickness of the thickest.
-    let reach = jobs.iter().filter(|j| j.kind != RouteKind::Wire).map(|j| j.diameter / 2.0).fold(0.0, f32::max);
+    let reach = jobs.iter().filter(|j| j.kind != RouteKind::Wire).map(|j| j.diameter / 2.0).fold(reach_of_all, f32::max);
     let make_space = |lu: usize| {
         let mut space = if is_room(lu) { room::room_space(prj, lineups[lu][0], &pos, &poses, rules) } else { grid::Space::build(prj, &lineups[lu], &pos, rules) };
         // Where the cores of the cables part at their ends (a core about half as thick as

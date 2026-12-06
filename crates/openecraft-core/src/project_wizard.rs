@@ -21,7 +21,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 
 mod build;
-pub use build::{build, project};
+pub use build::{build, project, tag};
 
 /// The kind of building.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -726,6 +726,3 @@ pub fn plan(w: &Wizard, parts: &[Part]) -> Plan {
     }
     Plan { rules, meters, surge, cabinets, module_spaces, modules, cabinet_maker, generic: ch.generic, notes }
 }
-
-#[cfg(test)]
-mod tests;

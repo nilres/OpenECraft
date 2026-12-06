@@ -79,6 +79,7 @@ A picture kept in the form, e.g. the company logo	保存在表单中的图像，
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A project definition based on this one, with its own defaults and scheme	基于此定义的项目定义，具有自己的默认值和方案
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	改为打开从文件管理器打开的项目文件。上次会话中未保存的更改绝不会在未询问的情况下被丢弃。
+A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	项目文件夹是一个包含多个文件的文件夹：浏览器无法打开。请先将其转换为项目文件（.oec）。
 A reference point at the origin of the plant	位于设施原点的参考点
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	报表块生成报表的页（例如每个端子排一个端子图）并更新这些页。
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	场景会操作设备、等待时间经过并说明预期结果；项目检查会运行每个场景。
@@ -585,10 +586,10 @@ Dashed	虚线
 Dead	不带电
 Decimals	小数位数
 Default	默认
-Default (part data or definition)	默认值（部件数据或定义）
 Default ({})	默认（{}）
 Default label	默认标签
 Default medium	默认介质
+Default of the definition	定义的默认值
 Default rules	默认规则
 Default values	默认值
 Define	定义
@@ -931,7 +932,6 @@ Formula	公式
 Formulas	公式
 Form…	表单…
 Forward	正转
-Frame	外框
 Frame of all pages that do not choose one	所有未选择图框的页使用的图框
 Free air	自由布线
 Free air factor	自由布线系数
@@ -949,6 +949,7 @@ From a template file…	来自模板文件…
 From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮挡
 From the function definition	来自功能定义
 From the left end	距左端
+From the part data	来自部件数据
 From the top left corner of the drawing area	从绘图区域左上角起
 From – to	从 – 到
 Full screen	全屏
@@ -1128,6 +1129,7 @@ Inserted {}	已插入 {}
 Inside temperature	内部温度
 Inside without cooling	无冷却时的内部温度
 Install OpenECraft {}	安装 OpenECraft {}
+Install OpenECraft {} by hand	手动安装 OpenECraft {}
 Install update	安装更新
 Install updates automatically	自动安装更新
 Installation conditions of the conductors	导体的敷设条件
@@ -1189,7 +1191,6 @@ Last save confirmed by the project server: {}	项目服务器确认的上次保�
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
-Layer	图层
 Layer {}	图层 {}
 Layer: {}	图层：{}
 Layers of graphics, texts, dimensions and images	图形、文本、尺寸标注和图像的图层
@@ -1584,6 +1585,7 @@ Open or create a project first	请先打开或新建一个项目
 Open project	打开项目
 Open project server	打开项目服务器
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	从 Autodesk Vault 打开项目和文件，将项目、导出和 3D 模型放入 Vault
+Open the disk image	打开磁盘映像
 Open the project	打开项目
 Open the selection: its properties, in the floor plan its face	打开所选内容：其属性，在平面图中为其面
 Open to {}: wires cross beside the mounting plates	向 {} 开放：导线在安装板旁边穿过
@@ -1611,6 +1613,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft 已
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft 已更新到版本 {}。以下是自您上次使用的版本以来各版本的新功能：
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} 现已推出
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} 已下载，但无法安装
 OpenECraft {} is installed and starts next time	OpenECraft {} 已安装，将在下次启动时使用
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} 将在关闭 OpenECraft 时安装
 OpenECraft {} is not installed when you close OpenECraft this time	这次关闭 OpenECraft 时不会安装 OpenECraft {}
@@ -1625,6 +1628,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	正在打开 {}…
 Opens	开启方式
 Opens its properties (in the 3D view: turns the view to it)	打开其属性（在三维视图中：将视图转向它）
+Opens the downloaded disk image: drag OpenECraft into Applications	打开已下载的磁盘映像：将 OpenECraft 拖到“应用程序”中
 Opens the page of the release	打开该版本的页面
 Opens the pages for printing in the browser with its print dialog	在浏览器中打开页并使用其打印对话框打印
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	将其他程序（如 Elektroplanung (.epr)）的项目文件作为新项目打开
@@ -2441,6 +2445,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景
 The dictionary is empty: collect the texts from the project.	词典为空：请从项目中收集文本。
+The disk image could not be opened	无法打开磁盘映像
 The door seen from the front: door devices and cutouts	从正面看柜门：柜门设备和开孔
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	从内侧看柜门（镜像）：线槽和柜门后的接线
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	仅当此文字（含占位符）不为空时才绘制该元素，例如修订表的行
@@ -2738,6 +2743,7 @@ Wrap width (mm)	换行宽度 (mm)
 Write the file for the other system; later imports detect conflicts against this export	为其他系统写入文件；之后的导入将检测与此导出的冲突
 Writes the program into the project; a running simulation starts at rest with it	将程序写入项目；正在运行的仿真会使用该程序从初始状态重新开始
 Writing…	正在编写…
+Written by a newer version (format {}): open read-only	由较新版本写入（格式 {}）：以只读方式打开
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	您只能查看此项目。
@@ -2801,6 +2807,7 @@ inherited: {}	继承：{}
 kW	kW
 known	已知
 low side at the rear	低侧在后
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS 不允许 OpenECraft 替换 {}：请在“系统设置 › 隐私与安全性 › App 管理”中允许 OpenECraft，或手动安装已下载的版本
 male	插针
 manual	手动
 max. {} °C	最高 {} °C

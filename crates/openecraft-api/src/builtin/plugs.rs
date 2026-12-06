@@ -2,8 +2,8 @@
 //! pin-out on the mating face and flat cables on IDC connectors.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::pinout::{self, Side};
@@ -20,7 +20,8 @@ impl Plugin for Plugs {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
@@ -43,7 +44,11 @@ pub static COMMANDS: &[Spec] = &[
         params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
         run: get_pinout,
     },
-    Spec {
+];
+
+/// The commands that change the project through a [`Ctx`].
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "connect_flat_cable",
         help: tr_const!("Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors"),
         params: &[
@@ -118,16 +123,18 @@ fn get_pinout(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "plug": plug, "parts": parts, "layout": po.layout.as_ref().map(|l| l.text()), "coding": po.coding, "pins": pins }))
 }
 
-fn connect_flat_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let plug = a.req("plug");
-    require_plug(prj, plug)?;
-    let side = match a.str("side").unwrap_or("socket") {
-        "socket" => Side::Socket,
-        "pin" => Side::Pin,
-        other => return Err(tr_fmt!("Unknown side {} (socket or pin)", other)),
-    };
-    let wires = pinout::connect_flat_cable(prj, a.req("cable"), plug, side)?;
-    Ok(json!({ "cable": a.req("cable"), "plug": plug, "wires": wires }))
+fn connect_flat_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let plug = a.req("plug");
+        require_plug(prj, plug)?;
+        let side = match a.str("side").unwrap_or("socket") {
+            "socket" => Side::Socket,
+            "pin" => Side::Pin,
+            other => return Err(tr_fmt!("Unknown side {} (socket or pin)", other)),
+        };
+        let wires = pinout::connect_flat_cable(prj, a.req("cable"), plug, side)?;
+        Ok(json!({ "cable": a.req("cable"), "plug": plug, "wires": wires }))
+    })
 }
 
 #[cfg(test)]

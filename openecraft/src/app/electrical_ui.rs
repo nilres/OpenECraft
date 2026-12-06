@@ -9,7 +9,7 @@ use openecraft_core::electrical::{Coordination, Earthing, Insulation, Material, 
 use openecraft_core::shortcircuit::Source;
 use crate::io::Purpose;
 use openecraft_core::model::{ReportId, ReportKind};
-use openecraft_core::reports::Table;
+use openecraft_core::table::Table;
 use openecraft_core::rules::{self, Check, Condition, Level, LimitOverrides, Op, RuleSet, Scope};
 use openecraft_core::safety::{self, Category, Pl, SafetyFunction, Subsystem};
 use egui::{Color32, RichText};
@@ -151,7 +151,7 @@ impl App {
     }
 
     fn supply_tab(&mut self, ui: &mut egui::Ui) {
-        let el = &mut self.session.prj.electrical;
+        let el = &mut self.session.prj.legacy_mut().electrical;
         ui.label(RichText::new(tr("Supply")).strong());
         egui::Grid::new("el_supply").num_columns(2).show(ui, |ui| {
             let s = &mut el.supply;
@@ -270,7 +270,7 @@ impl App {
                     *report = Some(k.into());
                 }
             });
-            if let Some(t) = self.session.analysis.report(&self.session.prj, k) {
+            if let Some(t) = self.session.report(k) {
                 table_grid(ui, id, &t, jump);
             }
             ui.add_space(6.0);
@@ -279,11 +279,11 @@ impl App {
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr("Manufacturer's coordination tables")).strong());
             if icons::text_button(ui, Icon::Plus, tr("Entry")).clicked() {
-                self.session.prj.electrical.coordination.push(Coordination::default());
+                self.session.prj.legacy_mut().electrical.coordination.push(Coordination::default());
             }
         });
         ui.weak(tr("Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves."));
-        let table = &mut self.session.prj.electrical.coordination;
+        let table = &mut self.session.prj.legacy_mut().electrical.coordination;
         if table.is_empty() {
             return;
         }
@@ -318,7 +318,7 @@ impl App {
                     *report = Some(k.into());
                 }
             });
-            if let Some(t) = self.session.analysis.report(&self.session.prj, k) {
+            if let Some(t) = self.session.report(k) {
                 table_grid(ui, id, &t, jump);
             }
             ui.add_space(6.0);
@@ -331,7 +331,7 @@ impl App {
             if icons::text_button(ui, Icon::Plus, tr("Safety function")).clicked() {
                 let n = self.session.prj.electrical.safety.len() + 1;
                 let sub = |name: &str| Subsystem { name: name.into(), category: Category::Three, dc: 90.0, operations: 10000.0, ccf: true, ..Default::default() };
-                self.session.prj.electrical.safety.push(SafetyFunction {
+                self.session.prj.legacy_mut().electrical.safety.push(SafetyFunction {
                     name: format!("SF{n}"),
                     required: Pl::D,
                     subsystems: vec![sub(tr("Input")), sub(tr("Logic")), sub(tr("Output"))],
@@ -344,7 +344,7 @@ impl App {
         });
         let evaluations: Vec<safety::Evaluation> = self.session.prj.electrical.safety.iter().map(|f| safety::evaluate(&self.session.prj, f)).collect();
         let mut remove = None;
-        for (fi, (f, e)) in self.session.prj.electrical.safety.iter_mut().zip(&evaluations).enumerate() {
+        for (fi, (f, e)) in self.session.prj.legacy_mut().electrical.safety.iter_mut().zip(&evaluations).enumerate() {
             ui.separator();
             ui.horizontal_wrapped(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut f.name).desired_width(160.0));
@@ -395,13 +395,13 @@ impl App {
             }
         }
         if let Some(i) = remove {
-            self.session.prj.electrical.safety.remove(i);
+            self.session.prj.legacy_mut().electrical.safety.remove(i);
         }
     }
 
     fn rules_tab(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
         ui.label(RichText::new(tr("Rule libraries")).strong());
-        let standards = &mut self.session.prj.electrical.standards;
+        let standards = &mut self.session.prj.legacy_mut().electrical.standards;
         for lib in rules::library() {
             let mut on = standards.contains(&lib.id);
             ui.horizontal_wrapped(|ui| {
@@ -420,7 +420,7 @@ impl App {
             ui.label(RichText::new(tr("Customer rule sets")).strong());
             if icons::text_button(ui, Icon::Plus, tr("Rule set")).clicked() {
                 let n = self.session.prj.electrical.rule_sets.len() + 1;
-                self.session.prj.electrical.rule_sets.push(RuleSet { name: tr_fmt!("Rule set {}", n), active: true, ..Default::default() });
+                self.session.prj.legacy_mut().electrical.rule_sets.push(RuleSet { name: tr_fmt!("Rule set {}", n), active: true, ..Default::default() });
                 self.electrical_ui.rule_set = Some(self.session.prj.electrical.rule_sets.len() - 1);
             }
             if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).clicked() {
@@ -432,7 +432,7 @@ impl App {
             }
         });
         let mut remove = None;
-        for (i, r) in self.session.prj.electrical.rule_sets.iter_mut().enumerate() {
+        for (i, r) in self.session.prj.legacy_mut().electrical.rule_sets.iter_mut().enumerate() {
             ui.horizontal(|ui| {
                 ui.checkbox(&mut r.active, "").on_hover_text(tr("Verify the project against it"));
                 let selected = self.electrical_ui.rule_set == Some(i);
@@ -447,10 +447,10 @@ impl App {
             });
         }
         if let Some(i) = remove {
-            self.session.prj.electrical.rule_sets.remove(i);
+            self.session.prj.legacy_mut().electrical.rule_sets.remove(i);
             self.electrical_ui.rule_set = None;
         }
-        if let Some(r) = self.electrical_ui.rule_set.and_then(|i| self.session.prj.electrical.rule_sets.get_mut(i)) {
+        if let Some(r) = self.electrical_ui.rule_set.and_then(|i| self.session.prj.legacy_mut().electrical.rule_sets.get_mut(i)) {
             ui.separator();
             rule_set_editor(ui, r);
         }
@@ -461,7 +461,7 @@ impl App {
                 *report = Some(ReportKind::Verification.into());
             }
         });
-        if let Some(t) = self.session.analysis.report(&self.session.prj, ReportKind::Verification) {
+        if let Some(t) = self.session.report(ReportKind::Verification) {
             table_grid(ui, "el_verify", &t, jump);
         }
     }
@@ -472,9 +472,9 @@ impl App {
             Ok(sets) => {
                 let n = sets.len();
                 for s in sets {
-                    match self.session.prj.electrical.rule_sets.iter_mut().find(|r| r.name == s.name) {
+                    match self.session.prj.legacy_mut().electrical.rule_sets.iter_mut().find(|r| r.name == s.name) {
                         Some(r) => *r = s,
-                        None => self.session.prj.electrical.rule_sets.push(s),
+                        None => self.session.prj.legacy_mut().electrical.rule_sets.push(s),
                     }
                 }
                 self.notify(ctx, tr_fmt!("Imported {} rule sets", n));

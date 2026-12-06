@@ -115,6 +115,9 @@ impl App {
             self.remember_recent(p);
         }
         let mut session = Session::new(prj, file_name);
+        if let Some(format) = self.opened_newer.take() {
+            session.mark_newer(format);
+        }
         // The files of a split project as they were just read.
         if let Some(t) = self.opened.take() {
             session.tracked = Some(t);
@@ -151,6 +154,7 @@ impl App {
         let before = self.current;
         self.activate(want);
         let busy = self.input_busy(&ctx);
+        self.checks_beside(&ctx);
         self.session.refresh(&self.plugins, busy);
         if let Some(progress) = self.session.opening() {
             ui.spinner();

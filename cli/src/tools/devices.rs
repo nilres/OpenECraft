@@ -44,7 +44,7 @@ fn assign_part(s: &mut Session, a: &Args) -> Result<Value, String> {
         },
     };
     db.upsert(part);
-    let prj = s.project_mut()?;
+    let prj = s.legacy_mut()?;
     if a.flag("replace") {
         prj.devices.entry(tag.to_string()).or_default().parts.clear();
     }
