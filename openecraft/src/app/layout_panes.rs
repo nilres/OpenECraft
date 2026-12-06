@@ -99,7 +99,7 @@ impl App {
                         self.export(ctx, format!("{what}{base}.dxf"), (tr("DXF drawing"), "dxf"), content);
                     }
                     NcFormat::Dwg => {
-                        let content = openecraft_formats::dwg::nc_dwg(&self.session.prj, ei, face);
+                        let content = openecraft_dwg::dwg::nc_dwg(&self.session.prj, ei, face);
                         self.export_dwg(ctx, format!("{what}{base}.dwg"), content);
                     }
                     NcFormat::Csv => {

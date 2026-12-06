@@ -4,11 +4,11 @@
 crates/openecraft-api/src/builtin/plc.rs 1
 crates/openecraft-api/src/builtin/process.rs 1
 crates/openecraft-api/src/builtin/routing.rs 1
-crates/openecraft-core/src/aml.rs 1
+crates/openecraft-aml/src/aml.rs 1
 crates/openecraft-core/src/cabledef.rs 1
 crates/openecraft-core/src/cross_select/probe.rs 4
 crates/openecraft-core/src/identity.rs 1
-crates/openecraft-core/src/kicad/board.rs 1
+crates/openecraft-kicad/src/kicad/board.rs 1
 crates/openecraft-core/src/macros.rs 1
 crates/openecraft-core/src/model.rs 1
 crates/openecraft-core/src/model/panel.rs 1

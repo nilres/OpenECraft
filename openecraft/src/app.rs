@@ -617,7 +617,7 @@ impl App {
         let system_fonts = openecraft_ui::fonts::system_fallbacks();
         openecraft_ui::fonts::install(&cc.egui_ctx, &system_fonts);
         for (_, bytes) in system_fonts {
-            if openecraft_formats::pdf::set_fallback_font(bytes) {
+            if openecraft_pdf::pdf::set_fallback_font(bytes) {
                 break;
             }
         }

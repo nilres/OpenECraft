@@ -9,7 +9,8 @@ use crate::io::Purpose;
 use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
 use openecraft_core::model::{ByDevice, PlcCard};
 use openecraft_core::plc_hw::{self, BusKind, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
-use openecraft_core::{aml, plc};
+use openecraft_core::plc;
+use openecraft_aml::aml;
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
 use serde_json::json;
 

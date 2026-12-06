@@ -11,6 +11,8 @@ const FILE: Param = optional("file", Kind::Str, tr_const!("File name written int
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
 const SHEETS: Param = optional("sheets", Kind::Bool, tr_const!("A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space"));
 const EXPLODE: Param = optional("explode", Kind::Bool, tr_const!("Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes"));
+const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
+const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
 fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
@@ -19,6 +21,14 @@ fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
 
 /// The entries of this crate with the entry of the core list each follows.
 const PLACES: &[(&str, &str)] = &[
+    ("aml", "plc_plcnext"),
+    ("kbl", "aml"),
+    ("kbl_zip", "kbl"),
+    ("harness_json", "kbl_zip"),
+    ("harness_processing", "harness_json"),
+    ("wire_komax", "harness_processing"),
+    ("wire_schleuniger", "wire_komax"),
+    ("wire_rittal", "wire_schleuniger"),
     ("pdf", "html"),
     ("dxf", "pdf"),
     ("dwg", "dxf"),
@@ -32,11 +42,41 @@ const PLACES: &[(&str, &str)] = &[
     ("jt", "ifc"),
     ("parasolid", "jt"),
     ("solidcraft", "parasolid"),
+    ("kicad_netlist", "solidcraft"),
+    ("kicad_symbols", "kicad_netlist"),
+    ("freecad", "kicad_symbols"),
 ];
 
 fn entries() -> Vec<Exporter> {
     let mut reg = Registry::default();
-    reg.exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT], text(|prj, an, a| {
+    reg
+    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![], text(|prj, an, _| Ok(openecraft_aml::aml::export(prj, &an.netlist))))
+    .exporter_with("kbl", tr_const!("Harness (KBL, VDA 4964)"), "kbl", false, vec![HARNESS_OPT], text(|prj, an, a| openecraft_harness_formats::kbl::export(prj, an, a.str("harness"))))
+    .exporter_with("kbl_zip", tr_const!("All harnesses as KBL files (ZIP)"), "zip", true, vec![], |prj, an, _| {
+        with_harnesses(prj)?;
+        Ok(Export::Binary(openecraft_harness_formats::kbl::zip(prj, an)))
+    })
+    .exporter_with("harness_json", tr_const!("Harness interface for machines and tools (JSON)"), "json", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        openecraft_harness_formats::harness_export::document(prj, an, a.str("harness")).map(|v| serde_json::to_string_pretty(&v).unwrap_or_default())
+    }))
+    .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        openecraft_harness_formats::harness_export::processing_list(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        openecraft_harness_formats::wire_machines::komax(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        openecraft_harness_formats::wire_machines::schleuniger(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        openecraft_harness_formats::wire_machines::rittal(prj, an, a.str("harness"))
+    }))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT], text(|prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
         Ok(crate::pdf::document_pages_with(prj, an, &openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?, options))
     }))
@@ -87,7 +127,13 @@ fn entries() -> Vec<Exporter> {
     .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![], |prj, _, _| {
         with_layout(prj)?;
         Ok(Export::Binary(crate::export3d::solidcraft(prj)))
-    });
+    })
+    .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(openecraft_kicad::kicad::net::export(prj, an))))
+    .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(openecraft_kicad::kicad::sym::export_project(prj, a.flag("all")))))
+    .exporter_with("freecad", tr_const!("Panel layout in 3D for FreeCAD (macro)"), "FCMacro", false, vec![], text(|prj, _, _| {
+        with_layout(prj)?;
+        Ok(openecraft_freecad::freecad::macro_text(prj))
+    }));
     reg.exporters
 }
 

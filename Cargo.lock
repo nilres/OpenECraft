@@ -3563,16 +3563,21 @@ dependencies = [
  "env_logger",
  "image",
  "log",
+ "openecraft-aml",
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
  "openecraft-canvas",
  "openecraft-client",
  "openecraft-core",
+ "openecraft-dwg",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
  "openecraft-parts",
+ "openecraft-pdf",
  "openecraft-scan",
  "openecraft-session",
  "openecraft-shell",
@@ -3587,12 +3592,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-aml"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+]
+
+[[package]]
 name = "openecraft-analysis"
 version = "0.1.5"
 dependencies = [
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-integration",
  "openecraft-jobs",
  "openecraft-parts",
  "openecraft-session",
@@ -3603,10 +3616,15 @@ dependencies = [
 name = "openecraft-api"
 version = "0.1.5"
 dependencies = [
+ "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
+ "openecraft-dxf",
  "openecraft-formats",
+ "openecraft-harness-formats",
  "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
  "serde",
  "serde_json",
 ]
@@ -3688,10 +3706,15 @@ dependencies = [
  "openecraft-assistant",
  "openecraft-client",
  "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
  "openecraft-parts",
+ "openecraft-pdf",
  "openecraft-scan",
  "openecraft-session",
  "serde",
@@ -3706,6 +3729,7 @@ dependencies = [
  "ehttp",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-integration",
  "openecraft-parts",
  "serde",
  "serde_json",
@@ -3733,6 +3757,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-dwg"
+version = "0.1.5"
+dependencies = [
+ "acadrust",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-dxf",
+ "openecraft-i18n",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-dxf"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+]
+
+[[package]]
 name = "openecraft-edz"
 version = "0.1.5"
 dependencies = [
@@ -3746,6 +3790,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-epr"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-fonts"
 version = "0.1.5"
 
@@ -3753,22 +3807,59 @@ version = "0.1.5"
 name = "openecraft-formats"
 version = "0.1.5"
 dependencies = [
- "acadrust",
- "epaint_default_fonts",
- "miniz_oxide 0.8.9",
+ "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
- "openecraft-fonts",
+ "openecraft-dwg",
+ "openecraft-epr",
+ "openecraft-freecad",
+ "openecraft-harness-formats",
  "openecraft-i18n",
  "openecraft-jt",
+ "openecraft-kicad",
+ "openecraft-pdf",
  "openecraft-xt",
- "png 0.18.1",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-freecad"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-harness-formats"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
  "serde_json",
 ]
 
 [[package]]
 name = "openecraft-i18n"
 version = "0.1.5"
+
+[[package]]
+name = "openecraft-integration"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-freecad",
+ "openecraft-i18n",
+ "openecraft-kicad",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "openecraft-jobs"
@@ -3780,6 +3871,16 @@ version = "0.1.5"
 dependencies = [
  "miniz_oxide 0.8.9",
  "openecraft-parts",
+]
+
+[[package]]
+name = "openecraft-kicad"
+version = "0.1.5"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "serde_json",
 ]
 
 [[package]]
@@ -3833,6 +3934,19 @@ dependencies = [
  "tower",
  "tower-http",
  "zstd",
+]
+
+[[package]]
+name = "openecraft-pdf"
+version = "0.1.5"
+dependencies = [
+ "epaint_default_fonts",
+ "miniz_oxide 0.8.9",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-fonts",
+ "openecraft-i18n",
+ "png 0.18.1",
 ]
 
 [[package]]
@@ -3907,6 +4021,7 @@ dependencies = [
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-kicad",
  "openecraft-parts",
  "png 0.18.1",
  "pulldown-cmark",
@@ -3991,10 +4106,13 @@ dependencies = [
  "openecraft-api",
  "openecraft-canvas",
  "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
  "openecraft-parts",
+ "openecraft-pdf",
  "openecraft-session",
  "openecraft-shell",
  "openecraft-site",

@@ -6,7 +6,7 @@
 //! sheets: a paper space layout per page in one DXF or DWG drawing ([`sheets`]). The
 //! symbols are block references with their fields as attributes, unless exploded.
 
-use openecraft_core::dxf_import::{self, DxfImport, DxfOptions};
+use openecraft_dxf::dxf_import::{self, DxfImport, DxfOptions};
 use openecraft_core::model::Project;
 use acadrust::io::dxf::code_page::{self, LegacyEncoding};
 use acadrust::objects::ObjectType;

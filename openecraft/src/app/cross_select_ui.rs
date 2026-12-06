@@ -163,7 +163,7 @@ impl App {
     /// A line of the bill of materials was clicked: its device is the probed one, shown
     /// in the page, the layout and the 3D view.
     pub(super) fn probe_bom_line(&mut self, line: usize) {
-        let bom = openecraft_core::integration::bom(&self.session.prj, &self.session.analysis);
+        let bom = openecraft_integration::integration::bom(&self.session.prj, &self.session.analysis);
         self.session.probe.from_bom(&bom, line);
         self.show_probe();
     }

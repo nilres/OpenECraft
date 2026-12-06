@@ -420,7 +420,7 @@ fn the_pdf_export_reads_back_without_comments() {
     let prj = demo_project();
     let an = openecraft_analysis::checked_analysis(&prj);
     let pdf = document_with(&prj, &an);
-    let a = openecraft_core::pdf_comments::read(pdf.as_bytes()).unwrap();
+    let a = crate::pdf_comments::read(pdf.as_bytes()).unwrap();
     assert!(a.is_empty(), "cross reference links are no comments: {a:?}");
 }
 

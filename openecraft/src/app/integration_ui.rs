@@ -4,7 +4,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use super::App;
-use openecraft_core::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
+use openecraft_integration::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
 use crate::io::Purpose;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};

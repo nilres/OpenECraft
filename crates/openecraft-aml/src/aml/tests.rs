@@ -108,3 +108,37 @@ fn foreign_files_with_unknown_hardware() {
     assert_eq!(plc_hw::find_description(&prj, &st.device).unwrap().ports[0].name, "Port_1");
     assert!(import(&mut prj, "<Root/>").is_err());
 }
+
+/// The comments of two analog channels of an EPLAN macro card go out to AutomationML and come back.
+#[test]
+fn function_texts_of_a_macro_card_survive_automationml() {
+    use crate::netlist::Netlist;
+    use openecraft_core::{ops, plc, symlib::ema};
+    let source = r#"<EplanPxfRoot Name="Analog" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+    <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+    <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="9" A186="U1-"><S61x183 A1061="1"/><P11 P20407="AI Standard Channel 1.Value"/><S40x1201 A762="8/0"/></O17>
+    <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
+    </O26></O4></MacroVariant></EplanPxfRoot>"#;
+    let vs = ema::decode(&source).unwrap();
+    let mut prj = Project::new_default();
+    ema::import_project(&mut prj, &vs);
+    let def = prj.symbol(&vs[0].symbol.key).unwrap();
+    let s = ops::new_symbol(&mut prj, 0, &Default::default(), &def, openecraft_core::geom::p(40., 40.), 0, false);
+    let tag = s.tag.clone();
+    prj.pages[0].symbols.push(s);
+    plc::readdress(&mut prj, &tag);
+    let mut second = prj.pages[0].symbols[0].clone();
+    second.id = prj.new_id();
+    second.tag = "-A2".into();
+    second.function_text = "Pressure".into();
+    prj.pages[0].symbols[0].function_text = "Temperature".into();
+    prj.pages[0].symbols.push(second);
+    plc_hw::auto_configure(&mut prj, false);
+    let aml = export(&prj, &Netlist::build(&prj, true));
+    for s in &mut prj.pages[0].symbols {
+        s.function_text.clear();
+    }
+    assert_eq!(import(&mut prj, &aml).unwrap().texts, 2);
+    assert_eq!(prj.pages[0].symbols[0].function_text, "Temperature");
+    assert_eq!(prj.pages[0].symbols[1].function_text, "Pressure");
+}

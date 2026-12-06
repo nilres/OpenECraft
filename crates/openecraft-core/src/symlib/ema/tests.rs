@@ -98,13 +98,8 @@ fn analog_pair_is_one_symbolic_channel_even_when_the_reference_comes_first() {
         crate::plc_hw::auto_configure(&mut prj, false);
         let net = Netlist::build(&prj, true);
         let table = plc::symbol_table(&prj, &net);
-        let aml = crate::aml::export(&prj, &net);
         for s in &mut prj.pages[0].symbols { s.function_text.clear(); }
         assert_eq!(plc::import_symbol_table(&mut prj, &table).unwrap(), 2);
-        assert_eq!(prj.pages[0].symbols[0].function_text, "Temperature");
-        assert_eq!(prj.pages[0].symbols[1].function_text, "Pressure");
-        for s in &mut prj.pages[0].symbols { s.function_text.clear(); }
-        assert_eq!(crate::aml::import(&mut prj, &aml).unwrap().texts, 2);
         assert_eq!(prj.pages[0].symbols[0].function_text, "Temperature");
         assert_eq!(prj.pages[0].symbols[1].function_text, "Pressure");
         assert_eq!(plc::import_symbol_table(&mut prj, "Address;Comment\nU1;Unqualified").unwrap(), 0);

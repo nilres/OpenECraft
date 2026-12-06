@@ -2,6 +2,7 @@
 
 
 use super::Page;
+use openecraft_i18n::tr;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -244,4 +245,254 @@ pub struct DocLink {
     pub revision: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub state: String,
+}
+
+impl Field {
+    pub const ALL: [Field; 52] = [
+        Field::PartNumber,
+        Field::ErpNumber,
+        Field::ItemId,
+        Field::Revision,
+        Field::Lifecycle,
+        Field::Description,
+        Field::Manufacturer,
+        Field::TypeNumber,
+        Field::OrderNumber,
+        Field::Supplier,
+        Field::Quantity,
+        Field::Unit,
+        Field::Price,
+        Field::Currency,
+        Field::Stock,
+        Field::LeadTime,
+        Field::ToOrder,
+        Field::Total,
+        Field::OrderStatus,
+        Field::Ordered,
+        Field::Delivery,
+        Field::Tag,
+        Field::Devices,
+        Field::Enclosure,
+        Field::Face,
+        Field::X,
+        Field::Y,
+        Field::Z,
+        Field::Width,
+        Field::Height,
+        Field::Depth,
+        Field::Net,
+        Field::From,
+        Field::To,
+        Field::WireNumber,
+        Field::Color,
+        Field::CrossSection,
+        Field::Length,
+        Field::StripFrom,
+        Field::StripTo,
+        Field::FerruleFrom,
+        Field::FerruleTo,
+        Field::TwinFrom,
+        Field::TwinTo,
+        Field::Cable,
+        Field::Core,
+        Field::Job,
+        Field::Status,
+        Field::Note,
+        Field::Document,
+        Field::DocumentNumber,
+        Field::State,
+    ];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Field::PartNumber => "part_number",
+            Field::ErpNumber => "erp_number",
+            Field::ItemId => "item_id",
+            Field::Revision => "revision",
+            Field::Lifecycle => "lifecycle",
+            Field::Description => "description",
+            Field::Manufacturer => "manufacturer",
+            Field::TypeNumber => "type_number",
+            Field::OrderNumber => "order_number",
+            Field::Supplier => "supplier",
+            Field::Quantity => "quantity",
+            Field::Unit => "unit",
+            Field::Price => "price",
+            Field::Currency => "currency",
+            Field::Stock => "stock",
+            Field::LeadTime => "lead_time_days",
+            Field::ToOrder => "to_order",
+            Field::Total => "total",
+            Field::OrderStatus => "order_status",
+            Field::Ordered => "ordered",
+            Field::Delivery => "delivery",
+            Field::Tag => "tag",
+            Field::Devices => "devices",
+            Field::Enclosure => "enclosure",
+            Field::Face => "face",
+            Field::X => "x",
+            Field::Y => "y",
+            Field::Z => "z",
+            Field::Width => "width",
+            Field::Height => "height",
+            Field::Depth => "depth",
+            Field::Net => "potential",
+            Field::From => "from",
+            Field::To => "to",
+            Field::WireNumber => "wire_number",
+            Field::Color => "color",
+            Field::CrossSection => "cross_section",
+            Field::Length => "length_mm",
+            Field::StripFrom => "strip_from_mm",
+            Field::StripTo => "strip_to_mm",
+            Field::FerruleFrom => "ferrule_from",
+            Field::FerruleTo => "ferrule_to",
+            Field::TwinFrom => "twin_from",
+            Field::TwinTo => "twin_to",
+            Field::Cable => "cable",
+            Field::Core => "core",
+            Field::Job => "job",
+            Field::Status => "status",
+            Field::Note => "note",
+            Field::Document => "document",
+            Field::DocumentNumber => "document_number",
+            Field::State => "state",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<Field> {
+        Field::ALL.into_iter().find(|f| f.code() == code.trim())
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Field::PartNumber => tr("Part number"),
+            Field::ErpNumber => tr("ERP number"),
+            Field::ItemId => tr("Item ID"),
+            Field::Revision => tr("Revision"),
+            Field::Lifecycle => tr("Lifecycle state"),
+            Field::Description => tr("Description"),
+            Field::Manufacturer => tr("Manufacturer"),
+            Field::TypeNumber => tr("Type number"),
+            Field::OrderNumber => tr("Order number"),
+            Field::Supplier => tr("Supplier"),
+            Field::Quantity => tr("Quantity"),
+            Field::Unit => tr("Unit"),
+            Field::Price => tr("Price"),
+            Field::Currency => tr("Currency"),
+            Field::Stock => tr("Stock"),
+            Field::LeadTime => tr("Lead time (days)"),
+            Field::ToOrder => tr("To order"),
+            Field::Total => tr("Total"),
+            Field::OrderStatus => tr("Order status"),
+            Field::Ordered => tr("Ordered"),
+            Field::Delivery => tr("Delivery date"),
+            Field::Tag => tr("Device tag"),
+            Field::Devices => tr("Devices"),
+            Field::Enclosure => tr("Enclosure"),
+            Field::Face => tr("Face"),
+            Field::X => "X",
+            Field::Y => "Y",
+            Field::Z => "Z",
+            Field::Width => tr("Width"),
+            Field::Height => tr("Height"),
+            Field::Depth => tr("Depth"),
+            Field::Net => tr("Potential"),
+            Field::From => tr("From"),
+            Field::To => tr("To"),
+            Field::WireNumber => tr("Wire number"),
+            Field::Color => tr("Colour"),
+            Field::CrossSection => tr("Cross-section"),
+            Field::Length => tr("Length (mm)"),
+            Field::StripFrom => tr("Stripping from (mm)"),
+            Field::StripTo => tr("Stripping to (mm)"),
+            Field::FerruleFrom => tr("Ferrule from"),
+            Field::FerruleTo => tr("Ferrule to"),
+            Field::TwinFrom => tr("Twin ferrule with (from)"),
+            Field::TwinTo => tr("Twin ferrule with (to)"),
+            Field::Cable => tr("Cable"),
+            Field::Core => tr("Core"),
+            Field::Job => tr("Job"),
+            Field::Status => tr("Status"),
+            Field::Note => tr("Note"),
+            Field::Document => tr("Document"),
+            Field::DocumentNumber => tr("Document number"),
+            Field::State => tr("State"),
+        }
+    }
+
+    /// Column names other systems commonly use (compared without case, spaces and
+    /// punctuation).
+    pub fn aliases(self) -> &'static [&'static str] {
+        match self {
+            Field::PartNumber => &["part", "partno", "article", "articlenumber", "material", "materialnumber", "artikel", "artikelnummer", "teilenummer", "articlenr", "partnr", "reference"],
+            Field::ErpNumber => &["erp", "erpid", "erpitem", "sapnumber", "sapmaterial", "itemnumber", "itemno", "materialnr", "sachnummer"],
+            Field::ItemId => &["plmid", "plmitem", "item", "objectid", "partid", "teileid"],
+            Field::Revision => &["rev", "version", "index", "revisionindex", "aenderungsindex", "änderungsindex"],
+            Field::Lifecycle => &["lifecyclestate", "lifecyclestatus", "releasestatus", "freigabestatus", "lebenszyklus", "maturity"],
+            Field::Description => &["text", "designation", "name", "bezeichnung", "beschreibung", "materialdescription"],
+            Field::Manufacturer => &["vendor", "maker", "hersteller", "mfr"],
+            Field::TypeNumber => &["type", "typenumber", "typ", "typnummer", "mpn"],
+            Field::OrderNumber => &["ordernumber", "orderno", "bestellnummer", "ordercode"],
+            Field::Supplier => &["lieferant", "distributor", "creditor", "kreditor"],
+            Field::Quantity => &["qty", "count", "amount", "menge", "anzahl", "required"],
+            Field::Unit => &["uom", "unitofmeasure", "einheit", "mengeneinheit", "quantityunit"],
+            Field::Price => &["unitprice", "netprice", "preis", "einzelpreis", "nettopreis", "cost"],
+            Field::Currency => &["curr", "waehrung", "währung"],
+            Field::Stock => &["onhand", "inventory", "available", "bestand", "lagerbestand", "stockquantity"],
+            Field::LeadTime => &["leadtime", "deliverytime", "lieferzeit", "wiederbeschaffungszeit", "leadtimedays"],
+            Field::ToOrder => &["orderquantity", "bestellmenge"],
+            Field::Total => &["totalprice", "gesamtpreis", "sum"],
+            Field::OrderStatus => &["orderstate", "bestellstatus", "postatus", "purchaseorderstatus"],
+            Field::Ordered => &["orderedquantity", "confirmedquantity", "bestellt", "bestaetigtemenge"],
+            Field::Delivery => &["deliverydate", "confirmeddate", "eta", "liefertermin", "lieferdatum"],
+            Field::Tag => &["device", "devicetag", "bmk", "betriebsmittelkennzeichen", "refdes", "reference designator", "designator", "component", "refs"],
+            Field::Devices => &["usedby", "devicetags"],
+            Field::Enclosure => &["location", "cabinet", "schrank", "ort", "einbauort"],
+            Field::Face => &["side", "seite", "mountingface"],
+            Field::X => &["posx", "xmm", "positionx"],
+            Field::Y => &["posy", "ymm", "positiony"],
+            Field::Z => &["posz", "zmm", "positionz"],
+            Field::Width => &["w", "breite"],
+            Field::Height => &["h", "hoehe", "höhe"],
+            Field::Depth => &["d", "tiefe"],
+            Field::Net => &["net", "netname", "signal", "potenzial"],
+            Field::From => &["source", "von", "start", "endpointa", "sidea", "terminala"],
+            Field::To => &["target", "destination", "nach", "ziel", "end", "endpointb", "sideb", "terminalb"],
+            Field::WireNumber => &["wire", "wireno", "wireid", "drahtnummer", "aderkennzeichnung", "verbindungsnummer"],
+            Field::Color => &["colour", "farbe", "wirecolor"],
+            Field::CrossSection => &["crosssection", "csa", "querschnitt", "mm2", "gauge"],
+            Field::Length => &["length", "laenge", "länge", "cutlength"],
+            Field::StripFrom => &["stripa", "stripfrom", "abisolierlaengea"],
+            Field::StripTo => &["stripb", "stripto", "abisolierlaengeb"],
+            Field::FerruleFrom => &["ferrulea", "aderendhuelsea"],
+            Field::FerruleTo => &["ferruleb", "aderendhuelseb"],
+            Field::TwinFrom => &["twina", "doublecrimpa", "zwillingaderendhuelsea"],
+            Field::TwinTo => &["twinb", "doublecrimpb", "zwillingaderendhuelseb"],
+            Field::Cable => &["cabletag", "kabel"],
+            Field::Core => &["coreno", "ader"],
+            Field::Job => &["jobno", "order", "auftrag", "position"],
+            Field::Status => &["result", "state", "ergebnis", "processingstatus"],
+            Field::Note => &["comment", "message", "remark", "bemerkung", "error", "fehler"],
+            Field::Document => &["page", "sheet", "blatt", "documentname"],
+            Field::DocumentNumber => &["docno", "documentno", "dokumentnummer", "drawingnumber", "zeichnungsnummer"],
+            Field::State => &["documentstate", "status", "dokumentstatus", "workflowstate"],
+        }
+    }
+}
+
+impl DocLink {
+    pub fn is_default(&self) -> bool {
+        *self == DocLink::default()
+    }
+}
+
+impl Integration {
+    pub fn is_empty(&self) -> bool {
+        *self == Integration::default()
+    }
+
+    pub fn profile(&self, name: &str) -> Option<&Profile> {
+        self.profiles.iter().find(|p| p.name == name)
+    }
 }

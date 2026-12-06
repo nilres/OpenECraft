@@ -6,7 +6,7 @@ use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::dxf_import::title_block;
+use openecraft_dxf::dxf_import::title_block;
 use openecraft_core::forms::{self, Form};
 use openecraft_core::frame::{self, Labels, Paper, PlotFrame};
 use openecraft_core::issue::{Issue, Severity};

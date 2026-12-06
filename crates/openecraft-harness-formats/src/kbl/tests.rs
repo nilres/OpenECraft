@@ -327,3 +327,67 @@ fn numbers_and_tolerances() {
     assert_eq!(year("25.10.2026"), "2026");
     assert_eq!(year(""), "");
 }
+
+mod plug_housing {
+    use super::*;
+    use crate::harness::Harness;
+    use crate::model::*;
+    use crate::parts::{FnKind, FunctionTemplate, Part, PartRef};
+    use openecraft_core::geom::p;
+    fn sym(prj: &mut Project, key: &str, x: f32, y: f32, tag: &str, label: &str) -> u64 {
+        let def = prj.symbol(key).unwrap();
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst {
+            id,
+            sym: key.into(),
+            pos: p(x, y),
+            tag: tag.into(),
+            label: label.into(),
+            pins: def.pins.iter().map(|x| x.label.to_string()).collect(),
+            ..Default::default()
+        });
+        id
+    }
+
+    fn wire(prj: &mut Project, x1: f32, y1: f32, x2: f32, y2: f32) -> u64 {
+        let id = prj.new_id();
+        prj.pages[0].wires.push(Wire { id, a: p(x1, y1), b: p(x2, y2), ..Default::default() });
+        id
+    }
+
+    /// +24V → pin pair -X10:1 → coil -K1 at x = 100.
+    fn pair_circuit(prj: &mut Project) -> (u64, u64) {
+        sym(prj, "pot_24", 100.0, 76.0, "", "+24V");
+        let w1 = wire(prj, 100.0, 80.0, 100.0, 96.0);
+        sym(prj, "plug_pair", 100.0, 100.0, "-X10", "1");
+        let w2 = wire(prj, 100.0, 104.0, 100.0, 116.0);
+        sym(prj, "coil", 100.0, 120.0, "-K1", "");
+        (w1, w2)
+    }
+
+    fn plug_part(number: &str, pins: usize) -> Part {
+        Part { number: number.into(), functions: (1..=pins).map(|i| FunctionTemplate::new(FnKind::PlugPin, &i.to_string())).collect(), ..Default::default() }
+    }
+
+    fn assign(prj: &mut Project, tag: &str, part: Part) {
+        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: part.number.clone(), count: 1, total:false });
+        prj.parts.push(part);
+    }
+
+    #[test]
+    fn kbl_names_the_plug_housing() {
+        let mut prj = Project::default();
+        pair_circuit(&mut prj);
+        assign(&mut prj, "-X10", plug_part("ACME.M12-4F", 4));
+        prj.harnesses.push(Harness { id: 99, tag: "-WH1".into(), length: 1.0, ..Default::default() });
+        crate::harness::assign(&mut prj, "-X10:1", "-K1:A1", "-WH1");
+        let kbl = export(&prj, &Analysis::build(&prj), None).unwrap();
+        let housing = kbl.split("<Connector_housing ").find(|h| h.contains("<Part_number>ACME.M12-4F</Part_number>")).expect(&kbl);
+        // All four pins of the part are cavities, also the unused ones.
+        assert!(housing.contains("<Housing_type>connector</Housing_type>"));
+        assert!(housing.contains("<Number_of_cavities>4</Number_of_cavities>"), "{housing}");
+        let id = housing.split('"').nth(1).unwrap();
+        let occ = kbl.split("<Connector_occurrence ").find(|o| o.contains("<Id>-X10</Id>")).unwrap();
+        assert!(occ.contains(&format!("<Part>{id}</Part>")), "{occ}");
+    }
+}

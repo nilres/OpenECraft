@@ -10,8 +10,12 @@ fn members_map_to_areas() {
     assert_eq!(area_of_member("crates/openecraft-ui"), "ui");
     assert_eq!(area_of_member("parts-server"), "parts");
     assert_eq!(area_of_member("parts-manager"), "parts");
+    assert_eq!(area_of_member("crates/openecraft-panel"), "core");
+    assert_eq!(area_of_member("crates/openecraft-panes-building"), "editor");
+    assert_eq!(area_of_member("crates/openecraft-unknown"), "");
+    // Every member has an area of its own: a new crate is added to a list of `scan.rs`.
     for member in members(&workspace_root()) {
-        assert!(AREAS.contains(&area_of_member(&member)), "{member}");
+        assert!(AREAS.contains(&area_of_member(&member)), "{member} has no catalog area (add it to a list in scan.rs)");
     }
 }
 

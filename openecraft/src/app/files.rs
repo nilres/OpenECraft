@@ -587,7 +587,7 @@ impl App {
                 }
             }
             Purpose::Macros => self.import_macros(ctx, &loaded.text()),
-            Purpose::Symbols if openecraft_core::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
+            Purpose::Symbols if openecraft_kicad::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
             Purpose::Symbols => match openecraft_core::symlib::SymbolLibrary::from_json(&loaded.text()) {
                 Ok(lib) => {
                     let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, lib);
@@ -650,7 +650,7 @@ impl App {
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match openecraft_core::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
+                match openecraft_pdf::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
@@ -913,8 +913,8 @@ impl App {
     pub(super) fn import_drawing(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let description = name.rsplit_once('.').map(|x| x.0).unwrap_or(name).to_string();
-        let is_dwg = openecraft_formats::dwg::is_dwg(&loaded.bytes);
-        match openecraft_formats::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
+        let is_dwg = openecraft_dwg::dwg::is_dwg(&loaded.bytes);
+        match openecraft_dwg::dwg::import_drawing(self.session.prj.legacy_mut(), &loaded.bytes, &description, self.session.page, Default::default()) {
             Ok(r) => {
                 self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();
@@ -935,7 +935,7 @@ impl App {
     /// in KiCad.
     fn import_kicad_symbols(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let file = io::short_name(&loaded.name);
-        match openecraft_core::kicad::sym::import(&loaded.text(), file.rsplit_once('.').map_or(file, |x| x.0)) {
+        match openecraft_kicad::kicad::sym::import(&loaded.text(), file.rsplit_once('.').map_or(file, |x| x.0)) {
             Ok(symbols) => {
                 let (added, replaced) = openecraft_core::symlib::merge(&mut self.session.prj.legacy_mut().symbols, openecraft_core::symlib::SymbolLibrary { symbols });
                 self.symed.open = true;
@@ -947,8 +947,8 @@ impl App {
 
     /// The board of a KiCad netlist as a device on a new page after the current one.
     pub(super) fn import_kicad_board(&mut self, ctx: &egui::Context, loaded: &Loaded) {
-        let opts = openecraft_core::kicad::board::Options { after: self.session.page, ..Default::default() };
-        match openecraft_core::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_core::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
+        let opts = openecraft_kicad::kicad::board::Options { after: self.session.page, ..Default::default() };
+        match openecraft_kicad::kicad::net::read(&loaded.text()).and_then(|netlist| openecraft_kicad::kicad::board::import(self.session.prj.legacy_mut(), &netlist, &opts)) {
             Ok(r) => {
                 self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();

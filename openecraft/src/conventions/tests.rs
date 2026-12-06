@@ -440,12 +440,14 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("checks", &["issue", "model"]),
     ("ext", &["analysis", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
-    ("exporters", &["aml", "analysis", "dxf", "ext", "freecad", "harness", "harness_export", "kbl", "kicad", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "wire_machines", "xlsx"]),
+    ("exporters", &["analysis", "dxf", "ext", "harness", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "plotstyle", "render", "symbols", "text"]),
     ("pdf_comments", &["geom", "model", "review"]),
+    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "ttf"]),
+    ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("page_select", &["model", "structure"]),
     ("settings_scheme", &["model"]),
     ("macro_boxes", &["geom", "macros", "model", "ops", "routing"]),
@@ -454,7 +456,6 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("dxf_import", &["dxf", "frame", "geom", "model", "ops", "symbols"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
-    ("importers", &["epr", "ext", "params"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
@@ -523,11 +524,9 @@ fn base_modules_respect_their_rules() {
 /// other (`crate::name`). They draw and write what core holds, so they sit above it: core
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
-    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "ttf"]),
-    ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "model", "parts", "solidcraft"]),
-    ("exporters", &["crate::dwg", "crate::export3d", "crate::pdf", "dxf", "exporters", "ext", "page_select", "params"]),
-    ("simulation", &["analysis", "crate::pdf", "model", "simulation"]),
+    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "page_select", "params"]),
+    ("simulation", &["analysis", "model", "simulation"]),
 ];
 
 #[test]
@@ -556,14 +555,14 @@ fn core_does_not_depend_on_the_heavy_formats() {
 }
 
 /// `openecraft-analysis` sits directly above core and takes only what core takes itself
-/// (the texts and the part model): it holds the built-in registries and everything that
-/// needs them.
+/// (the texts and the part model) and the crate whose settings its built-in check
+/// `integration` checks: it holds the built-in registries and everything that needs them.
 #[test]
 fn analysis_depends_only_on_core() {
     let manifest = std::fs::read_to_string(root().join("crates/openecraft-analysis/Cargo.toml")).unwrap();
     let normal = manifest.split("[dev-dependencies]").next().unwrap();
     let deps: Vec<&str> = normal.split("[dependencies]").nth(1).unwrap().lines().filter_map(|l| l.split(" =").next().filter(|_| l.contains('='))).collect();
-    assert_eq!(deps, ["openecraft-core", "openecraft-i18n", "openecraft-parts"], "openecraft-analysis may depend on openecraft-core, -i18n and -parts only");
+    assert_eq!(deps, ["openecraft-core", "openecraft-i18n", "openecraft-parts", "openecraft-integration"], "openecraft-analysis may depend on openecraft-core, -i18n, -parts and -integration only");
 }
 
 #[test]

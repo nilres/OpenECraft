@@ -10,7 +10,7 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_core::integration::{self, CONNECTORS};
+use openecraft_integration::integration::{self, CONNECTORS};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 use serde_json::Map;

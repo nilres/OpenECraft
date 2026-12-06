@@ -45,6 +45,11 @@ openecraft-view = { path = "../crates/openecraft-view" }
 openecraft-shell = { path = "../crates/openecraft-shell" }
 openecraft-session = { path = "../crates/openecraft-session" }
 openecraft-canvas = { path = "../crates/openecraft-canvas" }
+openecraft-kicad = { path = "../crates/openecraft-kicad" }
+openecraft-aml = { path = "../crates/openecraft-aml" }
+openecraft-integration = { path = "../crates/openecraft-integration" }
+openecraft-pdf = { path = "../crates/openecraft-pdf" }
+openecraft-dwg = { path = "../crates/openecraft-dwg" }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"

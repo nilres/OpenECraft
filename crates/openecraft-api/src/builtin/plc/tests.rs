@@ -128,7 +128,7 @@ fn automationml_is_imported_as_a_typed_step_that_undoes() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
     let configured = step(&p, &prj, "configure_plc_hardware", json!({}), true, &[]);
-    let aml = openecraft_core::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
+    let aml = openecraft_aml::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
     let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
     assert_eq!(after.plc.stations.len(), 1);
     let mut s = with_project(prj);

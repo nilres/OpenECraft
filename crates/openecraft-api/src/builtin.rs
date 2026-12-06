@@ -163,7 +163,7 @@ impl Plugin for ProjectExports {
     }
 }
 
-/// The built-in importers of `openecraft_core::importers` as a plugin, so that File ›
+/// The built-in importers of `openecraft_formats::importers` as a plugin, so that File ›
 /// Open and the `import_project` tool list them next to the importers of plugins.
 pub struct ProjectImports;
 
@@ -178,7 +178,7 @@ impl Plugin for ProjectImports {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.importers.extend(openecraft_core::importers::builtin());
+        reg.importers.extend(openecraft_formats::importers::builtin());
         Ok(())
     }
 }

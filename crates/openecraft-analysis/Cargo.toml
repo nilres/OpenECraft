@@ -9,6 +9,7 @@ license = "MIT OR Apache-2.0"
 openecraft-core = { path = "../openecraft-core" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-parts = { path = "../openecraft-parts" }
+openecraft-integration = { path = "../openecraft-integration" }
 
 [dev-dependencies]
 openecraft-core = { path = "../openecraft-core", features = ["testkit"] }

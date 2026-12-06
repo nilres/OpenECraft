@@ -1,6 +1,5 @@
 use super::*;
 use crate::geom::p;
-use crate::harness::Harness;
 use crate::ops::{self, PlaceCtx};
 use crate::parts::{FunctionTemplate, Part, PartRef};
 use crate::analysis::Analysis;
@@ -120,19 +119,3 @@ fn placement_numbers_pins_per_plug() {
     assert_eq!(m.label, "3");
 }
 
-#[test]
-fn kbl_names_the_plug_housing() {
-    let mut prj = Project::default();
-    pair_circuit(&mut prj);
-    assign(&mut prj, "-X10", plug_part("ACME.M12-4F", 4));
-    prj.harnesses.push(Harness { id: 99, tag: "-WH1".into(), length: 1.0, ..Default::default() });
-    crate::harness::assign(&mut prj, "-X10:1", "-K1:A1", "-WH1");
-    let kbl = crate::kbl::export(&prj, &Analysis::build(&prj), None).unwrap();
-    let housing = kbl.split("<Connector_housing ").find(|h| h.contains("<Part_number>ACME.M12-4F</Part_number>")).expect(&kbl);
-    // All four pins of the part are cavities, also the unused ones.
-    assert!(housing.contains("<Housing_type>connector</Housing_type>"));
-    assert!(housing.contains("<Number_of_cavities>4</Number_of_cavities>"), "{housing}");
-    let id = housing.split('"').nth(1).unwrap();
-    let occ = kbl.split("<Connector_occurrence ").find(|o| o.contains("<Id>-X10</Id>")).unwrap();
-    assert!(occ.contains(&format!("<Part>{id}</Part>")), "{occ}");
-}
