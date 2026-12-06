@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag 
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Een bestand met dezelfde naam in de map krijgt een nieuwe versie (uit- en ingecheckt), anders wordt het bestand toegevoegd
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Een map met één klein bestand per pagina, apparaat en artikel in plaats van één projectbestand, voor versiebeheer zoals git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Frame achter de deur dat op zijn scharnieren uitzwenkt: klik in de 3D-weergave op de kast (of op het getoonde vlak) om het te plaatsen en sleep daarna de grepen om het te verplaatsen
+A further view of the model beside the others, at the same scale	Nog een aanzicht van het model naast de andere, op dezelfde schaal
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
 A level on top of the highest one	Een verdieping boven de hoogste
 A local file opens locally, a server project is opened on the project server again	Een lokaal bestand opent lokaal, een serverproject wordt opnieuw op de projectserver geopend
@@ -126,6 +127,7 @@ Add the missing ones	Ontbrekende toevoegen
 Add to device	Aan apparaat toevoegen
 Add to the pre-planning	Aan de voorplanning toevoegen
 Add user	Gebruiker toevoegen
+Add view	Aanzicht toevoegen
 Added to both ends of the length for the cut length (insertion depth)	Wordt voor de snijlengte aan beide uiteinden bij de lengte opgeteld (insteekdiepte)
 Added to each cable end in the enclosure	Wordt aan elk kabeleinde in de behuizing toegevoegd
 Added {} to Vault	{} toegevoegd aan Vault
@@ -735,6 +737,7 @@ Door hinge	Deurscharnieren
 Door open	Deur open
 Door opening angle	Openingshoek van de deur
 Door: {} devices, {} cutouts	Deur: {} apparaten, {} uitsparingen
+Doors closed	Deuren gesloten
 Dot	Punt
 Double door	Dubbele deur
 Double-click	Dubbelklik
@@ -1017,6 +1020,7 @@ Go back to before this request: the project and the chat	Terug naar de toestand 
 Go on working locally; Save saves to a local file	Lokaal verder werken; Opslaan slaat op in een lokaal bestand
 Go to page	Naar pagina
 Goes back by itself while nothing moves it forward	Gaat vanzelf terug zolang niets het vooruit beweegt
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Gaat naar het volgende van alle geopende panelen: tabbladen achter andere, zwevende panelen, panelen in eigen vensters en panelen verborgen aan een rand
 Graphic line	Grafische lijn
 Graphic rectangle	Grafische rechthoek
 Graphical form	Grafisch formulier
@@ -1326,6 +1330,7 @@ Macros ({})	Macro's ({})
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
+Main working window	Hoofdwerkvenster
 Make the selected elements of this project equal to the compared ones	De geselecteerde elementen van dit project gelijkmaken aan de vergeleken elementen
 Maker	Fabrikant
 Makes the current page content of the option	Maakt de huidige pagina tot inhoud van de optie
@@ -1342,6 +1347,7 @@ Markers	Markeringen
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
 Marks of wires that no longer exist	Markeringen van draden die niet meer bestaan
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markeert het gebruikte venster als hoofdwerkvenster, waar de pagina's die u opent terechtkomen; is een venster met panelen gemarkeerd, dan zet Pagina in nieuw venster de pagina daar ook
 Markup	Markering
 Markup on this page	Markeringen op deze pagina
 Markup text	Markeringstekst
@@ -1495,9 +1501,11 @@ New, empty placement scheme	Nieuw, leeg plaatsingsschema
 Newer version: {}	Nieuwere versie: {}
 Next free contact numbers on this device	Volgende vrije contactnummers op dit apparaat
 Next item	Volgend element
+Next open pane	Volgend geopend paneel
 Next page tab	Volgend paginatabblad
 Next pane	Volgend paneel
 Next row	Volgende rij
+Next tab	Volgend tabblad
 Next wire	Volgende draad
 No PLC cards in the project.	Geen PLC-kaarten in het project.
 No PLC inputs / outputs placed.	Geen PLC-in- / uitgangen geplaatst.
@@ -1709,6 +1717,7 @@ Output to another project	Uitvoer naar een ander project
 Output to project…	Uitvoeren naar project…
 Outputs	Uitgangen
 Outside the plot boundary: {}	Buiten de perceelgrens: {}
+Overall dimensions	Buitenmaten
 Overhang	Overstek
 Own colour	Eigen kleur
 Own drawn form	Zelf getekend formulier
@@ -1728,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	PV-veld {}
 PV array {} of building {}: {} modules	PV-veld {} van gebouw {}: {} modules
 PV array {} of building {}: {} modules, {} kWp	PV-veld {} van gebouw {}: {} modules, {} kWp
 PV arrays	PV-velden
+Page back to main window	Pagina terug naar hoofdvenster
 Page beside the 3D view	Pagina naast de 3D-weergave
 Page conditions	Paginavoorwaarden
 Page graphics	Paginagrafiek
 Page heading	Paginakop
+Page in new window	Pagina in nieuw venster
 Page list, devices, parts, panel layout and settings	Paginalijst, apparaten, artikelen, kastlay-out en instellingen
 Page macro	Paginamacro
 Page macro {} inserted as page {}	Paginamacro {} ingevoegd als pagina {}
@@ -1882,8 +1893,10 @@ Press a key…	Druk op een toets…
 Pressure: {} bar	Druk: {} bar
 Preview	Voorbeeld
 Previous item	Vorig element
+Previous open pane	Vorig geopend paneel
 Previous page tab	Vorig paginatabblad
 Previous pane	Vorig paneel
+Previous tab	Vorig tabblad
 Previous wire	Vorige draad
 Print	Afdrukken
 Print all pages…	Alle pagina's afdrukken…
@@ -1934,6 +1947,7 @@ Put the pane back into the main window	Het deelvenster terugzetten in het hoofdv
 Put the pane back into the workspace	Het paneel terugzetten in de werkruimte
 Puts a pane hidden to an edge back into the workspace	Zet een naar een rand verborgen paneel terug in de werkruimte
 Puts every device of the simulation back to rest and its time to zero	Zet elk apparaat van de simulatie terug in rust en de tijd ervan op nul
+Puts the page back into the main window	Zet de pagina terug in het hoofdvenster
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Quick guide	Snelgids
 Quit	Afsluiten
@@ -2222,6 +2236,7 @@ Seconds from a change to its automatic save (10 to 600)	Seconden van een wijzigi
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
 Section {} is now section {}	Sectie {} is nu sectie {}
+Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengewerkt aanzicht en maten hieronder horen bij aanzicht 1.
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment {}	Segment {}
@@ -2331,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Toont het in de andere weergave: de kastlay-out of het schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Toont de 3D-weergave van de kastopbouw in een eigen venster, om naar een andere monitor te verplaatsen en te maximaliseren
 Shows the differences of your version to the open project; selected ones can be taken over	Toont de verschillen van je versie met het geopende project; geselecteerde kunnen worden overgenomen
+Shows the next tab of the tabs the pane in use is one of	Toont het volgende tabblad van de tabbladen waartoe het gebruikte paneel behoort
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
 Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Toont de pagina in een eigen venster met het lint, om naar een andere monitor te verplaatsen; bewerkingen blijven gelijk met het hoofdvenster
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the window in use full screen; F11 again ends it	Toont het gebruikte venster op het volledige scherm; F11 opnieuw beëindigt het
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Zijwanden, achterwand, dak en bodem gezien van buiten: ventilatoren, kabelwartels, uitsparingen
@@ -2527,6 +2544,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
+The enclosures bayed with this one beside it, as they stand in the line-up	De kasten die naast deze zijn aangebouwd, zoals ze in de rij staan
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
@@ -2547,6 +2565,7 @@ The logo of the project properties, e.g. the customer's	Het logo uit de projecte
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	De logo's van de catalogi van de fabrikanten op de artikelserver, naast de details van een artikel
 The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
 The model declined the request.	Het model heeft de aanvraag geweigerd.
 The model gave no answer.	Het model gaf geen antwoord.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	De combinatietoetsen waarmee het wiel zijwaarts verschuift of zoomt, stelt u in onder Combinatietoetsen.
@@ -2734,6 +2753,7 @@ Vertically	Verticaal
 Via:	Via:
 View	Beeld
 View buttons	Weergaveknoppen
+View {}	Aanzicht {}
 Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
@@ -2771,6 +2791,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
 Whole building	Heel gebouw
+Whole line-up	Hele rij
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)

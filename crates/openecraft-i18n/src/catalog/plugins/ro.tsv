@@ -327,6 +327,7 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Remediază erorile
 Fixes the errors of the project check one after the other	Remediază erorile verificării proiectului una după alta
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Acoperișuri plate și la sol: direcția în care sunt orientate modulele în grade, în sens antiorar văzut de sus (0: spre +z)
+Forgets the manual order of the pins of a plug: they follow their designations	Uită ordinea manuală a pinilor unui conector: aceștia urmează denumirile lor
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formatul numelui dispozitivului: {letter}, {n} (contor), {page}, {column}, {row}; implicit {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Formatul schemei format: {n} (contor), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Formulă: numere, \"texte\", nume, + - * / ^, comparații, & și sqrt, abs, round, ceil, floor, min, max, if, step
@@ -563,7 +564,9 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de m
 Mounting plate size as width and height; empty object restores the centred plate	Dimensiunea plăcii de montaj ca lățime și înălțime; un obiect gol restabilește placa centrată
 Mounting size must contain a positive width and height	Dimensiunea de montaj trebuie să conțină o lățime și o înălțime pozitive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Mută un punct de trecere al traseului unui conductor, cablu sau tub; pozarea raportează o eroare acolo unde traseul nu poate trece prin el
+Moves a pin of a plug before another pin; nothing is renumbered	Mută un pin al unui conector înaintea altui pin; nu se renumerotează nimic
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Mută un identificator de structură printre identificatorii nivelului său sau un cod al unui aspect de pagină printre coduri; nimic nu este renumerotat
+Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Mută o bornă înaintea altei borne din șirul ei; într-un șir cu niveluri pe simboluri se mută tot blocul; nu se renumerotează nimic
 Moves an air-termination rod, changes its height, renames or removes it	Mută o tijă de captare, îi modifică înălțimea, o redenumește sau o elimină
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Mută o carcasă sau o încăpere în ordinea arborelui de carcase și încăperi: înainte sau după alta (o carcasă alăturată în rândul ei, alăturată din nou, sau cu rândul ei; o încăpere printre încăperi, pe nivelul celeilalte)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Mută un capăt al unui conductor: acesta părăsește ceea ce era conectat și se conectează la ceea ce întâlnește; conductorul rămâne ortogonal
@@ -749,6 +752,8 @@ Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simb
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul
+Pin designation	Denumirea pinului
+Pin designation to put it before; without it: at the end	Denumirea pinului înaintea căruia să fie plasat; fără: la sfârșit
 Placed by hand: X offset of its first contact from the insertion point in mm	Plasat manual: decalajul X al primului contact față de punctul de inserare în mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Plasat manual: decalajul Y al primului contact față de punctul de inserare în mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori de substituenți KEY=valoare; KEY2=valoare (poate folosi {OPTION})
@@ -1028,6 +1033,7 @@ Takes pages or page items out of their project option (hidden content is shown a
 Target language code	Cod limbă țintă
 Target languages separated by commas or blanks, e.g. de, fr	Limbi țintă separate prin virgule sau spații, de ex. de, fr
 Temperature rise at the roof against the middle (1 … 2)	Creșterea temperaturii la plafon față de mijloc (1 … 2)
+Terminal designation to put it before; without it: at the end	Denumirea bornei înaintea căreia să fie plasată; fără: la sfârșit
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Denumire bornă sau cheia unei borne pe un nivel setat pe simbol (3@2)
 Terminal designations in strip order, separated by commas	Denumirile bornelor în ordinea din șir, separate prin virgule
 Terminal order, levels, jumpers, spare terminals and accessories	Ordinea bornelor, niveluri, punți, borne de rezervă și accesorii

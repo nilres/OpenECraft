@@ -86,13 +86,45 @@ impl App {
             return;
         }
         self.floating.retain(|p| *p != pane);
-        if let Some(id) = self.shell.windows.open(&mut self.dock, pane) {
+        // The page goes to the window marked as main working window, if there is one.
+        let marked = (pane == Pane::Page).then(|| self.shell.windows.main_window()).flatten();
+        let opened = match marked {
+            Some(id) => (self.shell.windows.move_to(&mut self.dock, pane, id) || self.shell.windows.find(pane) == Some(id)).then_some(id),
+            None => self.shell.windows.open(&mut self.dock, pane),
+        };
+        if let Some(id) = opened {
             self.raise_window = Some(id);
             if pane.is_document() {
                 self.active_doc = pane;
             }
             self.active_pane = Some(pane);
         }
+    }
+
+    /// The window in use: the one whose ribbon or keys are being drawn and read, else the
+    /// one with the focus (`MAIN_WINDOW` or a window of panes), else (no window of the
+    /// system has it) the window of the pane in use.
+    pub(super) fn window_in_use(&self) -> u32 {
+        self.drawing_window.or(self.focused_window).or_else(|| self.active_pane.and_then(|p| self.shell.windows.find(p))).unwrap_or(crate::pane_windows::MAIN_WINDOW)
+    }
+
+    /// The window in use can be marked as main working window: the main window or a
+    /// window of panes that is not the window of a project.
+    pub(super) fn can_mark_window(&self) -> bool {
+        let id = self.window_in_use();
+        id == crate::pane_windows::MAIN_WINDOW || self.shell.windows.get(id).is_some_and(|w| w.project().is_none())
+    }
+
+    /// Notes the window that has the focus, for `window_in_use`.
+    pub(super) fn follow_focused_window(&mut self, ctx: &egui::Context) {
+        let focused = ctx.input(|i| i.raw.viewports.iter().find(|(_, v)| v.focused == Some(true)).map(|(id, _)| *id));
+        self.focused_window = focused.and_then(|v| {
+            if v == egui::ViewportId::ROOT {
+                Some(crate::pane_windows::MAIN_WINDOW)
+            } else {
+                self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == v)
+            }
+        });
     }
 
     /// The title of a window of panes: the panes it shows.
@@ -117,6 +149,9 @@ impl App {
 
     /// Draws the windows of panes of the workspace.
     pub(super) fn pane_windows(&mut self, ctx: &egui::Context, idx: &Index) {
+        if std::mem::take(&mut self.raise_main) {
+            ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+        }
         if self.shell.windows.is_empty() {
             return;
         }
@@ -172,11 +207,13 @@ impl App {
                     Shown { outer: v.outer_rect, inner: v.inner_rect, maximized: v.maximized, fullscreen: v.fullscreen, minimized: v.minimized, pixels_per_point: i.pixels_per_point }
                 }));
                 // The keys of the commands work in the window too.
+                self.drawing_window = Some(id);
                 self.window_keys(&vctx);
                 // Every window has the ribbon: its commands act on the shared session.
                 self.ribbon_window = true;
                 egui::Panel::top(("pane_window_ribbon", id)).show(ui, |ui| self.ribbon_bar(ui));
                 self.ribbon_window = false;
+                self.drawing_window = None;
                 egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| request = self.window_tree_ui(ui, idx, id));
             });
             self.in_dock = false;

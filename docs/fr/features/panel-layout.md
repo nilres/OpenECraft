@@ -203,6 +203,16 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
+  *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
+  à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
+  page porte plusieurs vues côte à côte à une même échelle (celle de la page ou la plus
+  grande qui tient) : avant, arrière, côté gauche ou droit, dessus ou isométrique,
+  chacune avec les portes fermées ou omises (*Portes fermées*), la largeur et la hauteur
+  hors tout cotées (*Cotes hors tout*) et, si on le souhaite, placée en un point de la
+  page (*Placé*). La première vue peut être coupée, éclatée et porter des cotes
+  manuelles. Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
 ## Contrôles de collision et de limites

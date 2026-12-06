@@ -8,7 +8,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct PlugData {
-    /// Pin designations in plug order; pins not listed follow sorted.
+    /// Pin designations in plug order; a pin not listed takes its place by designation
+    /// (`model::manual_rank`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
 }

@@ -570,6 +570,7 @@ Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated power	Nominaal vermogen
 Rated voltage	Nominale spanning
 Read only	Alleen-lezen
+Rear	Achterkant
 Rear wall	Achterwand
 Reason for the test	Reden van de test
 Rectangle	Rechthoek
@@ -724,10 +725,12 @@ Text	Tekst
 Text to find	Te zoeken tekst
 Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
+The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The sign-in was cancelled	De aanmelding is geannuleerd

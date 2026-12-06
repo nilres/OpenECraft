@@ -256,7 +256,15 @@ impl App {
             Target::New => self.open_second_page(Place::Right, pid),
         };
         match view {
-            Some(n) if n != self.views.state.focus => self.show_in_view(n, page, id, select),
+            Some(n) if n != self.views.state.focus => {
+                // The page pane that receives the page goes to the window marked as main
+                // working window; the frozen one stays where it is.
+                let pane = page_views::pane(n);
+                if self.shell.windows.page_to_main(&mut self.dock, pane) {
+                    self.floating.retain(|p| *p != pane);
+                }
+                self.show_in_view(n, page, id, select);
+            }
             _ => {
                 self.goto_page(page, id);
                 self.editor.selection.extend(select);

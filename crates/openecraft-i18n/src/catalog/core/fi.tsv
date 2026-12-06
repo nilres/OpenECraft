@@ -1116,6 +1116,7 @@ No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
 No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No page with id {}	Sivua tunnuksella {} ei ole
+No pin {} on plug {}	Pistoliittimessä {1} ei ole nastaa {0}
 No plugs	Ei liittimiä
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole

@@ -564,6 +564,7 @@ Rated diversity factor	额定分散系数
 Rated power	额定功率
 Rated voltage	额定电压
 Read only	只读
+Rear	后
 Rear wall	后板
 Reason for the test	测试原因
 Rectangle	矩形
@@ -717,10 +718,12 @@ Text	文本
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
+The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The sign-in was cancelled	登录已取消

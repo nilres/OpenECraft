@@ -1089,6 +1089,7 @@ No known column in the header row	ヘッダー行に既知の列がありませ�
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No page with id {}	ID {} のページがありません
+No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません

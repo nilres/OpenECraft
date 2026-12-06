@@ -574,6 +574,7 @@ Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
 Rated voltage	Napięcie znamionowe
 Read only	Tylko do odczytu
+Rear	Tył
 Rear wall	Ściana tylna
 Reason for the test	Powód badania
 Rectangle	Prostokąt
@@ -728,10 +729,12 @@ Text	Tekst
 Text to find	Tekst do znalezienia
 Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
+The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
 The macro needs a name	Makro wymaga nazwy
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
 The sign-in was cancelled	Logowanie zostało anulowane

@@ -76,6 +76,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_strip,
     },
     CtxSpec {
+        name: "move_terminal",
+        help: tr_const!("Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered"),
+        params: &[
+            STRIP,
+            param("terminal", Kind::Str, tr_const!("Terminal designation, or the key of a terminal on a level set on its symbol (3@2)")),
+            optional("before", Kind::Str, tr_const!("Terminal designation to put it before; without it: at the end")),
+        ],
+        run: move_terminal,
+    },
+    CtxSpec {
         name: "renumber_strip",
         help: tr_const!("Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay"),
         params: &[STRIP],
@@ -243,6 +253,16 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);
         }
+        get_strip(prj, a)
+    })
+}
+
+fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let strip = a.req("strip").trim().to_string();
+        existing(prj, &strip)?;
+        // As written: an empty designation is one; without `before` the end.
+        panel::refitting(prj, &strip, |prj| strips::move_before(prj, &strip, a.req("terminal"), a.str("before")))?;
         get_strip(prj, a)
     })
 }

@@ -330,5 +330,16 @@ impl App {
     }
 }
 
+/// Runs the command `name` of `plugins` as one undo step of the editor after committing an
+/// edit still open; a command that is not there, as when its plugin is switched off, is an
+/// error.
+pub(super) fn run_named(session: &mut crate::session::Session, plugins: &openecraft_api::Plugins, name: &str, args: Value) -> Result<Value, String> {
+    if session.has_open_ops() {
+        session.commit(true);
+    }
+    let command = plugins.command(name).ok_or_else(|| tr_fmt!("Unknown command: {}", name))?;
+    session.run_command(plugins, command, openecraft_core::engine::Origin::Editor, &args.as_object().cloned().unwrap_or_default())
+}
+
 #[cfg(test)]
 mod tests;

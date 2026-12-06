@@ -739,6 +739,43 @@ mod typed {
     }
 
     #[test]
+    fn undo_drops_the_open_edit_with_no_step_to_take_back() {
+        let (mut s, id) = session();
+        let start = pos(&s, id);
+        assert!(!s.history.can_undo());
+        let op = set_pos(&s, id, 42.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.undo();
+        assert!(!s.has_open_ops());
+        assert_eq!(pos(&s, id), start, "the open edit is taken back");
+        s.commit(true);
+        assert_eq!(pos(&s, id), start);
+        assert!(!s.history.can_undo(), "no step of the dropped edit");
+    }
+
+    #[test]
+    fn the_device_index_forgets_an_open_edit_undone_with_no_step_to_take_back() {
+        let (mut s, _) = session();
+        let plugins = Plugins::new(Vec::<String>::new());
+        s.refresh(&plugins, false);
+        let sym = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty()).unwrap().id;
+        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text("-X999".into())).unwrap());
+        s.apply_ops(vec![op]).unwrap();
+        // While editing the index follows the open edit.
+        s.refresh(&plugins, true);
+        assert!(s.index.devices.contains_key("-X999"));
+        let rev = s.history.rev;
+        assert!(s.can_undo(), "an open edit can be undone");
+        s.undo();
+        assert!(s.history.rev > rev);
+        assert!(!s.can_undo());
+        // As the editor: the commit at the end of the frame, the index in the next one.
+        s.commit(true);
+        s.refresh(&plugins, false);
+        assert!(!s.index.devices.contains_key("-X999"));
+    }
+
+    #[test]
     fn a_drag_is_one_undo_step_however_many_frames_it_took() {
         let (mut s, id) = session();
         let start = pos(&s, id);

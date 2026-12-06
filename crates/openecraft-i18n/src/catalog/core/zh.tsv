@@ -1067,6 +1067,7 @@ No known column in the header row	标题行中没有已知列
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
 No page with id {}	不存在 ID 为 {} 的页
+No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板

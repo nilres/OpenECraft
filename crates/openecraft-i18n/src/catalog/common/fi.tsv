@@ -570,6 +570,7 @@ Rated diversity factor	Mitoitettu käyttökerroin
 Rated power	Mitoitusteho
 Rated voltage	Mitoitusjännite
 Read only	Vain luku
+Rear	Takaa
 Rear wall	Takaseinä
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
@@ -724,10 +725,12 @@ Text	Teksti
 Text to find	Etsittävä teksti
 Texts	Tekstit
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
+The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The sign-in was cancelled	Kirjautuminen peruttiin

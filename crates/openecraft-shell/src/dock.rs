@@ -945,6 +945,57 @@ pub fn active_tab(tree: &Tree<Pane>) -> Option<LeftTab> {
     LeftTab::ALL.into_iter().filter(|t| Pane::Navigator(*t).area() == Area::Left).find(|t| find(tree, Pane::Navigator(*t)).is_some_and(|id| active.contains(&id)))
 }
 
+/// Every open pane in the order the cycle key (`Ctrl+F6`) visits them: the panes of the
+/// main window's tree (the tabs behind others too), the floating panes, the panes of the
+/// windows of their own and the panes hidden to an edge.
+pub fn cycle_order(main: &Tree<Pane>, floating: &[Pane], windows: &crate::pane_windows::PaneWindows, hidden: &Hidden) -> Vec<Pane> {
+    let mut out: Vec<Pane> = Vec::new();
+    for p in panes(main).into_iter().chain(floating.iter().copied()).chain(windows.panes()).chain(hidden.panes()) {
+        if !out.contains(&p) {
+            out.push(p);
+        }
+    }
+    out
+}
+
+/// The pane after `current` in `order` (`forward`) or before it, round; the first (last)
+/// one when `current` is not in it.
+pub fn step(order: &[Pane], current: Option<Pane>, forward: bool) -> Option<Pane> {
+    let n = order.len();
+    let at = current.and_then(|c| order.iter().position(|p| *p == c));
+    let next = match at {
+        Some(at) if forward => (at + 1) % n,
+        Some(at) => (at + n - 1) % n,
+        None if forward => 0,
+        None => n.checked_sub(1)?,
+    };
+    order.get(next).copied()
+}
+
+/// The tab group of a pane: the tiles of the nearest tabs with two tabs at least that
+/// hold it, and the one of them it is in.
+fn group_of(tree: &Tree<Pane>, pane: Pane) -> Option<(Vec<TileId>, usize)> {
+    let mut id = find(tree, pane)?;
+    while let Some(parent) = tree.tiles.parent_of(id) {
+        if let Some(Tile::Container(Container::Tabs(t))) = tree.tiles.get(parent) {
+            if t.children.len() > 1 {
+                let at = t.children.iter().position(|c| *c == id)?;
+                return Some((t.children.clone(), at));
+            }
+        }
+        id = parent;
+    }
+    None
+}
+
+/// The pane `Ctrl+PageDown` (`forward`) or `Ctrl+PageUp` switches to: the next tab of the
+/// tab group of `pane`, round; `None` for a pane alone in its tabs.
+pub fn next_tab(tree: &Tree<Pane>, pane: Pane, forward: bool) -> Option<Pane> {
+    let (tabs, at) = group_of(tree, pane)?;
+    let n = tabs.len();
+    first_pane(tree, tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }])
+}
+
 /// A tab label of at most `max` characters, cut with an ellipsis.
 pub fn truncate_label(text: &str, max: usize) -> String {
     if text.chars().count() <= max {

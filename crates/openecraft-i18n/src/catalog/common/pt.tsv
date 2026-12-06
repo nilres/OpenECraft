@@ -570,6 +570,7 @@ Rated diversity factor	Fator de diversidade nominal
 Rated power	Potência nominal
 Rated voltage	Tensão nominal
 Read only	Somente leitura
+Rear	Traseira
 Rear wall	Parede traseira
 Reason for the test	Motivo do ensaio
 Rectangle	Retângulo
@@ -724,10 +725,12 @@ Text	Texto
 Text to find	Texto a localizar
 Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
+The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The identifier must not be empty	O identificador não pode ficar vazio
 The long side of the modules along the rows	O lado longo dos módulos ao longo das fileiras
 The macro needs a name	A macro precisa de um nome
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A largura e a altura totais cotadas (a profundidade numa vista superior; não numa vista isométrica)
 The project changed: the simulation starts at rest again	O projeto foi alterado: a simulação recomeça em repouso
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
 The sign-in was cancelled	O login foi cancelado

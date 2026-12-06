@@ -622,9 +622,23 @@ impl App {
             strips::set_jumper(self.session.prj.legacy_mut(), &strip, &key, j);
         }
         if renumber_jumpers {
-            let n = self.session.edit(openecraft_core::engine::Origin::Editor, "renumber_jumpers", |p| strips::renumber_jumpers(p, &strip));
-            let msg = if n == 1 { tr_fmt!("{}: 1 jumper renumbered", strip) } else { tr_fmt!("{}: {} jumpers renumbered", strip, n) };
-            self.notify(ctx, msg);
+            if let Some(out) = self.strip_command(ctx, "renumber_jumpers", serde_json::json!({ "strip": strip })) {
+                let n = out["renumbered"].as_u64().unwrap_or_default();
+                let msg = if n == 1 { tr_fmt!("{}: 1 jumper renumbered", strip) } else { tr_fmt!("{}: {} jumpers renumbered", strip, n) };
+                self.notify(ctx, msg);
+            }
+        }
+        // Moving and sorting through the commands, so the steps are typed.
+        if let Some((terminal, before)) = moved.and_then(|(i, up)| strips::step(&self.session.prj, &strip, i, up)) {
+            // The designations as they are; no `before` for the end.
+            let mut args = serde_json::json!({ "strip": strip, "terminal": terminal });
+            if let Some(b) = before {
+                args["before"] = b.into();
+            }
+            self.strip_command(ctx, "move_terminal", args);
+        }
+        if sort {
+            self.strip_command(ctx, "set_strip", serde_json::json!({ "strip": strip, "order": "" }));
         }
         // A new designation as the window always gave it; a typed key with a level (`3@2`)
         // through the checked step.
@@ -634,7 +648,7 @@ impl App {
                 self.notify_error(ctx, e);
             }
         }
-        let changed = !keyed.is_empty() || !levels.is_empty() || moved.is_some() || sort || renumber;
+        let changed = !keyed.is_empty() || !levels.is_empty() || renumber;
         if changed {
             // Placed in the panel layout, the strip takes the length of its blocks after
             // changes of levels and of the order, as `set_terminal`, `set_strip` and
@@ -646,14 +660,6 @@ impl App {
                 }
                 for (_, _, id, key) in keyed {
                     refused = strips::set_key(prj, &strip, id, &key).err().or(refused);
-                }
-                if let Some((i, up)) = moved {
-                    strips::move_terminal(prj, &strip, i, up);
-                }
-                if sort {
-                    if let Some(d) = prj.strips.get_mut(&strip) {
-                        d.order.clear();
-                    }
                 }
                 (renumber.then(|| strips::renumber(prj, &strip)), refused)
             });
@@ -667,6 +673,13 @@ impl App {
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
         }
+    }
+
+    /// Runs the terminal strip command `name` as one undo step and shows its error, also
+    /// that it is missing when its plugin is switched off.
+    fn strip_command(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
+        let ran = super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args);
+        ran.map_err(|e| self.notify_error(ctx, e)).ok()
     }
 
     pub(super) fn marking_body(&mut self, ui: &mut egui::Ui) {

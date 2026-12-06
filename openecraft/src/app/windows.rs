@@ -845,14 +845,29 @@ fn page_aspects_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, structures: &openecr
     out
 }
 
-/// The options of a model view page: direction, section, explosion and the hand dimensions.
+/// The options of a model view page: scale, line-up, the views (direction, doors, overall
+/// dimensions, place), section, explosion and the hand dimensions of the first view.
 fn model_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Page, layout: &openecraft_core::model::panel::Layout) {
-    use openecraft_core::model::{Axis3, HandDim, SectionPlane, ViewDir};
+    use openecraft_core::model::{Axis3, HandDim, SectionPlane, ViewDir, ViewPlace};
     if !matches!(pg.kind, PageKind::Model(_)) {
         return;
     }
     let kind = pg.kind;
+    ui.horizontal(|ui| {
+        ui.label(tr("Scale"));
+        let shown = if pg.scale <= 1.0 { tr("Fit onto the page").to_string() } else { openecraft_core::graphics::scale_text(pg.scale) };
+        egui::ComboBox::from_id_salt("mvscale").selected_text(shown).show_ui(ui, |ui| {
+            ui.selectable_value(&mut pg.scale, 1.0, tr("Fit onto the page"));
+            for s in [2.0, 5.0, 10.0, 15.0, 20.0, 25.0, 50.0] {
+                ui.selectable_value(&mut pg.scale, s, openecraft_core::graphics::scale_text(s));
+            }
+        });
+        if pg.scale > 1.0 {
+            ui.add(egui::DragValue::new(&mut pg.scale).range(2.0..=100_000.0).clamp_existing_to_range(false).speed(0.5).prefix("1 : "));
+        }
+    });
     let m = &mut pg.model;
+    ui.checkbox(&mut m.lineup, tr("Whole line-up")).on_hover_text(tr("The enclosures bayed with this one beside it, as they stand in the line-up"));
     let axis = |ui: &mut egui::Ui, id: &str, a: &mut Axis3| {
         egui::ComboBox::from_id_salt(id).width(40.0).selected_text(a.key()).show_ui(ui, |ui| {
             for x in Axis3::ALL {
@@ -860,14 +875,43 @@ fn model_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Page, 
             }
         });
     };
-    ui.horizontal(|ui| {
-        ui.label(tr("View"));
-        egui::ComboBox::from_id_salt("mvdir").selected_text(tr(m.dir.title())).show_ui(ui, |ui| {
-            for d in ViewDir::ALL {
-                ui.selectable_value(&mut m.dir, d, tr(d.title()));
+    let (mut places, mut remove_view) = (m.places(), None);
+    for (i, v) in places.iter_mut().enumerate() {
+        ui.horizontal(|ui| {
+            ui.label(tr_fmt!("View {}", i + 1));
+            egui::ComboBox::from_id_salt(("mvdir", i)).selected_text(tr(v.dir.title())).show_ui(ui, |ui| {
+                for d in ViewDir::ALL {
+                    ui.selectable_value(&mut v.dir, d, tr(d.title()));
+                }
+            });
+            ui.checkbox(&mut v.doors, tr("Doors closed")).on_hover_text(tr("The doors shown closed (otherwise they are left out and the inside shows)"));
+            ui.add_enabled(v.dir != ViewDir::Iso, egui::Checkbox::new(&mut v.overall, tr("Overall dimensions"))).on_hover_text(tr("The overall width and height dimensioned (the depth in a top view; not in an isometric view)"));
+            let mut placed = v.at.is_some();
+            if ui.checkbox(&mut placed, tr("Placed")).on_hover_text(tr("The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views")).changed() {
+                v.at = placed.then_some([150.0, 100.0]);
+            }
+            if let Some(at) = &mut v.at {
+                ui.add(egui::DragValue::new(&mut at[0]).speed(1.0).prefix("x ").suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut at[1]).speed(1.0).prefix("y ").suffix(" mm"));
+            }
+            if i > 0 && ui.small_button(tr("Delete")).clicked() {
+                remove_view = Some(i);
             }
         });
-    });
+    }
+    for (i, v) in places.into_iter().enumerate() {
+        m.set_place(i, v);
+    }
+    if let Some(i) = remove_view {
+        m.views.remove(i - 1);
+    }
+    if ui.button(tr("Add view")).on_hover_text(tr("A further view of the model beside the others, at the same scale")).clicked() {
+        let dir = if m.dir == ViewDir::Iso { ViewDir::Front } else { ViewDir::Iso };
+        m.views.push(ViewPlace { dir, ..ViewPlace::default() });
+    }
+    if !m.views.is_empty() {
+        ui.weak(tr("Section, exploded view and dimensions below belong to view 1."));
+    }
     ui.horizontal(|ui| {
         let mut on = m.section.is_some();
         if ui.checkbox(&mut on, tr("Section")).on_hover_text(tr("Cuts the model open at a plane: what lies beyond it is left out")).changed() {

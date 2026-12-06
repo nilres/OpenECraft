@@ -497,13 +497,16 @@ impl App {
             }
             T::TerminalStrips => self.strips_pane(ui),
             T::Plugs => {
-                let out = super::plugs_ui::plugs_pane(&mut self.session, &mut self.plugs_ui, ui);
+                let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
                 if out.diagram {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
+                }
+                if let Some(e) = out.error {
+                    self.notify_error(ui.ctx(), e);
                 }
             }
             T::PlcOverview => self.plc_overview_pane(ui),
@@ -869,8 +872,9 @@ impl App {
         if let Some((place, id)) = second {
             self.open_second_page(place, id);
         }
+        // Turning to another page tab leaves the page where it is.
         if let Some(i) = goto {
-            self.goto_page(i, 0);
+            self.turn_page(i, 0);
         }
         if let Some(id) = close {
             self.close_page_tab(id);

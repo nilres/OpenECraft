@@ -1116,6 +1116,7 @@ No known column in the header row	Başlık satırında bilinen sütun yok
 No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
 No page with id {}	{} kimlikli sayfa yok
+No pin {} on plug {}	{1} fişinde {0} pini yok
 No plugs	Konnektör yok
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok

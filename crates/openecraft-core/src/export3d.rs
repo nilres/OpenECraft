@@ -166,6 +166,29 @@ pub fn enclosure_item_solids(prj: &Project, e: &Enclosure) -> Vec<(Option<u64>, 
     out
 }
 
+/// The solids of an enclosure in the coordinates of its 3D view; with `lineup` those of
+/// the enclosures bayed with it beside it, as they stand in the line-up.
+pub fn lineup_solids(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<Solid> {
+    let layout = &prj.layout;
+    let Some(ei) = layout.enclosures.iter().position(|x| x.id == e.id).filter(|_| lineup) else {
+        return enclosure_solids(prj, e);
+    };
+    let pos = panel::positions(layout);
+    let base = [pos[ei][0], e.build.plinth, pos[ei][2]];
+    let mut out = Vec::new();
+    for i in panel::lineup_of(layout, ei) {
+        let x = &layout.enclosures[i];
+        let o = [pos[i][0] - base[0], x.build.plinth - base[1], pos[i][2] - base[2]];
+        for mut s in enclosure_solids(prj, x) {
+            for t in &mut s.triangles {
+                *t = t.map(|q| [q[0] + o[0], q[1] + o[1], q[2] + o[2]]);
+            }
+            out.push(s);
+        }
+    }
+    out
+}
+
 /// Name of a component in the exported scene (machine data, not translated).
 fn kind_role(role: Role) -> &'static str {
     match role {
