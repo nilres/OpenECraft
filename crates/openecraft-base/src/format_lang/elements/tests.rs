@@ -199,7 +199,32 @@ fn removing_and_inserting_keeps_the_comments_of_the_other_elements() {
     assert_eq!(e.text(), "join(\", \",\n  a, -- first\n  x, c)");
     let mut e = Elements::of("a -- first\n & b -- second\n & c").unwrap();
     e.remove(List::Items, 2).unwrap();
-    assert_eq!(e.text(), "a -- first\n & b");
+    assert_eq!(e.text(), "a -- first\n & b -- second\n");
+}
+
+#[test]
+fn removing_the_last_part_keeps_the_comment_of_the_part_before() {
+    let mut e = Elements::of("join(\", \",\n  a,\n  b, -- second\n  c)").unwrap();
+    e.remove(List::Items, 3).unwrap();
+    assert_eq!(e.text(), "join(\", \",\n  a,\n  b -- second\n)");
+    let mut e = Elements::of("a & b -- second\n & c").unwrap();
+    e.remove(List::Items, 2).unwrap();
+    e.insert(2, "x").unwrap();
+    assert_eq!(e.text(), "a & b & x -- second\n");
+    // A comment on a line of its own before the part goes with it.
+    let mut e = Elements::of("a & b &\n-- about c\nc").unwrap();
+    e.remove(List::Items, 2).unwrap();
+    assert_eq!(e.text(), "a & b");
+}
+
+#[test]
+fn a_renamed_variable_keeps_the_text_of_its_line() {
+    let src = "let  a  = -- volts\n  rated_voltage\nlet b = 1\nb";
+    let mut e = Elements::of(src).unwrap();
+    e.set_let(0, "c", "rated_voltage").unwrap();
+    assert_eq!(e.text(), "let  c  = -- volts\n  rated_voltage\nlet b = 1\nb");
+    e.set_let(0, "a", "rated_voltage").unwrap();
+    assert_eq!(e.text(), src);
 }
 
 #[test]

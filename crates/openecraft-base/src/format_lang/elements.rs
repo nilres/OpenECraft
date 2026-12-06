@@ -6,7 +6,7 @@
 //! one cut out with its separator, and only a list whose elements changed order, or a
 //! result none of whose source parts is left, is printed anew.
 
-use super::lex::{FormatError, Span};
+use super::lex::{lex_with, Dialect, FormatError, Span, Tok};
 use super::parse::{parse, Arg, Bin, Expr, Kind};
 use super::print::level;
 use openecraft_i18n::tr_fmt;
@@ -55,7 +55,6 @@ pub struct Element {
     span: Option<Span>,
     /// Where its `let` began (the start of `span` for a part).
     head: usize,
-    renamed: bool,
     id: usize,
 }
 
@@ -153,14 +152,19 @@ impl Elements {
                 &self.lets,
                 &self.src_lets,
                 &mut out,
-                |o| (o.head, line_end(src, end_of(o))),
+                |o| vec![(o.head, line_end(src, end_of(o)))],
                 |l, out| {
-                    if l.renamed {
-                        out.push_str(&format!("let {} = {}", l.name, l.text));
-                    } else {
-                        out.push_str(&src[l.head..l.span.unwrap_or_default().start]);
-                        out.push_str(&l.text);
+                    // The head as the source has it, with the name of the variable put in.
+                    let value = l.span.unwrap_or_default().start;
+                    match name_at(src, l.head, value) {
+                        Some(name) => {
+                            out.push_str(&src[l.head..name.start]);
+                            out.push_str(&l.name);
+                            out.push_str(&src[name.end..value]);
+                        }
+                        None => out.push_str(&format!("let {} = ", l.name)),
                     }
+                    out.push_str(&l.text);
                 },
                 |l, _, out| {
                     if !(out.is_empty() || out.ends_with('\n')) {
@@ -182,12 +186,14 @@ impl Elements {
                 Form::Join => out.push_str(&format!("join({})", parts.join(separator))),
             }
         } else {
-            // A removed part goes with the separator after it, the last one with the one before.
+            // A removed part goes with the separator after it, the last one with the one before
+            // (a comment on the line of the part before stays with it).
             let cut = |o: &Element| {
                 let at = self.src_items.iter().position(|s| s.id == o.id).unwrap_or(0);
-                match self.src_items[at + 1..].iter().find(|s| kept(s)) {
-                    Some(n) => (o.head, n.head),
-                    None => (self.src_items[..at].iter().rev().find(|s| kept(s)).map_or(o.head, end_of), end_of(o)),
+                match (self.src_items[at + 1..].iter().find(|s| kept(s)), self.src_items[..at].iter().rev().find(|s| kept(s))) {
+                    (Some(n), _) => vec![(o.head, n.head)],
+                    (None, Some(p)) => cut_last(src, end_of(p), o.head, end_of(o)),
+                    (None, None) => vec![(o.head, end_of(o))],
                 }
             };
             let new = |e: &Element, before: bool, out: &mut String| {
@@ -223,7 +229,6 @@ impl Elements {
         }
         self.edit(|me| {
             let l = &mut me.lets[i];
-            l.renamed |= l.name != name;
             l.name = name;
             l.text = text;
         })
@@ -410,7 +415,7 @@ impl Elements {
 }
 
 fn element(name: String, text: String, span: Option<Span>, head: usize, id: usize) -> Element {
-    Element { kind: ElementKind::Expression, name, text, span, head, renamed: span.is_none(), id }
+    Element { kind: ElementKind::Expression, name, text, span, head, id }
 }
 
 /// Whether the elements read from the source are no longer in its order.
@@ -421,8 +426,8 @@ fn moved(now: &[Element], src: &[Element]) -> bool {
 
 /// Copies `source[region]` into `out` with the elements of `now`, which keeps those of `src`
 /// in their order: its own ones written by `write` in their places, the ones it lacks cut
-/// out (`cut` gives the bytes to drop), new ones put in by `new` before the next own one or,
-/// after the last, at `tail` of its end.
+/// out (`cut` gives the ranges of bytes to drop, in order), new ones put in by `new` before
+/// the next own one or, after the last, at `tail` of its end.
 #[allow(clippy::too_many_arguments)]
 fn splice(
     source: &str,
@@ -430,14 +435,13 @@ fn splice(
     now: &[Element],
     src: &[Element],
     out: &mut String,
-    cut: impl Fn(&Element) -> (usize, usize),
+    cut: impl Fn(&Element) -> Vec<(usize, usize)>,
     write: impl Fn(&Element, &mut String),
     new: impl Fn(&Element, bool, &mut String),
     tail: impl Fn(usize) -> usize,
 ) {
     let drop = |removed: &[Element], at: &mut usize, out: &mut String| {
-        for o in removed {
-            let (from, to) = cut(o);
+        for (from, to) in removed.iter().flat_map(&cut) {
             let from = from.max(*at);
             out.push_str(&source[*at..from]);
             *at = to.max(from);
@@ -480,6 +484,29 @@ fn line_end(source: &str, at: usize) -> usize {
         return at;
     }
     blank.find('\n').map_or(at, |i| at + rest.len() - blank.len() + i + 1)
+}
+
+/// The bytes to drop for the last part of the result, which ends at `end`, when the part
+/// before it ends at `from`: the separator and the part, but a comment on the line of the
+/// part before stays with its line break.
+fn cut_last(source: &str, from: usize, head: usize, end: usize) -> Vec<(usize, usize)> {
+    let gap = &source[from..head];
+    let (Some(nl), Some(comment)) = (gap.find('\n'), gap.find("--")) else { return vec![(from, end)] };
+    if comment > nl {
+        return vec![(from, end)];
+    }
+    // Only blanks, the separator and comments stand between two parts.
+    match gap[..comment].find([',', '&']) {
+        Some(s) => vec![(from + s, from + s + 1), (from + nl + 1, end)],
+        None => vec![(from + nl + 1, end)],
+    }
+}
+
+/// Where the name of the `let` at `head` is, whose value starts at `value`.
+fn name_at(source: &str, head: usize, value: usize) -> Option<Span> {
+    let tokens = lex_with(&source[head..value], Dialect::Format).ok()?;
+    let name = tokens.get(1).filter(|t| matches!(t.tok, Tok::Name(_)))?;
+    Some(Span { start: head + name.span.start, end: head + name.span.end })
 }
 
 /// A place in a list of `len` places.
