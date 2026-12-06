@@ -8,6 +8,11 @@ fn merged(path: &str, base: &str, ours: &str, theirs: &str) -> (String, Vec<Stri
     (String::from_utf8(m.content).unwrap(), m.conflicts)
 }
 
+/// The file `json` as the canonical writer writes it.
+fn canon(json: &str) -> String {
+    String::from_utf8(crate::storage::canonical::written(&serde_json::from_str(json).unwrap())).unwrap()
+}
+
 /// Merges every file of two projects that come from `base`, like git with the merge
 /// driver: files only one side changed are taken from it.
 fn merge_projects(base: &Project, ours: &Project, theirs: &Project) -> (Project, Vec<String>) {
@@ -33,11 +38,11 @@ fn fields_changed_by_one_side_are_taken() {
     let ours = r#"{"id":1,"name":"2","description":"","symbols":[]}"#;
     let theirs = r#"{"id":1,"name":"1","description":"Pump","symbols":[],"locked":true}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, "{\"id\":1,\"name\":\"2\",\"description\":\"Pump\",\"symbols\":[],\"locked\":true}\n");
+    assert_eq!(out, canon(r#"{"id":1,"name":"2","description":"Pump","symbols":[],"locked":true}"#));
     assert!(conflicts.is_empty());
     // A field one side removed (it became the default) goes, if the other left it.
     let (out, conflicts) = merged("pages/1.json", theirs, theirs, base);
-    assert_eq!(out, format!("{base}\n"));
+    assert_eq!(out, canon(base));
     assert!(conflicts.is_empty());
 }
 
@@ -48,7 +53,7 @@ fn records_of_a_list_are_merged_by_their_id() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1.0,8.0]},{"id":3,"tag":"-K2","pos":[5.0,2.0]}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1.0,2.0]},{"id":3,"tag":"-Q2","pos":[5.0,2.0]},{"id":7,"tag":"-F1","pos":[0.5,0.5]},{"id":8,"tag":"-F2","pos":[0.5,0.5]},{"id":4,"tag":"-K3","pos":[9.0,2.0]}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, "{\"symbols\":[{\"id\":2,\"tag\":\"-K1\",\"pos\":[1.0,8.0]},{\"id\":3,\"tag\":\"-Q2\",\"pos\":[5.0,2.0]},{\"id\":7,\"tag\":\"-F1\",\"pos\":[0.5,0.5]},{\"id\":8,\"tag\":\"-F2\",\"pos\":[0.5,0.5]}]}\n");
+    assert_eq!(out, canon(r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1,8]},{"id":3,"tag":"-Q2","pos":[5,2]},{"id":7,"tag":"-F1","pos":[0.5,0.5]},{"id":8,"tag":"-F2","pos":[0.5,0.5]}]}"#));
     assert!(conflicts.is_empty(), "{conflicts:?}");
 }
 
@@ -58,13 +63,13 @@ fn what_both_sides_changed_is_a_conflict_and_keeps_ours() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-Q1","pos":[1.0,3.0]}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-M1","pos":[4.0,2.0]},{"id":3,"tag":"-K9"}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, format!("{ours}\n"));
+    assert_eq!(out, canon(ours));
     // The tag, the position (a list without ids is one value) and the symbol we
     // removed and they changed.
     assert_eq!(conflicts, ["symbols[2].tag", "symbols[2].pos", "symbols[3]"]);
     // The other way round the symbol they removed stays, as we changed it.
     let (out, conflicts) = merged("pages/1.json", base, theirs, ours);
-    assert_eq!(out, format!("{theirs}\n"));
+    assert_eq!(out, canon(theirs));
     assert_eq!(conflicts.len(), 3);
     // A file of another kind on one side.
     assert_eq!(merged("data/layout.json", "{}", "[1]", r#"{"a":1}"#).1, ["/"]);
@@ -77,18 +82,16 @@ fn two_new_objects_with_the_same_id_are_a_conflict() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-K1"},{"id":9,"tag":"-S1"}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-K1"},{"id":9,"tag":"-P1"}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, format!("{ours}\n"));
+    assert_eq!(out, canon(ours));
     assert_eq!(conflicts, ["symbols[9]"]);
     // The same object added on both sides (a merge taken over before) is none.
     assert!(merged("pages/1.json", base, ours, ours).1.is_empty());
     // Neither is a page file that is new on both sides with the same content; with
     // another content it is another page with the same id.
     assert!(merged("pages/9.json", "", ours, ours).1.is_empty());
-    assert_eq!(merged("pages/9.json", "", ours, theirs), (format!("{ours}
-"), vec!["/".to_string()]));
+    assert_eq!(merged("pages/9.json", "", ours, theirs), (canon(ours), vec!["/".to_string()]));
     // The order of a list that is new on both sides holds the records of both.
-    assert_eq!(merged("data/cables/order.json", "", r#"["1"]"#, r#"["2"]"#), ("[\"1\",\"2\"]
-".to_string(), Vec::new()));
+    assert_eq!(merged("data/cables/order.json", "", r#"["1"]"#, r#"["2"]"#), (canon(r#"["1","2"]"#), Vec::new()));
 }
 
 #[test]
@@ -98,11 +101,11 @@ fn orders_and_the_id_counter_merge_without_conflicts() {
     let ours = r#"{"layout":1,"pages":["1","10","2","3"],"project":{"format":2,"info":{"name":"A"}}}"#;
     let theirs = r#"{"layout":1,"pages":["1","2","11","3"],"project":{"format":2,"info":{"name":"B"}}}"#;
     let (out, conflicts) = merged("plant.oecp", base, ours, theirs);
-    assert_eq!(out, "{\"layout\":1,\"pages\":[\"1\",\"10\",\"2\",\"11\",\"3\"],\"project\":{\"format\":2,\"info\":{\"name\":\"B\"}}}\n");
+    assert_eq!(out, canon(r#"{"layout":1,"pages":["1","10","2","11","3"],"project":{"format":2,"info":{"name":"B"}}}"#));
     assert!(conflicts.is_empty());
     // One removed a part, the other added two.
     let (out, conflicts) = merged("data/parts/order.json", r#"["a","b","c"]"#, r#"["a","c"]"#, r#"["x","a","b","c","y"]"#);
-    assert_eq!((out.as_str(), conflicts.len()), ("[\"x\",\"a\",\"c\",\"y\"]\n", 0));
+    assert_eq!((out.as_str(), conflicts.len()), (canon(r#"["x","a","c","y"]"#).as_str(), 0));
     // Other lists of texts are one value: the pins of a symbol keep their places.
     assert_eq!(merged("pages/1.json", r#"{"pins":["1","2"]}"#, r#"{"pins":["3","2"]}"#, r#"{"pins":["1","4"]}"#).1, ["pins"]);
     // Both sides created objects: the larger counter.

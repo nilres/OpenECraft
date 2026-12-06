@@ -13,8 +13,9 @@
 //! files/<sha256>.<ext>          embedded documents and images as plain files
 //! ```
 //!
-//! Every JSON file is one line. The files of a project depend only on its content:
-//! splitting an unchanged project gives the same bytes. A list whose records have no
+//! Every JSON file is written by [`canonical`]: one property per line. The files of a
+//! project depend only on its content: splitting an unchanged project gives the same
+//! bytes. A list whose records have no
 //! unique key is kept in one file, and embedded files that cannot be decoded stay in
 //! the JSON, so every project can be stored.
 //!
@@ -22,9 +23,12 @@
 //! costs: [`split_since`] writes only the pages and data that differ from the
 //! project saved before.
 
+pub mod canonical;
 pub mod folder;
 pub mod library;
 pub mod merge;
+
+pub use canonical::canonical;
 
 use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
@@ -50,7 +54,9 @@ pub const INDEX: &str = "project.oecp";
 /// Version of the file layout.
 /// 2: the client table in `data/clients/`, no id counter in the files of a working copy
 /// (roadmap 3.28).
-pub const LAYOUT: u32 = 2;
+/// 3: the files written by [`canonical`], one property per line (plan 3.25); the
+/// one-line files of layouts 1 and 2 are read as before.
+pub const LAYOUT: u32 = 3;
 
 const PAGES: &str = "pages";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
@@ -240,7 +246,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
                     if before.get(&pg.id).is_some_and(|was| unchanged(pg, was)) {
                         kept.pages.insert(name);
                     } else {
-                        files.insert(name, structure_refs::pages_scope(|| line(pg))?);
+                        files.insert(name, structure_refs::pages_scope(|| canonical(pg))?);
                     }
                     index.pages.push(pg.id.to_string());
                 }
@@ -264,7 +270,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
             Rule::List(key) => match split_list(&raw, key, &folder) {
                 Some((mut records, order)) => {
                     if !order.is_empty() {
-                        records.insert(format!("{folder}/{ORDER}.json"), line(&order)?);
+                        records.insert(format!("{folder}/{ORDER}.json"), canonical(&order)?);
                     }
                     Some(records)
                 }
@@ -276,12 +282,12 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
         match records {
             Some(records) => files.extend(records),
             None => {
-                files.insert(format!("{folder}.json"), line(&raw)?);
+                files.insert(format!("{folder}.json"), canonical(&raw)?);
             }
         }
     }
     index.project = project;
-    files.insert(INDEX.into(), line(&index)?);
+    files.insert(INDEX.into(), canonical(&index)?);
     files.append(&mut embedded.borrow_mut());
     Ok((files, kept))
 }
@@ -653,13 +659,6 @@ fn raw<T: Serialize>(value: &T) -> Raw {
     serde_json::value::to_raw_value(value).unwrap_or_default()
 }
 
-/// Content of a JSON file: one line.
-pub(crate) fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
-    let mut text = serde_json::to_string(value).map_err(unwritable)?;
-    text.push('\n');
-    Ok(text.into_bytes())
-}
-
 /// Record files of `folder` (sorted): directly in it or in one of its subfolders,
 /// without its order file.
 fn records<'a>(files: &'a Files, folder: &str) -> impl Iterator<Item = &'a String> {
@@ -704,7 +703,7 @@ fn split_map(raw: &RawValue, folder: &str) -> Option<Files> {
     let mut files = Files::new();
     for (key, value) in entries {
         let path = record_path(folder, &file_stem(&key), true);
-        if files.insert(path, line(&BTreeMap::from([(key, value)])).ok()?).is_some() {
+        if files.insert(path, canonical(&BTreeMap::from([(key, value)])).ok()?).is_some() {
             return None;
         }
     }
@@ -719,7 +718,7 @@ fn split_numbered(raw: &RawValue, key: &str, folder: &str) -> Option<Files> {
     for record in list {
         let fields: BTreeMap<String, &RawValue> = serde_json::from_str(record.get()).ok()?;
         let number: u64 = serde_json::from_str(fields.get(key)?.get()).ok()?;
-        if files.insert(record_path(folder, &number.to_string(), false), line(&record).ok()?).is_some() {
+        if files.insert(record_path(folder, &number.to_string(), false), canonical(&record).ok()?).is_some() {
             return None;
         }
     }
@@ -752,7 +751,7 @@ fn split_list(raw: &RawValue, key: &str, folder: &str) -> Option<(Files, Vec<Str
             Err(_) if !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) => value.to_string(),
             Err(_) => return None,
         };
-        if files.insert(record_path(folder, &stem, true), line(&record).ok()?).is_some() {
+        if files.insert(record_path(folder, &stem, true), canonical(&record).ok()?).is_some() {
             return None;
         }
         order.push(stem);

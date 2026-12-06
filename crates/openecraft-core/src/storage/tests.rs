@@ -7,6 +7,11 @@ fn text(files: &Files, path: &str) -> String {
     String::from_utf8(files[path].clone()).unwrap()
 }
 
+/// A JSON file as layouts 1 and 2 wrote it: one line.
+fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
+    Ok(format!("{}\n", serde_json::to_string(value).map_err(unwritable)?).into_bytes())
+}
+
 /// The demo with a document page, an image, pictures and a baseline of all of it.
 fn project_with_files() -> Project {
     let mut prj = demo_project();
@@ -41,7 +46,7 @@ fn sample_projects_round_trip() {
 }
 
 #[test]
-fn pages_and_records_are_files_of_one_line() {
+fn pages_and_records_are_canonical_files() {
     let prj = demo_project();
     let files = split(&prj).unwrap();
     for pg in &prj.pages {
@@ -59,7 +64,7 @@ fn pages_and_records_are_files_of_one_line() {
     // The client table is a file per number. The id counter of client 0 is a file; a
     // working copy keeps that of its client outside the files (`crate::working_copy`).
     assert_eq!(text(&files, "data/next_id.json"), format!("{}\n", prj.next_id));
-    assert_eq!(text(&files, "data/clients/0.json"), "{\"number\":0,\"name\":\"local\"}\n");
+    assert_eq!(text(&files, "data/clients/0.json"), "{\n  \"name\": \"local\",\n  \"number\": 0\n}\n");
     let copy = Project { client: 5, ..prj.clone() };
     assert!(!split(&copy).unwrap().keys().any(|f| f.contains("next_id")));
     assert!(files.contains_key("data/layout.json"));
@@ -68,14 +73,15 @@ fn pages_and_records_are_files_of_one_line() {
     assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
     let tag = prj.devices.keys().next().unwrap();
     let device = text(&files, &record_path("data/devices", &file_stem(tag), true));
-    assert!(device.starts_with(&format!("{{{}:", serde_json::to_string(tag).unwrap())), "{device}");
+    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(tag).unwrap())), "{device}");
     assert_eq!(records(&files, "data/parts").count(), prj.parts.len());
     let order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
     assert_eq!(order, prj.parts.iter().map(|p| file_stem(&p.number)).collect::<Vec<_>>());
 
-    for (path, content) in &files {
-        let content = String::from_utf8(content.clone()).unwrap();
-        assert!(content.ends_with('\n') && !content.trim_end_matches('\n').contains('\n'), "{path}");
+    // Every file as the canonical writer writes it.
+    for (path, content) in files.iter().filter(|(path, _)| !path.starts_with(EMBEDDED)) {
+        let node: canonical::Node = serde_json::from_slice(content).unwrap();
+        assert!(canonical::written(&node) == *content, "{path}");
     }
 }
 
@@ -185,7 +191,7 @@ fn embedded_files_are_plain_files_stored_once() {
     for data in [base64_encode(b"%PDF-1.4 test"), base64_encode(b"png bytes"), base64_encode(b"logo bytes")] {
         assert!(files.iter().all(|(_, content)| !String::from_utf8_lossy(content).contains(&data)));
     }
-    assert!(text(&files, &format!("pages/{}.json", prj.pages.last().unwrap().id)).contains(&format!("\"data\":\"file:{}\"", pdf.0)));
+    assert!(text(&files, &format!("pages/{}.json", prj.pages.last().unwrap().id)).contains(&format!("\"data\": \"file:{}\"", pdf.0)));
 
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.pages.last().unwrap().document.as_ref().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
@@ -294,6 +300,13 @@ fn the_rules_belong_to_the_layout() {
         ),
         (
             2,
+            "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // The rules of 2; the files written by `canonical`.
+        (
+            3,
             "baselines:List(\"name\") cables:List(\"id\") clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:List(\"id\") import_sources:Map \
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:List(\"number\") pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
@@ -422,4 +435,105 @@ fn files_taken_over_without_the_client_file_keep_the_number_of_the_working_copy(
     assert_eq!(out.client, prj.client);
     assert_eq!(out.clients.get(prj.client), prj.clients.get(prj.client));
     assert!(split(&out).unwrap().contains_key(&own), "the next save writes it again");
+}
+
+/// A project with one default object of each kind written to the split files: a page
+/// with a symbol, a wire, a text and a shape, a device, a strip, a plug, a PLC card,
+/// a cable and a harness.
+fn default_objects() -> Project {
+    let mut prj = Project::default();
+    let mut pg = Page { id: prj.new_id(), ..Default::default() };
+    pg.symbols.push(crate::model::SymbolInst { id: prj.new_id(), ..Default::default() });
+    pg.wires.push(crate::model::Wire { id: prj.new_id(), ..Default::default() });
+    pg.texts.push(crate::model::TextItem { id: prj.new_id(), ..Default::default() });
+    pg.shapes.push(crate::model::Shape { id: prj.new_id(), ..Default::default() });
+    prj.pages.push(pg);
+    prj.devices.insert("-K1".into(), Default::default());
+    prj.strips.insert("-X1".into(), Default::default());
+    prj.plugs.insert("-XS1".into(), Default::default());
+    prj.plc_cards.insert("-A1".into(), Default::default());
+    let id = prj.new_id();
+    prj.cables.push(crate::model::Cable { id, tag: "-W1".into(), ..Default::default() });
+    let id = prj.new_id();
+    prj.harnesses.push(crate::model::harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
+    prj.sync_device_ids();
+    prj
+}
+
+#[test]
+fn default_objects_write_only_their_keys() {
+    let prj = default_objects();
+    let files = split(&prj).unwrap();
+    let page = prj.pages.last().unwrap();
+    let (s, w, t, sh) = (page.symbols[0].id, page.wires[0].id, page.texts[0].id, page.shapes[0].id);
+    let objects = |list: &str, id: u64| format!("  \"{list}\": [\n    {{\n      \"id\": {id}\n    }}\n  ]");
+    let expected = format!("{{\n  \"id\": {},\n  \"name\": \"1\",\n{},\n{},\n{},\n{}\n}}\n", page.id, objects("symbols", s), objects("wires", w), objects("texts", t), objects("shapes", sh));
+    assert_eq!(text(&files, &format!("pages/{}.json", page.id)), expected);
+    for (folder, tag) in [("devices", "-K1"), ("strips", "-X1"), ("plugs", "-XS1"), ("plc_cards", "-A1")] {
+        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(tag), true)), format!("{{\n  \"{tag}\": {{}}\n}}\n"));
+    }
+    for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
+        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &id.to_string(), true)), format!("{{\n  \"id\": {id},\n  \"tag\": \"{tag}\"\n}}\n"));
+    }
+    // Every value left out is read back as it was.
+    assert!(join(&files).unwrap().0 == prj);
+}
+
+#[test]
+fn moving_one_symbol_is_a_one_line_diff() {
+    let prj = demo_project();
+    let before = split(&prj).unwrap();
+    let mut moved = prj.clone();
+    let pg = moved.pages.iter_mut().find(|pg| pg.symbols.len() > 1).unwrap();
+    let name = format!("pages/{}.json", pg.id);
+    pg.symbols[1].pos.x += 8.0;
+    let after = split(&moved).unwrap();
+    let changed: Vec<&String> = after.keys().filter(|path| before.get(*path) != after.get(*path)).collect();
+    assert_eq!(changed, [&name]);
+    let (old, new) = (text(&before, &name), text(&after, &name));
+    assert_eq!(old.lines().count(), new.lines().count());
+    let diff: Vec<(&str, &str)> = old.lines().zip(new.lines()).filter(|(a, b)| a != b).collect();
+    assert_eq!(diff.len(), 1, "{diff:?}");
+    assert!(diff[0].1.trim_start().starts_with("\"pos\": {\"x\": "), "{diff:?}");
+}
+
+#[test]
+fn a_second_save_writes_the_same_bytes() {
+    for prj in [demo_project(), project_with_files(), default_objects()] {
+        let files = split(&prj).unwrap();
+        let (read, _) = join(&files).unwrap();
+        assert!(split(&read).unwrap() == files, "{}", prj.info.name);
+        // The files as written by the merge driver of an unchanged file.
+        for (path, content) in files.iter().filter(|(path, _)| !path.starts_with(EMBEDDED)) {
+            assert_eq!(merge::merge_file(path, content, content, content).unwrap().content, *content, "{path}");
+        }
+    }
+}
+
+#[test]
+fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
+    // Layout 2 wrote every file on one line, the whole numbers of floats with `.0`.
+    let prj = project_with_files();
+    let files = split(&prj).unwrap();
+    let mut old = Files::new();
+    for (path, content) in &files {
+        let content = if path.starts_with(EMBEDDED) {
+            content.clone()
+        } else if let Some(pg) = prj.pages.iter().find(|pg| *path == format!("pages/{}.json", pg.id)) {
+            structure_refs::store_form(&Rows::of_project(&prj.complete()), || structure_refs::pages_scope(|| line(pg))).unwrap()
+        } else {
+            let mut node: serde_json::Value = serde_json::from_slice(content).unwrap();
+            if path == INDEX {
+                node["layout"] = 2.into();
+            }
+            line(&node).unwrap()
+        };
+        old.insert(path.clone(), content);
+    }
+    let page = text(&old, &format!("pages/{}.json", prj.pages[1].id));
+    assert!(!page.trim_end().contains('\n') && page.contains(".0,"), "{page}");
+    let (read, conv) = join(&old).unwrap();
+    assert!(read == prj && !conv.converted());
+    // Written again: the files of this layout.
+    assert!(split(&read).unwrap() == files);
 }

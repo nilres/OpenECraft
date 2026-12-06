@@ -679,7 +679,7 @@ fn a_damaged_or_half_merged_file_is_named_on_open() {
     let rel = rel_path(&dir, &page);
     let good = std::fs::read_to_string(&page).unwrap();
     // A git merge that left both versions in the page.
-    let theirs = good.replacen("\"name\":\"", "\"name\":\"theirs ", 1);
+    let theirs = good.replacen("\"name\": \"", "\"name\": \"theirs ", 1);
     assert_ne!(theirs, good);
     std::fs::write(&page, format!("<<<<<<< HEAD
 {good}
@@ -719,7 +719,7 @@ fn files_changed_since_the_last_save_are_listed_on_open() {
     let pages = page_files(&dir);
     let id = |text: &str| text.split(',').next().unwrap().to_string();
     let (first, second) = (std::fs::read_to_string(&pages[0]).unwrap(), std::fs::read_to_string(&pages[1]).unwrap());
-    assert!(id(&first).starts_with("{\"id\":"), "{first}");
+    assert!(id(&first).starts_with("{\n  \"id\": "), "{first}");
     std::fs::write(&pages[1], second.replacen(&id(&second), &id(&first), 1)).unwrap();
     let loaded = folder.load().unwrap();
     assert_eq!(loaded.changed, [rel_path(&dir, &pages[1])]);
@@ -996,5 +996,34 @@ fn a_failed_backup_is_tried_again_the_same_day() {
     assert!(!folder.backup_at(december(1) + 60).unwrap(), "not at every commit");
     assert!(folder.backup_at(december(1) + BACKUP_RETRY).unwrap());
     assert!(!folder.backup_at(december(1) + 2 * BACKUP_RETRY).unwrap(), "taken for the day");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
+    let dir = temp_dir("one-line").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let manifest = folder.manifest_path.clone();
+    let canonical = disk(&dir);
+    // As layout 2 left it: every JSON file of the project on one line, the manifest of 2.
+    for (rel, content) in canonical.iter().filter(|(rel, _)| rel.ends_with(".json") && (rel.starts_with("pages/") || rel.starts_with("data/") || *rel == INDEX_FILE)) {
+        let mut value: serde_json::Value = serde_json::from_slice(content).unwrap();
+        if rel == INDEX_FILE {
+            value["layout"] = 2.into();
+        }
+        std::fs::write(dir.join(rel), serde_json::to_string(&value).unwrap() + "\n").unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 2}"#).unwrap();
+    let old = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(old.manifest.layout, 2);
+    assert!(old.load().unwrap().project == prj);
+    // The next save writes the files of this layout and raises the folder's.
+    old.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let again = disk(&dir);
+    for (rel, content) in canonical.iter().filter(|(rel, _)| rel.starts_with("pages/") || rel.starts_with("data/")) {
+        assert!(again.get(rel) == Some(content), "{rel}");
+    }
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

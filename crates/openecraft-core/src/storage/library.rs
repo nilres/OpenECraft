@@ -14,7 +14,7 @@
 //! The standard is `general` until the standards of a project are used (3.4).
 //! shortcut: the ID derives from standard, kind and key (not unique across renames), the object IDs and revisions of 3.13 replace it
 
-use crate::storage::{file_stem as stem_of, line, record_path, Files};
+use crate::storage::{canonical, file_stem as stem_of, record_path, Files};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -142,7 +142,7 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
                 fields.remove(field);
-                files.insert(file.into(), line(&fields)?);
+                files.insert(file.into(), canonical(&fields)?);
             }
         }
     }
@@ -195,11 +195,11 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
             Source::List { folder, .. } => {
                 let folder = format!("data/{folder}");
                 for (stem, envelope) in items {
-                    files.insert(record_path(&folder, &stem, true), line(&envelope.item)?);
+                    files.insert(record_path(&folder, &stem, true), canonical(&envelope.item)?);
                 }
                 if let Some(mut stems) = order {
                     stems.retain(|stem| files.contains_key(&record_path(&folder, stem, true)));
-                    files.insert(format!("{folder}/order.json"), line(&stems)?);
+                    files.insert(format!("{folder}/order.json"), canonical(&stems)?);
                 }
             }
             Source::Whole { file, field } => {
@@ -215,7 +215,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 };
                 let list: Vec<&Value> = items.iter().map(|(_, envelope)| &envelope.item).collect();
                 fields.insert(field.into(), serde_json::value::to_raw_value(&list).map_err(|e| e.to_string())?);
-                files.insert(file.into(), line(&fields)?);
+                files.insert(file.into(), canonical(&fields)?);
             }
         }
     }

@@ -149,7 +149,7 @@ One writer (`storage::canonical`) for every split file, so the same project alwa
 - **One property per line everywhere** (decided 2026-12-03): records, pages, and each placed object of a page
   (symbol, wire, shape, …), indented by two spaces per level. Length never changes the layout, so a property always
   sits on a line of its own, whatever its neighbours.
-- **Points stay inline** (`"pos": [120, 80]`); a list of points has one point per line, so moving one bend of a wire
+- **Points stay inline** (`"pos": {"x": 120, "y": 80}`, the form of `geom::P`; a list of two or three numbers likewise); a list of points has one point per line, so moving one bend of a wire
   changes one line.
 - **Dense numeric data** (meshes, scanned plans) stays in native files beside the JSON (`models/`, `documents/`).
 - **Key order:** `id` first, then `name` or `tag`, then the struct's field order.
