@@ -497,13 +497,16 @@ impl App {
             }
             T::TerminalStrips => self.strips_pane(ui),
             T::Plugs => {
-                let out = super::plugs_ui::plugs_pane(&mut self.session, &mut self.plugs_ui, ui);
+                let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
                 if out.diagram {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
+                }
+                if let Some(e) = out.error {
+                    self.notify_error(ui.ctx(), e);
                 }
             }
             T::PlcOverview => self.plc_overview_pane(ui),
@@ -720,12 +723,11 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        let newer = self.session.read_only_reason();
-        self.editor.read_only = locked_by.is_some() || self.remote.viewer() || newer.is_some();
+        self.editor.read_only = locked_by.is_some() || self.remote.viewer();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
-            None => newer.unwrap_or_default(),
+            None => String::new(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
@@ -869,8 +871,9 @@ impl App {
         if let Some((place, id)) = second {
             self.open_second_page(place, id);
         }
+        // Turning to another page tab leaves the page where it is.
         if let Some(i) = goto {
-            self.goto_page(i, 0);
+            self.turn_page(i, 0);
         }
         if let Some(id) = close {
             self.close_page_tab(id);

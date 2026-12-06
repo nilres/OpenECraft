@@ -53,13 +53,15 @@ pub struct Store {
     past: BTreeMap<String, VecDeque<(u64, Project)>>,
     /// The files of each project as they were written: a save writes what changed.
     tracked: BTreeMap<String, Option<Tracked>>,
+    /// Projects of a newer format found at start: left alone on disk, their names stay taken.
+    skipped: Vec<String>,
 }
 
 impl Store {
     /// A store that is not persisted (tests).
     #[cfg(test)]
     pub fn in_memory() -> Store {
-        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new() }
+        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: Vec::new() }
     }
 
     /// Opens (and creates) the data directory and loads its projects. Project files
@@ -93,17 +95,20 @@ impl Store {
         }
         let mut projects = BTreeMap::new();
         let mut tracked = BTreeMap::new();
+        let mut skipped = Vec::new();
         for (name, old) in found {
             let path = index(dir, &name);
             let invalid = |e: String| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", path.display()));
             let mut project = if old {
                 let file = dir.join(format!("{name}.{OLD_EXT}"));
-                let project = Project::read_json(&std::fs::read_to_string(&file)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
-                if project.format > FORMAT {
-                    log::error!("skipping {}: {}", file.display(), newer_message(project.format));
+                let text = std::fs::read_to_string(&file)?;
+                // Before it is read: one of a newer format this version cannot read is skipped too.
+                if let Err(e) = openecraft_core::archive::refuse_newer_file(text.as_bytes()) {
+                    log::error!("skipping {}: {e}", file.display());
+                    skipped.push(name);
                     continue;
                 }
-                let mut project = project;
+                let mut project = Project::read_json(&text).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {e}", file.display())))?;
                 project.normalize();
                 let mut files = None;
                 folder::save_tracked(&path, &project, &mut files).map_err(io::Error::other)?;
@@ -114,11 +119,16 @@ impl Store {
                 log::info!("converted {} to a split project in {}; the file is kept as {}", file.display(), path.parent().unwrap_or(dir).display(), Path::new(&kept).display());
                 project
             } else {
-                let (project, conv, files) = folder::open_tracked(&path).map_err(invalid)?;
-                if conv.newer() {
-                    log::error!("skipping {}: {}", path.display(), newer_message(conv.from));
-                    continue;
-                }
+                let (project, _, files) = match folder::open_tracked(&path) {
+                    Ok(read) => read,
+                    // A project of a newer format is skipped, not a reason to stop the server.
+                    Err(e) if openecraft_core::storage::refuse_newer_index(std::fs::read(&path).ok().as_deref()).is_err() => {
+                        log::error!("skipping {}: {e}", path.display());
+                        skipped.push(name);
+                        continue;
+                    }
+                    Err(e) => return Err(invalid(e)),
+                };
                 tracked.insert(name.clone(), Some(files));
                 project
             };
@@ -133,7 +143,7 @@ impl Store {
             project.next_id = next_id;
             projects.insert(name, Entry { project, revision: state.revision.max(1), next_id, meta: state.meta, copied_from: state.copied_from });
         }
-        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked })
+        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped })
     }
 
     pub fn get(&self, name: &str) -> Option<&Entry> {
@@ -152,7 +162,7 @@ impl Store {
     /// the same file on Windows and macOS.
     pub fn taken(&self, name: &str) -> Option<&str> {
         let key = name_key(name);
-        self.projects.keys().find(|n| name_key(n) == key).map(String::as_str)
+        self.projects.keys().chain(&self.skipped).find(|n| name_key(n) == key).map(String::as_str)
     }
 
     /// Stores `entry` under `name`: in memory only if writing the files succeeded.
@@ -183,6 +193,10 @@ impl Store {
     /// be written, nothing of it stays.
     pub fn create(&mut self, name: &str, mut project: Project, user: &str, now: u64, from: Option<CopySource>) -> io::Result<()> {
         refuse_newer(&project)?;
+        // The files of a skipped project are not written over (nor removed when that fails).
+        if let Some(other) = self.skipped.iter().find(|n| name_key(n) == name_key(name)) {
+            return Err(io::Error::new(io::ErrorKind::AlreadyExists, format!("{other} is a project of a newer format on disk")));
+        }
         project.normalize();
         let next_id = project.next_id;
         let result = self.put(name, Entry { project, revision: 1, next_id, meta: ProjectMeta::created(user, now), copied_from: from });
@@ -254,17 +268,15 @@ impl Store {
     }
 }
 
-fn newer_message(format: u32) -> String {
-    format!("the project was written by a newer version (file format {format}, this server reads up to {FORMAT}): update the server")
+/// Why a project of the file format `format` is refused (D-R5): one of a newer format is
+/// neither opened nor accepted, this server would stamp what it cannot upgrade with its
+/// own format. The server names itself: the one to update.
+pub fn newer_refusal(format: u32) -> Option<String> {
+    (format > FORMAT).then(|| openecraft_i18n::tr_fmt!("The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.", env!("CARGO_PKG_VERSION"), FORMAT, format))
 }
 
-/// A project of a newer file format is neither opened nor accepted: this server
-/// would stamp what it cannot upgrade with its own format.
 fn refuse_newer(project: &Project) -> io::Result<()> {
-    if project.format > FORMAT {
-        return Err(io::Error::new(io::ErrorKind::InvalidInput, newer_message(project.format)));
-    }
-    Ok(())
+    newer_refusal(project.format).map_or(Ok(()), |e| Err(io::Error::new(io::ErrorKind::InvalidInput, e)))
 }
 
 /// Index file of the project `name` in the data directory.

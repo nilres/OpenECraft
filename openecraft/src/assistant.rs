@@ -200,7 +200,7 @@ impl Assistant {
             chat: None,
             chats_of: None,
             carry: false,
-            store: openecraft_ui::io::Store::new("OpenECraft"),
+            store: crate::stored::app_store(),
             models_loading: BTreeSet::new(),
             models_error: HashMap::new(),
             key_error: None,

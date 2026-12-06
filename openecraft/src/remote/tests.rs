@@ -27,6 +27,13 @@ fn deliver(remote: &Remote, reply: Reply) {
     });
 }
 
+impl Remote {
+    /// An answer of a request sent before, for the tests of the app.
+    pub(crate) fn deliver_for_test(&self, reply: Reply) {
+        deliver(self, reply);
+    }
+}
+
 fn opened() -> Remote {
     let mut r = Remote { user: "anna".into(), ..Default::default() };
     let opened = Opened { session: Session { user: "anna".into(), session: "s1".into() }, first_id: 100, snapshot: Snapshot::default(), rights: Vec::new() };
@@ -1229,4 +1236,26 @@ fn the_server_token_opens_projects_with_the_name_the_server_gave() {
     assert_eq!(r.user_name(), "admin", "a caller with the server's token is named by the request");
     r.user = " Ada ".into();
     assert_eq!(r.user_name(), "Ada");
+}
+
+#[test]
+fn a_project_of_a_newer_format_is_a_refusal_the_connection_does_not_follow() {
+    let ctx = egui::Context::default();
+    let mut r = opened();
+    r.link = Link::Ended;
+    let rights = r.rights.clone();
+    let newer = |session: &str| {
+        let mut opened = Opened { session: Session { user: "anna".into(), session: session.into() }, rights: vec![ProjectRight::EditProject], ..Default::default() };
+        opened.snapshot.project.format = openecraft_core::model::FORMAT + 1;
+        Box::new(opened)
+    };
+    // The open project, opened again by a server of a newer version: not reopened with every heartbeat.
+    let replies = answer(&mut r, &ctx, vec![Reply::Reopened("s1".into(), Ok(newer("s2")))]);
+    assert!(matches!(&replies[..], [Reply::Reopened(_, Err(e))] if e.why == Failure::Refused && e.error.contains("newer version")));
+    assert_eq!(r.link, Link::Refused);
+    assert!(r.status.contains("newer version"), "{}", r.status);
+    // Another project: the rights and the connection stay those of the open project.
+    let replies = answer(&mut r, &ctx, vec![Reply::Opened("Other".into(), Ok(newer("s3")))]);
+    assert!(matches!(&replies[..], [Reply::Opened(_, Err(e))] if e.contains("newer version")));
+    assert_eq!((r.rights.clone(), r.link), (rights, Link::Refused));
 }

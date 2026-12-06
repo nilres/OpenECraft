@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::FORMAT;
 
 fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-project-server-{name}-{}", std::process::id()));
@@ -202,15 +203,37 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let newer = Project { format: FORMAT + 1, ..Default::default() };
     let err = store.create("Plant", newer.clone(), "anna", 100, None).unwrap_err();
     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+    assert!(err.to_string().contains("Update the server"), "{err}");
     assert!(store.get("Plant").is_none() && !dir.join("Plant").exists());
     store.create("Plant", Project::default(), "anna", 100, None).unwrap();
     assert_eq!(store.save("Plant", newer, "anna", 200).unwrap_err().kind(), io::ErrorKind::InvalidInput);
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    // Its sections are of a kind this version cannot read: the format is checked first.
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", FORMAT + 1), 1);
     assert!(text.contains(&format!("\"format\": {},", FORMAT + 1)));
+    assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();
     assert!(reopened.get("Legacy").is_none() && reopened.get("Plant").is_some());
     assert_eq!(std::fs::read_to_string(dir.join("Legacy.oec")).unwrap(), text);
+    // So is a split project whose index names a newer format: it does not stop the start.
+    let mut store = reopened;
+    store.create("Newer", Project::default(), "anna", 300, None).unwrap();
+    let index = index(&dir, "Newer");
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (FORMAT + 1).into();
+    let text = serde_json::to_string(&file).unwrap();
+    std::fs::write(&index, &text).unwrap();
+    let mut reopened = Store::open(&dir).unwrap();
+    assert!(reopened.get("Newer").is_none() && reopened.get("Plant").is_some());
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
+    // Its name stays taken: a new project does not write over (or remove) its files.
+    assert_eq!(reopened.taken("newer"), Some("Newer"));
+    assert_eq!(reopened.taken("Legacy"), Some("Legacy"));
+    let err = reopened.create("Newer", Project::default(), "ben", 400, None).unwrap_err();
+    assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
+    assert!(reopened.get("Newer").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
 }

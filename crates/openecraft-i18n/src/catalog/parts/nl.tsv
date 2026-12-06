@@ -558,6 +558,7 @@ The passwords do not match	De wachtwoorden komen niet overeen
 The project has no devices	Het project heeft geen apparaten
 The project has no pages	Het project heeft geen pagina's
 The project has no parts	Het project heeft geen artikelen
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	De projectserver ({}) accepteert bestandsformaten tot en met {}; het project heeft formaat {}. Werk de server bij.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	De projecten waarvoor de rol geldt (* en ? als jokertekens), gescheiden door komma's; leeg: alle
 The registration is closed	De registratie is gesloten
 The registration is open	De registratie is open

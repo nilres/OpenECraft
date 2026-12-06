@@ -120,13 +120,22 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     let (base, ours, theirs) = (base_node, ours_node, theirs_node);
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
-    if m.index {
-        // A side written with a layout this version does not know is not merged
-        // under the rules of this one. (Only the index names the layout: the driver
-        // of an older version cannot tell for the other files.)
+    // The index of a split project, or `project.json` of a project folder (its page
+    // order is merged as a record: `m.index` stays off for it).
+    if m.index || name == "project.json" {
+        // A side written with a layout or file format this version does not know is
+        // not merged under the rules of this one. (Only the index names them: the
+        // driver of an older version cannot tell for the other files.)
         for side in base.iter().chain([&ours, &theirs]) {
             if let Some(layout) = layout_of(side) {
                 super::check_layout(layout)?;
+            }
+            if let Node::Map(fields) = side {
+                if let Some((_, Node::Map(project))) = fields.iter().find(|(key, _)| key == "project") {
+                    if let Some((_, Node::Value(Value::Number(format)))) = project.iter().find(|(key, _)| key == "format") {
+                        crate::archive::refuse_newer(format.as_u64().unwrap_or(0) as u32)?;
+                    }
+                }
             }
         }
     }

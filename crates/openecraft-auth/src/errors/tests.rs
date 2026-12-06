@@ -27,3 +27,21 @@ async fn other_answers_stay() {
     let (_, _, text) = body(json_errors((StatusCode::CONFLICT, json).into_response()).await).await;
     assert_eq!(text, r#"{"error":"x"}"#);
 }
+
+#[tokio::test]
+async fn a_body_announced_too_large_is_refused_before_it_is_read() {
+    use axum::routing::post;
+    use tower::ServiceExt;
+    let app = axum::Router::new()
+        .route("/", post(|body: String| async move { body }))
+        .layer(axum::middleware::from_fn_with_state(2 << 20, announced_size));
+    let ask = |length: usize, body: &'static str| {
+        let req = axum::http::Request::post("/").header(header::CONTENT_LENGTH, length).body(Body::from(body)).unwrap();
+        app.clone().oneshot(req)
+    };
+    let (status, ctype, text) = body(ask((2 << 20) + 1, "").await.unwrap()).await;
+    assert_eq!((status, ctype.as_deref()), (StatusCode::PAYLOAD_TOO_LARGE, Some("application/json")));
+    assert_eq!(text, r#"{"error":"the request is larger than 2 MB, the most the server takes"}"#);
+    let (status, _, text) = body(ask(2, "ok").await.unwrap()).await;
+    assert_eq!((status, text.as_str()), (StatusCode::OK, "ok"));
+}

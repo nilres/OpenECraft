@@ -88,7 +88,7 @@ fn round_trip<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S) {
     let store = make(&prj);
     let loaded = store.load().unwrap();
     assert!(holds(loaded.project.clone(), &prj), "load gives the stored project");
-    assert!(!loaded.conversion.converted() && !loaded.conversion.newer());
+    assert!(!loaded.conversion.converted());
     for pg in &prj.pages {
         assert_eq!(store.read_page(pg.id).unwrap().as_ref(), Some(pg), "page {}", pg.id);
     }

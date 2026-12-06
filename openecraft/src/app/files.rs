@@ -544,7 +544,6 @@ impl App {
                 self.release_handles();
             }
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((_, conv, _)) if conv.newer() => self.notify_error(ctx, tr_fmt!("{} was written by a newer version (format {}): open it with that version", io::short_name(&loaded.name), conv.from)),
                 Ok((t, _, _)) => {
                     let prj = openecraft_core::project_templates::from_template(&t, tr("New project"), &openecraft_ui::io::today());
                     self.replace_project(prj, None);
@@ -775,7 +774,6 @@ impl App {
         match (importer.run)(bytes, &Args(&args)) {
             Ok(got) => {
                 self.opened = None;
-                self.opened_newer = None;
                 self.replace_project(got.project, None);
                 let note = if got.left_out.is_empty() { tr_fmt!("Imported {}", name) } else { tr_fmt!("Imported {}. Not imported: {}", name, got.left_out.join("; ")) };
                 self.notify_ok(ctx, note);
@@ -820,7 +818,6 @@ impl App {
             Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
                 let merged = io::changed_note(&prj, &changed);
                 self.opened = tracked;
-                self.opened_newer = conv.newer().then_some(conv.from);
                 let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
                 // An archive is opened like a new project: saving writes a project file.
                 // Opened in the browser with a handle, saving writes it back.

@@ -558,6 +558,7 @@ The passwords do not match	Пароли не совпадают
 The project has no devices	В проекте нет устройств
 The project has no pages	В проекте нет листов
 The project has no parts	В проекте нет изделий
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Сервер проектов ({}) принимает форматы файлов до {}; проект в формате {}. Обновите сервер.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Проекты, для которых действует роль (* и ? как подстановочные знаки), через запятую; пусто: все
 The registration is closed	Регистрация закрыта
 The registration is open	Регистрация открыта

@@ -192,8 +192,10 @@ fn path_of(prj: &Project, id: u64) -> Result<String, String> {
 
 /// Runs the command `name` of the pre-planning plugin as one undo step.
 fn command(session: &mut Session, plugins: &Plugins, name: &str, args: Value) -> Result<Value, String> {
-    let command = plugins.command(name).ok_or_else(|| tr("The pre-planning plugin is switched off").to_string())?;
-    session.run_command(plugins, command, Origin::Editor, &args.as_object().cloned().unwrap_or_default())
+    if plugins.command(name).is_none() {
+        return Err(tr("The pre-planning plugin is switched off").into());
+    }
+    super::plugins_ui::run_named(session, plugins, name, args)
 }
 
 /// Changes a copy of the project by `f` and applies the difference as one undo step named `command`
