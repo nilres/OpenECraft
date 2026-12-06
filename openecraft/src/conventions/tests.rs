@@ -1051,3 +1051,34 @@ fn the_servers_of_a_web_editor_are_set_the_same_way_everywhere() {
         assert!(docs.contains(name) && docs.contains(variable), "docs/installation.md: {name}");
     }
 }
+
+/// JSON files are the one project store (ADR 0015, roadmap 3.24): no member keeps a
+/// project in SQLite; only the parts server has a SQLite storage of its own.
+#[test]
+fn the_workspace_has_no_sqlite_project_store() {
+    for src in source_dirs() {
+        let krate = src.parent().unwrap();
+        let manifest = std::fs::read_to_string(krate.join("Cargo.toml")).unwrap();
+        assert!(!manifest.contains("openecraft-store-sqlite"), "{}", krate.display());
+        if krate.ends_with("parts-server") {
+            continue;
+        }
+        assert!(!manifest.lines().any(sqlite_dependency), "{} depends on SQLite", krate.display());
+    }
+}
+
+/// A manifest line outside comments that names `rusqlite` or `libsqlite3-sys`.
+fn sqlite_dependency(line: &str) -> bool {
+    let code = line.split('#').next().unwrap_or_default();
+    code.contains("rusqlite") || code.contains("libsqlite3-sys")
+}
+
+#[test]
+fn sqlite_dependencies_are_found_in_every_manifest_form() {
+    for line in ["rusqlite = \"0.32\"", "  rusqlite = { version = \"0.32\" }", "[dependencies.rusqlite]", "[target.'cfg(unix)'.dependencies.rusqlite]", "db = { package = \"rusqlite\", version = \"0.32\" }", "libsqlite3-sys = \"0.30\""] {
+        assert!(sqlite_dependency(line), "{line}");
+    }
+    for line in ["# rusqlite was removed", "serde = \"1\"", "name = \"x\" # no rusqlite here"] {
+        assert!(!sqlite_dependency(line), "{line}");
+    }
+}
