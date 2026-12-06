@@ -19,7 +19,6 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 A device tag must not be empty	设备标识不能为空
-A format needs at least one element	格式至少需要一个元素
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A name expected at the end of the program	程序末尾应有一个名称
@@ -35,6 +34,7 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直接启动的三相电机：主电路和控制电路按电机功率选型，可选端子图、连接列表、设备列表和物料清单
 A value expected at the end of the program	程序末尾应有一个值
 A value expected instead of {}	此处应为值，而不是 {}
+A variable needs a name	变量需要名称
 A whole number expected instead of {}	此处应为整数，而不是 {}
 A0 landscape	A0 横向
 A1 landscape	A1 横向
@@ -1797,6 +1797,7 @@ The archive was written by a newer version (archive version {})	该归档由更�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	必须指明成套设备制造商 (IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	并柜后的控制柜在其房间中：L 形平面图、内墙、门和窗、放置到位的并柜、墙上带插座的导轨、墙装应急灯以及顶部下方的电缆桥架。
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
+The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
 The comment does not end	注释没有结束
 The configuration is not a JSON object	配置不是 JSON 对象
@@ -1840,17 +1841,20 @@ The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
+The result of a format needs at least one part	格式的结果至少需要一个部分
 The revision is already released	该修订已发布
 The revision is not approved	该修订未获批准
 The revision is not in review	该修订不在审阅中
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The row lies on a released page	该行位于已发布页上
 The scheme needs a name	方案需要名称
+The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
 The workbook has no sheet	工作簿中没有工作表
+There is no element at place {}	位置 {} 没有元素
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极
 Thermal overload relay 2-pole	热过载继电器，2 极
@@ -2215,6 +2219,7 @@ yellow	黄色
 {} is planned twice ({} and {})	{} 被规划了两次（{} 和 {}）
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
 {} is used already	{} 已被使用
+{} is used before it is defined	{} 在定义之前被使用
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} 保留其结构：其主功能位于不同的结构框中 ({})
 {} keeps its structure: {} exists already	{} 保留其结构：{} 已存在
 {} lies outside page {}	{} 位于页面 {} 之外
