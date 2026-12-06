@@ -173,15 +173,31 @@ impl Kept {
 /// away, gave ids). The first commit against such a base writes every file again
 /// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
-    if older(index) {
-        return true;
-    }
+    older(index) || other_rows(structures, base)
+}
+
+/// Whether the rows in `structures` (the file of a store, if any) are not the rows of `base`.
+fn other_rows(structures: Option<&[u8]>, base: &Project) -> bool {
     let stored = structures.and_then(|bytes| serde_json::from_slice::<crate::model::structure::Structures>(bytes).ok()).map(|s| s.segments);
     stored.unwrap_or_default() != base.complete().structures.segments
 }
 
+/// Whether the files of a store differ from those this version writes for `base` (the project
+/// read from them) in their form only: an older layout of this format, with the rows of `base`.
+/// Each file then holds what this version writes of it. Not after a conversion (an older format,
+/// rows that loading joined or gave ids): its files name each other by what it changed, so one
+/// of them left as it was does not fit the others written again.
+pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
+    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
+}
+
 /// Whether the index is of an older layout or format than this version writes (or cannot be read).
 pub(crate) fn older(index: Option<&[u8]>) -> bool {
+    head(index).is_none_or(|(layout, format)| layout < LAYOUT || format < crate::model::FORMAT)
+}
+
+/// The layout and the format an index names (none: it cannot be read).
+fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
@@ -193,8 +209,8 @@ pub(crate) fn older(index: Option<&[u8]>) -> bool {
     struct HeadProject {
         format: u32,
     }
-    let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return true };
-    head.layout < LAYOUT || head.project.format < crate::model::FORMAT
+    let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
+    Some((head.layout, head.project.format))
 }
 
 /// The files of the project.
