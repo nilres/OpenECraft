@@ -39,6 +39,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	Na końcu programu oczekiwano wartości
 A value expected instead of {}	Oczekiwano wartości zamiast {}
 A whole number expected instead of {}	Oczekiwano liczby całkowitej zamiast {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Przewód, symbol kabla, definicja połączenia lub definicja kabla pokazuje oznaczenie inne niż nazwa jego kabla
 A0 landscape	A0 poziomo
 A1 landscape	A1 poziomo
 A2 landscape	A2 poziomo
@@ -2128,6 +2129,7 @@ Wire no.	Nr przewodu
 Wire number {} is used for {} different potentials	Numer przewodu {} jest używany dla {} różnych potencjałów
 Wire {} – {} changed after it was wired	Przewód {} – {} został zmieniony po podłączeniu
 Wires at connection points	Przewody w punktach połączeń
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Przewody, symbole kabli, definicje połączeń i definicje kabli powiązane z kablem swojego oznaczenia
 Wires, cables and tubes	Przewody, kable i węże
 Wiring machine	Automat do obróbki przewodów
 Wiring machine job list (CSV)	Lista zleceń dla automatu do obróbki przewodów (CSV)

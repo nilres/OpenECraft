@@ -35,6 +35,7 @@ A three-phase motor switched on directly: power and control circuit sized from t
 A value expected at the end of the program	프로그램 끝에 값이 필요합니다
 A value expected instead of {}	{} 대신 값이 필요합니다
 A whole number expected instead of {}	{} 대신 정수가 필요합니다
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	전선, 케이블 심볼, 연결 정의 또는 케이블 정의가 케이블 이름과 다른 태그를 표시합니다
 A0 landscape	A0 가로
 A1 landscape	A1 가로
 A2 landscape	A2 가로
@@ -2053,6 +2054,7 @@ Wire no.	전선 번호
 Wire number {} is used for {} different potentials	전선 번호 {}이(가) 서로 다른 전위 {}개에 사용됨
 Wire {} – {} changed after it was wired	전선 {} – {}이(가) 배선 후 변경되었습니다
 Wires at connection points	연결 지점의 전선
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	전선, 케이블 심볼, 연결 정의, 케이블 정의를 태그의 케이블에 연결했습니다
 Wires, cables and tubes	전선, 케이블 및 튜브
 Wiring machine	전선 가공기
 Wiring machine job list (CSV)	전선 가공기 작업 목록(CSV)

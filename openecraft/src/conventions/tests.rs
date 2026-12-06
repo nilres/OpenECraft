@@ -781,9 +781,9 @@ fn the_tag_text_guard_counts_assignments_only() {
 
 /// The ratchet of the cable texts (`cable_text.txt`, plan 2.2b PR 3): the cable a wire, a connection
 /// definition or a cable definition names is derived from the row of its cable (`Cable::id`), set
-/// through `set_cable`; `.cable = …` and `x.cable.clear()` are counted per file. What is left are
-/// the setters themselves and the side tables of the next pull request (routes, accessories, bus
-/// connections).
+/// through `set_cable`; `.cable = …`, `&mut x.cable` (a text field) and `x.cable.clear()` are
+/// counted per file. What is left are the setters themselves and the side tables of the next pull
+/// request (routes, accessories, bus connections).
 const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
 
 #[test]
@@ -791,7 +791,7 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
         .filter(|p| !is_test_file(p))
-        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", false)))
+        .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
     let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES));
@@ -799,8 +799,8 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
 }
 
 #[test]
-fn the_cable_text_guard_counts_assignments_only() {
-    assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();", ".cable", false), 2);
+fn the_cable_text_guard_counts_assignments_and_borrows() {
+    assert_eq!(field_text_writes("w.cable = x;\nif a.cable == b {}\nlet d = &mut e.cable;\nf.cable.clear();\nlet g = &h.cable;", ".cable", true), 3);
 }
 
 /// The ratchet of the device texts of the cabinet layouts (`layout_text.txt`, plan 2.2b PR 3): the
