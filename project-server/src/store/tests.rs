@@ -213,4 +213,16 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let reopened = Store::open(&dir).unwrap();
     assert!(reopened.get("Legacy").is_none() && reopened.get("Plant").is_some());
     assert_eq!(std::fs::read_to_string(dir.join("Legacy.oec")).unwrap(), text);
+    // So is a split project whose index names a newer format: it does not stop the start.
+    let mut store = reopened;
+    store.create("Newer", Project::default(), "anna", 300, None).unwrap();
+    let index = index(&dir, "Newer");
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (FORMAT + 1).into();
+    let text = serde_json::to_string(&file).unwrap();
+    std::fs::write(&index, &text).unwrap();
+    let reopened = Store::open(&dir).unwrap();
+    assert!(reopened.get("Newer").is_none() && reopened.get("Plant").is_some());
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
+    let _ = std::fs::remove_dir_all(&dir);
 }

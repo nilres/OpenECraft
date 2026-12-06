@@ -142,3 +142,17 @@ fn a_failed_write_is_no_recovery_copy() {
     assert!(autosave.backup().is_none());
     let _ = std::fs::remove_file(file);
 }
+
+#[test]
+fn a_recovery_copy_that_cannot_be_read_is_not_restored_and_drops_the_file() {
+    // As a copy of a newer format: `archive::unpack` refuses it (tested in core).
+    let store = store("unreadable");
+    let ctx = egui::Context::default();
+    store.store(PROJECT, b"oec-deflate-base64:not a project".to_vec());
+    let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
+    let mut session = Session::new(named("start"), Some("plant.oec".into()));
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert_eq!(session.prj.info.name, "start");
+    // Saving the start-up project must not replace the file the copy belonged to.
+    assert_eq!(session.file_name, None);
+}
