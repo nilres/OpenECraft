@@ -739,6 +739,43 @@ mod typed {
     }
 
     #[test]
+    fn undo_drops_the_open_edit_with_no_step_to_take_back() {
+        let (mut s, id) = session();
+        let start = pos(&s, id);
+        assert!(!s.history.can_undo());
+        let op = set_pos(&s, id, 42.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.undo();
+        assert!(!s.has_open_ops());
+        assert_eq!(pos(&s, id), start, "the open edit is taken back");
+        s.commit(true);
+        assert_eq!(pos(&s, id), start);
+        assert!(!s.history.can_undo(), "no step of the dropped edit");
+    }
+
+    #[test]
+    fn the_device_index_forgets_an_open_edit_undone_with_no_step_to_take_back() {
+        let (mut s, _) = session();
+        let plugins = Plugins::new(Vec::<String>::new());
+        s.refresh(&plugins, false);
+        let sym = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty()).unwrap().id;
+        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text("-X999".into())).unwrap());
+        s.apply_ops(vec![op]).unwrap();
+        // While editing the index follows the open edit.
+        s.refresh(&plugins, true);
+        assert!(s.index.devices.contains_key("-X999"));
+        let rev = s.history.rev;
+        assert!(s.can_undo(), "an open edit can be undone");
+        s.undo();
+        assert!(s.history.rev > rev);
+        assert!(!s.can_undo());
+        // As the editor: the commit at the end of the frame, the index in the next one.
+        s.commit(true);
+        s.refresh(&plugins, false);
+        assert!(!s.index.devices.contains_key("-X999"));
+    }
+
+    #[test]
     fn a_drag_is_one_undo_step_however_many_frames_it_took() {
         let (mut s, id) = session();
         let start = pos(&s, id);
@@ -2139,4 +2176,27 @@ fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
     assert_eq!(tags(s.history.committed()), tags(&swapped));
     s.undo();
     assert_eq!(tags(&s.prj.project), before);
+}
+
+#[test]
+fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
+    use openecraft_core::engine::Origin;
+    let (dir, manifest) = project_folder("library-ids");
+    let mut s = open_folder(&manifest);
+    assert!(s.prj.library_ids.is_empty(), "an item read without an id keeps none until an edit adds, removes or renames one");
+    s.edit(Origin::Editor, "edit_part", |p| p.parts[0].description.push_str(" (edited)"));
+    assert!(s.prj.library_ids.is_empty(), "an edit of an item's content gives no ids");
+    s.edit(Origin::Editor, "add_layer", |p| p.layers.push(serde_json::from_str(r#"{"name": "Hidden"}"#).unwrap()));
+    assert!(openecraft_core::uuid::is_v7(&s.prj.library_ids["layer"]["Hidden"]));
+    assert!(!s.prj.library_ids.contains_key("part"), "the items read keep the ids their files name");
+    let old = s.prj.parts[0].number.clone();
+    let number = format!("{old}-NEW");
+    let renamed = number.clone();
+    s.edit(Origin::Editor, "rename_part", move |p| p.parts[0].number = renamed);
+    let id = openecraft_core::model::Project::derived_library_id("part", &old);
+    assert_eq!(s.prj.library_ids["part"][&number], id);
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(stored.library_ids["part"][&number], id);
+    assert!(stored.library_ids["layer"].contains_key("Hidden"));
+    let _ = std::fs::remove_dir_all(dir);
 }

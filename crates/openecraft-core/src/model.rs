@@ -256,6 +256,12 @@ pub struct Project {
     /// ([`crate::names`]); never filled in memory.
     #[serde(rename = "names", skip_serializing_if = "names::Stored::skip")]
     pub stored_names: names::Stored,
+    /// The hidden IDs of the library items (UUIDv7, roadmap 3.4) by kind and key
+    /// ([`Project::sync_library_ids`]): the ID follows a rename. An item without one has
+    /// the ID derived from its key ([`Project::library_id`]). A project folder writes
+    /// them into the library files (`storage::library`), not into `project.json`.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub library_ids: BTreeMap<String, BTreeMap<String, String>>,
     /// Values of custom and unit properties by object and property id
     /// ([`crate::properties::rows`]), also rows this version cannot read.
     #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
@@ -285,7 +291,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub(crate) fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -342,6 +348,7 @@ impl Project {
             clients: clients.clone(),
             names: names.clone(),
             stored_names: Default::default(),
+            library_ids: library_ids.clone(),
             property_rows: property_rows.clone(),
             next_id: *next_id,
             client: *client,
@@ -409,6 +416,7 @@ impl Default for Project {
             clients: Default::default(),
             names: name_table::NameTable::new(),
             stored_names: Default::default(),
+            library_ids: BTreeMap::new(),
             property_rows: Default::default(),
             simulation: Default::default(),
             next_id: 1,
@@ -1025,15 +1033,19 @@ pub enum ViewDir {
     Top,
     #[default]
     Iso,
+    Back,
+    Left,
 }
 
 impl ViewDir {
-    pub const ALL: [ViewDir; 4] = [ViewDir::Front, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
+    pub const ALL: [ViewDir; 6] = [ViewDir::Front, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
 
     /// Name shown (English, translate with `tr`).
     pub fn title(self) -> &'static str {
         match self {
             ViewDir::Front => tr_const!("Front"),
+            ViewDir::Back => tr_const!("Rear"),
+            ViewDir::Left => tr_const!("Left side"),
             ViewDir::Right => tr_const!("Right side"),
             ViewDir::Top => tr_const!("Top"),
             ViewDir::Iso => tr_const!("Isometric"),
@@ -1043,11 +1055,37 @@ impl ViewDir {
     pub fn key(self) -> &'static str {
         match self {
             ViewDir::Front => "front",
+            ViewDir::Back => "back",
+            ViewDir::Left => "left",
             ViewDir::Right => "right",
             ViewDir::Top => "top",
             ViewDir::Iso => "iso",
         }
     }
+
+    /// The direction of a key (`front`, `back`, `left`, `right`, `top`, `iso`), any case.
+    pub fn of_key(key: &str) -> Option<ViewDir> {
+        ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(key.trim()))
+    }
+}
+
+/// One view of a model view page: the direction it looks from, the doors, the overall
+/// dimensions and where it stands on the page.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewPlace {
+    pub dir: ViewDir,
+    /// The doors shown closed; otherwise they are left out and the inside shows.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub doors: bool,
+    /// The overall width and height (depth in a top view) dimensioned; not in an
+    /// isometric view.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub overall: bool,
+    /// The middle of the view on the page in mm from the top left corner of the drawing
+    /// area; `None`: beside the other views.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 2]>,
 }
 
 /// The plane a model view is cut at: what lies beyond `at` (mm, along `axis`) is left
@@ -1077,7 +1115,9 @@ pub struct HandDim {
     pub b: [f32; 3],
 }
 
-/// What a 3D model view page ([`PageKind::Model`]) shows.
+/// What a 3D model view page ([`PageKind::Model`]) shows: its first view with the
+/// section, the explosion and the hand dimensions, and further views beside it, all at
+/// the scale of the page.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ModelView {
@@ -1092,6 +1132,19 @@ pub struct ModelView {
     pub explode_axis: Axis3,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub dimensions: Vec<HandDim>,
+    /// The first view: doors, overall dimensions and place as in [`ViewPlace`].
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub doors: bool,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub overall: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 2]>,
+    /// The views after the first one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub views: Vec<ViewPlace>,
+    /// The whole line-up the enclosure is bayed in, not the enclosure alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub lineup: bool,
 }
 
 fn is_zero_f32(v: &f32) -> bool {
@@ -1101,6 +1154,24 @@ fn is_zero_f32(v: &f32) -> bool {
 impl ModelView {
     pub fn is_default(&self) -> bool {
         *self == ModelView::default()
+    }
+
+    /// The views of the page, the first one first.
+    pub fn places(&self) -> Vec<ViewPlace> {
+        std::iter::once(self.first()).chain(self.views.iter().copied()).collect()
+    }
+
+    pub fn first(&self) -> ViewPlace {
+        ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at }
+    }
+
+    /// Changes view `i` (0: the first one).
+    pub fn set_place(&mut self, i: usize, v: ViewPlace) {
+        if i == 0 {
+            (self.dir, self.doors, self.overall, self.at) = (v.dir, v.doors, v.overall, v.at);
+        } else if let Some(x) = self.views.get_mut(i - 1) {
+            *x = v;
+        }
     }
 }
 
@@ -2158,7 +2229,8 @@ impl NumberPer {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct StripData {
-    /// Terminal designations in strip order; terminals not listed follow sorted.
+    /// Terminal designations in strip order; a terminal not listed takes its place by
+    /// designation ([`manual_rank`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
     /// Terminal designation -> jumper (bridge) number; terminals with the same
@@ -2182,6 +2254,34 @@ pub struct StripData {
     /// each other and with the PE terminals of the other such strips of the same board.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub pe_rail: bool,
+}
+
+/// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
+/// one at place i ranks 2i+1; one not listed ranks right after the listed designation of
+/// its kind (the same text before the first digit: `PE`, `A3`; numbers are one kind) that
+/// comes last by designation among those before it, so a new terminal or pin takes its
+/// place among its neighbours by designation; right before the first listed one of its
+/// kind when none of them comes before it, after the whole order when its kind is not
+/// listed.
+pub fn manual_rank(order: &[String], label: &str) -> usize {
+    fn kind(l: &str) -> &str {
+        l.find(|c: char| c.is_ascii_digit()).map_or(l, |i| &l[..i])
+    }
+    if let Some(i) = order.iter().position(|o| o == label) {
+        return 2 * i + 1;
+    }
+    let own = kind(label);
+    let same: Vec<(usize, &String)> = order.iter().enumerate().filter(|(_, o)| kind(o) == own).collect();
+    let Some(&(first, _)) = same.first() else { return 2 * order.len() };
+    same.into_iter().filter(|(_, o)| natural_cmp(o, label).is_lt()).max_by(|a, b| natural_cmp(a.1, b.1)).map_or(2 * first, |(j, _)| 2 * j + 2)
+}
+
+/// Sorts `items` in the manual order `order`: by the [`manual_rank`] of their designation,
+/// worked out once per item, then by `then`.
+pub fn sort_manually<T>(items: &mut Vec<T>, order: &[String], label: impl Fn(&T) -> &str, then: impl Fn(&T, &T) -> std::cmp::Ordering) {
+    let mut ranked: Vec<(usize, T)> = items.drain(..).map(|t| (manual_rank(order, label(&t)), t)).collect();
+    ranked.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| then(&a.1, &b.1)));
+    items.extend(ranked.into_iter().map(|(_, t)| t));
 }
 
 /// How the terminals of a jumper are bridged.

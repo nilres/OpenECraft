@@ -1084,10 +1084,12 @@ fn labels_before(prj: &Project, tag: &str, pasted: &BTreeSet<u64>) -> Vec<String
 }
 
 /// The order of a strip or plug with pasted items `added` (in their order) after the
-/// ones it had: its stored order, then the designations it did not list, sorted.
+/// ones it had: its stored order with the designations it did not list in the places
+/// they are shown at ([`manual_rank`]).
 fn merged_order(stored: &[String], before: Vec<String>, added: Vec<String>) -> Vec<String> {
     let mut order = stored.to_vec();
     order.extend(before.into_iter().filter(|l| !stored.contains(l)));
+    sort_manually(&mut order, stored, |l| l, |a, b| natural_cmp(a, b));
     order.retain(|l| !added.contains(l));
     order.extend(added);
     order

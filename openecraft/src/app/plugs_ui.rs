@@ -5,7 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use openecraft_api::Plugins;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::pinout::{self, Pinout, Side};
 use openecraft_core::plugs;
@@ -89,9 +89,11 @@ pub(super) struct PlugsOut {
     pub diagram: bool,
     /// Select the item (page, id).
     pub jump: Option<(usize, u64)>,
+    /// What a command of the pane refused.
+    pub error: Option<String>,
 }
 
-pub(super) fn plugs_pane(session: &mut Session, st: &mut PlugsUi, ui: &mut egui::Ui) -> PlugsOut {
+pub(super) fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui: &mut egui::Ui) -> PlugsOut {
     let tags = plugs::plug_tags(&session.prj);
     if !tags.contains(&st.plug) {
         st.plug = tags.first().cloned().unwrap_or_default();
@@ -208,13 +210,21 @@ pub(super) fn plugs_pane(session: &mut Session, st: &mut PlugsUi, ui: &mut egui:
         });
     });
     st.hover = hover;
-    if sort {
-        session.edit(Origin::Editor, "sort_plug_pins", |prj| plugs::sort(prj, &plug));
-    }
-    if let Some((i, up)) = moved {
-        session.edit(Origin::Editor, "move_plug_pin", |prj| plugs::move_pin(prj, &plug, i, up));
-    }
-    PlugsOut { diagram, jump }
+    // Through the commands, so the steps are typed; the designations as they are, no
+    // `before` for the end.
+    let command = if sort {
+        Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
+    } else {
+        moved.and_then(|(i, up)| plugs::step(&session.prj, &plug, i, up)).map(|(pin, before)| {
+            let mut args = serde_json::json!({ "plug": plug, "pin": pin });
+            if let Some(b) = before {
+                args["before"] = b.into();
+            }
+            ("move_plug_pin", args)
+        })
+    };
+    let error = command.and_then(|(name, args)| super::plugins_ui::run_named(session, plugins, name, args).err());
+    PlugsOut { diagram, jump, error }
 }
 
 #[cfg(test)]

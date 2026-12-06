@@ -265,7 +265,8 @@ pub fn router(state: AppState) -> Router {
             .route(&format!("{project}/view"), get(view))
             .route(&format!("{project}/pages/{{id}}/svg"), get(page_svg));
     }
-    app.layer(DefaultBodyLimit::max(256 * 1024 * 1024))
+    app.layer(DefaultBodyLimit::max(MAX_BODY))
+        .layer(axum::middleware::from_fn_with_state(MAX_BODY, openecraft_auth::announced_size))
         .layer(axum::middleware::from_fn_with_state(state.clone(), known_callers))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         // Outside the check of Access, which needs it for X-Forwarded-Host.
@@ -275,6 +276,9 @@ pub fn router(state: AppState) -> Router {
         .layer(cors())
         .with_state(state)
 }
+
+/// Largest body of a request (a project saved or created whole).
+const MAX_BODY: usize = 256 * 1024 * 1024;
 
 /// Largest body of a sign-in.
 const SMALL_BODY: usize = 64 * 1024;
@@ -615,8 +619,8 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
     if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| rights.contains(r)) {
         return Err(AppError(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
     }
-    if req.project.format > openecraft_core::model::FORMAT {
-        return Err(AppError(StatusCode::UNPROCESSABLE_ENTITY, format!("the project was written by a newer version (file format {}, this server reads up to {}): update the server", req.project.format, openecraft_core::model::FORMAT)));
+    if let Some(refusal) = crate::store::newer_refusal(req.project.format) {
+        return Err(AppError(StatusCode::UNPROCESSABLE_ENTITY, refusal));
     }
     server.sessions.touch(&name, &req.session, Instant::now())?;
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();

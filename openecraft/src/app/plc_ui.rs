@@ -445,12 +445,10 @@ impl App {
     /// Runs the PLC command `name` as one undo step (for what changes more than the PLC hardware);
     /// an edit still open is committed first.
     fn plc_command(&mut self, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
-        if self.session.has_open_ops() {
-            self.session.commit(true);
+        if self.plugins.command(name).is_none() {
+            return Err(tr("The PLC plugin is switched off").to_string());
         }
-        let command = self.plugins.command(name).ok_or_else(|| tr("The PLC plugin is switched off").to_string())?;
-        let args = args.as_object().cloned().unwrap_or_default();
-        self.session.run_command(&self.plugins, command, Origin::Editor, &args)
+        super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)
     }
 
     /// Runs `name` and shows its error.

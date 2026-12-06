@@ -568,3 +568,55 @@ fn a_hidden_pane_goes_above_the_windows_once_when_it_starts_to_show() {
     peek.close();
     assert!(!peek.take_raise());
 }
+
+#[test]
+fn the_cycle_visits_every_open_pane_once_in_a_stable_order() {
+    let mut tree = default_tree();
+    let mut hidden = Hidden::default();
+    assert!(hidden.hide(&mut tree, Pane::Properties));
+    let mut windows = crate::pane_windows::PaneWindows::default();
+    windows.open(&mut tree, Pane::Library).unwrap();
+    let floating = [Pane::Tool(ToolPane::Reports)];
+    let order = cycle_order(&tree, &floating, &windows, &hidden);
+
+    // Every pane of the tree (inactive tabs too), the floating one, the window's, the hidden one.
+    let mut expected = panes(&tree);
+    expected.extend([Pane::Tool(ToolPane::Reports), Pane::Library, Pane::Properties]);
+    assert_eq!(order, expected);
+    assert!(order.contains(&Pane::Navigator(LeftTab::Review)), "a tab behind others");
+    assert_eq!(cycle_order(&tree, &floating, &windows, &hidden), order, "stable");
+
+    // Stepping from any pane visits all of them and comes back.
+    let mut seen = Vec::new();
+    let mut at = None;
+    for _ in 0..order.len() {
+        at = step(&order, at, true);
+        seen.push(at.unwrap());
+    }
+    assert_eq!(seen, order);
+    assert_eq!(step(&order, at, true), Some(order[0]), "round");
+    assert_eq!(step(&order, Some(order[0]), false), order.last().copied());
+    assert_eq!(step(&order, None, false), order.last().copied());
+    assert_eq!(step(&[], None, true), None);
+
+    // A pane twice (floating while still docked) is visited once.
+    let twice = cycle_order(&tree, &[Pane::Page], &windows, &hidden);
+    assert_eq!(twice.iter().filter(|p| **p == Pane::Page).count(), 1);
+}
+
+#[test]
+fn the_tab_keys_switch_within_the_tab_group_of_the_pane() {
+    let mut tree = default_tree();
+    let nav: Vec<Pane> = NAVIGATORS.to_vec();
+    assert_eq!(next_tab(&tree, nav[0], true), Some(nav[1]));
+    assert_eq!(next_tab(&tree, nav[1], false), Some(nav[0]));
+    assert_eq!(next_tab(&tree, nav[0], false), nav.last().copied(), "round");
+    assert_eq!(next_tab(&tree, *nav.last().unwrap(), true), Some(nav[0]));
+    assert_eq!(next_tab(&tree, Pane::Properties, true), None, "alone in its tabs");
+    assert_eq!(next_tab(&tree, Pane::Tool(ToolPane::Reports), true), None, "not open");
+
+    // A tool shown beside the page makes the page's tabs a group.
+    show(&mut tree, Pane::Tool(ToolPane::Reports));
+    assert_eq!(next_tab(&tree, Pane::Page, true), Some(Pane::Tool(ToolPane::Reports)));
+    assert_eq!(next_tab(&tree, Pane::Tool(ToolPane::Reports), true), Some(Pane::Page));
+}

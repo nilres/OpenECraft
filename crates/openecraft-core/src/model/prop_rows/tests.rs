@@ -212,10 +212,9 @@ fn unknown_rows_and_unknown_shapes_load_untouched_and_are_written_back() {
     define(&mut prj, "user.note", DataType::Text, "", ObjectClass::Project);
     properties::set(&mut prj, &Object::Project, "user.note", "known").unwrap();
     let json = prj.to_json();
-    // Rows of a newer file: a property this version lacks, a value shape it does not know,
-    // a record with a field it does not know, a record without an object.
+    // Rows of a removed property or a plugin: a property this version lacks, a value shape it
+    // does not know, a record with a field it does not know, a record without an object.
     let mut file: Value = serde_json::from_str(&json).unwrap();
-    file["format"] = json!(99);
     let rows = file["property_rows"].as_array_mut().unwrap();
     let extra = [
         json!({ "object": 10, "prop": 4000000, "value": { "text": "from the future" } }),
@@ -225,8 +224,7 @@ fn unknown_rows_and_unknown_shapes_load_untouched_and_are_written_back() {
     ];
     rows.extend(extra.iter().cloned());
     let text = serde_json::to_string(&file).unwrap();
-    let (loaded, conversion) = crate::archive::convert(&text).unwrap();
-    assert!(conversion.newer());
+    let (loaded, _) = crate::archive::convert(&text).unwrap();
     assert_eq!(loaded.property_rows.len(), 5);
     assert_eq!(properties::unknown_rows(&loaded), 4, "none of the four is explained or readable");
     let written: Value = serde_json::from_str(&loaded.to_json()).unwrap();

@@ -1178,3 +1178,41 @@ async fn the_page_names_its_files_by_version_and_they_are_kept() {
         assert_eq!(headers[header::CACHE_CONTROL], openecraft_web::NO_CACHE, "{name}");
     }
 }
+
+/// The answer of the server at `addr` to the head of an upload whose body is not sent:
+/// its status line and headers, and the body of an answer other than `100 Continue`.
+fn answer_to_head(addr: std::net::SocketAddr, head: &str) -> String {
+    use std::io::{Read, Write};
+    let mut stream = std::net::TcpStream::connect(addr).unwrap();
+    stream.set_read_timeout(Some(std::time::Duration::from_secs(10))).unwrap();
+    stream.write_all(head.as_bytes()).unwrap();
+    let (mut answer, mut buf) = (String::new(), [0u8; 4096]);
+    let done = |a: &str| a.contains("\r\n\r\n") && (a.starts_with("HTTP/1.1 100") || a.ends_with('}'));
+    while !done(&answer) {
+        match stream.read(&mut buf) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => answer.push_str(&String::from_utf8_lossy(&buf[..n])),
+        }
+    }
+    answer
+}
+
+#[tokio::test]
+async fn an_upload_is_refused_before_its_body_is_sent() {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let app = app(Some(TOKEN)).into_make_service_with_connect_info::<std::net::SocketAddr>();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let ask = |token: &str, length: usize| {
+        let head = format!("POST /api/v1/import HTTP/1.1\r\nhost: {addr}\r\nauthorization: Bearer {token}\r\ncontent-type: text/plain\r\ncontent-length: {length}\r\nexpect: 100-continue\r\n\r\n");
+        tokio::task::spawn_blocking(move || answer_to_head(addr, &head))
+    };
+    // A wrong token and a body announced larger than the server takes: the answer comes
+    // at once, without asking for the body.
+    let wrong = ask("wrong", 16 << 20).await.unwrap();
+    assert!(wrong.starts_with("HTTP/1.1 401") && wrong.contains("missing or wrong access token"), "{wrong}");
+    let large = ask(TOKEN, openecraft_parts::api::MAX_BODY + 1).await.unwrap();
+    assert!(large.starts_with("HTTP/1.1 413") && large.contains("the most the server takes"), "{large}");
+    // An upload the server takes is asked for.
+    assert!(ask(TOKEN, 10).await.unwrap().starts_with("HTTP/1.1 100 Continue"));
+}

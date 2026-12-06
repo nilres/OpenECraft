@@ -63,6 +63,7 @@ A drag up or down tilts the 3D view the other way round	Arrastar para cima ou pa
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Um arquivo de mesmo nome na pasta recebe uma nova versão (check-out e check-in), caso contrário o arquivo é adicionado
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Uma pasta com um arquivo pequeno por página, dispositivo e artigo em vez de um único arquivo de projeto, para controle de versão como o git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Quadro atrás da porta que bascula nas dobradiças: clique no armário na vista 3D (ou na face mostrada) para colocá-lo e depois arraste as alças para movê-lo
+A further view of the model beside the others, at the same scale	Outra vista do modelo ao lado das demais, na mesma escala
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Um texto grande em cada página, p. ex. RASCUNHO enquanto uma revisão é preparada; os textos aceitam marcadores, vazio: sem carimbo.
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
@@ -126,6 +127,7 @@ Add the missing ones	Adicionar os que faltam
 Add to device	Adicionar ao dispositivo
 Add to the pre-planning	Adicionar ao pré-planejamento
 Add user	Adicionar usuário
+Add view	Adicionar vista
 Added to both ends of the length for the cut length (insertion depth)	Adicionada às duas extremidades do comprimento para o comprimento de corte (profundidade de inserção)
 Added to each cable end in the enclosure	Adicionada a cada extremidade de cabo no gabinete
 Added {} to Vault	{} adicionado ao Vault
@@ -735,6 +737,7 @@ Door hinge	Dobradiças da porta
 Door open	Porta aberta
 Door opening angle	Ângulo de abertura da porta
 Door: {} devices, {} cutouts	Porta: {} dispositivos, {} recortes
+Doors closed	Portas fechadas
 Dot	Ponto
 Double door	Porta dupla
 Double-click	Clique duplo
@@ -1017,6 +1020,7 @@ Go back to before this request: the project and the chat	Voltar ao estado anteri
 Go on working locally; Save saves to a local file	Continuar trabalhando localmente; Salvar salva em um arquivo local
 Go to page	Ir para a página
 Goes back by itself while nothing moves it forward	Retorna sozinho enquanto nada o move para a frente
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Vai para o próximo de todos os painéis abertos: guias atrás de outras, painéis flutuantes, painéis em janelas próprias e painéis ocultos em uma borda
 Graphic line	Linha gráfica
 Graphic rectangle	Retângulo gráfico
 Graphical form	Formulário gráfico
@@ -1326,6 +1330,7 @@ Macros ({})	Macros ({})
 Macro…	Macro…
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
+Main working window	Janela de trabalho principal
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
 Makes the current page content of the option	Torna a página atual conteúdo da opção
@@ -1342,6 +1347,7 @@ Markers	Marcadores
 Marking…	Marcação…
 Marks of items that no longer exist	Marcas de itens que não existem mais
 Marks of wires that no longer exist	Marcas de fios que não existem mais
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Marca a janela em uso como janela de trabalho principal, para onde vão as páginas que você abre; quando uma janela de painéis está marcada, Página em nova janela também coloca a página nela
 Markup	Marcação
 Markup on this page	Marcações nesta página
 Markup text	Texto de marcação
@@ -1495,9 +1501,11 @@ New, empty placement scheme	Novo esquema de posicionamento vazio
 Newer version: {}	Versão mais recente: {}
 Next free contact numbers on this device	Próximos números de contato livres neste dispositivo
 Next item	Próximo item
+Next open pane	Próximo painel aberto
 Next page tab	Próxima guia de página
 Next pane	Próximo painel
 Next row	Próxima linha
+Next tab	Próxima guia
 Next wire	Próximo fio
 No PLC cards in the project.	Nenhum cartão de CLP no projeto.
 No PLC inputs / outputs placed.	Nenhuma entrada / saída de CLP posicionada.
@@ -1709,6 +1717,7 @@ Output to another project	Emitir para outro projeto
 Output to project…	Emitir para projeto…
 Outputs	Saídas
 Outside the plot boundary: {}	Fora do limite do terreno: {}
+Overall dimensions	Dimensões totais
 Overhang	Beiral saliente
 Own colour	Cor própria
 Own drawn form	Formulário desenhado próprio
@@ -1728,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	O arranjo 
 PV array {} of building {}: {} modules	Arranjo FV {} do edifício {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	Arranjo FV {} do edifício {}: {} módulos, {} kWp
 PV arrays	Sistemas fotovoltaicos
+Page back to main window	Página de volta à janela principal
 Page beside the 3D view	Página ao lado da vista 3D
 Page conditions	Condições de página
 Page graphics	Gráficos da página
 Page heading	Título da página
+Page in new window	Página em nova janela
 Page list, devices, parts, panel layout and settings	Lista de páginas, dispositivos, peças, layout do painel e configurações
 Page macro	Macro de página
 Page macro {} inserted as page {}	Macro de página {} inserida como página {}
@@ -1882,8 +1893,10 @@ Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
 Preview	Pré-visualização
 Previous item	Item anterior
+Previous open pane	Painel aberto anterior
 Previous page tab	Guia de página anterior
 Previous pane	Painel anterior
+Previous tab	Guia anterior
 Previous wire	Fio anterior
 Print	Imprimir
 Print all pages…	Imprimir todas as páginas…
@@ -1934,6 +1947,7 @@ Put the pane back into the main window	Colocar o painel de volta na janela princ
 Put the pane back into the workspace	Devolver o painel ao espaço de trabalho
 Puts a pane hidden to an edge back into the workspace	Devolve ao espaço de trabalho um painel oculto em uma borda
 Puts every device of the simulation back to rest and its time to zero	Coloca todos os dispositivos da simulação de volta em repouso e zera o tempo dela
+Puts the page back into the main window	Coloca a página de volta na janela principal
 Puts the project into the folder it was opened from	Coloca o projeto na pasta da qual ele foi aberto
 Quick guide	Guia rápido
 Quit	Sair
@@ -2222,6 +2236,7 @@ Seconds from a change to its automatic save (10 to 600)	Segundos entre uma alter
 Section properties	Propriedades da seção
 Section properties…	Propriedades da seção…
 Section {} is now section {}	A seção {} agora é a seção {}
+Section, exploded view and dimensions below belong to view 1.	Corte, vista explodida e cotas abaixo pertencem à vista 1.
 See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment {}	Segmento {}
@@ -2331,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Mostra-o na outra vista: o layout do painel ou o esquema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Mostra a vista 3D do layout do painel numa janela própria, para mover para outro monitor e maximizar
 Shows the differences of your version to the open project; selected ones can be taken over	Mostra as diferenças da sua versão em relação ao projeto aberto; as selecionadas podem ser adotadas
+Shows the next tab of the tabs the pane in use is one of	Mostra a próxima guia das guias das quais o painel em uso faz parte
 Shows the page and the 3D view side by side in this workspace	Mostra a página e a vista 3D lado a lado neste espaço de trabalho
 Shows the page as a second page in a window of its own, to move to another monitor	Mostra a página como segunda página em uma janela própria, para mover para outro monitor
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Mostra a página numa janela própria com a faixa de opções, para mover para outro monitor; as edições ficam em sincronia com a janela principal
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra as propriedades salvas no servidor de projetos; você as altera aqui se tiver permissão e se ninguém tiver bloqueado os dados do projeto
 Shows the window in use full screen; F11 again ends it	Mostra a janela em uso em ecrã inteiro; F11 novamente termina
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Paredes laterais, parede traseira, teto e fundo vistos de fora: ventiladores, prensa-cabos, recortes
@@ -2527,6 +2544,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
+The enclosures bayed with this one beside it, as they stand in the line-up	Os invólucros acoplados a este ao seu lado, como estão na fila
 The endpoint cannot start: {}	O endpoint não pode iniciar: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
@@ -2547,6 +2565,7 @@ The logo of the project properties, e.g. the customer's	O logotipo das proprieda
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Os logotipos dos catálogos dos fabricantes no servidor de peças, ao lado dos detalhes de uma peça
 The macro library has no page macros (Macros › Save page as macro…).	A biblioteca de macros não tem macros de página (Macros › Salvar página como macro…).
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
 The model declined the request.	O modelo recusou a solicitação.
 The model gave no answer.	O modelo não deu resposta.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	As teclas modificadoras que fazem a roda mover para os lados ou aplicar zoom são definidas em Teclas modificadoras.
@@ -2588,6 +2607,7 @@ The properties of the selection in a window beside the page	As propriedades da s
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	As propriedades foram alteradas no servidor de projetos nesse meio-tempo. Recarregar as mostra; o que você digitou é substituído.
 The rail or mounting base; its accessories are the hooks, clamps and ballast	O trilho ou a base de montagem; seus acessórios são os ganchos, grampos e lastro
 The recalculation keeps frozen routes as long as they are still possible	O recálculo mantém as rotas congeladas enquanto ainda forem possíveis
+The recovery copy of the last session could not be opened; it is kept until the open project changes.	Não foi possível abrir a cópia de recuperação da última sessão; ela é mantida até que o projeto aberto mude.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	O relatório Totais de canaletas e trilhos (barras) lista também as barras dos sistemas de barramentos
 The report as tables and report pages	O relatório como tabelas e páginas de relatório
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A faixa de opções com a guia Arquivo substitui os menus; Ctrl+Shift+P encontra qualquer comando.
@@ -2734,6 +2754,7 @@ Vertically	Verticalmente
 Via:	Via:
 View	Exibir
 View buttons	Botões de visualização
+View {}	Vista {}
 Visible	Visível
 Voltage (line to line)	Tensão (entre fases)
 Voltage at maximum power	Tensão na potência máxima
@@ -2771,6 +2792,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Onde o fio começa e termina: um ponto de conexão dos dados da peça, um gerado a partir do modelo de função ou o centro do dispositivo, se nenhum ponto de conexão corresponder
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Whole building	Edifício inteiro
+Whole line-up	Fila inteira
 Whole words	Palavras inteiras
 Width / going	Largura / piso
 Width / height (mm)	Largura / altura (mm)

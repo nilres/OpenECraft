@@ -125,6 +125,40 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
 }
 
 #[test]
+fn a_project_of_a_newer_format_is_not_opened() {
+    use openecraft_core::model::FORMAT;
+    let newer = FORMAT + 1;
+    let refused = |err: Option<String>| {
+        let err = err.expect("refused");
+        assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
+    };
+    let prj = demo_project();
+    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {newer},"), 1);
+    refused(open_project("plant.oec", text.as_bytes()).err());
+    // A project folder on disk.
+    let dir = temp_dir("io-newer");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    let index = dir.join("plant").join("project.json");
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = newer.into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    refused(open_project(&manifest.display().to_string(), &std::fs::read(&manifest).unwrap()).err());
+    // A folder picked in the browser.
+    let files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
+        .map(|(name, content)| {
+            if name != openecraft_core::storage::INDEX {
+                return (format!("plant/{name}"), content);
+            }
+            let mut index: serde_json::Value = serde_json::from_slice(&content).unwrap();
+            index["project"]["format"] = newer.into();
+            ("plant/plant.oecp".into(), serde_json::to_vec(&index).unwrap())
+        })
+        .collect();
+    refused(open_folder("plant.oecp", files).err());
+}
+
+#[test]
 fn a_folder_picked_in_the_browser_opens_its_split_project() {
     let prj = openecraft_core::sample::demo_project();
     let mut files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
@@ -187,6 +221,29 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
 }
 
 #[test]
+fn a_browser_save_beside_an_index_another_program_rewrote_is_refused() {
+    let old: Files = [("pages/a.json", b"a".to_vec()), (openecraft_core::storage::INDEX, b"{\"project\":{\"format\":1}}".to_vec())].into_iter().map(|(n, c)| (n.to_string(), c)).collect();
+    let mut new = old.clone();
+    new.insert("pages/a.json".into(), b"b".to_vec());
+    let (write, _) = folder_write("plant/", "plant.oecp", &old, new);
+    // A newer version upgraded the folder: only the index changed on disk.
+    let disk = vec![("plant/pages/a.json".to_string(), Some(b"a".to_vec())), ("plant/plant.oecp".to_string(), Some(b"{\"project\":{\"format\":99}}".to_vec()))];
+    assert_eq!(openecraft_ui::io::changed_files(&write, &disk), ["plant/plant.oecp"]);
+}
+
+#[test]
+fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
+    use openecraft_core::model::FORMAT;
+    let dir = temp_dir("io-save-newer");
+    let file = dir.join("plant.oec");
+    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    std::fs::write(&file, &newer).unwrap();
+    let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None).unwrap_err();
+    assert!(err.contains("newer version"), "{err}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), newer);
+}
+
+#[test]
 fn embedded_files_stay_when_a_folder_is_saved_back_from_the_browser() {
     let old: Files = [("pages/a.json", b"a".to_vec()), ("files/x.pdf", b"x".to_vec())].into_iter().map(|(n, c)| (n.to_string(), c)).collect();
     let new: Files = [("pages/a.json".to_string(), b"b".to_vec())].into_iter().collect();
@@ -233,10 +290,11 @@ fn files_of_an_older_layout_the_project_did_not_change_are_left_as_they_are() {
     let new = split(&edited).unwrap();
     let (write, after) = folder_write("", "p.oecp", &old, new.clone());
     let Write::Folder { writes, guards, .. } = write else { unreachable!() };
-    // Only the page we changed: a change another program made to any other file does not refuse the save.
+    // Only the page we changed: a change another program made to any other file but the
+    // index, which names the format, does not refuse the save.
     let page = format!("pages/{}.json", prj.pages[1].id);
     assert_eq!(writes, [(page.clone(), new[&page].clone())]);
-    assert_eq!(guards.iter().map(|g| g.path.as_str()).collect::<Vec<_>>(), [folder::JOURNAL, page.as_str()]);
+    assert_eq!(guards.iter().map(|g| g.path.as_str()).collect::<Vec<_>>(), [folder::JOURNAL, page.as_str(), "p.oecp"]);
     for (name, content) in &old {
         assert!(after[name] == if *name == page { new[&page].clone() } else { content.clone() }, "{name}");
     }

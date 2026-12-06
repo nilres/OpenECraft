@@ -558,6 +558,7 @@ The passwords do not match	As senhas não coincidem
 The project has no devices	O projeto não tem dispositivos
 The project has no pages	O projeto não tem páginas
 The project has no parts	O projeto não tem peças
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	O servidor de projetos ({}) aceita formatos de arquivo até {}; o projeto está no formato {}. Atualize o servidor.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Os projetos aos quais a função se aplica (* e ? como curingas), separados por vírgulas; vazio: todos
 The registration is closed	O cadastro está fechado
 The registration is open	O cadastro está aberto
