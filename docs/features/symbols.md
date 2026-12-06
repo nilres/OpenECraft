@@ -77,3 +77,11 @@ A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that
 imported symbols fit the drawing; the wires at its connection points follow.
+The value of a row of an attribute block can be computed: a **block property** of the
+project has a format. **Format…** (in the row of the attribute block, in the **Property
+database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of
+its parts and variables: each row has its field, a property picker for a property, and
+buttons to move or delete it; **Add property** adds a property as a new part, and
+**Add** offers texts, functions, conditions, a **Separator text** (in a join) and
+variables. Errors and the estimated steps show as it changes; one save is one undo
+step.

@@ -124,7 +124,7 @@ impl App {
         if let Some((page, hit)) = goto {
             if let Some(pi) = page {
                 if pi != self.session.page {
-                    self.goto(pi, 0);
+                    self.goto_page(pi, 0);
                 }
             }
             self.review_ui.selected = Some(hit);

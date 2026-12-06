@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Ontbrekende artikelen van de voorbeeldc
 Add pane	Paneel toevoegen
 Add part…	Artikel toevoegen…
 Add profile for this connector	Profiel voor deze connector toevoegen
+Add property	Eigenschap toevoegen
 Add rule	Regel toevoegen
 Add sort key	Sorteersleutel toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
@@ -516,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Opeenvolgende adre
 Contact image	Contactspiegel
 Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
 Contact image placed by hand	Contactspiegel handmatig geplaatst
+Contacts with connection points	Contacten met aansluitpunten
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
 Context	Context
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
@@ -540,6 +542,7 @@ Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
+Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
 Cover sheet, overview, graphics, report, mounting layout or a page template	Voorblad, overzicht, grafiek, rapport, montagelay-out of een paginasjabloon
 Covers	Bedekt
@@ -559,6 +562,7 @@ Created {} as a copy of {} and opened it	{} aangemaakt als kopie van {} en geope
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Maakt op de server een nieuw project van de opgeslagen toestand van dit project; je legt eerst de naam en de eigenschappen vast
 Creating {} as a copy of {}…	{} wordt aangemaakt als kopie van {}…
 Cross references…	Kruisverwijzingen…
+Cross with cross references	Kruis met kruisverwijzingen
 Cross-select mode	Kruisselectiemodus
 Cross-select mode off	Kruisselectiemodus uit
 Cross-select mode on: the schematic and the panel layout select the same	Kruisselectiemodus aan: het schema en de kastlay-out selecteren hetzelfde
@@ -819,11 +823,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Sjabloon bewerken
 Editable copy of this plot frame	Bewerkbare kopie van dit plotkader
 Editable copy of this title block	Bewerkbare kopie van dit titelblok
+Edits the format of a block property as text or as a list of elements	Bewerkt de indeling van een blokeigenschap als tekst of als lijst van elementen
 Effective surface	Effectief oppervlak
 Electrical calculations	Elektrische berekeningen
 Electrical devices	Elektrische apparaten
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektrische apparaten die een vloeistoftechnisch apparaat bedienen of bewaken (magneetspoelen, positie- en drukschakelaars); beide schema's tonen kruisverwijzingen naar elkaar.
 Electro-fluid	Elektro-fluïdum
+Elements	Elementen
 Ellipse	Ellips
 Embed as document page	Insluiten als documentpagina
 Embeds a file (PDF, Word, Excel, image …) as a page	Sluit een bestand (PDF, Word, Excel, afbeelding …) in als pagina
@@ -880,6 +886,7 @@ Export the messages as CSV	De meldingen exporteren als CSV
 Exported {}	{} geëxporteerd
 Exporting {}	{} exporteren
 Export…	Exporteren…
+Expression	Expressie
 Extend guides to canvas edges	Verleng de hulplijnen tot de randen van het tekengebied
 Extras	Extra
 FOR APPROVAL	TER GOEDKEURING
@@ -941,6 +948,7 @@ For parts without Stock length; longer profiles have to be joined	Voor artikelen
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Voor de import in het EPLAN-artikelbeheer (P_ARTICLE_*-attributen, teksten in en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Indeling van kruisverwijzingen, structuur van de doelpagina, onderbrekingspunten, contactspiegels
+Format…	Indeling…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spijkerbordtekening van de kabelboom op schaal met aftaklengten en de pintabellen van de connectors
 Forms	Formulieren
 Formula	Formule
@@ -958,6 +966,8 @@ Freestanding PV array {}: {} modules	Vrijstaand PV-veld {}: {} modules
 Freestanding PV array {}: {} modules, {} kWp	Vrijstaand PV-veld {}: {} modules, {} kWp
 Freestanding PV arrays	Vrijstaande PV-velden
 Freeze all routes	Alle routes bevriezen
+Freeze page	Pagina vastzetten
+Freeze page: cross references and jumps from the navigators open their target in a second page	Pagina vastzetten: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Freeze route	Route bevriezen
 From / to	Van / naar
 From a template file…	Uit een sjabloonbestand…
@@ -1191,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vor
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
@@ -1594,6 +1605,7 @@ One leaf	Eén vleugel
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
+Only a join has separators	Alleen een join heeft scheidingstekens
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only messages of the current page	Alleen meldingen van de huidige pagina
@@ -2146,6 +2158,7 @@ Save file…	Bestand opslaan…
 Save locally	Lokaal opslaan
 Save locally to {}	Lokaal opslaan in {}
 Save locally; {} on the project server stays unchanged	Lokaal opslaan; {} op de projectserver blijft ongewijzigd
+Save or cancel the changes to edit another property.	Sla de wijzigingen op of annuleer ze om een andere eigenschap te bewerken.
 Save page as macro…	Pagina opslaan als macro…
 Save page as template	Pagina opslaan als sjabloon
 Save page as template…	Pagina opslaan als sjabloon…
@@ -2195,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Zoek 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	De artikelserver doorzoeken op catalogus, productgroep en technische gegevens, artikelen toevoegen en de database controleren op updates
 Search…	Zoeken…
 Second channel	Tweede kanaal
+Second page	Tweede pagina
+Second page below	Tweede pagina onder
+Second page in new window	Tweede pagina in nieuw venster
+Second page on the right	Tweede pagina rechts
 Seconds from a change to its automatic save (10 to 600)	Seconden van een wijziging tot de automatische opslag ervan (10 tot 600)
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
@@ -2233,6 +2250,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Puntkomma
 Send	Verzenden
 Separator	Afscheider
+Separator text	Scheidingstekst
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
 Server project properties	Eigenschappen van het serverproject
@@ -2301,10 +2319,14 @@ Shown instead of the measured value	Wordt weergegeven in plaats van de gemeten w
 Shown now: {}	Nu getoond: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Getoond op het voorblad en door de afbeeldingselementen van titelblokken die het projectlogo tonen
 Shows	Toont
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Toont een tweede pagina van het project onder de pagina, met een eigen zoom; het lint werkt op de laatst aangeklikte pagina
+Shows a second page of the project in a window of its own, to move to another monitor	Toont een tweede pagina van het project in een eigen venster, om naar een andere monitor te verplaatsen
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Toont een tweede pagina van het project rechts van de pagina, met een eigen zoom; het lint werkt op de laatst aangeklikte pagina
 Shows it in the other view: the panel layout or the schematic	Toont het in de andere weergave: de kastlay-out of het schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Toont de 3D-weergave van de kastopbouw in een eigen venster, om naar een andere monitor te verplaatsen en te maximaliseren
 Shows the differences of your version to the open project; selected ones can be taken over	Toont de verschillen van je versie met het geopende project; geselecteerde kunnen worden overgenomen
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
+Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the window in use full screen; F11 again ends it	Toont het gebruikte venster op het volledige scherm; F11 opnieuw beëindigt het
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Zijwanden, achterwand, dak en bodem gezien van buiten: ventilatoren, kabelwartels, uitsparingen
@@ -2503,10 +2525,13 @@ The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
+The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
+The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
 The horizontal wire	De horizontale draad
 The input reads its connection again, the output follows the program	De ingang leest weer zijn aansluiting, de uitgang volgt het programma
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
 The items selected on the page go along with the request	De op de pagina geselecteerde elementen gaan mee met de aanvraag
+The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling worden geschreven.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
@@ -2536,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
+The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The point's coordinates in the coordinate reference system	De coördinaten van het punt in het coördinatenreferentiesysteem
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
@@ -2571,6 +2597,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	De klemartikelen noemen geen eindsteunen of afdekplaten (technische gegevens End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	De tekst bevat een fout: corrigeer die op het tabblad Tekst om de elementen te bewerken.
 The timing diagram follows this value now	Het tijddiagram volgt nu deze waarde
 The update failed	De update is mislukt
 The vertical wire	De verticale draad
@@ -2583,6 +2610,7 @@ Theme	Thema
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
+This format is saved when the property is saved in the property database.	Deze indeling wordt opgeslagen wanneer de eigenschap in de eigenschappendatabase wordt opgeslagen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dit grafische stuurprogramma tekent een venster zonder de titelbalk van het systeem verschoven ten opzichte van de muisaanwijzer: OpenECraft houdt die
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Deze installatie wordt bijgewerkt door haar pakketbeheerder of met de hand: OpenECraft meldt alleen een nieuwe versie.
 This page	Deze pagina
@@ -2674,6 +2702,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele
 Variable of the program	Variabele van het programma
+Variables	Variabelen
 Variant	Variant
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen

@@ -114,7 +114,8 @@ pasos siguientes se pueden probar en él.
   un doble clic termina el hilo, Esc o un clic derecho termina la herramienta. Un hilo
   que termina en el vacío lo notifica la comprobación *Extremos de conexión abiertos*.
   Con *Edición › Autoconexión* activada, los símbolos colocados en línea con otros se
-  conectan automáticamente.
+  conectan automáticamente. Un símbolo colocado o movido sobre un hilo recto se inserta
+  en él: el hilo se corta en sus puntos de conexión.
 - Los potenciales (`L1`, `+24V`, `0V`, …) son símbolos de potencial (*Insertar ›
   Potencial* o la biblioteca *Potenciales*); *Conexiones › Potenciales* define su tipo,
   tensión, color de hilo y sección. El navegador *No colocados* lista los potenciales

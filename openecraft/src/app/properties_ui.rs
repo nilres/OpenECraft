@@ -10,7 +10,7 @@ use openecraft_core::letter_codes;
 use crate::io::Purpose;
 use openecraft_core::model::*;
 use openecraft_core::parts::FnKind;
-use openecraft_core::properties::{self, DataType, Group, Library, Object, ObjectClass, Origin, OverrideLevel, PropDef};
+use openecraft_core::properties::{self, DataType, FormatDef, Group, Library, Object, ObjectClass, Origin, OverrideLevel, PropDef};
 use openecraft_core::props::{self, Scheme};
 use openecraft_core::symbols::{self, Anchor};
 use openecraft_core::units::UnitGroup;
@@ -57,6 +57,11 @@ pub struct PropertiesUi {
     group: Option<Group>,
     /// User defined property being edited (new or existing).
     draft: Option<Draft>,
+    /// Counts the drafts: the format dialog of a draft saves only into the same one.
+    draft_gen: u64,
+    /// The project the pane shows (`App::current` while it is drawn) and the one of the draft.
+    pub(super) project: u32,
+    draft_project: u32,
     function: String,
     function_filter: String,
     scheme: String,
@@ -66,6 +71,47 @@ pub struct PropertiesUi {
     pub device_grid: GridState,
     pub function_grid: GridState,
     values_grid: GridState,
+}
+
+impl PropertiesUi {
+    /// Opens a definition in the draft editor.
+    pub(super) fn edit(&mut self, mut d: PropDef) {
+        open_kinds(&mut d);
+        if d.ty == DataType::Quantity {
+            d.default = d.format(&d.default);
+        }
+        self.set_draft(Some(Draft { choices: d.choices.join(", "), bounds: d.bounds.map(|b| b.text()).unwrap_or_default(), def: d }));
+    }
+
+    fn set_draft(&mut self, draft: Option<Draft>) {
+        self.draft = draft;
+        self.draft_gen += 1;
+        self.draft_project = self.project;
+    }
+
+    /// The definition being edited for `project`, for the format dialog.
+    pub(super) fn draft_def(&self, project: u32) -> Option<&PropDef> {
+        self.draft.as_ref().filter(|_| self.draft_project == project).map(|d| &d.def)
+    }
+
+    /// The generation of the draft being edited.
+    pub(super) fn draft_gen(&self) -> u64 {
+        self.draft_gen
+    }
+
+    /// Gives the draft of generation `generation` the text of a format, if its format is still
+    /// `opened`.
+    pub(super) fn set_draft_format(&mut self, generation: u64, opened: &str, text: &str) -> Result<(), String> {
+        let same = generation == self.draft_gen;
+        let Some(d) = self.draft.as_mut().map(|d| &mut d.def).filter(|d| same && d.format.text == opened) else {
+            return Err(tr("The format changed while this dialog was open. Reopen it to edit the format.").into());
+        };
+        // A changed text brings no bindings: those of the old text would fall on other names.
+        if d.format.text != text {
+            d.format = FormatDef { text: text.into(), ..Default::default() };
+        }
+        Ok(())
+    }
 }
 
 /// A definition being edited with the fields that are typed as text.
@@ -84,10 +130,15 @@ enum Action {
     Reapply(String),
     Removed(usize),
     Error(String),
+    /// Open the format dialog for a definition.
+    EditFormat(String),
+    /// Open the format dialog for the definition being edited.
+    FormatDraft,
 }
 
 impl App {
     pub(super) fn property_db_pane(&mut self, ui: &mut egui::Ui) {
+        self.properties_ui.project = self.current;
         let ctx = &ui.ctx().clone();
         let mut action = None;
         ui.scope(|ui| {
@@ -127,6 +178,8 @@ impl App {
             }
             Some(Action::Removed(n)) => self.notify(ctx, tr_fmt!("Property removed with {} values", n)),
             Some(Action::Error(e)) => self.notify(ctx, e),
+            Some(Action::EditFormat(key)) => self.open_format(&key),
+            Some(Action::FormatDraft) => self.open_format_of_draft(),
             None => {}
         }
     }
@@ -161,24 +214,26 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
         });
         if icons::text_button(ui, Icon::Plus, tr("User defined property")).clicked() {
             let class = st.class.filter(|c| *c != ObjectClass::Part).unwrap_or_default();
-            st.draft = Some(Draft { def: PropDef { key: "user.".into(), class, group: Group::User, kinds: vec![class], ..Default::default() }, ..Default::default() });
+            st.set_draft(Some(Draft { def: PropDef { key: "user.".into(), class, group: Group::User, kinds: vec![class], ..Default::default() }, ..Default::default() }));
         }
     });
     let total: usize = properties::all_defs(prj).count();
     let values: usize = properties::all_defs(prj).map(|d| d.value_keys().len()).sum();
     ui.weak(tr_fmt!("{} property definitions with {} values including the indexed ones", total, values));
     if let Some(draft) = &mut st.draft {
-        egui::Frame::group(ui.style()).show(ui, |ui| draft_editor(ui, prj, draft));
+        if egui::Frame::group(ui.style()).show(ui, |ui| draft_editor(ui, prj, draft)).inner {
+            *action = Some(Action::FormatDraft);
+        }
         let draft = st.draft.clone().unwrap_or_default();
         ui.horizontal(|ui| {
             if ui.button(tr("Save")).clicked() {
                 match draft_definition(draft).and_then(|d| properties::define(prj, d)) {
-                    Ok(()) => st.draft = None,
+                    Ok(()) => st.set_draft(None),
                     Err(e) => *action = Some(Action::Error(e)),
                 }
             }
             if ui.button(tr("Cancel")).clicked() {
-                st.draft = None;
+                st.set_draft(None);
             }
         });
         ui.separator();
@@ -214,6 +269,9 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
                         if icons::button(ui, Icon::Markup, tr("Edit")).clicked() {
                             edit = Some(d.clone());
                         }
+                        if d.indices == 0 && ui.small_button(tr("Format…")).on_hover_text(tr("Edits the format of a block property as text or as a list of elements")).clicked() {
+                            *action = Some(Action::EditFormat(d.key.clone()));
+                        }
                         if icons::button(ui, Icon::Delete, tr("Delete the property and all its values")).clicked() {
                             remove = Some(d.key.clone());
                         }
@@ -223,12 +281,8 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
             }
         });
     });
-    if let Some(mut d) = edit {
-        open_kinds(&mut d);
-        if d.ty == DataType::Quantity {
-            d.default = d.format(&d.default);
-        }
-        st.draft = Some(Draft { choices: d.choices.join(", "), bounds: d.bounds.map(|b| b.text()).unwrap_or_default(), def: d });
+    if let Some(d) = edit {
+        st.edit(d);
     }
     if let Some(key) = remove {
         match properties::undefine(prj, &key) {
@@ -268,8 +322,10 @@ fn open_kinds(d: &mut PropDef) {
     }
 }
 
-fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
+/// Shows a draft; gives whether its format is to be edited.
+fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool {
     let Draft { def: d, choices, bounds } = draft;
+    let mut format = false;
     let exists = prj.property_db.properties.iter().any(|x| x.key == d.key);
     let class_before = d.class;
     egui::Grid::new("pdb_draft").num_columns(4).show(ui, |ui| {
@@ -379,12 +435,16 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
             }
         });
         ui.end_row();
-        // A block property keeps its format when it is saved here; the format is written
-        // through the command line and MCP until the format dialog exists.
-        if !d.format.is_empty() {
+        // A block property keeps its format when it is saved here; the format dialog changes it.
+        if d.indices == 0 {
             ui.label(tr("Format"));
-            ui.add(egui::Label::new(RichText::new(d.format.text.as_str()).monospace().weak()).truncate());
+            ui.horizontal(|ui| {
+                format |= ui.button(tr("Format…")).on_hover_text(tr("Edits the format of a block property as text or as a list of elements")).clicked();
+                ui.add(egui::Label::new(RichText::new(d.format.text.as_str()).monospace().weak()).truncate());
+            });
             ui.end_row();
+        }
+        if !d.format.is_empty() {
             // The sizes of the sets scan the whole project: kept for a second, not per frame.
             let sizes = {
                 let (now, id) = (ui.input(|i| i.time), egui::Id::unique("block_format_set_sizes"));
@@ -399,16 +459,22 @@ fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
             };
             if let Some(steps) = block_format::cost_with(d, &sizes) {
                 ui.label(tr("Estimated steps"));
-                let mut text = RichText::new(steps.to_string());
-                if steps > block_format::EXPENSIVE_STEPS {
-                    text = text.color(ui.visuals().warn_fg_color);
-                }
-                let limits = (block_format::EXPENSIVE_STEPS, openecraft_core::format_lang::DEFAULT_BUDGET);
-                ui.label(text).on_hover_text(tr_fmt!("A format of more than {} steps is slow; one may take at most {}", limits.0, limits.1));
+                steps_label(ui, steps);
                 ui.end_row();
             }
         }
     });
+    format
+}
+
+/// The estimated steps of a format, in the warning colour above the limit of a slow one.
+pub(super) fn steps_label(ui: &mut egui::Ui, steps: u64) {
+    let mut text = RichText::new(steps.to_string());
+    if steps > block_format::EXPENSIVE_STEPS {
+        text = text.color(ui.visuals().warn_fg_color);
+    }
+    let limits = (block_format::EXPENSIVE_STEPS, openecraft_core::format_lang::DEFAULT_BUDGET);
+    ui.label(text).on_hover_text(tr_fmt!("A format of more than {} steps is slow; one may take at most {}", limits.0, limits.1));
 }
 
 // ------------------------------------------------------------- function definitions

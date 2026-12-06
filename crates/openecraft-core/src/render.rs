@@ -132,6 +132,7 @@ mod model_view;
 pub mod installation_plan;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
 
+mod contact_cross;
 mod interruption;
 pub mod jumps;
 mod part_picture;
@@ -1601,11 +1602,12 @@ pub struct ContactRow {
 /// Rows of a contact image are this far apart.
 pub const CONTACT_ROW: f32 = 3.0;
 
-/// The contact image of a coil or another main function: the middle of the contact of
-/// its first row and its rows.
+/// The contact image of a coil or another main function: its rows and the middle of the
+/// contact of its first row (a mirror) or the point where its lines cross (a cross).
 pub struct ContactImage {
     pub origin: P,
     pub rows: Vec<ContactRow>,
+    pub form: ContactImageForm,
 }
 
 impl ContactImage {
@@ -1622,6 +1624,9 @@ impl ContactImage {
 
     /// Area of the contact image (to pick and drag it).
     pub fn bounds(&self) -> R {
+        if self.form == ContactImageForm::Cross {
+            return contact_cross::Cross::of(&self.rows, SMALL_SIZE).bounds(self.origin);
+        }
         let mut r = R::nothing();
         for (i, row) in self.rows.iter().enumerate() {
             let q = self.row_at(i);
@@ -1658,11 +1663,13 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     if rows.is_empty() {
         return None;
     }
+    let form = prj.xref.contact_image_form;
     let origin = match s.contact_image_offset {
         Some(o) => s.pos + o,
+        None if form == ContactImageForm::Cross => contact_cross::origin(prj, page_i, def, s, &rows),
         None => contact_image_origin(prj, page_i, def, s, &rows),
     };
-    Some(ContactImage { origin, rows })
+    Some(ContactImage { origin, rows, form })
 }
 
 /// Where the first row of the contact image of a symbol is drawn when it is not placed
@@ -1673,7 +1680,7 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
 pub fn contact_image_origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolInst, rows: &[ContactRow]) -> P {
     let bounds = s.bounds(def);
     let x = if s.rot.is_multiple_of(2) {
-        let right = (0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror).x).fold(bounds.center().x, f32::max);
+        let right = pins_right(def, s);
         let widest_left = rows.iter().map(|r| row_text_width(&r.left)).fold(0.0, f32::max);
         right + 7.5_f32.max(3.6 + widest_left + 0.6)
     } else {
@@ -1686,6 +1693,11 @@ pub fn contact_image_origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &S
             p(x, bottom - 2.5 - rows.len().saturating_sub(1) as f32 * CONTACT_ROW)
         }
     }
+}
+
+/// The rightmost connection point of a symbol, at least the middle of its bounds.
+fn pins_right(def: &SymbolDef, s: &SymbolInst) -> f32 {
+    (0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror).x).fold(s.bounds(def).center().x, f32::max)
 }
 
 /// The rows of the contact image of device `tag`: its placed contacts (`auxs`), then the
@@ -1746,6 +1758,9 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
     let size = at.map_or(SMALL_SIZE, |a| a.height(SMALL_SIZE));
     let pitch = CONTACT_ROW * (size / SMALL_SIZE).max(1.0);
     let shift = at.map_or_else(P::default, |a| a.offset);
+    if image.form == ContactImageForm::Cross {
+        return contact_cross::draw(d, prj, export, at, image.origin + shift, &image.rows, size, ink);
+    }
     for (i, row) in image.rows.iter().enumerate() {
         let c = image.origin + shift + p(0.0, i as f32 * pitch);
         let (text_ink, line_ink) = match (&row.reference, ink) {

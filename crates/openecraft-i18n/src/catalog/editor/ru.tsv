@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Добавить недостающие
 Add pane	Добавить панель
 Add part…	Добавить изделие…
 Add profile for this connector	Добавить профиль для этого коннектора
+Add property	Добавить свойство
 Add rule	Добавить правило
 Add sort key	Добавить ключ сортировки
 Add the facing cutout in {}	Добавить ответный вырез в {}
@@ -515,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Последова
 Contact image	Зеркало контактов
 Contact image of coils and overload relays	Зеркало контактов катушек и тепловых реле
 Contact image placed by hand	Зеркало контактов размещено вручную
+Contacts with connection points	Контакты с точками подключения
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Содержимое неактивной опции скрыто: оно не отображается, не обрабатывается, не включается в отчёты и не экспортируется.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
@@ -539,6 +541,7 @@ Core designations separated by blanks	Обозначения жил через �
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
+Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульный лист, обзор, графика, отчёт, монтажная компоновка или шаблон листа
 Covers	Покрывает
@@ -558,6 +561,7 @@ Created {} as a copy of {} and opened it	{} создан как копия {} и
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Создаёт на сервере новый проект из сохранённого состояния этого проекта; сначала вы задаёте его имя и свойства
 Creating {} as a copy of {}…	Создание {} как копии {}…
 Cross references…	Перекрёстные ссылки…
+Cross with cross references	Крест с перекрёстными ссылками
 Cross-select mode	Режим перекрёстного выбора
 Cross-select mode off	Режим перекрёстного выбора выключен
 Cross-select mode on: the schematic and the panel layout select the same	Режим перекрёстного выбора включён: схема и компоновка шкафа выбирают одно и то же
@@ -818,11 +822,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Изменить шаблон
 Editable copy of this plot frame	Редактируемая копия этой рамки листа
 Editable copy of this title block	Редактируемая копия этой основной надписи
+Edits the format of a block property as text or as a list of elements	Изменяет формат блочного свойства как текст или как список элементов
 Effective surface	Эффективная поверхность
 Electrical calculations	Электрические расчёты
 Electrical devices	Электрические устройства
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Электрические устройства, которые приводят в действие или контролируют устройство гидропневматики (катушки электромагнитов, путевые выключатели и реле давления); обе схемы показывают перекрёстные ссылки друг на друга.
 Electro-fluid	Электрика – гидропневматика
+Elements	Элементы
 Ellipse	Эллипс
 Embed as document page	Внедрить как лист документа
 Embeds a file (PDF, Word, Excel, image …) as a page	Встраивает файл (PDF, Word, Excel, изображение …) как лист
@@ -879,6 +885,7 @@ Export the messages as CSV	Экспортировать сообщения в CS
 Exported {}	Экспортировано: {}
 Exporting {}	Экспорт {}
 Export…	Экспортировать…
+Expression	Выражение
 Extend guides to canvas edges	Продлить направляющие до краёв холста
 Extras	Дополнительно
 FOR APPROVAL	НА УТВЕРЖДЕНИЕ
@@ -940,6 +947,7 @@ For parts without Stock length; longer profiles have to be joined	Для изд�
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Формат перекрёстных ссылок, структура целевого листа, точки разрыва, зеркала контактов
+Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Чертёж плаза жгута в масштабе с длинами ответвлений и таблицами контактов разъёмов
 Forms	Формы
 Formula	Формула
@@ -957,6 +965,8 @@ Freestanding PV array {}: {} modules	Наземное фотоэлектриче
 Freestanding PV array {}: {} modules, {} kWp	Наземное фотоэлектрическое поле {}: {} модулей, {} кВт пик
 Freestanding PV arrays	Наземные фотоэлектрические поля
 Freeze all routes	Зафиксировать все трассы
+Freeze page	Закрепить лист
+Freeze page: cross references and jumps from the navigators open their target in a second page	Закрепить лист: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Freeze route	Зафиксировать трассу
 From / to	От / к
 From a template file…	Из файла шаблона…
@@ -1190,6 +1200,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлист
 Keep the degree of protection	Сохранять степень защиты
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Kept changes	Сохранённые изменения
 Key tips of the ribbon	Клавиши доступа ленты
 Key: {}	Ключ: {}
@@ -1593,6 +1604,7 @@ One leaf	Одна створка
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+Only a join has separators	Разделители есть только у join
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only messages of the current page	Только сообщения текущего листа
@@ -2145,6 +2157,7 @@ Save file…	Сохранить файл…
 Save locally	Сохранить локально
 Save locally to {}	Сохранить локально в {}
 Save locally; {} on the project server stays unchanged	Сохранить локально; {} на сервере проектов не изменится
+Save or cancel the changes to edit another property.	Сохраните или отмените изменения, чтобы изменить другое свойство.
 Save page as macro…	Сохранить лист как макрос…
 Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
@@ -2194,6 +2207,10 @@ Search the enclosures of the parts database and the catalogs for a new one	На�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Поиск на сервере изделий по каталогу, группе продуктов и техническим данным, добавление изделий и проверка базы данных на наличие обновлений
 Search…	Поиск…
 Second channel	Второй канал
+Second page	Второй лист
+Second page below	Второй лист снизу
+Second page in new window	Второй лист в новом окне
+Second page on the right	Второй лист справа
 Seconds from a change to its automatic save (10 to 600)	Секунды от изменения до его автоматического сохранения (от 10 до 600)
 Section properties	Свойства раздела
 Section properties…	Свойства раздела…
@@ -2232,6 +2249,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Точка с запятой
 Send	Отправить
 Separator	Сепаратор
+Separator text	Текст-разделитель
 Server URL	URL сервера
 Server address and sign-in	Адрес сервера и вход
 Server project properties	Свойства проекта сервера
@@ -2300,10 +2318,14 @@ Shown instead of the measured value	Отображается вместо изм
 Shown now: {}	Сейчас показывается: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Показывается на титульном листе и в элементах изображения основных надписей, показывающих логотип проекта
 Shows	Показывает
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Показывает второй лист проекта под листом, со своим масштабом; лента работает с листом, на котором щёлкнули последним
+Shows a second page of the project in a window of its own, to move to another monitor	Показывает второй лист проекта в отдельном окне, которое можно перенести на другой монитор
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Показывает второй лист проекта справа от листа, со своим масштабом; лента работает с листом, на котором щёлкнули последним
 Shows it in the other view: the panel layout or the schematic	Показывает его в другом виде: в компоновке шкафа или на схеме
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Показывает 3D-вид компоновки шкафа в отдельном окне, которое можно перенести на другой монитор и развернуть
 Shows the differences of your version to the open project; selected ones can be taken over	Показывает отличия вашей версии от открытого проекта; выбранные можно перенять
 Shows the page and the 3D view side by side in this workspace	Показывает страницу и 3D-вид рядом в этой рабочей области
+Shows the page as a second page in a window of its own, to move to another monitor	Показывает лист как второй лист в отдельном окне, которое можно перенести на другой монитор
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показывает свойства, сохранённые на сервере проектов; вы изменяете их здесь, если имеете право и никто не заблокировал данные проекта
 Shows the window in use full screen; F11 again ends it	Показывает используемое окно во весь экран; повторное F11 выключает режим
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Боковые стенки, задняя стенка, крыша и дно снаружи: вентиляторы, кабельные вводы, вырезы
@@ -2502,10 +2524,13 @@ The endpoint cannot start: {}	Конечная точка не может зап
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
+The format changed while this dialog was open. Reopen it to edit the format.	Формат изменился, пока это окно было открыто. Откройте его снова, чтобы изменить формат.
+The format is empty: add its first part.	Формат пуст: добавьте его первую часть.
 The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
+The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
@@ -2535,6 +2560,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
+The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
 The post; its accessories are the table beams, rails and clamps	Стойка; её принадлежности — балки стола, рейки и зажимы
@@ -2570,6 +2596,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
 The symbol is placed in the project	Символ используется в проекте
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	В изделиях клемм не указаны концевые держатели или концевые крышки (технические данные End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	В тексте ошибка: исправьте её на вкладке «Текст», чтобы изменить его элементы.
 The timing diagram follows this value now	Временная диаграмма теперь отслеживает это значение
 The update failed	Не удалось выполнить обновление
 The vertical wire	Вертикальный провод
@@ -2582,6 +2609,7 @@ Theme	Тема
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 Thickness	Толщина
 Thinner air needs more air flow	Разреженный воздух требует большего расхода воздуха
+This format is saved when the property is saved in the property database.	Этот формат сохраняется, когда свойство сохраняется в базе данных свойств.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Этот графический драйвер рисует окно без системного заголовка со смещением относительно указателя мыши: OpenECraft оставляет заголовок
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Эта установка обновляется менеджером пакетов или вручную: OpenECraft только сообщает о новой версии.
 This page	Этот лист
@@ -2673,6 +2701,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Пневмоострова, блоки подготовки воздуха и распределительные плиты: их устройства гидропневматики в порядке мест через пробел.
 Variable	Переменная
 Variable of the program	Переменная программы
+Variables	Переменные
 Variant	Вариант
 Variant {} of macro {} replaced	Вариант {} макроса {} заменён
 Variant {} of macro {} saved	Вариант {} макроса {} сохранён

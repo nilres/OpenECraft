@@ -117,6 +117,8 @@ ci-dessous peuvent y être essayées.
   Esc ou un clic droit termine l'outil. Un fil qui se termine dans le vide est signalé
   par la vérification *Extrémités de connexion ouvertes*. Avec *Édition › Connexion auto*
   activé, les symboles placés dans l'alignement d'autres sont reliés automatiquement.
+  Un symbole placé ou déplacé sur une connexion droite y est inséré : la connexion est
+  coupée à ses points de connexion.
 - Les potentiels (`L1`, `+24V`, `0V`, …) sont des symboles de potentiel (*Insertion ›
   Potentiel* ou la bibliothèque *Potentiels*) ; *Liaisons › Potentiels* définit leur
   type, leur tension, la couleur et la section des fils. Le navigateur *Non placés* liste

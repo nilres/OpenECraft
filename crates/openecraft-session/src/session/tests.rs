@@ -816,6 +816,77 @@ mod typed {
         assert_eq!(s.history.undo_steps(), steps + 1);
     }
 
+    /// The ops that replace the first two wires of the first page with wires of colour `color`.
+    fn colour_wires(s: &Session, color: &str) -> Vec<Op> {
+        use openecraft_core::engine::Object;
+        let pg = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap();
+        pg.wires[..2]
+            .iter()
+            .map(|w| {
+                let mut after = w.clone();
+                after.color = color.into();
+                Op::Typed(TypedOp::Update { object: w.id, page: pg.id, before: Object::Wire(Box::new(w.clone())), after: Object::Wire(Box::new(after)) })
+            })
+            .collect()
+    }
+
+    #[test]
+    fn typing_into_the_field_of_whole_objects_is_one_op_per_object() {
+        let (mut s, _) = session();
+        let steps = s.history.undo_steps();
+        let start = s.prj.pages.clone();
+        for color in ["B", "BU", "BU WH"] {
+            let ops = colour_wires(&s, color);
+            s.apply_ops(ops).unwrap();
+        }
+        assert!(s.commit(true));
+        assert_eq!(s.history.undo_steps(), steps + 1);
+        let entry = s.history.log().entries().last().unwrap();
+        assert_eq!(entry.txn.ops.len(), 2, "one op per wire");
+        s.undo();
+        assert!(s.prj.pages == start);
+        // Typed back to where it began: no op, no step.
+        let colors: Vec<String> = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap().wires[..2].iter().map(|w| w.color.clone()).collect();
+        let ops = colour_wires(&s, "RD");
+        s.apply_ops(ops).unwrap();
+        let back: Vec<Op> = colour_wires(&s, "")
+            .into_iter()
+            .zip(&colors)
+            .map(|(op, c)| match op {
+                Op::Typed(TypedOp::Update { object, page, before, after: openecraft_core::engine::Object::Wire(mut w) }) => {
+                    w.color = c.clone();
+                    Op::Typed(TypedOp::Update { object, page, before, after: openecraft_core::engine::Object::Wire(w) })
+                }
+                op => op,
+            })
+            .collect();
+        s.apply_ops(back).unwrap();
+        assert!(!s.has_open_ops());
+    }
+
+    #[test]
+    fn an_update_of_a_page_keeps_its_place_between_those_of_its_wire() {
+        use openecraft_core::engine::{Object, PROJECT};
+        let (mut s, _) = session();
+        let start = s.prj.project.clone();
+        let recolour = |s: &mut Session, color: &str| {
+            let op = colour_wires(s, color).remove(0);
+            s.apply_ops(vec![op]).unwrap();
+        };
+        recolour(&mut s, "B");
+        // The page as it is now holds the wire in that colour.
+        let pg = s.prj.pages.iter().find(|pg| pg.wires.len() >= 2).unwrap().clone();
+        let mut after = pg.clone();
+        after.description.push('x');
+        s.apply_ops(vec![Op::Typed(TypedOp::Update { object: pg.id, page: PROJECT, before: Object::Page(Box::new(pg)), after: Object::Page(Box::new(after)) })]).unwrap();
+        recolour(&mut s, "BU");
+        assert_eq!(s.open.len(), 3, "the wire is not merged past its page");
+        // In this order the ops still apply to the project they began with.
+        let mut again = start;
+        again.apply_step(&s.open).unwrap();
+        assert!(again.pages == s.prj.pages);
+    }
+
     #[test]
     fn a_failing_op_changes_nothing() {
         let (mut s, id) = session();
