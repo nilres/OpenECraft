@@ -48,7 +48,6 @@ crates/openecraft-panes/src/app/potentials_ui.rs 1
 crates/openecraft-panes/src/app/preplanning_ui.rs 7
 crates/openecraft-panes/src/app/report_blocks_ui.rs 3
 crates/openecraft-panes/src/app/requests_ui.rs 3
-crates/openecraft-panes/src/app/revisions_ui.rs 9
 crates/openecraft-panes/src/app/singleline_ui.rs 3
 crates/openecraft-panes/src/app/tables_ui.rs 2
 crates/openecraft-panes/src/app/templates_ui.rs 1
