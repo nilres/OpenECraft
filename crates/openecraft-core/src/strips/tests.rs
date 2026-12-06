@@ -1091,3 +1091,13 @@ fn a_new_terminal_of_a_kind_not_listed_goes_last() {
     prj.strips.entry("-X1".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
     assert_eq!(labels(&prj), ["3", "1", "2", "PE"]);
 }
+
+/// #561 review: a new designation before every listed one of its kind went in front of the
+/// whole order; it goes right before the first listed one of its kind.
+#[test]
+fn a_new_terminal_before_all_of_its_kind_stays_with_its_kind() {
+    let mut prj = demo_project();
+    prj.strips.entry("-X1".into()).or_default().order = vec!["PE".into(), "2".into(), "3".into()];
+    assert_eq!(labels(&prj), ["PE", "1", "2", "3"]);
+    assert_eq!(manual_rank(&["PE", "2", "3"].map(String::from), "1"), 2);
+}
