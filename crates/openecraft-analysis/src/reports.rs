@@ -4,6 +4,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::ext::{ReadsFn, Report};
+use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
 use openecraft_core::model::*;
@@ -93,24 +94,35 @@ pub fn device_list_in(prj: &Project, an: &Analysis, units: &openecraft_core::tab
 pub fn builtin() -> Vec<Report> {
     ReportKind::ALL
         .into_iter()
-        .map(|k| Report {
-            name: k.name().into(),
-            title: Text::Borrowed(k.title_key()),
-            keywords: keywords(k).iter().map(|w| (*w).to_string()).collect(),
-            run: Arc::new(move |prj, an| Ok(table(prj, an, k))),
-            reads: reads(k),
+        .map(|k| {
+            let (areas, reads) = reads(k).unzip();
+            Report {
+                name: k.name().into(),
+                title: Text::Borrowed(k.title_key()),
+                keywords: keywords(k).iter().map(|w| (*w).to_string()).collect(),
+                run: Arc::new(move |prj, an| Ok(table(prj, an, k))),
+                reads,
+                areas: areas.unwrap_or_default(),
+                stamp: None,
+            }
         })
         .collect()
 }
 
-/// The built-in reports that declare what they read; the others are wrapped (see
-/// `openecraft/src/conventions/reads_everything.txt`).
-fn reads(k: ReportKind) -> Option<Arc<ReadsFn>> {
-    use openecraft_core::report_queries::{Area, Reader};
-    let layout_and_parts = |f: fn(&Project) -> Table| -> Option<Arc<ReadsFn>> { Some(Arc::new(move |rd: &Reader| Ok(f(rd.project(&[Area::Layout, Area::Parts]))))) };
+/// The built-in reports that declare what they read, with the areas their function takes from the
+/// [`openecraft_core::report_queries::Reader`]; the others are wrapped (see
+/// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
+/// field it did not declare is empty and a test on the examples shows it.
+fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
+    use Area::{Connections, Index, Layout, Netlist, Open, Pages, Parts, Rest};
+    let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
+    let project: [Area; 2] = [Pages, Rest];
     match k {
         ReportKind::RackElevation => layout_and_parts(rack_elevation),
         ReportKind::PvStrings => layout_and_parts(pv_strings),
+        ReportKind::TerminalDiagram => Some((vec![Pages, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&project), rd.netlist(), rd.open(), rd.connections()))))),
+        ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
+        ReportKind::DeviceConnections => Some((vec![Pages, Rest, Index, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::device_connections(&rd.view(&project), rd.index(), rd.connections()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         _ => None,
     }

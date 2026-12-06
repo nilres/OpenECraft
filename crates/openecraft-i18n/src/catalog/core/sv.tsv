@@ -41,6 +41,7 @@ A value expected at the end of the program	Ett värde förväntas i slutet av pr
 A value expected instead of {}	Ett värde förväntas i stället för {}
 A variable needs a name	En variabel behöver ett namn
 A whole number expected instead of {}	Ett heltal förväntas i stället för {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	En ledning, en kabelsymbol, en förbindelsedefinition eller en kabeldefinition visar en annan beteckning än namnet på sin kabel
 A0 landscape	A0 liggande
 A1 landscape	A1 liggande
 A2 landscape	A2 liggande
@@ -1886,6 +1887,7 @@ The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} innehåller filer som inte hör till något projekt ({}): ett delat projekt behöver en egen mapp
+The format ended with an error	Formatet avslutades med ett fel
 The formula ends too early	Formeln slutar för tidigt
 The function definition needs a key and a name	Funktionsdefinitionen behöver en nyckel och ett namn
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
@@ -2128,6 +2130,7 @@ Wire no.	Ledn.nr
 Wire number {} is used for {} different potentials	Ledningsnummer {} används för {} olika potentialer
 Wire {} – {} changed after it was wired	Ledning {} – {} ändrades efter att den kopplats in
 Wires at connection points	Ledningar vid anslutningspunkter
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledningar, kabelsymboler, förbindelsedefinitioner och kabeldefinitioner bundna till kabeln för sin beteckning
 Wires, cables and tubes	Ledningar, kablar och slangar
 Wiring machine	Kabelbearbetningsmaskin
 Wiring machine job list (CSV)	Orderlista för kabelbearbetningsmaskin (CSV)

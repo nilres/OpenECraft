@@ -220,7 +220,7 @@ pub fn connect_flat_cable(prj: &mut Project, cable: &str, plug: &str, side: Side
     }
     for (page, id, core) in &set {
         if let Some(w) = prj.pages[*page].wires.iter_mut().find(|w| w.id == *id) {
-            w.cable = cable.to_string();
+            w.set_cable(cable);
             w.core = core.clone();
         }
     }

@@ -200,7 +200,7 @@ pub(super) fn page(prj: &mut Project, section: u64, n: &str, desc: &str, kind: P
 pub(super) fn core(g: &mut Pg, (x1, y1): (f32, f32), (x2, y2): (f32, f32), cable: &str, core: &str) {
     g.w(x1, y1, x2, y2);
     if let Some(w) = g.prj.pages[g.page].wires.last_mut().filter(|_| !cable.is_empty()) {
-        w.cable = cable.into();
+        w.set_cable(cable);
         w.core = core.into();
     }
 }
