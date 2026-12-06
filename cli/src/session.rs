@@ -32,7 +32,8 @@ pub struct Session {
     /// the project is never written (this version would stamp it with its own format).
     newer: Option<u32>,
     /// Files of the project folder changed since this app last wrote it, as [`Session::open`]
-    /// found them (a git merge or pull): the project data is to be checked.
+    /// or a save that met changes of another program found them (a git merge or pull): the
+    /// project data is to be checked.
     pub changed: Vec<String>,
     pub server: Server,
     pub vault: Vault,
@@ -225,10 +226,12 @@ impl Session {
             };
             if saved.foreign > 0 {
                 // Another program changed files of the folder meanwhile: they were
-                // kept, the project is read again with them.
-                let Loaded { project, .. } = ProjectFolderStore::open(&path)?.load()?;
+                // kept, the project is read again with them and they are listed.
+                let Loaded { project, changed, .. } = ProjectFolderStore::open(&path)?.load()?;
                 self.replace_tracked(project, Some(path.clone()), None);
+                self.changed = changed;
             } else {
+                self.changed.clear();
                 self.legacy_mut()?.scatter_ids();
                 self.saved = self.project.clone();
                 self.path = Some(path.clone());
