@@ -131,13 +131,21 @@ impl Project {
             }
         }
         for h in self.harnesses.iter_mut().filter(|_| walks("harnesses")) {
-            for end in h.connections.iter_mut().flatten() {
-                let (text, r) = end.parts_mut();
-                let tag = crate::model::device_ref::point_tag(text);
-                let mut moved = tag.to_string();
-                held(&mut moved, r);
-                if moved != tag {
-                    text.replace_range(..tag.len(), &moved);
+            for c in &mut h.connections {
+                let mut changed = false;
+                for end in c.iter_mut() {
+                    let (text, r) = end.parts_mut();
+                    let tag = crate::model::device_ref::point_tag(text);
+                    let mut moved = tag.to_string();
+                    held(&mut moved, r);
+                    if moved != tag {
+                        text.replace_range(..tag.len(), &moved);
+                        changed = true;
+                    }
+                }
+                // A connection whose ends changed keeps the order of its key, so it is found by it; the others keep their order.
+                if changed {
+                    crate::model::harness::sort_ends(c);
                 }
             }
             for c in h.nodes.iter_mut().flat_map(|n| &mut n.connectors) {
@@ -289,8 +297,6 @@ impl Project {
                 }
             },
         );
-        // A connection whose ends changed keeps the order of its key, so it is found by it.
-        self.harnesses.iter_mut().flat_map(|h| &mut h.connections).for_each(crate::model::harness::sort_ends);
     }
 
     /// Whether the symbols agree with their devices, the cable holders with their cables, the

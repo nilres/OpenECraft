@@ -1421,3 +1421,25 @@ fn undoing_a_swap_of_two_device_tags_gives_each_harness_holder_its_own_device_ba
     assert_eq!(harness_holders(&prj), harness_holders(&before));
     assert!(four_agree(&prj));
 }
+
+/// A stored connection out of key order (edited by hand or written by another tool) keeps its
+/// order when no end of it changes, so settling a step leaves it as the working copy has it; a
+/// renamed end puts it in key order.
+#[test]
+fn settling_reorders_only_the_connections_whose_ends_changed() {
+    let mut prj = harnessed();
+    prj.harnesses[0].connections.push(["-X1:1".into(), "-K1:13".into()]);
+    prj.sync_device_ids();
+    let last = |prj: &Project| prj.harnesses[0].connections.last().unwrap().clone().map(|c| c.to_string());
+    assert!(prj.harnesses[0].connections.last().unwrap().iter().all(|c| c.id().is_some()));
+    let before = prj.clone();
+    prj.settle_device_refs();
+    assert_eq!(prj.harnesses[0].connections, before.harnesses[0].connections);
+    assert_eq!(last(&prj), ["-X1:1", "-K1:13"]);
+    prj.names.rename("-X1", "-A9");
+    prj.settle_device_refs();
+    assert_eq!(last(&prj), ["-A9:1", "-K1:13"]);
+    prj.names.rename("-A9", "-Z9");
+    prj.settle_device_refs();
+    assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
+}
