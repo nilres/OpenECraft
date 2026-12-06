@@ -34,7 +34,13 @@ panel layout. Most steps below can be tried on it.
   files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme and macro in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. *Archive project…* (`.oecz`) packs the folder, with its
   `library` files, into one file to send. Limits: a save writes several files one after
   the other and is not journaled across them yet, so a crash in the middle of a save can
-  leave a mix of old and new files; keep a copy or use git. The
+  leave a mix of old and new files; keep a copy or use git. Before the first change of a
+  day the folder keeps one backup of its project files, `backup.oecz` (opened like any
+  archive; one taken by another version is kept for seven days). A folder in which a git
+  merge left a file with both versions, or a file that is no valid JSON, is not opened:
+  the message names the file and the date of the backup. When files changed since the app
+  last wrote them (a merge, a pull) and the project data has errors, opening warns;
+  *Projects › Verification › Verify project* shows and repairs them. The
   web version keeps its single file.
 - *File › Close project* (Ctrl+Shift+F4) closes the project, asks to save unsaved
   changes and closes its schematic pages, panel layouts and tools: only *File › Start*

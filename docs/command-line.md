@@ -57,12 +57,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Integrity and backups of a project folder:** every write records the hashes of the
   files in `journal/folded.json` (kept out of git). `open_project` checks the files that
   differ from them: a file git merged as text with both versions in it, or one that is
-  no valid JSON, is named and the project is not opened. When files changed since the
-  last write (a merge, a pull), the answer lists them (`changed_files`) and holds the
-  result of `check_project_data` (`data_check`); `--repair` renumbers ids used twice.
-  Before the first change of a day the folder gets one backup of itself, `backup.oecz`,
-  replaced the next day; the backup taken when a newer version first changes the project
-  is kept for seven days. It opens like any archive (`open_project`).
+  no valid JSON, is named and the project is not opened. When files changed since this
+  app last wrote the folder (a merge, a pull), the answer of `open_project`, of
+  `save_project` that read them in and of a command run with `--project` lists them
+  (`changed_files`) and holds the data check of `check_project_data` (`data_check`: ids,
+  references, options, subprojects, without the other checks; nothing is written); they
+  are listed on every open until the folder is written again. `--repair` renumbers ids
+  used twice. Before the first change of a day the folder gets one backup of its project
+  files, `backup.oecz`, replaced at the first change of a later day; the backup taken when
+  another version (an upgrade or a step back) or the first version with backups changes
+  the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
+  like any archive (`open_project`).
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page), `data` (one file
   per device, part, cable … and per area of the project-wide data; the files of a kind

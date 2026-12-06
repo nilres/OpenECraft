@@ -43,7 +43,14 @@ pasos siguientes se pueden probar en él.
   `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos
   uno tras otro y aún no está registrado en un diario entre ellos, de modo que un fallo
   en mitad del guardado puede dejar una mezcla de archivos antiguos y nuevos; conserve
-  una copia o use git. La versión web conserva su archivo único.
+  una copia o use git. Antes del primer cambio de un día la carpeta guarda una copia de
+  seguridad de sus archivos de proyecto, `backup.oecz` (se abre como cualquier archivo
+  comprimido; la hecha por otra versión se guarda siete días). Una carpeta en la que una
+  fusión de git dejó un archivo con las dos versiones, o un archivo que no es JSON
+  válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si hay
+  archivos cambiados desde la última escritura de la aplicación (una fusión, un pull) y
+  los datos del proyecto tienen errores, la apertura avisa; *Proyectos › Verificación ›
+  Verificar proyecto* los muestra y los repara. La versión web conserva su archivo único.
 - *Archivo › Cerrar el proyecto* (Ctrl+Shift+F4) cierra el proyecto, pregunta si
   guardar los cambios sin guardar y cierra sus páginas de esquema, disposiciones de
   armario y herramientas: solo queda *Archivo › Inicio* hasta que se abre o se empieza
