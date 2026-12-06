@@ -97,7 +97,8 @@ panel layout. Most steps below can be tried on it.
   the end; Space switches the corner direction, Enter or a double click ends the wire,
   Esc or a right click ends the tool. A wire ending in empty space is reported by the
   check *Open wire ends*. With *Edit › Auto-connect* on, symbols placed in line with
-  others are connected automatically.
+  others are connected automatically. A symbol placed or moved onto a straight wire is
+  inserted into it: the wire is cut at its connection points.
 - Potentials (`L1`, `+24V`, `0V`, …) are potential symbols (*Insert › Potential* or the
   *Potentials* library); *Connections › Potentials* defines their kind, voltage, wire
   colour and cross-section. The *Unplaced* navigator lists defined potentials not on

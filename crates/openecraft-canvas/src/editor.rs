@@ -2321,6 +2321,7 @@ impl Editor {
         prj.pages[page_i].symbols.push(s);
         out.placed = Some(id);
         out.placed_part = self.place_part.take();
+        routing::insert_into_wires(prj, page_i, &BTreeSet::from([id]));
         if self.autoconnect {
             let n = routing::apply_autoconnect(prj, page_i, &BTreeSet::from([id]));
             if n > 0 {
