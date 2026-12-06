@@ -290,6 +290,12 @@ pub fn check(prj: &Project, class: ObjectClass, text: &str) -> Checked {
 
 /// [`check`] for the objects of a definition: its class or the kinds it applies to.
 pub fn check_def(prj: &Project, d: &PropDef, text: &str) -> Checked {
+    check_def_with(prj, d, text, &SetSizes::of(prj))
+}
+
+/// [`check_def`] with the sizes of the sets given, for a caller that checks often and asks
+/// [`SetSizes::of`] (a scan of the project) only when the project changed.
+pub fn check_def_with(prj: &Project, d: &PropDef, text: &str, sizes: &SetSizes) -> Checked {
     let expr = match parse(text) {
         Ok(e) => e,
         Err(e) => return Checked { errors: vec![describe(text, &e)], cost: 0, reads: Vec::new() },
@@ -338,7 +344,7 @@ pub fn check_def(prj: &Project, d: &PropDef, text: &str) -> Checked {
             errors.push(tr_fmt!("Unknown replacement table {} in the format", table));
         }
     }
-    let cost = estimate(prj, &format_lang::compile(&expr, &Options::default()));
+    let cost = estimate_sets(&format_lang::compile(&expr, &Options::default()), sizes);
     Checked { errors, cost, reads }
 }
 

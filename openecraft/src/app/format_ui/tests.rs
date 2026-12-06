@@ -73,7 +73,7 @@ fn a_property_draft_gets_the_text_and_the_project_stays() {
     app.save_format(&draft).unwrap();
     assert_eq!(app.session.prj, before);
     assert_eq!(app.session.history.undo_steps(), steps);
-    let d = app.properties_ui.draft_def().unwrap();
+    let d = app.properties_ui.draft_def(crate::projects::MAIN).unwrap();
     assert_eq!(d.format.text, draft.text);
     assert!(d.format.bindings.is_empty(), "the bindings of the old text are dropped");
     // The draft changed since: a second save of the old dialog is refused.
@@ -104,7 +104,7 @@ fn saving_a_definition_gives_its_draft_in_the_property_database_the_new_text() {
     let mut draft = app.format.take().unwrap();
     draft.text = edited(&draft.text);
     app.save_format(&draft).unwrap();
-    assert_eq!(app.properties_ui.draft_def().unwrap().format.text, draft.text, "saving the draft later keeps the new text");
+    assert_eq!(app.properties_ui.draft_def(crate::projects::MAIN).unwrap().format.text, draft.text, "saving the draft later keeps the new text");
 }
 
 #[test]
@@ -117,7 +117,7 @@ fn a_replaced_draft_of_the_property_database_does_not_take_the_text() {
     // The same definition opened again is another draft, with the same text.
     app.properties_ui.edit(label(&app).clone());
     assert!(app.save_format(&draft).is_err());
-    assert_eq!(app.properties_ui.draft_def().unwrap().format.text, LABEL);
+    assert_eq!(app.properties_ui.draft_def(crate::projects::MAIN).unwrap().format.text, LABEL);
 }
 
 #[test]
@@ -210,4 +210,86 @@ fn the_dialog_works_on_its_own_project_and_closes_with_it() {
     app.format.as_mut().unwrap().project = n + 1;
     frame(&mut app, &ctx);
     assert!(app.format.is_none(), "a project that is gone closes the dialog");
+}
+
+#[test]
+fn opening_again_keeps_what_is_typed() {
+    let mut app = app();
+    app.session.edit(Origin::Editor, "define_property", |prj| {
+        let format = FormatDef { text: "user.code".into(), ..Default::default() };
+        properties::define(prj, PropDef { key: "user.other".into(), name: "Other".into(), class: ObjectClass::Device, format, ..Default::default() }).unwrap();
+    });
+    app.open_format("user.label");
+    let typed = edited(LABEL);
+    app.format.as_mut().unwrap().text = typed.clone();
+    for open in [App::open_format_any as fn(&mut App), |app: &mut App| app.open_format("user.label"), |app: &mut App| app.open_format("user.other")] {
+        open(&mut app);
+        let draft = app.format.as_ref().unwrap();
+        assert_eq!((&draft.target, draft.text.as_str()), (&Target::Definition("user.label".into()), typed.as_str()));
+    }
+    assert!(app.format.as_ref().unwrap().error.is_some(), "asking for another property says why it stays");
+    // A row being typed counts as unsaved too.
+    let draft = app.format.as_mut().unwrap();
+    (draft.text, draft.editing) = (LABEL.into(), Some((List::Items, 0, String::new(), "\"x\"".into())));
+    app.open_format("user.other");
+    assert!(app.format.as_ref().unwrap().editing.is_some());
+    // With nothing typed another property opens.
+    app.format.as_mut().unwrap().editing = None;
+    app.open_format("user.other");
+    assert_eq!(app.format.as_ref().unwrap().target, Target::Definition("user.other".into()));
+}
+
+#[test]
+fn the_draft_of_another_project_in_the_property_database_is_left_alone() {
+    let mut app = app();
+    // The property database showed another project when its draft was opened.
+    app.properties_ui.project = crate::projects::MAIN + 1;
+    app.properties_ui.edit(label(&app).clone());
+    app.properties_ui.project = crate::projects::MAIN;
+    app.open_format("user.label");
+    let mut draft = app.format.take().unwrap();
+    assert_eq!(draft.target, Target::Definition("user.label".into()), "the project's own definition opens");
+    draft.text = edited(&draft.text);
+    app.save_format(&draft).unwrap();
+    assert_eq!(label(&app).format.text, draft.text);
+    assert!(app.properties_ui.draft_def(crate::projects::MAIN).is_none());
+    assert_eq!(app.properties_ui.draft_def(crate::projects::MAIN + 1).unwrap().format.text, LABEL, "the other project's draft keeps its text");
+}
+
+#[test]
+fn a_typed_row_is_applied_before_a_button_of_the_same_frame() {
+    let mut app = app();
+    app.open_format("user.label");
+    let mut draft = app.format.take().unwrap();
+    // Typed into the first part, then Delete of the second clicked: both in one frame.
+    draft.editing = Some((List::Items, 0, String::new(), "\"Code: \"".into()));
+    apply_all(&mut draft, vec![RowEdit::Remove(List::Items, 1), RowEdit::Set(List::Items, 0, String::new(), "\"Code: \"".into())]);
+    assert!(draft.editing.is_none() && draft.error.is_none());
+    let items: Vec<String> = Elements::of(&draft.text).unwrap().items().iter().map(|e| e.text.clone()).collect();
+    assert_eq!(items, ["\"Code: \""]);
+    // A refused text keeps its field, and the click is not applied.
+    app.open_format("user.label");
+    let mut draft = app.format.take().unwrap();
+    draft.editing = Some((List::Items, 0, String::new(), "(".into()));
+    apply_all(&mut draft, vec![RowEdit::Move(List::Items, 1, 0), RowEdit::Set(List::Items, 0, String::new(), "(".into())]);
+    assert!(draft.editing.is_some() && draft.error.is_some());
+    assert_eq!(draft.text, LABEL);
+}
+
+#[test]
+fn the_sizes_of_the_sets_are_taken_once_per_state() {
+    let mut app = app();
+    app.open_format("user.label");
+    let mut draft = app.format.take().unwrap();
+    let def = app.format_def(&draft).unwrap();
+    let state = app.session.history.state();
+    draft.checked(&app.session.prj, state, &def);
+    // A stand-in for the sizes shows they are not taken again while the state stays.
+    let fake = SetSizes { functions: 1000, connection_points: 1, target: 1 };
+    draft.sizes = Some((state, fake));
+    draft.text = "count(device_functions)".into();
+    let kept = draft.checked(&app.session.prj, state, &def).cost;
+    (draft.sizes, draft.checked) = (Some((state + 1, fake)), None);
+    let fresh = draft.checked(&app.session.prj, state, &def).cost;
+    assert!(kept > fresh, "{kept} with the sizes kept, {fresh} with the project's");
 }

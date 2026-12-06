@@ -59,6 +59,9 @@ pub struct PropertiesUi {
     draft: Option<Draft>,
     /// Counts the drafts: the format dialog of a draft saves only into the same one.
     draft_gen: u64,
+    /// The project the pane shows (`App::current` while it is drawn) and the one of the draft.
+    pub(super) project: u32,
+    draft_project: u32,
     function: String,
     function_filter: String,
     scheme: String,
@@ -83,11 +86,12 @@ impl PropertiesUi {
     fn set_draft(&mut self, draft: Option<Draft>) {
         self.draft = draft;
         self.draft_gen += 1;
+        self.draft_project = self.project;
     }
 
-    /// The definition being edited, for the format dialog.
-    pub(super) fn draft_def(&self) -> Option<&PropDef> {
-        self.draft.as_ref().map(|d| &d.def)
+    /// The definition being edited for `project`, for the format dialog.
+    pub(super) fn draft_def(&self, project: u32) -> Option<&PropDef> {
+        self.draft.as_ref().filter(|_| self.draft_project == project).map(|d| &d.def)
     }
 
     /// The generation of the draft being edited.
@@ -134,6 +138,7 @@ enum Action {
 
 impl App {
     pub(super) fn property_db_pane(&mut self, ui: &mut egui::Ui) {
+        self.properties_ui.project = self.current;
         let ctx = &ui.ctx().clone();
         let mut action = None;
         ui.scope(|ui| {
