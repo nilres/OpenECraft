@@ -3907,3 +3907,6 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Correct the element in its field, or switch to the Text tab to drop it.	Korrigieren Sie das Element in seinem Feld oder wechseln Sie zur Registerkarte Text, um es zu verwerfen.	Corrigez l'élément dans son champ ou passez à l'onglet Texte pour l'abandonner.	Corrija el elemento en su campo o cambie a la pestaña Texto para descartarlo.
+Save or cancel the changes to edit another property.	Speichern oder verwerfen Sie die Änderungen, um eine andere Eigenschaft zu bearbeiten.	Enregistrez ou annulez les modifications pour modifier une autre propriété.	Guarde o cancele los cambios para editar otra propiedad.
+The key {} cannot be written in a format.	Der Schlüssel {} kann in einem Format nicht geschrieben werden.	La clé {} ne peut pas être écrite dans un format.	La clave {} no puede escribirse en un formato.

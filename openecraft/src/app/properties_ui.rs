@@ -57,6 +57,8 @@ pub struct PropertiesUi {
     group: Option<Group>,
     /// User defined property being edited (new or existing).
     draft: Option<Draft>,
+    /// Counts the drafts: the format dialog of a draft saves only into the same one.
+    draft_gen: u64,
     function: String,
     function_filter: String,
     scheme: String,
@@ -75,7 +77,12 @@ impl PropertiesUi {
         if d.ty == DataType::Quantity {
             d.default = d.format(&d.default);
         }
-        self.draft = Some(Draft { choices: d.choices.join(", "), bounds: d.bounds.map(|b| b.text()).unwrap_or_default(), def: d });
+        self.set_draft(Some(Draft { choices: d.choices.join(", "), bounds: d.bounds.map(|b| b.text()).unwrap_or_default(), def: d }));
+    }
+
+    fn set_draft(&mut self, draft: Option<Draft>) {
+        self.draft = draft;
+        self.draft_gen += 1;
     }
 
     /// The definition being edited, for the format dialog.
@@ -83,9 +90,16 @@ impl PropertiesUi {
         self.draft.as_ref().map(|d| &d.def)
     }
 
-    /// Gives the definition being edited the text of a format, if its format is still `opened`.
-    pub(super) fn set_draft_format(&mut self, opened: &str, text: &str) -> Result<(), String> {
-        let Some(d) = self.draft.as_mut().map(|d| &mut d.def).filter(|d| d.format.text == opened) else {
+    /// The generation of the draft being edited.
+    pub(super) fn draft_gen(&self) -> u64 {
+        self.draft_gen
+    }
+
+    /// Gives the draft of generation `generation` the text of a format, if its format is still
+    /// `opened`.
+    pub(super) fn set_draft_format(&mut self, generation: u64, opened: &str, text: &str) -> Result<(), String> {
+        let same = generation == self.draft_gen;
+        let Some(d) = self.draft.as_mut().map(|d| &mut d.def).filter(|d| same && d.format.text == opened) else {
             return Err(tr("The format changed while this dialog was open. Reopen it to edit the format.").into());
         };
         // A changed text brings no bindings: those of the old text would fall on other names.
@@ -195,7 +209,7 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
         });
         if icons::text_button(ui, Icon::Plus, tr("User defined property")).clicked() {
             let class = st.class.filter(|c| *c != ObjectClass::Part).unwrap_or_default();
-            st.draft = Some(Draft { def: PropDef { key: "user.".into(), class, group: Group::User, kinds: vec![class], ..Default::default() }, ..Default::default() });
+            st.set_draft(Some(Draft { def: PropDef { key: "user.".into(), class, group: Group::User, kinds: vec![class], ..Default::default() }, ..Default::default() }));
         }
     });
     let total: usize = properties::all_defs(prj).count();
@@ -209,12 +223,12 @@ fn definitions_tab(ui: &mut egui::Ui, prj: &mut Project, st: &mut PropertiesUi, 
         ui.horizontal(|ui| {
             if ui.button(tr("Save")).clicked() {
                 match draft_definition(draft).and_then(|d| properties::define(prj, d)) {
-                    Ok(()) => st.draft = None,
+                    Ok(()) => st.set_draft(None),
                     Err(e) => *action = Some(Action::Error(e)),
                 }
             }
             if ui.button(tr("Cancel")).clicked() {
-                st.draft = None;
+                st.set_draft(None);
             }
         });
         ui.separator();

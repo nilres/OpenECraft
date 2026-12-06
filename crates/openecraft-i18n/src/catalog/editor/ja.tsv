@@ -3127,3 +3127,6 @@ x y	x y
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
+Save or cancel the changes to edit another property.	別のプロパティを編集するには、変更を保存するかキャンセルしてください。
+The key {} cannot be written in a format.	キー {} は書式に書けません。

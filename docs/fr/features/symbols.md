@@ -96,6 +96,7 @@ La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propri�
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,
 comme liste de ses parties et variables : chaque ligne a son champ, un choix de propriété
-pour une propriété et des boutons pour la déplacer ou la supprimer, et **Ajouter** propose
-textes, fonctions, conditions et variables. Les erreurs et les étapes estimées s'affichent
-à chaque modification ; un enregistrement est une seule étape d'annulation.
+pour une propriété et des boutons pour la déplacer ou la supprimer ; **Ajouter une propriété**
+ajoute une propriété comme nouvelle partie, et **Ajouter** propose textes, fonctions,
+conditions, un **Texte de séparation** (dans un join) et variables. Les erreurs et les étapes
+estimées s'affichent à chaque modification ; un enregistrement est une seule étape d'annulation.

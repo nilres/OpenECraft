@@ -96,6 +96,7 @@ El valor de una fila de un bloque de atributos puede calcularse: una **propiedad
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña
 **Elementos**, como lista de sus partes y variables: cada fila tiene su campo, un selector
-de propiedad para una propiedad y botones para moverla o eliminarla, y **Añadir** ofrece
-textos, funciones, condiciones y variables. Los errores y los pasos estimados se muestran
-con cada cambio; un guardado es un solo paso de deshacer.
+de propiedad para una propiedad y botones para moverla o eliminarla; **Añadir propiedad**
+añade una propiedad como parte nueva, y **Añadir** ofrece textos, funciones,
+condiciones, un **Texto separador** (en un join) y variables. Los errores y los pasos
+estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.

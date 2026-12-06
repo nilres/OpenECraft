@@ -3225,3 +3225,6 @@ x y	x y
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
+Save or cancel the changes to edit another property.	Tallenna tai peruuta muutokset muokataksesi toista ominaisuutta.
+The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.

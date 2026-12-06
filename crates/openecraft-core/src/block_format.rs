@@ -285,11 +285,16 @@ pub struct Checked {
 /// Checks the text of a format for a property of this class without evaluating it: it
 /// parses, each name is a property of the project (or a constant), and the cost.
 pub fn check(prj: &Project, class: ObjectClass, text: &str) -> Checked {
+    check_def(prj, &PropDef { class, ..Default::default() }, text)
+}
+
+/// [`check`] for the objects of a definition: its class or the kinds it applies to.
+pub fn check_def(prj: &Project, d: &PropDef, text: &str) -> Checked {
     let expr = match parse(text) {
         Ok(e) => e,
         Err(e) => return Checked { errors: vec![describe(text, &e)], cost: 0, reads: Vec::new() },
     };
-    let classes = classes_of(&PropDef { class, ..Default::default() });
+    let classes = classes_of(d);
     let (mut errors, mut reads) = (Vec::new(), Vec::new());
     for (scope, segs) in places(&expr) {
         let names: Vec<String> = segs.iter().map(|s| s.name.clone()).collect();
@@ -363,7 +368,7 @@ fn is_pin_property(scope: &str, names: &[String]) -> bool {
 
 /// The classes of the objects a definition's value is computed for, with the classes such
 /// an object has (a terminal also has the properties of functions and parts).
-pub(crate) fn classes_of(d: &PropDef) -> Vec<ObjectClass> {
+pub fn classes_of(d: &PropDef) -> Vec<ObjectClass> {
     use ObjectClass::*;
     let own = if d.kinds.is_empty() { vec![d.class] } else { d.kinds.clone() };
     let mut out: Vec<ObjectClass> = Vec::new();

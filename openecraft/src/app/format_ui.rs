@@ -4,10 +4,10 @@
 use super::App;
 use egui::RichText;
 use openecraft_core::block_format::{self, Checked};
-use openecraft_core::format_lang::{functions, ElementKind, Elements, Form, FormatError, List};
+use openecraft_core::format_lang::{functions, print, ElementKind, Elements, Form, Kind, List};
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, FormatDef, ObjectClass, PropDef};
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 
 /// What the dialog saves to.
@@ -15,8 +15,9 @@ use openecraft_ui::icons::{self, Icon};
 pub(super) enum Target {
     /// A definition of the project, by key.
     Definition(String),
-    /// The definition being edited in the property database (saved with it).
-    PropertyDraft,
+    /// The definition being edited in the property database (saved with it), by the
+    /// generation of that draft.
+    PropertyDraft(u64),
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -26,31 +27,89 @@ enum Tab {
     Elements,
 }
 
+/// What a check depends on: the text, the committed state of the project and the class
+/// and kinds of the definition.
+type CheckedFor = (String, u64, ObjectClass, Vec<ObjectClass>);
+
 pub(super) struct Draft {
     target: Target,
-    class: ObjectClass,
+    /// The project of the definition (`App::current` when the dialog was opened).
+    project: u32,
     /// The text of the format when the dialog was opened.
     opened: String,
     text: String,
     tab: Tab,
-    /// The check of a text, made again only when the text changes.
-    checked: Option<(String, Checked)>,
+    /// The check of a text, made again only when what it depends on changes.
+    checked: Option<(CheckedFor, Checked)>,
     /// The element whose fields are being typed: list, place, name and text.
     editing: Option<(List, usize, String, String)>,
     error: Option<String>,
 }
 
 impl Draft {
-    fn new(target: Target, class: ObjectClass, text: &str) -> Draft {
-        Draft { target, class, opened: text.into(), text: text.into(), tab: Tab::default(), checked: None, editing: None, error: None }
+    fn new(target: Target, project: u32, text: &str) -> Draft {
+        Draft { target, project, opened: text.into(), text: text.into(), tab: Tab::default(), checked: None, editing: None, error: None }
     }
 
-    fn checked(&mut self, prj: &Project) -> &Checked {
-        if self.checked.as_ref().is_some_and(|(text, _)| *text != self.text) {
+    fn checked(&mut self, prj: &Project, state: u64, def: &PropDef) -> &Checked {
+        let key = (self.text.clone(), state, def.class, def.kinds.clone());
+        if self.checked.as_ref().is_some_and(|(k, _)| *k != key) {
             self.checked = None;
         }
-        &self.checked.get_or_insert_with(|| (self.text.clone(), block_format::check(prj, self.class, &self.text))).1
+        &self.checked.get_or_insert_with(|| (key, block_format::check_def(prj, def, &self.text))).1
     }
+}
+
+/// An edit of the Elements tab.
+enum RowEdit {
+    /// The typed name and text of a row.
+    Set(List, usize, String, String),
+    /// A property picked for a row.
+    Pick(usize, String),
+    Move(List, usize, usize),
+    Remove(List, usize),
+    /// A new row at the end: its list, name (of a variable) and text.
+    Insert(List, String, String),
+    /// A property picked as a new part at the end.
+    AddProperty(String),
+}
+
+/// Applies an edit of the Elements tab to the text of the draft, or gives its message. A
+/// typed row stays in its fields only until an edit succeeds: its place may change.
+fn apply(draft: &mut Draft, edit: RowEdit) {
+    if let RowEdit::Pick(_, key) | RowEdit::AddProperty(key) = &edit {
+        if !representable(key) {
+            draft.error = Some(tr_fmt!("The key {} cannot be written in a format.", key));
+            return;
+        }
+    }
+    let result = if draft.text.trim().is_empty() {
+        match edit {
+            RowEdit::Insert(List::Items, _, text) | RowEdit::AddProperty(text) => Ok(text),
+            _ => return,
+        }
+    } else {
+        Elements::of(&draft.text).and_then(|mut els| {
+            match edit {
+                RowEdit::Set(List::Lets, i, name, text) => els.set_let(i, &name, &text),
+                RowEdit::Set(List::Items, i, _, text) | RowEdit::Pick(i, text) => els.set(i, &text),
+                RowEdit::Move(list, from, to) => els.move_to(list, from, to),
+                RowEdit::Remove(list, i) => els.remove(list, i),
+                RowEdit::Insert(List::Lets, name, text) => els.insert_let(els.lets().len(), &name, &text),
+                RowEdit::Insert(List::Items, _, text) | RowEdit::AddProperty(text) => els.insert(els.items().len(), &text),
+            }
+            .map(|()| els.text())
+        })
+    };
+    match result {
+        Ok(text) => (draft.text, draft.editing, draft.error) = (text, None, None),
+        Err(e) => draft.error = Some(e.message),
+    }
+}
+
+/// Whether a picked key reads as itself in a format: a single path written as the key.
+fn representable(key: &str) -> bool {
+    block_format::parse(key).is_ok_and(|e| matches!(e.kind, Kind::Path(_)) && print(&e) == key)
 }
 
 /// The definitions a format can be given: the project's own with a single value.
@@ -59,14 +118,19 @@ pub(super) fn formattable(prj: &Project) -> impl Iterator<Item = &PropDef> {
 }
 
 impl App {
-    /// Opens the dialog for the definition `key`.
+    /// Opens the dialog for the definition `key`: for the draft of the property database if
+    /// that is the definition being edited there.
     pub(super) fn open_format(&mut self, key: &str) {
-        self.format = formattable(&self.session.prj).find(|d| d.key == key).map(|d| Draft::new(Target::Definition(d.key.clone()), d.class, &d.format.text));
+        if self.properties_ui.draft_def().is_some_and(|d| d.key == key) {
+            return self.open_format_of_draft();
+        }
+        self.format = formattable(&self.session.prj).find(|d| d.key == key).map(|d| Draft::new(Target::Definition(d.key.clone()), self.current, &d.format.text));
     }
 
     /// Opens the dialog for the definition being edited in the property database.
     pub(super) fn open_format_of_draft(&mut self) {
-        self.format = self.properties_ui.draft_def().map(|d| Draft::new(Target::PropertyDraft, d.class, &d.format.text));
+        let generation = self.properties_ui.draft_gen();
+        self.format = self.properties_ui.draft_def().map(|d| Draft::new(Target::PropertyDraft(generation), self.current, &d.format.text));
     }
 
     /// Opens the dialog for the command: the definition being edited, else the first with a
@@ -80,13 +144,29 @@ impl App {
         }
     }
 
-    /// Saves the text of the draft: a definition in one undo step, a draft of the property
-    /// database into that draft. Refused when the format changed meanwhile.
+    /// The definition the dialog edits as it is now, in the project in `session`.
+    fn format_def(&self, draft: &Draft) -> Option<PropDef> {
+        match &draft.target {
+            Target::Definition(key) => formattable(&self.session.prj).find(|d| d.key == *key).cloned(),
+            Target::PropertyDraft(generation) => self.properties_ui.draft_def().filter(|_| *generation == self.properties_ui.draft_gen()).cloned(),
+        }
+    }
+
+    /// Saves the text of the draft: a definition in one undo step (and into the draft of the
+    /// property database of that key), a draft of the property database into that draft.
+    /// Refused while an element is refused, when the format changed meanwhile and when the
+    /// user may only view the project.
     fn save_format(&mut self, draft: &Draft) -> Result<(), String> {
+        if draft.editing.is_some() {
+            return Err(tr("Correct the element in its field, or switch to the Text tab to drop it.").into());
+        }
         let key = match &draft.target {
-            Target::PropertyDraft => return self.properties_ui.set_draft_format(&draft.opened, &draft.text),
+            Target::PropertyDraft(generation) => return self.properties_ui.set_draft_format(*generation, &draft.opened, &draft.text),
             Target::Definition(key) => key,
         };
+        if draft.project == crate::projects::MAIN && self.remote.viewer() {
+            return Err(tr("You may only view this project.").into());
+        }
         let Some(mut d) = formattable(&self.session.prj).find(|d| d.key == *key && d.format.text == draft.opened).cloned() else {
             return Err(tr("The format changed while this dialog was open. Reopen it to edit the format.").into());
         };
@@ -94,53 +174,89 @@ impl App {
         if d.format.text != draft.text {
             d.format = FormatDef { text: draft.text.clone(), ..Default::default() };
         }
-        self.session.edit(openecraft_core::engine::Origin::Editor, "define_property", |prj| properties::define(prj, d))
+        self.session.edit(openecraft_core::engine::Origin::Editor, "define_property", |prj| properties::define(prj, d))?;
+        // A draft of the same definition in the property database must not save the old text back.
+        if self.properties_ui.draft_def().is_some_and(|d| d.key == *key) {
+            let _ = self.properties_ui.set_draft_format(self.properties_ui.draft_gen(), &draft.opened, &draft.text);
+        }
+        Ok(())
     }
 
+    /// The dialog, drawn and saved with its own project in `session`; it closes with that
+    /// project.
     pub(super) fn format_window(&mut self, ctx: &egui::Context) {
-        let Some(mut draft) = self.format.take() else { return };
+        let Some(draft) = self.format.take() else { return };
+        if self.session_of(draft.project).is_none() {
+            return;
+        }
+        let before = self.current;
+        self.activate(draft.project);
+        self.format_window_of(ctx, draft);
+        self.activate(before);
+    }
+
+    fn format_window_of(&mut self, ctx: &egui::Context, mut draft: Draft) {
         let (window, esc) = self.dialogs.window(ctx, tr("Format"), "format", None);
         if esc {
             return;
         }
-        let (mut open, mut save, mut cancel, mut switch) = (true, false, false, None);
+        let (mut open, mut save, mut cancel, mut switch, mut edit) = (true, false, false, None, None);
+        let def = self.format_def(&draft);
+        let classes = def.as_ref().map(block_format::classes_of).unwrap_or_default();
+        let unsaved = draft.text != draft.opened;
         let prj = &self.session.prj;
+        let state = self.session.history.state();
         window.open(&mut open).default_width(640.0).show(ctx, |ui| {
             if let Target::Definition(key) = &draft.target {
                 ui.horizontal(|ui| {
                     ui.label(tr("Property"));
                     let title = formattable(prj).find(|d| d.key == *key).map_or_else(|| key.clone(), |d| d.title());
-                    egui::ComboBox::from_id_salt("format_definition").selected_text(title).show_ui(ui, |ui| {
-                        for d in formattable(prj) {
-                            if ui.selectable_label(d.key == *key, d.title()).on_hover_text(&d.key).clicked() && d.key != *key {
-                                switch = Some(d.key.clone());
+                    ui.add_enabled_ui(!unsaved, |ui| {
+                        egui::ComboBox::from_id_salt("format_definition").selected_text(title).show_ui(ui, |ui| {
+                            for d in formattable(prj) {
+                                if ui.selectable_label(d.key == *key, d.title()).on_hover_text(&d.key).clicked() && d.key != *key {
+                                    switch = Some(d.key.clone());
+                                }
                             }
-                        }
+                        })
+                        .response
+                        .on_disabled_hover_text(tr("Save or cancel the changes to edit another property."));
                     });
                 });
             }
             ui.horizontal(|ui| {
+                let tab = draft.tab;
                 ui.selectable_value(&mut draft.tab, Tab::Text, tr("Text"));
                 ui.selectable_value(&mut draft.tab, Tab::Elements, tr("Elements"));
+                // A row being typed on the Elements tab is dropped with the tab.
+                if draft.tab != tab {
+                    draft.editing = None;
+                }
             });
             ui.separator();
             match draft.tab {
                 Tab::Text => text_tab(ui, &mut draft),
-                Tab::Elements => elements_tab(ui, prj, &mut draft),
+                Tab::Elements => edit = elements_tab(ui, prj, &classes, &mut draft),
             }
             ui.separator();
-            if !draft.text.trim().is_empty() {
-                let checked = draft.checked(prj);
-                for e in &checked.errors {
-                    ui.colored_label(crate::style::error(), e);
+            match &def {
+                None => {
+                    ui.colored_label(crate::style::error(), tr("The format changed while this dialog was open. Reopen it to edit the format."));
                 }
-                if checked.cost > 0 {
-                    let cost = checked.cost;
-                    ui.horizontal(|ui| {
-                        ui.label(tr("Estimated steps"));
-                        super::properties_ui::steps_label(ui, cost);
-                    });
+                Some(def) if !draft.text.trim().is_empty() => {
+                    let checked = draft.checked(prj, state, def);
+                    for e in &checked.errors {
+                        ui.colored_label(crate::style::error(), e);
+                    }
+                    if checked.cost > 0 {
+                        let cost = checked.cost;
+                        ui.horizontal(|ui| {
+                            ui.label(tr("Estimated steps"));
+                            super::properties_ui::steps_label(ui, cost);
+                        });
+                    }
                 }
+                Some(_) => {}
             }
             if let Some(e) = &draft.error {
                 ui.colored_label(crate::style::error(), e);
@@ -150,6 +266,9 @@ impl App {
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
+        if let Some(edit) = edit {
+            apply(&mut draft, edit);
+        }
         if !open || cancel {
             return;
         }
@@ -187,22 +306,20 @@ fn kind_title(kind: ElementKind) -> &'static str {
     }
 }
 
-/// The elements as rows; every edit writes the text of the elements back to the draft.
-fn elements_tab(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
+/// The elements as rows; gives the edit made, applied to the draft by [`apply`]. The fields
+/// of a row being typed are kept in the draft.
+fn elements_tab(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], draft: &mut Draft) -> Option<RowEdit> {
     if draft.text.trim().is_empty() {
         ui.weak(tr("The format is empty: add its first part."));
-        if let Some((List::Items, _, text)) = add_row(ui, prj, draft.class, None) {
-            draft.text = text;
-        }
-        return;
+        return add_row(ui, prj, classes, None);
     }
-    let Ok(mut els) = Elements::of(&draft.text) else {
+    let Ok(els) = Elements::of(&draft.text) else {
         ui.weak(tr("The text has an error: correct it on the Text tab to edit its elements."));
-        return;
+        return None;
     };
-    let mut result: Option<Result<(), FormatError>> = None;
+    let mut edit = None;
     for list in [List::Lets, List::Items] {
-        let rows = if list == List::Lets { els.lets() } else { els.items() }.to_vec();
+        let rows = if list == List::Lets { els.lets() } else { els.items() };
         if rows.is_empty() {
             continue;
         }
@@ -227,59 +344,43 @@ fn elements_tab(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) {
                     if changed {
                         draft.editing = Some((list, i, name.clone(), text.clone()));
                     }
+                    // A refused text stays in its field with the message.
                     if done && draft.editing.as_ref().is_some_and(|(l, at, ..)| *l == list && *at == i) {
-                        let set = if list == List::Lets { els.set_let(i, &name, &text) } else { els.set(i, &text) };
-                        // A refused text stays in its field with the message.
-                        if set.is_ok() {
-                            draft.editing = None;
-                        }
-                        result = Some(set);
+                        edit = Some(RowEdit::Set(list, i, name, text));
                     }
                     if el.kind == ElementKind::Path {
-                        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[draft.class], false, tr("Property")) {
-                            result = Some(els.set(i, &key));
+                        if let Some(key) = super::properties_ui::key_picker(ui, prj, classes, false, tr("Property")) {
+                            edit = Some(RowEdit::Pick(i, key));
                         }
                     }
                     if ui.add_enabled_ui(i > first, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                        result = Some(els.move_to(list, i, i - 1));
+                        edit = Some(RowEdit::Move(list, i, i - 1));
                     }
                     if ui.add_enabled_ui(i >= first && i + 1 < rows.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                        result = Some(els.move_to(list, i, i + 1));
+                        edit = Some(RowEdit::Move(list, i, i + 1));
                     }
                     let removable = list == List::Lets || (i >= first && rows.len() > 1);
                     if ui.add_enabled_ui(removable, |ui| icons::button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
-                        result = Some(els.remove(list, i));
+                        edit = Some(RowEdit::Remove(list, i));
                     }
                 });
             });
         }
     }
     ui.add_space(4.0);
-    match add_row(ui, prj, draft.class, Some(&els)) {
-        Some((List::Lets, name, text)) => result = Some(els.insert_let(els.lets().len(), &name, &text)),
-        Some((List::Items, _, text)) => result = Some(els.insert(els.items().len(), &text)),
-        None => {}
-    }
-    match result {
-        Some(Ok(())) => {
-            draft.text = els.text();
-            draft.error = None;
-        }
-        Some(Err(e)) => draft.error = Some(e.message),
-        None => {}
-    }
+    add_row(ui, prj, classes, Some(&els)).or(edit)
 }
 
-/// The menus that add an element; gives its list, its name (of a variable) and its text.
-fn add_row(ui: &mut egui::Ui, prj: &Project, class: ObjectClass, els: Option<&Elements>) -> Option<(List, String, String)> {
+/// The menus that add an element at the end.
+fn add_row(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], els: Option<&Elements>) -> Option<RowEdit> {
     let mut added = None;
     let empty = "\"\"";
     ui.horizontal(|ui| {
-        if let Some(key) = super::properties_ui::key_picker(ui, prj, &[class], false, tr("Add property")) {
-            added = Some((List::Items, String::new(), key));
+        if let Some(key) = super::properties_ui::key_picker(ui, prj, classes, false, tr("Add property")) {
+            added = Some(RowEdit::AddProperty(key));
         }
         ui.menu_button(tr("Add"), |ui| {
-            let mut add = |list: List, name: String, text: String| added = Some((list, name, text));
+            let mut add = |list: List, name: String, text: String| added = Some(RowEdit::Insert(list, name, text));
             if ui.button(tr("Text")).clicked() {
                 add(List::Items, String::new(), empty.into());
             }
