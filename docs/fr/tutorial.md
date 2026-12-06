@@ -37,7 +37,7 @@ ci-dessous peuvent y être essayées.
   (le dossier contient le fichier `Name.oecproj` avec le nom, le format de fichier,
   l'ID du projet et les normes, `project.json`, les dossiers `pages`, `data`, `documents`
   pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
-  un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`).
+  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement, modèle de page et calque dans `library/general/<kind>/`).
   Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
   nouveau dossier. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs

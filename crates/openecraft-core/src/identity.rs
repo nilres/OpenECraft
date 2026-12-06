@@ -2,7 +2,7 @@
 //! listed, the ids of the devices (named by their tags), the client of a working copy.
 
 use crate::model::Project;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -51,7 +51,10 @@ impl Project {
     /// over.
     pub(crate) fn device_ids_current(&self) -> bool {
         let tags = self.device_tags();
-        tags.len() == self.names.keys().filter(|t| crate::model::names::lost_rows(t).is_empty()).count() && tags.iter().all(|t| self.names.contains_key(*t)) && !self.has_dead_rows() && self.structure_ids_current()
+        tags.len() == self.names.keys().filter(|t| crate::model::names::lost_rows(t).is_empty()).count()
+            && tags.iter().all(|t| self.names.contains_key(*t))
+            && !self.has_dead_rows()
+            && self.structure_ids_current()
     }
 
     /// Whether property rows of objects that are gone are left (see [`Project::sync_device_ids`]).
@@ -91,6 +94,97 @@ impl Project {
             let live = self.live_ids();
             let known: BTreeSet<_> = self.property_rows.props().into_iter().filter(|p| crate::schema::Schema::of(self).by_id(*p).is_some()).collect();
             self.property_rows.retain_objects(|id| live.contains(&id), |p| known.contains(&p));
+        }
+    }
+
+    /// The keys of the library items by kind, as the library files of a project folder
+    /// name them (`storage::library`): one item of a kind per key.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 12] {
+        fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
+            list.iter().map(key).filter(|k| !k.is_empty()).collect()
+        }
+        let (forms, db) = (&self.forms, &self.property_db);
+        [
+            ("part", names(&self.parts, |p| &p.number)),
+            ("symbol", names(&self.symbols[..], |s| &s.key)),
+            ("title_block", names(&forms.title_blocks, |f| &f.name)),
+            ("plot_frame", names(&forms.frames, |f| &f.name)),
+            ("macro", names(&self.layout.macros, |m| &m.name)),
+            ("report_scheme", names(&forms.schemes, |s| &s.name)),
+            ("property_scheme", names(&db.schemes, |s| &s.name)),
+            ("function_definition", names(&db.functions, |f| &f.key)),
+            ("property", names(&db.properties, |p| &p.key)),
+            ("table", names(&db.replacements, |t| &t.name)),
+            ("page_template", names(&self.page_templates, |t| &t.name)),
+            ("layer", names(&self.layers, |l| &l.name)),
+        ]
+    }
+
+    /// Whether every library item has its own hidden id and no id is left over.
+    fn library_ids_current(&self) -> bool {
+        let mut seen = BTreeSet::new();
+        let mut kinds = 0;
+        for (kind, keys) in self.library_keys() {
+            if keys.is_empty() {
+                continue;
+            }
+            kinds += 1;
+            let Some(ids) = self.library_ids.get(kind) else { return false };
+            if !keys.iter().all(|k| ids.contains_key(*k)) || ids.len() != keys.iter().collect::<BTreeSet<_>>().len() || !ids.values().all(|id| !id.is_empty() && seen.insert(id.as_str())) {
+                return false;
+            }
+        }
+        kinds == self.library_ids.len()
+    }
+
+    /// Gives every library item without one a hidden id (a UUIDv7) and drops the ids of
+    /// items that are gone. When the keys of a kind lost one key and gained one since
+    /// the last call, that is a rename: the id goes along. An id two items share stays
+    /// with the first. Called where an edit is committed ([`Project::follow_library_ids`]),
+    /// not when a project is read or built: an item without an id is written with the id
+    /// derived from its key (`storage::library`), so the files of a project stay the same
+    /// until its items are added, removed or renamed.
+    /// shortcut: a rename is told from the keys alone (one gone, one new); the typed ops of 3.5 carry the id instead
+    pub fn sync_library_ids(&mut self) {
+        if self.library_ids_current() {
+            return;
+        }
+        let mut old = std::mem::take(&mut self.library_ids);
+        let mut used = BTreeSet::new();
+        let mut out = BTreeMap::new();
+        for (kind, keys) in self.library_keys() {
+            let mut ids = old.remove(kind).unwrap_or_default();
+            let keys: BTreeSet<&str> = keys.into_iter().collect();
+            if keys.is_empty() {
+                continue;
+            }
+            let gone: Vec<String> = ids.keys().filter(|k| !keys.contains(k.as_str())).cloned().collect();
+            let new: Vec<&str> = keys.iter().filter(|k| !ids.contains_key(**k)).copied().collect();
+            if let ([gone], [new]) = (&gone[..], &new[..]) {
+                if let Some(id) = ids.remove(gone) {
+                    ids.insert((*new).to_string(), id);
+                }
+            }
+            let mut kept = BTreeMap::new();
+            for key in keys {
+                let id = ids.remove(key).filter(|id| !id.is_empty() && !used.contains(id)).unwrap_or_else(crate::uuid::v7);
+                used.insert(id.clone());
+                kept.insert(key.to_string(), id);
+            }
+            out.insert(kind.to_string(), kept);
+        }
+        self.library_ids = out;
+    }
+
+    /// [`Project::sync_library_ids`] after an edit from `before`, when it added, removed or
+    /// renamed library items: an edit of their content alone leaves the ids as they are,
+    /// so that a project read with the ids derived from the keys keeps its files.
+    pub fn follow_library_ids(&mut self, before: &Project) {
+        if !self.library_ids.is_empty() && self.library_ids_current() {
+            return;
+        }
+        if self.library_ids != before.library_ids || self.library_keys() != before.library_keys() {
+            self.sync_library_ids();
         }
     }
 

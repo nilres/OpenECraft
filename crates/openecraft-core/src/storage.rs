@@ -148,6 +148,15 @@ struct Index {
     project: Fields,
 }
 
+/// Calls `f` with the fields of the project that the index `content` holds and returns
+/// the index with them as `f` left them (`storage::library`: the ids and the layers of
+/// the library items).
+pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String, Raw>) -> Result<T, String>) -> Result<(Vec<u8>, T), String> {
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    let out = f(&mut index.project)?;
+    Ok((canonical(&index)?, out))
+}
+
 /// The files [`split_since`] left out: they are as the project before has them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Kept {
@@ -217,6 +226,10 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
+    if let Some(last) = last.filter(|last| last.library_ids != prj.library_ids) {
+        let other = library::fields_with_other_ids(&last.library_ids, &prj.library_ids);
+        kept.fields.retain(|field| !other.contains(field));
+    }
     if upgrade {
         // The rows of the files are not those of `last`: written again, joined rows included, and
         // so are the files of the report blocks and pre-planning, which name them too.

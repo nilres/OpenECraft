@@ -751,6 +751,8 @@ impl Session {
             self.prj.legacy_writes += u64::from(named.is_none());
             let (prj, pages) = (&mut self.prj.project, named.as_deref());
             prj.sync_device_ids();
+            // Library items added, removed or renamed get and keep their ids (a rename takes its id along).
+            prj.follow_library_ids(committed);
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             self.structure_kept.extend(kept);
             // New cables leaving an enclosure get their cable glands.
