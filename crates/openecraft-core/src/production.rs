@@ -709,7 +709,7 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
         }
     }
     let mut out = String::new();
-    crate::dxf::header(&mut out, &layers);
+    crate::dxf_header::header(&mut out, &layers);
     out.push_str("0\nSECTION\n2\nENTITIES\n");
     let pt = |out: &mut String, code: u16, q: P| {
         let _ = write!(out, "{}\n{:.3}\n{}\n{:.3}\n{}\n0.0\n", code, q.x, code + 10, fh - q.y, code + 20);

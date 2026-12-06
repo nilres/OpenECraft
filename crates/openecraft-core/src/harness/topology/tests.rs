@@ -1,3 +1,4 @@
+use crate::analysis::Analysis;
 use super::*;
 use crate::harness::wires;
 use crate::sample::demo_project;

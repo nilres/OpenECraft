@@ -7,7 +7,6 @@
 
 use crate::model::{natural_cmp, Project};
 use crate::netlist::{pin_designation, PinRef};
-use crate::analysis::Analysis;
 use std::collections::{BTreeSet, HashSet};
 pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 
@@ -134,32 +133,45 @@ pub fn keep_assigned(prj: &Project, assigned: &HashSet<[String; 2]>, pins: Vec<P
     out
 }
 
+/// What the harness functions read of the analysis of the project
+/// (`openecraft_core::analysis::Analysis`).
+pub trait Wired {
+    /// The connections of the wiring list.
+    fn connections(&self) -> &[crate::netlist::Connection];
+    /// The netlist with the terminals open.
+    fn open(&self) -> &crate::netlist::Netlist;
+    /// The wires routed in the panel layout.
+    fn wiring(&self) -> &[crate::panel::RoutedWire];
+    /// The 3D routing of the cables.
+    fn routing(&self) -> &crate::routing3d::Routing;
+}
+
 /// Assigned connections that do not exist in the schematic (any more): (harness, ends).
-pub fn stale(prj: &Project, an: &Analysis) -> Vec<(String, [String; 2])> {
-    let existing: Vec<[String; 2]> = an.connections.iter().map(|c| key(&pin_designation(prj, c.a), &pin_designation(prj, c.b))).collect();
+pub fn stale(prj: &Project, an: &dyn Wired) -> Vec<(String, [String; 2])> {
+    let existing: Vec<[String; 2]> = an.connections().iter().map(|c| key(&pin_designation(prj, c.a), &pin_designation(prj, c.b))).collect();
     prj.harnesses
         .iter()
         .flat_map(|h| h.connections.iter().filter(|c| !existing.iter().any(|e| *c == e)).map(|c| (h.tag.clone(), texts(c))))
         .collect()
 }
 
-/// Connections (indices into `an.connections`) whose two ends both lie on end
+/// Connections (indices into `an.connections()`) whose two ends both lie on end
 /// points of the given wires of a page: selecting the wires between two devices
 /// selects their connection.
-pub fn connections_at(prj: &Project, an: &Analysis, page: usize, wires: &BTreeSet<u64>) -> Vec<usize> {
+pub fn connections_at(prj: &Project, an: &dyn Wired, page: usize, wires: &BTreeSet<u64>) -> Vec<usize> {
     let ends: Vec<crate::geom::P> = prj.pages[page].wires.iter().filter(|w| wires.contains(&w.id)).flat_map(|w| [w.a, w.b]).collect();
     let pos = |pin: PinRef| {
         let s = &prj.pages[pin.page].symbols[pin.sym];
         prj.symbol(&s.sym).map(|d| d.pin_world(pin.pin, s.pos, s.rot, s.mirror))
     };
     let touched = |pin: PinRef| pin.page == page && pos(pin).map(|q| ends.iter().any(|e| e.same(q))).unwrap_or(false);
-    (0..an.connections.len()).filter(|&i| touched(an.connections[i].a) && touched(an.connections[i].b)).collect()
+    (0..an.connections().len()).filter(|&i| touched(an.connections()[i].a) && touched(an.connections()[i].b)).collect()
 }
 
-/// Connections of the net a wire belongs to (indices into `an.connections`).
-pub fn connections_of_wire(an: &Analysis, wire: u64) -> Vec<usize> {
-    let Some(net) = an.open.wire_net.get(&wire).map(|&n| &an.open.nets[n]) else { return Vec::new() };
-    (0..an.connections.len()).filter(|&i| net.pins.contains(&an.connections[i].a) && net.pins.contains(&an.connections[i].b)).collect()
+/// Connections of the net a wire belongs to (indices into `an.connections()`).
+pub fn connections_of_wire(an: &dyn Wired, wire: u64) -> Vec<usize> {
+    let Some(net) = an.open().wire_net.get(&wire).map(|&n| &an.open().nets[n]) else { return Vec::new() };
+    (0..an.connections().len()).filter(|&i| net.pins.contains(&an.connections()[i].a) && net.pins.contains(&an.connections()[i].b)).collect()
 }
 
 /// One wire of a harness.
@@ -203,16 +215,16 @@ pub fn joined(e: &(String, String)) -> String {
 }
 
 /// Wires of a harness, in wire number order.
-pub fn wires(prj: &Project, an: &Analysis, tag: &str) -> Vec<HarnessWire> {
+pub fn wires(prj: &Project, an: &dyn Wired, tag: &str) -> Vec<HarnessWire> {
     let default = prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.length * 1000.0).unwrap_or(0.0);
     let mut v: Vec<HarnessWire> = an
-        .connections
+        .connections()
         .iter()
         .filter(|c| c.harness == tag)
         .map(|c| {
             let (from, to) = (end(prj, c.a), end(prj, c.b));
             let (fa, fb) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
-            let routed = an.wiring.iter().find(|w| (w.from == fa && w.to == fb) || (w.from == fb && w.to == fa)).map(|w| w.length);
+            let routed = an.wiring().iter().find(|w| (w.from == fa && w.to == fb) || (w.from == fb && w.to == fa)).map(|w| w.length);
             HarnessWire {
                 number: c.number.clone(),
                 from,

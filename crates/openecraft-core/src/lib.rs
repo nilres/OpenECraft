@@ -22,6 +22,7 @@ pub mod cabledef;
 pub mod conndef;
 pub mod device_boxes;
 pub mod dxf;
+pub mod dxf_header;
 pub mod electrical;
 pub mod electrofluid;
 pub mod emc;
