@@ -460,3 +460,47 @@ fn a_hidden_pane_shows_on_hover_and_hides_when_the_pointer_leaves() {
     peek.frame(at(5.0));
     assert_eq!(peek.pane(), Some(pane));
 }
+
+#[test]
+fn a_pane_moved_out_of_its_area_hides_to_the_edge_it_sat_at_and_docks_back_there() {
+    let mut tree = default_tree();
+    // The user dragged the properties among the navigator tabs on the left.
+    close(&mut tree, Pane::Properties);
+    assert!(add_beside(&mut tree, Pane::Navigator(LeftTab::Pages), Pane::Properties));
+    assert_eq!(edge_at(&tree, Pane::Properties), Some(Edge::Left));
+    let mut hidden = Hidden::default();
+    assert!(hidden.hide(&mut tree, Pane::Properties));
+    assert_eq!(hidden.edge_of(Pane::Properties), Some(Edge::Left));
+    tree.simplify(&egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() });
+    assert!(hidden.restore(&mut tree, Pane::Properties));
+    let props = find(&tree, Pane::Properties).unwrap();
+    let pages = find(&tree, Pane::Navigator(LeftTab::Pages)).unwrap();
+    assert_eq!(tree.tiles.parent_of(props), tree.tiles.parent_of(pages), "back among the navigator tabs");
+
+    // Alone in its tabs: back below the Insert center, where it was.
+    let mut tree = default_tree();
+    assert_eq!(edge_at(&tree, Pane::Properties), Some(Edge::Right));
+    assert!(hidden.hide(&mut tree, Pane::Properties));
+    tree.simplify(&egui_tiles::SimplificationOptions { all_panes_must_have_tabs: true, ..Default::default() });
+    assert!(hidden.restore(&mut tree, Pane::Properties));
+    let props_tabs = tree.tiles.parent_of(find(&tree, Pane::Properties).unwrap()).unwrap();
+    let library_tabs = tree.tiles.parent_of(find(&tree, Pane::Library).unwrap()).unwrap();
+    let column = tree.tiles.parent_of(props_tabs).unwrap();
+    assert_eq!(tree.tiles.parent_of(library_tabs), Some(column));
+    match tree.tiles.get(column) {
+        Some(Tile::Container(Container::Linear(l))) => {
+            assert_eq!(l.dir, LinearDir::Vertical);
+            assert_eq!(l.children, vec![library_tabs, props_tabs]);
+        }
+        other => panic!("{other:?}"),
+    }
+
+    // The place is gone: where it opens.
+    let mut tree = default_tree();
+    let mut hidden = Hidden::default();
+    assert!(hidden.hide(&mut tree, Pane::Library), "it goes back above the properties");
+    assert!(hidden.hide(&mut tree, Pane::Properties));
+    assert!(hidden.restore(&mut tree, Pane::Library));
+    assert!(find(&tree, Pane::Library).is_some());
+    assert_eq!(edge_at(&tree, Pane::Library), Some(Edge::Right));
+}

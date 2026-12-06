@@ -914,6 +914,8 @@ impl App {
         app.assistant.load_secrets(&cc.egui_ctx);
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
+        // A stored tree that could not be read is the default one, which has them.
+        app.shell.hidden.tidy(&app.dock);
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();

@@ -337,7 +337,7 @@ impl App {
             self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
         } else {
             // A pane docked in the workspace switched to is shown there only.
-            self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none());
+            self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none() && !self.shell.hidden.contains(*p));
         }
         let idx = std::mem::take(&mut self.session.index);
         let screen = ctx.content_rect();

@@ -124,7 +124,8 @@ impl App {
     /// The Properties pane with the routing of the next connection symbol, shown again
     /// when it was closed, without taking the keyboard from the page.
     pub(super) fn show_symbol_tool_properties(&mut self) {
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) {
+        // Hidden to an edge it stays there: the user shows it from its tab.
+        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) || self.shell.hidden.contains(Pane::Properties) {
             return;
         }
         let active = self.active_pane;

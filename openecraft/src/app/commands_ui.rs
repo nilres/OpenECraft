@@ -1007,7 +1007,12 @@ impl App {
             && ctx.memory(|m| m.top_modal_layer().is_none())
             && ctx.input(|i| i.key_pressed(Key::Escape) && i.modifiers.is_none());
         let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
-        if self.dialogs.begin(esc, &order) {
+        // The hidden pane shown over the dock is on top of the dialogs while it is shown.
+        let peek = esc && self.peek_escape(&order);
+        if peek {
+            ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        }
+        if self.dialogs.begin(esc && !peek, &order) {
             ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         }
         if self.recording.is_some() {

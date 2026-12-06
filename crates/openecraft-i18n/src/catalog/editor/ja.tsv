@@ -1027,6 +1027,7 @@ Hide the Discord button (shown again in Settings › Appearance)	Discord ボタ�
 Hide the details, the buttons and the note	詳細、ボタン、メモを隠す
 Hide the groups you do not need and put the commands you use most into own groups.	不要なグループを非表示にし、よく使うコマンドを独自のグループにまとめます。
 Hide the levels below	下位の階層を隠す
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	アクティブなペインをウィンドウの端のタブに隠します。ポインターがタブの上にある間、ペインが表示されます
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
@@ -1875,6 +1876,7 @@ Put into the schematic	回路図に入れる
 Put into the vault	Vault に格納
 Put the pane back into the main window	ペインをメインウィンドウに戻します
 Put the pane back into the workspace	ペインをワークスペースに戻す
+Puts a pane hidden to an edge back into the workspace	端に隠したペインをワークスペースに戻します
 Puts every device of the simulation back to rest and its time to zero	シミュレーションのすべてのデバイスを初期状態に戻し、時間をゼロに戻します
 Puts the project into the folder it was opened from	プロジェクトを開いたフォルダーにプロジェクトを格納します
 Quick guide	クイックガイド

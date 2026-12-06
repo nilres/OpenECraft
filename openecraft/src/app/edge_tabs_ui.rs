@@ -8,6 +8,11 @@ use crate::dock::{Edge, PeekInput};
 /// Width of the strip of edge tabs.
 const STRIP: f32 = 22.0;
 
+/// The layer of the hidden pane shown over the dock.
+pub(super) fn peek_id() -> egui::Id {
+    egui::Id::unique("edge_peek")
+}
+
 impl App {
     /// The pane Hide pane to edge hides: the active pane, if it is docked and no document.
     pub(super) fn hide_target(&self) -> Option<Pane> {
@@ -27,6 +32,16 @@ impl App {
         }
     }
 
+    /// Esc closes the hidden pane shown when it is above every window (`order`: the
+    /// windows from the bottom up); `true` if it did.
+    pub(super) fn peek_escape(&mut self, order: &[egui::Id]) -> bool {
+        let on_top = self.peek.pane().is_some() && order.last() == Some(&peek_id());
+        if on_top {
+            self.peek.close();
+        }
+        on_top
+    }
+
     pub(super) fn dock_hidden(&mut self, pane: Pane) {
         self.peek.close();
         if self.shell.hidden.restore(&mut self.dock, pane) {
@@ -38,10 +53,6 @@ impl App {
     pub(super) fn edge_tabs(&mut self, ui: &mut egui::Ui) -> PeekInput {
         let mut input = PeekInput::default();
         if self.peek.pane().is_some_and(|p| !self.shell.hidden.contains(p)) {
-            self.peek.close();
-        }
-        // Before the panes, which would take the key.
-        if self.peek.pane().is_some() && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape)) {
             self.peek.close();
         }
         let mut dock = None;
@@ -57,8 +68,13 @@ impl App {
             };
             let frame = egui::Frame::NONE.fill(ui.visuals().panel_fill).inner_margin(1);
             panel.exact_size(STRIP).resizable(false).frame(frame).show(ui, |ui| {
-                let layout = if edge == Edge::Bottom { egui::Layout::left_to_right(egui::Align::Center) } else { egui::Layout::top_down(egui::Align::Center) };
-                ui.with_layout(layout, |ui| {
+                // Many or long tabs scroll along the strip (the wheel, without a bar).
+                let (scroll, layout) = match edge {
+                    Edge::Bottom => (egui::ScrollArea::horizontal(), egui::Layout::left_to_right(egui::Align::Center)),
+                    _ => (egui::ScrollArea::vertical(), egui::Layout::top_down(egui::Align::Center)),
+                };
+                let scroll = scroll.id_salt(("edge_tabs", edge)).auto_shrink(false).scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden);
+                scroll.show(ui, |ui| ui.with_layout(layout, |ui| {
                     for pane in panes {
                         let r = self.edge_tab(ui, pane, edge);
                         if r.clicked() {
@@ -74,7 +90,7 @@ impl App {
                             }
                         });
                     }
-                });
+                }));
             });
         }
         if let Some(p) = dock {
@@ -114,7 +130,7 @@ impl App {
 
     /// The hidden pane shown over the dock, anchored to its edge.
     pub(super) fn edge_peek(&mut self, ctx: &egui::Context, idx: &Index, mut input: PeekInput) {
-        let id = egui::Id::unique("edge_peek");
+        let id = peek_id();
         let shown = self.peek.pane().is_some();
         let pointer = ctx.pointer_hover_pos();
         let last = ctx.memory(|m| m.area_rect(id));
@@ -169,3 +185,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
