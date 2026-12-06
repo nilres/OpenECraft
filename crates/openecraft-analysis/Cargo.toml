@@ -20,7 +20,3 @@ openecraft-session = { path = "../openecraft-session" }
 [[bench]]
 name = "speed"
 harness = false
-
-[[bench]]
-name = "storage"
-harness = false

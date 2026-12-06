@@ -23,3 +23,7 @@ testkit = []
 
 [dev-dependencies]
 png = "0.18"
+
+[[bench]]
+name = "storage"
+harness = false
