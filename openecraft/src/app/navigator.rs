@@ -71,14 +71,14 @@ impl App {
                             (None, None)
                         }
                         PageAction::Run(i, cmd) => {
-                            self.goto(i, 0);
+                            self.goto_page(i, 0);
                             self.run(&ui.ctx().clone(), cmd);
                             (None, None)
                         }
                         PageAction::None => (None, None),
                     };
                     if let Some(i) = goto {
-                        self.goto(i, 0);
+                        self.goto_page(i, 0);
                     }
                     if let Some((target, release)) = lock_action {
                         if release {

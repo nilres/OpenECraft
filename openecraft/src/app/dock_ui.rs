@@ -4,6 +4,7 @@
 
 use super::*;
 use crate::dock::{self, Pane, ToolPane};
+use crate::page_views::Place;
 
 /// What the pane menu of a tab bar asked for.
 pub(super) enum PaneRequest {
@@ -396,7 +397,8 @@ impl App {
     /// The content of a pane.
     pub(super) fn pane_content(&mut self, ui: &mut egui::Ui, pane: Pane, idx: &Index) {
         // Clicks make a pane the active one: keys go to the document worked in.
-        if ui.input(|i| i.pointer.any_pressed()) && ui.rect_contains_pointer(ui.max_rect()) {
+        let pressed = ui.input(|i| i.pointer.any_pressed()) && ui.rect_contains_pointer(ui.max_rect());
+        if pressed {
             self.active_pane = Some(pane);
             self.focus_pane = None;
             if pane.is_document() {
@@ -407,7 +409,12 @@ impl App {
             ui.painter().rect_stroke(ui.max_rect().shrink(1.0), 2.0, ui.visuals().selection.stroke, egui::StrokeKind::Inside);
         }
         match pane {
-            Pane::Page | Pane::Project(_) => self.page_pane(ui, idx),
+            Pane::Page | Pane::PageView(_) => {
+                let back = self.enter_page_view(pane, pressed);
+                self.page_pane(ui, idx);
+                self.leave_page_view(back);
+            }
+            Pane::Project(_) => self.page_pane(ui, idx),
             Pane::LayoutView => self.layout_view_pane(ui),
             Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
             pane => {
@@ -423,7 +430,7 @@ impl App {
                         Pane::LayoutProperties => self.layout_properties_pane(ui),
                         Pane::WiringChecklist => self.wiring_checklist_pane(ui),
                         Pane::Tool(t) => self.tool_pane(ui, t),
-                        Pane::Page | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
+                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
                     }
                 });
             }
@@ -564,7 +571,7 @@ impl App {
                     self.export(&ctx, name, filter, content);
                 }
                 if let Some(pi) = out.jump {
-                    self.goto(pi, 0);
+                    self.goto_page(pi, 0);
                 }
                 if let Some(hit) = out.review {
                     self.review_ui.selected = Some(hit);
@@ -587,7 +594,7 @@ impl App {
                 }
             }
             T::Process => {
-                let out = super::process_ui::process_pane(&mut self.session, &mut self.process_ui, ui);
+                let out = super::process_ui::process_pane(&mut self.session, &self.plugins, &mut self.process_ui, ui);
                 if let Some(k) = out.report {
                     self.report_kind = k;
                     self.show_reports = true;
@@ -679,6 +686,10 @@ impl App {
         match pane {
             // The page tabs below name the page.
             Pane::Page => tr("Page").into(),
+            Pane::PageView(n) => match self.view_page_name(n) {
+                name if name.is_empty() => tr("Second page").into(),
+                name => tr_fmt!("Page {}", name).into(),
+            },
             Pane::Project(n) => self.project_label(n).into(),
             Pane::Properties => tr("Properties").into(),
             Pane::Navigator(LeftTab::Check) => {
@@ -704,7 +715,7 @@ impl App {
     }
 
     /// The page being edited, with the page tabs above it.
-    fn page_pane(&mut self, ui: &mut egui::Ui, idx: &Index) {
+    pub(super) fn page_pane(&mut self, ui: &mut egui::Ui, idx: &Index) {
         let ctx = ui.ctx().clone();
         self.page_tabs_bar(ui);
         let page = self.session.page;
@@ -787,6 +798,9 @@ impl App {
         let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
         let mut goto = None;
         let mut close = None;
+        let mut second = None;
+        let mut freeze = false;
+        let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             for &id in &self.page_tabs {
@@ -809,6 +823,25 @@ impl App {
                         self.page_props = Some(i);
                         ui.close();
                     }
+                    ui.separator();
+                    if icons::text_button(ui, Icon::SplitRight, tr("Second page on the right")).clicked() {
+                        second = Some((Place::Right, id));
+                        ui.close();
+                    }
+                    if icons::text_button(ui, Icon::SplitDown, tr("Second page below")).clicked() {
+                        second = Some((Place::Below, id));
+                        ui.close();
+                    }
+                    if own_windows && icons::text_button(ui, Icon::Float, tr("Open in new window")).on_hover_text(tr("Shows the page as a second page in a window of its own, to move to another monitor")).clicked() {
+                        second = Some((Place::Window, id));
+                        ui.close();
+                    }
+                    let mut on = frozen;
+                    if ui.checkbox(&mut on, tr("Freeze page")).clicked() {
+                        freeze = true;
+                        ui.close();
+                    }
+                    ui.separator();
                     if self.page_tabs.len() > 1 && ui.button(tr("Close page tab")).clicked() {
                         close = Some(id);
                         ui.close();
@@ -822,10 +855,22 @@ impl App {
                 if icons::button(ui, Icon::Plus, tr("New schematic page")).clicked() {
                     self.add_page(PageKind::Schematic);
                 }
+                if self.current == crate::projects::MAIN {
+                    let tip = tr("Freeze page: cross references and jumps from the navigators open their target in a second page");
+                    if icons::toggle_button(ui, Icon::Pin, tip, frozen).clicked() {
+                        freeze = true;
+                    }
+                }
             });
         });
+        if freeze {
+            self.toggle_freeze();
+        }
+        if let Some((place, id)) = second {
+            self.open_second_page(place, id);
+        }
         if let Some(i) = goto {
-            self.goto(i, 0);
+            self.goto_page(i, 0);
         }
         if let Some(id) = close {
             self.close_page_tab(id);

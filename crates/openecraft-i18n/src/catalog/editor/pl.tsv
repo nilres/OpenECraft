@@ -517,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Kolejne adresy od 
 Contact image	Obraz styków
 Contact image of coils and overload relays	Obraz styków cewek i przekaźników termicznych
 Contact image placed by hand	Obraz styków umieszczony ręcznie
+Contacts with connection points	Styki z punktami połączeń
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Zawartość nieaktywnej opcji jest ukryta: nie jest rysowana, oceniana, raportowana ani eksportowana.
 Context	Kontekst
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
@@ -561,6 +562,7 @@ Created {} as a copy of {} and opened it	Utworzono {} jako kopię {} i otwarto
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Tworzy na serwerze nowy projekt z zapisanego stanu tego projektu; najpierw ustalasz jego nazwę i właściwości
 Creating {} as a copy of {}…	Tworzenie {} jako kopii {}…
 Cross references…	Odsyłacze…
+Cross with cross references	Krzyż z odsyłaczami
 Cross-select mode	Tryb wyboru krzyżowego
 Cross-select mode off	Tryb wyboru krzyżowego wyłączony
 Cross-select mode on: the schematic and the panel layout select the same	Tryb wyboru krzyżowego włączony: schemat i zabudowa szafy zaznaczają to samo
@@ -964,6 +966,8 @@ Freestanding PV array {}: {} modules	Naziemne pole PV {}: {} modułów
 Freestanding PV array {}: {} modules, {} kWp	Naziemne pole PV {}: {} modułów, {} kWp
 Freestanding PV arrays	Naziemne pola PV
 Freeze all routes	Zamroź wszystkie trasy
+Freeze page	Zablokuj stronę
+Freeze page: cross references and jumps from the navigators open their target in a second page	Zablokuj stronę: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Freeze route	Zamroź trasę
 From / to	Od / do
 From a template file…	Z pliku szablonu…
@@ -1198,6 +1202,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Zachowaj podstrony (3.a, 3.1) prz
 Keep the degree of protection	Zachowaj stopień ochrony
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Kept changes	Zachowane zmiany
 Key tips of the ribbon	Klawisze dostępu wstążki
 Key: {}	Klucz: {}
@@ -2204,6 +2209,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Wyszu
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Przeszukaj serwer artykułów według katalogu, grupy produktów i danych technicznych, dodaj artykuły i sprawdź bazę danych pod kątem aktualizacji
 Search…	Szukaj…
 Second channel	Drugi kanał
+Second page	Druga strona
+Second page below	Druga strona poniżej
+Second page in new window	Druga strona w nowym oknie
+Second page on the right	Druga strona po prawej
 Seconds from a change to its automatic save (10 to 600)	Sekundy od zmiany do jej automatycznego zapisu (od 10 do 600)
 Section properties	Właściwości sekcji
 Section properties…	Właściwości sekcji…
@@ -2311,10 +2320,14 @@ Shown instead of the measured value	Wyświetlane zamiast zmierzonej wartości
 Shown now: {}	Teraz pokazywane: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Pokazywane na stronie tytułowej i przez elementy obrazu tabliczek, które pokazują logo projektu
 Shows	Pokazuje
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Pokazuje drugą stronę projektu pod stroną, z własnym powiększeniem; wstążka działa na ostatnio klikniętej stronie
+Shows a second page of the project in a window of its own, to move to another monitor	Pokazuje drugą stronę projektu we własnym oknie, które można przenieść na inny monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Pokazuje drugą stronę projektu na prawo od strony, z własnym powiększeniem; wstążka działa na ostatnio klikniętej stronie
 Shows it in the other view: the panel layout or the schematic	Pokazuje je w drugim widoku: w zabudowie szafy lub na schemacie
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Pokazuje widok 3D zabudowy szafy we własnym oknie, które można przenieść na inny monitor i zmaksymalizować
 Shows the differences of your version to the open project; selected ones can be taken over	Pokazuje różnice Twojej wersji względem otwartego projektu; wybrane można przejąć
 Shows the page and the 3D view side by side in this workspace	Pokazuje stronę i widok 3D obok siebie w tym obszarze roboczym
+Shows the page as a second page in a window of its own, to move to another monitor	Pokazuje stronę jako drugą stronę we własnym oknie, które można przenieść na inny monitor
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Pokazuje właściwości zapisane na serwerze projektów; zmieniasz je tutaj, jeśli masz do tego prawo i nikt nie zablokował danych projektu
 Shows the window in use full screen; F11 again ends it	Pokazuje używane okno na pełnym ekranie; ponowne F11 to kończy
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Ściany boczne, ściana tylna, dach i dno widziane z zewnątrz: wentylatory, dławiki kablowe, wycięcia
@@ -2549,6 +2562,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
+The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The point's coordinates in the coordinate reference system	Współrzędne punktu w układzie odniesienia współrzędnych
 The post; its accessories are the table beams, rails and clamps	Słup; jego akcesoria to belki stołu, szyny i zaciski

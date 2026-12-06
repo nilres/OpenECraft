@@ -525,6 +525,7 @@ Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoi
 Contact image	Kosketinkuvio
 Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
+Contacts with connection points	Koskettimet liitäntäpisteineen
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Ei-aktiivisen vaihtoehdon sisältö on piilotettu: sitä ei piirretä, arvioida, raportoida eikä viedä.
 Context	Konteksti
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
@@ -570,6 +571,7 @@ Created {} as a copy of {} and opened it	{} luotiin projektin {} kopiona ja avat
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Luo palvelimelle uuden projektin tämän projektin tallennetusta tilasta; määrität ensin sen nimen ja ominaisuudet
 Creating {} as a copy of {}…	Luodaan {} projektin {} kopiona…
 Cross references…	Ristiviittaukset…
+Cross with cross references	Risti ristiviittauksineen
 Cross-select mode	Ristivalintatila
 Cross-select mode off	Ristivalintatila pois
 Cross-select mode on: the schematic and the panel layout select the same	Ristivalintatila päällä: kaavio ja kaappiasennus valitsevat saman
@@ -975,6 +977,8 @@ Freestanding PV array {}: {} modules	Maa-asennettu aurinkopaneelikenttä {}: {} 
 Freestanding PV array {}: {} modules, {} kWp	Maa-asennettu aurinkopaneelikenttä {}: {} moduulia, {} kWp
 Freestanding PV arrays	Maa-asennetut aurinkopaneelikentät
 Freeze all routes	Lukitse kaikki reitit
+Freeze page	Lukitse sivu
+Freeze page: cross references and jumps from the navigators open their target in a second page	Lukitse sivu: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Freeze route	Lukitse reitti
 From / to	Mistä / mihin
 From a template file…	Mallitiedostosta…
@@ -1210,6 +1214,7 @@ Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -2227,6 +2232,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Etsi 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Hae osapalvelimelta luettelon, tuoteryhmän ja teknisten tietojen mukaan, lisää osia ja tarkista tietokannan päivitykset
 Search…	Hae…
 Second channel	Toinen kanava
+Second page	Toinen sivu
+Second page below	Toinen sivu alle
+Second page in new window	Toinen sivu uuteen ikkunaan
+Second page on the right	Toinen sivu oikealle
 Seconds from a change to its automatic save (10 to 600)	Sekunnit muutoksesta sen automaattiseen tallennukseen (10–600)
 Section properties	Osion ominaisuudet
 Section properties…	Osion ominaisuudet…
@@ -2334,10 +2343,14 @@ Shown instead of the measured value	Näytetään mitatun arvon sijaan
 Shown now: {}	Näytetään nyt: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Näytetään kansilehdellä ja niiden nimiöiden kuvaelementeissä, jotka näyttävät projektin logon
 Shows	Näyttää
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Näyttää projektin toisen sivun sivun alla omalla zoomauksellaan; valintanauha toimii viimeksi napsautetulla sivulla
+Shows a second page of the project in a window of its own, to move to another monitor	Näyttää projektin toisen sivun omassa ikkunassaan, jonka voi siirtää toiselle näytölle
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Näyttää projektin toisen sivun sivun oikealla puolella omalla zoomauksellaan; valintanauha toimii viimeksi napsautetulla sivulla
 Shows it in the other view: the panel layout or the schematic	Näyttää sen toisessa näkymässä: kaappiasennuksessa tai kaaviossa
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Näyttää keskuksen asettelun 3D-näkymän omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Shows the differences of your version to the open project; selected ones can be taken over	Näyttää versiosi erot avoimeen projektiin; valitut voidaan ottaa käyttöön
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
+Shows the page as a second page in a window of its own, to move to another monitor	Näyttää sivun toisena sivuna omassa ikkunassaan, jonka voi siirtää toiselle näytölle
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Näyttää projektipalvelimelle tallennetut ominaisuudet; muutat niitä tässä, jos sinulla on oikeus eikä kukaan ole lukinnut projektin tietoja
 Shows the window in use full screen; F11 again ends it	Näyttää käytössä olevan ikkunan koko näytöllä; F11 uudelleen lopettaa sen
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sivuseinät, takaseinä, katto ja pohja ulkoa katsottuna: tuulettimet, kaapeliläpiviennit, aukot
@@ -2578,6 +2591,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
 The post; its accessories are the table beams, rails and clamps	Paalu; sen tarvikkeita ovat pöydän palkit, kiskot ja kiinnittimet

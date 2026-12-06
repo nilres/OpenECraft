@@ -517,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Löpande adresser 
 Contact image	Kontaktavbildning
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
+Contacts with connection points	Kontakter med anslutningspunkter
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
@@ -561,6 +562,7 @@ Created {} as a copy of {} and opened it	{} skapades som kopia av {} och öppnad
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Skapar ett nytt projekt på servern från det sparade läget för det här projektet; du anger först dess namn och egenskaper
 Creating {} as a copy of {}…	Skapar {} som kopia av {}…
 Cross references…	Korsreferenser…
+Cross with cross references	Kors med korsreferenser
 Cross-select mode	Korsmarkeringsläge
 Cross-select mode off	Korsmarkeringsläge av
 Cross-select mode on: the schematic and the panel layout select the same	Korsmarkeringsläge på: schemat och skåplayouten markerar samma sak
@@ -964,6 +966,8 @@ Freestanding PV array {}: {} modules	Markmonterat solcellsfält {}: {} moduler
 Freestanding PV array {}: {} modules, {} kWp	Markmonterat solcellsfält {}: {} moduler, {} kWp
 Freestanding PV arrays	Markmonterade solcellsfält
 Freeze all routes	Frys alla dragningar
+Freeze page	Lås sida
+Freeze page: cross references and jumps from the navigators open their target in a second page	Lås sida: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Freeze route	Frys dragning
 From / to	Från / till
 From a template file…	Från en mallfil…
@@ -1197,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med
 Keep the degree of protection	Behåll kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
@@ -2203,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Sök 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Sök på artikelservern efter katalog, produktgrupp och tekniska data, lägg till artiklar och kontrollera om databasen har uppdateringar
 Search…	Sök…
 Second channel	Andra kanalen
+Second page	Andra sida
+Second page below	Andra sida nedanför
+Second page in new window	Andra sida i nytt fönster
+Second page on the right	Andra sida till höger
 Seconds from a change to its automatic save (10 to 600)	Sekunder från en ändring till dess automatiska sparning (10 till 600)
 Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
@@ -2310,10 +2319,14 @@ Shown instead of the measured value	Visas i stället för det uppmätta värdet
 Shown now: {}	Visas nu: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Visas på försättsbladet och av bildelementen i namnrutor som visar projektets logotyp
 Shows	Visar
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Visar en andra sida av projektet under sidan, med egen zoom; menyfliksområdet arbetar på sidan som klickades senast
+Shows a second page of the project in a window of its own, to move to another monitor	Visar en andra sida av projektet i ett eget fönster som kan flyttas till en annan skärm
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Visar en andra sida av projektet till höger om sidan, med egen zoom; menyfliksområdet arbetar på sidan som klickades senast
 Shows it in the other view: the panel layout or the schematic	Visar den i den andra vyn: skåplayouten eller schemat
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Visar 3D-vyn av skåpslayouten i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Shows the differences of your version to the open project; selected ones can be taken over	Visar skillnaderna mellan din version och det öppna projektet; valda kan tas över
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
+Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidoväggar, bakvägg, tak och botten sedda utifrån: fläktar, kabelförskruvningar, urtag
@@ -2548,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
+The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The point's coordinates in the coordinate reference system	Punktens koordinater i referenssystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor

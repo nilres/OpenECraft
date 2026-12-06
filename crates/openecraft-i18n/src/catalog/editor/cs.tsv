@@ -517,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí a
 Contact image	Zrcadlo kontaktů
 Contact image of coils and overload relays	Zrcadlo kontaktů cívek a tepelných relé
 Contact image placed by hand	Zrcadlo kontaktů umístěno ručně
+Contacts with connection points	Kontakty s přípojnými body
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Obsah neaktivní volby je skrytý: nekreslí se, nevyhodnocuje, nevykazuje ani neexportuje.
 Context	Kontext
 Control point {} added to {}: routing again…	Průchozí bod {} přidán k {}: nové vedení…
@@ -561,6 +562,7 @@ Created {} as a copy of {} and opened it	{} vytvořen jako kopie {} a otevřen
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Vytvoří na serveru nový projekt z uloženého stavu tohoto projektu; nejprve nastavíte jeho název a vlastnosti
 Creating {} as a copy of {}…	Vytváření {} jako kopie {}…
 Cross references…	Křížové odkazy…
+Cross with cross references	Kříž s křížovými odkazy
 Cross-select mode	Režim křížového výběru
 Cross-select mode off	Režim křížového výběru vypnut
 Cross-select mode on: the schematic and the panel layout select the same	Režim křížového výběru zapnut: schéma a rozvržení rozváděče vybírají totéž
@@ -964,6 +966,8 @@ Freestanding PV array {}: {} modules	Pozemní FV pole {}: {} modulů
 Freestanding PV array {}: {} modules, {} kWp	Pozemní FV pole {}: {} modulů, {} kWp
 Freestanding PV arrays	Pozemní FV pole
 Freeze all routes	Zmrazit všechny trasy
+Freeze page	Zmrazit stránku
+Freeze page: cross references and jumps from the navigators open their target in a second page	Zmrazit stránku: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Freeze route	Zmrazit trasu
 From / to	Od / do
 From a template file…	Ze souboru šablony…
@@ -1197,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u
 Keep the degree of protection	Zachovat stupeň krytí
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
@@ -2203,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Vyhle
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Prohledávat server artiklů podle katalogu, skupiny produktů a technických údajů, přidávat artikly a kontrolovat aktualizace databáze
 Search…	Hledat…
 Second channel	Druhý kanál
+Second page	Druhá stránka
+Second page below	Druhá stránka dole
+Second page in new window	Druhá stránka v novém okně
+Second page on the right	Druhá stránka vpravo
 Seconds from a change to its automatic save (10 to 600)	Sekundy od změny do jejího automatického uložení (10 až 600)
 Section properties	Vlastnosti oddílu
 Section properties…	Vlastnosti oddílu…
@@ -2310,10 +2319,14 @@ Shown instead of the measured value	Zobrazí se místo naměřené hodnoty
 Shown now: {}	Nyní zobrazeno: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Zobrazuje se na titulním listu a v obrázkových prvcích razítek, které zobrazují logo projektu
 Shows	Zobrazuje
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Zobrazí druhou stránku projektu pod stránkou, s vlastním zvětšením; pás karet pracuje s naposledy kliknutou stránkou
+Shows a second page of the project in a window of its own, to move to another monitor	Zobrazí druhou stránku projektu ve vlastním okně, které lze přesunout na jiný monitor
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Zobrazí druhou stránku projektu vpravo od stránky, s vlastním zvětšením; pás karet pracuje s naposledy kliknutou stránkou
 Shows it in the other view: the panel layout or the schematic	Zobrazí jej v druhém pohledu: v rozvržení rozváděče nebo ve schématu
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Zobrazí 3D pohled rozvaděče ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Shows the differences of your version to the open project; selected ones can be taken over	Zobrazí rozdíly vaší verze oproti otevřenému projektu; vybrané lze převzít
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
+Shows the page as a second page in a window of its own, to move to another monitor	Zobrazí stránku jako druhou stránku ve vlastním okně, které lze přesunout na jiný monitor
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the window in use full screen; F11 again ends it	Zobrazí používané okno na celou obrazovku; opětovné F11 to ukončí
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Boční stěny, zadní stěna, střecha a dno při pohledu zvenku: ventilátory, kabelové vývodky, výřezy
@@ -2548,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
+The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The point's coordinates in the coordinate reference system	Souřadnice bodu v souřadnicovém referenčním systému
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky

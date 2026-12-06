@@ -88,6 +88,13 @@ fn cross_reference_settings() {
     assert!(run(&mut s, "set_cross_references", json!({ "contact_image_place": "top" })).is_err());
     let x = s.project().unwrap().xref.clone();
     assert_eq!((x.contact_image_devices, x.contact_image_place), (true, openecraft_core::model::ContactImagePlace::PageBottom));
+    // Issue #426: the contact image as a cross of references.
+    let x = run(&mut s, "set_cross_references", json!({})).unwrap();
+    assert_eq!(x["contact_image_form"].as_str(), Some("mirror"));
+    let x = run(&mut s, "set_cross_references", json!({ "contact_image_form": "cross" })).unwrap();
+    assert_eq!(x["contact_image_form"].as_str(), Some("cross"));
+    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "table" })).is_err());
+    assert_eq!(s.project().unwrap().xref.contact_image_form, openecraft_core::model::ContactImageForm::Cross);
 }
 
 #[test]

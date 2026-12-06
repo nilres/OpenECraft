@@ -386,6 +386,7 @@ Hose number prefix, e.g. H	Letkunumeroiden etuliite, esim. H
 Hoses / pipes: length in m	Letkut / putket: pituus metreinä
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Letkut / putket: väliaine (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; tyhjä = projektin oletus)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Letkut, fluidiverkot ja -ryhmät, sähkö-fluidilinkit ja PCT-piirit
+How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Miten kosketinkuviot piirretään: mirror (koskettimet liitäntäpisteineen, oletus) tai cross (ristiviittaukset sulkeutuvan ja avautuvan koskettimen alla)
 Hyperlink (URL)	Hyperlinkki (URL)
 IP address or bus address	IP-osoite tai väyläosoite
 IT system with distributed neutral	IT-järjestelmä jaetulla nollajohtimella

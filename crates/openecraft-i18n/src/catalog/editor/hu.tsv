@@ -517,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Egymást követő 
 Contact image	Érintkezőtükör
 Contact image of coils and overload relays	Tekercsek és hőkioldók érintkezőtükre
 Contact image placed by hand	Kézzel elhelyezett érintkezőtükör
+Contacts with connection points	Érintkezők csatlakozási pontokkal
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Az inaktív opció tartalma rejtve van: nem kerül megrajzolásra, kiértékelésre, kimutatásba vagy exportálásra.
 Context	Kontextus
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
@@ -561,6 +562,7 @@ Created {} as a copy of {} and opened it	{} létrehozva {} másolataként, és m
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Új projektet hoz létre a szerveren ennek a projektnek a mentett állapotából; előbb megadja a nevét és a tulajdonságait
 Creating {} as a copy of {}…	{} létrehozása {} másolataként…
 Cross references…	Kereszthivatkozások…
+Cross with cross references	Kereszt kereszthivatkozásokkal
 Cross-select mode	Kereszt-kijelölés mód
 Cross-select mode off	Kereszt-kijelölés mód ki
 Cross-select mode on: the schematic and the panel layout select the same	Kereszt-kijelölés mód be: a kapcsolási rajz és a szekrényelrendezés ugyanazt jelöli ki
@@ -964,6 +966,8 @@ Freestanding PV array {}: {} modules	{} szabadföldi PV-mező: {} modul
 Freestanding PV array {}: {} modules, {} kWp	{} szabadföldi PV-mező: {} modul, {} kWp
 Freestanding PV arrays	Szabadföldi PV-mezők
 Freeze all routes	Összes nyomvonal rögzítése
+Freeze page	Oldal rögzítése
+Freeze page: cross references and jumps from the navigators open their target in a second page	Oldal rögzítése: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Freeze route	Nyomvonal rögzítése
 From / to	Forrás / cél
 From a template file…	Sablonfájlból…
@@ -1197,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előz�
 Keep the degree of protection	A védettségi fokozat megtartása
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	A kulcs megőrzése a rendszer hitelesítőadat-tárolójában; különben a szerkesztő bezárásáig érvényes
 Keep this route when recalculating, as long as it is still possible	Újraszámításkor e nyomvonal megtartása, amíg lehetséges
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Helyben tartja az oldalt: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Kept changes	Megőrzött módosítások
 Key tips of the ribbon	A menüszalag gyorsbillentyűi
 Key: {}	Kulcs: {}
@@ -2203,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Új s
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Keresés az alkatrészszerveren katalógus, termékcsoport és műszaki adatok szerint, alkatrészek hozzáadása és az adatbázis frissítéseinek ellenőrzése
 Search…	Keresés…
 Second channel	Második csatorna
+Second page	Második oldal
+Second page below	Második oldal alul
+Second page in new window	Második oldal új ablakban
+Second page on the right	Második oldal jobbra
 Seconds from a change to its automatic save (10 to 600)	Másodpercek egy módosítástól az automatikus mentéséig (10 és 600 között)
 Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
@@ -2310,10 +2319,14 @@ Shown instead of the measured value	A mért érték helyett jelenik meg
 Shown now: {}	Most megjelenik: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	A fedlapon és azon szövegmezők képelemeiben jelenik meg, amelyek a projekt logóját mutatják
 Shows	Megjelenítés
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	A projekt egy második oldalát mutatja az oldal alatt, saját nagyítással; a menüszalag a legutóbb kattintott oldalon dolgozik
+Shows a second page of the project in a window of its own, to move to another monitor	A projekt egy második oldalát mutatja saját ablakban, amely másik monitorra helyezhető
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	A projekt egy második oldalát mutatja az oldaltól jobbra, saját nagyítással; a menüszalag a legutóbb kattintott oldalon dolgozik
 Shows it in the other view: the panel layout or the schematic	Megmutatja a másik nézetben: a szekrényelrendezésben vagy a kapcsolási rajzon
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	A szekrényelrendezés 3D nézetét saját ablakban mutatja, amely másik monitorra helyezhető és teljes méretűre nagyítható
 Shows the differences of your version to the open project; selected ones can be taken over	Megmutatja a változata eltéréseit a megnyitott projekttől; a kijelöltek átvehetők
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
+Shows the page as a second page in a window of its own, to move to another monitor	Az oldalt második oldalként mutatja saját ablakban, amely másik monitorra helyezhető
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the window in use full screen; F11 again ends it	A használt ablakot teljes képernyőn mutatja; újabb F11 kilép belőle
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Oldalfalak, hátfal, tető és fenék kívülről nézve: ventilátorok, kábeltömszelencék, kivágások
@@ -2548,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
+The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók

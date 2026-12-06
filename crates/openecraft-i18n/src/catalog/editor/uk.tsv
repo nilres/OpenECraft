@@ -516,6 +516,7 @@ Consecutive addresses from the start byte, in schematic order	Послідовн
 Contact image	Відображення контактів
 Contact image of coils and overload relays	Відображення контактів котушок і теплових реле
 Contact image placed by hand	Відображення контактів розміщено вручну
+Contacts with connection points	Контакти з точками підключення
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Вміст неактивної опції приховано: він не відображається, не обробляється, не потрапляє до звітів і не експортується.
 Context	Контекст
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
@@ -560,6 +561,7 @@ Created {} as a copy of {} and opened it	{} створено як копію {} 
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Створює на сервері новий проєкт зі збереженого стану цього проєкту; спочатку ви задаєте його назву та властивості
 Creating {} as a copy of {}…	Створення {} як копії {}…
 Cross references…	Перехресні посилання…
+Cross with cross references	Хрест із перехресними посиланнями
 Cross-select mode	Режим перехресного вибору
 Cross-select mode off	Режим перехресного вибору вимкнено
 Cross-select mode on: the schematic and the panel layout select the same	Режим перехресного вибору ввімкнено: схема й компонування шафи вибирають те саме
@@ -963,6 +965,8 @@ Freestanding PV array {}: {} modules	Наземне фотоелектричне
 Freestanding PV array {}: {} modules, {} kWp	Наземне фотоелектричне поле {}: {} модулів, {} кВт пік
 Freestanding PV arrays	Наземні фотоелектричні поля
 Freeze all routes	Зафіксувати всі траси
+Freeze page	Закріпити сторінку
+Freeze page: cross references and jumps from the navigators open their target in a second page	Закріпити сторінку: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Freeze route	Зафіксувати трасу
 From / to	Від / до
 From a template file…	Із файлу шаблону…
@@ -1196,6 +1200,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторі
 Keep the degree of protection	Зберігати ступінь захисту
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Kept changes	Збережені зміни
 Key tips of the ribbon	Клавіші доступу стрічки
 Key: {}	Ключ: {}
@@ -2202,6 +2207,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Зн�
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	Шукати на сервері виробів за каталогом, групою продуктів і технічними даними, додавати вироби та перевіряти базу даних на оновлення
 Search…	Пошук…
 Second channel	Другий канал
+Second page	Друга сторінка
+Second page below	Друга сторінка знизу
+Second page in new window	Друга сторінка в новому вікні
+Second page on the right	Друга сторінка праворуч
 Seconds from a change to its automatic save (10 to 600)	Секунди від зміни до її автоматичного збереження (від 10 до 600)
 Section properties	Властивості розділу
 Section properties…	Властивості розділу…
@@ -2309,10 +2318,14 @@ Shown instead of the measured value	Показується замість вим
 Shown now: {}	Зараз показується: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Показується на титульній сторінці та в елементах зображення основних написів, що показують логотип проєкту
 Shows	Показує
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Показує другу сторінку проєкту під сторінкою, з власним масштабом; стрічка працює зі сторінкою, на якій клацнули останньою
+Shows a second page of the project in a window of its own, to move to another monitor	Показує другу сторінку проєкту в окремому вікні, яке можна перенести на інший монітор
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Показує другу сторінку проєкту праворуч від сторінки, з власним масштабом; стрічка працює зі сторінкою, на якій клацнули останньою
 Shows it in the other view: the panel layout or the schematic	Показує його в іншому виді: у компонуванні шафи або на схемі
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Показує 3D-вигляд компонування шафи в окремому вікні, яке можна перенести на інший монітор і розгорнути
 Shows the differences of your version to the open project; selected ones can be taken over	Показує відмінності вашої версії від відкритого проєкту; вибрані можна перейняти
 Shows the page and the 3D view side by side in this workspace	Показує сторінку та 3D-вигляд поруч у цій робочій області
+Shows the page as a second page in a window of its own, to move to another monitor	Показує сторінку як другу сторінку в окремому вікні, яке можна перенести на інший монітор
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показує властивості, збережені на сервері проєктів; ви змінюєте їх тут, якщо маєте право і ніхто не заблокував дані проєкту
 Shows the window in use full screen; F11 again ends it	Показує вікно, з яким ви працюєте, на весь екран; повторне F11 вимикає режим
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Бічні стінки, задня стінка, дах і дно ззовні: вентилятори, кабельні вводи, вирізи
@@ -2547,6 +2560,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
+The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The point's coordinates in the coordinate reference system	Координати точки в системі координат
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі

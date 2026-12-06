@@ -9,7 +9,7 @@ Design: [ADR 0003](../../adr/0003-project-folder-and-store.md), [storage.md](../
 later). Base: branch `feat/object-ids-format-3` (item 2.1), assumed merged first.
 
 **Changed 2026-12-03 by decision [0.18](../decisions.md#d-0-18) ([ADR 0015](../../adr/0015-json-project-store.md),
-accepted; [JSON store only](../progress/README.md#json-store-only-decision-018)):** the JSON files are the one store.
+accepted; [JSON store only](../../adr/0015-json-project-store.md#what-is-not-built)):** the JSON files are the one store.
 PR 1 to 9 stand; PR 10 (the folder on `project.oecdb`) is undone by PR 11, and the
 SQLite parts of the target below (`project.oecdb`, `backup.oecdb`, WAL) are replaced by the split files, the operation
 journal (3.26) and a daily `.oecz` backup.
@@ -143,7 +143,7 @@ operation"), `CHANGELOG.md`, translated `docs/{de,fr,es}` for user-facing docs, 
 - `openecraft-store-sqlite` is deleted: the crate, its member line in the root `Cargo.toml`, its callers in the editor
   and the command line, and its tests.
 - The 3.1 done-when "survives a kill during a save" becomes the kill test of the folder's save journal, unchanged and
-  changed project (the open note of lane C on PR 6).
+  changed project (the open note on PR 6).
 - `.oecz` version 3 holds the folder's files; no SQLite copy is needed.
 - Tests: create, edit, reopen equal; kill test through the folder; `.oecz` round
   trip; the conformance suite (3.2) over memory, folder and archive.

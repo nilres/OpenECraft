@@ -10,13 +10,16 @@ use std::collections::BTreeMap;
 #[serde(default)]
 pub struct MacroBox {
     pub id: u64,
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub name: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub variant: String,
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: BTreeMap<String, String>,
     /// Ids of the items the macro placed (items deleted since are left out).
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub items: Vec<u64>,
     /// Fingerprint of the macro content when it was placed or updated.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub source: u64,
 }

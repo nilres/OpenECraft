@@ -517,6 +517,7 @@ Consecutive addresses from the start byte, in schematic order	Opeenvolgende adre
 Contact image	Contactspiegel
 Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
 Contact image placed by hand	Contactspiegel handmatig geplaatst
+Contacts with connection points	Contacten met aansluitpunten
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhoud van een inactieve optie is verborgen: deze wordt niet getekend, geëvalueerd, gerapporteerd of geëxporteerd.
 Context	Context
 Control point {} added to {}: routing again…	Steunpunt {} toegevoegd aan {}: opnieuw routeren…
@@ -561,6 +562,7 @@ Created {} as a copy of {} and opened it	{} aangemaakt als kopie van {} en geope
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Maakt op de server een nieuw project van de opgeslagen toestand van dit project; je legt eerst de naam en de eigenschappen vast
 Creating {} as a copy of {}…	{} wordt aangemaakt als kopie van {}…
 Cross references…	Kruisverwijzingen…
+Cross with cross references	Kruis met kruisverwijzingen
 Cross-select mode	Kruisselectiemodus
 Cross-select mode off	Kruisselectiemodus uit
 Cross-select mode on: the schematic and the panel layout select the same	Kruisselectiemodus aan: het schema en de kastlay-out selecteren hetzelfde
@@ -964,6 +966,8 @@ Freestanding PV array {}: {} modules	Vrijstaand PV-veld {}: {} modules
 Freestanding PV array {}: {} modules, {} kWp	Vrijstaand PV-veld {}: {} modules, {} kWp
 Freestanding PV arrays	Vrijstaande PV-velden
 Freeze all routes	Alle routes bevriezen
+Freeze page	Pagina vastzetten
+Freeze page: cross references and jumps from the navigators open their target in a second page	Pagina vastzetten: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Freeze route	Route bevriezen
 From / to	Van / naar
 From a template file…	Uit een sjabloonbestand…
@@ -1197,6 +1201,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vor
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
+Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
@@ -2203,6 +2208,10 @@ Search the enclosures of the parts database and the catalogs for a new one	Zoek 
 Search the parts server by catalog, product group and technical data, add parts and check the database for updates	De artikelserver doorzoeken op catalogus, productgroep en technische gegevens, artikelen toevoegen en de database controleren op updates
 Search…	Zoeken…
 Second channel	Tweede kanaal
+Second page	Tweede pagina
+Second page below	Tweede pagina onder
+Second page in new window	Tweede pagina in nieuw venster
+Second page on the right	Tweede pagina rechts
 Seconds from a change to its automatic save (10 to 600)	Seconden van een wijziging tot de automatische opslag ervan (10 tot 600)
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
@@ -2310,10 +2319,14 @@ Shown instead of the measured value	Wordt weergegeven in plaats van de gemeten w
 Shown now: {}	Nu getoond: {}
 Shown on the cover page and by the image elements of title blocks that show the project logo	Getoond op het voorblad en door de afbeeldingselementen van titelblokken die het projectlogo tonen
 Shows	Toont
+Shows a second page of the project below the page, with its own zoom; the page clicked last is the one the ribbon works on	Toont een tweede pagina van het project onder de pagina, met een eigen zoom; het lint werkt op de laatst aangeklikte pagina
+Shows a second page of the project in a window of its own, to move to another monitor	Toont een tweede pagina van het project in een eigen venster, om naar een andere monitor te verplaatsen
+Shows a second page of the project on the right of the page, with its own zoom; the page clicked last is the one the ribbon works on	Toont een tweede pagina van het project rechts van de pagina, met een eigen zoom; het lint werkt op de laatst aangeklikte pagina
 Shows it in the other view: the panel layout or the schematic	Toont het in de andere weergave: de kastlay-out of het schema
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Toont de 3D-weergave van de kastopbouw in een eigen venster, om naar een andere monitor te verplaatsen en te maximaliseren
 Shows the differences of your version to the open project; selected ones can be taken over	Toont de verschillen van je versie met het geopende project; geselecteerde kunnen worden overgenomen
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
+Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the window in use full screen; F11 again ends it	Toont het gebruikte venster op het volledige scherm; F11 opnieuw beëindigt het
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Zijwanden, achterwand, dak en bodem gezien van buiten: ventilatoren, kabelwartels, uitsparingen
@@ -2548,6 +2561,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
+The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The point's coordinates in the coordinate reference system	De coördinaten van het punt in het coördinatenreferentiesysteem
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen

@@ -637,3 +637,104 @@ fn a_save_writes_the_changed_files_and_removes_the_gone_ones() {
     assert!(!writes.iter().any(|name| name.starts_with("pages/")), "unchanged pages are not written: {writes:?}");
     assert!(!removes.is_empty() && removes.iter().all(|name| !split(&edited).unwrap().contains_key(name)), "{removes:?}");
 }
+
+#[test]
+fn the_first_save_of_files_of_an_older_layout_keeps_what_another_program_changed() {
+    let dir = temp_dir("folder-layout-2");
+    let index = dir.join("p.oecp");
+    let prj = with_document();
+    write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    let mut tracked = Some(tracked);
+    // Another program changes a page we do not touch (a git pull).
+    let mut theirs = opened.clone();
+    theirs.pages[2].description = "Theirs".into();
+    let other = format!("pages/{}.json", theirs.pages[2].id);
+    change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
+    // Their page stays as they wrote it, every other file is written in the form of this layout.
+    let files = read(&index).unwrap();
+    for (name, content) in split(&ours).unwrap() {
+        assert!(name == other || files[&name] == content, "{name}");
+    }
+    assert!(files[&other] == crate::storage::layout_2_files(&theirs)[&other]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Files of layout 2 whose index names the format before this one: opening them is a conversion.
+fn of_an_older_format(mut files: Files) -> Files {
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["project"]["format"] = (crate::model::FORMAT - 1).into();
+    files.insert(INDEX.into(), format!("{index}
+").into_bytes());
+    files
+}
+
+#[test]
+fn only_an_older_layout_of_this_format_is_another_form_of_the_same_files() {
+    let prj = with_document();
+    let old = crate::storage::layout_2_files(&prj);
+    let (read, _) = join(&old).unwrap();
+    assert!(!reformed(&old).is_empty() && reformed(&old) == split(&read).unwrap());
+    // Files of this layout are in their form.
+    assert!(reformed(&split(&prj).unwrap()).is_empty());
+    // An older format is converted: its files name each other by what the conversion changed
+    // and are written whole.
+    let older = of_an_older_format(old);
+    assert!(join(&older).unwrap().1.converted());
+    assert!(reformed(&older).is_empty());
+}
+
+#[test]
+fn the_first_save_of_files_of_an_older_format_keeps_no_file_the_conversion_wrote_too() {
+    let dir = temp_dir("folder-format-older");
+    let index = dir.join("p.oecp");
+    let prj = with_document();
+    write(&index, &of_an_older_format(crate::storage::layout_2_files(&prj))).unwrap();
+    let (opened, _, tracked) = open_tracked(&index).unwrap();
+    let mut tracked = Some(tracked);
+    // Another program changes a page we do not touch.
+    let mut theirs = opened.clone();
+    theirs.pages[2].description = "Theirs".into();
+    let other = format!("pages/{}.json", theirs.pages[2].id);
+    let their_page = crate::storage::layout_2_files(&theirs)[&other].clone();
+    change(&dir.join(&other), &their_page);
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    // What the conversion changed in the page is not known to be its form: changed by both.
+    let err = save_tracked(&index, &ours, &mut tracked).unwrap_err();
+    assert!(err.contains(&other), "{err}");
+    assert!(read(&index).unwrap()[&other] == their_page, "nothing was written");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_form_of_the_files_as_they_were_read_is_stored_with_a_session() {
+    let dir = temp_dir("folder-layout-2-stored");
+    let index = dir.join("p.oecp");
+    let prj = with_document();
+    write(&index, &crate::storage::layout_2_files(&prj)).unwrap();
+    // The editor is closed before the first save ...
+    let (opened, _, read) = open_tracked(&index).unwrap();
+    let stored = serde_json::to_string(&read).unwrap();
+    // ... a pull changes a page meanwhile ...
+    let mut theirs = opened.clone();
+    theirs.pages[2].description = "Theirs".into();
+    let other = format!("pages/{}.json", theirs.pages[2].id);
+    change(&dir.join(&other), &crate::storage::layout_2_files(&theirs)[&other]);
+    // ... and the next run saves: the page we only wrote in another form is theirs.
+    let mut tracked: Option<Tracked> = Some(serde_json::from_str(&stored).unwrap());
+    let mut ours = opened.clone();
+    ours.pages[1].description = "Ours".into();
+    assert_eq!(save_tracked(&index, &ours, &mut tracked).unwrap().foreign, 1);
+    let (now, _) = open(&index).unwrap();
+    assert_eq!((now.pages[1].description.as_str(), now.pages[2].description.as_str()), ("Ours", "Theirs"));
+    // Files of this layout have no other form to store.
+    let (_, _, read) = open_tracked(&index).unwrap();
+    assert!(!serde_json::to_string(&read).unwrap().contains("\"reformed\""));
+    let _ = std::fs::remove_dir_all(&dir);
+}

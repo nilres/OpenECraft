@@ -651,7 +651,7 @@ fn level_zero_or_one_in_a_project_file_is_no_level() {
     let id = prj.pages[t.page].symbols[t.sym].id;
     // Write `"level": 0` into the symbol of terminal 2.
     let mut v: serde_json::Value = serde_json::from_str(&json).unwrap();
-    for s in v["pages"].as_array_mut().unwrap().iter_mut().flat_map(|p| p["symbols"].as_array_mut().unwrap().iter_mut()) {
+    for s in v["pages"].as_array_mut().unwrap().iter_mut().flat_map(|p| p.get_mut("symbols").and_then(|s| s.as_array_mut()).into_iter().flatten()) {
         if s["id"] == id {
             s["level"] = serde_json::json!(1);
         }
@@ -740,7 +740,7 @@ fn levels_out_of_range_in_a_file_load_as_no_level() {
         let prj = demo_project();
         let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
         let id = prj.pages[t.page].symbols[t.sym].id;
-        for s in v["pages"].as_array_mut().unwrap().iter_mut().flat_map(|p| p["symbols"].as_array_mut().unwrap().iter_mut()) {
+        for s in v["pages"].as_array_mut().unwrap().iter_mut().flat_map(|p| p.get_mut("symbols").and_then(|s| s.as_array_mut()).into_iter().flatten()) {
             if s["id"] == id {
                 s["level"] = serde_json::from_str(raw).unwrap();
             }

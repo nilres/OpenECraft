@@ -8,6 +8,17 @@ fn merged(path: &str, base: &str, ours: &str, theirs: &str) -> (String, Vec<Stri
     (String::from_utf8(m.content).unwrap(), m.conflicts)
 }
 
+/// The file `json` as the canonical writer writes it.
+fn canon(json: &str) -> String {
+    String::from_utf8(crate::storage::canonical::written(&serde_json::from_str(json).unwrap())).unwrap()
+}
+
+/// The page file `json` as the merge driver writes it: through the model type, the
+/// values at their default left out.
+fn canon_page(json: &str) -> String {
+    merged("pages/1.json", json, json, json).0
+}
+
 /// Merges every file of two projects that come from `base`, like git with the merge
 /// driver: files only one side changed are taken from it.
 fn merge_projects(base: &Project, ours: &Project, theirs: &Project) -> (Project, Vec<String>) {
@@ -33,11 +44,16 @@ fn fields_changed_by_one_side_are_taken() {
     let ours = r#"{"id":1,"name":"2","description":"","symbols":[]}"#;
     let theirs = r#"{"id":1,"name":"1","description":"Pump","symbols":[],"locked":true}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, "{\"id\":1,\"name\":\"2\",\"description\":\"Pump\",\"symbols\":[],\"locked\":true}\n");
+    assert_eq!(out, canon_page(r#"{"id":1,"name":"2","description":"Pump","locked":true}"#));
+    assert!(out.contains("\"locked\": true") && !out.contains("symbols"), "{out}");
     assert!(conflicts.is_empty());
-    // A field one side removed (it became the default) goes, if the other left it.
+    // A file of no model type is merged as the JSON it holds.
+    let (raw, raw_conflicts) = merged("data/layout.json", base, ours, theirs);
+    assert_eq!(raw, canon(r#"{"id":1,"name":"2","description":"Pump","symbols":[],"locked":true}"#));
+    assert!(raw_conflicts.is_empty());
+    // A field one side set back to its default goes, if the other left it.
     let (out, conflicts) = merged("pages/1.json", theirs, theirs, base);
-    assert_eq!(out, format!("{base}\n"));
+    assert_eq!(out, canon_page(base));
     assert!(conflicts.is_empty());
 }
 
@@ -48,7 +64,7 @@ fn records_of_a_list_are_merged_by_their_id() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1.0,8.0]},{"id":3,"tag":"-K2","pos":[5.0,2.0]}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1.0,2.0]},{"id":3,"tag":"-Q2","pos":[5.0,2.0]},{"id":7,"tag":"-F1","pos":[0.5,0.5]},{"id":8,"tag":"-F2","pos":[0.5,0.5]},{"id":4,"tag":"-K3","pos":[9.0,2.0]}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, "{\"symbols\":[{\"id\":2,\"tag\":\"-K1\",\"pos\":[1.0,8.0]},{\"id\":3,\"tag\":\"-Q2\",\"pos\":[5.0,2.0]},{\"id\":7,\"tag\":\"-F1\",\"pos\":[0.5,0.5]},{\"id\":8,\"tag\":\"-F2\",\"pos\":[0.5,0.5]}]}\n");
+    assert_eq!(out, canon_page(r#"{"symbols":[{"id":2,"tag":"-K1","pos":[1,8]},{"id":3,"tag":"-Q2","pos":[5,2]},{"id":7,"tag":"-F1","pos":[0.5,0.5]},{"id":8,"tag":"-F2","pos":[0.5,0.5]}]}"#));
     assert!(conflicts.is_empty(), "{conflicts:?}");
 }
 
@@ -58,14 +74,20 @@ fn what_both_sides_changed_is_a_conflict_and_keeps_ours() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-Q1","pos":[1.0,3.0]}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-M1","pos":[4.0,2.0]},{"id":3,"tag":"-K9"}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, format!("{ours}\n"));
-    // The tag, the position (a list without ids is one value) and the symbol we
-    // removed and they changed.
-    assert_eq!(conflicts, ["symbols[2].tag", "symbols[2].pos", "symbols[3]"]);
+    assert_eq!(out, canon_page(ours));
+    // The position (a point is one value, not x from them and y from us), the tag and the
+    // symbol we removed and they changed.
+    assert_eq!(conflicts, ["symbols[2].pos", "symbols[2].tag", "symbols[3]"]);
     // The other way round the symbol they removed stays, as we changed it.
     let (out, conflicts) = merged("pages/1.json", base, theirs, ours);
-    assert_eq!(out, format!("{theirs}\n"));
+    assert_eq!(out, canon_page(theirs));
     assert_eq!(conflicts.len(), 3);
+    // A point only one side moved is taken.
+    let moved = r#"{"symbols":[{"id":2,"tag":"-K1","pos":[4.0,2.0]},{"id":3,"tag":"-K2"}]}"#;
+    assert_eq!(merged("pages/1.json", base, base, moved), (canon_page(moved), Vec::new()));
+    // In a file of no model type a list of numbers without ids is one value.
+    let (base, ours, theirs) = (r#"{"a":{"v":[1,2]}}"#, r#"{"a":{"v":[1,3]}}"#, r#"{"a":{"v":[4,2]}}"#);
+    assert_eq!(merged("data/layout.json", base, ours, theirs), (canon(ours), vec!["a.v".to_string()]));
     // A file of another kind on one side.
     assert_eq!(merged("data/layout.json", "{}", "[1]", r#"{"a":1}"#).1, ["/"]);
     assert!(merge_file("pages/1.json", b"", b"{", b"{}").unwrap_err().contains("pages/1.json"));
@@ -77,18 +99,16 @@ fn two_new_objects_with_the_same_id_are_a_conflict() {
     let ours = r#"{"symbols":[{"id":2,"tag":"-K1"},{"id":9,"tag":"-S1"}]}"#;
     let theirs = r#"{"symbols":[{"id":2,"tag":"-K1"},{"id":9,"tag":"-P1"}]}"#;
     let (out, conflicts) = merged("pages/1.json", base, ours, theirs);
-    assert_eq!(out, format!("{ours}\n"));
+    assert_eq!(out, canon_page(ours));
     assert_eq!(conflicts, ["symbols[9]"]);
     // The same object added on both sides (a merge taken over before) is none.
     assert!(merged("pages/1.json", base, ours, ours).1.is_empty());
     // Neither is a page file that is new on both sides with the same content; with
     // another content it is another page with the same id.
     assert!(merged("pages/9.json", "", ours, ours).1.is_empty());
-    assert_eq!(merged("pages/9.json", "", ours, theirs), (format!("{ours}
-"), vec!["/".to_string()]));
+    assert_eq!(merged("pages/9.json", "", ours, theirs), (canon_page(ours), vec!["/".to_string()]));
     // The order of a list that is new on both sides holds the records of both.
-    assert_eq!(merged("data/cables/order.json", "", r#"["1"]"#, r#"["2"]"#), ("[\"1\",\"2\"]
-".to_string(), Vec::new()));
+    assert_eq!(merged("data/cables/order.json", "", r#"["1"]"#, r#"["2"]"#), (canon(r#"["1","2"]"#), Vec::new()));
 }
 
 #[test]
@@ -98,11 +118,11 @@ fn orders_and_the_id_counter_merge_without_conflicts() {
     let ours = r#"{"layout":1,"pages":["1","10","2","3"],"project":{"format":2,"info":{"name":"A"}}}"#;
     let theirs = r#"{"layout":1,"pages":["1","2","11","3"],"project":{"format":2,"info":{"name":"B"}}}"#;
     let (out, conflicts) = merged("plant.oecp", base, ours, theirs);
-    assert_eq!(out, "{\"layout\":1,\"pages\":[\"1\",\"10\",\"2\",\"11\",\"3\"],\"project\":{\"format\":2,\"info\":{\"name\":\"B\"}}}\n");
+    assert_eq!(out, canon(r#"{"layout":1,"pages":["1","10","2","11","3"],"project":{"format":2,"info":{"name":"B"}}}"#));
     assert!(conflicts.is_empty());
     // One removed a part, the other added two.
     let (out, conflicts) = merged("data/parts/order.json", r#"["a","b","c"]"#, r#"["a","c"]"#, r#"["x","a","b","c","y"]"#);
-    assert_eq!((out.as_str(), conflicts.len()), ("[\"x\",\"a\",\"c\",\"y\"]\n", 0));
+    assert_eq!((out.as_str(), conflicts.len()), (canon(r#"["x","a","c","y"]"#).as_str(), 0));
     // Other lists of texts are one value: the pins of a symbol keep their places.
     assert_eq!(merged("pages/1.json", r#"{"pins":["1","2"]}"#, r#"{"pins":["3","2"]}"#, r#"{"pins":["1","4"]}"#).1, ["pins"]);
     // Both sides created objects: the larger counter.
@@ -191,4 +211,154 @@ fn property_rows_are_merged_by_object_and_property() {
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
     assert_eq!(conflicts.len(), 1, "{conflicts:?}");
     assert_eq!(properties::get(&merged, &Object::Device(other), "user.a"), "ours too", "ours is kept");
+}
+
+/// A page of the demo as layout 2 wrote it: on one line, every value at its default spelled out.
+fn layout_2_page(prj: &Project, pg: &Page) -> String {
+    use crate::model::structure_refs::{pages_scope, store_form, Rows};
+    store_form(&Rows::of_project(&prj.complete()), || pages_scope(|| serde_json::to_string(pg))).unwrap()
+}
+
+#[test]
+fn a_page_of_layout_2_merges_with_one_of_this_layout_by_its_values() {
+    let prj = demo_project();
+    let pg = &prj.pages[1];
+    // A symbol that is not turned: the files of this layout leave its rotation out.
+    let k = pg.symbols.iter().position(|s| s.rot == 0).unwrap();
+    let path = format!("pages/{}.json", pg.id);
+    let base = layout_2_page(&prj, pg);
+    assert!(base.contains("\"rot\":0"), "{base}");
+    // We saved with this version (the defaults left out) and changed the description,
+    // they still wrote layout 2 and turned a symbol.
+    let mut ours = prj.clone();
+    ours.pages[1].description = "Ours".into();
+    let ours_file = split(&ours).unwrap()[&path].clone();
+    let unturned = &serde_json::from_slice::<serde_json::Value>(&ours_file).unwrap()["symbols"][k];
+    assert!(unturned["id"] == pg.symbols[k].id && unturned.get("rot").is_none(), "{unturned}");
+    let mut theirs = prj.clone();
+    theirs.pages[1].symbols[k].rot = 1;
+    let (out, conflicts) = merged(&path, &base, std::str::from_utf8(&ours_file).unwrap(), &layout_2_page(&theirs, &theirs.pages[1]));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let mut both = ours.clone();
+    both.pages[1].symbols[k].rot = 1;
+    // The merged page is the file this version writes of both changes.
+    assert_eq!(out, String::from_utf8(split(&both).unwrap()[&path].clone()).unwrap());
+}
+
+#[test]
+fn records_added_to_a_list_the_other_side_emptied_are_kept() {
+    let mut prj = demo_project();
+    let pg = prj.pages[1].id;
+    let path = format!("pages/{pg}.json");
+    prj.pages[1].symbols.truncate(1);
+    let file = |prj: &Project| String::from_utf8(split(prj).unwrap()[&path].clone()).unwrap();
+    // We removed the only symbol (the list is left out), they added one.
+    let mut ours = prj.clone();
+    ours.pages[1].symbols.clear();
+    assert!(!file(&ours).contains("\"symbols\""));
+    let mut theirs = prj.clone();
+    let mut added = theirs.pages[1].symbols[0].clone();
+    added.id = theirs.new_id();
+    added.pos.x += 20.0;
+    theirs.pages[1].symbols.push(added.clone());
+    let (out, conflicts) = merged(&path, &file(&prj), &file(&ours), &file(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let mut both = ours.clone();
+    both.pages[1].symbols.push(added);
+    assert_eq!(out, file(&both));
+}
+
+#[test]
+fn fields_the_model_does_not_know_are_kept() {
+    // A newer version wrote a field into a strip record; we changed the spares.
+    let base = r#"{"-X1":{"spares":1}}"#;
+    let ours = r#"{"-X1":{"spares":2}}"#;
+    let theirs = r#"{"-X1":{"spares":1,"future":{"a":1}}}"#;
+    for (ours, theirs) in [(ours, theirs), (theirs, ours)] {
+        let (out, conflicts) = merged("data/strips/a/X1.json", base, ours, theirs);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert_eq!(out, canon(r#"{"-X1":{"spares":2,"future":{"a":1}}}"#));
+    }
+    // Also where neither side touched it.
+    let (base, ours) = (r#"{"-X1":{"spares":1,"future":3}}"#, r#"{"-X1":{"spares":2,"future":3}}"#);
+    let theirs = r#"{"-X1":{"spares":1,"future":3,"pe_rail":true}}"#;
+    assert_eq!(merged("data/strips/a/X1.json", base, ours, theirs), (canon(r#"{"-X1":{"spares":2,"future":3,"pe_rail":true}}"#), Vec::new()));
+}
+
+#[test]
+fn a_side_the_model_cannot_read_is_merged_without_the_defaults_of_the_others() {
+    let prj = demo_project();
+    let pg = &prj.pages[1];
+    let k = pg.symbols.iter().position(|s| s.label.is_empty() && s.rot == 0).unwrap();
+    let path = format!("pages/{}.json", pg.id);
+    // Base and theirs of layout 2 (every default written out); they gave a symbol a label.
+    let base = layout_2_page(&prj, pg);
+    let mut theirs = prj.clone();
+    theirs.pages[1].symbols[k].label = "X1".into();
+    let theirs = layout_2_page(&theirs, &theirs.pages[1]);
+    // Ours of a newer version: a kind of page this one does not know, the defaults left out.
+    let mut ours: serde_json::Value = serde_json::from_slice(&split(&prj).unwrap()[&path]).unwrap();
+    ours["kind"] = "Hologram".into();
+    ours["description"] = "Ours".into();
+    let ours = ours.to_string();
+    for (o, t) in [(&ours, &theirs), (&theirs, &ours)] {
+        let (out, conflicts) = merged(&path, &base, o, t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        let out: serde_json::Value = serde_json::from_str(&out).unwrap();
+        let symbol = &out["symbols"][k];
+        assert_eq!((out["kind"].as_str(), out["description"].as_str(), symbol["label"].as_str()), (Some("Hologram"), Some("Ours"), Some("X1")));
+        // The values at their default stay left out.
+        assert!(symbol.get("rot").is_none() && symbol.get("mirror").is_none(), "{symbol}");
+    }
+}
+
+#[test]
+fn revisions_templates_and_baselines_of_layout_2_merge_by_their_values() {
+    use crate::model::page_templates::PageTemplate;
+    use crate::model::revision::Revision;
+    let mut prj = demo_project();
+    let mut template = PageTemplate { name: "Motor".into(), ..Default::default() };
+    template.content.symbols.push(crate::model::SymbolInst { rot: 0, ..prj.pages[1].symbols[0].clone() });
+    prj.page_templates.push(template);
+    prj.revisions.push(Revision { name: "A".into(), ..Default::default() });
+    let file = |prj: &Project, path: &str| String::from_utf8(split(prj).unwrap()[path].clone()).unwrap();
+    // The file as layout 2 wrote it: every default written out, on one line.
+    let layout_2 = |prj: &Project, path: &str| match path {
+        "data/page_templates.json" => serde_json::to_string(&prj.page_templates).unwrap(),
+        _ => serde_json::to_string(&prj.revisions).unwrap(),
+    };
+    let base = layout_2(&prj, "data/page_templates.json");
+    assert!(base.contains("\"rot\":0"), "{base}");
+    // They turned the symbol of the template (layout 2); our upgrade wrote the file in this
+    // layout and changed nothing (a list of records without ids is one value).
+    for path in ["data/page_templates.json", "data/revisions.json"] {
+        let mut theirs = prj.clone();
+        theirs.page_templates[0].content.symbols[0].rot = 1;
+        theirs.revisions[0].description = "Theirs".into();
+        let (out, conflicts) = merged(path, &layout_2(&prj, path), &file(&prj, path), &layout_2(&theirs, path));
+        assert!(conflicts.is_empty(), "{path}: {conflicts:?}");
+        assert_eq!(out, file(&theirs, path));
+    }
+    // A baseline is read as one.
+    let mut with = prj.clone();
+    with.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(prj.clone().into()), ..Default::default() });
+    let files = split(&with).unwrap();
+    let (path, content) = files.iter().find(|(path, _)| path.starts_with("data/baselines/")).unwrap();
+    assert!(through_of(path).is_some());
+    assert!(merge_file(path, content, content, content).unwrap().content == *content);
+}
+
+#[test]
+fn a_merge_with_a_side_of_an_older_layout_has_the_older_layout() {
+    let index = |layout: u32, name: &str| format!(r#"{{"layout":{layout},"pages":["1"],"project":{{"format":2,"info":{{"name":"{name}"}}}}}}"#);
+    let layout = |out: &str| serde_json::from_str::<serde_json::Value>(out).unwrap()["layout"].as_u64();
+    let (base, upgraded, old) = (index(2, "A"), index(crate::storage::LAYOUT, "A"), index(2, "B"));
+    for (o, t) in [(&upgraded, &old), (&old, &upgraded)] {
+        let (out, conflicts) = merged("p.oecp", &base, o, t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert_eq!(layout(&out), Some(2), "{out}");
+    }
+    // Both upgraded: this layout.
+    let theirs = index(crate::storage::LAYOUT, "B");
+    assert_eq!(layout(&merged("p.oecp", &base, &upgraded, &theirs).0), Some(crate::storage::LAYOUT as u64));
 }

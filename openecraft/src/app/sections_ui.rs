@@ -117,7 +117,7 @@ impl App {
         let result = match a {
             SectionAction::NewPage(id) => {
                 let at = ops::add_page_in(prj, PageKind::Schematic, id);
-                self.goto(at, 0);
+                self.goto_page(at, 0);
                 return;
             }
             SectionAction::NewSubsection(id) => {
@@ -164,7 +164,7 @@ impl App {
         let parent = sections::get(prj, sections::of_page(prj, self.session.page)).map_or(0, |s| s.parent);
         let id = sections::add(prj, parent, "");
         let at = ops::add_page_in(prj, PageKind::Schematic, id);
-        self.goto(at, 0);
+        self.goto_page(at, 0);
         self.section_props = Some(id);
     }
 
