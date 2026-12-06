@@ -5,7 +5,9 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::electrical::{Coordination, Earthing, Insulation, Material, Transformer};
+use super::typed_text::{parse_tags, typed_text};
+use openecraft_core::electrical::{Coordination, Earthing, Electrical, Insulation, Material, Transformer};
+use openecraft_core::engine::{FieldValue, Op as EngineOp, Origin, TypedOp};
 use openecraft_core::shortcircuit::Source;
 use crate::io::Purpose;
 use openecraft_core::model::{ReportId, ReportKind};
@@ -92,8 +94,10 @@ fn limit_num(ui: &mut egui::Ui, label: &str, v: &mut Option<f32>, default: f32, 
 
 fn limit_flag(ui: &mut egui::Ui, label: &str, v: &mut Option<bool>) {
     let mut on = v.unwrap_or(false);
-    ui.checkbox(&mut on, label);
-    *v = on.then_some(true);
+    // Written on a click only: a `Some(false)` of an imported rule set stays as it is while shown.
+    if ui.checkbox(&mut on, label).changed() {
+        *v = on.then_some(true);
+    }
     ui.label("");
     ui.end_row();
 }
@@ -119,10 +123,55 @@ fn result_color(ok: bool) -> Color32 {
     }
 }
 
+/// What the user did in the pane beside editing values, done after drawing as one undo step each.
+/// Items are named by their index.
+#[derive(Clone, Debug, PartialEq)]
+enum Action {
+    AddCoordination,
+    RemoveCoordination(usize),
+    AddSafety,
+    RemoveSafety(usize),
+    /// Adds a subsystem to the safety function.
+    AddSubsystem(usize),
+    /// Removes the subsystem (safety function, subsystem).
+    RemoveSubsystem(usize, usize),
+    /// Verifies against the rule library (id) or no longer.
+    Library(String, bool),
+    AddRuleSet,
+    RemoveRuleSet(usize),
+    /// Verifies against the customer rule set (index) or no longer.
+    RuleSetActive(usize, bool),
+    /// Adds a check to the rule set.
+    AddCheck(usize),
+    /// Removes the check (rule set, check).
+    RemoveCheck(usize, usize),
+    /// Adds a condition to the check (rule set, check).
+    AddCondition(usize, usize),
+    /// Removes the condition (rule set, check, condition).
+    RemoveCondition(usize, usize, usize),
+}
+
+/// The op that sets the electrical data of the project, now `before`, to `after`.
+fn electrical_op(before: Electrical, after: Electrical) -> EngineOp {
+    EngineOp::Typed(TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after)))
+}
+
+/// Customer rule sets `sets` in `el`: they replace those of the same name.
+fn merge_rule_sets(el: &mut Electrical, sets: Vec<RuleSet>) {
+    for s in sets {
+        match el.rule_sets.iter_mut().find(|r| r.name == s.name) {
+            Some(r) => *r = s,
+            None => el.rule_sets.push(s),
+        }
+    }
+}
+
 impl App {
     pub(super) fn electrical_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let (mut jump, mut report) = (None, None);
+        let mut actions = Vec::new();
+        let mut el = self.session.prj.electrical.clone();
         ui.scope(|ui| {
             ui.horizontal(|ui| {
                 let tab = &mut self.electrical_ui.tab;
@@ -134,13 +183,17 @@ impl App {
             });
             ui.separator();
             egui::ScrollArea::vertical().id_salt("electrical_tab").auto_shrink([false, false]).show(ui, |ui| match self.electrical_ui.tab {
-                Tab::Supply => self.supply_tab(ui),
-                Tab::ShortCircuit => self.short_circuit_tab(ui, &mut jump, &mut report),
+                Tab::Supply => self.supply_tab(ui, &mut el),
+                Tab::ShortCircuit => self.short_circuit_tab(ui, &mut el, &mut jump, &mut report, &mut actions),
                 Tab::Loads => self.loads_tab(ui, &mut jump, &mut report),
-                Tab::Safety => self.safety_tab(ui, &mut report),
-                Tab::Rules => self.rules_tab(ctx, ui, &mut jump, &mut report),
+                Tab::Safety => self.safety_tab(ui, &mut el, &mut report, &mut actions),
+                Tab::Rules => self.rules_tab(ctx, ui, &mut el, &mut jump, &mut report, &mut actions),
             });
         });
+        self.open_electrical(el);
+        for a in actions {
+            self.electrical_action(a);
+        }
         if let Some(k) = report {
             self.report_kind = k;
             self.show_reports = true;
@@ -150,8 +203,113 @@ impl App {
         }
     }
 
-    fn supply_tab(&mut self, ui: &mut egui::Ui) {
-        let el = &mut self.session.prj.legacy_mut().electrical;
+    /// The electrical data `after` instead of the project's, as an edit that stays open while the
+    /// user types or drags: one undo step at the commit after the gesture.
+    fn open_electrical(&mut self, after: Electrical) {
+        if after != self.session.prj.electrical {
+            // Made from the project's own field: the op fits.
+            _ = self.session.apply_ops(vec![electrical_op(self.session.prj.electrical.clone(), after)]);
+        }
+    }
+
+    /// Changes the electrical data by `f` as one undo step named `command`, with no command of the
+    /// plugin: the pane keeps working with the plugin switched off. An edit still open is committed first.
+    fn electrical_step(&mut self, command: &str, f: impl FnOnce(&mut Electrical)) {
+        if self.session.has_open_ops() {
+            self.session.commit(true);
+        }
+        let before = self.session.prj.electrical.clone();
+        let mut after = before.clone();
+        f(&mut after);
+        if after != before {
+            // Made from the project's own field: the op fits.
+            _ = self.session.edit_ops(Origin::Editor, command, vec![electrical_op(before, after)]);
+        }
+    }
+
+    fn electrical_action(&mut self, a: Action) {
+        match a {
+            Action::AddCoordination => self.electrical_step("coordination_table", |el| el.coordination.push(Coordination::default())),
+            Action::RemoveCoordination(i) => self.electrical_step("coordination_table", |el| {
+                if i < el.coordination.len() {
+                    el.coordination.remove(i);
+                }
+            }),
+            Action::AddSafety => self.electrical_step("safety_functions", |el| {
+                let n = el.safety.len() + 1;
+                let sub = |name: &str| Subsystem { name: name.into(), category: Category::Three, dc: 90.0, operations: 10000.0, ccf: true, ..Default::default() };
+                el.safety.push(SafetyFunction {
+                    name: format!("SF{n}"),
+                    required: Pl::D,
+                    subsystems: vec![sub(tr("Input")), sub(tr("Logic")), sub(tr("Output"))],
+                    ..Default::default()
+                });
+            }),
+            Action::RemoveSafety(i) => self.electrical_step("safety_functions", |el| {
+                if i < el.safety.len() {
+                    el.safety.remove(i);
+                }
+            }),
+            Action::AddSubsystem(fi) => self.electrical_step("safety_functions", |el| {
+                if let Some(f) = el.safety.get_mut(fi) {
+                    f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+                }
+            }),
+            Action::RemoveSubsystem(fi, si) => self.electrical_step("safety_functions", |el| {
+                if let Some(f) = el.safety.get_mut(fi).filter(|f| si < f.subsystems.len()) {
+                    f.subsystems.remove(si);
+                }
+            }),
+            Action::Library(id, on) => self.electrical_step("rule_sets", |el| {
+                el.standards.retain(|s| *s != id);
+                if on {
+                    el.standards.push(id);
+                }
+            }),
+            Action::AddRuleSet => {
+                self.electrical_step("rule_sets", |el| {
+                    let n = el.rule_sets.len() + 1;
+                    el.rule_sets.push(RuleSet { name: tr_fmt!("Rule set {}", n), active: true, ..Default::default() });
+                });
+                self.electrical_ui.rule_set = self.session.prj.electrical.rule_sets.len().checked_sub(1);
+            }
+            Action::RemoveRuleSet(i) => {
+                self.electrical_step("rule_sets", |el| {
+                    if i < el.rule_sets.len() {
+                        el.rule_sets.remove(i);
+                    }
+                });
+                self.electrical_ui.rule_set = None;
+            }
+            Action::RuleSetActive(i, on) => self.electrical_step("rule_sets", |el| {
+                if let Some(r) = el.rule_sets.get_mut(i) {
+                    r.active = on;
+                }
+            }),
+            Action::AddCheck(ri) => self.electrical_step("rule_sets", |el| {
+                if let Some(r) = el.rule_sets.get_mut(ri) {
+                    r.checks.push(Check { require: Condition { field: "description".into(), ..Default::default() }, ..Default::default() });
+                }
+            }),
+            Action::RemoveCheck(ri, ci) => self.electrical_step("rule_sets", |el| {
+                if let Some(r) = el.rule_sets.get_mut(ri).filter(|r| ci < r.checks.len()) {
+                    r.checks.remove(ci);
+                }
+            }),
+            Action::AddCondition(ri, ci) => self.electrical_step("rule_sets", |el| {
+                if let Some(c) = el.rule_sets.get_mut(ri).and_then(|r| r.checks.get_mut(ci)) {
+                    c.when.push(Condition { field: c.scope.fields()[0].into(), ..Default::default() });
+                }
+            }),
+            Action::RemoveCondition(ri, ci, wi) => self.electrical_step("rule_sets", |el| {
+                if let Some(c) = el.rule_sets.get_mut(ri).and_then(|r| r.checks.get_mut(ci)).filter(|c| wi < c.when.len()) {
+                    c.when.remove(wi);
+                }
+            }),
+        }
+    }
+
+    fn supply_tab(&mut self, ui: &mut egui::Ui, el: &mut Electrical) {
         ui.label(RichText::new(tr("Supply")).strong());
         egui::Grid::new("el_supply").num_columns(2).show(ui, |ui| {
             let s = &mut el.supply;
@@ -261,7 +419,7 @@ impl App {
         });
     }
 
-    fn short_circuit_tab(&mut self, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+    fn short_circuit_tab(&mut self, ui: &mut egui::Ui, el: &mut Electrical, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, actions: &mut Vec<Action>) {
         ui.weak(tr("Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream."));
         for (k, id) in [(ReportKind::ShortCircuit, "el_sc"), (ReportKind::Selectivity, "el_sel")] {
             ui.horizontal(|ui| {
@@ -279,15 +437,14 @@ impl App {
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr("Manufacturer's coordination tables")).strong());
             if icons::text_button(ui, Icon::Plus, tr("Entry")).clicked() {
-                self.session.prj.legacy_mut().electrical.coordination.push(Coordination::default());
+                actions.push(Action::AddCoordination);
             }
         });
         ui.weak(tr("Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves."));
-        let table = &mut self.session.prj.legacy_mut().electrical.coordination;
+        let table = &mut el.coordination;
         if table.is_empty() {
             return;
         }
-        let mut remove = None;
         egui::Grid::new("el_coordination").striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
             for h in [tr("Upstream part"), tr("Downstream part"), tr("Selective up to (kA)"), tr("Back-up up to (kA)"), ""] {
                 ui.label(RichText::new(h).strong());
@@ -299,14 +456,11 @@ impl App {
                 ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
                 ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    remove = Some(i);
+                    actions.push(Action::RemoveCoordination(i));
                 }
                 ui.end_row();
             }
         });
-        if let Some(i) = remove {
-            table.remove(i);
-        }
     }
 
     fn loads_tab(&mut self, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
@@ -325,26 +479,18 @@ impl App {
         }
     }
 
-    fn safety_tab(&mut self, ui: &mut egui::Ui, report: &mut Option<ReportId>) {
+    fn safety_tab(&mut self, ui: &mut egui::Ui, el: &mut Electrical, report: &mut Option<ReportId>, actions: &mut Vec<Action>) {
         ui.weak(tr("Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts."));
         ui.horizontal(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Safety function")).clicked() {
-                let n = self.session.prj.electrical.safety.len() + 1;
-                let sub = |name: &str| Subsystem { name: name.into(), category: Category::Three, dc: 90.0, operations: 10000.0, ccf: true, ..Default::default() };
-                self.session.prj.legacy_mut().electrical.safety.push(SafetyFunction {
-                    name: format!("SF{n}"),
-                    required: Pl::D,
-                    subsystems: vec![sub(tr("Input")), sub(tr("Logic")), sub(tr("Output"))],
-                    ..Default::default()
-                });
+                actions.push(Action::AddSafety);
             }
             if icons::text_button(ui, Icon::Report, tr("Report")).clicked() {
                 *report = Some(ReportKind::SafetyFunctions.into());
             }
         });
         let evaluations: Vec<safety::Evaluation> = self.session.prj.electrical.safety.iter().map(|f| safety::evaluate(&self.session.prj, f)).collect();
-        let mut remove = None;
-        for (fi, (f, e)) in self.session.prj.legacy_mut().electrical.safety.iter_mut().zip(&evaluations).enumerate() {
+        for (fi, (f, e)) in el.safety.iter_mut().zip(&evaluations).enumerate() {
             ui.separator();
             ui.horizontal_wrapped(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut f.name).desired_width(160.0));
@@ -353,10 +499,9 @@ impl App {
                 combo(ui, ("sf_req", fi), &mut f.required, &Pl::ALL, |p| safety::pl_text(Some(p)));
                 ui.label(RichText::new(tr_fmt!("reached: PL {}", safety::pl_text(e.achieved))).color(result_color(e.is_met())));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    remove = Some(fi);
+                    actions.push(Action::RemoveSafety(fi));
                 }
             });
-            let mut remove_sub = None;
             egui::Grid::new(("sf_subs", fi)).striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
                 for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
                     ui.label(RichText::new(h).strong());
@@ -364,10 +509,11 @@ impl App {
                 ui.end_row();
                 for (si, (s, r)) in f.subsystems.iter_mut().zip(&e.subsystems).enumerate() {
                     ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(90.0));
-                    for (list, hint, tip) in [(&mut s.devices, "-S1 -K1", tr("Devices of a channel")), (&mut s.channel2, "-K2", tr("Devices of the second channel; empty = like the first"))] {
-                        let mut text = list.join(" ");
-                        if ui.add(egui::TextEdit::singleline(&mut text).hint_text(hint).desired_width(120.0)).on_hover_text(tip).changed() {
-                            *list = text.split_whitespace().map(String::from).collect();
+                    for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel; empty = like the first"))] {
+                        let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &list.join(" "), |t| parse_tags(t).join(" "), hint, 120.0);
+                        resp.on_hover_text(tip);
+                        if let Some(text) = typed {
+                            *list = parse_tags(&text);
                         }
                     }
                     combo(ui, ("sf_cat", fi, si), &mut s.category, &Category::ALL, |c| c.title().into());
@@ -382,34 +528,24 @@ impl App {
                         label.on_hover_text(hints.join("\n"));
                     }
                     if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                        remove_sub = Some(si);
+                        actions.push(Action::RemoveSubsystem(fi, si));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(si) = remove_sub {
-                f.subsystems.remove(si);
-            }
             if icons::text_button(ui, Icon::Plus, tr("Subsystem")).clicked() {
-                f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+                actions.push(Action::AddSubsystem(fi));
             }
-        }
-        if let Some(i) = remove {
-            self.session.prj.legacy_mut().electrical.safety.remove(i);
         }
     }
 
-    fn rules_tab(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+    fn rules_tab(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, el: &mut Electrical, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, actions: &mut Vec<Action>) {
         ui.label(RichText::new(tr("Rule libraries")).strong());
-        let standards = &mut self.session.prj.legacy_mut().electrical.standards;
         for lib in rules::library() {
-            let mut on = standards.contains(&lib.id);
+            let mut on = el.standards.contains(&lib.id);
             ui.horizontal_wrapped(|ui| {
                 if ui.checkbox(&mut on, RichText::new(&lib.name).strong()).changed() {
-                    standards.retain(|s| *s != lib.id);
-                    if on {
-                        standards.push(lib.id.clone());
-                    }
+                    actions.push(Action::Library(lib.id.clone(), on));
                 }
                 ui.label(&lib.description);
                 ui.weak(&lib.source);
@@ -419,9 +555,7 @@ impl App {
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr("Customer rule sets")).strong());
             if icons::text_button(ui, Icon::Plus, tr("Rule set")).clicked() {
-                let n = self.session.prj.electrical.rule_sets.len() + 1;
-                self.session.prj.legacy_mut().electrical.rule_sets.push(RuleSet { name: tr_fmt!("Rule set {}", n), active: true, ..Default::default() });
-                self.electrical_ui.rule_set = Some(self.session.prj.electrical.rule_sets.len() - 1);
+                actions.push(Action::AddRuleSet);
             }
             if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).clicked() {
                 self.io.open(ctx, Purpose::RuleSets);
@@ -431,10 +565,12 @@ impl App {
                 self.export(ctx, "rule_sets.json".into(), (tr("OpenECraft rule sets"), "json"), json);
             }
         });
-        let mut remove = None;
-        for (i, r) in self.session.prj.legacy_mut().electrical.rule_sets.iter_mut().enumerate() {
+        for (i, r) in el.rule_sets.iter().enumerate() {
             ui.horizontal(|ui| {
-                ui.checkbox(&mut r.active, "").on_hover_text(tr("Verify the project against it"));
+                let mut on = r.active;
+                if ui.checkbox(&mut on, "").on_hover_text(tr("Verify the project against it")).changed() {
+                    actions.push(Action::RuleSetActive(i, on));
+                }
                 let selected = self.electrical_ui.rule_set == Some(i);
                 if ui.selectable_label(selected, if r.name.is_empty() { "?" } else { r.name.as_str() }).clicked() {
                     self.electrical_ui.rule_set = if selected { None } else { Some(i) };
@@ -442,17 +578,13 @@ impl App {
                 ui.weak(tr_fmt!("{} checks", r.checks.len()));
                 ui.weak(&r.source);
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    remove = Some(i);
+                    actions.push(Action::RemoveRuleSet(i));
                 }
             });
         }
-        if let Some(i) = remove {
-            self.session.prj.legacy_mut().electrical.rule_sets.remove(i);
-            self.electrical_ui.rule_set = None;
-        }
-        if let Some(r) = self.electrical_ui.rule_set.and_then(|i| self.session.prj.legacy_mut().electrical.rule_sets.get_mut(i)) {
+        if let Some((ri, r)) = self.electrical_ui.rule_set.and_then(|i| Some((i, el.rule_sets.get_mut(i)?))) {
             ui.separator();
-            rule_set_editor(ui, r);
+            rule_set_editor(ui, ri, r, actions);
         }
         ui.separator();
         ui.horizontal(|ui| {
@@ -466,17 +598,12 @@ impl App {
         }
     }
 
-    /// Customer rule sets from a file: replace those of the same name.
+    /// Customer rule sets from a file: replace those of the same name, as one undo step.
     pub(super) fn import_rule_sets(&mut self, ctx: &egui::Context, text: &str) {
         match rules::import(text) {
             Ok(sets) => {
                 let n = sets.len();
-                for s in sets {
-                    match self.session.prj.legacy_mut().electrical.rule_sets.iter_mut().find(|r| r.name == s.name) {
-                        Some(r) => *r = s,
-                        None => self.session.prj.legacy_mut().electrical.rule_sets.push(s),
-                    }
-                }
+                self.electrical_step("rule_sets", |el| merge_rule_sets(el, sets));
                 self.notify(ctx, tr_fmt!("Imported {} rule sets", n));
             }
             Err(e) => self.notify_error(ctx, e),
@@ -484,7 +611,7 @@ impl App {
     }
 }
 
-fn rule_set_editor(ui: &mut egui::Ui, r: &mut RuleSet) {
+fn rule_set_editor(ui: &mut egui::Ui, ri: usize, r: &mut RuleSet, actions: &mut Vec<Action>) {
     egui::Grid::new("rs_head").num_columns(2).show(ui, |ui| {
         ui.label(tr("Name"));
         ui.add(egui::TextEdit::singleline(&mut r.name).desired_width(240.0));
@@ -514,7 +641,6 @@ fn rule_set_editor(ui: &mut egui::Ui, r: &mut RuleSet) {
     });
     ui.label(RichText::new(tr("Checks")).strong());
     ui.weak(tr("Every item of the scope that meets the conditions must meet the requirement."));
-    let mut remove = None;
     for (ci, c) in r.checks.iter_mut().enumerate() {
         ui.group(|ui| {
             ui.horizontal_wrapped(|ui| {
@@ -522,36 +648,32 @@ fn rule_set_editor(ui: &mut egui::Ui, r: &mut RuleSet) {
                 combo(ui, ("ck_level", ci), &mut c.level, &Level::ALL, |l| l.title().into());
                 ui.add(egui::TextEdit::singleline(&mut c.message).hint_text(tr("Message")).desired_width(320.0));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    remove = Some(ci);
+                    actions.push(Action::RemoveCheck(ri, ci));
                 }
             });
             let scope = c.scope;
-            let mut remove_when = None;
             for (wi, w) in c.when.iter_mut().enumerate() {
                 ui.horizontal(|ui| {
                     ui.label(tr("if"));
                     condition_edit(ui, ("ck_when", ci, wi), w, scope);
                     if icons::button(ui, Icon::Close, tr("Remove")).clicked() {
-                        remove_when = Some(wi);
+                        actions.push(Action::RemoveCondition(ri, ci, wi));
                     }
                 });
-            }
-            if let Some(wi) = remove_when {
-                c.when.remove(wi);
             }
             ui.horizontal(|ui| {
                 ui.label(tr("then"));
                 condition_edit(ui, ("ck_req", ci), &mut c.require, scope);
                 if icons::text_button(ui, Icon::Plus, tr("Condition")).clicked() {
-                    c.when.push(Condition { field: scope.fields()[0].into(), ..Default::default() });
+                    actions.push(Action::AddCondition(ri, ci));
                 }
             });
         });
     }
-    if let Some(ci) = remove {
-        r.checks.remove(ci);
-    }
     if icons::text_button(ui, Icon::Plus, tr("Check")).clicked() {
-        r.checks.push(Check { require: Condition { field: "description".into(), ..Default::default() }, ..Default::default() });
+        actions.push(Action::AddCheck(ri));
     }
 }
+
+#[cfg(test)]
+mod tests;

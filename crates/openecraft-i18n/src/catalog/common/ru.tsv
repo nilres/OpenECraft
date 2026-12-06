@@ -21,6 +21,7 @@ Add	Добавить
 Add a PDF of all pages	Добавить PDF всех листов
 Add an item	Добавить пункт
 Add cable glands for new cables	Добавлять кабельные вводы для новых кабелей
+Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
@@ -321,6 +322,8 @@ Linear motor	Линейный двигатель
 Lines	Линии
 Link	Связь
 Linked	Связано
+Links	Ссылки
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Ссылки на страницы и файлы производителя: страница продукта, руководства, сертификаты, 3D-модели, данные EPLAN (EDZ), описания устройств. Файлы остаются на сайте производителя и всегда актуальны.
 Load	Нагрузка
 Loaded circuits bunched together	Нагруженные цепи, проложенные пучком
 Loading…	Загрузка…
@@ -437,6 +440,7 @@ OK	OK
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
+Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
 Operating pressure	Рабочее давление
@@ -566,6 +570,7 @@ Rated diversity factor	Номинальный коэффициент разно�
 Rated power	Номинальная мощность
 Rated voltage	Номинальное напряжение
 Read only	Только чтение
+Rear	Сзади
 Rear wall	Задняя стенка
 Reason for the test	Причина испытания
 Rectangle	Прямоугольник
@@ -720,10 +725,12 @@ Text	Текст
 Text to find	Искомый текст
 Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
+The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The identifier must not be empty	Идентификатор не может быть пустым
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The sign-in was cancelled	Вход отменён

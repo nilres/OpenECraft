@@ -470,7 +470,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "fsys", "model", "parallel"]),
-    ("store", &["archive", "fsys", "model", "storage", "zip"]),
+    ("store", &["archive", "fsys", "model", "storage", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),

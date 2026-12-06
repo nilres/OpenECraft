@@ -21,6 +21,7 @@ Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
 Add an item	Pont hozzáadása
 Add cable glands for new cables	Kábeltömszelencék hozzáadása az új kábelekhez
+Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
@@ -321,6 +322,8 @@ Linear motor	Lineáris motor
 Lines	Vonalak
 Link	Hivatkozás
 Linked	Kapcsolva
+Links	Hivatkozások
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Hivatkozások a gyártó oldalaira és fájljaira: termékoldal, kézikönyvek, tanúsítványok, 3D-modellek, EPLAN-adatok (EDZ), eszközleírások. A fájlok a gyártó webhelyén maradnak, és mindig naprakészek.
 Load	Fogyasztó
 Loaded circuits bunched together	Együtt fektetett terhelt áramkörök
 Loading…	Betöltés…
@@ -437,6 +440,7 @@ OK	OK
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
 Operating pressure	Üzemi nyomás
@@ -566,6 +570,7 @@ Rated diversity factor	Névleges egyidejűségi tényező
 Rated power	Névleges teljesítmény
 Rated voltage	Névleges feszültség
 Read only	Csak olvasható
+Rear	Hátul
 Rear wall	Hátfal
 Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
@@ -720,10 +725,12 @@ Text	Szöveg
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
+The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The sign-in was cancelled	A bejelentkezés megszakadt

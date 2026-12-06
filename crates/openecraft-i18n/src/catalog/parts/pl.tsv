@@ -135,6 +135,7 @@ Delete parts	Usuwanie artykułów
 Delete user {}? Their open projects are closed.	Usunąć użytkownika {}? Jego otwarte projekty zostaną zamknięte.
 Delete user {}? Their sessions and favorites are removed.	Usunąć użytkownika {}? Jego sesje i ulubione zostaną usunięte.
 Deleted	Usunięto
+Device description (GSD, ESI)	Opis urządzenia (GSD, ESI)
 Digital sensor, general	Czujnik cyfrowy, ogólny
 Directional control valves	Zawory rozdzielające
 Directional control valves, coaxial	Zawory rozdzielające współosiowe
@@ -149,6 +150,7 @@ Discontinued	Wycofany
 Display device	Urządzenie wskazujące
 Document holder	Kieszeń na dokumentację
 Door handle	Uchwyt drzwi
+Download page	Strona pobierania
 Drawings box	Kieszeń na dokumentację
 Drilling pattern: {} holes	Wzór wierceń: otwory: {}
 Dryer	Suszarka
@@ -158,6 +160,7 @@ Duration	Czas trwania
 EDZ archive (7-Zip)	Archiwum EDZ (7-Zip)
 EDZ archive (ZIP)	Archiwum EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Dane EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: reprezentacje: {}, w tym dla schematu: {}
 EPLAN parts XML	XML artykułów EPLAN
 Edit catalog {}	Edytuj katalog {}
@@ -184,6 +187,7 @@ Engine	Maszyna napędowa
 Enter the address of an openecraft-parts-server and click Connect.	Wprowadź adres serwera openecraft-parts-server i kliknij Połącz.
 Environment variable with the password of the service account	Zmienna środowiskowa z hasłem konta usługi
 Evaporator	Wyparka
+Every link needs a web address (http, https)	Każdy link wymaga adresu internetowego (http, https)
 Everybody who may read the parts sees it.	Widzi go każdy, kto może czytać artykuły.
 Excel	Excel
 Exhaust valves	Zawory odpowietrzające
@@ -338,6 +342,7 @@ OpenECraft parts server	Serwer artykułów OpenECraft
 OpenECraft project server	Serwer projektów OpenECraft
 Other file	Inny plik
 Other labels	Inne oznaczniki
+Other link	Inny link
 Others	Inne
 Outlet	Wylot
 Outlet filter	Filtr wylotowy
@@ -394,6 +399,7 @@ Pressure intensifiers	Wzmacniacze ciśnienia
 Pressure switches	Presostaty
 Pressure valves	Zawory ciśnieniowe
 Previous	Wstecz
+Product page	Strona produktu
 Progressive feeders	Rozdzielacze progresywne
 Project {} not found	Nie znaleziono projektu {}
 Projects	Projekty
@@ -546,6 +552,7 @@ The groups would leave nobody who manages users	Grupy nie zostawiłyby nikogo, k
 The last administrator cannot lose the right to manage users	Ostatni administrator nie może utracić prawa do zarządzania użytkownikami
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP lub SVG, najwyżej 512 kB
 The macro {} was not read completely: {}	Makro {} nie zostało odczytane w całości: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Strony pobierania, katalog online i dane EPLAN producenta dla artykułów katalogu
 The password needs at least {} characters	Hasło musi mieć co najmniej {} znaków
 The passwords do not match	Hasła nie są zgodne
 The project has no devices	Projekt nie ma urządzeń

@@ -1025,15 +1025,19 @@ pub enum ViewDir {
     Top,
     #[default]
     Iso,
+    Back,
+    Left,
 }
 
 impl ViewDir {
-    pub const ALL: [ViewDir; 4] = [ViewDir::Front, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
+    pub const ALL: [ViewDir; 6] = [ViewDir::Front, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
 
     /// Name shown (English, translate with `tr`).
     pub fn title(self) -> &'static str {
         match self {
             ViewDir::Front => tr_const!("Front"),
+            ViewDir::Back => tr_const!("Rear"),
+            ViewDir::Left => tr_const!("Left side"),
             ViewDir::Right => tr_const!("Right side"),
             ViewDir::Top => tr_const!("Top"),
             ViewDir::Iso => tr_const!("Isometric"),
@@ -1043,11 +1047,37 @@ impl ViewDir {
     pub fn key(self) -> &'static str {
         match self {
             ViewDir::Front => "front",
+            ViewDir::Back => "back",
+            ViewDir::Left => "left",
             ViewDir::Right => "right",
             ViewDir::Top => "top",
             ViewDir::Iso => "iso",
         }
     }
+
+    /// The direction of a key (`front`, `back`, `left`, `right`, `top`, `iso`), any case.
+    pub fn of_key(key: &str) -> Option<ViewDir> {
+        ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(key.trim()))
+    }
+}
+
+/// One view of a model view page: the direction it looks from, the doors, the overall
+/// dimensions and where it stands on the page.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewPlace {
+    pub dir: ViewDir,
+    /// The doors shown closed; otherwise they are left out and the inside shows.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub doors: bool,
+    /// The overall width and height (depth in a top view) dimensioned; not in an
+    /// isometric view.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub overall: bool,
+    /// The middle of the view on the page in mm from the top left corner of the drawing
+    /// area; `None`: beside the other views.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 2]>,
 }
 
 /// The plane a model view is cut at: what lies beyond `at` (mm, along `axis`) is left
@@ -1077,7 +1107,9 @@ pub struct HandDim {
     pub b: [f32; 3],
 }
 
-/// What a 3D model view page ([`PageKind::Model`]) shows.
+/// What a 3D model view page ([`PageKind::Model`]) shows: its first view with the
+/// section, the explosion and the hand dimensions, and further views beside it, all at
+/// the scale of the page.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ModelView {
@@ -1092,6 +1124,19 @@ pub struct ModelView {
     pub explode_axis: Axis3,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub dimensions: Vec<HandDim>,
+    /// The first view: doors, overall dimensions and place as in [`ViewPlace`].
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub doors: bool,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub overall: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 2]>,
+    /// The views after the first one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub views: Vec<ViewPlace>,
+    /// The whole line-up the enclosure is bayed in, not the enclosure alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub lineup: bool,
 }
 
 fn is_zero_f32(v: &f32) -> bool {
@@ -1101,6 +1146,24 @@ fn is_zero_f32(v: &f32) -> bool {
 impl ModelView {
     pub fn is_default(&self) -> bool {
         *self == ModelView::default()
+    }
+
+    /// The views of the page, the first one first.
+    pub fn places(&self) -> Vec<ViewPlace> {
+        std::iter::once(self.first()).chain(self.views.iter().copied()).collect()
+    }
+
+    pub fn first(&self) -> ViewPlace {
+        ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at }
+    }
+
+    /// Changes view `i` (0: the first one).
+    pub fn set_place(&mut self, i: usize, v: ViewPlace) {
+        if i == 0 {
+            (self.dir, self.doors, self.overall, self.at) = (v.dir, v.doors, v.overall, v.at);
+        } else if let Some(x) = self.views.get_mut(i - 1) {
+            *x = v;
+        }
     }
 }
 

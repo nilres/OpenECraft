@@ -22,6 +22,16 @@ pub fn native() -> Fs {
     Arc::new(Native)
 }
 
+/// `path` as people write it: a canonical path of Windows without its verbatim prefix
+/// (`\\?\C:\…` as `C:\…`, `\\?\UNC\server\…` as `\\server\…`), for messages and answers.
+pub fn display_path(path: &Path) -> String {
+    let text = path.display().to_string();
+    match text.strip_prefix(r"\\?\") {
+        Some(rest) => rest.strip_prefix(r"UNC\").map_or_else(|| rest.to_string(), |unc| format!(r"\\{unc}")),
+        None => text,
+    }
+}
+
 /// What [`FileSystem::stat`] knows of a file or folder.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Stat {

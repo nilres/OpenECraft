@@ -555,6 +555,9 @@ impl ManagerApp {
             ui.label(tr("Description"));
             ui.add(egui::TextEdit::multiline(&mut d.catalog.description).desired_rows(3).desired_width(320.0));
             ui.end_row();
+            ui.label(tr("Links")).on_hover_text(tr("The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts"));
+            ui.vertical(|ui| openecraft_ui::part_editor::links_editor(ui, "catalogLinks", &mut d.catalog.links));
+            ui.end_row();
             ui.label(tr("Logo"));
             ui.horizontal(|ui| {
                 // The logo of the stored catalog, whatever the list shows.

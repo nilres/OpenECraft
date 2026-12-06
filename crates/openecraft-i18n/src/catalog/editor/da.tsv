@@ -56,12 +56,14 @@ A cable of the bus type for every connection without cable	Et kabel af bustypen 
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	En ændret kode gør skemaet til projektets eget; en projektskabelon giver det videre. Komponenter beholder deres mærkning, indtil de omdøbes.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Et transportbånd: direkte start af en motor med styrekreds og PLC-ind- og udgange.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopi med nyt ID er et selvstændigt projekt; en kopi, der beholder ID'et, fortsætter som samme projekt.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	En udskæring af samme størrelse på samme sted i naboens sidevæg: Sammen udgør de en kabelgennemføring
 A drag to the side turns the 3D view the other way round	Et træk til siden drejer 3D-visningen den anden vej
 A drag up or down tilts the 3D view the other way round	Et træk op eller ned vipper 3D-visningen den anden vej
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	En fil med samme navn i mappen får en ny version (tjekket ud og ind), ellers tilføjes filen
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mappe med en lille fil pr. side, komponent og artikel i stedet for en projektfil, til versionsstyring som git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ramme bag døren, der svinger ud på sine hængsler: klik på skabet i 3D-visningen (eller på den viste flade) for at sætte den ind, og træk derefter i håndtagene for at flytte den
+A further view of the model beside the others, at the same scale	Endnu en visning af modellen ved siden af de andre, i samme målestok
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor tekst hen over hver side, f.eks. UDKAST mens en revision forberedes; teksterne tager pladsholdere, tom: intet stempel.
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
@@ -125,6 +127,7 @@ Add the missing ones	Tilføj de manglende
 Add to device	Føj til enhed
 Add to the pre-planning	Føj til forplanlægningen
 Add user	Tilføj bruger
+Add view	Tilføj visning
 Added to both ends of the length for the cut length (insertion depth)	Lægges til længden i begge ender for at få skærelængden (indstiksdybde)
 Added to each cable end in the enclosure	Lægges til hver kabelende i kapslingen
 Added {} to Vault	{} er føjet til Vault
@@ -525,6 +528,7 @@ Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: f
 Control points: {}	Støttepunkter: {}
 Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
+Copied project folder	Kopieret projektmappe
 Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
 Copies in rows and columns	Kopier i rækker og kolonner
@@ -733,6 +737,7 @@ Door hinge	Dørens hængsler
 Door open	Dør åben
 Door opening angle	Dørens åbningsvinkel
 Door: {} devices, {} cutouts	Dør: {} enheder, {} udskæringer
+Doors closed	Døre lukket
 Dot	Punkt
 Double door	Dobbeltdør
 Double-click	Dobbeltklik
@@ -1007,12 +1012,15 @@ Generator junction box	Generatortilslutningsboks
 Generic	Generisk
 German zones (DIN 18015-3)	Tyske zoner (DIN 18015-3)
 Getting started	Kom i gang
+Give new ID	Giv nyt ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Giver de enheder, hvis bogstaver ikke passer, koden for deres klasse (alle deres funktioner); en mærkning, der er optaget, får det næste nummer
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Giver projektmappen et nyt projekt-ID, f.eks. en mappe kopieret i hånden, der skal være et selvstændigt projekt
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabelliste med direkte adresser til CODESYS, TwinCAT og andre
 Go back to before this request: the project and the chat	Gå tilbage til før denne anmodning: projektet og chatten
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
 Goes back by itself while nothing moves it forward	Går selv tilbage, så længe intet bevæger den fremad
+Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går til det næste af alle åbne paneler: faner bag andre, flydende paneler, paneler i egne vinduer og paneler skjult ved en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
 Graphical form	Grafisk formular
@@ -1057,6 +1065,7 @@ Hides the active pane to a tab on its edge of the window; the pane shows while t
 Highest phase unbalance	Højeste faseubalance
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Højeste spænding (tomgang ved laveste temperatur), middel- og laveste spænding (ved maksimal effekt ved middel- og højeste temperatur), strøm ved maksimal effekt, spidseffekt
 Highest: the lowest voltage	Højeste: den laveste spænding
+Highlight device	Fremhæv enhed
 Hinge	Hængsel
 Holder distance	Holderafstand
 Holders on the roof	Holdere på taget
@@ -1321,6 +1330,7 @@ Macros ({})	Makroer ({})
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
+Main working window	Hovedarbejdsvindue
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
@@ -1337,6 +1347,7 @@ Markers	Mærkater
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
+Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerer det anvendte vindue som hovedarbejdsvindue, hvor de sider, du åbner, kommer hen; når et vindue med paneler er markeret, lægger Side i nyt vindue også siden der
 Markup	Markering
 Markup on this page	Markeringer på denne side
 Markup text	Markeringstekst
@@ -1462,6 +1473,7 @@ New partition	Ny skillevæg
 New plate on stand-offs	Ny plade på afstandsbolte
 New potential	Nyt potentiale
 New project	Nyt projekt
+New project ID	Nyt projekt-ID
 New project from template	Nyt projekt fra skabelon
 New project from {}	Nyt projekt fra {}
 New project scheme from the selected one	Nyt projektskema ud fra det valgte
@@ -1489,9 +1501,11 @@ New, empty placement scheme	Nyt, tomt placeringsskema
 Newer version: {}	Nyere version: {}
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
 Next item	Næste element
+Next open pane	Næste åbne panel
 Next page tab	Næste sidefane
 Next pane	Næste panel
 Next row	Næste række
+Next tab	Næste fane
 Next wire	Næste ledning
 No PLC cards in the project.	Ingen PLC-kort i projektet.
 No PLC inputs / outputs placed.	Ingen PLC-indgange / -udgange placeret.
@@ -1606,13 +1620,13 @@ One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only a join has separators	Kun en join har skilletegn
+Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only messages of the current page	Kun meddelelser for den aktuelle side
 Only on pages of these types (none ticked: on all)	Kun på sider af disse typer (ingen markeret: på alle)
 Only parts whose function template provides the device's main function	Kun artikler, hvis funktionsskabelon leverer enhedens hovedfunktion
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
-Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Only when filled	Kun hvis udfyldt
 Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
@@ -1703,6 +1717,7 @@ Output to another project	Udskriv til et andet projekt
 Output to project…	Udskriv til projekt…
 Outputs	Udgange
 Outside the plot boundary: {}	Uden for grundgrænsen: {}
+Overall dimensions	Udvendige mål
 Overhang	Udhæng
 Own colour	Egen farve
 Own drawn form	Egen tegnet formular
@@ -1722,10 +1737,12 @@ PV array {} lies outside the protection of the air-termination system	Solcellefe
 PV array {} of building {}: {} modules	Solcellefelt {} i bygning {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellefelt {} i bygning {}: {} moduler, {} kWp
 PV arrays	Solcelleanlæg
+Page back to main window	Siden tilbage til hovedvinduet
 Page beside the 3D view	Siden ved siden af 3D-visningen
 Page conditions	Sidebetingelser
 Page graphics	Sidegrafik
 Page heading	Sideoverskrift
+Page in new window	Side i nyt vindue
 Page list, devices, parts, panel layout and settings	Sideliste, enheder, artikler, tavlelayout og indstillinger
 Page macro	Sidemakro
 Page macro {} inserted as page {}	Sidemakroen {} er indsat som side {}
@@ -1876,8 +1893,10 @@ Press a key…	Tryk på en tast…
 Pressure: {} bar	Tryk: {} bar
 Preview	Forhåndsvisning
 Previous item	Forrige element
+Previous open pane	Forrige åbne panel
 Previous page tab	Forrige sidefane
 Previous pane	Forrige panel
+Previous tab	Forrige fane
 Previous wire	Forrige ledning
 Print	Udskriv
 Print all pages…	Udskriv alle sider…
@@ -1928,6 +1947,7 @@ Put the pane back into the main window	Sæt panelet tilbage i hovedvinduet
 Put the pane back into the workspace	Sæt panelet tilbage i arbejdsområdet
 Puts a pane hidden to an edge back into the workspace	Sætter et panel skjult ved en kant tilbage i arbejdsområdet
 Puts every device of the simulation back to rest and its time to zero	Sætter alle simuleringens enheder tilbage i hvile og dens tid til nul
+Puts the page back into the main window	Sætter siden tilbage i hovedvinduet
 Puts the project into the folder it was opened from	Lægger projektet i den mappe, det blev åbnet fra
 Quick guide	Hurtigvejledning
 Quit	Afslut
@@ -2216,6 +2236,7 @@ Seconds from a change to its automatic save (10 to 600)	Sekunder fra en ændring
 Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
 Section {} is now section {}	Afsnit {} er nu afsnit {}
+Section, exploded view and dimensions below belong to view 1.	Snit, sprængt visning og mål nedenfor hører til visning 1.
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment {}	Segment {}
@@ -2325,8 +2346,10 @@ Shows a second page of the project on the right of the page, with its own zoom; 
 Shows it in the other view: the panel layout or the schematic	Viser den i den anden visning: tavlelayoutet eller diagrammet
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Viser 3D-visningen af tavlelayoutet i sit eget vindue, der kan flyttes til en anden skærm og maksimeres
 Shows the differences of your version to the open project; selected ones can be taken over	Viser forskellene mellem din version og det åbne projekt; de valgte kan overtages
+Shows the next tab of the tabs the pane in use is one of	Viser den næste fane af de faner, som det anvendte panel hører til
 Shows the page and the 3D view side by side in this workspace	Viser siden og 3D-visningen side om side i dette arbejdsområde
 Shows the page as a second page in a window of its own, to move to another monitor	Viser siden som anden side i sit eget vindue, der kan flyttes til en anden skærm
+Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Viser siden i sit eget vindue med båndet, der kan flyttes til en anden skærm; ændringer holdes i takt med hovedvinduet
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Viser de egenskaber, der er gemt på projektserveren; du ændrer dem her, hvis du må, og ingen har låst projektdata
 Shows the window in use full screen; F11 again ends it	Viser vinduet i brug i fuld skærm; F11 igen afslutter det
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sidevægge, bagvæg, tag og bund set udefra: ventilatorer, kabelforskruninger, udskæringer
@@ -2521,6 +2544,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet tegnes kun, når denne tekst med sine pladsholdere ikke er tom, f.eks. rækkerne i en revisionstabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Det viste skab eller rum (dets navn) og visningen: en side, plantegningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
+The enclosures bayed with this one beside it, as they stand in the line-up	Skabene, der er sammenbygget med dette, ved siden af det, som de står i rækken
 The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
@@ -2541,6 +2565,7 @@ The logo of the project properties, e.g. the customer's	Logoet fra projektegensk
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logoerne for producenternes kataloger på artikelserveren, ved siden af en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har ingen sidemakroer (Makroer › Gem side som makro…).
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
 The model declined the request.	Modellen afviste anmodningen.
 The model gave no answer.	Modellen gav intet svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikatortasterne, der får hjulet til at panorere sidelæns eller zoome, indstilles under Modifikatortaster.
@@ -2570,6 +2595,7 @@ The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
+The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
@@ -2586,6 +2612,7 @@ The report as tables and report pages	Rapporten som tabeller og rapportsider
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Båndet med fanen Filer erstatter menuerne; Ctrl+Shift+P finder enhver kommando.
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
+The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
 The service answered with an error ({}): {}	Tjenesten svarede med en fejl ({}): {}
 The service answered with an error: {}	Tjenesten svarede med en fejl: {}
@@ -2616,6 +2643,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Denne side
 This page contains schematic content which is not evaluated on non-schematic pages.	Denne side indeholder diagramindhold, som ikke evalueres på sider, der ikke er diagramsider.
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
@@ -2725,6 +2753,7 @@ Vertically	Lodret
 Via:	Via:
 View	Vis
 View buttons	Visningsknapper
+View {}	Visning {}
 Visible	Synlig
 Voltage (line to line)	Spænding (mellem faser)
 Voltage at maximum power	Spænding ved maksimal effekt
@@ -2762,6 +2791,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Hvor ledningen starter og slutter: et tilslutningspunkt fra artikeldataene, et genereret fra funktionsskabelonen eller enhedens midte, hvis intet tilslutningspunkt passer
 Who created the project on the project server and when; not the drawing author below	Hvem der oprettede projektet på projektserveren og hvornår; ikke tegningens forfatter nedenfor
 Whole building	Hele bygningen
+Whole line-up	Hele rækken
 Whole words	Hele ord
 Width / going	Bredde / grund
 Width / height (mm)	Bredde / højde (mm)

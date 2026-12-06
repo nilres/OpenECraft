@@ -626,6 +626,11 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 if !p.lifecycle.is_active() {
                     ui.colored_label(lifecycle_color(p.lifecycle), tr(p.lifecycle.title()));
                 }
+                if let Some(c) = b.catalog(&p.catalog).filter(|c| c.links.iter().any(|l| l.is_web())) {
+                    ui.add_space(4.0);
+                    ui.strong(tr_fmt!("Links of the catalog {}", c.name));
+                    crate::part_editor::links_list(ui, &c.links);
+                }
                 ui.horizontal_wrapped(|ui| {
                     if ui.add_enabled_ui(!busy, |ui| icons::text_button(ui, Icon::Download, tr("Add to the parts database"))).inner.clicked() {
                         client.fetch(&ctx, std::slice::from_ref(&p.number));

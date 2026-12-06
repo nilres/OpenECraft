@@ -65,6 +65,13 @@ pub static TOOLS: &[Tool] = &[
         run: save_project,
     },
     Tool {
+        name: "new_project_id",
+        help: tr_const!("Gives the open project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own; the project stays as it is"),
+        params: &[optional("keep", Kind::Bool, tr_const!("Keeps the ID instead: opening the folder copied by hand no longer says it is a copy"))],
+        needs_project: true,
+        run: new_project_id,
+    },
+    Tool {
         name: "project_info",
         help: tr_const!("Shows the project properties, file, number of pages and devices and the check result"),
         params: &[],
@@ -175,7 +182,38 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         out["conversion"] = json!(note);
     }
     add_changed(s, &mut out)?;
+    add_copy(s, &mut out);
     Ok(out)
+}
+
+/// A project folder that looks like a copy made by hand of another one (`copy_of`, the
+/// manifest of the other), added to an answer with what to do about it (`copy_note`);
+/// an answer that is no object gets it on stderr. An MCP server confined to a folder
+/// does not name another folder outside it.
+pub(crate) fn add_copy(s: &Session, out: &mut Value) {
+    let Some(of) = s.copy_of() else { return };
+    let found = copy_answer(std::path::Path::new(of), s.mcp_root.as_deref());
+    match out {
+        Value::Object(map) => map.extend(found),
+        _ => eprintln!("{}", Value::Object(found)),
+    }
+}
+
+/// What [`add_copy`] adds for a copy of the folder of the manifest `of`, by an MCP server
+/// confined to `root` if it is.
+fn copy_answer(of: &std::path::Path, root: Option<&std::path::Path>) -> serde_json::Map<String, Value> {
+    let visible = root.is_none_or(|root| crate::mcp::resolve(of).starts_with(crate::mcp::resolve(root)));
+    let shown = openecraft_core::fsys::display_path(of);
+    let note = match visible {
+        true => tr_fmt!("This project folder looks like a copy of {}: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID", shown),
+        false => tr("This project folder looks like a copy of another folder on this computer: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID").to_string(),
+    };
+    let mut found = serde_json::Map::new();
+    if visible {
+        found.insert("copy_of".into(), json!(shown));
+    }
+    found.insert("copy_note".into(), json!(note));
+    found
 }
 
 /// Files of a project folder changed since this app last wrote it (a merge, a pull), as
@@ -235,6 +273,15 @@ fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     // Files another program changed meanwhile were kept and read in.
     add_changed(s, &mut out)?;
     Ok(out)
+}
+
+fn new_project_id(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if a.flag("keep") {
+        // False for a folder that was not told as a copy: nothing was recorded.
+        return Ok(json!({ "kept": s.keep_project_id()? }));
+    }
+    let id = s.new_project_id()?;
+    Ok(json!({ "project_id": id }))
 }
 
 fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {

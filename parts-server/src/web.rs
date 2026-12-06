@@ -9,7 +9,7 @@ use axum::response::IntoResponse;
 use axum::Json;
 use openecraft_i18n::{tr_const, Lang};
 use openecraft_parts::portal::{AttachmentKind, ChangeKind, Lifecycle, PartsRight, Role, Sort};
-use openecraft_parts::{productgroups, AccessoryMount, FnKind, TopGroup, PRODUCT_GROUPS};
+use openecraft_parts::{productgroups, AccessoryMount, FnKind, LinkKind, TopGroup, PRODUCT_GROUPS};
 use openecraft_web::{TextQuery, WebTexts};
 
 const PAGE: &str = include_str!("web/portal.html");
@@ -68,6 +68,12 @@ const TEXTS: &[&str] = &[
     tr_const!("Coil voltage"),
     tr_const!("Certificates"),
     tr_const!("Datasheet"),
+    tr_const!("Links"),
+    tr_const!("Kind"),
+    tr_const!("Add link"),
+    tr_const!("Every link needs a web address (http, https)"),
+    tr_const!("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current."),
+    tr_const!("The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts"),
     tr_const!("Width"),
     tr_const!("Height"),
     tr_const!("Depth"),
@@ -286,6 +292,9 @@ pub fn web_texts(lang: Lang) -> WebTexts {
     }
     for k in AttachmentKind::ALL {
         texts.key("kind", format!("{k:?}"), k.title());
+    }
+    for k in LinkKind::ALL {
+        texts.key("link", k.key(), k.title());
     }
     for s in Sort::ALL {
         texts.key("sort", format!("{s:?}"), s.title());

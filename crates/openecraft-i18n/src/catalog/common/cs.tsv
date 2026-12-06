@@ -21,6 +21,7 @@ Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
 Add an item	Přidat bod
 Add cable glands for new cables	Přidávat kabelové vývodky pro nové kabely
+Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
@@ -321,6 +322,8 @@ Linear motor	Lineární motor
 Lines	Čáry
 Link	Odkaz
 Linked	Propojeno
+Links	Odkazy
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Odkazy na stránky a soubory výrobce: stránka produktu, návody, certifikáty, 3D modely, data EPLAN (EDZ), popisy zařízení. Soubory zůstávají na webu výrobce a jsou vždy aktuální.
 Load	Spotřebič
 Loaded circuits bunched together	Seskupené zatížené obvody
 Loading…	Načítání…
@@ -437,6 +440,7 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
 Operating pressure	Provozní tlak
@@ -566,6 +570,7 @@ Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated power	Jmenovitý výkon
 Rated voltage	Jmenovité napětí
 Read only	Jen pro čtení
+Rear	Zadní
 Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
@@ -720,10 +725,12 @@ Text	Text
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
+The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The sign-in was cancelled	Přihlášení bylo zrušeno
