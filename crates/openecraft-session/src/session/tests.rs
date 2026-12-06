@@ -2178,11 +2178,11 @@ fn a_swap_of_device_tags_through_apply_ops_binds_every_symbol_and_is_undone() {
     assert_eq!(tags(&s.prj.project), before);
 }
 
-/// A new device tag of the edit still open: its device gets an id at the commit.
-fn open_new_tag(s: &mut Session) {
+/// The new device tag `tag` of the edit still open: its device gets an id at the commit.
+fn open_tag(s: &mut Session, tag: &str) {
     use openecraft_core::engine::{PropRef, Value};
     let id = s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| !x.tag.is_empty()).unwrap().id;
-    let op = TypedOp::set(&s.prj, id, PropRef::SymbolTag, Value::Text("-QNEW99".into())).unwrap();
+    let op = TypedOp::set(&s.prj, id, PropRef::SymbolTag, Value::Text(tag.into())).unwrap();
     s.apply_ops(vec![Op::Typed(op)]).unwrap();
 }
 
@@ -2191,7 +2191,7 @@ fn a_typed_edit_commits_the_open_edit_first_and_builds_its_ops_after_it() {
     use openecraft_core::engine::{FieldValue, Origin};
     let mut s = Session::new(demo_project(), None);
     let start = s.prj.next_id;
-    open_new_tag(&mut s);
+    open_tag(&mut s, "-QNEW99");
     let rev = s.history.rev;
     let mut seen = 0;
     s.edit_typed(Origin::Editor, "x", |prj| {
@@ -2205,8 +2205,15 @@ fn a_typed_edit_commits_the_open_edit_first_and_builds_its_ops_after_it() {
     s.undo();
     assert_eq!(s.prj.next_id, seen);
     assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW99"));
-    // A refusal and no ops: no step.
+    // A refusal after an open edit: the edit is committed, the typed step changes nothing.
     s.redo();
+    open_tag(&mut s, "-QNEW98");
+    let rev = s.history.rev;
+    assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Err("no".into())), Err("no".to_string()));
+    assert!(!s.has_open_ops());
+    assert_eq!(s.history.rev, rev + 1, "the open edit became a step of its own");
+    assert!(s.prj.all_tags().iter().any(|t| t == "-QNEW98"));
+    // A refusal and no ops: no step.
     let (before, rev) = (Project::clone(&s.prj), s.history.rev);
     assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Err("no".into())), Err("no".to_string()));
     assert_eq!(s.edit_typed(Origin::Editor, "x", |_| Ok(Vec::new())), Ok(()));

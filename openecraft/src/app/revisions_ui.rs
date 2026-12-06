@@ -4,8 +4,8 @@
 
 use openecraft_ui::icons::{self, Icon};
 use crate::session::Session;
-use openecraft_core::engine::{self, FieldValue, Origin, PropRef, TypedOp, Value};
-use openecraft_core::model::{Page, Project};
+use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
+use openecraft_core::model::Project;
 use openecraft_core::revision::{self, Status};
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
@@ -48,7 +48,6 @@ pub(super) enum Action {
 /// What the user did in the pane, done after drawing as one undo step each.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) enum Step {
-    Workflow(revision::Workflow),
     /// Locks or unlocks the page (index).
     LockPage(usize, bool),
     /// Locks or unlocks all pages.
@@ -274,10 +273,8 @@ pub(super) fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: 
                 }
             });
         });
+        open_workflow(session, wf);
         let mut steps = Vec::new();
-        if wf != session.prj.workflow {
-            steps.push(Step::Workflow(wf));
-        }
         if page_locked != session.prj.pages[session.page].locked {
             steps.push(Step::LockPage(session.page, page_locked));
         }
@@ -303,20 +300,21 @@ pub(super) fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: 
 /// reason a step failed (nothing changed then).
 pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, step: Step) -> Option<Result<String, String>> {
     match step {
-        Step::Workflow(wf) => session
-            .edit_typed(Origin::Editor, "edit_workflow", |prj| {
-                Ok(if wf == prj.workflow { Vec::new() } else { vec![TypedOp::set_field(FieldValue::workflow(prj.workflow.clone()), FieldValue::workflow(wf))] })
-            })
-            .err()
-            .map(Err),
-        Step::LockPage(page, locked) => session
-            .edit_typed(Origin::Editor, "lock_page", |prj| Ok(prj.pages.get(page).and_then(|pg| lock_op(prj, pg, locked)).into_iter().collect()))
-            .err()
-            .map(Err),
-        Step::LockAll(locked) => session
-            .edit_typed(Origin::Editor, "lock_pages", |prj| Ok(prj.pages.iter().filter_map(|pg| lock_op(prj, pg, locked)).collect()))
-            .err()
-            .map(Err),
+        // By index: old files repeat page ids.
+        Step::LockPage(page, locked) => edit(session, "lock_page", |prj| {
+            if let Some(pg) = prj.pages.get_mut(page) {
+                pg.locked = locked;
+            }
+            Ok(())
+        })
+        .err()
+        .map(Err),
+        Step::LockAll(locked) => edit(session, "lock_pages", |prj| {
+            prj.pages.iter_mut().for_each(|pg| pg.locked = locked);
+            Ok(())
+        })
+        .err()
+        .map(Err),
         Step::Create => {
             let name = st.name.trim().to_string();
             let result = edit(session, "create_revision", |prj| {
@@ -361,9 +359,13 @@ pub(super) fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: 
     }
 }
 
-/// The op that locks or unlocks page `pg`; `None` when it is so already.
-fn lock_op(prj: &Project, pg: &Page, locked: bool) -> Option<TypedOp> {
-    (pg.locked != locked).then(|| TypedOp::set(prj, pg.id, PropRef::PageLocked, Value::Flag(locked))).flatten()
+/// The approval workflow `after` instead of the project's, as an edit that stays open while the user types or
+/// drags: one undo step at the commit after the gesture.
+pub(super) fn open_workflow(session: &mut Session, after: revision::Workflow) {
+    if after != session.prj.workflow {
+        // Made from the project's own field: the op fits.
+        _ = session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::workflow(session.prj.workflow.clone()), FieldValue::workflow(after)))]);
+    }
 }
 
 /// Changes the project by `f` as one undo step named `command`, made of the typed ops of what it did; when `f`
@@ -372,10 +374,8 @@ fn edit(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Re
     session.edit_typed(Origin::Editor, command, |prj| {
         let mut next = prj.clone();
         f(&mut next)?;
-        let ops = engine::diff(prj, &next);
-        // A revision step changes the lists beside the pages and page properties only, never gives ids that repeat.
-        debug_assert!(!ops.iter().any(TypedOp::is_whole_objects), "{command} set the pages, devices or parts whole");
-        Ok(ops)
+        // Where old files repeat page ids, the pages are set whole.
+        Ok(engine::diff(prj, &next))
     })
 }
 
