@@ -56,12 +56,14 @@ A cable of the bus type for every connection without cable	En kabel av busstypen
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	En ändrad kod gör schemat till projektets eget; en projektmall för det vidare. Komponenter behåller sina beteckningar tills de byter namn.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	En transportör: direktstart av en motor med manöverkrets och PLC-in- och utgångar.
+A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopia med nytt ID är ett eget projekt; en kopia som behåller ID:t fortsätter som samma projekt.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Ett urtag av samma storlek på samma ställe i grannens sidovägg: tillsammans bildar de en kabelgenomföring
 A drag to the side turns the 3D view the other way round	En dragning åt sidan vrider 3D-vyn åt andra hållet
 A drag up or down tilts the 3D view the other way round	En dragning uppåt eller nedåt lutar 3D-vyn åt andra hållet
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	En fil med samma namn i mappen får en ny version (utcheckad och incheckad), annars läggs filen till
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mapp med en liten fil per sida, apparat och artikel i stället för en projektfil, för versionshantering som git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ram bakom dörren som svängs ut på sina gångjärn: klicka på skåpet i 3D-vyn (eller på den visade ytan) för att sätta in den och dra sedan i greppen för att flytta den
+A further view of the model beside the others, at the same scale	Ytterligare en vy av modellen bredvid de andra, i samma skala
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
 A level on top of the highest one	En våning ovanför den högsta
 A local file opens locally, a server project is opened on the project server again	En lokal fil öppnas lokalt, ett serverprojekt öppnas igen på projektservern
@@ -125,6 +127,7 @@ Add the missing ones	Lägg till de som saknas
 Add to device	Lägg till i apparat
 Add to the pre-planning	Lägg till i förprojekteringen
 Add user	Lägg till användare
+Add view	Lägg till vy
 Added to both ends of the length for the cut length (insertion depth)	Läggs till i båda ändar av längden för kaplängden (insticksdjup)
 Added to each cable end in the enclosure	Läggs till varje kabelände i kapslingen
 Added {} to Vault	{} tillagd i Vault
@@ -525,6 +528,7 @@ Control point {} of {} moved: routing again…	Stödpunkt {} för {} flyttad: dr
 Control points: {}	Stödpunkter: {}
 Cooling estimate (IEC 60890)	Uppskattning av kylning (IEC 60890)
 Coordinate reference system	Referenssystem för koordinater
+Copied project folder	Kopierad projektmapp
 Copies	Kopior
 Copies function texts between both representations where one is empty	Kopierar funktionstexter mellan de båda representationerna där den ena är tom
 Copies in rows and columns	Kopior i rader och kolumner
@@ -733,6 +737,7 @@ Door hinge	Dörrens gångjärn
 Door open	Dörr öppen
 Door opening angle	Dörrens öppningsvinkel
 Door: {} devices, {} cutouts	Dörr: {} apparater, {} urtag
+Doors closed	Dörrar stängda
 Dot	Punkt
 Double door	Pardörr
 Double-click	Dubbelklick
@@ -1007,7 +1012,9 @@ Generator junction box	Generatoranslutningslåda
 Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
+Give new ID	Ge nytt ID
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
+Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Ger projektmappen ett nytt projekt-ID, t.ex. en mapp som kopierats för hand och ska bli ett eget projekt
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabellista med direkta adresser för CODESYS, TwinCAT och andra
 Go back to before this request: the project and the chat	Gå tillbaka till läget före den här förfrågan: projektet och chatten
 Go on working locally; Save saves to a local file	Fortsätt arbeta lokalt; Spara sparar till en lokal fil
@@ -1463,6 +1470,7 @@ New partition	Ny skiljevägg
 New plate on stand-offs	Ny plåt på distanser
 New potential	Ny potential
 New project	Nytt projekt
+New project ID	Nytt projekt-ID
 New project from template	Nytt projekt från mall
 New project from {}	Nytt projekt från {}
 New project scheme from the selected one	Nytt projektschema från det markerade
@@ -1607,6 +1615,7 @@ One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
 Only a join has separators	Bara en join har avgränsare
+Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only messages of the current page	Endast meddelanden för den aktuella sidan
@@ -1703,6 +1712,7 @@ Output to another project	Mata ut till ett annat projekt
 Output to project…	Mata ut till projekt…
 Outputs	Utgångar
 Outside the plot boundary: {}	Utanför tomtgränsen: {}
+Overall dimensions	Totalmått
 Overhang	Takutsprång
 Own colour	Egen färg
 Own drawn form	Eget ritat formulär
@@ -2216,6 +2226,7 @@ Seconds from a change to its automatic save (10 to 600)	Sekunder från en ändri
 Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
 Section {} is now section {}	Avsnitt {} är nu avsnitt {}
+Section, exploded view and dimensions below belong to view 1.	Snitt, sprängvy och måtten nedan hör till vy 1.
 See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment {}	Segment {}
@@ -2521,6 +2532,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
+The enclosures bayed with this one beside it, as they stand in the line-up	Skåpen som är sammanbyggda med detta bredvid det, som de står i raden
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
@@ -2541,6 +2553,7 @@ The logo of the project properties, e.g. the customer's	Logotypen i projektegens
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logotyperna för tillverkarnas kataloger på artikelservern, bredvid en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har inga sidmakron (Makron › Spara sida som makro…).
 The messages of the project check go along with the request	Projektkontrollens meddelanden följer med förfrågan
+The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Vyns mitt på sidan i mm från ritytans övre vänstra hörn; annars bredvid de andra vyerna
 The model declined the request.	Modellen avböjde förfrågan.
 The model gave no answer.	Modellen gav inget svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifieringstangenterna som får hjulet att panorera i sidled eller zooma ställs in under Modifieringstangenter.
@@ -2570,6 +2583,7 @@ The project changed since the search.	Projektet har ändrats sedan sökningen.
 The project check	Projektkontrollen
 The project data is locked by {}: the properties cannot be changed now.	Projektdata är låsta av {}: egenskaperna kan inte ändras nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
+The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
@@ -2617,6 +2631,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Den här sidan
 This page contains schematic content which is not evaluated on non-schematic pages.	Den här sidan innehåller schemainnehåll som inte utvärderas på sidor som inte är schemasidor.
 This page in the simulated state (SVG)	Den här sidan i simulerat tillstånd (SVG)
+This project folder looks like a copy of {}. Give it a new project ID?	Den här projektmappen ser ut som en kopia av {}. Ge den ett nytt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Det här projektet är delprojekt {} av {} (utlyft {}). Spara det och infoga det i huvudprojektet när arbetet är klart.
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
@@ -2726,6 +2741,7 @@ Vertically	Lodrätt
 Via:	Via:
 View	Visa
 View buttons	Visningsknappar
+View {}	Vy {}
 Visible	Synligt
 Voltage (line to line)	Spänning (huvudspänning)
 Voltage at maximum power	Spänning vid maximal effekt
@@ -2763,6 +2779,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Var ledningen börjar och slutar: en anslutningspunkt från artikeldata, en som genererats från funktionsmallen eller apparatens mitt om ingen anslutningspunkt matchar
 Who created the project on the project server and when; not the drawing author below	Vem som skapade projektet på projektservern och när; inte ritningens författare nedan
 Whole building	Hela byggnaden
+Whole line-up	Hela raden
 Whole words	Hela ord
 Width / going	Bredd / steg
 Width / height (mm)	Bredd / höjd (mm)

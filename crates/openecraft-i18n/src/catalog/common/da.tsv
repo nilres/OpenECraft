@@ -570,6 +570,7 @@ Rated diversity factor	Mærkesamtidighedsfaktor
 Rated power	Mærkeeffekt
 Rated voltage	Mærkespænding
 Read only	Skrivebeskyttet
+Rear	Bagside
 Rear wall	Bagvæg
 Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
@@ -724,10 +725,12 @@ Text	Tekst
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
+The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The sign-in was cancelled	Login blev annulleret

@@ -144,10 +144,7 @@ impl History {
         self.rev += 1;
         // A new project: everything changed, and the log was cleared.
         self.seen = self.engine.log().entries().last().map_or(0, |e| e.seq);
-        self.changes.push((self.rev, ChangeSet::all()));
-        if self.changes.len() > MAX_CHANGES {
-            self.changes.remove(0);
-        }
+        self.push_changes(ChangeSet::all());
     }
 
     /// Keeps what the newest log entry changed under the new revision.
@@ -158,6 +155,11 @@ impl History {
             _ => ChangeSet::default(),
         };
         self.seen = last.map_or(0, |e| e.seq);
+        self.push_changes(set);
+    }
+
+    /// Keeps `set` as what the current revision changed.
+    fn push_changes(&mut self, set: ChangeSet) {
         self.changes.push((self.rev, set));
         if self.changes.len() > MAX_CHANGES {
             self.changes.remove(0);
@@ -293,6 +295,15 @@ impl History {
         }
     }
 
+    /// Drops what was changed in `prj` since the last commit, as an undo does: `prj` back to the
+    /// committed project under a new revision whose change set names what came back, so that
+    /// caches built from the dropped changes are built again.
+    pub fn drop_uncommitted(&mut self, prj: &mut Project) {
+        let set = crate::engine::Patch::between(self.engine.project(), prj).map_or_else(ChangeSet::default, |p| ChangeSet::of_patch(&p));
+        self.revert_to_committed(prj);
+        self.push_changes(set);
+    }
+
     /// Puts `prj` back to the committed project, dropping what was changed since.
     pub fn revert(&self, prj: &mut Project) {
         // Undo takes objects away, not their ids: the counter goes on after them.
@@ -311,11 +322,16 @@ impl History {
 
     /// Sets `prj` to the committed project, keeping the fields that take no part in comparison and the client of the working copy.
     fn restore(&mut self, prj: &mut Project) {
+        self.revert_to_committed(prj);
+        self.record();
+    }
+
+    /// Reverts `prj` to the committed project under a new revision, its device references settled.
+    fn revert_to_committed(&mut self, prj: &mut Project) {
         self.revert(prj);
         // Ops put texts back; a symbol whose device row came back later is bound again.
         prj.settle_device_refs();
         self.rev += 1;
-        self.record();
     }
 }
 

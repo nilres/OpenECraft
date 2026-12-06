@@ -39,7 +39,7 @@ ci-dessous peuvent y être essayées.
   pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
   un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`).
   Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
-  nouveau dossier. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
+  nouveau dossier. Ce dossier est un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main (dans le gestionnaire de fichiers) garde l'ID de son original : ouvert alors que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, l'éditeur demande si la copie reçoit un nouvel ID de projet (*Donner un nouvel ID*) ou le garde (*Conserver*, pour une copie qui doit continuer comme le même projet) ; *Fichier › Informations sur le projet › Nouvel ID de projet* en donne un plus tard. Un dossier déplacé ne fait pas l'objet de la question, ni aucun dossier dans un arbre de travail git, où une copie ne se distingue pas d'un clone. Le dossier que cet ordinateur a ouvert en premier compte comme l'original. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs
   fichiers l'un après l'autre et n'est pas encore journalisé sur l'ensemble, de sorte
   qu'un plantage au milieu peut laisser un mélange d'anciens et de nouveaux fichiers ;

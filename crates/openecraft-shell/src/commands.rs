@@ -40,6 +40,7 @@ pub enum Cmd {
     PrintAll,
     PrintPage,
     ProjectProperties,
+    NewProjectId,
     Settings,
     Quit,
     // Home
@@ -563,6 +564,8 @@ pub static ALL: &[Def] = &[
     d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the pages for printing in the browser with its print dialog")),
     d(C::PrintPage, "print_page", tr_const!("Print current page…"), I::Print),
     d(C::ProjectProperties, "project_properties", tr_const!("Project properties…"), I::Info),
+    d(C::NewProjectId, "new_project_id", tr_const!("New project ID"), I::Info)
+        .tip(tr_const!("Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own")),
     d(C::Settings, "settings", tr_const!("Settings…"), I::Settings).tip(tr_const!("Project and user settings in one dialog")),
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home

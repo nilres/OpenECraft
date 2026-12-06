@@ -49,7 +49,8 @@ fn a_session_registers_its_client_number_with_the_first_write_and_keeps_its_coun
     let file = dir.join("plant/data/clients").join(format!("{client}.json"));
     assert_ne!(client, 0);
     let written = || WRITES.lock().unwrap().last().cloned();
-    assert!(!file.exists() && written().is_none(), "opening writes nothing");
+    // Opening records the place of the folder (`layout::recognise`), no counter.
+    assert!(!file.exists() && written().is_none_or(|(c, _)| c.counters.is_empty()), "opening writes no counter");
     assert!(!s.dirty(), "opening changes nothing");
     // The first change takes the client file along, and the record is written before.
     let id = s.prj.legacy_mut().new_id();

@@ -28,7 +28,7 @@ impl App {
             return false;
         }
         match cmd {
-            Cmd::Undo => self.session.history.can_undo(),
+            Cmd::Undo => self.session.can_undo(),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
@@ -67,6 +67,7 @@ impl App {
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
+            Cmd::NewProjectId => self.session.saves_per_operation(),
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
             Cmd::HidePane => self.hide_target().is_some(),
             Cmd::DockPane => self.dock_target().is_some(),
@@ -296,6 +297,7 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(ctx),
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),

@@ -570,6 +570,7 @@ Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated power	Jmenovitý výkon
 Rated voltage	Jmenovité napětí
 Read only	Jen pro čtení
+Rear	Zadní
 Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
@@ -724,10 +725,12 @@ Text	Text
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
+The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The sign-in was cancelled	Přihlášení bylo zrušeno

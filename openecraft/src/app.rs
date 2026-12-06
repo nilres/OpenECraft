@@ -101,6 +101,7 @@ mod preplanning_ui;
 mod workspaces_ui;
 mod window_frame_ui;
 mod process_ui;
+mod typed_text;
 mod simulation_ui;
 mod singleline_ui;
 mod remote_ui;
