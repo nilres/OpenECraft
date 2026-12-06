@@ -1,8 +1,8 @@
 //! UUIDs of version 7 (RFC 9562): 48 bits of Unix time in milliseconds, then random
 //! bits, written as 36 lowercase characters (`0190c5d2-…`). The hidden IDs of library
 //! items. No dependency: the time is the system's and the random bits come from the
-//! hash seeds of std and a counter; a program in the browser, where neither is
-//! available, installs both with [`set_source`].
+//! hash seeds of std and a counter. A program in the browser, where std has no clock
+//! (it panics there) and fixed hash seeds, must install both with [`set_source`].
 
 use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -25,10 +25,6 @@ pub fn set_source(now_ms: fn() -> u64, random: fn() -> u64) {
 }
 
 fn system_ms() -> u64 {
-    // The browser has no system clock: std panics there.
-    if cfg!(all(target_family = "wasm", target_os = "unknown")) {
-        return 0;
-    }
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64)
 }
 
