@@ -123,6 +123,7 @@ Cores	Żyły
 Corner	Narożnik
 Cost of running closer than the segregation distance	Koszt prowadzenia bliżej niż odległość separacji
 Count	Liczba
+Count once for the whole device or terminal strip	Licz raz dla całego aparatu lub listwy zaciskowej
 Cover sheet	Strona tytułowa
 Created by	Utworzone przez
 Cross reference text	Tekst odsyłacza
@@ -178,6 +179,8 @@ Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
 Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
 Drawings	Rysunki
+Drilling pattern	Wzór wierceń
+Drilling pattern {}	Wzór wierceń {}
 EMC clearance	Odstęp EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal i inne nazwy są znakami towarowymi ich właścicieli. OpenECraft jest niezależnym projektem.
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
@@ -195,6 +198,7 @@ Enterprise integration	Integracja przedsiębiorstwa
 Equipotential bonding	Połączenia wyrównawcze
 Error	Błąd
 Errors	Błędy
+Exclude from bill of materials	Wyklucz z zestawienia materiałów
 Export as CSV…	Eksportuj jako CSV…
 Export as JSON…	Eksportuj jako JSON…
 Export failed: {}	Eksport nie powiódł się: {}

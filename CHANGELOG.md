@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Polish texts of copper bars and drilling patterns:** the checks of copper bars and
+  busbars, the drilling pattern report (holes, slotted holes, threads, holes and
+  cutouts) and the bill of materials options of assigned parts are translated into
+  Polish.
 - **Title blocks from DXF and DWG drawings** (#420): `title_block_from_dxf` (a command
   of the sheets plugin, with the `content` of a DXF file; `title_block_from_file` reads
   a DXF or DWG file on the command line) makes a title block of the project from a
