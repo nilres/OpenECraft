@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Kulventil
 Bar	Bar
 Bare conductor	Avskalad ledare
+Barrier {}	Skydd {}
 Bars needed	Behövda stänger
 Basis	Grund
 Battery	Batteri
@@ -631,6 +632,7 @@ Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form {}	Form {}
 Format (placeholders)	Format (platshållare)
 Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek

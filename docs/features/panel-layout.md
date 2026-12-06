@@ -341,8 +341,7 @@ The ratings of an assembly (IEC 61439) are properties of its enclosure, of the l
 enclosure of a line-up for the whole line-up (panel *Assembly ratings (IEC 61439)*):
 rated current InA, rated diversity factor, rated short-time withstand current Icw with
 its time, rated peak withstand current Ipk, rated conditional short-circuit current Icc
-with the largest protective device it holds for, degree of protection (IP code) and
-form of separation (1 to 4b). The check *Assembly ratings (IEC 61439)* verifies them
+with the largest protective device it holds for, degree of protection (IP code); the form of separation is that of its sections. The check *Assembly ratings (IEC 61439)* verifies them
 against the supply, the incoming and outgoing circuits and the short-circuit currents
 at the incoming terminals (*Electrical sizing, calculations and verification*); the
 report of the same name lists them for each assembly like a rating plate, with the
@@ -1088,12 +1087,15 @@ planes* in the properties of the enclosure, commands `add_mounting_plane`,
   M6 holes are in the drilling pattern of the face under them and in that of the plate.
 - A **partition** is fixed to the walls around it and divides the cabinet: a sheet
   parallel to a side between two compartments, or a shelf parallel to the bottom.
+- A **barrier** is a cover of insulating material that separates like a partition, a
+  shroud in front of busbars or a cover between terminals; the 3D view draws it in
+  amber.
 - A **swing frame** is parallel to the front and hinged at its left or its right edge.
   The check reports a frame that cannot swing out because its free edge, or a device on
   its back, would hit the side of the cabinet. *Layout space › Show › Swing frames out*
   swings the frames out of the open cabinet in the 3D view, with what is mounted on
   them and their wires up to the hinge.
-- The tools *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame*
+- The tools *Layout space › Draw › Plate on stand-offs*, *Partition*, *Barrier* and *Swing frame*
   place a plane with the mouse: in the 3D view a click on the mounting plate, a wall,
   the roof or the bottom of the cabinet puts the plane in front of that face (its
   outline follows the pointer), in a front view a click puts it parallel to the face
@@ -1131,6 +1133,44 @@ none. A project with mounting planes is written in the newest file format, which
 versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
+
+## Internal separation (IEC 61439-2)
+
+The partitions and barriers of a cabinet divide its inside into **compartments**: the
+spaces between their sheets and the walls. A sheet that does not reach a wall or another
+sheet, or a cutout in it, leaves a gap that joins the spaces on both sides. The front
+views draw the partitions and barriers seen edge on as solid strips. A busbar system, a
+device or a terminal is in the compartment of the middle of its box; a device on a
+busbar system may reach through a partition or a barrier, its own housing closes the
+opening.
+
+The section *Mounting planes* in the properties of a cabinet sets its **form of internal
+separation** (IEC 61439-2, 8.101) and shows the number of its compartments; on the
+command line `set_enclosure` takes it as `separation` (`1`, `2a`, `2b`, `3a`, `3b`, `4a`,
+`4b`, empty: not declared) and `list_compartments` lists the compartments with what is
+in each. Each cabinet of a line-up is a section with a form of its own.
+
+| Form | Separated |
+| --- | --- |
+| 1 | nothing |
+| 2a | busbars from the functional units |
+| 2b | busbars from the functional units and the terminals |
+| 3a | busbars from the functional units, the units from each other, the terminals from the units |
+| 3b | as 3a, and the terminals from the busbars |
+| 4a | as 3b, the terminals of each unit in its compartment and apart from those of the other units |
+| 4b | as 3b, the terminals of each unit in a compartment of their own |
+
+A **functional unit** is found in the schematic: the circuit breakers, fuses, switch
+disconnectors, residual current devices and main contacts joined by the conductors of
+their main circuit (not by the bars), as far as one of them sits on a busbar system or is
+connected to its conductors. A terminal belongs to the unit whose conductors it carries;
+terminals are the devices all of whose functions are terminals. The check *Internal
+separation* reports every busbar system, device or terminal in a compartment the form
+does not allow, at the item on the mounting layout page of the cabinet.
+
+The example `industrial_main_distribution` declares form 2b for its cabinet `+HV2`:
+barriers enclose the distribution busbar, the NH strips reach through the front one,
+the meters and terminals above and the residual current devices below are outside.
 
 ## 19-inch racks
 

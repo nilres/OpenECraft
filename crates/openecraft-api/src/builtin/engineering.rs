@@ -8,7 +8,6 @@ use super::{add_commands, info, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::assembly;
 use openecraft_core::climate::{self, Cooling, Installation, Material};
-use openecraft_core::model::panel::Separation;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::sizing;
@@ -59,7 +58,6 @@ pub static COMMANDS: &[Spec] = &[
             optional("icc", Kind::Num, tr_const!("Rated conditional short-circuit current Icc in kA")),
             optional("icc_protection", Kind::Num, tr_const!("Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)")),
             optional("ip", Kind::Str, tr_const!("Degree of protection, e.g. IP54")),
-            optional("separation", Kind::Str, tr_const!("Form of internal separation: 1, 2a, 2b, 3a, 3b, 4a or 4b; empty: not declared")),
         ],
         run: assembly_ratings,
     },
@@ -164,11 +162,6 @@ fn assembly_ratings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         for key in ["current", "diversity", "icw", "icw_time", "ipk", "icc", "icc_protection"] {
             num_in(a, key, 0.0, if key == "diversity" { 1.0 } else { NO_MAX })?;
         }
-        let separation = match a.str("separation").map(str::trim) {
-            None => None,
-            Some("") => Some(None),
-            Some(v) => Some(Some(Separation::parse(v).ok_or_else(|| tr_fmt!("Unknown form of separation: {}", v))?)),
-        };
         let left = assembly::rated_enclosure(prj, ei);
         let r = &mut prj.layout.enclosures[left].ratings;
         for (key, field) in [
@@ -186,9 +179,6 @@ fn assembly_ratings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = a.str("ip") {
             r.ip = v.trim().to_string();
-        }
-        if let Some(v) = separation {
-            r.separation = v;
         }
     }
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
@@ -212,7 +202,7 @@ fn assembly_ratings(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "icc_ka": declared(r.icc),
                 "icc_protection_a": declared(r.icc_protection),
                 "ip": (!r.ip.is_empty()).then_some(&r.ip),
-                "separation": r.separation.map(|s| s.code()),
+                "separation": x.enclosures.iter().filter_map(|&i| prj.layout.enclosures[i].separation.map(|s| s.code())).collect::<Vec<_>>(),
                 "incoming": v.incoming.iter().map(|(tag, i)| json!({ "device": tag, "rated_a": i })).collect::<Vec<_>>(),
                 "inflow": v.inflow.as_ref().map(|(tags, i)| json!({ "devices": tags, "rated_a": i })),
                 "outgoing": v.outgoing.iter().map(|(tag, i)| json!({ "device": tag, "rated_a": i })).collect::<Vec<_>>(),

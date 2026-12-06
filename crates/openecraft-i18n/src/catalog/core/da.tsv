@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Kugleventil
 Bar	Bar
 Bare conductor	Afisoleret leder
+Barrier {}	Afskærmning {}
 Bars needed	Nødvendige stænger
 Basis	Grundlag
 Battery	Batteri
@@ -631,6 +632,7 @@ Foot switch NO	Fodafbryder, slutte
 Foot switch NO (NFPA)	Fodafbryder, slutte (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form {}	Form {}
 Format (placeholders)	Format (pladsholdere)
 Foundation earth electrode	Fundamentjord
 Frame size	Byggestørrelse

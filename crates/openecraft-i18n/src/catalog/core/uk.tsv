@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Кульовий кран
 Bar	Бар
 Bare conductor	Зачищена жила
+Barrier {}	Огородження {}
 Bars needed	Потрібно хлистів
 Basis	Основа
 Battery	Батарея
@@ -631,6 +632,7 @@ Foot switch NO	Педальний вимикач, замикальний
 Foot switch NO (NFPA)	Педальний вимикач, замикальний (NFPA)
 Force	Сила
 Fork terminal	Вилковий наконечник
+Form {}	Форма {}
 Format (placeholders)	Формат (заповнювачі)
 Foundation earth electrode	Фундаментний заземлювач
 Frame size	Типорозмір

@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Valvola a sfera
 Bar	Bar
 Bare conductor	Conduttore spelato
+Barrier {}	Barriera {}
 Bars needed	Barre necessarie
 Basis	Base
 Battery	Batteria
@@ -631,6 +632,7 @@ Foot switch NO	Interruttore a pedale NA
 Foot switch NO (NFPA)	Interruttore a pedale NA (NFPA)
 Force	Forza
 Fork terminal	Capocorda a forcella
+Form {}	Forma {}
 Format (placeholders)	Formato (segnaposto)
 Foundation earth electrode	Dispersore di fondazione
 Frame size	Grandezza costruttiva

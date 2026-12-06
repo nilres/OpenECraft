@@ -9,7 +9,7 @@
 
 use crate::electrical::circuits;
 use crate::issue::{Issue, Severity};
-use crate::model::panel::{AssemblyRatings, ItemKind, Separation};
+use crate::model::panel::{AssemblyRatings, ItemKind};
 use crate::model::Project;
 use crate::netlist::{Connection, Netlist};
 use crate::protection::Protection;
@@ -49,11 +49,6 @@ pub fn assemblies(prj: &Project) -> Vec<Assembly> {
 /// of its line-up.
 pub fn rated_enclosure(prj: &Project, ei: usize) -> usize {
     crate::panel::lineup_of(&prj.layout, ei).first().copied().unwrap_or(ei)
-}
-
-/// The title of a form of separation ("Form 2b").
-pub fn separation_title(s: Separation) -> String {
-    tr_fmt!("Form {}", s.code())
 }
 
 /// What an assembly is built into: its circuits and the short-circuit currents.
@@ -324,6 +319,14 @@ pub fn plate(prj: &Project, nl: &Netlist, conns: &[Connection]) -> crate::table:
         let icw = num(r.icw, &|x| tr_fmt!("{} for {} s", format!("{x}"), format!("{}", r.icw_seconds())));
         let icc = num(r.icc, &|x| if r.icc_protection > 0.0 { tr_fmt!("{} (protective device up to {} A)", format!("{x}"), amps(r.icc_protection)) } else { format!("{x}") });
         let incoming: Vec<String> = v.incoming.iter().map(|(tag, i)| format!("{tag} {} A", amps(*i))).collect();
+        // The forms of separation of its sections (`crate::panel::separation`).
+        let mut forms = Vec::new();
+        for f in a.enclosures.iter().filter_map(|&ei| prj.layout.enclosures[ei].separation) {
+            if !forms.contains(&f) {
+                forms.push(f);
+            }
+        }
+        let forms: Vec<String> = forms.into_iter().map(|f| f.title()).collect();
         let outgoing = if v.outgoing.is_empty() { dash() } else { tr_fmt!("{} × RDF {} = {}", amps(v.outgoing.iter().fold(0.0, |sum, o| sum + o.1)), format!("{}", v.diversity), amps(v.load)) };
         t.push(
             vec![
@@ -336,7 +339,7 @@ pub fn plate(prj: &Project, nl: &Netlist, conns: &[Connection]) -> crate::table:
                 num(r.ipk, &|x| format!("{x}")),
                 icc,
                 if r.ip.trim().is_empty() { dash() } else { r.ip.trim().to_string() },
-                r.separation.map(separation_title).unwrap_or_else(dash),
+                if forms.is_empty() { dash() } else { forms.join(", ") },
                 if incoming.is_empty() { dash() } else { incoming.join(", ") },
                 outgoing,
                 v.ik.map(|x| ka(x.0)).unwrap_or_else(dash),

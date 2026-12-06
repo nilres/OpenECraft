@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Golyóscsap
 Bar	Bar
 Bare conductor	Csupaszított vezető
+Barrier {}	Védőburkolat {}
 Bars needed	Szükséges szálak
 Basis	Alap
 Battery	Akkumulátor
@@ -631,6 +632,7 @@ Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
 Force	Erő
 Fork terminal	Villás saru
+Form {}	{} forma
 Format (placeholders)	Formátum (helyőrzők)
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret

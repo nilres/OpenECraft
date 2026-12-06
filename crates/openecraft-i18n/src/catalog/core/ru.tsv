@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Шаровой кран
 Bar	Бар
 Bare conductor	Зачищенная жила
+Barrier {}	Ограждение {}
 Bars needed	Требуется хлыстов
 Basis	Основание
 Battery	Батарея
@@ -631,6 +632,7 @@ Foot switch NO	Ножной выключатель, замыкающий кон�
 Foot switch NO (NFPA)	Ножной выключатель, замыкающий контакт (NFPA)
 Force	Усилие
 Fork terminal	Вилочный наконечник
+Form {}	Форма {}
 Format (placeholders)	Формат (заполнители)
 Foundation earth electrode	Фундаментный заземлитель
 Frame size	Типоразмер

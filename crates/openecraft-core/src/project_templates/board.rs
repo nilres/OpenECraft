@@ -147,7 +147,8 @@ fn layout(prj: &mut Project, db: &crate::parts::PartsDb) {
         crate::parts::ensure_in_project(prj, db, part);
     }
     let mut e = panel::new_enclosure(prj, panel::ENCLOSURE_PART, ENCLOSURE);
-    e.ratings = AssemblyRatings { current: 32.0, icc: 10.0, icc_protection: 32.0, ip: "IP41".into(), separation: Some(Separation::Form1), ..Default::default() };
+    e.ratings = AssemblyRatings { current: 32.0, icc: 10.0, icc_protection: 32.0, ip: "IP41".into(), ..Default::default() };
+    e.separation = Some(Separation::Form1);
     let id = e.id;
     prj.layout.enclosures.push(e);
     let ei = prj.layout.enclosures.len() - 1;

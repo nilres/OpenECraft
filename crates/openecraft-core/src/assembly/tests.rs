@@ -44,7 +44,7 @@ fn separations_have_codes() {
     assert_eq!(Separation::parse("4A"), Some(Separation::Form4a));
     assert_eq!(Separation::parse("5"), None);
     assert!(Separation::ALL.iter().all(|s| Separation::parse(s.code()) == Some(*s)));
-    assert_eq!(separation_title(Separation::Form3b), "Form 3b");
+    assert_eq!(Separation::Form3b.title(), "Form 3b");
 }
 
 #[test]
@@ -137,9 +137,10 @@ fn the_rating_plate_lists_every_assembly() {
         icw: 15.0,
         ipk: 30.0,
         ip: "IP54".into(),
-        separation: Some(Separation::Form2b),
         ..Default::default()
     });
+    let hv = prj.layout.enclosures.iter().position(|e| e.name == "+HV").unwrap();
+    prj.layout.enclosures[hv].separation = Some(Separation::Form2b);
     prj.electrical.supply.voltage = 400.0;
     prj.electrical.supply.frequency = 50.0;
     let t = crate::analysis::Analysis::checked(&prj).report(&prj, crate::model::ReportKind::AssemblyRatings).unwrap();

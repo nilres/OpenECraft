@@ -113,6 +113,7 @@ B10d	B10d
 Ball valve	Válvula de esfera
 Bar	Bar
 Bare conductor	Condutor desencapado
+Barrier {}	Barreira {}
 Bars needed	Barras necessárias
 Basis	Base
 Battery	Bateria
@@ -631,6 +632,7 @@ Foot switch NO	Pedal NA
 Foot switch NO (NFPA)	Pedal NA (NFPA)
 Force	Força
 Fork terminal	Terminal garfo
+Form {}	Forma {}
 Format (placeholders)	Formato (espaços reservados)
 Foundation earth electrode	Eletrodo de fundação
 Frame size	Tamanho construtivo

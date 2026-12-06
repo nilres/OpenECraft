@@ -278,7 +278,6 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
 /// enclosure of its line-up.
 fn ratings_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     use openecraft_core::assembly;
-    use openecraft_core::model::panel::Separation;
     let left = assembly::rated_enclosure(prj, ei);
     let lineup = panel::lineup_of(&prj.layout, ei).len() > 1;
     let r = &mut prj.layout.enclosures[left].ratings;
@@ -316,15 +315,6 @@ fn ratings_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
             ui.end_row();
             ui.label(tr("Degree of protection"));
             ui.add(egui::TextEdit::singleline(&mut r.ip).desired_width(80.0)).on_hover_text(tr("IEC 60529, e.g. IP54"));
-            ui.end_row();
-            ui.label(tr("Form of separation"));
-            let title = |s: Option<Separation>| s.map_or_else(|| tr("Not declared").to_string(), assembly::separation_title);
-            egui::ComboBox::from_id_salt("separation").selected_text(title(r.separation)).show_ui(ui, |ui| {
-                ui.selectable_value(&mut r.separation, None, title(None));
-                for s in Separation::ALL {
-                    ui.selectable_value(&mut r.separation, Some(s), title(Some(s)));
-                }
-            });
             ui.end_row();
         });
     });
