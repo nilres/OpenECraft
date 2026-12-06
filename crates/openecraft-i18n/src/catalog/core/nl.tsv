@@ -79,6 +79,7 @@ Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
+An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
@@ -540,6 +541,7 @@ Enclosure body	Behuizingslichaam
 Enclosure climate	Klimaatbeheersing van de behuizing
 Enclosure light	Kastverlichting
 Enclosure not found - choose another one in the page properties	Behuizing niet gevonden - kies een andere in de pagina-eigenschappen
+Enclosures and panel items bound to the device of their tag	Behuizingen en elementen gekoppeld aan het apparaat van hun aanduiding
 Encoder	Encoder
 End bracket	Eindsteun
 End customer	Eindklant

@@ -79,6 +79,7 @@ Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
+An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
@@ -540,6 +541,7 @@ Enclosure body	Corpul carcasei
 Enclosure climate	Climatizarea carcasei
 Enclosure light	Lampă de carcasă
 Enclosure not found - choose another one in the page properties	Carcasa nu a fost găsită - alegeți alta în proprietățile paginii
+Enclosures and panel items bound to the device of their tag	Carcase și elemente de tablou legate de dispozitivul identificatorului lor
 Encoder	Traductor
 End bracket	Opritor de capăt
 End customer	Client final

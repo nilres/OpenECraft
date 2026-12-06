@@ -79,6 +79,7 @@ Ammeter, reactive current	Амперметр, реактивний струм
 Ampere	Ампер
 Ampere-hour meter	Лічильник ампер-годин
 An address expected instead of {}	Замість {} очікується адреса
+An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An option cannot hide all pages	Опція не може приховати всі сторінки
 Analog input module	Модуль аналогових входів
 Analog output module	Модуль аналогових виходів
@@ -540,6 +541,7 @@ Enclosure body	Корпус (основа)
 Enclosure climate	Тепловий режим корпусу
 Enclosure light	Світильник шафи
 Enclosure not found - choose another one in the page properties	Корпус не знайдено – виберіть інший у властивостях сторінки
+Enclosures and panel items bound to the device of their tag	Корпуси та елементи компонування прив’язано до пристрою свого позначення
 Encoder	Енкодер
 End bracket	Кінцевий фіксатор
 End customer	Кінцевий замовник

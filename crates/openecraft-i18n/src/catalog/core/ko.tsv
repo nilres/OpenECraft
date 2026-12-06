@@ -74,6 +74,7 @@ Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
 Ampere-hour meter	암페어시 계량기
 An address expected instead of {}	{} 대신 주소가 필요합니다
+An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
 Analog input module	아날로그 입력 모듈
 Analog output module	아날로그 출력 모듈
@@ -525,6 +526,7 @@ Enclosure body	외함 본체
 Enclosure climate	외함 온도 관리
 Enclosure light	외함 조명
 Enclosure not found - choose another one in the page properties	외함을 찾을 수 없음 - 페이지 속성에서 다른 외함을 선택하세요
+Enclosures and panel items bound to the device of their tag	외함과 패널 항목을 태그의 장치에 연결했습니다
 Encoder	엔코더
 End bracket	엔드 브래킷
 End customer	최종 고객

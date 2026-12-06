@@ -79,6 +79,7 @@ Ammeter, reactive current	Amperometro, corrente reattiva
 Ampere	Ampere
 Ampere-hour meter	Contatore di amperora
 An address expected instead of {}	È atteso un indirizzo al posto di {}
+An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 Analog input module	Modulo di ingressi analogici
 Analog output module	Modulo di uscite analogiche
@@ -540,6 +541,7 @@ Enclosure body	Corpo dell'armadio
 Enclosure climate	Climatizzazione armadio
 Enclosure light	Lampada per armadio
 Enclosure not found - choose another one in the page properties	Armadio non trovato - scegline un altro nelle proprietà della pagina
+Enclosures and panel items bound to the device of their tag	Armadi ed elementi del layout collegati al dispositivo della loro sigla
 Encoder	Encoder
 End bracket	Supporto terminale
 End customer	Cliente finale
