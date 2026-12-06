@@ -9,6 +9,7 @@
 
 mod config;
 mod devices;
+mod files;
 mod integration;
 mod languages;
 mod management;
@@ -51,7 +52,7 @@ pub struct Tool {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
+    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, files::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
 }
 
 /// Names of the tools of the command line, which plugins must not take.
@@ -62,7 +63,7 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["project_info", "show_file", "find_device", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
