@@ -1128,6 +1128,7 @@ Inserted {}	{} に挿入済み
 Inside temperature	内部温度
 Inside without cooling	冷却なしの内部温度
 Install OpenECraft {}	OpenECraft {} をインストール
+Install OpenECraft {} by hand	OpenECraft {} を手動でインストール
 Install update	更新をインストール
 Install updates automatically	更新を自動的にインストールする
 Installation conditions of the conductors	導体の布設条件
@@ -1583,6 +1584,7 @@ Open or create a project first	先にプロジェクトを開くか作成して�
 Open project	プロジェクトを開く
 Open project server	プロジェクトサーバーを開く
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault からプロジェクトとファイルを開き、プロジェクト、エクスポート、3D モデルを Vault に格納します
+Open the disk image	ディスクイメージを開く
 Open the project	プロジェクトを開く
 Open the selection: its properties, in the floor plan its face	選択を開く：プロパティ、平面図ではその面
 Open to {}: wires cross beside the mounting plates	{} へ開放: 電線は取付板の横を通ります
@@ -1610,6 +1612,7 @@ OpenECraft was updated to version {}. These are its new features:	OpenECraft は
 OpenECraft was updated to version {}. These are the new features of the versions since the one you used last:	OpenECraft はバージョン {} に更新されました。前回使用したバージョン以降の各バージョンの新機能は次のとおりです：
 OpenECraft {}	OpenECraft {}
 OpenECraft {} is available	OpenECraft {} が利用可能です
+OpenECraft {} is downloaded but could not be installed	OpenECraft {} はダウンロードされましたが、インストールできませんでした
 OpenECraft {} is installed and starts next time	OpenECraft {} がインストールされ、次回から起動します
 OpenECraft {} is installed when you close OpenECraft	OpenECraft {} は OpenECraft を閉じるとインストールされます
 OpenECraft {} is not installed when you close OpenECraft this time	今回 OpenECraft を閉じるときには OpenECraft {} はインストールされません
@@ -1624,6 +1627,7 @@ Opening in the mounting plate / door: click two corners (round: in the propertie
 Opening {}…	{} を開いています…
 Opens	開き方
 Opens its properties (in the 3D view: turns the view to it)	プロパティを開く（3Dビューでは：ビューをそこへ向ける）
+Opens the downloaded disk image: drag OpenECraft into Applications	ダウンロードしたディスクイメージを開きます：OpenECraft を「アプリケーション」にドラッグしてください
 Opens the page of the release	リリースのページを開きます
 Opens the pages for printing in the browser with its print dialog	ブラウザーの印刷ダイアログでページを印刷用に開きます
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます
@@ -2441,6 +2445,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	デバイスがレールに収まりません
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	シミュレーションのデバイスとその状態、電圧、電流、およびプロジェクトのシナリオ
 The dictionary is empty: collect the texts from the project.	辞書が空です: プロジェクトからテキストを収集してください。
+The disk image could not be opened	ディスクイメージを開けませんでした
 The door seen from the front: door devices and cutouts	前面から見た扉: 扉取付機器と切り欠き
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	内側から見た扉 (左右反転): 配線ダクトと扉裏の配線
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）
@@ -2803,6 +2808,7 @@ inherited: {}	継承: {}
 kW	kW
 known	既知
 low side at the rear	低い側を後ろに
+macOS does not let OpenECraft replace {}: allow OpenECraft in System Settings › Privacy & Security › App Management, or install the downloaded version by hand	macOS により OpenECraft は {} を置き換えられません：「システム設定 › プライバシーとセキュリティ › App の管理」で OpenECraft を許可するか、ダウンロードしたバージョンを手動でインストールしてください
 male	オス
 manual	手動
 max. {} °C	最大 {} °C
