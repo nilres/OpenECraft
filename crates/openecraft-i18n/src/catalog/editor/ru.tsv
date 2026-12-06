@@ -712,6 +712,7 @@ Divider	Перегородка
 Do not look for updates	Не искать обновления
 Do the gesture…	Выполните жест…
 Dock	Закрепить
+Dock pane	Закрепить панель
 Document {} embedded ({})	Документ {} встроен ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Не устанавливает загруженное обновление при этом закрытии OpenECraft; оно будет снова предложено при следующем запуске
 Does not offer this release of OpenECraft again; a newer one is offered as before	Больше не предлагает эту версию OpenECraft; более новая предлагается как прежде
@@ -1036,10 +1037,12 @@ Heights above floor (IEC 60204-1)	Высоты над полом (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Удерживается при щелчке, перемещении или прокрутке. Ctrl в macOS — Cmd.
 Help	Справка
 Hide PV modules	Скрыть модули ФЭ
+Hide pane to edge	Скрыть панель к краю
 Hide the Discord button (shown again in Settings › Appearance)	Скрыть кнопку Discord (вернуть: Настройки › Оформление)
 Hide the details, the buttons and the note	Скрыть подробности, кнопки и заметку
 Hide the groups you do not need and put the commands you use most into own groups.	Скройте ненужные группы и поместите самые используемые команды в собственные группы.
 Hide the levels below	Скрыть нижние уровни
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Скрывает активную панель во вкладку у её края окна; панель показывается, пока указатель над вкладкой
 Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
@@ -1910,6 +1913,7 @@ Put into the schematic	Добавить на схему
 Put into the vault	Поместить в хранилище
 Put the pane back into the main window	Вернуть панель в главное окно
 Put the pane back into the workspace	Вернуть панель в рабочее пространство
+Puts a pane hidden to an edge back into the workspace	Возвращает скрытую к краю панель в рабочее пространство
 Puts every device of the simulation back to rest and its time to zero	Возвращает все устройства симуляции в состояние покоя и обнуляет её время
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Quick guide	Краткое руководство

@@ -713,6 +713,7 @@ Divider	Elválasztó
 Do not look for updates	Ne keressen frissítéseket
 Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
+Dock pane	Panel rögzítése
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Padló feletti magasságok (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Kattintás, mozgatás vagy görgetés közben nyomva tartva. macOS-en a Ctrl a Cmd.
 Help	Súgó
 Hide PV modules	PV modulok elrejtése
+Hide pane to edge	Panel elrejtése a szélre
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
 Hide the groups you do not need and put the commands you use most into own groups.	Rejtse el a szükségtelen csoportokat, a leggyakrabban használt parancsokat pedig tegye saját csoportokba.
 Hide the levels below	Az alsóbb szintek elrejtése
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Az aktív panelt egy fülre rejti az ablak saját szélén; a panel megjelenik, amíg a mutató a fül fölött van
 Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
@@ -1911,6 +1914,7 @@ Put into the schematic	Kapcsolási rajzra
 Put into the vault	Elhelyezés a vaultban
 Put the pane back into the main window	A panel visszahelyezése a főablakba
 Put the pane back into the workspace	A panel visszahelyezése a munkaterületre
+Puts a pane hidden to an edge back into the workspace	Egy szélre rejtett panelt visszahelyez a munkaterületre
 Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Quick guide	Gyors útmutató

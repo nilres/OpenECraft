@@ -713,6 +713,7 @@ Divider	Setto separatore
 Do not look for updates	Non cercare aggiornamenti
 Do the gesture…	Eseguire il gesto…
 Dock	Aggancia
+Dock pane	Aggancia riquadro
 Document {} embedded ({})	Documento {} incorporato ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Non installa l'aggiornamento scaricato quando chiudi OpenECraft questa volta; viene riproposto al prossimo avvio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Non propone più questa versione di OpenECraft; una più recente viene proposta come prima
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Altezze dal pavimento (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tenuto premuto mentre si fa clic, si sposta o si scorre. Ctrl è Cmd su macOS.
 Help	Guida
 Hide PV modules	Nascondi moduli FV
+Hide pane to edge	Nascondi riquadro sul bordo
 Hide the Discord button (shown again in Settings › Appearance)	Nascondi il pulsante Discord (di nuovo visibile in Impostazioni › Aspetto)
 Hide the details, the buttons and the note	Nascondi i dettagli, i pulsanti e la nota
 Hide the groups you do not need and put the commands you use most into own groups.	Nascondi i gruppi che non ti servono e metti i comandi più usati in gruppi propri.
 Hide the levels below	Nascondi i livelli sottostanti
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Nasconde il riquadro attivo in una scheda sul suo bordo della finestra; il riquadro appare mentre il puntatore è sulla scheda
 Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
@@ -1911,6 +1914,7 @@ Put into the schematic	Metti nello schema
 Put into the vault	Inserisci nel vault
 Put the pane back into the main window	Rimetti il riquadro nella finestra principale
 Put the pane back into the workspace	Riporta il riquadro nell'area di lavoro
+Puts a pane hidden to an edge back into the workspace	Riporta nell'area di lavoro un riquadro nascosto su un bordo
 Puts every device of the simulation back to rest and its time to zero	Riporta a riposo ogni dispositivo della simulazione e ne azzera il tempo
 Puts the project into the folder it was opened from	Inserisce il progetto nella cartella da cui è stato aperto
 Quick guide	Guida rapida

@@ -13,7 +13,7 @@ cli/src/tools/management.rs 2
 cli/src/tools/pages.rs 2
 cli/src/tools/panel.rs 1
 cli/src/tools/parts.rs 4
-cli/src/tools/plc.rs 2
+cli/src/tools/plc.rs 1
 cli/src/tools/project.rs 3
 cli/src/tools/properties.rs 1
 cli/src/tools/reports.rs 3
@@ -68,7 +68,7 @@ openecraft/src/app/layout_panes.rs 8
 openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/pages_ui.rs 6
 openecraft/src/app/part_drop.rs 3
-openecraft/src/app/plc_ui.rs 18
+openecraft/src/app/plc_ui.rs 1
 openecraft/src/app/plugs_ui.rs 2
 openecraft/src/app/potentials_ui.rs 1
 openecraft/src/app/preplanning_ui.rs 8

@@ -17,11 +17,17 @@ fn aml_and_iec_exports_and_aml_import() {
     let gvl = run(&mut s, "export", json!({ "format": "plc_variables" })).unwrap();
     assert!(gvl.as_str().unwrap().contains("AT %IX0.0 : BOOL;"));
 
+    let path = temp_dir("aml").join("hw.aml");
+    std::fs::write(&path, &aml).unwrap();
     let mut other = demo();
-    let r = run(&mut other, "import_aml", json!({ "text": aml })).unwrap();
+    let r = run(&mut other, "import_aml", json!({ "path": path.to_str().unwrap() })).unwrap();
     assert_eq!(r["imported"]["stations"], 1);
     assert_eq!(r["stations"][0]["modules"].as_array().unwrap().len(), 2);
     assert!(run(&mut other, "import_aml", json!({})).is_err());
+    assert!(run(&mut other, "import_aml", json!({ "text": aml })).is_err(), "the text goes to import_automationml");
+    // One undo step, as the command makes it.
+    run(&mut other, "undo", json!({})).unwrap();
+    assert!(run(&mut other, "get_plc_hardware", json!({})).unwrap()["stations"].as_array().unwrap().is_empty());
 }
 
 #[test]

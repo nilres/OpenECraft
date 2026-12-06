@@ -713,6 +713,7 @@ Divider	Scheidingsschot
 Do not look for updates	Niet naar updates zoeken
 Do the gesture…	Maak het gebaar…
 Dock	Vastzetten
+Dock pane	Paneel vastzetten
 Document {} embedded ({})	Document {} ingesloten ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installeert de gedownloade update niet wanneer u OpenECraft deze keer sluit; die wordt bij de volgende start opnieuw aangeboden
 Does not offer this release of OpenECraft again; a newer one is offered as before	Biedt deze versie van OpenECraft niet meer aan; een nieuwere wordt zoals voorheen aangeboden
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Hoogten boven vloer (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ingedrukt bij klikken, verplaatsen of scrollen. Ctrl is Cmd op macOS.
 Help	Help
 Hide PV modules	PV-modules verbergen
+Hide pane to edge	Paneel naar rand verbergen
 Hide the Discord button (shown again in Settings › Appearance)	Discord-knop verbergen (weer tonen via Instellingen › Weergave)
 Hide the details, the buttons and the note	De details, de knoppen en de notitie verbergen
 Hide the groups you do not need and put the commands you use most into own groups.	Verberg de groepen die u niet nodig hebt en zet de meest gebruikte opdrachten in eigen groepen.
 Hide the levels below	De onderliggende niveaus verbergen
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Verbergt het actieve paneel naar een tab aan zijn rand van het venster; het paneel verschijnt zolang de aanwijzer boven de tab is
 Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
@@ -1911,6 +1914,7 @@ Put into the schematic	In het schema zetten
 Put into the vault	In de vault plaatsen
 Put the pane back into the main window	Het deelvenster terugzetten in het hoofdvenster
 Put the pane back into the workspace	Het paneel terugzetten in de werkruimte
+Puts a pane hidden to an edge back into the workspace	Zet een naar een rand verborgen paneel terug in de werkruimte
 Puts every device of the simulation back to rest and its time to zero	Zet elk apparaat van de simulatie terug in rust en de tijd ervan op nul
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Quick guide	Snelgids

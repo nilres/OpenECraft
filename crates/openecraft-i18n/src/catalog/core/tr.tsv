@@ -22,8 +22,8 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
-A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
+A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor

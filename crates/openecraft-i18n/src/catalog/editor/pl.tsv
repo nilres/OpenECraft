@@ -713,6 +713,7 @@ Divider	Przegroda
 Do not look for updates	Nie szukaj aktualizacji
 Do the gesture…	Wykonaj gest…
 Dock	Zadokuj
+Dock pane	Zadokuj panel
 Document {} embedded ({})	Osadzono dokument {} ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nie instaluje pobranej aktualizacji przy tym zamknięciu OpenECraft; zostanie ponownie zaproponowana przy następnym uruchomieniu
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nie proponuje już tej wersji OpenECraft; nowsza jest proponowana jak dotąd
@@ -1038,10 +1039,12 @@ Heights above floor (IEC 60204-1)	Wysokości nad podłogą (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Przytrzymywany podczas klikania, przesuwania lub przewijania. Ctrl to Cmd w macOS.
 Help	Pomoc
 Hide PV modules	Ukryj moduły PV
+Hide pane to edge	Ukryj panel przy krawędzi
 Hide the Discord button (shown again in Settings › Appearance)	Ukryj przycisk Discord (ponownie pokażesz go w Ustawienia › Wygląd)
 Hide the details, the buttons and the note	Ukryj szczegóły, przyciski i notatkę
 Hide the groups you do not need and put the commands you use most into own groups.	Ukryj grupy, których nie potrzebujesz, a najczęściej używane polecenia umieść we własnych grupach.
 Hide the levels below	Ukryj niższe poziomy
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Ukrywa aktywny panel w karcie przy jego krawędzi okna; panel pojawia się, gdy wskaźnik jest nad kartą
 Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
@@ -1912,6 +1915,7 @@ Put into the schematic	Dodaj do schematu
 Put into the vault	Umieść w magazynie Vault
 Put the pane back into the main window	Umieść panel z powrotem w oknie głównym
 Put the pane back into the workspace	Przywróć panel do obszaru roboczego
+Puts a pane hidden to an edge back into the workspace	Przywraca do obszaru roboczego panel ukryty przy krawędzi
 Puts every device of the simulation back to rest and its time to zero	Przywraca każde urządzenie symulacji do stanu spoczynku, a jej czas do zera
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Quick guide	Krótki przewodnik

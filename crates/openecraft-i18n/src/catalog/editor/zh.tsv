@@ -702,6 +702,7 @@ Divider	隔板
 Do not look for updates	不检查更新
 Do the gesture…	请做出动作…
 Dock	停靠
+Dock pane	停靠窗格
 Document {} embedded ({})	已嵌入文档 {}（{}）
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	这次关闭 OpenECraft 时不安装已下载的更新；下次启动时会再次提供
 Does not offer this release of OpenECraft again; a newer one is offered as before	不再提供此 OpenECraft 版本；更新的版本仍会照常提供
@@ -1023,10 +1024,12 @@ Heights above floor (IEC 60204-1)	离地高度 (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	在单击、移动或滚动时按住。在 macOS 上 Ctrl 为 Cmd。
 Help	帮助
 Hide PV modules	隐藏光伏组件
+Hide pane to edge	将窗格隐藏到边缘
 Hide the Discord button (shown again in Settings › Appearance)	隐藏 Discord 按钮 (可在 设置 › 外观 中重新显示)
 Hide the details, the buttons and the note	隐藏详细信息、按钮和备注
 Hide the groups you do not need and put the commands you use most into own groups.	隐藏不需要的组，并将最常用的命令放入自定义组。
 Hide the levels below	隐藏下级层级
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	将活动窗格隐藏为窗口边缘上的选项卡；指针位于选项卡上时显示该窗格
 Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
@@ -1879,6 +1882,7 @@ Put into the schematic	加入原理图
 Put into the vault	放入 Vault
 Put the pane back into the main window	将窗格放回主窗口
 Put the pane back into the workspace	将窗格放回工作区
+Puts a pane hidden to an edge back into the workspace	将隐藏到边缘的窗格放回工作区
 Puts every device of the simulation back to rest and its time to zero	将仿真的所有设备恢复到初始状态，并将仿真时间重置为零
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Quick guide	快速指南

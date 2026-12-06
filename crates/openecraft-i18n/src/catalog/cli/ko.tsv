@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	아카이브 파일(.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	장치에 부품을 지정합니다(프로젝트, 기본 제공 카탈로그 또는 부품 서버에서)
 Author of comments without one (default: the user name)	작성자가 없는 주석의 작성자(기본값: 사용자 이름)
-AutomationML content instead of a file	파일 대신 AutomationML 내용
 AutomationML file	AutomationML 파일
 CSV content instead of a file	파일 대신 CSV 내용
 CSV file	CSV 파일
@@ -97,7 +96,6 @@ Id of the plugin to disable	비활성화할 플러그인의 ID
 Id of the plugin to enable	활성화할 플러그인의 ID
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	DWG 도면(AutoCAD R12 … 2018)을 새 회로도 페이지에 그래픽(선, 호, 텍스트, 블록)으로 가져옵니다
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	DXF 도면을 새 회로도 페이지에 그래픽(선, 호, 텍스트, 블록)으로 가져옵니다
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	부품 파일을 부품 서버로 가져옵니다. EDZ 파일의 그림과 매크로는 해당 부품과 함께 저장됩니다
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	GSDML(PROFINET) 또는 ESI(EtherCAT) 파일에서 장치 설명을 프로젝트로 가져옵니다
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	아무것도 가져오지 않습니다: 가져오기 전에 알아야 할 내용(예: 페이지에 맞지 않는 시트 수)과 가져오기 도구의 매개 변수를 알려 줍니다

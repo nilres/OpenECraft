@@ -722,6 +722,7 @@ Divider	Erotin
 Do not look for updates	Älä etsi päivityksiä
 Do the gesture…	Tee ele…
 Dock	Telakoi
+Dock pane	Telakoi ruutu
 Document {} embedded ({})	Dokumentti {} upotettu ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Ei asenna ladattua päivitystä, kun suljet OpenECraftin tällä kertaa; se tarjotaan uudelleen seuraavalla käynnistyskerralla
 Does not offer this release of OpenECraft again; a newer one is offered as before	Ei tarjoa tätä OpenECraftin versiota uudelleen; uudempi tarjotaan kuten ennenkin
@@ -1048,10 +1049,12 @@ Heights above floor (IEC 60204-1)	Korkeudet lattiasta (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Pidetään painettuna napsautettaessa, siirrettäessä tai vieritettäessä. Ctrl on macOS:ssä Cmd.
 Help	Ohje
 Hide PV modules	Piilota aurinkopaneelit
+Hide pane to edge	Piilota ruutu reunaan
 Hide the Discord button (shown again in Settings › Appearance)	Piilota Discord-painike (näytetään uudelleen kohdassa Asetukset › Ulkoasu)
 Hide the details, the buttons and the note	Piilota tiedot, painikkeet ja huomautus
 Hide the groups you do not need and put the commands you use most into own groups.	Piilota ryhmät, joita et tarvitse, ja kokoa useimmin käyttämäsi komennot omiin ryhmiin.
 Hide the levels below	Piilota alemmat tasot
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Piilottaa aktiivisen ruudun välilehdeksi ikkunan reunaan; ruutu näkyy, kun osoitin on välilehden päällä
 Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
@@ -1932,6 +1935,7 @@ Put into the schematic	Lisää kaavioon
 Put into the vault	Tallenna Vaultiin
 Put the pane back into the main window	Palauta ruutu pääikkunaan
 Put the pane back into the workspace	Palauta ruutu työtilaan
+Puts a pane hidden to an edge back into the workspace	Palauttaa reunaan piilotetun ruudun työtilaan
 Puts every device of the simulation back to rest and its time to zero	Palauttaa simulaation jokaisen laitteen lepotilaan ja sen ajan nollaan
 Puts the project into the folder it was opened from	Tallentaa projektin kansioon, josta se avattiin
 Quick guide	Pikaopas

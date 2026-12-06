@@ -713,6 +713,7 @@ Divider	Skiljevägg
 Do not look for updates	Sök inte efter uppdateringar
 Do the gesture…	Gör gesten…
 Dock	Docka
+Dock pane	Docka panel
 Document {} embedded ({})	Dokument {} inbäddat ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installerar inte den nedladdade uppdateringen när du stänger OpenECraft den här gången; den erbjuds igen vid nästa start
 Does not offer this release of OpenECraft again; a newer one is offered as before	Erbjuder inte den här versionen av OpenECraft igen; en nyare erbjuds som tidigare
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Höjder över golv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Hålls ned vid klick, flytt eller rullning. Ctrl är Cmd i macOS.
 Help	Hjälp
 Hide PV modules	Dölj solcellsmoduler
+Hide pane to edge	Dölj panel mot kanten
 Hide the Discord button (shown again in Settings › Appearance)	Dölj Discord-knappen (visas igen under Inställningar › Utseende)
 Hide the details, the buttons and the note	Dölj detaljerna, knapparna och anteckningen
 Hide the groups you do not need and put the commands you use most into own groups.	Dölj de grupper du inte behöver och lägg de mest använda kommandona i egna grupper.
 Hide the levels below	Dölj nivåerna under
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Döljer den aktiva panelen till en flik på dess kant av fönstret; panelen visas medan pekaren är över fliken
 Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
@@ -1911,6 +1914,7 @@ Put into the schematic	Lägg i schemat
 Put into the vault	Lägg i valvet
 Put the pane back into the main window	Lägg tillbaka panelen i huvudfönstret
 Put the pane back into the workspace	Lägg tillbaka panelen i arbetsytan
+Puts a pane hidden to an edge back into the workspace	Lägger tillbaka en panel dold mot en kant i arbetsytan
 Puts every device of the simulation back to rest and its time to zero	Återställer varje apparat i simuleringen till vila och dess tid till noll
 Puts the project into the folder it was opened from	Lägger projektet i mappen som det öppnades från
 Quick guide	Snabbguide

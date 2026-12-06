@@ -18,7 +18,6 @@ Approves a user who registered on the parts server, so that they can sign in (ad
 Archive file (.oecz)	Arkistotiedosto (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Määrittää osan laitteelle (projektista, sisäisestä luettelosta tai osapalvelimelta)
 Author of comments without one (default: the user name)	Niiden kommenttien tekijä, joilta tekijä puuttuu (oletus: käyttäjänimi)
-AutomationML content instead of a file	AutomationML-sisältö tiedoston sijaan
 AutomationML file	AutomationML-tiedosto
 CSV content instead of a file	CSV-sisältö tiedoston sijaan
 CSV file	CSV-tiedosto
@@ -101,7 +100,6 @@ Id of the plugin to disable	Poistettavan laajennuksen ID
 Id of the plugin to enable	Otettavan laajennuksen ID
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DWG-piirustuksen (AutoCAD R12 … 2018) grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DXF-piirustuksen grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
-Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Tuo osatiedoston osapalvelimeen; EDZ-tiedoston kuvat ja makrot tallennetaan osiensa yhteyteen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Tuo laitekuvauksia GSDML- (PROFINET) tai ESI-tiedostosta (EtherCAT) projektiin
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on

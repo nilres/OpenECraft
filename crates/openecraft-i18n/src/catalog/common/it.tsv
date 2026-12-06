@@ -263,6 +263,7 @@ Identifier	Identificatore
 Identifying letter	Lettera identificativa
 Image	Immagine
 Import	Importazione
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Incomplete	Incompleto
 Input	Ingresso
 Insert after this page (default: at the end)	Inserisci dopo questa pagina (predefinito: alla fine)
@@ -718,6 +719,7 @@ Tested by	Verificato da
 Text	Testo
 Text to find	Testo da trovare
 Texts	Testi
+The PLC plugin is switched off	Il plugin PLC è disattivato
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file

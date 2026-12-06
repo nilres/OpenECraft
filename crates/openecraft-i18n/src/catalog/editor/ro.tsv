@@ -713,6 +713,7 @@ Divider	Separator
 Do not look for updates	Nu căuta actualizări
 Do the gesture…	Faceți gestul…
 Dock	Andocare
+Dock pane	Andochează panoul
 Document {} embedded ({})	Documentul {} a fost încorporat ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nu instalează actualizarea descărcată când închideți OpenECraft de data aceasta; este oferită din nou la următoarea pornire
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nu mai oferă această versiune OpenECraft; una mai nouă este oferită ca înainte
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Înălțimi deasupra podelei (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ținută apăsat la clic, mutare sau derulare. Ctrl este Cmd pe macOS.
 Help	Ajutor
 Hide PV modules	Ascunde modulele PV
+Hide pane to edge	Ascunde panoul la margine
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
 Hide the groups you do not need and put the commands you use most into own groups.	Ascundeți grupurile de care nu aveți nevoie și puneți comenzile cele mai folosite în grupuri proprii.
 Hide the levels below	Ascunde nivelurile inferioare
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Ascunde panoul activ într-o filă pe marginea sa a ferestrei; panoul apare cât timp indicatorul este deasupra filei
 Highest phase unbalance	Cel mai mare dezechilibru de fază
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensiunea cea mai mare (în gol la temperatura cea mai scăzută), tensiunea medie și cea mai mică (la putere maximă la temperatura medie și cea mai ridicată), curentul la putere maximă, puterea de vârf
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
@@ -1911,6 +1914,7 @@ Put into the schematic	Pune în schemă
 Put into the vault	Plasare în vault
 Put the pane back into the main window	Pune panoul înapoi în fereastra principală
 Put the pane back into the workspace	Readucerea panoului în spațiul de lucru
+Puts a pane hidden to an edge back into the workspace	Readuce în spațiul de lucru un panou ascuns la o margine
 Puts every device of the simulation back to rest and its time to zero	Readuce fiecare dispozitiv al simulării în repaus și timpul ei la zero
 Puts the project into the folder it was opened from	Plasează proiectul în folderul din care a fost deschis
 Quick guide	Ghid rapid

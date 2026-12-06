@@ -263,6 +263,7 @@ Identifier	Tanımlayıcı
 Identifying letter	Tanıtıcı harf
 Image	Görüntü
 Import	İçe aktar
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
 Incomplete	Eksik
 Input	Giriş
 Insert after this page (default: at the end)	Bu sayfadan sonra ekle (varsayılan: sona)
@@ -718,6 +719,7 @@ Tested by	Test eden
 Text	Metin
 Text to find	Aranacak metin
 Texts	Metinler
+The PLC plugin is switched off	PLC eklentisi kapalı
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The identifier must not be empty	Tanımlayıcı boş olamaz
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca

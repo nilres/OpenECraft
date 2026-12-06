@@ -713,6 +713,7 @@ Divider	Separador
 Do not look for updates	Não procurar atualizações
 Do the gesture…	Faça o gesto…
 Dock	Acoplar
+Dock pane	Acoplar painel
 Document {} embedded ({})	Documento {} incorporado ({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Não instala a atualização baixada quando você fechar o OpenECraft desta vez; ela é oferecida de novo na próxima inicialização
 Does not offer this release of OpenECraft again; a newer one is offered as before	Não oferece mais esta versão do OpenECraft; uma mais nova é oferecida como antes
@@ -1037,10 +1038,12 @@ Heights above floor (IEC 60204-1)	Alturas acima do piso (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Mantida ao clicar, mover ou rolar. Ctrl é Cmd no macOS.
 Help	Ajuda
 Hide PV modules	Ocultar módulos FV
+Hide pane to edge	Ocultar painel na borda
 Hide the Discord button (shown again in Settings › Appearance)	Ocultar o botão do Discord (exibido novamente em Configurações › Aparência)
 Hide the details, the buttons and the note	Ocultar os detalhes, os botões e a nota
 Hide the groups you do not need and put the commands you use most into own groups.	Oculte os grupos de que você não precisa e coloque os comandos mais usados em grupos próprios.
 Hide the levels below	Ocultar os níveis abaixo
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	Oculta o painel ativo em uma aba na sua borda da janela; o painel aparece enquanto o ponteiro estiver sobre a aba
 Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
@@ -1911,6 +1914,7 @@ Put into the schematic	Colocar no esquema
 Put into the vault	Colocar no vault
 Put the pane back into the main window	Colocar o painel de volta na janela principal
 Put the pane back into the workspace	Devolver o painel ao espaço de trabalho
+Puts a pane hidden to an edge back into the workspace	Devolve ao espaço de trabalho um painel oculto em uma borda
 Puts every device of the simulation back to rest and its time to zero	Coloca todos os dispositivos da simulação de volta em repouso e zera o tempo dela
 Puts the project into the folder it was opened from	Coloca o projeto na pasta da qual ele foi aberto
 Quick guide	Guia rápido
