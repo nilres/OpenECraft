@@ -1016,7 +1016,11 @@ impl Session {
     fn take_rebuilt(&mut self, plugins: &Plugins) {
         for (_, outcome) in self.rebuilding.finished() {
             match outcome {
-                Outcome::Done(Some(r)) if !self.stale => {
+                Outcome::Done(Some(mut r)) if !self.stale => {
+                    // A build runs no checks: the results the checks kept since it started (a check job that ended
+                    // meanwhile) are newer than those of its copy, so they stay, and its checks start from them.
+                    *r.cache.checks_mut() = std::mem::take(self.cache.checks_mut());
+                    *r.snapshot.1.checks_mut() = r.cache.checks_mut().clone();
                     let old = std::mem::replace(&mut self.cache, r.cache);
                     self.discard(old);
                     self.cache_rev = Some(r.rev);

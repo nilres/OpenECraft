@@ -405,7 +405,8 @@ impl Plugins {
 /// Runs `checks` that the project enables (e.g. the checks of [`Plugins::checks`] taken
 /// along to another thread) with the project's settings applied to what they find.
 pub fn run_checks<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis) -> Vec<Issue> {
-    run_checks_in(&mut CheckQueries::default(), checks, prj, an)
+    // Nothing is kept for a run after this one: every check runs its function, no area is copied.
+    checks_until(None, checks, prj, an, &|| false).unwrap_or_default()
 }
 
 /// Like [`run_checks`], with the results of `queries` from the runs before: a check that
@@ -419,12 +420,19 @@ pub fn run_checks_in<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<I
 /// further check starts and the result is `None` (what ran is dropped), so a job whose
 /// project changed meanwhile stops at its next check instead of after the last one.
 pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
+    checks_until(Some(queries), checks, prj, an, cancelled)
+}
+
+/// [`run_checks_until`], with the queries or without (each check runs its function).
+fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
     let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).collect();
     if cancelled() {
         return None;
     }
-    queries.prepare(checks.iter().copied(), prj, an);
-    let queries = &*queries;
+    let queries = queries.map(|q| {
+        q.prepare(checks.iter().copied(), prj, an);
+        &*q
+    });
     // Once a check saw the cancel, the others do not ask again.
     let stopped = std::sync::atomic::AtomicBool::new(false);
     let found = openecraft_core::analysis::par_map(&checks, |c| {
@@ -432,7 +440,7 @@ pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterato
             stopped.store(true, std::sync::atomic::Ordering::Relaxed);
             return None;
         }
-        Some(queries.ask(c, prj, an).unwrap_or_else(|| match (c.run)(prj, an) {
+        Some(queries.and_then(|q| q.ask(c, prj, an)).unwrap_or_else(|| match (c.run)(prj, an) {
             Ok(found) => found,
             Err(e) => vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", c.name, e)],
         }))

@@ -52,8 +52,8 @@ pub enum Area {
     Template,
 }
 
-/// How many areas there are.
-const AREAS: usize = 11;
+/// How many areas there are: [`Area::Template`] stays the last one.
+const AREAS: usize = Area::Template as usize + 1;
 
 /// The pages and the sections, one input.
 type Pages = (Vec<Page>, Vec<Section>);
@@ -135,8 +135,12 @@ impl<'a> Reader<'a> {
         self.prj
     }
 
-    /// A project that has only the project `areas` ([`Area::Layout`], [`Area::Parts`], [`Area::Pages`] and
-    /// [`Area::Rest`]): a report cannot read more than it declared, the rest is empty.
+    /// A project that has only the project `areas` ([`Area::Layout`], [`Area::Parts`], [`Area::Pages`],
+    /// [`Area::Rest`], [`Area::Forms`] and [`Area::Template`]): a report or check cannot read more than it
+    /// declared, the rest is empty. [`Area::Rest`] has of the forms only the plot frames and the default frame:
+    /// one that reads the title blocks, the report forms or the parameters of the template declares
+    /// [`Area::Forms`] or [`Area::Template`]. The areas of the analysis are read by [`Reader::netlist`],
+    /// [`Reader::open`], [`Reader::connections`], [`Reader::index`] and [`Reader::ends`].
     pub fn view(&self, areas: &[Area]) -> Project {
         areas.iter().for_each(|a| self.read(*a));
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
@@ -309,7 +313,7 @@ impl Areas {
 }
 
 /// What was read without being declared: each name with each area once, however often it was read.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Undeclared<A: Ord>(BTreeSet<(String, A)>);
 
 impl<A: Ord> Default for Undeclared<A> {

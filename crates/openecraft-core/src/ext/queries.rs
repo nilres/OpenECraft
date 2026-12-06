@@ -11,7 +11,7 @@ use super::{Check, Declared, Reads, Slice};
 use crate::analysis::Analysis;
 use crate::issue::{Issue, Severity};
 use crate::model::Project;
-use crate::report_queries::{take_undeclared, Area, Areas, Reader};
+use crate::report_queries::{take_undeclared, Area, Areas, Reader, Undeclared};
 use openecraft_query::{Db, Durability, Error, Query};
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -51,7 +51,7 @@ fn check_query(db: &Db, _: ()) -> Result<Result<Vec<Issue>, String>, Error> {
     };
     if d.areas.is_empty() && slice.is_none() {
         // Declares reads but no areas: nothing is synced for it, so every run is a change.
-        db.input::<_, u64>("run", &())?;
+        db.input::<_, u64>("analysis", &())?;
     }
     let (prj, an) = CONTEXT.with(Cell::get).expect("a check query runs inside CheckQueries::issues");
     // SAFETY: `CheckQueries::ask` sets the context from references that outlive the call and clears it before returning.
@@ -64,11 +64,12 @@ fn check_query(db: &Db, _: ()) -> Result<Result<Vec<Issue>, String>, Error> {
 #[derive(Default)]
 pub struct CheckQueries {
     areas: Areas,
-    /// The runs so far: the input of the reads of an area that was not declared.
+    /// The runs so far: the input `analysis`, which a check reads when it declared no areas or read an area
+    /// it did not declare ([`Reader`]), so that it runs again every time.
     runs: u64,
     dbs: BTreeMap<String, Mutex<Db>>,
-    /// Areas checks read without declaring them, for tests.
-    undeclared: Mutex<Vec<(String, Area)>>,
+    /// Areas checks read without declaring them, each once, for tests.
+    undeclared: Mutex<Undeclared<Area>>,
 }
 
 impl Clone for CheckQueries {
@@ -105,7 +106,7 @@ impl CheckQueries {
         let mut db = self.dbs.get(&check.name)?.lock().ok()?;
         db.set_input("lang", &(), openecraft_i18n::lang().code().to_string(), Durability::High);
         db.set_input("check_fn", &(), FnIn(d.clone()), Durability::High);
-        db.set_input("run", &(), self.runs, Durability::Low);
+        db.set_input("analysis", &(), self.runs, Durability::Low);
         if let Some(slice) = &d.slice {
             db.set_input("check_slice", &(), slice(prj), Durability::Low);
         }
@@ -116,7 +117,7 @@ impl CheckQueries {
         let undeclared = take_undeclared();
         if !undeclared.is_empty() {
             if let Ok(mut u) = self.undeclared.lock() {
-                u.extend(undeclared.into_iter().map(|a| (check.name.clone(), a)));
+                undeclared.into_iter().for_each(|a| u.record(&check.name, a));
             }
         }
         Some(match (*found.ok()?).clone() {
@@ -137,8 +138,8 @@ impl CheckQueries {
     }
 
     /// The checks that read an area of the project or the analysis they did not declare, with the
-    /// area (for tests: none is a bug).
+    /// area, each once (for tests: every entry is a bug of the check, the list must be empty).
     pub fn undeclared(&self) -> Vec<(String, Area)> {
-        self.undeclared.lock().map(|u| u.clone()).unwrap_or_default()
+        self.undeclared.lock().map(|u| u.list()).unwrap_or_default()
     }
 }

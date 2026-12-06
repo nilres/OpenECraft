@@ -24,8 +24,7 @@ fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analys
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
 /// areas among them ([`Reader::view`]) and the reader for the rest.
 fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run: impl Fn(&Project, &Reader) -> Vec<Issue> + Send + Sync + 'static) -> Check {
-    let project: Vec<Area> = areas.iter().filter(|a| matches!(a, Area::Layout | Area::Parts | Area::Pages | Area::Rest | Area::Forms | Area::Template)).copied().collect();
-    Check::reading(name, title, areas, move |rd| Ok(run(&rd.view(&project), rd)))
+    Check::reading(name, title, areas, move |rd| Ok(run(&rd.view(areas), rd)))
 }
 
 /// The built-in checks in the order their issues are listed.

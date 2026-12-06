@@ -851,7 +851,7 @@ fn the_reads_everything_ratchet_fails_a_new_wrapper_and_a_migrated_report() {
 
 /// The checks half of the same ratchet (B6): a built-in check that is a plain function reads
 /// everything and runs again after every change; one that declares what it reads
-/// (`Check::declared`) leaves the list.
+/// (`Check::reading` or `Registry::check_reads` with its areas, or `Check::declared`) leaves the list.
 fn listed_reads(list: &str, kind: &str) -> Vec<String> {
     ratchet_entries(list).into_iter().filter(|e| e.0 == kind).map(|e| format!("{} {}", e.0, e.1)).collect()
 }

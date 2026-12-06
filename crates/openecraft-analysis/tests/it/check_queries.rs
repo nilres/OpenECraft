@@ -187,3 +187,19 @@ fn check_reads_makes_the_check_added_last_declare_its_areas_and_leaves_the_repor
     assert!(matches!(&reg.checks[1].reads, Reads::Declared(d) if d.areas == [Area::Pages] && d.slice.is_none()));
     assert!(reg.reports[0].reads.is_none() && reg.reports[0].areas.is_empty());
 }
+
+#[test]
+fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
+    // Declares the layout, reads the netlist: the project stays, only the analysis differs.
+    let wrong = Check::reading("wrong_nets", "Wrong", &[Area::Layout], |rd| Ok(vec![openecraft_core::issue::Issue::plain(openecraft_core::issue::Severity::Info, rd.netlist().nets.len().to_string(), None)]));
+    let (prj, other) = (example("conveyor"), Project::default());
+    let mut cache = QueryDb::default();
+    let (full, empty) = (QueryDb::default().analyse(&prj), QueryDb::default().analyse(&other));
+    let mut seen = Vec::new();
+    for an in [&full, &empty, &full, &empty] {
+        seen.push(cache.checks_mut().issues(&wrong, &prj, an).unwrap());
+    }
+    assert_ne!(seen[0], seen[1], "the issues of the other analysis, not the ones kept");
+    assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
+    assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
+}
