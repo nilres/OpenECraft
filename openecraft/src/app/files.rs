@@ -34,6 +34,11 @@ impl App {
         if let Err(e) = self.session.refuse_write() {
             return self.notify_warning(ctx, e);
         }
+        // The record of the counter before the files that hold the new ids: without it
+        // the working copy is not written (a copy saved as a new file does not need it).
+        if let (Err(e), false) = (self.session.keep_counter(), save_as) {
+            return self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+        }
         // The server and the vault belong to the main project.
         let main = self.current == crate::projects::MAIN;
         if main && self.remote.shared.is_some() && !save_as {
@@ -175,11 +180,10 @@ impl App {
             Ok(Some((path, foreign))) => {
                 self.remember_recent(&path);
                 let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
-                if io::is_split(&path) || folder {
-                    // Other copies of the folder may be edited from now on.
-                    self.session.prj.legacy_mut().scatter_ids();
-                }
                 self.session.file_name = Some(path.clone());
+                // Other copies of a folder may be edited from now on: this one creates its
+                // objects as the computer's client number.
+                self.session.work_on_copy();
                 self.session.mark_saved();
                 // A project folder takes every change from now on.
                 self.session.attach_store();
@@ -465,7 +469,7 @@ impl App {
     /// the web editor. Unsaved work of the last session is asked about first.
     pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
         match code.map(openecraft_core::share::project) {
-            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new())),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }
@@ -765,7 +769,7 @@ impl App {
                     self.replace_project(prj, None);
                     if target.is_some() {
                         self.session.file_name = Some(io::short_name(&loaded.name).to_string());
-                        self.session.prj.legacy_mut().scatter_ids();
+                        self.session.work_on_copy();
                         self.session.mark_saved();
                     }
                     self.web_target = target;
@@ -780,7 +784,8 @@ impl App {
             return;
         }
         match io::open_project(&loaded.name, &loaded.bytes) {
-            Ok((prj, conv, is_archive, tracked)) => {
+            Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
+                let merged = io::changed_note(&prj, &changed);
                 self.opened = tracked;
                 self.opened_newer = conv.newer().then_some(conv.from);
                 let note = opened_note(&loaded.name, &loaded.bytes, &conv, is_archive);
@@ -797,6 +802,9 @@ impl App {
                     }
                 }
                 self.notify_ok(ctx, note);
+                if let Some(merged) = merged {
+                    self.notify_warning(ctx, merged);
+                }
             }
             Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
         }

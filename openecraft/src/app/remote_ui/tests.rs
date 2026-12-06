@@ -142,7 +142,7 @@ fn live_http_shared_saves_are_serialized_and_confirm_only_what_they_sent() {
     edit(&mut alice, "G1");
     alice.save_remote(Vec::new());
     edit(&mut alice, "G2");
-    alice.request_replace(&a, crate::app::Replace::Project(Box::new(project()), None));
+    alice.request_replace(&a, crate::app::Replace::Project(Box::new(project()), None, Vec::new()));
     assert!(alice.discard.pending().is_some());
     alice.discard.save();
     alice.save(&a, false);

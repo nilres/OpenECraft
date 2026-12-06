@@ -28,12 +28,6 @@ impl Plugin for Integration {
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
-        name: "integration_status",
-        help: tr_const!("Shows the data of the other systems stored in the project (part links, documents) and the exchange log"),
-        params: &[],
-        run: status,
-    },
-    Spec {
         name: "import_kicad_board",
         help: tr_const!("Adds a board designed in KiCad as a device: a device box on a new schematic page with a connection point for every pin of its connectors (J1.1), named with the nets of the board, and a part for it"),
         params: &[
@@ -56,8 +50,15 @@ pub static COMMANDS: &[Spec] = &[
     },
 ];
 
-/// The commands that change the project through a [`Ctx`].
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "integration_status",
+        help: tr_const!("Shows the data of the other systems stored in the project (part links, documents) and the exchange log"),
+        params: &[],
+        run: |c, a| status(c.project(), a),
+    },
     CtxSpec {
         name: "set_integration_profile",
         help: tr_const!("Adds, replaces or removes a profile: a connector with the column names the other system uses"),
@@ -104,7 +105,7 @@ fn set_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn status(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn status(prj: &Project, _: &Args) -> Result<Value, String> {
     let i = &prj.integration;
     // In page order with the id (full names of pages may be the same); links of older
     // files by page name that belong to no page stay apart.

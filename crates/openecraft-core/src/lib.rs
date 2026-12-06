@@ -9,6 +9,7 @@ pub use openecraft_base::{
 };
 
 pub mod archive;
+pub mod assembly;
 pub mod arrange;
 pub mod climate;
 pub mod collab;
@@ -135,3 +136,4 @@ pub mod unplaced;
 pub mod wire_machines;
 pub mod wirenum;
 pub mod wiring;
+pub mod working_copy;

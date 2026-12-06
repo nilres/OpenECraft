@@ -1549,9 +1549,9 @@ pub fn rename_cable(prj: &mut Project, old: &str, new: &str) {
     prj.field.rename_cable(old, new);
     use crate::structure::tag_fields::{visit, Kind};
     visit(prj, &mut |kind, key| if kind == Kind::Route && key == old { *key = new.to_string() });
-    // The row of the cable has the new tag: every wire, connection definition and cable definition
-    // bound to it shows it, and one set by text in the same step is bound.
-    prj.settle_device_refs();
+    // Every holder that showed the old tag shows the new one now, unbound: one walk binds them (and
+    // one set by text in the same step) to the cable of their text, the renamed row.
+    prj.bind_devices();
 }
 
 /// Commits a complete cable tag edit; invalid drafts leave the project unchanged.

@@ -21,6 +21,37 @@ pub struct BusbarUse {
     pub nets: BTreeSet<usize>,
     /// The devices on the system.
     pub devices: Vec<String>,
+    /// The devices that feed the system: their outgoing side is on the bars.
+    pub incoming: Vec<String>,
+    /// Part number of the busbar system.
+    pub part: String,
+    /// Every net of the conductors on the bars: `nets` and the nets on the other side
+    /// of the current transformers they pass through.
+    pub conductors: BTreeSet<usize>,
+}
+
+/// Functions that switch or protect a main circuit: the power devices of a busbar
+/// system and of the functional units behind it.
+pub(crate) fn switches_power(kind: FnKind) -> bool {
+    matches!(
+        kind,
+        FnKind::Fuse
+            | FnKind::Fuse3
+            | FnKind::Breaker1
+            | FnKind::Breaker2
+            | FnKind::Breaker3
+            | FnKind::Breaker4
+            | FnKind::Disconnector3
+            | FnKind::MotorProtection
+            | FnKind::ResidualCurrent
+            | FnKind::MainContacts3
+            | FnKind::MainContacts4
+    )
+}
+
+/// The devices of an enclosure mounted on one of its busbar systems (item ids).
+pub(crate) fn on_bars(prj: &Project, e: &super::Enclosure) -> BTreeSet<u64> {
+    e.items.iter().filter(|b| b.kind == ItemKind::Busbar).flat_map(|b| mounted_on(prj, &e.items, b)).map(|it| it.id).collect()
 }
 
 /// Devices mounted on the busbar item `bar`: on its face, overlapping it, with a part
@@ -37,7 +68,7 @@ fn mounted_on<'a>(prj: &Project, items: &'a [PanelItem], bar: &PanelItem) -> Vec
 /// Nets that are one conductor: the primary of a current transformer passes it
 /// through (a transformer clipped in behind a strip, a set in the busbar). Each net to
 /// the first net of its conductor.
-fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> {
+pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> {
     let mut parent: BTreeMap<usize, usize> = BTreeMap::new();
     fn root(parent: &BTreeMap<usize, usize>, mut n: usize) -> usize {
         while let Some(&p) = parent.get(&n).filter(|&&p| p != n) {
@@ -59,9 +90,9 @@ fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> {
 }
 
 /// The two sides a device can have on the bars: the conductors of its feed side (odd
-/// designations, N) and of its outgoing side (even designations, N'). Terminals have
-/// one side.
-fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, tag: &str) -> Vec<BTreeSet<usize>> {
+/// designations, N; even ones of a device fed at them, `turned`) and of its outgoing
+/// side (N'). Terminals have one side. Each side with true for the outgoing one.
+fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &BTreeSet<u64>, tag: &str) -> Vec<(bool, BTreeSet<usize>)> {
     let symbols: Vec<&SymbolInst> = prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
     let kind = |s: &SymbolInst| crate::parts::kind_of_symbol(&s.sym);
     let canon = |n: usize| *alias.get(&n).unwrap_or(&n);
@@ -72,39 +103,23 @@ fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, tag: &str)
             terminals.extend((0..def.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).map(|&n| canon(n))));
             continue;
         }
-        let power = matches!(
-            kind(s),
-            Some(
-                FnKind::Fuse
-                    | FnKind::Fuse3
-                    | FnKind::Breaker1
-                    | FnKind::Breaker2
-                    | FnKind::Breaker3
-                    | FnKind::Breaker4
-                    | FnKind::Disconnector3
-                    | FnKind::MotorProtection
-                    | FnKind::ResidualCurrent
-                    | FnKind::MainContacts3
-                    | FnKind::MainContacts4
-            )
-        );
-        if !power {
+        if !kind(s).is_some_and(switches_power) {
             continue;
         }
         for i in 0..def.pins.len() {
             let Some(&n) = nl.pin_net.get(&(s.id, i)) else { continue };
             let label = s.pins.get(i).map(|p| p.trim()).unwrap_or_default();
-            let outgoing = match label.parse::<u32>().ok() {
-                Some(d) => d % 2 == 0,
+            let outgoing = match crate::sizing::on_line_side(s, i, turned) {
+                Some(line) => !line,
                 None => label.ends_with('\''),
             };
             if outgoing { &mut out } else { &mut feed }.insert(canon(n));
         }
     }
     if !terminals.is_empty() {
-        return vec![terminals];
+        return vec![(false, terminals)];
     }
-    [feed, out].into_iter().filter(|s| !s.is_empty()).collect()
+    [(false, feed), (true, out)].into_iter().filter(|s| !s.1.is_empty()).collect()
 }
 
 /// The busbar systems of the panel layout and the conductors on their bars: of each
@@ -113,21 +128,27 @@ fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, tag: &str)
 pub fn uses(prj: &Project, nl: &Netlist) -> Vec<BusbarUse> {
     let mut out = Vec::new();
     let alias = conductors(prj, nl);
+    let turned = crate::sizing::fed_at_even(prj, nl);
     for (ei, e) in prj.layout.enclosures.iter().enumerate() {
         for bar in e.items.iter().filter(|i| i.kind == ItemKind::Busbar) {
             let devices: Vec<&PanelItem> = mounted_on(prj, &e.items, bar);
             let mut tags: Vec<String> = devices.iter().map(|d| d.tag.clone()).collect();
             tags.dedup();
-            let all: Vec<Vec<BTreeSet<usize>>> = tags.iter().map(|t| sides(prj, nl, &alias, t)).collect();
-            let mut nets = BTreeSet::new();
+            let all: Vec<Vec<(bool, BTreeSet<usize>)>> = tags.iter().map(|t| sides(prj, nl, &alias, &turned, t)).collect();
+            let (mut nets, mut incoming) = (BTreeSet::new(), Vec::new());
             for (k, own) in all.iter().enumerate() {
-                let others: BTreeSet<usize> = all.iter().enumerate().filter(|(j, _)| *j != k).flat_map(|(_, s)| s.iter().flatten().copied()).collect();
-                let pick = own.iter().max_by_key(|s| (s.intersection(&others).count(), std::cmp::Reverse(own.iter().position(|o| o == *s))));
-                if let Some(side) = pick {
+                let others: BTreeSet<usize> = all.iter().enumerate().filter(|(j, _)| *j != k).flat_map(|(_, s)| s.iter().flat_map(|x| &x.1).copied()).collect();
+                let pick = own.iter().enumerate().max_by_key(|(i, s)| (s.1.intersection(&others).count(), std::cmp::Reverse(*i)));
+                if let Some((_, (outgoing, side))) = pick {
                     nets.extend(side.iter().copied());
+                    if *outgoing {
+                        incoming.push(tags[k].clone());
+                    }
                 }
             }
-            out.push(BusbarUse { enclosure: ei, busbar: bar.id, bars: crate::production::bar_count(&prj.parts, &bar.part), nets, devices: tags });
+            let bars = crate::production::bar_count(&prj.parts, &bar.part);
+            let conductors = nets.iter().copied().chain(alias.iter().filter(|(_, r)| nets.contains(r)).map(|(&n, _)| n)).collect();
+            out.push(BusbarUse { enclosure: ei, busbar: bar.id, bars, nets, devices: tags, incoming, part: bar.part.clone(), conductors });
         }
     }
     out

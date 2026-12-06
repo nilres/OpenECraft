@@ -272,3 +272,123 @@ fn the_options_are_set_and_the_state_tells_cables_motors_and_hoses() {
     assert!(drop.rows.iter().any(|r| r[1].ends_with("-W1") && r[3] == "15 m"), "{:?}", drop.rows.first());
     assert!(run(&mut s, "simulate", json!({})).unwrap()["state"].get("hoses").is_none(), "no fluid power plan");
 }
+
+const SIMULATION_REPORTS: [&str; 5] = ["simulation_operating_point", "simulation_assumptions", "simulation_scenarios", "simulation_voltage_drop", "simulation_pressures"];
+
+fn analysed(s: &Session, cache: &mut openecraft_core::analysis::QueryDb) -> Analysis {
+    let mut an = cache.analyse(s.project().unwrap());
+    an.set_reports(s.plugins.reports().cloned());
+    an
+}
+
+fn tables(s: &Session, an: &Analysis) -> Vec<std::sync::Arc<openecraft_core::table::Table>> {
+    SIMULATION_REPORTS.iter().map(|n| an.report(s.project().unwrap(), openecraft_core::model::ReportId::new(n)).unwrap()).collect()
+}
+
+#[test]
+fn the_simulation_reports_declare_their_reads_and_follow_their_edits() {
+    let mut s = relay();
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.5; expect -K1 on" })).unwrap();
+    assert!(SIMULATION_REPORTS.iter().all(|n| s.plugins.report(n).unwrap().reads.is_some()), "declared, not wrapped");
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = analysed(&s, &mut cache);
+    let before = tables(&s, &first);
+    assert_eq!(first.reports_computed(), 5);
+    for (name, table) in SIMULATION_REPORTS.iter().zip(&before) {
+        let direct = (s.plugins.report(name).unwrap().run)(s.project().unwrap(), &first).unwrap();
+        assert_eq!(**table, direct, "{name}: the query gives what the function gives");
+    }
+    assert!(!before[0].rows.is_empty() && !before[2].rows.is_empty());
+
+    // What the reports do not read, and an analysis of the same project, compute nothing.
+    {
+        let prj = s.project_mut().unwrap();
+        prj.info.name.push('x');
+        prj.report_blocks.push(Default::default());
+        prj.revisions.push(Default::default());
+        prj.next_id += 10;
+    }
+    for an in [analysed(&s, &mut cache), analysed(&s, &mut cache)] {
+        let now = tables(&s, &an);
+        assert!(before.iter().zip(&now).all(|(a, b)| std::sync::Arc::ptr_eq(a, b)));
+        assert_eq!(an.reports_computed(), 5);
+        assert!(an.reports_undeclared().is_empty(), "{:?}", an.reports_undeclared());
+    }
+
+    // The scenarios (the rest of the project) and the pages are read.
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "expect -K1 off" })).unwrap();
+    let second = analysed(&s, &mut cache);
+    let changed = tables(&s, &second);
+    assert_eq!(second.reports_computed(), 10);
+    assert_ne!(*before[2], *changed[2], "the scenarios table follows the scenario");
+    s.project_mut().unwrap().pages[0].description.push('x');
+    let third = analysed(&s, &mut cache);
+    tables(&s, &third);
+    assert_eq!(third.reports_computed(), 15);
+    assert!(third.reports_undeclared().is_empty());
+}
+
+/// Every declared report of the plugins (the diagrams and the simulation) gives through its reader what its
+/// function gives on the whole project: on every example, the demo and an example with strips on a frame of its own
+/// (the cross references take the columns of the frame). The slowest test of this file (minutes in a debug build),
+/// so the quick profile skips it.
+#[test]
+fn every_declared_report_gives_the_table_of_its_function_on_the_examples_the_demo_and_a_project_with_frames() {
+    let mut projects: Vec<(String, Project)> = sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    projects.push(("demo".into(), sample::demo_project()));
+    let (key, mut framed) = projects.iter().find(|(_, p)| !openecraft_core::strips::strip_tags(p).is_empty()).cloned().expect("an example with strips");
+    let mut frame = openecraft_core::frame::find(&framed, openecraft_core::frame::DEFAULT);
+    (frame.name, frame.columns, frame.rows) = ("Plant 3x2".into(), 3, 2);
+    framed.forms.frames.push(frame);
+    framed.forms.default_frame = "Plant 3x2".into();
+    for pg in &mut framed.pages {
+        pg.frame.clear();
+    }
+    projects.push((format!("{key} on its own frame"), framed));
+    for (key, prj) in projects {
+        let mut s = with_project(prj);
+        let prj = s.project_mut().unwrap();
+        prj.simulation.scenarios.push(Scenario { name: "Rest".into(), ..Default::default() });
+        let an = analysed(&s, &mut openecraft_core::analysis::QueryDb::default());
+        let prj = s.project().unwrap();
+        let declared: Vec<_> = s.plugins.reports().filter(|r| r.reads.is_some()).collect();
+        assert!(declared.len() >= 8, "the diagrams, the layout reports and the simulation");
+        for r in declared {
+            let direct = (r.run)(prj, &an).unwrap();
+            assert_eq!(*an.report(prj, openecraft_core::model::ReportId::new(&r.name)).unwrap(), direct, "{} in {key}", r.name);
+        }
+        assert!(an.reports_undeclared().is_empty(), "{key}: {:?}", an.reports_undeclared());
+    }
+}
+
+#[test]
+fn the_simulation_reports_follow_the_device_models_of_the_plugins() {
+    let mut s = relay();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = analysed(&s, &mut cache);
+    let before = tables(&s, &first);
+    let computed = first.reports_computed();
+    let start = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.tag.ends_with("-S2")).unwrap().sym.clone();
+    s.plugins.add(&Opener(start), Origin::External("opener".into())).unwrap();
+    let second = analysed(&s, &mut cache);
+    let after = tables(&s, &second);
+    assert_eq!(second.reports_computed(), computed + 5, "the models are an input of the reports");
+    assert_ne!(*before[0], *after[0], "the start button is closed at rest: the voltages differ");
+    s.plugins.set_enabled("opener", false);
+    let third = analysed(&s, &mut cache);
+    assert_eq!(*tables(&s, &third)[0], *before[0]);
+}
+
+#[test]
+fn the_stamp_of_the_models_is_their_generation_and_does_not_depend_on_addresses() {
+    let models = Models::default();
+    let (a, b) = (models_stamp(&models), models_stamp(&models));
+    assert_eq!(a, b, "the built-in fallback is a constant");
+    models.write().unwrap().set(models::builtin());
+    let set = models_stamp(&models);
+    assert_ne!(a, set);
+    assert_eq!(set, models_stamp(&models));
+    // The same models set again are another generation: a freed address cannot make them look like the old ones.
+    models.write().unwrap().set(models::builtin());
+    assert_ne!(set, models_stamp(&models));
+}

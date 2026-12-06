@@ -1,0 +1,365 @@
+//! Client numbers of working copies (ADR 0001, roadmap 3.28). Copies of a project folder
+//! under version control are edited apart and merged later, with no server to hand out
+//! client numbers. Each computer takes a number of its own for the project, at random
+//! among the unused ones of 1 to [`MAX_NUMBER`], and registers it in the client table
+//! (`data/clients/<n>.json`) with an ID made from its computer ID (a random ID it made
+//! once) and the project, so that the projects of one computer cannot be linked by it; a
+//! reclone on the same computer finds the number there again. Client 0 is the project
+//! from before client numbers, a single project file and the project server: a working
+//! copy never takes it.
+//!
+//! The counter of a client starts at 0 and goes on from a record the computer keeps
+//! outside git, in its local data folder ([`Computer`], by project and client number), so
+//! that no id is given twice, also after a branch switch or a reclone that lost
+//! objects never pushed. The record is written before the files that hold new ids; when
+//! it cannot be written, neither are they. A run whose record cannot be kept at all (no
+//! data folder, a browser without storage) takes an unused number for itself and
+//! registers none.
+//! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
+//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
+
+use crate::model::Project;
+use crate::objectid::{Client, Clients};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::sync::Mutex;
+
+/// Name of the record file in the local data folder of the apps.
+pub const FILE: &str = "computer.json";
+
+/// The highest client number a working copy takes: an id (`client × 2^47 + counter`)
+/// stays below 2^53, a number JSON readers such as JavaScript keep exactly.
+pub const MAX_NUMBER: u16 = 63;
+
+/// The name of the client of a working copy in the client table.
+pub const NAME: &str = "working copy";
+
+/// What a computer keeps of the working copies it edits, outside git.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Computer {
+    /// A random ID made once: not a hardware or system ID.
+    pub id: String,
+    /// The next counter of each client number by project (`store::layout::project_key`).
+    pub counters: BTreeMap<String, BTreeMap<u16, u64>>,
+}
+
+impl Computer {
+    /// A computer with a new random ID.
+    pub fn new(mut random: impl FnMut() -> u64) -> Computer {
+        Computer { id: format!("{:016x}{:016x}", random(), random()), counters: BTreeMap::new() }
+    }
+
+    /// The record as written by [`Computer::to_json`]; none without an ID (no record,
+    /// a damaged one).
+    pub fn parse(bytes: Option<&[u8]>) -> Option<Computer> {
+        bytes.and_then(|b| serde_json::from_slice::<Computer>(b).ok()).filter(|c| !c.id.is_empty())
+    }
+
+    pub fn to_json(&self) -> Vec<u8> {
+        serde_json::to_vec_pretty(self).unwrap_or_default()
+    }
+
+    /// What to write for this record over `stored` (the record as the editor and the
+    /// command line, which share it, left it): the larger counters of both.
+    pub fn merged(&self, stored: Option<&[u8]>) -> Vec<u8> {
+        let mut all = self.clone();
+        if let Some(stored) = Computer::parse(stored).filter(|c| c.id == self.id) {
+            all.merge(&stored);
+        }
+        all.to_json()
+    }
+
+    /// Where the computer starts to look for a client number in `project`: from its ID
+    /// in the project ([`Computer::id_in`]), as the browser has no random source of std.
+    /// Each project starts elsewhere, so that two computers that meet in one project do
+    /// not meet in every other one too.
+    pub fn seed(&self, project: &str) -> u64 {
+        let own = self.id_in(project);
+        own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+    }
+
+    /// The ID this computer registers its number with in `project`: made from its own ID
+    /// and the project, so that projects and archives of one computer do not share it.
+    pub fn id_in(&self, project: &str) -> String {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(format!("{}\n{project}", self.id)).iter().take(16).map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// The counter `client` of `project` goes on from (0: none kept).
+    pub fn next(&self, project: &str, client: u16) -> u64 {
+        self.counters.get(project).and_then(|c| c.get(&client)).copied().unwrap_or(0)
+    }
+
+    /// Keeps `next` as the counter of `client` of `project` if it is larger than the one
+    /// kept; returns whether it was.
+    pub fn keep(&mut self, project: &str, client: u16, next: u64) -> bool {
+        if project.is_empty() || next <= self.next(project, client) {
+            return false;
+        }
+        self.counters.entry(project.into()).or_default().insert(client, next);
+        true
+    }
+
+    /// Takes the larger counters of `other` (the record as another program on this
+    /// computer left it).
+    pub fn merge(&mut self, other: &Computer) {
+        for (project, counters) in &other.counters {
+            for (client, next) in counters {
+                self.keep(project, *client, *next);
+            }
+        }
+    }
+
+    /// The record in the file `path`, made with a new ID and written there if there is
+    /// none yet. A damaged record is kept beside (`.damaged`) and replaced; a file that
+    /// cannot be read is an error and stays as it is.
+    pub fn load(path: &Path) -> Result<Computer, String> {
+        let _lock = lock(path)?;
+        match std::fs::read(path) {
+            Ok(bytes) => match Computer::parse(Some(&bytes)) {
+                Some(computer) => return Ok(computer),
+                None => {
+                    let _ = std::fs::rename(path, path.with_extension("json.damaged"));
+                }
+            },
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(openecraft_i18n::tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+        }
+        let computer = Computer::new(random);
+        computer.write(path)?;
+        Ok(computer)
+    }
+
+    /// Writes the record to `path` with the larger counters of what the file holds now
+    /// (the editor and the command line share it).
+    pub fn save(&self, path: &Path) -> Result<(), String> {
+        let _lock = lock(path)?;
+        self.write(path)
+    }
+
+    /// [`Computer::save`] with the lock taken.
+    fn write(&self, path: &Path) -> Result<(), String> {
+        let stored = match std::fs::read(path) {
+            Ok(bytes) => Some(bytes),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+            Err(e) => return Err(openecraft_i18n::tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+        };
+        let content = self.merged(stored.as_deref());
+        // A temporary file of this process: another one writing at the same time has its own.
+        let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
+        std::fs::write(&tmp, content).and_then(|()| std::fs::rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
+    }
+}
+
+fn cannot_write(path: &Path, e: &std::io::Error) -> String {
+    openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(e))
+}
+
+/// Holds the lock of the record at `path` while it lives: the programs of a computer
+/// read, merge and write it one after the other.
+fn lock(path: &Path) -> Result<std::fs::File, String> {
+    let file = path.with_extension("json.lock");
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| cannot_write(&file, &e))?;
+    }
+    let lock = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(&file).map_err(|e| cannot_write(&file, &e))?;
+    lock.lock().map_err(|e| cannot_write(&file, &e))?;
+    Ok(lock)
+}
+
+/// A random number (the seed of the hash maps of this process, which differs from map
+/// to map).
+pub fn random() -> u64 {
+    use std::hash::{BuildHasher, Hasher};
+    std::collections::hash_map::RandomState::new().build_hasher().finish()
+}
+
+/// The client number of `computer` (its ID in the project, [`Computer::id_in`]) in
+/// `clients`: the one registered to it, otherwise the first unused number of 1 to
+/// [`MAX_NUMBER`] from `random` on (and none when all are taken).
+pub fn choose(clients: &Clients, computer: &str, random: u64) -> Option<u16> {
+    if let Some(own) = clients.of_computer(computer) {
+        return Some(own.number);
+    }
+    let start = (random % u64::from(MAX_NUMBER)) as u16 + 1;
+    (start..=MAX_NUMBER).chain(1..start).find(|n| clients.get(*n).is_none())
+}
+
+/// What makes a project a working copy: its client number, the client table with its
+/// registration and the counter it goes on from ([`Project::working_copy`]).
+#[derive(Clone, Debug)]
+pub struct WorkingCopy {
+    client: u16,
+    clients: Clients,
+    floor: u64,
+}
+
+impl Project {
+    /// Makes this project a working copy of `project` on `computer`: it creates its
+    /// objects as the computer's client number (registered in the client table when it
+    /// is new) and goes on from the counter the computer kept. A subproject keeps to the
+    /// ids reserved for it. Returns whether the number was registered just now.
+    pub fn work_as(&mut self, computer: &Computer, project: &str, random: u64) -> bool {
+        if self.subprojects.parent.is_some() || computer.id.is_empty() {
+            return false;
+        }
+        let own = computer.id_in(project);
+        let Some(number) = choose(&self.clients, &own, random) else { return false };
+        let new = self.clients.get(number).is_none();
+        if new {
+            self.clients.add(Client { number, name: NAME.into(), computer: own });
+        }
+        self.count_as(number, computer.next(project, number));
+        new
+    }
+
+    /// Like [`Project::work_as`] for a run whose record cannot be kept: an unused number
+    /// for this run alone, registered nowhere, so that runs that keep nothing do not
+    /// fill the client table.
+    pub fn work_for_run(&mut self, computer: &Computer, project: &str, random: u64) {
+        if self.subprojects.parent.is_some() {
+            return;
+        }
+        if let Some(number) = choose(&self.clients, "", random) {
+            self.count_as(number, computer.next(project, number));
+        }
+    }
+
+    fn count_as(&mut self, number: u16, next: u64) {
+        if self.client != number {
+            self.use_client(number);
+        }
+        self.id_floor.0 = self.id_floor.0.max(next);
+    }
+
+    /// Keeps the counter of this working copy in `computer`; returns whether it changed.
+    pub fn keep_counter(&self, computer: &mut Computer, project: &str) -> bool {
+        self.client != 0 && computer.keep(project, self.client, self.next_id.max(self.id_floor.0))
+    }
+
+    /// The working copy this project is, for [`Project::go_on_as`].
+    pub fn working_copy(&self) -> WorkingCopy {
+        WorkingCopy { client: self.client, clients: self.clients.clone(), floor: self.next_id.max(self.id_floor.0) }
+    }
+
+    /// Goes on as the working copy `copy` (a command replaced the whole project, the undo
+    /// steps of a project that just became one): its client number, the numbers it knew
+    /// taken (a number taken is never given back) and after the ids it gave.
+    pub fn go_on_as(&mut self, copy: &WorkingCopy) {
+        for c in &copy.clients.0 {
+            if self.clients.get(c.number).is_none() {
+                self.clients.add(c.clone());
+            }
+        }
+        if self.client != copy.client {
+            self.use_client(copy.client);
+        }
+        self.id_floor.0 = self.id_floor.0.max(copy.floor);
+    }
+}
+
+/// Reads and writes the record of this computer (a file in the local data folder, the
+/// browser's storage).
+pub struct Store {
+    pub read: Box<dyn Fn() -> Option<Vec<u8>> + Send>,
+    pub write: Box<WriteRecord>,
+}
+
+/// Writes the record; an error names why it could not.
+pub type WriteRecord = dyn Fn(&Computer) -> Result<(), String> + Send;
+
+/// The record of this computer and where it is kept, as the app put it in place.
+pub struct Installed {
+    computer: Computer,
+    /// None: the record is kept for this run alone.
+    store: Option<Store>,
+    /// The last write failed: the next keep writes again.
+    unsaved: bool,
+}
+
+impl Installed {
+    pub fn new(computer: Computer, store: Option<Store>) -> Installed {
+        Installed { computer, store, unsaved: false }
+    }
+
+    /// [`Project::keep_counter`]; the record is written when the counter changed or the
+    /// last write failed. An error means the files with the new ids must not be written.
+    pub fn keep(&mut self, prj: &Project, project: &str) -> Result<(), String> {
+        let grown = prj.keep_counter(&mut self.computer, project);
+        let Some(store) = &self.store else { return Ok(()) };
+        if grown || self.unsaved {
+            let written = (store.write)(&self.computer);
+            self.unsaved = written.is_err();
+            written?;
+        }
+        Ok(())
+    }
+}
+
+static THIS: Mutex<Option<Installed>> = Mutex::new(None);
+
+/// Puts the record of this computer in place for [`Project::work_here`] and
+/// [`keep_here`]; `store` reads and writes it (none: kept for this run alone). Without
+/// one (tests, the website) projects stay client 0 as a single project file does.
+pub fn install(computer: Computer, store: Option<Store>) {
+    if let Ok(mut this) = THIS.lock() {
+        *this = Some(Installed::new(computer, store));
+    }
+}
+
+/// Puts the record in the file `path` in place, the file the editor and the command line
+/// share. Without a file that can be read and written, a record of this run alone is put
+/// in place: the error says why (none without a folder).
+pub fn install_file(path: Option<std::path::PathBuf>) -> Result<(), String> {
+    let loaded = path.as_deref().map(Computer::load);
+    match (path, loaded) {
+        (Some(path), Some(Ok(computer))) => {
+            let read = path.clone();
+            install(computer, Some(Store { read: Box::new(move || std::fs::read(&read).ok()), write: Box::new(move |c| c.save(&path)) }));
+            Ok(())
+        }
+        (_, loaded) => {
+            install(Computer::new(random), None);
+            loaded.transpose().map(|_| ())
+        }
+    }
+}
+
+impl Project {
+    /// [`Project::work_as`] with the record `record`, read again first: another program
+    /// of the computer may have gone on since. A record of this run alone registers
+    /// nothing. Returns whether the client number was registered just now.
+    pub fn work_with(&mut self, record: &mut Installed, project: &str) -> bool {
+        let random = record.computer.seed(project);
+        let Some(store) = &record.store else {
+            self.work_for_run(&record.computer, project, random);
+            return false;
+        };
+        if let Some(stored) = Computer::parse((store.read)().as_deref()).filter(|c| c.id == record.computer.id) {
+            record.computer.merge(&stored);
+        }
+        self.work_as(&record.computer, project, random)
+    }
+
+    /// [`Project::work_with`] the record put in place by [`install`].
+    pub fn work_here(&mut self, project: &str) -> bool {
+        let Ok(mut this) = THIS.lock() else { return false };
+        this.as_mut().is_some_and(|i| self.work_with(i, project))
+    }
+}
+
+/// [`Project::keep_counter`] with the computer put in place by [`install`], which is
+/// written when the counter changed: an error means the files with the new ids must not
+/// be written.
+pub fn keep_here(prj: &Project, project: &str) -> Result<(), String> {
+    let Ok(mut this) = THIS.lock() else { return Ok(()) };
+    match this.as_mut() {
+        Some(i) => i.keep(prj, project),
+        None => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod tests;

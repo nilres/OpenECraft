@@ -556,7 +556,7 @@ fn board_overview_names_the_cables_leaving_the_board() {
         page: None,
     };
     let prj = Project::default();
-    assert_eq!(electrical_reports::outgoing_cables(&prj, &[], "-F1", Some(&c)), ["-W1 NYM-J 3x1.5"]);
+    assert_eq!(electrical_reports::outgoing_cables(&prj, &[], &Default::default(), "-F1", Some(&c)), ["-W1 NYM-J 3x1.5"]);
 }
 
 /// The devices below the residual current device they are fed from, and what a breaker
@@ -614,4 +614,15 @@ fn terminals_behind_a_breaker_name_their_outer_conductor() {
     let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::TerminalDiagram).unwrap();
     let row = t.rows.iter().find(|r| r[0] == "+UV1-X1" && r[1] == "1").expect("terminal row");
     assert_eq!(row[10], "L1", "{row:?}");
+}
+
+#[test]
+fn a_load_calculation_without_loads_shows_no_negative_zero() {
+    let prj = Project::default();
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::LoadCalculation);
+    let installed = t.rows.iter().find(|r| r[0] == "Installed").unwrap();
+    assert_eq!(installed[4..6], ["0.00", "0.00"]);
+    assert!(t.rows.iter().flatten().all(|c| !c.starts_with("-0")), "{:?}", t.rows);
+    let c = openecraft_core::loads::calculate(&prj, &openecraft_core::netlist::Netlist::build(&prj, true));
+    assert!(c.installed.0.is_sign_positive() && c.demand.is_sign_positive());
 }

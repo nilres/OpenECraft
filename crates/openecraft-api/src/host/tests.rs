@@ -258,6 +258,38 @@ mod engine_path {
     }
 
     #[test]
+    fn freezing_a_format_is_one_undo_step_and_the_literal_equals_the_format_value() {
+        use openecraft_core::model::DeviceData;
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = openecraft_core::model::Project::default();
+        prj.devices.insert("-M1".into(), DeviceData::default());
+        let mut h = History::new(&prj);
+        let go = |prj: &mut openecraft_core::model::Project, h: &mut History, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), h, prj, openecraft_core::engine::Origin::Mcp, false, &args(a)).map(|(v, _)| v);
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "overrides": "object", "format": "\"L-\" & user.code & address_add(\"0.6\", 3)" })).unwrap();
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.locked", "name": "Locked", "class": "device", "overrides": "library", "format": "\"x\"" })).unwrap();
+        go(&mut prj, &mut h, "set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7" } })).unwrap();
+        let value = |prj: &openecraft_core::model::Project| openecraft_core::properties::get(prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label");
+        let format_value = value(&prj);
+        assert_eq!(format_value, "L-A71.1");
+        let (before, steps) = (prj.clone(), h.undo_steps());
+
+        let done = go(&mut prj, &mut h, "freeze_property", json!({ "object": "device:-M1", "keys": "user.label" })).unwrap();
+        assert_eq!(done["values"]["user.label"], json!(format_value));
+        assert_eq!(h.undo_steps(), steps + 1);
+        assert_eq!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label").unwrap(), format_value.as_str());
+        assert_eq!(value(&prj), format_value);
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        assert!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label").is_none());
+        assert_eq!(value(&prj), format_value);
+        // Where no own value is allowed the command refuses and leaves the project alone.
+        let again = prj.clone();
+        assert!(go(&mut prj, &mut h, "freeze_property", json!({ "object": "device:-M1", "keys": "user.locked" })).is_err());
+        assert_eq!(prj, again);
+    }
+
+    #[test]
     fn a_command_is_one_undoable_step_with_its_name_and_origin() {
         let (p, mut prj, mut h) = setup();
         let before = prj.clone();
@@ -570,4 +602,16 @@ mod released_pages {
             assert_eq!(takes, c.effect == crate::Effect::Change, "{}", c.name);
         }
     }
+}
+
+/// A run that keeps nothing runs the function of every check: it copies no area for queries thrown away.
+#[test]
+fn a_run_without_queries_runs_the_function_of_a_declared_check() {
+    let mut reg = Registry::default();
+    reg.check("declared", "Declared", |_, _| Ok(vec![Issue::plain(Severity::Info, "function".to_string(), None)]))
+        .check_reads(&[openecraft_core::report_queries::Area::Pages], |_| Ok(vec![Issue::plain(Severity::Info, "query".to_string(), None)]));
+    let (prj, an) = (Project::default(), Analysis::default());
+    let message = |issues: Vec<Issue>| issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    assert_eq!(message(run_checks(&reg.checks, &prj, &an)), ["function"]);
+    assert_eq!(message(run_checks_in(&mut CheckQueries::default(), &reg.checks, &prj, &an)), ["query"]);
 }

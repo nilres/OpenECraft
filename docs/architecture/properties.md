@@ -219,30 +219,40 @@ beyond properties is added as function groups through the registry, with the sam
 
 ### Address functions
 
-PLC addresses are text of byte and bit (`2.3`) and the function group `address` works on them. The rows name the
+PLC addresses are text of byte and bit (`2.3`), after the operand the project writes (`I0.6`, `E1.7`, `%IX1.7`,
+`Q0.0`: an optional `%` and letters, kept in the result), and the function group `address` works on them. A number
+is an address only when it is whole (a byte alone): `1.10` as a number would read as `1.1`. The rows name the
 operations needed ([E-28-362](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/28b-engineering-configuration.md)); the group is:
 
 | Function | Result |
 | --- | --- |
 | `address_byte(a)`, `address_bit(a)` | The byte part and the bit part |
-| `address_add(a, bits)` | The address *bits* further on, bit by bit |
+| `address_add(a, bits)` | The address *bits* further on, bit by bit, 8 bits to a byte |
+| `address_add(a, bits, startbit, bitsize)` | The same with only the bits `startbit` to `startbit + bitsize - 1` of every byte; without `bitsize` they run to the end of the byte |
 | `address_byte_add(a, bytes)`, `address_word_add(a, bits)` | The same counting in bytes, or word by word |
 | `address_next_even_byte(a)` | The address at the next even byte |
 
 The rows leave open what happens on an address already at an even byte and how a word boundary is crossed; the
-shipped definitions fix both, are tested in `address/tests.rs` and do not change in a minor version. Addresses are
-values of a type `address` with its unit, so a counter of the numbering scheme ([operations.md](operations.md#allocation))
+shipped definitions fix both (the next even byte is always a later one, `0.0` gives `2.0`; a word has 16 bits over
+two bytes, so the bit runs to 15 and the byte keeps its parity), are written in the module documentation of
+`functions/address.rs`, tested in `address/tests.rs` and do not change in a minor version. Addresses are text and
+a result is an address again, so a counter of the numbering scheme ([operations.md](operations.md#allocation))
 steps them with these functions.
 
 ### Errors, fixing a result, helpers
 
-- `error(text)` ends the evaluation of that format with an error value that carries the text; the property shows it
-  and the checks report it as a finding on the property. `on_error(value, fallback)` catches it, as for other
+- `error(text)` ends the evaluation of that format with an error value that carries the text (an empty text gets a
+  message of its own); the property shows `#ERR` with the text as its tooltip, and `get_properties` gives it as
+  `error`. No check reports it. `on_error(value, fallback)` catches it, as for other
   failures ([E-28-366](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/28b-engineering-configuration.md)).
-- **Freeze to literal** is the command `freeze(object, property)`: it writes the computed value as the object's own
+- **Freeze to literal** is the command `freeze_property(object, keys)` (keys separated by commas) and the freeze
+  button of the property panel, both on `properties::freeze`: it writes the computed value as the object's own
   value, an override at the most specific level, and leaves the format where it was defined. References are link
   values (IDs), so nothing else is needed to keep them ([E-28-424](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/28b-engineering-configuration.md));
-  *reset* removes the override and the format applies again. It is one operation and so one undo step.
+  *reset* removes the override and the format applies again. The value is written as the property stores it (a
+  quantity in SI), not read again in the display unit. It is refused where a value of the object or the project
+  already wins over the format, and where the definition allows no value at an object. The command is a legacy
+  command that writes the project directly; its run is one undo step.
 - Text helpers for generation are the text functions above. Picture helpers return a link to a library picture by key
   and hash, never a path.
 - **Parameters of configuration objects** as formula inputs depend on

@@ -4,7 +4,7 @@
 use crate::builtin::common::{cross_section, wire_color};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::potentials::{PotentialDef, PotentialKind, Preset};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,22 +18,19 @@ impl Plugin for Potentials {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_potentials",
         help: tr_const!("Lists the potential definitions and the wire default of nets without a defined potential"),
         params: &[],
-        run: list_potentials,
+        run: |c, a| list_potentials(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_potential",
         help: tr_const!("Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire"),
@@ -110,7 +107,7 @@ fn list(prj: &Project) -> Result<Value, String> {
     }))
 }
 
-fn list_potentials(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_potentials(prj: &Project, _: &Args) -> Result<Value, String> {
     list(prj)
 }
 

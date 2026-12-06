@@ -352,9 +352,9 @@ fn preview(ui: &mut egui::Ui, view: usize, t: &Topology) {
     }
 }
 
-fn segment_combo(ui: &mut egui::Ui, salt: (&str, usize), value: &mut String, t: &Topology, all: bool) {
+fn segment_combo(ui: &mut egui::Ui, id_source: (&str, usize), value: &mut String, t: &Topology, all: bool) {
     let shown = if value.is_empty() { tr("All segments").to_string() } else { value.clone() };
-    egui::ComboBox::from_id_salt(salt).selected_text(shown).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id_source).selected_text(shown).show_ui(ui, |ui| {
         if all {
             ui.selectable_value(value, String::new(), tr("All segments"));
         }

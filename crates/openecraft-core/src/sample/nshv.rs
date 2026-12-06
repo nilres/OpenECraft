@@ -125,7 +125,7 @@ const DEVICES: &[(&str, &[&str])] = &[
     ("=MS+HV1-P1", &["GEN.METER-3PT-CT"]),
     ("=MS+HV1-Q10", &["HAG.LVSG3CPX"]),
     ("=EMS+HV2-T5", &["GEN.CT-SET-400-5A"]),
-    ("=EMS+HV2-F5", &["HAG.MCN306"]),
+    ("=EMS+HV2-F5", &["HAG.NCN306"]),
     ("=EMS+HV2-P5", &["JAN.52.16.202"]),
     ("=DIST+HV2-Q25", &["HAG.LVSG00RPX"]),
     ("=DIST+HV2-Q26", &["HAG.LVSG00RPX"]),
@@ -139,10 +139,10 @@ const DEVICES: &[(&str, &[&str])] = &[
     ("=DIST+HV2-Q22", &["HAG.LVSG1CPX", "HAG.LVZW150", "HAG.LVZVA-V"]),
     ("=DIST+HV2-Q23", &["HAG.LVSG1CPX", "HAG.LVZW150"]),
     ("=DIST+HV2-Q24", &["HAG.LVSG1CPX", "HAG.LVZW150"]),
-    ("=DIST+HV2-F21", &["HAG.MCN306"]),
-    ("=DIST+HV2-F22", &["HAG.MCN306"]),
-    ("=DIST+HV2-F23", &["HAG.MCN306"]),
-    ("=DIST+HV2-F24", &["HAG.MCN306"]),
+    ("=DIST+HV2-F21", &["HAG.NCN306"]),
+    ("=DIST+HV2-F22", &["HAG.NCN306"]),
+    ("=DIST+HV2-F23", &["HAG.NCN306"]),
+    ("=DIST+HV2-F24", &["HAG.NCN306"]),
     ("=DIST+HV2-X21", &["HAG.KS30C"]),
     ("=DIST+HV2-X22", &["GEN.TB-N-35", "GEN.TB-PE-35"]),
     ("=DIST+HV2-X23", &["GEN.TB-N-35", "GEN.TB-PE-35"]),
@@ -159,9 +159,9 @@ const DEVICES: &[(&str, &[&str])] = &[
     ("=NA+HV1-X31", &["HAG.KS30C"]),
     ("=NA+HV1-Q30", &["HAG.HNT161GR", "HAG.HXT041H", "HAG.HXA011H", "HAG.HXA021H"]),
     ("=NA+HV1-Q31", &["HAG.HNT161GR", "HAG.HXT041H", "HAG.HXA011H", "HAG.HXA021H"]),
-    ("=NA+HV1-F30", &["HAG.MCN306"]),
+    ("=NA+HV1-F30", &["HAG.NCN306"]),
     ("=NA+HV1-K30", &["HAG.EU400"]),
-    ("=NA+HV1-F33", &["HAG.MCN106"]),
+    ("=NA+HV1-F33", &["HAG.NCN106"]),
     ("=NA+HV1-P30", &["GEN.LMP-DIN-RD-230"]),
     ("=NA+HV1-P31", &["GEN.LMP-DIN-GN-230"]),
     ("=PV+HV1-Q41", &["HAG.LVSG00RPX"]),
@@ -747,6 +747,36 @@ fn enclosures(prj: &mut Project, db: &PartsDb) {
     for (enc, x) in [(hv1, 30.0), (hv2, 980.0)] {
         panel::place_accessory(prj, enc, "HAG.FZ831", Face::Roof, p(x, 180.0));
     }
+    separate(prj, hv2);
+}
+
+/// How far the barriers round a busbar system stand off its bars, mm.
+const BARRIER_GAP: f32 = 10.0;
+
+/// Builds cabinet `enc` to form 2b of internal separation (IEC 61439-2): barriers in
+/// front of, above and below its busbar system across the cabinet close it into a
+/// compartment of its own; the strips and transformers on the bars reach through the
+/// front one, the meters and terminals above and the residual current devices below
+/// stay outside.
+fn separate(prj: &mut Project, enc: usize) {
+    let e = &prj.layout.enclosures[enc];
+    let Some((lo, hi)) = panel::separation::inside(e) else { return };
+    let bars = e.items.iter().filter(|i| i.kind == ItemKind::Busbar).map(|b| panel::item_box(e, b));
+    let (b0, b1) = bars.fold(([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]), |(a, b), (l, h)| (std::array::from_fn(|k| a[k].min(l[k])), std::array::from_fn(|k| b[k].max(h[k]))));
+    let (t, g) = (panel::PLATE_THICKNESS, BARRIER_GAP);
+    let (top, bottom, front) = (b0[1] - g, b1[1] + g, b1[2] + g);
+    let sheets = [
+        (Face::Plate, ([lo[0], top - t, front], [hi[0], bottom + t, front + t])),
+        (Face::Roof, ([lo[0], top - t, lo[2]], [hi[0], top, front])),
+        (Face::Bottom, ([lo[0], bottom, lo[2]], [hi[0], bottom + t, front])),
+    ];
+    for (base, sheet) in sheets {
+        let pl = panel::plane_over(&prj.layout.enclosures[enc], panel::PlaneKind::Barrier, base, sheet);
+        let _ = panel::add_plane(prj, enc, pl);
+    }
+    prj.layout.enclosures[enc].separation = Some(panel::separation::Separation::Form2b);
+    // Mounting planes are written in the newest file format.
+    prj.format = prj.file_format();
 }
 
 /// Height of the middle of the busbar systems on the mounting plates.

@@ -128,13 +128,24 @@ fn check_project_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let repaired = if a.flag("repair") { verify::repair(prj) } else { Vec::new() };
         let v = verify::verify_with(prj, &openecraft_analysis::checked_analysis(prj));
-        let findings: Vec<Value> = v
-            .findings
-            .iter()
-            .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
-            .collect();
-        Ok(json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired }))
+        Ok(verification_json(prj, &v, repaired))
     })
+}
+
+/// The data check of `check_project_data` alone (ids, references, options, subprojects;
+/// not the other checks), read only, in its answer: what opening a project folder that
+/// changed since this app wrote it (a merge, a pull) reports, in the editor too.
+pub fn data_check(prj: &Project) -> Value {
+    verification_json(prj, &verify::verify_data(prj), Vec::new())
+}
+
+fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<String>) -> Value {
+    let findings: Vec<Value> = v
+        .findings
+        .iter()
+        .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
+        .collect();
+    json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired })
 }
 
 fn list_subprojects(prj: &mut Project, _: &Args) -> Result<Value, String> {

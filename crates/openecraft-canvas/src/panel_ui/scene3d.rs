@@ -1398,7 +1398,12 @@ impl PanelUi {
                             add_box(&mut s, 0, side, None, min, max, color, None, None, false);
                         }
                         // The sheet of a swing frame turns with it.
-                        Role::Plane(id) => add_box(&mut s, 1, None, None, min, max, color, None, frame_of(Face::Plane(id, 0)), false),
+                        Role::Plane(id) => {
+                            // A barrier in the colour of insulating material.
+                            let barrier = panel::plane(e, id).is_some_and(|pl| pl.kind == panel::PlaneKind::Barrier);
+                            let color = if barrier { Color32::from_rgb(214, 170, 74) } else { color };
+                            add_box(&mut s, 1, None, None, min, max, color, None, frame_of(Face::Plane(id, 0)), false)
+                        }
                         Role::MountingPlate | Role::Body | Role::RackRails | Role::Standoffs(_) => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
                         Role::Plinth | Role::BayingKit => add_box(&mut s, 0, None, None, min, max, color, None, None, false),
                     }

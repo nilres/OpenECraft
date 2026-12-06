@@ -254,6 +254,24 @@ impl Project {
         );
     }
 
+    /// Binds every symbol of `symbols` (`None`: every symbol) that shows one of `tags` to the device the
+    /// tag names now (unbound when none does): what a step renamed ([`Project::bind_step`]). No walk when there is none.
+    pub(crate) fn bind_shown(&mut self, tags: &std::collections::HashSet<&str>, symbols: Option<&std::collections::HashSet<u64>>) {
+        if tags.is_empty() || symbols.is_some_and(|ids| ids.is_empty()) {
+            return;
+        }
+        self.each_ref_mut(
+            None,
+            |names, _, s| {
+                if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) && symbols.is_none_or(|ids| ids.contains(&s.id)) {
+                    s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
+                }
+            },
+            |_, _, _| {},
+            |_, _, _| {},
+        );
+    }
+
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
     /// device or cable decides the text of the holders bound to it, then every holder is bound by
     /// its text.
@@ -402,7 +420,8 @@ impl Project {
     /// Makes this working copy create its objects as client `number`.
     pub fn use_client(&mut self, number: u16) {
         self.client = number;
-        self.next_id = 1;
+        self.next_id = u64::from(number == 0);
+        self.id_floor = Default::default();
         self.fix_next_id();
     }
 
@@ -419,8 +438,8 @@ type Maps<'a> = (std::collections::HashMap<&'a str, u64>, std::collections::Hash
 
 /// The cables of a project by tag and by id, looked up while holders are bound or refreshed: one
 /// pass over `Project::cables`, made when the first holder asks (a project whose holders name no
-/// cable never pays it), so that no wire searches the list. Of two cables with one tag the first is
-/// the one [`Project::cable`] finds.
+/// cable never pays it), so that no wire searches the list. A tag names the first cable that has it,
+/// the one [`Project::cable`] finds, and no cable when that one's id is 0 or held by two cables.
 pub(crate) struct Cables<'a> {
     cables: &'a [crate::model::Cable],
     maps: std::cell::OnceCell<Maps<'a>>,
@@ -443,9 +462,10 @@ impl<'a> Cables<'a> {
             }
             // An id of two cables binds no holder: they stay with their texts.
             by_id.retain(|id, _| !shared.contains(id));
-            for c in self.cables.iter().filter(|c| by_id.contains_key(&c.id)) {
+            for c in self.cables {
                 by_tag.entry(c.tag.as_str()).or_insert(c.id);
             }
+            by_tag.retain(|_, id| by_id.contains_key(id));
             (by_tag, by_id)
         })
     }

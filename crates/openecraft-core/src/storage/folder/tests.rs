@@ -91,11 +91,31 @@ fn saving_writes_only_what_changed_and_removes_what_is_gone() {
     for path in &own {
         assert_eq!(std::fs::read_to_string(path).unwrap(), "mine");
     }
-    assert!(open(&index).unwrap().0 == prj);
+    assert!(reads_as(&index, &prj));
+}
+
+/// The folder holds `prj`. The id counter is not in the files: a project read counts on
+/// after the ids in use.
+fn reads_as(index: &Path, prj: &Project) -> bool {
+    Project { next_id: prj.next_id, ..open(index).unwrap().0 } == *prj
+}
+
+/// The content of every file below `dir`.
+fn texts(dir: &Path) -> Vec<String> {
+    let mut out = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        match entry.path() {
+            p if p.is_dir() => out.extend(texts(&p)),
+            p => out.push(std::fs::read_to_string(&p).unwrap_or_default()),
+        }
+    }
+    out
 }
 
 #[test]
 fn copies_of_a_project_give_new_objects_different_ids() {
+    use crate::objectid::client_of;
+    use crate::working_copy::Computer;
     let dir = temp_dir("folder-ids");
     let index = dir.join("p.oecp");
     let prj = demo_project();
@@ -103,34 +123,29 @@ fn copies_of_a_project_give_new_objects_different_ids() {
     // Reading does not change how ids are given: the comparison, a template or the
     // project database read projects too.
     let (mut read, _) = open(&index).unwrap();
-    assert_eq!(read.new_id(), prj.next_id);
-    assert_eq!(crate::project_templates::from_template(&open(&index).unwrap().0, "New", "").id_floor.0, 0);
-    // Two people open the same state of the project to edit it and each add objects.
+    assert_eq!((read.client, read.new_id()), (0, prj.next_id));
+    // Two computers open the same state of the project to edit it and each add objects.
     let (mut a, _) = open(&index).unwrap();
     let (mut b, _) = open(&index).unwrap();
-    a.scatter_ids();
-    b.scatter_ids();
-    assert!(a == prj && a.next_id == prj.next_id, "nothing changes before the first new object");
-    // A project made from one that is edited counts on.
-    assert_eq!(crate::project_templates::from_template(&a, "New", "").id_floor.0, 0);
+    assert!(a.work_as(&Computer::new(|| 1), "p", 100) && b.work_as(&Computer::new(|| 2), "p", 200));
+    assert!(a.client != 0 && b.client != 0 && a.client != b.client);
     let ids = |p: &mut Project| -> Vec<u64> { (0..100).map(|_| p.new_id()).collect() };
     let (ids_a, ids_b) = (ids(&mut a), ids(&mut b));
-    assert!(ids_a[0] >= prj.next_id + crate::model::ID_SLOT && ids_a.windows(2).all(|w| w[1] == w[0] + 1));
+    assert!(ids_a.iter().all(|id| client_of(*id) == a.client) && ids_a.windows(2).all(|w| w[1] == w[0] + 1));
     assert!(ids_a.iter().all(|id| !ids_b.contains(id)), "{} / {}", ids_a[0], ids_b[0]);
-    // The start stays through undo (a clone taken before) and is not stored.
-    let mut undone = open(&index).unwrap().0;
-    undone.scatter_ids();
-    let before = undone.clone();
-    let first = undone.new_id();
-    undone = before;
-    assert_eq!(undone.new_id(), first);
-    assert!(!a.to_json().contains("id_floor"));
-    // A project file counts on, and so does a subproject: its ids are reserved.
+    // A project made from one that is edited counts on as client 0.
+    let new = crate::project_templates::from_template(&a, "New", "");
+    assert_eq!((new.client, new.id_floor.0), (0, 0));
+    // Neither the counter nor where it starts is stored in the files.
+    save(&index, &a).unwrap();
+    assert!(texts(&dir).iter().all(|text| !text.contains("id_floor") && !text.contains("next_id")));
+    // A project file counts on as client 0, and a subproject keeps to the ids reserved
+    // for it.
     let mut file = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(file.new_id(), prj.next_id);
     let mut sub = prj.clone();
     sub.subprojects.parent = Some(Default::default());
-    sub.scatter_ids();
+    assert!(!sub.work_as(&Computer::new(|| 3), "p", 300));
     assert_eq!(sub.new_id(), prj.next_id);
 }
 
@@ -245,7 +260,7 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
 
     // Stopped while the files were written: the project is as it was.
     stage();
-    assert!(open(&index).unwrap().0 == old);
+    assert!(reads_as(&index, &old));
     // The next save clears what was left.
     assert_eq!(save(&index, &old).unwrap(), 0);
     assert!(list(&index).unwrap().1.is_empty());
@@ -257,13 +272,13 @@ fn a_save_stopped_by_a_crash_is_finished_or_never_happened() {
     std::fs::write(dir.join(JOURNAL), serde_json::to_vec(&journal).unwrap()).unwrap();
     let first = file_path(&dir, &index, changed[0]);
     std::fs::rename(tmp_path(&first), &first).unwrap();
-    assert!(open(&index).unwrap().0 == new);
+    assert!(reads_as(&index, &new));
     assert!(!dir.join(JOURNAL).exists() && list(&index).unwrap().1.is_empty());
     assert!(!dir.join(format!("pages/{}.json", removed.id)).exists());
     assert!(read(&index).unwrap() == wanted);
     // A journal that cannot be read is dropped.
     std::fs::write(dir.join(JOURNAL), "{").unwrap();
-    assert!(open(&index).unwrap().0 == new);
+    assert!(reads_as(&index, &new));
     assert!(!dir.join(JOURNAL).exists());
 }
 
@@ -297,11 +312,11 @@ fn a_tracked_save_serializes_only_what_changed() {
     prj.pages.remove(doc);
     assert_eq!(save_tracked(&index, &prj, &mut tracked).unwrap().changed, 2);
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 1);
-    assert!(open(&index).unwrap().0 == prj);
+    assert!(reads_as(&index, &prj));
     let (opened, _, read) = open_tracked(&index).unwrap();
     assert_eq!(save_tracked(&index, &opened, &mut Some(read)).unwrap().changed, 1);
     assert!(!dir.join("files").exists());
-    assert!(open(&index).unwrap().0 == prj);
+    assert!(reads_as(&index, &prj));
 }
 
 #[test]
@@ -329,7 +344,7 @@ fn an_embedded_file_added_after_a_tracked_save_is_written() {
     prj.pages[1].images.push(crate::model::ImageItem { id: second, file: Document::new("copy.pdf", b"%PDF-1.4 added later"), ..Default::default() });
     save_tracked(&index, &prj, &mut tracked).unwrap();
     assert_eq!(dir.join("files").read_dir().unwrap().count(), 2);
-    assert!(open(&index).unwrap().0 == prj);
+    assert!(reads_as(&index, &prj));
 }
 
 #[test]
@@ -370,7 +385,7 @@ fn files_of_no_project_are_neither_replaced_nor_removed() {
     assert!(open(&index).is_err(), "no project yet");
     assert!(dir.join(JOURNAL).exists());
     save(&index, &prj).unwrap();
-    assert!(open(&index).unwrap().0 == prj);
+    assert!(reads_as(&index, &prj));
     assert!(!dir.join(JOURNAL).exists() && !dir.join("pages/999999.json").exists());
 }
 
@@ -404,7 +419,7 @@ fn a_journal_touches_only_the_files_of_the_project() {
     for journal in bad {
         std::fs::write(project.join(JOURNAL), serde_json::to_vec(&journal).unwrap()).unwrap();
         std::fs::write(tmp_path(&sibling), "replaced").unwrap();
-        assert!(open(&index).unwrap().0 == prj, "{:?} {:?}", journal.write, journal.remove);
+        assert!(reads_as(&index, &prj), "{:?} {:?}", journal.write, journal.remove);
         assert!(!project.join(JOURNAL).exists(), "the journal is dropped");
         for path in [&outside, &sibling, &inside] {
             assert_eq!(std::fs::read_to_string(path).unwrap(), "keep");
@@ -450,7 +465,7 @@ fn the_files_as_they_were_read_can_be_stored_with_a_session() {
     let mut unknown = Some(Tracked::unknown(&index));
     let err = save_tracked(&index, &stale, &mut unknown).unwrap_err();
     assert!(err.contains("pages/"), "{err}");
-    assert!(open(&index).unwrap().0 == merged);
+    assert!(reads_as(&index, &merged));
     // A project that is the same as its files saves, and is known from then on.
     let mut unknown = Some(Tracked::unknown(&index));
     assert_eq!(save_tracked(&index, &merged, &mut unknown).unwrap(), Saved::default());

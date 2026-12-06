@@ -1,7 +1,7 @@
 use super::*;
 use crate::model::{Page, Project};
 use crate::sample::demo_project;
-use crate::storage::{join, split, Files, INDEX};
+use crate::storage::{join, split, INDEX};
 
 fn merged(path: &str, base: &str, ours: &str, theirs: &str) -> (String, Vec<String>) {
     let m = merge_file(path, base.as_bytes(), ours.as_bytes(), theirs.as_bytes()).unwrap();
@@ -11,28 +11,7 @@ fn merged(path: &str, base: &str, ours: &str, theirs: &str) -> (String, Vec<Stri
 /// Merges every file of two projects that come from `base`, like git with the merge
 /// driver: files only one side changed are taken from it.
 fn merge_projects(base: &Project, ours: &Project, theirs: &Project) -> (Project, Vec<String>) {
-    let (b, o, t) = (split(base).unwrap(), split(ours).unwrap(), split(theirs).unwrap());
-    let mut out = Files::new();
-    let mut conflicts = Vec::new();
-    let names: BTreeSet<&String> = o.keys().chain(t.keys()).collect();
-    for name in names {
-        let content = match (b.get(name), o.get(name), t.get(name)) {
-            (_, Some(o), Some(t)) if o == t => Some(o.clone()),
-            (Some(b), Some(o), Some(t)) if b == o => Some(t.clone()),
-            (Some(b), Some(o), Some(t)) if b == t => Some(o.clone()),
-            (b, Some(o), Some(t)) => {
-                let m = merge_file(name, b.map(Vec::as_slice).unwrap_or_default(), o, t).unwrap();
-                conflicts.extend(m.conflicts.iter().map(|c| format!("{name}: {c}")));
-                Some(m.content)
-            }
-            (None, o, t) => o.or(t).cloned(),
-            // Removed by one side.
-            (Some(_), _, _) => None,
-        };
-        if let Some(content) = content {
-            out.insert(name.clone(), content);
-        }
-    }
+    let (out, conflicts) = merge_files(&split(base).unwrap(), &split(ours).unwrap(), &split(theirs).unwrap());
     (join(&out).unwrap().0, conflicts)
 }
 

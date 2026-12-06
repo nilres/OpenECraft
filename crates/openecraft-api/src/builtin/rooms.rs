@@ -6,7 +6,7 @@
 use crate::builtin::common::{enclosure_index, int_in, NO_LIMIT};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Face, ItemKind, Opening, SitePlace, Swing};
@@ -21,22 +21,19 @@ impl Plugin for Rooms {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_rooms",
         help: tr_const!("Lists the rooms with their size, place, the cabinets standing in them and the items on their walls and ceiling"),
         params: &[optional("room", Kind::Str, ROOM)],
-        run: list_rooms,
+        run: |c, a| list_rooms(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_room",
         help: tr_const!("Adds a room in which cabinets stand; its walls and ceiling carry rails, cable ducts and wall-mounted devices"),
@@ -305,7 +302,7 @@ fn room_json(prj: &Project, ri: usize) -> Value {
     })
 }
 
-fn list_rooms(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_rooms(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = match a.str("room") {
         Some(name) => vec![room_index(prj, name)?],
         None => panel::rooms(&prj.layout),
