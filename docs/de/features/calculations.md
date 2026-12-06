@@ -68,6 +68,21 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
   darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
   peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
   Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
+- *Bemessungswerte der Schaltgerätekombination (IEC 61439)* (IEC 61439-1, -2): jede
+  Schaltgerätekombination des Schaltschrankaufbaus (eine Anreihung oder ein einzelner
+  Schrank) mit den in ihren Eigenschaften angegebenen Bemessungswerten
+  (Bemessungsstrom InA, Bemessungsbelastungsfaktor, Icw mit seiner Zeit, Ipk, Icc mit
+  der größten Schutzeinrichtung, für die er gilt, Schutzart, Form der inneren
+  Unterteilung): InA gegen die Bemessungsströme ihrer Einspeise-Schutzeinrichtungen
+  und gegen den Strom, der einfließen kann (durch sie, sonst durch die vorgelagerten
+  Schutzeinrichtungen oder von der Einspeisung), die Abgänge mit dem
+  Bemessungsbelastungsfaktor (sonst dem der Tabelle 101 nach ihrer Anzahl) gegen InA;
+  Icw (darüber zählt die Energie, die die Schutzeinrichtung an oder vor den
+  Einspeiseklemmen durchlässt), Ipk und Icc gegen die Kurzschlussströme an den
+  Einspeiseklemmen und an ihren Sammelschienen, Icc nur mit einer Schutzeinrichtung an
+  oder vor den Einspeiseklemmen, die nicht größer ist als die, für die er gilt.
+  Auswertung *Bemessungswerte der Schaltgerätekombination (IEC 61439)*, Befehl
+  `assembly_ratings`;
 - *Erwärmungsnachweis* (IEC 61439-1, 10.10.4), je Gehäuse des Aufbaus und getrennt
   von seiner Kühlungsabschätzung: jeder Stromkreis ist mit 80 % des Bemessungsstroms
   seiner Betriebsmittel belastet, ein Betriebsmittel, dessen Artikel einen

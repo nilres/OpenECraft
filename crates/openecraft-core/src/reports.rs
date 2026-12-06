@@ -100,6 +100,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
         ReportKind::CopperBars => copper_bars(prj),
+        ReportKind::AssemblyRatings => crate::assembly::plate(prj, netlist, conns),
     }
 }
 
@@ -145,6 +146,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
+        K::AssemblyRatings => &["IEC 61439-1", "IEC 61439-2", "DIN EN 61439", "Rating plate", "Typenschild", "InA", "Icw", "Icc", "Rated diversity factor"],
         K::CopperBars => &["Busbar", "Flat pattern", "Copper unfolding", "Kupferschiene", "Abwicklung"],
         _ => &[],
     }

@@ -1,10 +1,12 @@
-//! Engineering calculations: enclosure climate and electrical sizing.
+//! Engineering calculations: enclosure climate, assembly ratings (IEC 61439) and
+//! electrical sizing.
 
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_commands, info, Spec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::assembly;
 use openecraft_core::climate::{self, Cooling, Installation, Material};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
@@ -16,7 +18,7 @@ pub struct Engineering;
 
 impl Plugin for Engineering {
     fn info(&self) -> Info {
-        info("engineering", tr_const!("Engineering"), tr_const!("Enclosure climate and electrical sizing"))
+        info("engineering", tr_const!("Engineering"), tr_const!("Enclosure climate, assembly ratings and electrical sizing"))
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
@@ -45,6 +47,22 @@ pub static COMMANDS: &[Spec] = &[
             optional("outlet", Kind::Num, tr_const!("Air outlet openings in cm²")),
         ],
         run: enclosure_climate,
+    },
+    Spec {
+        name: "assembly_ratings",
+        help: tr_const!("Ratings of the assemblies (IEC 61439: the line-ups of the panel layout) verified against the mains: rated current with the incoming and outgoing circuits and the rated diversity factor, short-circuit ratings against the currents at the incoming terminals; optionally changes the ratings of one"),
+        params: &[
+            optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1) of the assembly whose ratings change; they are kept on the left enclosure of its line-up")),
+            optional("current", Kind::Num, tr_const!("Rated current of the assembly InA in A (0: not declared)")),
+            optional("diversity", Kind::Num, tr_const!("Rated diversity factor RDF (0: by the number of outgoing circuits, IEC 61439-2 table 101)")),
+            optional("icw", Kind::Num, tr_const!("Rated short-time withstand current Icw in kA")),
+            optional("icw_time", Kind::Num, tr_const!("Time of the rated short-time withstand current in s (0: 1 s)")),
+            optional("ipk", Kind::Num, tr_const!("Rated peak withstand current Ipk in kA")),
+            optional("icc", Kind::Num, tr_const!("Rated conditional short-circuit current Icc in kA")),
+            optional("icc_protection", Kind::Num, tr_const!("Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)")),
+            optional("ip", Kind::Str, tr_const!("Degree of protection, e.g. IP54")),
+        ],
+        run: assembly_ratings,
     },
     Spec {
         name: "temperature_rise",
@@ -193,6 +211,67 @@ fn temperature_rise(prj: &mut Project, _: &Args) -> Result<Value, String> {
         })
         .collect();
     Ok(Value::Array(out))
+}
+
+fn assembly_ratings(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Some(name) = a.str("enclosure") {
+        let ei = prj.layout.enclosures.iter().position(|e| e.name == name && !e.is_room()).ok_or_else(|| tr_fmt!("No enclosure {}", name))?;
+        for key in ["current", "diversity", "icw", "icw_time", "ipk", "icc", "icc_protection"] {
+            num_in(a, key, 0.0, if key == "diversity" { 1.0 } else { NO_MAX })?;
+        }
+        let left = assembly::rated_enclosure(prj, ei);
+        let r = &mut prj.layout.enclosures[left].ratings;
+        for (key, field) in [
+            ("current", &mut r.current),
+            ("diversity", &mut r.diversity),
+            ("icw", &mut r.icw),
+            ("icw_time", &mut r.icw_time),
+            ("ipk", &mut r.ipk),
+            ("icc", &mut r.icc),
+            ("icc_protection", &mut r.icc_protection),
+        ] {
+            if let Some(v) = a.num(key) {
+                *field = v;
+            }
+        }
+        if let Some(v) = a.str("ip") {
+            r.ip = v.trim().to_string();
+        }
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let conns = openecraft_core::netlist::connections(prj, &nl, &open);
+    let list = assembly::assemblies(prj);
+    let issues: Vec<Value> = assembly::problems(prj, &nl, &conns).iter().map(|i| json!({ "severity": format!("{:?}", i.severity).to_lowercase(), "message": i.message() })).collect();
+    let out: Vec<Value> = list
+        .iter()
+        .zip(assembly::verify(prj, &nl, &conns, &list))
+        .map(|(x, v)| {
+            let r = &x.ratings;
+            let declared = |v: f32| (v > 0.0).then_some(v);
+            json!({
+                "assembly": x.name,
+                "enclosures": x.enclosures.iter().map(|&i| prj.layout.enclosures[i].name.clone()).collect::<Vec<_>>(),
+                "rated_current_a": declared(r.current),
+                "rated_diversity_factor": declared(r.diversity),
+                "icw_ka": declared(r.icw),
+                "icw_time_s": declared(r.icw).map(|_| r.icw_seconds()),
+                "ipk_ka": declared(r.ipk),
+                "icc_ka": declared(r.icc),
+                "icc_protection_a": declared(r.icc_protection),
+                "ip": (!r.ip.is_empty()).then_some(&r.ip),
+                "separation": x.enclosures.iter().filter_map(|&i| prj.layout.enclosures[i].separation.map(|s| s.code())).collect::<Vec<_>>(),
+                "incoming": v.incoming.iter().map(|(tag, i)| json!({ "device": tag, "rated_a": i })).collect::<Vec<_>>(),
+                "inflow": v.inflow.as_ref().map(|(tags, i)| json!({ "devices": tags, "rated_a": i })),
+                "outgoing": v.outgoing.iter().map(|(tag, i)| json!({ "device": tag, "rated_a": i })).collect::<Vec<_>>(),
+                "diversity_factor": v.diversity,
+                "load_a": v.load,
+                "ik_max_ka": v.ik.map(|x| x.0 / 1000.0),
+                "ip_ka": v.ik.map(|x| x.1 / 1000.0),
+                "short_circuit_protective_device": v.scpd.as_ref().map(|s| &s.0),
+            })
+        })
+        .collect();
+    Ok(json!({ "assemblies": out, "issues": issues }))
 }
 
 fn size_wires(prj: &mut Project, _: &Args) -> Result<Value, String> {

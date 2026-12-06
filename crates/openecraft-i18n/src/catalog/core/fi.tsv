@@ -402,7 +402,6 @@ Default {} ({})	Oletus {} ({})
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
-Degree of protection	Kotelointiluokka
 Delete projects	Poista projekteja
 Delivery date	Toimituspäivä
 Delta	Kolmio
@@ -1497,7 +1496,6 @@ Rated current (A)	Mitoitusvirta (A)
 Rated current of the assembly	Kokoonpanon mitoitusvirta
 Rated current of the auxiliary contacts	Apukoskettimien mitoitusvirta
 Rated current {} A, motor protection switch {}	Mitoitusvirta {} A, moottorinsuojakytkin {}
-Rated diversity factor	Mitoitettu käyttökerroin
 Rated frequency	Mitoitustaajuus
 Rated impulse withstand voltage	Mitoitussysäyskestojännite
 Rated insulation voltage	Mitoituseristysjännite

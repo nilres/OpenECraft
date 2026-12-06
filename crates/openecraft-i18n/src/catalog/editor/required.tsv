@@ -21,8 +21,10 @@
 (whole project)	(ganzes Projekt)	(projet entier)	(proyecto completo)
 * (all)	* (alle)	* (tous)	* (todos)
 +CAB1 / -M1	+CAB1 / -M1	+CAB1 / -M1	+CAB1 / -M1
+0 = 1 s	0 = 1 s	0 = 1 s	0 = 1 s
 0 = a single value; otherwise values [1] … [n]	0 = ein einzelner Wert; sonst Werte [1] … [n]	0 = une seule valeur ; sinon valeurs [1] … [n]	0 = un solo valor; si no, valores [1] … [n]
 0 = all approvers	0 = alle Genehmiger	0 = tous les approbateurs	0 = todos los aprobadores
+0 = by the number of outgoing circuits (IEC 61439-2, table 101)	0 = nach der Anzahl der Abgänge (IEC 61439-2, Tabelle 101)	0 = selon le nombre de départs (IEC 61439-2, tableau 101)	0 = según el número de salidas (IEC 61439-2, tabla 101)
 0 = estimated from cores and cross-section	0 = aus Adern und Querschnitt geschätzt	0 = estimé à partir des conducteurs et de la section	0 = estimado a partir de los conductores y la sección
 0 = fitted to the page	0 = an die Seite angepasst	0 = ajusté à la page	0 = ajustado a la página
 0 = fitted to the rows per page	0 = an die Zeilen pro Seite angepasst	0 = adaptée au nombre de lignes par page	0 = ajustado a las filas por página
@@ -31,6 +33,7 @@
 0 = from the node positions	0 = aus den Knotenpositionen	0 = d'après la position des nœuds	0 = según la posición de los nodos
 0 = infinite	0 = unendlich	0 = infinie	0 = infinita
 0 = no jumper	0 = keine Brücke	0 = aucun pont	0 = sin puente
+0 = not declared	0 = nicht angegeben	0 = non déclaré	0 = no declarado
 0 = not given	0 = nicht angegeben	0 = non indiqué	0 = no indicado
 0 = not limited	0 = unbegrenzt	0 = illimité	0 = sin límite
 0 = rated diversity factor of IEC 61439-1, table 101	0 = Bemessungsbelastungsfaktor nach IEC 61439-1, Tabelle 101	0 = facteur de diversité assigné de l'IEC 61439-1, tableau 101	0 = factor de diversidad asignado de IEC 61439-1, tabla 101
@@ -449,6 +452,7 @@ Check scheme (JSON)	Prüfschema (JSON)	Schéma de vérification (JSON)	Esquema d
 Check scheme taken over	Prüfschema übernommen	Schéma de vérification repris	Esquema de comprobación aplicado
 Check settings: checks, message levels, accepted messages	Prüfeinstellungen: Prüfungen, Meldungsstufen, akzeptierte Meldungen	Réglages de vérification : vérifications, niveaux des messages, messages acceptés	Ajustes de comprobación: comprobaciones, niveles de mensajes, mensajes aceptados
 Check settings…	Prüfeinstellungen…	Réglages de vérification…	Ajustes de comprobación…
+Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)	Geprüft gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und die Kurzschlussströme an den Einspeiseklemmen (Prüfung Bemessungswerte der Schaltgerätekombination)	Vérifiées par rapport à l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit aux bornes d'arrivée (vérification Caractéristiques assignées de l'ensemble)	Comprobados frente a la alimentación, los circuitos de entrada y de salida y las corrientes de cortocircuito en los bornes de entrada (comprobación Valores asignados del conjunto)
 Checked against: {}	Geprüft gegen: {}	Vérifié selon : {}	Comprobado según: {}
 Checked in {} as version {}	{} als Version {} eingecheckt	{} archivé en version {}	{} protegido como versión {}
 Checked out	Ausgecheckt	Extrait	Desprotegido
@@ -1158,6 +1162,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Für Artikel ohne Stock length; längere Profile müssen gestoßen werden	Pour les articles sans Stock length ; les profilés plus longs doivent être raboutés	Para artículos sin Stock length; los perfiles más largos deben empalmarse
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Für Artikel ohne Temperaturangaben (Max temperature, Operating temperature); 0: nicht geprüft	Pour les articles sans données de température (Max temperature, Operating temperature) ; 0 : non contrôlé	Para artículos sin datos de temperatura (Max temperature, Operating temperature); 0: no se comprueba
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Für den Import in die EPLAN-Artikelverwaltung (P_ARTICLE_*-Attribute, Texte in en_US)	Pour l'import dans la gestion d'articles EPLAN (attributs P_ARTICLE_*, textes en en_US)	Para importar en la gestión de artículos de EPLAN (atributos P_ARTICLE_*, textos en en_US)
+For the whole line-up	Für die ganze Anreihung	Pour toute la juxtaposition	Para toda la alineación
 Form	Form	Forme	Forma
 Form of internal separation (IEC 61439-2): which parts the partitions and barriers have to keep in different compartments; the check Internal separation verifies it	Form der inneren Unterteilung (IEC 61439-2): welche Teile die Trennwände und Abdeckungen in verschiedenen Abteilen halten müssen; die Prüfung Innere Unterteilung prüft das	Forme de séparation interne (IEC 61439-2) : quelles parties les séparations et les barrières doivent garder dans des compartiments différents ; la vérification Séparation interne le contrôle	Forma de separación interna (IEC 61439-2): qué partes deben mantener las paredes de separación y las barreras en compartimentos distintos; la comprobación Separación interna lo verifica
 Format of cross references, structure of the target page, interruption points, contact images	Format der Querverweise, Struktur der Zielseite, Unterbrechungspunkte, Kontaktspiegel	Format des renvois, structure de la page cible, points d'interruption, images de contacts	Formato de las referencias cruzadas, estructura de la página destino, puntos de interrupción, imágenes de contactos
@@ -1320,6 +1325,7 @@ How fast the time of the simulation runs: slower to watch relays and timers	Wie 
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Wie der Flügel öffnet: Anschlag an der linken oder rechten Kante (vom Raum aus gesehen), in den Raum hinein oder aus ihm heraus, oder schiebend an der Wand entlang	Comment le vantail s'ouvre : paumelles sur le bord gauche ou droit (vu de l'intérieur de la pièce), vers l'intérieur ou l'extérieur de la pièce, ou coulissant le long du mur	Cómo abre la hoja: con bisagras en el borde izquierdo o derecho (visto desde dentro del recinto), hacia dentro o hacia fuera del recinto, o corredera a lo largo de la pared
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Wie die Leitung an diesem Ende abgeschlossen wird; standardmäßig wie für den Anschlusspunkt oder sein Betriebsmittel gewählt, sonst wie das Layout Aderendhülsen vorgibt	Comment le fil est terminé à cette extrémité ; par défaut comme choisi pour le point de connexion ou son appareil, sinon selon le réglage des embouts de l'implantation	Cómo se termina el cable en este extremo; por defecto como se eligió para el punto de conexión o su equipo, si no según el ajuste de punteras del montaje
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Wie Leitungen über die gekreuzten Leitungen springen, wie T-Verbindungen markiert werden und ob verschobene Elemente ihre Verbindungen neu verlegen	Comment les fils sautent par-dessus les fils qu'ils croisent, comment les jonctions en T sont marquées et si les éléments déplacés retracent leurs connexions	Cómo saltan los cables sobre los cables que cruzan, cómo se marcan las uniones en T y si los elementos movidos vuelven a trazar sus conexiones
+IEC 60529, e.g. IP54	IEC 60529, z. B. IP54	IEC 60529, p. ex. IP54	IEC 60529, p. ej. IP54
 IP / bus address	IP- / Busadresse	Adresse IP / de bus	Dirección IP / de bus
 ISO 639-1 language code	Sprachcode nach ISO 639-1	Code de langue ISO 639-1	Código de idioma ISO 639-1
 Identifiers	Kennzeichen	Identificateurs	Identificadores
@@ -1470,6 +1476,7 @@ Landscape	Querformat	Paysage	Horizontal
 Large dot	Großer Punkt	Gros point	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo
 Largest mesh	Größte Masche	Plus grande maille	Malla más grande
+Largest rated current of the short-circuit protective device the Icc holds for; 0 = any	Größter Bemessungsstrom der Kurzschlussschutzeinrichtung, für den der Icc gilt; 0 = beliebig	Plus grand courant assigné du dispositif de protection contre les courts-circuits pour lequel l'Icc est valable ; 0 = quelconque	Mayor corriente asignada del dispositivo de protección contra cortocircuitos para la que vale la Icc; 0 = cualquiera
 Last save confirmed by the project server: {}	Letzte vom Projektserver bestätigte Speicherung: {}	Dernier enregistrement confirmé par le serveur de projets : {}	Último guardado confirmado por el servidor de proyectos: {}
 Last {} s	Letzte {} s	Dernières {} s	Últimos {} s
 Later in the order of the pages	Später in der Reihenfolge der Seiten	Plus tard dans l'ordre des pages	Después en el orden de las páginas
@@ -1867,6 +1874,7 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nicht geändert: {}	Non modifié : {}	No modificado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nicht geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Non modifié : {}. Votre version est conservée dans le volet Serveur de projets.	No modificado: {}. Su versión se conserva en el panel Servidor de proyectos.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Noch nicht angeschlossen: kein Betriebsmittel, kein Kabel. Das Schutzorgan seines Stromkreises wählen.	Pas encore raccordé : aucun appareil, aucun câble. Choisissez l'appareil de protection de son circuit.	Aún no conectado: ningún equipo, ningún cable. Elija el dispositivo de protección de su circuito.
+Not declared	Nicht angegeben	Non déclaré	No declarado
 Not declared	Nicht angegeben	Non déclarée	No declarada
 Not found: {}	Nicht gefunden: {}	Introuvable : {}	No encontrado: {}
 Not in the project parts – synchronize in parts management	Nicht in den Projektartikeln – in der Artikelverwaltung synchronisieren	Absent des articles du projet – synchroniser dans la gestion des articles	No está en los artículos del proyecto – sincroniza en la gestión de artículos
@@ -2275,6 +2283,7 @@ Property groups	Eigenschaftsgruppen	Groupes de propriétés	Grupos de propiedade
 Property placement	Eigenschaftsplatzierung	Placement des propriétés	Colocación de propiedades
 Property removed with {} values	Eigenschaft mit {} Werten entfernt	Propriété supprimée avec {} valeurs	Propiedad eliminada con {} valores
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
+Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
 Publish	Veröffentlichen	Publier	Publicar
 Put a room here	Raum hierher stellen	Placer une pièce ici	Colocar una sala aquí
 Put another file under the level (scale and place stay)	Eine andere Datei unter die Ebene legen (Maßstab und Lage bleiben)	Placer un autre fichier sous le niveau (échelle et position conservées)	Colocar otro archivo bajo el nivel (se mantienen escala y posición)
@@ -2295,7 +2304,11 @@ R/X of the supply	R/X der Einspeisung	R/X de l'alimentation	R/X de la alimentaci
 Radius	Radius	Rayon	Radio
 Rail raised on standoffs above the plate (devices on it move up)	Tragschiene auf Abstandshaltern über der Platte (Geräte darauf wandern mit)	Rail surélevé sur entretoises au-dessus de la plaque (les appareils montent avec)	Carril elevado sobre distanciadores encima de la placa (los aparatos suben con él)
 Rails, ducts and busbars shorter than this are hard to cut	Schienen, Kanäle und Sammelschienen, die kürzer sind, lassen sich schwer ablängen	Les rails, goulottes et jeux de barres plus courts sont difficiles à couper	Los carriles, canaletas y barras más cortos son difíciles de cortar
+Rated conditional short-circuit current Icc	Bedingter Bemessungskurzschlussstrom Icc	Courant de court-circuit conditionnel assigné Icc	Corriente de cortocircuito condicional asignada Icc
+Rated current InA	Bemessungsstrom InA	Courant assigné InA	Corriente asignada InA
 Rated current of the supply	Bemessungsstrom der Einspeisung	Courant assigné de l'alimentation	Corriente asignada de la alimentación
+Rated peak withstand current Ipk	Bemessungsstoßstromfestigkeit Ipk	Courant de crête assigné admissible Ipk	Corriente de cresta asignada admisible Ipk
+Rated short-time withstand current Icw	Bemessungskurzzeitstromfestigkeit Icw	Courant assigné de courte durée admissible Icw	Corriente asignada de corta duración admisible Icw
 Read a file of the other system (CSV or JSON) and review the changes	Datei des anderen Systems (CSV oder JSON) lesen und die Änderungen prüfen	Lire un fichier de l'autre système (CSV ou JSON) et vérifier les modifications	Leer un archivo del otro sistema (CSV o JSON) y revisar los cambios
 Readdress card	Karte neu adressieren	Réadresser la carte	Redireccionar tarjeta
 Reading the folder…	Ordner wird gelesen…	Lecture du dossier…	Leyendo la carpeta…
@@ -3314,6 +3327,7 @@ Wiring assistant: checklist of the wires with 3D view and progress (tablet: open
 Wiring space between devices and ducts	Verdrahtungsraum zwischen Geräten und Kanälen	Espace de câblage entre appareils et goulottes	Espacio de cableado entre aparatos y canaletas
 With a Claude, ChatGPT or Gemini subscription, add its agent program instead of a key: Claude Code, Codex or Gemini CLI, installed on this computer and signed in there. The editor never sees your account; the program reaches the open project only through the tools of the editor, and its changes wait for you as those of the assistant.	Mit einem Abo von Claude, ChatGPT oder Gemini fügen Sie statt eines Schlüssels dessen Agentenprogramm hinzu: Claude Code, Codex oder Gemini CLI, auf diesem Computer installiert und dort angemeldet. Der Editor sieht Ihr Konto nie; das Programm erreicht das geöffnete Projekt nur über die Werkzeuge des Editors, und seine Änderungen warten wie die des Assistenten auf Sie.	Avec un abonnement Claude, ChatGPT ou Gemini, ajoutez son programme d'agent au lieu d'une clé : Claude Code, Codex ou Gemini CLI, installé sur cet ordinateur et connecté. L'éditeur ne voit jamais votre compte ; le programme n'accède au projet ouvert que par les outils de l'éditeur, et ses modifications vous attendent comme celles de l'assistant.	Con una suscripción de Claude, ChatGPT o Gemini, añada su programa de agente en lugar de una clave: Claude Code, Codex o Gemini CLI, instalado en este equipo y con la sesión iniciada allí. El editor nunca ve su cuenta; el programa solo accede al proyecto abierto mediante las herramientas del editor, y sus cambios le esperan como los del asistente.
 With a Claude, ChatGPT or Gemini subscription, use its agent program on this computer instead: Claude Code, Codex or Gemini CLI.	Mit einem Abo von Claude, ChatGPT oder Gemini nutzen Sie stattdessen dessen Agentenprogramm auf diesem Computer: Claude Code, Codex oder Gemini CLI.	Avec un abonnement Claude, ChatGPT ou Gemini, utilisez plutôt son programme d'agent sur cet ordinateur : Claude Code, Codex ou Gemini CLI.	Con una suscripción de Claude, ChatGPT o Gemini, use en su lugar su programa de agente en este equipo: Claude Code, Codex o Gemini CLI.
+With a short-circuit protective device at or upstream of the incoming terminals; 0 = not declared	Mit einer Kurzschlussschutzeinrichtung an oder vor den Einspeiseklemmen; 0 = nicht angegeben	Avec un dispositif de protection contre les courts-circuits aux bornes d'arrivée ou en amont ; 0 = non déclaré	Con un dispositivo de protección contra cortocircuitos en los bornes de entrada o aguas arriba; 0 = no declarado
 With a user account of the server; replaces the access token	Mit einem Benutzerkonto des Servers; ersetzt den Zugriffstoken	Avec un compte utilisateur du serveur ; remplace le jeton d'accès	Con una cuenta de usuario del servidor; reemplaza el token de acceso
 With everything below it	Mit allem darunter	Avec tout ce qui se trouve en dessous	Con todo lo que hay debajo
 With its middle where the roof was clicked in the 3D view	Mit ihrer Mitte dort, wo in der 3D-Ansicht auf das Dach geklickt wurde	Avec son milieu là où le toit a été cliqué dans la vue 3D	Con su centro donde se hizo clic en la cubierta en la vista 3D
@@ -3397,6 +3411,7 @@ e.g. round(POWER_KW * 2, 1)	z. B. round(POWER_KW * 2, 1)	p. ex. round(POWER_KW *
 e.g. wire too short, terminal missing	z. B. Draht zu kurz, Klemme fehlt	p. ex. fil trop court, borne manquante	p. ej. cable demasiado corto, falta un borne
 empty	leer	vide	vacía
 female	Buchse	femelle	hembra
+for	für	pendant	durante
 found on the search path	im Suchpfad gefunden	trouvé dans le chemin de recherche	encontrado en la ruta de búsqueda
 from the cross-section	aus dem Querschnitt	selon la section	según la sección
 from the parts	aus den Artikeln	d'après les articles	de los artículos

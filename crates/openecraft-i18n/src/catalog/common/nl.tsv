@@ -143,6 +143,7 @@ Dark	Donker
 Data portal	Dataportaal
 Data type	Gegevenstype
 Date	Datum
+Degree of protection	Beschermingsgraad
 Delete	Verwijderen
 Deny	Weigeren
 Depth	Diepte
@@ -554,6 +555,7 @@ Rack	Rack
 Rail	Rail
 Range	Bereik
 Rated current	Nominale stroom
+Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated power	Nominaal vermogen
 Rated voltage	Nominale spanning
 Rear wall	Achterwand

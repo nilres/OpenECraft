@@ -402,7 +402,6 @@ Default {} ({})	Alapértelmezés {} ({})
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
-Degree of protection	Védettségi fokozat
 Delete projects	Projektek törlése
 Delivery date	Szállítási határidő
 Delta	Delta
@@ -1497,7 +1496,6 @@ Rated current (A)	Névleges áram (A)
 Rated current of the assembly	A kapcsolóberendezés névleges árama
 Rated current of the auxiliary contacts	A segédérintkezők névleges árama
 Rated current {} A, motor protection switch {}	Névleges áram {} A, motorvédő kapcsoló {}
-Rated diversity factor	Névleges egyidejűségi tényező
 Rated frequency	Névleges frekvencia
 Rated impulse withstand voltage	Névleges lökőfeszültség-állóság
 Rated insulation voltage	Névleges szigetelési feszültség

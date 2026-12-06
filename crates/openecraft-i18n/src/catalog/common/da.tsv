@@ -143,6 +143,7 @@ Dark	Mørk
 Data portal	Dataportal
 Data type	Datatype
 Date	Dato
+Degree of protection	Kapslingsklasse
 Delete	Slet
 Deny	Afvis
 Depth	Dybde
@@ -554,6 +555,7 @@ Rack	Rack
 Rail	Skinne
 Range	Område
 Rated current	Mærkestrøm
+Rated diversity factor	Mærkesamtidighedsfaktor
 Rated power	Mærkeeffekt
 Rated voltage	Mærkespænding
 Rear wall	Bagvæg
