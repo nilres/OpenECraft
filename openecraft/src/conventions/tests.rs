@@ -1007,23 +1007,13 @@ fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .filter(|(_, n)| *n > 0)
         .collect();
     let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES));
-    assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:
-{}", problems.join("
-"));
+    assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
 }
 
 #[test]
 fn the_harness_text_guard_counts_writes_and_borrows() {
-    assert_eq!(field_text_writes("e.at = x;
-if a.at == b {}
-let d = &mut e.at;
-f.at.clear();
-g.device = y;", ".at", true), 3);
-    assert_eq!(field_text_writes("e.device = x;
-if a.device == b {}
-let d = &mut e.device;
-f.device.clear();
-g.device_ref = r;", ".device", true), 3);
+    assert_eq!(field_text_writes("e.at = x;\nif a.at == b {}\nlet d = &mut e.at;\nf.at.clear();\ng.device = y;", ".at", true), 3);
+    assert_eq!(field_text_writes("e.device = x;\nif a.device == b {}\nlet d = &mut e.device;\nf.device.clear();\ng.device_ref = r;", ".device", true), 3);
 }
 
 #[test]

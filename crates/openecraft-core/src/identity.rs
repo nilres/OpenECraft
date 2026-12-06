@@ -4,6 +4,10 @@
 use crate::model::Project;
 use std::collections::BTreeSet;
 
+/// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
+/// and [`Project::bind_devices_of`] take.
+const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_options"];
+
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
@@ -113,6 +117,7 @@ impl Project {
         use crate::model::options::Item;
         let names = &self.names;
         let cables = Cables::of(&self.cables);
+        debug_assert!(only.is_none_or(|o| REF_FIELDS.contains(&o)), "no device references in field {only:?}");
         let walks = |field: &str| only.is_none_or(|o| o == field);
         if walks("pages") {
             self.pages.iter_mut().for_each(|pg| page_refs(pg, names, &cables, &mut sym, &mut cable));
@@ -122,51 +127,59 @@ impl Project {
                 device(names, text, r);
             }
         };
-        for e in self.layout.enclosures.iter_mut().filter(|_| walks("layout")) {
-            held(&mut e.device_tag, &mut e.device);
-            held(&mut e.owner_device, &mut e.owner);
-            for crate::model::panel::PanelItem { tag, device, owner_device, owner, .. } in &mut e.items {
-                held(tag, device);
-                held(owner_device, owner);
+        if walks("layout") {
+            for e in &mut self.layout.enclosures {
+                held(&mut e.device_tag, &mut e.device);
+                held(&mut e.owner_device, &mut e.owner);
+                for crate::model::panel::PanelItem { tag, device, owner_device, owner, .. } in &mut e.items {
+                    held(tag, device);
+                    held(owner_device, owner);
+                }
             }
         }
-        for h in self.harnesses.iter_mut().filter(|_| walks("harnesses")) {
-            for c in &mut h.connections {
-                let mut changed = false;
-                for end in c.iter_mut() {
-                    let (text, r) = end.parts_mut();
-                    let tag = crate::model::device_ref::point_tag(text);
-                    let mut moved = tag.to_string();
-                    held(&mut moved, r);
-                    if moved != tag {
-                        text.replace_range(..tag.len(), &moved);
-                        changed = true;
+        if walks("harnesses") {
+            for h in &mut self.harnesses {
+                for c in &mut h.connections {
+                    let mut changed = false;
+                    for end in c.iter_mut() {
+                        let (text, r) = end.parts_mut();
+                        let tag = crate::model::device_ref::point_tag(text);
+                        let mut moved = tag.to_string();
+                        held(&mut moved, r);
+                        if moved != tag {
+                            text.replace_range(..tag.len(), &moved);
+                            changed = true;
+                        }
+                    }
+                    // A connection whose ends changed keeps the order of its key, so it is found by it; the others keep their order.
+                    if changed {
+                        crate::model::harness::sort_ends(c);
                     }
                 }
-                // A connection whose ends changed keeps the order of its key, so it is found by it; the others keep their order.
-                if changed {
-                    crate::model::harness::sort_ends(c);
+                for c in h.nodes.iter_mut().flat_map(|n| &mut n.connectors) {
+                    let (text, r) = c.parts_mut();
+                    held(text, r);
+                }
+                for crate::model::harness::End { device, device_ref, .. } in &mut h.ends {
+                    held(device, device_ref);
                 }
             }
-            for c in h.nodes.iter_mut().flat_map(|n| &mut n.connectors) {
-                let (text, r) = c.parts_mut();
-                held(text, r);
-            }
-            for crate::model::harness::End { device, device_ref, .. } in &mut h.ends {
-                held(device, device_ref);
+        }
+        if walks("field") {
+            for crate::model::field::Accessory { at, at_device, .. } in &mut self.field.accessories {
+                held(at, at_device);
             }
         }
-        for crate::model::field::Accessory { at, at_device, .. } in self.field.accessories.iter_mut().filter(|_| walks("field")) {
-            held(at, at_device);
-        }
-        for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter(|_| walks("model_options")) {
-            match &mut parked.item {
-                Item::Symbol(s) => sym(names, &cables, s),
-                Item::Page(pg) => page_refs(pg, names, &cables, &mut sym, &mut cable),
-                Item::Wire(w) => cable(&cables, &mut w.cable, &mut w.cable_ref),
-                Item::ConnDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
-                Item::CableDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
-                _ => {}
+        if walks("model_options") {
+            for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+                match &mut parked.item {
+                    Item::Symbol(s) => sym(names, &cables, s),
+                    Item::Page(pg) => page_refs(pg, names, &cables, &mut sym, &mut cable),
+                    Item::Wire(w) => cable(&cables, &mut w.cable, &mut w.cable_ref),
+                    Item::ConnDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
+                    Item::CableDef(c) => cable(&cables, &mut c.cable, &mut c.cable_ref),
+                    _ => {}
+                }
             }
         }
     }

@@ -1498,7 +1498,12 @@ pub fn rename_device(prj: &mut Project, old: &str, new: &str) {
     for (r, named) in prj.review.requests.iter_mut().zip(named) {
         r.rev += u64::from(named);
     }
-    prj.harnesses.iter_mut().flat_map(|h| h.connections.iter_mut()).for_each(crate::harness::sort_ends);
+    // Only a connection with an end at the new tag changed; the others keep their stored order.
+    prj.harnesses
+        .iter_mut()
+        .flat_map(|h| h.connections.iter_mut())
+        .filter(|c| c.iter().any(|e| crate::model::device_ref::point_tag(e) == new))
+        .for_each(crate::harness::sort_ends);
     // Every symbol of the device shows the text of its renamed row, with no text edit; a tag
     // renamed to one that exists joins that device (a merge), and a symbol set by text is bound.
     prj.refresh_device_tags();

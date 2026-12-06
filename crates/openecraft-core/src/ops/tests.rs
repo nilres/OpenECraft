@@ -36,7 +36,7 @@ fn controlled_temporary_renames_keep_cables_consistent_during_batch_operations()
 fn a_device_tag_must_not_hold_the_pin_separator() {
     assert!(check_tag("-A1").is_ok());
     assert!(check_tag("-A1:B").unwrap_err().contains(':'));
-    assert!(check_renamed_tag("-A1","-A1:B").is_err());
+    assert!(check_renamed_tag("-A1", "-A1:B").is_err());
 }
 
 #[test]

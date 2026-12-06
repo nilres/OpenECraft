@@ -1465,3 +1465,18 @@ fn settling_reorders_only_the_connections_whose_ends_changed() {
     prj.settle_device_refs();
     assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
 }
+
+/// Renaming a device puts only the connections with an end at it in key order: a stored
+/// connection out of key order that does not reach the device keeps its order.
+#[test]
+fn renaming_a_device_reorders_only_the_connections_at_it() {
+    let mut prj = harnessed();
+    prj.harnesses[0].connections.push(["-X1:1".into(), "-K1:13".into()]);
+    prj.sync_device_ids();
+    let last = |prj: &Project| prj.harnesses[0].connections.last().unwrap().clone().map(|c| c.to_string());
+    crate::ops::rename_device(&mut prj, "-S1", "-S9");
+    assert_eq!(last(&prj), ["-X1:1", "-K1:13"]);
+    crate::ops::rename_device(&mut prj, "-X1", "-Z9");
+    assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
+    assert!(four_agree(&prj));
+}

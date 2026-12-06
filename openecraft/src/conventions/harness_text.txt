@@ -4,5 +4,5 @@
 # of a `device` or an `at` in these files are counted too. What is left are the walks over every device text and other holders of the names.
 crates/openecraft-canvas/src/panel_ui.rs 1
 crates/openecraft-core/src/aml.rs 2
-crates/openecraft-core/src/identity.rs 4
+crates/openecraft-core/src/identity.rs 5
 crates/openecraft-core/src/structure/tag_fields.rs 6
