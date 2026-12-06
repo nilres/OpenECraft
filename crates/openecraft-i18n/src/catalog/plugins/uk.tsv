@@ -395,6 +395,7 @@ Id of the door or window (as listed by list_rooms)	Id дверей чи вікн
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
 Id of the text	Ідентифікатор тексту
+Identifier or code of the same level to put it before; empty: at the end	Позначення або код того самого рівня, перед яким його поставити; порожньо: у кінець
 Identifier, e.g. A1 or CAB1	Позначення, напр. A1 або CAB1
 Ids of interruption points	ID точок розриву
 Ids of page items	Ідентифікатори елементів сторінок
@@ -562,6 +563,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	Монт�
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
+Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Переміщує структурне позначення серед позначень його рівня або код аспекту сторінки серед кодів; нічого не перенумеровується
 Moves an air-termination rod, changes its height, renames or removes it	Переміщує блискавкоприймальний стрижень, змінює його висоту, перейменовує чи видаляє його
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Переміщує корпус або приміщення в порядку дерева корпусів і приміщень: перед іншим або після нього (корпус у ряду — в межах ряду з новим з’єднанням або разом із рядом; приміщення — серед приміщень, на поверх іншого)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Переміщує один кінець проводу: він від'єднується від того, до чого підключений, і підключається до того, чого торкається; провід залишається прямокутним
@@ -1282,7 +1284,6 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is not a language of the project	{} не є мовою проєкту
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не є кодом повідомлення, як його показує check (напр. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} не є відбитком повідомлення, як його показує check (code:hash:item)
-{} is not defined	{} не визначено
 {} is not in that section	{} не входить до цього розділу
 {} is the source language	{} – мова оригіналу
 {} must be at least {}	{} має бути щонайменше {}

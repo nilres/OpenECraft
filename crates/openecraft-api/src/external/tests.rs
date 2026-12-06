@@ -540,3 +540,33 @@ fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
     assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
     assert_eq!(prj.new_id(), given + 1);
 }
+
+#[test]
+fn the_manual_order_stays_after_a_plugin_command() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    for id in ["M1", "M2", "M3"] {
+        prj.structures.define(Function, id, "");
+    }
+    prj.sync_device_ids();
+    prj.structures.move_segment(Function, "M3", Some("M1")).unwrap();
+    let order = |prj: &openecraft_core::model::Project| prj.structures.segments.iter().filter(|s| s.identifier.starts_with('M')).map(|s| s.identifier.clone()).collect::<Vec<_>>();
+    let before = order(&prj);
+    assert_eq!(before, ["M3", "M1", "M2"]);
+    // A plugin that keeps the keys, and one that drops them from the identifiers it was sent.
+    run_keep(|_| {}, &mut prj).0.unwrap();
+    assert_eq!(order(&prj), before);
+    let (r, seen) = run_keep(
+        |p| {
+            for e in p["structures"]["entries"].as_array_mut().into_iter().flatten() {
+                if let Some(e) = e.as_object_mut() {
+                    e.remove("sort_key");
+                }
+            }
+        },
+        &mut prj,
+    );
+    r.unwrap();
+    assert!(seen[0]["entries"].as_array().unwrap().iter().any(|e| e.get("sort_key").is_some()), "plugins get the keys");
+    assert_eq!(order(&prj), before);
+}

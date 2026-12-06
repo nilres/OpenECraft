@@ -2251,6 +2251,7 @@ yellow	黄
 {} is not a variable for whole numbers	{} は整数の変数ではありません
 {} is not an approver of this project	{} はこのプロジェクトの承認者ではありません
 {} is not connected to the mains: place it without a protective device	{} は電源に接続されません：保護機器なしで配置してください
+{} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
 {} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています

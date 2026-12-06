@@ -1,6 +1,6 @@
 //! Foundation modules of the OpenECraft project model: geometry, XML, ZIP, XLSX,
-//! parameters, tables, issues, formulas, fonts, QR codes, units, raster images and the
-//! file system layer of the stores (`fsys`).
+//! parameters, tables, issues, formulas, fonts, QR codes, units, raster images, the keys
+//! of a manual order (`sort_key`) and the file system layer of the stores (`fsys`).
 //! They depend on nothing else of the model; `openecraft-core` re-exports them, so
 //! their paths stay `openecraft_core::<module>`. Contains no UI code.
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
@@ -16,6 +16,7 @@ pub mod params;
 pub mod qr;
 pub mod raster;
 pub mod sexpr;
+pub mod sort_key;
 pub mod table;
 pub mod ttf;
 pub mod units;

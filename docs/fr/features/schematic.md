@@ -96,7 +96,11 @@ d'un repère `==PRD=A1++HALL1+CAB1#S1-U1-K1` ; la *Gestion des identificateurs d
 structure* choisit ceux que les pages utilisent. Un identifiant peut avoir des niveaux
 séparés par un point (`=A1.P2`) : la gestion des identificateurs les montre en arbre,
 et le navigateur d'appareils regroupe les appareils par niveaux. Renommer un niveau
-renomme aussi les niveaux en dessous. Les projets qui utilisent ces aspects ou des
+renomme aussi les niveaux en dessous. *Monter* et *Descendre* changent la place d'un
+identifiant parmi ceux de son niveau (commande `move_structure`, qui ordonne aussi les
+codes d'un aspect de page) : l'ordre est enregistré avec le projet, suivi aussitôt par le navigateur
+d'appareils et par les pages (et avec elles l'arbre des pages) à *Trier les pages par désignation*, rien n'est renuméroté, et un
+identifiant ajouté plus tard à un niveau réordonné va à sa fin. Les projets qui utilisent ces aspects ou des
 codes lettres sont écrits au format de fichier 3. Des modèles
 commencent la structure d'une machine, d'une installation de procédé, d'une ligne de
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
