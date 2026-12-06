@@ -1116,6 +1116,7 @@ No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
 No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No page with id {}	Sivua tunnuksella {} ei ole
+No pin {} on plug {}	Pistoliittimessä {1} ei ole nastaa {0}
 No plugs	Ei liittimiä
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
@@ -2307,6 +2308,7 @@ yellow	keltainen
 {} is not a variable for whole numbers	{} ei ole kokonaislukumuuttuja
 {} is not an approver of this project	{} ei ole tämän projektin hyväksyjä
 {} is not connected to the mains: place it without a protective device	{} ei liity verkkoon: sijoita se ilman suojalaitetta
+{} is not on the same level as {}	{} ei ole samalla tasolla kuin {}
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
 {} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua
 {} is placed at the missing node {}	{} on sijoitettu puuttuvaan solmuun {}

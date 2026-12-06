@@ -270,7 +270,8 @@ fn multi_level_terminals_share_a_block() {
 
     // Renumbering keeps the levels with their terminals.
     let mut prj = two_levels(2);
-    move_terminal(&mut prj, "-X1", 2, true);
+    let (terminal, before) = step(&prj, "-X1", 2, true).unwrap();
+    move_before(&mut prj, "-X1", &terminal, before.as_deref()).unwrap();
     renumber(&mut prj, "-X1");
     assert_eq!(prj.strips["-X1"].levels.get("3"), Some(&2));
 }

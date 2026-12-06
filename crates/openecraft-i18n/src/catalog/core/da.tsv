@@ -1116,6 +1116,7 @@ No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
 No page with id {}	Ingen side med id {}
+No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
@@ -2304,6 +2305,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt
 {} is not connected to the mains: place it without a protective device	{} tilsluttes ikke nettet: placer den uden beskyttelsesenhed
+{} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
 {} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}

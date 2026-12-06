@@ -37,6 +37,12 @@ main:has(#facets:empty) { grid-template-columns: 1fr; }
 .graphics svg .fill { fill: var(--text); }
 .graphics svg text { fill: var(--text); stroke: none; }
 .with-logo { display: flex; gap: 12px; align-items: center; }
+.links { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.link-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.link-row select { flex: 0 1 200px; min-width: 0; }
+.link-row .link-url { flex: 3 1 220px; min-width: 0; }
+.link-row .link-title { flex: 1 1 120px; min-width: 0; }
+.form .link-row input, .form .link-row select { width: auto; }
 /* On white, which the logos are made for (also in the dark theme). */
 .logo-small, .logo-medium, .logo-large { display: block; object-fit: contain; flex: none; border-radius: 4px; background: #fff; padding: 3px; }
 .logo-small { height: 24px; max-width: 80px; }

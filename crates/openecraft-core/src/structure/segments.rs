@@ -149,10 +149,14 @@ impl Project {
         let mut at: HashMap<(Aspect, String), usize> = HashMap::new();
         for s in std::mem::take(&mut self.structures.segments) {
             if let Some(&i) = at.get(&(s.aspect, s.identifier.clone())) {
-                // The same identifier twice (two files joined): one row, defined if either was.
+                // The same identifier twice (two files joined): one row, defined if either was,
+                // keeping a manual place either had.
                 if s.defined && !kept[i].defined {
                     kept[i].defined = true;
                     kept[i].description = s.description;
+                }
+                if kept[i].sort_key.is_empty() {
+                    kept[i].sort_key = s.sort_key;
                 }
             } else if s.defined || needed[s.aspect as usize].contains(&s.identifier) {
                 at.insert((s.aspect, s.identifier.clone()), kept.len());
@@ -170,7 +174,7 @@ impl Project {
         missing.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(a.1, b.1)));
         for (aspect, identifier) in missing {
             let id = self.new_id();
-            kept.push(StructureSegment { id, aspect, identifier: identifier.clone(), description: String::new(), defined: false });
+            kept.push(StructureSegment { id, aspect, identifier: identifier.clone(), description: String::new(), defined: false, sort_key: String::new() });
         }
         self.structures.segments = kept;
         self.structures.sort();
@@ -179,10 +183,14 @@ impl Project {
 
 impl Structures {
     /// Whether the two hold the same structure management: everything but the hidden
-    /// ids and the undefined rows, which follow from what the pages and devices use.
+    /// ids and the undefined rows, which follow from what the pages and devices use; the
+    /// key of an undefined row counts where both have the row (a move), not where a page
+    /// edit added or dropped it.
     pub fn same_content(&self, other: &Structures) -> bool {
-        fn defined(s: &Structures) -> Vec<(Aspect, &str, &str)> {
-            let mut v: Vec<(Aspect, &str, &str)> = s.entries().map(|e| (e.aspect, e.identifier.as_str(), e.description.as_str())).collect();
+        fn defined<'a>(s: &'a Structures, other: &Structures) -> Vec<(Aspect, &'a str, bool, &'a str, &'a str)> {
+            let there: HashSet<(Aspect, &str)> = other.segments.iter().map(|e| (e.aspect, e.identifier.as_str())).collect();
+            let kept = s.segments.iter().filter(|e| e.defined || (!e.sort_key.is_empty() && there.contains(&(e.aspect, e.identifier.as_str()))));
+            let mut v: Vec<(Aspect, &str, bool, &str, &str)> = kept.map(|e| (e.aspect, e.identifier.as_str(), e.defined, e.description.as_str(), e.sort_key.as_str())).collect();
             v.sort();
             v
         }
@@ -192,7 +200,7 @@ impl Structures {
             && self.page_aspects == other.page_aspects
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
-            && defined(self) == defined(other)
+            && defined(self, other) == defined(other, self)
     }
 
     /// Gives the rows without an id the id of the row of `from` with the same identifier,
@@ -205,6 +213,9 @@ impl Structures {
             if let Some(f) = from.segments.iter().find(|f| f.aspect == s.aspect && f.identifier == s.identifier && !taken.contains(&f.id)) {
                 s.id = f.id;
                 taken.insert(f.id);
+                if s.sort_key.is_empty() {
+                    s.sort_key = f.sort_key.clone();
+                }
             }
         }
         for f in &from.segments {

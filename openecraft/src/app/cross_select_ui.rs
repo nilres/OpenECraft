@@ -8,6 +8,7 @@
 use super::*;
 use crate::panel_ui::View;
 use openecraft_core::cross_select::{self, LayoutPick};
+use std::collections::BTreeSet;
 
 /// The page shown (its id) and what is selected on it.
 type PageSelection = (u64, Vec<u64>);
@@ -26,6 +27,8 @@ pub(super) struct CrossState {
     last: Option<Selections>,
     /// The selections the probe was last taken from, kept in every mode.
     probe_seen: Option<Selections>,
+    /// The device probed when the frame before ended (`probe_repaint`).
+    probe_drawn: Option<String>,
     /// The project revision the selections were last checked against.
     rev: u64,
 }
@@ -182,6 +185,24 @@ impl App {
         }
         // What was just selected is not a change of the user's to probe from.
         self.cross.probe_seen = Some((self.page_selection(), self.panel_ui.pick()));
+    }
+
+    /// The symbols of the probed device on the page shown: drawn highlighted while View ›
+    /// Highlight device is on (the coil selected, its contacts on every page).
+    pub(super) fn probed_on_page(&self) -> BTreeSet<u64> {
+        if !self.shell.highlight_device {
+            return BTreeSet::new();
+        }
+        self.session.probe.on_page(&self.session.prj, self.session.page)
+    }
+
+    /// At the end of a frame: the probe was taken from the selections after the pages were
+    /// drawn, so a changed one is drawn highlighted by one more frame.
+    pub(super) fn probe_repaint(&mut self, ctx: &egui::Context) {
+        if self.cross.probe_drawn != self.session.probe.tag {
+            self.cross.probe_drawn = self.session.probe.tag.clone();
+            ctx.request_repaint();
+        }
     }
 
     /// The probe follows the selection of the page and of the layout, whatever the mode.

@@ -1089,6 +1089,7 @@ No known column in the header row	ヘッダー行に既知の列がありませ�
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No page with id {}	ID {} のページがありません
+No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -2251,6 +2252,7 @@ yellow	黄
 {} is not a variable for whole numbers	{} は整数の変数ではありません
 {} is not an approver of this project	{} はこのプロジェクトの承認者ではありません
 {} is not connected to the mains: place it without a protective device	{} は電源に接続されません：保護機器なしで配置してください
+{} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
 {} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています

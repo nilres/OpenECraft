@@ -45,6 +45,17 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   `GET /parts/{number}/accessories` ;
   colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
   `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
+- **Liens** vers les pages et fichiers du fabricant (onglet *Liens*) : la fiche
+  technique et une liste de liens, chacun avec son type (page produit, fiche technique,
+  manuel, certificat, dessin, modèle 3D, données EPLAN (EDZ), description d'appareil
+  (GSD, ESI), page de téléchargement) et un nom facultatif. Les fichiers restent sur le
+  site du fabricant et sont donc toujours à jour ; les détails de l'article, le portail
+  de données et la page web du serveur d'articles les ouvrent dans le navigateur. Un
+  catalogue du serveur d'articles a ses propres liens (les pages de téléchargement du
+  fabricant). Les catalogues fournis donnent à leurs articles la page produit du
+  fabricant. Colonne CSV `Links` (`Type adresse [nom]`, ` | ` entre eux) ; les documents
+  BMEcat avec une adresse web et les documents externes d'EPLAN
+  (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et écrits comme liens.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).

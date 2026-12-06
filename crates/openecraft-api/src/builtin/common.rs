@@ -205,9 +205,16 @@ pub fn page_json(pg: &Page) -> Value {
             "explode": m.explode,
             "explode_axis": m.explode_axis.key(),
             "dimensions": m.dimensions.iter().map(|d| json!({ "a": d.a, "b": d.b })).collect::<Vec<_>>(),
+            "lineup": m.lineup,
+            "views": model_views_json(m),
         });
     }
     v
+}
+
+/// The views of a model view page, the first one first.
+pub fn model_views_json(m: &openecraft_core::model::ModelView) -> Value {
+    m.places().iter().map(|v| json!({ "dir": v.dir.key(), "doors": v.doors, "overall_dimensions": v.overall, "at": v.at })).collect()
 }
 
 /// No upper bound for [`num_in`].

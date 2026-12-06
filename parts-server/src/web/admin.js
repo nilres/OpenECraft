@@ -381,6 +381,7 @@ function catalogForm(c) {
   html += field("Manufacturer", '<input id="cf-maker" list="makers" value="' + v("manufacturer") + '">');
   html += field("Version", '<input id="cf-version" value="' + v("version") + '">');
   html += field("Description", '<textarea id="cf-desc" rows="3">' + v("description") + "</textarea>");
+  html += field("Links", linksEditor("cf-links", c ? c.links : []), t("The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts"));
   html += labelFor("Logo", '<input id="cf-logo">') + '<div><div class="with-logo"><span id="cf-logo-preview">' + (c ? logoImg(c, "logo-medium") : "") + '</span><input id="cf-logo" type="file" accept="' + LOGO_TYPES + '"></div>' +
     (c && c.logo ? '<label class="check"><input type="checkbox" id="cf-logo-remove"> ' + esc(t("Remove the logo")) + "</label>" : "") +
     '<div class="hint">' + esc(t("The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB")) + "</div></div>";
@@ -389,6 +390,7 @@ function catalogForm(c) {
   box.innerHTML = html;
   const el = id => document.getElementById(id);
   el("cf-cancel").onclick = () => { box.innerHTML = ""; };
+  bindLinks("cf-links");
   (c ? el("cf-name") : el("cf-id")).focus();
   // Shows the chosen file before it is saved.
   el("cf-logo").onchange = () => {
@@ -406,7 +408,8 @@ function catalogForm(c) {
     e.preventDefault();
     const id = c ? c.id : el("cf-id").value.trim();
     if (!id || /\s/.test(id)) { message("cf-msg", t("A catalog id must not be empty or contain blanks")); return; }
-    const catalog = { id, name: el("cf-name").value.trim(), manufacturer: el("cf-maker").value.trim(), version: el("cf-version").value.trim(), description: el("cf-desc").value.trim() };
+    const catalog = { id, name: el("cf-name").value.trim(), manufacturer: el("cf-maker").value.trim(), version: el("cf-version").value.trim(), description: el("cf-desc").value.trim(), links: readLinks("cf-links") };
+    if (!catalog.links) { message("cf-msg", t("Every link needs a web address (http, https)")); return; }
     const logo = el("cf-logo").files[0];
     if (logo && (logo.size > 512 * 1024 || !/\.(png|jpe?g|gif|webp|svg)$/i.test(logo.name))) { message("cf-msg", t("The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB")); return; }
     if (!c && catalogNames[id.toLowerCase()] && !confirm(tp("Catalog {} exists already. Change it?", id))) return;

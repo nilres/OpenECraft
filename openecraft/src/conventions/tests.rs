@@ -351,7 +351,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
-    ("structure", &["geom", "model", "ops", "sections"]),
+    ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
@@ -470,7 +470,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "fsys", "model", "parallel"]),
-    ("store", &["archive", "fsys", "model", "storage", "zip"]),
+    ("store", &["archive", "fsys", "model", "storage", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),

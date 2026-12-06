@@ -156,6 +156,10 @@ pub struct Catalog {
     /// changed only through that path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub logo: Option<Attachment>,
+    /// Links to the manufacturer's site: download pages, the online catalog, the
+    /// EPLAN data of the product families.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<crate::PartLink>,
 }
 
 /// Prefix of the scopes of single catalogs ([`catalog_scope`]).

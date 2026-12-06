@@ -19,6 +19,7 @@ use crate::archive::{self, ArchiveOptions, Conversion};
 use crate::fsys::{self, FileSystem, Fs};
 use crate::model::{Page, Project};
 use crate::storage::{self, library, Files, EMBEDDED, FILE_REF};
+use crate::working_copy::{self, Place};
 use crate::zip::{self, ZipWriter};
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -99,6 +100,101 @@ pub fn is_manifest(path: &Path) -> bool {
 pub fn project_key(path: &Path) -> Option<String> {
     let id = is_manifest(path).then(|| ProjectFolder::open(path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
     id.or_else(|| (is_manifest(path) || super::split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+}
+
+/// What this computer knows of the place of the project folder of `manifest`
+/// ([`working_copy::Place`]): a copy made by hand when another folder with its ID is
+/// still where it was opened before (the folder opened first counts as the original).
+/// A folder in a git work tree is never told, since it cannot be told from a clone,
+/// which goes on as the same project; a folder without an ID tells nothing.
+pub fn recognise(manifest: &Path) -> Place {
+    working_copy::with_installed(|record| recognise_in(record, manifest)).unwrap_or(Place::Known)
+}
+
+/// [`recognise`] with the record `record`.
+pub(crate) fn recognise_in(record: &mut working_copy::Installed, manifest: &Path) -> Place {
+    match whereabouts(manifest) {
+        Some((id, at, clone)) => record.place(&id, &at, clone, |other| held(other, &id), |other| same_folder(&at, other)),
+        None => Place::Known,
+    }
+}
+
+/// Keeps the copy of `manifest` as a place of its project: [`recognise`] no longer
+/// tells it.
+pub fn keep_place(manifest: &Path) {
+    working_copy::with_installed(|record| keep_place_in(record, manifest));
+}
+
+/// [`keep_place`] with the record `record`.
+pub(crate) fn keep_place_in(record: &mut working_copy::Installed, manifest: &Path) {
+    if let Some((id, at, _)) = whereabouts(manifest) {
+        record.accept(&id, &at);
+    }
+}
+
+/// Gives the project folder of `manifest` a new project ID ([`ProjectFolder::renew_id`]).
+pub fn renew_id(manifest: &Path) -> Result<String, String> {
+    ProjectFolder::open(manifest)?.renew_id()
+}
+
+/// The project ID of the folder of `manifest`, its canonical path and whether it lies in
+/// a git work tree.
+fn whereabouts(manifest: &Path) -> Option<(String, String, bool)> {
+    let fs = fsys::Native;
+    let id = ProjectFolder::open(manifest).ok()?.manifest.id;
+    let at = fs.canonicalize(manifest).ok().filter(|_| !id.is_empty())?;
+    let clone = folder_of(&at).ancestors().any(|dir| fs.exists(&dir.join(".git")));
+    Some((id, at.display().to_string(), clone))
+}
+
+/// What the recorded place `manifest` of the project `id` holds now: gone only when its
+/// manifest is not there while its drive or share is ([`volume_there`]: a folder moved
+/// or deleted, also with the folders around it), or when it names another project;
+/// anything else (a drive not mounted, a server offline, a locked or damaged file)
+/// cannot be told.
+fn held(manifest: &str, id: &str) -> working_copy::Held {
+    use working_copy::Held;
+    let fs = fsys::Native;
+    let path = Path::new(manifest);
+    match fs.read(path) {
+        Ok(bytes) => match serde_json::from_slice::<Manifest>(&bytes) {
+            Ok(m) if m.id == id => Held::Project,
+            Ok(_) => Held::Gone,
+            Err(_) => Held::Unknown,
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && volume_there(path) => Held::Gone,
+        Err(_) => Held::Unknown,
+    }
+}
+
+/// The drive or share of the missing `path` is there, so `path` was moved or deleted: a
+/// path of Windows (a drive letter, a share) has its root; elsewhere the nearest folder
+/// above it that exists holds something (a mount point without its file system is
+/// empty) and is no folder removable media are mounted in.
+fn volume_there(path: &Path) -> bool {
+    let fs = fsys::Native;
+    if matches!(path.components().next(), Some(std::path::Component::Prefix(_))) {
+        return path.ancestors().last().is_some_and(|root| fs.is_dir(root));
+    }
+    let Some(dir) = path.ancestors().skip(1).find(|dir| fs.is_dir(dir)) else { return false };
+    let media = ["/Volumes", "/media", "/run/media"].map(Path::new);
+    let mounts = media.iter().any(|m| dir == *m || dir.parent() == Some(*m));
+    !mounts && fs.list(dir).is_ok_and(|found| !found.is_empty())
+}
+
+/// The manifests `at` and `other` lie in the same folder under two spellings (a share
+/// reached by two names, a drive mounted twice): a file with a random name written beside
+/// `at` is seen beside `other`.
+fn same_folder(at: &str, other: &str) -> bool {
+    let fs = fsys::Native;
+    let (Some(here), Some(there)) = (Path::new(at).parent(), Path::new(other).parent()) else { return false };
+    let name = format!(".oecprobe-{:016x}.tmp", working_copy::random());
+    if fs.write(&here.join(&name), b"").is_err() {
+        return false;
+    }
+    let seen = fs.exists(&there.join(&name));
+    let _ = fs.remove_file(&here.join(&name));
+    seen
 }
 
 /// The key of the projects that name no ID ([`project_key`]).
@@ -189,9 +285,10 @@ impl ProjectFolder {
             return Err(tr_fmt!("The folder {} is not empty: a project folder needs a folder of its own", dir.display()));
         }
         make_dir(&**fs, dir)?;
+        // A project of its own: a new ID, and nothing of the working copy it was.
         let manifest = Manifest { id: new_id(dir, &prj.info.name), standards: vec!["general".into()], ..Default::default() };
         let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest };
-        folder.save(prj)?;
+        folder.save(&prj.as_new_project())?;
         ProjectFolder::open_in(fs, manifest_path)
     }
 
@@ -225,6 +322,19 @@ impl ProjectFolder {
             return Ok(None);
         }
         ProjectFolder::open_in(&self.fs, &self.manifest_path).map(|f| Some(f.manifest))
+    }
+
+    /// Gives the folder a new project ID (a copy made by hand becomes a project of its
+    /// own); the project files stay as they are. Returns the new ID.
+    pub fn renew_id(&mut self) -> Result<String, String> {
+        let base = self.disk_manifest()?.unwrap_or_else(|| self.manifest.clone());
+        let id = new_id(self.dir(), &base.name);
+        let manifest = Manifest { id: id.clone(), ..base };
+        let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "
+";
+        write_atomic(&*self.fs, &self.manifest_path, json.as_bytes())?;
+        self.manifest = manifest;
+        Ok(id)
     }
 
     /// Raises the layout of the manifest on disk before library files appear.
@@ -846,10 +956,10 @@ fn now() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
-/// shortcut: derived from name, folder and time, not unique across machines; the ID of 2.1 / 3.18 replaces it
+/// shortcut: a hash of name, folder, time and a random number, no UUID; the ID of 2.1 replaces it
 fn new_id(dir: &Path, name: &str) -> String {
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    storage::sha256(format!("{name}|{}|{nanos}|{}", dir.display(), std::process::id()).as_bytes())[..32].to_string()
+    storage::sha256(format!("{name}|{}|{nanos}|{}|{}", dir.display(), std::process::id(), working_copy::random()).as_bytes())[..32].to_string()
 }
 
 /// A project folder as a [`ProjectStore`]: the same trait the memory and split folder

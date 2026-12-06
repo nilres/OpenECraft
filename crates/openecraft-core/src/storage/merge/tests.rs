@@ -213,6 +213,116 @@ fn property_rows_are_merged_by_object_and_property() {
     assert_eq!(properties::get(&merged, &Object::Device(other), "user.a"), "ours too", "ours is kept");
 }
 
+#[test]
+fn two_sides_moving_different_identifiers_do_not_conflict() {
+    use crate::structure::Aspect::{Function as F, Location as L};
+    let mut base = demo_project();
+    for (aspect, id) in [(F, "M1"), (F, "M2"), (F, "M3"), (L, "L1"), (L, "L2")] {
+        base.structures.define(aspect, id, "");
+    }
+    base.normalize();
+    let at = |prj: &Project, aspect: crate::structure::Aspect, id: &str| prj.structures.segments.iter().position(|s| s.aspect == aspect && s.identifier == id).unwrap();
+    // The first move in each of two levels.
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.move_segment(F, "M3", Some("M1")).unwrap();
+    theirs.structures.move_segment(L, "L2", Some("L1")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(at(&merged, F, "M3") < at(&merged, F, "M1") && at(&merged, L, "L2") < at(&merged, L, "L1"));
+    // Two moves in a level that has its keys.
+    let base = merged;
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.move_segment(F, "M2", Some("M3")).unwrap();
+    theirs.structures.move_segment(F, "M1", None).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert!(at(&merged, F, "M2") < at(&merged, F, "M3") && at(&merged, F, "M3") < at(&merged, F, "M1"));
+}
+
+/// The known limit: the first move keys the whole level, so two sides that each make the
+/// first move in one level that holds different rows on each side give its rows different
+/// keys, and the structure file conflicts (ours is kept).
+#[test]
+fn first_moves_in_one_level_with_different_rows_conflict() {
+    use crate::structure::Aspect::Function as F;
+    let mut base = demo_project();
+    for id in ["M1", "M2", "M3"] {
+        base.structures.define(F, id, "");
+    }
+    base.normalize();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.define(F, "M4", "");
+    ours.normalize();
+    ours.structures.move_segment(F, "M4", Some("M1")).unwrap();
+    theirs.structures.move_segment(F, "M3", Some("M1")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.contains("structures")), "{conflicts:?}");
+    assert_eq!(merged.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), ours.structures.segment(F, "M1").map(|s| s.sort_key.as_str()), "ours is kept");
+}
+
+#[test]
+fn a_new_identifier_in_a_keyed_level_does_not_make_a_later_move_conflict() {
+    use crate::structure::Aspect::Function as F;
+    let mut base = demo_project();
+    for id in ["M1", "M2", "M3"] {
+        base.structures.define(F, id, "");
+    }
+    base.normalize();
+    base.structures.move_segment(F, "M2", Some("M1")).unwrap();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.structures.define(F, "M4", "");
+    ours.normalize();
+    ours.structures.move_segment(F, "M1", Some("M2")).unwrap();
+    theirs.structures.move_segment(F, "M3", Some("M2")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let at = |id: &str| merged.structures.segments.iter().position(|s| s.aspect == F && s.identifier == id).unwrap();
+    assert!(at("M1") < at("M2") && at("M3") < at("M2"), "both moves are kept");
+}
+
+#[test]
+fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
+    use crate::strips::{move_before, terminals};
+    let mut base = demo_project();
+    // Terminals 2 and 3 of -X1 make a strip -X2 of their own; both strips have a stored order.
+    for t in terminals(&base, "-X1").into_iter().filter(|t| t.label == "2" || t.label == "3") {
+        base.pages[t.page].symbols[t.sym].tag = "-X2".into();
+    }
+    base.strips.entry("-X1".into()).or_default().order = vec!["1".into(), "PE".into()];
+    base.strips.entry("-X2".into()).or_default().order = vec!["2".into(), "3".into()];
+    base.normalize();
+    let labels = |prj: &Project, strip: &str| terminals(prj, strip).into_iter().map(|t| t.label).collect::<Vec<_>>();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
+    move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
+    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation.
+    let t = terminals(&theirs, "-X1")[0].clone();
+    let mut new = theirs.pages[t.page].symbols[t.sym].clone();
+    new.id = theirs.new_id();
+    new.label = "0".into();
+    new.pos.x += 300.0;
+    theirs.pages[t.page].symbols.push(new);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(labels(&merged, "-X1"), ["0", "PE", "1"]);
+    assert_eq!(labels(&merged, "-X2"), ["3", "2"]);
+}
+
+/// The known limit: a move writes the whole order of its strip (or plug), so two sides
+/// that each move a terminal of one strip conflict in the merge driver (ours is kept).
+#[test]
+fn two_moves_in_one_strip_conflict() {
+    use crate::strips::move_before;
+    let mut base = demo_project();
+    base.strips.entry("-X1".into()).or_default().order = vec!["1".into(), "2".into(), "3".into(), "PE".into()];
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    move_before(&mut ours, "-X1", "3", Some("1")).unwrap();
+    move_before(&mut theirs, "-X1", "PE", Some("2")).unwrap();
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("order")), "{conflicts:?}");
+    assert_eq!(merged.strips["-X1"].order, ours.strips["-X1"].order, "ours is kept");
+}
+
 /// A page of the demo as layout 2 wrote it: on one line, every value at its default spelled out.
 fn layout_2_page(prj: &Project, pg: &Page) -> String {
     use crate::model::structure_refs::{pages_scope, store_form, Rows};

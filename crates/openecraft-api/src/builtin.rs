@@ -295,7 +295,7 @@ pub const TYPED: &[&str] = &[
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
     // structure
-    "define_structure", "remove_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area",
+    "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
     "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "mark_mounted", "remove_old_wiring_marks",
     // drawing
@@ -306,7 +306,7 @@ pub const TYPED: &[&str] = &[
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
     "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_racks", "list_report_blocks", "list_report_schemes", "list_single_line", "get_template",
-    "connect_flat_cable",
+    "connect_flat_cable", "move_plug_pin", "sort_plug_pins",
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "load_potential_preset",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "collect_texts",
@@ -342,7 +342,7 @@ pub const TYPED: &[&str] = &[
     "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_bus_system", "connect_ports", "create_bus_cables",
     "disconnect_port", "import_automationml",
     // terminals
-    "set_terminal", "set_jumper_kind", "set_strip", "renumber_strip", "renumber_jumpers",
+    "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_accessories", "list_unplaced",
     "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
@@ -355,7 +355,7 @@ pub const TYPED: &[&str] = &[
     // management, manufacturing, pages, panel checks
     "check_project_data", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option",
     "set_accept_properties_from_macros", "apply_model_options", "set_cnc_machine", "machining_strategy", "add_copper_bar", "remove_copper_bar", "copper_bar_rules",
-    "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page",
+    "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page", "set_model_view",
     "panel_rules", "set_collision_rule", "set_item_class", "set_enclosure_elevation", "set_enclosure_site",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",

@@ -134,6 +134,7 @@ Delete parts	部品の削除
 Delete user {}? Their open projects are closed.	ユーザー {} を削除しますか? そのユーザーが開いているプロジェクトは閉じられます。
 Delete user {}? Their sessions and favorites are removed.	ユーザー {} を削除しますか? そのユーザーのセッションとお気に入りも削除されます。
 Deleted	削除
+Device description (GSD, ESI)	デバイス記述 (GSD, ESI)
 Digital sensor, general	デジタルセンサー (一般)
 Directional control valves	方向制御弁
 Directional control valves, coaxial	同軸方向制御弁
@@ -148,6 +149,7 @@ Discontinued	生産終了
 Display device	表示器
 Document holder	図面ポケット
 Door handle	ドアハンドル
+Download page	ダウンロードページ
 Drawings box	図面ポケット
 Drilling pattern: {} holes	穴あけパターン: {} 個の穴
 Dryer	乾燥機
@@ -157,6 +159,7 @@ Duration	継続時間
 EDZ archive (7-Zip)	EDZ アーカイブ (7-Zip)
 EDZ archive (ZIP)	EDZ アーカイブ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN データ (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN マクロ: {} 個の表現、うち {} 個は回路図用
 EPLAN parts XML	EPLAN 部品 XML
 Edit catalog {}	カタログ {} の編集
@@ -183,6 +186,7 @@ Engine	原動機
 Enter the address of an openecraft-parts-server and click Connect.	openecraft-parts-server のアドレスを入力し、「接続」をクリックしてください。
 Environment variable with the password of the service account	サービスアカウントのパスワードを含む環境変数
 Evaporator	蒸発器
+Every link needs a web address (http, https)	各リンクには Web アドレスが必要です (http, https)
 Everybody who may read the parts sees it.	部品を閲覧できるすべてのユーザーに表示されます。
 Excel	Excel
 Exhaust valves	排気弁
@@ -337,6 +341,7 @@ OpenECraft parts server	OpenECraft 部品サーバー
 OpenECraft project server	OpenECraft プロジェクトサーバー
 Other file	その他のファイル
 Other labels	その他のラベル
+Other link	その他のリンク
 Others	その他
 Outlet	排出口
 Outlet filter	排気フィルター
@@ -393,6 +398,7 @@ Pressure intensifiers	増圧器
 Pressure switches	圧力スイッチ
 Pressure valves	圧力制御弁
 Previous	前へ
+Product page	製品ページ
 Progressive feeders	プログレッシブ分配器
 Project {} not found	プロジェクト {} が見つかりません
 Projects	プロジェクト
@@ -545,6 +551,7 @@ The groups would leave nobody who manages users	これらのグループでは�
 The last administrator cannot lose the right to manage users	最後の管理者からユーザー管理の権限を外すことはできません
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	会社のロゴ：PNG、JPEG、GIF、WebP または SVG、512 kB まで
 The macro {} was not read completely: {}	マクロ {} は完全には読み込まれませんでした: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	カタログの部品に対するメーカーのダウンロードページ、オンラインカタログ、EPLAN データ
 The password needs at least {} characters	パスワードは {} 文字以上必要です
 The passwords do not match	パスワードが一致しません
 The project has no devices	プロジェクトにデバイスがありません

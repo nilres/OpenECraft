@@ -36,6 +36,16 @@ in the app storage (desktop) / local storage (browser).
   `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
   CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
   `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+- **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
+  list of links, each with its kind (product page, datasheet, manual, certificate,
+  drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
+  and an optional name. The files stay on the manufacturer's site, so they are always
+  current; the part details, the data portal and the parts server's web page open them
+  in the browser. A catalog of the parts server has links of its own (the
+  manufacturer's download pages). The bundled catalogs give their parts the
+  manufacturer's product page. CSV column `Links` (`Kind address [name]`, ` | ` between
+  them); BMEcat documents with a web address and the EPLAN external documents
+  (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved, priced as included).

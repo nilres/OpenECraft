@@ -13,7 +13,7 @@ fn with_structure() -> Project {
 }
 
 /// The commands of this file that never set the pages, device rows or parts whole.
-const TYPED_HERE: [&str; 7] = ["define_structure", "remove_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area"];
+const TYPED_HERE: [&str; 8] = ["define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area"];
 
 #[test]
 fn the_typed_structure_commands_are_listed_and_have_a_context_body() {
@@ -398,4 +398,82 @@ fn queries_after_a_rename_its_undo_and_its_redo_equal_a_full_rebuild() {
         }
     }
     assert!(tried >= 4, "{tried}");
+}
+
+/// A project with the function identifiers M1, M2 and M3 and the document kinds EFS and EMA.
+fn with_levels() -> Project {
+    let mut prj = demo_project();
+    for id in ["M1", "M2", "M3"] {
+        prj.structures.define(Aspect::Function, id, "");
+    }
+    for code in ["EFS", "EMA"] {
+        prj.structures.define_code("document", code, "", None);
+    }
+    prj.normalize();
+    prj
+}
+
+fn functions(prj: &Project) -> Vec<&str> {
+    prj.structures.segments.iter().filter(|s| s.aspect == Aspect::Function && s.identifier.starts_with('M')).map(|s| s.identifier.as_str()).collect()
+}
+
+#[test]
+fn move_structure_is_a_typed_field_step() {
+    let (p, _) = setup();
+    let prj = with_levels();
+    let args = json!({ "aspect": "function", "id": "M3", "before": "M1" });
+    let after = step(&p, &prj, "move_structure", args.clone(), true, &[]);
+    assert_eq!(functions(&after), ["M3", "M1", "M2"]);
+    assert!(changes(&p, &prj, "move_structure", args).contains(Input::Area("structures")));
+    let after = step(&p, &after, "move_structure", json!({ "aspect": "function", "id": "M3" }), true, &[]);
+    assert_eq!(functions(&after), ["M1", "M2", "M3"], "no before: at the end");
+}
+
+#[test]
+fn undo_restores_the_order() {
+    use openecraft_core::history::History;
+    let (p, _) = setup();
+    let prj = with_levels();
+    let mut work = prj.clone();
+    let mut h = History::new(&work);
+    let args = json!({ "aspect": "function", "id": "M2", "before": "M1" });
+    p.run_txn(p.command("move_structure").unwrap(), &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap();
+    assert_eq!(functions(&work), ["M2", "M1", "M3"]);
+    h.undo(&mut work);
+    assert_eq!(functions(&work), ["M1", "M2", "M3"]);
+    assert!(work.structures.segments.iter().all(|s| s.sort_key.is_empty()), "the keys of the first move are undone too");
+    let mut refused = prj.clone();
+    let args = json!({ "aspect": "function", "id": "M2", "before": "NONE" });
+    assert!(p.run(p.command("move_structure").unwrap(), &mut refused, args.as_object().unwrap()).is_err());
+}
+
+#[test]
+fn move_structure_moves_page_aspect_codes() {
+    let (p, _) = setup();
+    let prj = with_levels();
+    let after = step(&p, &prj, "move_structure", json!({ "aspect": "document", "id": "EMA", "before": "EFS" }), true, &[]);
+    let codes: Vec<&str> = after.structures.page_aspect("document").unwrap().entries.iter().map(|c| c.id.as_str()).collect();
+    assert_eq!(codes, ["EMA", "EFS"]);
+    let mut refused = prj.clone();
+    let args = json!({ "aspect": "document", "id": "EMA", "before": "XYZ" });
+    assert!(p.run(p.command("move_structure").unwrap(), &mut refused, args.as_object().unwrap()).is_err(), "before must be defined");
+}
+
+#[test]
+fn list_structure_shows_the_manual_order() {
+    let (p, _) = setup();
+    let mut prj = step(&p, &with_levels(), "move_structure", json!({ "aspect": "function", "id": "M3", "before": "M1" }), true, &[]);
+    let list = p.run(p.command("list_structure").unwrap(), &mut prj, json!({}).as_object().unwrap()).unwrap();
+    let ids: Vec<&str> = list["identifiers"].as_array().unwrap().iter().filter_map(|r| r["id"].as_str()).filter(|id| id.starts_with('M')).collect();
+    assert_eq!(ids, ["M3", "M1", "M2"]);
+}
+
+#[test]
+fn moving_a_code_before_itself_changes_nothing() {
+    let (p, _) = setup();
+    let prj = with_levels();
+    let mut work = prj.clone();
+    let args = json!({ "aspect": "document", "id": "EFS", "before": "EFS" });
+    p.run(p.command("move_structure").unwrap(), &mut work, args.as_object().unwrap()).unwrap();
+    assert_eq!(work.structures.page_aspects, prj.structures.page_aspects);
 }

@@ -167,7 +167,7 @@ impl Section {
                 }
                 for o in old {
                     if !to.structures.segments.iter().any(|s| s.aspect == o.aspect && s.identifier == o.identifier) {
-                        to.structures.segments.push(StructureSegment { defined: false, description: String::new(), ..o });
+                        to.structures.segments.push(StructureSegment { defined: false, description: String::new(), sort_key: String::new(), ..o });
                     }
                 }
                 to.structures.sort();
