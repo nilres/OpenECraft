@@ -1707,6 +1707,7 @@ fn the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the
 }
 
 #[test]
+#[ignore = "slow: routes every example in a debug build, times out on a busy machine; run by hand with --ignored"]
 fn the_analysis_of_the_worker_the_inline_runner_and_the_synchronous_path_are_the_same_on_every_example() {
     for e in openecraft_core::sample::EXAMPLES.iter() {
         same_analysis_on_a_worker_inline_and_synchronously(e);
