@@ -65,6 +65,8 @@ impl<'a> Ctx<'a> {
     pub fn apply(&mut self, op: TypedOp) -> Result<(), String> {
         op.apply(self.prj).map_err(|e| e.to_string())?;
         self.ops.push(Op::Typed(op));
+        // A names op applied alone binds the symbols of its tag at once (no walk for other ops).
+        self.prj.bind_shown(&super::op::renamed_tags(self.ops.last()));
         Ok(())
     }
 

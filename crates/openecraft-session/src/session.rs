@@ -626,6 +626,7 @@ impl Session {
                 return Err(e);
             }
         }
+        self.prj.project.bind_shown(&openecraft_core::engine::renamed_tags(&ops));
         ops.into_iter().for_each(|op| self.open_op(op));
         Ok(())
     }

@@ -570,3 +570,33 @@ fn a_step_that_renames_a_device_to_the_old_tag_of_another_is_undone_and_redone()
     h.redo(&mut prj);
     assert_eq!(tags(&prj), tags(&renamed));
 }
+
+#[test]
+fn a_renumbering_of_many_devices_in_one_step_binds_every_symbol_and_is_undone() {
+    let mut prj = crate::sample::bench_project(30, 1);
+    prj.sync_device_ids();
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    // Every device on a page takes the tag of another (the order reversed), through temporary tags as renumbering does.
+    let mut shown: Vec<String> = prj.pages.iter().flat_map(|pg| &pg.symbols).map(|s| s.tag.clone()).filter(|t| prj.names.contains_key(t.as_str())).collect();
+    shown.sort();
+    shown.dedup();
+    assert!(shown.len() >= 20, "{} devices", shown.len());
+    let ids: Vec<u64> = shown.iter().map(|t| prj.names[t.as_str()]).collect();
+    for (i, old) in shown.iter().enumerate() {
+        crate::ops::rename_device(&mut prj, old, &format!("-TMP{i}"));
+    }
+    for i in 0..shown.len() {
+        crate::ops::rename_device(&mut prj, &format!("-TMP{i}"), &shown[shown.len() - 1 - i]);
+    }
+    assert!(shown.iter().zip(ids.iter().rev()).all(|(t, id)| prj.names[t.as_str()] == *id));
+    assert!(h.track(&prj, true));
+    let renumbered = prj.clone();
+    assert_eq!(tags(h.committed()), tags(&renumbered));
+    h.undo(&mut prj);
+    assert_eq!(tags(&prj), tags(&before));
+    assert!(prj == before);
+    h.redo(&mut prj);
+    assert_eq!(tags(&prj), tags(&renumbered));
+}

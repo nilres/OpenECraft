@@ -528,11 +528,16 @@ fn a_swap_of_two_tags_set_as_whole_fields_binds_by_the_new_names_forward_and_bac
         field(FieldValue::names(before.names.clone()), FieldValue::names(after.names.clone())),
     ];
     let tags = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s.tag.clone(), s.device.0)).collect::<Vec<_>>();
+    // As the engine runs a step: the ops, then the symbols of renamed tags bound, then settled.
+    let run = |prj: &mut Project, ops: &[Op]| {
+        ops.iter().for_each(|op| op.apply(prj).unwrap());
+        prj.bind_shown(&crate::engine::renamed_tags(ops));
+        prj.settle_device_refs();
+    };
+    let ops = ops.map(Op::Typed);
     let mut prj = before.clone();
-    ops.iter().for_each(|op| op.apply(&mut prj).unwrap());
-    prj.settle_device_refs();
+    run(&mut prj, &ops);
     assert_eq!(tags(&prj), tags(&after));
-    ops.iter().rev().for_each(|op| op.inverse().apply(&mut prj).unwrap());
-    prj.settle_device_refs();
+    run(&mut prj, &ops.iter().rev().map(Op::inverse).collect::<Vec<_>>());
     assert_eq!(tags(&prj), tags(&before));
 }

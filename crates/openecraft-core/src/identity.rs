@@ -135,13 +135,15 @@ impl Project {
         });
     }
 
-    /// Binds every symbol whose tag `id_of` gives an id to that device: a names op that gives a tag
-    /// another device takes along the symbols whose text was set earlier in the step, which were
-    /// bound against the names as they were then (two tags swapped in one step).
-    pub(crate) fn bind_shown(&mut self, id_of: impl Fn(&str) -> Option<u64>) {
-        self.each_symbol_mut(|_, s| {
-            if let Some(id) = id_of(&s.tag).filter(|_| !s.is_cable_symbol()) {
-                s.device = crate::model::device_ref::DeviceRef(id);
+    /// Binds every symbol that shows one of `tags` to the device the tag names now (unbound when none
+    /// does): the tags a step renamed ([`crate::engine::renamed_tags`]). No walk when there are none.
+    pub fn bind_shown(&mut self, tags: &std::collections::HashSet<&str>) {
+        if tags.is_empty() {
+            return;
+        }
+        self.each_symbol_mut(|names, s| {
+            if !s.is_cable_symbol() && tags.contains(s.tag.as_str()) {
+                s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
             }
         });
     }

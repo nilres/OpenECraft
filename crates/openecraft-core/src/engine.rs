@@ -20,7 +20,7 @@ pub use ctx::{diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
 pub use object::{copy_objects, find, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};
-pub use op::{Change, EngineError, FieldValue, Op, Patch};
+pub use op::{renamed_tags, Change, EngineError, FieldValue, Op, Patch};
 pub use txn::{ClientId, Origin, Txn};
 
 pub struct Engine {
@@ -100,11 +100,13 @@ impl Engine {
             Some(pages) => ctx::diff_pages_with(&self.prj, working, pages, tags),
             None => diff(&self.prj, working),
         };
+        let n = txn.ops.len();
         for op in beyond {
             // `diff` checked its ops against the engine's own project, so they fit.
             op.apply(&mut self.prj).expect("the ops of diff fit the project they were found on");
             txn.ops.push(Op::Typed(op));
         }
+        self.prj.bind_shown(&op::renamed_tags(&txn.ops[n..]));
         Ok((!txn.ops.is_empty()).then(|| self.record(txn)))
     }
 
@@ -188,13 +190,16 @@ impl Engine {
         for t in self.undo.get(&client).into_iter().flatten().rev() {
             let mut p = backwards.last().cloned().unwrap_or_default();
             // Steps were applied to exactly these states, so the checks hold.
-            t.inverse().ops.iter().for_each(|o| _ = o.apply(&mut p));
+            let inv = t.inverse();
+            inv.ops.iter().for_each(|o| _ = o.apply(&mut p));
+            p.bind_shown(&op::renamed_tags(&inv.ops));
             backwards.push(p);
         }
         let mut forwards = vec![self.prj.clone()];
         for t in self.redo.get(&client).into_iter().flatten().rev() {
             let mut p = forwards.last().cloned().unwrap_or_default();
             t.ops.iter().for_each(|o| _ = o.apply(&mut p));
+            p.bind_shown(&op::renamed_tags(&t.ops));
             forwards.push(p);
         }
         let (backwards, forwards): (Vec<_>, Vec<_>) = (backwards.iter().map(&f).collect(), forwards.iter().map(&f).collect());
@@ -236,6 +241,7 @@ impl Engine {
                 return Err(e);
             }
         }
+        self.prj.bind_shown(&op::renamed_tags(&txn.ops));
         // Whole fields that came back one by one agree on the texts of the devices only now.
         if !txn.ops.iter().all(on_page) {
             self.prj.settle_device_refs();

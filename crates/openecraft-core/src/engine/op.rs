@@ -209,6 +209,28 @@ impl Patch {
     }
 }
 
+/// The tags a names op of `ops` gave another id ([`TypedOp::DeviceId`], [`TypedOp::RenameDevice`], the
+/// names field): after the ops of a step, [`Project::bind_shown`] binds the symbols that show them. A
+/// symbol tag set binds by text against the names as they are then, and the names ops of the step come
+/// after it (two tags swapped through a third). One walk over the symbols, however many devices the step renamed.
+pub fn renamed_tags<'a>(ops: impl IntoIterator<Item = &'a Op>) -> std::collections::HashSet<&'a str> {
+    let mut tags = std::collections::HashSet::new();
+    for op in ops {
+        match op {
+            Op::Typed(TypedOp::DeviceId { tag, after: Some(_), .. } | TypedOp::RenameDevice { after: tag, .. }) => {
+                tags.insert(tag.as_str());
+            }
+            Op::Typed(TypedOp::SetField { before, after }) => {
+                if let (FieldValue::names(old), FieldValue::names(new)) = (&**before, &**after) {
+                    tags.extend(new.into_iter().filter(|(t, id)| old.get(t.as_str()) != Some(*id)).map(|(t, _)| t.as_str()));
+                }
+            }
+            _ => {}
+        }
+    }
+    tags
+}
+
 impl Op {
     pub fn inverse(&self) -> Op {
         match self {
