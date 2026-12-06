@@ -6,9 +6,12 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
+use openecraft_core::engine::{FieldValue, Object, Op, Origin, TypedOp};
 use openecraft_core::fluid::{self, LineType, Medium};
-use openecraft_core::model::{ReportId, ReportKind};
+use openecraft_core::model::{Project, ReportId, ReportKind, Wire};
+use openecraft_core::netlist::Net;
 use openecraft_core::process::{self, PctLoop, Status};
 use openecraft_core::symbols::Category;
 use egui::{Color32, RichText};
@@ -122,17 +125,135 @@ impl App {
                 ui.weak(tr_fmt!("Routed in {}: {} m, {} bends", r.enclosure, format!("{:.2}", r.length), r.bends));
             }
         }
-        if first != Some((m, s.clone(), c.clone(), l)) || cfg != config_now {
-            let hose = (!cfg.is_default()).then(|| cfg.clone());
-            for (pi, wid) in &net.wires {
-                if let Some(w) = self.session.prj.legacy_mut().pages[*pi].wires.iter_mut().find(|w| w.id == *wid) {
-                    (w.medium, w.cross_section, w.color, w.length) = (m, s.trim().to_string(), c.trim().to_string(), l);
-                    w.hose = hose.clone();
-                }
+        let props = first != Some((m, s.clone(), c.clone(), l)) || cfg != config_now;
+        if !props && number == number_now {
+            return;
+        }
+        // The hose and its number as one change of each wire, open while the user types or drags.
+        let hose = (!cfg.is_default()).then(|| cfg.clone());
+        let ops = wire_ops(&self.session.prj, &net, |w| {
+            if props {
+                (w.medium, w.cross_section, w.color, w.length) = (m, s.trim().to_string(), c.trim().to_string(), l);
+                w.hose = hose.clone();
+            }
+            if number != number_now {
+                // As `wirenum::set` with a fixed number.
+                w.number = number.trim().to_string();
+                w.number_fixed = !w.number.is_empty();
+            }
+        });
+        // Made from the project's own wires: the ops fit.
+        _ = self.session.apply_ops(ops);
+    }
+}
+
+/// The ops that change each wire of `net` by `f`, one for every wire that differs afterwards.
+fn wire_ops(prj: &Project, net: &Net, f: impl Fn(&mut Wire)) -> Vec<Op> {
+    let mut ops = Vec::new();
+    for (pi, wid) in &net.wires {
+        let Some(pg) = prj.pages.get(*pi) else { continue };
+        let Some(w) = pg.wires.iter().find(|w| w.id == *wid) else { continue };
+        let mut after = w.clone();
+        f(&mut after);
+        if after != *w {
+            ops.push(Op::Typed(TypedOp::Update { object: w.id, page: pg.id, before: Object::Wire(Box::new(w.clone())), after: Object::Wire(Box::new(after)) }));
+        }
+    }
+    ops
+}
+
+/// What the user did in the pane, done after drawing as one undo step each.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum Action {
+    AddGroup,
+    /// Deletes the group (index).
+    RemoveGroup(usize),
+    Synchronize,
+    AddLoop,
+    /// Adds the loop of the P&ID to the pre-planning.
+    DefineLoop(String),
+    RemoveLoop(String),
+}
+
+/// The op that sets a field of the project, now `before`, to `after`.
+fn field_op(before: FieldValue, after: FieldValue) -> Op {
+    Op::Typed(TypedOp::SetField { before: std::sync::Arc::new(before), after: std::sync::Arc::new(after) })
+}
+
+/// The fluid settings `after` instead of the project's, as an edit that stays open while the user
+/// types or drags: one undo step at the commit after the gesture.
+pub(super) fn open_fluid(session: &mut Session, after: fluid::FluidSettings) {
+    if after != session.prj.fluid {
+        // Made from the project's own field: the op fits.
+        _ = session.apply_ops(vec![field_op(FieldValue::fluid(session.prj.fluid.clone()), FieldValue::fluid(after))]);
+    }
+}
+
+/// The PCT loops `after` instead of the project's, as an open edit like [`open_fluid`].
+pub(super) fn open_loops(session: &mut Session, after: Vec<PctLoop>) {
+    if after != session.prj.pct_loops {
+        _ = session.apply_ops(vec![field_op(FieldValue::pct_loops(session.prj.pct_loops.clone()), FieldValue::pct_loops(after))]);
+    }
+}
+
+/// Sets the field to `after` as one undo step named `command`; an edit still open is committed first.
+fn step(session: &mut Session, command: &str, before: FieldValue, after: FieldValue) {
+    if before == after {
+        return;
+    }
+    if session.has_open_ops() {
+        session.commit(true);
+    }
+    // Made from the project's own field: the op fits.
+    _ = session.edit_ops(Origin::Editor, command, vec![field_op(before, after)]);
+}
+
+/// Does what the user asked for in the pane.
+pub(super) fn process_action(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi, action: Action) {
+    let prj = &session.prj;
+    let (fluid_now, loops_now) = (prj.fluid.clone(), prj.pct_loops.clone());
+    let (mut fluid, mut loops) = (fluid_now.clone(), loops_now.clone());
+    match action {
+        Action::AddGroup => {
+            let used = |t: &str| prj.fluid.groups.iter().any(|g| g.tag == t) || prj.all_tags().iter().any(|x| x == t);
+            let tag = (1..).map(|n| format!("-KH{n}")).find(|t| !used(t)).unwrap_or_default();
+            fluid.groups.push(DeviceGroup { tag, ..Default::default() });
+            step(session, "set_fluid_group", FieldValue::fluid(fluid_now), FieldValue::fluid(fluid));
+        }
+        Action::RemoveGroup(i) => {
+            if i < fluid.groups.len() {
+                fluid.groups.remove(i);
+                step(session, "delete_fluid_group", FieldValue::fluid(fluid_now), FieldValue::fluid(fluid));
             }
         }
-        if number != number_now {
-            openecraft_core::wirenum::set(self.session.prj.legacy_mut(), &net, number.trim(), true);
+        Action::Synchronize => {
+            // Links and function texts of the pages: the command of the plugin.
+            if session.has_open_ops() {
+                session.commit(true);
+            }
+            let ran = match plugins.command("sync_electro_fluid") {
+                Some(command) => session.run_command(plugins, command, Origin::Editor, &serde_json::Map::new()),
+                None => Err(tr("The plugin of process engineering is switched off").to_string()),
+            };
+            st.message = match ran {
+                Ok(v) => tr_fmt!("{} links created, {} function texts copied", v["linked"].as_array().map_or(0, Vec::len), v["texts_copied"].as_u64().unwrap_or(0)),
+                Err(e) => e,
+            };
+        }
+        Action::AddLoop => {
+            let idx = openecraft_core::index::Index::build(prj);
+            let shown = process::loops(prj, &idx);
+            let next = (1..).map(|n| (100 + n).to_string()).find(|n| !shown.iter().any(|l| &l.name == n)).unwrap_or_default();
+            loops.push(PctLoop { name: next, ..Default::default() });
+            step(session, "set_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
+        }
+        Action::DefineLoop(name) => {
+            loops.push(PctLoop { name, ..Default::default() });
+            step(session, "set_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
+        }
+        Action::RemoveLoop(name) => {
+            loops.retain(|l| l.name != name);
+            step(session, "delete_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
         }
     }
 }
@@ -147,8 +268,8 @@ pub(super) struct ProcessOut {
 }
 
 /// Draws the pane.
-pub(super) fn process_pane(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui) -> ProcessOut {
-    let (mut jump, mut report) = (None, None);
+pub(super) fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi, ui: &mut egui::Ui) -> ProcessOut {
+    let (mut jump, mut report, mut action) = (None, None, None);
     ui.scope(|ui| {
         ui.horizontal(|ui| {
             let tab = &mut st.tab;
@@ -160,17 +281,21 @@ pub(super) fn process_pane(session: &mut Session, st: &mut ProcessUi, ui: &mut e
         ui.separator();
         match st.tab {
             Tab::Hoses => hoses_tab(session, ui, &mut jump, &mut report),
-            Tab::Groups => groups_tab(session, ui, &mut report),
-            Tab::ElectroFluid => electro_fluid_tab(session, st, ui, &mut jump, &mut report),
-            Tab::Loops => loops_tab(session, ui, &mut jump, &mut report),
+            Tab::Groups => groups_tab(session, ui, &mut report, &mut action),
+            Tab::ElectroFluid => electro_fluid_tab(session, st, ui, &mut jump, &mut report, &mut action),
+            Tab::Loops => loops_tab(session, ui, &mut jump, &mut report, &mut action),
         }
     });
+    if let Some(a) = action {
+        process_action(session, plugins, st, a);
+    }
     ProcessOut { report, jump }
 }
 
 fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
     ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
-    let f = &mut session.prj.legacy_mut().fluid;
+    let mut fluid = session.prj.fluid.clone();
+    let f = &mut fluid;
     ui.horizontal_wrapped(|ui| {
         ui.label(tr("Default medium"));
         let mut m = Some(f.medium);
@@ -205,6 +330,7 @@ fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
             }
         }
     });
+    open_fluid(session, fluid);
     ui.separator();
     ui.label(RichText::new(tr("Fluid netlist")).strong());
     let nets = fluid::fluid_nets(&session.prj, &session.analysis.open);
@@ -230,13 +356,10 @@ fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
     });
 }
 
-fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<ReportId>) {
-    let mut remove = None;
+fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     ui.horizontal_wrapped(|ui| {
         if icons::text_button(ui, Icon::Plus, tr("Group")).clicked() {
-            let used = |t: &str| session.prj.fluid.groups.iter().any(|g| g.tag == t) || session.prj.all_tags().iter().any(|x| x == t);
-            let tag = (1..).map(|n| format!("-KH{n}")).find(|t| !used(t)).unwrap_or_default();
-            session.prj.legacy_mut().fluid.groups.push(DeviceGroup { tag, ..Default::default() });
+            *action = Some(Action::AddGroup);
         }
         if icons::text_button(ui, Icon::Report, tr("Fluid device groups")).clicked() {
             *report = Some(ReportKind::FluidDeviceGroups.into());
@@ -249,7 +372,8 @@ fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<Repo
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
-            for (i, g) in session.prj.legacy_mut().fluid.groups.iter_mut().enumerate() {
+            let mut fluid = session.prj.fluid.clone();
+            for (i, g) in fluid.groups.iter_mut().enumerate() {
                 ui.add(egui::TextEdit::singleline(&mut g.tag).desired_width(60.0));
                 egui::ComboBox::from_id_salt(("gkind", i)).selected_text(g.kind.title()).show_ui(ui, |ui| {
                     for k in GroupKind::ALL {
@@ -261,22 +385,19 @@ fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<Repo
                 tags_edit(ui, &mut g.members, "-QM1 -QM2", 200.0);
                 ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
                 if icons::button(ui, Icon::Delete, tr("Delete group")).clicked() {
-                    remove = Some(i);
+                    *action = Some(Action::RemoveGroup(i));
                 }
                 ui.end_row();
             }
+            open_fluid(session, fluid);
         });
     });
-    if let Some(i) = remove {
-        session.prj.legacy_mut().fluid.groups.remove(i);
-    }
 }
 
-fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     ui.horizontal_wrapped(|ui| {
         if icons::text_button(ui, Icon::Rotate, tr("Synchronize")).on_hover_text(tr("Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts")).clicked() {
-            let s = electrofluid::synchronize(session.prj.legacy_mut());
-            st.message = tr_fmt!("{} links created, {} function texts copied", s.linked.len(), s.texts);
+            *action = Some(Action::Synchronize);
         }
         if icons::text_button(ui, Icon::Report, tr("Electro-fluid cross reference")).clicked() {
             *report = Some(ReportKind::ElectroFluid.into());
@@ -301,19 +422,20 @@ fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::U
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
+            let mut fluid = session.prj.fluid.clone();
             for (tag, function, solenoids, target) in rows {
                 if ui.link(&tag).clicked() {
                     *jump = Some(target);
                 }
                 ui.label(function);
-                let mut els = electrofluid::linked(&session.prj, &tag).to_vec();
+                let mut els = fluid.links.get(&tag).cloned().unwrap_or_default();
                 let before = els.clone();
                 tags_edit(ui, &mut els, "-MB1", 160.0);
                 if els != before {
                     if els.is_empty() {
-                        session.prj.legacy_mut().fluid.links.remove(&tag);
+                        fluid.links.remove(&tag);
                     } else {
-                        session.prj.legacy_mut().fluid.links.insert(tag.clone(), els.clone());
+                        fluid.links.insert(tag.clone(), els.clone());
                     }
                 }
                 let missing: Vec<&String> = els.iter().filter(|e| !idx.devices.contains_key(*e)).collect();
@@ -328,16 +450,18 @@ fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::U
                 }
                 ui.end_row();
             }
+            open_fluid(session, fluid);
         });
     });
 }
 
-fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     let idx = openecraft_core::index::Index::build(&session.prj);
     let loops = process::loops(&session.prj, &idx);
-    let (mut add, mut remove, mut define) = (false, None, None);
     ui.horizontal_wrapped(|ui| {
-        add = icons::text_button(ui, Icon::Plus, tr("Loop")).clicked();
+        if icons::text_button(ui, Icon::Plus, tr("Loop")).clicked() {
+            *action = Some(Action::AddLoop);
+        }
         if icons::text_button(ui, Icon::Report, tr("PCT loop overview")).clicked() {
             *report = Some(ReportKind::PctLoops.into());
         }
@@ -349,10 +473,11 @@ fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
+            let mut defined = session.prj.pct_loops.clone();
             for l in &loops {
-                match session.prj.legacy_mut().pct_loops.iter_mut().position(|d| d.name == l.name) {
+                match defined.iter().position(|d| d.name == l.name) {
                     Some(i) => {
-                        let d = &mut session.prj.legacy_mut().pct_loops[i];
+                        let d = &mut defined[i];
                         ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
                         ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
                         ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
@@ -361,7 +486,7 @@ fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
                     None => {
                         ui.label(&l.name);
                         if ui.button(tr("Add to the pre-planning")).clicked() {
-                            define = Some(l.name.clone());
+                            *action = Some(Action::DefineLoop(l.name.clone()));
                         }
                         ui.label("");
                         ui.label("");
@@ -377,22 +502,13 @@ fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize,
                 ui.label(devices).on_hover_text(tr("? = not in the schematic yet"));
                 ui.colored_label(status_color(l.status), l.status.title());
                 if l.defined && icons::button(ui, Icon::Delete, tr("Delete loop")).clicked() {
-                    remove = Some(l.name.clone());
+                    *action = Some(Action::RemoveLoop(l.name.clone()));
                 }
                 ui.end_row();
             }
+            open_loops(session, defined);
         });
     });
-    if add {
-        let next = (1..).map(|n| (100 + n).to_string()).find(|n| !loops.iter().any(|l| &l.name == n)).unwrap_or_default();
-        session.prj.legacy_mut().pct_loops.push(PctLoop { name: next, ..Default::default() });
-    }
-    if let Some(name) = define {
-        session.prj.legacy_mut().pct_loops.push(PctLoop { name, ..Default::default() });
-    }
-    if let Some(name) = remove {
-        session.prj.legacy_mut().pct_loops.retain(|l| l.name != name);
-    }
 }
 
 #[cfg(test)]

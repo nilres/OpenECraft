@@ -577,7 +577,7 @@ impl App {
                 }
             }
             T::Process => {
-                let out = super::process_ui::process_pane(&mut self.session, &mut self.process_ui, ui);
+                let out = super::process_ui::process_pane(&mut self.session, &self.plugins, &mut self.process_ui, ui);
                 if let Some(k) = out.report {
                     self.report_kind = k;
                     self.show_reports = true;
