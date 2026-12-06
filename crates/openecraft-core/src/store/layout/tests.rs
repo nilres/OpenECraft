@@ -649,6 +649,16 @@ fn folders_of_two_file_systems_at_one_path_keep_apart() {
 }
 
 #[test]
+fn folders_of_two_file_systems_at_one_path_are_not_equal() {
+    let (a, b): (Fs, Fs) = (fsys::MemoryFs::shared(), fsys::MemoryFs::shared());
+    let manifest = PathBuf::from("/mem/equal/plant/Plant.oecproj");
+    let folder = ProjectFolder::create_at_in(&a, &manifest, &demo_project()).unwrap();
+    assert_eq!(ProjectFolder::open_in(&a, &manifest).unwrap(), folder);
+    let elsewhere = ProjectFolder { fs: b, ..folder.clone() };
+    assert_ne!(elsewhere, folder, "the same path on another file system is another folder");
+}
+
+#[test]
 fn an_import_on_a_memory_file_system_keeps_its_backup_there() {
     let memory = fsys::MemoryFs::shared();
     let mem: Fs = memory.clone();
@@ -698,7 +708,7 @@ fn a_damaged_or_half_merged_file_is_named_on_open() {
     let text = std::fs::read_to_string(&manifest).unwrap();
     std::fs::write(&manifest, format!("<<<<<<< HEAD\n{text}=======\n{text}>>>>>>> theirs\n")).unwrap();
     assert!(ProjectFolder::open(&manifest).unwrap_err().contains("merge conflict"));
-    std::fs::write(&manifest, text).unwrap();
+    std::fs::write(&manifest, &text).unwrap();
     // Repaired, it opens; the backup of the day is named with a damaged file.
     std::fs::write(&page, &good).unwrap();
     assert!(folder.load().unwrap().project == prj);
@@ -706,6 +716,11 @@ fn a_damaged_or_half_merged_file_is_named_on_open() {
     std::fs::write(&page, "{").unwrap();
     let e = folder.load().err().unwrap();
     assert!(e.contains("2026-12-03") && e.contains(integrity::BACKUP), "{e}");
+    // A half-merged manifest names the backup too.
+    std::fs::write(&page, &good).unwrap();
+    std::fs::write(&manifest, format!("<<<<<<< HEAD\n{text}=======\n{text}>>>>>>> theirs\n")).unwrap();
+    let e = ProjectFolder::open(&manifest).unwrap_err();
+    assert!(e.contains("merge conflict") && e.contains("2026-12-03") && e.contains(integrity::BACKUP), "{e}");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -997,6 +1012,15 @@ fn a_failed_backup_is_tried_again_the_same_day() {
     assert!(folder.backup_at(december(1) + BACKUP_RETRY).unwrap());
     assert!(!folder.backup_at(december(1) + 2 * BACKUP_RETRY).unwrap(), "taken for the day");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record() {
+    let lines: Vec<&str> = IGNORE.lines().collect();
+    assert!(OWN_FILES.iter().all(|own| lines.contains(own)), "{OWN_FILES:?}");
+    assert!(OWN_FILES.contains(&format!("/{NON_PROJECT_FILE}").as_str()));
+    let journal = integrity::HASHES.split('/').next().unwrap();
+    assert!(NON_PROJECT_DIRS.contains(&journal) && OWN_FILES.contains(&format!("/{journal}/").as_str()));
 }
 
 /// Makes the canonical files of a folder look as layout 2 wrote them: every JSON file of

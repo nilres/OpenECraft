@@ -494,3 +494,11 @@ fn newer_aspects_are_stored_where_older_versions_do_not_read_them() {
     plain.structures.letters = Some(crate::letter_codes::LetterScheme { name: "iec_81346_2019".into(), ..Default::default() });
     assert_eq!(plain.file_format(), crate::model::FORMAT);
 }
+
+#[test]
+fn tags_leave_out_the_enclosure() {
+    assert_eq!(marked_tag("=A1+CAB1-K1", "+CAB1"), "=A1-K1");
+    assert_eq!(marked_tag("+CAB1-K1", "+CAB1"), "-K1");
+    assert_eq!(marked_tag("+CAB2-K1", "+CAB1"), "+CAB2-K1");
+    assert_eq!(marked_tag("-K1", ""), "-K1");
+}

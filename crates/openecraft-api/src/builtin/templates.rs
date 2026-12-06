@@ -3,7 +3,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates, TemplateFormula, TemplateParameter};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,24 +18,21 @@ impl Plugin for Templates {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 const NAME: crate::params::Param = param("name", Kind::Str, tr_const!("Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "get_template",
         help: tr_const!("Shows the open project as a template: name, parameters, formulas with their values at the defaults, the pages with a condition and the mistakes"),
         params: &[],
-        run: get_template,
+        run: |c, a| get_template(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_template",
         help: tr_const!("Changes the name and description of the open project as a template (save_project_template saves it)"),
@@ -90,7 +87,7 @@ fn template_json(prj: &Project) -> Value {
     })
 }
 
-fn get_template(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_template(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(template_json(prj))
 }
 

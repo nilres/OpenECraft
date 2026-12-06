@@ -9,10 +9,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
 use crate::model::prop_rows::PropRows;
 use std::collections::{BTreeMap, BTreeSet};
-pub use crate::model::subproject::{Child, Parent, Subprojects};
-
-/// Ids reserved for the new objects of one subproject.
-const ID_RANGE: u64 = 1 << 20;
+pub use crate::model::subproject::{Child, Parent, Subprojects, ID_RANGE};
 
 impl Subprojects {
     pub fn is_empty(&self) -> bool {
@@ -114,7 +111,8 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
     }
     // Reserve the ids the subproject creates. It creates them as client 0 (it is no working
     // copy): above the ids of client 0 in use and the ranges reserved before, which the
-    // project skips when it creates its own as client 0.
+    // project skips when it creates its own as client 0 (`Project::fix_next_id`, also
+    // when a working copy took it out and wrote no counter of client 0).
     let zero = prj.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == 0).map(|id| crate::objectid::counter_of(id) + 1).max().unwrap_or(1);
     let reserved = prj.subprojects.children.iter().map(|c| c.first_id + ID_RANGE).max().unwrap_or(0);
     let mut first = zero.max(reserved);

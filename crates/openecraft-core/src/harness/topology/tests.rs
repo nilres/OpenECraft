@@ -93,7 +93,7 @@ fn problems_of_a_stored_topology() {
     let an = Analysis::build(&prj);
     store(&mut prj, &an, "-WH1").unwrap();
     let h = &mut prj.harnesses[0];
-    let connector = h.nodes.iter().find(|n| !n.connectors.is_empty()).unwrap().connectors[0].clone();
+    let connector = h.nodes.iter().find(|n| !n.connectors.is_empty()).unwrap().connectors[0].to_string();
     for n in &mut h.nodes {
         n.connectors.retain(|c| *c != connector);
     }

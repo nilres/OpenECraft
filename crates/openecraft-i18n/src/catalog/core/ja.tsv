@@ -19,6 +19,8 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
+A let line is a variable, not an element	let 行は変数であり、要素ではありません
+A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -34,7 +36,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
+A variable needs a name	変数には名前が必要です
 A whole number expected instead of {}	{} ではなく整数が必要です
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -73,6 +77,7 @@ Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
 An address expected instead of {}	{} ではなくアドレスが必要です
+An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
@@ -343,7 +348,7 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度と短絡のレポート
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度、温度上昇の検証と短絡のレポート
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
@@ -390,7 +395,6 @@ Default {} ({})	既定値 {} ({})
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
-Degree of protection	保護等級
 Delete projects	プロジェクトの削除
 Delivery date	納期
 Delta	デルタ
@@ -416,7 +420,7 @@ Device group {}: {} is not in the schematic	デバイスグループ {}: {} が�
 Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
-Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
+Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} に空白や区切り文字 ; | , : は使えません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません
@@ -529,6 +533,7 @@ Enclosure body	エンクロージャー本体
 Enclosure climate	エンクロージャーの温度管理
 Enclosure light	盤内照明
 Enclosure not found - choose another one in the page properties	エンクロージャーが見つかりません - ページプロパティで別のエンクロージャーを選択してください
+Enclosures and panel items bound to the device of their tag	エンクロージャーと盤アイテムをタグのデバイスに結び付けました
 Encoder	エンコーダー
 End bracket	エンドクランプ
 End customer	エンドユーザー
@@ -703,6 +708,7 @@ Hand	手動
 Hardware version	ハードウェアバージョン
 Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どおり、SVG)
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
+Harnesses and cable accessories bound to the device of their tag	ハーネスとケーブルの付属品をタグのデバイスに結び付けました
 Hazardous area zone	危険区域
 Heat exchanger	熱交換器
 Heater	ヒーター
@@ -1460,7 +1466,6 @@ Rated current (A)	定格電流 (A)
 Rated current of the assembly	アセンブリの定格電流
 Rated current of the auxiliary contacts	補助接点の定格電流
 Rated current {} A, motor protection switch {}	定格電流 {} A、モーター保護スイッチ {}
-Rated diversity factor	定格分散係数
 Rated frequency	定格周波数
 Rated impulse withstand voltage	定格インパルス耐電圧
 Rated insulation voltage	定格絶縁電圧
@@ -1822,6 +1827,7 @@ The archive was written by a newer version (archive version {})	このアーカ�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	アセンブリの製造者を明記する必要があります (IEC 61439-1、6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	部屋に設置した列盤：L 字形の平面図、内壁、扉とウィンドウ、所定の位置の列盤、壁のコンセント付きレール、壁付けの非常灯、天井下のケーブルラック。
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
+The change would change what {} stands for in another element	この変更により、別の要素で {} が指すものが変わります
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The comment does not end	コメントが閉じられていません
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
@@ -1841,6 +1847,7 @@ The file was written by a newer version of OpenECraft (format {}) that this vers
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
+The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
@@ -1866,17 +1873,20 @@ The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
+The result of a format needs at least one part	書式の結果には少なくとも 1 つの部分が必要です
 The revision is already released	このリビジョンは既にリリースされています
 The revision is not approved	このリビジョンは承認されていません
 The revision is not in review	このリビジョンはレビュー中ではありません
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The row lies on a released page	この行はリリース済みのページ上にあります
 The scheme needs a name	スキームには名前が必要です
+The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
 The symbol has no connection points.	シンボルに接続ポイントがありません。
 The symbol has no name.	シンボルに名前がありません。
 The workbook has no sheet	ブックにシートがありません
+There is no element at place {}	位置 {} に要素はありません
 Thermal overload relay	サーマルリレー
 Thermal overload relay 1-pole	熱動形過負荷継電器 1 極
 Thermal overload relay 2-pole	熱動形過負荷継電器 2 極
@@ -2076,6 +2086,7 @@ Wire no.	電線番号
 Wire number {} is used for {} different potentials	電線番号 {} が {} 個の異なる電位に使用されています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)
@@ -2233,6 +2244,7 @@ yellow	黄
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
+{} is not a name	{} は名前ではありません
 {} is not a number	{} は数値ではありません
 {} is not a property of {}	{} は {} のプロパティではありません
 {} is not a time	{} は時間ではありません
@@ -2245,6 +2257,7 @@ yellow	黄
 {} is planned twice ({} and {})	{} が二重に計画されています ({} と {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
 {} is used already	{} は既に使用されています
+{} is used before it is defined	{} は定義される前に使用されています
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} は構造を保持します: 主機能が異なる構造ボックスにあります ({})
 {} keeps its structure: {} exists already	{} は構造を保持します: {} は既に存在します
 {} lies outside page {}	{} はページ {} の外にあります

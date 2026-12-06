@@ -15,7 +15,7 @@ use openecraft_core::routing3d::Reservation;
 /// A grip being dragged.
 pub(super) enum GripDrag {
     /// A cutout as it was at the start.
-    Item { from: PanelItem, grip: Grip },
+    Item { from: Box<PanelItem>, grip: Grip },
     /// A reservation as it was at the start.
     Reservation { from: Reservation, grip: Grip },
     /// The corner of a routing path.
@@ -83,7 +83,7 @@ impl PanelUi {
             });
             let e = &prj.layout.enclosures[ei];
             self.grip_drag = match hit {
-                Some((grip, Target::Item(id))) => e.item(id).map(|from| GripDrag::Item { from: from.clone(), grip }),
+                Some((grip, Target::Item(id))) => e.item(id).map(|from| GripDrag::Item { from: Box::new(from.clone()), grip }),
                 Some((grip, Target::Reservation(id))) => e.reservations.iter().find(|r| r.id == id).map(|from| GripDrag::Reservation { from: from.clone(), grip }),
                 Some((Grip::Point(corner), Target::Path(id))) => Some(GripDrag::Path { id, corner }),
                 _ => None,

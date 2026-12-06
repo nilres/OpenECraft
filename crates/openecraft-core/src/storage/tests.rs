@@ -437,6 +437,17 @@ fn files_taken_over_without_the_client_file_keep_the_number_of_the_working_copy(
     assert!(split(&out).unwrap().contains_key(&own), "the next save writes it again");
 }
 
+#[test]
+fn a_counter_of_client_0_raised_by_another_program_is_taken_over() {
+    let ours = demo_project();
+    let mut theirs = ours.clone();
+    theirs.next_id += 1000;
+    let names: BTreeSet<String> = ["data/next_id.json".to_string()].into();
+    assert_eq!(take_over(&ours, &theirs, &names).next_id, theirs.next_id);
+    // Not changed by them: ours stays.
+    assert_eq!(take_over(&ours, &theirs, &BTreeSet::new()).next_id, ours.next_id);
+}
+
 /// A project with one default object of each kind written to the split files: a page
 /// with one of every list of a page, a device, a strip, a plug, a PLC card, a cable, a
 /// harness and a baseline of all of it.

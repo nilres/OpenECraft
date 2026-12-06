@@ -22,6 +22,8 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
+A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
+A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -38,7 +40,9 @@ A three-phase motor started in star and run in delta: power and control circuit 
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Suoraan kytketty kolmivaihemoottori: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaisesti riviliitinkaavio, yhteysluettelo, laiteluettelo ja osaluettelo
 A value expected at the end of the program	Ohjelman lopussa odotetaan arvoa
 A value expected instead of {}	Odotetaan arvoa eikä {}
+A variable needs a name	Muuttuja tarvitsee nimen
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
+A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely tai kaapelimäärittely näyttää muun tunnuksen kuin kaapelinsa nimen
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -78,6 +82,7 @@ Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An address expected instead of {}	Odotetaan osoitetta eikä {}
+An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
@@ -113,6 +118,7 @@ B10d	B10d
 Ball valve	Palloventtiili
 Bar	Baari
 Bare conductor	Kuorittu johdin
+Barrier {}	Suojus {}
 Bars needed	Tarvittavat tangot
 Basis	Peruste
 Battery	Akku
@@ -161,6 +167,7 @@ Bus connection to {}: the station does not exist	Väyläyhteys kohteeseen {}: as
 Bus connection {} - {}: cable {} does not exist	Väyläyhteys {} - {}: kaapelia {} ei ole olemassa
 Bus coupler	Väyläliitin
 Busbar machine	Kiskontyöstökone
+Busbar ratings	Kiskojen nimellisarvot
 Busbar system	Kokoojakiskojärjestelmä
 Busbar systems	Kiskojärjestelmät
 Buzzer	Summeri
@@ -353,7 +360,7 @@ Counter switch NO	Laskurikytkin, sulkeutuva
 Country of origin	Alkuperämaa
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto- ja oikosulkuraportit
+Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto-, lämpenemä- ja oikosulkuraportit
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
@@ -400,7 +407,6 @@ Default {} ({})	Oletus {} ({})
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
-Degree of protection	Kotelointiluokka
 Delete projects	Poista projekteja
 Delivery date	Toimituspäivä
 Delta	Kolmio
@@ -426,7 +432,7 @@ Device group {}: {} is not in the schematic	Laiteryhmä {}: {} ei ole piirikaavi
 Device list	Laiteluettelo
 Device marker	Laitekilpi
 Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
-Device tag {} must not contain blanks or the separators ; | ,	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | , :
 Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -, =, + tai #
 Device {} already exists	Laite {} on jo olemassa
 Device {} does not exist	Laitetta {} ei ole olemassa
@@ -539,6 +545,7 @@ Enclosure body	Kotelon runko
 Enclosure climate	Kotelon ilmastointi
 Enclosure light	Kotelon valaisin
 Enclosure not found - choose another one in the page properties	Koteloa ei löydy - valitse toinen sivun ominaisuuksissa
+Enclosures and panel items bound to the device of their tag	Kotelot ja asennusosat sidottu tunnuksensa laitteeseen
 Encoder	Enkooderi
 End bracket	Päätypidike
 End customer	Loppuasiakas
@@ -631,6 +638,7 @@ Foot switch NO	Jalkakytkin, sulkeutuva
 Foot switch NO (NFPA)	Jalkakytkin, sulkeutuva (NFPA)
 Force	Voima
 Fork terminal	Haarukkakaapelikenkä
+Form {}	Muoto {}
 Format (placeholders)	Muoto (paikkamerkit)
 Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko
@@ -718,6 +726,7 @@ Hand	Käsi
 Hardware version	Laitteistoversio
 Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittakaavassa (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
+Harnesses and cable accessories bound to the device of their tag	Johtosarjat ja kaapelitarvikkeet sidottu tunnuksensa laitteeseen
 Harnesses in 3D (SolidCraft)	Johtosarjat 3D-muodossa (SolidCraft)
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin
@@ -1494,7 +1503,6 @@ Rated current (A)	Mitoitusvirta (A)
 Rated current of the assembly	Kokoonpanon mitoitusvirta
 Rated current of the auxiliary contacts	Apukoskettimien mitoitusvirta
 Rated current {} A, motor protection switch {}	Mitoitusvirta {} A, moottorinsuojakytkin {}
-Rated diversity factor	Mitoitettu käyttökerroin
 Rated frequency	Mitoitustaajuus
 Rated impulse withstand voltage	Mitoitussysäyskestojännite
 Rated insulation voltage	Mitoituseristysjännite
@@ -1863,6 +1871,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Kojeiston valmistaja 
 The board has no outline on the layer Edge.Cuts	Piirilevyllä ei ole ääriviivaa tasolla Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Kaappirivi tilassaan: L-muotoinen pohjapiirros, väliseinä, ovi ja ikkuna, kaappirivi paikallaan, seinällä kisko ja pistorasia, seinään asennettu turvavalaisin ja kaapelihylly katon alla.
 The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintään {} johdinta
+The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
 The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
 The comment does not end	Kommentti ei pääty
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
@@ -1885,6 +1894,7 @@ The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projekt
 The folder holds several split projects: choose the folder of one of them.	Kansiossa on useita jaettuja projekteja: valitse niistä yhden kansio.
 The folder {} already holds the project {}: a split project needs a folder of its own	Kansiossa {} on jo projekti {}: jaettu projekti tarvitsee oman kansion
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Kansiossa {} on tiedostoja, jotka eivät kuulu mihinkään projektiin ({}): jaettu projekti tarvitsee oman kansion
+The format ended with an error	Muotoilu päättyi virheeseen
 The formula ends too early	Kaava päättyy liian aikaisin
 The function definition needs a key and a name	Toimintomäärittely tarvitsee avaimen ja nimen
 The index of the project names no file layout: it was not written by OpenECraft	Projektin hakemisto ei ilmoita tiedostorakennetta: sitä ei ole kirjoittanut OpenECraft
@@ -1916,17 +1926,20 @@ The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumppaamo kahteen rinnakkain liitettyyn lattiakaappiin rakennettuna: kiskojärjestelmä, kiskot ja johtokanavat, ovilaitteet ja kahvat, suodatintuuletin, valaisin, PE-kisko, kaapeliläpiviennit, kaapeliläpivienti kaappien välillä, ilmastointilaskenta, kanavien täyttöaste ja 3D-reititys.
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Tason 2 relekytkentä rakennettuna kaappiin kahdelle asennustasolle: johdonsuojakatkaisija ja riviliitinrivi asennuslevyllä, rele sen edessä välitapeilla olevalla levyllä omalla asennuskiskollaan ja johtokourullaan, painikkeet ja merkkilamput ovessa; kahden tason väliset johtimet reititetään 3D:nä levyn ympäri ja antavat pituutensa, levyllä on oma porauskuvansa ja sen välitapit porataan asennuslevyyn.
+The result of a format needs at least one part	Muodon tulos tarvitsee vähintään yhden osan
 The revision is already released	Revisio on jo vapautettu
 The revision is not approved	Revisiota ei ole hyväksytty
 The revision is not in review	Revisio ei ole katselmoinnissa
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rivityksen huone pumppuineen: pumppumoottorit syötetään kaappien kattojen kaapeliläpivientien kautta, pumppu ja säiliö lattialla, palloventtiilit ja painemittari seinällä sekä vesipiirin DN25-putket reititettynä 3D:nä seinän putkireittiä pitkin.
 The row lies on a released page	Rivi on vapautetulla sivulla
 The scheme needs a name	Skeema tarvitsee nimen
+The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
 The subproject needs a name	Aliprojekti tarvitsee nimen
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no name.	Symbolilla ei ole nimeä.
 The workbook has no sheet	Työkirjassa ei ole taulukkoa
+There is no element at place {}	Kohdassa {} ei ole elementtiä
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen
 Thermal overload relay 2-pole	Terminen ylikuormarele, 2-napainen
@@ -2126,6 +2139,7 @@ Wire no.	Johtonro
 Wire number {} is used for {} different potentials	Johtonumeroa {} käytetään {} eri potentiaalille
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
+Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)
@@ -2247,6 +2261,7 @@ yellow	keltainen
 {} (set on another wire of this connection)	{} (asetettu tämän yhteyden toiseen johtoon)
 {} ({}) is not connected to the equipotential bonding	{} ({}) ei ole liitetty potentiaalintasaukseen
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
+{} busbar systems have no short-circuit withstand data	{} kiskojärjestelmällä ei ole oikosulkukestoisuuden tietoja
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
@@ -2285,6 +2300,7 @@ yellow	keltainen
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a busbar machine	{} ei ole kiskontyöstökone
+{} is not a name	{} ei ole nimi
 {} is not a number	{} ei ole luku
 {} is not a property of {}	{} ei ole kohteen {} ominaisuus
 {} is not a time	{} ei ole aika
@@ -2297,6 +2313,7 @@ yellow	keltainen
 {} is planned twice ({} and {})	{} on suunniteltu kahdesti ({} ja {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} on selektiivinen kohteeseen {} vain {} A:iin asti (oikosulkuvirta {} A)
 {} is used already	{} on jo käytössä
+{} is used before it is defined	{} on käytössä ennen määrittelyään
 {} keeps its structure: its main functions lie in different structure boxes ({})	{} säilyttää rakenteensa: sen päätoiminnot ovat eri rakennelaatikoissa ({})
 {} keeps its structure: {} exists already	{} säilyttää rakenteensa: {} on jo olemassa
 {} lies outside page {}	{} on sivun {} ulkopuolella
@@ -2416,6 +2433,7 @@ yellow	keltainen
 {}: operations per year needed for the B10d of {}	{}: tarvitaan kytkentäkerrat vuodessa kohteen {} B10d-arvoa varten
 {}: part {} is not in the project parts	{}: osa {} ei ole projektin osissa
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: osa {} ei ole projektin osissa (Osien hallinta › synkronoi)
+{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: sysäysoikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen sysäyskestovirran {} kA
 {}: pin {} is not a pin of the part {}	{}: nasta {} ei ole osan {} nasta
 {}: pin {} placed {} times	{}: nasta {} sijoitettu {} kertaa
 {}: pipe run {} crosses an opening ({})	{}: putkireitti {} ylittää aukon ({})
@@ -2428,6 +2446,7 @@ yellow	keltainen
 {}: room {} stands outside the plot boundary	{}: tila {} on tontin rajan ulkopuolella
 {}: routing path {} is full ({} % of its usable cross-section)	{}: reitityspolku {} on täynnä ({} % sen käytettävästä poikkipinta-alasta)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: toinen vikavirta {} A kohteessa {} ei katkaise {} s:n kuluessa (tarvitaan {} A)
+{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: oikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen lyhytaikaisen kestovirran {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: yksinapainen symboli '{}' ei vastaa piirikaaviota ('{}')
 {}: slot {} of rack {} is used by {} and {}	{0}: telineen {2} korttipaikkaa {1} käyttävät {3} ja {4}
 {}: solenoid coil not linked to a valve	{}: magneettikelaa ei ole linkitetty venttiiliin
@@ -2455,6 +2474,7 @@ yellow	keltainen
 {}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: kohteen {} aukko ulottuu ovilehtien välisen raon yli ja leikataan käsin
 {}: the device {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} laitetta {1} ei ole
+{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: kiskojärjestelmän {} laitteet ottavat {} A tasoituskertoimella {}, yli sen nimellisvirran {} A
 {}: the earthing busbar {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} maadoituskiskoa {1} ei ole
 {}: the freestanding PV array {} stands on {}	{}: maa-asennettu aurinkopaneelikenttä {} on kohteen {} päällä
 {}: the freestanding PV arrays {} and {} stand on each other	{}: maa-asennetut aurinkopaneelikentät {} ja {} ovat päällekkäin
@@ -2498,6 +2518,7 @@ yellow	keltainen
 {}: {} is not one of its choices	{}: {} ei ole sen valinnoissa
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
+{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} päästää läpi {} A²s virralla {} kA, kiskojärjestelmä {} kestää {} A²s
 {}: {} lies in a restricted placing area of the {}	{0}: {1} on sijoittelulta kielletyllä alueella kohteessa {2}
 {}: {} modules of PV array {} are not connected to a string	{0}: aurinkopaneelikentän {2} {1} moduulia ei ole kytketty merkkijonoon
 {}: {} modules, the head has {} slots	{}: {} moduulia, pääyksikössä on {} korttipaikkaa

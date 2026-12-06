@@ -6,7 +6,7 @@
 use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::parts::Part;
@@ -22,34 +22,31 @@ impl Plugin for Routing {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_cable_parts",
         help: tr_const!("Lists cable parts available from the project and the built-in catalog"),
         params: &[],
-        run: list_cable_parts,
+        run: |c, a| list_cable_parts(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_routing",
         help: tr_const!("Lists the 3D routing: routed wires, cables and tubes with lengths and status, bundles, branches, shields, routing paths, changes and problems"),
         params: &[optional("kind", Kind::Str, tr_const!("Only wire, cable or tube"))],
-        run: list_routing,
+        run: |c, a| list_routing(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_cables",
         help: tr_const!("Lists the cables of the project with type, cores, cross-section, length, part and the number of wires assigned to them"),
         params: &[],
-        run: list_cables,
+        run: |c, a| list_cables(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "apply_cable_part",
         help: tr_const!("Applies a catalog part to a cable, including cores, cross-section and declared outer diameter"),
@@ -399,7 +396,7 @@ fn remove_routing_object(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_routing(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let r = &an.routing;
     let name = |k: usize| prj.layout.enclosures.get(k).map(|e| e.name.clone()).unwrap_or_default();
@@ -552,7 +549,7 @@ fn cable_json(prj: &Project, c: &Cable) -> Value {
             "part": c.part, "description": c.description, "wires": wires })
 }
 
-fn list_cables(prj: &mut Project, _a: &Args) -> Result<Value, String> {
+fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
     Ok(prj.cables.iter().map(|c| cable_json(prj, c)).collect())
 }
 
@@ -622,7 +619,7 @@ fn apply_cable_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_cable_parts(prj: &mut Project, _a: &Args) -> Result<Value, String> {
+fn list_cable_parts(prj: &Project, _a: &Args) -> Result<Value, String> {
     let choices:Vec<Value>=openecraft_core::parts::group_choices(&prj.parts,None,"Cables").into_iter().map(|part|json!({
         "number":part.number,"type_number":part.type_number,"description":part.description,"manufacturer":part.manufacturer,
         "cores":part.tech_value("Cores"),"cross_section":part.tech_value("Cross-section"),

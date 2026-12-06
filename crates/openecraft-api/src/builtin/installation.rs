@@ -7,7 +7,7 @@
 use crate::builtin::common::num_in;
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::installation as inst;
 use openecraft_core::model::Project;
@@ -24,7 +24,6 @@ impl Plugin for Installation {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -34,20 +33,22 @@ const ROOM: &str = tr_const!("Room (location, e.g. +ROOM1)");
 const X: &str = tr_const!("x in the plant in mm");
 const Z: &str = tr_const!("z in the plant (towards the front) in mm");
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "plan_symbols",
         help: tr_const!("Lists the symbols of installation plans (IEC 60617-11) a part can be shown with: key and name"),
         params: &[],
-        run: plan_symbols,
+        run: |c, a| plan_symbols(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_breakers",
         help: tr_const!("Lists the protective devices of the mains for final circuits (up to 32 A): rated current, characteristic, phases, residual current protection and whether spare"),
         params: &[optional("spare", Kind::Bool, tr_const!("Only the spare ones (feeding nothing yet)"))],
-        run: list_breakers,
+        run: |c, a| list_breakers(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_circuits",
         help: tr_const!("Lists the final circuits of the schematic with the socket outlets, switches, lights and heating elements behind their protective devices (kind, part, room), their connections and cables with the lengths of their 3D routes (estimated where not routed), currents and voltage drops"),
         params: &[
@@ -55,12 +56,8 @@ pub static COMMANDS: &[Spec] = &[
             optional("unplaced", Kind::Bool, tr_const!("Only the devices not placed yet")),
             optional("estimate", Kind::Bool, tr_const!("Estimate the lengths along the installation zones instead of routing in 3D (faster)")),
         ],
-        run: list_circuits,
+        run: |c, a| list_circuits(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "place_installation",
         help: tr_const!("Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)"),
@@ -220,7 +217,7 @@ fn add_plan_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_breakers(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_breakers(prj: &Project, a: &Args) -> Result<Value, String> {
     let nl = Netlist::build(prj, true);
     let list = inst::breakers(prj, &nl);
     Ok(Value::Array(
@@ -231,7 +228,7 @@ fn list_breakers(prj: &mut Project, a: &Args) -> Result<Value, String> {
     ))
 }
 
-fn list_circuits(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_circuits(prj: &Project, a: &Args) -> Result<Value, String> {
     let only = a.str("breaker").map(str::trim);
     let list = circuits(prj, a.flag("estimate"));
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
@@ -270,7 +267,7 @@ fn write_circuit_cables(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     })
 }
 
-fn plan_symbols(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn plan_symbols(prj: &Project, _: &Args) -> Result<Value, String> {
     let list: Vec<Value> = openecraft_core::parts::PLAN_SYMBOLS.iter().filter(|(k, _)| prj.symbol(k).is_some()).map(|(k, n)| json!({ "key": k, "name": tr(n) })).collect();
     Ok(json!(list))
 }

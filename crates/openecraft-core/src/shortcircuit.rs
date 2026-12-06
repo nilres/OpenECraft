@@ -11,7 +11,7 @@
 //! upstream: from the manufacturer's tables, the pre-arcing energy of fuses or the
 //! time-current curves.
 
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr;
 use crate::electrical::{circuits, Circuit, Coordination, Earthing, Supply};
 use crate::model::*;
 use crate::netlist::{Connection, Netlist};
@@ -263,15 +263,41 @@ fn longest<'a>(cables: &[(&'a Cable, f32)]) -> Option<(&'a Cable, f32)> {
     cables.iter().copied().max_by(|a, b| (a.0.length / a.1).total_cmp(&(b.0.length / b.1)))
 }
 
+/// The nets from `line` up through pass-through devices (isolating strips with solid
+/// links, the primaries of current transformers, main contacts) within `within`, the
+/// nets of the circuit upstream.
+fn way_up(prj: &Project, nl: &Netlist, line: &BTreeSet<usize>, within: &BTreeSet<usize>) -> BTreeSet<usize> {
+    let mut seen = BTreeSet::new();
+    let mut todo: Vec<usize> = line.iter().copied().collect();
+    while let Some(n) = todo.pop() {
+        if !seen.insert(n) {
+            continue;
+        }
+        for p in &nl.nets[n].pins {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            if !crate::sizing::passes_current(prj, s) && crate::sizing::primary_partner(s, p.pin).is_none() {
+                continue;
+            }
+            if let Some(&m) = crate::electrical::partner_pin(s, p.pin).and_then(|j| nl.pin_net.get(&(s.id, j))).filter(|m| within.contains(m)) {
+                todo.push(m);
+            }
+        }
+    }
+    seen
+}
+
 /// Cables from the supply to each protective device: the cable of the circuit
-/// upstream that reaches its line side, and so on up to the supply.
+/// upstream that reaches its line side (also through pass-through devices, [`way_up`]),
+/// and so on up to the supply.
 fn feeders<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], cs: &[Circuit]) -> Vec<(Run, Vec<&'a Cable>)> {
     let behind: Vec<Vec<(&Cable, f32)>> = cs.iter().map(|c| cables_at(prj, nl, conns, &c.nets)).collect();
     let own: Vec<Option<(&Cable, f32)>> = cs
         .iter()
         .map(|c| {
-            let up = &behind[c.parent?];
-            let line: Vec<(&Cable, f32)> = cables_at(prj, nl, conns, &c.line).into_iter().filter(|x| up.iter().any(|u| u.0.tag == x.0.tag)).collect();
+            let parent = c.parent?;
+            let up = &behind[parent];
+            let nets = way_up(prj, nl, &c.line, &cs[parent].nets);
+            let line: Vec<(&Cable, f32)> = cables_at(prj, nl, conns, &nets).into_iter().filter(|x| up.iter().any(|u| u.0.tag == x.0.tag)).collect();
             longest(&line)
         })
         .collect();
@@ -573,6 +599,172 @@ fn amps(a: f32) -> String {
     }
 }
 
+/// The busbar systems of the panel layout for the short-circuit calculation.
+pub fn busbar_systems(prj: &Project, nl: &Netlist) -> Vec<Bars> {
+    crate::panel::busbars::uses(prj, nl)
+        .into_iter()
+        .map(|u| Bars { place: prj.layout.enclosures[u.enclosure].name.clone(), part: u.part, nets: u.conductors, devices: u.devices, incoming: u.incoming })
+        .collect()
+}
+
+/// A busbar system for [`busbar_problems`].
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Bars {
+    /// Where it is (the enclosure).
+    pub place: String,
+    /// Part number of the system.
+    pub part: String,
+    /// Every net of the conductors on its bars.
+    pub nets: BTreeSet<usize>,
+    /// The devices on it.
+    pub devices: Vec<String>,
+    /// The devices that feed it (their outgoing side is on the bars).
+    pub incoming: Vec<String>,
+}
+
+/// The ratings of a busbar system (IEC 61439-1, 5.3): rated current, A; rated
+/// short-time withstand current Icw, A, with its time, s; rated peak withstand current
+/// Ipk, A. From the part data `Rated current: 800 A`, `Rated short-time withstand
+/// current: 25 kA 1 s` (or `Icw`) and `Rated peak withstand current: 52.5 kA` (`Ipk`).
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct BarRatings {
+    pub current: Option<f32>,
+    pub icw: Option<(f32, f32)>,
+    pub ipk: Option<f32>,
+}
+
+impl BarRatings {
+    pub fn of(part: &crate::parts::Part) -> BarRatings {
+        let text = |keys: &[&str]| keys.iter().find_map(|k| part.tech_value(k));
+        let ka = |v: &str| crate::electrical::value_with_unit(v, "kA").map(|k| k * 1000.0);
+        let current = text(&["Rated current"]).and_then(|v| crate::electrical::value_with_unit(v, "A")).or_else(|| crate::sizing::parse_current(&part.current));
+        let icw = text(&["Rated short-time withstand current", "Icw"]).and_then(|v| Some((ka(v)?, crate::electrical::value_with_unit(v, "s").filter(|t| *t > 0.0).unwrap_or(1.0))));
+        let ipk = text(&["Rated peak withstand current", "Ipk"]).and_then(ka);
+        BarRatings { current: current.filter(|c| *c > 0.0), icw: icw.filter(|i| i.0 > 0.0), ipk: ipk.filter(|i| *i > 0.0) }
+    }
+}
+
+/// The short-circuit currents at the bars of a busbar system, A, and the protective
+/// device upstream of them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AtBars {
+    pub ik_max: f32,
+    pub ip: f32,
+    pub upstream: Option<(String, Protection)>,
+}
+
+/// The short-circuit currents at the bars of each busbar system with a phase conductor
+/// (`None`: neutral, protective or DC conductors only, or no conductors): those at the
+/// devices fed from the bars, otherwise those at the nearest protective device
+/// upstream, otherwise those of the supply (the current at the bars is not higher).
+pub fn at_bars(prj: &Project, nl: &Netlist, conns: &[Connection], bars: &[Bars]) -> Vec<Option<AtBars>> {
+    let phase = |n: &usize| matches!(crate::electrical::net_kind(prj, &nl.nets[*n].name), crate::model::potentials::PotentialKind::L | crate::model::potentials::PotentialKind::Other);
+    let cs = circuits(prj, nl);
+    let faults = faults(prj, nl, conns);
+    let s = &prj.electrical.supply;
+    let supply = Source::of(s).behind(s, &prj.electrical.conditions, 0.0, 1.0);
+    bars.iter()
+        .map(|b| {
+            let fed = |i: &usize| !cs[*i].line.is_disjoint(&b.nets) && !b.incoming.contains(&cs[*i].device);
+            let on: Vec<usize> = (0..cs.len()).filter(fed).collect();
+            let up = (0..cs.len()).filter(|&i| !cs[i].nets.is_disjoint(&b.nets)).min_by_key(|&i| cs[i].nets.len());
+            if !b.nets.iter().any(phase) {
+                return None;
+            }
+            let (ik_max, ip) = if !on.is_empty() {
+                on.iter().map(|&i| (faults[i].ik_max, faults[i].ip)).fold((0f32, 0f32), |a, f| (a.0.max(f.0), a.1.max(f.1)))
+            } else if let Some(u) = up {
+                (faults[u].ik_max, faults[u].ip)
+            } else {
+                (supply.ik_max, supply.ip)
+            };
+            Some(AtBars { ik_max, ip, upstream: up.map(|u| (cs[u].device.clone(), cs[u].protection.clone())) })
+        })
+        .collect()
+}
+
+/// Busbar systems whose ratings are below the short-circuit currents at their bars
+/// (IEC 61439-1, 10.11: Icw for its time or the energy the device upstream lets
+/// through, Ipk) or below the rated currents of the devices they feed with the
+/// diversity factor (IEC 61439-1, 5.4; at most the rated current of the devices
+/// feeding them).
+pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: &[Bars]) -> Vec<Issue> {
+    let mut out = Vec::new();
+    let mut without = 0;
+    let target = |b: &Bars| prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| b.devices.contains(&s.tag)).map(|s| (pi, s.id)));
+    for (b, at) in bars.iter().zip(at_bars(prj, nl, conns, bars)) {
+        let Some(part) = crate::sizing::part(prj, &b.part) else { continue };
+        let r = BarRatings::of(part);
+        let rated = |tag: &String| crate::protection::of_device(prj, tag).map(|p| p.rated);
+        let outgoing: Vec<f32> = b.devices.iter().filter(|t| !b.incoming.contains(t)).filter_map(rated).collect();
+        if let (Some(current), false) = (r.current, outgoing.is_empty()) {
+            let factor = crate::loads::diversity(&prj.electrical, outgoing.len());
+            let feeding: Vec<f32> = b.incoming.iter().filter_map(rated).collect();
+            let mut load = outgoing.iter().sum::<f32>() * factor;
+            if !feeding.is_empty() {
+                load = load.min(feeding.iter().sum());
+            }
+            if load > current + 0.5 {
+                out.push(crate::issue!(
+                    Severity::Warning,
+                    target(b),
+                    "{}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A",
+                    b.place,
+                    b.part,
+                    amps(load),
+                    format!("{factor}"),
+                    amps(current)
+                ));
+            }
+        }
+        let Some(at) = at else { continue };
+        if r.icw.is_none() && r.ipk.is_none() {
+            without += 1;
+        }
+        if let Some((icw, t)) = r.icw {
+            let withstands = icw * icw * t;
+            match at.upstream.as_ref().and_then(|(tag, p)| Some((tag, p.energy(at.ik_max)?))) {
+                Some((tag, e)) if e > withstands => out.push(crate::issue!(
+                    Severity::Error,
+                    target(b),
+                    "{}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s",
+                    b.place,
+                    tag,
+                    format!("{e:.0}"),
+                    ka(at.ik_max),
+                    b.part,
+                    format!("{withstands:.0}")
+                )),
+                None if at.ik_max > icw + 0.5 => out.push(crate::issue!(
+                    Severity::Error,
+                    target(b),
+                    "{}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA",
+                    b.place,
+                    ka(at.ik_max),
+                    b.part,
+                    ka(icw)
+                )),
+                _ => {}
+            }
+        }
+        if let Some(ipk) = r.ipk.filter(|ipk| at.ip > ipk + 0.5) {
+            out.push(crate::issue!(
+                Severity::Error,
+                target(b),
+                "{}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA",
+                b.place,
+                ka(at.ip),
+                b.part,
+                ka(ipk)
+            ));
+        }
+    }
+    if without > 0 {
+        out.push(crate::issue!(Severity::Info, None, "{} busbar systems have no short-circuit withstand data", without));
+    }
+    out
+}
+
 /// Check messages: breaking capacity, disconnection, withstand, selectivity.
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
     let limits = crate::rules::limits(prj);
@@ -613,12 +805,11 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
         }
         let none = downs.get(s.downstream.as_str()).is_some_and(|p| s.is_none(p));
         let severity = if none || limits.total_selectivity { Severity::Warning } else { Severity::Info };
-        let message = if none {
-            tr_fmt!("{} and {} are not selective", s.upstream, s.downstream)
+        out.push(if none {
+            crate::issue!(severity, Some(s.target), "{} and {} are not selective", s.upstream, s.downstream)
         } else {
-            tr_fmt!("{} is selective to {} only up to {} A (short-circuit current {} A)", s.downstream, s.upstream, amps(s.limit), amps(s.ik))
-        };
-        out.push(Issue::plain(severity, message, Some(s.target)));
+            crate::issue!(severity, Some(s.target), "{} is selective to {} only up to {} A (short-circuit current {} A)", s.downstream, s.upstream, amps(s.limit), amps(s.ik))
+        });
     }
     out
 }

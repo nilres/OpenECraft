@@ -257,6 +257,19 @@ fn is_pe_name(name: &str) -> bool {
     matches!(name, "PE" | "PEN")
 }
 
+/// Kind of the potential of a net: as defined, otherwise from its name (L1, N, PE …).
+pub fn net_kind(prj: &Project, name: &str) -> PotentialKind {
+    if let Some(d) = prj.potential(name) {
+        return d.kind;
+    }
+    match name {
+        "L" | "L1" | "L2" | "L3" | "L1'" | "L2'" | "L3'" => PotentialKind::L,
+        "N" | "N'" => PotentialKind::N,
+        "PE" | "PEN" => PotentialKind::Pe,
+        _ => PotentialKind::Other,
+    }
+}
+
 /// The potential is a protective conductor: defined as PE, or named PE / PEN.
 pub fn is_protective(prj: &Project, name: &str) -> bool {
     match prj.potential(name) {

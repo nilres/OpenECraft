@@ -369,7 +369,83 @@ magnitude, not budgets:
 - Every file takes at least one 4 KB block: 80,000 device files of 95 bytes each used 315 MB on disk for 7.4 MB of
   data; the same records in 79 group files used 7.7 MB (measured 2026-12-03).
 - The synthetic pages are light (57 MB of JSON at 2,000 pages against 49 MB at 500), so real projects will be slower
-  to analyse and save. Plan 3.25 PR 6 repeats the measurements at 500, 2,000 and 5,000 pages.
+  to analyse and save. Plan 3.25 PR 6 repeats the measurements at 500, 2,000 and 5,000 pages (below).
+
+### The line format and kind blocks (plan 3.25 PR 6)
+
+`cargo bench -p openecraft-core --bench storage -- 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`) writes
+the benchmark plant of the speed budgets (`sample::bench_project`) in today's split format, in a prototype of the line
+format (each file one property per line, points inline) and in kind blocks (the line format with the records of a
+kind grouped 1, 16, 64 or 256 per file), and measures each. A kind block keeps its records as the project grows: the
+records of the first save are grouped in the order of their keys (standing in for the order they were made), and a
+record added later goes after all of them, into the last block or a new one.
+
+What is timed:
+
+- *First save* and *macro save* are `storage::folder::write` of all the files of the form: the first save writes them
+  into an empty folder on all threads; the macro save lists the folder, reads every file whose size did not change to
+  compare it, writes the changed files next to their places, writes the journal and renames them (the save of a
+  project that was not opened from the folder; the editor's tracked save skips the comparison).
+- *Open* is `storage::folder::read` (every file read on all threads) and every file parsed as JSON on all threads,
+  with a warm cache.
+- The *macro* moves 8 symbols of one page, changes 10 devices of that page (spread over the kind as their tags are)
+  and adds 10 devices whose tags are spread over the range of the existing ones (the first before all of them).
+- git runs without the user's hooks and signing and without its automatic gc (above 6,700 loose objects a commit
+  packs the repository first, in the foreground on Windows, so it would time a gc in some forms and not in others);
+  *commit* is after `git add -A`, *gc* is `git gc` after it, *status* is `git status --porcelain` on the clean tree /
+  after the macro save, and *clone* is `git clone --no-local` of the packed repository.
+
+One run on 2026-12-06, Windows 11 on NTFS with Defender on, 24 threads, git 2.56, recorded before the bench turned
+off git's automatic gc and changed the devices of the macro's page: the commit of a form over 6,700 files (today's,
+the line format and blocks of 1 at 2,000 and 5,000 pages, blocks of 16 at 5,000) includes a gc, its clone starts
+from a pack and the others' from loose objects, and the ten changed devices of the macro were neighbours in one block.
+A new run fills the *gc* column and corrects these numbers:
+
+| Pages | Form | Files | MB | First save | Open | Macro save | git commit | git status clean / saved | git clone |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | today | 6,996 | 3.7 | 2.7 s | 4.1 s | 23 files, 2.1 s | 0.62 s | 0.11 s / 0.12 s | 20 s |
+| 500 | line format | 6,996 | 6.3 | 2.7 s | 3.5 s | 23 files, 1.9 s | 0.58 s | 0.10 s / 0.10 s | 16 s |
+| 500 | blocks of 1 | 6,996 | 6.6 | 2.7 s | 4.4 s | 23 files, 2.0 s | 0.53 s | 0.17 s / 0.13 s | 17 s |
+| 500 | blocks of 16 | 913 | 6.6 | 0.34 s | 0.48 s | 6 files, 0.27 s | 0.22 s | 0.09 s / 0.10 s | 3.0 s |
+| 500 | blocks of 64 | 609 | 6.6 | 0.24 s | 0.37 s | 5 files, 0.17 s | 0.20 s | 0.09 s / 0.10 s | 2.5 s |
+| 500 | blocks of 256 | 533 | 6.6 | 0.20 s | 0.29 s | 5 files, 0.18 s | 0.19 s | 0.11 s / 0.11 s | 2.4 s |
+| 2,000 | today | 27,957 | 14.4 | 11 s | 14 s | 23 files, 13 s | 85 s | 0.12 s / 0.14 s | 26 s |
+| 2,000 | line format | 27,957 | 24.3 | 10 s | 14 s | 23 files, 12 s | 70 s | 0.15 s / 0.14 s | 26 s |
+| 2,000 | blocks of 1 | 27,957 | 25.5 | 10 s | 14 s | 23 files, 15 s | 74 s | 0.27 s / 0.28 s | 26 s |
+| 2,000 | blocks of 16 | 3,629 | 25.5 | 1.3 s | 2.0 s | 7 files, 0.94 s | 0.37 s | 0.17 s / 0.11 s | 11 s |
+| 2,000 | blocks of 64 | 2,413 | 25.4 | 0.86 s | 1.4 s | 6 files, 0.64 s | 0.31 s | 0.09 s / 0.10 s | 8.2 s |
+| 2,000 | blocks of 256 | 2,109 | 25.4 | 0.86 s | 1.3 s | 5 files, 0.54 s | 0.35 s | 0.11 s / 0.09 s | 7.0 s |
+| 5,000 | today | 69,888 | 36.0 | 26 s | 37 s | 23 files, 37 s | 381 s | 0.17 s / 0.18 s | 64 s |
+| 5,000 | line format | 69,888 | 60.7 | 25 s | 37 s | 23 files, 34 s | 288 s | 0.21 s / 0.32 s | 64 s |
+| 5,000 | blocks of 1 | 69,888 | 63.7 | 24 s | 35 s | 23 files, 37 s | 304 s | 0.60 s / 0.73 s | 63 s |
+| 5,000 | blocks of 16 | 9,062 | 63.5 | 3.2 s | 4.7 s | 7 files, 3.2 s | 28 s | 0.12 s / 0.29 s | 9.8 s |
+| 5,000 | blocks of 64 | 6,021 | 63.5 | 2.0 s | 3.1 s | 6 files, 1.6 s | 0.45 s | 0.15 s / 0.11 s | 20 s |
+| 5,000 | blocks of 256 | 5,261 | 63.5 | 1.8 s | 2.8 s | 5 files, 1.4 s | 0.41 s | 0.10 s / 0.11 s | 18 s |
+
+- The records of `bench_project` are light: 3.7 MB in 6,996 files at 500 pages, against 49 MB in 22,561 files of the
+  synthetic project above. What follows about bytes holds for light records; records filled with properties are not
+  measured yet.
+- The cost is the number of files, not their bytes: the line format adds about 70 % to the bytes and changes no time,
+  and blocks of 1 cost what the line format costs. Grouping cuts files, first save and open by about 8 times at
+  blocks of 16, and by another 1.3 to 1.8 times at 64 or 256. With reads on all threads a file still costs about
+  0.5 ms to open and parse on this machine (37 s for 69,888 files), presumably mostly the virus scanner's (the Linux
+  container above: 20 to 70 µs).
+- Blocks no longer shift: the ten new devices go into the last block of the kind, so a macro wrote 5 to 7 files in
+  blocks against 23 files in one file per record; with the changed devices of the macro's own page, spread over the
+  kind, a macro writes a few more blocks. The macro save above is dominated by comparing the unchanged files
+  (it grows with the number of files: 37 s for today's format at 5,000 pages); the tracked save and the operation
+  journal (3.26) leave only the writes.
+- git: `status` stays below 0.35 s in every form but blocks of 1 at 5,000 pages (0.6 s clean, 0.7 s after the
+  save). A commit of tens of thousands of files takes minutes on Windows (381 s for today's format at 5,000 pages,
+  gc included), of a few thousand files under half a second. The 28 s of blocks of 16 at 5,000 pages (in the run of
+  2026-12-05 too) is git's automatic gc: its 9,062 files are the only block form over the 6,700 loose objects of
+  `gc.auto`, and `git commit` then packs the repository, in the foreground on Windows (9,062 small files: 11 s with
+  the gc, 1.2 s without, git 2.45). The same gc made its clone faster (9.8 s from a pack) than those of blocks of 64
+  and 256 (20 and 18 s from loose objects). Clones of blocks take 2 to 20 s against 16 to 64 s.
+- The canonical writer (plan PR 1) goes ahead. Blocks of 16 still take about 95 % of the gain of blocks of 256 in
+  files and open (4.7 s against 2.8 s at 5,000 pages, from 37 s) and stay small enough to read in a diff, so PR 3 keeps
+  16 as planned: the 28 s commit was a gc, not a cost of the form. Cold opens (after a reboot), records filled with properties and a network share (`OEC_STORAGE_DIR`) are not
+  measured yet.
 
 | Decision | Why |
 | --- | --- |

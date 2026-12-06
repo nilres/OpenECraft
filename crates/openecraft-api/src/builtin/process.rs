@@ -6,7 +6,7 @@
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::fluid::{self, LineType, Medium};
 use openecraft_core::index::Index;
@@ -24,46 +24,43 @@ impl Plugin for Process {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_hoses",
         help: tr_const!("Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length"),
         params: &[],
-        run: list_hoses,
+        run: |c, a| list_hoses(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_fluid_nets",
         help: tr_const!("Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function"),
         params: &[],
-        run: list_fluid_nets,
+        run: |c, a| list_fluid_nets(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_fluid_groups",
         help: tr_const!("Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order"),
         params: &[],
-        run: list_fluid_groups,
+        run: |c, a| list_fluid_groups(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_electro_fluid",
         help: tr_const!("Lists the fluid devices with solenoids or links and the electrical devices linked to them"),
         params: &[],
-        run: list_electro_fluid,
+        run: |c, a| list_electro_fluid(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_pct_loops",
         help: tr_const!("Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status"),
         params: &[],
-        run: list_pct_loops,
+        run: |c, a| list_pct_loops(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_fluid_port_role",
         help: tr_const!("Sets the fluid port function of a user symbol connection point"),
@@ -168,7 +165,7 @@ fn status_code(s: Status) -> &'static str {
     }
 }
 
-fn list_hoses(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
     let open = Netlist::build(prj, false);
     let f = &prj.fluid;
     let hoses: Vec<Value> = fluid::hoses(prj, &open)
@@ -271,7 +268,7 @@ fn set_fluid_port_role(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_fluid_nets(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_fluid_nets(prj: &Project, _: &Args) -> Result<Value, String> {
     let open = Netlist::build(prj, false);
     let nets: Vec<Value> = fluid::fluid_nets(prj, &open)
         .into_iter()
@@ -293,7 +290,7 @@ fn groups_json(prj: &Project) -> Result<Value, String> {
     Ok(Value::Array(groups))
 }
 
-fn list_fluid_groups(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_fluid_groups(prj: &Project, _: &Args) -> Result<Value, String> {
     groups_json(prj)
 }
 
@@ -358,7 +355,7 @@ fn electro_fluid_json(prj: &Project) -> Result<Value, String> {
     Ok(Value::Array(entries))
 }
 
-fn list_electro_fluid(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_electro_fluid(prj: &Project, _: &Args) -> Result<Value, String> {
     electro_fluid_json(prj)
 }
 
@@ -408,7 +405,7 @@ fn loops_json(prj: &Project) -> Result<Value, String> {
     Ok(Value::Array(loops))
 }
 
-fn list_pct_loops(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_pct_loops(prj: &Project, _: &Args) -> Result<Value, String> {
     loops_json(prj)
 }
 

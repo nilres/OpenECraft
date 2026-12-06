@@ -43,7 +43,8 @@ Meldungen der Sitzung.
 | Konfigurator | *Projektdaten › Konfigurator*: Optionen, Regeln mit Seitenmakros, *Seiten erzeugen* |
 | Massenänderungen | *Projektdaten › In Tabelle bearbeiten* (oder die Tabellenschaltfläche eines Navigators): Betriebsmittel, Verbindungen, Klemmen, Kabel, Steckerpins, SPS-Punkte, Seiten, Artikel und die Ergebnisse der Prüfung; filtern, bearbeiten, füllen, suchen und ersetzen, CSV |
 | Projektprüfung | Fenster *Meldungen* (`F4`): sortierbare Tabelle der Meldungen; ein Klick zeigt das Objekt, ein Rechtsklick akzeptiert, ändert die Stufe oder schaltet die Prüfung ab |
-| Gehäuseklimatisierung | Schaltschrankaufbau: das Gehäuse auswählen › *Klimatisierung (IEC 60890)* |
+| Gehäuseklimatisierung | Schaltschrankaufbau: das Gehäuse auswählen › *Kühlungsabschätzung (IEC 60890)* |
+| Erwärmungsnachweis | Schaltschrankaufbau: das Gehäuse auswählen › *Erwärmungsnachweis (IEC 61439-1)*; die gleichnamige Auswertung für alle Gehäuse |
 | Klemmenleisten / SPS | *Betriebsmittel › Klemmenleisten* / *Betriebsmittel › SPS-Übersicht* |
 | Stecker | Pins aus der Symbolgruppe *Stecker* platzieren; *Betriebsmittel › Stecker* für die Pinreihenfolge und beide Seiten |
 | Revisionen | *Projektdaten › Revisionen*: Revisionen anlegen (und freigeben), Genehmigungsablauf, Seiten sperren / entsperren, Änderungen ansehen |

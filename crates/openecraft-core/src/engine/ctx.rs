@@ -10,7 +10,7 @@ use crate::model::{Page, Project};
 
 use super::stats;
 use super::object::{copy_objects, page_ops, page_props, Object, Place, TypedOp, PROJECT};
-use super::op::{changed_beside_objects, EngineError, FieldValue, Op};
+use super::op::{changed_beside_objects, renamed, EngineError, FieldValue, Op};
 use super::PropRef;
 use super::Value;
 
@@ -65,6 +65,11 @@ impl<'a> Ctx<'a> {
     pub fn apply(&mut self, op: TypedOp) -> Result<(), String> {
         op.apply(self.prj).map_err(|e| e.to_string())?;
         self.ops.push(Op::Typed(op));
+        // A names op that gives a tag another id binds the texts the command set so far (no walk for other ops).
+        // shortcut: each such op looks at all ops so far, upgrade to binding once at the end of the command if one applies many.
+        if self.ops.last().is_some_and(|op| !renamed(std::slice::from_ref(op)).0.is_empty()) {
+            self.prj.bind_step(&self.ops);
+        }
         Ok(())
     }
 
@@ -238,9 +243,10 @@ impl<'a> Ctx<'a> {
 
     /// Takes back the ops made so far, newest first (a command that failed).
     pub fn rollback(&mut self) {
-        for op in std::mem::take(&mut self.ops).iter().rev() {
-            _ = op.inverse().apply(self.prj);
-        }
+        let back: Vec<Op> = std::mem::take(&mut self.ops).iter().rev().map(Op::inverse).collect();
+        back.iter().for_each(|op| _ = op.apply(self.prj));
+        // The texts the ops taken back set bind to the names as they are again.
+        self.prj.bind_step(&back);
     }
 }
 

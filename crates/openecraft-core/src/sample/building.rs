@@ -242,8 +242,8 @@ const DEVICES: &[(&str, &[&str])] = &[
     ("=AIR+TR-XM2", &["GEN.COUPLING-NW72"]),
     ("=AIR+TR-XM3", &["GEN.COUPLING-NW72"]),
     ("=AIR+TR-XM4", &["GEN.COUPLING-NW72"]),
-    ("=HEAT+CC2-Q1", &["HAG.MCN316"]),
-    ("=HEAT+CC2-F2", &["HAG.MCN106"]),
+    ("=HEAT+CC2-Q1", &["HAG.NCN316"]),
+    ("=HEAT+CC2-F2", &["HAG.NCN106"]),
     ("=HEAT+CC2-K1", &["GEN.RLY-24DC-1NO"]),
     ("=HEAT+CC2-K2", &["GEN.RLY-24DC-1NO"]),
     ("=HEAT+CC2-K3", &["GEN.RLY-24DC-1NO"]),
@@ -366,7 +366,7 @@ impl Pg<'_> {
     fn core(&mut self, x1: f32, y1: f32, x2: f32, y2: f32, cable: &str, core: &str) -> &mut Self {
         self.w(x1, y1, x2, y2);
         if let Some(w) = self.prj.pages[self.page].wires.last_mut() {
-            w.cable = cable.into();
+            w.set_cable(cable);
             w.core = core.into();
         }
         self
