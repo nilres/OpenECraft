@@ -152,8 +152,8 @@ enum Action {
 }
 
 /// The op that sets the electrical data of the project, now `before`, to `after`.
-fn electrical_op(before: Electrical, after: Electrical) -> EngineOp {
-    EngineOp::Typed(TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after)))
+fn electrical_op(before: Electrical, after: Electrical) -> TypedOp {
+    TypedOp::set_field(FieldValue::electrical(before), FieldValue::electrical(after))
 }
 
 /// Customer rule sets `sets` in `el`: they replace those of the same name.
@@ -208,23 +208,19 @@ impl App {
     fn open_electrical(&mut self, after: Electrical) {
         if after != self.session.prj.electrical {
             // Made from the project's own field: the op fits.
-            _ = self.session.apply_ops(vec![electrical_op(self.session.prj.electrical.clone(), after)]);
+            _ = self.session.apply_ops(vec![EngineOp::Typed(electrical_op(self.session.prj.electrical.clone(), after))]);
         }
     }
 
     /// Changes the electrical data by `f` as one undo step named `command`, with no command of the
     /// plugin: the pane keeps working with the plugin switched off. An edit still open is committed first.
     fn electrical_step(&mut self, command: &str, f: impl FnOnce(&mut Electrical)) {
-        if self.session.has_open_ops() {
-            self.session.commit(true);
-        }
-        let before = self.session.prj.electrical.clone();
-        let mut after = before.clone();
-        f(&mut after);
-        if after != before {
-            // Made from the project's own field: the op fits.
-            _ = self.session.edit_ops(Origin::Editor, command, vec![electrical_op(before, after)]);
-        }
+        // Made from the project's own field: the op fits.
+        _ = self.session.edit_typed(Origin::Editor, command, |prj| {
+            let mut after = prj.electrical.clone();
+            f(&mut after);
+            Ok(if after == prj.electrical { Vec::new() } else { vec![electrical_op(prj.electrical.clone(), after)] })
+        });
     }
 
     fn electrical_action(&mut self, a: Action) {

@@ -78,7 +78,6 @@ openecraft/src/app/remote_ui.rs 5
 openecraft/src/app/report_blocks_ui.rs 5
 openecraft/src/app/requests_ui.rs 3
 openecraft/src/app/review_ui.rs 4
-openecraft/src/app/revisions_ui.rs 9
 openecraft/src/app/sections_ui.rs 3
 openecraft/src/app/settings_ui.rs 1
 openecraft/src/app/singleline_ui.rs 3

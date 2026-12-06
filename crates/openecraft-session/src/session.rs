@@ -722,6 +722,21 @@ impl Session {
         self.history.can_undo() || self.has_open_ops()
     }
 
+    /// Commits an edit still open, then applies the ops `build` makes from the committed project as one undo step named
+    /// `command`, recorded as coming from `origin`. The ops are built after the commit, whose fixups (ids of new devices,
+    /// structure boxes, cable glands) may change the fields they start from. The open edit is committed in any case; when
+    /// `build` fails or an op does not fit, the typed step changes nothing and the error is given. No ops make no step.
+    pub fn edit_typed(&mut self, origin: openecraft_core::engine::Origin, command: &str, build: impl FnOnce(&Project) -> Result<Vec<TypedOp>, String>) -> Result<(), String> {
+        if self.has_open_ops() {
+            self.commit(true);
+        }
+        let ops = build(&self.prj)?;
+        if ops.is_empty() {
+            return Ok(());
+        }
+        self.edit_ops(origin, command, ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+    }
+
     /// Whether ops wait for the end of the gesture.
     pub fn has_open_ops(&self) -> bool {
         !self.open.is_empty()

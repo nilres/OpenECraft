@@ -216,11 +216,8 @@ fn step(session: &mut Session, command: &str, before: FieldValue, after: FieldVa
     if before == after {
         return;
     }
-    if session.has_open_ops() {
-        session.commit(true);
-    }
-    // Made from the project's own field: the op fits.
-    _ = session.edit_ops(Origin::Editor, command, vec![Op::Typed(TypedOp::set_field(before, after))]);
+    // Made from the project's own field, which the commit's fixups do not change: the op fits.
+    _ = session.edit_typed(Origin::Editor, command, |_| Ok(vec![TypedOp::set_field(before, after)]));
 }
 
 /// Does what the user asked for in the pane.
