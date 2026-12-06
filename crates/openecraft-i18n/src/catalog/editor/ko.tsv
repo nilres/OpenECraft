@@ -700,6 +700,7 @@ Divider	구분판
 Do not look for updates	업데이트 확인 안 함
 Do the gesture…	제스처를 하세요…
 Dock	도킹
+Dock pane	창 도킹
 Document {} embedded ({})	문서 {} 포함됨({})
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
@@ -1020,10 +1021,12 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
 Hide the groups you do not need and put the commands you use most into own groups.	필요 없는 그룹은 숨기고 자주 쓰는 명령은 자체 그룹에 넣습니다.
 Hide the levels below	하위 레벨 숨기기
+Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab	활성 창을 화면 가장자리의 탭으로 숨깁니다. 포인터가 탭 위에 있는 동안 창이 표시됩니다
 Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
@@ -1875,6 +1878,7 @@ Put into the schematic	회로도에 넣기
 Put into the vault	Vault에 넣기
 Put the pane back into the main window	창을 기본 창으로 되돌립니다
 Put the pane back into the workspace	창을 작업 공간으로 되돌리기
+Puts a pane hidden to an edge back into the workspace	가장자리에 숨긴 창을 작업 공간으로 되돌립니다
 Puts every device of the simulation back to rest and its time to zero	시뮬레이션의 모든 장치를 초기 상태로, 시간을 0으로 되돌립니다
 Puts the project into the folder it was opened from	프로젝트를 연 폴더에 프로젝트를 넣습니다
 Quick guide	빠른 안내
